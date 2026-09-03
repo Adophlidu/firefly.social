@@ -646,6 +646,9 @@ msgstr "キャンセルに失敗しました。"
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "モデルを選択"
 

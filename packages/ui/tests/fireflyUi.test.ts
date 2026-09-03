@@ -129,6 +129,18 @@ describe('parseFireflyUiComment', () => {
         ).toBeNull();
         expect(parseFireflyUiComment(comment('@firefly/prediction-trader', '{"platform":"opinion"}'))).toBeNull();
     });
+
+    it('parses an article-card payload', () => {
+        expect(parseFireflyUiComment(comment('@firefly/article-card', '{"id":"AbC123","ref":"a-1"}'))).toEqual({
+            name: '@firefly/article-card',
+            payload: { id: 'AbC123', ref: 'a-1' },
+        });
+    });
+
+    it('rejects an article-card payload with an unknown key or missing id', () => {
+        expect(parseFireflyUiComment(comment('@firefly/article-card', '{"id":"a","body":"x"}'))).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/article-card', '{}'))).toBeNull();
+    });
 });
 
 describe('splitMarkdownWithClientTools', () => {

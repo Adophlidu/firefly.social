@@ -64,6 +64,14 @@
             "types": "./src/inputResponseStore.ts",
             "import": "./src/inputResponseStore.ts"
         },
+        "./articleCardData": {
+            "types": "./src/articleCardData.ts",
+            "import": "./src/articleCardData.ts"
+        },
+        "./articleCardFetch": {
+            "types": "./src/articleCardFetch.ts",
+            "import": "./src/articleCardFetch.ts"
+        },
         "./markdownLinkView": {
             "types": "./src/markdownLinkView.ts",
             "import": "./src/markdownLinkView.ts"

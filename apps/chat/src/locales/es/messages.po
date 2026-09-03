@@ -654,6 +654,9 @@ msgstr "Error al cancelar."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "Seleccionar modelo"
 

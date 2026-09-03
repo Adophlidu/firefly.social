@@ -3391,6 +3391,9 @@ msgstr "刪除 Firefly 帳戶"
 msgid "Estimated network fee"
 msgstr "預估手續費"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Take Profit Market"
 msgstr "止盈市價"
 

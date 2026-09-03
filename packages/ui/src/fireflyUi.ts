@@ -1,3 +1,4 @@
+import articleCard from '@dimensiondev/client-tools/schemas/article-card.json' with { type: 'json' };
 import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json' with { type: 'json' };
 import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json' with { type: 'json' };
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json' with { type: 'json' };
@@ -40,6 +41,7 @@ const CATALOG: ReadonlyMap<string, ClientToolSchema> = new Map([
     catalogEntry(tokenCard),
     catalogEntry(predictionEvent),
     catalogEntry(predictionTrader),
+    catalogEntry(articleCard),
 ]);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

@@ -25,6 +25,7 @@ After `@dimensiondev/client-tools` is installed, each public tool is one JSON fi
 | `schemas/token-card.json`        | `@firefly/token-card`        | `crypto_quotes_latest`      |
 | `schemas/prediction-event.json`  | `@firefly/prediction-event`  | `prediction_events_search`  |
 | `schemas/prediction-trader.json` | `@firefly/prediction-trader` | `prediction_traders_search` |
+| `schemas/article-card.json`      | `@firefly/article-card`      | `article_search`            |
 
 ```ts
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
@@ -32,6 +33,7 @@ import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.j
 import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
 import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json';
 import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json';
+import articleCard from '@dimensiondev/client-tools/schemas/article-card.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -189,6 +191,22 @@ This wallet is up about $48k on Polymarket this year.
 <!-- firefly-ui
 ```@firefly/prediction-trader
 {"platform":"polymarket","address":"0x1234abcd1234abcd1234abcd1234abcd1234abcd","ref":"<lookup toolCallId>"}
+```
+-->
+````
+
+### `@firefly/article-card`
+
+Compact article card — cover, title, author, source platform, and a short excerpt, linking to the Firefly article page. After an article lookup succeeds, copy `id` (the Firefly article id, same value as `/article/:id`).
+
+The card fetches `/v1/article/contents_by_ids` itself and derives the excerpt — never put the title, body, or author in the payload. Do not guess an id.
+
+````markdown
+Here’s the piece it’s based on.
+
+<!-- firefly-ui
+```@firefly/article-card
+{"id":"<article id>","ref":"<article_search toolCallId>"}
 ```
 -->
 ````

@@ -3414,6 +3414,9 @@ msgstr "Eliminar cuenta de Firefly"
 msgid "Estimated network fee"
 msgstr "Tarifa de red estimada"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
 

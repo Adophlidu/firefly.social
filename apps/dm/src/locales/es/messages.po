@@ -734,6 +734,9 @@ msgstr "Las propinas no están disponibles en este momento."
 msgid "Payment request sent"
 msgstr "Solicitud de pago enviada"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "Seleccionar modelo"
 

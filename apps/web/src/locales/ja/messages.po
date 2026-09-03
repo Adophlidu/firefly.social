@@ -3391,6 +3391,9 @@ msgstr "Firefly アカウントを削除"
 msgid "Estimated network fee"
 msgstr "推定ネットワーク手数料"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Take Profit Market"
 msgstr "テイクプロフィットマーケット"
 

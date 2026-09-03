@@ -646,6 +646,9 @@ msgstr "취소에 실패했습니다."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스트되지 않지만, 서명을 가진 누구나 나중에 브로드캐스트할 수 있습니다."
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "모델 선택"
 

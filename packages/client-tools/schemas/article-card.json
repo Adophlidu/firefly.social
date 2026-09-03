@@ -1,0 +1,35 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/article-card",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["article_search"],
+    "description": "Render a compact article card (cover, title, author, source, and a short excerpt) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public article API; the payload carries only identity. id is the Firefly article id (a Mirror / Paragraph / Matters / Limo piece indexed by Firefly), the same value used by /article/:id. Copy id from the article lookup tool; do not guess one.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/article-card/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "description": "Firefly article id. Same value used by /article/:id. Copy it from the article lookup tool."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "article_search toolCallId this article came from."
+            }
+        }
+    }
+}

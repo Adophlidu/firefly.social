@@ -19,6 +19,15 @@ export const CLIENT_TOOL_SAMPLES = {
 -->
 `,
 
+    articleCard: `Here’s the piece it’s based on.
+
+<!-- firefly-ui
+\`\`\`@firefly/article-card
+{"id":"endgame-eth-scaling","ref":"article-1"}
+\`\`\`
+-->
+`,
+
     overview: `ETH is about $3,421, up 4.2% over 7 days.
 
 <!-- firefly-ui

@@ -727,6 +727,9 @@ msgstr "現在チップはご利用いただけません。"
 msgid "Payment request sent"
 msgstr "支払いリクエストを送信しました"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "モデルを選択"
 

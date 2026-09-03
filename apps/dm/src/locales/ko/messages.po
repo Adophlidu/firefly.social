@@ -727,6 +727,9 @@ msgstr "지금은 팁을 사용할 수 없습니다."
 msgid "Payment request sent"
 msgstr "결제 요청이 전송되었습니다"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "모델 선택"
 

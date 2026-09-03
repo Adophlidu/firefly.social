@@ -1,6 +1,12 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import { MarkdownDemo } from '#/components/catalog/foundation/markdown/MarkdownDemo.js';
 import {
+    ArticleCardErrorDemo,
+    ArticleCardNoCoverDemo,
+    ArticleCardPendingDemo,
+    ArticleCardWithCoverDemo,
+} from '#/components/catalog/product/client-tools/ArticleClientCardDemo.js';
+import {
     PredictionEventBinaryDemo,
     PredictionEventErrorDemo,
     PredictionEventFieldDemo,
@@ -229,6 +235,51 @@ export const clientToolsCategory: CatalogCategory = {
                     description: 'Zero address — the request resolves empty and the card shows an error with a retry.',
                     render: <PredictionTraderErrorDemo />,
                     usage: `<PredictionTraderCard target={{ platform: 'polymarket', address: '0x0000…0000' }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'article-card',
+            title: 'Article Card',
+            description:
+                'Live @dimensiondev/ui/ArticleClientCard — a compact article card (cover, clamped title, short excerpt, author + source + date) that links to the Firefly article page. The payload carries identity only: id (the Firefly article id, same value as /article/:id). The card fetches /v1/article/contents_by_ids itself and derives a plain-text excerpt from the HTML / markdown body.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment. Live article by Firefly id.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.articleCard} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/article-card
+{"id":"<article id>"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'with cover',
+                    description:
+                        'Cover image, two-line title, author · platform · date. Excerpt hidden behind the cover on narrow cards.',
+                    render: <ArticleCardWithCoverDemo />,
+                    usage: `import { ArticleClientCard } from '@dimensiondev/ui/ArticleClientCard';
+
+<ArticleClientCard target={{ id: '<article id>' }} />`,
+                },
+                {
+                    label: 'no cover',
+                    description: 'No cover image — the excerpt carries the preview.',
+                    render: <ArticleCardNoCoverDemo />,
+                    usage: `<ArticleClientCard target={{ id: '<article id>' }} />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <ArticleCardPendingDemo />,
+                    usage: `<ArticleClientCard target={{ id: 'x' }} data={data} pending />`,
+                },
+                {
+                    label: 'error',
+                    description: 'Unknown id — the request resolves empty and the card shows an error with a retry.',
+                    render: <ArticleCardErrorDemo />,
+                    usage: `<ArticleClientCard target={{ id: 'unsupported-demo-article' }} />`,
                 },
             ],
         },

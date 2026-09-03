@@ -646,6 +646,9 @@ msgstr "取消失敗。"
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "在 {0} 上簽署此交易？現在不會廣播，但持有該簽章的任何人之後都可以廣播。"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "選擇模型"
 

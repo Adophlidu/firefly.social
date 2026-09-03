@@ -727,6 +727,9 @@ msgstr "打赏功能当前不可用。"
 msgid "Payment request sent"
 msgstr "支付请求已发送"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Select model"
 msgstr "选择模型"
 

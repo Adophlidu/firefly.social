@@ -3413,6 +3413,9 @@ msgstr "Delete Firefly account"
 msgid "Estimated network fee"
 msgstr "Estimated network fee"
 
+msgid "Couldn’t load this article"
+msgstr "Couldn’t load this article"
+
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
 

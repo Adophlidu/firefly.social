@@ -3391,6 +3391,9 @@ msgstr "Firefly 계정 삭제"
 msgid "Estimated network fee"
 msgstr "예상 네트워크 수수료"
 
+msgid "Couldn’t load this article"
+msgstr ""
+
 msgid "Take Profit Market"
 msgstr "테이크 프로핏 마켓"
 
