@@ -2,7 +2,7 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import FilterIcon from '@dimensiondev/assets/filter.svg';
-import type { NetworkType} from '@dimensiondev/enums';
+import type { NetworkType } from '@dimensiondev/enums';
 import { TimeRangeFilter } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';

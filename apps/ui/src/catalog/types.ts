@@ -28,13 +28,15 @@ export interface CatalogGroup {
 
 /**
  * Top-level split shown as a heading in the nav.
+ * - `design`: design tokens and visual language (colors, …) — not live component exports.
  * - `foundation`: app-agnostic primitives (buttons, overlays, feedback, …).
  * - `product`: components organised by business domain (chat, prediction, …).
  */
-export type CatalogSection = 'foundation' | 'product';
+export type CatalogSection = 'design' | 'foundation' | 'product';
 
 /** Nav section order + headings. Pure data — safe to import into client components. */
 export const CATALOG_SECTIONS: ReadonlyArray<{ id: CatalogSection; label: string; description: string }> = [
+    { id: 'design', label: 'Design', description: 'Design tokens and visual language.' },
     { id: 'foundation', label: 'Foundation', description: 'App-agnostic primitives — safe to use anywhere.' },
     { id: 'product', label: 'Product', description: 'Components organised by business domain.' },
 ];

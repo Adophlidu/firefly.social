@@ -29,7 +29,7 @@ function toCard(category: CatalogCategory): CategoryCard {
 
 const SECTIONS = CATALOG_SECTIONS.map((section) => ({
     ...section,
-    cards: [...(section.id === 'foundation' ? [COLORS_CARD] : []), ...getCategoriesBySection(section.id).map(toCard)],
+    cards: [...(section.id === 'design' ? [COLORS_CARD] : []), ...getCategoriesBySection(section.id).map(toCard)],
 }));
 
 export default function HomePage() {

@@ -5,8 +5,18 @@ import { ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outli
 import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
-import { CATALOG_SECTIONS, type CatalogNavCategory, type CatalogNavGroup } from '#/catalog/types.js';
+import {
+    CATALOG_SECTIONS,
+    type CatalogNavCategory,
+    type CatalogNavGroup,
+    type CatalogSection,
+} from '#/catalog/types.js';
 import { Link } from '#/esm/Link.js';
+
+/** Section-level nav links that aren't catalog categories (bespoke pages under app/). */
+const STATIC_SECTION_ENTRIES: Partial<Record<CatalogSection, ReadonlyArray<{ href: string; title: string }>>> = {
+    design: [{ href: '/colors', title: 'Colors' }],
+};
 
 interface NavLinkProps {
     href: string;
@@ -123,6 +133,12 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
             .filter((category) => category.entries.length > 0 || (category.groups?.length ?? 0) > 0);
     }, [catalogNav, isFiltering, normalizedQuery]);
 
+    const staticEntriesFor = (section: CatalogSection) =>
+        (STATIC_SECTION_ENTRIES[section] ?? []).filter(
+            (entry) => !isFiltering || entry.title.toLowerCase().includes(normalizedQuery),
+        );
+    const hasStaticMatch = CATALOG_SECTIONS.some((section) => staticEntriesFor(section.id).length > 0);
+
     const toggleExpanded = (slug: string) => {
         setExpanded((prev) => {
             const next = new Set(prev);
@@ -156,24 +172,25 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                 </div>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
-                <ul className="mb-6">
-                    <li>
-                        <NavLink href="/colors" active={pathname === '/colors'} onNavigate={onNavigate}>
-                            Colors
-                        </NavLink>
-                    </li>
-                </ul>
-                {visibleCategories.length === 0 ? (
+                {visibleCategories.length === 0 && !hasStaticMatch ? (
                     <p className="px-3 text-sm text-third">No components match &quot;{query}&quot;.</p>
                 ) : null}
                 {CATALOG_SECTIONS.map((section) => {
                     const sectionCategories = visibleCategories.filter((category) => category.section === section.id);
-                    if (sectionCategories.length === 0) return null;
+                    const staticEntries = staticEntriesFor(section.id);
+                    if (sectionCategories.length === 0 && staticEntries.length === 0) return null;
                     return (
                         <div key={section.id} className="mb-4">
                             <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-third">
                                 {section.label}
                             </p>
+                            {staticEntries.map((entry) => (
+                                <div key={entry.href} className="mb-1">
+                                    <NavLink href={entry.href} active={pathname === entry.href} onNavigate={onNavigate}>
+                                        {entry.title}
+                                    </NavLink>
+                                </div>
+                            ))}
                             {sectionCategories.map((category) => {
                                 const isOpen = isFiltering || expanded.has(category.slug);
                                 return (

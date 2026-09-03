@@ -1,4 +1,4 @@
-import { solana,SOLANA_BACKEND_CHAIN_ID } from '#/chains/sol.js';
+import { solana, SOLANA_BACKEND_CHAIN_ID } from '#/chains/sol.js';
 
 /**
  * Checks if a chain ID represents a Solana network.

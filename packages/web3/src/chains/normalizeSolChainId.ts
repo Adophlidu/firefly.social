@@ -1,4 +1,4 @@
-import { solana,SOLANA_BACKEND_CHAIN_ID } from '#/chains/sol.js';
+import { solana, SOLANA_BACKEND_CHAIN_ID } from '#/chains/sol.js';
 
 /**
  * Normalizes Solana chain ID to 501.
