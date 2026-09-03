@@ -90,6 +90,24 @@ describe('parseFireflyUiComment', () => {
             parseFireflyUiComment(comment('@firefly/token-card', '{"coingecko_id":"ethereum","price":1}')),
         ).toBeNull();
     });
+
+    it('parses a prediction-event payload', () => {
+        expect(
+            parseFireflyUiComment(
+                comment('@firefly/prediction-event', '{"platform":"polymarket","id":"will-it-rain","multi":true}'),
+            ),
+        ).toEqual({
+            name: '@firefly/prediction-event',
+            payload: { platform: 'polymarket', id: 'will-it-rain', multi: true },
+        });
+    });
+
+    it('rejects a prediction-event payload with an unknown key or missing id', () => {
+        expect(
+            parseFireflyUiComment(comment('@firefly/prediction-event', '{"platform":"opinion","id":"1","x":1}')),
+        ).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/prediction-event', '{"platform":"opinion"}'))).toBeNull();
+    });
 });
 
 describe('splitMarkdownWithClientTools', () => {

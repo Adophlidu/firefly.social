@@ -153,6 +153,9 @@ msgstr "命令"
 msgid "Get Tweet"
 msgstr "获取推文"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授权已被拒绝。"
 
@@ -541,6 +544,9 @@ msgstr "搜索帖子"
 msgid "Checked 1 market"
 msgstr "已查看 1 个市场"
 
+msgid "Ends {endLabel}"
+msgstr ""
+
 msgid "This service can't be configured here."
 msgstr ""
 
@@ -832,6 +838,9 @@ msgstr "取消置顶"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "将 {formatted} {0} 转给 {who}"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "24H"
 msgstr ""

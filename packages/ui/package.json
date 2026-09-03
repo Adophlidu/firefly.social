@@ -68,6 +68,14 @@
             "types": "./src/markdownLinkView.ts",
             "import": "./src/markdownLinkView.ts"
         },
+        "./predictionEventData": {
+            "types": "./src/predictionEventData.ts",
+            "import": "./src/predictionEventData.ts"
+        },
+        "./predictionEventFetch": {
+            "types": "./src/predictionEventFetch.ts",
+            "import": "./src/predictionEventFetch.ts"
+        },
         "./sandboxPreview": {
             "types": "./src/sandboxPreview.ts",
             "import": "./src/sandboxPreview.ts"

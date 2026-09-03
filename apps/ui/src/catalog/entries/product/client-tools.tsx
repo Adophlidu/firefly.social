@@ -1,6 +1,13 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import { MarkdownDemo } from '#/components/catalog/foundation/markdown/MarkdownDemo.js';
 import {
+    PredictionEventBinaryDemo,
+    PredictionEventErrorDemo,
+    PredictionEventFieldDemo,
+    PredictionEventOpinionDemo,
+    PredictionEventPendingDemo,
+} from '#/components/catalog/product/client-tools/PredictionEventCardDemo.js';
+import {
     PriceChartCardDemo,
     PriceChartCardDownDemo,
     PriceChartCardEmptyDemo,
@@ -113,6 +120,56 @@ export const clientToolsCategory: CatalogCategory = {
                         'Unsupported id — the request resolves empty and the card shows an error with a retry.',
                     render: <TokenCardErrorDemo />,
                     usage: `<TokenCard target={{ kind: 'cex', coingeckoId: 'unsupported-token-demo' }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'prediction-event',
+            title: 'Prediction Event',
+            description:
+                'Live @dimensiondev/ui/PredictionEventCard — a compact prediction-market card (title, image, end date, volume, top outcomes with odds) that links to the Firefly event page. The payload carries identity only: platform (polymarket | opinion) + id (Polymarket event slug or Opinion topic id), and multi when the event groups several sub-markets. The card fetches /v1/polymarket/event/detail or /v1/opinion/market/detail itself and shows a Yes/No split or up to four ranked candidates.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment. Live Polymarket event by slug.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.predictionEvent} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/prediction-event
+{"platform":"polymarket","id":"will-it-rain-in-nyc-today"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'binary',
+                    description: 'A single Yes/No question — both outcomes with their implied probability.',
+                    render: <PredictionEventBinaryDemo />,
+                    usage: `import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
+
+<PredictionEventCard target={{ platform: 'polymarket', id: 'will-it-rain-in-nyc-today', multi: false }} />`,
+                },
+                {
+                    label: 'candidate field',
+                    description: 'A grouped event — up to four sub-markets ranked by their Yes price. Links to ?type=multi.',
+                    render: <PredictionEventFieldDemo />,
+                    usage: `<PredictionEventCard target={{ platform: 'polymarket', id: '2028-election', multi: true }} />`,
+                },
+                {
+                    label: 'opinion',
+                    description: 'Firefly Opinion market — same card, opinion platform badge and deep link.',
+                    render: <PredictionEventOpinionDemo />,
+                    usage: `<PredictionEventCard target={{ platform: 'opinion', id: '9931', multi: false }} />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <PredictionEventPendingDemo />,
+                    usage: `<PredictionEventCard target={{ platform: 'polymarket', id: 'x', multi: false }} data={data} pending />`,
+                },
+                {
+                    label: 'error',
+                    description: 'Unknown slug — the request resolves empty and the card shows an error with a retry.',
+                    render: <PredictionEventErrorDemo />,
+                    usage: `<PredictionEventCard target={{ platform: 'polymarket', id: 'unsupported-demo-slug', multi: false }} />`,
                 },
             ],
         },

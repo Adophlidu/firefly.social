@@ -159,6 +159,9 @@ msgstr "명령어"
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "No unread messages"
 msgstr "읽지 않은 메시지가 없습니다"
 
@@ -604,6 +607,9 @@ msgstr "게시물 검색"
 msgid "Checked 1 market"
 msgstr "마켓 1개를 확인함"
 
+msgid "Ends {endLabel}"
+msgstr ""
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
@@ -940,6 +946,9 @@ msgstr "고정 해제"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "{formatted} {0}을(를) {who}에게 전송"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "24H"
 msgstr "24시간"

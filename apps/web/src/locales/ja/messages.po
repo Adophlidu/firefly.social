@@ -750,6 +750,9 @@ msgstr "{amount} {symbol} を <0>Firefly ウォレット</0> に受け取りま�
 msgid "Get Tweet"
 msgstr "ツイートを取得"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "Nickname"
 msgstr "ニックネーム"
 
@@ -2920,6 +2923,9 @@ msgstr "チップは送信されましたが、メッセージを送信できま
 #. placeholder {1}: mutuals[1].displayName
 msgid "Followed by {0} and {1}"
 msgstr "{0} と {1} にフォローされています"
+
+msgid "Ends {endLabel}"
+msgstr ""
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"

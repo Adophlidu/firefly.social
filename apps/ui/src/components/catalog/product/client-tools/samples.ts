@@ -1,6 +1,15 @@
 /** Markdown sources that mount client-tool cards from firefly-ui comments. */
 
 export const CLIENT_TOOL_SAMPLES = {
+    predictionEvent: `The market puts it around 60% right now.
+
+<!-- firefly-ui
+\`\`\`@firefly/prediction-event
+{"platform":"polymarket","id":"will-it-rain-in-nyc-today","ref":"prediction-1"}
+\`\`\`
+-->
+`,
+
     overview: `ETH is about $3,421, up 4.2% over 7 days.
 
 <!-- firefly-ui

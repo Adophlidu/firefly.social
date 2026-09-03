@@ -750,6 +750,9 @@ msgstr "{amount} {symbol}이(가) <0>Firefly 지갑</0>으로 수령되었습니
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "Nickname"
 msgstr "닉네임"
 
@@ -2920,6 +2923,9 @@ msgstr "팁은 전송되었지만 메시지를 보낼 수 없습니다."
 #. placeholder {1}: mutuals[1].displayName
 msgid "Followed by {0} and {1}"
 msgstr "{0} 및 {1}님이 팔로우함"
+
+msgid "Ends {endLabel}"
+msgstr ""
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"

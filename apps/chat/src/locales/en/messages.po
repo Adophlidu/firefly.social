@@ -154,6 +154,9 @@ msgstr "Commands"
 msgid "Get Tweet"
 msgstr "Get Tweet"
 
+msgid "Couldn’t load this market"
+msgstr "Couldn’t load this market"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
 
@@ -544,6 +547,9 @@ msgstr "Search Posts"
 msgid "Checked 1 market"
 msgstr "Checked 1 market"
 
+msgid "Ends {endLabel}"
+msgstr "Ends {endLabel}"
+
 msgid "This service can't be configured here."
 msgstr "This service can't be configured here."
 
@@ -840,6 +846,9 @@ msgstr "Unpin"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transfer {formatted} {0} to {who}"
+
+msgid "Resolved"
+msgstr "Resolved"
 
 msgid "24H"
 msgstr "24H"

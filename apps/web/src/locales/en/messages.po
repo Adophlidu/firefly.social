@@ -755,6 +755,9 @@ msgstr "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgid "Get Tweet"
 msgstr "Get Tweet"
 
+msgid "Couldn’t load this market"
+msgstr "Couldn’t load this market"
+
 msgid "Nickname"
 msgstr "Nickname"
 
@@ -2936,6 +2939,9 @@ msgstr "Tip sent, but the message could not be sent."
 #. placeholder {1}: mutuals[1].displayName
 msgid "Followed by {0} and {1}"
 msgstr "Followed by {0} and {1}"
+
+msgid "Ends {endLabel}"
+msgstr "Ends {endLabel}"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"

@@ -750,6 +750,9 @@ msgstr "你领取的 {amount} {symbol} 已转入你的 <0>Firefly 钱包</0>。"
 msgid "Get Tweet"
 msgstr "获取推文"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "Nickname"
 msgstr "昵称"
 
@@ -2920,6 +2923,9 @@ msgstr "打赏已发送，但消息未能发送。"
 #. placeholder {1}: mutuals[1].displayName
 msgid "Followed by {0} and {1}"
 msgstr "被 {0} 和 {1} 关注中"
+
+msgid "Ends {endLabel}"
+msgstr ""
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"

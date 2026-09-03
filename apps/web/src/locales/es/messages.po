@@ -756,6 +756,9 @@ msgstr "Has reclamado {amount} {symbol} a tu <0>Firefly Wallet</0>."
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "Nickname"
 msgstr "Apodo"
 
@@ -2937,6 +2940,9 @@ msgstr "Se envió la propina, pero no se pudo enviar el mensaje."
 #. placeholder {1}: mutuals[1].displayName
 msgid "Followed by {0} and {1}"
 msgstr "Seguido por {0} y {1}"
+
+msgid "Ends {endLabel}"
+msgstr ""
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"

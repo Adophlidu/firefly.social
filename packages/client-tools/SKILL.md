@@ -18,16 +18,18 @@ Closed catalog. Unknown `@firefly/…` names are ignored. Do not invent names.
 
 After `@dimensiondev/client-tools` is installed, each public tool is one JSON file in `schemas/`, named after the tool id without the `@firefly/` prefix:
 
-| File                           | `name`                     | Call this server tool first |
-| ------------------------------ | -------------------------- | --------------------------- |
-| `schemas/sandbox-preview.json` | `@firefly/sandbox-preview` | `sandbox_preview`           |
-| `schemas/price-chart.json`     | `@firefly/price-chart`     | `crypto_quotes_latest`      |
-| `schemas/token-card.json`      | `@firefly/token-card`      | `crypto_quotes_latest`      |
+| File                             | `name`                      | Call this server tool first |
+| -------------------------------- | --------------------------- | --------------------------- |
+| `schemas/sandbox-preview.json`   | `@firefly/sandbox-preview`  | `sandbox_preview`           |
+| `schemas/price-chart.json`       | `@firefly/price-chart`      | `crypto_quotes_latest`      |
+| `schemas/token-card.json`        | `@firefly/token-card`       | `crypto_quotes_latest`      |
+| `schemas/prediction-event.json`  | `@firefly/prediction-event` | `prediction_events_search`  |
 
 ```ts
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
 import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json';
 import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
+import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -152,6 +154,26 @@ ETH is trading around $3,421, up about 2% on the day.
 ````
 
 DEX token: `{"chain_id":8453,"address":"0x4200000000000000000000000000000000000006"}`.
+
+### `@firefly/prediction-event`
+
+Compact prediction-market event card — title, image, end date, total volume, and the top outcomes with their odds, linking to the Firefly event page. After `prediction_events_search` (or any prediction lookup) succeeds, copy `platform` and `id`:
+
+- `platform` — `polymarket` or `opinion`.
+- `id` — the Polymarket event **slug** (`will-trump-win-the-2024-election`) or the Opinion numeric **topic id**. Same value as `/polymarket/event/:id` and `/opinion/event/:id`.
+- `multi` — set `true` when the event is a candidate field of several sub-markets rather than one Yes/No question. It picks the multi-market lookup and the `?type=multi` deep link.
+
+The card fetches `/v1/polymarket/event/detail` or `/v1/opinion/market/detail` itself — never put outcomes, prices, or volume in the payload. Do not guess a slug.
+
+````markdown
+The market gives it about a 62% chance.
+
+<!-- firefly-ui
+```@firefly/prediction-event
+{"platform":"polymarket","id":"will-it-rain-in-nyc-today","ref":"<prediction_events_search toolCallId>"}
+```
+-->
+````
 
 ## Add a new schema file
 

@@ -159,6 +159,9 @@ msgstr "命令"
 msgid "Get Tweet"
 msgstr "取得推文"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "No unread messages"
 msgstr "暫無未讀訊息"
 
@@ -604,6 +607,9 @@ msgstr "搜尋貼文"
 msgid "Checked 1 market"
 msgstr "已查看 1 個市場"
 
+msgid "Ends {endLabel}"
+msgstr ""
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
@@ -940,6 +946,9 @@ msgstr "取消置頂"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "將 {formatted} {0} 轉帳給 {who}"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "24H"
 msgstr "24小時"

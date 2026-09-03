@@ -160,6 +160,9 @@ msgstr "Comandos"
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
+msgid "Couldn’t load this market"
+msgstr ""
+
 msgid "No unread messages"
 msgstr "No hay mensajes sin leer"
 
@@ -607,6 +610,9 @@ msgstr "Buscar publicaciones"
 msgid "Checked 1 market"
 msgstr "Consultó 1 mercado"
 
+msgid "Ends {endLabel}"
+msgstr ""
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
@@ -948,6 +954,9 @@ msgstr "Desfijar"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transferir {formatted} {0} a {who}"
+
+msgid "Resolved"
+msgstr ""
 
 msgid "24H"
 msgstr "24H"

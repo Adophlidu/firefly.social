@@ -7,7 +7,8 @@
         "./schemas/meta.schema.json": "./schemas/meta.schema.json",
         "./schemas/sandbox-preview.json": "./schemas/sandbox-preview.json",
         "./schemas/price-chart.json": "./schemas/price-chart.json",
-        "./schemas/token-card.json": "./schemas/token-card.json"
+        "./schemas/token-card.json": "./schemas/token-card.json",
+        "./schemas/prediction-event.json": "./schemas/prediction-event.json"
     },
     "files": [
         "schemas/*.json",
