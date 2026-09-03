@@ -11,6 +11,7 @@ import {
     PriceChartCardDemo,
     PriceChartCardDownDemo,
     PriceChartCardEmptyDemo,
+    PriceChartCardErrorDemo,
     PriceChartCardPendingDemo,
     SimplePriceChartDemo,
 } from '#/components/catalog/product/client-tools/PriceChartCardDemo.js';
@@ -204,6 +205,14 @@ export const clientToolsCategory: CatalogCategory = {
                     description: 'Settled payload with no points — no JSON leak, no fake series.',
                     render: <PriceChartCardEmptyDemo />,
                     usage: `<PriceChartCard ticker="ETH" price="-" records={[]} range="7d" />`,
+                },
+                {
+                    label: 'error',
+                    description:
+                        'Unsupported id — the series request rejects and the card shows an error with a retry, not a blank "no data".',
+                    render: <PriceChartCardErrorDemo />,
+                    usage: `<PriceChartCard ticker="FOO" id="unsupported-token-demo" range="7d" />
+// or force it: <PriceChartCard ticker="FOO" records={[]} range="7d" error />`,
                 },
                 {
                     label: 'compact line',

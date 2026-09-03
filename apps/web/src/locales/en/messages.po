@@ -4054,6 +4054,9 @@ msgstr "Please switch to the wallet associated with your Lens account for signat
 msgid "No mint function"
 msgstr "No mint function"
 
+msgid "Couldn’t load price data for this token"
+msgstr "Couldn’t load price data for this token"
+
 msgid "Stop Loss"
 msgstr "Stop Loss"
 

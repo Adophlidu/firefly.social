@@ -778,6 +778,9 @@ msgstr "{0} (testnet — sin valor real)"
 msgid "Created {name}"
 msgstr "Se creó {name}"
 
+msgid "Couldn’t load price data for this token"
+msgstr "No se pudieron cargar los datos de precio de este token"
+
 msgid "Add"
 msgstr "Añadir"
 

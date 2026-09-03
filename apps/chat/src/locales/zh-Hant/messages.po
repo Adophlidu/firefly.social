@@ -770,6 +770,9 @@ msgstr "{0}（測試網 — 無實際價值）"
 msgid "Created {name}"
 msgstr "已建立 {name}"
 
+msgid "Couldn’t load price data for this token"
+msgstr "無法載入此代幣的價格資料"
+
 msgid "Add"
 msgstr "新增"
 

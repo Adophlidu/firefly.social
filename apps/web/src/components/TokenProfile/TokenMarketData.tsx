@@ -150,12 +150,11 @@ export const TokenMarketData = memo(function TokenMarketData({
     const [rangeId = range, setRangeId] = useState<string>();
     const currentRange = ranges.find((x) => x.id === rangeId) || ranges[1];
 
-    const { data: priceStats = EMPTY_LIST, isPending } = useCoinPriceStats(
-        token.id,
-        tradeChainId,
-        address,
-        currentRange.days,
-    );
+    const {
+        data: priceStats = EMPTY_LIST,
+        isPending,
+        isError,
+    } = useCoinPriceStats(token.id, tradeChainId, address, currentRange.days);
     const stats = useMemo(
         () => (currentRange.id === '1h' ? priceStats.slice(-12) : priceStats),
         [currentRange.id, priceStats],
@@ -267,6 +266,7 @@ export const TokenMarketData = memo(function TokenMarketData({
             records={stats}
             pending={isPending}
             empty={invalidData}
+            error={isError}
             price={formatPrice(price) ?? '-'}
             changePercent={typeof change24h === 'number' ? change24h : undefined}
             range={currentRange.id}

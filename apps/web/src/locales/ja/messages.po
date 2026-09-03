@@ -4028,6 +4028,9 @@ msgstr "署名のため、Lens アカウントに関連付けられたウォレ�
 msgid "No mint function"
 msgstr "ミント機能なし"
 
+msgid "Couldn’t load price data for this token"
+msgstr "このトークンの価格データを読み込めませんでした"
+
 msgid "Stop Loss"
 msgstr "損切り"
 

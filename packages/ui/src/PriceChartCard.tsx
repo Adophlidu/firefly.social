@@ -58,6 +58,8 @@ export interface PriceChartCardProps extends HTMLAttributes<HTMLDivElement> {
     onRangeChange?: (range: string) => void;
     pending?: boolean;
     empty?: boolean;
+    /** Force the error state (e.g. the token/id isn't supported by the price API). */
+    error?: boolean;
     header?: ReactNode;
     beforeChart?: ReactNode;
     afterChart?: ReactNode;
@@ -74,9 +76,12 @@ function ChartPlaceholder() {
     return <div className="bg-bg size-full animate-pulse rounded-lg" />;
 }
 
-function TokenLogo({ src, ticker }: { src?: string; ticker: string }) {
+function TokenLogo({ src, ticker, pending = false }: { src?: string; ticker: string; pending?: boolean }) {
     const resource = useResourceFallback([src]);
     const letter = ticker.slice(0, 1).toUpperCase();
+    // Show a pulsing circle while the logo URL is being fetched or the image is still loading,
+    // instead of briefly flashing the ticker's first letter.
+    const loading = pending || (!!resource.src && resource.loading);
 
     return (
         <span className="relative size-8 shrink-0">
@@ -86,15 +91,22 @@ function TokenLogo({ src, ticker }: { src?: string; ticker: string }) {
                 <img
                     src={resource.src}
                     alt={ticker}
-                    className="bg-secondary size-full rounded-full border object-cover"
+                    className={classNames(
+                        'bg-secondary size-full rounded-full border object-cover',
+                        loading ? 'opacity-0' : null,
+                    )}
                     onError={resource.onError}
                     onLoad={resource.onLoad}
                 />
-            ) : (
-                <span className="bg-main text-primaryBottom flex size-full items-center justify-center rounded-full border text-sm font-semibold">
+            ) : null}
+            {loading ? (
+                // Same pulse treatment as the chart placeholder below: bg-bg + animate-pulse.
+                <span className="bg-bg absolute inset-0 animate-pulse rounded-full" />
+            ) : !resource.src || resource.failed ? (
+                <span className="bg-main text-primaryBottom absolute inset-0 flex items-center justify-center rounded-full border text-sm font-semibold">
                     {letter}
                 </span>
-            )}
+            ) : null}
         </span>
     );
 }
@@ -111,6 +123,7 @@ export const PriceChartCard = memo(function PriceChartCard({
     onRangeChange,
     pending: pendingProp = false,
     empty: emptyProp,
+    error: errorProp,
     header,
     beforeChart,
     afterChart,
@@ -126,11 +139,13 @@ export const PriceChartCard = memo(function PriceChartCard({
 }: PriceChartCardProps) {
     const ranges = rangesProp ?? DEFAULT_RANGES;
     const [rangeOverride, setRangeOverride] = useState<string>();
-    const [fetched, setFetched] = useState<{ pending: boolean; records: PriceRecord[] }>({
+    const [reloadKey, setReloadKey] = useState(0);
+    const [fetched, setFetched] = useState<{ pending: boolean; records: PriceRecord[]; error: boolean }>({
         pending: Boolean(id) && recordsProp === undefined,
         records: [],
+        error: false,
     });
-    const [logoUrl, setLogoUrl] = useState<string>();
+    const [logo, setLogo] = useState<{ pending: boolean; url?: string }>(() => ({ pending: Boolean(id) }));
     const [hoverRecord, setHoverRecord] = useState<PriceRecord>();
     const controlled = rangeProp !== undefined && Boolean(onRangeChange);
     const range = controlled ? rangeProp : (rangeOverride ?? rangeProp ?? '7d');
@@ -140,17 +155,18 @@ export const PriceChartCard = memo(function PriceChartCard({
 
     useEffect(() => {
         if (!id || skipLogoFetch) {
-            setLogoUrl(undefined);
+            setLogo({ pending: false, url: undefined });
             return;
         }
         const controller = new AbortController();
+        setLogo({ pending: true, url: undefined });
         void fetchPriceChartTokenLogo(id, controller.signal).then(
             (next) => {
-                setLogoUrl(next);
+                setLogo({ pending: false, url: next });
             },
             (error: unknown) => {
                 if (error instanceof DOMException && error.name === 'AbortError') return;
-                setLogoUrl(undefined);
+                setLogo({ pending: false, url: undefined });
             },
         );
         return () => {
@@ -161,20 +177,21 @@ export const PriceChartCard = memo(function PriceChartCard({
     useEffect(() => {
         if (!shouldFetch || !id) return;
         const controller = new AbortController();
-        setFetched({ pending: true, records: [] });
+        setFetched({ pending: true, records: [], error: false });
         void fetchPriceChartSeries(id, fetchRange, controller.signal).then(
             (records) => {
-                setFetched({ pending: false, records });
+                setFetched({ pending: false, records, error: false });
             },
             (error: unknown) => {
                 if (error instanceof DOMException && error.name === 'AbortError') return;
-                setFetched({ pending: false, records: [] });
+                // The API rejects unsupported ids/tokens — surface it instead of a blank "no data".
+                setFetched({ pending: false, records: [], error: true });
             },
         );
         return () => {
             controller.abort();
         };
-    }, [id, fetchRange, shouldFetch]);
+    }, [id, fetchRange, shouldFetch, reloadKey]);
 
     const records = recordsProp ?? fetched.records;
     const pending = pendingProp || (shouldFetch && fetched.pending);
@@ -184,7 +201,8 @@ export const PriceChartCard = memo(function PriceChartCard({
     const resolvedChange = priceSeriesChangePercent(records, activeHover) ?? changePercent;
     const resolvedPrice = price ?? (records.length ? (formatPrice(records[records.length - 1]?.value) ?? '-') : '-');
     const displayPrice = activeHover ? (formatPrice(activeHover.value) ?? resolvedPrice) : resolvedPrice;
-    const empty = emptyProp ?? (!pending && records.length === 0);
+    const error = errorProp ?? (shouldFetch && fetched.error);
+    const empty = emptyProp ?? (!pending && !error && records.length === 0);
     const showRanges = ranges.length > 0 && (shouldFetch || rangeProp !== undefined || rangesProp !== undefined);
 
     const handleHover = useCallback(
@@ -212,7 +230,7 @@ export const PriceChartCard = memo(function PriceChartCard({
         >
             {header ?? (
                 <div className="flex items-center gap-2">
-                    <TokenLogo src={logoUrl} ticker={ticker} />
+                    <TokenLogo src={logo.url} ticker={ticker} pending={logo.pending} />
                     <div className="min-w-0">
                         <div className="text-main truncate text-lg leading-6 font-bold uppercase">{ticker}</div>
                         {title ? <div className="text-second truncate text-sm leading-5">{title}</div> : null}
@@ -253,6 +271,18 @@ export const PriceChartCard = memo(function PriceChartCard({
             >
                 {pending ? (
                     <ChartPlaceholder />
+                ) : error ? (
+                    <div className="text-second flex size-full flex-col items-center justify-center gap-2 text-sm">
+                        <Trans>Couldn’t load price data for this token</Trans>
+                        {shouldFetch ? (
+                            <ClickableButton
+                                className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
+                                onClick={() => setReloadKey((key) => key + 1)}
+                            >
+                                <Trans>Retry</Trans>
+                            </ClickableButton>
+                        ) : null}
+                    </div>
                 ) : empty ? (
                     <div className="text-second flex size-full items-center justify-center text-sm">
                         <Trans>There is no data available to display</Trans>

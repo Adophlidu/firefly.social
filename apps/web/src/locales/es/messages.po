@@ -4055,6 +4055,9 @@ msgstr "Por favor, cambia a la cartera asociada a tu cuenta de Lens para firmar.
 msgid "No mint function"
 msgstr "Sin función de acuñación"
 
+msgid "Couldn’t load price data for this token"
+msgstr "No se pudieron cargar los datos de precio de este token"
+
 msgid "Stop Loss"
 msgstr "Límite de pérdidas"
 

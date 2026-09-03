@@ -4028,6 +4028,9 @@ msgstr "請切換至 Lens 關聯錢包以簽名。"
 msgid "No mint function"
 msgstr "無鑄造功能"
 
+msgid "Couldn’t load price data for this token"
+msgstr "無法載入此代幣的價格資料"
+
 msgid "Stop Loss"
 msgstr "止損"
 

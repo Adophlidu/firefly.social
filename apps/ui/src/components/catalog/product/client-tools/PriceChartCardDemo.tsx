@@ -36,6 +36,15 @@ export const PriceChartCardEmptyDemo = memo(function PriceChartCardEmptyDemo() {
     );
 });
 
+export const PriceChartCardErrorDemo = memo(function PriceChartCardErrorDemo() {
+    // An unsupported CoinGecko id: the series request rejects and the card shows its error state.
+    return (
+        <div className="w-full max-w-lg">
+            <PriceChartCard ticker="FOO" id="unsupported-token-demo" title="Unsupported token" range="7d" />
+        </div>
+    );
+});
+
 export const SimplePriceChartDemo = memo(function SimplePriceChartDemo() {
     const [records, setRecords] = useState<PriceRecord[]>([]);
 

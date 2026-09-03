@@ -851,6 +851,9 @@ msgstr "{0} (테스트넷 — 실제 가치 없음)"
 msgid "Created {name}"
 msgstr "{name}을(를) 생성함"
 
+msgid "Couldn’t load price data for this token"
+msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
+
 msgid "Add"
 msgstr "추가"
 

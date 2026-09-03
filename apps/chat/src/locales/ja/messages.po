@@ -770,6 +770,9 @@ msgstr "{0}（テストネット — 実価値なし）"
 msgid "Created {name}"
 msgstr "{name} を作成しました"
 
+msgid "Couldn’t load price data for this token"
+msgstr "このトークンの価格データを読み込めませんでした"
+
 msgid "Add"
 msgstr "追加"
 
