@@ -8,9 +8,8 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo, Suspense, use } from 'react';
 
-import { LikeList } from '#/components/Engagement/LikeList.js';
 import { QuoteList } from '#/components/Engagement/QuoteList.js';
-import { RepostList } from '#/components/Engagement/RepostList.js';
+import { ReactorList } from '#/components/Engagement/ReactorList.js';
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
 
 interface ContentListProps {
@@ -22,10 +21,9 @@ interface ContentListProps {
 const ContentList = memo(function ContentList(props: ContentListProps) {
     switch (props.type) {
         case EngagementType.Likes:
-            return <LikeList {...props} />;
         case EngagementType.Mirrors:
         case EngagementType.Recasts:
-            return <RepostList {...props} />;
+            return <ReactorList {...props} />;
         case EngagementType.Quotes:
             return <QuoteList {...props} />;
         default:
