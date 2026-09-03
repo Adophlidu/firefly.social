@@ -3,14 +3,23 @@
 import { web3 } from '@coral-xyz/anchor';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapAccessPath } from '@dimensiondev/enums';
+import { estimateSwapGas } from '@dimensiondev/web3/actions';
 import { i18n } from '@lingui/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import bs58 from 'bs58';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { encodeFunctionData, parseAbi } from 'viem';
+import { toast } from 'sonner';
+import {
+    encodeFunctionData,
+    EstimateGasExecutionError,
+    ExecutionRevertedError,
+    InsufficientFundsError,
+    parseAbi,
+} from 'viem';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { config } from '../../src/configs/wagmiClient.js';
 import { SwapExecutionErrorCode, useSwapExecuteCore } from '../../src/hooks/swap/useSwapExecuteCore.js';
 import { getStockSwapQuoteQueryKey, useSwapQuoteCore } from '../../src/hooks/swap/useSwapQuoteCore.js';
 import type { SwapEndpoint } from '../../src/providers/swap/swapEndpoint.js';
@@ -18,7 +27,7 @@ import type { StockQuote, SwapToken } from '../../src/providers/swap/types.js';
 
 const mocks = vi.hoisted(() => ({
     endpoint: null as SwapEndpoint | null,
-    estimateSwapGas: vi.fn().mockResolvedValue(21_000n),
+    estimateGas: vi.fn().mockResolvedValue(21_000n),
     waitForEthereumTransaction: vi.fn().mockResolvedValue(undefined),
     executeEvmApproval: vi.fn().mockResolvedValue(undefined),
     switchEvmConnectorChain: vi.fn().mockResolvedValue(undefined),
@@ -34,9 +43,17 @@ const mocks = vi.hoisted(() => ({
     }>,
 }));
 
-vi.mock('@dimensiondev/web3/actions', () => ({
-    estimateSwapGas: mocks.estimateSwapGas,
+// Keep the REAL estimateSwapGas so the pre-flight revert detection is exercised;
+// only stub what must not touch the chain.
+vi.mock('@dimensiondev/web3/actions', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@dimensiondev/web3/actions')>()),
     waitForEthereumTransaction: mocks.waitForEthereumTransaction,
+}));
+// The real estimateSwapGas calls the real wagmi `estimateGas` action (the package's
+// dist imports cannot be intercepted by vi.mock), so estimation failures are
+// injected at the wagmi client level instead: getClient().estimateGas.
+vi.mock('#/configs/wagmiClient.js', () => ({
+    config: { getClient: () => ({ estimateGas: mocks.estimateGas }) },
 }));
 vi.mock('@dimensiondev/hooks/useDebouncedValue', () => ({ useDebouncedValue: (value: unknown) => value }));
 vi.mock('@dimensiondev/utils/delay', () => ({ delay: vi.fn().mockResolvedValue(undefined) }));
@@ -52,7 +69,6 @@ vi.mock('wagmi/actions', () => ({
     getWalletClient: vi.fn().mockResolvedValue({ request: mocks.walletRequest }),
     sendTransaction: mocks.sendTransaction,
 }));
-vi.mock('#/configs/wagmiClient.js', () => ({ config: {} }));
 vi.mock('#/connectors/PrivySolanaWalletAdapter.js', () => ({ privySolanaProvider: {} }));
 vi.mock('#/helpers/freeGas/tryFreeGasTransaction.js', () => ({ tryFreeGasTransaction: vi.fn() }));
 vi.mock('#/helpers/getErrorMessage.js', () => ({
@@ -306,7 +322,7 @@ beforeEach(() => {
     vi.clearAllMocks();
     mocks.walletRequest.mockResolvedValue('0xsigned');
     mocks.sendTransaction.mockResolvedValue('0xhash');
-    mocks.estimateSwapGas.mockResolvedValue(21_000n);
+    mocks.estimateGas.mockResolvedValue(21_000n);
     mocks.switchSolanaConnection.mockResolvedValue(undefined);
     mocks.signAndBroadcastSolanaTransaction.mockResolvedValue('solana-hash');
     mocks.solanaWallets.length = 0;
@@ -604,5 +620,159 @@ describe('useSwapExecuteCore stock execution', () => {
         expect(mocks.walletRequest).not.toHaveBeenCalled();
         expect(callbacks.onSuccess).not.toHaveBeenCalled();
         expect(currentResult?.error).toBe('Token classification is still loading');
+    });
+});
+
+describe('useSwapExecuteCore pre-flight gas estimation', () => {
+    const routerAddress = '0x28b1Dc1a5E3699A428BC51d234DFab7C9CB2a183';
+
+    async function renderClassicSwapHook(txOverrides: Record<string, unknown> = {}) {
+        const endpoint = createEndpoint();
+        const quote = createQuote();
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(quote);
+        vi.mocked(endpoint.createStockOrder).mockResolvedValue({
+            routerResult: quote,
+            tx: {
+                to: routerAddress,
+                from: walletAddress,
+                data: createClassicCalldata(),
+                value: '0',
+                minReceiveAmount: quote.rawMinReceived,
+                ...txOverrides,
+            },
+        });
+        mocks.endpoint = endpoint;
+        const callbacks = createCallbacks();
+        await renderHook(callbacks);
+        return { callbacks, endpoint };
+    }
+
+    it('aborts without broadcasting when estimation proves the swap would revert (min return not reached)', async () => {
+        const { callbacks } = await renderClassicSwapHook();
+        mocks.estimateGas.mockRejectedValue(
+            new EstimateGasExecutionError(
+                new ExecutionRevertedError({ message: 'execution reverted: Min return not reached' }),
+                { to: routerAddress },
+            ),
+        );
+
+        await execute();
+
+        expect(mocks.sendTransaction).not.toHaveBeenCalled();
+        expect(mocks.walletRequest).not.toHaveBeenCalled();
+        expect(callbacks.onSuccess).not.toHaveBeenCalled();
+        expect(callbacks.onFromAmountChange).not.toHaveBeenCalledWith('');
+        expect(currentResult?.error).toMatch(/min return not reached/i);
+        expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.Failed);
+        expect(toast.error).toHaveBeenCalledWith(
+            expect.stringMatching(/minimum return amount not reached/i),
+            expect.anything(),
+        );
+    });
+
+    it('aborts without broadcasting for other revert reasons', async () => {
+        const { callbacks } = await renderClassicSwapHook();
+        mocks.estimateGas.mockRejectedValue(
+            new EstimateGasExecutionError(new ExecutionRevertedError({ message: 'execution reverted' }), {
+                to: routerAddress,
+            }),
+        );
+
+        await execute();
+
+        expect(mocks.sendTransaction).not.toHaveBeenCalled();
+        expect(mocks.walletRequest).not.toHaveBeenCalled();
+        expect(callbacks.onSuccess).not.toHaveBeenCalled();
+        expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.Failed);
+    });
+
+    it('proceeds with the 800k fallback for a benign estimation failure', async () => {
+        const { callbacks } = await renderClassicSwapHook();
+        mocks.estimateGas.mockRejectedValue(new Error('HTTP request failed'));
+
+        await execute();
+
+        expect(mocks.sendTransaction).toHaveBeenCalledOnce();
+        expect(mocks.sendTransaction.mock.calls[0]?.[1]).toMatchObject({ gas: 960_000n });
+        expect(callbacks.onSuccess).toHaveBeenCalledOnce();
+    });
+
+    it('proceeds with the fallback when estimation reports insufficient funds (non-revert node error)', async () => {
+        const { callbacks } = await renderClassicSwapHook();
+        mocks.estimateGas.mockRejectedValue(
+            new EstimateGasExecutionError(new InsufficientFundsError(), { to: routerAddress }),
+        );
+
+        await execute();
+
+        expect(mocks.sendTransaction).toHaveBeenCalledOnce();
+        expect(mocks.sendTransaction.mock.calls[0]?.[1]).toMatchObject({ gas: 960_000n });
+        expect(callbacks.onSuccess).toHaveBeenCalledOnce();
+    });
+
+    it.each([
+        'execution reverted: insufficient funds for gas * price + value (balance 0x0)',
+        'gas required exceeds allowance (10000000)',
+    ])('proceeds with the fallback for a balance shortfall reported as an execution error (%s)', async (reason) => {
+        // Alchemy wraps balance shortfalls in code-3 execution errors and OP-stack reports
+        // "gas required exceeds allowance"; viem maps both to ExecutionRevertedError. A
+        // sponsored (free-gas) tx would still succeed, so these must not abort the swap.
+        const { callbacks } = await renderClassicSwapHook();
+        mocks.estimateGas.mockRejectedValue(
+            new EstimateGasExecutionError(new ExecutionRevertedError({ message: reason }), {
+                to: routerAddress,
+            }),
+        );
+
+        await execute();
+
+        expect(mocks.sendTransaction).toHaveBeenCalledOnce();
+        expect(mocks.sendTransaction.mock.calls[0]?.[1]).toMatchObject({ gas: 960_000n });
+        expect(callbacks.onSuccess).toHaveBeenCalledOnce();
+    });
+});
+
+describe('estimateSwapGas fallback gas hint', () => {
+    const estimateGasParams = {
+        chainId: 1,
+        to: '0x28b1Dc1a5E3699A428BC51d234DFab7C9CB2a183',
+        data: '0x' as const,
+        value: 0n,
+        account: walletAddress,
+    };
+
+    it('uses the quote gas hint as the fallback when it exceeds 800k', async () => {
+        mocks.estimateGas.mockRejectedValue(new Error('HTTP request failed'));
+
+        await expect(estimateSwapGas(config, estimateGasParams, { fallbackGasLimit: 900_000n })).resolves.toBe(
+            1_080_000n,
+        );
+    });
+
+    it('keeps the 800k fallback when the hint is under-provisioned', async () => {
+        mocks.estimateGas.mockRejectedValue(new Error('HTTP request failed'));
+
+        await expect(estimateSwapGas(config, estimateGasParams, { fallbackGasLimit: 21_000n })).resolves.toBe(960_000n);
+    });
+
+    it('caps the hinted fallback at the 2M swap gas limit', async () => {
+        mocks.estimateGas.mockRejectedValue(new Error('HTTP request failed'));
+
+        await expect(estimateSwapGas(config, estimateGasParams, { fallbackGasLimit: 3_000_000n })).resolves.toBe(
+            2_000_000n,
+        );
+    });
+
+    it('rethrows when estimation reverts, ignoring any hint', async () => {
+        mocks.estimateGas.mockRejectedValue(
+            new EstimateGasExecutionError(
+                new ExecutionRevertedError({ message: 'execution reverted: Min return not reached' }),
+                { to: estimateGasParams.to },
+            ),
+        );
+
+        await expect(estimateSwapGas(config, estimateGasParams, { fallbackGasLimit: 3_000_000n })).rejects.toThrow(
+            /min return not reached/i,
+        );
     });
 });

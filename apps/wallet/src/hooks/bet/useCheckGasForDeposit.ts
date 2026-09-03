@@ -51,15 +51,21 @@ export function useCheckGasForDeposit({ depositToken, amount, quote }: Options) 
 
             const client = createWagmiPublicClient(depositToken.chainId, resolvePublicRpcUrl(depositToken.chainId));
             const [gas, gasPrice] = await Promise.all([
+                // A pre-flight revert is a predictable, user-recoverable condition: swallow it here
+                // instead of letting react-query retry it and report it to the exception tracker.
                 estimateSwapGas(config, {
                     chainId: depositToken.chainId,
                     to: quote.tx.to as Address,
                     data: quote.tx.data as Hex,
                     value: BigInt(quote.tx.value || '0'),
                     account: walletAddress as Address,
+                }).catch((err: unknown) => {
+                    console.warn('Deposit gas estimation failed', err);
+                    return null;
                 }),
                 client.getGasPrice(),
             ]);
+            if (gas === null) return null; // fee unknown → treat as not-insufficient
 
             return leftShift(multipliedBy(gas, gasPrice), nativeToken.decimals);
         },

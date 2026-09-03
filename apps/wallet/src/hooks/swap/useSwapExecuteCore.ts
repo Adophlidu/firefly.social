@@ -175,6 +175,13 @@ interface ExecuteSwapParams {
     freeGasTxType?: FreeGasTxType;
 }
 
+// tx.gas is a raw string from the quote API (decimal; tolerate hex); reject malformed or zero placeholders.
+function parseGasLimitHint(gas: string | undefined): bigint | undefined {
+    if (!gas || !/^(?:0x[0-9a-f]+|\d+)$/i.test(gas)) return undefined;
+    const parsed = BigInt(gas);
+    return parsed > 0n ? parsed : undefined;
+}
+
 async function sendEvmSwapTransaction({
     tx,
     connector,
@@ -185,13 +192,17 @@ async function sendEvmSwapTransaction({
     freeGasTxType,
 }: SendEvmSwapTransactionParams): Promise<Hex> {
     const value = BigInt(tx.value || '0');
-    const gas = await estimateSwapGas(config, {
-        chainId,
-        to: tx.to as Address,
-        data: tx.data as Hex,
-        value,
-        account: walletAddress as Address,
-    });
+    const gas = await estimateSwapGas(
+        config,
+        {
+            chainId,
+            to: tx.to as Address,
+            data: tx.data as Hex,
+            value,
+            account: walletAddress as Address,
+        },
+        { fallbackGasLimit: parseGasLimitHint(tx.gas) },
+    );
 
     if (freeGasTxType) {
         const freeGasResult = await tryFreeGasTransaction({
