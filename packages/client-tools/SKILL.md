@@ -18,14 +18,16 @@ Closed catalog. Unknown `@firefly/…` names are ignored. Do not invent names.
 
 After `@dimensiondev/client-tools` is installed, each public tool is one JSON file in `schemas/`, named after the tool id without the `@firefly/` prefix:
 
-| File                             | `name`                       | Call this server tool first |
-| -------------------------------- | ---------------------------- | --------------------------- |
-| `schemas/sandbox-preview.json`   | `@firefly/sandbox-preview`   | `sandbox_preview`           |
-| `schemas/price-chart.json`       | `@firefly/price-chart`       | `crypto_quotes_latest`      |
-| `schemas/token-card.json`        | `@firefly/token-card`        | `crypto_quotes_latest`      |
-| `schemas/prediction-event.json`  | `@firefly/prediction-event`  | `prediction_events_search`  |
-| `schemas/prediction-trader.json` | `@firefly/prediction-trader` | `prediction_traders_search` |
-| `schemas/article-card.json`      | `@firefly/article-card`      | `article_search`            |
+| File                              | `name`                       | Call this server tool first |
+| --------------------------------- | ---------------------------- | --------------------------- |
+| `schemas/sandbox-preview.json`    | `@firefly/sandbox-preview`   | `sandbox_preview`           |
+| `schemas/price-chart.json`        | `@firefly/price-chart`       | `crypto_quotes_latest`      |
+| `schemas/token-card.json`         | `@firefly/token-card`        | `crypto_quotes_latest`      |
+| `schemas/prediction-event.json`   | `@firefly/prediction-event`  | `prediction_events_search`  |
+| `schemas/prediction-trader.json`  | `@firefly/prediction-trader` | `prediction_traders_search` |
+| `schemas/article-card.json`       | `@firefly/article-card`      | `article_search`            |
+| `schemas/wallet-card.json`        | `@firefly/wallet-card`       | `wallet_identity_lookup`    |
+| `schemas/transaction-card.json`   | `@firefly/transaction-card`  | `onchain_swaps_lookup`      |
 
 ```ts
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
@@ -34,6 +36,8 @@ import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
 import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json';
 import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json';
 import articleCard from '@dimensiondev/client-tools/schemas/article-card.json';
+import walletCard from '@dimensiondev/client-tools/schemas/wallet-card.json';
+import transactionCard from '@dimensiondev/client-tools/schemas/transaction-card.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -207,6 +211,38 @@ Here’s the piece it’s based on.
 <!-- firefly-ui
 ```@firefly/article-card
 {"id":"<article id>","ref":"<article_search toolCallId>"}
+```
+-->
+````
+
+### `@firefly/wallet-card`
+
+Compact wallet identity card — avatar, name, address, net worth, and which social platforms the wallet is linked to, linking to the Firefly wallet profile. After a wallet lookup succeeds, copy `address` — a 0x EVM address (40 hex) or a base58 Solana address. **Resolve an ENS / SNS name to its address first.**
+
+The card fetches `/v2/wallet/profileinfo` (plus the DeBank net-worth proxy for EVM) itself — never put the name, socials, or balance in the payload.
+
+````markdown
+This wallet belongs to a well-known builder.
+
+<!-- firefly-ui
+```@firefly/wallet-card
+{"address":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","ref":"<wallet_identity_lookup toolCallId>"}
+```
+-->
+````
+
+### `@firefly/transaction-card`
+
+Compact on-chain swap card — from-token and to-token with amounts, the DEX, time, and status, linking to the Firefly transaction page. Currently covers **swaps only**. After a swap lookup succeeds, copy `chain_id` (EVM chain id) and `hash` (the 0x transaction hash, same value as `/tx/:chain_id/:hash`).
+
+The card fetches `/v1/swap/detail` itself — never put token amounts or the DEX in the payload. Do not guess a hash.
+
+````markdown
+Here’s the swap.
+
+<!-- firefly-ui
+```@firefly/transaction-card
+{"chain_id":1,"hash":"0x5eee8b6e11e9aca63f45c3703a8294b5993930d65f47aaa9669777c28d969f1b","ref":"<onchain_swaps_lookup toolCallId>"}
 ```
 -->
 ````

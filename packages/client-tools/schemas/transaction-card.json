@@ -1,0 +1,38 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/transaction-card",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["onchain_swaps_lookup"],
+    "description": "Render a compact on-chain swap card (from-token and to-token with amounts, the DEX, time, and status) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public swap API; the payload carries only identity: chain_id (EVM chain id) and hash (the 0x transaction hash). Currently covers swaps only. Copy chain_id and hash from the swap lookup tool; do not guess a hash.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/transaction-card/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chain_id", "hash"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "chain_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "EVM chain id the transaction is on (1 = Ethereum, 8453 = Base, …)."
+            },
+            "hash": {
+                "type": "string",
+                "pattern": "^0x[a-fA-F0-9]{64}$",
+                "description": "The 0x transaction hash. Same value used by /tx/:chain_id/:hash."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "onchain_swaps_lookup toolCallId this transaction came from."
+            }
+        }
+    }
+}

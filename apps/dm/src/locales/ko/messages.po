@@ -20,7 +20,7 @@ msgid "Refunded"
 msgstr "환불됨"
 
 msgid "Volume"
-msgstr ""
+msgstr "거래량"
 
 msgid "Updated todos"
 msgstr "할 일을 업데이트함"
@@ -83,7 +83,7 @@ msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it a
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
 msgid "Couldn’t load this trader"
-msgstr ""
+msgstr "이 트레이더를 불러올 수 없습니다"
 
 msgid "Previous 7 Days"
 msgstr "지난 7일"
@@ -92,7 +92,7 @@ msgid "Dismiss"
 msgstr "닫기"
 
 msgid "FDV"
-msgstr ""
+msgstr "FDV"
 
 msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
@@ -166,7 +166,7 @@ msgid "Get Tweet"
 msgstr "트윗 가져오기"
 
 msgid "Couldn’t load this market"
-msgstr ""
+msgstr "이 마켓을 불러올 수 없습니다"
 
 msgid "No unread messages"
 msgstr "읽지 않은 메시지가 없습니다"
@@ -187,7 +187,7 @@ msgid "Sign in"
 msgstr "로그인"
 
 msgid "Market Cap"
-msgstr ""
+msgstr "시가총액"
 
 msgid "Search Users"
 msgstr "사용자 검색"
@@ -357,7 +357,7 @@ msgid "Queried 1 social network"
 msgstr "소셜 네트워크 1개를 조회함"
 
 msgid "Win rate"
-msgstr ""
+msgstr "승률"
 
 msgid "Unmuted {displayHandle}"
 msgstr ""
@@ -405,7 +405,7 @@ msgid "Empty list"
 msgstr "목록이 비어 있음"
 
 msgid "Couldn’t load this token"
-msgstr ""
+msgstr "이 토큰을 불러올 수 없습니다"
 
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
@@ -483,7 +483,7 @@ msgid "Bash"
 msgstr "Bash"
 
 msgid "Traded"
-msgstr ""
+msgstr "거래 횟수"
 
 msgid "Live site"
 msgstr "라이브 사이트"
@@ -544,6 +544,9 @@ msgstr "도구 {count}개 사용 중"
 
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
+
+msgid "Net worth"
+msgstr "순자산"
 
 msgid "There is no data available to display"
 msgstr "표시할 데이터가 없습니다"
@@ -620,7 +623,7 @@ msgid "Checked 1 market"
 msgstr "마켓 1개를 확인함"
 
 msgid "Ends {endLabel}"
-msgstr ""
+msgstr "{endLabel} 종료"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -728,7 +731,7 @@ msgid "Payment request sent"
 msgstr "결제 요청이 전송되었습니다"
 
 msgid "Couldn’t load this article"
-msgstr ""
+msgstr "이 글을 불러올 수 없습니다"
 
 msgid "Select model"
 msgstr "모델 선택"
@@ -766,6 +769,9 @@ msgstr "암호화폐 메타데이터"
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "체인 {0}"
+
+msgid "Linked"
+msgstr "연결됨"
 
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"
@@ -865,6 +871,9 @@ msgstr "{0} (테스트넷 — 실제 가치 없음)"
 
 msgid "Created {name}"
 msgstr "{name}을(를) 생성함"
+
+msgid "Couldn’t load this transaction"
+msgstr "이 트랜잭션을 불러올 수 없습니다"
 
 msgid "Couldn’t load price data for this token"
 msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
@@ -966,13 +975,13 @@ msgid "Transfer {formatted} {0} to {who}"
 msgstr "{formatted} {0}을(를) {who}에게 전송"
 
 msgid "Resolved"
-msgstr ""
+msgstr "결산됨"
 
 msgid "24H"
 msgstr "24시간"
 
 msgid "PnL"
-msgstr ""
+msgstr "손익"
 
 msgid "Image Context"
 msgstr "이미지 컨텍스트"
@@ -1061,7 +1070,7 @@ msgid "Completed"
 msgstr "완료됨"
 
 msgid "24h Vol"
-msgstr ""
+msgstr "24시간 거래량"
 
 msgid "Pin"
 msgstr "고정"
@@ -1252,7 +1261,7 @@ msgid "This is an unlimited approval. {0} can move this token out of the wallet 
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
 
 msgid "Return"
-msgstr ""
+msgstr "수익률"
 
 msgid "Cancelled"
 msgstr "취소됨"
@@ -1347,6 +1356,9 @@ msgstr "어제"
 
 msgid "Opening {count} site previews"
 msgstr "사이트 미리보기 {count}개 여는 중"
+
+msgid "Couldn’t load this wallet"
+msgstr "이 지갑을 불러올 수 없습니다"
 
 msgid "Following"
 msgstr "팔로잉"

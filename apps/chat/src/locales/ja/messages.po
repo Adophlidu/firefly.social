@@ -17,7 +17,7 @@ msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
 msgid "Volume"
-msgstr ""
+msgstr "取引量"
 
 msgid "Updated todos"
 msgstr "To-do を更新しました"
@@ -80,7 +80,7 @@ msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it a
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
 msgid "Couldn’t load this trader"
-msgstr ""
+msgstr "このトレーダーを読み込めませんでした"
 
 msgid "Previous 7 Days"
 msgstr "過去7日間"
@@ -89,7 +89,7 @@ msgid "Dismiss"
 msgstr "閉じる"
 
 msgid "FDV"
-msgstr ""
+msgstr "FDV"
 
 msgid "Crypto Quotes"
 msgstr "暗号資産相場"
@@ -160,7 +160,7 @@ msgid "Get Tweet"
 msgstr "ツイートを取得"
 
 msgid "Couldn’t load this market"
-msgstr ""
+msgstr "このマーケットを読み込めませんでした"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
@@ -178,7 +178,7 @@ msgid "Sign in"
 msgstr "ログイン"
 
 msgid "Market Cap"
-msgstr ""
+msgstr "時価総額"
 
 msgid "Search Users"
 msgstr "ユーザーを検索"
@@ -190,7 +190,7 @@ msgid "Made with AI"
 msgstr "AIで作成"
 
 msgid "Retry"
-msgstr ""
+msgstr "再試行"
 
 msgid "Get Post"
 msgstr "投稿を取得"
@@ -324,7 +324,7 @@ msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
 
 msgid "Win rate"
-msgstr ""
+msgstr "勝率"
 
 msgid "FINAL"
 msgstr "FINAL"
@@ -360,7 +360,7 @@ msgid "Empty list"
 msgstr "リストは空です"
 
 msgid "Couldn’t load this token"
-msgstr ""
+msgstr "このトークンを読み込めませんでした"
 
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
@@ -429,7 +429,7 @@ msgid "Bash"
 msgstr "Bash"
 
 msgid "Traded"
-msgstr ""
+msgstr "取引数"
 
 msgid "Live site"
 msgstr "公開サイト"
@@ -484,6 +484,9 @@ msgstr "ツールを {count} 件使用中"
 
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
+
+msgid "Net worth"
+msgstr "純資産"
 
 msgid "There is no data available to display"
 msgstr ""
@@ -557,7 +560,7 @@ msgid "Checked 1 market"
 msgstr "1 件のマーケットを確認しました"
 
 msgid "Ends {endLabel}"
-msgstr ""
+msgstr "{endLabel} 終了"
 
 msgid "This service can't be configured here."
 msgstr ""
@@ -647,7 +650,7 @@ msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding
 msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
 
 msgid "Couldn’t load this article"
-msgstr ""
+msgstr "この記事を読み込めませんでした"
 
 msgid "Select model"
 msgstr "モデルを選択"
@@ -685,6 +688,9 @@ msgstr "暗号資産メタデータ"
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "チェーン {0}"
+
+msgid "Linked"
+msgstr "連携済み"
 
 msgid "Saving…"
 msgstr ""
@@ -785,6 +791,9 @@ msgstr "{0}（テストネット — 実価値なし）"
 msgid "Created {name}"
 msgstr "{name} を作成しました"
 
+msgid "Couldn’t load this transaction"
+msgstr "このトランザクションを読み込めませんでした"
+
 msgid "Couldn’t load price data for this token"
 msgstr "このトークンの価格データを読み込めませんでした"
 
@@ -858,13 +867,13 @@ msgid "Transfer {formatted} {0} to {who}"
 msgstr "{formatted} {0} を {who} に送金"
 
 msgid "Resolved"
-msgstr ""
+msgstr "決議済み"
 
 msgid "24H"
 msgstr ""
 
 msgid "PnL"
-msgstr ""
+msgstr "損益"
 
 msgid "Image Context"
 msgstr "画像コンテキスト"
@@ -950,7 +959,7 @@ msgid "Completed"
 msgstr "完了"
 
 msgid "24h Vol"
-msgstr ""
+msgstr "24時間取引量"
 
 msgid "Pin"
 msgstr "ピン留め"
@@ -1112,7 +1121,7 @@ msgid "This is an unlimited approval. {0} can move this token out of the wallet 
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
 
 msgid "Return"
-msgstr ""
+msgstr "リターン"
 
 msgid "Cancelled"
 msgstr "キャンセル済み"
@@ -1204,6 +1213,9 @@ msgstr "昨日"
 
 msgid "Opening {count} site previews"
 msgstr "サイトプレビューを {count} 件開いています"
+
+msgid "Couldn’t load this wallet"
+msgstr "このウォレットを読み込めませんでした"
 
 msgid "Following"
 msgstr "フォロー中"

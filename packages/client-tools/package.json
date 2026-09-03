@@ -10,7 +10,9 @@
         "./schemas/token-card.json": "./schemas/token-card.json",
         "./schemas/prediction-event.json": "./schemas/prediction-event.json",
         "./schemas/prediction-trader.json": "./schemas/prediction-trader.json",
-        "./schemas/article-card.json": "./schemas/article-card.json"
+        "./schemas/article-card.json": "./schemas/article-card.json",
+        "./schemas/wallet-card.json": "./schemas/wallet-card.json",
+        "./schemas/transaction-card.json": "./schemas/transaction-card.json"
     },
     "files": [
         "schemas/*.json",

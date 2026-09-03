@@ -18,7 +18,7 @@ msgid "Checking 1 market"
 msgstr "Consultando 1 mercado"
 
 msgid "Volume"
-msgstr ""
+msgstr "Volumen"
 
 msgid "Updated todos"
 msgstr "Tareas actualizadas"
@@ -81,7 +81,7 @@ msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it a
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
 msgid "Couldn’t load this trader"
-msgstr ""
+msgstr "No se pudo cargar este trader"
 
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
@@ -90,7 +90,7 @@ msgid "Dismiss"
 msgstr "Descartar"
 
 msgid "FDV"
-msgstr ""
+msgstr "FDV"
 
 msgid "Crypto Quotes"
 msgstr "Cotizaciones cripto"
@@ -162,7 +162,7 @@ msgid "Get Tweet"
 msgstr "Obtener tweet"
 
 msgid "Couldn’t load this market"
-msgstr ""
+msgstr "No se pudo cargar este mercado"
 
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
@@ -180,7 +180,7 @@ msgid "Sign in"
 msgstr "Iniciar sesión"
 
 msgid "Market Cap"
-msgstr ""
+msgstr "Capitalización de mercado"
 
 msgid "Search Users"
 msgstr "Buscar usuarios"
@@ -192,7 +192,7 @@ msgid "Made with AI"
 msgstr "Hecho con IA"
 
 msgid "Retry"
-msgstr ""
+msgstr "Reintentar"
 
 msgid "Get Post"
 msgstr "Obtener publicación"
@@ -326,7 +326,7 @@ msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
 
 msgid "Win rate"
-msgstr ""
+msgstr "Tasa de acierto"
 
 msgid "FINAL"
 msgstr "FINAL"
@@ -362,7 +362,7 @@ msgid "Empty list"
 msgstr "Lista vacía"
 
 msgid "Couldn’t load this token"
-msgstr ""
+msgstr "No se pudo cargar este token"
 
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
@@ -431,7 +431,7 @@ msgid "Bash"
 msgstr "Bash"
 
 msgid "Traded"
-msgstr ""
+msgstr "Operaciones"
 
 msgid "Live site"
 msgstr "Sitio en vivo"
@@ -487,6 +487,9 @@ msgstr "Usando {count} herramientas"
 
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
+
+msgid "Net worth"
+msgstr "Patrimonio"
 
 msgid "There is no data available to display"
 msgstr ""
@@ -561,7 +564,7 @@ msgid "Checked 1 market"
 msgstr "Consultó 1 mercado"
 
 msgid "Ends {endLabel}"
-msgstr ""
+msgstr "Finaliza {endLabel}"
 
 msgid "This service can't be configured here."
 msgstr ""
@@ -655,7 +658,7 @@ msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding
 msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
 msgid "Couldn’t load this article"
-msgstr ""
+msgstr "No se pudo cargar este artículo"
 
 msgid "Select model"
 msgstr "Seleccionar modelo"
@@ -693,6 +696,9 @@ msgstr "Metadatos cripto"
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "cadena {0}"
+
+msgid "Linked"
+msgstr "Vinculado"
 
 msgid "Saving…"
 msgstr ""
@@ -793,6 +799,9 @@ msgstr "{0} (testnet — sin valor real)"
 msgid "Created {name}"
 msgstr "Se creó {name}"
 
+msgid "Couldn’t load this transaction"
+msgstr "No se pudo cargar esta transacción"
+
 msgid "Couldn’t load price data for this token"
 msgstr "No se pudieron cargar los datos de precio de este token"
 
@@ -867,13 +876,13 @@ msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transferir {formatted} {0} a {who}"
 
 msgid "Resolved"
-msgstr ""
+msgstr "Resueltos"
 
 msgid "24H"
 msgstr ""
 
 msgid "PnL"
-msgstr ""
+msgstr "PyG"
 
 msgid "Image Context"
 msgstr "Contexto de imagen"
@@ -961,7 +970,7 @@ msgid "Completed"
 msgstr "Completado"
 
 msgid "24h Vol"
-msgstr ""
+msgstr "Vol 24h"
 
 msgid "Pin"
 msgstr "Fijar"
@@ -1123,7 +1132,7 @@ msgid "This is an unlimited approval. {0} can move this token out of the wallet 
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
 
 msgid "Return"
-msgstr ""
+msgstr "Retorno"
 
 msgid "Cancelled"
 msgstr "Cancelado"
@@ -1215,6 +1224,9 @@ msgstr "Ayer"
 
 msgid "Opening {count} site previews"
 msgstr "Abriendo {count} vistas previas"
+
+msgid "Couldn’t load this wallet"
+msgstr "No se pudo cargar esta billetera"
 
 msgid "Following"
 msgstr "Siguiendo"

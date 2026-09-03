@@ -396,7 +396,7 @@ msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it a
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
 msgid "Couldn’t load this trader"
-msgstr ""
+msgstr "このトレーダーを読み込めませんでした"
 
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
@@ -754,7 +754,7 @@ msgid "Get Tweet"
 msgstr "ツイートを取得"
 
 msgid "Couldn’t load this market"
-msgstr ""
+msgstr "このマーケットを読み込めませんでした"
 
 msgid "Nickname"
 msgstr "ニックネーム"
@@ -1696,7 +1696,7 @@ msgid "Reposted"
 msgstr "リポストしました"
 
 msgid "Win rate"
-msgstr ""
+msgstr "勝率"
 
 msgid "Failed to update profile."
 msgstr "プロフィールの更新に失敗しました。"
@@ -1842,7 +1842,7 @@ msgid "Empty list"
 msgstr "リストは空です"
 
 msgid "Couldn’t load this token"
-msgstr ""
+msgstr "このトークンを読み込めませんでした"
 
 msgid "No Airdrop Scam"
 msgstr "エアドロップ詐欺なし"
@@ -2200,7 +2200,7 @@ msgid "Whitelist function"
 msgstr "ホワイトリスト機能"
 
 msgid "Traded"
-msgstr ""
+msgstr "取引数"
 
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
@@ -2530,6 +2530,9 @@ msgstr "{sourceName} で @{0} をミュートしました。"
 
 msgid "No trading history"
 msgstr "取引履歴はありません"
+
+msgid "Net worth"
+msgstr "純資産"
 
 msgid "Semifinals"
 msgstr "ベスト4"
@@ -2934,7 +2937,7 @@ msgid "Followed by {0} and {1}"
 msgstr "{0} と {1} にフォローされています"
 
 msgid "Ends {endLabel}"
-msgstr ""
+msgstr "{endLabel} 終了"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
@@ -3392,7 +3395,7 @@ msgid "Estimated network fee"
 msgstr "推定ネットワーク手数料"
 
 msgid "Couldn’t load this article"
-msgstr ""
+msgstr "この記事を読み込めませんでした"
 
 msgid "Take Profit Market"
 msgstr "テイクプロフィットマーケット"
@@ -3594,6 +3597,9 @@ msgstr "暗号化された選択肢"
 
 msgid "Odd/Even Total Kills"
 msgstr "合計キル 奇数/偶数"
+
+msgid "Linked"
+msgstr "連携済み"
 
 msgid "Club could not be found."
 msgstr "クラブが見つかりませんでした。"
@@ -4016,6 +4022,9 @@ msgstr "禁止されています。権限を確認してください。"
 
 msgid "1st Half"
 msgstr "前半"
+
+msgid "Couldn’t load this transaction"
+msgstr "このトランザクションを読み込めませんでした"
 
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
@@ -6122,7 +6131,7 @@ msgid "This is an unlimited approval. {0} can move this token out of the wallet 
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
 
 msgid "Return"
-msgstr ""
+msgstr "リターン"
 
 msgid "Firefly Mobile"
 msgstr "Firefly モバイル"
@@ -6630,6 +6639,9 @@ msgstr "作成者:"
 #. placeholder {0}: channel.name
 msgid "Failed to leave #{0} on {sourceName}"
 msgstr "{sourceName} で #{0} の退出に失敗しました"
+
+msgid "Couldn’t load this wallet"
+msgstr "このウォレットを読み込めませんでした"
 
 msgid "Something went wrong, please try again."
 msgstr "問題が発生しました。もう一度お試しください。"

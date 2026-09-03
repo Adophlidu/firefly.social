@@ -141,6 +141,28 @@ describe('parseFireflyUiComment', () => {
         expect(parseFireflyUiComment(comment('@firefly/article-card', '{"id":"a","body":"x"}'))).toBeNull();
         expect(parseFireflyUiComment(comment('@firefly/article-card', '{}'))).toBeNull();
     });
+
+    it('parses a wallet-card payload', () => {
+        const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
+        expect(parseFireflyUiComment(comment('@firefly/wallet-card', `{"address":"${address}"}`))).toEqual({
+            name: '@firefly/wallet-card',
+            payload: { address },
+        });
+    });
+
+    it('parses a transaction-card payload', () => {
+        const hash = '0x5eee8b6e11e9aca63f45c3703a8294b5993930d65f47aaa9669777c28d969f1b';
+        expect(parseFireflyUiComment(comment('@firefly/transaction-card', `{"chain_id":1,"hash":"${hash}"}`))).toEqual({
+            name: '@firefly/transaction-card',
+            payload: { chain_id: 1, hash },
+        });
+    });
+
+    it('rejects wallet-card / transaction-card payloads with an unknown key or missing required field', () => {
+        expect(parseFireflyUiComment(comment('@firefly/wallet-card', '{"address":"0x0","x":1}'))).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/wallet-card', '{}'))).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/transaction-card', '{"chain_id":1}'))).toBeNull();
+    });
 });
 
 describe('splitMarkdownWithClientTools', () => {

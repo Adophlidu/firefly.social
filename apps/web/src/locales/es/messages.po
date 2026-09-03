@@ -399,7 +399,7 @@ msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it a
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
 msgid "Couldn’t load this trader"
-msgstr ""
+msgstr "No se pudo cargar este trader"
 
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
@@ -760,7 +760,7 @@ msgid "Get Tweet"
 msgstr "Obtener tweet"
 
 msgid "Couldn’t load this market"
-msgstr ""
+msgstr "No se pudo cargar este mercado"
 
 msgid "Nickname"
 msgstr "Apodo"
@@ -1706,7 +1706,7 @@ msgid "Reposted"
 msgstr "Republicó"
 
 msgid "Win rate"
-msgstr ""
+msgstr "Tasa de acierto"
 
 msgid "Failed to update profile."
 msgstr "No se pudo actualizar el perfil."
@@ -1853,7 +1853,7 @@ msgid "Empty list"
 msgstr "Lista vacía"
 
 msgid "Couldn’t load this token"
-msgstr ""
+msgstr "No se pudo cargar este token"
 
 msgid "No Airdrop Scam"
 msgstr "No Estafa de Airdrop"
@@ -2212,7 +2212,7 @@ msgid "Whitelist function"
 msgstr "Función de lista blanca"
 
 msgid "Traded"
-msgstr ""
+msgstr "Operaciones"
 
 msgid "Sign in via Firefly App"
 msgstr "Iniciar sesión vía Firefly App"
@@ -2545,6 +2545,9 @@ msgstr "Silenciaste a @{0} en {sourceName}."
 
 msgid "No trading history"
 msgstr "Sin historial de operaciones"
+
+msgid "Net worth"
+msgstr "Patrimonio"
 
 msgid "Semifinals"
 msgstr "Semifinales"
@@ -2951,7 +2954,7 @@ msgid "Followed by {0} and {1}"
 msgstr "Seguido por {0} y {1}"
 
 msgid "Ends {endLabel}"
-msgstr ""
+msgstr "Finaliza {endLabel}"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
@@ -3415,7 +3418,7 @@ msgid "Estimated network fee"
 msgstr "Tarifa de red estimada"
 
 msgid "Couldn’t load this article"
-msgstr ""
+msgstr "No se pudo cargar este artículo"
 
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
@@ -3618,6 +3621,9 @@ msgstr "Opción cifrada"
 
 msgid "Odd/Even Total Kills"
 msgstr "Total de muertes par/impar"
+
+msgid "Linked"
+msgstr "Vinculado"
 
 msgid "Club could not be found."
 msgstr "Club no encontrado."
@@ -4043,6 +4049,9 @@ msgstr "Prohibido. Por favor comprueba tus permisos."
 
 msgid "1st Half"
 msgstr "1.ª parte"
+
+msgid "Couldn’t load this transaction"
+msgstr "No se pudo cargar esta transacción"
 
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
@@ -6160,7 +6169,7 @@ msgid "This is an unlimited approval. {0} can move this token out of the wallet 
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
 
 msgid "Return"
-msgstr ""
+msgstr "Retorno"
 
 msgid "Firefly Mobile"
 msgstr "Firefly Móvil"
@@ -6669,6 +6678,9 @@ msgstr "Creador:"
 #. placeholder {0}: channel.name
 msgid "Failed to leave #{0} on {sourceName}"
 msgstr "No se pudo salir de #{0} en {sourceName}"
+
+msgid "Couldn’t load this wallet"
+msgstr "No se pudo cargar esta billetera"
 
 msgid "Something went wrong, please try again."
 msgstr "Algo salió mal, por favor inténtalo de nuevo."

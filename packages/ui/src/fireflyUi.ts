@@ -4,6 +4,8 @@ import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trad
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json' with { type: 'json' };
 import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json' with { type: 'json' };
 import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json' with { type: 'json' };
+import transactionCard from '@dimensiondev/client-tools/schemas/transaction-card.json' with { type: 'json' };
+import walletCard from '@dimensiondev/client-tools/schemas/wallet-card.json' with { type: 'json' };
 
 /** Agent instruction: at most four client-tool comments per turn. */
 export const MAX_CLIENT_TOOLS_PER_TURN = 4;
@@ -42,6 +44,8 @@ const CATALOG: ReadonlyMap<string, ClientToolSchema> = new Map([
     catalogEntry(predictionEvent),
     catalogEntry(predictionTrader),
     catalogEntry(articleCard),
+    catalogEntry(walletCard),
+    catalogEntry(transactionCard),
 ]);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

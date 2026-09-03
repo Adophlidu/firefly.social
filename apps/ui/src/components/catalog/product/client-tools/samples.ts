@@ -28,6 +28,24 @@ export const CLIENT_TOOL_SAMPLES = {
 -->
 `,
 
+    walletCard: `This wallet belongs to a well-known builder.
+
+<!-- firefly-ui
+\`\`\`@firefly/wallet-card
+{"address":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","ref":"wallet-1"}
+\`\`\`
+-->
+`,
+
+    transactionCard: `Here’s the swap.
+
+<!-- firefly-ui
+\`\`\`@firefly/transaction-card
+{"chain_id":1,"hash":"0x5eee8b6e11e9aca63f45c3703a8294b5993930d65f47aaa9669777c28d969f1b","ref":"tx-1"}
+\`\`\`
+-->
+`,
+
     overview: `ETH is about $3,421, up 4.2% over 7 days.
 
 <!-- firefly-ui

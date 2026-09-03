@@ -36,6 +36,18 @@ import {
     TokenCardPendingDemo,
     TokenCardStaticDemo,
 } from '#/components/catalog/product/client-tools/TokenCardDemo.js';
+import {
+    TransactionErrorDemo,
+    TransactionFailedDemo,
+    TransactionPendingDemo,
+    TransactionSwapDemo,
+} from '#/components/catalog/product/client-tools/TransactionCardDemo.js';
+import {
+    WalletCardBareDemo,
+    WalletCardErrorDemo,
+    WalletCardLinkedDemo,
+    WalletCardPendingDemo,
+} from '#/components/catalog/product/client-tools/WalletCardDemo.js';
 
 export const clientToolsCategory: CatalogCategory = {
     slug: 'client-tools',
@@ -280,6 +292,94 @@ export const clientToolsCategory: CatalogCategory = {
                     description: 'Unknown id — the request resolves empty and the card shows an error with a retry.',
                     render: <ArticleCardErrorDemo />,
                     usage: `<ArticleClientCard target={{ id: 'unsupported-demo-article' }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'wallet-card',
+            title: 'Wallet Card',
+            description:
+                'Live @dimensiondev/ui/WalletCard — a compact wallet identity card (avatar, name, address, net worth, linked social platforms) that links to the Firefly wallet profile. The payload carries identity only: address (a 0x EVM address or a base58 Solana address — resolve ENS first). The card fetches /v2/wallet/profileinfo plus the DeBank net-worth proxy itself.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment. Live EVM wallet by address.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.walletCard} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/wallet-card
+{"address":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'linked',
+                    description: 'Name, net worth and a row of linked-platform icons (X / Farcaster / Lens / Bluesky).',
+                    render: <WalletCardLinkedDemo />,
+                    usage: `import { WalletCard } from '@dimensiondev/ui/WalletCard';
+
+<WalletCard target={{ address: '0x…', kind: 'evm' }} />`,
+                },
+                {
+                    label: 'bare',
+                    description: 'A wallet with no Firefly account and no linked socials — just the short address.',
+                    render: <WalletCardBareDemo />,
+                    usage: `<WalletCard target={{ address: '0x…', kind: 'evm' }} />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <WalletCardPendingDemo />,
+                    usage: `<WalletCard target={{ address: '0x…', kind: 'evm' }} data={data} pending />`,
+                },
+                {
+                    label: 'error',
+                    description: 'The zero address returns an empty profile and the card shows an error with a retry.',
+                    render: <WalletCardErrorDemo />,
+                    usage: `<WalletCard target={{ address: '0x0000…0000', kind: 'evm' }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'transaction-card',
+            title: 'Transaction Card',
+            description:
+                'Live @dimensiondev/ui/TransactionCard — a compact on-chain swap card (from-token → to-token with amounts, the DEX, time, status) that links to the Firefly transaction page. Swaps only for now. The payload carries identity only: chain_id + hash. The card fetches /v1/swap/detail itself.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment. Live swap by chain id + hash.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.transactionCard} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/transaction-card
+{"chain_id":1,"hash":"0x5eee8b6e11e9aca63f45c3703a8294b5993930d65f47aaa9669777c28d969f1b"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'swap',
+                    description: 'From-token → to-token with UI amounts, DEX name + logo, and the block date.',
+                    render: <TransactionSwapDemo />,
+                    usage: `import { TransactionCard } from '@dimensiondev/ui/TransactionCard';
+
+<TransactionCard target={{ chainId: 1, hash: '0x…' }} />`,
+                },
+                {
+                    label: 'failed',
+                    description: 'A reverted swap — the status renders in red.',
+                    render: <TransactionFailedDemo />,
+                    usage: `<TransactionCard target={{ chainId: 1, hash: '0x…' }} />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <TransactionPendingDemo />,
+                    usage: `<TransactionCard target={{ chainId: 1, hash: '0x…' }} data={data} pending />`,
+                },
+                {
+                    label: 'error',
+                    description: 'An unknown hash returns no swap and the card shows an error with a retry.',
+                    render: <TransactionErrorDemo />,
+                    usage: `<TransactionCard target={{ chainId: 1, hash: '0x0000…0000' }} />`,
                 },
             ],
         },

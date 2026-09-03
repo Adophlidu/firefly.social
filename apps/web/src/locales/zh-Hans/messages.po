@@ -396,7 +396,7 @@ msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it a
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
 msgid "Couldn’t load this trader"
-msgstr ""
+msgstr "无法加载此交易者"
 
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
@@ -754,7 +754,7 @@ msgid "Get Tweet"
 msgstr "获取推文"
 
 msgid "Couldn’t load this market"
-msgstr ""
+msgstr "无法加载此市场"
 
 msgid "Nickname"
 msgstr "昵称"
@@ -1696,7 +1696,7 @@ msgid "Reposted"
 msgstr "转发了"
 
 msgid "Win rate"
-msgstr ""
+msgstr "胜率"
 
 msgid "Failed to update profile."
 msgstr "更新个人资料失败。"
@@ -1842,7 +1842,7 @@ msgid "Empty list"
 msgstr "列表为空"
 
 msgid "Couldn’t load this token"
-msgstr ""
+msgstr "无法加载此代币"
 
 msgid "No Airdrop Scam"
 msgstr "没有空投骗局"
@@ -2200,7 +2200,7 @@ msgid "Whitelist function"
 msgstr "白名单功能"
 
 msgid "Traded"
-msgstr ""
+msgstr "交易次数"
 
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
@@ -2530,6 +2530,9 @@ msgstr "已在 {sourceName} 上隐藏 @{0}。"
 
 msgid "No trading history"
 msgstr "暂无交易记录"
+
+msgid "Net worth"
+msgstr "净值"
 
 msgid "Semifinals"
 msgstr "半决赛"
@@ -2934,7 +2937,7 @@ msgid "Followed by {0} and {1}"
 msgstr "被 {0} 和 {1} 关注中"
 
 msgid "Ends {endLabel}"
-msgstr ""
+msgstr "{endLabel} 截止"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
@@ -3392,7 +3395,7 @@ msgid "Estimated network fee"
 msgstr "预估手续费"
 
 msgid "Couldn’t load this article"
-msgstr ""
+msgstr "无法加载此文章"
 
 msgid "Take Profit Market"
 msgstr "止盈市价"
@@ -3594,6 +3597,9 @@ msgstr "加密选项"
 
 msgid "Odd/Even Total Kills"
 msgstr "总击杀单双"
+
+msgid "Linked"
+msgstr "已关联"
 
 msgid "Club could not be found."
 msgstr "未找到圈子。"
@@ -4016,6 +4022,9 @@ msgstr "禁止！请检查你的权限。"
 
 msgid "1st Half"
 msgstr "上半场"
+
+msgid "Couldn’t load this transaction"
+msgstr "无法加载此交易"
 
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
@@ -6122,7 +6131,7 @@ msgid "This is an unlimited approval. {0} can move this token out of the wallet 
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
 
 msgid "Return"
-msgstr ""
+msgstr "回报率"
 
 msgid "Firefly Mobile"
 msgstr "Firefly 移动端"
@@ -6630,6 +6639,9 @@ msgstr "创建者："
 #. placeholder {0}: channel.name
 msgid "Failed to leave #{0} on {sourceName}"
 msgstr "退出 {sourceName} 的 #{0} 失败"
+
+msgid "Couldn’t load this wallet"
+msgstr "无法加载此钱包"
 
 msgid "Something went wrong, please try again."
 msgstr "哎呀！出错了。 请再试一次。"

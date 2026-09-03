@@ -111,6 +111,22 @@
         "./tokenCardFetch": {
             "types": "./src/tokenCardFetch.ts",
             "import": "./src/tokenCardFetch.ts"
+        },
+        "./transactionCardData": {
+            "types": "./src/transactionCardData.ts",
+            "import": "./src/transactionCardData.ts"
+        },
+        "./transactionCardFetch": {
+            "types": "./src/transactionCardFetch.ts",
+            "import": "./src/transactionCardFetch.ts"
+        },
+        "./walletCardData": {
+            "types": "./src/walletCardData.ts",
+            "import": "./src/walletCardData.ts"
+        },
+        "./walletCardFetch": {
+            "types": "./src/walletCardFetch.ts",
+            "import": "./src/walletCardFetch.ts"
         }
     },
     "files": [

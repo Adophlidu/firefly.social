@@ -6,6 +6,8 @@ import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
 import { SandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
 import { TokenCard } from '@dimensiondev/ui/TokenCard';
+import { TransactionCard } from '@dimensiondev/ui/TransactionCard';
+import { WalletCard } from '@dimensiondev/ui/WalletCard';
 import { useLingui } from '@lingui/react/macro';
 import { createContext, memo, type ReactNode, useContext } from 'react';
 
@@ -15,6 +17,8 @@ import { parsePredictionTraderPayload } from '#/predictionTraderData.js';
 import { parsePriceChartPayload } from '#/priceChartSeries.js';
 import { parseSandboxPreviewPayload, sandboxPreviewPageName } from '#/sandboxPreview.js';
 import { parseTokenCardPayload } from '#/tokenCardData.js';
+import { parseTransactionCardPayload } from '#/transactionCardData.js';
+import { parseWalletCardPayload } from '#/walletCardData.js';
 
 export interface ClientToolCardProps {
     name: string;
@@ -80,6 +84,18 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload }: Cl
         const target = parseArticleCardPayload(payload);
         if (!target) return null;
         return <ArticleClientCard target={target} />;
+    }
+
+    if (name === '@firefly/wallet-card') {
+        const target = parseWalletCardPayload(payload);
+        if (!target) return null;
+        return <WalletCard target={target} />;
+    }
+
+    if (name === '@firefly/transaction-card') {
+        const target = parseTransactionCardPayload(payload);
+        if (!target) return null;
+        return <TransactionCard target={target} />;
     }
 
     if (name === '@firefly/sandbox-preview') {

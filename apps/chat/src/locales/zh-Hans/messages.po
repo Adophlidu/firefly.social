@@ -17,7 +17,7 @@ msgid "Checking 1 market"
 msgstr "正在查看 1 个市场"
 
 msgid "Volume"
-msgstr ""
+msgstr "交易量"
 
 msgid "Updated todos"
 msgstr "已更新待办"
@@ -80,7 +80,7 @@ msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it a
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
 msgid "Couldn’t load this trader"
-msgstr ""
+msgstr "无法加载此交易者"
 
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
@@ -89,7 +89,7 @@ msgid "Dismiss"
 msgstr "关闭"
 
 msgid "FDV"
-msgstr ""
+msgstr "FDV"
 
 msgid "Crypto Quotes"
 msgstr "加密行情"
@@ -160,7 +160,7 @@ msgid "Get Tweet"
 msgstr "获取推文"
 
 msgid "Couldn’t load this market"
-msgstr ""
+msgstr "无法加载此市场"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授权已被拒绝。"
@@ -178,7 +178,7 @@ msgid "Sign in"
 msgstr "登录"
 
 msgid "Market Cap"
-msgstr ""
+msgstr "市值"
 
 msgid "Search Users"
 msgstr "搜索用户"
@@ -190,7 +190,7 @@ msgid "Made with AI"
 msgstr "AI 创作"
 
 msgid "Retry"
-msgstr ""
+msgstr "重试"
 
 msgid "Get Post"
 msgstr "获取帖子"
@@ -324,7 +324,7 @@ msgid "Queried 1 social network"
 msgstr "已查询 1 个社交网络"
 
 msgid "Win rate"
-msgstr ""
+msgstr "胜率"
 
 msgid "FINAL"
 msgstr "已结束"
@@ -360,7 +360,7 @@ msgid "Empty list"
 msgstr "列表为空"
 
 msgid "Couldn’t load this token"
-msgstr ""
+msgstr "无法加载此代币"
 
 msgid "Editing 1 file"
 msgstr "正在编辑 1 个文件"
@@ -429,7 +429,7 @@ msgid "Bash"
 msgstr "Bash"
 
 msgid "Traded"
-msgstr ""
+msgstr "交易次数"
 
 msgid "Live site"
 msgstr "线上站点"
@@ -484,6 +484,9 @@ msgstr "正在使用 {count} 个工具"
 
 msgid "Making 1 on-chain lookup"
 msgstr "正在查询 1 次链上数据"
+
+msgid "Net worth"
+msgstr "净值"
 
 msgid "There is no data available to display"
 msgstr ""
@@ -557,7 +560,7 @@ msgid "Checked 1 market"
 msgstr "已查看 1 个市场"
 
 msgid "Ends {endLabel}"
-msgstr ""
+msgstr "{endLabel} 截止"
 
 msgid "This service can't be configured here."
 msgstr ""
@@ -647,7 +650,7 @@ msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding
 msgstr "在 {0} 上签署此交易？现在不会广播，但持有该签名的任何人之后都可以广播。"
 
 msgid "Couldn’t load this article"
-msgstr ""
+msgstr "无法加载此文章"
 
 msgid "Select model"
 msgstr "选择模型"
@@ -685,6 +688,9 @@ msgstr "加密元数据"
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "链 {0}"
+
+msgid "Linked"
+msgstr "已关联"
 
 msgid "Saving…"
 msgstr ""
@@ -785,6 +791,9 @@ msgstr "{0}（测试网 — 无实际价值）"
 msgid "Created {name}"
 msgstr "已创建 {name}"
 
+msgid "Couldn’t load this transaction"
+msgstr "无法加载此交易"
+
 msgid "Couldn’t load price data for this token"
 msgstr "无法加载该代币的价格数据"
 
@@ -858,13 +867,13 @@ msgid "Transfer {formatted} {0} to {who}"
 msgstr "将 {formatted} {0} 转给 {who}"
 
 msgid "Resolved"
-msgstr ""
+msgstr "已结算"
 
 msgid "24H"
 msgstr ""
 
 msgid "PnL"
-msgstr ""
+msgstr "盈亏"
 
 msgid "Image Context"
 msgstr "图像上下文"
@@ -950,7 +959,7 @@ msgid "Completed"
 msgstr "已完成"
 
 msgid "24h Vol"
-msgstr ""
+msgstr "24 小时交易量"
 
 msgid "Pin"
 msgstr "置顶"
@@ -1112,7 +1121,7 @@ msgid "This is an unlimited approval. {0} can move this token out of the wallet 
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
 
 msgid "Return"
-msgstr ""
+msgstr "回报率"
 
 msgid "Cancelled"
 msgstr "已取消"
@@ -1204,6 +1213,9 @@ msgstr "昨天"
 
 msgid "Opening {count} site previews"
 msgstr "正在打开 {count} 个站点预览"
+
+msgid "Couldn’t load this wallet"
+msgstr "无法加载此钱包"
 
 msgid "Following"
 msgstr "正在关注"

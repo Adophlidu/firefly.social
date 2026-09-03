@@ -487,6 +487,9 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
+msgid "Net worth"
+msgstr "Net worth"
+
 msgid "There is no data available to display"
 msgstr "There is no data available to display"
 
@@ -693,6 +696,9 @@ msgstr "Crypto Metadata"
 msgid "chain {0}"
 msgstr "chain {0}"
 
+msgid "Linked"
+msgstr "Linked"
+
 msgid "Saving…"
 msgstr "Saving…"
 
@@ -791,6 +797,9 @@ msgstr "{0} (testnet — no real value)"
 
 msgid "Created {name}"
 msgstr "Created {name}"
+
+msgid "Couldn’t load this transaction"
+msgstr "Couldn’t load this transaction"
 
 msgid "Couldn’t load price data for this token"
 msgstr "Couldn’t load price data for this token"
@@ -1214,6 +1223,9 @@ msgstr "Yesterday"
 
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
+
+msgid "Couldn’t load this wallet"
+msgstr "Couldn’t load this wallet"
 
 msgid "Following"
 msgstr "Following"

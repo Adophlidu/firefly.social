@@ -1,0 +1,35 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/wallet-card",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["wallet_identity_lookup"],
+    "description": "Render a compact wallet identity card (avatar, name, address, net worth, and which social platforms the wallet is linked to) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public wallet API; the payload carries only identity. address is a 0x EVM address (40 hex) or a base58 Solana address — resolve an ENS / SNS name to its address first. Copy address from the wallet lookup tool; do not guess one.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/wallet-card/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["address"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "address": {
+                "type": "string",
+                "minLength": 32,
+                "maxLength": 44,
+                "pattern": "^(0x[a-fA-F0-9]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$",
+                "description": "A 0x EVM address (40 hex) or a base58 Solana address. Resolve an ENS / SNS name to its address before emitting."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "wallet_identity_lookup toolCallId this address came from."
+            }
+        }
+    }
+}

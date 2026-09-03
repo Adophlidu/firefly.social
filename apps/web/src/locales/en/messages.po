@@ -2545,6 +2545,9 @@ msgstr "Muted @{0} on {sourceName}."
 msgid "No trading history"
 msgstr "No trading history"
 
+msgid "Net worth"
+msgstr "Net worth"
+
 msgid "Semifinals"
 msgstr "Semifinals"
 
@@ -3618,6 +3621,9 @@ msgstr "Encrypted choice"
 msgid "Odd/Even Total Kills"
 msgstr "Odd/Even Total Kills"
 
+msgid "Linked"
+msgstr "Linked"
+
 msgid "Club could not be found."
 msgstr "Club could not be found."
 
@@ -4042,6 +4048,9 @@ msgstr "Forbidden. Please check your permissions."
 
 msgid "1st Half"
 msgstr "1st Half"
+
+msgid "Couldn’t load this transaction"
+msgstr "Couldn’t load this transaction"
 
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
@@ -6668,6 +6677,9 @@ msgstr "Creator:"
 #. placeholder {0}: channel.name
 msgid "Failed to leave #{0} on {sourceName}"
 msgstr "Failed to leave #{0} on {sourceName}"
+
+msgid "Couldn’t load this wallet"
+msgstr "Couldn’t load this wallet"
 
 msgid "Something went wrong, please try again."
 msgstr "Something went wrong, please try again."
