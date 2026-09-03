@@ -7,6 +7,7 @@ import { memo, useMemo } from 'react';
 import { PredictionBaseInfoTabContent } from '#/components/Prediction/PredictionBaseInfoTabContent.js';
 import { PredictionBaseInfoTabs } from '#/components/Prediction/PredictionBaseInfoTabs.js';
 import { PredictionContextProvider } from '#/components/Prediction/PredictionContext.js';
+import { PredictionEventWalletContextSetter } from '#/components/Prediction/PredictionEventWalletContextSetter.js';
 import { PredictionMarketsAccountTab } from '#/components/Prediction/PredictionMarketsAccountTab/index.js';
 import { SportMarketsSection } from '#/components/Prediction/Sport/SportMarketsSection.js';
 import { SportPriceChart } from '#/components/Prediction/Sport/SportPriceChart.js';
@@ -74,6 +75,15 @@ export const SportEventDetailContent = memo(function SportEventDetailContent({
                 eventSlug={eventSlug}
                 eventTitle={event.title}
             />
+            <PredictionBaseInfoTabContent
+                showResolution={showResolution}
+                platform={event.platform}
+                eventSlug={eventSlug}
+                eventTitle={event.title}
+            />
+            {/* Context-driven — reads the live-price-overlaid mergedEvent from the provider, so the
+                FW-8151 leading-market pick matches what the page's buy buttons render. */}
+            <PredictionEventWalletContextSetter />
         </PredictionContextProvider>
     );
 });

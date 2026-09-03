@@ -14,6 +14,7 @@ import { PredictionContextProvider } from '#/components/Prediction/PredictionCon
 import { PredictionEventOverview } from '#/components/Prediction/PredictionEventOverview.js';
 import { PredictionEventPageHeader } from '#/components/Prediction/PredictionEventPageHeader.js';
 import { PredictionEventShareButton } from '#/components/Prediction/PredictionEventShareButton.js';
+import { PredictionEventWalletContextSetter } from '#/components/Prediction/PredictionEventWalletContextSetter.js';
 import { PredictionMarketsAccountTab } from '#/components/Prediction/PredictionMarketsAccountTab/index.js';
 import { PredictionSingleChart } from '#/components/Prediction/PredictionSingleChart/index.js';
 import { SportEventDetailContent } from '#/components/Prediction/Sport/SportEventDetailContent.js';
@@ -89,6 +90,8 @@ export async function PredictionEventDetailContent({
                 <SportEventDetailContent event={event} locale={resolvedLocale} />
             ) : (
                 <PredictionContextProvider event={event} locale={resolvedLocale}>
+                    {/* Context-driven — uses the react-query-refreshed event from the provider. */}
+                    <PredictionEventWalletContextSetter />
                     <PredictionEventOverview />
                     <PredictionSingleChart />
                     {series?.recurrence ? <EventSeriesPills currentEvent={event} series={series} /> : null}

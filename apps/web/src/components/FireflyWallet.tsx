@@ -27,11 +27,17 @@ import type { Address } from 'viem';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import {
+    getContextualWalletPathForPathname,
+    getRegisteredContextualWalletPath,
+} from '#/helpers/contextualWalletPath.js';
 import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
+import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useAppKitAccounts } from '#/hooks/useAppKitAccounts.js';
 import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { captureFireflyWalletEvent } from '#/providers/telemetry/captureFireflyWalletEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
@@ -52,6 +58,7 @@ export function FireflyWallet() {
     const isOpen = useGlobalState.use.fireflyWalletIsOpen();
     const { isCreatedPrivyWallet } = useIsCreatedPrivyWallet();
     const pathname = usePathname();
+    const openFireflyWallet = useOpenFireflyWallet();
     const isAuthorized = useFireflyWalletStore((state) => state.isAuthorized);
     const setWallet = useFireflyWalletStore((state) => state.setWallet);
     const { updateFireflyWalletIsOpen, subscribeToWalletEvents } = useGlobalState();
@@ -280,6 +287,38 @@ export function FireflyWallet() {
         [resetDrawerPosition, updateFireflyWalletIsOpen],
     );
 
+    // FW-8151: the dock's open affordances are contextual entry points — on prediction/perps
+    // surfaces the wallet opens straight into the matching Prediction Profile, market order
+    // panel, or perps Buy/Long panel instead of whatever page it last rested on.
+    const isOpeningWalletRef = useRef(false);
+    const handleOpenWallet = useCallback(async () => {
+        // Re-entrancy guard: a second click while a cold-start auth wait is pending would send a
+        // second navigation (and its telemetry open event) for the same intent.
+        if (isOpeningWalletRef.current) return;
+        isOpeningWalletRef.current = true;
+
+        try {
+            let path: string | undefined;
+            try {
+                path = getContextualWalletPathForPathname(pathname) ?? getRegisteredContextualWalletPath();
+            } catch {
+                // The open itself must never be blocked by deep-link path computation.
+                path = undefined;
+            }
+
+            updateFireflyWalletIsOpen(true);
+            if (!path) return;
+            // Cold start: the wallet iframe may not have finished its Privy handshake yet.
+            if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
+            // Abandonment guard: the user (or the wallet-disabled-path effect) may have closed the
+            // wallet while we waited — don't force it back open with a stale navigation.
+            if (!useGlobalState.getState().fireflyWalletIsOpen) return;
+            openFireflyWallet({ path });
+        } finally {
+            isOpeningWalletRef.current = false;
+        }
+    }, [openFireflyWallet, pathname, updateFireflyWalletIsOpen]);
+
     if (!isLogin || !isCreatedPrivyWallet) return null;
 
     return (
@@ -325,9 +364,7 @@ export function FireflyWallet() {
                         onPointerUp={handleDrawerPointerUp}
                         onPointerCancel={resetDrawerPosition}
                         onClick={() => {
-                            if (!isOpen) {
-                                updateFireflyWalletIsOpen(true);
-                            }
+                            if (!isOpen) void handleOpenWallet();
                         }}
                     >
                         <span
@@ -401,7 +438,13 @@ export function FireflyWallet() {
                                 type="button"
                                 aria-label={isOpen ? 'Close Firefly Wallet' : 'Open Firefly Wallet'}
                                 className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg max-md:size-10"
-                                onClick={() => updateFireflyWalletIsOpen(!isOpen)}
+                                onClick={(event) => {
+                                    // stopPropagation: the peek header's onClick is also an open
+                                    // trigger — without this one click would navigate twice.
+                                    event.stopPropagation();
+                                    if (isOpen) updateFireflyWalletIsOpen(false);
+                                    else void handleOpenWallet();
+                                }}
                             >
                                 <ArrowLineDownIcon
                                     width={12}
@@ -431,7 +474,7 @@ export function FireflyWallet() {
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',
                         { 'lg:hidden': !isMiniWalletPath },
                     )}
-                    onClick={() => updateFireflyWalletIsOpen(true)}
+                    onClick={() => void handleOpenWallet()}
                 >
                     <WalletIcon />
                 </button>
