@@ -27,6 +27,15 @@ The landing page is ready.
 -->
 `,
 
+    tokenCard: `ETH is trading around $3,421, up about 2% on the day.
+
+<!-- firefly-ui
+\`\`\`@firefly/token-card
+{"coingecko_id":"ethereum","ref":"quote-1"}
+\`\`\`
+-->
+`,
+
     sandboxPreviewFormats: `A few files from the sandbox:
 
 <!-- firefly-ui

@@ -22,10 +22,12 @@ After `@dimensiondev/client-tools` is installed, each public tool is one JSON fi
 | ------------------------------ | -------------------------- | --------------------------- |
 | `schemas/sandbox-preview.json` | `@firefly/sandbox-preview` | `sandbox_preview`           |
 | `schemas/price-chart.json`     | `@firefly/price-chart`     | `crypto_quotes_latest`      |
+| `schemas/token-card.json`      | `@firefly/token-card`      | `crypto_quotes_latest`      |
 
 ```ts
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
 import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json';
+import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -129,6 +131,27 @@ The move is mostly ETF flow.
 ````
 
 Never put series points or prices in the payload. Bitcoin is `{"ticker":"BTC","id":"bitcoin"}`, not `id: "btc"`.
+
+### `@firefly/token-card`
+
+Compact token stat card — logo, name, ticker, price, 24h change, market cap, 24h volume, linking to the Firefly token detail page. No chart; emit `@firefly/price-chart` when the user wants the series. After `crypto_quotes_latest` succeeds, send **one** identity path:
+
+- CEX (listed coin): `coingecko_id` — the CoinGecko coin id, same value as `@firefly/price-chart`'s `id` and Firefly's `/token/cex/:id`. Bitcoin is `bitcoin`, Ether is `ethereum`.
+- DEX (on-chain token): `chain_id` (EVM chain id) **and** `address` (contract address).
+
+Send one path, not both. Optional `symbol` is a display fallback shown only until the API responds. The card fetches `/v2/token/single_token` or `/v1/dex/coin/detail` itself — never put price, market cap, or other market data in the payload.
+
+````markdown
+ETH is trading around $3,421, up about 2% on the day.
+
+<!-- firefly-ui
+```@firefly/token-card
+{"coingecko_id":"ethereum","ref":"<crypto_quotes_latest toolCallId>"}
+```
+-->
+````
+
+DEX token: `{"chain_id":8453,"address":"0x4200000000000000000000000000000000000006"}`.
 
 ## Add a new schema file
 

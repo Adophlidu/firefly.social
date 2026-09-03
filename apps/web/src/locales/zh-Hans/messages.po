@@ -1823,6 +1823,9 @@ msgstr "争议中"
 msgid "Empty list"
 msgstr "列表为空"
 
+msgid "Couldn’t load this token"
+msgstr ""
+
 msgid "No Airdrop Scam"
 msgstr "没有空投骗局"
 

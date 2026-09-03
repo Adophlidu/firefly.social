@@ -1,5 +1,6 @@
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json' with { type: 'json' };
 import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json' with { type: 'json' };
+import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json' with { type: 'json' };
 
 /** Agent instruction: at most four client-tool comments per turn. */
 export const MAX_CLIENT_TOOLS_PER_TURN = 4;
@@ -34,6 +35,7 @@ function catalogEntry(tool: ClientToolSchema): readonly [string, ClientToolSchem
 const CATALOG: ReadonlyMap<string, ClientToolSchema> = new Map([
     catalogEntry(priceChart),
     catalogEntry(sandboxPreview),
+    catalogEntry(tokenCard),
 ]);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

@@ -1,0 +1,214 @@
+'use client';
+
+import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
+import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
+import { Trans } from '@lingui/react/macro';
+import { type HTMLAttributes, memo, type ReactNode, useEffect, useState } from 'react';
+
+import type { TokenCardData, TokenCardTarget } from '#/tokenCardData.js';
+import { fetchTokenCard } from '#/tokenCardFetch.js';
+
+export type { TokenCardData, TokenCardTarget } from '#/tokenCardData.js';
+export { parseTokenCardPayload } from '#/tokenCardData.js';
+export { fetchTokenCard } from '#/tokenCardFetch.js';
+
+export interface TokenCardProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+    target: TokenCardTarget;
+    /** Skip the fetch and render this data directly (demos, tests). */
+    data?: TokenCardData;
+    /** Force the skeleton. */
+    pending?: boolean;
+    /** Force the error state. */
+    error?: boolean;
+}
+
+function TokenLogo({ src, symbol }: { src?: string; symbol: string }) {
+    const resource = useResourceFallback([src]);
+    const letter = symbol.slice(0, 1).toUpperCase() || '?';
+    const loading = !!resource.src && resource.loading;
+
+    return (
+        <span className="relative size-8 shrink-0">
+            {!resource.failed && resource.src ? (
+                // Coin logos come from CoinGecko via Firefly, not the Next image allowlist.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    src={resource.src}
+                    alt={symbol}
+                    className={classNames(
+                        'bg-secondary size-full rounded-full border object-cover',
+                        loading ? 'opacity-0' : null,
+                    )}
+                    onError={resource.onError}
+                    onLoad={resource.onLoad}
+                />
+            ) : null}
+            {loading ? (
+                <span className="bg-bg absolute inset-0 animate-pulse rounded-full border" />
+            ) : !resource.src || resource.failed ? (
+                <span className="bg-main text-primaryBottom absolute inset-0 flex items-center justify-center rounded-full border text-sm font-semibold">
+                    {letter}
+                </span>
+            ) : null}
+        </span>
+    );
+}
+
+function Stat({ label, value }: { label: ReactNode; value: string }) {
+    return (
+        <div className="flex min-w-0 flex-col gap-0.5">
+            <span className="text-second truncate text-xs leading-4">{label}</span>
+            <span className="text-main truncate text-sm leading-5 font-medium">{value}</span>
+        </div>
+    );
+}
+
+export const TokenCard = memo(function TokenCard({
+    target,
+    data: dataProp,
+    pending: pendingProp = false,
+    error: errorProp = false,
+    className,
+    ...rest
+}: TokenCardProps) {
+    const shouldFetch = dataProp === undefined;
+    const [reloadKey, setReloadKey] = useState(0);
+    const [state, setState] = useState<{ pending: boolean; data?: TokenCardData; error: boolean }>({
+        pending: shouldFetch,
+        error: false,
+    });
+
+    // Depend on the identity primitives, not the object literal ClientToolCard rebuilds each render.
+    const kind = target.kind;
+    const coingeckoId = target.kind === 'cex' ? target.coingeckoId : undefined;
+    const chainId = target.kind === 'dex' ? target.chainId : undefined;
+    const address = target.kind === 'dex' ? target.address : undefined;
+
+    useEffect(() => {
+        if (!shouldFetch) return;
+        const resolved: TokenCardTarget =
+            kind === 'cex'
+                ? { kind: 'cex', coingeckoId: coingeckoId! }
+                : { kind: 'dex', chainId: chainId!, address: address! };
+        const controller = new AbortController();
+        setState({ pending: true, error: false });
+        void fetchTokenCard(resolved, controller.signal).then(
+            (next) => {
+                setState({ pending: false, data: next ?? undefined, error: !next });
+            },
+            (fetchError: unknown) => {
+                if (fetchError instanceof DOMException && fetchError.name === 'AbortError') return;
+                setState({ pending: false, error: true });
+            },
+        );
+        return () => {
+            controller.abort();
+        };
+    }, [shouldFetch, reloadKey, kind, coingeckoId, chainId, address]);
+
+    const data = dataProp ?? state.data;
+    const pending = pendingProp || (shouldFetch && state.pending);
+    const error = errorProp || (shouldFetch && state.error);
+
+    const shellClass = classNames(
+        'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
+        className,
+    );
+
+    if (pending) {
+        return (
+            <div {...rest} className={classNames(shellClass, 'animate-pulse')}>
+                <div className="flex items-center gap-2">
+                    <span className="bg-bg size-8 shrink-0 rounded-full" />
+                    <span className="bg-bg h-4 w-24 rounded" />
+                </div>
+                <span className="bg-bg mt-3 block h-7 w-28 rounded" />
+                <div className="mt-3 flex gap-6">
+                    <span className="bg-bg h-8 w-20 rounded" />
+                    <span className="bg-bg h-8 w-20 rounded" />
+                </div>
+            </div>
+        );
+    }
+
+    if (error || !data) {
+        return (
+            <div {...rest} className={shellClass}>
+                <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
+                    <Trans>Couldn’t load this token</Trans>
+                    {shouldFetch ? (
+                        <ClickableButton
+                            className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
+                            onClick={() => setReloadKey((key) => key + 1)}
+                        >
+                            <Trans>Retry</Trans>
+                        </ClickableButton>
+                    ) : null}
+                </div>
+            </div>
+        );
+    }
+
+    const isUp = data.changePercent24h !== undefined ? data.changePercent24h >= 0 : undefined;
+    const price = data.priceUsd !== undefined ? (formatPrice(data.priceUsd) ?? '-') : '-';
+
+    return (
+        <a
+            {...rest}
+            href={data.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={classNames(shellClass, 'hover:border-main transition-colors')}
+        >
+            <div className="flex items-center gap-2">
+                <TokenLogo src={data.logo} symbol={data.symbol} />
+                <div className="flex min-w-0 items-baseline gap-1.5">
+                    <span className="text-main truncate text-base leading-5 font-bold">{data.name}</span>
+                    {data.symbol ? (
+                        <span className="text-second shrink-0 text-sm leading-5 uppercase">{data.symbol}</span>
+                    ) : null}
+                </div>
+                {data.rank ? (
+                    <span className="text-second bg-bg ml-auto shrink-0 rounded-md px-1.5 py-0.5 text-xs leading-4">
+                        #{data.rank}
+                    </span>
+                ) : null}
+            </div>
+
+            <div className="mt-3 flex items-center gap-2">
+                <span className="text-main text-2xl leading-7 font-bold">
+                    $<ShrankPrice shrank={price} />
+                </span>
+                {isUp === undefined ? null : (
+                    <span
+                        className={classNames(
+                            'flex items-center text-sm font-medium',
+                            isUp ? 'text-success' : 'text-fail',
+                        )}
+                    >
+                        <PriceArrow width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
+                        {Math.abs(data.changePercent24h ?? 0).toFixed(2)}%
+                    </span>
+                )}
+            </div>
+
+            {data.marketCapUsd !== undefined || data.volume24hUsd !== undefined || data.fdvUsd !== undefined ? (
+                <div className="mt-3 flex gap-6">
+                    {data.marketCapUsd !== undefined ? (
+                        <Stat label={<Trans>Market Cap</Trans>} value={formatMarketCap(data.marketCapUsd, 2, '$')} />
+                    ) : data.fdvUsd !== undefined ? (
+                        <Stat label={<Trans>FDV</Trans>} value={formatMarketCap(data.fdvUsd, 2, '$')} />
+                    ) : null}
+                    {data.volume24hUsd !== undefined ? (
+                        <Stat label={<Trans>24h Vol</Trans>} value={formatMarketCap(data.volume24hUsd, 2, '$')} />
+                    ) : null}
+                </div>
+            ) : null}
+        </a>
+    );
+});

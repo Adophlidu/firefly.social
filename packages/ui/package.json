@@ -79,6 +79,14 @@
         "./sortChatSessions": {
             "types": "./src/sortChatSessions.ts",
             "import": "./src/sortChatSessions.ts"
+        },
+        "./tokenCardData": {
+            "types": "./src/tokenCardData.ts",
+            "import": "./src/tokenCardData.ts"
+        },
+        "./tokenCardFetch": {
+            "types": "./src/tokenCardFetch.ts",
+            "import": "./src/tokenCardFetch.ts"
         }
     },
     "files": [

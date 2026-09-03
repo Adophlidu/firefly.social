@@ -85,6 +85,9 @@ msgstr "Últimos 7 días"
 msgid "Dismiss"
 msgstr "Descartar"
 
+msgid "FDV"
+msgstr ""
+
 msgid "Crypto Quotes"
 msgstr "Cotizaciones cripto"
 
@@ -174,6 +177,9 @@ msgstr "Pegatina"
 
 msgid "Sign in"
 msgstr "Iniciar sesión"
+
+msgid "Market Cap"
+msgstr ""
 
 msgid "Search Users"
 msgstr "Buscar usuarios"
@@ -371,6 +377,9 @@ msgstr "En disputa"
 
 msgid "Empty list"
 msgstr "Lista vacía"
+
+msgid "Couldn’t load this token"
+msgstr ""
 
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
@@ -1009,6 +1018,9 @@ msgstr "Cargando 1 habilidad"
 
 msgid "Completed"
 msgstr "Completado"
+
+msgid "24h Vol"
+msgstr ""
 
 msgid "Pin"
 msgstr "Fijar"

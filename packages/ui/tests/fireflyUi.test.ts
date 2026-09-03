@@ -66,6 +66,30 @@ describe('parseFireflyUiComment', () => {
     it('rejects a JSON array', () => {
         expect(parseFireflyUiComment(comment('@firefly/price-chart', '[]'))).toBeNull();
     });
+
+    it('parses a token-card payload (CEX and DEX paths)', () => {
+        expect(parseFireflyUiComment(comment('@firefly/token-card', '{"coingecko_id":"ethereum"}'))).toEqual({
+            name: '@firefly/token-card',
+            payload: { coingecko_id: 'ethereum' },
+        });
+        expect(
+            parseFireflyUiComment(
+                comment(
+                    '@firefly/token-card',
+                    '{"chain_id":8453,"address":"0x4200000000000000000000000000000000000006"}',
+                ),
+            ),
+        ).toEqual({
+            name: '@firefly/token-card',
+            payload: { chain_id: 8453, address: '0x4200000000000000000000000000000000000006' },
+        });
+    });
+
+    it('rejects a token-card payload with an unknown key', () => {
+        expect(
+            parseFireflyUiComment(comment('@firefly/token-card', '{"coingecko_id":"ethereum","price":1}')),
+        ).toBeNull();
+    });
 });
 
 describe('splitMarkdownWithClientTools', () => {

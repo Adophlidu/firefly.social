@@ -2,11 +2,13 @@
 
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
 import { SandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
+import { TokenCard } from '@dimensiondev/ui/TokenCard';
 import { useLingui } from '@lingui/react/macro';
 import { createContext, memo, type ReactNode, useContext } from 'react';
 
 import { parsePriceChartPayload } from '#/priceChartSeries.js';
 import { parseSandboxPreviewPayload, sandboxPreviewPageName } from '#/sandboxPreview.js';
+import { parseTokenCardPayload } from '#/tokenCardData.js';
 
 export interface ClientToolCardProps {
     name: string;
@@ -48,6 +50,12 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload }: Cl
         const parsed = parsePriceChartPayload(payload);
         if (!parsed) return null;
         return <PriceChartCard ticker={parsed.ticker} id={parsed.id} title={parsed.title} range={parsed.range} />;
+    }
+
+    if (name === '@firefly/token-card') {
+        const target = parseTokenCardPayload(payload);
+        if (!target) return null;
+        return <TokenCard target={target} />;
     }
 
     if (name === '@firefly/sandbox-preview') {

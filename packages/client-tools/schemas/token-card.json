@@ -1,0 +1,51 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/token-card",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["crypto_quotes_latest"],
+    "description": "Render a compact token stat card (logo, name, ticker, price, 24h change, market cap, 24h volume) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public token API; the payload carries only identity. Use the CEX path for a listed coin: coingecko_id (CoinGecko coin id, e.g. ethereum — the same id used by /token/cex/:id and @firefly/price-chart). Use the DEX path for an on-chain token: chain_id (EVM chain id) plus address (contract address). Send one path, not both. Optional symbol is a display fallback only. Prefer @firefly/price-chart when the user wants the chart; use @firefly/token-card for the key numbers.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/token-card/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "coingecko_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "CEX path. CoinGecko coin id (ethereum, bitcoin). Same id as /token/cex/:id and @firefly/price-chart. Bitcoin is bitcoin, Ether is ethereum — not BTC/ETH. Send this OR chain_id+address, not both."
+            },
+            "chain_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "DEX path. EVM chain id of the token contract (1 = Ethereum, 8453 = Base, …). Requires address."
+            },
+            "address": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^0x[a-fA-F0-9]{40}$",
+                "description": "DEX path. Token contract address on chain_id."
+            },
+            "symbol": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9.$-]{1,24}$",
+                "description": "Optional display ticker used only until the API responds (BTC, ETH)."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "crypto_quotes_latest toolCallId this token came from."
+            }
+        }
+    }
+}

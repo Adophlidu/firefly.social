@@ -82,6 +82,9 @@ msgstr "過去7日間"
 msgid "Dismiss"
 msgstr "閉じる"
 
+msgid "FDV"
+msgstr ""
+
 msgid "Crypto Quotes"
 msgstr "暗号資産相場"
 
@@ -164,6 +167,9 @@ msgstr "ステッカー"
 
 msgid "Sign in"
 msgstr "ログイン"
+
+msgid "Market Cap"
+msgstr ""
 
 msgid "Search Users"
 msgstr "ユーザーを検索"
@@ -340,6 +346,9 @@ msgstr "異議申し立て中"
 
 msgid "Empty list"
 msgstr "リストは空です"
+
+msgid "Couldn’t load this token"
+msgstr ""
 
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
@@ -909,6 +918,9 @@ msgstr "スキルを 1 件読み込み中"
 
 msgid "Completed"
 msgstr "完了"
+
+msgid "24h Vol"
+msgstr ""
 
 msgid "Pin"
 msgstr "ピン留め"

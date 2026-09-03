@@ -76,6 +76,9 @@ msgstr "Previous 7 Days"
 msgid "Dismiss"
 msgstr "Dismiss"
 
+msgid "FDV"
+msgstr "FDV"
+
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
 
@@ -156,6 +159,9 @@ msgstr "Sticker"
 
 msgid "Sign in"
 msgstr "Sign in"
+
+msgid "Market Cap"
+msgstr "Market Cap"
 
 msgid "Search Users"
 msgstr "Search Users"
@@ -314,6 +320,9 @@ msgstr "Disputed"
 
 msgid "Empty list"
 msgstr "Empty list"
+
+msgid "Couldn’t load this token"
+msgstr "Couldn’t load this token"
 
 msgid "Editing 1 file"
 msgstr "Editing 1 file"
@@ -829,6 +838,9 @@ msgstr "Loading 1 skill"
 
 msgid "Completed"
 msgstr "Completed"
+
+msgid "24h Vol"
+msgstr "24h Vol"
 
 msgid "Pin"
 msgstr "Pin"

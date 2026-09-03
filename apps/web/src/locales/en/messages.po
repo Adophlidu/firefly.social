@@ -1833,6 +1833,9 @@ msgstr "Disputed"
 msgid "Empty list"
 msgstr "Empty list"
 
+msgid "Couldn’t load this token"
+msgstr "Couldn’t load this token"
+
 msgid "No Airdrop Scam"
 msgstr "No Airdrop Scam"
 

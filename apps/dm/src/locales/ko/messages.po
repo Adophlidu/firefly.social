@@ -85,6 +85,9 @@ msgstr "지난 7일"
 msgid "Dismiss"
 msgstr "닫기"
 
+msgid "FDV"
+msgstr ""
+
 msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
 
@@ -173,6 +176,9 @@ msgstr "스티커"
 
 msgid "Sign in"
 msgstr "로그인"
+
+msgid "Market Cap"
+msgstr ""
 
 msgid "Search Users"
 msgstr "사용자 검색"
@@ -370,6 +376,9 @@ msgstr "분쟁 중"
 
 msgid "Empty list"
 msgstr "목록이 비어 있음"
+
+msgid "Couldn’t load this token"
+msgstr ""
 
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
@@ -999,6 +1008,9 @@ msgstr "스킬 1개 불러오는 중"
 
 msgid "Completed"
 msgstr "완료됨"
+
+msgid "24h Vol"
+msgstr ""
 
 msgid "Pin"
 msgstr "고정"

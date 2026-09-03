@@ -85,6 +85,9 @@ msgstr "過去 7 天"
 msgid "Dismiss"
 msgstr "關閉"
 
+msgid "FDV"
+msgstr ""
+
 msgid "Crypto Quotes"
 msgstr "加密行情"
 
@@ -173,6 +176,9 @@ msgstr "貼紙"
 
 msgid "Sign in"
 msgstr "登入"
+
+msgid "Market Cap"
+msgstr ""
 
 msgid "Search Users"
 msgstr "搜尋使用者"
@@ -370,6 +376,9 @@ msgstr "爭議中"
 
 msgid "Empty list"
 msgstr "清單為空"
+
+msgid "Couldn’t load this token"
+msgstr ""
 
 msgid "Editing 1 file"
 msgstr "正在編輯 1 個檔案"
@@ -999,6 +1008,9 @@ msgstr "正在載入 1 個技能"
 
 msgid "Completed"
 msgstr "已完成"
+
+msgid "24h Vol"
+msgstr ""
 
 msgid "Pin"
 msgstr "置頂"

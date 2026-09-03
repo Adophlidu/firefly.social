@@ -8,6 +8,13 @@ import {
     SimplePriceChartDemo,
 } from '#/components/catalog/product/client-tools/PriceChartCardDemo.js';
 import { CLIENT_TOOL_SAMPLES } from '#/components/catalog/product/client-tools/samples.js';
+import {
+    TokenCardDemo,
+    TokenCardDexDemo,
+    TokenCardErrorDemo,
+    TokenCardPendingDemo,
+    TokenCardStaticDemo,
+} from '#/components/catalog/product/client-tools/TokenCardDemo.js';
 
 export const clientToolsCategory: CatalogCategory = {
     slug: 'client-tools',
@@ -20,7 +27,7 @@ export const clientToolsCategory: CatalogCategory = {
             slug: 'client-tools',
             title: 'Overview',
             description:
-                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range, and the CoinGecko logo from /v2/token/single_token. @firefly/sandbox-preview mounts SandboxPreviewCard from an allowlisted https URL. Unknown names, extra keys, and invalid JSON render nothing.',
+                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range, and the CoinGecko logo from /v2/token/single_token. @firefly/token-card loads a compact token stat card from coingecko_id (CEX) or chain_id + address (DEX). @firefly/sandbox-preview mounts SandboxPreviewCard from an allowlisted https URL. Unknown names, extra keys, and invalid JSON render nothing.',
             examples: [
                 {
                     description:
@@ -55,6 +62,57 @@ export const clientToolsCategory: CatalogCategory = {
                     description: 'PDF, Markdown, and external files pick an icon and subtitle from kind + title.',
                     render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.sandboxPreviewFormats} />,
                     usage: `{"url":"https://example.vercel.run/report.pdf","kind":"pdf","title":"report.pdf"}`,
+                },
+            ],
+        },
+        {
+            slug: 'token-card',
+            title: 'Token Card',
+            description:
+                'Live @dimensiondev/ui/TokenCard — a compact token stat card (logo, name, ticker, price, 24h change, market cap, 24h volume) that links to the Firefly token detail page. The payload carries identity only: coingecko_id for a listed coin (CEX), or chain_id + address for an on-chain token (DEX). The card fetches /v2/token/single_token or /v1/dex/coin/detail itself. No chart — use @firefly/price-chart when the user wants the series.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment. Live ETH from Firefly, CEX path.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.tokenCard} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/token-card
+{"coingecko_id":"ethereum"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'cex',
+                    description: 'Live coin by CoinGecko id — same id as /token/cex/:id and @firefly/price-chart.',
+                    render: <TokenCardDemo />,
+                    usage: `import { TokenCard } from '@dimensiondev/ui/TokenCard';
+
+<TokenCard target={{ kind: 'cex', coingeckoId: 'ethereum' }} />`,
+                },
+                {
+                    label: 'dex',
+                    description: 'On-chain token by chain id + contract address (WETH on Base).',
+                    render: <TokenCardDexDemo />,
+                    usage: `<TokenCard target={{ kind: 'dex', chainId: 8453, address: '0x4200000000000000000000000000000000000006' }} />`,
+                },
+                {
+                    label: 'static',
+                    description: 'Pass data to skip the fetch (offline demo / server render).',
+                    render: <TokenCardStaticDemo />,
+                    usage: `<TokenCard target={{ kind: 'cex', coingeckoId: 'ethereum' }} data={tokenCardData} />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <TokenCardPendingDemo />,
+                    usage: `<TokenCard target={{ kind: 'cex', coingeckoId: 'ethereum' }} data={tokenCardData} pending />`,
+                },
+                {
+                    label: 'error',
+                    description:
+                        'Unsupported id — the request resolves empty and the card shows an error with a retry.',
+                    render: <TokenCardErrorDemo />,
+                    usage: `<TokenCard target={{ kind: 'cex', coingeckoId: 'unsupported-token-demo' }} />`,
                 },
             ],
         },

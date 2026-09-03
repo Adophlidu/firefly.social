@@ -9,11 +9,13 @@ File format: [`schemas/meta.schema.json`](./schemas/meta.schema.json). Agent ins
 ```ts
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
 import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json';
+import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
 ```
 
-`execution` is always `"client"` — do not dispatch these as server functions. `schema` is the model-facing payload (`additionalProperties: false`). Copy render fields from the `hydrateFrom` server-tool output (`url` + `kind` on sandbox-preview; `ticker` + CoinGecko `id` on price-chart).
+`execution` is always `"client"` — do not dispatch these as server functions. `schema` is the model-facing payload (`additionalProperties: false`). Copy identity fields from the `hydrateFrom` server-tool output (`url` + `kind` on sandbox-preview; `ticker` + CoinGecko `id` on price-chart; `coingecko_id` or `chain_id` + `address` on token-card). The card self-hydrates the rest.
 
 | File                           | Name                       | Hydrates from          |
 | ------------------------------ | -------------------------- | ---------------------- |
 | `schemas/sandbox-preview.json` | `@firefly/sandbox-preview` | `sandbox_preview`      |
 | `schemas/price-chart.json`     | `@firefly/price-chart`     | `crypto_quotes_latest` |
+| `schemas/token-card.json`      | `@firefly/token-card`      | `crypto_quotes_latest` |
