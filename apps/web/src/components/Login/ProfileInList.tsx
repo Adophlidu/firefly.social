@@ -2,10 +2,10 @@
 
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ProfileName } from '@dimensiondev/ui/ProfileName';
 import { Trans } from '@lingui/react/macro';
 
 import { ProfileAvatar, type ProfileAvatarProps } from '#/components/ProfileAvatar.js';
-import { ProfileName } from '#/components/ProfileName.js';
 import { Link } from '#/esm/Link.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';

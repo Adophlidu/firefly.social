@@ -7,6 +7,7 @@ import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { ProfileName } from '@dimensiondev/ui/ProfileName';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -20,7 +21,6 @@ import { LensAccountActions } from '#/app/[locale]/(settings)/components/LensAcc
 import { PrimaryButton } from '#/app/[locale]/(settings)/components/PrimaryButton.js';
 import { ErrorHandler } from '#/components/ErrorHandler.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
-import { ProfileName } from '#/components/ProfileName.js';
 import { openAndWaitForCloseDisconnectFireflyAccountModal } from '#/controllers/openDisconnectFireflyAccountModal.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { getSessionsFromStorageBySource } from '#/helpers/getSessionFromStorage.js';

@@ -1,4 +1,4 @@
-import { ActivityStatus, DefiUnitedTier, RestrictionType } from '@dimensiondev/enums';
+import { ActivityStatus, DefiUnitedTier, RestrictionType, Source } from '@dimensiondev/enums';
 import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
@@ -9,6 +9,7 @@ import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
+import { ProfileName } from '@dimensiondev/ui/ProfileName';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
@@ -116,6 +117,50 @@ export const dataDisplayCategory: CatalogCategory = {
                     usage: `<VerifyIcon className="size-4 text-[#FB3E5D]" /> {/* Lens */}
 <VerifyIcon className="size-4 text-[#855DCD]" /> {/* Farcaster */}
 <VerifyIcon className="size-4 text-twitterVerified" /> {/* Twitter / X */}`,
+                },
+            ],
+        },
+        {
+            slug: 'profile-name',
+            title: 'Profile Name',
+            description:
+                'Live @dimensiondev/ui/ProfileName — stacked display name (bold, truncated) over a handle. The handle is prefixed with "UID: " for a Firefly (profileSource) profile and "@" for every other source; it is hidden entirely when the handle is empty.',
+            examples: [
+                {
+                    render: (
+                        <div className="flex max-w-[220px] flex-col gap-3">
+                            <Swatch label="social handle">
+                                <ProfileName
+                                    profile={{
+                                        displayName: 'vitalik.eth',
+                                        handle: 'VitalikButerin',
+                                        profileSource: Source.Twitter,
+                                    }}
+                                />
+                            </Swatch>
+                            <Swatch label="Firefly (UID prefix)">
+                                <ProfileName
+                                    profile={{
+                                        displayName: 'Firefly User',
+                                        handle: '123456',
+                                        profileSource: Source.Firefly,
+                                    }}
+                                />
+                            </Swatch>
+                            <Swatch label="no handle">
+                                <ProfileName
+                                    profile={{
+                                        displayName: 'A very long display name that gets truncated',
+                                        handle: '',
+                                        profileSource: Source.Farcaster,
+                                    }}
+                                />
+                            </Swatch>
+                        </div>
+                    ),
+                    usage: `import { ProfileName } from '@dimensiondev/ui/ProfileName';
+
+<ProfileName profile={{ displayName, handle, profileSource }} />`,
                 },
             ],
         },
