@@ -149,7 +149,7 @@ export const clientToolsCategory: CatalogCategory = {
                     render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.predictionEvent} />,
                     usage: `<!-- firefly-ui
 \`\`\`@firefly/prediction-event
-{"platform":"polymarket","id":"will-it-rain-in-nyc-today"}
+{"platform":"polymarket","id":"presidential-election-winner-2028"}
 \`\`\`
 -->`,
                 },
@@ -166,7 +166,7 @@ export const clientToolsCategory: CatalogCategory = {
                     description:
                         'A grouped event — up to four sub-markets ranked by their Yes price. Links to ?type=multi.',
                     render: <PredictionEventFieldDemo />,
-                    usage: `<PredictionEventCard target={{ platform: 'polymarket', id: '2028-election', multi: true }} />`,
+                    usage: `<PredictionEventCard target={{ platform: 'polymarket', id: 'presidential-election-winner-2028', multi: true }} />`,
                 },
                 {
                     label: 'opinion',
@@ -200,7 +200,7 @@ export const clientToolsCategory: CatalogCategory = {
                     render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.predictionTrader} />,
                     usage: `<!-- firefly-ui
 \`\`\`@firefly/prediction-trader
-{"platform":"polymarket","address":"0x1234abcd1234abcd1234abcd1234abcd1234abcd"}
+{"platform":"polymarket","address":"0x204f72f35326db932158cba6adff0b9a1da95e14"}
 \`\`\`
 -->`,
                 },
@@ -246,11 +246,11 @@ export const clientToolsCategory: CatalogCategory = {
             examples: [
                 {
                     label: 'html comment',
-                    description: 'Canonical firefly-ui comment. Live article by Firefly id.',
+                    description: 'Canonical firefly-ui comment. Live Mirror article by Firefly id.',
                     render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.articleCard} />,
                     usage: `<!-- firefly-ui
 \`\`\`@firefly/article-card
-{"id":"<article id>"}
+{"id":"PRAG1TKu4T5lvTKTUJrdFkqnciA-OGGsnG01fOd_KEU"}
 \`\`\`
 -->`,
                 },

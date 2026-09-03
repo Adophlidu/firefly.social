@@ -1,20 +1,20 @@
 /** Markdown sources that mount client-tool cards from firefly-ui comments. */
 
 export const CLIENT_TOOL_SAMPLES = {
-    predictionEvent: `The market puts it around 60% right now.
+    predictionEvent: `Polymarket's 2028 field has a clear front-runner.
 
 <!-- firefly-ui
 \`\`\`@firefly/prediction-event
-{"platform":"polymarket","id":"will-it-rain-in-nyc-today","ref":"prediction-1"}
+{"platform":"polymarket","id":"presidential-election-winner-2028","ref":"prediction-1"}
 \`\`\`
 -->
 `,
 
-    predictionTrader: `This wallet is up about $48k on Polymarket this year.
+    predictionTrader: `This account is one of Polymarket's biggest all-time winners.
 
 <!-- firefly-ui
 \`\`\`@firefly/prediction-trader
-{"platform":"polymarket","address":"0x1234abcd1234abcd1234abcd1234abcd1234abcd","ref":"trader-1"}
+{"platform":"polymarket","address":"0x204f72f35326db932158cba6adff0b9a1da95e14","ref":"trader-1"}
 \`\`\`
 -->
 `,
@@ -23,7 +23,7 @@ export const CLIENT_TOOL_SAMPLES = {
 
 <!-- firefly-ui
 \`\`\`@firefly/article-card
-{"id":"endgame-eth-scaling","ref":"article-1"}
+{"id":"PRAG1TKu4T5lvTKTUJrdFkqnciA-OGGsnG01fOd_KEU","ref":"article-1"}
 \`\`\`
 -->
 `,

@@ -61,7 +61,10 @@ export const PredictionEventBinaryDemo = memo(function PredictionEventBinaryDemo
 export const PredictionEventFieldDemo = memo(function PredictionEventFieldDemo() {
     return (
         <div className="w-full max-w-lg">
-            <PredictionEventCard target={{ platform: 'polymarket', id: '2028-election', multi: true }} data={FIELD} />
+            <PredictionEventCard
+                target={{ platform: 'polymarket', id: 'presidential-election-winner-2028', multi: true }}
+                data={FIELD}
+            />
         </div>
     );
 });
