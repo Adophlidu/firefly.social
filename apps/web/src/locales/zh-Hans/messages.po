@@ -395,6 +395,9 @@ msgstr "{count}秒"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
+msgid "Couldn’t load this trader"
+msgstr ""
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "排名 #{0}"
@@ -1692,6 +1695,9 @@ msgstr "1 天"
 msgid "Reposted"
 msgstr "转发了"
 
+msgid "Win rate"
+msgstr ""
+
 msgid "Failed to update profile."
 msgstr "更新个人资料失败。"
 
@@ -2192,6 +2198,9 @@ msgstr "取消收藏投票失败。"
 
 msgid "Whitelist function"
 msgstr "白名单功能"
+
+msgid "Traded"
+msgstr ""
 
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
@@ -6108,6 +6117,9 @@ msgstr "设置为主账号"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
+
+msgid "Return"
+msgstr ""
 
 msgid "Firefly Mobile"
 msgstr "Firefly 移动端"

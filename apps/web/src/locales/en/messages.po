@@ -397,6 +397,9 @@ msgstr "{count}s"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 
+msgid "Couldn’t load this trader"
+msgstr "Couldn’t load this trader"
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "Rank #{0}"
@@ -1701,6 +1704,9 @@ msgstr "1D"
 msgid "Reposted"
 msgstr "Reposted"
 
+msgid "Win rate"
+msgstr "Win rate"
+
 msgid "Failed to update profile."
 msgstr "Failed to update profile."
 
@@ -2203,6 +2209,9 @@ msgstr "Failed to un-bookmark snapshot."
 
 msgid "Whitelist function"
 msgstr "Whitelist function"
+
+msgid "Traded"
+msgstr "Traded"
 
 msgid "Sign in via Firefly App"
 msgstr "Sign in via Firefly App"
@@ -6145,6 +6154,9 @@ msgstr "Set as primary account"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+
+msgid "Return"
+msgstr "Return"
 
 msgid "Firefly Mobile"
 msgstr "Firefly Mobile"

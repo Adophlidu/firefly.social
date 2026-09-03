@@ -16,6 +16,9 @@ msgstr ""
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Updated todos"
 msgstr "To-do を更新しました"
 
@@ -75,6 +78,9 @@ msgstr "展開"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
+
+msgid "Couldn’t load this trader"
+msgstr ""
 
 msgid "Previous 7 Days"
 msgstr "過去7日間"
@@ -317,6 +323,9 @@ msgstr "Cast を取得"
 msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
 
+msgid "Win rate"
+msgstr ""
+
 msgid "FINAL"
 msgstr "FINAL"
 
@@ -418,6 +427,9 @@ msgstr "ユーザー名を空にすることはできません"
 
 msgid "Bash"
 msgstr "Bash"
+
+msgid "Traded"
+msgstr ""
 
 msgid "Live site"
 msgstr "公開サイト"
@@ -848,6 +860,9 @@ msgstr ""
 msgid "24H"
 msgstr ""
 
+msgid "PnL"
+msgstr ""
+
 msgid "Image Context"
 msgstr "画像コンテキスト"
 
@@ -1092,6 +1107,9 @@ msgstr "火"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
+
+msgid "Return"
+msgstr ""
 
 msgid "Cancelled"
 msgstr "キャンセル済み"

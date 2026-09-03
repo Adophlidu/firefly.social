@@ -18,18 +18,20 @@ Closed catalog. Unknown `@firefly/…` names are ignored. Do not invent names.
 
 After `@dimensiondev/client-tools` is installed, each public tool is one JSON file in `schemas/`, named after the tool id without the `@firefly/` prefix:
 
-| File                             | `name`                      | Call this server tool first |
-| -------------------------------- | --------------------------- | --------------------------- |
-| `schemas/sandbox-preview.json`   | `@firefly/sandbox-preview`  | `sandbox_preview`           |
-| `schemas/price-chart.json`       | `@firefly/price-chart`      | `crypto_quotes_latest`      |
-| `schemas/token-card.json`        | `@firefly/token-card`       | `crypto_quotes_latest`      |
-| `schemas/prediction-event.json`  | `@firefly/prediction-event` | `prediction_events_search`  |
+| File                             | `name`                       | Call this server tool first |
+| -------------------------------- | ---------------------------- | --------------------------- |
+| `schemas/sandbox-preview.json`   | `@firefly/sandbox-preview`   | `sandbox_preview`           |
+| `schemas/price-chart.json`       | `@firefly/price-chart`       | `crypto_quotes_latest`      |
+| `schemas/token-card.json`        | `@firefly/token-card`        | `crypto_quotes_latest`      |
+| `schemas/prediction-event.json`  | `@firefly/prediction-event`  | `prediction_events_search`  |
+| `schemas/prediction-trader.json` | `@firefly/prediction-trader` | `prediction_traders_search` |
 
 ```ts
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
 import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json';
 import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
 import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json';
+import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -171,6 +173,22 @@ The market gives it about a 62% chance.
 <!-- firefly-ui
 ```@firefly/prediction-event
 {"platform":"polymarket","id":"will-it-rain-in-nyc-today","ref":"<prediction_events_search toolCallId>"}
+```
+-->
+````
+
+### `@firefly/prediction-trader`
+
+Compact prediction-market trader card — avatar, name, wallet, all-time PnL, and win rate (Polymarket) or lifetime volume (Opinion), linking to the Firefly trader profile. After a prediction trader lookup succeeds, copy `platform` (`polymarket` | `opinion`) and `address` (the trader's `0x…` wallet, same value as `/polymarket/profile/:address` and `/opinion/profile/:address`).
+
+The card fetches `/v1/polymarket/profile/info` or `/v1/bets/portfolio` itself — never put PnL, win rate, or volume in the payload. Do not guess an address.
+
+````markdown
+This wallet is up about $48k on Polymarket this year.
+
+<!-- firefly-ui
+```@firefly/prediction-trader
+{"platform":"polymarket","address":"0x1234abcd1234abcd1234abcd1234abcd1234abcd","ref":"<lookup toolCallId>"}
 ```
 -->
 ````

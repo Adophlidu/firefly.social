@@ -10,6 +10,15 @@ export const CLIENT_TOOL_SAMPLES = {
 -->
 `,
 
+    predictionTrader: `This wallet is up about $48k on Polymarket this year.
+
+<!-- firefly-ui
+\`\`\`@firefly/prediction-trader
+{"platform":"polymarket","address":"0x1234abcd1234abcd1234abcd1234abcd1234abcd","ref":"trader-1"}
+\`\`\`
+-->
+`,
+
     overview: `ETH is about $3,421, up 4.2% over 7 days.
 
 <!-- firefly-ui

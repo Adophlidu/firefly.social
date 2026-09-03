@@ -108,6 +108,27 @@ describe('parseFireflyUiComment', () => {
         ).toBeNull();
         expect(parseFireflyUiComment(comment('@firefly/prediction-event', '{"platform":"opinion"}'))).toBeNull();
     });
+
+    it('parses a prediction-trader payload', () => {
+        const address = '0x1234abcd1234abcd1234abcd1234abcd1234abcd';
+        expect(
+            parseFireflyUiComment(
+                comment('@firefly/prediction-trader', `{"platform":"polymarket","address":"${address}"}`),
+            ),
+        ).toEqual({
+            name: '@firefly/prediction-trader',
+            payload: { platform: 'polymarket', address },
+        });
+    });
+
+    it('rejects a prediction-trader payload with an unknown key or missing address', () => {
+        expect(
+            parseFireflyUiComment(
+                comment('@firefly/prediction-trader', '{"platform":"opinion","address":"0x0","x":1}'),
+            ),
+        ).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/prediction-trader', '{"platform":"opinion"}'))).toBeNull();
+    });
 });
 
 describe('splitMarkdownWithClientTools', () => {

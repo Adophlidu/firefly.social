@@ -16,6 +16,9 @@ msgstr ""
 msgid "Checking 1 market"
 msgstr "正在查看 1 个市场"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Updated todos"
 msgstr "已更新待办"
 
@@ -75,6 +78,9 @@ msgstr "展开"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
+
+msgid "Couldn’t load this trader"
+msgstr ""
 
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
@@ -317,6 +323,9 @@ msgstr "获取 Cast"
 msgid "Queried 1 social network"
 msgstr "已查询 1 个社交网络"
 
+msgid "Win rate"
+msgstr ""
+
 msgid "FINAL"
 msgstr "已结束"
 
@@ -418,6 +427,9 @@ msgstr "名称不可以为空"
 
 msgid "Bash"
 msgstr "Bash"
+
+msgid "Traded"
+msgstr ""
 
 msgid "Live site"
 msgstr "线上站点"
@@ -848,6 +860,9 @@ msgstr ""
 msgid "24H"
 msgstr ""
 
+msgid "PnL"
+msgstr ""
+
 msgid "Image Context"
 msgstr "图像上下文"
 
@@ -1092,6 +1107,9 @@ msgstr "二"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
+
+msgid "Return"
+msgstr ""
 
 msgid "Cancelled"
 msgstr "已取消"

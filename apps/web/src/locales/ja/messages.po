@@ -395,6 +395,9 @@ msgstr "{count}秒"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
+msgid "Couldn’t load this trader"
+msgstr ""
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "ランキング #{0}"
@@ -1692,6 +1695,9 @@ msgstr "1日"
 msgid "Reposted"
 msgstr "リポストしました"
 
+msgid "Win rate"
+msgstr ""
+
 msgid "Failed to update profile."
 msgstr "プロフィールの更新に失敗しました。"
 
@@ -2192,6 +2198,9 @@ msgstr "Snapshot のブックマーク解除に失敗しました。"
 
 msgid "Whitelist function"
 msgstr "ホワイトリスト機能"
+
+msgid "Traded"
+msgstr ""
 
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
@@ -6108,6 +6117,9 @@ msgstr "プライマリアカウントに設定"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
+
+msgid "Return"
+msgstr ""
 
 msgid "Firefly Mobile"
 msgstr "Firefly モバイル"

@@ -103,7 +103,12 @@ function toStr(value: unknown): string {
 }
 
 /** Map `/v1/polymarket/event/detail` onto the compact card shape. */
-export function parsePolymarketEvent(raw: unknown, id: string, multi: boolean, siteUrl: string): PredictionEventCardData | null {
+export function parsePolymarketEvent(
+    raw: unknown,
+    id: string,
+    multi: boolean,
+    siteUrl: string,
+): PredictionEventCardData | null {
     const data = unwrapFireflyData(raw);
     if (!isPlainObject(data) || 'error' in data) return null;
 
@@ -147,7 +152,12 @@ export function parsePolymarketEvent(raw: unknown, id: string, multi: boolean, s
 }
 
 /** Map `/v1/opinion/market/detail` (`.result.data`) onto the compact card shape. */
-export function parseOpinionEvent(raw: unknown, id: string, multi: boolean, siteUrl: string): PredictionEventCardData | null {
+export function parseOpinionEvent(
+    raw: unknown,
+    id: string,
+    multi: boolean,
+    siteUrl: string,
+): PredictionEventCardData | null {
     let detail = unwrapFireflyData(raw);
     // Opinion nests the payload one more level: { errno, result: { data } }.
     if (isPlainObject(detail) && isPlainObject(detail.result) && isPlainObject(detail.result.data)) {

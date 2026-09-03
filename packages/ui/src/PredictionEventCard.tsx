@@ -13,11 +13,7 @@ import { type HTMLAttributes, memo, useEffect, useState } from 'react';
 import type { PredictionEventCardData, PredictionEventTarget } from '#/predictionEventData.js';
 import { fetchPredictionEvent } from '#/predictionEventFetch.js';
 
-export type {
-    PredictionEventCardData,
-    PredictionEventTarget,
-    PredictionOutcome,
-} from '#/predictionEventData.js';
+export type { PredictionEventCardData, PredictionEventTarget, PredictionOutcome } from '#/predictionEventData.js';
 export { parsePredictionEventPayload } from '#/predictionEventData.js';
 export { fetchPredictionEvent } from '#/predictionEventFetch.js';
 

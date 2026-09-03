@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
+import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
 import { SandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
 import { TokenCard } from '@dimensiondev/ui/TokenCard';
@@ -8,6 +9,7 @@ import { useLingui } from '@lingui/react/macro';
 import { createContext, memo, type ReactNode, useContext } from 'react';
 
 import { parsePredictionEventPayload } from '#/predictionEventData.js';
+import { parsePredictionTraderPayload } from '#/predictionTraderData.js';
 import { parsePriceChartPayload } from '#/priceChartSeries.js';
 import { parseSandboxPreviewPayload, sandboxPreviewPageName } from '#/sandboxPreview.js';
 import { parseTokenCardPayload } from '#/tokenCardData.js';
@@ -64,6 +66,12 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload }: Cl
         const target = parsePredictionEventPayload(payload);
         if (!target) return null;
         return <PredictionEventCard target={target} />;
+    }
+
+    if (name === '@firefly/prediction-trader') {
+        const target = parsePredictionTraderPayload(payload);
+        if (!target) return null;
+        return <PredictionTraderCard target={target} />;
     }
 
     if (name === '@firefly/sandbox-preview') {

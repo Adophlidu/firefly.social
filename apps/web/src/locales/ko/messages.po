@@ -395,6 +395,9 @@ msgstr "{count}초"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
+msgid "Couldn’t load this trader"
+msgstr ""
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "순위 #{0}"
@@ -1692,6 +1695,9 @@ msgstr "1일"
 msgid "Reposted"
 msgstr "리포스트함"
 
+msgid "Win rate"
+msgstr ""
+
 msgid "Failed to update profile."
 msgstr "프로필 업데이트에 실패했습니다."
 
@@ -2192,6 +2198,9 @@ msgstr "스냅샷 북마크 해제에 실패했습니다."
 
 msgid "Whitelist function"
 msgstr "화이트리스트 기능"
+
+msgid "Traded"
+msgstr ""
 
 msgid "Sign in via Firefly App"
 msgstr "Firefly 앱으로 로그인"
@@ -6108,6 +6117,9 @@ msgstr "기본 계정으로 설정"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
+
+msgid "Return"
+msgstr ""
 
 msgid "Firefly Mobile"
 msgstr "Firefly 모바일"

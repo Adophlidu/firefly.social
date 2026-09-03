@@ -50,7 +50,10 @@ const OPINION: PredictionEventCardData = {
 export const PredictionEventBinaryDemo = memo(function PredictionEventBinaryDemo() {
     return (
         <div className="w-full max-w-lg">
-            <PredictionEventCard target={{ platform: 'polymarket', id: 'will-it-rain-in-nyc-today', multi: false }} data={BINARY} />
+            <PredictionEventCard
+                target={{ platform: 'polymarket', id: 'will-it-rain-in-nyc-today', multi: false }}
+                data={BINARY}
+            />
         </div>
     );
 });

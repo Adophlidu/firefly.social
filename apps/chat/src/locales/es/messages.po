@@ -17,6 +17,9 @@ msgstr ""
 msgid "Checking 1 market"
 msgstr "Consultando 1 mercado"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Updated todos"
 msgstr "Tareas actualizadas"
 
@@ -76,6 +79,9 @@ msgstr "Expandir"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
+
+msgid "Couldn’t load this trader"
+msgstr ""
 
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
@@ -319,6 +325,9 @@ msgstr "Obtener Cast"
 msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
 
+msgid "Win rate"
+msgstr ""
+
 msgid "FINAL"
 msgstr "FINAL"
 
@@ -420,6 +429,9 @@ msgstr "Nombre de usuario no debe estar vacío"
 
 msgid "Bash"
 msgstr "Bash"
+
+msgid "Traded"
+msgstr ""
 
 msgid "Live site"
 msgstr "Sitio en vivo"
@@ -857,6 +869,9 @@ msgstr ""
 msgid "24H"
 msgstr ""
 
+msgid "PnL"
+msgstr ""
+
 msgid "Image Context"
 msgstr "Contexto de imagen"
 
@@ -1103,6 +1118,9 @@ msgstr "Mar"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
+
+msgid "Return"
+msgstr ""
 
 msgid "Cancelled"
 msgstr "Cancelado"

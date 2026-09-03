@@ -19,6 +19,9 @@ msgstr "마켓 1개 확인 중"
 msgid "Refunded"
 msgstr "환불됨"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Updated todos"
 msgstr "할 일을 업데이트함"
 
@@ -78,6 +81,9 @@ msgstr "펼치기"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
+
+msgid "Couldn’t load this trader"
+msgstr ""
 
 msgid "Previous 7 Days"
 msgstr "지난 7일"
@@ -350,6 +356,9 @@ msgstr "Cast 가져오기"
 msgid "Queried 1 social network"
 msgstr "소셜 네트워크 1개를 조회함"
 
+msgid "Win rate"
+msgstr ""
+
 msgid "Unmuted {displayHandle}"
 msgstr ""
 
@@ -472,6 +481,9 @@ msgstr "사용자 이름은 비워 둘 수 없습니다"
 
 msgid "Bash"
 msgstr "Bash"
+
+msgid "Traded"
+msgstr ""
 
 msgid "Live site"
 msgstr "라이브 사이트"
@@ -956,6 +968,9 @@ msgstr ""
 msgid "24H"
 msgstr "24시간"
 
+msgid "PnL"
+msgstr ""
+
 msgid "Image Context"
 msgstr "이미지 컨텍스트"
 
@@ -1232,6 +1247,9 @@ msgstr "메시지를 불러올 수 없습니다"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
+
+msgid "Return"
+msgstr ""
 
 msgid "Cancelled"
 msgstr "취소됨"

@@ -76,6 +76,14 @@
             "types": "./src/predictionEventFetch.ts",
             "import": "./src/predictionEventFetch.ts"
         },
+        "./predictionTraderData": {
+            "types": "./src/predictionTraderData.ts",
+            "import": "./src/predictionTraderData.ts"
+        },
+        "./predictionTraderFetch": {
+            "types": "./src/predictionTraderFetch.ts",
+            "import": "./src/predictionTraderFetch.ts"
+        },
         "./sandboxPreview": {
             "types": "./src/sandboxPreview.ts",
             "import": "./src/sandboxPreview.ts"

@@ -8,6 +8,13 @@ import {
     PredictionEventPendingDemo,
 } from '#/components/catalog/product/client-tools/PredictionEventCardDemo.js';
 import {
+    PredictionTraderDownDemo,
+    PredictionTraderErrorDemo,
+    PredictionTraderOpinionDemo,
+    PredictionTraderPendingDemo,
+    PredictionTraderPolymarketDemo,
+} from '#/components/catalog/product/client-tools/PredictionTraderCardDemo.js';
+import {
     PriceChartCardDemo,
     PriceChartCardDownDemo,
     PriceChartCardEmptyDemo,
@@ -150,7 +157,8 @@ export const clientToolsCategory: CatalogCategory = {
                 },
                 {
                     label: 'candidate field',
-                    description: 'A grouped event — up to four sub-markets ranked by their Yes price. Links to ?type=multi.',
+                    description:
+                        'A grouped event — up to four sub-markets ranked by their Yes price. Links to ?type=multi.',
                     render: <PredictionEventFieldDemo />,
                     usage: `<PredictionEventCard target={{ platform: 'polymarket', id: '2028-election', multi: true }} />`,
                 },
@@ -171,6 +179,56 @@ export const clientToolsCategory: CatalogCategory = {
                     description: 'Unknown slug — the request resolves empty and the card shows an error with a retry.',
                     render: <PredictionEventErrorDemo />,
                     usage: `<PredictionEventCard target={{ platform: 'polymarket', id: 'unsupported-demo-slug', multi: false }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'prediction-trader',
+            title: 'Prediction Trader',
+            description:
+                'Live @dimensiondev/ui/PredictionTraderCard — a compact trader card (avatar, name, wallet, all-time PnL, and win rate on Polymarket or lifetime volume on Opinion) that links to the Firefly trader profile. The payload carries identity only: platform (polymarket | opinion) + address (0x wallet). The card fetches /v1/polymarket/profile/info or /v1/bets/portfolio itself. PnL is green above zero, red below.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment. Live Polymarket trader by wallet.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.predictionTrader} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/prediction-trader
+{"platform":"polymarket","address":"0x1234abcd1234abcd1234abcd1234abcd1234abcd"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'polymarket',
+                    description: 'PnL, return, win rate and positions traded — a trader in profit.',
+                    render: <PredictionTraderPolymarketDemo />,
+                    usage: `import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
+
+<PredictionTraderCard target={{ platform: 'polymarket', address: '0x…' }} />`,
+                },
+                {
+                    label: 'in the red',
+                    description: 'Same card, negative PnL and return render in red.',
+                    render: <PredictionTraderDownDemo />,
+                    usage: `<PredictionTraderCard target={{ platform: 'polymarket', address: '0x…' }} />`,
+                },
+                {
+                    label: 'opinion',
+                    description: 'Firefly Opinion trader — PnL and lifetime volume, opinion badge and deep link.',
+                    render: <PredictionTraderOpinionDemo />,
+                    usage: `<PredictionTraderCard target={{ platform: 'opinion', address: '0x…' }} />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <PredictionTraderPendingDemo />,
+                    usage: `<PredictionTraderCard target={{ platform: 'polymarket', address: '0x…' }} data={data} pending />`,
+                },
+                {
+                    label: 'error',
+                    description: 'Zero address — the request resolves empty and the card shows an error with a retry.',
+                    render: <PredictionTraderErrorDemo />,
+                    usage: `<PredictionTraderCard target={{ platform: 'polymarket', address: '0x0000…0000' }} />`,
                 },
             ],
         },
