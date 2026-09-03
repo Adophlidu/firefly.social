@@ -2,6 +2,7 @@
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -10,7 +11,6 @@ import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
 import type { Components } from 'react-markdown';
 
-import { Avatar } from '#/components/Avatar.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

@@ -3,6 +3,7 @@
 import UserIcon from '@dimensiondev/assets/user.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -10,7 +11,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';

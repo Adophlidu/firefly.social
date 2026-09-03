@@ -1,9 +1,9 @@
 import { Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import type { HTMLProps } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Image } from '#/components/Image.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { FireflyAccountProfile } from '#/providers/types/Firefly.js';

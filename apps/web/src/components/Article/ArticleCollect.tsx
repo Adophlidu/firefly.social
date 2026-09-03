@@ -4,6 +4,7 @@ import CollectFillIcon from '@dimensiondev/assets/collect-fill.svg';
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { ArticlePlatform, MintStatus } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -16,7 +17,6 @@ import { useChains, useConnection } from 'wagmi';
 import { sendTransaction } from 'wagmi/actions';
 
 import { MintParamsPanel } from '#/components/Article/MintParamsPanel.js';
-import { Avatar } from '#/components/Avatar.js';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';

@@ -43,7 +43,7 @@ vi.mock('#/components/NotLoginFallback.js', () => ({
     NotLoginFallback: () => createElement('div', { 'data-testid': 'not-login-fallback' }),
 }));
 
-vi.mock('#/components/Avatar.js', () => ({
+vi.mock('@dimensiondev/ui/Avatar', () => ({
     Avatar: () => createElement('div', { 'data-testid': 'avatar' }),
 }));
 

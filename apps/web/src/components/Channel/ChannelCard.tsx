@@ -4,11 +4,11 @@ import { useRouter } from '@bprogress/next';
 import LikeIcon from '@dimensiondev/assets/heart.svg';
 import UserIcon from '@dimensiondev/assets/user.svg';
 import { Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MouseEvent, useCallback } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ToggleFollowChannelButton } from '#/components/Channel/ToggleFollowChannelButton.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

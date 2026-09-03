@@ -4,6 +4,7 @@ import EditIcon from '@dimensiondev/assets/edit.svg';
 import LogoutIcon from '@dimensiondev/assets/log-out.svg';
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -11,7 +12,6 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 
-import { Avatar } from '#/components/Avatar.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { openEditFireflyProfileModal } from '#/controllers/openEditFireflyProfileModal.js';
 import { openLogoutModal } from '#/controllers/openLogoutModal.js';

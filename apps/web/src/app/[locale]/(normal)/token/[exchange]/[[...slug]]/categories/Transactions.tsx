@@ -3,6 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
@@ -14,7 +15,6 @@ import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next
 import { type HTMLProps, memo, Suspense, useCallback, useContext, useMemo, useState, useTransition } from 'react';
 
 import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
-import { Avatar } from '#/components/Avatar.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapTimeline, type SwapTimelineProps } from '#/components/Swap/SwapTimeline.js';

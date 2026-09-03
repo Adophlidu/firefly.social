@@ -1,13 +1,13 @@
 'use client';
 
 import { ArticlePlatform } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { memo, useCallback } from 'react';
 
 import { ArticleMoreAction } from '#/components/Actions/ArticleMore.js';
 import { ActivityCellHeader } from '#/components/ActivityCell/ActivityCellHeader.js';
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { SignedIn } from '#/components/SignedIn.js';
 import { getArticleAuthorTarget, getArticleAuthorUrl } from '#/helpers/getArticleAuthorUrl.js';

@@ -2,6 +2,7 @@
 
 import { SnapshotState, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { SnapshotApprovalChoices } from '@dimensiondev/ui/SnapshotApprovalChoices';
 import { SnapshotCard } from '@dimensiondev/ui/SnapshotCard';
 import { SnapshotQuadraticChoices } from '@dimensiondev/ui/SnapshotQuadraticChoices';
@@ -18,7 +19,6 @@ import urlcat from 'urlcat';
 import { getAddress } from 'viem';
 import { useConnection } from 'wagmi';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { Link } from '#/components/Link.js';
 import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';

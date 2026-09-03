@@ -5,6 +5,7 @@ import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -15,7 +16,6 @@ import { useQueries } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { useState } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';

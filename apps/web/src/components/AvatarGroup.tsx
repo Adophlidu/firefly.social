@@ -1,9 +1,9 @@
 'use client';
 
+import { Avatar, type AvatarProps } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps } from 'react';
 
-import { Avatar, type AvatarProps } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';

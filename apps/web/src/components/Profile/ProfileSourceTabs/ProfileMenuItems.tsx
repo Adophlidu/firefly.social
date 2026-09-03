@@ -4,6 +4,7 @@ import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMount } from '@dimensiondev/hooks/useMount';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { MenuItem } from '@headlessui/react';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import { useState } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { SourceIcon } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';

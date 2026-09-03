@@ -1,6 +1,7 @@
 'use client';
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { anySignal } from '@dimensiondev/utils/anySignal';
@@ -10,7 +11,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { Link } from '#/esm/Link.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';

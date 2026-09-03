@@ -2,6 +2,7 @@
 
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { mainnet } from 'viem/chains';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { HyperliquidProfileCard } from '#/components/Perps/HyperliquidProfileCard.js';

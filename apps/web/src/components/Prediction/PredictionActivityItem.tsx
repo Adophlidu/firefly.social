@@ -1,5 +1,6 @@
 import { Source, WalletProfileCategory } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
@@ -9,7 +10,6 @@ import { first } from 'lodash-es';
 import { memo, useCallback, useRef } from 'react';
 import type { Address } from 'viem';
 
-import { Avatar } from '#/components/Avatar.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Link } from '#/components/Link.js';
 import { PredictionActivityAction } from '#/components/Prediction/PredictionActivityAction.js';

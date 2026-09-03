@@ -1,4 +1,5 @@
 import { RelatedWalletSource, Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Indicator } from '@dimensiondev/ui/Indicator';
 import { Player } from '@dimensiondev/ui/Player';
@@ -24,25 +25,41 @@ export const mediaIconsCategory: CatalogCategory = {
         {
             slug: 'avatar',
             title: 'Avatar',
-            referenceOnly: true,
             description:
-                'Style reference only — Avatar is out of scope for @dimensiondev/ui (real Image/CDN/hook coupling, see #9745). rounded-full bg-secondary object-cover — bg-secondary is the real fallback background.',
+                'Live @dimensiondev/ui/Avatar — a fixed-size rounded avatar with a resilient src fallback chain (CDN-optimized src → raw src → firefly default avatar → a bg-secondary CSS circle when every candidate fails). Rewrites imgur and cdn.stamp.fyi/avatar/eth: URLs; the default avatar follows the OS colour scheme.',
             examples: [
                 {
                     render: (
                         <>
                             <Swatch label="24px">
-                                <span className="block size-6 rounded-full bg-secondary" />
+                                <Avatar
+                                    size={24}
+                                    alt=""
+                                    src="https://cdn.stamp.fyi/avatar/eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                                />
                             </Swatch>
                             <Swatch label="40px">
-                                <span className="block size-10 rounded-full bg-secondary" />
+                                <Avatar
+                                    size={40}
+                                    alt=""
+                                    src="https://cdn.stamp.fyi/avatar/eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                                />
                             </Swatch>
                             <Swatch label="64px">
-                                <span className="block size-16 rounded-full bg-secondary" />
+                                <Avatar
+                                    size={64}
+                                    alt=""
+                                    src="https://cdn.stamp.fyi/avatar/eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                                />
+                            </Swatch>
+                            <Swatch label="empty (CSS circle)">
+                                <Avatar size={40} alt="" src="" fallbackUrl="" />
                             </Swatch>
                         </>
                     ),
-                    usage: `<img src={avatarUrl} className="size-10 rounded-full bg-secondary object-cover" alt="" />`,
+                    usage: `import { Avatar } from '@dimensiondev/ui/Avatar';
+
+<Avatar size={40} src={profile.pfp} alt={profile.handle} />`,
                 },
             ],
         },

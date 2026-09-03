@@ -2,6 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -10,7 +11,6 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

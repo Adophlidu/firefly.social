@@ -1,11 +1,11 @@
 'use client';
 
 import { Source, WalletProfileCategory } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { Link } from '#/esm/Link.js';
 import { formatHolderPercentage, formatHolderValue } from '#/helpers/formatHolderMetrics.js';

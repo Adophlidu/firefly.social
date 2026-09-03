@@ -2,13 +2,13 @@
 
 import { ENABLED_FOLLOWING_LIST_SOURCES } from '@dimensiondev/constants/computed';
 import { FollowCategory, Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { NoSSR } from '#/components/NoSSR.js';

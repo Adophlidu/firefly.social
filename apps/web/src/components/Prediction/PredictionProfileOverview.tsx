@@ -2,6 +2,7 @@
 
 import { BET_PROFILE_FOLLOW_BUTTON_ID } from '@dimensiondev/constants/static';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -12,7 +13,6 @@ import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
 import { PolymarketVolumeTraded } from '#/components/Polymarket/PolymarketVolumeTraded.js';
 import { toRate } from '#/components/Polymarket/toRate.js';

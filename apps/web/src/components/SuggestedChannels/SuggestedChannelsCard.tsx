@@ -2,11 +2,11 @@
 
 import { ExploreType } from '@dimensiondev/enums';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ChannelTippy } from '#/components/Channel/ChannelTippy.js';
 import { Link } from '#/components/Link.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

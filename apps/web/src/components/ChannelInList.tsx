@@ -2,6 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -10,7 +11,6 @@ import { isUndefined } from 'lodash-es';
 import { type HTMLProps, memo } from 'react';
 
 import { ToggleMutedChannelButton } from '#/components/Actions/ToggleMutedChannelButton.js';
-import { Avatar } from '#/components/Avatar.js';
 import { ChannelTippy } from '#/components/Channel/ChannelTippy.js';
 import { FollowButton } from '#/components/Channel/FollowButton.js';
 import { Link } from '#/components/Link.js';

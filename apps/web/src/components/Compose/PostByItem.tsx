@@ -5,6 +5,7 @@ import { ENABLED_REPLY_SETTINGS_POST_SOURCES } from '@dimensiondev/constants/com
 import type { SocialSource } from '@dimensiondev/enums';
 import { RestrictionType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -15,7 +16,6 @@ import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useRouteContext } from '@tanstack/react-router';
 import { useCallback } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { SessionExpiredError } from '#/constants/error.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';

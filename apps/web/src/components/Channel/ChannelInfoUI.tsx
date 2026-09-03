@@ -2,11 +2,11 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ChannelFollowerCount } from '#/components/Channel/ChannelFollowerCount.js';
 import { ChannelInfoAction } from '#/components/Channel/ChannelInfoAction.js';
 import { ChannelInfoBio } from '#/components/Channel/ChannelInfoBio.js';

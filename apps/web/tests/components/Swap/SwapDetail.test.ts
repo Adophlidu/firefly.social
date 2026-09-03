@@ -60,7 +60,7 @@ vi.mock('#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js', () 
         createElement('span', { 'data-testid': 'contract-address' }, address),
     TxLink: ({ children }: { children?: ReactNode }) => createElement('span', null, children),
 }));
-vi.mock('#/components/Avatar.js', () => ({ Avatar: () => createElement('span', { 'data-testid': 'avatar' }) }));
+vi.mock('@dimensiondev/ui/Avatar', () => ({ Avatar: () => createElement('span', { 'data-testid': 'avatar' }) }));
 vi.mock('#/components/ChainIcon.js', () => ({
     ChainIcon: ({ chainId }: { chainId?: number }) =>
         createElement('span', { 'data-testid': 'chain-icon', 'data-chain-id': String(chainId) }),

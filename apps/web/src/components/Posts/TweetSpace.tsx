@@ -4,6 +4,7 @@ import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
 import MicrophoneIcon from '@dimensiondev/assets/microphone.svg';
 import { Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { SpaceCard, SpaceCardLoading, SpaceCardShell, type SpaceCardTag } from '@dimensiondev/ui/post-links/SpaceCard';
 import { isToday } from '@dimensiondev/utils/isToday';
@@ -15,7 +16,6 @@ import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';

@@ -5,6 +5,7 @@ import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import LikeIcon from '@dimensiondev/assets/like.svg';
 import { ARTICLE_LIKE_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import { NotificationType } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -14,7 +15,6 @@ import { memo, useCallback, useMemo } from 'react';
 
 import { ActivityCellSnapshotAction } from '#/components/ActivityCell/Snapshot/ActivityCellSnapshotAction.js';
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
-import { Avatar } from '#/components/Avatar.js';
 import { PredictionActivityBody } from '#/components/Prediction/PredictionActivityBody.js';
 import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { SnapshotFallbackContent } from '#/components/Snapshot/SnapshotFallbackContent.js';

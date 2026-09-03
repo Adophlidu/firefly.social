@@ -1,16 +1,20 @@
 'use client';
 
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { matchDomainSuffix } from '@dimensiondev/utils/matchDomainSuffix';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
-import type { ImageProps as NextImageProps } from 'next/image.js';
-import { memo, useMemo } from 'react';
+import { type ImgHTMLAttributes, memo, useMemo } from 'react';
 
-import { Image as NextImage } from '#/esm/Image.js';
-import { useDefaultFireflyAvatar } from '#/hooks/useDefaultFireflyAvatar.js';
-import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+// Inlined rather than imported from @dimensiondev/utils/resolveIsDarkMode: that
+// module reads an enum at module scope, which crashes in apps/web unit tests
+// that partially mock @dimensiondev/enums and transitively load this component.
+const PREFERS_DARK_QUERY = '(prefers-color-scheme: dark)';
+
+const DARK_FALLBACK_AVATAR = '/image/firefly-dark-avatar.png';
+const LIGHT_FALLBACK_AVATAR = '/image/firefly-light-avatar.png';
 
 function resolveImgurUrl(url: string) {
     const u = parseUrl(url);
@@ -24,10 +28,10 @@ function resolveImgurUrl(url: string) {
 
 function resolveAvatarFallbackUrl(url: string, isDarkMode = false) {
     if (!url?.startsWith('https://cdn.stamp.fyi/avatar/eth:')) return;
-    return isDarkMode ? '/image/firefly-dark-avatar.png' : '/image/firefly-light-avatar.png';
+    return isDarkMode ? DARK_FALLBACK_AVATAR : LIGHT_FALLBACK_AVATAR;
 }
 
-export interface AvatarProps extends Omit<NextImageProps, 'src'> {
+export interface AvatarProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'width' | 'height'> {
     size: number;
     src?: string;
     fallbackUrl?: string;
@@ -40,8 +44,11 @@ export const Avatar = memo(function Avatar({
     fallbackUrl: propsFallbackUrl,
     ...rest
 }: AvatarProps) {
-    const isDarkMode = useIsDarkMode();
-    const defaultFallbackUrl = useDefaultFireflyAvatar();
+    // OS colour scheme only — the app-level manual light/dark override is not
+    // reachable from @dimensiondev/ui, so a viewer who forces a theme against
+    // their OS may see the other-themed *fallback* avatar. Matches TraderAvatar.
+    const isDarkMode = useMediaQuery(PREFERS_DARK_QUERY);
+    const defaultFallbackUrl = isDarkMode ? DARK_FALLBACK_AVATAR : LIGHT_FALLBACK_AVATAR;
 
     const url = [resolveAvatarFallbackUrl, resolveImgurUrl].reduce((acc, fn) => (acc ? fn(acc, isDarkMode) : acc), src);
 
@@ -80,18 +87,17 @@ export const Avatar = memo(function Avatar({
         return (
             <span
                 style={{ height: size, width: size }}
-                className={classNames('max-w-none rounded-full bg-secondary', className)}
+                className={classNames('bg-secondary max-w-none rounded-full', className)}
             />
         );
     }
 
     return (
-        <NextImage
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
             {...rest}
             loading="lazy"
-            unoptimized
-            priority={false}
-            className={classNames('max-w-none rounded-full bg-secondary object-cover', className)}
+            className={classNames('bg-secondary max-w-none rounded-full object-cover', className)}
             style={{
                 height: size,
                 width: size,

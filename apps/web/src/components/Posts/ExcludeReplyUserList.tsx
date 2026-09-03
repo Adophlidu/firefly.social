@@ -2,6 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
@@ -10,7 +11,6 @@ import { Popover } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, type PropsWithChildren } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 

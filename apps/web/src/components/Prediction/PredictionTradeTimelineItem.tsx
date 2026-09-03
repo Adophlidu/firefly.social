@@ -1,12 +1,12 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { Link } from '#/esm/Link.js';
 import { isSocialSource } from '#/helpers/isSource.js';

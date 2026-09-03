@@ -1,9 +1,9 @@
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddressEthereum, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import type { HTMLProps } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ConditionalLink } from '#/components/ConditionalLink.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { getArticleAuthorTarget, getArticleAuthorUrl } from '#/helpers/getArticleAuthorUrl.js';

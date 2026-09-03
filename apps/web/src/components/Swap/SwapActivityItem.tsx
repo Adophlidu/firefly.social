@@ -3,6 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
@@ -17,7 +18,6 @@ import { first, isUndefined } from 'lodash-es';
 import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Link } from '#/components/Link.js';

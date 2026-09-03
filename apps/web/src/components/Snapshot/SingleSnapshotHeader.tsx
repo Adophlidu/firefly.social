@@ -2,13 +2,13 @@
 
 import SnapshotIcon from '@dimensiondev/assets/snapshot.svg';
 import { SourceInURL } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
 import { SnapshotMoreAction } from '#/components/Actions/SnapshotMore.js';
 import { ActivityCellHeader } from '#/components/ActivityCell/ActivityCellHeader.js';
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { SignedIn } from '#/components/SignedIn.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';

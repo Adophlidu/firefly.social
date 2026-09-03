@@ -1,10 +1,10 @@
 'use client';
 
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ChannelTippy } from '#/components/Channel/ChannelTippy.js';
 import { Link } from '#/components/Link.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

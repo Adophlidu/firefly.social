@@ -45,7 +45,7 @@ vi.mock('framer-motion', () => ({
         }) => createElement('article', props, children),
     },
 }));
-vi.mock('#/components/Avatar.js', () => ({ Avatar: () => null }));
+vi.mock('@dimensiondev/ui/Avatar', () => ({ Avatar: () => null }));
 vi.mock('#/components/ChainIcon.js', () => ({ ChainIcon: () => null }));
 vi.mock('#/components/FeedFollowSource.js', () => ({ FeedFollowSource: () => null }));
 vi.mock('#/components/Image.js', () => ({

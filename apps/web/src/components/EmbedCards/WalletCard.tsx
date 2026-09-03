@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -15,7 +16,6 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 import { mainnet } from 'viem/chains';
 
-import { Avatar } from '#/components/Avatar.js';
 import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
 import type { AddressCardProps } from '#/components/EmbedCards/types.js';
 import { Image } from '#/components/Image.js';
@@ -94,13 +94,10 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
                 <Link className="shrink-0 rounded-full ring ring-primaryBottom" href={profileUrl}>
                     <Avatar
                         className="size-12 overflow-hidden rounded-full bg-bg"
-                        unoptimized
                         loading="lazy"
                         src={getStampAvatarByProfileId(Source.Wallet, walletProfile.primary_ens || address, 100)}
                         alt=""
                         size={48}
-                        width={48}
-                        height={48}
                     />
                 </Link>
                 <div className="flex min-w-0 flex-col gap-1">

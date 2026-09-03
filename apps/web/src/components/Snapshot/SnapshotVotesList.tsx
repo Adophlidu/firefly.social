@@ -1,4 +1,5 @@
 import { ScrollListKey, Source, SourceInURL } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SnapshotVoteRow } from '@dimensiondev/ui/SnapshotVoteRow';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
@@ -12,7 +13,6 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo, useRef } from 'react';
 import urlcat from 'urlcat';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';

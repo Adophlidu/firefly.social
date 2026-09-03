@@ -3,12 +3,12 @@
 import SendIcon from '@dimensiondev/assets/send.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { useCommentPost } from '#/hooks/useCommentPost.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useDetailPostForActions } from '#/hooks/useDetailPostForActions.js';

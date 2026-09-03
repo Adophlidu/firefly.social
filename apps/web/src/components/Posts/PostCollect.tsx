@@ -3,6 +3,7 @@
 import LinkIcon from '@dimensiondev/assets/link.svg';
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { EthExplorerResolver } from '@dimensiondev/web3/resolvers';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -12,7 +13,6 @@ import { memo, useMemo } from 'react';
 import { lens, polygon } from 'viem/chains';
 import { useConnection } from 'wagmi';
 
-import { Avatar } from '#/components/Avatar.js';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { Link } from '#/components/Link.js';
 import { FetchError } from '#/constants/error.js';

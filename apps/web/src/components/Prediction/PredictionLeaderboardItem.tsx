@@ -4,13 +4,13 @@ import MedalBronzeIcon from '@dimensiondev/assets/medal-bronze.svg';
 import MedalGoldIcon from '@dimensiondev/assets/medal-gold.svg';
 import MedalSilverIcon from '@dimensiondev/assets/medal-silver.svg';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { humanize } from '@dimensiondev/utils/nFormatter';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { isNil } from 'lodash-es';
 import { memo } from 'react';
 
-import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/esm/Link.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
