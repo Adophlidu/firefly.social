@@ -2,12 +2,12 @@ import Play from '@dimensiondev/assets/play.svg';
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { computeSize } from '@dimensiondev/utils/computeSize';
+import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { memo } from 'react';
 
 import { Image } from '#/components/Image.js';
 import { VideoPoster } from '#/components/Posts/VideoPoster.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
 import type { Attachment } from '#/providers/types/SocialMedia.js';
 
 const HlsPlayer = dynamic(() => import('@dimensiondev/ui/HlsPlayer').then((m) => m.HlsPlayer), { ssr: false });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
+import { optimizeCDNImageSize } from '../optimizeCDNImageSize';
 
 describe('optimizeCDNImageSize', () => {
     describe('ImageKit', () => {

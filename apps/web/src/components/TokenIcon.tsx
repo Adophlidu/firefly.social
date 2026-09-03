@@ -1,11 +1,11 @@
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { Image } from '#/esm/Image.js';
-import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
 import { resolveTokenLogoURL } from '#/helpers/resolveTokenLogoURL.js';
 
 export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
