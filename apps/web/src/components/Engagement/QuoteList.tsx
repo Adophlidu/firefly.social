@@ -4,6 +4,11 @@ import type { PostEngagementListProps } from '#/components/Engagement/type.js';
 import { useEngagementList } from '#/components/Engagement/useEngagementList.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+
+function getQuotePostContent(index: number, post: Post) {
+    return <SinglePost key={post.publicationId} post={post} index={index} keepMutedSpace />;
+}
 
 export function QuoteList({ postId, type, source }: PostEngagementListProps) {
     const queryResult = useEngagementList({
@@ -22,9 +27,7 @@ export function QuoteList({ postId, type, source }: PostEngagementListProps) {
             VirtualListProps={{
                 listKey,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) => (
-                    <SinglePost key={post.publicationId} post={post} index={index} keepMutedSpace />
-                ),
+                itemContent: getQuotePostContent,
             }}
             NoResultsFallbackProps={{
                 className: 'mt-20',
