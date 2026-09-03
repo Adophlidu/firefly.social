@@ -1,14 +1,11 @@
 'use client';
 
-import { SnapshotState } from '@dimensiondev/enums';
+import type { SnapshotState } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { Trans } from '@lingui/react/macro';
+import { SnapshotResults as SnapshotResultsView } from '@dimensiondev/ui/SnapshotResults';
 import { memo, Suspense } from 'react';
 
 import { SnapshotVotesList } from '#/components/Snapshot/SnapshotVotesList.js';
-import { formatPercentage } from '#/helpers/formatPercentage.js';
 
 interface SnapshotResultsProps {
     status: SnapshotState;
@@ -30,53 +27,18 @@ export const SnapshotResults = memo<SnapshotResultsProps>(function SnapshotResul
     votes,
 }) {
     return (
-        <div className="no-scrollbar flex flex-col overflow-auto max-md:h-[270px] md:h-[374px]">
-            <div className="text-base font-bold text-main">
-                {status === SnapshotState.Closed ? <Trans>Results</Trans> : <Trans>Current Results</Trans>}
-            </div>
-            <div className="mt-2 flex flex-col gap-2 rounded-lg bg-farcasterBg p-4">
-                {choices.map((choice, index) => {
-                    const score = scores[index] || 0;
-                    return (
-                        <div key={index}>
-                            <div className="flex items-center justify-between">
-                                <TextOverflowTooltip className="max-sm:block" placement="top" content={choice}>
-                                    <div className="truncate text-main">{choice}</div>
-                                </TextOverflowTooltip>
-                                <div className="flex gap-1 whitespace-nowrap text-main">
-                                    <span>{score > 1 ? nFormatter(score) : score.toFixed(2)}</span>
-                                    <span>{symbol}</span>
-                                    <span>{scoreTotal ? formatPercentage(score / scoreTotal) : '0%'}</span>
-                                </div>
-                            </div>
-                            <div className="mt-2 h-2 w-full rounded bg-thirdMain">
-                                <div
-                                    className="h-full rounded bg-lightHighlight"
-                                    style={{
-                                        width: `${
-                                            scoreTotal
-                                                ? ((score / scoreTotal) * 100)
-                                                      .toFixed(2)
-                                                      .replace(/(\.\d*?)0+$/, '$1')
-                                                      .replace(/\.$/, '')
-                                                : 0
-                                        }%`,
-                                    }}
-                                />
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-
-            <div className="mb-2 mt-4 flex gap-1 text-base font-bold text-main">
-                <Trans>Votes</Trans>
-                <span className="text-secondary">({votes.toLocaleString('en-US')})</span>
-            </div>
-
-            <Suspense fallback={<Loading className="h-auto !min-h-0 flex-1" />}>
-                <SnapshotVotesList id={id} />
-            </Suspense>
-        </div>
+        <SnapshotResultsView
+            status={status}
+            choices={choices}
+            scores={scores}
+            symbol={symbol}
+            scoreTotal={scoreTotal}
+            votes={votes}
+            votesList={
+                <Suspense fallback={<Loading className="h-auto !min-h-0 flex-1" />}>
+                    <SnapshotVotesList id={id} />
+                </Suspense>
+            }
+        />
     );
 });

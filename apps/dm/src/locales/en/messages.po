@@ -768,6 +768,9 @@ msgstr "Explored 1 source"
 msgid "Wallet List"
 msgstr "Wallet List"
 
+msgid "Results"
+msgstr "Results"
+
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 Allowance"
 
@@ -876,6 +879,9 @@ msgstr "All"
 msgid "Open {title}"
 msgstr "Open {title}"
 
+msgid "Current Results"
+msgstr "Current Results"
+
 msgid "Chain ID"
 msgstr "Chain ID"
 
@@ -940,6 +946,9 @@ msgstr "Edit {files} files"
 msgid "Bytecode"
 msgstr "Bytecode"
 
+msgid "Votes"
+msgstr "Votes"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -985,6 +994,9 @@ msgstr "Send a zero-value transaction to {0}"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
+
+msgid "Proposal"
+msgstr "Proposal"
 
 msgid "Restricted Region"
 msgstr "Restricted Region"

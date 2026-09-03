@@ -1,5 +1,6 @@
 import { ScrollListKey, Source, SourceInURL } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { SnapshotVoteRow } from '@dimensiondev/ui/SnapshotVoteRow';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -33,40 +34,32 @@ const SnapshotVotesListItem = memo<SnapshotVotesListItemProps>(function Snapshot
 
     const { data: ens } = useEnsName(vote.voter);
 
+    const voterLabel = ens || formatAddressEthereum(vote.voter, 4);
     const choiceLabel = formatSnapshotChoice(vote.choice, vote.proposal.type, vote.proposal.choices);
 
     return (
-        <div className="mb-2 flex items-center gap-[14px] text-sm leading-[16px]">
-            <Link href={authorUrl} className="z-1 flex items-center gap-1 truncate max-md:w-1/4 md:w-[120px]">
-                <Avatar
-                    className="size-[14px]"
-                    size={14}
-                    src={
-                        vote.voterDetail?.avatar
-                            ? sanitizeDStorageUrl(vote.voterDetail.avatar)
-                            : getStampAvatarByProfileId(Source.Wallet, vote.voter)
-                    }
-                    alt={ens || vote.voter}
-                />
-                <TextOverflowTooltip
-                    className="max-sm:block"
-                    placement="top"
-                    content={ens || formatAddressEthereum(vote.voter, 4)}
-                >
-                    <div className="truncate text-main">{ens || formatAddressEthereum(vote.voter, 4)}</div>
-                </TextOverflowTooltip>
-            </Link>
-            <div className="flex-1">
-                <TextOverflowTooltip className="max-sm:block" placement="top-start" content={choiceLabel}>
-                    <span className="truncate text-main">{choiceLabel}</span>
-                </TextOverflowTooltip>
-            </div>
-
-            <div className="flex gap-1">
-                <span className="text-main">{vote.vp > 1 ? nFormatter(vote.vp) : humanize(vote.vp)}</span>
-                <span className="text-main">{vote.proposal.symbol}</span>
-            </div>
-        </div>
+        <SnapshotVoteRow
+            voter={
+                <Link href={authorUrl} className="z-1 flex items-center gap-1 truncate max-md:w-1/4 md:w-[120px]">
+                    <Avatar
+                        className="size-[14px]"
+                        size={14}
+                        src={
+                            vote.voterDetail?.avatar
+                                ? sanitizeDStorageUrl(vote.voterDetail.avatar)
+                                : getStampAvatarByProfileId(Source.Wallet, vote.voter)
+                        }
+                        alt={voterLabel}
+                    />
+                    <TextOverflowTooltip className="max-sm:block" placement="top" content={voterLabel}>
+                        <div className="truncate text-main">{voterLabel}</div>
+                    </TextOverflowTooltip>
+                </Link>
+            }
+            choiceLabel={choiceLabel}
+            vpLabel={vote.vp > 1 ? nFormatter(vote.vp) : humanize(vote.vp)}
+            symbol={vote.proposal.symbol}
+        />
     );
 });
 

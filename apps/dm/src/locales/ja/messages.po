@@ -761,6 +761,9 @@ msgstr "1 件のソースを探索しました"
 msgid "Wallet List"
 msgstr "ウォレット一覧"
 
+msgid "Results"
+msgstr "結果"
+
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
 
@@ -868,6 +871,9 @@ msgstr "すべて"
 msgid "Open {title}"
 msgstr "{title} を開く"
 
+msgid "Current Results"
+msgstr "現在の結果"
+
 msgid "Chain ID"
 msgstr "チェーン ID"
 
@@ -931,6 +937,9 @@ msgstr "{files} 件のファイルを編集"
 msgid "Bytecode"
 msgstr "バイトコード"
 
+msgid "Votes"
+msgstr "投票"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -975,6 +984,9 @@ msgstr "{0} に金額 0 のトランザクションを送信"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
+
+msgid "Proposal"
+msgstr "提案"
 
 msgid "Restricted Region"
 msgstr "制限地域"

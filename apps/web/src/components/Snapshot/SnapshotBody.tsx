@@ -2,16 +2,13 @@
 
 import { SnapshotState, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { SnapshotApprovalChoices } from '@dimensiondev/ui/SnapshotApprovalChoices';
+import { SnapshotCard } from '@dimensiondev/ui/SnapshotCard';
 import { SnapshotQuadraticChoices } from '@dimensiondev/ui/SnapshotQuadraticChoices';
 import { SnapshotRankChoices } from '@dimensiondev/ui/SnapshotRankChoices';
 import { SnapshotSingleChoices } from '@dimensiondev/ui/SnapshotSingleChoices';
-import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 import { Time } from '@dimensiondev/ui/Time';
-import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
-import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -51,27 +48,69 @@ interface Props {
     showVote?: boolean;
 }
 
-export function SnapshotBody({ snapshot, link, postId, activity, showVote = true }: Props) {
-    const { choices, scores, symbol, scores_total, votes, space, author } = snapshot;
-    const [currentTabIndex, setCurrentTabIndex] = useState(0);
-
+function SnapshotSpaceHeader({ snapshot }: { snapshot: SnapshotProposal }) {
+    const { space } = snapshot;
+    const ensHandle = useEnsName(snapshot.author);
     const authorUrl = urlcat('/profile/:address', {
         address: snapshot.author,
         source: SourceInURL.Wallet,
     });
 
-    const tabs = [
-        {
-            label: <Trans>Proposal</Trans>,
-            value: 'proposal',
-        },
-        {
-            label: <Trans>Votes</Trans>,
-            value: 'votes',
-        },
-    ] as const;
+    const spaceAvatar = (
+        <Link href={authorUrl} className="z-1">
+            <Avatar
+                className="size-[18px]"
+                src={`https://cdn.stamp.fyi/space/s:${space.id}?s=40`}
+                size={18}
+                alt={space.name || space.id}
+            />
+        </Link>
+    );
+    const spaceLabel = (
+        <Trans>
+            <strong>{space.name}</strong> by{' '}
+            <strong>{ensHandle.data || formatAddressEthereum(snapshot.author, 4)}</strong>
+        </Trans>
+    );
 
-    const ensHandle = useEnsName(author);
+    return (
+        <div>
+            <div className="flex items-center gap-2 max-md:flex md:hidden">
+                {spaceAvatar}
+                <Link
+                    href={authorUrl}
+                    onClick={stopPropagation}
+                    className="block truncate text-medium leading-5 text-secondary"
+                >
+                    {spaceLabel}
+                </Link>
+            </div>
+            <div className="flex items-center justify-between">
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                    <div className="hidden min-w-0 items-center gap-2 md:flex">
+                        {spaceAvatar}
+                        <Link
+                            href={authorUrl}
+                            onClick={stopPropagation}
+                            className="block min-w-0 truncate text-medium leading-5 text-secondary"
+                        >
+                            {spaceLabel}
+                        </Link>
+                    </div>
+                    <Time
+                        dateTime={snapshot.created * 1000}
+                        className="shrink-0 whitespace-nowrap text-medium leading-5 text-secondary"
+                    >
+                        <TimestampFormatter time={snapshot.created * 1000} />
+                    </Time>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export function SnapshotBody({ snapshot, link, postId, activity, showVote = true }: Props) {
+    const { choices, scores, symbol, scores_total, votes } = snapshot;
 
     const state =
         snapshot.state === SnapshotState.Closed
@@ -79,114 +118,38 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
                 ? SnapshotState.Closed
                 : SnapshotState.Passed
             : snapshot.state;
+
     return (
         <div>
-            <ClickableArea className="relative mt-[6px] flex flex-col gap-2 rounded-2xl border border-line bg-bg p-3 text-left text-main">
-                <SnapshotStatus status={state} className="self-start" />
-                <h3
-                    className={classNames('line-clamp-2 text-left text-[20px] font-bold leading-[22px] text-main', {
-                        'max-h-[40px]': IS_SAFARI && IS_APPLE,
-                    })}
-                >
-                    {snapshot.title}
-                </h3>
-                <div>
-                    <div className="flex items-center gap-2 max-md:flex md:hidden">
-                        <Link href={authorUrl} className="z-1">
-                            <Avatar
-                                className="size-[18px]"
-                                src={`https://cdn.stamp.fyi/space/s:${space.id}?s=40`}
-                                size={18}
-                                alt={space.name || space.id}
-                            />
-                        </Link>
-                        <Link
-                            href={authorUrl}
-                            onClick={stopPropagation}
-                            className="block truncate text-medium leading-5 text-secondary"
-                        >
-                            <Trans>
-                                <strong>{space.name}</strong> by{' '}
-                                <strong>{ensHandle.data || formatAddressEthereum(snapshot.author, 4)}</strong>
-                            </Trans>
-                        </Link>
-                    </div>
-                    <div className="flex items-center justify-between">
-                        <div className="flex min-w-0 flex-1 items-center gap-2">
-                            <div className="hidden min-w-0 items-center gap-2 md:flex">
-                                <Link href={authorUrl} className="z-1">
-                                    <Avatar
-                                        className="size-[18px]"
-                                        src={`https://cdn.stamp.fyi/space/s:${space.id}?s=40`}
-                                        size={18}
-                                        alt={space.name || space.id}
-                                    />
-                                </Link>
-                                <Link
-                                    href={authorUrl}
-                                    onClick={stopPropagation}
-                                    className="block min-w-0 truncate text-medium leading-5 text-secondary"
-                                >
-                                    <Trans>
-                                        <strong>{space.name}</strong> by{' '}
-                                        <strong>{ensHandle.data || formatAddressEthereum(snapshot.author, 4)}</strong>
-                                    </Trans>
-                                </Link>
-                            </div>
-                            <Time
-                                dateTime={snapshot.created * 1000}
-                                className="shrink-0 whitespace-nowrap text-medium leading-5 text-secondary"
-                            >
-                                <TimestampFormatter time={snapshot.created * 1000} />
-                            </Time>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <TabGroup selectedIndex={currentTabIndex} onChange={setCurrentTabIndex}>
-                        <TabList className="flex w-full rounded-t-xl bg-none">
-                            {tabs.map((x, i) => (
-                                <Tab
-                                    className={classNames(
-                                        'flex-1 rounded-t-xl px-4 py-2 text-base font-bold leading-5 outline-none',
-                                        {
-                                            'text-secondary': currentTabIndex !== i,
-                                            'bg-primaryBottom text-main': currentTabIndex === i,
-                                        },
-                                    )}
-                                    key={x.value}
-                                >
-                                    {x.label}
-                                </Tab>
-                            ))}
-                        </TabList>
-                        <TabPanels className="rounded-b-xl bg-primaryBottom p-4">
-                            <TabPanel>
-                                <SnapshotMarkup className="no-scrollbar overflow-auto text-sm leading-[18px] text-secondary max-md:h-[270px] md:h-[374px]">
-                                    {snapshot.body}
-                                </SnapshotMarkup>
-                            </TabPanel>
-                            <TabPanel>
-                                <SnapshotResults
-                                    status={state}
-                                    choices={choices}
-                                    scores={scores}
-                                    symbol={symbol}
-                                    scoreTotal={scores_total}
-                                    id={snapshot.id}
-                                    votes={votes}
-                                />
-                            </TabPanel>
-                        </TabPanels>
-                    </TabGroup>
-                </div>
-                {showVote ? (
-                    <SignedIn>
-                        <SnapshotVote link={link} postId={postId} activity={activity} snapshot={snapshot} />
-                    </SignedIn>
-                ) : null}
-            </ClickableArea>
+            <SnapshotCard
+                status={state}
+                title={snapshot.title}
+                clampHeightFallback={Boolean(IS_SAFARI && IS_APPLE)}
+                spaceHeader={<SnapshotSpaceHeader snapshot={snapshot} />}
+                proposalBody={
+                    <SnapshotMarkup className="no-scrollbar overflow-auto text-sm leading-[18px] text-secondary max-md:h-[270px] md:h-[374px]">
+                        {snapshot.body}
+                    </SnapshotMarkup>
+                }
+                results={
+                    <SnapshotResults
+                        status={state}
+                        choices={choices}
+                        scores={scores}
+                        symbol={symbol}
+                        scoreTotal={scores_total}
+                        id={snapshot.id}
+                        votes={votes}
+                    />
+                }
+                votePanel={
+                    showVote ? (
+                        <SignedIn>
+                            <SnapshotVote link={link} postId={postId} activity={activity} snapshot={snapshot} />
+                        </SignedIn>
+                    ) : null
+                }
+            />
         </div>
     );
 }

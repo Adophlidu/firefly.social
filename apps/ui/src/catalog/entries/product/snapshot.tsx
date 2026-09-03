@@ -3,6 +3,12 @@ import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import {
+    SnapshotCardActiveDemo,
+    SnapshotCardClosedDemo,
+    SnapshotCardNotFoundDemo,
+    SnapshotVoteRowDemo,
+} from '#/components/catalog/product/snapshot/SnapshotCardDemo.js';
+import {
     SnapshotApprovalChoicesDemo,
     SnapshotQuadraticChoicesDemo,
     SnapshotRankChoicesDemo,
@@ -14,8 +20,58 @@ export const snapshotCategory: CatalogCategory = {
     slug: 'snapshot',
     section: 'product',
     label: 'Snapshot',
-    description: 'Snapshot governance widgets — proposal voting-choice pickers and status pills.',
+    description: 'Snapshot governance widgets — the full proposal card, voting-choice pickers, and status pills.',
     entries: [
+        {
+            slug: 'snapshot-card',
+            title: 'Snapshot Card',
+            description:
+                'Live @dimensiondev/ui/SnapshotCard — the full proposal card shell: status pill, clamped title, a space/author row, and a Proposal / Votes tab group. Slots for the space header, markdown body, results panel, and the wallet-backed vote panel; apps/web wires the real proposal, ENS, markdown, and voting in components/Snapshot/SnapshotBody.tsx.',
+            examples: [
+                {
+                    label: 'active',
+                    description:
+                        'Open proposal — the vote panel (SnapshotSingleChoices + submit) shows below the tabs. Switch to the Votes tab for the live SnapshotResults bars.',
+                    render: <SnapshotCardActiveDemo />,
+                    usage: `import { SnapshotCard } from '@dimensiondev/ui/SnapshotCard';
+import { SnapshotResults } from '@dimensiondev/ui/SnapshotResults';
+
+<SnapshotCard
+  status={state}
+  title={snapshot.title}
+  clampHeightFallback={IS_SAFARI && IS_APPLE}
+  spaceHeader={<SnapshotSpaceHeader snapshot={snapshot} />}
+  proposalBody={<SnapshotMarkup>{snapshot.body}</SnapshotMarkup>}
+  results={<SnapshotResults status={state} choices={choices} scores={scores} symbol={symbol} scoreTotal={scores_total} id={snapshot.id} votes={votes} />}
+  votePanel={<SignedIn><SnapshotVote snapshot={snapshot} /></SignedIn>}
+/>`,
+                },
+                {
+                    label: 'closed',
+                    description:
+                        'Passed proposal rendered read-only — no votePanel, and the Votes tab shows final Results.',
+                    render: <SnapshotCardClosedDemo />,
+                    usage: `<SnapshotCard
+  status={SnapshotState.Passed}
+  title={snapshot.title}
+  spaceHeader={<SnapshotSpaceHeader snapshot={snapshot} />}
+  proposalBody={<SnapshotMarkup>{snapshot.body}</SnapshotMarkup>}
+  results={<SnapshotResults status={SnapshotState.Closed} /* … */ />}
+/>`,
+                },
+                {
+                    label: 'not found',
+                    description:
+                        'Fallback when the proposal failed to resolve — a custom statusSlot pill, no spaceHeader, no results. Backs components/Snapshot/SnapshotFallbackContent.tsx.',
+                    render: <SnapshotCardNotFoundDemo />,
+                    usage: `<SnapshotCard
+  statusSlot={<NotFoundPill />}
+  title={fallback.title}
+  proposalBody={<SnapshotMarkup>{fallback.body}</SnapshotMarkup>}
+/>`,
+                },
+            ],
+        },
         {
             slug: 'snapshot-choices',
             title: 'Snapshot Choices',
@@ -51,6 +107,25 @@ export const snapshotCategory: CatalogCategory = {
                     usage: `import { SnapshotRankChoices } from '@dimensiondev/ui/SnapshotRankChoices';
 
 <SnapshotRankChoices choices={choices} value={order} onChange={setOrder} />`,
+                },
+            ],
+        },
+        {
+            slug: 'snapshot-vote-row',
+            title: 'Snapshot Vote Row',
+            description:
+                "Live @dimensiondev/ui/SnapshotVoteRow — one row of a proposal's voter list: voter · choice · voting power. The voter cell is a slot (apps/web wires the profile link, avatar, and ENS); the choice and power labels are pre-formatted. Stacked by the virtualized list in components/Snapshot/SnapshotVotesList.tsx.",
+            examples: [
+                {
+                    render: <SnapshotVoteRowDemo />,
+                    usage: `import { SnapshotVoteRow } from '@dimensiondev/ui/SnapshotVoteRow';
+
+<SnapshotVoteRow
+  voter={<Link href={profileUrl}><Avatar … /><span>{ens ?? shortAddress}</span></Link>}
+  choiceLabel={formatSnapshotChoice(vote.choice, type, choices)}
+  vpLabel={vote.vp > 1 ? nFormatter(vote.vp) : humanize(vote.vp)}
+  symbol={vote.proposal.symbol}
+/>`,
                 },
             ],
         },

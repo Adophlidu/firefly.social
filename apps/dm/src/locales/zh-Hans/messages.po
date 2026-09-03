@@ -761,6 +761,9 @@ msgstr "已探索 1 个来源"
 msgid "Wallet List"
 msgstr "钱包列表"
 
+msgid "Results"
+msgstr "结果"
+
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授权额度"
 
@@ -868,6 +871,9 @@ msgstr "所有"
 msgid "Open {title}"
 msgstr "打开 {title}"
 
+msgid "Current Results"
+msgstr "当前结果"
+
 msgid "Chain ID"
 msgstr "链 ID"
 
@@ -931,6 +937,9 @@ msgstr "编辑了 {files} 个文件"
 msgid "Bytecode"
 msgstr "字节码"
 
+msgid "Votes"
+msgstr "投票"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -975,6 +984,9 @@ msgstr "向 {0} 发送一笔金额为零的交易"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
+
+msgid "Proposal"
+msgstr "提案"
 
 msgid "Restricted Region"
 msgstr "受限地区"
