@@ -3,6 +3,7 @@
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { formatTokenAddress, isValidAddress } from '@dimensiondev/web3/utils';
@@ -22,6 +23,8 @@ interface SearchableTokenItemProps extends HTMLProps<HTMLAnchorElement> {
     showSymbol?: boolean;
     showRank?: boolean;
     showMarketInfo?: boolean;
+    showMarketCap?: boolean;
+    showSymbolInTitle?: boolean;
 }
 
 const MAX_TOP_TOKENS = 500;
@@ -33,9 +36,16 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
     showSymbol = true,
     showRank = true,
     showMarketInfo,
+    showMarketCap,
+    showSymbolInTitle = true,
     onClick,
 }: SearchableTokenItemProps) {
-    const priceChange = token.market?.price_change_percentage_24h ?? 0;
+    const currentPrice = token.market?.current_price;
+    const priceChange = token.market?.price_change_percentage_24h;
+    const marketCap = token.market?.market_cap;
+    const hasCurrentPrice = typeof currentPrice === 'number' && Number.isFinite(currentPrice);
+    const hasPriceChange = typeof priceChange === 'number' && Number.isFinite(priceChange);
+    const hasMarketCap = showMarketCap && typeof marketCap === 'number' && Number.isFinite(marketCap) && marketCap > 0;
     const identityId = token.address || token.api_symbol || token.symbol;
     const isCex = token.platform_type
         ? token.platform_type === TokenPlatformType.Cex
@@ -86,24 +96,35 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
                 name={token.name}
             />
             <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-x-1 text-medium font-bold text-secondary">
+                <div className="flex items-center gap-x-1 text-medium font-semibold text-secondary">
                     <span className="inline-block truncate leading-6 text-lightMain">{token.name}</span>
-                    {showSymbol ? <span className="whitespace-nowrap">{token.symbol}</span> : null}
+                    {showSymbol && showSymbolInTitle ? <span className="whitespace-nowrap">{token.symbol}</span> : null}
                     {showRank && token.market_cap_rank && token.market_cap_rank <= MAX_TOP_TOKENS ? (
                         <span className="whitespace-nowrap rounded bg-lightBg px-1 py-0.5 text-[10px]">
                             <Trans>Rank #{token.market_cap_rank}</Trans>
                         </span>
                     ) : null}
                 </div>
-                <div className="flex gap-2">
-                    {showSymbol ? <div className="text-sm leading-5 text-second">{token.symbol}</div> : null}
+                <div className="flex min-w-0 items-center gap-1 text-sm leading-5 text-second">
+                    {showSymbol ? <span className="shrink-0">{token.symbol}</span> : null}
                     {token.address && !isCex ? (
-                        <span
-                            className={classNames('truncate text-sm leading-5 text-third', bedStead.className)}
-                            title={token.address}
-                        >
-                            {formatTokenAddress(token.address)}
-                        </span>
+                        <>
+                            {showSymbol ? <span className="shrink-0 text-third">｜</span> : null}
+                            <span
+                                className={classNames('truncate text-third', bedStead.className)}
+                                title={token.address}
+                            >
+                                {formatTokenAddress(token.address)}
+                            </span>
+                        </>
+                    ) : null}
+                    {hasMarketCap ? (
+                        <>
+                            {showSymbol || (token.address && !isCex) ? (
+                                <span className="shrink-0 text-third">｜</span>
+                            ) : null}
+                            <span className="shrink-0">{formatMarketCap(marketCap, 1, '$')} MC</span>
+                        </>
                     ) : null}
                     {showMarketInfo && tokenWithMarket ? (
                         <div className="flex gap-2">
@@ -122,24 +143,29 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
                     ) : null}
                 </div>
             </div>
-            <div className="flex flex-col justify-end">
+            <div className="flex shrink-0 flex-col items-end justify-center">
                 <div className="text-right font-inter text-base font-semibold leading-6 text-lightMain">
-                    {token.market?.current_price ? (
-                        <>${renderShrankPrice(formatPrice(token.market.current_price) ?? '')}</>
+                    {hasCurrentPrice ? (
+                        <>${renderShrankPrice(formatPrice(currentPrice, showMarketCap ? 6 : undefined) ?? '')}</>
                     ) : (
                         <span className="text-third">--</span>
                     )}
                 </div>
                 {showChange ? (
-                    <data
-                        className={classNames(
-                            'flex h-5 shrink-0 items-center justify-end gap-1 text-right font-inter text-sm font-medium max-md:w-auto max-md:min-w-[60px] max-md:px-2',
-                            priceChange >= 0 ? 'text-success' : 'text-danger',
-                        )}
-                    >
-                        {priceChange !== 0 ? (priceChange > 0 ? '↑ ' : '↓ ') : null}
-                        {priceChange.toFixed(1).replace('-', '')}%
-                    </data>
+                    hasPriceChange ? (
+                        <data
+                            value={priceChange}
+                            className={classNames('font-inter text-sm font-medium leading-5', {
+                                'text-success': priceChange >= 0,
+                                'text-danger': priceChange < 0,
+                            })}
+                        >
+                            {priceChange === 0 ? null : priceChange > 0 ? '↑' : '↓'}
+                            {Math.abs(priceChange).toFixed(2)}%
+                        </data>
+                    ) : (
+                        <span className="font-inter text-sm font-medium leading-5 text-third">--</span>
+                    )
                 ) : null}
             </div>
         </Link>

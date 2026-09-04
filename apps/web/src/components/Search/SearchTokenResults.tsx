@@ -78,7 +78,14 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
             {category === 'coins' ? (
                 groups.coins.length ? (
                     groups.coins.map((token) => (
-                        <SearchableTokenItem key={`${token.id}-${token.address}`} token={token} />
+                        <SearchableTokenItem
+                            key={`${token.id}-${token.address}`}
+                            className="border-b border-line !p-4"
+                            showMarketCap
+                            showRank={false}
+                            showSymbolInTitle={false}
+                            token={token}
+                        />
                     ))
                 ) : (
                     <NoResultsFallback message={<Empty keyword={searchKeyword} />} />
@@ -87,7 +94,14 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
             {category === 'dex' ? (
                 groups.dex.length ? (
                     groups.dex.map((token) => (
-                        <SearchableTokenItem key={`${token.id}-${token.address}`} token={token} />
+                        <SearchableTokenItem
+                            key={`${token.id}-${token.address}`}
+                            className="border-b border-line !p-4"
+                            showMarketCap
+                            showRank={false}
+                            showSymbolInTitle={false}
+                            token={token}
+                        />
                     ))
                 ) : (
                     <NoResultsFallback message={<Empty keyword={searchKeyword} />} />

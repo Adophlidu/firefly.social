@@ -21,7 +21,7 @@ vi.mock('#/components/Image.js', () => ({
 afterEach(cleanup);
 
 describe('SearchableRWATokenItem', () => {
-    test('links to the DEX token detail and renders issuer identity after the symbol', () => {
+    test('renders the stock metadata and price from the search result', () => {
         const token: RWAToken = {
             id: 1,
             chain_index: '56',
@@ -44,14 +44,16 @@ describe('SearchableRWATokenItem', () => {
         expect(screen.getByRole('link').getAttribute('href')).toBe(
             '/token/dex/56/0x1111111111111111111111111111111111111111',
         );
+        expect(screen.getByText('Apple Tokenized Stock')).toBeTruthy();
         expect(screen.getByText('AAPL')).toBeTruthy();
         expect(screen.getByText('Robinhood')).toBeTruthy();
         expect(screen.getByRole('img', { name: 'Robinhood' })).toBeTruthy();
-        expect(screen.getByText('$36.1K')).toBeTruthy();
-        expect(screen.getByText('↑ 1.82%')).toBeTruthy();
+        expect(screen.getByText('$36.1K MC')).toBeTruthy();
+        expect(screen.getByText('$230.72')).toBeTruthy();
+        expect(screen.getByText('↑1.82%')).toBeTruthy();
     });
 
-    test.each([undefined, '0'])('renders an unavailable market cap for %s', (marketCap) => {
+    test.each([undefined, '0'])('omits an unavailable market cap for %s', (marketCap) => {
         const token: RWAToken = {
             id: 2,
             chain_id: 1,
@@ -59,11 +61,28 @@ describe('SearchableRWATokenItem', () => {
             token_symbol: 'MSFT',
             token_name: 'Microsoft Tokenized Stock',
             market_cap: marketCap,
+            price: '0',
             price_change_24h: '0',
         };
 
         render(createElement(SearchableRWATokenItem, { token }));
 
-        expect(screen.getByText('--')).toBeTruthy();
+        expect(screen.queryByText(/MC$/)).toBeNull();
+        expect(screen.getByText('$0')).toBeTruthy();
+        expect(screen.getByText('0.00%')).toBeTruthy();
+    });
+
+    test('renders placeholders when price and price change are missing', () => {
+        const token: RWAToken = {
+            id: 4,
+            chain_id: 1,
+            token_contract_address: '0x4444444444444444444444444444444444444444',
+            token_symbol: 'TSLA',
+            token_name: 'Tesla Tokenized Stock',
+        };
+
+        render(createElement(SearchableRWATokenItem, { token }));
+
+        expect(screen.getAllByText('--')).toHaveLength(2);
     });
 });
