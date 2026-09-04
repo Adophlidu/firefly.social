@@ -1,3 +1,7 @@
+// Type-only: the canonical Frame V2 shape is owned by the frame worker. Importing
+// it here (rather than keeping a hand-copied subset) keeps the getFrameContext
+// payload in sync with what the worker actually digests.
+import type { FrameV2 } from '@dimensiondev/workers-frame';
 import type { Context, ReadyOptions } from '@farcaster/miniapp-host';
 import type { Address, Hex } from 'viem';
 
@@ -220,25 +224,6 @@ export interface RequestArguments {
 }
 
 type StringifyBoolean = 'true' | 'false';
-
-// Minimal FrameV2 shape to avoid app-level dependencies
-interface FrameV2 {
-    x_url: string;
-    x_version: 2;
-    x_manifest?: unknown | null;
-    version: string;
-    imageUrl: string;
-    button: {
-        title: string;
-        action: {
-            type: 'launch_frame';
-            name: string;
-            url: string;
-            splashImageUrl: string;
-            splashBackgroundColor: string;
-        };
-    };
-}
 
 export interface ResponseResult {
     [SupportedMethod.GET_SUPPORTED_METHODS]: SupportedMethod[];

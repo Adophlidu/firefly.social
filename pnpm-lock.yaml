@@ -952,6 +952,9 @@ importers:
       '@dimensiondev/md5':
         specifier: workspace:^
         version: link:../../packages/md5
+      '@dimensiondev/miniapps':
+        specifier: workspace:^
+        version: link:../../packages/miniapps
       '@dimensiondev/native-bridge':
         specifier: workspace:^
         version: link:../../packages/native-bridge
@@ -1563,11 +1566,39 @@ importers:
         specifier: ^0.21.10
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.20.0)
 
+  packages/miniapps:
+    dependencies:
+      '@dimensiondev/constants':
+        specifier: workspace:^
+        version: link:../constants
+      '@dimensiondev/enums':
+        specifier: workspace:^
+        version: link:../enums
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../utils
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+    devDependencies:
+      '@farcaster/miniapp-host':
+        specifier: ^0.2.16
+        version: 0.2.16(react@19.2.8)(typescript@6.0.3)(zod@4.4.3)
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      tsdown:
+        specifier: ^0.21.10
+        version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.20.0)
+
   packages/native-bridge:
     dependencies:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
+      '@dimensiondev/workers-frame':
+        specifier: workspace:*
+        version: link:../../workers/frame
       '@farcaster/miniapp-host':
         specifier: ^0.2.16
         version: 0.2.16(bufferutil@4.1.0)(react@19.2.8)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.4.3)
@@ -2008,6 +2039,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/miniapps':
+        specifier: workspace:^
+        version: link:../../packages/miniapps
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared
@@ -17579,6 +17613,17 @@ snapshots:
       - typescript
       - utf-8-validate
 
+  '@farcaster/miniapp-core@0.5.1(typescript@6.0.3)':
+    dependencies:
+      '@solana/web3.js': 1.98.4(typescript@6.0.3)
+      ox: 0.4.4(typescript@6.0.3)(zod@3.25.76)
+      zod: 3.25.76
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+
   '@farcaster/miniapp-host@0.2.16(bufferutil@4.1.0)(react@19.2.8)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.4.3)':
     dependencies:
       '@farcaster/miniapp-core': 0.5.1(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)
@@ -17595,6 +17640,18 @@ snapshots:
     dependencies:
       '@farcaster/miniapp-core': 0.5.1(bufferutil@4.1.0)(typescript@7.0.2)
       ox: 0.4.4(typescript@7.0.2)(zod@3.25.76)
+      react: 19.2.8
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+      - zod
+
+  '@farcaster/miniapp-host@0.2.16(react@19.2.8)(typescript@6.0.3)(zod@4.4.3)':
+    dependencies:
+      '@farcaster/miniapp-core': 0.5.1(typescript@6.0.3)
+      ox: 0.4.4(typescript@6.0.3)(zod@4.4.3)
       react: 19.2.8
     transitivePeerDependencies:
       - bufferutil
@@ -23378,6 +23435,29 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@solana/buffer-layout': 4.0.1
       '@solana/codecs-numbers': 2.3.0(typescript@7.0.2)
+      agentkeepalive: 4.6.0
+      bn.js: 5.2.3
+      borsh: 0.7.0
+      bs58: 4.0.1
+      buffer: 6.0.3
+      fast-stable-stringify: 1.0.0
+      jayson: 4.3.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
+      node-fetch: 2.7.0
+      rpc-websockets: 9.3.9
+      superstruct: 2.0.2
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+
+  '@solana/web3.js@1.98.4(typescript@6.0.3)':
+    dependencies:
+      '@babel/runtime': 7.29.7
+      '@noble/curves': 1.9.2
+      '@noble/hashes': 1.8.0
+      '@solana/buffer-layout': 4.0.1
+      '@solana/codecs-numbers': 2.3.0(typescript@6.0.3)
       agentkeepalive: 4.6.0
       bn.js: 5.2.3
       borsh: 0.7.0

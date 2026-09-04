@@ -1,17 +1,17 @@
 'use client';
 
 import FireflyLogo from '@dimensiondev/assets/firefly.logo.svg';
-import { IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { EIP6963_PROVIDER_DESCRIPTION } from '@dimensiondev/constants/static';
 import { useAsyncRetry } from '@dimensiondev/hooks/useAsyncRetry';
+import { type MiniAppEndpoint, useMiniAppEndpoint } from '@dimensiondev/miniapps/useMiniAppEndpoint';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import type { LayoutProps } from '@dimensiondev/types';
 import { bom } from '@dimensiondev/utils/bom';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
-import { exposeToIframe, type MiniAppHost, type ReadyOptions } from '@farcaster/miniapp-host';
+import type { MiniAppHost, ReadyOptions } from '@farcaster/miniapp-host';
 import { Trans } from '@lingui/react/macro';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { FramePage, FramePageBody, FramePageTitle } from '#/app/[locale]/(whiteboard)/components/FramePage.js';
 import { GhostError } from '#/app/[locale]/(whiteboard)/components/GhostError.js';
@@ -31,7 +31,7 @@ import {
     RelayConfirmationPopover,
     RelayConfirmationPopoverRef,
 } from '#/modals/FrameViewerModal/RelayConfirmationPopover.js';
-import { FarcasterFrameHost } from '#/providers/frame/Host.js';
+import { createFarcasterFrameHost } from '#/providers/frame/createFarcasterFrameHost.js';
 import type { RequestArguments } from '#/types/ethereum.js';
 import type { FrameV2 } from '#/types/frame.js';
 
@@ -46,7 +46,7 @@ interface Props extends LayoutProps {}
 
 export default function Page(props: Props) {
     const [ready, setReady] = useState(false);
-    const endpointRef = useRef<ReturnType<typeof exposeToIframe>['endpoint']>(null);
+    const endpointRef = useRef<MiniAppEndpoint | null>(null);
 
     const { isLoading: loadingSupported, data: supported = false } = useFireflyBridgeSupported();
 
@@ -82,7 +82,7 @@ export default function Page(props: Props) {
             x_version: 2,
         } as FrameV2;
 
-        const frameHost = new FarcasterFrameHost(context, {
+        const frameHost = createFarcasterFrameHost(context, {
             frame: () => frame,
             ready: (options?: Partial<ReadyOptions>) => {
                 logger.info('[frame client] ready', JSON.stringify(options));
@@ -138,26 +138,13 @@ export default function Page(props: Props) {
 
     const { data: author } = useFrameAuthor(frame);
 
-    useEffect(() => {
-        if (!supported) return;
-        if (!frameRef.current) return;
-        if (!frameHost) return;
-
-        const result = exposeToIframe({
-            debug: IS_DEVELOPMENT,
-            iframe: frameRef.current,
-            sdk: frameHost,
-            ethProvider,
-            miniAppOrigin: '*',
-        });
-
-        endpointRef.current = result.endpoint;
-
-        return () => {
-            result?.cleanup();
-            endpointRef.current = null;
-        };
-    }, [supported, frame, frameHost]);
+    useMiniAppEndpoint({
+        iframeRef: frameRef,
+        endpointRef,
+        sdk: frameHost,
+        ethProvider,
+        enabled: supported,
+    });
 
     const onSwitchWallet = async () => {
         try {

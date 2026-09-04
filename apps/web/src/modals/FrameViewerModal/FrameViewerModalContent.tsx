@@ -1,14 +1,14 @@
-import { EMPTY_LIST, IS_DEVELOPMENT } from '@dimensiondev/constants';
+import { EMPTY_LIST } from '@dimensiondev/constants';
 import { EIP6963_PROVIDER_DESCRIPTION } from '@dimensiondev/constants/static';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { useStateMachine } from '@dimensiondev/hooks/useStateMachine';
+import { type MiniAppEndpoint, useMiniAppEndpoint } from '@dimensiondev/miniapps/useMiniAppEndpoint';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { switchEthereumChain } from '@dimensiondev/web3/actions';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
-import { exposeToIframe } from '@farcaster/miniapp-host';
 import { Trans } from '@lingui/react/macro';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { Address, Hex } from 'viem';
 import { useChainId, useConnection } from 'wagmi';
 
@@ -24,7 +24,7 @@ import {
     RelayConfirmationPopoverRef,
 } from '#/modals/FrameViewerModal/RelayConfirmationPopover.js';
 import { checkMiniAppBlocking } from '#/providers/firefly/worker/checkMiniAppBlocking.js';
-import { FarcasterFrameHost } from '#/providers/frame/Host.js';
+import { createFarcasterFrameHost, type FireflyFrameHost } from '#/providers/frame/createFarcasterFrameHost.js';
 import { captureFrameActionEvent } from '#/providers/telemetry/captureFrameActionEvent.js';
 import type { Frame, FrameV2 } from '#/types/frame.js';
 
@@ -71,7 +71,7 @@ function createEthProvider(frame: Frame) {
 export interface FrameViewerModalOpenProps {
     ready: boolean;
     frame: FrameV2;
-    frameHost: FarcasterFrameHost;
+    frameHost: FireflyFrameHost;
 }
 
 export type FrameViewerModalCloseProps = void;
@@ -83,13 +83,13 @@ interface Props {
     setProps: React.Dispatch<React.SetStateAction<FrameViewerModalOpenProps | null>>;
 }
 
-export default function FrameViewerModalContent({ open, props, setProps }: Props) {
+export default function FrameViewerModalContent({ open, props }: Props) {
     const frameRef = useRef<HTMLIFrameElement | null>(null);
 
     const account = useConnection();
     const chainId = useChainId();
 
-    const endpointRef = useRef<ReturnType<typeof exposeToIframe>['endpoint']>(null);
+    const endpointRef = useRef<MiniAppEndpoint | null>(null);
     const iframeUrl = props?.frame?.button.action.url;
 
     const machine = useStateMachine<'idle' | 'ready' | 'timeout' | 'blocking'>({
@@ -121,47 +121,40 @@ export default function FrameViewerModalContent({ open, props, setProps }: Props
         else machine.transition('ready');
     }, [iframeUrl]);
 
-    useEffect(() => {
-        if (!frameRef.current) return;
+    const ethProvider = useMemo(
+        () => (props?.frame ? createEthProvider(props.frame) : undefined),
+        // account / chainId only trigger a rebuild; the eth provider reads wallet state at
+        // call time. Kept in lockstep with the host below to match the pre-hook behaviour.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [props?.frame, account, chainId],
+    );
 
-        // frame host is required
-        if (!props?.frameHost) return;
-
-        const result = exposeToIframe({
-            debug: IS_DEVELOPMENT,
-            iframe: frameRef.current,
-            ethProvider: createEthProvider(props.frame),
-            sdk: new FarcasterFrameHost(props.frameHost.context, {
-                ...props.frameHost.options,
-                eip6963RequestProvider: () => {
-                    endpointRef?.current?.emit({
-                        event: 'eip6963:announceProvider',
-                        info: EIP6963_PROVIDER_DESCRIPTION,
-                    });
-                },
-                swapToken: frameSwapToken,
-            }),
-            miniAppOrigin: '*',
+    const sdk = useMemo(() => {
+        if (!props?.frameHost) return null;
+        return createFarcasterFrameHost(props.frameHost.context, {
+            ...props.frameHost.options,
+            eip6963RequestProvider: () => {
+                endpointRef.current?.emit({
+                    event: 'eip6963:announceProvider',
+                    info: EIP6963_PROVIDER_DESCRIPTION,
+                });
+            },
+            swapToken: frameSwapToken,
         });
+        // Rebuilt on account / chain changes so a running mini app picks them up.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [props?.frame, props?.frameHost, account, chainId]);
 
-        const timer = setTimeout(() => machine.transition('timeout'), 1000 * 60 * 3); // 3 minutes timeout
-
-        endpointRef.current = result.endpoint;
-
-        return () => {
-            result?.cleanup();
-            clearTimeout(timer);
-            endpointRef.current = null;
-        };
-    }, [
-        setProps,
-        props?.frame,
-        props?.frameHost,
-        // refresh the provider after account changed
-        account,
-        // refresh the provider after chain id changed
-        chainId,
-    ]);
+    useMiniAppEndpoint({
+        iframeRef: frameRef,
+        endpointRef,
+        sdk,
+        ethProvider,
+        onExpose: () => {
+            const timer = setTimeout(() => machine.transition('timeout'), 1000 * 60 * 3); // 3 minutes
+            return () => clearTimeout(timer);
+        },
+    });
 
     if (!open || !props) return null;
 

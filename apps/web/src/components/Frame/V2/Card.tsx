@@ -17,7 +17,7 @@ import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { logger } from '#/libs/Logger.js';
 import { RelayConfirmationPopoverRef } from '#/modals/FrameViewerModal/RelayConfirmationPopover.js';
-import { FarcasterFrameHost } from '#/providers/frame/Host.js';
+import { createFarcasterFrameHost, type FireflyFrameHost } from '#/providers/frame/createFarcasterFrameHost.js';
 import { captureFrameActionEvent } from '#/providers/telemetry/captureFrameActionEvent.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import type { ProfileSchema } from '#/schemas/ProfileStore.js';
@@ -33,7 +33,7 @@ function createFrameHost(
         setPrimaryButton?: SetPrimaryButton;
         profile?: StateProfile | null;
     },
-): FarcasterFrameHost {
+): FireflyFrameHost {
     const profile = options?.profile ?? getCurrentProfileFromStorage(Source.Farcaster);
     const fid = Number.parseInt(profile?.profileId ?? '0', 10);
     const context = {
@@ -75,7 +75,7 @@ function createFrameHost(
         },
     } satisfies Context.MiniAppContext;
 
-    const frameHost = new FarcasterFrameHost(context, {
+    const frameHost = createFarcasterFrameHost(context, {
         frame: () => frame,
         ready: (options) => {
             logger.debug('[frame host]: ready options', JSON.stringify(options));

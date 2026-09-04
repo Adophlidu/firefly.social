@@ -39,6 +39,7 @@
     },
     "dependencies": {
         "@dimensiondev/utils": "workspace:^",
+        "@dimensiondev/workers-frame": "workspace:*",
         "@farcaster/miniapp-host": "^0.2.16",
         "lodash-es": "^4.17.23",
         "viem": "^2.48.11"

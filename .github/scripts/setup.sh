@@ -11,6 +11,7 @@ pnpm --filter @dimensiondev/constants build
 pnpm --filter @dimensiondev/types build
 pnpm --filter @dimensiondev/md5 build
 pnpm --filter @dimensiondev/utils build
+pnpm --filter @dimensiondev/miniapps build
 pnpm --filter @dimensiondev/envs build
 pnpm --filter @dimensiondev/web3 build
 pnpm --filter @dimensiondev/iframe-bridge build

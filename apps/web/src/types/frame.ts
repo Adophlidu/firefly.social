@@ -1,5 +1,5 @@
-// Frame API shapes are owned by the frame worker; re-export them so app-side
-// consumers keep importing from this module.
+// Frame API shapes are defined in @dimensiondev/miniapps/types; this module stays
+// as the app-side entry point so existing `#/types/frame.js` consumers keep working.
 export type {
     Frame,
     FrameButton,
@@ -8,13 +8,6 @@ export type {
     FrameV2,
     Index,
     LinkDigestedResponse,
-} from '@dimensiondev/workers-frame';
-
-export enum MethodType {
-    ETH_SEND_TRANSACTION = 'eth_sendTransaction',
-    ETH_SIGN_TYPED_DATA_V4 = 'eth_signTypedData_v4',
-}
-
-export interface RedirectUrlResponse {
-    redirectUrl: string;
-}
+    RedirectUrlResponse,
+} from '@dimensiondev/miniapps/types';
+export { MethodType } from '@dimensiondev/miniapps/types';
