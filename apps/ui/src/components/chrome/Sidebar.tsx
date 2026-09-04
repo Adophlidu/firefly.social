@@ -17,7 +17,13 @@ import { Link } from '#/esm/Link.js';
 const STATIC_SECTION_ENTRIES: Partial<Record<CatalogSection, ReadonlyArray<{ href: string; title: string }>>> = {
     design: [
         { href: '/colors', title: 'Colors' },
+        { href: '/typography', title: 'Typography' },
         { href: '/fonts', title: 'Fonts' },
+        { href: '/spacing', title: 'Spacing' },
+        { href: '/elevation', title: 'Elevation' },
+        { href: '/breakpoints', title: 'Breakpoints' },
+        { href: '/layering', title: 'Layering' },
+        { href: '/iconography', title: 'Iconography' },
     ],
 };
 

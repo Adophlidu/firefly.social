@@ -11,19 +11,36 @@ interface CategoryCard {
     count: number | null;
 }
 
-const COLORS_CARD: CategoryCard = {
-    name: 'Colors',
-    href: '/colors',
-    description: 'Theme tokens used across the Firefly product.',
-    count: null,
-};
-
-const FONTS_CARD: CategoryCard = {
-    name: 'Fonts',
-    href: '/fonts',
-    description: 'Typefaces bundled for Open Graph / share-image rendering.',
-    count: null,
-};
+const DESIGN_CARDS: readonly CategoryCard[] = [
+    { name: 'Colors', href: '/colors', description: 'Theme tokens used across the Firefly product.', count: null },
+    {
+        name: 'Typography',
+        href: '/typography',
+        description: 'In-product type scale, weights, and leading.',
+        count: null,
+    },
+    {
+        name: 'Fonts',
+        href: '/fonts',
+        description: 'Typefaces bundled for Open Graph / share-image rendering.',
+        count: null,
+    },
+    { name: 'Spacing', href: '/spacing', description: 'Tailwind spacing scale plus safe-area utilities.', count: null },
+    { name: 'Elevation', href: '/elevation', description: 'Every named box-shadow, grouped by intent.', count: null },
+    {
+        name: 'Breakpoints',
+        href: '/breakpoints',
+        description: 'The three custom screen widths and the md phone/desktop line.',
+        count: null,
+    },
+    {
+        name: 'Layering',
+        href: '/layering',
+        description: 'The named z-index steps and their stacking order.',
+        count: null,
+    },
+    { name: 'Iconography', href: '/iconography', description: 'Authoring rules for icon artwork.', count: null },
+];
 
 function toCard(category: CatalogCategory): CategoryCard {
     return {
@@ -36,10 +53,7 @@ function toCard(category: CatalogCategory): CategoryCard {
 
 const SECTIONS = CATALOG_SECTIONS.map((section) => ({
     ...section,
-    cards: [
-        ...(section.id === 'design' ? [COLORS_CARD, FONTS_CARD] : []),
-        ...getCategoriesBySection(section.id).map(toCard),
-    ],
+    cards: [...(section.id === 'design' ? DESIGN_CARDS : []), ...getCategoriesBySection(section.id).map(toCard)],
 }));
 
 export default function HomePage() {
