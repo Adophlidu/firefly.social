@@ -1,5 +1,6 @@
 'use client';
 
+import SwapIcon from '@dimensiondev/assets/swap.svg';
 import type { FootnoteLinkLinkProps } from '@dimensiondev/ui/FootnoteLink';
 import { FrameCard } from '@dimensiondev/ui/post-links/FrameCard';
 import { MiniAppCard } from '@dimensiondev/ui/post-links/MiniAppCard';
@@ -52,6 +53,17 @@ const DEMO_SPARKLINE = (
             className="text-success"
         />
     </svg>
+);
+
+/** Stand-in for the app's `<SwapButton>`; mirrors its live fill + icon so the card reads true. */
+const DEMO_SWAP_BUTTON = (
+    <button
+        type="button"
+        className="ml-auto flex shrink-0 grow-0 flex-row-reverse gap-1 rounded-full bg-main px-3 py-2 text-medium leading-4 text-primaryBottom"
+    >
+        <SwapIcon width={16} height={16} />
+        Swap
+    </button>
 );
 
 interface DemoPost {
@@ -262,14 +274,7 @@ export const TokenEmbedCardDemo = memo(function TokenEmbedCardDemo() {
                 isUp
                 icon={DEMO_TOKEN_ICON}
                 chart={DEMO_SPARKLINE}
-                swapButton={
-                    <button
-                        type="button"
-                        className="shrink-0 rounded-full border border-line px-3 py-2 text-xs font-medium text-second"
-                    >
-                        Swap
-                    </button>
-                }
+                swapButton={DEMO_SWAP_BUTTON}
                 LinkComponent={DemoLink}
             />
             <TokenEmbedCard

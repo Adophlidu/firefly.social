@@ -1,3 +1,5 @@
+'use client';
+
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
