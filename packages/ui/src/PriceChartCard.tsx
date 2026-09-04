@@ -52,6 +52,8 @@ export interface PriceChartCardProps extends HTMLAttributes<HTMLDivElement> {
     title?: string;
     price?: string;
     changePercent?: number;
+    /** Direction of the latest live-price tick; flashes the price green/red for a moment. */
+    priceTrend?: 'up' | 'down';
     records?: PriceRecord[];
     range?: string;
     ranges?: readonly PriceChartRangeOption[];
@@ -117,6 +119,7 @@ export const PriceChartCard = memo(function PriceChartCard({
     title,
     price,
     changePercent,
+    priceTrend,
     records: recordsProp,
     range: rangeProp,
     ranges: rangesProp,
@@ -238,7 +241,13 @@ export const PriceChartCard = memo(function PriceChartCard({
                 </div>
             )}
             <div className="mt-[18px] flex flex-col gap-2 leading-[22px]">
-                <div className="text-2xl font-bold">
+                <div
+                    className={classNames(
+                        'text-2xl font-bold transition-colors duration-300',
+                        priceTrend ? 'animate-price-flash motion-reduce:animate-none' : null,
+                        priceTrend === 'up' ? 'text-success' : priceTrend === 'down' ? 'text-fail' : null,
+                    )}
+                >
                     $<ShrankPrice shrank={displayPrice} />
                 </div>
                 <div className="flex min-h-[22.5px] items-center">

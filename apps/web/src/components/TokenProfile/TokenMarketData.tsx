@@ -38,6 +38,7 @@ import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useCoinPriceStats } from '#/hooks/useCoinPriceStats.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
+import { usePriceTrendFlash } from '#/hooks/usePriceTrendFlash.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { useSingleCoin } from '#/hooks/useSingleCoin.js';
@@ -75,6 +76,10 @@ function wrapLink(node: ReactNode, url: string, enabled: boolean) {
             {node}
         </Link>
     );
+}
+/** Round to what formatPrice renders (2 decimals ≥ $1, else 4 significant digits). */
+function toDisplayPrecision(price: number) {
+    return price >= 1 ? Math.round(price * 100) / 100 : Number(price.toPrecision(4));
 }
 
 export interface TokenMarketDataProps extends HTMLProps<HTMLDivElement> {
@@ -189,6 +194,10 @@ export const TokenMarketData = memo(function TokenMarketData({
     );
 
     const tokenRank = rank ?? token.rank;
+    // Watch the polled price only (not the fallback) so refresh ticks alone flash;
+    // undefined during chart hover aborts the flash.
+    const flashPrice = activeRecord || tokenPrice === undefined ? undefined : toDisplayPrecision(tokenPrice);
+    const priceTrend = usePriceTrendFlash(flashPrice, { resetKey: token.id });
     const price = tokenPrice ?? coin?.market_data?.token_price_usd ?? token.price;
 
     const tokenPageUrl = resolveTokenPageUrl({
@@ -269,6 +278,7 @@ export const TokenMarketData = memo(function TokenMarketData({
             error={isError}
             price={formatPrice(price) ?? '-'}
             changePercent={typeof change24h === 'number' ? change24h : undefined}
+            priceTrend={priceTrend}
             range={currentRange.id}
             ranges={ranges}
             onRangeChange={(next) => {

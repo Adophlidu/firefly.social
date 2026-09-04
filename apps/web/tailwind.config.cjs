@@ -54,6 +54,15 @@ module.exports = {
                 menu: 'var(--z-menu, 41)',
                 modal: '40',
             },
+            keyframes: {
+                'price-flash': {
+                    '0%, 50%, 100%': { opacity: '1' },
+                    '25%, 75%': { opacity: '0.35' },
+                },
+            },
+            animation: {
+                'price-flash': 'price-flash 1s ease-in-out',
+            },
         },
         // please apply the same value in packages/hooks/src/useMediaQuery.ts
         screens: {
