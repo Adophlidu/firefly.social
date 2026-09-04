@@ -56,19 +56,20 @@ describe('wallet UI v2 theme contract', () => {
         expect(migratedComponents).not.toContain('border-primaryPink');
     });
 
-    it('opts only the standard Swap selector into the new theme', () => {
+    it('uses the new theme for every token selector entry', () => {
         expect(selectTokenRoute).toContain('const supportsTokenCategories = from === SwapFromPage.Swap;');
-        expect(selectTokenRoute).toContain("supportsTokenCategories ? 'ui-v2 bg-ui-v2-surface-background' : 'bg-bg02'");
-        expect(selectTokenRoute).toMatch(
-            /supportsTokenCategories\s*\?\s*'bg-ui-v2-surface-base'\s*:\s*'bg-primaryBottom'/u,
+        expect(selectTokenRoute).toContain(
+            'className="ui-v2 flex h-screen w-full flex-col overflow-hidden bg-ui-v2-surface-background"',
         );
-        expect(selectTokenRoute).toContain('isUiV2={supportsTokenCategories}');
-        expect(selectTokenRoute).toContain("supportsTokenCategories ? 'gap-2' : 'gap-4'");
+        expect(selectTokenRoute).toContain('className="flex h-11 items-center gap-2 rounded-[22px]');
+        expect(selectTokenRoute).toContain('className="flex h-16 w-full items-center gap-2.5 px-4');
     });
 
-    it('keeps legacy selector spacing in the non-v2 branches', () => {
-        expect(selectTokenRoute).toContain("isUiV2 ? 'font-mono' : 'gap-1'");
-        expect(selectTokenRoute).toContain(": 'gap-3 px-3 py-4 hover:bg-lightBg'");
-        expect(selectTokenRoute).toContain(": 'px-3 text-[13px] font-medium leading-[17px] text-main/60'");
+    it('keeps tokenized-stock functionality limited to Swap without retaining legacy visual branches', () => {
+        expect(selectTokenRoute).toMatch(/supportsTokenCategories\s*\?\s*\(\s*<TokenCategoryTabs/u);
+        expect(selectTokenRoute).not.toContain('isUiV2');
+        expect(selectTokenRoute).not.toContain('bg-bg02');
+        expect(selectTokenRoute).not.toContain('bg-primaryBottom');
+        expect(selectTokenRoute).not.toContain('hover:bg-lightBg');
     });
 });
