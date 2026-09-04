@@ -2,6 +2,7 @@
 
 import ArrowDown from '@dimensiondev/assets/arrow-down.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { rpSupportedChains } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
@@ -19,7 +20,6 @@ import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 import { type ChangeEvent, memo, useCallback, useMemo } from 'react';
 
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { NUMERIC_INPUT_REGEXP_PATTERN } from '#/constants/regexp.js';
 import { openAndWaitForCloseTokenSelectorModal } from '#/controllers/openTokenSelectorModal.js';
 import { formatBalance } from '#/helpers/formatBalance.js';

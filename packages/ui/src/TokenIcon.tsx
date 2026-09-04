@@ -1,12 +1,11 @@
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
+import { resolveTokenLogoURL } from '@dimensiondev/utils/resolveTokenLogoURL';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
-import { Image } from '#/esm/Image.js';
-import { resolveTokenLogoURL } from '#/helpers/resolveTokenLogoURL.js';
+import { ChainIcon } from '#/ChainIcon.js';
 
 export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
     chainId?: number;
@@ -58,9 +57,9 @@ export const TokenIcon = memo(function TokenIcon({
     return (
         <span className={classNames('relative', className)} style={{ width: size, height: size, ...style }} {...rest}>
             {!resource.failed ? (
-                <Image
-                    unoptimized
-                    className="rounded-full border bg-secondary object-cover"
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    className="bg-secondary rounded-full border object-cover"
                     alt=""
                     src={resource.src!}
                     width={size}
@@ -71,7 +70,7 @@ export const TokenIcon = memo(function TokenIcon({
             ) : (
                 <span
                     className={classNames(
-                        'flex items-center justify-center rounded-full border bg-main font-semibold text-primaryBottom',
+                        'bg-main text-primaryBottom flex items-center justify-center rounded-full border font-semibold',
                         size < 30 ? 'text-sm' : 'text-xl',
                     )}
                     style={{
@@ -93,8 +92,8 @@ export const TokenIcon = memo(function TokenIcon({
                     }}
                 >
                     {badgeIcon ? (
-                        <Image
-                            unoptimized
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
                             className="rounded-full"
                             src={badgeIcon}
                             width={chainSize}

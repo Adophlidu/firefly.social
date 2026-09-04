@@ -2,13 +2,13 @@ import BoughtIcon from '@dimensiondev/assets/bought.svg';
 import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import SoldIcon from '@dimensiondev/assets/sold.svg';
 import SwapIcon from '@dimensiondev/assets/swap.svg';
+import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 
 import { Image } from '#/components/Image.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import type { SwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
 import { getSafeSwapDisplayLabel } from '#/helpers/resolveSwapActivityPresentation.js';
 import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';

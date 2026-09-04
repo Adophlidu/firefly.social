@@ -61,7 +61,7 @@ vi.mock('#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js', () 
     TxLink: ({ children }: { children?: ReactNode }) => createElement('span', null, children),
 }));
 vi.mock('@dimensiondev/ui/Avatar', () => ({ Avatar: () => createElement('span', { 'data-testid': 'avatar' }) }));
-vi.mock('#/components/ChainIcon.js', () => ({
+vi.mock('@dimensiondev/ui/ChainIcon', () => ({
     ChainIcon: ({ chainId }: { chainId?: number }) =>
         createElement('span', { 'data-testid': 'chain-icon', 'data-chain-id': String(chainId) }),
 }));
@@ -75,7 +75,7 @@ vi.mock('#/components/Swap/SwapActions.js', () => ({
     SwapActions: ({ isIntent }: { isIntent?: boolean }) =>
         createElement('button', { 'data-is-intent': isIntent ? 'true' : 'false' }, 'Trade'),
 }));
-vi.mock('#/components/TokenIcon.js', () => ({ TokenIcon: () => null }));
+vi.mock('@dimensiondev/ui/TokenIcon', () => ({ TokenIcon: () => null }));
 vi.mock('#/components/WalletBaseMoreAction.js', () => ({ WalletBaseMoreAction: () => null }));
 vi.mock('#/helpers/getEnsNameFromDisplayInfo.js', () => ({ getEnsNameFromDisplayInfo: () => null }));
 vi.mock('#/helpers/getProfileUrl.js', () => ({ getProfileUrl: () => '/profile/trader' }));

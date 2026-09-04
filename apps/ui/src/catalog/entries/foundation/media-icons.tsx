@@ -1,5 +1,6 @@
 import { RelatedWalletSource, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Indicator } from '@dimensiondev/ui/Indicator';
 import { Player } from '@dimensiondev/ui/Player';
@@ -8,6 +9,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
+import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { XIcon } from '@dimensiondev/ui/XIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 
@@ -96,42 +98,58 @@ export const mediaIconsCategory: CatalogCategory = {
         {
             slug: 'token-icon',
             title: 'Token Icon',
-            referenceOnly: true,
             description:
-                "Style reference only — TokenIcon is out of scope for @dimensiondev/ui (real Image/CDN/hook coupling, see #9745). Real fallback state when the remote logo fails to load: bg-main text-primaryBottom with the token's first letter, plus a bg-white chain badge.",
+                "Live @dimensiondev/ui/TokenIcon — a token logo with a chain badge in the bottom-right corner. Resolves the logo from chainId + address (or takes an explicit icon url), tries a CDN-optimized variant first, and on failure falls back to a bg-main circle showing the token's first letter.",
             examples: [
                 {
                     render: (
-                        <div className="relative inline-block">
-                            <span className="flex size-8 items-center justify-center rounded-full bg-main text-sm font-semibold text-primaryBottom">
-                                E
-                            </span>
-                            <span className="absolute -bottom-px -right-1.5 overflow-hidden rounded-full bg-white p-px">
-                                <span className="block size-3 rounded-full bg-link" />
-                            </span>
+                        <div className="flex items-center gap-4">
+                            <Swatch label="icon + chain badge">
+                                <TokenIcon icon="/image/chains/ethereum.png" name="Ethereum" chainId={1} size={36} />
+                            </Swatch>
+                            <Swatch label="letter fallback">
+                                <TokenIcon name="Unknown" chainId={8453} size={36} />
+                            </Swatch>
+                            <Swatch label="no badge">
+                                <TokenIcon icon="/image/chains/ethereum.png" name="Ethereum" size={36} disableBadge />
+                            </Swatch>
                         </div>
                     ),
-                    usage: `<div className="relative inline-block">
-  <span className="flex size-8 items-center justify-center rounded-full bg-main text-sm font-semibold text-primaryBottom">
-    E
-  </span>
-  <span className="absolute -bottom-px -right-1.5 overflow-hidden rounded-full bg-white p-px">
-    <img src={chainIconUrl} className="block size-3 rounded-full" alt="" />
-  </span>
-</div>`,
+                    usage: `import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
+
+<TokenIcon chainId={1} address={tokenAddress} name={tokenName} size={36} />
+<TokenIcon icon={logoUrl} name={tokenName} disableBadge />`,
                 },
             ],
         },
         {
             slug: 'chain-icon',
             title: 'Chain Icon',
-            referenceOnly: true,
             description:
-                'Style reference only — ChainIcon is out of scope for @dimensiondev/ui, same reason as TokenIcon. Remote-image, rounded-full — no fixed fallback style of its own.',
+                'Live @dimensiondev/ui/ChainIcon — a rounded chain logo resolved from a numeric chainId (with a CoinGecko network-slug fallback and a DeBank fallback). Renders nothing when the chain is unknown and allowEmpty is set.',
             examples: [
                 {
-                    render: <span className="bg-secondary/40 block size-6 rounded-full" />,
-                    usage: `<img src={chainIconUrl} className="block size-6 rounded-full" alt="" />`,
+                    render: (
+                        <div className="flex items-center gap-4">
+                            <Swatch label="Ethereum">
+                                <ChainIcon chainId={1} size={28} />
+                            </Swatch>
+                            <Swatch label="BSC">
+                                <ChainIcon chainId={56} size={28} />
+                            </Swatch>
+                            <Swatch label="Base">
+                                <ChainIcon chainId={8453} size={28} />
+                            </Swatch>
+                            <Swatch label="CoinGecko slug">
+                                <ChainIcon chainId={undefined} coingeckoChain="polygon-pos" size={28} />
+                            </Swatch>
+                        </div>
+                    ),
+                    usage: `import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
+
+<ChainIcon chainId={1} size={28} />
+<ChainIcon chainId={undefined} coingeckoChain="polygon-pos" size={28} />
+<ChainIcon chainId={unknownId} allowEmpty />`,
                 },
             ],
         },

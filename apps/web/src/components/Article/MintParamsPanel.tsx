@@ -1,3 +1,4 @@
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { chains } from '@dimensiondev/web3/chains';
@@ -8,7 +9,6 @@ import { useQuery } from '@tanstack/react-query';
 import type { BigNumber } from 'bignumber.js';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getFungibleTokenPrice } from '#/providers/coingecko/getFungibleTokenPrice.js';
 import type { MintMetadata } from '#/providers/types/Firefly.js';

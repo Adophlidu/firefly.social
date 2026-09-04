@@ -5,6 +5,7 @@ import { NetworkType, RedpacketTxType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { usePreloadImage } from '@dimensiondev/hooks/usePreloadImage';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -21,7 +22,6 @@ import urlcat from 'urlcat';
 import type { Address } from 'viem';
 
 import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { AmountProgressText } from '#/components/RedPacket/AmountProgressText.js';
 import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import { useAvailabilityComputed } from '#/components/RedPacket/hooks/useAvailabilityComputed.js';

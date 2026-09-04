@@ -48,7 +48,7 @@ export const CalendarPosterImage = memo(function CalendarPosterImage({
                 <img src={fallbackSrc} width={60} height={60} alt="poster unavailable" />
             ) : null}
             {!loaded && !failed ? (
-                <div className="text-main absolute left-1/2 top-1/2">
+                <div className="text-main absolute top-1/2 left-1/2">
                     <LoadingIcon size={20} />
                 </div>
             ) : null}

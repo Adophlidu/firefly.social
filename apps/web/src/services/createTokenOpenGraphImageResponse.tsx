@@ -2,6 +2,7 @@
 
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
+import { resolveTokenLogoURL } from '@dimensiondev/utils/resolveTokenLogoURL';
 import { getChainIcon } from '@dimensiondev/web3/chains';
 import type { CoinGeckoToken } from '@dimensiondev/workers-token';
 import { ImageResponse } from 'next/og.js';
@@ -9,7 +10,6 @@ import type { HTMLProps } from 'react';
 
 import { fetchImageAsBase64FromUrls } from '#/helpers/fetchAvatarAsBase64.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
-import { resolveTokenLogoURL } from '#/helpers/resolveTokenLogoURL.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
 const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');

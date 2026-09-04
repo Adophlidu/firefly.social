@@ -4,11 +4,11 @@ import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import EvmChainsIcon from '@dimensiondev/assets/evm-chains.svg';
 import type { NetworkType } from '@dimensiondev/enums';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { captureChainFilterTabEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
 import { chainsList } from '#/store/useTransactionsStore.js';
 

@@ -48,7 +48,8 @@ export const MOCK_NEWS: ParsedEvent[] = [
         event_id: 'news-2',
         event_type: 'Token',
         event_title: 'Protocol Y opens its retro funding round',
-        event_description: 'Applications for the third retroactive public-goods round are open through the end of the month.',
+        event_description:
+            'Applications for the third retroactive public-goods round are open through the end of the month.',
         project: { name: 'Protocol Y', logo: swatch('#10b981'), links: [], description: '' },
     },
 ];

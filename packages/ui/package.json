@@ -155,6 +155,7 @@
         "@dimensiondev/exception-tracker": "workspace:^",
         "@dimensiondev/hooks": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
+        "@dimensiondev/web3": "workspace:^",
         "@dimensiondev/workers-frame": "workspace:*",
         "@dimensiondev/workers-oembed": "workspace:*",
         "@dimensiondev/workers-snap": "workspace:*",

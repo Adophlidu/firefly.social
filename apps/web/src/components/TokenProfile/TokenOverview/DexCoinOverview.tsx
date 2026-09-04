@@ -2,6 +2,7 @@
 
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -14,7 +15,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { ClubLink } from '#/components/TokenProfile/CommunityLink.js';
 import { InfoCard } from '#/components/TokenProfile/TokenOverview/InfoCard.js';
 import { InfoRow } from '#/components/TokenProfile/TokenOverview/InfoRow.js';

@@ -6,9 +6,11 @@ import GlobalIcon from '@dimensiondev/assets/global.svg';
 import TwitterIcon from '@dimensiondev/assets/x-fill.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
+import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
@@ -21,11 +23,9 @@ import { type HTMLProps, memo, type ReactNode, useCallback, useMemo, useState } 
 import urlcat from 'urlcat';
 import { mainnet } from 'viem/chains';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { Link } from '#/components/Link.js';
 import { useWithinRangeRecords } from '#/components/PriceChart/useWithinRangeRecords.js';
 import { TokenMoreAction } from '#/components/Token/TokenMoreAction.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { TokenSecurityBar } from '#/components/TokenProfile/TokenSecurityBar.js';
 import { TradeFilter } from '#/components/TokenProfile/TradeFilter.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';

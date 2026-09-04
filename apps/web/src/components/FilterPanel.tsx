@@ -4,6 +4,7 @@ import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import FilterIcon from '@dimensiondev/assets/filter.svg';
 import type { NetworkType } from '@dimensiondev/enums';
 import { TimeRangeFilter } from '@dimensiondev/enums';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
 
 import { ChainFilterSection } from '#/components/ChainFilterSection.js';
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { resolveTimeRangeName, resolveTimeRangeShortName } from '#/helpers/resolveTimeRangeName.js';
 
 interface FilterPanelProps {

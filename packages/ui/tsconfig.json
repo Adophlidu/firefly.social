@@ -32,6 +32,7 @@
         { "path": "../exception-tracker" },
         { "path": "../hooks" },
         { "path": "../utils" },
+        { "path": "../web3" },
         { "path": "../../workers/frame" },
         { "path": "../../workers/oembed" },
         { "path": "../../workers/snap" }

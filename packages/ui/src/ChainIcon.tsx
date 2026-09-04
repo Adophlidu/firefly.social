@@ -4,8 +4,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainIcon, resolveDebankChain } from '@dimensiondev/web3/chains';
 import type { HTMLProps } from 'react';
 
-import { Image } from '#/components/Image.js';
-import { resolveCoinGeckoChainIcon } from '#/helpers/resolveCoinGeckoChainIcon.js';
+import { resolveCoinGeckoChainIcon } from '#/resolveCoinGeckoChainIcon.js';
 
 interface ChainIconProps extends HTMLProps<HTMLImageElement> {
     chainId: number | undefined;
@@ -21,9 +20,9 @@ export function ChainIcon({ chainId, coingeckoChain, size = 22, className, allow
     if (!icon && allowEmpty) return null;
 
     return (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
             key={chainId}
-            unoptimized
             src={icon ?? ''}
             width={size}
             height={size}

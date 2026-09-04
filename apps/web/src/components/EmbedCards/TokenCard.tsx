@@ -1,6 +1,7 @@
 'use client';
 
 import { TokenEmbedCard } from '@dimensiondev/ui/post-links/TokenEmbedCard';
+import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -9,7 +10,6 @@ import { memo } from 'react';
 import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
 import type { AddressCardProps } from '#/components/EmbedCards/types.js';
 import { Link } from '#/components/Link.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
 import { dynamic } from '#/esm/dynamic.js';

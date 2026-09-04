@@ -16,6 +16,7 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
+import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { isZero } from '@dimensiondev/web3/numbers';
@@ -25,7 +26,6 @@ import { useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { MentionLink } from '#/components/RedPacket/MentionLink.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { formatBalance } from '#/helpers/formatBalance.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
 import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';

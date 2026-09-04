@@ -4,6 +4,7 @@ import ExportIcon from '@dimensiondev/assets/export.svg';
 import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -20,7 +21,6 @@ import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
 import { AddressLink, TxLink } from '#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js';
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { Comeback } from '#/components/Comeback.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';

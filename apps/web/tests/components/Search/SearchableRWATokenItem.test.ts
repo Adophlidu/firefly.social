@@ -11,7 +11,7 @@ vi.mock('#/components/Link.js', () => ({
     Link: ({ children, href, ...props }: HTMLAttributes<HTMLAnchorElement> & { children: ReactNode; href: string }) =>
         createElement('a', { ...props, href }, children),
 }));
-vi.mock('#/components/TokenIcon.js', () => ({
+vi.mock('@dimensiondev/ui/TokenIcon', () => ({
     TokenIcon: () => createElement('span', { 'data-testid': 'token-icon' }),
 }));
 vi.mock('#/components/Image.js', () => ({

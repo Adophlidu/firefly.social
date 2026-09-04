@@ -72,11 +72,7 @@ export function CalendarCard() {
             allowedDates={allowedDates}
             onMonthChange={onMonthChange}
             renderPanel={(id) =>
-                id === 'news' ? (
-                    <NewsList date={date[currentTabIndex]} />
-                ) : (
-                    <EventList date={date[currentTabIndex]} />
-                )
+                id === 'news' ? <NewsList date={date[currentTabIndex]} /> : <EventList date={date[currentTabIndex]} />
             }
         />
     );

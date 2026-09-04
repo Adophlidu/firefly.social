@@ -20,7 +20,7 @@ export const calendarCategory: CatalogCategory = {
             slug: 'calendar-card',
             title: 'Calendar Card',
             description:
-                'Live @dimensiondev/ui/calendar/CalendarCard — the tab-bar + week-strip shell. Tab labels and each tab\'s body come from props (tabs, renderPanel); the app owns tab/date state and the available-dates query. Import @dimensiondev/ui/calendar/CalendarCard.css once per app. Click the tabs and the calendar icon.',
+                "Live @dimensiondev/ui/calendar/CalendarCard — the tab-bar + week-strip shell. Tab labels and each tab's body come from props (tabs, renderPanel); the app owns tab/date state and the available-dates query. Import @dimensiondev/ui/calendar/CalendarCard.css once per app. Click the tabs and the calendar icon.",
             examples: [
                 {
                     render: <CalendarCardDemo />,

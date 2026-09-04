@@ -4,6 +4,7 @@ import { CustomTokenType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { delay } from '@dimensiondev/utils/delay';
@@ -17,7 +18,6 @@ import { mainnet } from 'viem/chains';
 import { useConnection } from 'wagmi';
 import { readContracts } from 'wagmi/actions';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
 import { FilterPopover } from '#/components/Search/SearchContentPanel.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';

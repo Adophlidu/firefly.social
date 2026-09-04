@@ -1,4 +1,5 @@
-import { TokenIcon as GenericTokenIcon, type TokenIconProps } from '#/components/TokenIcon.js';
+import { TokenIcon as GenericTokenIcon, type TokenIconProps } from '@dimensiondev/ui/TokenIcon';
+
 import type { Token } from '#/providers/types/Transfer.js';
 
 interface Props extends TokenIconProps {

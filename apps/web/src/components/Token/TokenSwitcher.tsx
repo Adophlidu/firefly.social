@@ -3,13 +3,13 @@
 import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { TokenPlatformType } from '@dimensiondev/enums';
+import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
 import { isNumber } from 'lodash-es';
 import { type HTMLProps, memo, useState } from 'react';
 
-import { TokenIcon } from '#/components/TokenIcon.js';
 import type { SearchTokenInfo } from '#/providers/types/Firefly.js';
 
 interface Props extends Omit<HTMLProps<HTMLDivElement>, 'onSelect'> {

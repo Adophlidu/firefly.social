@@ -61,7 +61,7 @@ export const CalendarCard = memo(function CalendarCard({
                         <Tab
                             key={tab.id}
                             className={classNames(
-                                'flex-1 rounded-t-xl px-4 py-[11px] font-bold leading-none outline-none',
+                                'flex-1 rounded-t-xl px-4 py-[11px] leading-none font-bold outline-none',
                                 {
                                     tabItem: index !== activeIndex,
                                     activeTabItem: index === activeIndex,
@@ -81,7 +81,7 @@ export const CalendarCard = memo(function CalendarCard({
                     onChange={onDateChange}
                     onMonthChange={onMonthChange}
                 />
-                <TabPanels className="rounded-b-xl border border-t-0 border-line px-2">
+                <TabPanels className="border-line rounded-b-xl border border-t-0 px-2">
                     {tabs.map((tab) => (
                         <TabPanel key={tab.id}>{renderPanel(tab.id)}</TabPanel>
                     ))}

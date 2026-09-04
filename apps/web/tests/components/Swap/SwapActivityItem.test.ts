@@ -46,7 +46,7 @@ vi.mock('framer-motion', () => ({
     },
 }));
 vi.mock('@dimensiondev/ui/Avatar', () => ({ Avatar: () => null }));
-vi.mock('#/components/ChainIcon.js', () => ({ ChainIcon: () => null }));
+vi.mock('@dimensiondev/ui/ChainIcon', () => ({ ChainIcon: () => null }));
 vi.mock('#/components/FeedFollowSource.js', () => ({ FeedFollowSource: () => null }));
 vi.mock('#/components/Image.js', () => ({
     Image: ({ alt }: { alt: string }) => createElement('img', { alt }),
@@ -61,7 +61,7 @@ vi.mock('#/components/Swap/SwapActions.js', () => ({
     },
 }));
 vi.mock('#/components/TimeStampFormatter.js', () => ({ TimestampFormatter: () => null }));
-vi.mock('#/components/TokenIcon.js', () => ({ TokenIcon: () => null }));
+vi.mock('@dimensiondev/ui/TokenIcon', () => ({ TokenIcon: () => null }));
 vi.mock('#/components/WalletBaseMoreAction.js', () => ({ WalletBaseMoreAction: () => null }));
 vi.mock('#/helpers/getEnsNameFromDisplayInfo.js', () => ({ getEnsNameFromDisplayInfo: () => null }));
 vi.mock('#/helpers/getProfileUrl.js', () => ({ getProfileUrl: () => '/profile' }));

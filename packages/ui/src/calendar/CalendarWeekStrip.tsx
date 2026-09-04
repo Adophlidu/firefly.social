@@ -26,7 +26,7 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
     useOnClickOutside(clickAwayListenerRef, () => onToggle(false));
 
     return (
-        <div className="relative flex items-center justify-between border-x border-line p-3">
+        <div className="border-line relative flex items-center justify-between border-x p-3">
             {days.map((day) => {
                 const localeDateString = day.toLocaleDateString();
                 const allowed = allowedDates.includes(localeDateString);
