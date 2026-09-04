@@ -159,7 +159,7 @@ export const ChatInput = memo(function ChatInput({
         <div className={classNames('w-full', className)}>
             <div
                 className={classNames(
-                    'relative isolate flex w-full flex-col gap-3 rounded-3xl border p-3',
+                    'relative isolate flex w-full flex-col gap-3 rounded-2xl border p-3',
                     isDraggingOver ? 'border-main' : 'border-secondaryLine',
                 )}
                 onDragEnter={(event) => {
@@ -185,7 +185,7 @@ export const ChatInput = memo(function ChatInput({
                 <div
                     aria-hidden
                     className={classNames(
-                        'bg-lightBg pointer-events-none absolute inset-0 -z-10 rounded-3xl transition-opacity duration-500 ease-out motion-reduce:transition-none',
+                        'bg-lightBg pointer-events-none absolute inset-0 -z-10 rounded-2xl transition-opacity duration-500 ease-out motion-reduce:transition-none',
                         filled ? 'opacity-100' : 'opacity-0',
                     )}
                 />
