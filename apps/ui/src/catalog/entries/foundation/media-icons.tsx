@@ -17,6 +17,7 @@ import type { CatalogCategory } from '#/catalog/types.js';
 import { HlsPlayerDemo } from '#/components/catalog/foundation/media-icons/HlsPlayerDemo.js';
 import { SwiperIndicatorDemo } from '#/components/catalog/foundation/media-icons/SwiperIndicatorDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
+import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
 
 export const mediaIconsCategory: CatalogCategory = {
     slug: 'media-icons',
@@ -32,7 +33,7 @@ export const mediaIconsCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid>
                             <Swatch label="24px">
                                 <Avatar
                                     size={24}
@@ -57,7 +58,7 @@ export const mediaIconsCategory: CatalogCategory = {
                             <Swatch label="empty (CSS circle)">
                                 <Avatar size={40} alt="" src="" fallbackUrl="" />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `import { Avatar } from '@dimensiondev/ui/Avatar';
 
@@ -103,7 +104,7 @@ export const mediaIconsCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <div className="flex items-center gap-4">
+                        <SwatchGrid>
                             <Swatch label="icon + chain badge">
                                 <TokenIcon icon="/image/chains/ethereum.png" name="Ethereum" chainId={1} size={36} />
                             </Swatch>
@@ -113,7 +114,7 @@ export const mediaIconsCategory: CatalogCategory = {
                             <Swatch label="no badge">
                                 <TokenIcon icon="/image/chains/ethereum.png" name="Ethereum" size={36} disableBadge />
                             </Swatch>
-                        </div>
+                        </SwatchGrid>
                     ),
                     usage: `import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 
@@ -130,7 +131,7 @@ export const mediaIconsCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <div className="flex items-center gap-4">
+                        <SwatchGrid>
                             <Swatch label="Ethereum">
                                 <ChainIcon chainId={1} size={28} />
                             </Swatch>
@@ -143,7 +144,7 @@ export const mediaIconsCategory: CatalogCategory = {
                             <Swatch label="CoinGecko slug">
                                 <ChainIcon chainId={undefined} coingeckoChain="polygon-pos" size={28} />
                             </Swatch>
-                        </div>
+                        </SwatchGrid>
                     ),
                     usage: `import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 
@@ -160,7 +161,7 @@ export const mediaIconsCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid>
                             <Swatch label="Lens">
                                 <SocialSourceIcon source={Source.Lens} size={24} />
                             </Swatch>
@@ -179,7 +180,7 @@ export const mediaIconsCategory: CatalogCategory = {
                             <Swatch label="square">
                                 <SocialSourceIcon source={Source.Farcaster} size={24} square />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `import { Source } from '@dimensiondev/enums';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
@@ -199,7 +200,7 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid>
                             <Swatch label="Firefly">
                                 <ProfileSourceIcon source={Source.Firefly} size={24} />
                             </Swatch>
@@ -218,7 +219,7 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
                             <Swatch label="Telegram">
                                 <ProfileSourceIcon source={Source.Telegram} size={24} />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `import { Source } from '@dimensiondev/enums';
 import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
@@ -239,7 +240,7 @@ import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid>
                             <Swatch label="circle · light">
                                 <XIcon width={24} height={24} />
                             </Swatch>
@@ -252,7 +253,7 @@ import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
                             <Swatch label="square · dark">
                                 <XIcon width={24} height={24} square isDark />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `import { XIcon } from '@dimensiondev/ui/XIcon';
 
@@ -271,7 +272,7 @@ import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid>
                             <Swatch label="Lens">
                                 <RelatedSourceIcon source={RelatedWalletSource.lens} size={20} />
                             </Swatch>
@@ -281,7 +282,7 @@ import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
                             <Swatch label="Twitter / X">
                                 <RelatedSourceIcon source={RelatedWalletSource.twitter} size={20} />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `import { RelatedWalletSource } from '@dimensiondev/enums';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
@@ -333,14 +334,14 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid>
                             <Swatch label="default (8s)">
                                 <SuperfortuneSpinningIcon size={40} />
                             </Swatch>
                             <Swatch label="fast loader (1.6s)">
                                 <SuperfortuneSpinningIcon size={40} durationSeconds={1.6} />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 
@@ -357,7 +358,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             examples: [
                 {
                     render: (
-                        <div className="flex items-center gap-3">
+                        <SwatchGrid>
                             <Swatch label="initials">
                                 <ContactAvatar name="Vitalik Buterin" initials="VB" />
                             </Swatch>
@@ -367,7 +368,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
                             <Swatch label="small">
                                 <ContactAvatar name="Vitalik Buterin" initials="VB" size="sm" />
                             </Swatch>
-                        </div>
+                        </SwatchGrid>
                     ),
                     usage: `import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 
