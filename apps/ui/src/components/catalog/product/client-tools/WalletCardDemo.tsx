@@ -3,11 +3,13 @@
 import { WalletCard, type WalletCardData } from '@dimensiondev/ui/WalletCard';
 import { memo } from 'react';
 
+import { demoAvatarURL } from '#/helpers/demoAvatar.js';
+
 const VITALIK = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
 
 const LINKED: WalletCardData = {
     name: 'vitalik.eth',
-    avatar: 'https://stamp.firefly.land/avatar/vitalik.eth?s=300',
+    avatar: demoAvatarURL('vitalik.eth', 300),
     address: '0xd8dA…6045',
     netWorthUsd: 913_912,
     connections: ['twitter', 'farcaster', 'lens', 'bsky'],

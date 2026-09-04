@@ -3,7 +3,10 @@
 import { ArticleCard, type ArticleCardLinkProps } from '@dimensiondev/ui/ArticleCard';
 import { ArticleCardTitle } from '@dimensiondev/ui/ArticleCardTitle';
 import { ArticleExcerptPreview } from '@dimensiondev/ui/ArticleExcerptPreview';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import { memo, useState } from 'react';
+
+import { demoAvatarURL } from '#/helpers/demoAvatar.js';
 
 const ARTICLE_CARD_SAMPLES = {
     title: 'Trailblazers Season 5 is live — here is everything that changed',
@@ -31,7 +34,7 @@ const CoverPlaceholder = memo(function CoverPlaceholder() {
 const AuthorRow = memo(function AuthorRow() {
     return (
         <div className="relative z-10 flex min-w-0 items-center gap-2">
-            <span className="size-[15px] shrink-0 rounded-full bg-gradient-to-br from-[#f97316] to-[#ec4899]" />
+            <Avatar src={demoAvatarURL(ARTICLE_CARD_SAMPLES.author, 64)} size={15} alt="" className="shrink-0" />
             <span className="truncate text-xs leading-4 text-second">{ARTICLE_CARD_SAMPLES.author}</span>
             <span className="whitespace-nowrap text-xs leading-4 text-second">{ARTICLE_CARD_SAMPLES.timeLabel}</span>
         </div>

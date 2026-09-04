@@ -1,6 +1,7 @@
 'use client';
 
 import SwapIcon from '@dimensiondev/assets/swap.svg';
+import { Avatar } from '@dimensiondev/ui/Avatar';
 import type { FootnoteLinkLinkProps } from '@dimensiondev/ui/FootnoteLink';
 import { FrameCard } from '@dimensiondev/ui/post-links/FrameCard';
 import { MiniAppCard } from '@dimensiondev/ui/post-links/MiniAppCard';
@@ -25,6 +26,7 @@ import {
     OG_NO_IMAGE,
     OG_SMALL,
 } from '#/components/catalog/product/post-links/postLinksFixtures.js';
+import { demoAvatarURL } from '#/helpers/demoAvatar.js';
 
 /** A plain anchor standing in for the app's Next.js link shim. */
 function DemoLink(
@@ -79,14 +81,7 @@ const PostShell = memo(function PostShell({ post }: { post: DemoPost }) {
     return (
         <article className="border-b border-secondaryLine px-4 py-3 last:border-b-0">
             <div className="flex gap-3">
-                <img
-                    src={post.avatar}
-                    alt=""
-                    className="size-10 shrink-0 rounded-full"
-                    width={40}
-                    height={40}
-                    loading="lazy"
-                />
+                <Avatar src={post.avatar} size={40} alt="" className="shrink-0" />
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 text-[15px] leading-5">
                         <span className="truncate font-semibold text-main">{post.name}</span>
@@ -115,16 +110,12 @@ function useBriefLoading() {
     };
 }
 
-/** Real avatars via Firefly's stamp service — falls back to a deterministic
- *  gradient for handles it can't resolve, so the timeline still reads cleanly. */
-const avatarURL = (handle: string) => `https://stamp.firefly.land/avatar/${handle}?s=160`;
-
-const AV_1 = avatarURL('vitalik.eth');
-const AV_2 = avatarURL('dwr.eth');
-const AV_3 = avatarURL('yoink');
-const AV_4 = avatarURL('neynar');
-const AV_5 = avatarURL('firefly.eth');
-const AV_6 = avatarURL('frameswin');
+const AV_1 = demoAvatarURL('vitalik.eth');
+const AV_2 = demoAvatarURL('dwr.eth');
+const AV_3 = demoAvatarURL('yoink');
+const AV_4 = demoAvatarURL('neynar');
+const AV_5 = demoAvatarURL('firefly.eth');
+const AV_6 = demoAvatarURL('frameswin');
 
 export const OpenGraphCardDemo = memo(function OpenGraphCardDemo() {
     return (
@@ -231,7 +222,7 @@ export const SpaceCardDemo = memo(function SpaceCardDemo() {
                 tags={[{ label: 'Live' }, { label: '1,204 listening' }]}
                 host={{
                     name: 'vitalik.eth',
-                    avatar: <img src={AV_1} alt="" className="size-full rounded-full" loading="lazy" />,
+                    avatar: <Avatar src={AV_1} size={18} alt="" />,
                 }}
                 LinkComponent={DemoLink}
             />
@@ -247,7 +238,7 @@ export const SpaceCardDemo = memo(function SpaceCardDemo() {
                 tags={[{ label: 'Ended on Feb 21' }, { label: '842 turned in' }]}
                 host={{
                     name: 'firefly.eth',
-                    avatar: <img src={AV_5} alt="" className="size-full rounded-full" loading="lazy" />,
+                    avatar: <Avatar src={AV_5} size={18} alt="" />,
                 }}
                 LinkComponent={DemoLink}
             />
