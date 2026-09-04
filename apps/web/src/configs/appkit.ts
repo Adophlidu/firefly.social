@@ -1,7 +1,7 @@
 'use client';
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
-import { SITE_DESCRIPTION, SITE_NAME } from '@dimensiondev/constants/static';
+import { CHAIN_ICON_BASE_URL, SITE_DESCRIPTION, SITE_NAME } from '@dimensiondev/constants/static';
 import { envs, SITE_URL } from '@dimensiondev/envs/web';
 import { robinhood } from '@dimensiondev/web3/chains';
 import type { AppKitNetwork } from '@reown/appkit/networks';
@@ -42,8 +42,8 @@ export const appkit = createAppKit({
         '--w3m-border-radius-master': '1px',
     },
     chainImages: {
-        [lens.id]: '/image/chains/lens.png',
-        [lensTestnet.id]: '/image/chains/lens.png',
-        [robinhood.id]: '/image/chains/robinhood.png',
+        [lens.id]: `${CHAIN_ICON_BASE_URL}/lens.png`,
+        [lensTestnet.id]: `${CHAIN_ICON_BASE_URL}/lens.png`,
+        [robinhood.id]: `${CHAIN_ICON_BASE_URL}/robinhood.png`,
     },
 });

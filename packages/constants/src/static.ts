@@ -2,6 +2,10 @@ export const SITE_NAME = 'Firefly ✨ Everything App for Web3 Natives';
 export const SITE_DESCRIPTION = "Firefly is a social app for exploring what's happening onchain.";
 export const SITE_HOSTNAME = 'firefly.social';
 export const SITE_URL_OFFICIAL = 'https://firefly.social';
+// Chain icons live in apps/web/public/image/chains and are served from the
+// production origin so every deployment (web, /ui, /wallet-iframe, local dev)
+// can load them by absolute URL without shipping its own copy.
+export const CHAIN_ICON_BASE_URL = `${SITE_URL_OFFICIAL}/image/chains`;
 export const FIREFLY_USER_AGENT = 'Mozilla/5.0 (compatible; Firefly/1.0)';
 export const FARCASTER_REPLY_URL = 'https://relay.farcaster.xyz';
 export const WARPCAST_ROOT_URL = 'https://api.warpcast.com';

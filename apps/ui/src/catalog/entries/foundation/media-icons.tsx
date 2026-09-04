@@ -19,6 +19,35 @@ import { SwiperIndicatorDemo } from '#/components/catalog/foundation/media-icons
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
 
+// Every chain @dimensiondev/ui/ChainIcon can resolve an icon for, rendered as a
+// gallery so the catalog documents the full set served from firefly.social.
+const CHAIN_ICON_GALLERY: ReadonlyArray<{ label: string; chainId: number }> = [
+    { label: 'Ethereum', chainId: 1 },
+    { label: 'BSC', chainId: 56 },
+    { label: 'Base', chainId: 8453 },
+    { label: 'Polygon', chainId: 137 },
+    { label: 'Arbitrum', chainId: 42161 },
+    { label: 'Optimism', chainId: 10 },
+    { label: 'Avalanche', chainId: 43114 },
+    { label: 'Gnosis', chainId: 100 },
+    { label: 'Scroll', chainId: 534352 },
+    { label: 'Linea', chainId: 59144 },
+    { label: 'Blast', chainId: 81457 },
+    { label: 'zkSync', chainId: 324 },
+    { label: 'Zora', chainId: 7777777 },
+    { label: 'Celo', chainId: 42220 },
+    { label: 'Fantom', chainId: 250 },
+    { label: 'Aurora', chainId: 1313161554 },
+    { label: 'Metis', chainId: 1088 },
+    { label: 'Mantle', chainId: 5000 },
+    { label: 'X Layer', chainId: 196 },
+    { label: 'Conflux', chainId: 1030 },
+    { label: 'Plasma', chainId: 9745 },
+    { label: 'Lens', chainId: 232 },
+    { label: 'Solana', chainId: 101 },
+    { label: 'Robinhood', chainId: 4663 },
+];
+
 export const mediaIconsCategory: CatalogCategory = {
     slug: 'media-icons',
     section: 'foundation',
@@ -106,13 +135,23 @@ export const mediaIconsCategory: CatalogCategory = {
                     render: (
                         <SwatchGrid>
                             <Swatch label="icon + chain badge">
-                                <TokenIcon icon="/image/chains/ethereum.png" name="Ethereum" chainId={1} size={36} />
+                                <TokenIcon
+                                    icon="https://firefly.social/image/chains/ethereum.png"
+                                    name="Ethereum"
+                                    chainId={1}
+                                    size={36}
+                                />
                             </Swatch>
                             <Swatch label="letter fallback">
                                 <TokenIcon name="Unknown" chainId={8453} size={36} />
                             </Swatch>
                             <Swatch label="no badge">
-                                <TokenIcon icon="/image/chains/ethereum.png" name="Ethereum" size={36} disableBadge />
+                                <TokenIcon
+                                    icon="https://firefly.social/image/chains/ethereum.png"
+                                    name="Ethereum"
+                                    size={36}
+                                    disableBadge
+                                />
                             </Swatch>
                         </SwatchGrid>
                     ),
@@ -151,6 +190,21 @@ export const mediaIconsCategory: CatalogCategory = {
 <ChainIcon chainId={1} size={28} />
 <ChainIcon chainId={undefined} coingeckoChain="polygon-pos" size={28} />
 <ChainIcon chainId={unknownId} allowEmpty />`,
+                },
+                {
+                    render: (
+                        <div className="flex flex-wrap gap-3">
+                            {CHAIN_ICON_GALLERY.map((chain) => (
+                                <Swatch key={chain.chainId} label={chain.label}>
+                                    <ChainIcon chainId={chain.chainId} size={28} />
+                                </Swatch>
+                            ))}
+                        </div>
+                    ),
+                    usage: `// Every chain ChainIcon resolves an icon for.
+{CHAIN_ICON_GALLERY.map((chain) => (
+    <ChainIcon key={chain.chainId} chainId={chain.chainId} size={28} />
+))}`,
                 },
             ],
         },

@@ -2,9 +2,9 @@
 
 import '#/Highlight.css';
 
-import EthereumChainIcon from '@dimensiondev/assets/chains/ethereum.svg';
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import CloseIcon from '@dimensiondev/assets/close.svg';
+import { CHAIN_ICON_BASE_URL } from '@dimensiondev/constants/static';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { CubeTransparentIcon } from '@heroicons/react/24/outline';
@@ -349,7 +349,14 @@ export const WalletToolResult = memo(function WalletToolResult({
                                         title={row.value}
                                     >
                                         {showEthereumMark(row.label, row.value) ? (
-                                            <EthereumChainIcon className="size-3.5 shrink-0" width={14} height={14} />
+                                            // eslint-disable-next-line @next/next/no-img-element
+                                            <img
+                                                src={`${CHAIN_ICON_BASE_URL}/ethereum.png`}
+                                                className="size-3.5 shrink-0 rounded-full"
+                                                width={14}
+                                                height={14}
+                                                alt="Ethereum"
+                                            />
                                         ) : null}
                                         <span className="truncate">{row.value}</span>
                                     </dd>

@@ -1,3 +1,5 @@
+import { CHAIN_ICON_BASE_URL } from '@dimensiondev/constants/static';
+
 import { getChainIcon } from '#/chains/getChainIcon.js';
 import { getChainName } from '#/chains/getChainName.js';
 import { parseEthereumChainId } from '#/chains/parseEthereumChainId.js';
@@ -44,11 +46,11 @@ const RUNTIME_FALLBACK_INFO: Readonly<Record<string, ChainInfo>> = {
     },
     flow: {
         name: 'Flow',
-        icon: '/image/chains/flow.png',
+        icon: `${CHAIN_ICON_BASE_URL}/flow.png`,
     },
     'the-open-network': {
         name: 'Ton',
-        icon: '/image/chains/ton.png',
+        icon: `${CHAIN_ICON_BASE_URL}/ton.png`,
     },
     algorand: {
         name: 'Algorand',
@@ -60,7 +62,7 @@ const RUNTIME_FALLBACK_INFO: Readonly<Record<string, ChainInfo>> = {
     },
     energi: {
         name: 'Energi',
-        icon: '/image/chains/energi.png',
+        icon: `${CHAIN_ICON_BASE_URL}/energi.png`,
     },
 };
 

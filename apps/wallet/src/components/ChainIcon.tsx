@@ -1,25 +1,4 @@
-import arbitrumImage from '@dimensiondev/assets/chains/arbitrum.png';
-import auroraImage from '@dimensiondev/assets/chains/aurora.png';
-import avalancheImage from '@dimensiondev/assets/chains/avalanche.png';
-import baseImage from '@dimensiondev/assets/chains/base.png';
-import binanceImage from '@dimensiondev/assets/chains/binance.png';
-import blastImage from '@dimensiondev/assets/chains/blast.png';
-import celoImage from '@dimensiondev/assets/chains/celo.png';
-import confluxImage from '@dimensiondev/assets/chains/conflux.png';
-import ethereumImage from '@dimensiondev/assets/chains/ethereum.png';
-import fantomImage from '@dimensiondev/assets/chains/fantom.png';
-import lineaImage from '@dimensiondev/assets/chains/linea.png';
-import metisImage from '@dimensiondev/assets/chains/metis.png';
-import optimismImage from '@dimensiondev/assets/chains/optimism.png';
-import plasmaImage from '@dimensiondev/assets/chains/plasma.png';
-import polygonImage from '@dimensiondev/assets/chains/polygon.png';
-import robinhoodImage from '@dimensiondev/assets/chains/robinhood.png';
-import scrollImage from '@dimensiondev/assets/chains/scroll.png';
-import solanaImage from '@dimensiondev/assets/chains/solana.png';
-import xdaiImage from '@dimensiondev/assets/chains/xdai.png';
-import xlayerImage from '@dimensiondev/assets/chains/xlayer.png';
-import zksyncImage from '@dimensiondev/assets/chains/zksync.png';
-import zoraImage from '@dimensiondev/assets/chains/zora.png';
+import { CHAIN_ICON_BASE_URL } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
 import { isSameSolanaChainId, robinhood, solana } from '@dimensiondev/web3/chains';
 import { type HTMLProps, memo } from 'react';
@@ -50,28 +29,28 @@ import { Image } from '#/components/Image.js';
 import { cn } from '#/lib/utils.js';
 
 const ICONS = [
-    { icon: ethereumImage, chainId: mainnet.id },
-    { icon: binanceImage, chainId: bsc.id },
-    { icon: baseImage, chainId: base.id },
-    { icon: polygonImage, chainId: polygon.id },
-    { icon: arbitrumImage, chainId: arbitrum.id },
-    { icon: xdaiImage, chainId: gnosis.id },
-    { icon: scrollImage, chainId: scroll.id },
-    { icon: avalancheImage, chainId: avalanche.id },
-    { icon: auroraImage, chainId: aurora.id },
-    { icon: confluxImage, chainId: confluxESpace.id },
-    { icon: fantomImage, chainId: fantom.id },
-    { icon: optimismImage, chainId: optimism.id },
-    { icon: metisImage, chainId: metis.id },
-    { icon: xlayerImage, chainId: xLayer.id },
-    { icon: zoraImage, chainId: zora.id },
-    { icon: celoImage, chainId: celo.id },
-    { icon: zksyncImage, chainId: zkSync.id },
-    { icon: lineaImage, chainId: linea.id },
-    { icon: plasmaImage, chainId: plasma.id },
-    { icon: solanaImage, chainId: solana.id },
-    { icon: blastImage, chainId: blast.id },
-    { icon: robinhoodImage, chainId: robinhood.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/ethereum.png`, chainId: mainnet.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/binance.png`, chainId: bsc.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/base.png`, chainId: base.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/polygon.png`, chainId: polygon.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/arbitrum.png`, chainId: arbitrum.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/xdai.png`, chainId: gnosis.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/scroll.png`, chainId: scroll.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/avalanche.png`, chainId: avalanche.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/aurora.png`, chainId: aurora.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/conflux.png`, chainId: confluxESpace.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/fantom.png`, chainId: fantom.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/optimism.png`, chainId: optimism.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/metis.png`, chainId: metis.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/xlayer.png`, chainId: xLayer.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/zora.png`, chainId: zora.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/celo.png`, chainId: celo.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/zksync.png`, chainId: zkSync.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/linea.png`, chainId: linea.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/plasma.png`, chainId: plasma.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/solana.png`, chainId: solana.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/blast.png`, chainId: blast.id },
+    { icon: `${CHAIN_ICON_BASE_URL}/robinhood.png`, chainId: robinhood.id },
 ];
 
 interface ChainIconProps extends HTMLProps<HTMLImageElement> {
