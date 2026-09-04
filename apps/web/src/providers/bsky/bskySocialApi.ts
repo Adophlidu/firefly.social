@@ -17,6 +17,11 @@ interface BskySocialApiResponse {
         unmirrored?: boolean;
         followed?: boolean;
         unfollowed?: boolean;
+        blocked?: boolean;
+        unblocked?: boolean;
+        muted?: boolean;
+        unmuted?: boolean;
+        deleted?: boolean;
         postId?: string;
     };
     error?: { message?: string };
@@ -71,8 +76,8 @@ function postAction(postId: string, action: 'like' | 'mirror', method: 'DELETE' 
     return requestBskyAction(`/v1/posts/bsky/${encodeURIComponent(postUri)}/${action}`, method);
 }
 
-function profileAction(profileId: string, method: 'DELETE' | 'POST') {
-    return requestBskyAction(`/v1/profiles/bsky/${encodeURIComponent(profileId)}/follow`, method);
+function profileAction(profileId: string, action: 'block' | 'follow' | 'mute', method: 'DELETE' | 'POST') {
+    return requestBskyAction(`/v1/profiles/bsky/${encodeURIComponent(profileId)}/${action}`, method);
 }
 
 export async function likeBskyPostViaSocialApi(postId: string): Promise<void> {
@@ -97,13 +102,44 @@ export async function unmirrorBskyPostViaSocialApi(postId: string): Promise<void
 }
 
 export async function followBskyProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await profileAction(profileId, 'POST');
+    const data = await profileAction(profileId, 'follow', 'POST');
     if (data.followed !== true) throw new Error('Bsky Social API failed to follow profile');
     return true;
 }
 
 export async function unfollowBskyProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await profileAction(profileId, 'DELETE');
+    const data = await profileAction(profileId, 'follow', 'DELETE');
     if (data.unfollowed !== true) throw new Error('Bsky Social API failed to unfollow profile');
+    return true;
+}
+
+export async function blockBskyProfileViaSocialApi(profileId: string): Promise<boolean> {
+    const data = await profileAction(profileId, 'block', 'POST');
+    if (data.blocked !== true) throw new Error('Bsky Social API failed to block profile');
+    return true;
+}
+
+export async function unblockBskyProfileViaSocialApi(profileId: string): Promise<boolean> {
+    const data = await profileAction(profileId, 'block', 'DELETE');
+    if (data.unblocked !== true) throw new Error('Bsky Social API failed to unblock profile');
+    return true;
+}
+
+export async function muteBskyProfileViaSocialApi(profileId: string): Promise<boolean> {
+    const data = await profileAction(profileId, 'mute', 'POST');
+    if (data.muted !== true) throw new Error('Bsky Social API failed to mute profile');
+    return true;
+}
+
+export async function unmuteBskyProfileViaSocialApi(profileId: string): Promise<boolean> {
+    const data = await profileAction(profileId, 'mute', 'DELETE');
+    if (data.unmuted !== true) throw new Error('Bsky Social API failed to unmute profile');
+    return true;
+}
+
+export async function deleteBskyPostViaSocialApi(postId: string): Promise<boolean> {
+    const postUri = PostAtUri.fromId(postId).toUri();
+    const data = await requestBskyAction(`/v1/posts/bsky/${encodeURIComponent(postUri)}`, 'DELETE');
+    if (data.deleted !== true) throw new Error('Bsky Social API failed to delete post');
     return true;
 }

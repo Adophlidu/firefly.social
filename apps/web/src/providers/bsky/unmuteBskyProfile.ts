@@ -1,6 +1,5 @@
-import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import { unmuteBskyProfileViaSocialApi } from '#/providers/bsky/bskySocialApi.js';
 
-export async function unmuteBskyProfile(profileId: string, signal?: AbortSignal): Promise<boolean> {
-    await bskySessionHolder.agent.app.bsky.graph.unmuteActor({ actor: profileId }, { signal });
-    return true;
+export async function unmuteBskyProfile(profileId: string): Promise<boolean> {
+    return unmuteBskyProfileViaSocialApi(profileId);
 }

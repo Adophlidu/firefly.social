@@ -1,12 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    blockBskyProfileViaSocialApi,
+    deleteBskyPostViaSocialApi,
     followBskyProfileViaSocialApi,
     likeBskyPostViaSocialApi,
     mirrorBskyPostViaSocialApi,
+    muteBskyProfileViaSocialApi,
     unfollowBskyProfileViaSocialApi,
     unlikeBskyPostViaSocialApi,
     unmirrorBskyPostViaSocialApi,
+    unmuteBskyProfileViaSocialApi,
+    unblockBskyProfileViaSocialApi,
 } from '#/providers/bsky/bskySocialApi.js';
 
 const mocks = vi.hoisted(() => ({
@@ -57,14 +62,19 @@ describe('bskySocialApi', () => {
 
     afterEach(() => vi.restoreAllMocks());
 
-    it('uses the six social-api method and path combinations with complete credentials', async () => {
+    it('uses the eleven social-api method and path combinations with complete credentials', async () => {
         mocks.fetch
             .mockResolvedValueOnce(success({ liked: true }))
             .mockResolvedValueOnce(success({ unliked: true }))
             .mockResolvedValueOnce(success({ mirrored: true, postId: 'at://did:plc:viewer/app.bsky.feed.repost/1' }))
             .mockResolvedValueOnce(success({ unmirrored: true }))
             .mockResolvedValueOnce(success({ followed: true }))
-            .mockResolvedValueOnce(success({ unfollowed: true }));
+            .mockResolvedValueOnce(success({ unfollowed: true }))
+            .mockResolvedValueOnce(success({ blocked: true }))
+            .mockResolvedValueOnce(success({ unblocked: true }))
+            .mockResolvedValueOnce(success({ muted: true }))
+            .mockResolvedValueOnce(success({ unmuted: true }))
+            .mockResolvedValueOnce(success({ deleted: true }));
 
         await likeBskyPostViaSocialApi('author_record');
         await unlikeBskyPostViaSocialApi('author_record');
@@ -74,6 +84,11 @@ describe('bskySocialApi', () => {
         await unmirrorBskyPostViaSocialApi('author_record');
         await followBskyProfileViaSocialApi('did:plc:user/with?chars');
         await unfollowBskyProfileViaSocialApi('did:plc:user/with?chars');
+        await blockBskyProfileViaSocialApi('did:plc:user/with?chars');
+        await unblockBskyProfileViaSocialApi('did:plc:user/with?chars');
+        await muteBskyProfileViaSocialApi('did:plc:user/with?chars');
+        await unmuteBskyProfileViaSocialApi('did:plc:user/with?chars');
+        await deleteBskyPostViaSocialApi('author_record');
 
         const postUri = encodeURIComponent('at://did:plc:author/app.bsky.feed.post/record');
         const profileId = encodeURIComponent('did:plc:user/with?chars');
@@ -84,6 +99,11 @@ describe('bskySocialApi', () => {
             [`https://firefly-graph.r2d2.to/v1/posts/bsky/${postUri}/mirror`, 'DELETE'],
             [`https://firefly-graph.r2d2.to/v1/profiles/bsky/${profileId}/follow`, 'POST'],
             [`https://firefly-graph.r2d2.to/v1/profiles/bsky/${profileId}/follow`, 'DELETE'],
+            [`https://firefly-graph.r2d2.to/v1/profiles/bsky/${profileId}/block`, 'POST'],
+            [`https://firefly-graph.r2d2.to/v1/profiles/bsky/${profileId}/block`, 'DELETE'],
+            [`https://firefly-graph.r2d2.to/v1/profiles/bsky/${profileId}/mute`, 'POST'],
+            [`https://firefly-graph.r2d2.to/v1/profiles/bsky/${profileId}/mute`, 'DELETE'],
+            [`https://firefly-graph.r2d2.to/v1/posts/bsky/${postUri}`, 'DELETE'],
         ]);
         const [, init] = mocks.fetch.mock.calls[0] as [string, RequestInit];
         expect(init.headers).toEqual({
@@ -114,6 +134,11 @@ describe('bskySocialApi', () => {
         mocks.fetch.mockResolvedValue(success({ followed: false }));
         await expect(followBskyProfileViaSocialApi('did:plc:user')).rejects.toThrow(
             'Bsky Social API failed to follow profile',
+        );
+
+        mocks.fetch.mockResolvedValue(success({ deleted: false }));
+        await expect(deleteBskyPostViaSocialApi('author_record')).rejects.toThrow(
+            'Bsky Social API failed to delete post',
         );
     });
 
