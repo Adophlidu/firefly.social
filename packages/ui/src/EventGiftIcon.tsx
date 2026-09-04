@@ -4,11 +4,19 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 /**
+ * The artwork is drawn on a 0 0 20 20 grid but its bounding box sits ~0.7 above
+ * the centre and leaves wide side margins. This tighter, art-centred window
+ * pulls the glyph out to the edges and centres it in the rendered box.
+ */
+const VIEW_BOX = '0.6 -0.1 18.8 18.8';
+
+/**
  * Optically lighter than the icon set's nominal 1.5 — this glyph packs far more
  * near-parallel strokes into the box than a sparse icon like `home`, so 1.5
- * reads noticeably heavier next to its siblings.
+ * reads noticeably heavier next to its siblings. Scaled for VIEW_BOX so it still
+ * renders at ~1.3 CSS px at the sidebar's 20px size.
  */
-const STROKE_WIDTH = 1.3;
+const STROKE_WIDTH = 1.22;
 
 interface EventGiftIconProps {
     size?: number;
@@ -22,17 +30,18 @@ interface EventGiftIconProps {
 
 /**
  * Line-art gift that bursts open — the "Exclusive Events" sidebar glyph.
- * Drawn to the Heroicons `gift` construction (20×20 canvas, 1.5px stroke,
- * currentColor) so it sits with the rest of the icon set; the burst is pure
- * CSS transforms and honours `prefers-reduced-motion`. The sidebar drives
- * `playing` from row hover; used on its own it self-triggers on hover.
+ * Drawn to the Heroicons `gift` construction on a 0 0 20 20 grid, currentColor,
+ * so it sits with the rest of the icon set (see VIEW_BOX / STROKE_WIDTH for the
+ * framing tweaks). The burst is pure CSS transforms and honours
+ * `prefers-reduced-motion`. The sidebar drives `playing` from row hover; used on
+ * its own it self-triggers on hover.
  */
 export const EventGiftIcon = memo(function EventGiftIcon({ size = 20, className, playing }: EventGiftIconProps) {
     return (
         <svg
             width={size}
             height={size}
-            viewBox="0 0 20 20"
+            viewBox={VIEW_BOX}
             fill="none"
             stroke="currentColor"
             strokeWidth={STROKE_WIDTH}
