@@ -139,17 +139,17 @@ export const mediaIconsCategory: CatalogCategory = {
                                     icon="https://firefly.social/image/chains/ethereum.png"
                                     name="Ethereum"
                                     chainId={1}
-                                    size={36}
+                                    size={24}
                                 />
                             </Swatch>
                             <Swatch label="letter fallback">
-                                <TokenIcon name="Unknown" chainId={8453} size={36} />
+                                <TokenIcon name="Unknown" chainId={8453} size={24} />
                             </Swatch>
                             <Swatch label="no badge">
                                 <TokenIcon
                                     icon="https://firefly.social/image/chains/ethereum.png"
                                     name="Ethereum"
-                                    size={36}
+                                    size={24}
                                     disableBadge
                                 />
                             </Swatch>
@@ -172,16 +172,16 @@ export const mediaIconsCategory: CatalogCategory = {
                     render: (
                         <SwatchGrid>
                             <Swatch label="Ethereum">
-                                <ChainIcon chainId={1} size={28} />
+                                <ChainIcon chainId={1} size={24} />
                             </Swatch>
                             <Swatch label="BSC">
-                                <ChainIcon chainId={56} size={28} />
+                                <ChainIcon chainId={56} size={24} />
                             </Swatch>
                             <Swatch label="Base">
-                                <ChainIcon chainId={8453} size={28} />
+                                <ChainIcon chainId={8453} size={24} />
                             </Swatch>
                             <Swatch label="CoinGecko slug">
-                                <ChainIcon chainId={undefined} coingeckoChain="polygon-pos" size={28} />
+                                <ChainIcon chainId={undefined} coingeckoChain="polygon-pos" size={24} />
                             </Swatch>
                         </SwatchGrid>
                     ),
@@ -193,13 +193,13 @@ export const mediaIconsCategory: CatalogCategory = {
                 },
                 {
                     render: (
-                        <div className="flex flex-wrap gap-3">
+                        <SwatchGrid>
                             {CHAIN_ICON_GALLERY.map((chain) => (
                                 <Swatch key={chain.chainId} label={chain.label}>
-                                    <ChainIcon chainId={chain.chainId} size={28} />
+                                    <ChainIcon chainId={chain.chainId} size={24} />
                                 </Swatch>
                             ))}
-                        </div>
+                        </SwatchGrid>
                     ),
                     usage: `// Every chain ChainIcon resolves an icon for.
 {CHAIN_ICON_GALLERY.map((chain) => (
@@ -328,13 +328,13 @@ import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
                     render: (
                         <SwatchGrid>
                             <Swatch label="Lens">
-                                <RelatedSourceIcon source={RelatedWalletSource.lens} size={20} />
+                                <RelatedSourceIcon source={RelatedWalletSource.lens} size={24} />
                             </Swatch>
                             <Swatch label="Farcaster">
-                                <RelatedSourceIcon source={RelatedWalletSource.farcaster} size={20} />
+                                <RelatedSourceIcon source={RelatedWalletSource.farcaster} size={24} />
                             </Swatch>
                             <Swatch label="Twitter / X">
-                                <RelatedSourceIcon source={RelatedWalletSource.twitter} size={20} />
+                                <RelatedSourceIcon source={RelatedWalletSource.twitter} size={24} />
                             </Swatch>
                         </SwatchGrid>
                     ),
@@ -355,7 +355,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid columns={2}>
                             <Swatch label="default">
                                 <ScannableQRCode
                                     url="https://firefly.social"
@@ -372,7 +372,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
                                     countdown={0}
                                 />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 
@@ -390,10 +390,10 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
                     render: (
                         <SwatchGrid>
                             <Swatch label="default (8s)">
-                                <SuperfortuneSpinningIcon size={40} />
+                                <SuperfortuneSpinningIcon size={24} />
                             </Swatch>
                             <Swatch label="fast loader (1.6s)">
-                                <SuperfortuneSpinningIcon size={40} durationSeconds={1.6} />
+                                <SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />
                             </Swatch>
                         </SwatchGrid>
                     ),

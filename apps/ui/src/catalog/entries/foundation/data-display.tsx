@@ -20,6 +20,7 @@ import { CodeBlockDemo } from '#/components/catalog/foundation/data-display/Code
 import { StickerMessageDemo } from '#/components/catalog/foundation/data-display/StickerMessageDemo.js';
 import { VerifyIcon } from '#/components/catalog/shared/real-icons.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
+import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
 
 export const dataDisplayCategory: CatalogCategory = {
     slug: 'data-display',
@@ -102,17 +103,17 @@ export const dataDisplayCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <>
+                        <SwatchGrid>
                             <Swatch label="Lens">
-                                <VerifyIcon className="size-4 text-[#FB3E5D]" />
+                                <VerifyIcon className="size-6 text-[#FB3E5D]" />
                             </Swatch>
                             <Swatch label="Farcaster">
-                                <VerifyIcon className="size-4 text-[#855DCD]" />
+                                <VerifyIcon className="size-6 text-[#855DCD]" />
                             </Swatch>
                             <Swatch label="Twitter / X">
-                                <VerifyIcon className="size-4 text-twitterVerified" />
+                                <VerifyIcon className="size-6 text-twitterVerified" />
                             </Swatch>
-                        </>
+                        </SwatchGrid>
                     ),
                     usage: `<VerifyIcon className="size-4 text-[#FB3E5D]" /> {/* Lens */}
 <VerifyIcon className="size-4 text-[#855DCD]" /> {/* Farcaster */}
