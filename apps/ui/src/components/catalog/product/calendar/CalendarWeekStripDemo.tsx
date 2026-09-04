@@ -10,7 +10,7 @@ export const CalendarWeekStripDemo = memo(function CalendarWeekStripDemo() {
     const [date, setDate] = useState(() => new Date());
 
     return (
-        <div className="w-full max-w-md rounded-xl border border-line">
+        <div className="w-full max-w-md rounded-xl border border-secondaryLine">
             <CalendarWeekStrip
                 open={open}
                 onToggle={setOpen}

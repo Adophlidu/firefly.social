@@ -75,7 +75,7 @@ export default function HomePage() {
                             <li key={category.name}>
                                 <Link
                                     href={category.href}
-                                    className="group flex h-full flex-col rounded-2xl border border-line bg-bg px-5 py-4 transition-colors hover:border-fireflyBrand"
+                                    className="group flex h-full flex-col rounded-2xl border border-secondaryLine bg-bg px-5 py-4 transition-colors hover:border-fireflyBrand"
                                 >
                                     <div className="flex items-center justify-between gap-2">
                                         <p className="font-medium text-main group-hover:text-fireflyBrand">

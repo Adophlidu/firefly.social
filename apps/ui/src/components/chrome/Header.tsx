@@ -6,7 +6,7 @@ import { Link } from '#/esm/Link.js';
 
 export function Header({ catalogNav }: { catalogNav: readonly CatalogNavCategory[] }) {
     return (
-        <header className="border-b border-line">
+        <header className="border-b border-secondaryLine">
             <div className="flex items-center justify-between px-6 py-5">
                 <Link href="/">
                     {/* eslint-disable-next-line @next/next/no-img-element -- plain <img>, no next/image shim in this app yet */}

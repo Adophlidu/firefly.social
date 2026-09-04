@@ -9,21 +9,21 @@ function SnackbarTriggers() {
         <div className="flex flex-wrap gap-2">
             <button
                 type="button"
-                className="rounded-lg border border-line px-3 py-1.5 text-sm"
+                className="rounded-lg border border-secondaryLine px-3 py-1.5 text-sm"
                 onClick={() => enqueueSnackbar('Changes saved', { variant: 'success' })}
             >
                 Success
             </button>
             <button
                 type="button"
-                className="rounded-lg border border-line px-3 py-1.5 text-sm"
+                className="rounded-lg border border-secondaryLine px-3 py-1.5 text-sm"
                 onClick={() => enqueueSnackbar('Something went wrong', { variant: 'error' })}
             >
                 Error
             </button>
             <button
                 type="button"
-                className="rounded-lg border border-line px-3 py-1.5 text-sm"
+                className="rounded-lg border border-secondaryLine px-3 py-1.5 text-sm"
                 onClick={() => enqueueSnackbar('Check your connection', { variant: 'warning' })}
             >
                 Warning

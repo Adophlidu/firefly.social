@@ -17,7 +17,7 @@ export const ViewportToggle = memo(function ViewportToggle() {
             type="button"
             aria-pressed={mobile}
             aria-label={mobile ? 'Switch previews to desktop width' : 'Switch previews to mobile width'}
-            className="rounded-lg border border-line p-1.5 text-second transition-colors hover:border-fireflyBrand hover:text-main"
+            className="rounded-lg border border-secondaryLine p-1.5 text-second transition-colors hover:border-fireflyBrand hover:text-main"
             onClick={() => {
                 const next = !mobile;
                 setPreviewMobile(next);

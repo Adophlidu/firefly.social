@@ -275,7 +275,7 @@ export const ToolCallCardAskDemo = memo(function ToolCallCardAskDemo() {
             {answer ? (
                 <button
                     type="button"
-                    className="mt-3 rounded-lg border border-line px-3 py-1.5 text-sm"
+                    className="mt-3 rounded-lg border border-secondaryLine px-3 py-1.5 text-sm"
                     onClick={() => setAnswer(undefined)}
                 >
                     Reset
@@ -340,7 +340,7 @@ const WalletHitlDemo = memo(function WalletHitlDemo({
             {answer || denied ? (
                 <button
                     type="button"
-                    className="mt-3 rounded-lg border border-line px-3 py-1.5 text-sm"
+                    className="mt-3 rounded-lg border border-secondaryLine px-3 py-1.5 text-sm"
                     onClick={() => {
                         setAnswer(undefined);
                         setDenied(false);

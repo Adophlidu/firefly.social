@@ -176,7 +176,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                         placeholder="Filter components…"
                         aria-label="Filter components"
                         autoFocus={autoFocus}
-                        className="w-full rounded-lg border border-line bg-thirdMain py-1.5 pl-8 pr-3 text-sm text-main placeholder:text-third focus:border-fireflyBrand focus:outline-none"
+                        className="w-full rounded-lg border border-secondaryLine bg-thirdMain py-1.5 pl-8 pr-3 text-sm text-main placeholder:text-third focus:border-fireflyBrand focus:outline-none"
                     />
                 </div>
             </div>

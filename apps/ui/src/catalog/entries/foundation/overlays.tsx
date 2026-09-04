@@ -69,7 +69,7 @@ export const overlaysCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <div className="w-[355px] overflow-hidden rounded-xl border border-line bg-lightBottom dark:bg-darkBottom">
+                        <div className="w-[355px] overflow-hidden rounded-xl border border-secondaryLine bg-lightBottom dark:bg-darkBottom">
                             <div className="px-6 py-4 text-lg font-bold">Confirm action</div>
                             <ModalBody>
                                 <p className="text-sm text-second">
@@ -122,7 +122,7 @@ export const overlaysCategory: CatalogCategory = {
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 
 <Tooltip content="Helpful hint">
-  <span className="cursor-default rounded-lg border border-line px-2.5 py-1 text-xs leading-6 tracking-wide">
+  <span className="cursor-default rounded-lg border border-secondaryLine px-2.5 py-1 text-xs leading-6 tracking-wide">
     Hover me
   </span>
 </Tooltip>`,

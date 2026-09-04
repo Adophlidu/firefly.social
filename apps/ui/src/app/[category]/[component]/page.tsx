@@ -50,7 +50,7 @@ export default async function ComponentPage({ params }: Props) {
             <div className="mt-4 flex items-center gap-2">
                 <h1 className="text-3xl font-bold">{entry.title}</h1>
                 {entry.referenceOnly ? (
-                    <span className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-third">
+                    <span className="shrink-0 rounded-full border border-secondaryLine px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-third">
                         Reference only
                     </span>
                 ) : null}

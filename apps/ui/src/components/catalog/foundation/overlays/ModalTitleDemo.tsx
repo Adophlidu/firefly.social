@@ -13,7 +13,7 @@ export const ModalTitleDemo = memo(function ModalTitleDemo({ variant }: { varian
         <>
             <button
                 type="button"
-                className="rounded-lg border border-line px-4 py-2 text-sm font-medium"
+                className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium"
                 onClick={() => setOpen(true)}
             >
                 Open
@@ -21,7 +21,7 @@ export const ModalTitleDemo = memo(function ModalTitleDemo({ variant }: { varian
             <Dialog open={open} onClose={() => setOpen(false)} className="relative z-50">
                 <div className="fixed inset-0 bg-main/25" aria-hidden="true" onClick={() => setOpen(false)} />
                 <div className="fixed inset-0 flex items-center justify-center p-4">
-                    <DialogPanel className="w-[355px] overflow-hidden rounded-xl border border-line bg-lightBottom dark:bg-darkBottom">
+                    <DialogPanel className="w-[355px] overflow-hidden rounded-xl border border-secondaryLine bg-lightBottom dark:bg-darkBottom">
                         {variant === 'back' ? (
                             <ModalTitle
                                 title="Confirm action"

@@ -21,7 +21,7 @@ export const MobileNav = memo(function MobileNav({ catalogNav }: { catalogNav: r
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label="Open catalog menu"
-                className="rounded-lg border border-line p-1.5 text-second hover:border-fireflyBrand hover:text-main md:hidden"
+                className="rounded-lg border border-secondaryLine p-1.5 text-second hover:border-fireflyBrand hover:text-main md:hidden"
             >
                 <Bars3Icon className="size-5" aria-hidden />
             </button>
@@ -29,7 +29,7 @@ export const MobileNav = memo(function MobileNav({ catalogNav }: { catalogNav: r
                 <DialogBackdrop className="fixed inset-0 bg-black/30 duration-150 data-[closed]:opacity-0" />
                 <div className="fixed inset-0 flex">
                     <DialogPanel className="flex h-full w-72 max-w-[80vw] flex-col bg-primaryBottom shadow-xl duration-150 data-[closed]:-translate-x-full">
-                        <div className="flex shrink-0 items-center justify-between border-b border-line p-4">
+                        <div className="flex shrink-0 items-center justify-between border-b border-secondaryLine p-4">
                             <span className="text-sm font-semibold text-main">Catalog</span>
                             <button
                                 type="button"

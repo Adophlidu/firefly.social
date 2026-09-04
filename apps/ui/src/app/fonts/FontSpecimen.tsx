@@ -17,8 +17,8 @@ interface FontSpecimenProps {
 export function FontSpecimen({ name, fontFamily, fallback, files, weights, usage, sample }: FontSpecimenProps) {
     const stack = `'${fontFamily}', ${fallback}`;
     return (
-        <div className="overflow-hidden rounded-2xl border border-line">
-            <div className="border-b border-line px-5 py-6" style={{ fontFamily: stack }}>
+        <div className="overflow-hidden rounded-2xl border border-secondaryLine">
+            <div className="border-b border-secondaryLine px-5 py-6" style={{ fontFamily: stack }}>
                 <p className="text-2xl leading-snug text-main">{sample}</p>
                 <p className="mt-2 text-2xl font-bold leading-snug text-main">{sample}</p>
             </div>

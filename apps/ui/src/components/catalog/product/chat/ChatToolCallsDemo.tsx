@@ -463,8 +463,8 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                             className={classNames(
                                 'rounded-full border px-2.5 py-1 text-xs font-medium',
                                 canAddConfirm
-                                    ? 'border-line text-main hover:bg-lightBg'
-                                    : 'cursor-not-allowed border-line text-third opacity-50',
+                                    ? 'border-secondaryLine text-main hover:bg-lightBg'
+                                    : 'cursor-not-allowed border-secondaryLine text-third opacity-50',
                             )}
                             onClick={() => handleAddConfirm(scenario)}
                         >

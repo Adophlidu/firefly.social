@@ -23,7 +23,7 @@ export const ThemeToggle = memo(function ThemeToggle() {
         <button
             type="button"
             aria-label={next === 'dark' ? 'Switch to dark mode' : 'Switch to light mode'}
-            className="rounded-lg border border-line p-1.5 text-second transition-colors hover:border-fireflyBrand hover:text-main"
+            className="rounded-lg border border-secondaryLine p-1.5 text-second transition-colors hover:border-fireflyBrand hover:text-main"
             onClick={() => {
                 document.documentElement.classList.remove('light', 'dark');
                 document.documentElement.classList.add(next);

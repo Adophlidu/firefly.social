@@ -45,7 +45,7 @@ export default function TypographyPage() {
                 contentClassName="grid gap-4 sm:grid-cols-2"
             >
                 {WEIGHTS.map((weight) => (
-                    <div key={weight.className} className="rounded-2xl border border-line p-4">
+                    <div key={weight.className} className="rounded-2xl border border-secondaryLine p-4">
                         <p className={classNames('text-xl text-main', weight.className)}>The quick brown fox</p>
                         <div className="mt-2 flex items-baseline justify-between">
                             <p className="font-mono text-xs text-second">{weight.className}</p>

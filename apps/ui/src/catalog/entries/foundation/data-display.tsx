@@ -215,7 +215,10 @@ export const dataDisplayCategory: CatalogCategory = {
                     render: (
                         <>
                             <Swatch label="hiddenTitle (default)">
-                                <Section title="Advertisement" className="rounded-2xl border border-line bg-bg p-4">
+                                <Section
+                                    title="Advertisement"
+                                    className="rounded-2xl border border-secondaryLine bg-bg p-4"
+                                >
                                     Advertisement content goes here.
                                 </Section>
                             </Swatch>
@@ -223,7 +226,7 @@ export const dataDisplayCategory: CatalogCategory = {
                                 <Section
                                     title="Suggested Follows"
                                     hiddenTitle={false}
-                                    className="rounded-2xl border border-line bg-bg p-4"
+                                    className="rounded-2xl border border-secondaryLine bg-bg p-4"
                                 >
                                     List content goes here.
                                 </Section>
@@ -285,7 +288,7 @@ export const dataDisplayCategory: CatalogCategory = {
                 {
                     render: (
                         <div
-                            className="w-full max-w-md overflow-hidden rounded-lg border border-line"
+                            className="w-full max-w-md overflow-hidden rounded-lg border border-secondaryLine"
                             style={{ aspectRatio: '1200/840' }}
                         >
                             <div

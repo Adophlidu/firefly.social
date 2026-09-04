@@ -8,10 +8,13 @@ export const ClickableAreaDemo = memo(function ClickableAreaDemo() {
     const [innerClicks, setInnerClicks] = useState(0);
 
     return (
-        <div className="cursor-pointer rounded-lg border border-line p-4" onClick={() => setParentClicks((n) => n + 1)}>
+        <div
+            className="cursor-pointer rounded-lg border border-secondaryLine p-4"
+            onClick={() => setParentClicks((n) => n + 1)}
+        >
             <p className="text-sm">Parent clicks: {parentClicks}</p>
             <ClickableArea
-                className="mt-2 cursor-pointer rounded-md border border-line bg-lightBg px-3 py-2 text-sm"
+                className="mt-2 cursor-pointer rounded-md border border-secondaryLine bg-lightBg px-3 py-2 text-sm"
                 onClick={() => setInnerClicks((n) => n + 1)}
             >
                 Inner clicks: {innerClicks} (does not increment parent)

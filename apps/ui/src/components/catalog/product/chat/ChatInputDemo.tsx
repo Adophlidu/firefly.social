@@ -166,7 +166,7 @@ const PreviewChatInput = memo(function PreviewChatInput({
                     type="button"
                     className={classNames('rounded-full border px-2.5 py-1 text-xs font-medium', {
                         'border-main bg-lightBg text-main': isBusy,
-                        'border-line text-second hover:bg-lightBg': !isBusy,
+                        'border-secondaryLine text-second hover:bg-lightBg': !isBusy,
                     })}
                     onClick={() => setIsBusy((current) => !current)}
                 >
@@ -174,7 +174,7 @@ const PreviewChatInput = memo(function PreviewChatInput({
                 </button>
                 <button
                     type="button"
-                    className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-second hover:bg-lightBg"
+                    className="rounded-full border border-secondaryLine px-2.5 py-1 text-xs font-medium text-second hover:bg-lightBg"
                     onClick={() => {
                         setValue(initialValue);
                         setAttachments([]);

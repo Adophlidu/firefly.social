@@ -43,7 +43,7 @@ export default function LayeringPage() {
                 {LAYERS.map((layer, index) => (
                     <div
                         key={layer.name}
-                        className="rounded-xl border border-line bg-bg px-4 py-3"
+                        className="rounded-xl border border-secondaryLine bg-primaryBottom px-4 py-3 shadow-sm"
                         style={{ marginLeft: `${index * 1.5}rem` }}
                     >
                         <div className="flex items-baseline justify-between gap-3">

@@ -14,7 +14,7 @@ const queryResult: InfiniteQueryResultLike<string> = {
 };
 
 function renderItem(_index: number, item: string) {
-    return <div className="border-b border-line px-4 py-2 text-sm text-main last:border-b-0">{item}</div>;
+    return <div className="border-b border-secondaryLine px-4 py-2 text-sm text-main last:border-b-0">{item}</div>;
 }
 
 export const ListInPageDemo = memo(function ListInPageDemo() {

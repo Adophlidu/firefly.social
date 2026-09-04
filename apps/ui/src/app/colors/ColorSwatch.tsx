@@ -9,7 +9,7 @@ interface ColorSwatchProps {
 
 export function ColorSwatch({ name, className, cssVar, usage, count }: ColorSwatchProps) {
     return (
-        <div className="overflow-hidden rounded-2xl border border-line">
+        <div className="overflow-hidden rounded-2xl border border-secondaryLine">
             <div className={`h-16 w-full ${className}`} />
             <div className="p-3">
                 <div className="flex items-center justify-between">

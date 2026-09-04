@@ -150,7 +150,7 @@ export const MiniAppCardDemo = memo(function MiniAppCardDemo() {
                     aria-pressed={hidden}
                     className={classNames(
                         'rounded-full px-2.5 py-1 font-medium transition-colors',
-                        hidden ? 'bg-main text-bg' : 'border border-line text-second',
+                        hidden ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                     )}
                 >
                     primaryButton.hidden
@@ -161,7 +161,7 @@ export const MiniAppCardDemo = memo(function MiniAppCardDemo() {
                     aria-pressed={loading}
                     className={classNames(
                         'rounded-full px-2.5 py-1 font-medium transition-colors',
-                        loading ? 'bg-main text-bg' : 'border border-line text-second',
+                        loading ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                     )}
                 >
                     primaryButton.loading
@@ -200,7 +200,7 @@ export const FrameCardDemo = memo(function FrameCardDemo() {
                 aria-pressed={readonly}
                 className={classNames(
                     'mb-3 rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
-                    readonly ? 'bg-main text-bg' : 'border border-line text-second',
+                    readonly ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                 )}
             >
                 readonly

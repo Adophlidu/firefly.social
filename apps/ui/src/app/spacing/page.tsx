@@ -56,7 +56,7 @@ export default function SpacingPage() {
                     {SAFE_AREA.map((entry) => (
                         <div
                             key={entry.util}
-                            className="flex flex-col gap-0.5 border-b border-line py-2 last:border-b-0 sm:flex-row sm:gap-6"
+                            className="flex flex-col gap-0.5 border-b border-secondaryLine py-2 last:border-b-0 sm:flex-row sm:gap-6"
                         >
                             <p className="shrink-0 font-mono text-xs text-main sm:w-64">{entry.util}</p>
                             <p className="text-xs text-second">{entry.desc}</p>

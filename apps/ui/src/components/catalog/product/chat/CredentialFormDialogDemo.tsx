@@ -31,7 +31,7 @@ const CredentialForm = memo(function CredentialForm({ onCancel }: { onCancel?: (
                         spellCheck={false}
                         value={fields[name] ?? ''}
                         onChange={(event) => setFields((current) => ({ ...current, [name]: event.target.value }))}
-                        className="rounded-lg border border-line bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main"
+                        className="rounded-lg border border-secondaryLine bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main"
                     />
                 </label>
             ))}
@@ -84,7 +84,7 @@ export const CredentialFormDialogDemo = memo(function CredentialFormDialogDemo()
         <div className="flex w-full flex-col items-start gap-4">
             <button
                 type="button"
-                className="rounded-lg border border-line px-4 py-2 text-sm font-medium"
+                className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium"
                 onClick={() => setOpen(true)}
             >
                 Open

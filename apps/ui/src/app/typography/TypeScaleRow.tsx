@@ -12,7 +12,7 @@ interface TypeScaleRowProps {
 
 export function TypeScaleRow({ className, size, lineHeight, usage }: TypeScaleRowProps) {
     return (
-        <div className="flex flex-col gap-2 border-b border-line py-4 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-6">
+        <div className="flex flex-col gap-2 border-b border-secondaryLine py-4 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-6">
             <div className="shrink-0 sm:w-40">
                 <p className="font-mono text-xs text-second">{className}</p>
                 <p className="mt-0.5 font-mono text-[10px] text-third">

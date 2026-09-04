@@ -10,7 +10,7 @@ import { memo } from 'react';
 export const TooltipDemo = memo(function TooltipDemo() {
     return (
         <Tooltip content={<span className="whitespace-nowrap">Helpful hint</span>} visible appendTo="parent">
-            <span className="cursor-default rounded-lg border border-line px-2.5 py-1 text-xs leading-6 tracking-wide">
+            <span className="cursor-default rounded-lg border border-secondaryLine px-2.5 py-1 text-xs leading-6 tracking-wide">
                 Hover me
             </span>
         </Tooltip>

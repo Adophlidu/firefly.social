@@ -10,7 +10,7 @@ interface BreakpointRowProps {
 
 export function BreakpointRow({ prefix, minWidth, scaleMax, label, usage }: BreakpointRowProps) {
     return (
-        <div className="border-b border-line py-4 last:border-b-0">
+        <div className="border-b border-secondaryLine py-4 last:border-b-0">
             <div className="flex items-baseline justify-between gap-4">
                 <p className="font-mono text-sm text-main">
                     {prefix}: <span className="text-second">min-width {minWidth}px</span>

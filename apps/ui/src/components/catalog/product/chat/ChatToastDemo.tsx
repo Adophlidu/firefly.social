@@ -26,7 +26,7 @@ export const ChatToastDemo = memo(function ChatToastDemo() {
             ) : (
                 <button
                     type="button"
-                    className="rounded-lg border border-line px-3 py-1.5 text-sm"
+                    className="rounded-lg border border-secondaryLine px-3 py-1.5 text-sm"
                     onClick={() => setIsDismissibleVisible(true)}
                 >
                     Show toast

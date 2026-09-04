@@ -105,7 +105,7 @@ export const SnapCardDemo = memo(function SnapCardDemo() {
                         onClick={() => setAccent(color)}
                         className={classNames(
                             'rounded-full px-2.5 py-1 text-xs font-medium capitalize transition-colors',
-                            accent === color ? 'text-white' : 'border border-line text-second',
+                            accent === color ? 'text-white' : 'border border-secondaryLine text-second',
                         )}
                         style={accent === color ? { backgroundColor: `var(--snap-palette-${color})` } : undefined}
                     >
@@ -118,13 +118,13 @@ export const SnapCardDemo = memo(function SnapCardDemo() {
                     aria-pressed={pending}
                     className={classNames(
                         'ml-auto rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
-                        pending ? 'bg-main text-bg' : 'border border-line text-second',
+                        pending ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                     )}
                 >
                     pending
                 </button>
             </div>
-            <div className="rounded-2xl border border-line bg-bg p-4">
+            <div className="rounded-2xl border border-secondaryLine bg-bg p-4">
                 <SnapContextProvider accent={accent} loading={pending} onFieldsChange={() => undefined}>
                     <SnapElementRenderer
                         elementId={SAMPLE_UI.root}

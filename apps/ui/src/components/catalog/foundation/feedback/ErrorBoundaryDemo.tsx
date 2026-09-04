@@ -35,7 +35,7 @@ export const ErrorBoundaryDemo = memo(function ErrorBoundaryDemo() {
             ) : (
                 <button
                     type="button"
-                    className="rounded-full border border-line px-3 py-1 text-sm text-main"
+                    className="rounded-full border border-secondaryLine px-3 py-1 text-sm text-main"
                     onClick={() => setArmed(true)}
                 >
                     Crash it

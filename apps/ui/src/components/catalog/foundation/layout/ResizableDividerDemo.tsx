@@ -14,7 +14,7 @@ export const ResizableDividerDemo = memo(function ResizableDividerDemo() {
     }, []);
 
     return (
-        <div className="flex h-40 w-full overflow-hidden rounded-lg border border-line">
+        <div className="flex h-40 w-full overflow-hidden rounded-lg border border-secondaryLine">
             <div
                 className="flex items-center justify-center bg-lightBg text-sm text-second"
                 style={{ width: leftWidth }}

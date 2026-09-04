@@ -73,7 +73,7 @@ export default function IconographyPage() {
 
             <Section title="Rules" description="" contentClassName="flex flex-col gap-4">
                 {RULES.map((rule) => (
-                    <div key={rule.title} className="border-b border-line pb-4 last:border-b-0 last:pb-0">
+                    <div key={rule.title} className="border-b border-secondaryLine pb-4 last:border-b-0 last:pb-0">
                         <p className="text-sm font-semibold text-main">{rule.title}</p>
                         <p className="mt-1 text-xs text-second">{rule.body}</p>
                     </div>

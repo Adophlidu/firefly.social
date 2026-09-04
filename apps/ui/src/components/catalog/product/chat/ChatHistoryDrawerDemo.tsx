@@ -52,7 +52,7 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
         <>
             <button
                 type="button"
-                className="rounded-lg border border-line px-4 py-2 text-sm font-medium"
+                className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium"
                 onClick={() => setOpen(true)}
             >
                 Open history

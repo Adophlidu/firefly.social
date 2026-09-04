@@ -139,7 +139,7 @@ export const ChatStateSnapshotDemo = memo(function ChatStateSnapshotDemo({
                             aria-checked={active}
                             className={classNames('rounded-full border px-2.5 py-1 text-xs font-medium', {
                                 'border-main bg-lightBg text-main': active,
-                                'border-line text-second hover:bg-lightBg': !active,
+                                'border-secondaryLine text-second hover:bg-lightBg': !active,
                             })}
                             onClick={() => setSelectedId(item.id)}
                         >

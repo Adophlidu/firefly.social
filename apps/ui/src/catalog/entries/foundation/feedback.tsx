@@ -55,10 +55,10 @@ export const feedbackCategory: CatalogCategory = {
                 {
                     label: 'Loading',
                     description: 'A bordered panel wrapping LoadingIcon, for a card/section loading state.',
-                    render: <Loading className="h-24 w-40 rounded-xl border border-line" minHeight="auto" />,
+                    render: <Loading className="h-24 w-40 rounded-xl border border-secondaryLine" minHeight="auto" />,
                     usage: `import { Loading } from '@dimensiondev/ui/Loading';
 
-<Loading className="h-24 w-40 rounded-xl border border-line" minHeight="auto" />`,
+<Loading className="h-24 w-40 rounded-xl border border-secondaryLine" minHeight="auto" />`,
                 },
                 {
                     label: 'FootballLoading',

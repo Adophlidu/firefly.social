@@ -326,7 +326,7 @@ import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
             examples: [
                 {
                     render: (
-                        <div className="w-full overflow-hidden rounded-lg border border-line max-md:[&>div]:flex">
+                        <div className="w-full overflow-hidden rounded-lg border border-secondaryLine max-md:[&>div]:flex">
                             <TimelineTitle title="Home" />
                         </div>
                     ),

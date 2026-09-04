@@ -20,7 +20,7 @@ export const InteractiveTippyDemo = memo(function InteractiveTippyDemo() {
                     <p className="text-xs text-second">Hover stays open so you can click inside.</p>
                     <button
                         type="button"
-                        className="rounded-lg border border-line px-2.5 py-1 text-xs"
+                        className="rounded-lg border border-secondaryLine px-2.5 py-1 text-xs"
                         onClick={() => setCount((n) => n + 1)}
                     >
                         Clicked {count}
@@ -28,7 +28,7 @@ export const InteractiveTippyDemo = memo(function InteractiveTippyDemo() {
                 </div>
             }
         >
-            <span className="cursor-default rounded-lg border border-line px-2.5 py-1 text-xs leading-6 tracking-wide">
+            <span className="cursor-default rounded-lg border border-secondaryLine px-2.5 py-1 text-xs leading-6 tracking-wide">
                 Hover me
             </span>
         </InteractiveTippy>

@@ -15,7 +15,7 @@ export function Section({ title, description, contentClassName, children }: Sect
         <section className="mb-14">
             <h2 className="text-lg font-semibold">{title}</h2>
             {description ? <p className="mt-1 text-sm text-second">{description}</p> : null}
-            <div data-preview-frame className="mt-5 rounded-2xl border border-line bg-bg p-6">
+            <div data-preview-frame className="mt-5 rounded-2xl border border-secondaryLine bg-bg p-6">
                 <PreviewSurface className={contentClassName || 'flex flex-wrap items-start gap-4'}>
                     {children}
                 </PreviewSurface>

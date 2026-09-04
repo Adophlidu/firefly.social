@@ -16,7 +16,7 @@ export function IconGridDemo({ label, children }: IconGridDemoProps) {
     return (
         <div className="flex flex-col items-center gap-2">
             <div
-                className="flex size-24 items-center justify-center rounded-xl border border-line text-main"
+                className="flex size-24 items-center justify-center rounded-xl border border-secondaryLine bg-primaryBottom text-main"
                 style={{ backgroundImage: GRID_BACKGROUND }}
             >
                 {children}

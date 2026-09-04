@@ -13,12 +13,12 @@ export const SilentErrorBoundaryDemo = memo(function SilentErrorBoundaryDemo() {
         <div className="flex items-center gap-3">
             <button
                 type="button"
-                className="rounded-full border border-line px-3 py-1 text-sm text-main"
+                className="rounded-full border border-secondaryLine px-3 py-1 text-sm text-main"
                 onClick={() => setArmed(true)}
             >
                 Crash it
             </button>
-            <div className="rounded-2xl border border-dashed border-line p-4 text-xs text-second">
+            <div className="rounded-2xl border border-dashed border-secondaryLine p-4 text-xs text-second">
                 <SilentErrorBoundary disableAutoReport>{armed ? <Bomb /> : 'renders here'}</SilentErrorBoundary>
             </div>
         </div>

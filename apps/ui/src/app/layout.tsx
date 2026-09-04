@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                             <Sidebar
                                 catalogNav={catalogNav}
                                 autoFocus
-                                className="hidden w-64 shrink-0 border-r border-line md:flex"
+                                className="hidden w-64 shrink-0 border-r border-secondaryLine md:flex"
                             />
                             <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</div>
                         </div>

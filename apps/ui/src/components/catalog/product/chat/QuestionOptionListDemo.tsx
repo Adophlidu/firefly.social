@@ -30,7 +30,7 @@ export const QuestionOptionListDemo = memo(function QuestionOptionListDemo() {
                     type="button"
                     className={classNames(
                         'rounded-lg border px-3 py-1.5 text-sm',
-                        mode === 'ask' ? 'border-main text-main' : 'border-line text-second',
+                        mode === 'ask' ? 'border-main text-main' : 'border-secondaryLine text-second',
                     )}
                     onClick={() => {
                         setMode('ask');
@@ -43,7 +43,7 @@ export const QuestionOptionListDemo = memo(function QuestionOptionListDemo() {
                     type="button"
                     className={classNames(
                         'rounded-lg border px-3 py-1.5 text-sm',
-                        mode === 'approve' ? 'border-main text-main' : 'border-line text-second',
+                        mode === 'approve' ? 'border-main text-main' : 'border-secondaryLine text-second',
                     )}
                     onClick={() => {
                         setMode('approve');

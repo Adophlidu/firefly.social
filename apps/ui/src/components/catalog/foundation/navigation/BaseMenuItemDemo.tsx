@@ -7,7 +7,7 @@ import { CloseIcon } from '#/components/catalog/shared/real-icons.js';
 
 export function BaseMenuItemDemo() {
     return (
-        <div className="w-56 rounded-lg border border-line">
+        <div className="w-56 rounded-lg border border-secondaryLine">
             <BaseMenuItem
                 href="/home"
                 isSelected

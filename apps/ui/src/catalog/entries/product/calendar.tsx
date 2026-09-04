@@ -114,7 +114,7 @@ import { CalendarCard } from '@dimensiondev/ui/calendar/CalendarCard';
             examples: [
                 {
                     render: (
-                        <div className="max-h-96 w-full max-w-md overflow-hidden rounded-lg border border-line">
+                        <div className="max-h-96 w-full max-w-md overflow-hidden rounded-lg border border-secondaryLine">
                             <CalendarCardSkeleton />
                         </div>
                     ),

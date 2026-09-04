@@ -19,8 +19,8 @@ export const UsageCode = memo(function UsageCode({ code, html }: UsageCodeProps)
     };
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-line bg-bgModal">
-            <div className="flex items-center justify-end border-b border-line px-3 py-1.5">
+        <div className="overflow-hidden rounded-2xl border border-secondaryLine bg-bgModal">
+            <div className="flex items-center justify-end border-b border-secondaryLine px-3 py-1.5">
                 <button
                     type="button"
                     onClick={handleCopy}

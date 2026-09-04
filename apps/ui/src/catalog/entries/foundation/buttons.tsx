@@ -138,14 +138,14 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
                     render: (
                         <>
                             <Swatch label="default">
-                                <ClickableButton className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
+                                <ClickableButton className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium">
                                     Action
                                 </ClickableButton>
                             </Swatch>
                             <Swatch label="loading">
                                 <ClickableButton
                                     loading
-                                    className="rounded-lg border border-line px-4 py-2 text-sm font-medium"
+                                    className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium"
                                 >
                                     Action
                                 </ClickableButton>
@@ -153,7 +153,7 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
                             <Swatch label="disabled">
                                 <ClickableButton
                                     disabled
-                                    className="rounded-lg border border-line px-4 py-2 text-sm font-medium"
+                                    className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium"
                                 >
                                     Action
                                 </ClickableButton>
@@ -162,13 +162,13 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
                     ),
                     usage: `import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 
-<ClickableButton className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
+<ClickableButton className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium">
   Action
 </ClickableButton>
-<ClickableButton loading className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
+<ClickableButton loading className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium">
   Action
 </ClickableButton>
-<ClickableButton disabled className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
+<ClickableButton disabled className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium">
   Action
 </ClickableButton>`,
                 },
@@ -282,7 +282,7 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
             examples: [
                 {
                     render: (
-                        <div className="w-56 rounded-lg border border-line">
+                        <div className="w-56 rounded-lg border border-secondaryLine">
                             <MenuButton className="w-full gap-2">
                                 <FlagIcon className="size-4" />
                                 <span>Report @alice</span>
