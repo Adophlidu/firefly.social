@@ -7,7 +7,7 @@ import { notFound, redirect } from 'next/navigation.js';
  */
 const REDIRECTS: Record<string, string> = {
     'snap-card': '/post-links/snap-card',
-    'accent-colors': '/post-links/accent-colors',
+    'accent-colors': '/post-links/snap-card',
 };
 
 interface Props {

@@ -150,9 +150,10 @@ import { FrameCard } from '@dimensiondev/ui/FrameCard';
             slug: 'snap-card',
             title: 'Snap Element Renderer',
             description:
-                'Live @dimensiondev/ui/post-links/snap/SnapElementRenderer + SnapContextProvider — the recursive renderer for a Snap UI tree. Every interactive element (input, slider, switch, toggle group, cell grid) reads and writes field state through SnapContextProvider; the accent theme colour drives buttons, badges, charts, and progress. Pick an accent above; interact with the fields; `onAction` fires on button press. Toggle `pending` to pass `loading` — the app sets it while a submit is in flight, which disables every SnapButton.',
+                'Live @dimensiondev/ui/post-links/snap/SnapElementRenderer + SnapContextProvider — the recursive renderer for a Snap UI tree. Every interactive element (input, slider, switch, toggle group, cell grid) reads and writes field state through SnapContextProvider; the accent theme colour drives buttons, badges, charts, and progress. Pick an accent above; interact with the fields; `onAction` fires on button press. Toggle `pending` to pass `loading` — the app sets it while a submit is in flight, which disables every SnapButton. The accent palette itself (eight Rosé Pine colours) ships as CSS custom properties in Snap.css, consumed through arbitrary-value classes (bg-[var(--snap-palette-blue)] …), so no Tailwind config is required; light/dark values switch with the theme class.',
             examples: [
                 {
+                    label: 'element renderer',
                     render: <SnapCardDemo />,
                     usage: `import { SnapContextProvider } from '@dimensiondev/ui/post-links/snap/SnapContext';
 import { SnapElementRenderer } from '@dimensiondev/ui/post-links/snap/SnapElementRenderer';
@@ -162,15 +163,10 @@ import '@dimensiondev/ui/post-links/snap/Snap.css';
   <SnapElementRenderer elementId={snap.ui.root} ui={snap.ui} onAction={dispatch} />
 </SnapContextProvider>`,
                 },
-            ],
-        },
-        {
-            slug: 'accent-colors',
-            title: 'Accent Colors',
-            description:
-                'The eight Farcaster Snap accent colours (Rosé Pine), shipped as CSS custom properties in @dimensiondev/ui/post-links/snap/Snap.css and consumed through arbitrary-value classes (bg-[var(--snap-palette-blue)] …), so no Tailwind config is required. Light/dark values switch with the theme class.',
-            examples: [
                 {
+                    label: 'accent colors',
+                    description:
+                        'The eight Farcaster Snap accent colours (Rosé Pine), shipped as CSS custom properties in @dimensiondev/ui/post-links/snap/Snap.css. Light/dark values switch with the theme class.',
                     render: <SnapAccentSwatchDemo />,
                     usage: `import '@dimensiondev/ui/post-links/snap/Snap.css';
 

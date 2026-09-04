@@ -74,6 +74,13 @@ const config: NextConfig = {
                 destination: '/article/article-excerpt-preview',
                 permanent: true,
             },
+            {
+                // "Accent Colors" folded into the "Snap Element Renderer" entry
+                // as its second example.
+                source: '/post-links/accent-colors',
+                destination: '/post-links/snap-card',
+                permanent: true,
+            },
         ];
     },
 };
