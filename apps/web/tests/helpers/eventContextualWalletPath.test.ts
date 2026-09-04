@@ -116,6 +116,68 @@ describe('getEventContextualWalletPath', () => {
         expect(path).toBe('/bet');
     });
 
+    it('excludes a market whose % badge renders 100% via normalized prices (FW-8172)', () => {
+        // Raw mids both pass the 0.995 check, but the badge normalizes: 0.99 / (0.99 + 0.004) ≈ 99.6%
+        // renders as "100%" while the wallet would show ~0¢.
+        const path = getEventContextualWalletPath(
+            event({
+                markets: [market({ outcomes: [outcome({ price: '0.99' }), outcome({ price: '0.004' })] })],
+            }),
+        );
+        expect(path).toBe('/bet');
+    });
+
+    it('excludes a market whose buy buttons render 100¢ via the live ask (mid below threshold)', () => {
+        const path = getEventContextualWalletPath(
+            event({
+                markets: [
+                    market({
+                        outcomes: [outcome({ price: '0.97', bestAsk: '0.9995' }), outcome({ price: '0.03' })],
+                    }),
+                ],
+            }),
+        );
+        expect(path).toBe('/bet');
+    });
+
+    it('excludes a market decided for No via its ask (No mid 0.98, ask 0.999)', () => {
+        const path = getEventContextualWalletPath(
+            event({
+                markets: [
+                    market({
+                        outcomes: [outcome({ price: '0.02' }), outcome({ price: '0.98', bestAsk: '0.999' })],
+                    }),
+                ],
+            }),
+        );
+        expect(path).toBe('/bet');
+    });
+
+    it('still deep-links a healthy market carrying live asks', () => {
+        const path = getEventContextualWalletPath(
+            event({
+                markets: [
+                    market({
+                        outcomes: [
+                            outcome({ price: '0.65', bestAsk: '0.66' }),
+                            outcome({ price: '0.35', bestAsk: '0.36' }),
+                        ],
+                    }),
+                ],
+            }),
+        );
+        const parsed = parsePath(path);
+        expect(parsed.pathname).toBe('/bet/event/will-x-happen');
+        expect(parsed.get('outcome')).toBe('0');
+    });
+
+    it('still selects a 98% market (badge renders 98%, not 100%)', () => {
+        const path = getEventContextualWalletPath(
+            event({ markets: [market({ outcomes: [outcome({ price: '0.98' }), outcome({ price: '0.02' })] })] }),
+        );
+        expect(parsePath(path).pathname).toBe('/bet/event/will-x-happen');
+    });
+
     it('ranks binary markets by their true top price while still selecting Buy/Yes', () => {
         const path = getEventContextualWalletPath(
             event({
