@@ -1,12 +1,14 @@
+import { normalizeError } from '@dimensiondev/exception-tracker';
 import { UserRejectionError } from '@dimensiondev/utils/error';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { compact } from 'lodash-es';
-import { type Address, type Hash, type Hex, isHex } from 'viem';
+import { type Address, type Chain, createPublicClient, type Hash, type Hex, http, isHex } from 'viem';
 
 import { TokenApproveFlowModal } from '#/components/TokenApproveFlow/TokenApproveFlowModal.js';
 import { tryParseErc20ApproveSession, tryParseTokenApprovalTypedData } from '#/helpers/evm/tokenApprovalSession.js';
 import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
 import { BrowserEventEmitter } from '#/lib/EventEmitter.js';
+import { logger } from '#/lib/Logger.js';
 import type { EvmTransaction } from '#/providers/types/Privy.js';
 import { chainIdAtom, evmRpcRequestContextAtom, evmWalletAddressAtom } from '#/store/embeddedWallets.js';
 import { store } from '#/store/index.js';
@@ -36,6 +38,11 @@ type RpcResponse<M extends RpcMethod> = M extends 'eth_requestAccounts' | 'eth_a
 
 export class PrivyWalletProvider extends BrowserEventEmitter {
     private address: string | null = null;
+    private chains: readonly Chain[] | null = null;
+    private publicClients = new Map<number, ReturnType<typeof createPublicClient>>();
+    // Serializes the nonce-resolve + send segment so back-to-back sends don't
+    // resolve the same pending nonce before the first transaction is submitted.
+    private sendQueue: Promise<unknown> = Promise.resolve();
 
     constructor() {
         super();
@@ -45,6 +52,41 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
             const hexChainId = `0x${currentAtomChainId.toString(16)}`;
             this.emit('chainChanged', hexChainId);
         });
+    }
+
+    // Wired by createPrivyWalletConnector once the wagmi adapter exists; passing
+    // the chain list in at runtime avoids a connectors → configs import cycle.
+    attachWagmiChains(chains: readonly Chain[]): void {
+        this.chains = chains;
+    }
+
+    private getPublicClientFor(chainId: number) {
+        let client = this.publicClients.get(chainId);
+        if (!client) {
+            const chain = this.chains?.find((c) => c.id === chainId);
+            if (!chain) return undefined;
+
+            client = createPublicClient({ chain, transport: http() });
+            this.publicClients.set(chainId, client);
+        }
+        return client;
+    }
+
+    // Resolving the nonce client-side (from pending state) avoids Privy relay
+    // auto-fill races with in-flight transactions. Fail-open: when the lookup is
+    // unavailable the nonce is omitted and the backend/relay resolves it.
+    private async resolvePendingNonce(address: string, chainId: number): Promise<number | undefined> {
+        if (!address) return undefined;
+
+        try {
+            const client = this.getPublicClientFor(chainId);
+            if (!client) return undefined;
+
+            return await client.getTransactionCount({ address: address as Address, blockTag: 'pending' });
+        } catch (error) {
+            logger.error('resolvePendingNonce failed', error);
+            return undefined;
+        }
     }
 
     async request<M extends RpcMethod>({
@@ -120,7 +162,7 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                               : undefined;
 
                     const transaction: EvmTransaction = {
-                        from: String(rawTx.from ?? ''),
+                        from: String(rawTx.from ?? walletAddress),
                         to: String(rawTx.to ?? ''),
                         value: rawTx.value ? String(rawTx.value) : undefined,
                         data: rawTx.data ? String(rawTx.data) : undefined,
@@ -131,15 +173,26 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                     };
 
                     return await withPinCodeCheck(async (pinCode) => {
-                        const result = await getPrivyWalletApi().sendEvmTransaction({
-                            transaction,
-                            privy_code_hash: pinCode,
+                        // Resolve inside the pin check so the lookup happens right
+                        // before the send, not before a possibly-slow pin modal.
+                        const send = this.sendQueue.then(async () => {
+                            const nonce = await this.resolvePendingNonce(walletAddress, chainId);
+                            const result = await getPrivyWalletApi().sendEvmTransaction({
+                                transaction: nonce === undefined ? transaction : { ...transaction, nonce },
+                                privy_code_hash: pinCode,
+                            });
+                            return result.hash as RpcResponse<M>;
                         });
-                        return result.hash as RpcResponse<M>;
+                        // Keep the queue usable after a failed send.
+                        this.sendQueue = send.catch(() => undefined);
+
+                        return send;
                     });
                 } catch (error) {
-                    if (error instanceof UserRejectionError) throw error;
-                    throw new Error('User rejected the request.');
+                    // Relay/backend failures keep their original message (and any
+                    // UserRejectionError passes through unchanged) so callers can
+                    // classify them instead of seeing a blanket "user rejected".
+                    throw normalizeError(error);
                 }
             }
 

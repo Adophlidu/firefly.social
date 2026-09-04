@@ -12,6 +12,7 @@ const privyWalletProvider: EvmProvider = new PrivyWalletProvider();
 
 export function createPrivyWalletConnector() {
     return createConnector(((config) => {
+        privyWalletProvider.attachWagmiChains(config.chains);
         return {
             id: PRIVY_CONNECTOR_ID,
             name: 'Firefly Wallet',
