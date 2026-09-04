@@ -13,6 +13,7 @@
             "import": "./src/*.tsx"
         },
         "./CodeBlock.css": "./src/CodeBlock.css",
+        "./EventGiftIcon.css": "./src/EventGiftIcon.css",
         "./Highlight.css": "./src/Highlight.css",
         "./post-links/snap/Snap.css": "./src/post-links/snap/Snap.css",
         "./calendar/CalendarCard.css": "./src/calendar/CalendarCard.css",

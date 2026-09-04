@@ -1,0 +1,169 @@
+/**
+ * EventGiftIcon — line-art gift that bursts open.
+ * Animation runs when the <svg> carries `egi-playing` (controlled) or when
+ * `egi-hover` is present and the icon is hovered on a pointer device.
+ */
+
+.event-gift-icon {
+    display: block;
+    overflow: visible;
+}
+
+/* Burst layers stay invisible until their group animation runs. */
+.event-gift-icon .egi-sparks,
+.event-gift-icon .egi-confetti {
+    opacity: 0;
+}
+
+.event-gift-icon .egi-box {
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+}
+
+.event-gift-icon .egi-lid {
+    transform-box: fill-box;
+    transform-origin: 25% 90%;
+}
+
+.event-gift-icon .egi-sparks {
+    transform-box: view-box;
+    transform-origin: 10px 8.5px;
+}
+
+.event-gift-icon .egi-confetti {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+}
+
+.event-gift-icon .egi-confetti-1 {
+    --egi-tx: -3.4px;
+    --egi-ty: -3.2px;
+    --egi-r: -50deg;
+}
+
+.event-gift-icon .egi-confetti-2 {
+    --egi-tx: 3.6px;
+    --egi-ty: -4.4px;
+    --egi-r: 55deg;
+}
+
+.event-gift-icon .egi-confetti-3 {
+    --egi-tx: 0.2px;
+    --egi-ty: -5.4px;
+    --egi-r: 18deg;
+}
+
+.event-gift-icon.egi-playing .egi-box {
+    animation: egi-box-wobble 1.6s ease-in-out infinite;
+}
+
+.event-gift-icon.egi-playing .egi-lid {
+    animation: egi-lid-pop 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.event-gift-icon.egi-playing .egi-sparks {
+    animation: egi-spark-burst 1.6s ease-out infinite;
+}
+
+.event-gift-icon.egi-playing .egi-confetti {
+    animation: egi-confetti-fly 1.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+
+@media (hover: hover) {
+    .event-gift-icon.egi-hover:hover .egi-box {
+        animation: egi-box-wobble 1.6s ease-in-out infinite;
+    }
+
+    .event-gift-icon.egi-hover:hover .egi-lid {
+        animation: egi-lid-pop 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .event-gift-icon.egi-hover:hover .egi-sparks {
+        animation: egi-spark-burst 1.6s ease-out infinite;
+    }
+
+    .event-gift-icon.egi-hover:hover .egi-confetti {
+        animation: egi-confetti-fly 1.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+    }
+}
+
+@keyframes egi-box-wobble {
+    0%,
+    35%,
+    100% {
+        transform: rotate(0);
+    }
+    7% {
+        transform: rotate(-7deg);
+    }
+    17% {
+        transform: rotate(5deg);
+    }
+    27% {
+        transform: rotate(-2.5deg);
+    }
+}
+
+@keyframes egi-lid-pop {
+    0%,
+    12% {
+        transform: translateY(0) rotate(0);
+    }
+    32% {
+        transform: translateY(-3.4px) rotate(-9deg);
+    }
+    40% {
+        transform: translateY(-2.9px) rotate(-7deg);
+    }
+    62%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes egi-spark-burst {
+    0%,
+    18% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+    28% {
+        opacity: 1;
+    }
+    32% {
+        transform: scale(1);
+    }
+    60%,
+    100% {
+        transform: scale(1.08);
+        opacity: 0;
+    }
+}
+
+@keyframes egi-confetti-fly {
+    0%,
+    22% {
+        transform: translate(0, 0) rotate(0);
+        opacity: 0;
+    }
+    32% {
+        opacity: 1;
+    }
+    62% {
+        opacity: 0.9;
+    }
+    80%,
+    100% {
+        transform: translate(var(--egi-tx), var(--egi-ty)) rotate(var(--egi-r));
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-gift-icon .egi-box,
+    .event-gift-icon .egi-lid,
+    .event-gift-icon .egi-sparks,
+    .event-gift-icon .egi-confetti {
+        animation: none !important;
+    }
+}

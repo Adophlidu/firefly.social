@@ -1,7 +1,10 @@
+import '@dimensiondev/ui/EventGiftIcon.css';
+
 import { RelatedWalletSource, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { EventGiftIcon } from '@dimensiondev/ui/EventGiftIcon';
 import { Indicator } from '@dimensiondev/ui/Indicator';
 import { Player } from '@dimensiondev/ui/Player';
 import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
@@ -14,6 +17,7 @@ import { XIcon } from '@dimensiondev/ui/XIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { EventGiftIconDemo } from '#/components/catalog/foundation/media-icons/EventGiftIconDemo.js';
 import { HlsPlayerDemo } from '#/components/catalog/foundation/media-icons/HlsPlayerDemo.js';
 import { SwiperIndicatorDemo } from '#/components/catalog/foundation/media-icons/SwiperIndicatorDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
@@ -401,6 +405,62 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 
 <SuperfortuneSpinningIcon size={24} />
 <SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />`,
+                },
+            ],
+        },
+        {
+            slug: 'event-gift-icon',
+            title: 'Event Gift Icon',
+            description:
+                'Live @dimensiondev/ui/EventGiftIcon — the "Exclusive Events" sidebar glyph. A currentColor line-art gift drawn to the Heroicons `gift` construction that bursts open (lid pops, sparks + confetti) on a CSS transform timeline. Pass `playing` to drive it — the sidebar wires it to row hover; omit it and the icon self-triggers on its own hover (pointer devices). Honours prefers-reduced-motion.',
+            examples: [
+                {
+                    render: (
+                        <SwatchGrid columns={3}>
+                            <Swatch label="hover · size-6">
+                                <EventGiftIcon className="size-6" />
+                            </Swatch>
+                            <Swatch label="hover · size-8">
+                                <EventGiftIcon className="size-8" />
+                            </Swatch>
+                            <Swatch label="controlled (playing)">
+                                <EventGiftIconDemo />
+                            </Swatch>
+                        </SwatchGrid>
+                    ),
+                    usage: `import { EventGiftIcon } from '@dimensiondev/ui/EventGiftIcon';
+import '@dimensiondev/ui/EventGiftIcon.css';
+
+// self-triggers on hover
+<EventGiftIcon className="size-5" />
+
+// controlled — e.g. from row hover
+<EventGiftIcon className="size-5" playing={isHovering} />`,
+                },
+                {
+                    render: (
+                        <SwatchGrid columns={3}>
+                            <Swatch label="text-second">
+                                <span className="text-second">
+                                    <EventGiftIcon className="size-8" />
+                                </span>
+                            </Swatch>
+                            <Swatch label="text-main">
+                                <span className="text-main">
+                                    <EventGiftIcon className="size-8" />
+                                </span>
+                            </Swatch>
+                            <Swatch label="text-fireflyBrand">
+                                <span className="text-fireflyBrand">
+                                    <EventGiftIcon className="size-8" />
+                                </span>
+                            </Swatch>
+                        </SwatchGrid>
+                    ),
+                    usage: `// colour follows the parent text colour — no fill in the markup
+<span className="text-fireflyBrand">
+    <EventGiftIcon className="size-6" />
+</span>`,
                 },
             ],
         },

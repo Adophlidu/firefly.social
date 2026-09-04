@@ -25,7 +25,7 @@ type MiddlewareHandler = (request: NextRequest) => NextResponse | undefined;
 
 // '/i' hosts short-link redirects (app/i/[hash]/route.ts) and must reach the route un-prefixed.
 const localeRewriteExcludedPaths = [...Object.keys(proxyRewriteRoutes), '/next-debug.log', '/i'];
-const publicAssetPrefixes = ['/.well-known', '/font', '/image', '/music', '/svg', '/webm'] as const;
+const publicAssetPrefixes = ['/.well-known', '/font', '/image', '/music', '/svg'] as const;
 const publicAssetExtensionPattern =
     /\.(?:svg|png|jpg|jpeg|gif|webp|js|css|map|ico|xml|txt|ttf|otf|woff|woff2|mp3|mp4|webm|webmanifest)$/;
 
@@ -106,6 +106,6 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
     matcher: [
-        '/((?!_next/static|_next/image|api|js(?:/|$)|font(?:/|$)|image(?:/|$)|music(?:/|$)|svg(?:/|$)|webm(?:/|$)|\\.well-known(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp|js|css|map|ico|xml|txt|ttf|otf|woff|woff2|mp3|mp4|webm|webmanifest)$).*)',
+        '/((?!_next/static|_next/image|api|js(?:/|$)|font(?:/|$)|image(?:/|$)|music(?:/|$)|svg(?:/|$)|\\.well-known(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp|js|css|map|ico|xml|txt|ttf|otf|woff|woff2|mp3|mp4|webm|webmanifest)$).*)',
     ],
 };
