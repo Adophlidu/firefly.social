@@ -1,0 +1,87 @@
+/* Open Graph / share-image typefaces, served from apps/web/public/font
+   (https://firefly.social/font/*). Loaded here by absolute URL — the same way
+   the catalog references chain icons. Same-origin once the catalog is served at
+   firefly.social/ui; falls back to the system font when run against localhost. */
+
+@font-face {
+    font-family: 'Bedstead';
+    src: url('https://firefly.social/font/Bedstead-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Bedstead';
+    src: url('https://firefly.social/font/Bedstead-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('https://firefly.social/font/Inter-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('https://firefly.social/font/Inter-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'NotoSans';
+    src: url('https://firefly.social/font/NotoSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'NotoSans';
+    src: url('https://firefly.social/font/NotoSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'NotoSansSC';
+    src: url('https://firefly.social/font/NotoSansSC-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'NotoSansSC';
+    src: url('https://firefly.social/font/NotoSansSC-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'NotoSansSinhala';
+    src: url('https://firefly.social/font/NotoSansSinhala-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'NotoSansSinhala';
+    src: url('https://firefly.social/font/NotoSansSinhala-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Noto Sans Symbols 2';
+    src: url('https://firefly.social/font/NotoSansSymbols2-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}

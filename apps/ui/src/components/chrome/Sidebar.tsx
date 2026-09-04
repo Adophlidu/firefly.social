@@ -15,7 +15,10 @@ import { Link } from '#/esm/Link.js';
 
 /** Section-level nav links that aren't catalog categories (bespoke pages under app/). */
 const STATIC_SECTION_ENTRIES: Partial<Record<CatalogSection, ReadonlyArray<{ href: string; title: string }>>> = {
-    design: [{ href: '/colors', title: 'Colors' }],
+    design: [
+        { href: '/colors', title: 'Colors' },
+        { href: '/fonts', title: 'Fonts' },
+    ],
 };
 
 interface NavLinkProps {

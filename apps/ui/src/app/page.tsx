@@ -18,6 +18,13 @@ const COLORS_CARD: CategoryCard = {
     count: null,
 };
 
+const FONTS_CARD: CategoryCard = {
+    name: 'Fonts',
+    href: '/fonts',
+    description: 'Typefaces bundled for Open Graph / share-image rendering.',
+    count: null,
+};
+
 function toCard(category: CatalogCategory): CategoryCard {
     return {
         name: category.label,
@@ -29,7 +36,10 @@ function toCard(category: CatalogCategory): CategoryCard {
 
 const SECTIONS = CATALOG_SECTIONS.map((section) => ({
     ...section,
-    cards: [...(section.id === 'design' ? [COLORS_CARD] : []), ...getCategoriesBySection(section.id).map(toCard)],
+    cards: [
+        ...(section.id === 'design' ? [COLORS_CARD, FONTS_CARD] : []),
+        ...getCategoriesBySection(section.id).map(toCard),
+    ],
 }));
 
 export default function HomePage() {
