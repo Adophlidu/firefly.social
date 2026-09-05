@@ -10,6 +10,8 @@ import {
     resolveKlineMessages,
 } from '@dimensiondev/kline-core/react';
 import { createHyperliquidDataFeed } from '@dimensiondev/kline-hyperliquid';
+import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
+import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
 import { formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
 import {
     perpsAccountQueryOptions,
@@ -24,8 +26,6 @@ import { t } from '@lingui/core/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
-import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
 import { resolvePerpsChartChangeType } from '#/components/Perps/perpsChartTelemetry.js';
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';

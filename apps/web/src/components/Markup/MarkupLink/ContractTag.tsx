@@ -1,8 +1,8 @@
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { Image } from '#/esm/Image.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { useTokenInfo } from '#/hooks/useTokenInfo.js';
 import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
 import type { DetectedAddress } from '#/providers/types/Firefly.js';

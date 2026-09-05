@@ -10,7 +10,8 @@ import {
     perpsAccountQueryKeyPrefix,
     perpsAggregatedFillsQueryKey,
     perpsOpenOrdersQueryKeyPrefix,
-} from '#/components/Perps/perpsAccountSubscriptions.js';
+} from '@dimensiondev/perps/perpsAccountSubscriptions';
+
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 
 const { allDexsClearinghouseState, openOrders, spotState, unsubscribe, usePerpsClient, usePerpsMarkets, userFills } =

@@ -226,6 +226,10 @@ export const FOLLOWING_CATEGORY = [FollowCategory.Followers, FollowCategory.Mutu
 
 export const REQUIRE_LOGIN_FOLLOWING_CATEGORY = [FollowCategory.Mutuals];
 
+export function isFollowCategory(category: string): category is FollowCategory {
+    return FOLLOWING_CATEGORY.includes(category as FollowCategory);
+}
+
 export const SUPPORTED_ANONYMOUS_POST_SOURCES: SocialSource[] = [Source.Farcaster, Source.Twitter];
 
 export const ANONYMOUS_HANDLE_BY_SOURCE: Record<SocialSource, string | null> = {

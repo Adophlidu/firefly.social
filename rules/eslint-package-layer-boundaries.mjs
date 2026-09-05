@@ -2,7 +2,7 @@
  * Workspace package dependency layers.
  *
  *   Layer 0 – Foundation (no @dimensiondev deps):
- *     utils · types · assets · client-tools
+ *     utils · types · assets · client-tools · perps
  *
  *   Layer 1 – Core packages (may only import Layer 0):
  *     constants · envs · exception-tracker · hooks
@@ -25,6 +25,7 @@ const LAYER_0_PACKAGES = [
     '@dimensiondev/types',
     '@dimensiondev/assets',
     '@dimensiondev/client-tools',
+    '@dimensiondev/perps',
 ];
 const LAYER_1_PACKAGES = [
     '@dimensiondev/constants',

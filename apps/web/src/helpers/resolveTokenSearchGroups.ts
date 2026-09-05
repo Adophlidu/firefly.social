@@ -32,11 +32,7 @@ export function resolveTokenSearchGroups(tokens: TokenWithMarket[], rwaTokens: R
 
     tokens.forEach((token) => {
         if (token.is_stock) return;
-        if (
-            token.chainId &&
-            token.address &&
-            rwaIdentities.has(createTokenIdentity(token.chainId, token.address))
-        ) {
+        if (token.chainId && token.address && rwaIdentities.has(createTokenIdentity(token.chainId, token.address))) {
             return;
         }
 

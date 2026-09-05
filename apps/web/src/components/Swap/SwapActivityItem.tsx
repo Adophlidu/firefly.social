@@ -13,6 +13,7 @@ import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWit
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
@@ -37,7 +38,6 @@ import {
     resolveRenderableSwapActivityPresentation,
     type SwapActivitySurface,
 } from '#/helpers/resolveSwapActivityPresentation.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';

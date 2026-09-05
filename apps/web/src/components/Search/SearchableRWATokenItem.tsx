@@ -4,13 +4,13 @@ import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatTokenAddress } from '@dimensiondev/web3/utils';
 import { memo } from 'react';
 
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import type { RWAToken } from '#/providers/types/Firefly.js';
 
 interface SearchableRWATokenItemProps {

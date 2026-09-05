@@ -1,7 +1,6 @@
+import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import type { PerpsOpenOrdersData } from '@dimensiondev/perps-react';
 import { describe, expect, it } from 'vitest';
-
-import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
 
 type OpenOrder = PerpsOpenOrdersData[number];
 

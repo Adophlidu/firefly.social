@@ -1,4 +1,8 @@
 import { encodePerpsIntent, type PerpsIntent } from '@dimensiondev/iframe-bridge';
+import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
+import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
+import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
+import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-core';
 import {
     formatPerpsBalance,
@@ -46,15 +50,11 @@ import {
     formatPerpsPnlUsd,
     getPerpsFundingPaymentPresentation,
 } from '#/components/Perps/formatPerpsPresentation.js';
-import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
 import { isClosePositionOpenOrder } from '#/components/Perps/openOrderPresentation.js';
 import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
-import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '#/components/Perps/perpsAccountOrdering.js';
-import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '#/components/Perps/PerpsActionSheet.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
-import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import {

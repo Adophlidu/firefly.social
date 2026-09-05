@@ -1,4 +1,4 @@
-import { REQUIRE_LOGIN_FOLLOWING_CATEGORY } from '@dimensiondev/constants/computed';
+import { isFollowCategory, REQUIRE_LOGIN_FOLLOWING_CATEGORY } from '@dimensiondev/constants/computed';
 import type { FollowCategory, SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
@@ -13,7 +13,6 @@ import { ProfileRelationContextProvider } from '#/app/[locale]/(normal)/profile/
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { Title } from '#/components/Profile/Title.js';
-import { isFollowCategory } from '#/helpers/isFollowCategory.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';

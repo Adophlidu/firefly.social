@@ -1,11 +1,11 @@
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isZero, multipliedBy } from '@dimensiondev/web3/numbers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { Link } from '@tanstack/react-router';
 import { first } from 'lodash-es';
 import { type MouseEvent, type ReactNode, useMemo } from 'react';
 
 import { Image } from '#/components/Image.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { useFungibleTokenPrice } from '#/hooks/useFungibleTokenPrice.js';
 import { cn } from '#/lib/utils.js';
 

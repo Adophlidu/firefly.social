@@ -1,6 +1,5 @@
+import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
 import { describe, expect, it } from 'vitest';
-
-import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '#/components/Perps/perpsAccountOrdering.js';
 
 describe('perps account ordering', () => {
     it('sorts orders from every DEX by newest timestamp', () => {

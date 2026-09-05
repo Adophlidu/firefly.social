@@ -1,7 +1,8 @@
-import { solana } from '@dimensiondev/web3/chains';
-import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import urlcat from 'urlcat';
 import { mainnet } from 'viem/chains';
+
+import { solana } from '#/chains/sol.js';
+import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '#/utils/isValidAddress.js';
 
 interface Options {
     /** symbol, address, or coingecko coin id */

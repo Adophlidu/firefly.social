@@ -1,13 +1,12 @@
 'use client';
 
+import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
+import { mergePerpsFills, perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
 import { type PerpsAddress, perpsQueryKeys, usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import type { ISubscription } from '@nktkas/hyperliquid';
 import type { UserFillsResponse } from '@nktkas/hyperliquid/api/info';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
-
-import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
-import { mergePerpsFills, perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
 
 const SUBSCRIPTION_RETRY_DELAY = 3000;
 

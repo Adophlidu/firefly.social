@@ -1,5 +1,6 @@
 'use client';
 
+import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import {
     buildPerpsSpotData,
     computePerpsAccountValue,
@@ -19,7 +20,6 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { useEffect, useMemo } from 'react';
 
-import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
 import { STALE_TIMES } from '#/constants/query.js';
 
 export interface UseHyperliquidProfileAccountResult {

@@ -81,7 +81,8 @@ vi.mock('#/helpers/getEnsNameFromDisplayInfo.js', () => ({ getEnsNameFromDisplay
 vi.mock('#/helpers/getProfileUrl.js', () => ({ getProfileUrl: () => '/profile/trader' }));
 vi.mock('#/helpers/getStampAvatarByProfileId.js', () => ({ getStampAvatarByProfileId: () => '' }));
 vi.mock('#/helpers/resolveExplorerLink.js', () => ({ resolveExplorerLink: () => '/explorer/transaction' }));
-vi.mock('#/helpers/resolveTokenPageUrl.js', () => ({
+vi.mock('@dimensiondev/web3/resolvers', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@dimensiondev/web3/resolvers')>()),
     resolveTokenPageUrl: ({ identity }: { identity: string }) => `/token/${identity}`,
 }));
 vi.mock('#/providers/firefly/endpoint/getSwapActivityByHash.js', () => ({ getSwapActivityByHash: vi.fn() }));

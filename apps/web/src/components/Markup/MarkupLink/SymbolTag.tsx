@@ -3,13 +3,13 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { useTippyContext } from '@dimensiondev/ui/TippyContext';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { memo, useMemo, useState } from 'react';
 
 import { Link } from '#/components/Link.js';
 import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { resolveCoinGeckoChainId } from '#/helpers/resolveCoinGeckoChainId.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { useTokenCoin } from '#/hooks/useTokenCoin.js';
 
 // The token hover card pulls in the recharts-backed SimplePriceChart. It only renders on

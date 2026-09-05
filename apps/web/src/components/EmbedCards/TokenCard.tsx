@@ -4,6 +4,7 @@ import { TokenEmbedCard } from '@dimensiondev/ui/post-links/TokenEmbedCard';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { memo } from 'react';
 
@@ -13,7 +14,6 @@ import { Link } from '#/components/Link.js';
 import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { useCoinPrice24hStats } from '#/hooks/useCoinPriceStats.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useDetectToken } from '#/hooks/useDetectToken.js';

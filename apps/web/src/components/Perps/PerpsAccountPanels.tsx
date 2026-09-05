@@ -4,6 +4,10 @@ import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import EditIcon from '@dimensiondev/assets/edit-2.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
 import type { PerpsIntent, PerpsModifyOrderIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
+import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
+import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
+import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
+import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import type { PerpsUserFill } from '@dimensiondev/perps-core';
 import {
     formatPerpsFundingPayment,
@@ -31,7 +35,6 @@ import { useMutation, useQueries, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
 import { toDisplayPerpsMarketName, toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import {
     canonicalizeOpenOrderEditValue,
@@ -44,8 +47,6 @@ import {
     getOpenOrderTpslChildren,
     type OpenOrderDirection,
 } from '#/components/Perps/openOrderPresentation.js';
-import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '#/components/Perps/perpsAccountOrdering.js';
-import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
 import type { PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import {
     formatPerpsFundingPaymentUsd,
@@ -54,7 +55,6 @@ import {
 } from '#/components/Perps/perpsNumberPresentation.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
-import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 

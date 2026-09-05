@@ -11,6 +11,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { chains, isSolanaChain } from '@dimensiondev/web3/chains';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Select, Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -45,7 +46,6 @@ import {
     resolveSwapDetailRefetchInterval,
     shouldKeepSwapDetailPending,
 } from '#/helpers/resolveSwapActivityStatus.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
 import type { SwapToken } from '#/providers/types/Firefly.js';
 

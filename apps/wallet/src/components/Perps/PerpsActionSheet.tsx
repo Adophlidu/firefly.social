@@ -1,5 +1,6 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
+import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import {
     buildClosePositionOrder,
     canConfirmClose,
@@ -43,7 +44,6 @@ import { getTopLevelOpenOrders } from '#/components/Perps/getTopLevelOpenOrders.
 import { PerpsAdjustMarginDrawer } from '#/components/Perps/PerpsAdjustMarginDrawer.js';
 import { toPerpsCoinDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
-import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
 import { TokenIcon } from '#/components/TokenIcon.js';

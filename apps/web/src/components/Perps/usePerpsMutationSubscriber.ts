@@ -2,16 +2,16 @@
 
 import type { PerpsOrderOutcome } from '@dimensiondev/iframe-bridge';
 import { decodePerpsMutationSettled } from '@dimensiondev/iframe-bridge';
+import {
+    perpsAccountQueryKeyPrefix,
+    perpsAggregatedFillsQueryKey,
+    perpsOpenOrdersQueryKeyPrefix,
+} from '@dimensiondev/perps/perpsAccountSubscriptions';
 import { type PerpsAddress, perpsQueryKeys } from '@dimensiondev/perps-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 import { getPerpsMutationSuccessMessage } from '#/components/Perps/getPerpsMutationSuccessMessage.js';
-import {
-    perpsAccountQueryKeyPrefix,
-    perpsAggregatedFillsQueryKey,
-    perpsOpenOrdersQueryKeyPrefix,
-} from '#/components/Perps/perpsAccountSubscriptions.js';
 import { resolvePerpsMutationReconciliation } from '#/components/Perps/resolvePerpsMutationReconciliation.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';

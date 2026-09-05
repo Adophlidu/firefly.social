@@ -46,6 +46,7 @@
         "@dimensiondev/miniapps": "workspace:^",
         "@dimensiondev/native-bridge": "workspace:^",
         "@dimensiondev/orb-chat": "workspace:^",
+        "@dimensiondev/perps": "workspace:^",
         "@dimensiondev/perps-core": "^1.3.0",
         "@dimensiondev/perps-react": "^1.3.0",
         "@dimensiondev/short-link": "workspace:^",

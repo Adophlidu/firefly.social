@@ -46,6 +46,7 @@
         { "path": "../../packages/miniapps" },
         { "path": "../../packages/native-bridge" },
         { "path": "../../packages/orb-chat" },
+        { "path": "../../packages/perps" },
         { "path": "../../packages/short-link" },
         { "path": "../../packages/singleton-modal" },
         { "path": "../../packages/types" },

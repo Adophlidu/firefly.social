@@ -6,6 +6,7 @@ import { TipsDetailViewType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
@@ -24,7 +25,6 @@ import { TipsTransactionActions } from '#/components/Tips/TipsTransactionActions
 import { WalletEnsName } from '#/components/Tips/WalletEnsName.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getMaintainAccountInfo } from '#/helpers/getMaintainAccountInfo.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import type { TipsDetail as TipsDetailType } from '#/providers/types/Firefly.js';
 
 interface TipsDetailProps {

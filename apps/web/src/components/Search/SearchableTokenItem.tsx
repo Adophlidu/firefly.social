@@ -6,6 +6,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatTokenAddress, isValidAddress } from '@dimensiondev/web3/utils';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 import { Trans } from '@lingui/react/macro';
@@ -14,7 +15,6 @@ import { type HTMLProps, memo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { getSingleCoin } from '#/providers/firefly/endpoint/getSingleCoin.js';
 
 interface SearchableTokenItemProps extends HTMLProps<HTMLAnchorElement> {

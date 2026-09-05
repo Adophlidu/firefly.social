@@ -1,4 +1,5 @@
 import {
+    isFollowCategory,
     LOGIN_SORTED_PROFILE_TAB_TYPE,
     SORTED_PROFILE_TAB_TYPE,
     WEB_WALLET_PROFILE_TAB_TYPES,
@@ -8,7 +9,6 @@ import { NetworkType, Source } from '@dimensiondev/enums';
 import { getAddressType } from '@dimensiondev/web3/utils';
 import urlcat from 'urlcat';
 
-import { isFollowCategory } from '#/helpers/isFollowCategory.js';
 import { resolveProfileSourceInURL } from '#/helpers/resolveSourceInUrl.js';
 
 function getDefaultProfileCategory(source: ProfilePageSource, handle?: string, isCurrentProfile = false) {
