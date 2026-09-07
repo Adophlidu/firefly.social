@@ -160,7 +160,7 @@ export const ChatInput = memo(function ChatInput({
             <div
                 className={classNames(
                     'relative isolate flex w-full flex-col gap-3 rounded-2xl border p-3',
-                    isDraggingOver ? 'border-main' : 'border-secondaryLine',
+                    isDraggingOver ? 'border-main' : 'border-line',
                 )}
                 onDragEnter={(event) => {
                     if (!onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
