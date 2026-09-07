@@ -1,8 +1,8 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NotFound } from '@dimensiondev/ui/NotFound';
 import { t } from '@lingui/core/macro';
-import { Trans } from '@lingui/react/macro';
 import NextLink from 'next/link.js';
 import { useEffect, useState } from 'react';
 
@@ -36,25 +36,27 @@ interface LoadedSession {
  */
 export function ChatPage({ sessionId }: ChatPageProps) {
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
-    const [error, setError] = useState<string | null>(null);
+    const [notFound, setNotFound] = useState(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
 
     useEffect(() => {
         if (!sessionId) {
             setLoaded({ sessionId: null, history: null });
-            setError(null);
+            setNotFound(false);
             return;
         }
         let cancelled = false;
-        setError(null);
+        setNotFound(false);
         getSessionHistory(sessionId)
             .then((data) => {
                 if (cancelled) return;
                 setLoaded({ sessionId, history: data });
             })
-            .catch((err: unknown) => {
+            .catch(() => {
+                // A missing thread and a failed history fetch land the same place for
+                // the user — surface the friendly empty state, not a raw "Failed to fetch".
                 if (cancelled) return;
-                setError(err instanceof Error ? err.message : t`Conversation not found.`);
+                setNotFound(true);
             });
         return () => {
             cancelled = true;
@@ -63,12 +65,13 @@ export function ChatPage({ sessionId }: ChatPageProps) {
 
     return (
         <div className="chat-shell relative h-dvh w-full bg-primaryBottom">
-            {error ? (
-                <div className="flex size-full flex-col items-center justify-center gap-3">
-                    <p className="text-sm text-second">{error}</p>
-                    <Link href="/" className="text-sm font-bold text-link">
-                        <Trans>Start a new chat</Trans>
-                    </Link>
+            {notFound ? (
+                <div className="flex size-full flex-col">
+                    <NotFound
+                        text={t`Conversation not found.`}
+                        search={{ text: t`Start a new chat`, href: '/' }}
+                        LinkComponent={Link}
+                    />
                 </div>
             ) : loaded ? (
                 <ChatSession
