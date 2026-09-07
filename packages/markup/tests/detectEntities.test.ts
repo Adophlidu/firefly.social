@@ -284,7 +284,12 @@ describe('detectEntities — facets', () => {
     });
 
     it('ignores a known link whose raw text is not present', () => {
-        expect(detect('nothing to see here', { enabled: ALL_ENTITIES, facets: { links: [{ raw: 't.co/x9', href: 'x' }] } })).toHaveLength(0);
+        expect(
+            detect('nothing to see here', {
+                enabled: ALL_ENTITIES,
+                facets: { links: [{ raw: 't.co/x9', href: 'x' }] },
+            }),
+        ).toHaveLength(0);
     });
 
     it('facets.mentions behaves like knownMentions', () => {

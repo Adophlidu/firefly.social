@@ -38,6 +38,7 @@ export function bskyFacetsToEntityFacets(facets: readonly BskyRichTextFacet[], t
     for (const facet of facets) {
         const raw = slice(facet.index.byteStart, facet.index.byteEnd);
         if (!raw) continue;
+
         for (const feature of facet.features) {
             if (feature.$type === 'app.bsky.richtext.facet#mention' && typeof feature.did === 'string') {
                 mentions.push({ handle: raw.replace(/^@/, ''), profileId: feature.did, source: Source.Bsky });

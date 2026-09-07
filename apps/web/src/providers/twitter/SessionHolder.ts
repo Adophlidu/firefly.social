@@ -58,11 +58,7 @@ class TwitterSessionHolder extends SessionHolder<TwitterSession> {
     async logoutRemote(_signal?: AbortSignal) {
         if (isServer) return;
 
-        await runTwitterAuthCleanup(() =>
-            TwitterAuthProvider.logout(
-                typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(8_000) : undefined,
-            ),
-        );
+        await runTwitterAuthCleanup(() => TwitterAuthProvider.logout(AbortSignal.timeout(8_000)));
     }
 
     override removeSession(): void {

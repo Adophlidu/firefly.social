@@ -23,7 +23,15 @@ import {
     SNAPSHOT_SAMPLE,
 } from '#/components/catalog/foundation/markup/markupSamples.js';
 
-const ARTICLE_KEEP_LIST: BlockType[] = ['paragraph', 'heading', 'list', 'listItem', 'blockquote', 'image', 'thematicBreak'];
+const ARTICLE_KEEP_LIST: BlockType[] = [
+    'paragraph',
+    'heading',
+    'list',
+    'listItem',
+    'blockquote',
+    'image',
+    'thematicBreak',
+];
 
 const POST_FACETS: EntityFacets = {
     mentions: POST_KNOWN_MENTIONS.map((m) => ({ ...m, source: Source.Farcaster as const })),

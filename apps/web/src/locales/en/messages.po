@@ -3939,6 +3939,9 @@ msgstr "Channels"
 msgid "Set {formattedAddress} as primary EVM wallet"
 msgstr "Set {formattedAddress} as primary EVM wallet"
 
+msgid "Your X session has expired. Please refresh the page and sign in to X again."
+msgstr "Your X session has expired. Please refresh the page and sign in to X again."
+
 #. placeholder {0}: result.amount
 msgid "Claimed lucky drop with {0} {symbol} successfully"
 msgstr "Claimed lucky drop with {0} {symbol} successfully"

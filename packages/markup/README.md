@@ -24,13 +24,13 @@ source string ──▶ parseMarkdown() | parsePlaintext()  ──▶  Document 
   address / email. `facets` (from the source API) is applied first, the regex
   detectors fill the rest. Fixed priority (no load-bearing ordering); never
   descends into links or inline code; idempotent.
-  - `EntityFacets = { mentions?: KnownMention[]; links?: KnownLink[] }` — resolved
-    mentions (matched by handle) and links (raw text kept, real `href` attached).
-  - `knownMentions` is a shorthand for `facets: { mentions }`.
-  - **`bskyFacetsToEntityFacets(facets, text)`** turns Bluesky
-    `app.bsky.richtext.facet[]` (UTF-8 byte offsets) into `EntityFacets`.
-    Farcaster / Lens / Twitter adapters are Firefly-provider-shaped and live in
-    `apps/web`.
+    - `EntityFacets = { mentions?: KnownMention[]; links?: KnownLink[] }` — resolved
+      mentions (matched by handle) and links (raw text kept, real `href` attached).
+    - `knownMentions` is a shorthand for `facets: { mentions }`.
+    - **`bskyFacetsToEntityFacets(facets, text)`** turns Bluesky
+      `app.bsky.richtext.facet[]` (UTF-8 byte offsets) into `EntityFacets`.
+      Farcaster / Lens / Twitter adapters are Firefly-provider-shaped and live in
+      `apps/web`.
 
 Pure data — no React. Layer 1 (see `.claude/commands/architecture.md`).
 

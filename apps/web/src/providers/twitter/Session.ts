@@ -2,10 +2,10 @@ import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { SessionType } from '@dimensiondev/enums';
 import { encodeAsciiPayload } from '@dimensiondev/utils/encodeSessionPayload';
 import { NotAllowedError } from '@dimensiondev/utils/error';
-import { signOut } from 'next-auth/react';
 
 import { BaseSession } from '#/providers/base/Session.js';
 import { runTwitterAuthCleanup } from '#/providers/twitter/AuthTransition.js';
+import { forceTwitterSignOut } from '#/providers/twitter/forceSignOut.js';
 import type { SessionPayload } from '#/providers/twitter/SessionPayload.js';
 import type { Session } from '#/providers/types/Session.js';
 
@@ -26,7 +26,11 @@ export class TwitterSession extends BaseSession implements Session {
     }
 
     override async destroy(): Promise<void> {
-        await runTwitterAuthCleanup(() => signOut());
+        // `runTwitterAuthCleanup` still supersedes any in-flight login and
+        // serializes the teardown; `forceTwitterSignOut` replaces the
+        // non-abortable `signOut()` so a slow NextAuth route can't leave the
+        // session cookie (and its OAuth tokens) behind.
+        await runTwitterAuthCleanup(() => forceTwitterSignOut());
     }
 
     override serialize(): `${SessionType}:${string}` {

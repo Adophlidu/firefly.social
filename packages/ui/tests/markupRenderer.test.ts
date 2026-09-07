@@ -156,9 +156,12 @@ describe('MarkupRenderer — inline + block variants', () => {
 
 describe('MarkupRenderer — golden markup', () => {
     it('full-GFM document → stable HTML', () => {
-        const doc = detectEntities(parseMarkdown('## Plan\n\n- do **a** with [x](https://e.example)\n- see #tag\n\n> note'), {
-            enabled: ALL_ENTITIES,
-        });
+        const doc = detectEntities(
+            parseMarkdown('## Plan\n\n- do **a** with [x](https://e.example)\n- see #tag\n\n> note'),
+            {
+                enabled: ALL_ENTITIES,
+            },
+        );
         expect(html({ document: doc, className: 'markup' })).toMatchInlineSnapshot(
             `"<div class="markup"><h2>Plan</h2><ul><li><p>do <strong>a</strong> with <a href="https://e.example" target="_blank" rel="noreferrer noopener">x</a></p></li><li><p>see <span class="text-highlight">#tag</span></p></li></ul><blockquote><p>note</p></blockquote></div>"`,
         );

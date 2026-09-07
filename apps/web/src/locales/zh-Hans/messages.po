@@ -3913,6 +3913,9 @@ msgstr "圈子"
 msgid "Set {formattedAddress} as primary EVM wallet"
 msgstr "将 {formattedAddress} 设为 EVM 主钱包"
 
+msgid "Your X session has expired. Please refresh the page and sign in to X again."
+msgstr "你的 X 登录状态已过期，请刷新页面后重新登录 X。"
+
 #. placeholder {0}: result.amount
 msgid "Claimed lucky drop with {0} {symbol} successfully"
 msgstr "成功领取 {0}{symbol} 红包"

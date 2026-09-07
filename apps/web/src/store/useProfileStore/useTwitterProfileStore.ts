@@ -8,7 +8,7 @@ import { AuthenticationError, ForbiddenError } from '@dimensiondev/utils/error';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
-import { getSession, signOut } from 'next-auth/react';
+import { getSession } from 'next-auth/react';
 
 import { FetchError, FireflyAlreadyBoundError } from '#/constants/error.js';
 import { createSelectors } from '#/helpers/createSelector.js';
@@ -18,14 +18,15 @@ import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
 import {
     beginTwitterAuthTransition,
     isTwitterAuthTransitionCurrent,
-    runTwitterAuthCleanup,
     runTwitterAuthTransition,
+    TwitterAuthBlockedError,
     TwitterAuthTransitionSupersededError,
 } from '#/providers/twitter/AuthTransition.js';
 import {
     checkTwitterAppCredentialError,
     isTwitterAppCredentialRevokedError,
 } from '#/providers/twitter/checkTwitterAppCredentialError.js';
+import { forceTwitterSignOut } from '#/providers/twitter/forceSignOut.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
@@ -114,6 +115,27 @@ const state = createProfileState(
                     return;
                 }
 
+                // A prior auth mutation blew its 8s deadline (e.g. resuming a session whose
+                // OAuth tokens were minted under a rotated X app key, so the resume call
+                // stalls instead of failing fast). Tear the cookies down directly — a slow
+                // NextAuth signOut() would leave the session cookie behind and the next load
+                // would re-hit the same stall.
+                if (error instanceof TwitterAuthBlockedError) {
+                    state.clear();
+                    twitterSessionHolder.clearSession();
+                    void runInSafeAsync(() => forceTwitterSignOut(), {
+                        onError: (error) =>
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'useTwitterProfileStore',
+                                op: 'forceSignOutBlockedAuth',
+                            }),
+                    });
+                    enqueueWarningMessage(
+                        t`Your X session has expired. Please refresh the page and sign in to X again.`,
+                    );
+                    return;
+                }
+
                 // Both cases mean the stored X session is unusable and must be dropped:
                 // - AuthenticationError: getProfileById rejected the session as unauthorized,
                 //   i.e. it simply expired — sign out quietly, no alarming toast.
@@ -124,7 +146,7 @@ const state = createProfileState(
                 if (error instanceof AuthenticationError || isRevokedAppCredential) {
                     state.clear();
                     twitterSessionHolder.clearSession();
-                    void runInSafeAsync(() => runTwitterAuthCleanup(() => signOut({ redirect: false })), {
+                    void runInSafeAsync(() => forceTwitterSignOut(), {
                         onError: (error) =>
                             captureException(ExceptionId.RUNTIME_ERROR, error, {
                                 handler: 'useTwitterProfileStore',

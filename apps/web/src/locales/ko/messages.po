@@ -3913,6 +3913,9 @@ msgstr "채널"
 msgid "Set {formattedAddress} as primary EVM wallet"
 msgstr "{formattedAddress}을(를) 기본 EVM 지갑으로 설정"
 
+msgid "Your X session has expired. Please refresh the page and sign in to X again."
+msgstr "X 세션이 만료되었습니다. 페이지를 새로고침한 후 다시 X에 로그인해 주세요."
+
 #. placeholder {0}: result.amount
 msgid "Claimed lucky drop with {0} {symbol} successfully"
 msgstr "{0} {symbol} 럭키 드롭을 성공적으로 수령했습니다"
