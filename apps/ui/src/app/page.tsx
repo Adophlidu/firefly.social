@@ -1,3 +1,6 @@
+import { classNames } from '@dimensiondev/utils/classNames';
+
+import { DESIGN_NAV } from '#/catalog/design-nav.js';
 import { CATALOG, CATALOG_SECTIONS, countCategoryEntries, getCategoriesBySection } from '#/catalog/registry.js';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { Link } from '#/esm/Link.js';
@@ -11,37 +14,6 @@ interface CategoryCard {
     count: number | null;
 }
 
-const DESIGN_CARDS: readonly CategoryCard[] = [
-    { name: 'Colors', href: '/colors', description: 'Theme tokens used across the Firefly product.', count: null },
-    {
-        name: 'Typography',
-        href: '/typography',
-        description: 'In-product type scale, weights, and leading.',
-        count: null,
-    },
-    {
-        name: 'Fonts',
-        href: '/fonts',
-        description: 'Typefaces bundled for Open Graph / share-image rendering.',
-        count: null,
-    },
-    { name: 'Spacing', href: '/spacing', description: 'Tailwind spacing scale plus safe-area utilities.', count: null },
-    { name: 'Elevation', href: '/elevation', description: 'Every named box-shadow, grouped by intent.', count: null },
-    {
-        name: 'Breakpoints',
-        href: '/breakpoints',
-        description: 'The three custom screen widths and the md phone/desktop line.',
-        count: null,
-    },
-    {
-        name: 'Layering',
-        href: '/layering',
-        description: 'The named z-index steps and their stacking order.',
-        count: null,
-    },
-    { name: 'Iconography', href: '/iconography', description: 'Authoring rules for icon artwork.', count: null },
-];
-
 function toCard(category: CatalogCategory): CategoryCard {
     return {
         name: category.label,
@@ -51,10 +23,61 @@ function toCard(category: CatalogCategory): CategoryCard {
     };
 }
 
-const SECTIONS = CATALOG_SECTIONS.map((section) => ({
-    ...section,
-    cards: [...(section.id === 'design' ? DESIGN_CARDS : []), ...getCategoriesBySection(section.id).map(toCard)],
+interface SectionGroup {
+    slug: string;
+    label: string;
+    cards: CategoryCard[];
+}
+
+interface HomeSection {
+    id: string;
+    label: string;
+    description: string;
+    /** Design section: two-level (sub-category → cards). Others: flat `cards`. */
+    groups: SectionGroup[] | null;
+    cards: CategoryCard[];
+}
+
+const SECTIONS: HomeSection[] = CATALOG_SECTIONS.map((section) => ({
+    id: section.id,
+    label: section.label,
+    description: section.description,
+    groups:
+        section.id === 'design'
+            ? DESIGN_NAV.map((group) => ({
+                  slug: group.slug,
+                  label: group.label,
+                  cards: group.entries.map((entry) => ({
+                      name: entry.title,
+                      href: entry.href,
+                      description: entry.description,
+                      count: null,
+                  })),
+              }))
+            : null,
+    cards: section.id === 'design' ? [] : getCategoriesBySection(section.id).map(toCard),
 }));
+
+function CategoryCardLink({ card }: { card: CategoryCard }) {
+    return (
+        <Link
+            href={card.href}
+            className="group flex h-full flex-col rounded-2xl border border-secondaryLine bg-bg px-5 py-4 transition-colors hover:border-fireflyBrand"
+        >
+            <div className="flex items-center justify-between gap-2">
+                <p className="font-medium text-main group-hover:text-fireflyBrand">{card.name}</p>
+                {card.count !== null ? (
+                    <span className="shrink-0 rounded-full bg-thirdMain px-2 py-0.5 text-xs font-semibold text-third">
+                        {card.count}
+                    </span>
+                ) : null}
+            </div>
+            <p className="mt-1 text-sm text-second">{card.description}</p>
+        </Link>
+    );
+}
+
+const CARD_GRID = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3';
 
 export default function HomePage() {
     return (
@@ -70,28 +93,28 @@ export default function HomePage() {
                 <section key={section.id} className="mt-12">
                     <h2 className="text-xs font-semibold uppercase tracking-wide text-third">{section.label}</h2>
                     <p className="mt-1 text-sm text-second">{section.description}</p>
-                    <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {section.cards.map((category) => (
-                            <li key={category.name}>
-                                <Link
-                                    href={category.href}
-                                    className="group flex h-full flex-col rounded-2xl border border-secondaryLine bg-bg px-5 py-4 transition-colors hover:border-fireflyBrand"
-                                >
-                                    <div className="flex items-center justify-between gap-2">
-                                        <p className="font-medium text-main group-hover:text-fireflyBrand">
-                                            {category.name}
-                                        </p>
-                                        {category.count !== null ? (
-                                            <span className="shrink-0 rounded-full bg-thirdMain px-2 py-0.5 text-xs font-semibold text-third">
-                                                {category.count}
-                                            </span>
-                                        ) : null}
-                                    </div>
-                                    <p className="mt-1 text-sm text-second">{category.description}</p>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                    {section.groups ? (
+                        section.groups.map((group) => (
+                            <div key={group.slug} className="mt-6">
+                                <h3 className="text-sm font-semibold text-main">{group.label}</h3>
+                                <ul className={classNames('mt-3', CARD_GRID)}>
+                                    {group.cards.map((card) => (
+                                        <li key={card.name}>
+                                            <CategoryCardLink card={card} />
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))
+                    ) : (
+                        <ul className={classNames('mt-4', CARD_GRID)}>
+                            {section.cards.map((card) => (
+                                <li key={card.name}>
+                                    <CategoryCardLink card={card} />
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </section>
             ))}
         </main>

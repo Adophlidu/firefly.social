@@ -1,0 +1,107 @@
+/**
+ * Two-level nav for the "Design" section: sub-category → pages.
+ *
+ * These pages are bespoke routes under `app/` (not `CATALOG` registry entries),
+ * so their grouping lives here as pure data — imported by both the server home
+ * page and the client Sidebar, which would otherwise duplicate the list.
+ */
+
+export interface DesignNavEntry {
+    /** Unique within its group — used for React keys and filter matching. */
+    slug: string;
+    title: string;
+    /** Flat top-level route, e.g. `/colors`. */
+    href: string;
+    description: string;
+}
+
+export interface DesignNavGroup {
+    /** Unique across the design nav — namespaced when used as an expand key. */
+    slug: string;
+    label: string;
+    entries: DesignNavEntry[];
+}
+
+export const DESIGN_NAV: readonly DesignNavGroup[] = [
+    {
+        slug: 'color',
+        label: 'Color',
+        entries: [
+            {
+                slug: 'colors',
+                title: 'Colors',
+                href: '/colors',
+                description: 'Theme tokens used across the Firefly product.',
+            },
+        ],
+    },
+    {
+        slug: 'typography',
+        label: 'Typography',
+        entries: [
+            {
+                slug: 'typography',
+                title: 'Typography',
+                href: '/typography',
+                description: 'In-product type scale, weights, and leading.',
+            },
+            {
+                slug: 'fonts',
+                title: 'Fonts',
+                href: '/fonts',
+                description: 'Typefaces bundled for Open Graph / share-image rendering.',
+            },
+        ],
+    },
+    {
+        slug: 'layout',
+        label: 'Layout',
+        entries: [
+            {
+                slug: 'spacing',
+                title: 'Spacing',
+                href: '/spacing',
+                description: 'Tailwind spacing scale plus safe-area utilities.',
+            },
+            {
+                slug: 'breakpoints',
+                title: 'Breakpoints',
+                href: '/breakpoints',
+                description: 'The three custom screen widths and the md phone/desktop line.',
+            },
+        ],
+    },
+    {
+        slug: 'depth',
+        label: 'Depth',
+        entries: [
+            {
+                slug: 'elevation',
+                title: 'Elevation',
+                href: '/elevation',
+                description: 'Every named box-shadow, grouped by intent.',
+            },
+            {
+                slug: 'layering',
+                title: 'Layering',
+                href: '/layering',
+                description: 'The named z-index steps and their stacking order.',
+            },
+        ],
+    },
+    {
+        slug: 'iconography',
+        label: 'Iconography',
+        entries: [
+            {
+                slug: 'iconography',
+                title: 'Iconography',
+                href: '/iconography',
+                description: 'Authoring rules for icon artwork.',
+            },
+        ],
+    },
+];
+
+/** Flattened entries in nav order — for prev/next or "does any match the filter". */
+export const DESIGN_NAV_ENTRIES: readonly DesignNavEntry[] = DESIGN_NAV.flatMap((group) => group.entries);
