@@ -61,6 +61,22 @@ describe('parseMarkdown — preprocess', () => {
     });
 });
 
+describe('parseMarkdown — plugins', () => {
+    it('applies an extra remark transformer plugin', () => {
+        const shout = () => (tree: { children: Array<Record<string, unknown>> }) => {
+            const visit = (nodes: Array<Record<string, unknown>>) => {
+                for (const node of nodes) {
+                    if (node.type === 'text' && typeof node.value === 'string') node.value = node.value.toUpperCase();
+                    if (Array.isArray(node.children)) visit(node.children as Array<Record<string, unknown>>);
+                }
+            };
+            visit(tree.children);
+        };
+        const doc = parseMarkdown('quiet words', { plugins: [shout] });
+        expect(JSON.stringify(doc)).toContain('QUIET WORDS');
+    });
+});
+
 describe('parseMarkdown — block structure edges', () => {
     it('nests a list inside a list item', () => {
         const doc = parseMarkdown('- outer\n    - inner a\n    - inner b');

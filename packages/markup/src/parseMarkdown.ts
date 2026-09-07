@@ -10,7 +10,7 @@ import type {
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
-import { unified } from 'unified';
+import { type PluggableList, unified } from 'unified';
 
 import type { Block, Document, Inline, ListItemBlock, TableCell } from '#/schema.js';
 
@@ -19,6 +19,8 @@ export interface ParseMarkdownOptions {
     gfm?: boolean;
     /** `remark-breaks` — a single newline becomes a hard break. Default `false`. */
     hardBreaks?: boolean;
+    /** Extra remark plugins, e.g. `remarkCjkFriendlyStrong` for article bodies. */
+    plugins?: PluggableList;
     /** Run on the raw string before parsing (e.g. unescape Mirror `\*\*`). */
     preprocess?: (source: string) => string;
 }
@@ -27,7 +29,8 @@ function processor(options: ParseMarkdownOptions) {
     return unified()
         .use(remarkParse)
         .use((options.gfm ?? true) ? [remarkGfm] : [])
-        .use(options.hardBreaks ? [remarkBreaks] : []);
+        .use(options.hardBreaks ? [remarkBreaks] : [])
+        .use(options.plugins ?? []);
 }
 
 function collectDefinitions(root: Root): Map<string, Definition> {
@@ -184,10 +187,11 @@ function mapBlocks(nodes: BlockContent[] | RootContent[], defs: Map<string, Defi
 export function parseMarkdown(source: string, options: ParseMarkdownOptions = {}): Document {
     const input = options.preprocess ? options.preprocess(source) : source;
     const proc = processor(options);
-    // `.parse()` runs syntax extensions (GFM tables etc.); `.runSync()` applies
-    // mdast transformers — `remark-breaks` is one, so `hardBreaks` needs it.
+    // `.parse()` runs syntax extensions (GFM tables, cjk-friendly strong); `.runSync()`
+    // applies mdast transformers — `remark-breaks` is one, so `hardBreaks` and any
+    // extra `plugins` go through it.
     const parsed = proc.parse(input);
-    const tree = (options.hardBreaks ? proc.runSync(parsed) : parsed) as Root;
+    const tree = (options.hardBreaks || options.plugins?.length ? proc.runSync(parsed) : parsed) as Root;
     const defs = collectDefinitions(tree);
     return { blocks: mapBlocks(tree.children, defs) };
 }

@@ -17,6 +17,7 @@ pnpm --filter @dimensiondev/exception-tracker build
 pnpm --filter @dimensiondev/auth build
 pnpm --filter @dimensiondev/short-link build
 pnpm --filter @dimensiondev/hooks build
+pnpm --filter @dimensiondev/markup build
 pnpm --filter @dimensiondev/perps build
 pnpm --filter @dimensiondev/singleton-modal build
 

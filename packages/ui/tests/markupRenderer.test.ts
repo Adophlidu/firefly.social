@@ -194,3 +194,21 @@ describe('MarkupRenderer — golden markup', () => {
         );
     });
 });
+
+describe('MarkupRenderer — onImageActivate', () => {
+    const doc = parseMarkdown('![one](https://img.example/1.png)\n\ntext ![two](https://img.example/2.png) more');
+
+    it('marks images interactive only when a handler is provided', () => {
+        expect(html({ document: doc })).not.toContain('cursor-pointer');
+        expect(htmlWith({ onImageActivate: () => {} }, { document: doc })).toContain('class="cursor-pointer"');
+    });
+
+    it('resolveImageSrc feeds the collected image list', () => {
+        const out = htmlWith(
+            { onImageActivate: () => {}, resolveImageSrc: (src) => src.replace('https://img.example', 'https://cdn') },
+            { document: doc },
+        );
+        expect(out).toContain('src="https://cdn/1.png"');
+        expect(out).toContain('src="https://cdn/2.png"');
+    });
+});

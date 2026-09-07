@@ -1,7 +1,7 @@
 'use client';
 
 import type { Block, BlockType, Document, Inline, ListBlock, ListItemBlock, TableBlock } from '@dimensiondev/markup';
-import { Fragment, memo, type ReactNode, useMemo } from 'react';
+import { createContext, Fragment, memo, type ReactNode, useContext, useMemo } from 'react';
 
 import { type MarkupServices, useMarkupServices } from '#/markupServices.js';
 
@@ -24,13 +24,79 @@ const ALL_BLOCKS: readonly BlockType[] = [
     'thematicBreak',
 ];
 
+/** Set by MarkupRenderer when `services.onImageActivate` is present. */
+const ImageActivateContext = createContext<((src: string) => void) | undefined>(undefined);
+
 function MarkupImage({ src, alt, services }: { src: string; alt: string | null; services: MarkupServices }): ReactNode {
+    const activate = useContext(ImageActivateContext);
     const resolved = services.resolveImageSrc ? services.resolveImageSrc(src) : src;
     if (!resolved) return null;
     return (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={resolved} alt={alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+        <img
+            src={resolved}
+            alt={alt ?? ''}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className={activate ? 'cursor-pointer' : undefined}
+            onClick={
+                activate
+                    ? (event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          activate(resolved);
+                      }
+                    : undefined
+            }
+        />
     );
+}
+
+function collectImageSrcs(document: Document, resolve: MarkupServices['resolveImageSrc']): string[] {
+    const out: string[] = [];
+    const seen = new Set<string>();
+    const push = (src: string) => {
+        const resolved = resolve ? resolve(src) : src;
+        if (resolved && !seen.has(resolved)) {
+            seen.add(resolved);
+            out.push(resolved);
+        }
+    };
+    const walkInlines = (inlines: Inline[]) => {
+        for (const inline of inlines) {
+            if (inline.type === 'image') push(inline.src);
+            else if ('children' in inline && Array.isArray(inline.children)) walkInlines(inline.children as Inline[]);
+        }
+    };
+    const walkBlocks = (blocks: Block[]) => {
+        for (const block of blocks) {
+            switch (block.type) {
+                case 'image':
+                    push(block.src);
+                    break;
+                case 'paragraph':
+                case 'heading':
+                    walkInlines(block.children);
+                    break;
+                case 'blockquote':
+                case 'listItem':
+                    walkBlocks(block.children);
+                    break;
+                case 'list':
+                    block.items.forEach((item) => walkBlocks(item.children));
+                    break;
+                case 'table':
+                    block.header.forEach((cell) => walkInlines(cell.children));
+                    block.rows.forEach((row) => row.forEach((cell) => walkInlines(cell.children)));
+                    break;
+                default:
+                    break;
+            }
+        }
+    };
+    walkBlocks(document.blocks);
+    return out;
 }
 
 function renderInline(inline: Inline, key: number, services: MarkupServices): ReactNode {
@@ -195,11 +261,21 @@ function renderBlock(block: Block, key: number, services: MarkupServices): React
 export const MarkupRenderer = memo<MarkupRendererProps>(function MarkupRenderer({ document, allow, className }) {
     const services = useMarkupServices();
     const allowed = useMemo(() => new Set(allow ?? ALL_BLOCKS), [allow]);
+
+    const onImageActivate = services.onImageActivate;
+    const activate = useMemo(() => {
+        if (!onImageActivate) return undefined;
+        const images = collectImageSrcs(document, services.resolveImageSrc);
+        return (src: string) => onImageActivate({ src, images, index: Math.max(images.indexOf(src), 0) });
+    }, [document, onImageActivate, services.resolveImageSrc]);
+
     return (
-        <div className={className}>
-            {document.blocks
-                .filter((block) => allowed.has(block.type))
-                .map((block, i) => renderBlock(block, i, services))}
-        </div>
+        <ImageActivateContext.Provider value={activate}>
+            <div className={className}>
+                {document.blocks
+                    .filter((block) => allowed.has(block.type))
+                    .map((block, i) => renderBlock(block, i, services))}
+            </div>
+        </ImageActivateContext.Provider>
     );
 });

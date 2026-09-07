@@ -151,13 +151,7 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
                         />
                     </div>
                 ) : (
-                    <ArticleMarkup
-                        linkProps={{ sourceLink: article.origin }}
-                        className="markup linkify break-words text-medium"
-                        imageProps={{ style: { objectFit: 'cover' } }}
-                    >
-                        {article.content}
-                    </ArticleMarkup>
+                    <ArticleMarkup className="markup linkify break-words text-medium">{article.content}</ArticleMarkup>
                 )}
                 <div className="mt-1 flex items-center gap-2">
                     {articleOrigin ? (

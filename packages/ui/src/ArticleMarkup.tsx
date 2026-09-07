@@ -85,6 +85,10 @@ export interface ArticleMarkupProps extends Omit<Options, 'children'> {
  * Links and images render as plain elements by default. apps/web overrides `a` (its
  * MarkupLink + confirm-leaving Link) and `img` (ImageAsset) via `components`; see the
  * `renderLink` tech-debt note in apps/web/src/components/Markup/ArticleMarkup.tsx.
+ *
+ * @deprecated Superseded by `@dimensiondev/markup` + `@dimensiondev/ui/MarkupRenderer`
+ * (apps/web/src/components/Markup/ArticleMarkup.tsx). Kept only for the apps/ui
+ * catalog demo; remove once every surface has migrated (#10320).
  */
 export const ArticleMarkup = memo<ArticleMarkupProps>(function ArticleMarkup({
     children,
