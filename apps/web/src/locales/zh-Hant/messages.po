@@ -169,7 +169,7 @@ msgid "The gas abuse function is included. The project owner may have the abilit
 msgstr "包含 Gas 濫用的機制。項目方可能擁有控制合約的權限。"
 
 msgid "Loading preview"
-msgstr ""
+msgstr "正在載入預覽"
 
 msgid "Projects"
 msgstr "項目"
@@ -442,7 +442,7 @@ msgid "Malicious mining activities found."
 msgstr "發現惡意挖礦活動。"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "關閉"
 
 msgid "Collecting"
 msgstr "收集中"
@@ -685,7 +685,7 @@ msgid "Most Inhibitors"
 msgstr "最多抑制器"
 
 msgid "Attach images"
-msgstr ""
+msgstr "新增圖片"
 
 msgid "Avg"
 msgstr "平均"
@@ -730,7 +730,7 @@ msgid "Trending"
 msgstr "熱門"
 
 msgid "Commands"
-msgstr ""
+msgstr "命令"
 
 msgid "Add {marketDisplayName} favorite"
 msgstr "將{marketDisplayName}加入收藏"
@@ -909,7 +909,7 @@ msgid "Anti whale can be modified."
 msgstr "鯨魚限制機制可被修改。"
 
 msgid "Remove image"
-msgstr ""
+msgstr "移除圖片"
 
 msgid "I understand"
 msgstr "我明白了"
@@ -1523,7 +1523,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "上傳至 {0} 失敗。影片大小超過 {1}"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "在新分頁中開啟"
 
 msgid "Post is decrypting..."
 msgstr "貼文解密中..."
@@ -1542,7 +1542,7 @@ msgid "Sign in Confirmation"
 msgstr "登入確認"
 
 msgid "Recents"
-msgstr ""
+msgstr "最近使用"
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -1619,13 +1619,13 @@ msgid "Toggle trade view"
 msgstr "切換交易視圖"
 
 msgid "Ask anything"
-msgstr ""
+msgstr "問點什麼"
 
 msgid "Transaction"
 msgstr "交易"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
-msgstr ""
+msgstr "在 {sourceName} 上取消隱藏 {displayName} 失敗。"
 
 msgid "Paragraph article"
 msgstr "Paragraph 文章"
@@ -1682,7 +1682,7 @@ msgid "Queried 1 social network"
 msgstr "已查詢 1 個社交網路"
 
 msgid "Failed to mute {displayName} on {sourceName}."
-msgstr ""
+msgstr "在 {sourceName} 上隱藏 {displayName} 失敗。"
 
 msgid "1D"
 msgstr "1 天"
@@ -1762,8 +1762,11 @@ msgstr "建議回答"
 msgid "My Wallets"
 msgstr "我的錢包"
 
+msgid "Connect to {sourceName}"
+msgstr "連接到 {sourceName}"
+
 msgid "Failed to unfollow {displayName} on {sourceName}."
-msgstr ""
+msgstr "在 {sourceName} 上取消追蹤 {displayName} 失敗。"
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "密碼不能是連續或重複的數字。請重試。"
@@ -1910,7 +1913,7 @@ msgid "Fake Token"
 msgstr "偽造的代幣"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 msgid "Recent"
 msgstr "最近動態"
@@ -2201,7 +2204,7 @@ msgid "Sign in via Firefly App"
 msgstr "透過 Firefly App 登入"
 
 msgid "to"
-msgstr ""
+msgstr "至"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "你的 X 登入狀態需要刷新，請在 8 月 15 日前<0>重新連接</0>。"
@@ -2424,7 +2427,7 @@ msgid "Repost again"
 msgstr "再次轉發"
 
 msgid "Index"
-msgstr ""
+msgstr "索引"
 
 msgid "New connection via Farcaster"
 msgstr "透過 Farcaster 新連接"
@@ -2611,7 +2614,7 @@ msgid "Failed to open miniapp"
 msgstr "打開 miniapp 失敗"
 
 msgid "on"
-msgstr ""
+msgstr "在"
 
 msgid "Past"
 msgstr "過去"
@@ -2695,7 +2698,7 @@ msgid "Live market updates are reconnecting."
 msgstr "即時行情更新正在重新連接。"
 
 msgid "View {title}"
-msgstr ""
+msgstr "檢視 {title}"
 
 msgid "Unmuting..."
 msgstr "正在取消隐藏……"
@@ -3290,7 +3293,7 @@ msgid "Thought briefly"
 msgstr "短暫思考"
 
 msgid "Attach"
-msgstr ""
+msgstr "新增附件"
 
 msgid "Back"
 msgstr "返回"
@@ -3323,7 +3326,7 @@ msgid "Failed to load groups"
 msgstr "載入群組失敗"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "退出全螢幕"
 
 msgid "Round of 16"
 msgstr "16強"
@@ -3410,7 +3413,7 @@ msgid "Settled as {outcome}"
 msgstr "已結算為 {outcome}"
 
 msgid "Select model"
-msgstr ""
+msgstr "選擇模型"
 
 msgid "Scroll categories left"
 msgstr "向左滾動分類"
@@ -3554,7 +3557,7 @@ msgid "Updating…"
 msgstr "更新中…"
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "未找到 GIF"
 
 msgid "Denied"
 msgstr "已拒絕"
@@ -3566,7 +3569,7 @@ msgid "Loading account data…"
 msgstr "正在載入帳戶資料…"
 
 msgid "30D"
-msgstr ""
+msgstr "30天"
 
 msgid "Are you sure you want to report this post?"
 msgstr "確定要檢舉此貼文？"
@@ -3648,7 +3651,7 @@ msgid "Sorry, we are not able to find this token"
 msgstr "抱歉，找不到此代幣"
 
 msgid "Add API key"
-msgstr ""
+msgstr "新增 API 金鑰"
 
 msgid "Updated {name}"
 msgstr "已更新 {name}"
@@ -3721,7 +3724,7 @@ msgid "Deposit"
 msgstr "充值"
 
 msgid "Failed to follow {displayName} on {sourceName}."
-msgstr ""
+msgstr "在 {sourceName} 上追蹤 {displayName} 失敗。"
 
 msgid "<0/> Loading"
 msgstr "<0/> 載入中"
@@ -4221,7 +4224,7 @@ msgid "Pts"
 msgstr "分"
 
 msgid "This preview has expired"
-msgstr ""
+msgstr "此預覽已過期"
 
 msgid "Enter number of winners"
 msgstr "輸入獲獎人數"
@@ -4286,7 +4289,7 @@ msgid "All"
 msgstr "全部"
 
 msgid "Open {title}"
-msgstr ""
+msgstr "開啟 {title}"
 
 msgid "Share to"
 msgstr "分享至"
@@ -4587,7 +4590,7 @@ msgid "Website"
 msgstr "網站"
 
 msgid "All posts from {displayName} will be hidden from you"
-msgstr ""
+msgstr "{displayName} 的所有貼文將對你隱藏"
 
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
@@ -4652,7 +4655,7 @@ msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已啟用"
 
 msgid "Full screen"
-msgstr ""
+msgstr "全螢幕"
 
 msgid "Map Handicap"
 msgstr "地圖讓分"
@@ -4800,7 +4803,7 @@ msgid "Turning off multi-device login will cause scheduled posts to fail. To ens
 msgstr "關閉多裝置登入將導致排程貼文發送失敗。為確保貼文按計劃發送，請務必保持多裝置登入處於開啟狀態。"
 
 msgid "Failed to load preview"
-msgstr ""
+msgstr "無法載入預覽"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "此 Bluesky 帳戶已連結至另一個 Firefly 帳戶。"
@@ -5241,7 +5244,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果：{outcomeLabel}"
 
 msgid "Mute {displayName}"
-msgstr ""
+msgstr "隱藏 {displayName}"
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} 位元組"
@@ -5410,6 +5413,9 @@ msgstr "發布你的留言"
 
 msgid "Final"
 msgstr "決賽"
+
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "您需要連接您的 {sourceName} 帳號才可使用此功能。"
 
 msgid "L"
 msgstr "負"
@@ -5674,10 +5680,6 @@ msgstr "文章"
 msgid "Quote posts disabled"
 msgstr "無法轉發"
 
-#. placeholder {0}: resolveSourceName(source)
-msgid "You need to connect your {0} account to use this feature."
-msgstr "您需要連接您的 {0} 帳號才可使用此功能。"
-
 msgid "How to do?"
 msgstr "該怎麼做？"
 
@@ -5713,7 +5715,6 @@ msgid "Quality filter"
 msgstr "優質內容篩選"
 
 #. placeholder {0}: resolveSourceName(post.source)
-#. placeholder {0}: resolveSourceName(source)
 msgid "Connect to {0}"
 msgstr "連接到 {0}"
 
@@ -5764,7 +5765,7 @@ msgid "1W"
 msgstr "1週"
 
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "所有鏈"
@@ -6708,7 +6709,7 @@ msgid "No darkweb transactions involved."
 msgstr "未發現暗網交易。"
 
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 msgid "Opened {count} site previews"
 msgstr "已開啟 {count} 個網站預覽"

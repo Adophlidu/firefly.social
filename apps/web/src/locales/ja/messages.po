@@ -169,7 +169,7 @@ msgid "The gas abuse function is included. The project owner may have the abilit
 msgstr "ガス悪用の仕組みが含まれています。プロジェクトオーナーがコントラクトを制御できる可能性があります。"
 
 msgid "Loading preview"
-msgstr ""
+msgstr "プレビューを読み込み中"
 
 msgid "Projects"
 msgstr "プロジェクト"
@@ -442,7 +442,7 @@ msgid "Malicious mining activities found."
 msgstr "悪意のあるマイニング行為が検出されました。"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "閉じる"
 
 msgid "Collecting"
 msgstr "収集中"
@@ -685,7 +685,7 @@ msgid "Most Inhibitors"
 msgstr "インヒビター最多"
 
 msgid "Attach images"
-msgstr ""
+msgstr "画像を添付"
 
 msgid "Avg"
 msgstr "平均"
@@ -730,7 +730,7 @@ msgid "Trending"
 msgstr "トレンド"
 
 msgid "Commands"
-msgstr ""
+msgstr "コマンド"
 
 msgid "Add {marketDisplayName} favorite"
 msgstr "{marketDisplayName}をお気に入りに追加"
@@ -909,7 +909,7 @@ msgid "Anti whale can be modified."
 msgstr "反クジラ機能は変更可能です。"
 
 msgid "Remove image"
-msgstr ""
+msgstr "画像を削除"
 
 msgid "I understand"
 msgstr "了解しました"
@@ -1523,7 +1523,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0} へのアップロードに失敗しました。動画のサイズが {1} を超えています"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "新しいタブで開く"
 
 msgid "Post is decrypting..."
 msgstr "投稿を復号化しています..."
@@ -1542,7 +1542,7 @@ msgid "Sign in Confirmation"
 msgstr "ログイン確認"
 
 msgid "Recents"
-msgstr ""
+msgstr "最近使用"
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -1619,13 +1619,13 @@ msgid "Toggle trade view"
 msgstr "取引ビューを切り替え"
 
 msgid "Ask anything"
-msgstr ""
+msgstr "何でも聞いてください"
 
 msgid "Transaction"
 msgstr "取引"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で {displayName} のミュートを解除できませんでした。"
 
 msgid "Paragraph article"
 msgstr "Paragraph 記事"
@@ -1682,7 +1682,7 @@ msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
 
 msgid "Failed to mute {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で {displayName} をミュートできませんでした。"
 
 msgid "1D"
 msgstr "1日"
@@ -1762,8 +1762,11 @@ msgstr "おすすめの回答"
 msgid "My Wallets"
 msgstr "マイウォレット"
 
+msgid "Connect to {sourceName}"
+msgstr "{sourceName} に接続"
+
 msgid "Failed to unfollow {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で {displayName} のフォローを解除できませんでした。"
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "パスワードは連続または繰り返しの数字にできません。もう一度お試しください。"
@@ -1910,7 +1913,7 @@ msgid "Fake Token"
 msgstr "偽トークン"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 msgid "Recent"
 msgstr "最近"
@@ -2201,7 +2204,7 @@ msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
 
 msgid "to"
-msgstr ""
+msgstr "宛先"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "X のセッションを更新する必要があります。8月15日までに<0>再接続</0>してください。"
@@ -2424,7 +2427,7 @@ msgid "Repost again"
 msgstr "再度リポスト"
 
 msgid "Index"
-msgstr ""
+msgstr "インデックス"
 
 msgid "New connection via Farcaster"
 msgstr "Farcaster で新規接続"
@@ -2611,7 +2614,7 @@ msgid "Failed to open miniapp"
 msgstr "ミニアプリを開けませんでした"
 
 msgid "on"
-msgstr ""
+msgstr "で"
 
 msgid "Past"
 msgstr "過去"
@@ -2695,7 +2698,7 @@ msgid "Live market updates are reconnecting."
 msgstr "リアルタイム市場データを再接続しています。"
 
 msgid "View {title}"
-msgstr ""
+msgstr "{title} を表示"
 
 msgid "Unmuting..."
 msgstr "ミュート解除中..."
@@ -3290,7 +3293,7 @@ msgid "Thought briefly"
 msgstr "短く思考"
 
 msgid "Attach"
-msgstr ""
+msgstr "添付"
 
 msgid "Back"
 msgstr "戻る"
@@ -3323,7 +3326,7 @@ msgid "Failed to load groups"
 msgstr "グループを読み込めませんでした"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "全画面表示を終了"
 
 msgid "Round of 16"
 msgstr "ベスト16"
@@ -3410,7 +3413,7 @@ msgid "Settled as {outcome}"
 msgstr "{outcome} で決議"
 
 msgid "Select model"
-msgstr ""
+msgstr "モデルを選択"
 
 msgid "Scroll categories left"
 msgstr "カテゴリを左にスクロール"
@@ -3554,7 +3557,7 @@ msgid "Updating…"
 msgstr "更新中…"
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "GIF が見つかりません"
 
 msgid "Denied"
 msgstr "拒否されました"
@@ -3566,7 +3569,7 @@ msgid "Loading account data…"
 msgstr "アカウントデータを読み込み中…"
 
 msgid "30D"
-msgstr ""
+msgstr "30日"
 
 msgid "Are you sure you want to report this post?"
 msgstr "この投稿を報告してもよろしいですか？"
@@ -3648,7 +3651,7 @@ msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
 
 msgid "Add API key"
-msgstr ""
+msgstr "API キーを追加"
 
 msgid "Updated {name}"
 msgstr "{name} を更新しました"
@@ -3721,7 +3724,7 @@ msgid "Deposit"
 msgstr "入金"
 
 msgid "Failed to follow {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で {displayName} をフォローできませんでした。"
 
 msgid "<0/> Loading"
 msgstr "<0/> 読み込み中"
@@ -4221,7 +4224,7 @@ msgid "Pts"
 msgstr "点"
 
 msgid "This preview has expired"
-msgstr ""
+msgstr "このプレビューは期限切れです"
 
 msgid "Enter number of winners"
 msgstr "当選者数を入力"
@@ -4286,7 +4289,7 @@ msgid "All"
 msgstr "すべて"
 
 msgid "Open {title}"
-msgstr ""
+msgstr "{title} を開く"
 
 msgid "Share to"
 msgstr "共有先"
@@ -4587,7 +4590,7 @@ msgid "Website"
 msgstr "ウェブサイト"
 
 msgid "All posts from {displayName} will be hidden from you"
-msgstr ""
+msgstr "{displayName} さんのすべての投稿が非表示になります"
 
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
@@ -4652,7 +4655,7 @@ msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
 
 msgid "Full screen"
-msgstr ""
+msgstr "全画面表示"
 
 msgid "Map Handicap"
 msgstr "マップハンディキャップ"
@@ -4800,7 +4803,7 @@ msgid "Turning off multi-device login will cause scheduled posts to fail. To ens
 msgstr "マルチデバイスログインをオフにすると、予約投稿が失敗します。予定どおりに投稿を送信するには、マルチデバイスログインをオンにしたままにしてください。"
 
 msgid "Failed to load preview"
-msgstr ""
+msgstr "プレビューを読み込めませんでした"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "この Bluesky アカウントは既に別の Firefly アカウントにリンクされています。"
@@ -5241,7 +5244,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
 
 msgid "Mute {displayName}"
-msgstr ""
+msgstr "{displayName} をミュート"
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} バイト"
@@ -5410,6 +5413,9 @@ msgstr "返信を投稿"
 
 msgid "Final"
 msgstr "決勝"
+
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
 
 msgid "L"
 msgstr "敗"
@@ -5674,10 +5680,6 @@ msgstr "記事"
 msgid "Quote posts disabled"
 msgstr "引用投稿は無効です"
 
-#. placeholder {0}: resolveSourceName(source)
-msgid "You need to connect your {0} account to use this feature."
-msgstr "この機能を使用するには {0} アカウントを接続する必要があります。"
-
 msgid "How to do?"
 msgstr "どうすればいいですか？"
 
@@ -5713,7 +5715,6 @@ msgid "Quality filter"
 msgstr "品質フィルター"
 
 #. placeholder {0}: resolveSourceName(post.source)
-#. placeholder {0}: resolveSourceName(source)
 msgid "Connect to {0}"
 msgstr "{0} に接続"
 
@@ -5764,7 +5765,7 @@ msgid "1W"
 msgstr "1週"
 
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "すべてのチェーン"
@@ -6708,7 +6709,7 @@ msgid "No darkweb transactions involved."
 msgstr "ダークウェブ取引は関与していません。"
 
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 msgid "Opened {count} site previews"
 msgstr "サイトプレビューを {count} 件開きました"

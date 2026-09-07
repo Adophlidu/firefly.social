@@ -202,7 +202,7 @@ msgid "Payment"
 msgstr "결제"
 
 msgid "Unfollow {displayHandle}"
-msgstr ""
+msgstr "{displayHandle}님 팔로우 취소"
 
 msgid "Retry"
 msgstr "다시 시도"
@@ -234,7 +234,7 @@ msgid "The tip could not be sent."
 msgstr "팁을 보내지 못했습니다."
 
 msgid "Unfollowed {displayHandle}"
-msgstr ""
+msgstr "{displayHandle}님 팔로우를 취소했습니다"
 
 msgid "Checking risk"
 msgstr "위험 확인 중"
@@ -262,7 +262,7 @@ msgid "Only people who follow you"
 msgstr "나를 팔로우하는 사람만"
 
 msgid "Muted {displayHandle}"
-msgstr ""
+msgstr "{displayHandle}님을 숨겼습니다"
 
 msgid "Search Tweets"
 msgstr "트윗 검색"
@@ -278,7 +278,7 @@ msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
 
 msgid "Type something here..."
-msgstr ""
+msgstr "여기에 입력하세요..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan 요청 1회를 완료함"
@@ -363,7 +363,7 @@ msgid "Win rate"
 msgstr "승률"
 
 msgid "Unmuted {displayHandle}"
-msgstr ""
+msgstr "{displayHandle}님 숨김을 해제했습니다"
 
 msgid "Message {recipientName}"
 msgstr "{recipientName}님에게 메시지"
@@ -386,6 +386,9 @@ msgstr "지원되지 않는 메시지"
 msgid "Suggested answers"
 msgstr "추천 답변"
 
+msgid "Connect to {sourceName}"
+msgstr "{sourceName}에 연결"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 
@@ -396,7 +399,7 @@ msgid "Tomorrow"
 msgstr "내일"
 
 msgid "Failed to follow {displayHandle}."
-msgstr ""
+msgstr "{displayHandle}님을 팔로우하지 못했습니다."
 
 msgid "Preview Site"
 msgstr "사이트 미리보기"
@@ -449,11 +452,14 @@ msgstr "최종 결과"
 msgid "Mute {displayHandle}"
 msgstr "{displayHandle} 음소거"
 
+msgid "Connect Wallet"
+msgstr "지갑 연결"
+
 msgid "Preview image"
 msgstr "이미지 미리보기"
 
 msgid "Failed to unfollow {displayHandle}."
-msgstr ""
+msgstr "{displayHandle}님 팔로우를 취소하지 못했습니다."
 
 msgid "Hidden"
 msgstr "숨김"
@@ -555,7 +561,7 @@ msgid "There is no data available to display"
 msgstr "표시할 데이터가 없습니다"
 
 msgid "Followed {displayHandle}"
-msgstr ""
+msgstr "{displayHandle}님을 팔로우했습니다"
 
 msgid "Active"
 msgstr "활성"
@@ -738,6 +744,9 @@ msgstr "이 글을 불러올 수 없습니다"
 
 msgid "Select model"
 msgstr "모델 선택"
+
+msgid "Connecting..."
+msgstr "연결 중..."
 
 msgid "Loading payment request"
 msgstr "결제 요청 로딩 중"
@@ -936,6 +945,9 @@ msgstr "이 미리보기는 만료되었습니다"
 
 msgid "Download"
 msgstr "다운로드"
+
+msgid "Sign In"
+msgstr "로그인"
 
 msgid "All"
 msgstr "전체"
@@ -1147,6 +1159,9 @@ msgstr "메시지 요청이 없습니다"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니다."
+
 #. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
 msgid "# new message"
 msgid_plural "# new messages"
@@ -1204,9 +1219,6 @@ msgstr "메시지는 현재 사용 중인 Lens 계정을 따릅니다."
 msgid "Token"
 msgstr "토큰"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "죄송합니다. 팁을 보낼 수 있는 지갑 주소가 없습니다."
-
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1223,7 +1235,7 @@ msgid "Remove attachment"
 msgstr "첨부파일 제거"
 
 msgid "Failed to unmute {displayHandle}."
-msgstr ""
+msgstr "{displayHandle}님 숨김을 해제하지 못했습니다."
 
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"
@@ -1259,6 +1271,9 @@ msgstr "화"
 msgid "Processing"
 msgstr "처리 중"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "로그인 과정이 중단되었습니다. 다시 시도해 주세요"
+
 msgid "Messages could not be loaded"
 msgstr "메시지를 불러올 수 없습니다"
 
@@ -1292,6 +1307,9 @@ msgstr "가치"
 
 msgid "tokens"
 msgstr "토큰"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "게시물, 토큰, DAO, 예측을 하나의 계정으로"
 
 msgid "GIF"
 msgstr "GIF"
@@ -1381,7 +1399,7 @@ msgid "{displayName} connected."
 msgstr "{displayName}이(가) 연결되었습니다."
 
 msgid "Failed to mute {displayHandle}."
-msgstr ""
+msgstr "{displayHandle}님을 숨기지 못했습니다."
 
 msgid "Loaded {count} skills"
 msgstr "스킬 {count}개를 불러옴"

@@ -203,7 +203,7 @@ msgid "Payment"
 msgstr "Pago"
 
 msgid "Unfollow {displayHandle}"
-msgstr ""
+msgstr "Dejar de seguir a {displayHandle}"
 
 msgid "Retry"
 msgstr "Reintentar"
@@ -235,7 +235,7 @@ msgid "The tip could not be sent."
 msgstr "No se pudo enviar la propina."
 
 msgid "Unfollowed {displayHandle}"
-msgstr ""
+msgstr "Dejaste de seguir a {displayHandle}"
 
 msgid "Checking risk"
 msgstr "Comprobando riesgo"
@@ -263,7 +263,7 @@ msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
 
 msgid "Muted {displayHandle}"
-msgstr ""
+msgstr "{displayHandle} silenciado"
 
 msgid "Search Tweets"
 msgstr "Buscar tweets"
@@ -279,7 +279,7 @@ msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
 msgid "Type something here..."
-msgstr ""
+msgstr "Escribe algo aquí..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
@@ -364,7 +364,7 @@ msgid "Win rate"
 msgstr "Tasa de acierto"
 
 msgid "Unmuted {displayHandle}"
-msgstr ""
+msgstr "Dejaste de silenciar a {displayHandle}"
 
 msgid "Message {recipientName}"
 msgstr "Mensaje a {recipientName}"
@@ -387,6 +387,9 @@ msgstr "Mensaje no compatible"
 msgid "Suggested answers"
 msgstr "Respuestas sugeridas"
 
+msgid "Connect to {sourceName}"
+msgstr "Conectar con {sourceName}"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
@@ -397,7 +400,7 @@ msgid "Tomorrow"
 msgstr "Mañana"
 
 msgid "Failed to follow {displayHandle}."
-msgstr ""
+msgstr "No se pudo seguir a {displayHandle}."
 
 msgid "Preview Site"
 msgstr "Vista previa del sitio"
@@ -450,11 +453,14 @@ msgstr "Resultado Final"
 msgid "Mute {displayHandle}"
 msgstr "Silenciar a {displayHandle}"
 
+msgid "Connect Wallet"
+msgstr "Conectar billetera"
+
 msgid "Preview image"
 msgstr "Vista previa de la imagen"
 
 msgid "Failed to unfollow {displayHandle}."
-msgstr ""
+msgstr "No se pudo dejar de seguir a {displayHandle}."
 
 msgid "Hidden"
 msgstr "Ocultas"
@@ -557,7 +563,7 @@ msgid "There is no data available to display"
 msgstr "No hay datos disponibles para mostrar"
 
 msgid "Followed {displayHandle}"
-msgstr ""
+msgstr "Siguiendo a {displayHandle}"
 
 msgid "Active"
 msgstr "Activo"
@@ -745,6 +751,9 @@ msgstr "No se pudo cargar este artículo"
 
 msgid "Select model"
 msgstr "Seleccionar modelo"
+
+msgid "Connecting..."
+msgstr "Conectando..."
 
 msgid "Loading payment request"
 msgstr "Cargando solicitud de pago"
@@ -944,6 +953,9 @@ msgstr "Esta vista previa ha caducado"
 
 msgid "Download"
 msgstr "Descargar"
+
+msgid "Sign In"
+msgstr "Iniciar sesión"
 
 msgid "All"
 msgstr "Todos"
@@ -1157,6 +1169,9 @@ msgstr "No hay solicitudes de mensajes"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
+
 #. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
 msgid "# new message"
 msgid_plural "# new messages"
@@ -1215,9 +1230,6 @@ msgstr "Tus mensajes siguen la cuenta de Lens activa en este momento."
 msgid "Token"
 msgstr "Token"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "Lo sentimos, no hay ninguna dirección de billetera disponible para propinas."
-
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1234,7 +1246,7 @@ msgid "Remove attachment"
 msgstr "Eliminar adjunto"
 
 msgid "Failed to unmute {displayHandle}."
-msgstr ""
+msgstr "No se pudo dejar de silenciar a {displayHandle}."
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
@@ -1270,6 +1282,9 @@ msgstr "Mar"
 msgid "Processing"
 msgstr "Procesando"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de nuevo"
+
 msgid "Messages could not be loaded"
 msgstr "No se pudieron cargar los mensajes"
 
@@ -1303,6 +1318,9 @@ msgstr "Valor"
 
 msgid "tokens"
 msgstr "tokens"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "Una sola cuenta para publicaciones, tokens, DAOs y predicciones"
 
 msgid "GIF"
 msgstr "GIF"
@@ -1392,7 +1410,7 @@ msgid "{displayName} connected."
 msgstr "{displayName} conectado."
 
 msgid "Failed to mute {displayHandle}."
-msgstr ""
+msgstr "No se pudo silenciar a {displayHandle}."
 
 msgid "Loaded {count} skills"
 msgstr "Cargó {count} habilidades"

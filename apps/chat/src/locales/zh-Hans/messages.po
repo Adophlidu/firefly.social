@@ -247,17 +247,17 @@ msgid "Outcome proposed: {outcomeLabel}"
 msgstr "已提议结果：{outcomeLabel}"
 
 msgid "{label} connected."
-msgstr ""
+msgstr "已连接 {label}。"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
 
 msgid "{label} (optional)"
-msgstr ""
+msgstr "{label}（可选）"
 
 msgid "Type something here..."
-msgstr ""
+msgstr "从这里开始..."
 
 msgid "Made 1 Etherscan request"
 msgstr "已发起 1 次 Etherscan 请求"
@@ -297,10 +297,10 @@ msgid "This feature is currently unavailable in your region."
 msgstr "此功能目前在您所在的地区不可用。"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "在新标签页中打开"
 
 msgid "Recents"
-msgstr ""
+msgstr "最近使用"
 
 msgid "Used {count} tools"
 msgstr "已使用 {count} 个工具"
@@ -333,7 +333,7 @@ msgid "FINAL"
 msgstr "已结束"
 
 msgid "7D"
-msgstr ""
+msgstr "7天"
 
 msgid "Wallet Transactions"
 msgstr "钱包交易"
@@ -343,6 +343,9 @@ msgstr "不支持的消息"
 
 msgid "Suggested answers"
 msgstr "建议回答"
+
+msgid "Connect to {sourceName}"
+msgstr "连接到 {sourceName}"
 
 msgid "Conversation cleared."
 msgstr "对话已清除。"
@@ -378,7 +381,7 @@ msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 支持者"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
@@ -397,6 +400,9 @@ msgstr "删除"
 
 msgid "Final Outcome"
 msgstr "最终结果"
+
+msgid "Connect Wallet"
+msgstr "连接钱包"
 
 msgid "Making {count} wallet lookups"
 msgstr "正在查询 {count} 个钱包"
@@ -423,7 +429,7 @@ msgid "Feed"
 msgstr "帖子"
 
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
@@ -465,7 +471,7 @@ msgid "Today"
 msgstr "今天"
 
 msgid "Index"
-msgstr ""
+msgstr "索引"
 
 msgid "From"
 msgstr "从"
@@ -492,7 +498,7 @@ msgid "Net worth"
 msgstr "净值"
 
 msgid "There is no data available to display"
-msgstr ""
+msgstr "没有可显示的数据"
 
 msgid "Active"
 msgstr "进行中"
@@ -507,7 +513,7 @@ msgid "Preview sticker"
 msgstr "预览贴纸"
 
 msgid "Could not save. Try again."
-msgstr ""
+msgstr "无法保存，请重试。"
 
 msgid "Sign Typed Data"
 msgstr "签名类型化数据"
@@ -519,7 +525,7 @@ msgid "LIVE"
 msgstr "进行中"
 
 msgid "View {title}"
-msgstr ""
+msgstr "查看 {title}"
 
 msgid "Unmuting..."
 msgstr "正在取消隐藏…"
@@ -566,7 +572,7 @@ msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
 
 msgid "This service can't be configured here."
-msgstr ""
+msgstr "无法在此处配置该服务。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -658,6 +664,9 @@ msgstr "无法加载此文章"
 msgid "Select model"
 msgstr "选择模型"
 
+msgid "Connecting..."
+msgstr "正在连接…"
+
 msgid "Etherscan Request"
 msgstr "Etherscan 请求"
 
@@ -674,13 +683,13 @@ msgid "You've hit rock bottom."
 msgstr "你已经滑到底部啦～"
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "未找到 GIF"
 
 msgid "Denied"
 msgstr "已拒绝"
 
 msgid "30D"
-msgstr ""
+msgstr "30天"
 
 msgid "Updated todos {count} times"
 msgstr "已更新待办 {count} 次"
@@ -696,13 +705,13 @@ msgid "Linked"
 msgstr "已关联"
 
 msgid "Saving…"
-msgstr ""
+msgstr "保存中…"
 
 msgid "Queried {networks} social networks"
 msgstr "已查询 {networks} 个社交网络"
 
 msgid "Add API key"
-msgstr ""
+msgstr "添加 API 密钥"
 
 msgid "Updated {name}"
 msgstr "已更新 {name}"
@@ -836,10 +845,13 @@ msgid "This preview has expired"
 msgstr "此预览已过期"
 
 msgid "Download"
-msgstr ""
+msgstr "下载"
+
+msgid "Sign In"
+msgstr "登录"
 
 msgid "Open {title}"
-msgstr ""
+msgstr "打开 {title}"
 
 msgid "Current Results"
 msgstr "当前结果"
@@ -876,7 +888,7 @@ msgid "Resolved"
 msgstr "已结算"
 
 msgid "24H"
-msgstr ""
+msgstr "24小时"
 
 msgid "PnL"
 msgstr "盈亏"
@@ -893,7 +905,7 @@ msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr ""
+msgstr "只有你能使用这些密钥。保存后将不再显示。"
 
 msgid "Unfollow"
 msgstr "取消关注"
@@ -937,7 +949,7 @@ msgid "Gas at most"
 msgstr "最高 Gas"
 
 msgid "Loading…"
-msgstr ""
+msgstr "加载中…"
 
 msgid "Deploy a new contract"
 msgstr "部署新合约"
@@ -971,7 +983,7 @@ msgid "Pin"
 msgstr "置顶"
 
 msgid "Could not load the form. Try again."
-msgstr ""
+msgstr "无法加载表单，请重试。"
 
 msgid "Read File"
 msgstr "读取文件"
@@ -986,7 +998,7 @@ msgid "Checking {count} markets"
 msgstr "正在查看 {count} 个市场"
 
 msgid "Preview"
-msgstr ""
+msgstr "预览"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
@@ -1033,6 +1045,9 @@ msgstr "来源"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "您需要连接您的 {sourceName} 账号才可使用此功能。"
+
 msgid "Share is coming soon."
 msgstr "分享功能即将推出。"
 
@@ -1068,7 +1083,7 @@ msgid "Load Skill"
 msgstr "加载技能"
 
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -1082,14 +1097,11 @@ msgstr "代币"
 msgid "Could not attach that image."
 msgstr "无法添加该图片。"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "对不起，未找到合适的地址用来打赏。"
-
 msgid "Flash"
 msgstr "极速"
 
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 msgid "Made 1 trade lookup"
 msgstr "已查询 1 次交易数据"
@@ -1122,6 +1134,9 @@ msgstr "开始新对话"
 msgid "Tue"
 msgstr "二"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "您的登录流程已中断，请重试"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
@@ -1152,6 +1167,9 @@ msgstr "价值"
 
 msgid "tokens"
 msgstr "代币"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "一个账户畅享帖子、代币、DAO 和预测"
 
 msgid "GIF"
 msgstr "GIF"
@@ -1253,7 +1271,7 @@ msgid "Loaded 1 skill"
 msgstr "已加载 1 个技能"
 
 msgid "Search..."
-msgstr ""
+msgstr "搜索…"
 
 msgid "Loading"
 msgstr "正在加载"
@@ -1262,7 +1280,7 @@ msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流动性"
 
 msgid "GIFs"
-msgstr ""
+msgstr "动图"
 
 msgid "Close"
 msgstr "关闭"

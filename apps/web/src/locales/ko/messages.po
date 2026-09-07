@@ -169,7 +169,7 @@ msgid "The gas abuse function is included. The project owner may have the abilit
 msgstr "가스 남용 기능이 포함되어 있습니다. 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
 
 msgid "Loading preview"
-msgstr ""
+msgstr "미리보기 불러오는 중"
 
 msgid "Projects"
 msgstr "프로젝트"
@@ -442,7 +442,7 @@ msgid "Malicious mining activities found."
 msgstr "악성 채굴 행위가 발견되었습니다."
 
 msgid "Dismiss"
-msgstr ""
+msgstr "닫기"
 
 msgid "Collecting"
 msgstr "수집 중"
@@ -685,7 +685,7 @@ msgid "Most Inhibitors"
 msgstr "최다 억제기"
 
 msgid "Attach images"
-msgstr ""
+msgstr "이미지 첨부"
 
 msgid "Avg"
 msgstr "평균"
@@ -730,7 +730,7 @@ msgid "Trending"
 msgstr "트렌딩"
 
 msgid "Commands"
-msgstr ""
+msgstr "명령어"
 
 msgid "Add {marketDisplayName} favorite"
 msgstr "{marketDisplayName} 즐겨찾기 추가"
@@ -909,7 +909,7 @@ msgid "Anti whale can be modified."
 msgstr "반고래 메커니즘을 수정할 수 있습니다."
 
 msgid "Remove image"
-msgstr ""
+msgstr "이미지 제거"
 
 msgid "I understand"
 msgstr "이해했습니다"
@@ -1523,7 +1523,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0}에 업로드하지 못했습니다. 동영상 크기가 {1}을(를) 초과합니다"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "새 탭에서 열기"
 
 msgid "Post is decrypting..."
 msgstr "게시물 복호화 중..."
@@ -1542,7 +1542,7 @@ msgid "Sign in Confirmation"
 msgstr "로그인 확인"
 
 msgid "Recents"
-msgstr ""
+msgstr "최근 사용"
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -1619,13 +1619,13 @@ msgid "Toggle trade view"
 msgstr "거래 보기 전환"
 
 msgid "Ask anything"
-msgstr ""
+msgstr "무엇이든 물어보세요"
 
 msgid "Transaction"
 msgstr "거래"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 {displayName}님 숨김을 해제하지 못했습니다."
 
 msgid "Paragraph article"
 msgstr "Paragraph 아티클"
@@ -1682,7 +1682,7 @@ msgid "Queried 1 social network"
 msgstr "소셜 네트워크 1개를 조회함"
 
 msgid "Failed to mute {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 {displayName}님을 숨기지 못했습니다."
 
 msgid "1D"
 msgstr "1일"
@@ -1762,8 +1762,11 @@ msgstr "추천 답변"
 msgid "My Wallets"
 msgstr "내 지갑"
 
+msgid "Connect to {sourceName}"
+msgstr "{sourceName}에 연결"
+
 msgid "Failed to unfollow {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 {displayName}님 팔로우를 취소하지 못했습니다."
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "비밀번호는 연속되거나 반복된 숫자일 수 없습니다. 다시 시도해 주세요."
@@ -1910,7 +1913,7 @@ msgid "Fake Token"
 msgstr "가짜 토큰"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 msgid "Recent"
 msgstr "최근"
@@ -2201,7 +2204,7 @@ msgid "Sign in via Firefly App"
 msgstr "Firefly 앱으로 로그인"
 
 msgid "to"
-msgstr ""
+msgstr "에게"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "X 세션을 새로고침해야 합니다. 8월 15일 전에 <0>다시 연결</0>해 주세요."
@@ -2424,7 +2427,7 @@ msgid "Repost again"
 msgstr "다시 리포스트"
 
 msgid "Index"
-msgstr ""
+msgstr "인덱스"
 
 msgid "New connection via Farcaster"
 msgstr "Farcaster로 새 연결"
@@ -2611,7 +2614,7 @@ msgid "Failed to open miniapp"
 msgstr "미니앱을 열지 못했습니다"
 
 msgid "on"
-msgstr ""
+msgstr "에서"
 
 msgid "Past"
 msgstr "과거"
@@ -2695,7 +2698,7 @@ msgid "Live market updates are reconnecting."
 msgstr "실시간 시세 업데이트를 다시 연결하는 중입니다."
 
 msgid "View {title}"
-msgstr ""
+msgstr "{title} 보기"
 
 msgid "Unmuting..."
 msgstr "숨김 해제 중..."
@@ -3290,7 +3293,7 @@ msgid "Thought briefly"
 msgstr "짧게 생각함"
 
 msgid "Attach"
-msgstr ""
+msgstr "첨부"
 
 msgid "Back"
 msgstr "뒤로"
@@ -3323,7 +3326,7 @@ msgid "Failed to load groups"
 msgstr "그룹을 불러오지 못했습니다"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "전체 화면 종료"
 
 msgid "Round of 16"
 msgstr "16강"
@@ -3410,7 +3413,7 @@ msgid "Settled as {outcome}"
 msgstr "{outcome}(으)로 결산됨"
 
 msgid "Select model"
-msgstr ""
+msgstr "모델 선택"
 
 msgid "Scroll categories left"
 msgstr "카테고리 왼쪽으로 스크롤"
@@ -3554,7 +3557,7 @@ msgid "Updating…"
 msgstr "업데이트 중…"
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "GIF를 찾을 수 없습니다"
 
 msgid "Denied"
 msgstr "거부됨"
@@ -3566,7 +3569,7 @@ msgid "Loading account data…"
 msgstr "계정 데이터를 불러오는 중…"
 
 msgid "30D"
-msgstr ""
+msgstr "30일"
 
 msgid "Are you sure you want to report this post?"
 msgstr "이 게시물을 신고하시겠습니까?"
@@ -3648,7 +3651,7 @@ msgid "Sorry, we are not able to find this token"
 msgstr "죄송합니다. 이 토큰을 찾을 수 없습니다"
 
 msgid "Add API key"
-msgstr ""
+msgstr "API 키 추가"
 
 msgid "Updated {name}"
 msgstr "{name}을(를) 업데이트함"
@@ -3721,7 +3724,7 @@ msgid "Deposit"
 msgstr "입금"
 
 msgid "Failed to follow {displayName} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 {displayName}님을 팔로우하지 못했습니다."
 
 msgid "<0/> Loading"
 msgstr "<0/> 로딩 중"
@@ -4221,7 +4224,7 @@ msgid "Pts"
 msgstr "점"
 
 msgid "This preview has expired"
-msgstr ""
+msgstr "이 미리보기는 만료되었습니다"
 
 msgid "Enter number of winners"
 msgstr "수령자 수 입력"
@@ -4286,7 +4289,7 @@ msgid "All"
 msgstr "전체"
 
 msgid "Open {title}"
-msgstr ""
+msgstr "{title} 열기"
 
 msgid "Share to"
 msgstr "공유 대상"
@@ -4587,7 +4590,7 @@ msgid "Website"
 msgstr "웹사이트"
 
 msgid "All posts from {displayName} will be hidden from you"
-msgstr ""
+msgstr "{displayName}님의 모든 게시물이 표시되지 않습니다"
 
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
@@ -4652,7 +4655,7 @@ msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
 
 msgid "Full screen"
-msgstr ""
+msgstr "전체 화면"
 
 msgid "Map Handicap"
 msgstr "맵 핸디캡"
@@ -4800,7 +4803,7 @@ msgid "Turning off multi-device login will cause scheduled posts to fail. To ens
 msgstr "다중 기기 로그인을 끄면 예약 게시물이 실패할 수 있습니다. 예약대로 게시되도록 다중 기기 로그인을 켜 두세요."
 
 msgid "Failed to load preview"
-msgstr ""
+msgstr "미리보기를 불러오지 못했습니다"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "이 Bluesky 계정은 이미 다른 Firefly 계정에 연결되어 있습니다."
@@ -5241,7 +5244,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "최종 결과: {outcomeLabel}"
 
 msgid "Mute {displayName}"
-msgstr ""
+msgstr "{displayName}님 숨기기"
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes}바이트"
@@ -5410,6 +5413,9 @@ msgstr "답글 게시"
 
 msgid "Final"
 msgstr "결승"
+
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니다."
 
 msgid "L"
 msgstr "패"
@@ -5674,10 +5680,6 @@ msgstr "아티클"
 msgid "Quote posts disabled"
 msgstr "인용 게시물 비활성화됨"
 
-#. placeholder {0}: resolveSourceName(source)
-msgid "You need to connect your {0} account to use this feature."
-msgstr "이 기능을 사용하려면 {0} 계정을 연결해야 합니다."
-
 msgid "How to do?"
 msgstr "어떻게 하나요?"
 
@@ -5713,7 +5715,6 @@ msgid "Quality filter"
 msgstr "품질 필터"
 
 #. placeholder {0}: resolveSourceName(post.source)
-#. placeholder {0}: resolveSourceName(source)
 msgid "Connect to {0}"
 msgstr "{0}에 연결"
 
@@ -5764,7 +5765,7 @@ msgid "1W"
 msgstr "1주"
 
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "모든 체인"
@@ -6708,7 +6709,7 @@ msgid "No darkweb transactions involved."
 msgstr "다크웹 거래가 관련되지 않았습니다."
 
 msgid "Stop"
-msgstr ""
+msgstr "중지"
 
 msgid "Opened {count} site previews"
 msgstr "사이트 미리보기 {count}개를 염"

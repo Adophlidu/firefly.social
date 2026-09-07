@@ -172,7 +172,7 @@ msgid "The gas abuse function is included. The project owner may have the abilit
 msgstr "La función de abuso de gas está incluida. El propietario del proyecto puede tener la capacidad de controlar el contrato."
 
 msgid "Loading preview"
-msgstr ""
+msgstr "Cargando vista previa"
 
 msgid "Projects"
 msgstr "Proyectos"
@@ -445,7 +445,7 @@ msgid "Malicious mining activities found."
 msgstr "Se detectaron actividades de minería maliciosas."
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Descartar"
 
 msgid "Collecting"
 msgstr "Coleccionando"
@@ -690,7 +690,7 @@ msgid "Most Inhibitors"
 msgstr "Más Inhibidores"
 
 msgid "Attach images"
-msgstr ""
+msgstr "Adjuntar imágenes"
 
 msgid "Avg"
 msgstr "Prom"
@@ -736,7 +736,7 @@ msgid "Trending"
 msgstr "Tendencias"
 
 msgid "Commands"
-msgstr ""
+msgstr "Comandos"
 
 msgid "Add {marketDisplayName} favorite"
 msgstr "Añadir {marketDisplayName} a favoritos"
@@ -915,7 +915,7 @@ msgid "Anti whale can be modified."
 msgstr "El Anti whale se puede modificar."
 
 msgid "Remove image"
-msgstr ""
+msgstr "Eliminar imagen"
 
 msgid "I understand"
 msgstr "Entiendo"
@@ -1532,7 +1532,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "No se pudo subir a {0}. El tamaño del vídeo supera {1}"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "Abrir en una pestaña nueva"
 
 msgid "Post is decrypting..."
 msgstr "Descifrando la publicación..."
@@ -1551,7 +1551,7 @@ msgid "Sign in Confirmation"
 msgstr "Confirmación de Inicio de Sesión"
 
 msgid "Recents"
-msgstr ""
+msgstr "Recientes"
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -1629,13 +1629,13 @@ msgid "Toggle trade view"
 msgstr "Alternar vista de operaciones"
 
 msgid "Ask anything"
-msgstr ""
+msgstr "Pregunta lo que quieras"
 
 msgid "Transaction"
 msgstr "Transacción"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
-msgstr ""
+msgstr "No se pudo dejar de silenciar a {displayName} en {sourceName}."
 
 msgid "Paragraph article"
 msgstr "Artículo de párrafo"
@@ -1692,7 +1692,7 @@ msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
 
 msgid "Failed to mute {displayName} on {sourceName}."
-msgstr ""
+msgstr "No se pudo silenciar a {displayName} en {sourceName}."
 
 msgid "1D"
 msgstr "1D"
@@ -1772,8 +1772,11 @@ msgstr "Respuestas sugeridas"
 msgid "My Wallets"
 msgstr "Mis billeteras"
 
+msgid "Connect to {sourceName}"
+msgstr "Conectar con {sourceName}"
+
 msgid "Failed to unfollow {displayName} on {sourceName}."
-msgstr ""
+msgstr "No se pudo dejar de seguir a {displayName} en {sourceName}."
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "La contraseña no puede ser una secuencia o dígitos repetidos. Por favor, inténtelo de nuevo."
@@ -1921,7 +1924,7 @@ msgid "Fake Token"
 msgstr "Token Falso"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 msgid "Recent"
 msgstr "Recientes"
@@ -2213,7 +2216,7 @@ msgid "Sign in via Firefly App"
 msgstr "Iniciar sesión vía Firefly App"
 
 msgid "to"
-msgstr ""
+msgstr "a"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "Tu sesión de X debe actualizarse. Por favor, <0>reconecta</0> antes del 15 de agosto."
@@ -2439,7 +2442,7 @@ msgid "Repost again"
 msgstr "Republicar de nuevo"
 
 msgid "Index"
-msgstr ""
+msgstr "Índice"
 
 msgid "New connection via Farcaster"
 msgstr "Nueva conexión vía Farcaster"
@@ -2626,7 +2629,7 @@ msgid "Failed to open miniapp"
 msgstr "No se pudo abrir la miniapp"
 
 msgid "on"
-msgstr ""
+msgstr "en"
 
 msgid "Past"
 msgstr "Pasado"
@@ -2710,7 +2713,7 @@ msgid "Live market updates are reconnecting."
 msgstr "Las actualizaciones del mercado en vivo se están reconectando."
 
 msgid "View {title}"
-msgstr ""
+msgstr "Ver {title}"
 
 msgid "Unmuting..."
 msgstr "Dejando de silenciar..."
@@ -3312,7 +3315,7 @@ msgid "Thought briefly"
 msgstr "Pensó brevemente"
 
 msgid "Attach"
-msgstr ""
+msgstr "Adjuntar"
 
 msgid "Back"
 msgstr "Atrás"
@@ -3345,7 +3348,7 @@ msgid "Failed to load groups"
 msgstr "No se pudieron cargar los grupos"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "Salir de pantalla completa"
 
 msgid "Round of 16"
 msgstr "Octavos de final"
@@ -3433,7 +3436,7 @@ msgid "Settled as {outcome}"
 msgstr "Resuelto como {outcome}"
 
 msgid "Select model"
-msgstr ""
+msgstr "Seleccionar modelo"
 
 msgid "Scroll categories left"
 msgstr "Desplazar categorías a la izquierda"
@@ -3578,7 +3581,7 @@ msgid "Updating…"
 msgstr "Actualizando…"
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "No se encontraron GIF"
 
 msgid "Denied"
 msgstr "Denegado"
@@ -3590,7 +3593,7 @@ msgid "Loading account data…"
 msgstr "Cargando datos de la cuenta…"
 
 msgid "30D"
-msgstr ""
+msgstr "30D"
 
 msgid "Are you sure you want to report this post?"
 msgstr "¿Está seguro de que desea denunciar esta publicación?"
@@ -3672,7 +3675,7 @@ msgid "Sorry, we are not able to find this token"
 msgstr "Lo sentimos, no podemos encontrar este token"
 
 msgid "Add API key"
-msgstr ""
+msgstr "Añadir clave de API"
 
 msgid "Updated {name}"
 msgstr "Se actualizó {name}"
@@ -3747,7 +3750,7 @@ msgid "Deposit"
 msgstr "Depositar"
 
 msgid "Failed to follow {displayName} on {sourceName}."
-msgstr ""
+msgstr "No se pudo seguir a {displayName} en {sourceName}."
 
 msgid "<0/> Loading"
 msgstr "<0/> Cargando"
@@ -4250,7 +4253,7 @@ msgid "Pts"
 msgstr "Pts"
 
 msgid "This preview has expired"
-msgstr ""
+msgstr "Esta vista previa ha caducado"
 
 msgid "Enter number of winners"
 msgstr "Ingrese el número de ganadores"
@@ -4315,7 +4318,7 @@ msgid "All"
 msgstr "Todos"
 
 msgid "Open {title}"
-msgstr ""
+msgstr "Abrir {title}"
 
 msgid "Share to"
 msgstr "Compartir en"
@@ -4619,7 +4622,7 @@ msgid "Website"
 msgstr "Sitio web"
 
 msgid "All posts from {displayName} will be hidden from you"
-msgstr ""
+msgstr "Se te ocultarán todas las publicaciones de {displayName}"
 
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
@@ -4684,7 +4687,7 @@ msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
 
 msgid "Full screen"
-msgstr ""
+msgstr "Pantalla completa"
 
 msgid "Map Handicap"
 msgstr "Hándicap de mapas"
@@ -4833,7 +4836,7 @@ msgid "Turning off multi-device login will cause scheduled posts to fail. To ens
 msgstr "Desactivar el inicio de sesión multidispositivo provocará que las publicaciones programadas fallen. Para asegurar que las publicaciones se envíen según lo programado, asegúrate de que el inicio de sesión multidispositivo permanezca activado."
 
 msgid "Failed to load preview"
-msgstr ""
+msgstr "No se pudo cargar la vista previa"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "Esta cuenta de Bluesky ya está vinculada a otra cuenta de Firefly."
@@ -5277,7 +5280,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
 
 msgid "Mute {displayName}"
-msgstr ""
+msgstr "Silenciar a {displayName}"
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} bytes"
@@ -5446,6 +5449,9 @@ msgstr "Publicar tu respuesta"
 
 msgid "Final"
 msgstr "Final"
+
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
 
 msgid "L"
 msgstr "D"
@@ -5711,10 +5717,6 @@ msgstr "Artículos"
 msgid "Quote posts disabled"
 msgstr "Citar publicaciones deshabilitadas"
 
-#. placeholder {0}: resolveSourceName(source)
-msgid "You need to connect your {0} account to use this feature."
-msgstr "Necesitas conectar tu cuenta de {0} para usar esta función."
-
 msgid "How to do?"
 msgstr "¿Cómo hacerlo?"
 
@@ -5750,7 +5752,6 @@ msgid "Quality filter"
 msgstr "Filtro de calidad"
 
 #. placeholder {0}: resolveSourceName(post.source)
-#. placeholder {0}: resolveSourceName(source)
 msgid "Connect to {0}"
 msgstr "Conectar con {0}"
 
@@ -5801,7 +5802,7 @@ msgid "1W"
 msgstr "1S"
 
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "Todas las Cadenas"
@@ -6747,7 +6748,7 @@ msgid "No darkweb transactions involved."
 msgstr "No hay transacciones darkweb involucradas."
 
 msgid "Stop"
-msgstr ""
+msgstr "Detener"
 
 msgid "Opened {count} site previews"
 msgstr "Abrió {count} vistas previas"

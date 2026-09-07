@@ -1771,6 +1771,9 @@ msgstr "Suggested answers"
 msgid "My Wallets"
 msgstr "My Wallets"
 
+msgid "Connect to {sourceName}"
+msgstr "Connect to {sourceName}"
+
 msgid "Failed to unfollow {displayName} on {sourceName}."
 msgstr "Failed to unfollow {displayName} on {sourceName}."
 
@@ -5446,6 +5449,9 @@ msgstr "Post your reply"
 msgid "Final"
 msgstr "Final"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "You need to connect your {sourceName} account to use this feature."
+
 msgid "L"
 msgstr "L"
 
@@ -5710,10 +5716,6 @@ msgstr "Articles"
 msgid "Quote posts disabled"
 msgstr "Quote posts disabled"
 
-#. placeholder {0}: resolveSourceName(source)
-msgid "You need to connect your {0} account to use this feature."
-msgstr "You need to connect your {0} account to use this feature."
-
 msgid "How to do?"
 msgstr "How to do?"
 
@@ -5749,7 +5751,6 @@ msgid "Quality filter"
 msgstr "Quality filter"
 
 #. placeholder {0}: resolveSourceName(post.source)
-#. placeholder {0}: resolveSourceName(source)
 msgid "Connect to {0}"
 msgstr "Connect to {0}"
 

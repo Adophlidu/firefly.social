@@ -387,6 +387,9 @@ msgstr "Unsupported message"
 msgid "Suggested answers"
 msgstr "Suggested answers"
 
+msgid "Connect to {sourceName}"
+msgstr "Connect to {sourceName}"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
@@ -449,6 +452,9 @@ msgstr "Final Outcome"
 
 msgid "Mute {displayHandle}"
 msgstr "Mute {displayHandle}"
+
+msgid "Connect Wallet"
+msgstr "Connect Wallet"
 
 msgid "Preview image"
 msgstr "Preview image"
@@ -746,6 +752,9 @@ msgstr "Couldn’t load this article"
 msgid "Select model"
 msgstr "Select model"
 
+msgid "Connecting..."
+msgstr "Connecting..."
+
 msgid "Loading payment request"
 msgstr "Loading payment request"
 
@@ -944,6 +953,9 @@ msgstr "This preview has expired"
 
 msgid "Download"
 msgstr "Download"
+
+msgid "Sign In"
+msgstr "Sign In"
 
 msgid "All"
 msgstr "All"
@@ -1157,6 +1169,9 @@ msgstr "No message requests"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "You need to connect your {sourceName} account to use this feature."
+
 #. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
 msgid "# new message"
 msgid_plural "# new messages"
@@ -1215,9 +1230,6 @@ msgstr "Your messages follow the currently active Lens account."
 msgid "Token"
 msgstr "Token"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "Sorry, there is no wallet address available for tipping."
-
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1270,6 +1282,9 @@ msgstr "Tue"
 msgid "Processing"
 msgstr "Processing"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "Your sign-in process was interrupted, please try again"
+
 msgid "Messages could not be loaded"
 msgstr "Messages could not be loaded"
 
@@ -1303,6 +1318,9 @@ msgstr "Value"
 
 msgid "tokens"
 msgstr "tokens"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "One account for posts, tokens, DAOs, and predictions"
 
 msgid "GIF"
 msgstr "GIF"

@@ -202,7 +202,7 @@ msgid "Payment"
 msgstr "付款"
 
 msgid "Unfollow {displayHandle}"
-msgstr ""
+msgstr "取消追蹤 {displayHandle}"
 
 msgid "Retry"
 msgstr "重試"
@@ -234,7 +234,7 @@ msgid "The tip could not be sent."
 msgstr "打賞傳送失敗。"
 
 msgid "Unfollowed {displayHandle}"
-msgstr ""
+msgstr "已取消追蹤 {displayHandle}"
 
 msgid "Checking risk"
 msgstr "正在檢查風險"
@@ -262,7 +262,7 @@ msgid "Only people who follow you"
 msgstr "僅限追蹤您的人"
 
 msgid "Muted {displayHandle}"
-msgstr ""
+msgstr "已隱藏 {displayHandle}"
 
 msgid "Search Tweets"
 msgstr "搜尋推文"
@@ -278,7 +278,7 @@ msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "核准 {who} 支出位於 {0} 代幣中的 {formatted}"
 
 msgid "Type something here..."
-msgstr ""
+msgstr "在此輸入內容..."
 
 msgid "Made 1 Etherscan request"
 msgstr "已發起 1 次 Etherscan 請求"
@@ -363,7 +363,7 @@ msgid "Win rate"
 msgstr "勝率"
 
 msgid "Unmuted {displayHandle}"
-msgstr ""
+msgstr "已取消隱藏 {displayHandle}"
 
 msgid "Message {recipientName}"
 msgstr "傳送訊息給 {recipientName}"
@@ -386,6 +386,9 @@ msgstr "不支援的訊息"
 msgid "Suggested answers"
 msgstr "建議回答"
 
+msgid "Connect to {sourceName}"
+msgstr "連接到 {sourceName}"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
@@ -396,7 +399,7 @@ msgid "Tomorrow"
 msgstr "明天"
 
 msgid "Failed to follow {displayHandle}."
-msgstr ""
+msgstr "追蹤 {displayHandle} 失敗。"
 
 msgid "Preview Site"
 msgstr "預覽網站"
@@ -449,11 +452,14 @@ msgstr "最終結果"
 msgid "Mute {displayHandle}"
 msgstr "靜音 {displayHandle}"
 
+msgid "Connect Wallet"
+msgstr "連接錢包"
+
 msgid "Preview image"
 msgstr "預覽圖片"
 
 msgid "Failed to unfollow {displayHandle}."
-msgstr ""
+msgstr "取消追蹤 {displayHandle} 失敗。"
 
 msgid "Hidden"
 msgstr "已隱藏"
@@ -555,7 +561,7 @@ msgid "There is no data available to display"
 msgstr "暫無可顯示資料"
 
 msgid "Followed {displayHandle}"
-msgstr ""
+msgstr "已追蹤 {displayHandle}"
 
 msgid "Active"
 msgstr "活躍中"
@@ -738,6 +744,9 @@ msgstr "無法載入此文章"
 
 msgid "Select model"
 msgstr "選擇模型"
+
+msgid "Connecting..."
+msgstr "連接中..."
 
 msgid "Loading payment request"
 msgstr "正在載入付款請求"
@@ -936,6 +945,9 @@ msgstr "此預覽已過期"
 
 msgid "Download"
 msgstr "下載"
+
+msgid "Sign In"
+msgstr "登入"
 
 msgid "All"
 msgstr "全部"
@@ -1147,6 +1159,9 @@ msgstr "暫無訊息請求"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "您需要連接您的 {sourceName} 帳號才可使用此功能。"
+
 #. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
 msgid "# new message"
 msgid_plural "# new messages"
@@ -1204,9 +1219,6 @@ msgstr "訊息將跟隨目前使用的 Lens 帳號。"
 msgid "Token"
 msgstr "代幣"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "抱歉，未找到相關地址用於發送打賞。"
-
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1223,7 +1235,7 @@ msgid "Remove attachment"
 msgstr "移除附件"
 
 msgid "Failed to unmute {displayHandle}."
-msgstr ""
+msgstr "取消隱藏 {displayHandle} 失敗。"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查詢 1 次鏈上資料"
@@ -1259,6 +1271,9 @@ msgstr "二"
 msgid "Processing"
 msgstr "處理中"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "您的登入流程已中斷，請重試"
+
 msgid "Messages could not be loaded"
 msgstr "無法載入訊息"
 
@@ -1292,6 +1307,9 @@ msgstr "价值"
 
 msgid "tokens"
 msgstr "代幣"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "一個帳戶暢享貼文、代幣、DAO 和預測"
 
 msgid "GIF"
 msgstr "GIF"
@@ -1381,7 +1399,7 @@ msgid "{displayName} connected."
 msgstr "{displayName} 已連接。"
 
 msgid "Failed to mute {displayHandle}."
-msgstr ""
+msgstr "隱藏 {displayHandle} 失敗。"
 
 msgid "Loaded {count} skills"
 msgstr "已載入 {count} 個技能"

@@ -202,7 +202,7 @@ msgid "Payment"
 msgstr "支払い"
 
 msgid "Unfollow {displayHandle}"
-msgstr ""
+msgstr "{displayHandle} のフォローを解除"
 
 msgid "Retry"
 msgstr "再試行"
@@ -234,7 +234,7 @@ msgid "The tip could not be sent."
 msgstr "チップを送信できませんでした。"
 
 msgid "Unfollowed {displayHandle}"
-msgstr ""
+msgstr "{displayHandle} のフォローを解除しました"
 
 msgid "Checking risk"
 msgstr "リスクを確認中"
@@ -262,7 +262,7 @@ msgid "Only people who follow you"
 msgstr "あなたをフォローしている人のみ"
 
 msgid "Muted {displayHandle}"
-msgstr ""
+msgstr "{displayHandle} をミュートしました"
 
 msgid "Search Tweets"
 msgstr "ツイートを検索"
@@ -278,7 +278,7 @@ msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
 
 msgid "Type something here..."
-msgstr ""
+msgstr "ここに入力してください..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行しました"
@@ -363,7 +363,7 @@ msgid "Win rate"
 msgstr "勝率"
 
 msgid "Unmuted {displayHandle}"
-msgstr ""
+msgstr "{displayHandle} のミュートを解除しました"
 
 msgid "Message {recipientName}"
 msgstr "{recipientName} にメッセージ"
@@ -386,6 +386,9 @@ msgstr "サポートされていないメッセージ"
 msgid "Suggested answers"
 msgstr "おすすめの回答"
 
+msgid "Connect to {sourceName}"
+msgstr "{sourceName} に接続"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
@@ -396,7 +399,7 @@ msgid "Tomorrow"
 msgstr "明日"
 
 msgid "Failed to follow {displayHandle}."
-msgstr ""
+msgstr "{displayHandle} をフォローできませんでした。"
 
 msgid "Preview Site"
 msgstr "サイトをプレビュー"
@@ -449,11 +452,14 @@ msgstr "最終結果"
 msgid "Mute {displayHandle}"
 msgstr "{displayHandle} をミュート"
 
+msgid "Connect Wallet"
+msgstr "ウォレットを接続"
+
 msgid "Preview image"
 msgstr "画像をプレビュー"
 
 msgid "Failed to unfollow {displayHandle}."
-msgstr ""
+msgstr "{displayHandle} のフォローを解除できませんでした。"
 
 msgid "Hidden"
 msgstr "非表示"
@@ -555,7 +561,7 @@ msgid "There is no data available to display"
 msgstr "表示できるデータがありません"
 
 msgid "Followed {displayHandle}"
-msgstr ""
+msgstr "{displayHandle} をフォローしました"
 
 msgid "Active"
 msgstr "アクティブ"
@@ -738,6 +744,9 @@ msgstr "この記事を読み込めませんでした"
 
 msgid "Select model"
 msgstr "モデルを選択"
+
+msgid "Connecting..."
+msgstr "接続中..."
 
 msgid "Loading payment request"
 msgstr "支払いリクエストを読み込み中"
@@ -936,6 +945,9 @@ msgstr "このプレビューは期限切れです"
 
 msgid "Download"
 msgstr "ダウンロード"
+
+msgid "Sign In"
+msgstr "ログイン"
 
 msgid "All"
 msgstr "すべて"
@@ -1147,6 +1159,9 @@ msgstr "メッセージリクエストはありません"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
+
 #. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
 msgid "# new message"
 msgid_plural "# new messages"
@@ -1204,9 +1219,6 @@ msgstr "メッセージは現在有効な Lens アカウントに従います。
 msgid "Token"
 msgstr "トークン"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "申し訳ありません。チップ用のウォレットアドレスがありません。"
-
 msgid "Markdown"
 msgstr "Markdown"
 
@@ -1223,7 +1235,7 @@ msgid "Remove attachment"
 msgstr "添付ファイルを削除"
 
 msgid "Failed to unmute {displayHandle}."
-msgstr ""
+msgstr "{displayHandle} のミュートを解除できませんでした。"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
@@ -1259,6 +1271,9 @@ msgstr "火"
 msgid "Processing"
 msgstr "処理中"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "サインインプロセスが中断されました。もう一度お試しください"
+
 msgid "Messages could not be loaded"
 msgstr "メッセージを読み込めませんでした"
 
@@ -1292,6 +1307,9 @@ msgstr "価値"
 
 msgid "tokens"
 msgstr "トークン"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
 
 msgid "GIF"
 msgstr "GIF"
@@ -1381,7 +1399,7 @@ msgid "{displayName} connected."
 msgstr "{displayName} を接続しました。"
 
 msgid "Failed to mute {displayHandle}."
-msgstr ""
+msgstr "{displayHandle} をミュートできませんでした。"
 
 msgid "Loaded {count} skills"
 msgstr "スキルを {count} 件読み込みました"

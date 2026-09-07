@@ -247,17 +247,17 @@ msgid "Outcome proposed: {outcomeLabel}"
 msgstr "提案された結果: {outcomeLabel}"
 
 msgid "{label} connected."
-msgstr ""
+msgstr "{label} を接続しました。"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
 
 msgid "{label} (optional)"
-msgstr ""
+msgstr "{label}（任意）"
 
 msgid "Type something here..."
-msgstr ""
+msgstr "ここに入力してください..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行しました"
@@ -297,10 +297,10 @@ msgid "This feature is currently unavailable in your region."
 msgstr "この機能は現在、お住まいの地域ではご利用いただけません。"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "新しいタブで開く"
 
 msgid "Recents"
-msgstr ""
+msgstr "最近使用"
 
 msgid "Used {count} tools"
 msgstr "ツールを {count} 件使用しました"
@@ -333,7 +333,7 @@ msgid "FINAL"
 msgstr "FINAL"
 
 msgid "7D"
-msgstr ""
+msgstr "7日"
 
 msgid "Wallet Transactions"
 msgstr "ウォレット取引"
@@ -343,6 +343,9 @@ msgstr "サポートされていないメッセージ"
 
 msgid "Suggested answers"
 msgstr "おすすめの回答"
+
+msgid "Connect to {sourceName}"
+msgstr "{sourceName} に接続"
 
 msgid "Conversation cleared."
 msgstr "会話を消去しました。"
@@ -378,7 +381,7 @@ msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited サポーター"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
@@ -397,6 +400,9 @@ msgstr "削除"
 
 msgid "Final Outcome"
 msgstr "最終結果"
+
+msgid "Connect Wallet"
+msgstr "ウォレットを接続"
 
 msgid "Making {count} wallet lookups"
 msgstr "ウォレット照会を {count} 件実行中"
@@ -423,7 +429,7 @@ msgid "Feed"
 msgstr "フィード"
 
 msgid "Cancel"
-msgstr ""
+msgstr "キャンセル"
 
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
@@ -465,7 +471,7 @@ msgid "Today"
 msgstr "今日"
 
 msgid "Index"
-msgstr ""
+msgstr "インデックス"
 
 msgid "From"
 msgstr "送信元"
@@ -492,7 +498,7 @@ msgid "Net worth"
 msgstr "純資産"
 
 msgid "There is no data available to display"
-msgstr ""
+msgstr "表示できるデータがありません"
 
 msgid "Active"
 msgstr "アクティブ"
@@ -507,7 +513,7 @@ msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
 
 msgid "Could not save. Try again."
-msgstr ""
+msgstr "保存できませんでした。もう一度お試しください。"
 
 msgid "Sign Typed Data"
 msgstr "型付きデータに署名"
@@ -519,7 +525,7 @@ msgid "LIVE"
 msgstr "LIVE"
 
 msgid "View {title}"
-msgstr ""
+msgstr "{title} を表示"
 
 msgid "Unmuting..."
 msgstr "ミュート解除中..."
@@ -566,7 +572,7 @@ msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
 
 msgid "This service can't be configured here."
-msgstr ""
+msgstr "このサービスはここでは設定できません。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -658,6 +664,9 @@ msgstr "この記事を読み込めませんでした"
 msgid "Select model"
 msgstr "モデルを選択"
 
+msgid "Connecting..."
+msgstr "接続中..."
+
 msgid "Etherscan Request"
 msgstr "Etherscan リクエスト"
 
@@ -674,13 +683,13 @@ msgid "You've hit rock bottom."
 msgstr "最下部に到達しました。"
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "GIF が見つかりません"
 
 msgid "Denied"
 msgstr "拒否されました"
 
 msgid "30D"
-msgstr ""
+msgstr "30日"
 
 msgid "Updated todos {count} times"
 msgstr "To-do を {count} 回更新しました"
@@ -696,13 +705,13 @@ msgid "Linked"
 msgstr "連携済み"
 
 msgid "Saving…"
-msgstr ""
+msgstr "保存中…"
 
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
 
 msgid "Add API key"
-msgstr ""
+msgstr "API キーを追加"
 
 msgid "Updated {name}"
 msgstr "{name} を更新しました"
@@ -836,10 +845,13 @@ msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
 
 msgid "Download"
-msgstr ""
+msgstr "ダウンロード"
+
+msgid "Sign In"
+msgstr "ログイン"
 
 msgid "Open {title}"
-msgstr ""
+msgstr "{title} を開く"
 
 msgid "Current Results"
 msgstr "現在の結果"
@@ -876,7 +888,7 @@ msgid "Resolved"
 msgstr "決議済み"
 
 msgid "24H"
-msgstr ""
+msgstr "24時間"
 
 msgid "PnL"
 msgstr "損益"
@@ -893,7 +905,7 @@ msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr ""
+msgstr "これらのキーを使用できるのはあなただけです。保存後は再表示されません。"
 
 msgid "Unfollow"
 msgstr "フォロー解除"
@@ -937,7 +949,7 @@ msgid "Gas at most"
 msgstr "ガス上限"
 
 msgid "Loading…"
-msgstr ""
+msgstr "読み込み中…"
 
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"
@@ -971,7 +983,7 @@ msgid "Pin"
 msgstr "ピン留め"
 
 msgid "Could not load the form. Try again."
-msgstr ""
+msgstr "フォームを読み込めませんでした。もう一度お試しください。"
 
 msgid "Read File"
 msgstr "ファイルを読み取り"
@@ -986,7 +998,7 @@ msgid "Checking {count} markets"
 msgstr "{count} 件のマーケットを確認中"
 
 msgid "Preview"
-msgstr ""
+msgstr "プレビュー"
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
@@ -1033,6 +1045,9 @@ msgstr "出典"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
+
 msgid "Share is coming soon."
 msgstr "共有機能は近日公開予定です。"
 
@@ -1068,7 +1083,7 @@ msgid "Load Skill"
 msgstr "スキルを読み込み"
 
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -1082,14 +1097,11 @@ msgstr "トークン"
 msgid "Could not attach that image."
 msgstr "画像を添付できませんでした。"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "申し訳ありません。チップ用のウォレットアドレスがありません。"
-
 msgid "Flash"
 msgstr "高速"
 
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
@@ -1122,6 +1134,9 @@ msgstr "新しいチャットを開始"
 msgid "Tue"
 msgstr "火"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "サインインプロセスが中断されました。もう一度お試しください"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
@@ -1152,6 +1167,9 @@ msgstr "価値"
 
 msgid "tokens"
 msgstr "トークン"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
 
 msgid "GIF"
 msgstr "GIF"
@@ -1253,7 +1271,7 @@ msgid "Loaded 1 skill"
 msgstr "スキルを 1 件読み込みました"
 
 msgid "Search..."
-msgstr ""
+msgstr "検索..."
 
 msgid "Loading"
 msgstr "読み込み中"
@@ -1262,7 +1280,7 @@ msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
 
 msgid "GIFs"
-msgstr ""
+msgstr "GIF"
 
 msgid "Close"
 msgstr "閉じる"

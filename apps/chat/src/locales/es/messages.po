@@ -249,17 +249,17 @@ msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Resultado propuesto: {outcomeLabel}"
 
 msgid "{label} connected."
-msgstr ""
+msgstr "{label} conectado."
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
 msgid "{label} (optional)"
-msgstr ""
+msgstr "{label} (opcional)"
 
 msgid "Type something here..."
-msgstr ""
+msgstr "Escribe algo aquí..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
@@ -299,10 +299,10 @@ msgid "This feature is currently unavailable in your region."
 msgstr "Esta función no está disponible actualmente en tu región."
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "Abrir en una pestaña nueva"
 
 msgid "Recents"
-msgstr ""
+msgstr "Recientes"
 
 msgid "Used {count} tools"
 msgstr "Usó {count} herramientas"
@@ -335,7 +335,7 @@ msgid "FINAL"
 msgstr "FINAL"
 
 msgid "7D"
-msgstr ""
+msgstr "7D"
 
 msgid "Wallet Transactions"
 msgstr "Transacciones de wallet"
@@ -345,6 +345,9 @@ msgstr "Mensaje no compatible"
 
 msgid "Suggested answers"
 msgstr "Respuestas sugeridas"
+
+msgid "Connect to {sourceName}"
+msgstr "Conectar con {sourceName}"
 
 msgid "Conversation cleared."
 msgstr "Conversación borrada."
@@ -380,7 +383,7 @@ msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Colaborador"
 
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
@@ -399,6 +402,9 @@ msgstr "Eliminar"
 
 msgid "Final Outcome"
 msgstr "Resultado Final"
+
+msgid "Connect Wallet"
+msgstr "Conectar billetera"
 
 msgid "Making {count} wallet lookups"
 msgstr "Consultando {count} wallets"
@@ -425,7 +431,7 @@ msgid "Feed"
 msgstr "Noticias"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
@@ -468,7 +474,7 @@ msgid "Today"
 msgstr "Hoy"
 
 msgid "Index"
-msgstr ""
+msgstr "Índice"
 
 msgid "From"
 msgstr "De"
@@ -495,7 +501,7 @@ msgid "Net worth"
 msgstr "Patrimonio"
 
 msgid "There is no data available to display"
-msgstr ""
+msgstr "No hay datos disponibles para mostrar"
 
 msgid "Active"
 msgstr "Activo"
@@ -510,7 +516,7 @@ msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
 
 msgid "Could not save. Try again."
-msgstr ""
+msgstr "No se pudo guardar. Inténtalo de nuevo."
 
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
@@ -522,7 +528,7 @@ msgid "LIVE"
 msgstr "EN VIVO"
 
 msgid "View {title}"
-msgstr ""
+msgstr "Ver {title}"
 
 msgid "Unmuting..."
 msgstr "Dejando de silenciar..."
@@ -570,7 +576,7 @@ msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
 
 msgid "This service can't be configured here."
-msgstr ""
+msgstr "Este servicio no se puede configurar aquí."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -666,6 +672,9 @@ msgstr "No se pudo cargar este artículo"
 msgid "Select model"
 msgstr "Seleccionar modelo"
 
+msgid "Connecting..."
+msgstr "Conectando..."
+
 msgid "Etherscan Request"
 msgstr "Solicitud de Etherscan"
 
@@ -682,13 +691,13 @@ msgid "You've hit rock bottom."
 msgstr "Has tocado fondo."
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "No se encontraron GIF"
 
 msgid "Denied"
 msgstr "Denegado"
 
 msgid "30D"
-msgstr ""
+msgstr "30D"
 
 msgid "Updated todos {count} times"
 msgstr "Actualizó las tareas {count} veces"
@@ -704,13 +713,13 @@ msgid "Linked"
 msgstr "Vinculado"
 
 msgid "Saving…"
-msgstr ""
+msgstr "Guardando…"
 
 msgid "Queried {networks} social networks"
 msgstr "Consultó {networks} redes sociales"
 
 msgid "Add API key"
-msgstr ""
+msgstr "Añadir clave de API"
 
 msgid "Updated {name}"
 msgstr "Se actualizó {name}"
@@ -845,10 +854,13 @@ msgid "This preview has expired"
 msgstr "Esta vista previa ha caducado"
 
 msgid "Download"
-msgstr ""
+msgstr "Descargar"
+
+msgid "Sign In"
+msgstr "Iniciar sesión"
 
 msgid "Open {title}"
-msgstr ""
+msgstr "Abrir {title}"
 
 msgid "Current Results"
 msgstr "Resultados Actuales"
@@ -885,7 +897,7 @@ msgid "Resolved"
 msgstr "Resueltos"
 
 msgid "24H"
-msgstr ""
+msgstr "24H"
 
 msgid "PnL"
 msgstr "PyG"
@@ -903,7 +915,7 @@ msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr ""
+msgstr "Solo tú puedes usar estas claves. No se vuelven a mostrar una vez guardadas."
 
 msgid "Unfollow"
 msgstr "Dejar de seguir"
@@ -948,7 +960,7 @@ msgid "Gas at most"
 msgstr "Gas máximo"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Cargando…"
 
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
@@ -982,7 +994,7 @@ msgid "Pin"
 msgstr "Fijar"
 
 msgid "Could not load the form. Try again."
-msgstr ""
+msgstr "No se pudo cargar el formulario. Inténtalo de nuevo."
 
 msgid "Read File"
 msgstr "Leer archivo"
@@ -997,7 +1009,7 @@ msgid "Checking {count} markets"
 msgstr "Consultando {count} mercados"
 
 msgid "Preview"
-msgstr ""
+msgstr "Vista previa"
 
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
@@ -1044,6 +1056,9 @@ msgstr "Fuentes"
 msgid "Glob"
 msgstr "Glob"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
+
 msgid "Share is coming soon."
 msgstr "Compartir estará disponible próximamente."
 
@@ -1079,7 +1094,7 @@ msgid "Load Skill"
 msgstr "Cargar habilidad"
 
 msgid "Save"
-msgstr ""
+msgstr "Guardar"
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -1093,14 +1108,11 @@ msgstr "Token"
 msgid "Could not attach that image."
 msgstr "No se pudo adjuntar esa imagen."
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "Lo sentimos, no hay ninguna dirección de billetera disponible para propinas."
-
 msgid "Flash"
 msgstr "Rápido"
 
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 msgid "Made 1 trade lookup"
 msgstr "Consultó 1 dato de trading"
@@ -1133,6 +1145,9 @@ msgstr "Iniciar un chat nuevo"
 msgid "Tue"
 msgstr "Mar"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de nuevo"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
@@ -1163,6 +1178,9 @@ msgstr "Valor"
 
 msgid "tokens"
 msgstr "tokens"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "Una sola cuenta para publicaciones, tokens, DAOs y predicciones"
 
 msgid "GIF"
 msgstr "GIF"
@@ -1264,7 +1282,7 @@ msgid "Loaded 1 skill"
 msgstr "Cargó 1 habilidad"
 
 msgid "Search..."
-msgstr ""
+msgstr "Buscar..."
 
 msgid "Loading"
 msgstr "Cargando"
@@ -1273,7 +1291,7 @@ msgid "Uniswap V3 Liquidity"
 msgstr "Liquidez Uniswap V3"
 
 msgid "GIFs"
-msgstr ""
+msgstr "GIFs"
 
 msgid "Close"
 msgstr "Cerrar"

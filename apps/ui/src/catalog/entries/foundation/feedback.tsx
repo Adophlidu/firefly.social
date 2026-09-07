@@ -5,7 +5,6 @@ import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
@@ -17,6 +16,7 @@ import { ElementAnchorDemo } from '#/components/catalog/foundation/feedback/Elem
 import { EmptyDemo } from '#/components/catalog/foundation/feedback/EmptyDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/foundation/feedback/ErrorBoundaryDemo.js';
 import { NotFoundDemo } from '#/components/catalog/foundation/feedback/NotFoundDemo.js';
+import { NotLoginFallbackDemo } from '#/components/catalog/foundation/feedback/NotLoginFallbackDemo.js';
 import { SilentErrorBoundaryDemo } from '#/components/catalog/foundation/feedback/SilentErrorBoundaryDemo.js';
 import { SnackbarDemo } from '#/components/catalog/foundation/feedback/SnackbarDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
@@ -25,7 +25,7 @@ export const feedbackCategory: CatalogCategory = {
     slug: 'feedback',
     section: 'foundation',
     label: 'Feedback',
-    description: 'Loading states, snackbars, and empty states.',
+    description: 'Loading states, snackbars, empty states, error boundaries, and skeletons.',
     entries: [
         {
             slug: 'loading',
@@ -131,60 +131,139 @@ import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
                 },
             ],
         },
+    ],
+    groups: [
         {
-            slug: 'no-results-fallback',
-            title: 'No Results Fallback',
-            description: 'Live @dimensiondev/ui/NoResultsFallback component.',
-            examples: [
+            slug: 'empty-states',
+            label: 'Empty States',
+            entries: [
                 {
-                    render: <NoResultsFallback message="There is no data available for display." />,
-                    usage: `import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+                    slug: 'not-found',
+                    title: 'Not Found',
+                    description:
+                        'Live @dimensiondev/ui/NotFound — ghost-icon empty state with an optional sticky back-header slot and an optional "search instead" link. Decoupled from the app\'s Comeback/Link/resolveSearchUrl via header/search.href/LinkComponent props; apps/web\'s wrapper (components/NotFound.tsx) supplies all three with the original text/backText/search prop shape unchanged, so all 13 existing call sites needed zero changes.',
+                    examples: [
+                        {
+                            render: <NotFoundDemo />,
+                            usage: `import { NotFound } from '@dimensiondev/ui/NotFound';
+import { Link } from '#/components/Link.js';
+
+<NotFound
+  text="Nothing here."
+  header={{ backButton: <Comeback />, title: 'Post' }}
+  search={{ text: 'Search instead', href: '/search?q=...' }}
+  LinkComponent={Link}
+/>`,
+                        },
+                    ],
+                },
+                {
+                    slug: 'no-results-fallback',
+                    title: 'No Results Fallback',
+                    description: 'Live @dimensiondev/ui/NoResultsFallback component.',
+                    examples: [
+                        {
+                            render: <NoResultsFallback message="There is no data available for display." />,
+                            usage: `import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
 <NoResultsFallback message="There is no data available for display." />`,
+                        },
+                    ],
                 },
-            ],
-        },
-        {
-            slug: 'empty',
-            title: 'Empty (Search)',
-            description:
-                'Live @dimensiondev/ui/Empty — search-results empty state. Title ("No results for …") and the default message ("Try searching for something else.") are built in via <Trans>; the optional message prop overrides the default (e.g. an invalid-query hint).',
-            examples: [
                 {
-                    render: <EmptyDemo />,
-                    usage: `import { Empty } from '@dimensiondev/ui/Empty';
+                    slug: 'not-login-fallback',
+                    title: 'Not Login Fallback',
+                    description:
+                        'Live @dimensiondev/ui/NotLoginFallback — full-height "connect your account to use this feature" empty state, keyed by LoginFallbackSource. Copy and button label vary by source (social / X / wallet / non-social product surfaces); connecting disables the button and shows "Connecting…". Decoupled from the app\'s useAsyncStatus / openWalletConnectModal / Signup redirect via connecting + onAction props; apps/web\'s wrapper (components/NotLoginFallback.tsx) supplies both and keeps the original { source, message } prop shape, so all 16 call sites needed zero changes.',
+                    examples: [
+                        {
+                            render: <NotLoginFallbackDemo />,
+                            usage: `import { NotLoginFallback } from '@dimensiondev/ui/NotLoginFallback';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+
+<NotLoginFallback
+  source={source}
+  sourceName={resolveSourceName(source)}
+  connecting={source === Source.Twitter && isConnecting}
+  onAction={() => {
+    if (source === Source.Wallet) return openWalletConnectModal();
+    bom.location.href = PageRoute.Signup;
+  }}
+/>`,
+                        },
+                    ],
+                },
+                {
+                    slug: 'empty',
+                    title: 'Empty (Search)',
+                    description:
+                        'Live @dimensiondev/ui/Empty — search-results empty state. Title ("No results for …") and the default message ("Try searching for something else.") are built in via <Trans>; the optional message prop overrides the default (e.g. an invalid-query hint).',
+                    examples: [
+                        {
+                            render: <EmptyDemo />,
+                            usage: `import { Empty } from '@dimensiondev/ui/Empty';
 import { Trans } from '@lingui/react/macro';
 
 <Empty
   keyword={searchKeyword}
   message={invalidQuery ? <Trans>Please enter at least 2 characters.</Trans> : undefined}
 />`,
+                        },
+                    ],
                 },
-            ],
-        },
-        {
-            slug: 'protected-posts-message',
-            title: 'Protected Posts Message',
-            description:
-                "Live @dimensiondev/ui/ProtectedPostsMessage — empty state shown in place of a protected profile's post list, with the fixed title/message text built in via <Trans>.",
-            examples: [
                 {
-                    render: <ProtectedPostsMessage />,
-                    usage: `import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+                    slug: 'protected-posts-message',
+                    title: 'Protected Posts Message',
+                    description:
+                        "Live @dimensiondev/ui/ProtectedPostsMessage — empty state shown in place of a protected profile's post list, with the fixed title/message text built in via <Trans>.",
+                    examples: [
+                        {
+                            render: <ProtectedPostsMessage />,
+                            usage: `import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 
 <ProtectedPostsMessage />`,
+                        },
+                    ],
+                },
+                {
+                    slug: 'collapsed-content',
+                    title: 'Collapsed Content',
+                    description:
+                        'Live @dimensiondev/ui/CollapsedContent — shown in place of a deleted or muted-author post; the message is built in via <Trans>, picked by the authorMuted flag.',
+                    examples: [
+                        {
+                            render: (
+                                <>
+                                    <Swatch label="deleted">
+                                        <CollapsedContent isQuote={false} />
+                                    </Swatch>
+                                    <Swatch label="author muted">
+                                        <CollapsedContent isQuote={false} authorMuted />
+                                    </Swatch>
+                                </>
+                            ),
+                            usage: `import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
+
+<CollapsedContent isQuote={false} />
+<CollapsedContent isQuote={false} authorMuted />`,
+                        },
+                    ],
                 },
             ],
         },
         {
-            slug: 'error-boundary',
-            title: 'Error Boundary',
-            description:
-                'Live @dimensiondev/ui/ErrorBoundary — a class-based error boundary with @dimensiondev/exception-tracker reporting and chunk-load-error auto-recovery baked in. renderCrash is a required render prop (no default crash UI); shouldRethrow lets a caller escalate specific errors past this boundary instead of showing the crash UI. apps/web wraps this with FireflyUnauthorizedError as shouldRethrow and its own CrashUI (dev-panel copy-report button, useDeveloperSettingsStore) in components/ErrorBoundary/index.tsx. Click "Crash it" below (auto-report disabled for this demo).',
-            examples: [
+            slug: 'error-boundaries',
+            label: 'Error Boundaries',
+            entries: [
                 {
-                    render: <ErrorBoundaryDemo />,
-                    usage: `import { ErrorBoundary } from '@dimensiondev/ui/ErrorBoundary';
+                    slug: 'error-boundary',
+                    title: 'Error Boundary',
+                    description:
+                        'Live @dimensiondev/ui/ErrorBoundary — a class-based error boundary with @dimensiondev/exception-tracker reporting and chunk-load-error auto-recovery baked in. renderCrash is a required render prop (no default crash UI); shouldRethrow lets a caller escalate specific errors past this boundary instead of showing the crash UI. apps/web wraps this with FireflyUnauthorizedError as shouldRethrow and its own CrashUI (dev-panel copy-report button, useDeveloperSettingsStore) in components/ErrorBoundary/index.tsx. Click "Crash it" below (auto-report disabled for this demo).',
+                    examples: [
+                        {
+                            render: <ErrorBoundaryDemo />,
+                            usage: `import { ErrorBoundary } from '@dimensiondev/ui/ErrorBoundary';
 
 <ErrorBoundary
   shouldRethrow={(error) => MyAppSpecificError.is(error)}
@@ -194,121 +273,71 @@ import { Trans } from '@lingui/react/macro';
 >
   {children}
 </ErrorBoundary>`,
+                        },
+                    ],
                 },
-            ],
-        },
-        {
-            slug: 'silent-error-boundary',
-            title: 'Silent Error Boundary',
-            description:
-                'Live @dimensiondev/ui/SilentErrorBoundary — wraps ErrorBoundary with renderCrash always returning null. For overlay/utility trees mounted as siblings of a page\'s main content (modals, notification listeners, background widgets), where a crash — most often a stale chunk failing to load — must fail closed instead of surfacing a crash card in place of the whole page. Errors are still reported and chunk errors still get their one-shot auto-reload; shouldRethrow still escalates specific errors (e.g. an unauthorized-session error) past this boundary. Click "Crash it" below — the boundary unmounts silently, no crash UI.',
-            examples: [
                 {
-                    render: <SilentErrorBoundaryDemo />,
-                    usage: `import { SilentErrorBoundary } from '@dimensiondev/ui/SilentErrorBoundary';
+                    slug: 'silent-error-boundary',
+                    title: 'Silent Error Boundary',
+                    description:
+                        'Live @dimensiondev/ui/SilentErrorBoundary — wraps ErrorBoundary with renderCrash always returning null. For overlay/utility trees mounted as siblings of a page\'s main content (modals, notification listeners, background widgets), where a crash — most often a stale chunk failing to load — must fail closed instead of surfacing a crash card in place of the whole page. Errors are still reported and chunk errors still get their one-shot auto-reload; shouldRethrow still escalates specific errors (e.g. an unauthorized-session error) past this boundary. Click "Crash it" below — the boundary unmounts silently, no crash UI.',
+                    examples: [
+                        {
+                            render: <SilentErrorBoundaryDemo />,
+                            usage: `import { SilentErrorBoundary } from '@dimensiondev/ui/SilentErrorBoundary';
 
 <SilentErrorBoundary shouldRethrow={(error) => MyAppSpecificError.is(error)}>
   <Modals />
 </SilentErrorBoundary>`,
+                        },
+                    ],
                 },
             ],
         },
         {
-            slug: 'not-found',
-            title: 'Not Found',
-            description:
-                'Live @dimensiondev/ui/NotFound — ghost-icon empty state with an optional sticky back-header slot and an optional "search instead" link. Decoupled from the app\'s Comeback/Link/resolveSearchUrl via header/search.href/LinkComponent props; apps/web\'s wrapper (components/NotFound.tsx) supplies all three with the original text/backText/search prop shape unchanged, so all 13 existing call sites needed zero changes.',
-            examples: [
+            slug: 'skeletons',
+            label: 'Skeletons',
+            entries: [
                 {
-                    render: <NotFoundDemo />,
-                    usage: `import { NotFound } from '@dimensiondev/ui/NotFound';
-import { Link } from '#/components/Link.js';
-
-<NotFound
-  text="Nothing here."
-  header={{ backButton: <Comeback />, title: 'Post' }}
-  search={{ text: 'Search instead', href: '/search?q=...' }}
-  LinkComponent={Link}
-/>`,
-                },
-            ],
-        },
-        {
-            slug: 'collapsed-content',
-            title: 'Collapsed Content',
-            description:
-                'Live @dimensiondev/ui/CollapsedContent — shown in place of a deleted or muted-author post; the message is built in via <Trans>, picked by the authorMuted flag.',
-            examples: [
-                {
-                    render: (
-                        <>
-                            <Swatch label="deleted">
-                                <CollapsedContent isQuote={false} />
-                            </Swatch>
-                            <Swatch label="author muted">
-                                <CollapsedContent isQuote={false} authorMuted />
-                            </Swatch>
-                        </>
-                    ),
-                    usage: `import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
-
-<CollapsedContent isQuote={false} />
-<CollapsedContent isQuote={false} authorMuted />`,
-                },
-            ],
-        },
-        {
-            slug: 'card-skeleton',
-            title: 'Card Skeleton',
-            description:
-                'Live @dimensiondev/ui/CardSkeleton — generic loading placeholder for a title + card block (used by SuggestedChannels and SuggestedFollows). height is a required prop.',
-            examples: [
-                {
-                    render: (
-                        <>
-                            <Swatch label="height=160 (SuggestedChannels)">
-                                <CardSkeleton height={160} />
-                            </Swatch>
-                            <Swatch label="height=247 (SuggestedFollows)">
-                                <CardSkeleton height={247} />
-                            </Swatch>
-                        </>
-                    ),
-                    usage: `import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
+                    slug: 'card-skeleton',
+                    title: 'Card Skeleton',
+                    description:
+                        'Live @dimensiondev/ui/CardSkeleton — generic loading placeholder for a title + card block (used by SuggestedChannels and SuggestedFollows). height is a required prop.',
+                    examples: [
+                        {
+                            render: (
+                                <>
+                                    <Swatch label="height=160 (SuggestedChannels)">
+                                        <CardSkeleton height={160} />
+                                    </Swatch>
+                                    <Swatch label="height=247 (SuggestedFollows)">
+                                        <CardSkeleton height={247} />
+                                    </Swatch>
+                                </>
+                            ),
+                            usage: `import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 
 <CardSkeleton height={160} />`,
+                        },
+                    ],
                 },
-            ],
-        },
-        {
-            slug: 'advertisement-skeleton',
-            title: 'Advertisement Skeleton',
-            description:
-                'Live @dimensiondev/ui/AdvertisementSkeleton — aspect-ratio placeholder shown while the sidebar ad slot loads.',
-            examples: [
                 {
-                    render: (
-                        <div className="w-[346px]">
-                            <AdvertisementSkeleton />
-                        </div>
-                    ),
-                    usage: `import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
+                    slug: 'advertisement-skeleton',
+                    title: 'Advertisement Skeleton',
+                    description:
+                        'Live @dimensiondev/ui/AdvertisementSkeleton — aspect-ratio placeholder shown while the sidebar ad slot loads.',
+                    examples: [
+                        {
+                            render: (
+                                <div className="w-[346px]">
+                                    <AdvertisementSkeleton />
+                                </div>
+                            ),
+                            usage: `import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 
 <AdvertisementSkeleton />`,
-                },
-            ],
-        },
-        {
-            slug: 'loading-base',
-            title: 'Loading Base',
-            description:
-                'Live @dimensiondev/ui/LoadingBase — a bare spinning-ring SVG, the primitive other loading indicators are built from.',
-            examples: [
-                {
-                    render: <LoadingBase width={24} height={24} className="text-main" />,
-                    usage: `import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
-
-<LoadingBase width={24} height={24} className="text-main" />`,
+                        },
+                    ],
                 },
             ],
         },
