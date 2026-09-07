@@ -9,7 +9,7 @@ import { isSocialSource } from '#/helpers/isSource.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveFireflyProfiles } from '#/helpers/resolveFireflyProfiles.js';
 import { resolveSpecialProfileIdentity } from '#/helpers/resolveSpecialProfileIdentity.js';
-import { withServerDeadline } from '#/helpers/withDeadline.js';
+import { PROFILE_PAGE_DATA_DEADLINE_MS, withServerDeadline } from '#/helpers/withDeadline.js';
 import { logger } from '#/libs/Logger.js';
 import {
     getSocialProfileResultByHandle,
@@ -75,7 +75,7 @@ async function getCachedRelatedProfiles(identity: { source: ProfilePageSource; i
  * abandoned fetch keeps running and can still warm the cache for later requests.
  */
 async function resolveRelatedProfiles(identity: { source: ProfilePageSource; id: string }): Promise<WalletProfiles> {
-    const result = await withServerDeadline(() => getCachedRelatedProfiles(identity));
+    const result = await withServerDeadline(() => getCachedRelatedProfiles(identity), PROFILE_PAGE_DATA_DEADLINE_MS);
     if (result.done) return result.value;
     logger.warn('[ssr-deadline] related profiles fetch timed out', identity);
     return EMPTY_WALLET_PROFILES;

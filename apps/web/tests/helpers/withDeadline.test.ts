@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { SERVER_PAGE_DATA_DEADLINE_MS, withDeadline, withServerDeadline } from '#/helpers/withDeadline.js';
+import {
+    PROFILE_PAGE_DATA_DEADLINE_MS,
+    SERVER_PAGE_DATA_DEADLINE_MS,
+    withDeadline,
+    withServerDeadline,
+} from '#/helpers/withDeadline.js';
 
 // `isServer` is true in the node test environment; the getter lets tests flip it.
 const isServerFlag = { value: true };
@@ -115,6 +120,7 @@ describe('withDeadline', () => {
 describe('withServerDeadline', () => {
     afterEach(() => {
         isServerFlag.value = true;
+        vi.useRealTimers();
         vi.restoreAllMocks();
     });
 
@@ -126,6 +132,30 @@ describe('withServerDeadline', () => {
 
         expect(result).toEqual({ done: true, value: 'value' });
         expect(timeoutSpy).toHaveBeenCalledWith(expect.any(Function), SERVER_PAGE_DATA_DEADLINE_MS);
+    });
+
+    test('lets a profile load complete after 2s but before its 5s deadline', async () => {
+        vi.useFakeTimers();
+        const result = withServerDeadline(() => sleep(4_000).then(() => 'profile'), PROFILE_PAGE_DATA_DEADLINE_MS);
+        const settled = vi.fn();
+        void result.then(settled);
+
+        await vi.advanceTimersByTimeAsync(2_000);
+        expect(settled).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(2_000);
+        await expect(result).resolves.toEqual({ done: true, value: 'profile' });
+    });
+
+    test('hands a still-pending profile back to the caller at 5s', async () => {
+        vi.useFakeTimers();
+        const result = withServerDeadline(() => new Promise(() => undefined), PROFILE_PAGE_DATA_DEADLINE_MS);
+        const settled = vi.fn();
+        void result.then(settled);
+
+        await vi.advanceTimersByTimeAsync(4_999);
+        expect(settled).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+        await expect(result).resolves.toEqual({ done: false });
     });
 
     test('on the client, awaits the load without installing a deadline', async () => {

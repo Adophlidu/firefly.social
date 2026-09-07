@@ -12,10 +12,10 @@ describe('classifyProfileAccessError', () => {
         );
     });
 
-    it('classifies explicit and provider-text suspended states', () => {
+    it('requires an explicit suspended error instead of matching arbitrary messages', () => {
         expect(classifyProfileAccessError(new AccountSuspendedError('alice', Source.Bsky))).toBe('suspended');
-        expect(classifyProfileAccessError(new Error('User has been suspended.'))).toBe('suspended');
-        expect(classifyProfileAccessError(new Error('Account is deactivated.'))).toBe('suspended');
+        expect(classifyProfileAccessError(new Error('User has been suspended.'))).toBe('unknown');
+        expect(classifyProfileAccessError(new Error('Account is deactivated.'))).toBe('unknown');
     });
 
     it('keeps not-found and retryable failures distinct', () => {

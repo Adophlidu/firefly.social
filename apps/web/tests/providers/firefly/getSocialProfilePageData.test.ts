@@ -14,9 +14,10 @@ const { cacheLife, getProfileByHandle, loggerWarn, withServerDeadline } = vi.hoi
 }));
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
-// The real deadline uses AbortSignal.timeout, which fake timers cannot drive —
-// the helper has its own unit tests, so passthrough by default here.
-vi.mock('#/helpers/withDeadline.js', () => ({ withServerDeadline }));
+vi.mock('#/helpers/withDeadline.js', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('#/helpers/withDeadline.js')>()),
+    withServerDeadline,
+}));
 vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
     resolveSocialMediaProvider: () => ({ getProfileByHandle }),
 }));
@@ -41,6 +42,7 @@ describe('getSocialProfilePageData', () => {
 
         expect(result).toEqual({ kind: 'active', profile: { source: Source.Bsky, profileId: 'did:plc:test' } });
         expect(cacheLife).toHaveBeenCalledWith({ revalidate: 300 });
+        expect(withServerDeadline).toHaveBeenCalledWith(expect.any(Function), 5_000);
     });
 
     it('returns absent when the provider resolves no profile', async () => {
@@ -71,12 +73,13 @@ describe('getSocialProfilePageData', () => {
         expect(cacheLife).not.toHaveBeenCalled();
     });
 
-    it('degrades to absent on the server when the fetch exceeds the deadline', async () => {
+    it('defers to the client without caching a fallback when the server deadline is exceeded', async () => {
         withServerDeadline.mockResolvedValue({ done: false });
 
         const result = await getSocialProfileResultByHandle(Source.Bsky, 'alice.bsky.social');
 
-        expect(result).toEqual({ kind: 'absent' });
+        expect(result).toEqual({ kind: 'pending' });
+        expect(cacheLife).not.toHaveBeenCalled();
         expect(loggerWarn).toHaveBeenCalledWith('[ssr-deadline] social profile fetch timed out', expect.anything());
     });
 

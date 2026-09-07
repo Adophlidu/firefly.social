@@ -1,11 +1,12 @@
 'use client';
 
-import type { LoginFallbackSource, ProfilePageSource, RequestedLoginSource } from '@dimensiondev/enums';
+import type { LoginFallbackSource, ProfilePageSource, RequestedLoginSource, SocialSource } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { useQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
 import { memo, type ReactNode } from 'react';
 
+import { ErrorHandler } from '#/components/ErrorHandler.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FireflyAccountInfo } from '#/components/Profile/FireflyAccountInfo.js';
 import { ProfileContextProvider } from '#/components/Profile/ProfileContext.js';
@@ -14,13 +15,13 @@ import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.
 import { SuspendedAccountFallback } from '#/components/SuspendedAccountFallback.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { classifyProfileAccessError } from '#/helpers/classifyProfileAccessError.js';
+import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import type { ProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';
 import type { FireflyIdentity, WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
-import { ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 interface ProfileHeaderProps {
     identity: FireflyIdentity;
@@ -43,7 +44,7 @@ const ProfileHeader = memo(function ProfileHeader({
     );
 });
 
-type ContentState = 'active' | 'auth-required' | 'loading' | 'suspended';
+type ContentState = 'active' | 'auth-required' | 'error' | 'loading' | 'suspended';
 
 const ProfileScaffold = memo(function ProfileScaffold({
     children,
@@ -60,10 +61,7 @@ const ProfileScaffold = memo(function ProfileScaffold({
     state: ContentState;
     enableProfileRefresh?: boolean;
 }) {
-    const unavailable =
-        state === 'suspended' ||
-        socialProfile?.status === ProfileStatus.Inactive ||
-        (state === 'active' && !socialProfile && !pageData.walletProfile);
+    const unavailable = state === 'suspended';
     const contextProfile = unavailable ? null : socialProfile;
 
     return (
@@ -83,6 +81,8 @@ const ProfileScaffold = memo(function ProfileScaffold({
                 <Loading />
             ) : state === 'auth-required' ? (
                 <NotLoginFallback source={source as LoginFallbackSource} className="md:!pt-0" />
+            ) : state === 'error' ? (
+                children
             ) : unavailable ? (
                 <SuspendedAccountFallback />
             ) : (
@@ -99,25 +99,28 @@ const ProfileScaffold = memo(function ProfileScaffold({
     );
 });
 
-const RequestedLoginProfileLayout = memo(function RequestedLoginProfileLayout({
+const ClientResolvedProfileLayout = memo(function ClientResolvedProfileLayout({
     children,
     pageData,
     source,
     urlId,
+    requireLogin = false,
 }: {
     children: ReactNode;
     pageData: ProfilePageData;
-    source: RequestedLoginSource;
+    source: SocialSource;
+    requireLogin?: boolean;
     urlId: string;
 }) {
     const isSyncing = useAsyncStatus(source);
     const currentProfile = useCurrentProfile(source);
     const isAuthenticated = !!currentProfile?.profileId;
-    const enabled = !isSyncing && isAuthenticated;
+    const enabled = !isSyncing && (!requireLogin || isAuthenticated);
     const {
         data: socialProfile,
         error,
-        isLoading,
+        isFetching,
+        refetch,
     } = useQuery({
         enabled,
         queryKey: ['profile', source, urlId, currentProfile?.profileId, 'profile-route'],
@@ -139,7 +142,7 @@ const RequestedLoginProfileLayout = memo(function RequestedLoginProfileLayout({
             />
         );
     }
-    if (!isAuthenticated || errorKind === 'auth-required') {
+    if (requireLogin && (!isAuthenticated || errorKind === 'auth-required')) {
         return (
             <ProfileScaffold pageData={pageData} socialProfile={null} source={source} state="auth-required">
                 {children}
@@ -154,8 +157,14 @@ const RequestedLoginProfileLayout = memo(function RequestedLoginProfileLayout({
             </ProfileScaffold>
         );
     }
-    if (error) throw error;
-    if (isLoading || !socialProfile) {
+    if (error && !isFetching) {
+        return (
+            <ProfileScaffold pageData={pageData} socialProfile={null} source={source} state="error">
+                <ErrorHandler error={error} reset={() => void refetch()} className="h-auto min-h-80" />
+            </ProfileScaffold>
+        );
+    }
+    if (!socialProfile) {
         return (
             <ProfileScaffold
                 pageData={pageData}
@@ -195,9 +204,28 @@ export const ProfilePageLayout = memo(function ProfilePageLayout({
 }) {
     if (requestedLoginSource) {
         return (
-            <RequestedLoginProfileLayout source={requestedLoginSource} urlId={urlId} pageData={pageData}>
+            <ClientResolvedProfileLayout requireLogin source={requestedLoginSource} urlId={urlId} pageData={pageData}>
                 {children}
-            </RequestedLoginProfileLayout>
+            </ClientResolvedProfileLayout>
+        );
+    }
+
+    if (isSocialSource(source) && !pageData.socialProfile && !pageData.accountSuspended) {
+        return (
+            <ClientResolvedProfileLayout source={source} urlId={pageData.identityFromUrl.id} pageData={pageData}>
+                {children}
+            </ClientResolvedProfileLayout>
+        );
+    }
+    if (!pageData.socialProfile && !pageData.walletProfile && !pageData.accountSuspended) {
+        return (
+            <ProfileScaffold pageData={pageData} socialProfile={null} source={source} state="error">
+                <ErrorHandler
+                    error={new Error('Profile unavailable')}
+                    reset={() => window.location.reload()}
+                    className="h-auto min-h-80"
+                />
+            </ProfileScaffold>
         );
     }
 

@@ -4,11 +4,15 @@ import { cacheLife } from 'next/cache.js';
 import { AccountSuspendedError } from '#/constants/error.js';
 import { compactProfileForPageTransfer } from '#/helpers/compactProfileForPageTransfer.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
-import { withServerDeadline } from '#/helpers/withDeadline.js';
+import { PROFILE_PAGE_DATA_DEADLINE_MS, withServerDeadline } from '#/helpers/withDeadline.js';
 import { logger } from '#/libs/Logger.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
-export type SocialProfileResult = { kind: 'active'; profile: Profile } | { kind: 'absent' } | { kind: 'suspended' };
+export type SocialProfileResult =
+    | { kind: 'active'; profile: Profile }
+    | { kind: 'absent' }
+    | { kind: 'suspended' }
+    | { kind: 'pending' };
 
 async function fetchSocialProfileResultForPage(source: SocialSource, handle: string): Promise<SocialProfileResult> {
     'use cache';
@@ -32,7 +36,7 @@ async function fetchSocialProfileResultForPage(source: SocialSource, handle: str
 
 /**
  * The deadline applies on the server only: SSR (generateMetadata included) blocks
- * the first byte on this fetch, and a slow upstream must degrade to "absent"
+ * the first byte on this fetch, and a slow upstream must defer profile resolution to the client
  * instead of stalling the whole response (FW-8112). A timed-out fetch keeps
  * running in the background and can still warm the cache for the next request.
  */
@@ -40,10 +44,13 @@ export async function getSocialProfileResultByHandle(
     source: SocialSource,
     handle: string,
 ): Promise<SocialProfileResult> {
-    const result = await withServerDeadline(() => fetchSocialProfileResultForPage(source, handle));
+    const result = await withServerDeadline(
+        () => fetchSocialProfileResultForPage(source, handle),
+        PROFILE_PAGE_DATA_DEADLINE_MS,
+    );
     if (result.done) return result.value;
     logger.warn('[ssr-deadline] social profile fetch timed out', { source, handle });
-    return { kind: 'absent' };
+    return { kind: 'pending' };
 }
 
 export async function getSocialProfileByHandlePageData(source: SocialSource, handle: string): Promise<Profile | null> {

@@ -25,6 +25,7 @@ export type DeadlineResult<T> = DeadlineMet<T> | DeadlineMissed;
  * instead (Vercel TTFB "poor" starts at 1.8s).
  */
 export const SERVER_PAGE_DATA_DEADLINE_MS = 2_000;
+export const PROFILE_PAGE_DATA_DEADLINE_MS = 5_000;
 
 export async function withDeadline<T>(
     load: (signal: AbortSignal) => Promise<T>,
@@ -68,10 +69,13 @@ export async function withDeadline<T>(
 
 /**
  * Server page-data deadline (FW-8112): a plain await on the client, capped at
- * {@link SERVER_PAGE_DATA_DEADLINE_MS} on the server. Timeout fallbacks differ
+ * the supplied deadline (2s by default) on the server. Timeout fallbacks differ
  * per call site, so the result is returned rather than swallowed.
  */
-export async function withServerDeadline<T>(load: () => Promise<T>): Promise<DeadlineResult<T>> {
+export async function withServerDeadline<T>(
+    load: () => Promise<T>,
+    deadlineMs = SERVER_PAGE_DATA_DEADLINE_MS,
+): Promise<DeadlineResult<T>> {
     if (!isServer) return { done: true, value: await load() };
-    return withDeadline(load, SERVER_PAGE_DATA_DEADLINE_MS);
+    return withDeadline(load, deadlineMs);
 }

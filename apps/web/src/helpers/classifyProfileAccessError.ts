@@ -20,6 +20,5 @@ export function classifyProfileAccessError(error: unknown): ProfileAccessErrorKi
     if (error instanceof AccountSuspendedError || (error instanceof Error && error.name === 'AccountSuspendedError')) {
         return 'suspended';
     }
-    if (error instanceof Error && /(?:suspend|deactivat|banned)/iu.test(error.message)) return 'suspended';
     return 'unknown';
 }
