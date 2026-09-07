@@ -670,6 +670,9 @@ msgstr "No financial crime found."
 msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "Invalid password. Please ensure it is a 6-digit number."
 
+msgid "Updated {updatedAt}"
+msgstr "Updated {updatedAt}"
+
 msgid "Props"
 msgstr "Props"
 
@@ -877,6 +880,9 @@ msgstr "Failed to like snapshot."
 
 msgid "Sticker"
 msgstr "Sticker"
+
+msgid "API keys"
+msgstr "API keys"
 
 msgid "Trying auto login..."
 msgstr "Trying auto login..."
@@ -1151,6 +1157,9 @@ msgstr "No hidden owner."
 msgid "Confirm"
 msgstr "Confirm"
 
+msgid "Failed to load."
+msgstr "Failed to load."
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} muted channels"
@@ -1236,6 +1245,9 @@ msgstr "Orb Mobile"
 
 msgid "The self-destruct function is not included. If there is a self-destruct function, the project owner may have the ability to destroy the contract."
 msgstr "The self-destruct function is not included. If there is a self-destruct function, the project owner may have the ability to destroy the contract."
+
+msgid "{label} (optional)"
+msgstr "{label} (optional)"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
@@ -2684,6 +2696,9 @@ msgstr "Resolution"
 msgid "Show more"
 msgstr "Show more"
 
+msgid "Could not save. Try again."
+msgstr "Could not save. Try again."
+
 msgid "Sign Typed Data"
 msgstr "Sign Typed Data"
 
@@ -2975,6 +2990,9 @@ msgstr "REPLY to<0><1>@{0}</1></0>"
 msgid "Total Losses"
 msgstr "Total Losses"
 
+msgid "This service can't be configured here."
+msgstr "This service can't be configured here."
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "Follow {handleOrEnsOrAddress}"
 
@@ -3095,6 +3113,9 @@ msgstr "Failed to mute @{0} on {sourceName}."
 
 msgid "1H"
 msgstr "1H"
+
+msgid "Nothing to configure here."
+msgstr "Nothing to configure here."
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3587,6 +3608,9 @@ msgstr "Failed to modify order"
 
 msgid "Updating…"
 msgstr "Updating…"
+
+msgid "Connecting…"
+msgstr "Connecting…"
 
 msgid "No GIFs found"
 msgstr "No GIFs found"
@@ -4151,6 +4175,9 @@ msgstr "Failed to load games"
 msgid "No financial crime involved."
 msgstr "No financial crime involved."
 
+msgid "OKX API FAQ"
+msgstr "OKX API FAQ"
+
 msgid "Sign Up"
 msgstr "Sign Up"
 
@@ -4216,6 +4243,9 @@ msgstr "Darkweb transactions found."
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "One Firefly account manages all your social accounts"
+
+msgid "Disconnecting…"
+msgstr "Disconnecting…"
 
 msgid "Portfolio"
 msgstr "Portfolio"
@@ -4647,6 +4677,9 @@ msgstr "{homeLabel} holders"
 
 msgid "No trade records"
 msgstr "No trade records"
+
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr "Only you can use these keys. They are never shown again after they are saved."
 
 msgid "(Isolated)"
 msgstr "(Isolated)"
@@ -5480,6 +5513,9 @@ msgstr "Game Winner"
 msgctxt "GIF category"
 msgid "Party"
 msgstr "Party"
+
+msgid "Create an API key on OKX"
+msgstr "Create an API key on OKX"
 
 msgid "View on explorer"
 msgstr "View on explorer"
@@ -6812,6 +6848,9 @@ msgstr "For isolated positions, margin includes unrealized PNL."
 
 msgid "2nd Half Totals"
 msgstr "2nd Half Totals"
+
+msgid "Could not disconnect. Try again."
+msgstr "Could not disconnect. Try again."
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"

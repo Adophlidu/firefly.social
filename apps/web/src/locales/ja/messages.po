@@ -666,6 +666,9 @@ msgstr "金融犯罪は検出されませんでした。"
 msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "無効なパスワードです。6桁の数字で入力してください。"
 
+msgid "Updated {updatedAt}"
+msgstr ""
+
 msgid "Props"
 msgstr "プロップス"
 
@@ -872,6 +875,9 @@ msgstr "スナップショットへのいいねに失敗しました。"
 
 msgid "Sticker"
 msgstr "ステッカー"
+
+msgid "API keys"
+msgstr ""
 
 msgid "Trying auto login..."
 msgstr "自動ログインを試みています..."
@@ -1143,6 +1149,9 @@ msgstr "隠されたオーナーはいません。"
 msgid "Confirm"
 msgstr "確認"
 
+msgid "Failed to load."
+msgstr ""
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} のチャンネルをミュートしました"
@@ -1228,6 +1237,9 @@ msgstr "Orb モバイル"
 
 msgid "The self-destruct function is not included. If there is a self-destruct function, the project owner may have the ability to destroy the contract."
 msgstr "自己破壊機能は含まれていません。自己破壊機能がある場合、プロジェクトオーナーがコントラクトを破壊できる可能性があります。"
+
+msgid "{label} (optional)"
+msgstr ""
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "ミント機能は透明または存在しません。隠されたミント機能はトークンの流通量を増やし、価格に影響を与える可能性があります。"
@@ -2670,6 +2682,9 @@ msgstr "決議"
 msgid "Show more"
 msgstr "もっと見る"
 
+msgid "Could not save. Try again."
+msgstr ""
+
 msgid "Sign Typed Data"
 msgstr "型付きデータに署名"
 
@@ -2958,6 +2973,9 @@ msgstr "<0><1>@{0}</1></0> に返信"
 msgid "Total Losses"
 msgstr "総損失"
 
+msgid "This service can't be configured here."
+msgstr ""
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} をフォロー"
 
@@ -3077,6 +3095,9 @@ msgstr "{sourceName} で @{0} のミュートに失敗しました。"
 
 msgid "1H"
 msgstr "1時間"
+
+msgid "Nothing to configure here."
+msgstr ""
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3564,6 +3585,9 @@ msgstr "注文の変更に失敗しました"
 
 msgid "Updating…"
 msgstr "更新中…"
+
+msgid "Connecting…"
+msgstr ""
 
 msgid "No GIFs found"
 msgstr "GIF が見つかりません"
@@ -4123,6 +4147,9 @@ msgstr "ゲームの読み込みに失敗しました"
 msgid "No financial crime involved."
 msgstr "金融犯罪は関与していません。"
 
+msgid "OKX API FAQ"
+msgstr ""
+
 msgid "Sign Up"
 msgstr "登録"
 
@@ -4188,6 +4215,9 @@ msgstr "ダークウェブ取引が検出されました。"
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "1 つの Firefly アカウントですべてのソーシャルアカウントを管理"
+
+msgid "Disconnecting…"
+msgstr ""
 
 msgid "Portfolio"
 msgstr "ポートフォリオ"
@@ -4616,6 +4646,9 @@ msgstr "{homeLabel} 保有者"
 
 msgid "No trade records"
 msgstr "取引記録がありません"
+
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr ""
 
 msgid "(Isolated)"
 msgstr "(分離)"
@@ -5445,6 +5478,9 @@ msgstr "ゲームの勝者"
 msgctxt "GIF category"
 msgid "Party"
 msgstr "お祝い"
+
+msgid "Create an API key on OKX"
+msgstr ""
 
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
@@ -6774,6 +6810,9 @@ msgstr "分離マージンのポジションでは、証拠金に未実現損益
 
 msgid "2nd Half Totals"
 msgstr "後半合計"
+
+msgid "Could not disconnect. Try again."
+msgstr ""
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"

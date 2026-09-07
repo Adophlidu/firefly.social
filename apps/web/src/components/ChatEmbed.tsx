@@ -4,6 +4,7 @@ import { useRouter } from '@bprogress/next';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useRef, useState } from 'react';
 
+import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
@@ -19,8 +20,8 @@ function replaceChatUrl(path: string) {
 // requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
-// requestHostCloseMediaViewer / inbound focus-composer /
-// inbound session-archived). Not part of
+// requestHostCloseMediaViewer / requestHostOpenCredentials / inbound
+// focus-composer / inbound session-archived). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
 // these are fire-and-forget signals specific to this one wrapper.
@@ -30,6 +31,7 @@ interface ChatBridgeMessage {
         | 'session'
         | 'new-chat'
         | 'open-history'
+        | 'open-credentials'
         | 'streaming'
         | 'open-media-viewer'
         | 'close-media-viewer'
@@ -40,6 +42,9 @@ interface ChatBridgeMessage {
     url?: string;
     title?: string;
     entries?: Array<{ url: string; title?: string }>;
+    /** open-credentials: the bind card's provider id and one-time resume callback. */
+    provider?: string;
+    resumeCallback?: string;
 }
 
 function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
@@ -94,6 +99,11 @@ interface ChatEmbedProps {
 export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) {
     const router = useRouter();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    const [credentialsModal, setCredentialsModal] = useState<{
+        open: boolean;
+        provider?: string;
+        resumeCallback?: string;
+    }>({ open: false });
     const [streamingSessionId, setStreamingSessionId] = useState<string | null>(null);
     const lastSyncedSessionId = useRef(sessionId);
     const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -158,6 +168,14 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
 
             if (event.data.type === 'open-history') {
                 setIsHistoryOpen(true);
+                return;
+            }
+            if (event.data.type === 'open-credentials') {
+                setCredentialsModal({
+                    open: true,
+                    provider: event.data.provider,
+                    resumeCallback: event.data.resumeCallback,
+                });
                 return;
             }
             if (event.data.type === 'streaming' && event.data.sessionId) {
@@ -275,6 +293,13 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                         window.location.origin,
                     );
                 }}
+            />
+
+            <ChatCredentialsModal
+                open={credentialsModal.open}
+                provider={credentialsModal.provider}
+                resumeCallback={credentialsModal.resumeCallback}
+                onClose={() => setCredentialsModal((current) => ({ ...current, open: false }))}
             />
         </>
     );

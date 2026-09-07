@@ -246,15 +246,9 @@ msgstr "正在載入代幣詳情"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "建議結果：{outcomeLabel}"
 
-msgid "{label} connected."
-msgstr "已連接 {label}。"
-
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "核准 {who} 支出位於 {0} 代幣中的 {formatted}"
-
-msgid "{label} (optional)"
-msgstr "{label}（選填）"
 
 msgid "Type something here..."
 msgstr "在此輸入內容..."
@@ -428,9 +422,6 @@ msgstr "暫無可顯示的資料。"
 msgid "Feed"
 msgstr "貼文"
 
-msgid "Cancel"
-msgstr "取消"
-
 msgid "User Name should not be blank"
 msgstr "用戶名稱不能為空"
 
@@ -512,9 +503,6 @@ msgstr "思考過程"
 msgid "Preview sticker"
 msgstr "預覽貼紙"
 
-msgid "Could not save. Try again."
-msgstr "無法儲存，請重試。"
-
 msgid "Sign Typed Data"
 msgstr "簽署類型化資料"
 
@@ -570,9 +558,6 @@ msgstr "已查看 1 個市場"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
-
-msgid "This service can't be configured here."
-msgstr "無法在此處設定此服務。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -704,9 +689,6 @@ msgstr "鏈 {0}"
 msgid "Linked"
 msgstr "已連結"
 
-msgid "Saving…"
-msgstr "儲存中…"
-
 msgid "Queried {networks} social networks"
 msgstr "已查詢 {networks} 個社交網路"
 
@@ -820,9 +802,6 @@ msgstr[0] "# 則貼文：{label}"
 msgid "Sign Message"
 msgstr "簽署訊息"
 
-msgid "OKX API FAQ"
-msgstr "OKX API 常見問題"
-
 msgid "Exploring {count} sources"
 msgstr "正在探索 {count} 個來源"
 
@@ -904,9 +883,6 @@ msgstr[0] "# 則結果"
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
 
-msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr "只有你能使用這些金鑰。儲存後將不再顯示。"
-
 msgid "Unfollow"
 msgstr "取消追蹤"
 
@@ -948,9 +924,6 @@ msgstr "正在查詢 1 次交易資料"
 msgid "Gas at most"
 msgstr "最高 Gas"
 
-msgid "Loading…"
-msgstr "載入中…"
-
 msgid "Deploy a new contract"
 msgstr "部署新合約"
 
@@ -981,9 +954,6 @@ msgstr "24 小時交易量"
 
 msgid "Pin"
 msgstr "置頂"
-
-msgid "Could not load the form. Try again."
-msgstr "無法載入表單，請重試。"
 
 msgid "Read File"
 msgstr "讀取檔案"
@@ -1051,9 +1021,6 @@ msgstr "您需要連接您的 {sourceName} 帳號才可使用此功能。"
 msgid "Share is coming soon."
 msgstr "分享功能即將推出。"
 
-msgid "Create an API key on OKX"
-msgstr "在 OKX 建立 API key"
-
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"
 
@@ -1081,9 +1048,6 @@ msgstr "搜尋市場"
 
 msgid "Load Skill"
 msgstr "載入技能"
-
-msgid "Save"
-msgstr "儲存"
 
 msgid "Polymarket"
 msgstr "Polymarket"

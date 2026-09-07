@@ -666,6 +666,9 @@ msgstr "未發現金融犯罪。"
 msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "密碼無效，請輸入 6 位數字密碼。"
 
+msgid "Updated {updatedAt}"
+msgstr ""
+
 msgid "Props"
 msgstr "玩法"
 
@@ -872,6 +875,9 @@ msgstr "取消按赞失敗。"
 
 msgid "Sticker"
 msgstr "貼紙"
+
+msgid "API keys"
+msgstr ""
 
 msgid "Trying auto login..."
 msgstr "正在嘗試自動登入..."
@@ -1143,6 +1149,9 @@ msgstr "無隱藏的擁有者。"
 msgid "Confirm"
 msgstr "確認"
 
+msgid "Failed to load."
+msgstr ""
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} 已隱藏群組"
@@ -1228,6 +1237,9 @@ msgstr "Orb 流動端"
 
 msgid "The self-destruct function is not included. If there is a self-destruct function, the project owner may have the ability to destroy the contract."
 msgstr "未包含自毀功能。若存在，項目方可能具備銷毀合約權限。"
+
+msgid "{label} (optional)"
+msgstr ""
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "鑄造功能透明或不存在。隱藏鑄造功能可能增加流通量並影響代幣價格。"
@@ -2670,6 +2682,9 @@ msgstr "結算結果"
 msgid "Show more"
 msgstr "顯示更多"
 
+msgid "Could not save. Try again."
+msgstr ""
+
 msgid "Sign Typed Data"
 msgstr "簽署類型化資料"
 
@@ -2958,6 +2973,9 @@ msgstr "回覆<0><1>@{0}</1></0>"
 msgid "Total Losses"
 msgstr "總損失"
 
+msgid "This service can't be configured here."
+msgstr ""
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "追蹤 {handleOrEnsOrAddress}"
 
@@ -3077,6 +3095,9 @@ msgstr "在 {sourceName} 上隱藏 @{0} 失敗。"
 
 msgid "1H"
 msgstr "1小時"
+
+msgid "Nothing to configure here."
+msgstr ""
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3564,6 +3585,9 @@ msgstr "修改訂單失敗"
 
 msgid "Updating…"
 msgstr "更新中…"
+
+msgid "Connecting…"
+msgstr ""
 
 msgid "No GIFs found"
 msgstr "未找到 GIF"
@@ -4123,6 +4147,9 @@ msgstr "比賽載入失敗"
 msgid "No financial crime involved."
 msgstr "未涉及金融犯罪"
 
+msgid "OKX API FAQ"
+msgstr ""
+
 msgid "Sign Up"
 msgstr "註冊"
 
@@ -4188,6 +4215,9 @@ msgstr "發現暗網交易"
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "一個 Firefly 帳戶即可管理所有社交帳號"
+
+msgid "Disconnecting…"
+msgstr ""
 
 msgid "Portfolio"
 msgstr "投資組合"
@@ -4616,6 +4646,9 @@ msgstr "{homeLabel} 持有者"
 
 msgid "No trade records"
 msgstr "這裡還沒有交易记录"
+
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr ""
 
 msgid "(Isolated)"
 msgstr "（逐倉）"
@@ -5445,6 +5478,9 @@ msgstr "單局勝者"
 msgctxt "GIF category"
 msgid "Party"
 msgstr "慶祝"
+
+msgid "Create an API key on OKX"
+msgstr ""
 
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"
@@ -6774,6 +6810,9 @@ msgstr "對於逐倉倉位，保證金包含未實現盈虧。"
 
 msgid "2nd Half Totals"
 msgstr "下半場總分"
+
+msgid "Could not disconnect. Try again."
+msgstr ""
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"

@@ -246,15 +246,9 @@ msgstr "토큰 정보 불러오는 중"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "제안된 결과: {outcomeLabel}"
 
-msgid "{label} connected."
-msgstr "{label}이(가) 연결되었습니다."
-
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
-
-msgid "{label} (optional)"
-msgstr "{label}(선택 사항)"
 
 msgid "Type something here..."
 msgstr "여기에 입력하세요..."
@@ -428,9 +422,6 @@ msgstr "표시할 데이터가 없습니다."
 msgid "Feed"
 msgstr "피드"
 
-msgid "Cancel"
-msgstr "취소"
-
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
 
@@ -512,9 +503,6 @@ msgstr "생각"
 msgid "Preview sticker"
 msgstr "스티커 미리보기"
 
-msgid "Could not save. Try again."
-msgstr "저장하지 못했습니다. 다시 시도해 주세요."
-
 msgid "Sign Typed Data"
 msgstr "타입 데이터 서명"
 
@@ -570,9 +558,6 @@ msgstr "마켓 1개를 확인함"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 종료"
-
-msgid "This service can't be configured here."
-msgstr "이 서비스는 여기에서 설정할 수 없습니다."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -704,9 +689,6 @@ msgstr "체인 {0}"
 msgid "Linked"
 msgstr "연결됨"
 
-msgid "Saving…"
-msgstr "저장 중…"
-
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"
 
@@ -820,9 +802,6 @@ msgstr[0] "{label}의 게시물 #개"
 msgid "Sign Message"
 msgstr "메시지 서명"
 
-msgid "OKX API FAQ"
-msgstr "OKX API FAQ"
-
 msgid "Exploring {count} sources"
 msgstr "소스 {count}개 탐색 중"
 
@@ -904,9 +883,6 @@ msgstr[0] "결과 #개"
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
-msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr "이 키는 본인만 사용할 수 있습니다. 저장한 후에는 다시 표시되지 않습니다."
-
 msgid "Unfollow"
 msgstr "팔로우 취소"
 
@@ -948,9 +924,6 @@ msgstr "거래 조회 1회 진행 중"
 msgid "Gas at most"
 msgstr "최대 가스"
 
-msgid "Loading…"
-msgstr "불러오는 중…"
-
 msgid "Deploy a new contract"
 msgstr "새 컨트랙트 배포"
 
@@ -981,9 +954,6 @@ msgstr "24시간 거래량"
 
 msgid "Pin"
 msgstr "고정"
-
-msgid "Could not load the form. Try again."
-msgstr "양식을 불러오지 못했습니다. 다시 시도해 주세요."
 
 msgid "Read File"
 msgstr "파일 읽기"
@@ -1051,9 +1021,6 @@ msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니
 msgid "Share is coming soon."
 msgstr "공유 기능은 곧 제공됩니다."
 
-msgid "Create an API key on OKX"
-msgstr "OKX에서 API 키 만들기"
-
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
 
@@ -1081,9 +1048,6 @@ msgstr "마켓 검색"
 
 msgid "Load Skill"
 msgstr "스킬 불러오기"
-
-msgid "Save"
-msgstr "저장"
 
 msgid "Polymarket"
 msgstr "Polymarket"

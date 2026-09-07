@@ -247,15 +247,9 @@ msgstr "Loading token details"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Outcome proposed: {outcomeLabel}"
 
-msgid "{label} connected."
-msgstr "{label} connected."
-
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Approve {who} to spend {formatted} of the token at {0}"
-
-msgid "{label} (optional)"
-msgstr "{label} (optional)"
 
 msgid "Type something here..."
 msgstr "Type something here..."
@@ -429,9 +423,6 @@ msgstr "There is no data available for display."
 msgid "Feed"
 msgstr "Feed"
 
-msgid "Cancel"
-msgstr "Cancel"
-
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
 
@@ -514,9 +505,6 @@ msgstr "Thought"
 msgid "Preview sticker"
 msgstr "Preview sticker"
 
-msgid "Could not save. Try again."
-msgstr "Could not save. Try again."
-
 msgid "Sign Typed Data"
 msgstr "Sign Typed Data"
 
@@ -573,9 +561,6 @@ msgstr "Checked 1 market"
 
 msgid "Ends {endLabel}"
 msgstr "Ends {endLabel}"
-
-msgid "This service can't be configured here."
-msgstr "This service can't be configured here."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -711,9 +696,6 @@ msgstr "chain {0}"
 msgid "Linked"
 msgstr "Linked"
 
-msgid "Saving…"
-msgstr "Saving…"
-
 msgid "Queried {networks} social networks"
 msgstr "Queried {networks} social networks"
 
@@ -828,9 +810,6 @@ msgstr[1] "# posts for {label}"
 msgid "Sign Message"
 msgstr "Sign Message"
 
-msgid "OKX API FAQ"
-msgstr "OKX API FAQ"
-
 msgid "Exploring {count} sources"
 msgstr "Exploring {count} sources"
 
@@ -913,9 +892,6 @@ msgstr[1] "# results"
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
-msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr "Only you can use these keys. They are never shown again after they are saved."
-
 msgid "Unfollow"
 msgstr "Unfollow"
 
@@ -958,9 +934,6 @@ msgstr "Making 1 trade lookup"
 msgid "Gas at most"
 msgstr "Gas at most"
 
-msgid "Loading…"
-msgstr "Loading…"
-
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"
 
@@ -991,9 +964,6 @@ msgstr "24h Vol"
 
 msgid "Pin"
 msgstr "Pin"
-
-msgid "Could not load the form. Try again."
-msgstr "Could not load the form. Try again."
 
 msgid "Read File"
 msgstr "Read File"
@@ -1061,9 +1031,6 @@ msgstr "You need to connect your {sourceName} account to use this feature."
 msgid "Share is coming soon."
 msgstr "Share is coming soon."
 
-msgid "Create an API key on OKX"
-msgstr "Create an API key on OKX"
-
 msgid "View on explorer"
 msgstr "View on explorer"
 
@@ -1091,9 +1058,6 @@ msgstr "Search Markets"
 
 msgid "Load Skill"
 msgstr "Load Skill"
-
-msgid "Save"
-msgstr "Save"
 
 msgid "Polymarket"
 msgstr "Polymarket"

@@ -246,15 +246,9 @@ msgstr "トークンの詳細を読み込み中"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "提案された結果: {outcomeLabel}"
 
-msgid "{label} connected."
-msgstr "{label} を接続しました。"
-
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
-
-msgid "{label} (optional)"
-msgstr "{label}（任意）"
 
 msgid "Type something here..."
 msgstr "ここに入力してください..."
@@ -428,9 +422,6 @@ msgstr "表示できるデータがありません。"
 msgid "Feed"
 msgstr "フィード"
 
-msgid "Cancel"
-msgstr "キャンセル"
-
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
 
@@ -512,9 +503,6 @@ msgstr "思考"
 msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
 
-msgid "Could not save. Try again."
-msgstr "保存できませんでした。もう一度お試しください。"
-
 msgid "Sign Typed Data"
 msgstr "型付きデータに署名"
 
@@ -570,9 +558,6 @@ msgstr "1 件のマーケットを確認しました"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
-
-msgid "This service can't be configured here."
-msgstr "このサービスはここでは設定できません。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -704,9 +689,6 @@ msgstr "チェーン {0}"
 msgid "Linked"
 msgstr "連携済み"
 
-msgid "Saving…"
-msgstr "保存中…"
-
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
 
@@ -820,9 +802,6 @@ msgstr[0] "{label} の投稿 # 件"
 msgid "Sign Message"
 msgstr "メッセージに署名"
 
-msgid "OKX API FAQ"
-msgstr "OKX API よくある質問"
-
 msgid "Exploring {count} sources"
 msgstr "{count} 件のソースを探索中"
 
@@ -904,9 +883,6 @@ msgstr[0] "# 件の結果"
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
-msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr "これらのキーを使用できるのはあなただけです。保存後は再表示されません。"
-
 msgid "Unfollow"
 msgstr "フォロー解除"
 
@@ -948,9 +924,6 @@ msgstr "取引照会を 1 件実行中"
 msgid "Gas at most"
 msgstr "ガス上限"
 
-msgid "Loading…"
-msgstr "読み込み中…"
-
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"
 
@@ -981,9 +954,6 @@ msgstr "24時間取引量"
 
 msgid "Pin"
 msgstr "ピン留め"
-
-msgid "Could not load the form. Try again."
-msgstr "フォームを読み込めませんでした。もう一度お試しください。"
 
 msgid "Read File"
 msgstr "ファイルを読み取り"
@@ -1051,9 +1021,6 @@ msgstr "この機能を使用するには {sourceName} アカウントを接続�
 msgid "Share is coming soon."
 msgstr "共有機能は近日公開予定です。"
 
-msgid "Create an API key on OKX"
-msgstr "OKX で API キーを作成"
-
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
 
@@ -1081,9 +1048,6 @@ msgstr "マーケットを検索"
 
 msgid "Load Skill"
 msgstr "スキルを読み込み"
-
-msgid "Save"
-msgstr "保存"
 
 msgid "Polymarket"
 msgstr "Polymarket"

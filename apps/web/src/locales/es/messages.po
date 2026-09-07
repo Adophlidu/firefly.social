@@ -671,6 +671,9 @@ msgstr "No se detectó delito financiero."
 msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "Contraseña no válida. Asegúrese de que sea un número de 6 dígitos."
 
+msgid "Updated {updatedAt}"
+msgstr ""
+
 msgid "Props"
 msgstr "Mercados"
 
@@ -878,6 +881,9 @@ msgstr "No se pudo marcar la instantánea con Me gusta."
 
 msgid "Sticker"
 msgstr "Pegatina"
+
+msgid "API keys"
+msgstr ""
 
 msgid "Trying auto login..."
 msgstr "Intentando inicio de sesión automático..."
@@ -1152,6 +1158,9 @@ msgstr "Sin propietario oculto."
 msgid "Confirm"
 msgstr "Confirmar"
 
+msgid "Failed to load."
+msgstr ""
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} canales silenciados"
@@ -1237,6 +1246,9 @@ msgstr "Orb Móvil"
 
 msgid "The self-destruct function is not included. If there is a self-destruct function, the project owner may have the ability to destroy the contract."
 msgstr "La función de autodestrucción no está incluida. Si existe una función de autodestrucción, el propietario del proyecto puede tener la capacidad de destruir el contrato."
+
+msgid "{label} (optional)"
+msgstr ""
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "La función de acuñado es transparente o inexistente. Las funciones de acuñado ocultas pueden aumentar la cantidad de tokens en circulación y afectar el precio del token."
@@ -2685,6 +2697,9 @@ msgstr "Resolución"
 msgid "Show more"
 msgstr "Mostrar más"
 
+msgid "Could not save. Try again."
+msgstr ""
+
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
 
@@ -2976,6 +2991,9 @@ msgstr "RESPONDER a<0><1>@{0}</1></0>"
 msgid "Total Losses"
 msgstr "Pérdidas Totales"
 
+msgid "This service can't be configured here."
+msgstr ""
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "Seguir a {handleOrEnsOrAddress}"
 
@@ -3096,6 +3114,9 @@ msgstr "No se pudo silenciar a @{0} en {sourceName}."
 
 msgid "1H"
 msgstr "1H"
+
+msgid "Nothing to configure here."
+msgstr ""
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3588,6 +3609,9 @@ msgstr "No se pudo modificar la orden"
 
 msgid "Updating…"
 msgstr "Actualizando…"
+
+msgid "Connecting…"
+msgstr ""
 
 msgid "No GIFs found"
 msgstr "No se encontraron GIF"
@@ -4152,6 +4176,9 @@ msgstr "No se pudieron cargar los juegos"
 msgid "No financial crime involved."
 msgstr "No hay delitos financieros involucrados."
 
+msgid "OKX API FAQ"
+msgstr ""
+
 msgid "Sign Up"
 msgstr "Registrarse"
 
@@ -4217,6 +4244,9 @@ msgstr "Transacciones Darkweb encontradas."
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "Una cuenta de Firefly gestiona todas tus cuentas de redes sociales"
+
+msgid "Disconnecting…"
+msgstr ""
 
 msgid "Portfolio"
 msgstr "Portafolio"
@@ -4648,6 +4678,9 @@ msgstr "Poseedores de {homeLabel}"
 
 msgid "No trade records"
 msgstr "No hay registros de operaciones"
+
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr ""
 
 msgid "(Isolated)"
 msgstr "(Aislado)"
@@ -5481,6 +5514,9 @@ msgstr "Ganador del juego"
 msgctxt "GIF category"
 msgid "Party"
 msgstr "Fiesta"
+
+msgid "Create an API key on OKX"
+msgstr ""
 
 msgid "View on explorer"
 msgstr "Ver en el explorador"
@@ -6813,6 +6849,9 @@ msgstr "Para las posiciones aisladas, el margen incluye las pérdidas y ganancia
 
 msgid "2nd Half Totals"
 msgstr "Totales 2.ª parte"
+
+msgid "Could not disconnect. Try again."
+msgstr ""
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"

@@ -115,6 +115,24 @@ export function requestHostOpenHistory() {
 }
 
 /**
+ * Ask the host wrapper to open ITS OWN credential manager modal, rendered
+ * outside the iframe so its `fixed inset-0` backdrop covers the real browser
+ * viewport. The in-chat credential tool (a bind card) only opens this — the
+ * list / connect / disconnect UI all lives host-side. `provider` and
+ * `resumeCallback` come from the bind card: `resumeCallback` is the parked
+ * turn's one-time resume callback, passed back verbatim on connect so the
+ * agent resumes it. No-op outside an iframe: a standalone (non-embedded) load
+ * has no host to ask, so it wires no bind affordance at all.
+ */
+export function requestHostOpenCredentials(provider?: string, resumeCallback?: string) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage(
+        { source: 'firefly-chat', type: 'open-credentials', provider, resumeCallback },
+        window.location.origin,
+    );
+}
+
+/**
  * Tell the host history drawer whether this session is currently streaming
  * so its row can show a live indicator. Cleared on unmount / when the turn
  * settles. No-op outside an iframe.

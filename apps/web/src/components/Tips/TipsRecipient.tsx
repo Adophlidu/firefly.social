@@ -72,7 +72,9 @@ export const TipsRecipient = memo(function TipsRecipient() {
                     </div>
                 )}
             </div>
-            {recipientList.length > 1 ? <ChevronDownIcon width={18} height={18} className="shrink-0 text-main" /> : null}
+            {recipientList.length > 1 ? (
+                <ChevronDownIcon width={18} height={18} className="shrink-0 text-main" />
+            ) : null}
         </motion.div>
     );
 });

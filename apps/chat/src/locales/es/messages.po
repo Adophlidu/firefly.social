@@ -248,15 +248,9 @@ msgstr "Cargando detalles del token"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Resultado propuesto: {outcomeLabel}"
 
-msgid "{label} connected."
-msgstr "{label} conectado."
-
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
-
-msgid "{label} (optional)"
-msgstr "{label} (opcional)"
 
 msgid "Type something here..."
 msgstr "Escribe algo aquí..."
@@ -430,9 +424,6 @@ msgstr "No hay datos disponibles para mostrar."
 msgid "Feed"
 msgstr "Noticias"
 
-msgid "Cancel"
-msgstr "Cancelar"
-
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
 
@@ -515,9 +506,6 @@ msgstr "Pensamiento"
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
 
-msgid "Could not save. Try again."
-msgstr "No se pudo guardar. Inténtalo de nuevo."
-
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
 
@@ -574,9 +562,6 @@ msgstr "Consultó 1 mercado"
 
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
-
-msgid "This service can't be configured here."
-msgstr "Este servicio no se puede configurar aquí."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -712,9 +697,6 @@ msgstr "cadena {0}"
 msgid "Linked"
 msgstr "Vinculado"
 
-msgid "Saving…"
-msgstr "Guardando…"
-
 msgid "Queried {networks} social networks"
 msgstr "Consultó {networks} redes sociales"
 
@@ -829,9 +811,6 @@ msgstr[1] "# publicaciones de {label}"
 msgid "Sign Message"
 msgstr "Firmar mensaje"
 
-msgid "OKX API FAQ"
-msgstr "Preguntas frecuentes de la API de OKX"
-
 msgid "Exploring {count} sources"
 msgstr "Explorando {count} fuentes"
 
@@ -914,9 +893,6 @@ msgstr[1] "# resultados"
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
-msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr "Solo tú puedes usar estas claves. No se vuelven a mostrar una vez guardadas."
-
 msgid "Unfollow"
 msgstr "Dejar de seguir"
 
@@ -959,9 +935,6 @@ msgstr "Consultando 1 dato de trading"
 msgid "Gas at most"
 msgstr "Gas máximo"
 
-msgid "Loading…"
-msgstr "Cargando…"
-
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
 
@@ -992,9 +965,6 @@ msgstr "Vol 24h"
 
 msgid "Pin"
 msgstr "Fijar"
-
-msgid "Could not load the form. Try again."
-msgstr "No se pudo cargar el formulario. Inténtalo de nuevo."
 
 msgid "Read File"
 msgstr "Leer archivo"
@@ -1062,9 +1032,6 @@ msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
 msgid "Share is coming soon."
 msgstr "Compartir estará disponible próximamente."
 
-msgid "Create an API key on OKX"
-msgstr "Crear una clave API en OKX"
-
 msgid "View on explorer"
 msgstr "Ver en el explorador"
 
@@ -1092,9 +1059,6 @@ msgstr "Buscar mercados"
 
 msgid "Load Skill"
 msgstr "Cargar habilidad"
-
-msgid "Save"
-msgstr "Guardar"
 
 msgid "Polymarket"
 msgstr "Polymarket"
