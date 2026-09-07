@@ -59,7 +59,7 @@ const SEARCH_CITATION_PART: ChatMessagePart = {
     toolCallId: 'cite-search',
     toolName: 'web_search',
     state: 'output-available',
-    input: { query: 'Wenzhou air quality UV' },
+    input: { query: 'Shanghai air quality UV' },
     output: {
         results: [
             { url: 'https://airnow.gov/aqi', title: 'Air quality index' },
@@ -150,7 +150,7 @@ const SWITCHES: readonly ChatSnapshot[] = [
             {
                 id: 'user-1',
                 role: 'user',
-                parts: [{ type: 'text', text: '温州今天空气质量和紫外线怎么样？' }],
+                parts: [{ type: 'text', text: '上海今天空气质量和紫外线怎么样？' }],
             },
             assistant(
                 [
@@ -158,7 +158,7 @@ const SWITCHES: readonly ChatSnapshot[] = [
                     {
                         type: 'text',
                         state: 'done',
-                        text: `温州空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。${SEARCH_CITE}`,
+                        text: `上海空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。${SEARCH_CITE}`,
                     },
                 ],
                 'complete',
