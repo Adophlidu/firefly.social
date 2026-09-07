@@ -1,5 +1,6 @@
 'use client';
 
+import { BackButton } from '@dimensiondev/ui/BackButton';
 import { NotFound } from '@dimensiondev/ui/NotFound';
 import { memo } from 'react';
 
@@ -10,7 +11,7 @@ export const NotFoundDemo = memo(function NotFoundDemo() {
         <div className="relative flex min-h-80 w-full max-w-sm overflow-hidden rounded-2xl border border-secondaryLine">
             <NotFound
                 text="Nothing here."
-                header={{ backButton: <span className="text-sm text-second">‹</span>, title: 'Post' }}
+                header={{ backButton: <BackButton />, title: 'Post' }}
                 search={{ text: 'Search instead', href: '#search' }}
                 LinkComponent={DemoAnchor}
             />
