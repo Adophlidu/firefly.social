@@ -452,6 +452,9 @@ msgstr "Collecting"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Your recovery phrase is like a password, keep it secret."
 
+msgid "X login expired"
+msgstr "X login expired"
+
 msgid "Open"
 msgstr "Open"
 
@@ -796,6 +799,9 @@ msgstr "Search results could not be loaded."
 
 msgid "Club details"
 msgstr "Club details"
+
+msgid "Your X login has expired. Please sign in to X again."
+msgstr "Your X login has expired. Please sign in to X again."
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "The scheduled time has passed. Please reset."
@@ -2776,6 +2782,9 @@ msgstr "Rebounds"
 
 msgid "Esports Live"
 msgstr "Esports Live"
+
+msgid "Please sign in to X again."
+msgstr "Please sign in to X again."
 
 msgid "Create your Firefly Profile"
 msgstr "Create your Firefly Profile"

@@ -10,6 +10,7 @@ const IGNORED_ERROR_NAMES = [
     'FireflyUnauthorizedError', // Handled by the signed-out screen (global-error boundary)
     'SessionExpiredError', // Handled by session management
     'AccountSuspendedError', // Handled by SuspendedAccountFallback
+    'TwitterAppCredentialRevokedError', // Handled by checkTwitterAppCredentialError (re-login prompt)
 ];
 
 /**
@@ -31,9 +32,32 @@ function shouldReportQueryError(error: unknown): boolean {
     return true;
 }
 
+/**
+ * A dead X app key (the pre-OAuth2-migration client key that lost its paid plan)
+ * makes every X request fail with a "spend cap" style 403. Nudge the user to sign
+ * in to X again. `showToast` is false where the caller already surfaces its own
+ * message (mutation hooks). Lazy import keeps this central module cycle-free.
+ */
+function promptReloginOnRevokedTwitterCredential(error: unknown, showToast: boolean) {
+    if (
+        typeof window === 'undefined' ||
+        !(error instanceof Error) ||
+        error.name !== 'TwitterAppCredentialRevokedError'
+    ) {
+        return;
+    }
+    void import('#/providers/twitter/checkTwitterAppCredentialError.js')
+        .then((module) => module.checkTwitterAppCredentialError(error, { showToast }))
+        .catch(() => undefined);
+}
+
 function createQueryCache() {
     const cache = new QueryCache({
         onError: (error, query) => {
+            // Any X read (profile, timeline, mention card) can trip the dead app key.
+            // Reads have no other error surface here, so show the toast too.
+            promptReloginOnRevokedTwitterCredential(error, true);
+
             // Only report errors after initial success (reduces noise from expected failures)
             // If query has never succeeded, it might be a permission/auth issue that's expected
             if (query.state.dataUpdateCount === 0) {
@@ -83,6 +107,10 @@ function createQueryCache() {
 function createMutationCache() {
     const cache = new MutationCache({
         onError: (error, _variables, _context, mutation) => {
+            // Covers every X write (bookmark, mute, block, report, …), not just the
+            // few hooks patched directly. Mutation hooks already toast, so modal only.
+            promptReloginOnRevokedTwitterCredential(error, false);
+
             if (shouldReportQueryError(error)) {
                 captureException(ExceptionId.REACT_QUERY_ERROR, error, {
                     mutationKey: mutation.options.mutationKey

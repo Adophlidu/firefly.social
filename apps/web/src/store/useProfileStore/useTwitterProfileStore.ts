@@ -22,6 +22,10 @@ import {
     runTwitterAuthTransition,
     TwitterAuthTransitionSupersededError,
 } from '#/providers/twitter/AuthTransition.js';
+import {
+    checkTwitterAppCredentialError,
+    isTwitterAppCredentialRevokedError,
+} from '#/providers/twitter/checkTwitterAppCredentialError.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
@@ -110,11 +114,14 @@ const state = createProfileState(
                     return;
                 }
 
-                // AuthenticationError here means the profile check (getProfileById) rejected the
-                // stored X session as unauthorized — i.e. the session has simply expired. That's
-                // not an unexpected failure worth alarming the user with a generic error toast;
-                // just sign them out of the stale session quietly.
-                if (error instanceof AuthenticationError) {
+                // Both cases mean the stored X session is unusable and must be dropped:
+                // - AuthenticationError: getProfileById rejected the session as unauthorized,
+                //   i.e. it simply expired — sign out quietly, no alarming toast.
+                // - TwitterAppCredentialRevokedError: the post-migration app key lost its paid
+                //   plan, so the session can't recover on resume — sign out AND actively prompt
+                //   the user to sign in to X again.
+                const isRevokedAppCredential = isTwitterAppCredentialRevokedError(error);
+                if (error instanceof AuthenticationError || isRevokedAppCredential) {
                     state.clear();
                     twitterSessionHolder.clearSession();
                     void runInSafeAsync(() => runTwitterAuthCleanup(() => signOut({ redirect: false })), {
@@ -131,6 +138,7 @@ const state = createProfileState(
                                 op: 'logoutExpiredSession',
                             }),
                     });
+                    if (isRevokedAppCredential) checkTwitterAppCredentialError(error, { showToast: true });
                     return;
                 }
 

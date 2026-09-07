@@ -257,3 +257,17 @@ export class TweetUnavailableError extends Error {
     static message = "You're unable to view this Post because this account owner limits who can view their Posts.";
     override name = 'TweetUnavailableError';
 }
+
+/**
+ * The X (Twitter) API rejected the request because the app-level credentials
+ * are no longer valid — e.g. the pre-migration client key lost its paid plan
+ * and X now answers with "spend cap reached" / "client-not-enrolled". The stored
+ * session can't recover on its own; the user has to sign in to X again.
+ */
+export class TwitterAppCredentialRevokedError extends Error {
+    override name = 'TwitterAppCredentialRevokedError';
+
+    constructor(message?: string) {
+        super(message ?? 'Your X login is no longer valid. Please sign in to X again.');
+    }
+}

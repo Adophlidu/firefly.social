@@ -11,6 +11,7 @@ import { checkFarcasterInvalidSignerKey } from '#/providers/farcaster/checkFarca
 import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
 import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
 import { capturePostActionEvent } from '#/providers/telemetry/capturePostActionEvent.js';
+import { checkTwitterAppCredentialError } from '#/providers/twitter/checkTwitterAppCredentialError.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -82,6 +83,7 @@ export function useMirror(post: Post) {
                 }
 
                 checkFarcasterInvalidSignerKey(error);
+                checkTwitterAppCredentialError(error);
 
                 throw error;
             }

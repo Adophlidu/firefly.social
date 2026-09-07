@@ -450,6 +450,9 @@ msgstr "수집 중"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "복구 구문은 비밀번호와 같습니다. 반드시 비밀로 유지하세요."
 
+msgid "X login expired"
+msgstr "X 로그인 만료됨"
+
 msgid "Open"
 msgstr "열기"
 
@@ -791,6 +794,9 @@ msgstr "검색 결과를 불러올 수 없습니다."
 
 msgid "Club details"
 msgstr "클럽 상세"
+
+msgid "Your X login has expired. Please sign in to X again."
+msgstr "X 로그인이 만료되었습니다. 다시 X에 로그인해 주세요."
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "예약 시간이 지났습니다. 다시 설정해 주세요."
@@ -2762,6 +2768,9 @@ msgstr "리바운드"
 
 msgid "Esports Live"
 msgstr "e스포츠 라이브"
+
+msgid "Please sign in to X again."
+msgstr "다시 X에 로그인해 주세요."
 
 msgid "Create your Firefly Profile"
 msgstr "Firefly 프로필 만들기"

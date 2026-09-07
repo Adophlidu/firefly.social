@@ -9,6 +9,7 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useComeBack } from '#/hooks/useComeback.js';
 import { checkFarcasterInvalidSignerKey } from '#/providers/farcaster/checkFarcasterInvalidSignerKey.js';
 import { capturePostActionEvent } from '#/providers/telemetry/capturePostActionEvent.js';
+import { checkTwitterAppCredentialError } from '#/providers/twitter/checkTwitterAppCredentialError.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function useDeletePost(source: SocialSource) {
@@ -30,6 +31,7 @@ export function useDeletePost(source: SocialSource) {
             } catch (error) {
                 enqueueMessageFromError(error, t`Failed to delete post.`);
                 checkFarcasterInvalidSignerKey(error);
+                checkTwitterAppCredentialError(error);
                 throw error;
             }
         },

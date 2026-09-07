@@ -8,6 +8,7 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { checkFarcasterInvalidSignerKey } from '#/providers/farcaster/checkFarcasterInvalidSignerKey.js';
 import { captureProfileActionEvent } from '#/providers/telemetry/captureProfileActionEvent.js';
+import { checkTwitterAppCredentialError } from '#/providers/twitter/checkTwitterAppCredentialError.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function useToggleFollow(profile: Profile) {
@@ -56,6 +57,7 @@ export function useToggleFollow(profile: Profile) {
                 );
 
                 checkFarcasterInvalidSignerKey(error);
+                checkTwitterAppCredentialError(error);
 
                 throw error;
             }

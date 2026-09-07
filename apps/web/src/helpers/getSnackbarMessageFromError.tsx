@@ -8,7 +8,12 @@ import { first } from 'lodash-es';
 import { EstimateGasExecutionError } from 'viem';
 import { z } from 'zod';
 
-import { DecryptionError, FarcasterInvalidSignerKey, FetchError } from '#/constants/error.js';
+import {
+    DecryptionError,
+    FarcasterInvalidSignerKey,
+    FetchError,
+    TwitterAppCredentialRevokedError,
+} from '#/constants/error.js';
 import { getErrorMessageFromFetchError } from '#/helpers/getErrorMessageFromFetchError.js';
 import { isInsufficientGasError } from '#/helpers/isInsufficientGasError.js';
 
@@ -59,6 +64,15 @@ export function getErrorMessageFromError(error: unknown, fallback?: SnackbarMess
                         The signer is not authorized to perform the requested operation. Please approve again.
                     </Trans>
                 }
+            />
+        );
+    }
+
+    if (error instanceof TwitterAppCredentialRevokedError) {
+        return (
+            <SnackbarErrorMessage
+                title={<Trans>X login expired</Trans>}
+                message={<Trans>Please sign in to X again.</Trans>}
             />
         );
     }

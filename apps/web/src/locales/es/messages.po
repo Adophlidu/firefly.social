@@ -453,6 +453,9 @@ msgstr "Coleccionando"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Tu frase de recuperación es como una contraseña, mantenla en secreto."
 
+msgid "X login expired"
+msgstr "Sesión de X caducada"
+
 msgid "Open"
 msgstr "Abrir"
 
@@ -797,6 +800,9 @@ msgstr "No se pudieron cargar los resultados de la búsqueda."
 
 msgid "Club details"
 msgstr "Detalles del club"
+
+msgid "Your X login has expired. Please sign in to X again."
+msgstr "Tu sesión de X ha caducado. Vuelve a iniciar sesión en X."
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "La hora programada ha pasado. Por favor, restablezca."
@@ -2777,6 +2783,9 @@ msgstr "Rebotes"
 
 msgid "Esports Live"
 msgstr "Esports en vivo"
+
+msgid "Please sign in to X again."
+msgstr "Vuelve a iniciar sesión en X."
 
 msgid "Create your Firefly Profile"
 msgstr "Crea tu perfil de Firefly"

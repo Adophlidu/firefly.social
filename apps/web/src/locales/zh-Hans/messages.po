@@ -450,6 +450,9 @@ msgstr "收集中"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "你的助记词就像密码一样，请务必妥善保管并保持私密。"
 
+msgid "X login expired"
+msgstr "X 登录已过期"
+
 msgid "Open"
 msgstr "打开"
 
@@ -791,6 +794,9 @@ msgstr "搜索结果无法加载。"
 
 msgid "Club details"
 msgstr "圈子详情"
+
+msgid "Your X login has expired. Please sign in to X again."
+msgstr "你的 X 登录已过期，请重新登录 X。"
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "预定时间已过，请重新设置。"
@@ -2762,6 +2768,9 @@ msgstr "篮板"
 
 msgid "Esports Live"
 msgstr "电竞直播"
+
+msgid "Please sign in to X again."
+msgstr "请重新登录 X。"
 
 msgid "Create your Firefly Profile"
 msgstr "创建 Firefly 账户"
