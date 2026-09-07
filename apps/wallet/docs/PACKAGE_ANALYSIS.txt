@@ -608,7 +608,7 @@ Packages with Single Version
 *@lingui/cli@5.9.5
 *@lingui/conf@5.9.5
 *@lingui/core@5.9.5
- @lingui/format-po@5.9.5
+*@lingui/format-po@5.9.5
 *@lingui/format-po-gettext@5.9.5
  @lingui/loader@5.9.5
  @lingui/message-utils@5.9.5

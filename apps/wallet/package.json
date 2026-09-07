@@ -105,6 +105,7 @@
         "@lingui/cli": "^5.9.5",
         "@lingui/conf": "^5.9.5",
         "@lingui/core": "^5.9.5",
+        "@lingui/format-po": "^5.9.5",
         "@lingui/format-po-gettext": "^5.9.5",
         "@lingui/react": "^5.9.5",
         "@lingui/swc-plugin": "^5.9.5",

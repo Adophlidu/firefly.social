@@ -781,6 +781,9 @@ importers:
       '@lingui/core':
         specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
+      '@lingui/format-po':
+        specifier: ^5.9.5
+        version: 5.9.5(@typescript/typescript6@6.0.2)
       '@lingui/format-po-gettext':
         specifier: ^5.9.5
         version: 5.9.5(@typescript/typescript6@6.0.2)
@@ -29836,6 +29839,7 @@ time:
   '@lingui/conf@5.9.5': '2026-04-06T08:07:15.138Z'
   '@lingui/core@5.9.5': '2026-04-06T08:07:18.425Z'
   '@lingui/format-po-gettext@5.9.5': '2026-04-06T08:07:20.919Z'
+  '@lingui/format-po@5.9.5': '2026-04-06T08:07:18.382Z'
   '@lingui/loader@5.9.5': '2026-04-06T08:07:27.542Z'
   '@lingui/react@5.9.5': '2026-04-06T08:07:20.789Z'
   '@lingui/swc-plugin@5.11.0': '2026-02-10T08:44:30.174Z'
