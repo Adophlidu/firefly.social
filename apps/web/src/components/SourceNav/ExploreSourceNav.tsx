@@ -29,6 +29,11 @@ const exploreTokenChainList = [
         name: 'Solana',
     },
     {
+        id: robinhood.id,
+        networkType: NetworkType.Ethereum,
+        name: 'Robinhood',
+    },
+    {
         id: bsc.id,
         networkType: NetworkType.Ethereum,
         name: 'BSC',
@@ -37,11 +42,6 @@ const exploreTokenChainList = [
         id: base.id,
         networkType: NetworkType.Ethereum,
         name: base.name,
-    },
-    {
-        id: robinhood.id,
-        networkType: NetworkType.Ethereum,
-        name: 'Robinhood',
     },
 ];
 

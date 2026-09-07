@@ -15,7 +15,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useLocation, useNavigate, useSearch } from '@tanstack/react-router';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
@@ -449,6 +449,30 @@ export function SelectTokenPage() {
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [showChainMenu]);
+
+    // Cap the chain dropdown to the space actually visible below (or above) its
+    // anchor. The static max-h-[70vh] lets the menu run past the viewport when
+    // the anchor sits low in a tall viewport — the content then never overflows
+    // the menu itself, and the page shell (h-screen overflow-hidden) never
+    // scrolls, leaving the tail chains unreachable.
+    const [chainMenuStyle, setChainMenuStyle] = useState<CSSProperties>();
+    useLayoutEffect(() => {
+        if (!showChainMenu || !chainMenuRef.current) return;
+
+        const anchor = chainMenuRef.current.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - anchor.bottom - 8;
+        if (spaceBelow >= 240) {
+            setChainMenuStyle({ maxHeight: Math.min(spaceBelow, Math.round(window.innerHeight * 0.7)) });
+        } else {
+            setChainMenuStyle({
+                top: 'auto',
+                bottom: '100%',
+                marginTop: 0,
+                marginBottom: 4,
+                maxHeight: Math.max(anchor.top - 8, 240),
+            });
+        }
+    }, [showChainMenu, isTokenizedStockCategory]);
     // Scroll to selected chain button when selectedChainId changes
     useEffect(() => {
         if (!scrollRef.current) return;
@@ -555,7 +579,10 @@ export function SelectTokenPage() {
                                 networkMenuOpen={showChainMenu}
                             />
                             {showChainMenu ? (
-                                <div className="no-scrollbar absolute right-4 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]">
+                                <div
+                                    className="no-scrollbar absolute right-4 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]"
+                                    style={chainMenuStyle}
+                                >
                                     <button
                                         type="button"
                                         className="flex w-full items-center gap-2 px-4 py-[11px] text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
@@ -642,7 +669,10 @@ export function SelectTokenPage() {
                                     <GlobeIcon className="size-5" aria-hidden />
                                 </button>
                                 {showChainMenu ? (
-                                    <div className="no-scrollbar absolute right-0 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]">
+                                    <div
+                                        className="no-scrollbar absolute right-0 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]"
+                                        style={chainMenuStyle}
+                                    >
                                         <button
                                             type="button"
                                             className="flex w-full items-center gap-2 px-4 py-[11px] text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"

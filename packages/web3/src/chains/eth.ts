@@ -66,6 +66,7 @@ export const chains = [
  */
 export const visibleChains = [
     mainnet,
+    robinhood,
     base,
     bsc,
     optimism,
@@ -78,7 +79,6 @@ export const visibleChains = [
     zkSync,
     celo,
     plasma,
-    robinhood,
 ] as const satisfies ReadonlyArray<(typeof chains)[number]>;
 
 /**
@@ -86,6 +86,7 @@ export const visibleChains = [
  */
 export const privyVisibleChains = [
     mainnet,
+    robinhood,
     base,
     bsc,
     optimism,
@@ -95,7 +96,6 @@ export const privyVisibleChains = [
     zkSync,
     celo,
     plasma,
-    robinhood,
 ] as const satisfies ReadonlyArray<(typeof chains)[number]>;
 
 export const ETHEREUM_CHAIN_IDS = chains.map((x) => x.id);

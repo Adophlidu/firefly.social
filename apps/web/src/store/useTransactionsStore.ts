@@ -27,6 +27,11 @@ export const chainsList = [
         name: 'Solana',
     },
     {
+        id: robinhood.id,
+        networkType: NetworkType.Ethereum,
+        name: 'Robinhood',
+    },
+    {
         id: bsc.id,
         networkType: NetworkType.Ethereum,
         name: bsc.name,
@@ -50,11 +55,6 @@ export const chainsList = [
         id: polygon.id,
         networkType: NetworkType.Ethereum,
         name: polygon.name,
-    },
-    {
-        id: robinhood.id,
-        networkType: NetworkType.Ethereum,
-        name: 'Robinhood',
     },
 ];
 
