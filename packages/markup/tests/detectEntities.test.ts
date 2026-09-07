@@ -1,11 +1,14 @@
 import { Source } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { ALL_ENTITIES, detectEntities } from '#/detectEntities.js';
+import { ALL_ENTITIES, DEFAULT_ENABLED, detectEntities } from '#/detectEntities.js';
 import { parseMarkdown } from '#/parseMarkdown.js';
 import { parsePlaintext } from '#/parsePlaintext.js';
 import { type EntityInline, type Inline, isEntityInline } from '#/schema.js';
 import { FARCASTER_KNOWN_MENTIONS, FARCASTER_POST, SNAPSHOT_BODY } from './fixtures.js';
+
+const detect = (text: string, options: Parameters<typeof detectEntities>[1] = { enabled: ALL_ENTITIES }) =>
+    entitiesOf(detectEntities(parsePlaintext(text), options));
 
 function entitiesOf(doc: { blocks: unknown[] }): EntityInline[] {
     const out: EntityInline[] = [];
@@ -120,5 +123,133 @@ describe('detectEntities — priority + overlap', () => {
         });
         const twice = detectEntities(once, { source: Source.Farcaster, enabled: ALL_ENTITIES });
         expect(twice).toEqual(once);
+    });
+});
+
+describe('detectEntities — `enabled` scopes what gets detected (per-surface config)', () => {
+    const text = 'gm @alice see $OP and #build at t.co/x9 or 0x1234567890abcdef1234567890abcdef12345678';
+
+    it('DEFAULT_ENABLED skips cashtag and address (safe for long-form prose)', () => {
+        expect(DEFAULT_ENABLED).not.toContain('cashtag');
+        expect(DEFAULT_ENABLED).not.toContain('address');
+        const kinds = detect(text, { source: Source.Farcaster, enabled: DEFAULT_ENABLED }).map((e) => e.type);
+        expect(kinds).not.toContain('cashtag');
+        expect(kinds).not.toContain('address');
+        expect(kinds).toEqual(expect.arrayContaining(['mention', 'hashtag', 'url']));
+    });
+
+    it('ALL_ENTITIES adds cashtag + address', () => {
+        const kinds = detect(text, { source: Source.Farcaster, enabled: ALL_ENTITIES }).map((e) => e.type);
+        expect(kinds).toEqual(expect.arrayContaining(['cashtag', 'address']));
+    });
+
+    it('an explicit single-kind set detects only that kind', () => {
+        const kinds = detect(text, { source: Source.Farcaster, enabled: ['url'] }).map((e) => e.type);
+        expect(new Set(kinds)).toEqual(new Set(['url']));
+    });
+
+    it('an empty enabled set returns the document untouched', () => {
+        const doc = parsePlaintext(text);
+        expect(detectEntities(doc, { enabled: [] })).toBe(doc);
+    });
+
+    it('leaves entity-free text structurally identical', () => {
+        const doc = parsePlaintext('just some plain words here');
+        expect(detectEntities(doc, { enabled: ALL_ENTITIES })).toEqual(doc);
+    });
+});
+
+describe('detectEntities — address / email / t.co', () => {
+    it('detects a 40-hex EVM address, not a 39-hex string', () => {
+        const [evm] = detect('send to 0x1234567890abcdef1234567890abcdef12345678 now');
+        expect(evm).toMatchObject({ type: 'address', chain: 'evm' });
+        expect(detect('short 0x1234567890abcdef1234567890abcdef1234567 x')).toHaveLength(0);
+    });
+
+    it('EVM wins the overlap against the Solana base58 pattern', () => {
+        const ents = detect('0x1234567890abcdef1234567890abcdef12345678');
+        expect(ents).toHaveLength(1);
+        expect(ents[0]).toMatchObject({ type: 'address', chain: 'evm' });
+    });
+
+    it('detects a Solana-style base58 address only under ALL_ENTITIES', () => {
+        const addr = '4Nd1mScGScSpUnPsQXu3o6i8U2FhXhVe6mYcP9xkA1bC';
+        expect(detect(`pay ${addr} today`)[0]).toMatchObject({ type: 'address', chain: 'solana' });
+        expect(detect(`pay ${addr} today`, { enabled: DEFAULT_ENABLED })).toHaveLength(0);
+    });
+
+    it('detects an email', () => {
+        expect(detect('reach me at hello@example.com anytime')[0]).toMatchObject({
+            type: 'email',
+            value: 'hello@example.com',
+        });
+    });
+
+    it('collapses a t.co link into a single url entity (no double match with URL_REGEX)', () => {
+        const ents = detect('read t.co/abc123 later');
+        expect(ents).toHaveLength(1);
+        expect(ents[0]).toMatchObject({ type: 'url', raw: 't.co/abc123' });
+    });
+});
+
+describe('detectEntities — mention resolution', () => {
+    it('falls back to the regex when there is no known-mention list', () => {
+        const [mention] = detect('hi @alice', { source: Source.Farcaster });
+        expect(mention).toMatchObject({ type: 'mention', handle: 'alice', profileId: null, source: Source.Farcaster });
+    });
+
+    it('uses the source-specific mention pattern', () => {
+        // Twitter: no dots, max 15 chars
+        expect(detect('@abcdefghijklmnopqrstuvwxyz', { source: Source.Twitter })[0]).toMatchObject({
+            handle: 'abcdefghijklmno',
+        });
+        expect(detect('@handle.eth', { source: Source.Twitter })[0]).toMatchObject({ handle: 'handle' });
+        // default: keeps the dotted handle whole
+        expect(detect('@handle.eth')[0]).toMatchObject({ handle: 'handle.eth' });
+    });
+
+    it('matches a known mention by its fullHandle', () => {
+        const [mention] = detect('gm @lens/stani', {
+            source: Source.Lens,
+            knownMentions: [{ handle: 'stani', fullHandle: 'lens/stani', profileId: '5', source: Source.Lens }],
+        });
+        expect(mention).toMatchObject({ type: 'mention', handle: 'stani', profileId: '5' });
+    });
+
+    it('keeps adjacent mentions separate with the whitespace between them', () => {
+        const doc = detectEntities(parsePlaintext('@dwr.eth @v'), {
+            source: Source.Farcaster,
+            knownMentions: FARCASTER_KNOWN_MENTIONS,
+            enabled: ALL_ENTITIES,
+        });
+        const kinds = (doc.blocks[0] as { children: Inline[] }).children.map((c) => c.type);
+        expect(kinds).toEqual(['mention', 'text', 'mention']);
+    });
+});
+
+describe('detectEntities — recursion into emphasis / strong', () => {
+    it('detects an entity inside **strong**', () => {
+        const doc = detectEntities(parseMarkdown('shoutout **@dwr.eth** today'), {
+            source: Source.Farcaster,
+            enabled: ALL_ENTITIES,
+        });
+        const para = doc.blocks[0] as { children: Inline[] };
+        const strong = para.children.find((c) => c.type === 'strong') as { children: Inline[] };
+        expect(strong.children[0]).toMatchObject({ type: 'mention', handle: 'dwr.eth' });
+    });
+
+    it('detects an entity inside *emphasis* but not inside `code`', () => {
+        const emph = detectEntities(parseMarkdown('*$OP* to the moon'), { enabled: ALL_ENTITIES });
+        expect(JSON.stringify(emph)).toContain('"cashtag"');
+
+        const code = detectEntities(parseMarkdown('run `buy $OP`'), { enabled: ALL_ENTITIES });
+        expect(JSON.stringify(code)).not.toContain('"cashtag"');
+    });
+});
+
+describe('detectEntities — hashtag rules', () => {
+    it('rejects an all-numeric hashtag, keeps an alphanumeric one', () => {
+        expect(detect('gm #2024 season')).toHaveLength(0);
+        expect(detect('gm #q4 season')[0]).toMatchObject({ type: 'hashtag', tag: 'q4' });
     });
 });

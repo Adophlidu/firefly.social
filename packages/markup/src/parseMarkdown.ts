@@ -183,7 +183,11 @@ function mapBlocks(nodes: BlockContent[] | RootContent[], defs: Map<string, Defi
  */
 export function parseMarkdown(source: string, options: ParseMarkdownOptions = {}): Document {
     const input = options.preprocess ? options.preprocess(source) : source;
-    const tree = processor(options).parse(input) as Root;
+    const proc = processor(options);
+    // `.parse()` runs syntax extensions (GFM tables etc.); `.runSync()` applies
+    // mdast transformers — `remark-breaks` is one, so `hardBreaks` needs it.
+    const parsed = proc.parse(input);
+    const tree = (options.hardBreaks ? proc.runSync(parsed) : parsed) as Root;
     const defs = collectDefinitions(tree);
     return { blocks: mapBlocks(tree.children, defs) };
 }

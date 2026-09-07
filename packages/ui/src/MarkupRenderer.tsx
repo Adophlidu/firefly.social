@@ -9,7 +9,6 @@ import type {
     ListItemBlock,
     TableBlock,
 } from '@dimensiondev/markup';
-import { classNames } from '@dimensiondev/utils/classNames';
 import { Fragment, memo, type ReactNode, useMemo } from 'react';
 
 import { type MarkupServices, useMarkupServices } from '#/markupServices.js';
@@ -216,7 +215,7 @@ export const MarkupRenderer = memo<MarkupRendererProps>(function MarkupRenderer(
     const services = useMarkupServices();
     const allowed = useMemo(() => new Set(allow ?? ALL_BLOCKS), [allow]);
     return (
-        <div className={classNames(className)}>
+        <div className={className}>
             {document.blocks
                 .filter((block) => allowed.has(block.type))
                 .map((block, i) => renderBlock(block, i, services))}

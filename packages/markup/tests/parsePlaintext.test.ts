@@ -37,3 +37,29 @@ describe('parsePlaintext — Farcaster post', () => {
         expect(parsePlaintext('   \n  ')).toEqual({ blocks: [] });
     });
 });
+
+describe('parsePlaintext — normalization', () => {
+    it('normalizes CRLF to a single hard break', () => {
+        const doc = parsePlaintext('a\r\nb');
+        expect(doc.blocks).toHaveLength(1);
+        expect((doc.blocks[0] as { children: Array<{ type: string }> }).children.map((c) => c.type)).toEqual([
+            'text',
+            'break',
+            'text',
+        ]);
+    });
+
+    it('collapses 3+ blank lines to one paragraph break (no empty paragraphs)', () => {
+        const doc = parsePlaintext('a\n\n\n\n\nb');
+        expect(doc.blocks).toHaveLength(2);
+        expect(doc.blocks.every((b) => (b as { children: unknown[] }).children.length > 0)).toBe(true);
+    });
+
+    it('strips trailing whitespace from each line', () => {
+        const doc = parsePlaintext('hello   \nworld\t');
+        const texts = (doc.blocks[0] as { children: Array<{ type: string; value?: string }> }).children
+            .filter((c) => c.type === 'text')
+            .map((c) => c.value);
+        expect(texts).toEqual(['hello', 'world']);
+    });
+});

@@ -58,7 +58,7 @@ export const ALL_ENTITIES: readonly EntityKind[] = [
  * apps/web's Markup.tsx — when two patterns match overlapping spans, the earlier
  * kind in this list wins.
  */
-const PRIORITY: EntityKind[] = ['mention', 'url', 'email', 'cashtag', 'channel', 'hashtag', 'address'];
+const PRIORITY: EntityKind[] = ['mention', 'email', 'url', 'cashtag', 'channel', 'hashtag', 'address'];
 
 interface RawMatch {
     start: number;
@@ -128,13 +128,20 @@ function collectMatches(
     };
 
     if (enabled.has('mention')) {
-        run(mentionRegex(source), 'mention', (raw) => ({
-            type: 'mention',
-            handle: raw.replace(/^@/, ''),
-            source,
-            profileId: null,
-            raw,
-        }));
+        // `boundary: true` — a bare `@x` is only a mention at string-start or after
+        // whitespace; `foo@bar.com` is an email, never a mention.
+        run(
+            mentionRegex(source),
+            'mention',
+            (raw) => ({
+                type: 'mention',
+                handle: raw.replace(/^@/, ''),
+                source,
+                profileId: null,
+                raw,
+            }),
+            { boundary: true },
+        );
     }
     run(TCO_URL_REGEX, 'url', (raw) => ({ type: 'url', href: raw, raw }));
     run(URL_REGEX, 'url', (raw) => ({ type: 'url', href: raw, raw }));

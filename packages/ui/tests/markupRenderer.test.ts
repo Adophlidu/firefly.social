@@ -8,8 +8,23 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { MarkupRenderer, type MarkupRendererProps } from '#/MarkupRenderer.js';
+import { type MarkupServices, MarkupServicesProvider } from '#/markupServices.js';
 
 const html = (props: MarkupRendererProps) => renderToStaticMarkup(createElement(MarkupRenderer, props));
+
+const htmlWith = (services: Partial<MarkupServices>, props: MarkupRendererProps) =>
+    renderToStaticMarkup(
+        createElement(
+            MarkupServicesProvider,
+            {
+                value: {
+                    LinkComponent: ({ href, children }) => createElement('a', { href, 'data-svc': '1' }, children),
+                    ...services,
+                } as MarkupServices,
+            },
+            createElement(MarkupRenderer, props),
+        ),
+    );
 
 const SNAPSHOT_BODY = `# FIP-42
 
@@ -81,5 +96,60 @@ describe('MarkupRenderer — plaintext post (same renderer)', () => {
 
     it('shows the entity chips', () => {
         for (const chip of ['@dwr.eth', '$OP', '/founders', '#onchain']) expect(out).toContain(chip);
+    });
+});
+
+describe('MarkupRenderer — MarkupServices injection', () => {
+    const post = detectEntities(parsePlaintext('gm @dwr.eth see t.co/x9'), {
+        source: Source.Farcaster,
+        knownMentions: [{ handle: 'dwr.eth', profileId: '3', source: Source.Farcaster }],
+        enabled: ALL_ENTITIES,
+    });
+
+    it('uses an injected renderMention instead of the plain-text fallback', () => {
+        const out = htmlWith(
+            { renderMention: (m) => createElement('span', { 'data-mention': m.profileId }, `@${m.handle}`) },
+            { document: post },
+        );
+        expect(out).toContain('data-mention="3"');
+    });
+
+    it('routes every link through the injected LinkComponent', () => {
+        const out = htmlWith({}, { document: post });
+        expect(out).toMatch(/<a[^>]+data-svc="1"[^>]*>t\.co\/x9<\/a>/);
+    });
+
+    it('rewrites a url href through resolveUrl', () => {
+        const out = htmlWith(
+            { resolveUrl: (u) => (u.raw.startsWith('t.co/') ? 'https://real.example/full' : u.href) },
+            { document: post },
+        );
+        expect(out).toContain('href="https://real.example/full"');
+    });
+
+    it('falls back to plain styled text when no entity renderer is provided', () => {
+        const out = html({ document: post });
+        expect(out).toContain('<span class="text-highlight">@dwr.eth</span>');
+    });
+});
+
+describe('MarkupRenderer — inline + block variants', () => {
+    it('renders strikethrough as <del> and an inline image as <img>', () => {
+        const out = html({ document: parseMarkdown('~~old~~ text ![a](https://img.example/z.png) end') });
+        expect(out).toContain('<del>old</del>');
+        expect(out).toMatch(/<img[^>]+src="https:\/\/img\.example\/z\.png"/);
+    });
+
+    it('nests an <ol>/<ul> inside its parent <li>', () => {
+        const out = html({ document: parseMarkdown('- top\n    1. nested one\n    2. nested two') });
+        expect(out).toMatch(/<li>[^]*<ol[^]*<\/ol>[^]*<\/li>/);
+    });
+
+    it('renders an empty document to an empty container', () => {
+        expect(html({ document: { blocks: [] } })).toBe('<div></div>');
+    });
+
+    it('applies the className prop to the container', () => {
+        expect(html({ document: { blocks: [] }, className: 'markup' })).toBe('<div class="markup"></div>');
     });
 });
