@@ -7,7 +7,6 @@ import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
@@ -255,20 +254,6 @@ import { Link } from '#/components/Link.js';
 
 <CollapsedContent isQuote={false} />
 <CollapsedContent isQuote={false} authorMuted />`,
-                },
-            ],
-        },
-        {
-            slug: 'no-available-wallet',
-            title: 'No Available Wallet',
-            description:
-                'Live @dimensiondev/ui/NoAvailableWallet — empty state shown in the tips modal when no wallet is available.',
-            examples: [
-                {
-                    render: <NoAvailableWallet />,
-                    usage: `import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
-
-<NoAvailableWallet />`,
                 },
             ],
         },

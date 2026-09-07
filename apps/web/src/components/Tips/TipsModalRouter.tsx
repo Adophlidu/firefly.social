@@ -1,7 +1,6 @@
 'use client';
 
 import { Loading } from '@dimensiondev/ui/Loading';
-import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
 import { Trans } from '@lingui/react/macro';
 import {
     createMemoryHistory,
@@ -13,6 +12,7 @@ import {
 import { first } from 'lodash-es';
 import { memo, useEffect, useMemo } from 'react';
 
+import { NoAvailableWallet } from '#/components/Tips/NoAvailableWallet.js';
 import {
     CloseTipsOnSuccessContext,
     OpenTipsModalContext,
