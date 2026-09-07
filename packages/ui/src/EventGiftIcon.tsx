@@ -60,6 +60,10 @@ export const EventGiftIcon = memo(function EventGiftIcon({ size = 20, className,
                 <path d="M6.1 6 4.1 5.1" />
                 <path d="M13.9 6 15.9 5.1" />
             </g>
+            <g className="egi-box">
+                <path d="M4.75 9.25v5.5a2 2 0 0 0 2 2h6.5a2 2 0 0 0 2-2V9.25" />
+                <path d="M10 9.25v7.25" />
+            </g>
             <g className="egi-confetti egi-confetti-1">
                 <rect x="6.1" y="4.2" width="1.5" height="1.5" rx="0.3" transform="rotate(20 6.85 4.95)" />
             </g>
@@ -68,10 +72,6 @@ export const EventGiftIcon = memo(function EventGiftIcon({ size = 20, className,
             </g>
             <g className="egi-confetti egi-confetti-3">
                 <path d="M9.2 3.8 10 3 10.8 3.8" />
-            </g>
-            <g className="egi-box">
-                <path d="M4.75 9.25v5.5a2 2 0 0 0 2 2h6.5a2 2 0 0 0 2-2V9.25" />
-                <path d="M10 9.25v7.25" />
             </g>
             <g className="egi-lid">
                 <rect x="2.75" y="6.25" width="14.5" height="3" rx="1" />
