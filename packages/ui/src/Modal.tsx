@@ -4,7 +4,7 @@ import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, memo, type MouseEvent, type ReactNode, useEffect, useRef } from 'react';
+import { Fragment, memo, type MouseEvent, type ReactNode, useRef } from 'react';
 
 function stopPropagation(event: MouseEvent) {
     event.stopPropagation();
@@ -53,23 +53,6 @@ export const Modal = memo(function Modal({
     panelClassName,
 }: ModalProps) {
     const ref = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        if (!open) return;
-
-        const scrollY = window.scrollY;
-
-        document.body.style.position = 'fixed';
-        document.body.style.top = `-${scrollY}px`;
-        document.body.style.width = '100%';
-
-        return () => {
-            document.body.style.position = '';
-            document.body.style.top = '';
-            document.body.style.width = '';
-            window.scrollTo(0, scrollY);
-        };
-    }, [open]);
 
     return (
         <Transition appear show={open} as={Fragment}>
