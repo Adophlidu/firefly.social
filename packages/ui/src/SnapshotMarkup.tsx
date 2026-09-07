@@ -6,11 +6,11 @@ import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
 import linkifyRegex from 'remark-linkify-regex';
 
-import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
-import { ImageAsset } from '#/components/Posts/ImageAsset.js';
-import { BIO_TWITTER_PROFILE_REGEX, MENTION_REGEX, SYMBOL_REGEX, URL_REGEX } from '#/constants/regexp.js';
-import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
-import type { Pluggable } from '#/types/utility.js';
+import { HashTagLink } from '#/markup/HashTagLink.js';
+import { BIO_TWITTER_PROFILE_REGEX, MENTION_REGEX, SYMBOL_REGEX, URL_REGEX } from '#/markup/regexp.js';
+import { sanitizeDStorageUrl } from '#/sanitizeDStorageUrl.js';
+
+type Pluggable = NonNullable<Options['remarkPlugins']>[number];
 
 const PLUGINS: Pluggable[] = [
     remarkGfm,
@@ -22,11 +22,21 @@ const PLUGINS: Pluggable[] = [
     linkifyRegex(URL_REGEX),
 ];
 
-const img = (props: React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>) => {
-    const propsSrc = props.src as string; // FIXME: blob URL issue
-    const src = sanitizeDStorageUrl(propsSrc, SNAPSHOT_IPFS_GATEWAY_URL);
-    return <ImageAsset {...props} src={src} alt={src} width={1000} height={1000} />;
-};
+function Img({ src, alt, node: _node, ...props }: ComponentPropsWithoutRef<'img'> & ExtraProps) {
+    const href = sanitizeDStorageUrl(typeof src === 'string' ? src : '', SNAPSHOT_IPFS_GATEWAY_URL);
+    return (
+        // Remote markdown images are not on Next's allowlist.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            {...props}
+            src={href}
+            alt={alt ?? ''}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+        />
+    );
+}
 
 function Table({ children, node: _node, ...props }: ComponentPropsWithoutRef<'table'> & ExtraProps) {
     return (
@@ -36,6 +46,11 @@ function Table({ children, node: _node, ...props }: ComponentPropsWithoutRef<'ta
     );
 }
 
+/**
+ * Markdown body for a Snapshot proposal. GitHub Flavored Markdown plus single-newline
+ * line breaks, mention / $symbol / #hashtag / URL linkification, dStorage-gateway image
+ * rewriting, and a horizontally scrollable table wrapper.
+ */
 export const SnapshotMarkup: ComponentType<Options> = memo<Options>(function SnapshotMarkup({ children, ...rest }) {
     return (
         <ReactMarkdown
@@ -43,7 +58,7 @@ export const SnapshotMarkup: ComponentType<Options> = memo<Options>(function Sna
             className={classNames('snapshot-markup', rest.className)}
             remarkPlugins={PLUGINS}
             components={{
-                img,
+                img: Img,
                 table: Table,
                 ...rest.components,
             }}

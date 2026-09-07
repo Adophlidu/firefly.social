@@ -1,10 +1,9 @@
 /// @vitest-environment jsdom
 
+import { SnapshotMarkup } from '@dimensiondev/ui/SnapshotMarkup';
 import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test } from 'vitest';
-
-import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
 
 afterEach(cleanup);
 

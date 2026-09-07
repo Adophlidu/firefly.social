@@ -1,0 +1,121 @@
+/*
+ * Block styles for a rendered Snapshot proposal body (`.snapshot-markup`).
+ * Deliberate duplicate of the same rules in apps/web/src/app/globals.css — apps/web
+ * keeps its copy for runtime, this one lets apps/ui render the catalog demo faithfully.
+ * Keep the two in sync (mirrors the packages/ui/src/calendar/CalendarCard.css pattern).
+ */
+
+.snapshot-markup p,
+.snapshot-markup ul,
+.snapshot-markup ol,
+.snapshot-markup blockquote {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.snapshot-markup > *:first-child {
+    margin-top: 0;
+}
+
+.snapshot-markup > *:last-child {
+    margin-bottom: 0;
+}
+
+.snapshot-markup ol {
+    list-style: decimal outside;
+    padding-left: 1.5rem;
+}
+
+.snapshot-markup ul {
+    list-style: disc outside;
+    padding-left: 1.5rem;
+}
+
+/* loose lists wrap each item's text in a <p>; keep it tight to the bullet */
+.snapshot-markup li > p {
+    margin: 0;
+}
+
+.snapshot-markup li + li {
+    margin-top: 0.25rem;
+}
+
+.snapshot-markup li > ul,
+.snapshot-markup li > ol {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+}
+
+.snapshot-markup h1,
+.snapshot-markup h2,
+.snapshot-markup h3,
+.snapshot-markup h4,
+.snapshot-markup h5,
+.snapshot-markup h6 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+    color: rgb(var(--color-main));
+}
+
+.snapshot-markup h1:first-child,
+.snapshot-markup h2:first-child,
+.snapshot-markup h3:first-child,
+.snapshot-markup h4:first-child,
+.snapshot-markup h5:first-child,
+.snapshot-markup h6:first-child {
+    margin-top: 0;
+}
+
+.snapshot-markup table {
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    width: 100%;
+}
+
+.snapshot-markup th,
+.snapshot-markup td {
+    border: 1px solid var(--color-line2);
+    padding: 6px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.snapshot-markup th {
+    color: rgb(var(--color-main));
+    font-weight: 600;
+}
+
+.snapshot-markup code {
+    font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+.snapshot-markup :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--color-light-bg);
+    color: rgb(var(--color-main));
+}
+
+.snapshot-markup pre {
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--color-light-bg);
+    font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+.snapshot-markup pre code {
+    display: block;
+    padding: 0;
+    background: transparent;
+    font-size: inherit;
+    white-space: pre;
+    word-break: normal;
+}
