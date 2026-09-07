@@ -19,6 +19,7 @@
         "./calendar/CalendarCard.css": "./src/calendar/CalendarCard.css",
         "./Tooltip.css": "./src/Tooltip.css",
         "./FootballLoading.css": "./src/FootballLoading.css",
+        "./ArticleMarkup.css": "./src/ArticleMarkup.css",
         "./ShareButtonWithAnimation.css": "./src/ShareButtonWithAnimation.css",
         "./SnapshotMarkup.css": "./src/SnapshotMarkup.css",
         "./ThinkingIndicator.css": "./src/ThinkingIndicator.css",
@@ -190,6 +191,7 @@
         "remark-gfm": "^4.0.1",
         "remark-linkify-regex": "^1.2.1",
         "remark-parse": "^11.0.0",
+        "strip-markdown": "^6.0.0",
         "unified": "^11.0.5",
         "unist-util-flatmap": "^1.0.0"
     },

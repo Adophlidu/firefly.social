@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { describe, expect, test } from 'vitest';
 
-import { isBlankMarkupChildren, isStandaloneStrongChildren } from '#/helpers/articleMarkupParagraph.js';
+import { isBlankMarkupChildren, isStandaloneStrongChildren } from '#/markup/articleParagraph.js';
 
 describe('isBlankMarkupChildren', () => {
     test('treats empty, whitespace, nbsp, and br-only children as blank', () => {

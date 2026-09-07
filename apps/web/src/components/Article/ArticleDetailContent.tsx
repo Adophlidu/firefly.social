@@ -154,7 +154,7 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
                     <ArticleMarkup
                         linkProps={{ sourceLink: article.origin }}
                         className="markup linkify break-words text-medium"
-                        imageProps={{ disableLoadHandler: true, style: { objectFit: 'cover' } }}
+                        imageProps={{ style: { objectFit: 'cover' } }}
                     >
                         {article.content}
                     </ArticleMarkup>

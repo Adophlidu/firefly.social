@@ -1,46 +1,28 @@
 'use client';
 
 import { AttachmentType, Source } from '@dimensiondev/enums';
-import { remarkCjkFriendlyStrong } from '@dimensiondev/ui/cjkFriendlyStrong';
-import { Code } from '@dimensiondev/ui/Code';
-import { classNames } from '@dimensiondev/utils/classNames';
-import { trimifyPost } from '@dimensiondev/utils/trimify';
-import { type ComponentPropsWithoutRef, memo, useRef } from 'react';
-import ReactMarkdown, { type ExtraProps, type Options as ReactMarkdownOptions } from 'react-markdown';
-import remarkBreaks from 'remark-breaks';
-import linkifyRegex from 'remark-linkify-regex';
-import stripMarkdown from 'strip-markdown';
+import {
+    ArticleMarkup as ArticleMarkupCore,
+    type ArticleMarkupProps as ArticleMarkupCoreProps,
+} from '@dimensiondev/ui/ArticleMarkup';
+import { type ComponentPropsWithoutRef, memo } from 'react';
+import type { ExtraProps } from 'react-markdown';
 
 import { Link } from '#/components/Link.js';
 import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
 import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
-import { ImageAsset, type ImageAssetProps } from '#/components/Posts/ImageAsset.js';
-import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, URL_REGEX } from '#/constants/regexp.js';
 import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
-import { isBlankMarkupChildren, isStandaloneStrongChildren } from '#/helpers/articleMarkupParagraph.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
-import { unescapeEscapedMarkdownStrong } from '#/helpers/unescapeEscapedMarkdownStrong.js';
-import type { Pluggable } from '#/types/utility.js';
 
-const PLUGINS: Pluggable[] = [
-    remarkCjkFriendlyStrong,
-    [
-        stripMarkdown,
-        { keep: ['blockquote', 'emphasis', 'heading', 'image', 'inlineCode', 'link', 'list', 'listItem', 'strong'] },
-    ],
-    remarkBreaks,
-    linkifyRegex(EMAIL_REGEX),
-    linkifyRegex(BIO_TWITTER_PROFILE_REGEX),
-    linkifyRegex(URL_REGEX),
-];
-
-function ArticleParagraph({ children, node: _node, ...props }: ComponentPropsWithoutRef<'p'> & ExtraProps) {
-    if (isBlankMarkupChildren(children)) return null;
-    if (isStandaloneStrongChildren(children)) {
-        return <h2 {...props}>{children}</h2>;
-    }
-    return <p {...props}>{children}</p>;
-}
+// TECH DEBT — option 2 (a trimmed link renderer inside @dimensiondev/ui):
+// The core ships a plain-<a> link default; here we inject the full apps/web link
+// system — Link's confirm-leaving guard plus MarkupLink's t.co / .eth / profile
+// dispatch. Those branches each pull in a Firefly backend call or the
+// singleton-modal registry (Layer 2), so they can't move into packages/ui as-is.
+// Middle path: let the core resolve plain URLs to its own ExternalLink and expose
+// one `renderSpecialLink` prop for the titles it can't handle (t.co, .eth). That
+// drops ~90% of link renders from this injected path with no Layer-2 dep added to
+// the package. Left out here to keep the extraction small.
 
 function ArticleLink({
     href,
@@ -66,69 +48,26 @@ function ArticleLink({
     return <MarkupLink title={title} {...rest} />;
 }
 
-interface ArticleMarkupProps extends Omit<ReactMarkdownOptions, 'children'> {
-    children: ReactMarkdownOptions['children'] | null;
-    disableImage?: boolean;
-    imageProps?: Partial<ImageAssetProps>;
+interface ArticleMarkupProps extends Omit<ArticleMarkupCoreProps, 'onImageClick'> {
     linkProps?: Partial<MarkupLinkProps>;
 }
 
-export const ArticleMarkup = memo<ArticleMarkupProps>(function ArticleMarkup({
-    children,
-    disableImage,
-    imageProps,
-    linkProps,
-    ...rest
-}) {
-    const images = useRef<string[]>([]);
-    if (!children) return null;
-
+export const ArticleMarkup = memo<ArticleMarkupProps>(function ArticleMarkup({ linkProps, components, ...rest }) {
     return (
-        <ReactMarkdown
+        <ArticleMarkupCore
             {...rest}
-            remarkPlugins={PLUGINS}
+            onImageClick={({ index, images }) => {
+                openPreviewMediaModal({
+                    index,
+                    medias: images.map((uri) => ({ type: AttachmentType.Image, uri })),
+                    source: Source.Article,
+                });
+            }}
             components={{
                 // eslint-disable-next-line react/no-unstable-nested-components
                 a: (props) => <ArticleLink {...props} {...linkProps} />,
-                code: Code,
-                p: ArticleParagraph,
-                // eslint-disable-next-line react/no-unstable-nested-components
-                img: (props) => {
-                    if (!props.src || disableImage) return null;
-                    const src = props.src as string; // FIXME: blob URL issue
-                    images.current = !images.current.includes(src) ? [...images.current, src] : images.current;
-                    const index = images.current.findIndex((uri) => uri === src);
-                    return (
-                        <ImageAsset
-                            className={classNames('cursor-pointer', props.className)}
-                            src={src}
-                            alt={src}
-                            width={1000}
-                            height={1000}
-                            onClick={(event) => {
-                                event.preventDefault();
-                                event.stopPropagation();
-                                if (!src) return;
-                                openPreviewMediaModal({
-                                    index: Math.max(index, 0),
-                                    medias: images.current.map((uri) => ({ type: AttachmentType.Image, uri })),
-                                    source: Source.Article,
-                                });
-                            }}
-                            {...imageProps}
-                            style={{
-                                width: 'auto',
-                                height: 'auto',
-                                maxWidth: '100%',
-                                ...imageProps?.style,
-                            }}
-                        />
-                    );
-                },
-                ...rest.components,
+                ...components,
             }}
-        >
-            {trimifyPost(unescapeEscapedMarkdownStrong(children))}
-        </ReactMarkdown>
+        />
     );
 });
