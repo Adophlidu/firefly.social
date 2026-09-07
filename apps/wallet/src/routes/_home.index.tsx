@@ -1,8 +1,8 @@
 import AddIcon from '@dimensiondev/assets/add-small.svg';
-import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { ChevronUp } from 'lucide-react';
 import { type ReactNode, useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 
@@ -68,7 +68,7 @@ export function HomePage() {
                                     <Trans>Show assets &lt; 1 USD</Trans>
                                 )}
                             </span>
-                            <LineArrowUp width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
+                            <ChevronUp width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
                         </ClickableButton>
                     ) : null}
                 </div>

@@ -1,4 +1,3 @@
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { BET_DEPOSIT_MIN_USD, PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
@@ -10,6 +9,7 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { parseUnits } from 'viem';
@@ -266,7 +266,7 @@ function WithdrawClient() {
                         >
                             <div className="flex h-5 w-full items-center gap-1 truncate text-sm font-semibold">
                                 <Trans>Receive</Trans>
-                                <ArrowDownIcon width={16} height={16} />
+                                <ChevronDown width={16} height={16} />
                             </div>
                             <div className="w-full text-xs font-medium leading-3 text-second">
                                 <Trans>in your Firefly wallet</Trans>

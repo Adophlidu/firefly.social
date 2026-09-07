@@ -1,8 +1,8 @@
 'use client';
 
-import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
@@ -161,7 +161,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                 <span className="text-sm">
                     <Trans>View More</Trans>
                 </span>
-                <ArrowLineDownIcon width={14} height={14} className="-rotate-90" />
+                <ChevronDownIcon width={14} height={14} className="-rotate-90" />
             </Link>
         </div>
     );

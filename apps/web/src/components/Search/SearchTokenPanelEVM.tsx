@@ -1,11 +1,11 @@
 'use client';
 
-import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { chains, visibleChains } from '@dimensiondev/web3/chains';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
+import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { orderBy, uniq } from 'lodash-es';
@@ -129,7 +129,7 @@ export const SearchTokenPanelEVM = memo<SearchTokenPanelProps>(function SearchTo
                     <span>
                         {showSmall ? <Trans>Hide assets &lt; 1 USD</Trans> : <Trans>Show assets &lt; 1 USD</Trans>}
                     </span>
-                    <LineArrowUp width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
+                    <ChevronUpIcon width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
                 </ClickableButton>
             ) : null}
         </SearchContentPanel>

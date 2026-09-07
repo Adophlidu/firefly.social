@@ -14,10 +14,6 @@ vi.mock('@tanstack/react-query', () => ({
     useQuery: () => queryState,
 }));
 
-vi.mock('@dimensiondev/assets/arrow-line-down.svg', () => ({
-    default: () => createElement('svg'),
-}));
-
 vi.mock('next/navigation.js', () => ({
     useParams: () => ({ source: 'trending' }),
 }));

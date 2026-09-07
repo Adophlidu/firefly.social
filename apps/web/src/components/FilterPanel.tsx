@@ -1,6 +1,5 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import FilterIcon from '@dimensiondev/assets/filter.svg';
 import type { NetworkType } from '@dimensiondev/enums';
 import { TimeRangeFilter } from '@dimensiondev/enums';
@@ -8,6 +7,7 @@ import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
 
@@ -79,7 +79,7 @@ export const FilterPanel = memo(function FilterPanel({
                                 }}
                             >
                                 {resolveTimeRangeName(selectedTimeRange ?? TimeRangeFilter.OneHour)}
-                                <ArrowDownIcon
+                                <ChevronDownIcon
                                     className={classNames('ml-auto size-4', timeRangeExpanded ? 'rotate-180' : '')}
                                 />
                             </div>

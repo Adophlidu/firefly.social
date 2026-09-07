@@ -1,4 +1,3 @@
-import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
@@ -8,6 +7,7 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { MenuItem } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import { useState } from 'react';
@@ -73,7 +73,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
                 <span className="mx-1 min-w-0 truncate">
                     <Trans>Wallets</Trans>
                 </span>
-                <ArrowLineDownIcon width={12} height={12} className="ml-auto shrink-0" />
+                <ChevronDownIcon width={12} height={12} className="ml-auto shrink-0" />
             </Link>
         );
     }
@@ -103,7 +103,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
                 {isWalletProfile ? '' : '@'}
                 {profile.displayName}
             </span>
-            <ArrowLineDownIcon width={12} height={12} className="ml-auto shrink-0" />
+            <ChevronDownIcon width={12} height={12} className="ml-auto shrink-0" />
         </Link>
     );
 }

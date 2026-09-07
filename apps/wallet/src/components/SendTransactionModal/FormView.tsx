@@ -1,5 +1,4 @@
 import { web3 } from '@coral-xyz/anchor';
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.fill.svg';
@@ -27,7 +26,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HistoryState, Navigate, useNavigate, useRouter } from '@tanstack/react-router';
 import { omit } from 'lodash-es';
-import { RefreshCcw } from 'lucide-react';
+import { ChevronDown, RefreshCcw } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { type Address, formatEther } from 'viem';
@@ -344,7 +343,7 @@ function Form() {
                         </div>
                     </div>
                     <div className="flex flex-col items-end justify-center">
-                        <ArrowDownIcon width={18} height={18} />
+                        <ChevronDown width={18} height={18} />
                     </div>
                 </ClickableButton>
                 <div className="text-sm font-medium">

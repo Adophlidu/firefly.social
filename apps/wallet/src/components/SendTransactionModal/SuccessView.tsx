@@ -1,4 +1,3 @@
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import SuccessIcon from '@dimensiondev/assets/success.svg';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
@@ -6,6 +5,7 @@ import { formatTokenItemAmount, getBlockExplorersURL } from '@dimensiondev/web3/
 import { Trans } from '@lingui/react/macro';
 import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { omit } from 'lodash-es';
+import { ChevronDown } from 'lucide-react';
 import { useRef } from 'react';
 
 import { ActionButton } from '#/components/ActionButton.js';
@@ -66,7 +66,7 @@ export function SuccessView() {
                         </div>
                     </div>
                     <div className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border-2 border-primaryBottom bg-bg dark:bg-[#222]">
-                        <ArrowDownIcon className="text-main" width={24} height={24} />
+                        <ChevronDown className="text-main" width={24} height={24} />
                     </div>
                     <div className="w-full rounded-2xl bg-bg px-4 py-6">
                         <RecipientItem

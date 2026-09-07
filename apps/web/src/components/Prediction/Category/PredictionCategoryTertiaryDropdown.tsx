@@ -1,9 +1,9 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { secondaryChipClassName } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Fragment, memo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -39,7 +39,7 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
                     >
                         <PredictionCategorySlugIcon item={item} />
                         <span className="whitespace-nowrap">{resolvePredictionCategoryLabel(locale, item.label)}</span>
-                        <ArrowDownIcon
+                        <ChevronDownIcon
                             width={14}
                             height={14}
                             className={classNames('shrink-0 transition-transform', open ? 'rotate-180' : '')}

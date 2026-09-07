@@ -1,9 +1,9 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { motion } from 'framer-motion';
@@ -84,7 +84,7 @@ export const TipsTokenInput = memo(function TipsTokenInput() {
                     </div>
                 </>
             )}
-            {loading ? <LoadingIcon size={18} /> : <ArrowDownIcon width={18} height={18} />}
+            {loading ? <LoadingIcon size={18} /> : <ChevronDownIcon width={18} height={18} />}
         </motion.div>
     );
 });

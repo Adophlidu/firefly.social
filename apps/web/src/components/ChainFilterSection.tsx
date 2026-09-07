@@ -1,11 +1,11 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import EvmChainsIcon from '@dimensiondev/assets/evm-chains.svg';
 import type { NetworkType } from '@dimensiondev/enums';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
@@ -61,7 +61,7 @@ export const ChainFilterSection = memo(function ChainFilterSection({
                 )}
 
                 {!disableChainChange ? (
-                    <ArrowDownIcon className={classNames('ml-auto size-4', expanded ? 'rotate-180' : '')} />
+                    <ChevronDownIcon className={classNames('ml-auto size-4', expanded ? 'rotate-180' : '')} />
                 ) : null}
             </div>
             {expanded ? (

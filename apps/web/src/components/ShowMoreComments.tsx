@@ -1,7 +1,7 @@
 'use client';
 
-import LineArrowUpSVG from '@dimensiondev/assets/line-arrow-up.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { uniq } from 'lodash-es';
 import type { HTMLProps } from 'react';
@@ -47,7 +47,7 @@ export function ShowMoreComments(props: ShowMoreCommentsProps) {
                 <div className="mx-3 text-medium font-bold leading-6">
                     {isOpen ? <Trans>Hide more comments</Trans> : <Trans>Show more comments</Trans>}
                 </div>
-                <LineArrowUpSVG
+                <ChevronUpIcon
                     className={classNames('size-5 duration-100', {
                         'rotate-180': !isOpen,
                     })}

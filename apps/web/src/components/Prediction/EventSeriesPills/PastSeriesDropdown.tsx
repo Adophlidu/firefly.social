@@ -1,9 +1,9 @@
 'use client';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
-import ArrowLineDown from '@dimensiondev/assets/arrow-line-down.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo } from 'react';
@@ -57,7 +57,7 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
                                 <PastOutcomeIcon key={event.id} outcome={outcome} className="size-[15px]" />
                             ) : null;
                         })}
-                        <ArrowLineDown className="size-[7px] shrink-0" />
+                        <ChevronDownIcon className="size-[7px] shrink-0" />
                     </PopoverButton>
                     <Transition
                         as={Fragment}

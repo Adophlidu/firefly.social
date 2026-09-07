@@ -1,11 +1,11 @@
 'use client';
 
-import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
+import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type PropsWithChildren, type ReactNode, useEffect, useRef, useState } from 'react';
 
@@ -76,7 +76,7 @@ export function FilterPopover<F>({
                 <>
                     <PopoverButton className="flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-lightLineSecond px-2 text-xs text-main focus:outline-none disabled:cursor-default">
                         {selected ? itemRenderer?.(selected, true) : placeholder}
-                        <LineArrowUp
+                        <ChevronUpIcon
                             className={classNames('size-3 transition-all duration-200 ease-in-out', {
                                 'rotate-180': !open,
                             })}

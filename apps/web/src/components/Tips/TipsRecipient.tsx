@@ -1,9 +1,9 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
 import { formatAddress } from '@dimensiondev/web3/utils';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { motion } from 'framer-motion';
@@ -72,7 +72,7 @@ export const TipsRecipient = memo(function TipsRecipient() {
                     </div>
                 )}
             </div>
-            {recipientList.length > 1 ? <ArrowDownIcon width={18} height={18} className="shrink-0 text-main" /> : null}
+            {recipientList.length > 1 ? <ChevronDownIcon width={18} height={18} className="shrink-0 text-main" /> : null}
         </motion.div>
     );
 });

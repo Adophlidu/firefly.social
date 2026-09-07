@@ -1,11 +1,11 @@
 'use client';
 
-import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { isNumber } from 'lodash-es';
 import { type HTMLProps, memo, useState } from 'react';
@@ -61,7 +61,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                 <div className="col-start-2 text-center text-sm font-bold leading-[18px] text-main">
                     <Trans>View similar symbols</Trans>
                 </div>
-                <LineArrowUp className="cursor-pointer" width={20} height={20} />
+                <ChevronUpIcon className="cursor-pointer" width={20} height={20} />
             </div>
             <div className="flex gap-2">
                 {tabs.map((tab) => {

@@ -1,4 +1,3 @@
-import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import DangerIcon from '@dimensiondev/assets/danger.svg';
 import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import WalletIcon from '@dimensiondev/assets/wallet-bold.svg';
@@ -6,6 +5,7 @@ import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveValue } from '@dimensiondev/utils/resolveValue';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import type { HTMLProps } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
@@ -74,7 +74,7 @@ export function ProfileTriggerContent({
         <span className={classNames('inline-flex w-full items-center justify-center', className)}>
             <SourceIcon source={source} size={14} square={square} danger={danger} active={active} isMPC={isMPC} />
             <span className="mx-1 min-w-0 truncate">{children}</span>
-            {arrow ? <ArrowLineDownIcon width={12} height={12} className="ml-auto shrink-0" /> : null}
+            {arrow ? <ChevronDownIcon width={12} height={12} className="ml-auto shrink-0" /> : null}
         </span>
     );
 }

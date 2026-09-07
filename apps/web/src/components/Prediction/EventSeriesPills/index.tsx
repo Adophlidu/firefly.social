@@ -1,10 +1,10 @@
 'use client';
 
-import ArrowLineDown from '@dimensiondev/assets/arrow-line-down.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { EventTime } from '@dimensiondev/ui/EventTime';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, use, useMemo } from 'react';
 
@@ -179,7 +179,7 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
                                 <span className="shrink-0 whitespace-nowrap text-xs font-bold">
                                     <Trans>More</Trans>
                                 </span>
-                                <ArrowLineDown className="size-[7px] shrink-0" />
+                                <ChevronDownIcon className="size-[7px] shrink-0" />
                             </div>
                         </EventsPopover>
                     ) : null}

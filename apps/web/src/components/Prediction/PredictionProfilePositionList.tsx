@@ -1,11 +1,11 @@
 'use client';
 
-import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useMemo, useState } from 'react';
@@ -238,7 +238,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
                             <span className="text-sm font-semibold text-main">
                                 <Trans>View closed positions</Trans>
                             </span>
-                            <ArrowLineDownIcon
+                            <ChevronDownIcon
                                 width={14}
                                 height={14}
                                 className={classNames(

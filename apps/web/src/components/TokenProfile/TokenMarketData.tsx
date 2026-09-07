@@ -1,6 +1,5 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import DexScreenerIcon from '@dimensiondev/assets/dex-screener.svg';
 import GlobalIcon from '@dimensiondev/assets/global.svg';
 import TwitterIcon from '@dimensiondev/assets/x-fill.svg';
@@ -17,6 +16,7 @@ import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatAddress, isZeroAddress } from '@dimensiondev/web3/utils';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
@@ -248,7 +248,7 @@ export const TokenMarketData = memo(function TokenMarketData({
                     onClick={stopPropagation}
                     onCopied={() => enqueueSuccessMessage(t`Copied`)}
                 />
-                {contracts.length > 1 ? <ArrowDownIcon width={14} height={14} className="text-second" /> : null}
+                {contracts.length > 1 ? <ChevronDownIcon width={14} height={14} className="text-second" /> : null}
             </div>
         ) : null;
 

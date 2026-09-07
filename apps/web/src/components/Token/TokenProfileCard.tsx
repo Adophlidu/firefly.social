@@ -1,6 +1,5 @@
 'use client';
 
-import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
@@ -10,6 +9,7 @@ import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
+import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -213,7 +213,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                         <div className="text-sm font-bold leading-[18px] text-main">
                             <Trans>View similar symbols</Trans>
                         </div>
-                        <LineArrowUp className="rotate-180" width={20} height={20} />
+                        <ChevronUpIcon className="rotate-180" width={20} height={20} />
                     </div>
                 ) : null}
             </div>

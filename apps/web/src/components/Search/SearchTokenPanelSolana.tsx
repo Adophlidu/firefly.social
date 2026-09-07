@@ -1,8 +1,8 @@
 'use client';
 
-import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
+import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
@@ -78,7 +78,7 @@ export const SearchTokenPanelSolana = memo<SearchSolanaTokenPanelProps>(function
                             <Trans>Show more tokens with small balances</Trans>
                         )}
                     </span>
-                    <LineArrowUp width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
+                    <ChevronUpIcon width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
                 </ClickableButton>
             ) : null}
         </SearchContentPanel>

@@ -1,8 +1,8 @@
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
+import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
@@ -69,7 +69,7 @@ export function TokenItem({ className, token, disableChainIcon, withArrow, ...pr
                                 <Trans>Added</Trans>
                             </span>
                         ) : null}
-                        {withArrow ? <ArrowDownIcon className="ml-1 shrink-0" width={16} height={16} /> : null}
+                        {withArrow ? <ChevronDown className="ml-1 shrink-0" width={16} height={16} /> : null}
                     </div>
                     <div className="w-full text-xs font-medium leading-3 text-second">{secondaryText}</div>
                 </div>

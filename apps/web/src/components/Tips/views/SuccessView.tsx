@@ -1,12 +1,12 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import SuccessIcon from '@dimensiondev/assets/success.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
@@ -163,7 +163,7 @@ export function SuccessView() {
                     </div>
                 </div>
                 <div className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border-2 border-bg bg-lightBottom">
-                    <ArrowDownIcon className="text-main" width={24} height={24} />
+                    <ChevronDownIcon className="text-main" width={24} height={24} />
                 </div>
             </div>
             <div className="mt-12 flex w-full gap-4 text-medium font-bold">

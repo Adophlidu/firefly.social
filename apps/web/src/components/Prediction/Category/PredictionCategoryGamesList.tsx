@@ -2,11 +2,11 @@
 
 import '@dimensiondev/ui/FootballLoading.css';
 
-import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo, useState } from 'react';
@@ -203,7 +203,7 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
                         onClick={() => setShowFinishedClosed((prev) => !prev)}
                     >
                         <Trans>View Finished</Trans>
-                        <ArrowLineDownIcon
+                        <ChevronDownIcon
                             width={14}
                             height={14}
                             className={classNames(

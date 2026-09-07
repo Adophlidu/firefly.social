@@ -1,6 +1,5 @@
 'use client';
 
-import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import SecurityIcon from '@dimensiondev/assets/security-solid.svg';
@@ -13,6 +12,7 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import {
@@ -446,7 +446,7 @@ export function FireflyWallet() {
                                     else void handleOpenWallet();
                                 }}
                             >
-                                <ArrowLineDownIcon
+                                <ChevronDownIcon
                                     width={12}
                                     height={12}
                                     className={classNames({

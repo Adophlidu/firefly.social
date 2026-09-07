@@ -1,8 +1,8 @@
-import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
+import { ChevronDown } from 'lucide-react';
 
 import type { DepositPayTokenDisplay } from '#/components/Deposit/types.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
@@ -57,7 +57,7 @@ export function DepositPayTokenRow({
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1">
                     <span className="text-sm font-semibold text-main">{token.name}</span>
-                    {onSelect ? <ArrowDownIcon width={16} height={16} /> : null}
+                    {onSelect ? <ChevronDown width={16} height={16} /> : null}
                 </div>
                 {isBalanceLoading ? (
                     <div className="h-[14px] w-8 animate-pulse bg-lightBg" />

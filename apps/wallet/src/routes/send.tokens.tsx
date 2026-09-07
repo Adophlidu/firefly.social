@@ -1,9 +1,9 @@
-import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import { solana, visibleChains } from '@dimensiondev/web3/chains';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router';
 import { uniq } from 'lodash-es';
+import { ChevronUp } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { z } from 'zod';
@@ -233,7 +233,7 @@ function SelectTokenPage() {
                                     <Trans>Show assets &lt; 1 USD</Trans>
                                 )}
                             </span>
-                            <LineArrowUp width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
+                            <ChevronUp width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
                         </ClickableButton>
                     ) : null}
                 </div>
