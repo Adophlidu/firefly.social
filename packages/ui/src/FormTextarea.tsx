@@ -27,7 +27,7 @@ export function FormTextarea<
     const value = useWatch<TFieldValues>({ control, name });
     const error = errors[name];
     return (
-        <div className="w-full">
+        <div className="relative w-full">
             <textarea
                 className={classNames(
                     'bg-bg text-main w-full rounded-2xl border-none ring-0 !outline-offset-0 duration-100 focus:bg-transparent focus:outline-1',
