@@ -9,10 +9,14 @@
     overflow: visible;
 }
 
-/* Burst layers stay invisible until their group animation runs. */
+/*
+ * Burst layers stay invisible until their group animation runs, and the bits
+ * that fly out of the box read yellow rather than currentColor.
+ */
 .event-gift-icon .egi-sparks,
 .event-gift-icon .egi-confetti {
     opacity: 0;
+    stroke: #facc15;
 }
 
 .event-gift-icon .egi-box {
