@@ -127,6 +127,22 @@ describe('MarkupRenderer — MarkupServices injection', () => {
         expect(out).toContain('href="https://real.example/full"');
     });
 
+    it('rewrites an image src through resolveImageSrc, and drops it when that returns undefined', () => {
+        const doc = parseMarkdown('![a](ipfs://QmX)\n\n![b](ipfs://QmDrop)');
+        const rewritten = htmlWith(
+            { resolveImageSrc: (src) => src.replace('ipfs://', 'https://gw.example/') },
+            { document: doc },
+        );
+        expect(rewritten).toContain('src="https://gw.example/QmX"');
+
+        const dropped = htmlWith(
+            { resolveImageSrc: (src) => (src.includes('QmDrop') ? undefined : src) },
+            { document: doc },
+        );
+        expect(dropped).toContain('src="ipfs://QmX"');
+        expect(dropped).not.toContain('QmDrop');
+    });
+
     it('falls back to plain styled text when no entity renderer is provided', () => {
         const out = html({ document: post });
         expect(out).toContain('<span class="text-highlight">@dwr.eth</span>');

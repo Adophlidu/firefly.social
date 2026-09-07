@@ -1,9 +1,10 @@
 /// @vitest-environment jsdom
 
-import { SnapshotMarkup } from '@dimensiondev/ui/SnapshotMarkup';
 import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test } from 'vitest';
+
+import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
 
 afterEach(cleanup);
 
@@ -55,5 +56,29 @@ describe('SnapshotMarkup', () => {
         expect(container.querySelector('pre')).toBeTruthy();
         expect(container.querySelector('pre code')?.textContent).toContain('const x = 1;');
         expect(container.querySelector('pre code')?.className).not.toContain('bg-gray-300');
+    });
+
+    test('carries the snapshot-markup class', () => {
+        const { container } = render(createElement(SnapshotMarkup, { className: 'extra' }, 'body'));
+        expect(container.querySelector('.snapshot-markup')?.classList.contains('extra')).toBe(true);
+    });
+
+    test('rewrites an ipfs image src through the snapshot gateway', () => {
+        const { container } = render(createElement(SnapshotMarkup, null, '![cover](ipfs://QmCoverHash)'));
+        const img = container.querySelector('img');
+        expect(img).toBeTruthy();
+        expect(img?.getAttribute('src')).not.toContain('ipfs://');
+        expect(img?.getAttribute('src')).toContain('QmCoverHash');
+    });
+
+    test('linkifies a bare URL as a new-tab link and a mention as plain highlighted text', () => {
+        const { container } = render(
+            createElement(SnapshotMarkup, null, 'see https://snapshot.org and ping @vitalik.eth'),
+        );
+        const link = container.querySelector('a[href="https://snapshot.org"]');
+        expect(link?.getAttribute('target')).toBe('_blank');
+        // mention is highlighted text, not a dead <a href="#...">
+        expect(container.querySelector('a[href^="#"]')).toBeNull();
+        expect(container.textContent).toContain('@vitalik.eth');
     });
 });

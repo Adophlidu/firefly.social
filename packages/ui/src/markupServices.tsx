@@ -36,6 +36,8 @@ export interface MarkupServices {
     renderAddress?: (address: AddressInline) => ReactNode;
     /** Map a bare/`t.co` URL token to its final href (sync; async resolution belongs in LinkComponent). */
     resolveUrl?: (url: UrlInline) => string;
+    /** Rewrite an image src (dStorage gateway, image proxy, …), or return `undefined` to drop the image. */
+    resolveImageSrc?: (src: string) => string | undefined;
     /** Fired when an inline image is activated. */
     onImageActivate?: (info: { src: string; images: string[]; index: number }) => void;
 }

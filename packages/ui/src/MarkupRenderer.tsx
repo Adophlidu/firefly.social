@@ -24,6 +24,15 @@ const ALL_BLOCKS: readonly BlockType[] = [
     'thematicBreak',
 ];
 
+function MarkupImage({ src, alt, services }: { src: string; alt: string | null; services: MarkupServices }): ReactNode {
+    const resolved = services.resolveImageSrc ? services.resolveImageSrc(src) : src;
+    if (!resolved) return null;
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={resolved} alt={alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+    );
+}
+
 function renderInline(inline: Inline, key: number, services: MarkupServices): ReactNode {
     switch (inline.type) {
         case 'text':
@@ -45,17 +54,7 @@ function renderInline(inline: Inline, key: number, services: MarkupServices): Re
                 </services.LinkComponent>
             );
         case 'image':
-            return (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    key={key}
-                    src={inline.src}
-                    alt={inline.alt ?? ''}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                />
-            );
+            return <MarkupImage key={key} src={inline.src} alt={inline.alt} services={services} />;
         case 'mention':
             return (
                 <Fragment key={key}>
@@ -179,17 +178,7 @@ function renderBlock(block: Block, key: number, services: MarkupServices): React
                 </pre>
             );
         case 'image':
-            return (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    key={key}
-                    src={block.src}
-                    alt={block.alt ?? ''}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                />
-            );
+            return <MarkupImage key={key} src={block.src} alt={block.alt} services={services} />;
         case 'thematicBreak':
             return <hr key={key} />;
         default:

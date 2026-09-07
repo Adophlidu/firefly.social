@@ -42,6 +42,7 @@
         { "path": "../../packages/exception-tracker" },
         { "path": "../../packages/hooks" },
         { "path": "../../packages/iframe-bridge" },
+        { "path": "../../packages/markup" },
         { "path": "../../packages/md5" },
         { "path": "../../packages/miniapps" },
         { "path": "../../packages/native-bridge" },

@@ -2,9 +2,9 @@
 
 import ActiveIcon from '@dimensiondev/assets/snapshot-active.svg';
 import { SnapshotCard } from '@dimensiondev/ui/SnapshotCard';
-import { SnapshotMarkup } from '@dimensiondev/ui/SnapshotMarkup';
 import { Trans } from '@lingui/react/macro';
 
+import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 
 export function SnapshotFallbackContent({ title, body }: { title: string; body: string }) {

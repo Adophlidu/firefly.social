@@ -5,7 +5,6 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { SnapshotApprovalChoices } from '@dimensiondev/ui/SnapshotApprovalChoices';
 import { SnapshotCard } from '@dimensiondev/ui/SnapshotCard';
-import { SnapshotMarkup } from '@dimensiondev/ui/SnapshotMarkup';
 import { SnapshotQuadraticChoices } from '@dimensiondev/ui/SnapshotQuadraticChoices';
 import { SnapshotRankChoices } from '@dimensiondev/ui/SnapshotRankChoices';
 import { SnapshotSingleChoices } from '@dimensiondev/ui/SnapshotSingleChoices';
@@ -22,6 +21,7 @@ import { useConnection } from 'wagmi';
 
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { Link } from '#/components/Link.js';
+import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
 import { SignedIn } from '#/components/SignedIn.js';
 import { SnapshotResults } from '#/components/Snapshot/SnapshotResults.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';

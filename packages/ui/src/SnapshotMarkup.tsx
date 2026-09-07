@@ -43,6 +43,10 @@ function Table({ children, node: _node, ...props }: ComponentPropsWithoutRef<'ta
  * Markdown body for a Snapshot proposal. GitHub Flavored Markdown plus single-newline
  * line breaks, mention / $symbol / #hashtag / URL linkification, dStorage-gateway image
  * rewriting, and a horizontally scrollable table wrapper.
+ *
+ * @deprecated Superseded by `@dimensiondev/markup` + `@dimensiondev/ui/MarkupRenderer`
+ * (apps/web/src/components/Markup/SnapshotMarkup.tsx). Kept only for the apps/ui
+ * catalog demo; remove once every surface has migrated (#10320).
  */
 export const SnapshotMarkup: ComponentType<Options> = memo<Options>(function SnapshotMarkup({ children, ...rest }) {
     return (
