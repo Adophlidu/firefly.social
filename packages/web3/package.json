@@ -84,11 +84,13 @@
         "bignumber.js": "9.3.1",
         "punycode": "^2.3.1",
         "urlcat": "^3.1.0",
-        "viem": "^2.48.11",
-        "wagmi": "^3.6.21"
+        "viem": "^2.55.0",
+        "wagmi": "^3.7.7"
     },
     "devDependencies": {
         "@types/punycode": "^2.1.4",
-        "tsdown": "^0.21.10"
+        "tsdown": "^0.21.10",
+        "typescript": "npm:@typescript/typescript6@^6.0.0",
+        "zod": "^3.25.76"
     }
 }

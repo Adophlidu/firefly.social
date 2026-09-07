@@ -1,4 +1,4 @@
-import { robinhood } from '@dimensiondev/web3/chains';
+import { robinhood } from 'viem/chains';
 
 import type {
     TransactionHistoryItem,

@@ -1,6 +1,6 @@
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
-import { robinhood, solana } from '@dimensiondev/web3/chains';
-import { arbitrum, base, bsc, mainnet, optimism, polygon } from 'viem/chains';
+import { solana } from '@dimensiondev/web3/chains';
+import { arbitrum, base, bsc, mainnet, optimism, polygon, robinhood } from 'viem/chains';
 
 export const resolveCoinGeckoNetwork = createLookupTableResolver<number, string | undefined>(
     {

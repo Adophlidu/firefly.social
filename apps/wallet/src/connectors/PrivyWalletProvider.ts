@@ -1,6 +1,7 @@
 import { normalizeError } from '@dimensiondev/exception-tracker';
 import { UserRejectionError } from '@dimensiondev/utils/error';
 import { unreachable } from '@dimensiondev/utils/unreachable';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
 import { compact } from 'lodash-es';
 import { type Address, type Chain, createPublicClient, type Hash, type Hex, http, isHex } from 'viem';
 
@@ -66,7 +67,7 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
             const chain = this.chains?.find((c) => c.id === chainId);
             if (!chain) return undefined;
 
-            client = createPublicClient({ chain, transport: http() });
+            client = createPublicClient({ chain, transport: http(resolvePublicRpcUrl(chainId)) });
             this.publicClients.set(chainId, client);
         }
         return client;

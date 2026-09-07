@@ -29,8 +29,10 @@ describe('isValidTxId', () => {
         expect(isValidTxId('0x123')).toBe(false);
     });
 
-    test('matches viem isHash: a 63-hex-char string still rounds up to a 32-byte size', () => {
-        expect(isValidTxId(`0x${'a'.repeat(63)}`, NetworkType.Ethereum)).toBe(true);
+    test('matches viem isHash (>= 2.56.2): exactly 64 hex chars, odd lengths rejected', () => {
+        expect(isValidTxId(`0x${'a'.repeat(64)}`, NetworkType.Ethereum)).toBe(true);
+        expect(isValidTxId(`0x${'a'.repeat(63)}`, NetworkType.Ethereum)).toBe(false);
         expect(isValidTxId(`0x${'a'.repeat(62)}`, NetworkType.Ethereum)).toBe(false);
+        expect(isValidTxId(`0x${'a'.repeat(65)}`, NetworkType.Ethereum)).toBe(false);
     });
 });

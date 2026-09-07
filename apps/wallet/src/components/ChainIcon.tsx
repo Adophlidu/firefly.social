@@ -1,6 +1,6 @@
 import { CHAIN_ICON_BASE_URL } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
-import { isSameSolanaChainId, robinhood, solana } from '@dimensiondev/web3/chains';
+import { isSameSolanaChainId, solana } from '@dimensiondev/web3/chains';
 import { type HTMLProps, memo } from 'react';
 import {
     arbitrum,
@@ -19,6 +19,7 @@ import {
     optimism,
     plasma,
     polygon,
+    robinhood,
     scroll,
     xLayer,
     zkSync,

@@ -1,5 +1,10 @@
-import { ETHEREUM_RPC_URL, LENS_RPC_URL, OPTIMISM_RPC_URL, POLYGON_RPC_URL } from '@dimensiondev/constants/static';
-import { robinhood } from '@dimensiondev/web3/chains';
+import {
+    ETHEREUM_RPC_URL,
+    LENS_RPC_URL,
+    OPTIMISM_RPC_URL,
+    POLYGON_RPC_URL,
+    ROBINHOOD_RPC_URL,
+} from '@dimensiondev/constants/static';
 import type { Chain } from 'viem';
 import {
     arbitrum,
@@ -23,6 +28,7 @@ import {
     optimism,
     plasma,
     polygon,
+    robinhood,
     scroll,
     xLayer,
     zkSync,
@@ -80,4 +86,6 @@ export const wagmiTransportUrls: Partial<Record<number, string>> = {
     [polygon.id]: POLYGON_RPC_URL,
     [lens.id]: LENS_RPC_URL,
     [fantom.id]: 'https://rpc.ftm.tools',
+    // viem's default robinhood RPC is the public endpoint; keep the private one.
+    [robinhood.id]: ROBINHOOD_RPC_URL,
 };

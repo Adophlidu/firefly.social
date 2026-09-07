@@ -3,10 +3,9 @@
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { CHAIN_ICON_BASE_URL, SITE_DESCRIPTION, SITE_NAME } from '@dimensiondev/constants/static';
 import { envs, SITE_URL } from '@dimensiondev/envs/web';
-import { robinhood } from '@dimensiondev/web3/chains';
 import type { AppKitNetwork } from '@reown/appkit/networks';
 import { createAppKit } from '@reown/appkit/react';
-import { lens, lensTestnet } from 'viem/chains';
+import { lens, lensTestnet, robinhood } from 'viem/chains';
 
 import { solanaAdapter, solanaNetworks } from '#/configs/solanaClient.js';
 import { wagmiAdapter, wagmiNetworks } from '#/configs/wagmiClient.js';

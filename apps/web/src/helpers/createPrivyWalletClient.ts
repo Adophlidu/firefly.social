@@ -1,4 +1,13 @@
-import { createClient, custom, getAddress, walletActions } from 'viem';
+import {
+    type Account,
+    type Chain,
+    createClient,
+    custom,
+    getAddress,
+    type Transport,
+    walletActions,
+    type WalletClient,
+} from 'viem';
 
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { privyEvmProviderSilent } from '#/connectors/PrivyConnector.js';
@@ -9,7 +18,7 @@ interface Options {
     chainId: number;
 }
 
-export async function createPrivyWalletClient({ chainId }: Options) {
+export async function createPrivyWalletClient({ chainId }: Options): Promise<WalletClient<Transport, Chain, Account>> {
     const privyEvmAddress = await getPrivyEvmAddress();
     if (!privyEvmAddress) throw new Error('No Firefly wallet found for eth.');
 

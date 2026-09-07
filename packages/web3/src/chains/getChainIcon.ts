@@ -18,13 +18,13 @@ import {
     optimism,
     plasma,
     polygon,
+    robinhood,
     scroll,
     xLayer,
     zkSync,
     zora,
 } from 'viem/chains';
 
-import { robinhood } from '#/chains/robinhood.js';
 import { solana, SOLANA_BACKEND_CHAIN_ID, solanaDevnet, solanaTestnet } from '#/chains/sol.js';
 
 export const CHAIN_ICON_MAP: Readonly<Record<number, string>> = {

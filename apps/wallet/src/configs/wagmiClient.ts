@@ -1,6 +1,5 @@
 import { ETHEREUM_RPC_URL, OPTIMISM_RPC_URL, POLYGON_RPC_URL, ROBINHOOD_RPC_URL } from '@dimensiondev/constants/static';
 import { envs } from '@dimensiondev/envs/wallet';
-import { robinhood } from '@dimensiondev/web3/chains';
 import type { AppKitNetwork } from '@reown/appkit/networks';
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
 import { createStorage } from '@wagmi/core';
@@ -27,6 +26,7 @@ import {
     optimism,
     plasma,
     polygon,
+    robinhood,
     scroll,
     xLayer,
     zkSync,

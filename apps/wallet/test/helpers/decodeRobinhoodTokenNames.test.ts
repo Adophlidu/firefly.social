@@ -1,5 +1,4 @@
-import { robinhood } from '@dimensiondev/web3/chains';
-import { mainnet } from 'viem/chains';
+import { mainnet, robinhood } from 'viem/chains';
 import { describe, expect, it } from 'vitest';
 
 import { decodeRobinhoodTokenNames } from '../../src/helpers/decodeRobinhoodTokenNames.js';

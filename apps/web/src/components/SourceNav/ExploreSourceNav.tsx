@@ -4,10 +4,10 @@ import { EXPLORE_SOURCES } from '@dimensiondev/constants/computed';
 import { type ExploreSource, type ExploreSourceInURL, ExploreType, Source, TrendingType } from '@dimensiondev/enums';
 import { NetworkType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { robinhood, solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains';
 import { omit } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
-import { base, bsc, mainnet } from 'viem/chains';
+import { base, bsc, mainnet, robinhood } from 'viem/chains';
 
 import { FilterPanel } from '#/components/FilterPanel.js';
 import { SourceNav } from '#/components/SourceNav/SourceNav.js';

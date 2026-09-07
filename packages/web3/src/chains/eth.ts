@@ -21,13 +21,12 @@ import {
     optimism,
     plasma,
     polygon,
+    robinhood,
     scroll,
     xLayer,
     zkSync,
     zora,
 } from 'viem/chains';
-
-import { robinhood } from '#/chains/robinhood.js';
 
 /**
  * Full list of supported chains (Firefly web / wagmi).

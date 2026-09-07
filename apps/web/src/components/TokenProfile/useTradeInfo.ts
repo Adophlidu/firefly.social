@@ -1,10 +1,10 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { robinhood, solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains';
 import { SOL_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { uniq } from 'lodash-es';
 import { useMemo } from 'react';
 import { zeroAddress } from 'viem';
-import { arbitrum, avalanche, bsc, fantom, mainnet, polygon, scroll } from 'viem/chains';
+import { arbitrum, avalanche, bsc, fantom, mainnet, polygon, robinhood, scroll } from 'viem/chains';
 
 import { useOkxSupportedChains } from '#/components/TokenProfile/useOkxSupportedChains.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';

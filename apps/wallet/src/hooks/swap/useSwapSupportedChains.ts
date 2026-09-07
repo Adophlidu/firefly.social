@@ -1,8 +1,8 @@
 'use client';
 
-import { robinhood, solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains';
 import { useQuery } from '@tanstack/react-query';
-import { arbitrum, base, bsc, mainnet, optimism, polygon } from 'viem/chains';
+import { arbitrum, base, bsc, mainnet, optimism, polygon, robinhood } from 'viem/chains';
 
 import type { SupportedChain } from '#/providers/swap/types.js';
 import { getSwapEndpoint } from '#/store/swapEndpoint.js';

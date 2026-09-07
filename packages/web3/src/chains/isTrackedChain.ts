@@ -1,6 +1,5 @@
-import { arbitrum, base, bsc, mainnet, optimism, polygon } from 'viem/chains';
+import { arbitrum, base, bsc, mainnet, optimism, polygon, robinhood } from 'viem/chains';
 
-import { robinhood } from '#/chains/robinhood.js';
 import { solana } from '#/chains/sol.js';
 
 const TRACKED_CHAIN_IDS = [

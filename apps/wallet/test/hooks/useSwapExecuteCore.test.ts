@@ -49,9 +49,10 @@ vi.mock('@dimensiondev/web3/actions', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@dimensiondev/web3/actions')>()),
     waitForEthereumTransaction: mocks.waitForEthereumTransaction,
 }));
-// The real estimateSwapGas calls the real wagmi `estimateGas` action (the package's
-// dist imports cannot be intercepted by vi.mock), so estimation failures are
-// injected at the wagmi client level instead: getClient().estimateGas.
+// The real estimateSwapGas calls wagmi's `estimateGas` action. Since web/wallet/
+// web3 share one viem+wagmi instance, that action resolves to this same mock for
+// both app code and the @dimensiondev/web3 dist, so estimation failures are
+// injected directly through mocks.estimateGas.
 vi.mock('#/configs/wagmiClient.js', () => ({
     config: { getClient: () => ({ estimateGas: mocks.estimateGas }) },
 }));
@@ -68,6 +69,7 @@ vi.mock('wagmi', () => ({
 vi.mock('wagmi/actions', () => ({
     getWalletClient: vi.fn().mockResolvedValue({ request: mocks.walletRequest }),
     sendTransaction: mocks.sendTransaction,
+    estimateGas: mocks.estimateGas,
 }));
 vi.mock('#/connectors/PrivySolanaWalletAdapter.js', () => ({ privySolanaProvider: {} }));
 vi.mock('#/helpers/freeGas/tryFreeGasTransaction.js', () => ({ tryFreeGasTransaction: vi.fn() }));

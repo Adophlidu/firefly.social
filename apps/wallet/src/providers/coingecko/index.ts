@@ -1,5 +1,5 @@
 import { COINGECKO_ROOT_URL } from '@dimensiondev/constants/static';
-import { isValidChainIdSolana, robinhood, solana } from '@dimensiondev/web3/chains';
+import { isValidChainIdSolana, solana } from '@dimensiondev/web3/chains';
 import {
     isSameAddress,
     isValidAddressEthereum,
@@ -22,6 +22,7 @@ import {
     metis,
     optimism,
     polygon,
+    robinhood,
     scroll,
     zkSync,
 } from 'viem/chains';

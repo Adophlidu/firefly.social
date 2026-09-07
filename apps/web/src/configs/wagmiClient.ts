@@ -8,10 +8,9 @@ import {
     ROBINHOOD_RPC_URL,
 } from '@dimensiondev/constants/static';
 import { envs } from '@dimensiondev/envs/web';
-import { robinhood } from '@dimensiondev/web3/chains';
 import type { AppKitNetwork } from '@reown/appkit/networks';
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
-import { fantom, lens, mainnet, optimism, polygon } from 'viem/chains';
+import { fantom, lens, mainnet, optimism, polygon, robinhood } from 'viem/chains';
 import { http } from 'wagmi';
 
 import { wagmiChains } from '#/configs/wagmiChains.js';
