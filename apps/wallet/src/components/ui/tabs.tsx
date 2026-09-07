@@ -11,7 +11,7 @@ const tabsListVariants = cva('inline-flex items-center justify-center', {
         variant: {
             default: 'space-x-4',
             second: 'space-x-0 border-b border-b-secondaryLine justify-start h-11 gap-4',
-            solid: 'space-x-0 border border-secondaryLine py-1 px-[5px] rounded-[6px] min-w-0',
+            solid: 'space-x-0 border border-secondaryLine py-1 px-[5px] rounded-lg min-w-0',
             subtle: 'space-x-2 py-1.5',
             bold: 'space-x-3',
         },

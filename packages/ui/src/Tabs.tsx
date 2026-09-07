@@ -154,7 +154,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
         {
             default: 'space-x-4',
             second: 'space-x-0',
-            solid: 'space-x-0 border border-secondaryLine py-1 px-[5px] rounded-[6px] min-w-0',
+            solid: 'space-x-0 border border-secondaryLine py-1 px-[5px] rounded-lg min-w-0',
             subtle: 'space-x-2 py-1.6',
             main: 'border-b border-b-line space-x-6',
         } satisfies Record<Variant, string>

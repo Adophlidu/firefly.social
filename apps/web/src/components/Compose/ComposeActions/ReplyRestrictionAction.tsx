@@ -4,6 +4,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { memo, useState } from 'react';
@@ -31,44 +32,53 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({ has
         availableSources.some((x) => !ENABLED_REPLY_SETTINGS_POST_SOURCES.includes(x));
     const [open, setOpen] = useState(false);
 
-    const buttonContent = (
+    const renderButtonContent = (expanded: boolean) => (
         <>
             <span className="text-[14px] leading-[18px]">
                 <ReplyRestrictionText type={restriction} />
             </span>
-            {!disabled ? <ChevronDownIcon className="size-4 text-secondary" aria-hidden="true" /> : null}
+            {!disabled ? (
+                <ChevronDownIcon
+                    className={classNames('size-4 text-secondary transition-transform', expanded ? '' : '-rotate-90')}
+                    aria-hidden="true"
+                />
+            ) : null}
         </>
     );
 
     if (disabled && restriction === RestrictionType.Everyone) return null;
     if (disabled)
         return (
-            <div className="flex gap-1 text-nowrap rounded-[6px] border border-secondaryLine p-2 text-main focus:outline-none">
-                {buttonContent}
+            <div className="flex gap-1 text-nowrap rounded-lg border border-secondaryLine p-2 text-main focus:outline-none">
+                {renderButtonContent(false)}
             </div>
         );
 
     if (isMedium) {
         return (
-            <Popover as="div" className="relative text-nowrap rounded-[6px] border border-secondaryLine p-2">
-                <PopoverButton
-                    className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                    disabled={hasError}
-                >
-                    {buttonContent}
-                </PopoverButton>
-                <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />
+            <Popover as="div" className="relative text-nowrap rounded-lg border border-secondaryLine p-2">
+                {({ open: expanded }) => (
+                    <>
+                        <PopoverButton
+                            className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                            disabled={hasError}
+                        >
+                            {renderButtonContent(expanded)}
+                        </PopoverButton>
+                        <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />
+                    </>
+                )}
             </Popover>
         );
     }
     return (
-        <div className="text-nowrap rounded-[6px] border border-secondaryLine p-2">
+        <div className="text-nowrap rounded-lg border border-secondaryLine p-2">
             <ClickableButton
                 className="flex cursor-pointer gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => setOpen(true)}
                 disabled={disabled}
             >
-                {buttonContent}
+                {renderButtonContent(open)}
             </ClickableButton>
             <PopoverModal open={open} onClose={() => setOpen(false)}>
                 <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />

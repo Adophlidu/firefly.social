@@ -4,6 +4,7 @@ import { SORTED_SOCIAL_SOURCES, SUPPORTED_ANONYMOUS_POST_SOURCES } from '@dimens
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
@@ -34,7 +35,7 @@ export const PlatformAction = memo(function PlatformAction({ hasError }: ActionP
             availableSources.some((x) => !!parentPost[x])) ||
         hasError;
 
-    const buttonContent = (
+    const renderButtonContent = (expanded: boolean) => (
         <>
             <div className="text-nowrap text-[14px] leading-[18px] text-main">
                 <Trans>Share to</Trans>
@@ -50,20 +51,29 @@ export const PlatformAction = memo(function PlatformAction({ hasError }: ActionP
                         <SocialSourceIcon key={y} source={y} size={14} />
                     ))}
             </span>
-            {!disabled ? <ChevronDownIcon className="size-4 text-secondary" aria-hidden="true" /> : null}
+            {!disabled ? (
+                <ChevronDownIcon
+                    className={classNames('size-4 text-secondary transition-transform', expanded ? '' : '-rotate-90')}
+                    aria-hidden="true"
+                />
+            ) : null}
         </>
     );
 
     if (isMedium)
         return (
             <Popover as="div" className="relative">
-                <PopoverButton
-                    className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-default"
-                    disabled={disabled}
-                >
-                    {buttonContent}
-                </PopoverButton>
-                <PostBy />
+                {({ open: expanded }) => (
+                    <>
+                        <PopoverButton
+                            className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-default"
+                            disabled={disabled}
+                        >
+                            {renderButtonContent(expanded)}
+                        </PopoverButton>
+                        <PostBy />
+                    </>
+                )}
             </Popover>
         );
 
@@ -74,7 +84,7 @@ export const PlatformAction = memo(function PlatformAction({ hasError }: ActionP
                 onClick={() => setOpen(true)}
                 disabled={disabled}
             >
-                {buttonContent}
+                {renderButtonContent(open)}
             </ClickableButton>
             <PopoverModal open={open} onClose={() => setOpen(false)}>
                 <PostBy />
