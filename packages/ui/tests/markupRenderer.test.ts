@@ -153,3 +153,25 @@ describe('MarkupRenderer — inline + block variants', () => {
         expect(html({ document: { blocks: [] }, className: 'markup' })).toBe('<div class="markup"></div>');
     });
 });
+
+describe('MarkupRenderer — golden markup', () => {
+    it('full-GFM document → stable HTML', () => {
+        const doc = detectEntities(parseMarkdown('## Plan\n\n- do **a** with [x](https://e.example)\n- see #tag\n\n> note'), {
+            enabled: ALL_ENTITIES,
+        });
+        expect(html({ document: doc, className: 'markup' })).toMatchInlineSnapshot(
+            `"<div class="markup"><h2>Plan</h2><ul><li><p>do <strong>a</strong> with <a href="https://e.example" target="_blank" rel="noreferrer noopener">x</a></p></li><li><p>see <span class="text-highlight">#tag</span></p></li></ul><blockquote><p>note</p></blockquote></div>"`,
+        );
+    });
+
+    it('plaintext post → stable HTML with entity chips', () => {
+        const doc = detectEntities(parsePlaintext('gm @dwr.eth\n$OP to /founders'), {
+            source: Source.Farcaster,
+            knownMentions: [{ handle: 'dwr.eth', profileId: '3', source: Source.Farcaster }],
+            enabled: ALL_ENTITIES,
+        });
+        expect(html({ document: doc })).toMatchInlineSnapshot(
+            `"<div><p>gm <span class="text-highlight">@dwr.eth</span><br/><span class="text-highlight">$OP</span> to <span class="text-highlight">/founders</span></p></div>"`,
+        );
+    });
+});

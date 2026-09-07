@@ -449,6 +449,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/markup':
+        specifier: workspace:^
+        version: link:../../packages/markup
       '@dimensiondev/ui':
         specifier: workspace:^
         version: link:../../packages/ui

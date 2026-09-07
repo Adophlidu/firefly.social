@@ -5,6 +5,7 @@ import { formControlsCategory } from '#/catalog/entries/foundation/form-controls
 import { layoutCategory } from '#/catalog/entries/foundation/layout.js';
 import { listsCategory } from '#/catalog/entries/foundation/lists.js';
 import { markdownCategory } from '#/catalog/entries/foundation/markdown.js';
+import { markupCategory } from '#/catalog/entries/foundation/markup.js';
 import { mediaIconsCategory } from '#/catalog/entries/foundation/media-icons.js';
 import { navigationCategory } from '#/catalog/entries/foundation/navigation.js';
 import { overlaysCategory } from '#/catalog/entries/foundation/overlays.js';
@@ -33,6 +34,7 @@ export const CATALOG: CatalogCategory[] = [
     listsCategory,
     layoutCategory,
     markdownCategory,
+    markupCategory,
     // Product
     chatCategory,
     clientToolsCategory,

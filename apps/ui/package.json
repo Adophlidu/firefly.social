@@ -22,6 +22,7 @@
         "@dimensiondev/assets": "workspace:^",
         "@dimensiondev/design": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
+        "@dimensiondev/markup": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/workers-frame": "workspace:*",
