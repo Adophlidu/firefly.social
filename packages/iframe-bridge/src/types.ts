@@ -233,6 +233,14 @@ export enum IframeBridgeMethod {
 
     // firefly.social/mystery-box-iframe
     ENABLE_SYNC_SESSION = 'enable_sync_session',
+
+    // firefly.social/chat-iframe
+    /**
+     * Chat iframe tells the host an agent turn finished while the user was not
+     * actively watching, so the host can raise an in-app notification card.
+     * Fire-and-forget — the host decides whether and when to show it.
+     */
+    CHAT_NOTIFICATION = 'chat_notification',
 }
 
 export interface IframeBridgeMessage {
@@ -369,6 +377,14 @@ export interface IframeBridgeRequestArguments {
         text: string;
     };
     [IframeBridgeMethod.ENABLE_SYNC_SESSION]: {};
+    [IframeBridgeMethod.CHAT_NOTIFICATION]: {
+        /** eve session id, so the card can deep-link to the thread. */
+        sessionId: string;
+        /** One-line preview of the assistant reply, shown as the card body. */
+        summary: string;
+        /** Session title if the iframe already knows it; the host falls back to its own lookup. */
+        title?: string;
+    };
     [IframeBridgeMethod.FIREFLY_WALLET_SKIP_WALLET_AUTH]: {
         skip: boolean;
     };
@@ -439,6 +455,7 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: void;
     [IframeBridgeMethod.MASKO_SHOW_TEXT]: void;
     [IframeBridgeMethod.ENABLE_SYNC_SESSION]: void;
+    [IframeBridgeMethod.CHAT_NOTIFICATION]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_SKIP_WALLET_AUTH]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_CONFETTI]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_GENERATE_SHARE_IMAGE]: { dataUrl: string };

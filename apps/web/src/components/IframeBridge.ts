@@ -11,6 +11,7 @@ import {
 } from '@dimensiondev/iframe-bridge';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { t } from '@lingui/core/macro';
 import { memo, useEffect } from 'react';
 import { type Address, isHex, toHex, type WalletClient } from 'viem';
 import { getWalletClient } from 'wagmi/actions';
@@ -23,6 +24,7 @@ import {
     handleDmToggleFollow,
     handleDmToggleMute,
 } from '#/components/dmBridgeHandlers.js';
+import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
@@ -31,6 +33,7 @@ import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.
 import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { confettiWithRealistic } from '#/helpers/confetti.js';
+import { enqueueChatTurnNotification } from '#/helpers/enqueueChatTurnNotification.js';
 import {
     enqueueErrorMessage,
     enqueueInfoMessage,
@@ -41,7 +44,9 @@ import { fetchImageAsMediaObject } from '#/helpers/fetchImageAsMediaObject.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { CHAT_SESSIONS_QUERY_KEY } from '#/hooks/useChatSessions.js';
 import { useWalletTelemetrySubscriber } from '#/hooks/useWalletTelemetrySubscriber.js';
+import type { ChatSessionRow } from '#/libs/ChatSessionsApi.js';
 import { logger } from '#/libs/Logger.js';
 import { mergeMetrics } from '#/services/metrics.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
@@ -197,6 +202,47 @@ function blobToDataUrl(blob: Blob): Promise<string> {
     });
 }
 
+// Chat turn-complete notifications deferred until the tab is visible again.
+const deferredChatSessions = new Set<string>();
+
+function resolveChatSessionTitle(sessionId: string): string {
+    const sessions = queryClient.getQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY);
+    return sessions?.find((session) => session.sessionId === sessionId)?.title?.trim() || t`New chat`;
+}
+
+function showChatTurnNotification(params: IframeBridgeRequestArguments[IframeBridgeMethod.CHAT_NOTIFICATION]) {
+    enqueueChatTurnNotification({
+        sessionId: params.sessionId,
+        title: params.title?.trim() || resolveChatSessionTitle(params.sessionId),
+        body: params.summary,
+    });
+}
+
+/**
+ * The chat iframe reports every finished turn; the host decides whether to
+ * surface it. Suppressed when the user is looking at the app, deferred to the
+ * next visible moment when the tab is hidden (ChatGPT-style).
+ */
+function handleChatNotification(params: IframeBridgeRequestArguments[IframeBridgeMethod.CHAT_NOTIFICATION]) {
+    if (!params.sessionId || !params.summary) return;
+
+    if (document.visibilityState === 'visible') {
+        if (document.hasFocus()) return;
+        showChatTurnNotification(params);
+        return;
+    }
+
+    if (deferredChatSessions.has(params.sessionId)) return;
+    deferredChatSessions.add(params.sessionId);
+    const onVisible = () => {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', onVisible);
+        deferredChatSessions.delete(params.sessionId);
+        showChatTurnNotification(params);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+}
+
 const createAllEvents = (router: ReturnType<typeof useRouter>) => {
     const allEvents: {
         [K in IframeBridgeMethod]: (params: IframeBridgeRequestArguments[K]) => Promise<IframeBridgeResponseResult[K]>;
@@ -340,6 +386,11 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.ENABLE_SYNC_SESSION]: async () => {
             await handleEnableSyncSession();
+        },
+        [IframeBridgeMethod.CHAT_NOTIFICATION]: async (
+            params: IframeBridgeRequestArguments[IframeBridgeMethod.CHAT_NOTIFICATION],
+        ) => {
+            handleChatNotification(params);
         },
         [IframeBridgeMethod.FIREFLY_WALLET_CONFETTI]: async () => {
             // Render confetti from the host document so it spans the full viewport;

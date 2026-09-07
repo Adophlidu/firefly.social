@@ -12,6 +12,7 @@ import { ChatHistoryDropdownDemo } from '#/components/catalog/product/chat/ChatH
 import { ChatHistorySessionRowDemo } from '#/components/catalog/product/chat/ChatHistorySessionRowDemo.js';
 import { ChatInputDemo, ChatInputEmptyDemo } from '#/components/catalog/product/chat/ChatInputDemo.js';
 import { ChatModelMenuDemo } from '#/components/catalog/product/chat/ChatModelMenuDemo.js';
+import { ChatNotificationCardDemo } from '#/components/catalog/product/chat/ChatNotificationCardDemo.js';
 import { ChatToastDemo } from '#/components/catalog/product/chat/ChatToastDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/product/chat/ChatToolCallsDemo.js';
 import {
@@ -1280,6 +1281,27 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
   message="Session compacted."
   dismissLabel="Dismiss"
   onClose={() => setToast(null)}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-notification-card',
+            title: 'Chat Notification Card',
+            description:
+                'Live @dimensiondev/ui/ChatNotificationCard — ChatGPT-style card the host raises when an agent turn finishes off-screen: app icon, conversation name, two-line reply preview, dismiss control. Presentational only; the host wires navigation and dismissal.',
+            examples: [
+                {
+                    render: <ChatNotificationCardDemo />,
+                    usage: `import { ChatNotificationCard } from '@dimensiondev/ui/ChatNotificationCard';
+
+<ChatNotificationCard
+  icon={<AppAvatar />}
+  title="数字确认"
+  body="收到，123123 😀"
+  dismissLabel="Close"
+  onOpen={() => router.push(\`/chat/\${sessionId}\`)}
+  onClose={() => closeSnackbar(id)}
 />`,
                 },
             ],

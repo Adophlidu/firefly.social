@@ -188,3 +188,19 @@ export function requestHostRefreshMediaViewer() {
     if (!isEmbedded()) return;
     window.parent.postMessage({ source: 'firefly-chat', type: 'refresh-media-viewer' }, window.location.origin);
 }
+
+/**
+ * Tell the host an agent turn just finished while the user was not actively
+ * watching, so it can raise an in-app notification card. Fire-and-forget: the
+ * host owns the decision of whether and when to show it (it is the top-level
+ * document that sees the real focus/visibility state). No-op outside an
+ * iframe — a standalone `/chat` load has no host to notify.
+ */
+export function requestHostChatNotification(sessionId: string, summary: string) {
+    if (!isEmbedded()) return;
+    void iframeBridgeProvider.request(
+        IframeBridgeMethod.CHAT_NOTIFICATION,
+        { sessionId, summary },
+        { awaitResponse: false },
+    );
+}

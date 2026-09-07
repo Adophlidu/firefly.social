@@ -150,6 +150,9 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
             [IframeBridgeMethod.MASKO_SHOW_TEXT]: async () => {
                 throw new Error('Not implemented');
             },
+            [IframeBridgeMethod.CHAT_NOTIFICATION]: async () => {
+                throw new Error('Not implemented');
+            },
             [IframeBridgeMethod.COMPOSE]: async () => {
                 throw new Error('Not implemented');
             },

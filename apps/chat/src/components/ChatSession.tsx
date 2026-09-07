@@ -28,6 +28,7 @@ import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useResumeInFlightTurn } from '#/hooks/useResumeInFlightTurn.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
+import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
 import { cancelSession, type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
@@ -280,6 +281,17 @@ function ChatSessionView({
     const streamingSessionId = isBusy ? effectiveSessionId : null;
     const isBusyRef = useRef(isBusy);
     isBusyRef.current = isBusy;
+
+    const lastAssistantMessage = useMemo(
+        () => [...messages].reverse().find((message) => message.role === 'assistant'),
+        [messages],
+    );
+    useTurnCompletionNotification({
+        isBusy,
+        lastAssistantMessage,
+        sessionId: effectiveSessionId,
+        embedded,
+    });
 
     useEffect(() => {
         if (!embedded || !effectiveSessionId) return;
