@@ -91,7 +91,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
         <div
             {...rest}
             className={classNames(
-                'flex grow flex-col items-center justify-center space-y-9 pb-12 pt-[15vh]',
+                'flex grow flex-col items-center justify-center space-y-9 pt-[15vh] pb-12',
                 className,
             )}
         >
@@ -103,7 +103,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
                 height={isNotSocialSource ? 208 : 200}
                 alt={`${sourceName} login`}
             />
-            <span className="leading-3.5 px-6 text-center text-base text-secondary">
+            <span className="text-secondary px-6 text-center text-base leading-3.5">
                 {message ??
                     (isNotSocialSource ? (
                         <span className="block leading-tight">

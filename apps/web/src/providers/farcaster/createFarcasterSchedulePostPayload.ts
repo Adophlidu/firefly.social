@@ -4,6 +4,7 @@ import { sortBy, toInteger } from 'lodash-es';
 import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '#/constants/limitation.js';
 import { URL_REGEX } from '#/constants/regexp.js';
 import { readChars } from '#/helpers/chars.js';
+import { dedupeFarcasterEmbeds } from '#/helpers/dedupeFarcasterEmbeds.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { isYouTubeUrl } from '#/helpers/isYouTubeUrl.js';
@@ -83,7 +84,10 @@ export async function createFarcasterSchedulePostPayload(
         ? MAX_IMAGE_SIZE_PRO_PER_POST[Source.Farcaster]
         : MAX_IMAGE_SIZE_PER_POST[Source.Farcaster];
 
-    const embeds = [...(mediaObjects?.map((v) => ({ url: v.url })) ?? []), ...contentUrls].slice(0, imageCountLimit);
+    const embeds = dedupeFarcasterEmbeds([...(mediaObjects?.map((v) => ({ url: v.url })) ?? []), ...contentUrls]).slice(
+        0,
+        imageCountLimit,
+    );
     const payload = {
         ...result,
         embedsDeprecated: [],

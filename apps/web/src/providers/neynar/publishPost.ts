@@ -1,13 +1,13 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
-import { normalizeUrl } from '@dimensiondev/utils/normalizeUrl';
 import { fixUrlProtocol } from '@dimensiondev/utils/parseUrl';
-import { sortBy, toInteger, uniqBy } from 'lodash-es';
+import { sortBy, toInteger } from 'lodash-es';
 import { toHex } from 'viem';
 
 import { MessageType } from '#/constants/farcaster.js';
 import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '#/constants/limitation.js';
 import { URL_REGEX } from '#/constants/regexp.js';
+import { dedupeFarcasterEmbeds } from '#/helpers/dedupeFarcasterEmbeds.js';
 import { isYouTubeUrl } from '#/helpers/isYouTubeUrl.js';
 import { farcasterPostIdToHash } from '#/providers/farcaster/farcasterPostIdToHash.js';
 import { getAllMentionsForFarcaster } from '#/providers/farcaster/getAllMentionsForFarcaster.js';
@@ -37,10 +37,9 @@ export async function publishPost(post: Post): Promise<{ postId: string }> {
         : MAX_IMAGE_SIZE_PER_POST[Source.Farcaster];
 
     // contentUrls might contain urls that already included in mediaUrls. see fw-5498
-    const embeds = uniqBy([...mediaUrls, ...contentUrls], (x) => normalizeUrl(x.url.toLowerCase())).slice(
-        0,
-        imageCountLimit,
-    );
+    // dedupeFarcasterEmbeds also collapses raw vs percent-encoded spellings of the
+    // same link (e.g. `foo|bar` from post text vs `foo%7Cbar` from the OG worker).
+    const embeds = dedupeFarcasterEmbeds([...mediaUrls, ...contentUrls]).slice(0, imageCountLimit);
     const { messageJson } = await encodeMessageData({
         type: MessageType.CAST_ADD,
         castAddBody: {
