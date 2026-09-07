@@ -27,14 +27,7 @@ function Img({ src, alt, node: _node, ...props }: ComponentPropsWithoutRef<'img'
     return (
         // Remote markdown images are not on Next's allowlist.
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-            {...props}
-            src={href}
-            alt={alt ?? ''}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-        />
+        <img {...props} src={href} alt={alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
     );
 }
 

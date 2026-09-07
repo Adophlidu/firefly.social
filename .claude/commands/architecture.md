@@ -23,6 +23,7 @@ Layer 1 (Layer 0 only):
   @dimensiondev/native-bridge
   @dimensiondev/iframe-bridge
   @dimensiondev/orb-chat
+  @dimensiondev/markup  — content token model + parsers; see GH issue #10320
 
 Layer 1.5 (Layer 0 + 1 only; only Tailwind Next apps may depend on it):
   @dimensiondev/ui — see docs/adr/0005-ui-package-layer-tier.md and docs/adr/0007-allow-chat-to-import-ui.md

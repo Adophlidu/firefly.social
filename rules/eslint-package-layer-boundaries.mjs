@@ -33,6 +33,7 @@ const LAYER_1_PACKAGES = [
     '@dimensiondev/exception-tracker',
     '@dimensiondev/hooks',
     '@dimensiondev/iframe-bridge',
+    '@dimensiondev/markup',
     '@dimensiondev/native-bridge',
     '@dimensiondev/orb-chat',
     '@dimensiondev/singleton-modal',

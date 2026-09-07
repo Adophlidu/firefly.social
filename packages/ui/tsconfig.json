@@ -31,6 +31,7 @@
         { "path": "../enums" },
         { "path": "../exception-tracker" },
         { "path": "../hooks" },
+        { "path": "../markup" },
         { "path": "../utils" },
         { "path": "../web3" },
         { "path": "../../workers/frame" },
