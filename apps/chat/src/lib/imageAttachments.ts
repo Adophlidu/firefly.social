@@ -1,5 +1,5 @@
 import { compressImage } from '@dimensiondev/utils/compressImage';
-import { createDataUrlFilePart, type SendTurnPayload } from 'eve/client';
+import { createDataUrlFilePart, type SendTurnInput } from 'eve/client';
 
 export const MAX_CHAT_IMAGES = 4;
 export const MAX_CHAT_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -55,8 +55,8 @@ export function filesFromDataTransfer(data: DataTransfer | null): File[] {
 export function buildImageUserContent(
     text: string,
     files: ReadonlyArray<Pick<ImageAttachmentDraft, 'bytes' | 'mediaType' | 'filename'>>,
-): Exclude<SendTurnPayload['message'], string | undefined> {
-    const parts: Exclude<SendTurnPayload['message'], string | undefined> = [];
+): Exclude<SendTurnInput['message'], string | undefined> {
+    const parts: Exclude<SendTurnInput['message'], string | undefined> = [];
     if (text) parts.push({ type: 'text', text });
 
     for (const file of files) {

@@ -3,8 +3,8 @@ Package Analysis
 
 Application: apps/wallet
 
-Total packages: 2085
-Packages with multiple versions: 287
+Total packages: 2086
+Packages with multiple versions: 289
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -21,9 +21,9 @@ Packages with Multiple Versions
  @babel/types@7.29.7,7.29.8,8.0.0-rc.3,8.0.4
 *@dimensiondev/perps-core@1.3.0,1.3.3
 *@dimensiondev/perps-react@1.2.2,1.3.0
- @emnapi/core@1.10.0,1.11.3,2.0.0-alpha.3
+ @emnapi/core@1.10.0,1.11.3
  @emnapi/runtime@1.10.0,1.11.3,2.0.0-alpha.3
- @emnapi/wasi-threads@1.2.1,1.2.3,2.0.1
+ @emnapi/wasi-threads@1.2.1,1.2.3
  @esbuild/aix-ppc64@0.25.12,0.27.3,0.27.7,0.28.1
  @esbuild/android-arm@0.25.12,0.27.3,0.27.7,0.28.1
  @esbuild/android-arm64@0.25.12,0.27.3,0.27.7,0.28.1
@@ -79,7 +79,7 @@ Packages with Multiple Versions
  @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.3
 *@next/eslint-plugin-next@16.2.12,16.3.1
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
- @oxc-project/types@0.127.0,0.142.0
+ @oxc-project/types@0.127.0,0.148.0
  @radix-ui/primitive@1.1.4,1.1.7
  @radix-ui/react-compose-refs@1.1.3,1.1.5
  @radix-ui/react-context@1.1.4,1.2.2
@@ -96,21 +96,20 @@ Packages with Multiple Versions
  @radix-ui/react-use-controllable-state@1.2.3,1.2.6
  @radix-ui/react-use-effect-event@0.0.3,0.0.5
  @radix-ui/react-use-layout-effect@1.1.2,1.1.4
- @rolldown/binding-android-arm64@1.0.0-rc.17,1.2.1
- @rolldown/binding-darwin-arm64@1.0.0-rc.17,1.2.1
- @rolldown/binding-darwin-x64@1.0.0-rc.17,1.2.1
- @rolldown/binding-freebsd-x64@1.0.0-rc.17,1.2.1
- @rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.17,1.2.1
- @rolldown/binding-linux-arm64-gnu@1.0.0-rc.17,1.2.1
- @rolldown/binding-linux-arm64-musl@1.0.0-rc.17,1.2.1
- @rolldown/binding-linux-ppc64-gnu@1.0.0-rc.17,1.2.1
- @rolldown/binding-linux-s390x-gnu@1.0.0-rc.17,1.2.1
- @rolldown/binding-linux-x64-gnu@1.0.0-rc.17,1.2.1
- @rolldown/binding-linux-x64-musl@1.0.0-rc.17,1.2.1
- @rolldown/binding-openharmony-arm64@1.0.0-rc.17,1.2.1
- @rolldown/binding-wasm32-wasi@1.0.0-rc.17,1.2.1
- @rolldown/binding-win32-arm64-msvc@1.0.0-rc.17,1.2.1
- @rolldown/binding-win32-x64-msvc@1.0.0-rc.17,1.2.1
+ @rolldown/binding-android-arm64@1.0.0-rc.17,1.2.7
+ @rolldown/binding-darwin-arm64@1.0.0-rc.17,1.2.7
+ @rolldown/binding-darwin-x64@1.0.0-rc.17,1.2.7
+ @rolldown/binding-freebsd-x64@1.0.0-rc.17,1.2.7
+ @rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.17,1.2.7
+ @rolldown/binding-linux-arm64-gnu@1.0.0-rc.17,1.2.7
+ @rolldown/binding-linux-arm64-musl@1.0.0-rc.17,1.2.7
+ @rolldown/binding-linux-ppc64-gnu@1.0.0-rc.17,1.2.7
+ @rolldown/binding-linux-s390x-gnu@1.0.0-rc.17,1.2.7
+ @rolldown/binding-linux-x64-gnu@1.0.0-rc.17,1.2.7
+ @rolldown/binding-linux-x64-musl@1.0.0-rc.17,1.2.7
+ @rolldown/binding-openharmony-arm64@1.0.0-rc.17,1.2.7
+ @rolldown/binding-win32-arm64-msvc@1.0.0-rc.17,1.2.7
+ @rolldown/binding-win32-x64-msvc@1.0.0-rc.17,1.2.7
  @rolldown/pluginutils@1.0.0-rc.17,1.0.0-rc.3,1.0.1
  @smithy/fetch-http-handler@3.2.9,4.1.3
  @smithy/is-array-buffer@2.2.0,3.0.0
@@ -194,12 +193,13 @@ Packages with Multiple Versions
 *core-js@2.6.12,3.49.0
  cosmiconfig@7.1.0,8.3.6
  cross-fetch@3.2.0,4.1.0
- crossws@0.3.5,0.4.10,0.4.6
+ crossws@0.3.5,0.4.12,0.4.6
  css-select@5.2.2,7.0.0
  css-tree@1.1.3,2.2.1,3.2.1
  css-what@6.2.2,8.0.0
  date-fns@2.30.0,3.6.0
 *dayjs@1.11.13,1.11.23
+ db0@0.3.4,0.4.1
  debug@3.2.7,4.4.3
  define-lazy-prop@2.0.0,3.0.0
  dom-serializer@2.0.0,3.1.1
@@ -208,7 +208,7 @@ Packages with Multiple Versions
  domutils@3.2.2,4.0.2
  emoji-regex@10.6.0,8.0.0,9.2.2
  entities@4.5.0,7.0.1,8.0.0
- es-module-lexer@1.7.0,2.3.1,2.3.2
+ es-module-lexer@1.7.0,2.3.1
  esbuild@0.25.12,0.27.3,0.27.7,0.28.1
  escape-string-regexp@1.0.5,4.0.0,5.0.0
 *eslint-config-next@16.2.12,16.3.1
@@ -225,7 +225,7 @@ Packages with Multiple Versions
  glob@13.0.6,8.1.0
  glob-parent@5.1.2,6.0.2
  globals@14.0.0,16.4.0,16.5.0
- h3@1.15.11,2.0.1-rc.20,2.0.1-rc.22
+ h3@1.15.11,2.0.1-rc.20,2.0.1-rc.22,2.0.1-rc.31
  hash-base@3.0.5,3.1.2
  highlight.js@11.11.2,11.12.0
  html-escaper@2.0.2,3.0.3
@@ -247,7 +247,8 @@ Packages with Multiple Versions
  mime-db@1.52.0,1.54.0
  minimatch@10.2.6,3.1.5,5.1.9
  neverthrow@6.2.2,8.2.0
-*nitro@3.0.1-alpha.2,3.0.260610-beta
+ nf3@0.3.17,0.3.24
+*nitro@3.0.1-alpha.2,3.0.260903-beta
  nth-check@2.1.1,3.0.1
  object-hash@2.2.0,3.0.0
  ofetch@1.5.1,2.0.0-alpha.3
@@ -264,12 +265,13 @@ Packages with Multiple Versions
  readdirp@3.5.0,3.6.0,5.0.0
  real-require@0.2.0,1.0.0
  resolve@1.22.12,2.0.0-next.7
- rolldown@1.0.0-rc.17,1.2.1
+ rolldown@1.0.0-rc.17,1.2.7
+ rou3@0.8.1,0.9.2
  safe-buffer@5.1.2,5.2.1
  semver@6.3.1,7.7.2,7.8.4,7.8.5
  sharp@0.34.5,0.35.3
  source-map@0.5.6,0.6.1,0.7.6
- srvx@0.10.1,0.11.16,0.11.22
+ srvx@0.10.1,0.11.16,0.11.22,1.0.3
  string_decoder@1.1.1,1.3.0
  string-width@4.2.3,7.2.0
  strip-ansi@6.0.1,7.2.0
@@ -284,14 +286,14 @@ Packages with Multiple Versions
  undici-types@6.21.0,7.29.0
  unist-util-is@2.1.3,6.0.1
  unist-util-visit-parents@2.0.1,6.0.2
- unstorage@1.17.5,2.0.0-alpha.7
+ unstorage@1.17.5,2.0.0-alpha.10,2.0.0-alpha.7
  uuid@11.1.1,14.0.0,8.3.2,9.0.1
 *viem@2.52.2,2.56.3
  webidl-conversions@3.0.1,8.0.1
  whatwg-mimetype@4.0.0,5.0.0
  whatwg-url@15.1.0,5.0.0
  wrap-ansi@6.2.0,7.0.0,9.0.2
- ws@7.5.11,7.5.13,8.21.3
+ ws@7.5.13,8.21.3
  y18n@4.0.3,5.0.8
  yallist@3.1.1,4.0.0
  yaml@1.10.3,2.9.0
@@ -800,6 +802,8 @@ Packages with Single Version
  @reown/appkit-ui@1.8.23
  @reown/appkit-utils@1.8.23
  @reown/appkit-wallet@1.8.23
+ @rolldown/binding-android-arm-eabi@1.2.7
+ @rolldown/binding-wasm32-wasi@1.0.0-rc.17
  @rollup/plugin-commonjs@25.0.8
  @rollup/plugin-inject@5.0.5
  @rollup/plugin-node-resolve@15.3.1
@@ -1258,7 +1262,7 @@ Packages with Single Version
  chrome-trace-event@1.0.4
  ci-info@4.4.0
  cipher-base@1.0.7
- cjs-module-lexer@2.2.1
+ cjs-module-lexer@2.2.0
 *class-variance-authority@0.7.1
  cldr-core@45.0.0
  clean-regexp@1.0.0
@@ -1318,7 +1322,6 @@ Packages with Single Version
  data-view-buffer@1.0.2
  data-view-byte-length@1.0.2
  data-view-byte-offset@1.0.1
- db0@0.3.4
  debounce@1.2.1
  decamelize@1.2.0
  decimal.js@10.6.0
@@ -1364,7 +1367,7 @@ Packages with Single Version
  empathic@2.0.1
  encode-utf8@1.0.3
  enhanced-resolve@5.24.0
- env-runner@0.1.16
+ env-runner@0.2.1
  error-ex@1.3.4
  error-stack-parser@2.1.4
  error-stack-parser-es@1.0.5
@@ -1399,7 +1402,7 @@ Packages with Single Version
  esrecurse@4.3.0
  estree-util-is-identifier-name@3.0.0
  esutils@2.0.3
- eve@0.29.5
+ eve@0.52.2
  event-target-bus@1.0.0
  events@3.3.0
  eventsource-parser@3.1.1
@@ -1495,7 +1498,7 @@ Packages with Single Version
  immediate@3.0.6
 *immer@10.2.0
  import-fresh@3.3.1
- import-in-the-middle@3.4.0
+ import-in-the-middle@3.3.3
  import-without-cache@0.3.3
  imurmurhash@0.1.4
  incur@0.3.25
@@ -1711,7 +1714,6 @@ Packages with Single Version
  neo-async@2.6.2
  next@16.3.1
  next-auth@4.24.15
- nf3@0.3.17
  no-case@3.0.4
  node-exports-info@1.6.0
  node-fetch@2.7.0
@@ -1736,7 +1738,7 @@ Packages with Single Version
  object.values@1.2.1
  observable-fns@0.6.1
  obug@2.1.4
- ocache@0.1.5
+ ocache@0.3.0
  ohash@2.0.11
  oidc-token-hash@5.2.0
  on-exit-leak-free@2.1.2
@@ -1879,7 +1881,6 @@ Packages with Single Version
  rollup-plugin-terser@7.0.2
 *rollup-plugin-visualizer@7.0.1
  rollup-swc-preserve-directives@0.6.0
- rou3@0.8.1
  rpc-websockets@9.3.9
  rtl-css-js@1.16.1
  run-applescript@7.1.0

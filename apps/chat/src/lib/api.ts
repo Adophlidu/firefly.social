@@ -13,7 +13,6 @@ export interface ChatSessionRow {
     readonly archivedAt: string | null;
     readonly createdAt: string;
     readonly updatedAt: string;
-    readonly continuationToken?: string;
     readonly modelId?: string | null;
 }
 
@@ -120,16 +119,18 @@ export function deleteCredential(provider: string): Promise<Record<string, never
 type SessionControl = 'clear' | 'compact' | 'reset';
 
 /**
- * `/eve/v1/session/{clear,compact,reset}` — framework routes, not under
- * `/api/*`, so they do not use the `{ ok: true, ... }` envelope the
- * read-model routes do.
+ * `/eve/v1/session/:id/{clear,compact,reset}` — framework routes addressed
+ * by the durable session id, not under `/api/*`, so they do not use the
+ * `{ ok: true, ... }` envelope the read-model routes do. Both `accepted` and
+ * `no_active_session` come back as success; the result lands on the open
+ * event stream (`context.cleared` / `compaction.completed`, then
+ * `session.waiting`).
  */
-async function postSessionControl(action: SessionControl, continuationToken: string): Promise<void> {
+async function postSessionControl(action: SessionControl, sessionId: string): Promise<void> {
     const headers = await getAuthHeaders();
-    const response = await fetch(`${EVE_HOST}/eve/v1/session/${action}`, {
+    const response = await fetch(`${EVE_HOST}/eve/v1/session/${encodeURIComponent(sessionId)}/${action}`, {
         method: 'POST',
-        headers: { ...headers, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ continuationToken }),
+        headers,
     });
     if (!response.ok) {
         const label = action.charAt(0).toUpperCase() + action.slice(1);
@@ -137,30 +138,15 @@ async function postSessionControl(action: SessionControl, continuationToken: str
     }
 }
 
-export function compactSession(continuationToken: string): Promise<void> {
-    return postSessionControl('compact', continuationToken);
+export function compactSession(sessionId: string): Promise<void> {
+    return postSessionControl('compact', sessionId);
 }
 
-export function clearSession(continuationToken: string): Promise<void> {
-    return postSessionControl('clear', continuationToken);
+export function clearSession(sessionId: string): Promise<void> {
+    return postSessionControl('clear', sessionId);
 }
 
-export function resetSession(continuationToken: string): Promise<void> {
-    return postSessionControl('reset', continuationToken);
-}
-
-/**
- * Requests cooperative cancellation of the in-flight turn. Both `accepted`
- * and `no_active_turn` are success; the turn then settles on the open event
- * stream as `turn.cancelled` followed by `session.waiting`.
- */
-export async function cancelSession(sessionId: string): Promise<void> {
-    const headers = await getAuthHeaders();
-    const response = await fetch(`${EVE_HOST}/eve/v1/session/${encodeURIComponent(sessionId)}/cancel`, {
-        method: 'POST',
-        headers,
-    });
-    if (!response.ok) {
-        throw new Error(`Cancel failed (${response.status})`);
-    }
+/** Retires the session for good; a fresh conversation needs a new session. */
+export function resetSession(sessionId: string): Promise<void> {
+    return postSessionControl('reset', sessionId);
 }

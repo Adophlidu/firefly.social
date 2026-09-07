@@ -16,7 +16,7 @@ import {
     SparklesIcon,
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ClientError, type MessageStreamEvent } from 'eve/client';
+import { ClientError, parseInputResponses } from 'eve/client';
 import { useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -26,10 +26,9 @@ import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
-import { useResumeInFlightTurn } from '#/hooks/useResumeInFlightTurn.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
-import { cancelSession, type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
+import { type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import {
@@ -62,7 +61,6 @@ import {
     getChatModelOptions,
     parseChatModelId,
 } from '#/lib/models.js';
-import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 
@@ -77,46 +75,12 @@ interface ChatSessionProps {
     onResetBlankChat: () => void;
 }
 
-interface ChatSessionViewProps extends ChatSessionProps {
-    readonly onResumeSettled: (extra: readonly MessageStreamEvent[]) => void;
-    readonly skipResume: boolean;
-}
-
 /**
- * Reloads hydrate the durable event prefix into `useEveAgent`, which does not
- * follow an in-flight turn on mount. After a resumed stream settles, remount
- * the view so the hook's cursor matches the completed log.
+ * A reload hydrates the durable event prefix into `useEveAgent` and asks it to
+ * `resume`: eve replays the stream from the saved cursor, follows a turn that
+ * is still running, and settles straight to `ready` when the tail is idle.
  */
 export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSessionProps) {
-    const [boot, setBoot] = useState({ generation: 0, history: initialData });
-
-    return (
-        <ChatSessionView
-            key={boot.generation}
-            sessionId={sessionId}
-            initialData={boot.history}
-            skipResume={boot.generation > 0}
-            onResetBlankChat={onResetBlankChat}
-            onResumeSettled={(extra) => {
-                setBoot((current) => {
-                    if (!current.history) return current;
-                    return {
-                        generation: current.generation + 1,
-                        history: withResumedEvents(current.history, extra),
-                    };
-                });
-            }}
-        />
-    );
-}
-
-function ChatSessionView({
-    sessionId,
-    initialData,
-    onResetBlankChat,
-    onResumeSettled,
-    skipResume,
-}: ChatSessionViewProps) {
     const { t } = useLingui();
     const router = useRouter();
     const COMMANDS: ChatCommand[] = [
@@ -129,8 +93,8 @@ function ChatSessionView({
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ImageAttachmentDraft[]>([]);
     const [toast, setToast] = useState<ChatToastState | null>(null);
-    // Resume failures live on a sidecar Client, not `agent.error`. Keep them
-    // here so the thread can still show the message after the follower stops.
+    // The last transport failure, kept apart from `agent.error` so a stale
+    // one can be cleared by the next send without touching the hook's state.
     const [streamError, setStreamError] = useState<Error | null>(null);
     // Mirrors the `sessionId` prop until a brand-new chat's id becomes known
     // (see the effect below); used for the history panel's active-thread
@@ -210,29 +174,27 @@ function ChatSessionView({
         [t],
     );
 
+    // The model rides on a per-request header, and eve re-resolves a headers
+    // function before every request (stream reconnects included), so reading
+    // the ref here is what makes a model switched mid-thread apply to the
+    // next turn without remounting the hook.
+    const requestHeaders = useCallback(
+        async () => ({ ...(await getAuthHeaders()), 'x-firefly-model': selectedModelIdRef.current }),
+        [],
+    );
+
     const agent = useEveAgent({
         host: EVE_HOST,
-        headers: getAuthHeaders,
+        headers: requestHeaders,
         reducer: chatReducer,
         initialEvents: initialData?.events,
         initialSession: initialData
-            ? {
-                  continuationToken: initialData.session.continuationToken,
-                  sessionId: initialData.session.sessionId,
-                  streamIndex: initialData.events.length,
-              }
+            ? { sessionId: initialData.session.sessionId, streamIndex: initialData.events.length }
             : undefined,
+        resume: initialData !== null,
         onError: handleAgentError,
     });
-
-    const { isResuming, overlayEvents } = useResumeInFlightTurn({
-        continuationToken: initialData?.session.continuationToken,
-        enabled: !skipResume,
-        events: initialData?.events ?? [],
-        onError: handleAgentError,
-        onSettled: onResumeSettled,
-        sessionId: initialData?.session.sessionId,
-    });
+    const isResuming = agent.status === 'resuming';
 
     // A brand-new chat (sessionId prop null) gets its id from the first stream
     // event, not from the route. Once it's known, mirror it into the URL so a
@@ -243,13 +205,13 @@ function ChatSessionView({
     // no reason, since we're already looking at the right thread.
     useEffect(() => {
         if (sessionId !== null) return;
-        const liveSessionId = agent.session.sessionId;
+        const liveSessionId = agent.session?.sessionId;
         if (!liveSessionId || liveSessionId === effectiveSessionId) return;
         setEffectiveSessionId(liveSessionId);
         setStoredModelId(liveSessionId, selectedModelId);
         const path = window.location.pathname.replace(/\/$/, '');
         window.history.replaceState(null, '', `${path}/${liveSessionId}`);
-    }, [sessionId, agent.session.sessionId, effectiveSessionId, selectedModelId]);
+    }, [sessionId, agent.session?.sessionId, effectiveSessionId, selectedModelId]);
 
     // Same reasoning as the effect above, but for the HOST's own top-level URL:
     // when embedded, that's the address bar the user actually refreshes, and
@@ -264,17 +226,9 @@ function ChatSessionView({
     }, [effectiveSessionId]);
 
     const send = agent.send;
-    const messages = useMemo(
-        () =>
-            overlayEvents.length === 0
-                ? agent.data.messages
-                : applyNewStreamEvents(agent.data, initialData?.events ?? [], overlayEvents).messages,
-        [agent.data, initialData?.events, overlayEvents],
-    );
-    const streamEvents = useMemo(
-        () => (overlayEvents.length === 0 ? agent.events : appendStreamEvents(agent.events, overlayEvents)),
-        [agent.events, overlayEvents],
-    );
+    const respond = agent.respond;
+    const messages = agent.data.messages;
+    const streamEvents = agent.events;
     const lastMessage = messages.at(-1);
     const isBusy = isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
     const status = isResuming ? 'streaming' : agent.status;
@@ -430,7 +384,7 @@ function ChatSessionView({
                     : null,
             );
             const payload = images.length ? buildImageUserContent(text, images) : text;
-            void send({ message: payload, headers: { 'x-firefly-model': selectedModelIdRef.current } }).catch(() => {
+            void send(payload).catch(() => {
                 outgoingRef.current = false;
                 isBusyRef.current = false;
                 setPendingOptimisticUserTurn(null);
@@ -481,9 +435,9 @@ function ChatSessionView({
         (response: { requestId: string; optionId?: string; text?: string }) => {
             setStreamError(null);
             rememberInputResponse(response);
-            void send({ inputResponses: [response], headers: { 'x-firefly-model': selectedModelId } });
+            void respond(parseInputResponses([response]));
         },
-        [send, selectedModelId],
+        [respond],
     );
 
     const handleShareMessage = useCallback(() => {
@@ -549,12 +503,14 @@ function ChatSessionView({
         router.push('/');
     };
 
+    const liveSessionId = () => agent.session?.sessionId ?? effectiveSessionId;
+
     const handleCompact = async () => {
-        const token = agent.session.continuationToken;
-        if (!token) return;
+        const id = liveSessionId();
+        if (!id) return;
 
         try {
-            await compactSession(token);
+            await compactSession(id);
             setToast({ type: 'success', message: t`Conversation compacted.` });
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Compact failed.` });
@@ -562,11 +518,11 @@ function ChatSessionView({
     };
 
     const handleClear = async () => {
-        const token = agent.session.continuationToken;
-        if (!token) return;
+        const id = liveSessionId();
+        if (!id) return;
 
         try {
-            await clearSession(token);
+            await clearSession(id);
             setClearedMessageIds(new Set(messages.map((message) => message.id)));
 
             for (const draft of pending) {
@@ -584,14 +540,14 @@ function ChatSessionView({
     };
 
     const handleReset = async () => {
-        const token = agent.session.continuationToken;
-        if (!token) {
+        const id = liveSessionId();
+        if (!id) {
             handleNewSession();
             return;
         }
 
         try {
-            await resetSession(token);
+            await resetSession(id);
             handleNewSession();
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Reset failed.` });
@@ -602,16 +558,11 @@ function ChatSessionView({
         if (lastMessage?.role === 'assistant' && lastMessage.metadata?.status === 'streaming') {
             setReleasedStreamingMessageId(lastMessage.id);
         }
-        const liveSessionId = agent.session.sessionId;
-        if (!liveSessionId) {
-            agent.stop();
-            return;
-        }
-
-        // Keep the local stream open so `turn.cancelled` can settle the in-flight
-        // assistant message. `agent.stop()` only aborts the client reader.
-        void cancelSession(liveSessionId).catch((error) => {
-            agent.stop();
+        // Durable, guarded by the turn the hook is following, and it keeps the
+        // local stream attached so `turn.cancelled` can settle the in-flight
+        // assistant message. Nothing to do before the first turn has an id.
+        if (!agent.session?.sessionId) return;
+        void agent.cancel().catch((error: unknown) => {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Cancel failed.` });
         });
     };

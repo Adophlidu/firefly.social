@@ -2,7 +2,13 @@ import { hasVisibleText } from '#/chatToolTypes.js';
 
 export { hasVisibleText };
 
-export type AgentTurnStatus = 'error' | 'ready' | 'streaming' | 'submitted';
+/**
+ * `resuming` is eve's bounded catch-up after a reload: the hook replays the
+ * durable stream before deciding whether a turn is still running. Treat it
+ * like an active turn for the composer, and like nothing at all for the
+ * thinking indicator — a settled tail moves straight to `ready`.
+ */
+export type AgentTurnStatus = 'error' | 'ready' | 'resuming' | 'streaming' | 'submitted';
 
 export type StreamFailure = { kind: 'error'; detail: string } | { kind: 'interrupted' };
 
@@ -51,7 +57,7 @@ export function isComposerSendBlocked(
     isResuming = false,
     releasedMessageId?: string | null,
 ): boolean {
-    if (isResuming || status === 'submitted' || status === 'streaming') return true;
+    if (isResuming || status === 'resuming' || status === 'submitted' || status === 'streaming') return true;
     if (lastMessage?.role !== 'assistant' || lastMessage.metadata?.status !== 'streaming') return false;
     return lastMessage.id !== releasedMessageId;
 }

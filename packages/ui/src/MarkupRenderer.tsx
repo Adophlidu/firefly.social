@@ -1,14 +1,6 @@
 'use client';
 
-import type {
-    Block,
-    BlockType,
-    Document,
-    Inline,
-    ListBlock,
-    ListItemBlock,
-    TableBlock,
-} from '@dimensiondev/markup';
+import type { Block, BlockType, Document, Inline, ListBlock, ListItemBlock, TableBlock } from '@dimensiondev/markup';
 import { Fragment, memo, type ReactNode, useMemo } from 'react';
 
 import { type MarkupServices, useMarkupServices } from '#/markupServices.js';
