@@ -151,7 +151,7 @@ msgid "Stop Limit"
 msgstr "止損限價"
 
 msgid "Quote Updated — Review Again"
-msgstr ""
+msgstr "報價已更新 — 請重新確認"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"

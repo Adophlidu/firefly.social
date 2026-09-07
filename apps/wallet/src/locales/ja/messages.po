@@ -151,7 +151,7 @@ msgid "Stop Limit"
 msgstr "ストップリミット"
 
 msgid "Quote Updated — Review Again"
-msgstr ""
+msgstr "見積もりが更新されました — 再確認"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
