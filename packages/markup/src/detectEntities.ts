@@ -31,9 +31,32 @@ export interface KnownMention {
     profileId?: string;
 }
 
+/** A link the source's API already resolved — e.g. a `t.co` short link and its target. */
+export interface KnownLink {
+    /** The literal text in the body. */
+    raw: string;
+    /** Where it actually points. */
+    href: string;
+}
+
+/**
+ * Structured data from a source's API, seeded before the regex pass so entity
+ * identity comes from the platform rather than a guess. Per-source adapters
+ * (Farcaster / Lens / Twitter in apps/web, Bluesky via {@link bskyFacetsToEntityFacets})
+ * produce this shape. Extensible — more entity kinds can be added over time.
+ */
+export interface EntityFacets {
+    /** Resolved mentions — matched by handle before the mention regex. */
+    mentions?: KnownMention[];
+    /** Resolved links — the raw text becomes a `url` entity carrying the real href. */
+    links?: KnownLink[];
+}
+
 export interface DetectEntitiesOptions {
     source?: SocialSource | null;
-    /** Resolved mentions from the source API — tried before the mention regex. */
+    /** Structured data from the source API, applied before the regex detectors. */
+    facets?: EntityFacets;
+    /** Shorthand for `facets: { mentions }`; ignored when `facets.mentions` is set. */
     knownMentions?: KnownMention[];
     /** Entity kinds to attempt. Omit for {@link DEFAULT_ENABLED}. */
     enabled?: Iterable<EntityKind>;
@@ -60,6 +83,13 @@ export const ALL_ENTITIES: readonly EntityKind[] = [
  */
 const PRIORITY: EntityKind[] = ['mention', 'email', 'url', 'cashtag', 'channel', 'hashtag', 'address'];
 
+interface DetectContext {
+    source: SocialSource | null;
+    enabled: Set<EntityKind>;
+    mentions: KnownMention[];
+    links: KnownLink[];
+}
+
 interface RawMatch {
     start: number;
     end: number;
@@ -72,25 +102,43 @@ function atBoundary(text: string, index: number): boolean {
     return index === 0 || /\s/.test(text[index - 1]!);
 }
 
-function collectMatches(
-    text: string,
-    source: SocialSource | null,
-    enabled: Set<EntityKind>,
-    known: KnownMention[],
-): RawMatch[] {
+/** Every non-overlapping occurrence of `needle` in `text`. */
+function* indicesOf(text: string, needle: string): Generator<number> {
+    if (!needle) return;
+    let from = 0;
+    for (;;) {
+        const at = text.indexOf(needle, from);
+        if (at < 0) return;
+        yield at;
+        from = at + needle.length;
+    }
+}
+
+function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
     const matches: RawMatch[] = [];
 
-    // 1. Known mentions (authoritative) — longest handle first so `@a.lens` wins over `@a`.
-    if (enabled.has('mention') && known.length) {
-        const byLength = [...known].sort(
+    // 1. Known links (authoritative) — the raw text keeps showing, the href is the resolved target.
+    if (ctx.enabled.has('url')) {
+        for (const link of ctx.links) {
+            for (const at of indicesOf(text, link.raw)) {
+                matches.push({
+                    start: at,
+                    end: at + link.raw.length,
+                    kind: 'url',
+                    make: (raw) => ({ type: 'url', href: link.href, raw }),
+                });
+            }
+        }
+    }
+
+    // 2. Known mentions (authoritative) — longest handle first so `@a.lens` wins over `@a`.
+    if (ctx.enabled.has('mention') && ctx.mentions.length) {
+        const byLength = [...ctx.mentions].sort(
             (a, b) => (b.fullHandle ?? b.handle).length - (a.fullHandle ?? a.handle).length,
         );
         for (const mention of byLength) {
             for (const handle of new Set([mention.handle, mention.fullHandle].filter(Boolean) as string[])) {
-                let from = 0;
-                for (;;) {
-                    const at = text.indexOf(`@${handle}`, from);
-                    if (at < 0) break;
+                for (const at of indicesOf(text, `@${handle}`)) {
                     const end = at + handle.length + 1;
                     if (atBoundary(text, at) && !/[\w.-]/.test(text[end] ?? '')) {
                         matches.push({
@@ -100,21 +148,20 @@ function collectMatches(
                             make: (raw) => ({
                                 type: 'mention',
                                 handle: mention.handle,
-                                source: mention.source ?? source,
+                                source: mention.source ?? ctx.source,
                                 profileId: mention.profileId ?? null,
                                 raw,
                             }),
                         });
                     }
-                    from = end;
                 }
             }
         }
     }
 
-    // 2. Regex detectors.
+    // 3. Regex detectors.
     const run = (regex: RegExp, kind: EntityKind, make: RawMatch['make'], opts: { boundary?: boolean } = {}) => {
-        if (!enabled.has(kind)) return;
+        if (!ctx.enabled.has(kind)) return;
         regex.lastIndex = 0;
         let m: RegExpExecArray | null;
         while ((m = regex.exec(text))) {
@@ -127,16 +174,16 @@ function collectMatches(
         }
     };
 
-    if (enabled.has('mention')) {
+    if (ctx.enabled.has('mention')) {
         // `boundary: true` — a bare `@x` is only a mention at string-start or after
         // whitespace; `foo@bar.com` is an email, never a mention.
         run(
-            mentionRegex(source),
+            mentionRegex(ctx.source),
             'mention',
             (raw) => ({
                 type: 'mention',
                 handle: raw.replace(/^@/, ''),
-                source,
+                source: ctx.source,
                 profileId: null,
                 raw,
             }),
@@ -149,27 +196,39 @@ function collectMatches(
     run(CASHTAG_REGEX, 'cashtag', (raw) => ({ type: 'cashtag', symbol: raw.replace(/^\$/, ''), raw }), {
         boundary: true,
     });
-    run(CHANNEL_REGEX, 'channel', (raw) => ({ type: 'channel', id: raw.replace(/^\//, ''), source, raw }), {
+    run(CHANNEL_REGEX, 'channel', (raw) => ({ type: 'channel', id: raw.replace(/^\//, ''), source: ctx.source, raw }), {
         boundary: true,
     });
-    run(hashtagRegex(source), 'hashtag', (raw) => ({ type: 'hashtag', tag: raw.replace(/^#/, ''), source, raw }), {
-        boundary: true,
-    });
+    run(
+        hashtagRegex(ctx.source),
+        'hashtag',
+        (raw) => ({ type: 'hashtag', tag: raw.replace(/^#/, ''), source: ctx.source, raw }),
+        { boundary: true },
+    );
     run(EVM_ADDRESS_REGEX, 'address', (raw) => ({ type: 'address', chain: 'evm', value: raw, raw }));
     run(SOLANA_ADDRESS_REGEX, 'address', (raw) => ({ type: 'address', chain: 'solana', value: raw, raw }));
 
     return matches;
 }
 
-/** Drop matches that overlap a kept one; higher {@link PRIORITY}, then earlier start, then longer, wins. */
+/**
+ * Drop matches that overlap a kept one; higher {@link PRIORITY}, then earlier start,
+ * then longer, wins. Known links / mentions are pushed before the regex detectors,
+ * so an equal-span regex match loses the tie to the resolved one.
+ */
 function resolveOverlaps(matches: RawMatch[]): RawMatch[] {
-    const ranked = [...matches].sort((a, b) => {
-        const pa = PRIORITY.indexOf(a.kind);
-        const pb = PRIORITY.indexOf(b.kind);
-        if (pa !== pb) return pa - pb;
-        if (a.start !== b.start) return a.start - b.start;
-        return b.end - b.start - (a.end - a.start);
-    });
+    const ranked = matches
+        .map((match, order) => ({ match, order }))
+        .sort((a, b) => {
+            const pa = PRIORITY.indexOf(a.match.kind);
+            const pb = PRIORITY.indexOf(b.match.kind);
+            if (pa !== pb) return pa - pb;
+            if (a.match.start !== b.match.start) return a.match.start - b.match.start;
+            const lenDiff = b.match.end - b.match.start - (a.match.end - a.match.start);
+            return lenDiff !== 0 ? lenDiff : a.order - b.order;
+        })
+        .map(({ match }) => match);
+
     const kept: RawMatch[] = [];
     for (const match of ranked) {
         if (kept.some((k) => match.start < k.end && k.start < match.end)) continue;
@@ -179,14 +238,9 @@ function resolveOverlaps(matches: RawMatch[]): RawMatch[] {
     return kept.sort((a, b) => a.start - b.start);
 }
 
-function splitText(
-    node: TextInline,
-    source: SocialSource | null,
-    enabled: Set<EntityKind>,
-    known: KnownMention[],
-): Inline[] {
+function splitText(node: TextInline, ctx: DetectContext): Inline[] {
     const { value } = node;
-    const matches = resolveOverlaps(collectMatches(value, source, enabled, known));
+    const matches = resolveOverlaps(collectMatches(value, ctx));
     if (!matches.length) return [node];
 
     const out: Inline[] = [];
@@ -201,16 +255,11 @@ function splitText(
     return out;
 }
 
-function walkInlines(
-    inlines: Inline[],
-    source: SocialSource | null,
-    enabled: Set<EntityKind>,
-    known: KnownMention[],
-): Inline[] {
+function walkInlines(inlines: Inline[], ctx: DetectContext): Inline[] {
     const out: Inline[] = [];
     for (const inline of inlines) {
         if (inline.type === 'text') {
-            out.push(...splitText(inline, source, enabled, known));
+            out.push(...splitText(inline, ctx));
             continue;
         }
         // Never descend into an explicit link (already a link) or inline code.
@@ -220,7 +269,7 @@ function walkInlines(
         }
         const children = inlineChildren(inline);
         if (children) {
-            out.push({ ...inline, children: walkInlines(children, source, enabled, known) } as Inline);
+            out.push({ ...inline, children: walkInlines(children, ctx) } as Inline);
         } else {
             out.push(inline);
         }
@@ -229,37 +278,27 @@ function walkInlines(
     return out;
 }
 
-function walkBlocks(
-    blocks: Block[],
-    source: SocialSource | null,
-    enabled: Set<EntityKind>,
-    known: KnownMention[],
-): Block[] {
+function walkBlocks(blocks: Block[], ctx: DetectContext): Block[] {
     return blocks.map((block): Block => {
         switch (block.type) {
             case 'paragraph':
             case 'heading':
-                return { ...block, children: walkInlines(block.children, source, enabled, known) };
+                return { ...block, children: walkInlines(block.children, ctx) };
             case 'blockquote':
             case 'listItem':
-                return { ...block, children: walkBlocks(block.children, source, enabled, known) };
+                return { ...block, children: walkBlocks(block.children, ctx) };
             case 'list':
                 return {
                     ...block,
                     items: block.items.map(
-                        (item) =>
-                            ({ ...item, children: walkBlocks(item.children, source, enabled, known) }) as typeof item,
+                        (item) => ({ ...item, children: walkBlocks(item.children, ctx) }) as typeof item,
                     ),
                 };
             case 'table':
                 return {
                     ...block,
-                    header: block.header.map((cell) => ({
-                        children: walkInlines(cell.children, source, enabled, known),
-                    })),
-                    rows: block.rows.map((row) =>
-                        row.map((cell) => ({ children: walkInlines(cell.children, source, enabled, known) })),
-                    ),
+                    header: block.header.map((cell) => ({ children: walkInlines(cell.children, ctx) })),
+                    rows: block.rows.map((row) => row.map((cell) => ({ children: walkInlines(cell.children, ctx) }))),
                 };
             default:
                 return block;
@@ -270,13 +309,17 @@ function walkBlocks(
 /**
  * One inline pass over a parsed {@link Document}: turns raw `@handle` / `$SYM` /
  * URL / … text into typed entity inlines. Runs the same everywhere — article,
- * snapshot, post — differing only by `source`, `enabled`, and `knownMentions`.
+ * snapshot, post — differing only by `source`, `enabled`, and `facets`.
  * Idempotent; safe to call once after any parser.
  */
 export function detectEntities(doc: Document, options: DetectEntitiesOptions = {}): Document {
-    const source = options.source ?? null;
     const enabled = new Set<EntityKind>(options.enabled ?? DEFAULT_ENABLED);
-    const known = options.knownMentions ?? [];
     if (!enabled.size) return doc;
-    return { blocks: walkBlocks(doc.blocks, source, enabled, known) };
+    const ctx: DetectContext = {
+        source: options.source ?? null,
+        enabled,
+        mentions: options.facets?.mentions ?? options.knownMentions ?? [],
+        links: options.facets?.links ?? [],
+    };
+    return { blocks: walkBlocks(doc.blocks, ctx) };
 }

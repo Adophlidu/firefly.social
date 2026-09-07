@@ -1,6 +1,6 @@
 # @dimensiondev/markup
 
-One content token model + parsers for Firefly. **Phase 0 spike for [#10320](https://github.com/DimensionDev/firefly-social/issues/10320).**
+One content token model + parsers for Firefly. See [#10320](https://github.com/DimensionDev/firefly-social/issues/10320).
 
 Every source string — a plaintext social post, a GFM article body, a Snapshot
 proposal — parses into the same `Document`, then a single renderer
@@ -19,10 +19,18 @@ source string ──▶ parseMarkdown() | parsePlaintext()  ──▶  Document 
   blockquotes, code, images.
 - **`parsePlaintext(src, opts)`** — blank lines split paragraphs, single newlines
   are hard breaks. **No markdown parsing** — `*x*`, `# x`, `1.` stay literal.
-- **`detectEntities(doc, { source, knownMentions, enabled })`** — one pass over
-  every text run: resolves `@mention` (API list first, regex fallback), `$cashtag`,
-  `#hashtag`, `/channel`, URL, address, email. Fixed priority (no load-bearing
-  ordering); never descends into links or inline code; idempotent.
+- **`detectEntities(doc, { source, facets, enabled })`** — one pass over every
+  text run: resolves `@mention` / `$cashtag` / `#hashtag` / `/channel` / URL /
+  address / email. `facets` (from the source API) is applied first, the regex
+  detectors fill the rest. Fixed priority (no load-bearing ordering); never
+  descends into links or inline code; idempotent.
+  - `EntityFacets = { mentions?: KnownMention[]; links?: KnownLink[] }` — resolved
+    mentions (matched by handle) and links (raw text kept, real `href` attached).
+  - `knownMentions` is a shorthand for `facets: { mentions }`.
+  - **`bskyFacetsToEntityFacets(facets, text)`** turns Bluesky
+    `app.bsky.richtext.facet[]` (UTF-8 byte offsets) into `EntityFacets`.
+    Farcaster / Lens / Twitter adapters are Firefly-provider-shaped and live in
+    `apps/web`.
 
 Pure data — no React. Layer 1 (see `.claude/commands/architecture.md`).
 

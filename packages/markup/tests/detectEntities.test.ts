@@ -253,3 +253,65 @@ describe('detectEntities — hashtag rules', () => {
         expect(detect('gm #q4 season')[0]).toMatchObject({ type: 'hashtag', tag: 'q4' });
     });
 });
+
+describe('detectEntities — facets', () => {
+    it('resolves a known link to its target href, keeping the raw text', () => {
+        const [url] = detect('read t.co/x9 later', {
+            enabled: ALL_ENTITIES,
+            facets: { links: [{ raw: 't.co/x9', href: 'https://example.com/the-real-post' }] },
+        });
+        expect(url).toMatchObject({ type: 'url', raw: 't.co/x9', href: 'https://example.com/the-real-post' });
+    });
+
+    it('a known link wins the equal-span tie against the regex url detector', () => {
+        const ents = detect('t.co/x9', {
+            enabled: ALL_ENTITIES,
+            facets: { links: [{ raw: 't.co/x9', href: 'https://real.example' }] },
+        });
+        expect(ents).toHaveLength(1);
+        expect(ents[0]).toMatchObject({ href: 'https://real.example' });
+    });
+
+    it('mixes a known link with a regex-detected one elsewhere', () => {
+        const ents = detect('see t.co/x9 and https://plain.example/p done', {
+            enabled: ALL_ENTITIES,
+            facets: { links: [{ raw: 't.co/x9', href: 'https://resolved.example' }] },
+        });
+        expect(ents.map((e) => (e as { href: string }).href)).toEqual([
+            'https://resolved.example',
+            'https://plain.example/p',
+        ]);
+    });
+
+    it('ignores a known link whose raw text is not present', () => {
+        expect(detect('nothing to see here', { enabled: ALL_ENTITIES, facets: { links: [{ raw: 't.co/x9', href: 'x' }] } })).toHaveLength(0);
+    });
+
+    it('facets.mentions behaves like knownMentions', () => {
+        const viaFacets = detect('gm @dwr.eth', {
+            source: Source.Farcaster,
+            facets: { mentions: [{ handle: 'dwr.eth', profileId: '3', source: Source.Farcaster }] },
+        });
+        const viaShorthand = detect('gm @dwr.eth', {
+            source: Source.Farcaster,
+            knownMentions: [{ handle: 'dwr.eth', profileId: '3', source: Source.Farcaster }],
+        });
+        expect(viaFacets).toEqual(viaShorthand);
+        expect(viaFacets[0]).toMatchObject({ type: 'mention', handle: 'dwr.eth', profileId: '3' });
+    });
+
+    it('facets.mentions takes precedence over the knownMentions shorthand', () => {
+        const [mention] = detect('gm @a', {
+            source: Source.Farcaster,
+            facets: { mentions: [{ handle: 'a', profileId: 'from-facets' }] },
+            knownMentions: [{ handle: 'a', profileId: 'from-shorthand' }],
+        });
+        expect(mention).toMatchObject({ profileId: 'from-facets' });
+    });
+
+    it('does not apply a known link when `url` detection is disabled', () => {
+        expect(
+            detect('read t.co/x9', { enabled: ['mention'], facets: { links: [{ raw: 't.co/x9', href: 'x' }] } }),
+        ).toHaveLength(0);
+    });
+});
