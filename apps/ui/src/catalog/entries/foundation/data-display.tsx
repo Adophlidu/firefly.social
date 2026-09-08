@@ -8,7 +8,6 @@ import { CoverContainer } from '@dimensiondev/ui/CoverContainer';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
-import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { ProfileName } from '@dimensiondev/ui/ProfileName';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { Section } from '@dimensiondev/ui/Section';
@@ -355,38 +354,6 @@ import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 <ActivityCellAction>
   <ActivityCellActionTag icon={<VoteIcon />}>Voted</ActivityCellActionTag>
 </ActivityCellAction>`,
-                },
-            ],
-        },
-        {
-            slug: 'markup-overrides',
-            title: 'Markup Overrides',
-            description:
-                'Live @dimensiondev/ui/MarkupOverrides — react-markdown component overrides used when rendering profile/channel bios and post content.',
-            examples: [
-                {
-                    label: 'PlainParagraph',
-                    description: "Unwraps react-markdown's <p> down to its children, avoiding nested-block warnings.",
-                    render: <PlainParagraph>Just the text, no paragraph wrapper.</PlainParagraph>,
-                    usage: `import { PlainParagraph } from '@dimensiondev/ui/MarkupOverrides';
-import ReactMarkdown from 'react-markdown';
-
-<ReactMarkdown components={{ p: PlainParagraph }}>{bio}</ReactMarkdown>`,
-                },
-                {
-                    label: 'VoidLineBreak',
-                    description: 'Drops <br> entirely — renders nothing.',
-                    render: (
-                        <>
-                            <span className="text-third">before</span>
-                            <VoidLineBreak />
-                            <span className="text-third">after</span>
-                        </>
-                    ),
-                    usage: `import { VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
-import ReactMarkdown from 'react-markdown';
-
-<ReactMarkdown components={{ br: VoidLineBreak }}>{bio}</ReactMarkdown>`,
                 },
             ],
         },
