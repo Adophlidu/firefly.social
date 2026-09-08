@@ -6,7 +6,7 @@ export type PerpsNotificationOrder = Omit<OrderUpdatesEvent[number], 'order'> & 
     order: Pick<
         OrderUpdatesEvent[number]['order'],
         'coin' | 'side' | 'limitPx' | 'sz' | 'origSz' | 'oid' | 'timestamp'
-    > & { orderType?: string };
+    > & { orderType?: string; isTrigger?: boolean; isPositionTpsl?: boolean; reduceOnly?: boolean };
 };
 
 export interface PerpsOrderNotification {
@@ -44,7 +44,7 @@ export class PerpsNotificationState {
             update.status === 'open'
         )
             return;
-        this.orders.set(update.order.oid, update);
+        this.orders.set(update.order.oid, { ...update, order: { ...previous?.order, ...update.order } });
         if (this.orders.size > 2000) this.orders.delete(this.orders.keys().next().value!);
         return update.statusTimestamp >= this.startedAt || this.recentFills.has(update.order.oid)
             ? update.order.oid
@@ -87,6 +87,7 @@ export class PerpsNotificationState {
             status === 'liquidatedCanceled'
         )
             return;
+        if (this.getTpslCancellationTime(oid) !== undefined && this.hasMatchingPositionClose(update)) return;
         const filledSize = BigNumber.sum(0, ...fills.map((fill) => fill.sz));
         const total = new BigNumber(order.origSz);
         const amount = status === 'filled' ? total : total.minus(order.sz);
@@ -117,5 +118,34 @@ export class PerpsNotificationState {
             total: total.toFixed(),
             averagePrice,
         };
+    }
+
+    getTpslCancellationTime(oid: number) {
+        const update = this.orders.get(oid);
+        return update?.status === 'reduceOnlyCanceled' &&
+            update.order.reduceOnly &&
+            (update.order.isTrigger || update.order.isPositionTpsl)
+            ? update.statusTimestamp
+            : undefined;
+    }
+
+    private hasMatchingPositionClose({ order, statusTimestamp }: PerpsNotificationOrder) {
+        const fills = [...this.fills.values()].filter(
+            (fill) =>
+                fill.coin === order.coin &&
+                fill.time >= order.timestamp &&
+                fill.time <= statusTimestamp &&
+                statusTimestamp - fill.time <= 1000,
+        );
+        const latestTime = Math.max(...fills.map((fill) => fill.time));
+        const latest = fills.filter((fill) => fill.time === latestTime);
+        // Trade IDs are hashes, so they cannot order fills sharing a timestamp.
+        // Mixed directions or a new position make the cleanup ambiguous.
+        if (latest.some((fill) => fill.side !== order.side || new BigNumber(fill.startPosition).isZero())) return false;
+        return latest.some((fill) => {
+            const startPosition = new BigNumber(fill.startPosition);
+            const change = new BigNumber(fill.sz).times(fill.side === 'B' ? 1 : -1);
+            return startPosition.plus(change).isZero();
+        });
     }
 }

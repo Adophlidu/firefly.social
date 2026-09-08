@@ -89,7 +89,7 @@ describe('PerpsNotificationState', () => {
         expect(state.getNotification(1)?.averagePrice).toBeUndefined();
         expect(getPerpsNotificationMessage(state.getNotification(1)!)).toEqual({
             variant: 'success',
-            message: 'Order filled: Buy 2 BTC',
+            message: 'Order Filled: Buy 2 BTC',
         });
     });
 
@@ -130,8 +130,8 @@ describe('PerpsNotificationState', () => {
     });
 
     it.each([
-        ['canceled', 'success', 'Order canceled: BTC'],
-        ['marginCanceled', 'warning', 'Order canceled: BTC — Insufficient margin.'],
+        ['canceled', 'success', 'Order canceled'],
+        ['marginCanceled', 'error', 'Order failed: Insufficient margin.'],
     ] as const)('distinguishes %s', (status, variant, message) => {
         const state = new PerpsNotificationState(1000, '0x123');
         state.updateOrder(order(status));
@@ -146,4 +146,53 @@ describe('PerpsNotificationState', () => {
             expect(state.getNotification(1)).toBeUndefined();
         },
     );
+
+    it.each([
+        ['A', '2'],
+        ['B', '-2'],
+    ] as const)('silences TP/SL cleanup after fully closing side %s', (side, startPosition) => {
+        const state = new PerpsNotificationState(1000, '0x123');
+        state.updateFills([fill({ side, startPosition, sz: '2', oid: 10 })]);
+        state.updateOrder(order('reduceOnlyCanceled', { side, isTrigger: true, reduceOnly: true }));
+        expect(state.getNotification(1)).toBeUndefined();
+    });
+
+    it.each([{ startPosition: '3' }, { coin: 'ETH' }, { time: 99 }, { side: 'B' as const }])(
+        'retains the warning without a matching full close: %j',
+        (overrides) => {
+            const state = new PerpsNotificationState(1000, '0x123');
+            state.updateFills([fill({ side: 'A', startPosition: '2', sz: '2', oid: 10, ...overrides })]);
+            state.updateOrder(order('reduceOnlyCanceled', { side: 'A', isTrigger: true, reduceOnly: true }));
+            expect(state.getNotification(1)?.status).toBe('reduceOnlyCanceled');
+        },
+    );
+
+    it('retains reduce-only warnings for ordinary orders and a reopened position', () => {
+        const state = new PerpsNotificationState(1000, '0x123');
+        state.updateFills([fill({ side: 'A', startPosition: '2', sz: '2', oid: 10 })]);
+        state.updateOrder(order('reduceOnlyCanceled', { side: 'A', reduceOnly: true }));
+        expect(state.getNotification(1)?.status).toBe('reduceOnlyCanceled');
+        state.updateOrder(order('reduceOnlyCanceled', { side: 'A', isTrigger: true, reduceOnly: true }));
+        state.updateFills([fill({ tid: 2, startPosition: '0', oid: 11 })]);
+        expect(state.getNotification(1)?.status).toBe('reduceOnlyCanceled');
+    });
+    it('does not order same-timestamp fills by trade ID when the position was reopened', () => {
+        const state = new PerpsNotificationState(1000, '0x123');
+        state.updateFills([
+            fill({ side: 'A', startPosition: '2', sz: '2', oid: 10, tid: 100 }),
+            fill({ side: 'B', startPosition: '0', oid: 11, tid: 1 }),
+        ]);
+        state.updateOrder(order('reduceOnlyCanceled', { side: 'A', isTrigger: true, reduceOnly: true }));
+        expect(state.getNotification(1)?.status).toBe('reduceOnlyCanceled');
+    });
+
+    it('recognizes a full close split into several fills in the same timestamp', () => {
+        const state = new PerpsNotificationState(1000, '0x123');
+        state.updateFills([
+            fill({ side: 'A', startPosition: '3', sz: '1', oid: 10, tid: 100 }),
+            fill({ side: 'A', startPosition: '2', sz: '2', oid: 10, tid: 1 }),
+        ]);
+        state.updateOrder(order('reduceOnlyCanceled', { side: 'A', isTrigger: true, reduceOnly: true }));
+        expect(state.getNotification(1)).toBeUndefined();
+    });
 });

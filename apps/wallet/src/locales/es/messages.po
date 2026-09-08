@@ -835,6 +835,9 @@ msgstr "Historial de operaciones"
 msgid "Release Now"
 msgstr "Liberar ahora"
 
+msgid "Order failed: {message}"
+msgstr "Orden fallida: {message}"
+
 msgid "Migrate to Polymarket V2"
 msgstr "Migrar a Polymarket V2"
 

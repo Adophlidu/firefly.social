@@ -298,6 +298,9 @@ msgstr "该账号已过期，请重新登录。"
 msgid "Turning off Multi-device login will clear all previously encrypted login sessions. A new password is required to re-enable."
 msgstr "关闭多设备登录功能将清除所有已加密的登录授权。重新启用需设置新密码。"
 
+msgid "Limit order placed successfully"
+msgstr "限价单挂单成功"
+
 msgid "History"
 msgstr "历史"
 
@@ -598,9 +601,6 @@ msgstr "通过 {0}<0>{platformName}</0> 发布"
 
 msgid "{head} among {total} identities"
 msgstr "{head} 等 {total} 个身份"
-
-msgid "Limit order placed successfully: {coin}"
-msgstr ""
 
 msgid "Finals"
 msgstr "决赛"
@@ -2378,6 +2378,9 @@ msgstr "该功能暂未支持！"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "正在努力支持 {0} 红包。"
 
+msgid "Order canceled: {reason}"
+msgstr "订单已取消：{reason}"
+
 msgid "This does not appear to be a honeypot."
 msgstr "未检测到欺诈风险。"
 
@@ -2532,6 +2535,9 @@ msgstr "主钱包"
 
 msgid "Trigger Conditions"
 msgstr "触发条件"
+
+msgid "Order failed: {reason}"
+msgstr "下单失败：{reason}"
 
 msgid "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 msgstr "<0><1/><2>发送打赏</2></0><3>给</3>{targetAccount}"
@@ -3402,6 +3408,9 @@ msgstr "评论"
 msgid "Blacklist function"
 msgstr "黑名单功能"
 
+msgid "Order canceled"
+msgstr "订单已取消"
+
 msgid "Article collected successfully!"
 msgstr "文章铸造收集成功！"
 
@@ -3506,9 +3515,6 @@ msgstr "帖子将在 {1} {0} 发布 <0>查看</0>"
 
 msgid "GIF count limit reached"
 msgstr "达到 GIF 数量上限"
-
-msgid "Order filled: {side} {amount} {coin}"
-msgstr ""
 
 msgid "Unsaved draft found"
 msgstr "发现未保存的草稿"
@@ -3962,12 +3968,6 @@ msgstr "生成分享图片失败。请重试。"
 msgid "Live Stats"
 msgstr "实时数据"
 
-msgid "Order canceled."
-msgstr "订单已取消。"
-
-msgid "Order failed: {coin} — {reason}"
-msgstr ""
-
 msgid "Time"
 msgstr "时间"
 
@@ -4224,9 +4224,6 @@ msgstr "关注"
 msgid "Repost"
 msgstr "转发"
 
-msgid "Order canceled: {coin}"
-msgstr ""
-
 msgid "Address verified on Farcaster"
 msgstr "Farcaster 上已验证地址"
 
@@ -4266,6 +4263,9 @@ msgstr "下载钱包"
 
 msgid "Direction"
 msgstr "方向"
+
+msgid "Batch partially completed: {succeeded} succeeded, {failed} failed. {reason}"
+msgstr "批量操作部分完成：{succeeded} 笔成功，{failed} 笔失败。{reason}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to reply on {0}."
@@ -5955,9 +5955,6 @@ msgstr "搜索圈子"
 msgid "No open orders"
 msgstr "暂无委托订单"
 
-msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
-msgstr ""
-
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "获取助记词失败，请重试。"
 
@@ -6302,6 +6299,9 @@ msgstr "验证密码时出现意外步骤：{step}。"
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "双方球队均得分 - 下半场"
+
+msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr "订单已成交：{side} {amount} {coin}，均价 ${averagePrice}"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "如果你使用不同的社交账号创建了多个 Firefly 账户，删除此账户可以帮助你整合社交账号。但如果你仍想访问另一个社交账号绑定的 Firefly 钱包，建议你切换账户，而不是删除账户。"
@@ -6784,9 +6784,6 @@ msgstr "已加载 {count} 个技能"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "确认移除此 Lucky drop 吗？您可以在 24 小时后在历史记录中申请退款。"
 
-msgid "Order canceled: {coin} — {reason}"
-msgstr ""
-
 msgid "This Lens account has expired, please log in again."
 msgstr "此 Lens 账号已过期，请重新登录。"
 
@@ -6979,6 +6976,9 @@ msgstr "可在 <0>设置 > 内容偏好</0> 随时重新开启"
 
 msgid "The reduce-only order would increase the position."
 msgstr ""
+
+msgid "Order Filled: {side} {amount} {coin}"
+msgstr "订单已成交：{side} {amount} {coin}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

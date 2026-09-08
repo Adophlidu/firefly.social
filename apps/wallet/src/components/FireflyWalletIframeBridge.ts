@@ -33,7 +33,7 @@ import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
 import { decodeFreeGasTxType } from '#/helpers/freeGas/decodeFreeGasTxType.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { publishPerpsFavoriteState } from '#/helpers/perpsFavoriteSync.js';
-import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { publishPerpsMutation, publishPerpsMutationStarted } from '#/helpers/perpsMutation.js';
 import { resolveEvmConnector } from '#/helpers/resolveEvmConnector.js';
 import {
     signAndBroadcastSolanaTransaction,
@@ -190,6 +190,7 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                     throw new Error(decoded.ok ? 'The Perpetuals action is not supported.' : decoded.error.message);
                 }
                 const intent = decoded.value;
+                const requestId = crypto.randomUUID();
                 try {
                     await handlersRef.current.waitForPrivyLogin();
                     const address = evmAddressRef.current;
@@ -197,12 +198,19 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                     const connector = await resolveEvmConnector(address, PRIVY_CONNECTOR_ID);
                     if (!connector) throw new Error('Wallet is unavailable.');
                     const walletClient = await getWalletClient(config, { connector });
+                    await publishPerpsMutationStarted({
+                        requestId,
+                        address,
+                        operation: intent.kind,
+                        coins: [intent.coin.replace(/-USDC$/, '')],
+                    });
                     const orderNotifications = await executePerpsModifyOrder({
                         intent,
                         address,
                         walletClient: walletClient as PerpsWalletClient,
                     });
                     await publishPerpsMutation(intent.kind, 'success', {
+                        requestId,
                         address,
                         orderNotifications,
                         coin: intent.coin,
@@ -211,6 +219,8 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                 } catch (error) {
                     const message = error instanceof Error ? error.message : 'Action failed.';
                     await publishPerpsMutation(intent.kind, 'failed', {
+                        requestId,
+                        address: evmAddressRef.current ?? undefined,
                         coin: intent.coin,
                         orderId: intent.orderId,
                         message,

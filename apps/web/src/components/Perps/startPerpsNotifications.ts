@@ -1,4 +1,8 @@
-import { decodePerpsMutationSettled } from '@dimensiondev/iframe-bridge';
+import {
+    decodePerpsMutationSettled,
+    decodePerpsMutationStarted,
+    type PerpsMutationStarted,
+} from '@dimensiondev/iframe-bridge';
 import { t } from '@lingui/core/macro';
 import {
     HttpTransport,
@@ -9,12 +13,13 @@ import {
 } from '@nktkas/hyperliquid';
 import type { UserNonFundingLedgerUpdatesResponse } from '@nktkas/hyperliquid/api/info';
 
-import { getPerpsMutationSuccessMessage } from '#/components/Perps/getPerpsMutationSuccessMessage.js';
-import { getPerpsNotificationMessage } from '#/components/Perps/getPerpsNotificationMessage.js';
 import {
-    arePerpsNotificationsActive,
-    setPerpsNotificationsActive,
-} from '#/components/Perps/perpsNotificationSession.js';
+    getPerpsBatchFailureMessage,
+    getPerpsMutationNotification,
+} from '#/components/Perps/getPerpsMutationSuccessMessage.js';
+import { getPerpsNotificationMessage } from '#/components/Perps/getPerpsNotificationMessage.js';
+import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
+import { setPerpsNotificationsActive } from '#/components/Perps/perpsNotificationSession.js';
 import { PerpsNotificationState } from '#/components/Perps/PerpsNotificationState.js';
 import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { logger } from '#/libs/Logger.js';
@@ -36,6 +41,9 @@ export function startPerpsNotifications(user: `0x${string}`) {
     const pending = new Set<number>();
     const missingOrders = new Map<number, number>();
     const seen = new Set<string>();
+    const operations = new Map<string, PerpsMutationStarted>();
+    const deferred = new Set<number>();
+    const pendingAcknowledgements = new Set<() => void>();
     let disposed = false;
     let flushTimer: ReturnType<typeof setTimeout> | undefined;
     let flushing = false;
@@ -59,7 +67,7 @@ export function startPerpsNotifications(user: `0x${string}`) {
             const isSeen = (key: string, keys: Set<string>) => {
                 if (keys.has(key)) return true;
                 // A late placement acknowledgement must not follow a terminal notification.
-                if (key.endsWith(':open')) {
+                if (key.endsWith(':open') || key.includes(':partial:')) {
                     const oid = key.split(':')[0];
                     return keys.has(`${oid}:filled`) || keys.has(`${oid}:canceled`);
                 }
@@ -94,46 +102,70 @@ export function startPerpsNotifications(user: `0x${string}`) {
         else deliver();
     };
 
+    const releaseOperation = (requestId: string) => {
+        if (!operations.delete(requestId) || disposed) return;
+        deferred.forEach(queue);
+        deferred.clear();
+    };
+
+    const unsubscribeOperations = useGlobalState
+        .getState()
+        .subscribeToWalletEvents('PERPS_MUTATION_STARTED', (data) => {
+            const decoded = decodePerpsMutationStarted(data);
+            if (!decoded.ok || disposed || decoded.value.address.toLowerCase() !== user.toLowerCase()) return;
+            const operation = decoded.value;
+            operations.set(operation.requestId, operation);
+            // Release buffered events if the wallet closes before it can send a result.
+            schedule(() => releaseOperation(operation.requestId), 60000);
+        });
+
     const unsubscribeMutations = useGlobalState.getState().subscribeToWalletEvents('PERPS_MUTATION_SETTLED', (data) => {
         const decoded = decodePerpsMutationSettled(data);
         if (!decoded.ok || disposed) return;
         const result = decoded.value;
         if (result.address && result.address.toLowerCase() !== user.toLowerCase()) return;
-        const message = getPerpsMutationSuccessMessage(result);
-        if (!message) return;
-        if (!result.keepWalletOpen) useGlobalState.getState().updateFireflyWalletIsOpen(false);
+        const operation = result.requestId ? operations.get(result.requestId) : undefined;
+        const failureMessage = getPerpsBatchFailureMessage(result);
+        const notification = failureMessage
+            ? { variant: 'warning' as const, message: failureMessage }
+            : getPerpsMutationNotification(result);
+        if (!notification) {
+            if (operation) releaseOperation(operation.requestId);
+            return;
+        }
+        if (result.status === 'success' && !result.keepWalletOpen)
+            useGlobalState.getState().updateFireflyWalletIsOpen(false);
 
-        const keys = result.orderNotifications?.map(({ orderId, status }) => `${orderId}:${status}`) ?? [];
+        const keys =
+            result.orderNotifications?.flatMap(({ orderId, status, childOrderIds }) => [
+                `${orderId}:${status}`,
+                ...(status === 'canceled' ? (childOrderIds ?? []).map((oid) => `${oid}:canceled`) : []),
+            ]) ?? [];
         if (!keys.length && result.operation === 'cancel-order' && result.orderId) {
             keys.push(`${result.orderId}:canceled`);
         }
-        if (keys.length) {
-            const fallback = () => {
-                void show(keys, 'success', message).catch((error) =>
-                    logger.error('Failed to show perpetual order acknowledgement', error),
-                );
-            };
-            // Give the stream time to enrich the order. The fallback claims the exact same keys,
-            // including when a disconnected stream later recovers its history.
-            if (arePerpsNotificationsActive(user)) schedule(fallback, 4000);
-            else fallback();
-            return;
+        if (result.operation === 'modify-order' && result.status === 'success') {
+            const replacement = result.orderNotifications?.[0];
+            if (result.orderId && replacement && replacement.orderId !== Number(result.orderId)) {
+                keys.push(`${result.orderId}:canceled`);
+            }
+            if (replacement?.status === 'open' && result.requestId) keys.push(`operation:${result.requestId}`);
         }
-        // An acknowledgement without an order ID cannot safely claim a result. Wait for
-        // the account event (or reconnect reconciliation) instead of duplicating it later.
-        if (
-            [
-                'place-order',
-                'market-close',
-                'limit-close',
-                'close-all',
-                'cancel-order',
-                'cancel-all',
-                'modify-order',
-            ].includes(result.operation)
-        )
-            return;
-        enqueueSuccessMessage(message);
+        // A receipt confirms this operation immediately. Its order keys prevent the
+        // account stream from announcing the same result, while later fills remain new events.
+        if (!keys.length && result.requestId) keys.push(`operation:${result.requestId}`);
+        const deliver = () => {
+            const promise = keys.length
+                ? show(keys, notification.variant, notification.message)
+                : Promise.resolve(enqueueSuccessMessage(notification.message));
+            void promise
+                .catch((error) => logger.error('Failed to show perpetual operation result', error))
+                .finally(() => {
+                    if (operation) releaseOperation(operation.requestId);
+                });
+        };
+        if (document.visibilityState === 'visible') deliver();
+        else pendingAcknowledgements.add(deliver);
     });
 
     const flush = async () => {
@@ -149,6 +181,17 @@ export function startPerpsNotifications(user: `0x${string}`) {
                     if (disposed) return;
                     if (result.status === 'order') state.updateOrder(result.order);
                     let notification = state.getNotification(oid);
+                    const canceledAt = state.getTpslCancellationTime(oid);
+                    if (notification && canceledAt !== undefined) {
+                        // Order updates can arrive before the fill that closed the position.
+                        const fills = await info.userFillsByTime(
+                            { user, startTime: canceledAt - 1000, endTime: canceledAt + 1, aggregateByTime: false },
+                            abort.signal,
+                        );
+                        if (disposed) return;
+                        state.updateFills(fills).forEach(queue);
+                        notification = state.getNotification(oid);
+                    }
                     if (notification?.status === 'filled' && !notification.averagePrice && result.status === 'order') {
                         // The initial fills snapshot may not include the beginning of a long-lived order.
                         const fills = await info.userFillsByTime(
@@ -174,6 +217,15 @@ export function startPerpsNotifications(user: `0x${string}`) {
                         return;
                     }
                     missingOrders.delete(oid);
+                    if (
+                        ['open', 'filled', 'partial', 'canceled'].includes(notification.status) &&
+                        [...operations.values()].some(({ coins, orderIds }) =>
+                            orderIds?.length ? orderIds.includes(oid) : coins.includes(notification.coin),
+                        )
+                    ) {
+                        deferred.add(oid);
+                        return;
+                    }
                     const { variant, message } = getPerpsNotificationMessage(notification);
                     await show(notification.key, variant, message);
                 } catch (error) {
@@ -195,7 +247,7 @@ export function startPerpsNotifications(user: `0x${string}`) {
     const handleLedger = (updates: UserNonFundingLedgerUpdatesResponse) => {
         for (const { delta, time, hash } of updates) {
             if (time < startedAt || delta.type !== 'liquidation') continue;
-            const coins = delta.liquidatedPositions.map(({ coin }) => coin).join(', ');
+            const coins = delta.liquidatedPositions.map(({ coin }) => toPerpsCoinDisplayName(coin)).join(', ');
             const margin = delta.leverageType === 'Cross' ? t`Cross` : t`Isolated`;
             void show(`liquidation:${time}:${hash}`, 'error', t`Positions liquidated: ${coins} (${margin}).`).catch(
                 (error) => logger.error('Failed to show liquidation notification', error),
@@ -291,7 +343,10 @@ export function startPerpsNotifications(user: `0x${string}`) {
     };
     const onClose = () => setPerpsNotificationsActive(user, false);
     const onVisible = () => {
-        if (document.visibilityState === 'visible') void reconcile();
+        if (document.visibilityState !== 'visible') return;
+        pendingAcknowledgements.forEach((deliver) => deliver());
+        pendingAcknowledgements.clear();
+        void reconcile();
     };
     transport.socket.addEventListener('open', onOpen);
     transport.socket.addEventListener('close', onClose);
@@ -300,6 +355,7 @@ export function startPerpsNotifications(user: `0x${string}`) {
     return () => {
         disposed = true;
         unsubscribeMutations();
+        unsubscribeOperations();
         abort.abort();
         setPerpsNotificationsActive(user, false);
         timers.forEach(clearTimeout);

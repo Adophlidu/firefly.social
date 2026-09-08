@@ -42,7 +42,9 @@ export async function executePerpsModifyOrder({
                     }),
                 ],
             });
-            return getPerpsOrderNotificationResults(response);
+            return getPerpsOrderNotificationResults(response, false, [
+                { coin, side: order.side, total: intent.field === 'size' ? intent.value : order.sz },
+            ]);
         });
     } finally {
         await client.close();

@@ -1,13 +1,20 @@
 import {
-    decodePerpsIntent,
     IframeBridgeMethod,
     iframeBridgeProvider,
     type PerpsFavoriteChanged,
     type PerpsMutationOperation,
+    type PerpsMutationStarted,
     type PerpsMutationStatus,
     type PerpsOrderNotificationResult,
     type PerpsOrderOutcome,
 } from '@dimensiondev/iframe-bridge';
+
+export function publishPerpsMutationStarted(operation: Omit<PerpsMutationStarted, 'type'>) {
+    return iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
+        type: 'PERPS_MUTATION_STARTED',
+        data: { type: 'PERPS_MUTATION_STARTED', ...operation },
+    });
+}
 
 export function publishPerpsFavoriteChanged(name: string, favorite: boolean) {
     const data = {
@@ -34,30 +41,12 @@ export function publishPerpsMutation(
         address?: string;
         orderNotifications?: PerpsOrderNotificationResult[];
         keepWalletOpen?: boolean;
+        requestId?: string;
+        failedCount?: number;
     } = {},
 ) {
     return iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
         type: 'PERPS_MUTATION_SETTLED',
         data: { type: 'PERPS_MUTATION_SETTLED', operation, status, ...details },
-    });
-}
-
-export async function publishCurrentPerpsMutation(
-    status: PerpsMutationStatus,
-    details: {
-        message?: string;
-        orderOutcome?: PerpsOrderOutcome;
-        address?: string;
-        orderNotifications?: PerpsOrderNotificationResult[];
-    } = {},
-) {
-    const decoded = decodePerpsIntent(globalThis.location?.search || '');
-    if (!decoded.ok || decoded.value.kind === 'account') return;
-    const intent = decoded.value;
-    await publishPerpsMutation(intent.kind as PerpsMutationOperation, status, {
-        ...('coin' in intent ? { coin: intent.coin } : {}),
-        ...('positionId' in intent ? { positionId: intent.positionId } : {}),
-        ...('orderId' in intent ? { orderId: intent.orderId } : {}),
-        ...details,
     });
 }

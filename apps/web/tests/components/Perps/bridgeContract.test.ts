@@ -1,4 +1,5 @@
 import {
+    decodePerpsMutationStarted,
     decodePerpsFavoriteChanged,
     decodePerpsIntent,
     decodePerpsMutationSettled,
@@ -12,6 +13,31 @@ function roundTrip(intent: PerpsIntent) {
     return decodePerpsIntent(encodePerpsIntent(intent));
 }
 
+describe('perpetual batch notification contract', () => {
+    const payload = {
+        type: 'PERPS_MUTATION_STARTED',
+        requestId: 'batch-1',
+        address: '0x1111111111111111111111111111111111111111',
+        operation: 'cancel-all',
+        coins: ['BTC', 'xyz:XYZ100'],
+    };
+
+    it('accepts a batch with explicit account and market targets', () => {
+        expect(decodePerpsMutationStarted(payload)).toEqual({ ok: true, value: payload });
+    });
+
+    it.each([
+        { coins: [] },
+        { coins: [1] },
+        { address: 'bad' },
+        { requestId: '' },
+        { operation: 'invalid' },
+        { orderIds: ['1'] },
+    ])('rejects malformed batch targets: %j', (overrides) => {
+        expect(decodePerpsMutationStarted({ ...payload, ...overrides })).toMatchObject({ ok: false });
+    });
+});
+
 describe('perpetual acknowledgement notification correlation', () => {
     const payload = {
         type: 'PERPS_MUTATION_SETTLED',
@@ -24,6 +50,46 @@ describe('perpetual acknowledgement notification correlation', () => {
 
     it('preserves the account, order status and wallet presentation fields', () => {
         expect(decodePerpsMutationSettled(payload)).toEqual({ ok: true, value: payload });
+    });
+
+    it('accepts child cancellation IDs and rejects invalid or non-cancellation families', () => {
+        const order = { orderId: 12, status: 'canceled', childOrderIds: [13, 14] };
+        expect(decodePerpsMutationSettled({ ...payload, orderNotifications: [order] }).ok).toBe(true);
+        for (const invalid of [
+            { childOrderIds: ['13'] },
+            { childOrderIds: [-1] },
+            { childOrderIds: null },
+            { status: 'filled' },
+            { status: 'open' },
+        ]) {
+            expect(decodePerpsMutationSettled({ ...payload, orderNotifications: [{ ...order, ...invalid }] }).ok).toBe(
+                false,
+            );
+        }
+    });
+
+    it('validates execution details crossing the iframe boundary', () => {
+        const details = {
+            orderId: 12,
+            status: 'filled',
+            coin: 'BTC',
+            side: 'B',
+            amount: '1',
+            total: '2',
+            averagePrice: '100',
+        };
+        expect(decodePerpsMutationSettled({ ...payload, orderNotifications: [details] }).ok).toBe(true);
+        for (const invalid of [
+            { amount: '-1' },
+            { total: 'NaN' },
+            { averagePrice: 100 },
+            { side: 'buy' },
+            { coin: '' },
+        ]) {
+            expect(
+                decodePerpsMutationSettled({ ...payload, orderNotifications: [{ ...details, ...invalid }] }).ok,
+            ).toBe(false);
+        }
     });
 
     it.each([null, {}, [null], [{ orderId: '12', status: 'filled' }], [{ orderId: 12, status: 'wrong' }]])(

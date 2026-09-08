@@ -1,0 +1,137 @@
+// @vitest-environment jsdom
+
+import { IframeBridgeMethod, type PerpsOrderNotificationResult } from '@dimensiondev/iframe-bridge';
+import { i18n } from '@lingui/core';
+import { I18nProvider } from '@lingui/react';
+import type { OrderSuccessResponse } from '@nktkas/hyperliquid/api/exchange';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { PerpsOrderIntentPage } from '#/components/Perps/PerpsOrderIntentPage.js';
+
+interface MutationCallbacks {
+    onMutate(): Promise<{ requestId: string; address: string } | undefined>;
+    onSuccess(
+        result: { response: OrderSuccessResponse; orderNotifications: PerpsOrderNotificationResult[] },
+        variables: undefined,
+        context: { requestId: string; address: string } | undefined,
+    ): Promise<void>;
+    onError(error: Error, variables: undefined, context: { requestId: string; address: string } | undefined): void;
+}
+
+const mocks = vi.hoisted(() => ({
+    mutations: [] as MutationCallbacks[],
+    request: vi.fn().mockResolvedValue(undefined),
+    close: vi.fn().mockResolvedValue(true),
+    navigate: vi.fn(),
+}));
+
+vi.mock('@dimensiondev/iframe-bridge', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@dimensiondev/iframe-bridge')>()),
+    iframeBridgeProvider: { request: mocks.request },
+}));
+vi.mock('@dimensiondev/utils/isRunningInIframe', () => ({ isRunningInIframe: () => true }));
+vi.mock('@dimensiondev/perps-react', () => ({
+    usePerpsClient: () => ({}),
+    usePerpsComputedAccountValue: () => ({ accountValue: '100' }),
+    perpsAccountQueryOptions: () => ({}),
+}));
+vi.mock('@tanstack/react-query', () => ({
+    useQuery: () => ({ data: undefined }),
+    useMutation: (options: MutationCallbacks) => {
+        mocks.mutations.push(options);
+        return { isPending: false, mutate: vi.fn() };
+    },
+}));
+vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
+vi.mock('wagmi', () => ({ useConnectors: () => [], useWalletClient: () => ({}) }));
+vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
+    usePerpsMarketData: () => ({ rawCoin: 'BTC', dex: '', coinInfo: undefined }),
+}));
+vi.mock('#/components/Perps/usePerpsAccountValueStream.js', () => ({ usePerpsAccountValueStream: vi.fn() }));
+vi.mock('#/components/ui/drawer.js', () => ({ Drawer: () => null, DrawerContent: () => null }));
+vi.mock('#/helpers/closeFireflyWallet.js', () => ({ closeFireflyWallet: mocks.close }));
+vi.mock('#/helpers/perpsFavoriteSync.js', () => ({ subscribeToPerpsFavoriteChanges: vi.fn() }));
+vi.mock('#/helpers/perpsTelemetry.js', () => ({
+    capturePerpsWalletEvent: vi.fn(),
+    capturePerpsWalletEventAndWait: vi.fn(),
+    formatPerpsTelemetryToken: () => 'BTC',
+}));
+vi.mock('#/helpers/withSkipPinCodeCheck.js', () => ({ withSkipPinCodeCheck: vi.fn() }));
+vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
+    useCachedEvmAddress: () => '0x1111111111111111111111111111111111111111',
+}));
+vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
+vi.mock('#/store/fireflyEndpoint.js', () => ({ getFireflyEndpoint: vi.fn() }));
+vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+
+i18n.load('en', {});
+i18n.activate('en');
+
+function renderOrder() {
+    renderToStaticMarkup(
+        createElement(
+            I18nProvider,
+            { i18n },
+            createElement(PerpsOrderIntentPage, {
+                coin: 'BTC',
+                direction: 'buy',
+                orderType: 'limit',
+                initialLimitPrice: '100',
+            }),
+        ),
+    );
+    return mocks.mutations.at(-1)!;
+}
+
+beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.mutations = [];
+    // The wallet changes its memory router while the iframe URL stays at the entry point.
+    window.history.replaceState({}, '', '/wallet-iframe');
+});
+
+describe('order receipts from the wallet memory route', () => {
+    it('publishes the successful limit order before closing the wallet', async () => {
+        const mutation = renderOrder();
+        const context = await mutation.onMutate();
+        await mutation.onSuccess(
+            {
+                response: { status: 'ok', response: { type: 'order', data: { statuses: [{ resting: { oid: 42 } }] } } },
+                orderNotifications: [{ orderId: 42, status: 'open' }],
+            },
+            undefined,
+            context,
+        );
+        expect(mocks.request).toHaveBeenCalledWith(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
+            type: 'PERPS_MUTATION_SETTLED',
+            data: expect.objectContaining({
+                type: 'PERPS_MUTATION_SETTLED',
+                operation: 'place-order',
+                status: 'success',
+                coin: 'BTC',
+                requestId: context?.requestId,
+                address: context?.address,
+                orderOutcome: 'resting',
+                orderNotifications: [{ orderId: 42, status: 'open' }],
+            }),
+        });
+        expect(mocks.request.mock.invocationCallOrder.at(-1)).toBeLessThan(mocks.close.mock.invocationCallOrder[0]);
+    });
+
+    it('publishes failure so the host can release pending stream events', async () => {
+        const mutation = renderOrder();
+        const context = await mutation.onMutate();
+        mutation.onError(new Error('Insufficient margin.'), undefined, context);
+        expect(mocks.request).toHaveBeenCalledWith(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
+            type: 'PERPS_MUTATION_SETTLED',
+            data: expect.objectContaining({
+                operation: 'place-order',
+                status: 'failed',
+                requestId: context?.requestId,
+            }),
+        });
+        expect(mocks.close).not.toHaveBeenCalled();
+    });
+});

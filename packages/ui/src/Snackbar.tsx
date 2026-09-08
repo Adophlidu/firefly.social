@@ -321,7 +321,7 @@ export const SnackbarContent = forwardRef<
         <div
             ref={ref}
             className={classNames(
-                'relative flex max-w-[400px] min-w-[300px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg',
+                'relative flex max-w-[560px] min-w-[300px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg',
                 variantClasses[variant],
                 className,
             )}

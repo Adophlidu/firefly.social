@@ -22,6 +22,7 @@ import {
     usePerpsClient,
     usePerpsComputedAccountValue,
 } from '@dimensiondev/perps-react';
+import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -55,7 +56,11 @@ import { useTpSlField } from '#/components/Perps/useTpSlField.js';
 import { Drawer, DrawerContent } from '#/components/ui/drawer.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { subscribeToPerpsFavoriteChanges } from '#/helpers/perpsFavoriteSync.js';
-import { publishCurrentPerpsMutation, publishPerpsFavoriteChanged } from '#/helpers/perpsMutation.js';
+import {
+    publishPerpsFavoriteChanged,
+    publishPerpsMutation,
+    publishPerpsMutationStarted,
+} from '#/helpers/perpsMutation.js';
 import {
     capturePerpsWalletEvent,
     capturePerpsWalletEventAndWait,
@@ -312,6 +317,17 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     });
 
     const orderMutation = useMutation({
+        async onMutate() {
+            if (!address || !isRunningInIframe()) return;
+            const operationId = crypto.randomUUID();
+            await publishPerpsMutationStarted({
+                requestId: operationId,
+                address,
+                operation: 'place-order',
+                coins: [rawCoin],
+            });
+            return { requestId: operationId, address, coin: rawCoin };
+        },
         mutationFn: () =>
             withSkipPinCodeCheck(async () => {
                 if (!walletClient || !perpsAddress) throw new Error('Wallet is unavailable.');
@@ -387,7 +403,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 }
 
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
-                return exchange.order(
+                const response = await exchange.order(
                     buildPerpsOrderRequest({
                         asset: coinInfo.index,
                         isLong,
@@ -401,25 +417,42 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         slippage: DEFAULT_SLIPPAGE,
                     }),
                 );
+                return {
+                    response,
+                    orderNotifications: getPerpsOrderNotificationResults(response, true, [
+                        {
+                            coin: rawCoin,
+                            side: direction === 'buy' ? 'B' : 'A',
+                            total: size,
+                        },
+                    ]),
+                };
             }),
-        async onSuccess(response) {
+        async onSuccess({ response, orderNotifications }, _variables, context) {
             setSizeInput('');
             setSizePercentage(0);
-            await publishCurrentPerpsMutation('success', {
-                address: address ?? undefined,
+            await publishPerpsMutation('place-order', 'success', {
+                coin: context?.coin ?? rawCoin,
+                address: context?.address ?? address ?? undefined,
+                requestId: context?.requestId,
                 orderOutcome: resolvePerpsOrderOutcome(response),
                 // Attached TP/SL orders have their own later execution notifications.
-                orderNotifications: getPerpsOrderNotificationResults(response, true),
+                orderNotifications,
             });
             const didCloseWallet = await closeFireflyWallet();
             if (!didCloseWallet) toast.success(<Trans>Order submitted.</Trans>);
             handleClose();
         },
-        onError(error) {
+        onError(error, _variables, context) {
             const rawMessage = error instanceof Error ? error.message : '';
             const message = resolvePerpsOrderErrorMessage(rawMessage);
-            void publishCurrentPerpsMutation('failed', { message: message || 'Order failed.' });
-            toast.error(<Trans>Order failed.</Trans>, { description: message || undefined });
+            void publishPerpsMutation('place-order', 'failed', {
+                coin: context?.coin ?? rawCoin,
+                address: context?.address ?? address ?? undefined,
+                requestId: context?.requestId,
+                message: message || 'Order failed.',
+            });
+            toast.error(message ? t`Order failed: ${message}` : t`Order failed.`);
         },
     });
 

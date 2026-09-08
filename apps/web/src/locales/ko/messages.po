@@ -298,6 +298,9 @@ msgstr "이 계정이 만료되었습니다. 다시 로그인해 주세요."
 msgid "Turning off Multi-device login will clear all previously encrypted login sessions. A new password is required to re-enable."
 msgstr "다중 기기 로그인을 끄면 기존의 암호화된 로그인 세션이 모두 삭제됩니다. 다시 활성화하려면 새 비밀번호가 필요합니다."
 
+msgid "Limit order placed successfully"
+msgstr "지정가 주문이 성공적으로 접수되었습니다"
+
 msgid "History"
 msgstr "기록"
 
@@ -598,9 +601,6 @@ msgstr "{0} <0>{platformName}</0>을(를) 통해 게시됨"
 
 msgid "{head} among {total} identities"
 msgstr "{head} 외 신원 {total}개"
-
-msgid "Limit order placed successfully: {coin}"
-msgstr ""
 
 msgid "Finals"
 msgstr "결승"
@@ -2378,6 +2378,9 @@ msgstr "이 기능은 아직 지원되지 않는 것 같습니다!"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0}용 럭키 드롭이 곧 제공됩니다."
 
+msgid "Order canceled: {reason}"
+msgstr "주문 취소: {reason}"
+
 msgid "This does not appear to be a honeypot."
 msgstr "허니팟으로 보이지 않습니다."
 
@@ -2532,6 +2535,9 @@ msgstr "기본 지갑"
 
 msgid "Trigger Conditions"
 msgstr "트리거 조건"
+
+msgid "Order failed: {reason}"
+msgstr "주문 실패: {reason}"
 
 msgid "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 msgstr "<0><1/><2>팁을 보냈습니다</2></0><3>대상:</3>{targetAccount}"
@@ -3402,6 +3408,9 @@ msgstr "답글"
 msgid "Blacklist function"
 msgstr "블랙리스트 기능"
 
+msgid "Order canceled"
+msgstr "주문이 취소되었습니다"
+
 msgid "Article collected successfully!"
 msgstr "아티클 수집에 성공했습니다!"
 
@@ -3506,9 +3515,6 @@ msgstr "게시물이 {0} {1}에 전송됩니다 <0>보기</0>"
 
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
-
-msgid "Order filled: {side} {amount} {coin}"
-msgstr ""
 
 msgid "Unsaved draft found"
 msgstr "저장되지 않은 임시 저장을 찾았습니다"
@@ -3962,12 +3968,6 @@ msgstr "공유 이미지를 생성하지 못했습니다. 다시 시도해 주�
 msgid "Live Stats"
 msgstr "실시간 통계"
 
-msgid "Order canceled."
-msgstr "주문이 취소되었습니다."
-
-msgid "Order failed: {coin} — {reason}"
-msgstr ""
-
 msgid "Time"
 msgstr "시간"
 
@@ -4224,9 +4224,6 @@ msgstr "팔로우"
 msgid "Repost"
 msgstr "리포스트"
 
-msgid "Order canceled: {coin}"
-msgstr ""
-
 msgid "Address verified on Farcaster"
 msgstr "Farcaster에서 인증된 주소"
 
@@ -4266,6 +4263,9 @@ msgstr "지갑 다운로드"
 
 msgid "Direction"
 msgstr "방향"
+
+msgid "Batch partially completed: {succeeded} succeeded, {failed} failed. {reason}"
+msgstr "일괄 작업이 일부 완료되었습니다: 성공 {succeeded}건, 실패 {failed}건. {reason}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to reply on {0}."
@@ -5955,9 +5955,6 @@ msgstr "클럽 검색"
 msgid "No open orders"
 msgstr "미체결 주문이 없습니다"
 
-msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
-msgstr ""
-
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "복구 구문을 가져오지 못했습니다. 다시 시도해 주세요."
 
@@ -6302,6 +6299,9 @@ msgstr "비밀번호 설정 중 예기치 않은 단계: {step}."
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "양 팀 득점 - 후반"
+
+msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr "주문 체결: {side} {amount} {coin} @ ${averagePrice}"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "다른 소셜 로그인으로 여러 Firefly 계정을 만든 경우 이 계정을 삭제하면 소셜 계정을 하나로 통합하는 데 도움이 됩니다. 그러나 다른 소셜 계정에 연결된 다른 Firefly 지갑에 액세스하려는 경우 삭제 대신 계정 전환을 고려하세요."
@@ -6784,9 +6784,6 @@ msgstr "스킬 {count}개를 불러옴"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "이 Lucky drop을 제거하시겠습니까? 24시간 후 기록에서 환불을 요청할 수 있습니다."
 
-msgid "Order canceled: {coin} — {reason}"
-msgstr ""
-
 msgid "This Lens account has expired, please log in again."
 msgstr "이 Lens 계정이 만료되었습니다. 다시 로그인해 주세요."
 
@@ -6979,6 +6976,9 @@ msgstr "<0>설정 > 콘텐츠 환경설정</0>에서 언제든지 다시 켤 수
 
 msgid "The reduce-only order would increase the position."
 msgstr ""
+
+msgid "Order Filled: {side} {amount} {coin}"
+msgstr "주문 체결: {side} {amount} {coin}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

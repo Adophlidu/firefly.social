@@ -1,29 +1,34 @@
 import { t } from '@lingui/core/macro';
 
+import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import type { PerpsOrderNotification } from '#/components/Perps/PerpsNotificationState.js';
 
 export function getPerpsNotificationMessage(notification: PerpsOrderNotification) {
-    const { coin, amount, total, averagePrice, status } = notification;
+    const { amount, total, averagePrice, status } = notification;
+    const coin = toPerpsCoinDisplayName(notification.coin);
     const side = notification.side === 'B' ? t`Buy` : t`Sell`;
     switch (status) {
         case 'open':
-            return { variant: 'success', message: t`Limit order placed successfully: ${coin}` } as const;
+            return { variant: 'success', message: t`Limit order placed successfully` } as const;
         case 'filled':
             return {
                 variant: 'success',
                 message: averagePrice
-                    ? t`Order filled: ${side} ${amount} ${coin} @ $${averagePrice}`
-                    : t`Order filled: ${side} ${amount} ${coin}`,
+                    ? t`Order Filled: ${side} ${amount} ${coin} @ $${averagePrice}`
+                    : t`Order Filled: ${side} ${amount} ${coin}`,
             } as const;
         case 'partial':
             return { variant: 'warning', message: t`Partially filled: ${amount}/${total} ${coin}` } as const;
         case 'canceled':
-            return { variant: 'success', message: t`Order canceled: ${coin}` } as const;
+            return { variant: 'success', message: t`Order canceled` } as const;
         default: {
             const reason = getPerpsOrderStatusReason(status);
-            return status === 'rejected' || status.endsWith('Rejected')
-                ? ({ variant: 'error', message: t`Order failed: ${coin} — ${reason}` } as const)
-                : ({ variant: 'warning', message: t`Order canceled: ${coin} — ${reason}` } as const);
+            return status === 'rejected' ||
+                status.endsWith('Rejected') ||
+                status === 'reduceOnlyCanceled' ||
+                status === 'marginCanceled'
+                ? ({ variant: 'error', message: t`Order failed: ${reason}` } as const)
+                : ({ variant: 'warning', message: t`Order canceled: ${reason}` } as const);
         }
     }
 }

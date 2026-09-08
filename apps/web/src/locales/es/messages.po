@@ -301,6 +301,9 @@ msgstr "Esta cuenta ha caducado, por favor vuelva a iniciar sesión."
 msgid "Turning off Multi-device login will clear all previously encrypted login sessions. A new password is required to re-enable."
 msgstr "Desactivar el inicio de sesión multidispositivo borrará todas las sesiones de inicio de sesión previamente cifradas. Se requiere una nueva contraseña para volver a habilitarlo."
 
+msgid "Limit order placed successfully"
+msgstr "Orden límite colocada correctamente"
+
 msgid "History"
 msgstr "Historial"
 
@@ -602,9 +605,6 @@ msgstr "Publicado vía {0} <0>{platformName}</0>"
 
 msgid "{head} among {total} identities"
 msgstr "{head} entre {total} identidades"
-
-msgid "Limit order placed successfully: {coin}"
-msgstr ""
 
 msgid "Finals"
 msgstr "Finales"
@@ -2391,6 +2391,9 @@ msgstr "¡Parece que esta función no es compatible!"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "El drop de suerte para {0} llegará pronto."
 
+msgid "Order canceled: {reason}"
+msgstr "Orden cancelada: {reason}"
+
 msgid "This does not appear to be a honeypot."
 msgstr "Esto no parece ser un honeypot."
 
@@ -2547,6 +2550,9 @@ msgstr "Cartera principal"
 
 msgid "Trigger Conditions"
 msgstr "Condiciones de activación"
+
+msgid "Order failed: {reason}"
+msgstr "Orden fallida: {reason}"
 
 msgid "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 msgstr "<0><1/><2>Enviaste una propina</2></0><3>a</3>{targetAccount}"
@@ -3425,6 +3431,9 @@ msgstr "Responder"
 msgid "Blacklist function"
 msgstr "Función de la lista negra"
 
+msgid "Order canceled"
+msgstr "Orden cancelada"
+
 msgid "Article collected successfully!"
 msgstr "¡Artículo recogido con éxito!"
 
@@ -3529,9 +3538,6 @@ msgstr "Tu publicación se enviará el {0} a las {1} <0>Ver</0>"
 
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
-
-msgid "Order filled: {side} {amount} {coin}"
-msgstr ""
 
 msgid "Unsaved draft found"
 msgstr "Borrador sin guardar encontrado"
@@ -3989,12 +3995,6 @@ msgstr "No se pudo generar la imagen para compartir. Inténtalo de nuevo."
 msgid "Live Stats"
 msgstr "Estadísticas en vivo"
 
-msgid "Order canceled."
-msgstr "Orden cancelada."
-
-msgid "Order failed: {coin} — {reason}"
-msgstr ""
-
 msgid "Time"
 msgstr "Hora"
 
@@ -4253,9 +4253,6 @@ msgstr "Seguir"
 msgid "Repost"
 msgstr "Republicar"
 
-msgid "Order canceled: {coin}"
-msgstr ""
-
 msgid "Address verified on Farcaster"
 msgstr "Dirección verificada en Farcaster"
 
@@ -4295,6 +4292,9 @@ msgstr "Descargar cartera"
 
 msgid "Direction"
 msgstr "Dirección"
+
+msgid "Batch partially completed: {succeeded} succeeded, {failed} failed. {reason}"
+msgstr "Operación por lotes parcialmente completada: {succeeded} correctas, {failed} fallidas. {reason}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to reply on {0}."
@@ -5992,9 +5992,6 @@ msgstr "Buscar clubes"
 msgid "No open orders"
 msgstr "Sin órdenes abiertas"
 
-msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
-msgstr ""
-
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "No se pudo obtener la frase de recuperación. Vuelva a intentarlo."
 
@@ -6340,6 +6337,9 @@ msgstr "Paso inesperado para establecer la contraseña: {step}."
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "Ambos equipos marcan - 2.ª parte"
+
+msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr "Orden ejecutada: {side} {amount} {coin} @ ${averagePrice}"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "Si tienes varias cuentas de Firefly creadas con distintos inicios de sesión sociales, eliminar esta cuenta te ayudará a consolidar tus cuentas sociales en una sola. Sin embargo, si intentas acceder a otra cartera de Firefly vinculada a otra cuenta social, considera cambiar de cuenta en lugar de eliminarla."
@@ -6823,9 +6823,6 @@ msgstr "Cargó {count} habilidades"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "¿Confirmar la eliminación de este Lucky drop? Puedes solicitar un reembolso desde tu historial después de 24 horas."
 
-msgid "Order canceled: {coin} — {reason}"
-msgstr ""
-
 msgid "This Lens account has expired, please log in again."
 msgstr "Esta cuenta de Lens ha caducado, por favor vuelva a iniciar sesión."
 
@@ -7019,6 +7016,9 @@ msgstr "Puedes volver a activarlo en cualquier momento en <0>Configuración > Pr
 
 msgid "The reduce-only order would increase the position."
 msgstr ""
+
+msgid "Order Filled: {side} {amount} {coin}"
+msgstr "Orden ejecutada: {side} {amount} {coin}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

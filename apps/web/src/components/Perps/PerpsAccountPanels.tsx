@@ -56,7 +56,7 @@ import {
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
-import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 
 interface Props {
     address?: PerpsAddress;
@@ -915,7 +915,10 @@ function AuthenticatedPanels({
     const modifyOrderMutation = useMutation({
         mutationFn: onModifyOrder,
         onSuccess: () => setOrderEdit(null),
-        onError: (error) => enqueueMessageFromError(error, t`Failed to modify order`),
+        onError(error) {
+            const reason = error instanceof Error ? error.message : t`Failed to modify order`;
+            enqueueErrorMessage(t`Order failed: ${reason}`, { noReport: true });
+        },
         onSettled: () => {
             isModifyOrderPendingRef.current = false;
         },

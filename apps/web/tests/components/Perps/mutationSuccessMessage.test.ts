@@ -4,13 +4,27 @@ import { describe, expect, it } from 'vitest';
 import { getPerpsMutationSuccessMessage } from '#/components/Perps/getPerpsMutationSuccessMessage.js';
 
 describe('Perpetuals mutation success messages', () => {
+    it('does not report positions as closed based on order acknowledgements', () => {
+        expect(
+            getPerpsMutationSuccessMessage({
+                type: 'PERPS_MUTATION_SETTLED',
+                operation: 'close-all',
+                status: 'success',
+                orderNotifications: [
+                    { orderId: 1, status: 'filled' },
+                    { orderId: 2, status: 'open' },
+                ],
+            }),
+        ).toBe('Close orders submitted.');
+    });
+
     it.each<[PerpsMutationOperation, string]>([
         ['place-order', 'Order submitted.'],
         ['add-margin', 'Margin added.'],
         ['edit-tpsl', 'TP/SL update submitted.'],
         ['market-close', 'Close order submitted.'],
-        ['limit-close', 'Close order submitted.'],
-        ['cancel-order', 'Order canceled.'],
+        ['limit-close', 'Order submitted.'],
+        ['cancel-order', 'Order canceled'],
         ['modify-order', 'Order update submitted.'],
         ['cancel-all', 'Orders canceled.'],
         ['close-all', 'Close orders submitted.'],

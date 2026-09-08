@@ -835,6 +835,9 @@ msgstr "交易记录"
 msgid "Release Now"
 msgstr "立即释放"
 
+msgid "Order failed: {message}"
+msgstr "下单失败：{message}"
+
 msgid "Migrate to Polymarket V2"
 msgstr "迁移至 Polymarket V2"
 

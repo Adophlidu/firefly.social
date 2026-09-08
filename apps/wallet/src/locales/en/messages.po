@@ -835,6 +835,9 @@ msgstr "Trading History"
 msgid "Release Now"
 msgstr "Release Now"
 
+msgid "Order failed: {message}"
+msgstr "Order failed: {message}"
+
 msgid "Migrate to Polymarket V2"
 msgstr "Migrate to Polymarket V2"
 

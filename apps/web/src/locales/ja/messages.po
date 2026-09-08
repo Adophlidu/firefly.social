@@ -298,6 +298,9 @@ msgstr "このアカウントは有効期限が切れています。再度ログ
 msgid "Turning off Multi-device login will clear all previously encrypted login sessions. A new password is required to re-enable."
 msgstr "マルチデバイスログインをオフにすると、既存の暗号化されたログインセッションが全て削除されます。再度有効にするには新しいパスワードが必要です。"
 
+msgid "Limit order placed successfully"
+msgstr "指値注文が正常に発注されました"
+
 msgid "History"
 msgstr "履歴"
 
@@ -598,9 +601,6 @@ msgstr "{0} <0>{platformName}</0> 経由で投稿"
 
 msgid "{head} among {total} identities"
 msgstr "{head} ほか全 {total} 件のアイデンティティ"
-
-msgid "Limit order placed successfully: {coin}"
-msgstr ""
 
 msgid "Finals"
 msgstr "決勝"
@@ -2378,6 +2378,9 @@ msgstr "この機能はサポートされていないようです！"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0} のラッキードロップは近日公開予定です。"
 
+msgid "Order canceled: {reason}"
+msgstr "注文キャンセル：{reason}"
+
 msgid "This does not appear to be a honeypot."
 msgstr "ハニーポットではないようです。"
 
@@ -2532,6 +2535,9 @@ msgstr "プライマリウォレット"
 
 msgid "Trigger Conditions"
 msgstr "トリガー条件"
+
+msgid "Order failed: {reason}"
+msgstr "注文失敗：{reason}"
 
 msgid "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 msgstr "<0><1/><2>チップを送りました</2></0><3>宛先</3>{targetAccount}"
@@ -3402,6 +3408,9 @@ msgstr "返信"
 msgid "Blacklist function"
 msgstr "ブラックリスト機能"
 
+msgid "Order canceled"
+msgstr "注文をキャンセルしました"
+
 msgid "Article collected successfully!"
 msgstr "記事のコレクトに成功しました！"
 
@@ -3506,9 +3515,6 @@ msgstr "投稿は {0} {1} に送信されます <0>表示</0>"
 
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
-
-msgid "Order filled: {side} {amount} {coin}"
-msgstr ""
 
 msgid "Unsaved draft found"
 msgstr "未保存の下書きが見つかりました"
@@ -3962,12 +3968,6 @@ msgstr "シェア画像を生成できませんでした。もう一度お試し
 msgid "Live Stats"
 msgstr "ライブ統計"
 
-msgid "Order canceled."
-msgstr "注文をキャンセルしました。"
-
-msgid "Order failed: {coin} — {reason}"
-msgstr ""
-
 msgid "Time"
 msgstr "時間"
 
@@ -4224,9 +4224,6 @@ msgstr "フォロー"
 msgid "Repost"
 msgstr "リポスト"
 
-msgid "Order canceled: {coin}"
-msgstr ""
-
 msgid "Address verified on Farcaster"
 msgstr "Farcaster で認証済みアドレス"
 
@@ -4266,6 +4263,9 @@ msgstr "ウォレットをダウンロード"
 
 msgid "Direction"
 msgstr "方向"
+
+msgid "Batch partially completed: {succeeded} succeeded, {failed} failed. {reason}"
+msgstr "一括操作が一部完了しました：成功 {succeeded} 件、失敗 {failed} 件。{reason}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to reply on {0}."
@@ -5955,9 +5955,6 @@ msgstr "クラブを検索"
 msgid "No open orders"
 msgstr "未約定注文はありません"
 
-msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
-msgstr ""
-
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "リカバリーフレーズの取得に失敗しました。もう一度お試しください。"
 
@@ -6302,6 +6299,9 @@ msgstr "パスワード設定の予期しないステップ: {step}。"
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "両チーム得点 - 後半"
+
+msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr "注文約定：{side} {amount} {coin} @ ${averagePrice}"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "異なるソーシャルログインで複数の Firefly アカウントを作成している場合、このアカウントを削除するとソーシャルアカウントを1つに統合できます。ただし、別のソーシャルアカウントにリンクされた別の Firefly ウォレットにアクセスしたい場合は、削除ではなくアカウントの切り替えを検討してください。"
@@ -6784,9 +6784,6 @@ msgstr "スキルを {count} 件読み込みました"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "この Lucky drop を削除しますか？24時間後に履歴から返金をリクエストできます。"
 
-msgid "Order canceled: {coin} — {reason}"
-msgstr ""
-
 msgid "This Lens account has expired, please log in again."
 msgstr "この Lens アカウントは期限切れです。再度ログインしてください。"
 
@@ -6979,6 +6976,9 @@ msgstr "<0>設定 > コンテンツ設定</0> からいつでも再度有効に�
 
 msgid "The reduce-only order would increase the position."
 msgstr ""
+
+msgid "Order Filled: {side} {amount} {coin}"
+msgstr "注文約定：{side} {amount} {coin}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

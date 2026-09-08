@@ -835,6 +835,9 @@ msgstr "거래 내역"
 msgid "Release Now"
 msgstr "지금 해제"
 
+msgid "Order failed: {message}"
+msgstr "주문 실패: {message}"
+
 msgid "Migrate to Polymarket V2"
 msgstr "Polymarket V2로 이전"
 

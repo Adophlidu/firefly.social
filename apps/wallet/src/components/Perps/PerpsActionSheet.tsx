@@ -41,9 +41,11 @@ import { buildPerpsModifyOrder } from '#/components/Perps/buildPerpsModifyOrder.
 import { buildPerpsPositionTpsl } from '#/components/Perps/buildPerpsPositionTpsl.js';
 import { formatPerpsPnlUsdc, formatPerpsPriceUsd } from '#/components/Perps/formatPerpsPresentation.js';
 import { getPerpsActionTargetStatus } from '#/components/Perps/getPerpsActionTargetStatus.js';
+import { getPerpsCanceledOrderNotifications } from '#/components/Perps/getPerpsCanceledOrderNotifications.js';
 import { getPerpsOrderNotificationResults } from '#/components/Perps/getPerpsOrderNotificationResults.js';
 import { getTopLevelOpenOrders } from '#/components/Perps/getTopLevelOpenOrders.js';
 import { PerpsAdjustMarginDrawer } from '#/components/Perps/PerpsAdjustMarginDrawer.js';
+import { PerpsBatchError, toPerpsBatchError } from '#/components/Perps/PerpsBatchError.js';
 import { toPerpsCoinDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
@@ -52,7 +54,7 @@ import { TokenIcon } from '#/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '#/components/ui/drawer.js';
 import { Spinner } from '#/components/ui/spinner.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
-import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { publishPerpsMutation, publishPerpsMutationStarted } from '#/helpers/perpsMutation.js';
 import { capturePerpsActionConfirmAndWait, isPerpsActionIntent } from '#/helpers/perpsTelemetry.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
@@ -189,6 +191,25 @@ export function PerpsActionSheet({
     };
 
     const mutation = useMutation({
+        async onMutate() {
+            if (!address || !isRunningInIframe() || intent.kind === 'add-margin') return;
+            const coins =
+                intent.kind === 'cancel-all' || intent.kind === 'close-all'
+                    ? [...new Set((intent.kind === 'cancel-all' ? orders : positions).map(({ coin }) => coin))].filter(
+                          (coin) => !intent.coin || coin === targetCoin,
+                      )
+                    : [targetCoin];
+            if (!coins.length) return;
+            const requestId = crypto.randomUUID();
+            await publishPerpsMutationStarted({
+                requestId,
+                address,
+                operation: intent.kind,
+                coins,
+                ...(intent.kind === 'cancel-order' && targetOrder ? { orderIds: [targetOrder.oid] } : {}),
+            });
+            return { requestId, address };
+        },
         mutationFn: () =>
             withSkipPinCodeCheck(async (): Promise<PerpsOrderNotificationResult[] | undefined> => {
                 if (!walletClient) throw new Error('Wallet is unavailable.');
@@ -198,7 +219,7 @@ export function PerpsActionSheet({
                 if (intent.kind === 'cancel-order') {
                     if (!targetOrder || !coinInfo) throw new Error('The order is no longer available.');
                     await exchange.cancel({ cancels: [{ a: coinInfo.index, o: targetOrder.oid }] });
-                    return [{ orderId: targetOrder.oid, status: 'canceled' }];
+                    return getPerpsCanceledOrderNotifications([targetOrder.oid], orders);
                 }
                 if (intent.kind === 'modify-order') {
                     if (!targetOrder || !coinInfo) throw new Error('The order is no longer available.');
@@ -213,7 +234,13 @@ export function PerpsActionSheet({
                             }),
                         ],
                     });
-                    return getPerpsOrderNotificationResults(response);
+                    return getPerpsOrderNotificationResults(response, false, [
+                        {
+                            coin: targetOrder.coin,
+                            side: targetOrder.side,
+                            total: intent.field === 'size' ? intent.value : targetOrder.sz,
+                        },
+                    ]);
                 }
                 if (intent.kind === 'cancel-all') {
                     const selected = getTopLevelOpenOrders(
@@ -224,8 +251,21 @@ export function PerpsActionSheet({
                         o: order.oid,
                     }));
                     if (!cancels.length) throw new Error('There are no open orders.');
-                    await exchange.cancel({ cancels });
-                    return cancels.map(({ o }) => ({ orderId: o, status: 'canceled' }));
+
+                    try {
+                        await exchange.cancel({ cancels });
+                    } catch (error) {
+                        throw toPerpsBatchError(
+                            error,
+                            cancels.map(({ o }) => o),
+                            orders,
+                        );
+                    }
+
+                    return getPerpsCanceledOrderNotifications(
+                        cancels.map(({ o }) => o),
+                        orders,
+                    );
                 }
                 if (intent.kind === 'close-all') {
                     const selected = intent.coin
@@ -251,8 +291,13 @@ export function PerpsActionSheet({
                         }).orders;
                     });
                     if (!closeOrders.length) throw new Error('There are no positions to close.');
-                    const response = await exchange.order({ grouping: 'na', orders: closeOrders });
-                    return getPerpsOrderNotificationResults(response);
+
+                    try {
+                        const response = await exchange.order({ grouping: 'na', orders: closeOrders });
+                        return getPerpsOrderNotificationResults(response);
+                    } catch (error) {
+                        throw toPerpsBatchError(error);
+                    }
                 }
                 if (!targetPosition || !coinInfo) throw new Error('The position is no longer available.');
 
@@ -327,11 +372,18 @@ export function PerpsActionSheet({
                         orderType: intent.kind === 'market-close' ? 'market' : 'limit',
                     }),
                 );
-                return getPerpsOrderNotificationResults(response);
+                return getPerpsOrderNotificationResults(response, false, [
+                    {
+                        coin: targetCoin,
+                        side: new BigNumber(targetPosition.szi).gt(0) ? 'A' : 'B',
+                        total: size.toFixed(),
+                    },
+                ]);
             }),
-        async onSuccess(orderNotifications) {
+        async onSuccess(orderNotifications, _variables, context) {
             await publishPerpsMutation(intent.kind, 'success', {
-                address: address ?? undefined,
+                address: context?.address ?? address ?? undefined,
+                requestId: context?.requestId,
                 orderNotifications,
                 ...('coin' in intent ? { coin: intent.coin } : {}),
                 ...('positionId' in intent ? { positionId: intent.positionId } : {}),
@@ -341,37 +393,61 @@ export function PerpsActionSheet({
             if (!didCloseWallet) toast.success(<Trans>Action submitted.</Trans>);
             onClose();
         },
-        async onError(error) {
+        async onError(error, _variables, context) {
             const rawMessage = error instanceof Error ? error.message : '';
             const message = resolvePerpsOrderErrorMessage(rawMessage) || t`Action failed.`;
-            await publishPerpsMutation(intent.kind, 'failed', { message });
-            toast.error(<Trans>Action failed.</Trans>, {
-                description: message,
+            await publishPerpsMutation(intent.kind, 'failed', {
+                message,
+                address: context?.address ?? address ?? undefined,
+                requestId: context?.requestId,
+                ...(error instanceof PerpsBatchError
+                    ? { partial: true, orderNotifications: error.orderNotifications, failedCount: error.failedCount }
+                    : {}),
             });
+            if (error instanceof PerpsBatchError && isRunningInIframe()) return;
+            if (intent.kind === 'add-margin') toast.error(t`Action failed.`, { description: message });
+            else toast.error(t`Order failed: ${message}`);
         },
     });
     const cancelTpslMutation = useMutation({
+        async onMutate(orderId: number) {
+            if (!address || !isRunningInIframe()) return;
+            const requestId = crypto.randomUUID();
+            await publishPerpsMutationStarted({
+                requestId,
+                address,
+                operation: 'cancel-order',
+                coins: [targetCoin],
+                orderIds: [orderId],
+            });
+            return { requestId, address };
+        },
         mutationFn: (orderId: number) =>
             withSkipPinCodeCheck(async () => {
                 if (!walletClient || !coinInfo) throw new Error('Wallet or market is unavailable.');
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
                 await exchange.cancel({ cancels: [{ a: coinInfo.index, o: orderId }] });
             }),
-        async onSuccess(_response, orderId) {
+        async onSuccess(_response, orderId, context) {
             if (isRunningInIframe()) {
                 await publishPerpsMutation('cancel-order', 'success', {
-                    address: address ?? undefined,
+                    address: context?.address ?? address ?? undefined,
+                    requestId: context?.requestId,
                     orderId: String(orderId),
                     orderNotifications: [{ orderId, status: 'canceled' }],
                     keepWalletOpen: true,
                 });
             } else toast.success(<Trans>TP/SL canceled.</Trans>);
         },
-        onError(error) {
+        onError(error, _orderId, context) {
             const rawMessage = error instanceof Error ? error.message : '';
-            toast.error(<Trans>Action failed.</Trans>, {
-                description: resolvePerpsOrderErrorMessage(rawMessage) || t`Failed to cancel TP/SL.`,
+            const message = resolvePerpsOrderErrorMessage(rawMessage) || t`Failed to cancel TP/SL.`;
+            void publishPerpsMutation('cancel-order', 'failed', {
+                address: context?.address ?? address ?? undefined,
+                requestId: context?.requestId,
+                message,
             });
+            toast.error(t`Order failed: ${message}`);
         },
     });
     const confirmAction = async () => {

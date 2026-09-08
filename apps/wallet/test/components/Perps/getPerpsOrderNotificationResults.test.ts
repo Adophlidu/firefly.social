@@ -14,7 +14,7 @@ describe('order acknowledgement notification keys', () => {
                 response([{ filled: { oid: 11, totalSz: '1', avgPx: '100' } }, { resting: { oid: 12 } }]),
             ),
         ).toEqual([
-            { orderId: 11, status: 'filled' },
+            { orderId: 11, status: 'filled', amount: '1', averagePrice: '100' },
             { orderId: 12, status: 'open' },
         ]);
     });
@@ -29,5 +29,24 @@ describe('order acknowledgement notification keys', () => {
         expect(getPerpsOrderNotificationResults(response(['waitingForFill', { resting: { oid: 12 } }]), true)).toEqual(
             [],
         );
+    });
+    it('retains actual execution details and the requested size for partial market fills', () => {
+        expect(
+            getPerpsOrderNotificationResults(
+                response([{ filled: { oid: 11, totalSz: '0.5', avgPx: '123.45' } }]),
+                true,
+                [{ coin: 'xyz:XYZ100', side: 'A', total: '2' }],
+            ),
+        ).toEqual([
+            {
+                orderId: 11,
+                status: 'filled',
+                coin: 'xyz:XYZ100',
+                side: 'A',
+                total: '2',
+                amount: '0.5',
+                averagePrice: '123.45',
+            },
+        ]);
     });
 });

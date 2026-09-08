@@ -33,6 +33,8 @@ const mocks = vi.hoisted(() => ({
     error: vi.fn(),
     walletOpen: false,
     mutation: undefined as ((data: unknown) => void) | undefined,
+    batch: undefined as ((data: unknown) => void) | undefined,
+    unsubscribeBatches: vi.fn(),
     unsubscribeMutations: vi.fn(),
     closeWallet: vi.fn(),
 }));
@@ -79,7 +81,11 @@ vi.mock('#/store/useGlobalStore.js', () => ({
     useGlobalState: {
         getState: () => ({
             fireflyWalletIsOpen: mocks.walletOpen,
-            subscribeToWalletEvents: (_type: string, callback: (data: unknown) => void) => {
+            subscribeToWalletEvents: (type: string, callback: (data: unknown) => void) => {
+                if (type === 'PERPS_MUTATION_STARTED') {
+                    mocks.batch = callback;
+                    return mocks.unsubscribeBatches;
+                }
                 mocks.mutation = callback;
                 return mocks.unsubscribeMutations;
             },
@@ -164,7 +170,7 @@ describe('global perpetual notifications', () => {
         mocks.callbacks.fills?.({ user, fills: [fill] });
         mocks.callbacks.fills?.({ user, fills: [fill] });
         await vi.advanceTimersByTimeAsync(750);
-        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order filled: Buy 2 BTC @ $100');
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
         mocks.socket?.dispatchEvent(new Event('open'));
         mocks.historicalOrders.mockResolvedValue([update]);
         mocks.socket?.dispatchEvent(new Event('open'));
@@ -182,7 +188,7 @@ describe('global perpetual notifications', () => {
         mocks.orderStatus.mockResolvedValue({ status: 'order', order: placed });
         mocks.callbacks.orders?.([toStreamOrder(placed), toStreamOrder(placed)]);
         await vi.advanceTimersByTimeAsync(750);
-        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Limit order placed successfully: BTC');
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Limit order placed successfully');
 
         const partial = { ...placed, statusTimestamp: 1800, order: { ...placed.order, sz: '1' } };
         mocks.orderStatus.mockResolvedValue({ status: 'order', order: partial });
@@ -195,7 +201,7 @@ describe('global perpetual notifications', () => {
         mocks.orderStatus.mockResolvedValue({ status: 'order', order: canceled });
         mocks.callbacks.orders?.([toStreamOrder(canceled), toStreamOrder(canceled)]);
         await vi.advanceTimersByTimeAsync(750);
-        expect(mocks.success.mock.calls).toEqual([['Limit order placed successfully: BTC'], ['Order canceled: BTC']]);
+        expect(mocks.success.mock.calls).toEqual([['Limit order placed successfully'], ['Order canceled']]);
         expect(mocks.error).not.toHaveBeenCalled();
     });
 
@@ -206,7 +212,7 @@ describe('global perpetual notifications', () => {
         mocks.callbacks.orders?.([toStreamOrder(closed)]);
         mocks.callbacks.fills?.({ user, fills: [{ ...fill, side: 'A', dir: 'Close Long' }] });
         await vi.advanceTimersByTimeAsync(750);
-        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order filled: Sell 2 BTC @ $100');
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Sell 2 BTC @ $100');
     });
 
     it('leaves insufficient margin rejection feedback to the submitting wallet', async () => {
@@ -227,8 +233,8 @@ describe('global perpetual notifications', () => {
         expect(mocks.success).not.toHaveBeenCalled();
     });
 
-    it.each(['place-order', 'market-close', 'limit-close', 'close-all', 'modify-order'])(
-        'uses one stream notification when %s also acknowledges the same execution',
+    it.each(['place-order', 'market-close', 'limit-close', 'modify-order'])(
+        'immediately confirms %s from its receipt and deduplicates the execution stream',
         async (operation) => {
             stop = startPerpsNotifications(user);
             await vi.advanceTimersByTimeAsync(0);
@@ -238,12 +244,22 @@ describe('global perpetual notifications', () => {
                 operation,
                 status: 'success',
                 address: user,
-                orderNotifications: [{ orderId: 1, status: 'filled' }],
+                orderNotifications: [
+                    {
+                        orderId: 1,
+                        status: 'filled',
+                        coin: 'BTC',
+                        side: 'B',
+                        amount: '2',
+                        total: '2',
+                        averagePrice: '100',
+                    },
+                ],
             });
-            expect(mocks.success).not.toHaveBeenCalled();
+            expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
             mocks.callbacks.fills?.({ user, fills: [fill] });
             await vi.advanceTimersByTimeAsync(5000);
-            expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order filled: Buy 2 BTC @ $100');
+            expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
         },
     );
 
@@ -279,7 +295,10 @@ describe('global perpetual notifications', () => {
         await vi.advanceTimersByTimeAsync(0);
         mocks.callbacks.fills?.({ user, fills: [fill] });
         await vi.advanceTimersByTimeAsync(750);
-        expect(mocks.success.mock.calls).toEqual([['Order submitted.'], ['Order filled: Buy 2 BTC @ $100']]);
+        expect(mocks.success.mock.calls).toEqual([
+            ['Limit order placed successfully'],
+            ['Order Filled: Buy 2 BTC @ $100'],
+        ]);
     });
 
     it('suppresses a late placement acknowledgement after the order already filled', async () => {
@@ -294,10 +313,10 @@ describe('global perpetual notifications', () => {
             orderNotifications: [{ orderId: 1, status: 'open' }],
         });
         await vi.advanceTimersByTimeAsync(5000);
-        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order filled: Buy 2 BTC @ $100');
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
     });
 
-    it('falls back once if an apparently active stream never delivers the execution', async () => {
+    it('confirms an operation without waiting for an active stream', async () => {
         stop = startPerpsNotifications(user);
         await vi.advanceTimersByTimeAsync(0);
         setPerpsNotificationsActive(user, true);
@@ -308,7 +327,6 @@ describe('global perpetual notifications', () => {
             address: user,
             orderNotifications: [{ orderId: 1, status: 'filled' }],
         });
-        await vi.advanceTimersByTimeAsync(4000);
         expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Close order submitted.');
         mocks.callbacks.fills?.({ user, fills: [fill] });
         await vi.advanceTimersByTimeAsync(750);
@@ -330,7 +348,7 @@ describe('global perpetual notifications', () => {
         mocks.callbacks.orders?.([toStreamOrder(canceled)]);
         await vi.advanceTimersByTimeAsync(5000);
         expect(mocks.closeWallet).not.toHaveBeenCalled();
-        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order canceled.');
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order canceled');
     });
 
     it('keeps margin feedback and ignores failed operations and another account acknowledgements', async () => {
@@ -372,8 +390,206 @@ describe('global perpetual notifications', () => {
         expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Orders canceled.');
     });
 
-    it('cancels pending acknowledgement fallbacks when the account listener stops', async () => {
+    it.each(['cancel-order', 'cancel-all'] as const)(
+        'silences delayed TP/SL child cancellations after %s and after reconnect',
+        async (operation) => {
+            stop = startPerpsNotifications(user);
+            const orders = [1, 2, 3, 4].map((oid) => ({
+                ...update,
+                status: 'canceled' as const,
+                order: { ...update.order, oid },
+            }));
+            mocks.orderStatus.mockImplementation(async ({ oid }: { oid: number }) => ({
+                status: 'order',
+                order: orders[oid - 1],
+            }));
+            mocks.batch?.({
+                type: 'PERPS_MUTATION_STARTED',
+                requestId: 'parent-cancel',
+                address: user,
+                operation,
+                coins: ['BTC'],
+            });
+            mocks.callbacks.orders?.([toStreamOrder(orders[0]), toStreamOrder(orders[1])]);
+            await vi.advanceTimersByTimeAsync(5000);
+            expect(mocks.success).not.toHaveBeenCalled();
+            mocks.mutation?.({
+                type: 'PERPS_MUTATION_SETTLED',
+                requestId: 'parent-cancel',
+                address: user,
+                operation,
+                status: 'success',
+                orderNotifications: [{ orderId: 1, status: 'canceled', childOrderIds: [2, 3] }],
+            });
+            mocks.callbacks.orders?.([toStreamOrder(orders[2])]);
+            await vi.advanceTimersByTimeAsync(65000);
+            mocks.historicalOrders.mockResolvedValue(orders.slice(0, 3));
+            mocks.socket?.dispatchEvent(new Event('open'));
+            await vi.advanceTimersByTimeAsync(5000);
+            expect(mocks.success).toHaveBeenCalledExactlyOnceWith(
+                operation === 'cancel-all' ? 'Orders canceled.' : 'Order canceled',
+            );
+            expect(JSON.parse(localStorage.getItem(`perps-notifications:${user}`)!)).toEqual([
+                '1:canceled',
+                '2:canceled',
+                '3:canceled',
+            ]);
+            mocks.callbacks.orders?.([toStreamOrder(orders[3])]);
+            await vi.advanceTimersByTimeAsync(5000);
+            expect(mocks.success).toHaveBeenCalledTimes(2);
+            expect(mocks.success).toHaveBeenLastCalledWith('Order canceled');
+        },
+    );
+
+    it.each(['cancel-all', 'close-all'] as const)(
+        'groups %s even when stream events arrive before a delayed acknowledgement',
+        async (operation) => {
+            stop = startPerpsNotifications(user);
+            const status = operation === 'cancel-all' ? 'canceled' : 'filled';
+            const orders: (typeof update)[] = Array.from({ length: 7 }, (_, index) => ({
+                ...update,
+                status,
+                order: { ...update.order, oid: index + 1 },
+            }));
+            mocks.orderStatus.mockImplementation(async ({ oid }: { oid: number }) => ({
+                status: 'order',
+                order: orders[oid - 1],
+            }));
+            mocks.batch?.({
+                type: 'PERPS_MUTATION_STARTED',
+                requestId: 'batch-1',
+                address: user,
+                operation,
+                coins: ['BTC'],
+            });
+            mocks.callbacks.orders?.(orders.map(toStreamOrder));
+            await vi.advanceTimersByTimeAsync(5000);
+            expect(mocks.success).not.toHaveBeenCalled();
+            mocks.mutation?.({
+                type: 'PERPS_MUTATION_SETTLED',
+                requestId: 'batch-1',
+                address: user,
+                operation,
+                status: 'success',
+                orderNotifications: orders.map(({ order }) => ({ orderId: order.oid, status })),
+            });
+            await vi.advanceTimersByTimeAsync(10000);
+            expect(mocks.success).toHaveBeenCalledExactlyOnceWith(
+                operation === 'cancel-all' ? 'Orders canceled.' : 'Close orders submitted.',
+            );
+        },
+    );
+
+    it('releases unrelated orders and preserves abnormal cancellations after a successful batch', async () => {
         stop = startPerpsNotifications(user);
+        const canceled = { ...update, status: 'canceled' as const };
+        const abnormal = { ...update, status: 'marginCanceled' as const, order: { ...update.order, oid: 2 } };
+        mocks.orderStatus.mockImplementation(async ({ oid }: { oid: number }) => ({
+            status: 'order',
+            order: oid === 1 ? canceled : abnormal,
+        }));
+        mocks.batch?.({
+            type: 'PERPS_MUTATION_STARTED',
+            requestId: 'batch-1',
+            address: user,
+            operation: 'cancel-all',
+            coins: ['BTC'],
+        });
+        mocks.callbacks.orders?.([toStreamOrder(canceled), toStreamOrder(abnormal)]);
+        await vi.advanceTimersByTimeAsync(750);
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            requestId: 'batch-1',
+            address: user,
+            operation: 'cancel-all',
+            status: 'success',
+            orderNotifications: [{ orderId: 1, status: 'canceled' }],
+        });
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Orders canceled.');
+        expect(mocks.error).toHaveBeenCalledExactlyOnceWith('Order failed: Insufficient margin.', { noReport: true });
+    });
+
+    it.each(['failed', 'cancelled', 'timeout'])(
+        'releases buffered results when a batch is %s without reporting complete success',
+        async (status) => {
+            stop = startPerpsNotifications(user);
+            mocks.batch?.({
+                type: 'PERPS_MUTATION_STARTED',
+                requestId: 'batch-1',
+                address: user,
+                operation: 'close-all',
+                coins: ['BTC'],
+            });
+            mocks.callbacks.fills?.({ user, fills: [fill] });
+            await vi.advanceTimersByTimeAsync(750);
+            expect(mocks.success).not.toHaveBeenCalled();
+            if (status !== 'timeout')
+                mocks.mutation?.({
+                    type: 'PERPS_MUTATION_SETTLED',
+                    requestId: 'batch-1',
+                    address: user,
+                    operation: 'close-all',
+                    status,
+                    partial: true,
+                });
+            await vi.advanceTimersByTimeAsync(65000);
+            expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
+        },
+    );
+
+    it('keeps another account and other markets independent of a pending batch', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.batch?.({
+            type: 'PERPS_MUTATION_STARTED',
+            requestId: 'foreign',
+            address: '0x2222222222222222222222222222222222222222',
+            operation: 'close-all',
+            coins: ['BTC'],
+        });
+        mocks.batch?.({
+            type: 'PERPS_MUTATION_STARTED',
+            requestId: 'eth',
+            address: user,
+            operation: 'close-all',
+            coins: ['ETH'],
+        });
+        mocks.callbacks.fills?.({ user, fills: [fill] });
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
+    });
+
+    it.each([false, true])('silences TP/SL cleanup with the closing fill delayed: %s', async (delayed) => {
+        stop = startPerpsNotifications(user);
+        const closeFill = { ...fill, side: 'A' as const, startPosition: '2', dir: 'Close Long' };
+        const closed = { ...update, order: { ...update.order, side: 'A' as const, reduceOnly: true } };
+        const tpsl = [2, 3].map((oid) => ({
+            ...update,
+            status: 'reduceOnlyCanceled' as const,
+            order: {
+                ...update.order,
+                oid,
+                side: 'A' as const,
+                reduceOnly: true,
+                isTrigger: true,
+                isPositionTpsl: true,
+            },
+        }));
+        mocks.orderStatus.mockImplementation(async ({ oid }: { oid: number }) => ({
+            status: 'order',
+            order: oid === 1 ? closed : tpsl[oid - 2],
+        }));
+        mocks.userFillsByTime.mockResolvedValue([closeFill]);
+        if (!delayed) mocks.callbacks.fills?.({ user, fills: [closeFill] });
+        mocks.callbacks.orders?.(tpsl.map(toStreamOrder));
+        await vi.advanceTimersByTimeAsync(10000);
+        expect(mocks.warning).not.toHaveBeenCalled();
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Sell 2 BTC @ $100');
+    });
+
+    it('discards hidden acknowledgements when the account listener stops', async () => {
+        stop = startPerpsNotifications(user);
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
         await vi.advanceTimersByTimeAsync(0);
         setPerpsNotificationsActive(user, true);
         mocks.mutation?.({
@@ -389,14 +605,238 @@ describe('global perpetual notifications', () => {
         expect(mocks.unsubscribeMutations).toHaveBeenCalledTimes(1);
     });
 
-    it('waits for an identifiable order result rather than displaying an uncorrelated acknowledgement', async () => {
+    it('delivers one batch summary when returning from a hidden tab', async () => {
         stop = startPerpsNotifications(user);
-        mocks.mutation?.({ type: 'PERPS_MUTATION_SETTLED', operation: 'place-order', status: 'success' });
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            address: user,
+            operation: 'cancel-all',
+            status: 'success',
+            orderNotifications: [
+                { orderId: 1, status: 'canceled' },
+                { orderId: 2, status: 'canceled' },
+            ],
+        });
         await vi.advanceTimersByTimeAsync(5000);
         expect(mocks.success).not.toHaveBeenCalled();
+        const orders = [1, 2].map((oid) => ({
+            ...update,
+            status: 'canceled' as const,
+            order: { ...update.order, oid },
+        }));
+        mocks.historicalOrders.mockResolvedValue(orders);
+        mocks.orderStatus.mockImplementation(async ({ oid }: { oid: number }) => ({
+            status: 'order',
+            order: orders[oid - 1],
+        }));
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+        document.dispatchEvent(new Event('visibilitychange'));
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Orders canceled.');
+    });
+
+    it('summarizes partial batch failure without closing the wallet or replaying successful orders', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.batch?.({
+            type: 'PERPS_MUTATION_STARTED',
+            requestId: 'partial',
+            address: user,
+            operation: 'close-all',
+            coins: ['BTC'],
+        });
         mocks.callbacks.fills?.({ user, fills: [fill] });
         await vi.advanceTimersByTimeAsync(750);
-        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order filled: Buy 2 BTC @ $100');
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            requestId: 'partial',
+            address: user,
+            operation: 'close-all',
+            status: 'failed',
+            partial: true,
+            failedCount: 2,
+            message: 'Insufficient liquidity.',
+            orderNotifications: [{ orderId: 1, status: 'filled' }],
+        });
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(mocks.success).not.toHaveBeenCalled();
+        expect(mocks.warning).toHaveBeenCalledExactlyOnceWith(
+            'Batch partially completed: 1 succeeded, 2 failed. Insufficient liquidity.',
+        );
+        expect(mocks.closeWallet).not.toHaveBeenCalled();
+    });
+
+    it('confirms submission without claiming an execution that has no order ID yet', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            operation: 'place-order',
+            status: 'success',
+            requestId: 'submission',
+        });
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order submitted.');
+        mocks.callbacks.fills?.({ user, fills: [fill] });
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.success.mock.calls).toEqual([['Order submitted.'], ['Order Filled: Buy 2 BTC @ $100']]);
+    });
+
+    it.each(['place-order', 'market-close', 'limit-close', 'modify-order'])(
+        'associates an early execution stream with the pending %s operation',
+        async (operation) => {
+            stop = startPerpsNotifications(user);
+            mocks.batch?.({
+                type: 'PERPS_MUTATION_STARTED',
+                requestId: 'single',
+                address: user,
+                operation,
+                coins: ['BTC'],
+            });
+            mocks.callbacks.fills?.({ user, fills: [fill] });
+            await vi.advanceTimersByTimeAsync(5000);
+            expect(mocks.success).not.toHaveBeenCalled();
+            mocks.mutation?.({
+                type: 'PERPS_MUTATION_SETTLED',
+                requestId: 'single',
+                address: user,
+                operation,
+                status: 'success',
+                orderNotifications: [
+                    {
+                        orderId: 1,
+                        status: 'filled',
+                        coin: 'BTC',
+                        side: 'B',
+                        amount: '2',
+                        total: '2',
+                        averagePrice: '100',
+                    },
+                ],
+            });
+            expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
+            await vi.advanceTimersByTimeAsync(5000);
+            expect(mocks.success).toHaveBeenCalledTimes(1);
+        },
+    );
+
+    it('does not lose another order on the same market while an operation is pending', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.batch?.({
+            type: 'PERPS_MUTATION_STARTED',
+            requestId: 'single',
+            address: user,
+            operation: 'place-order',
+            coins: ['BTC'],
+        });
+        mocks.callbacks.fills?.({ user, fills: [fill] });
+        await vi.advanceTimersByTimeAsync(750);
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            requestId: 'single',
+            address: user,
+            operation: 'place-order',
+            status: 'success',
+            orderNotifications: [{ orderId: 2, status: 'open' }],
+        });
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Limit order placed successfully');
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.success.mock.calls).toEqual([
+            ['Limit order placed successfully'],
+            ['Order Filled: Buy 2 BTC @ $100'],
+        ]);
+    });
+
+    it('only buffers the targeted order when canceling a single order', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.batch?.({
+            type: 'PERPS_MUTATION_STARTED',
+            requestId: 'single',
+            address: user,
+            operation: 'cancel-order',
+            coins: ['BTC'],
+            orderIds: [2],
+        });
+        mocks.callbacks.fills?.({ user, fills: [fill] });
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
+    });
+
+    it('confirms a modification once and silences cancellation of the replaced order', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.batch?.({
+            type: 'PERPS_MUTATION_STARTED',
+            requestId: 'modify',
+            address: user,
+            operation: 'modify-order',
+            coins: ['BTC'],
+        });
+        const canceled = { ...update, status: 'canceled' as const };
+        mocks.orderStatus.mockResolvedValue({ status: 'order', order: canceled });
+        mocks.callbacks.orders?.([toStreamOrder(canceled)]);
+        await vi.advanceTimersByTimeAsync(750);
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            requestId: 'modify',
+            address: user,
+            operation: 'modify-order',
+            status: 'success',
+            orderId: '1',
+            orderNotifications: [{ orderId: 2, status: 'open' }],
+        });
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order update submitted.');
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.success).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps new partial fills and completion after a placement receipt while ignoring replays', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            address: user,
+            operation: 'place-order',
+            status: 'success',
+            orderNotifications: [{ orderId: 1, status: 'open' }],
+        });
+        const partial = { ...update, status: 'open' as const, order: { ...update.order, sz: '1' } };
+        mocks.orderStatus.mockResolvedValue({ status: 'order', order: partial });
+        mocks.callbacks.fills?.({ user, fills: [{ ...fill, sz: '1' }] });
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.warning).toHaveBeenCalledExactlyOnceWith('Partially filled: 1/2 BTC');
+        mocks.callbacks.fills?.({ user, fills: [{ ...fill, sz: '1' }] });
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.warning).toHaveBeenCalledTimes(1);
+        mocks.orderStatus.mockResolvedValue({ status: 'order', order: update });
+        mocks.callbacks.fills?.({ user, fills: [{ ...fill, tid: 2, sz: '1' }] });
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.success.mock.calls).toEqual([
+            ['Limit order placed successfully'],
+            ['Order Filled: Buy 2 BTC @ $100'],
+        ]);
+    });
+
+    it('uses actual receipt execution size for a partially executed IOC and does not replay it', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            address: user,
+            operation: 'market-close',
+            status: 'success',
+            orderNotifications: [
+                {
+                    orderId: 1,
+                    status: 'filled',
+                    coin: 'xyz:XYZ100',
+                    side: 'A',
+                    amount: '1',
+                    total: '2',
+                    averagePrice: '100',
+                },
+            ],
+        });
+        expect(mocks.warning).toHaveBeenCalledExactlyOnceWith('Partially filled: 1/2 XYZ100');
+        mocks.callbacks.fills?.({ user, fills: [fill] });
+        await vi.advanceTimersByTimeAsync(750);
+        expect(mocks.success).not.toHaveBeenCalled();
+        expect(mocks.warning).toHaveBeenCalledTimes(1);
     });
 
     it('recovers events missed during disconnection from REST history', async () => {
@@ -405,7 +845,7 @@ describe('global perpetual notifications', () => {
         mocks.userFills.mockResolvedValue([fill]);
         mocks.socket?.dispatchEvent(new Event('open'));
         await vi.advanceTimersByTimeAsync(750);
-        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order filled: Buy 2 BTC @ $100');
+        expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order Filled: Buy 2 BTC @ $100');
     });
 
     it('reconciles again when the socket reconnects during an unfinished history request', async () => {

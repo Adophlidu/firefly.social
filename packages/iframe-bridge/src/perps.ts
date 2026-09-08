@@ -31,6 +31,21 @@ export type PerpsOrderOutcome = 'filled' | 'resting';
 export interface PerpsOrderNotificationResult {
     orderId: number;
     status: 'open' | 'filled' | 'canceled';
+    childOrderIds?: number[];
+    coin?: string;
+    side?: 'B' | 'A';
+    amount?: string;
+    total?: string;
+    averagePrice?: string;
+}
+
+export interface PerpsMutationStarted {
+    type: 'PERPS_MUTATION_STARTED';
+    requestId: string;
+    address: string;
+    operation: PerpsMutationOperation;
+    coins: string[];
+    orderIds?: number[];
 }
 
 export interface PerpsMutationSettled {
@@ -46,6 +61,8 @@ export interface PerpsMutationSettled {
     address?: string;
     orderNotifications?: PerpsOrderNotificationResult[];
     keepWalletOpen?: boolean;
+    requestId?: string;
+    failedCount?: number;
 }
 
 export interface PerpsFavoriteChanged {
@@ -178,6 +195,9 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
         (candidate.address !== undefined &&
             (typeof candidate.address !== 'string' || !/^0x[\da-f]{40}$/i.test(candidate.address))) ||
         (candidate.keepWalletOpen !== undefined && typeof candidate.keepWalletOpen !== 'boolean') ||
+        (candidate.requestId !== undefined && typeof candidate.requestId !== 'string') ||
+        (candidate.failedCount !== undefined &&
+            (!Number.isSafeInteger(candidate.failedCount) || candidate.failedCount < 0)) ||
         (candidate.orderNotifications !== undefined &&
             (!Array.isArray(candidate.orderNotifications) ||
                 !candidate.orderNotifications.every(
@@ -185,7 +205,18 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
                         result &&
                         Number.isSafeInteger(result.orderId) &&
                         result.orderId >= 0 &&
-                        ['open', 'filled', 'canceled'].includes(result.status),
+                        ['open', 'filled', 'canceled'].includes(result.status) &&
+                        (result.childOrderIds === undefined ||
+                            (result.status === 'canceled' &&
+                                Array.isArray(result.childOrderIds) &&
+                                result.childOrderIds.every((oid) => Number.isSafeInteger(oid) && oid >= 0))) &&
+                        (result.coin === undefined || (typeof result.coin === 'string' && result.coin.length > 0)) &&
+                        (result.side === undefined || result.side === 'B' || result.side === 'A') &&
+                        [result.amount, result.total, result.averagePrice].every(
+                            (value) =>
+                                value === undefined ||
+                                (typeof value === 'string' && Number.isFinite(Number(value)) && Number(value) > 0),
+                        ),
                 ))) ||
         (candidate.orderOutcome !== undefined &&
             (candidate.operation !== 'place-order' ||
@@ -195,6 +226,27 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
         return failure('invalid-result', 'The mutation result is invalid.');
     }
     return { ok: true, value: candidate as PerpsMutationSettled };
+}
+
+export function decodePerpsMutationStarted(value: unknown): PerpsDecodeResult<PerpsMutationStarted> {
+    if (!value || typeof value !== 'object') return failure('invalid-result', 'The operation is invalid.');
+    const candidate = value as Partial<PerpsMutationStarted>;
+    if (
+        candidate.type !== 'PERPS_MUTATION_STARTED' ||
+        typeof candidate.requestId !== 'string' ||
+        !candidate.requestId ||
+        typeof candidate.address !== 'string' ||
+        !/^0x[\da-f]{40}$/i.test(candidate.address) ||
+        !operations.has(candidate.operation as PerpsMutationOperation) ||
+        !Array.isArray(candidate.coins) ||
+        !candidate.coins.length ||
+        !candidate.coins.every((coin) => typeof coin === 'string' && coin.length > 0) ||
+        (candidate.orderIds !== undefined &&
+            (!Array.isArray(candidate.orderIds) ||
+                !candidate.orderIds.every((oid) => Number.isSafeInteger(oid) && oid >= 0)))
+    )
+        return failure('invalid-result', 'The operation is invalid.');
+    return { ok: true, value: candidate as PerpsMutationStarted };
 }
 
 export function decodePerpsFavoriteChanged(value: unknown): PerpsDecodeResult<PerpsFavoriteChanged> {
