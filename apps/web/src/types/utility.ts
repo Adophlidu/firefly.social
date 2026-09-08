@@ -3,7 +3,6 @@
 // Replace any for better type safety
 import type { ServerErrorCodes } from '@dimensiondev/enums';
 import type { ConnectorControllerState } from '@reown/appkit';
-import type ReactMarkdown from 'react-markdown';
 
 // https://github.com/microsoft/TypeScript/issues/29729#issuecomment-1483854699
 interface Nothing {}
@@ -13,8 +12,6 @@ export type LiteralUnion<U, T = U extends string ? string : U extends number ? n
 export type LiteralOrString<T extends string> = T | Omit<string, T>;
 
 export type NonUndefined<T> = T extends undefined ? never : T;
-
-export type Pluggable = NonNullable<Parameters<typeof ReactMarkdown>[0]['remarkPlugins']>[number];
 
 export type ConnectorWithProvider = ConnectorControllerState['connectors'][0];
 

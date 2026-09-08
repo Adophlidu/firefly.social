@@ -1,57 +1,60 @@
 'use client';
 
-import { Code } from '@dimensiondev/ui/Code';
-import { trimify } from '@dimensiondev/utils/trimify';
-import { memo } from 'react';
-import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
-import remarkBreaks from 'remark-breaks';
-import linkifyRegex from 'remark-linkify-regex';
-import stripMarkdown from 'strip-markdown';
+import { detectEntities, type EntityKind, parseMarkdown } from '@dimensiondev/markup';
+import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
+import {
+    type MarkupLinkComponentProps,
+    type MarkupServices,
+    MarkupServicesProvider,
+} from '@dimensiondev/ui/markupServices';
+import { memo, useMemo } from 'react';
 
 import { ExternalLink } from '#/components/Markup/MarkupLink/ExternalLink.js';
 import { DisableItalicPlugin } from '#/components/Markup/plugins/DisableItalicPlugin.js';
-import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
-import { MentionPlugin } from '#/components/Markup/plugins/MentionPlugin.js';
 import { MergeAdjacentTextPlugin } from '#/components/Markup/plugins/MergeAdjacentTextPlugin.js';
-import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, SYMBOL_REGEX, TCO_URL_REGEX, URL_REGEX } from '#/constants/regexp.js';
-import type { Pluggable } from '#/types/utility.js';
 
-interface PredictionDescriptionProps extends Omit<ReactMarkdownOptions, 'children'> {
-    children?: ReactMarkdownOptions['children'] | null;
+/** Prose only — URLs linkify, everything else is plain text. */
+const ENABLED: EntityKind[] = ['url'];
+/** Italic is disabled (`*x*` → literal `_x_`); adjacent text runs are merged. */
+const REMARK_PLUGINS = [DisableItalicPlugin, MergeAdjacentTextPlugin];
+
+function PredictionLink({ href }: MarkupLinkComponentProps) {
+    return <ExternalLink title={href} />;
 }
 
-const plugins: Pluggable[] = [
-    [stripMarkdown, { keep: ['strong', 'emphasis', 'inlineCode'] }],
-    remarkBreaks,
-    DisableItalicPlugin,
-    MergeAdjacentTextPlugin,
-    linkifyRegex(TCO_URL_REGEX), // Make sure tco url is before email which is more aggressive
-    linkifyRegex(EMAIL_REGEX),
-    linkifyRegex(BIO_TWITTER_PROFILE_REGEX),
-    MentionPlugin(),
-    linkifyRegex(URL_REGEX),
-    HashTagLink(),
-    linkifyRegex(SYMBOL_REGEX),
-];
+const PREDICTION_SERVICES: MarkupServices = {
+    LinkComponent: PredictionLink,
+    renderUrl: (url) => <ExternalLink title={url.raw} />,
+};
 
+interface PredictionDescriptionProps {
+    children?: string | null;
+    className?: string;
+}
+
+/**
+ * A prediction-market event description. Markdown prose rendered paragraphs-only
+ * (`allow: ['paragraph']` drops headings / lists / tables), keeping inline bold +
+ * code, disabling italic, turning a single newline into a line break, and
+ * linkifying bare URLs to external links. See GH #10320.
+ */
 export const PredictionDescription = memo<PredictionDescriptionProps>(function PredictionDescription({
     children,
-    ...rest
+    className,
 }) {
-    if (!children) return null;
+    const document = useMemo(() => {
+        const trimmed = children?.trim();
+        if (!trimmed) return null;
+        return detectEntities(parseMarkdown(trimmed, { gfm: false, hardBreaks: true, plugins: REMARK_PLUGINS }), {
+            enabled: ENABLED,
+        });
+    }, [children]);
+
+    if (!document) return null;
 
     return (
-        <ReactMarkdown
-            {...rest}
-            remarkPlugins={plugins}
-            components={{
-                // eslint-disable-next-line react/no-unstable-nested-components
-                a: (props) => <ExternalLink {...props} title={props.title || ''} />,
-                code: Code,
-                ...rest.components,
-            }}
-        >
-            {trimify(children)}
-        </ReactMarkdown>
+        <MarkupServicesProvider value={PREDICTION_SERVICES}>
+            <MarkupRenderer document={document} allow={['paragraph']} className={className} />
+        </MarkupServicesProvider>
     );
 });
