@@ -61,6 +61,7 @@ packageExtensionsChecksum: sha256-uu9XUpowbp0d4gFdPL2kSO0PigUliC6Tb72mAJG780I=
 
 patchedDependencies:
   '@bprogress/react@1.2.7': 3d93bf2b4bd75698aeb8a72bc0809137aee2279d0441437dd5650bb18831d402
+  '@headlessui/react@2.2.10': 713a26960708e983bfc3db92c473861a2de7ba598eac6e94d2f3ef55c78bbd64
   '@lens-protocol/client@0.0.0-canary-20250430134539': fbddbb1cb15cf186d59a2b3a579f1fd95abc62664e0bf8215d31f1ffc4eec81d
   '@lexical/react@0.18.0': 5345a2ee428bf9e42532162c2bfc30b0abbd2ddbe25163f76cbfea27db754379
   '@safe-global/safe-apps-sdk@9.1.0': 7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249
@@ -179,7 +180,7 @@ importers:
         version: link:../../packages/utils
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 2.2.10(patch_hash=713a26960708e983bfc3db92c473861a2de7ba598eac6e94d2f3ef55c78bbd64)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.8)
@@ -324,7 +325,7 @@ importers:
         version: link:../../workers/client
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 2.2.10(patch_hash=713a26960708e983bfc3db92c473861a2de7ba598eac6e94d2f3ef55c78bbd64)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.8)
@@ -469,7 +470,7 @@ importers:
         version: link:../../workers/snap
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 2.2.10(patch_hash=713a26960708e983bfc3db92c473861a2de7ba598eac6e94d2f3ef55c78bbd64)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.8)
@@ -1014,7 +1015,7 @@ importers:
         version: 0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 2.2.10(patch_hash=713a26960708e983bfc3db92c473861a2de7ba598eac6e94d2f3ef55c78bbd64)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.8)
@@ -1762,7 +1763,7 @@ importers:
         version: link:../../workers/snap
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 2.2.10(patch_hash=713a26960708e983bfc3db92c473861a2de7ba598eac6e94d2f3ef55c78bbd64)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.8)
@@ -17479,7 +17480,7 @@ snapshots:
       protobufjs: 7.5.9
       yargs: 17.7.2
 
-  '@headlessui/react@2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@headlessui/react@2.2.10(patch_hash=713a26960708e983bfc3db92c473861a2de7ba598eac6e94d2f3ef55c78bbd64)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@floating-ui/react': 0.26.28(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@react-aria/focus': 3.22.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)

@@ -1,0 +1,7 @@
+diff --git a/dist/hooks/document-overflow/prevent-scroll.js b/dist/hooks/document-overflow/prevent-scroll.js
+index 7e020720e34579dde60ac346e2622898a3c6a0d4..444a3d053bffc79752a83fec303c3bcb95cf8d32 100644
+--- a/dist/hooks/document-overflow/prevent-scroll.js
++++ b/dist/hooks/document-overflow/prevent-scroll.js
+@@ -1 +1 @@
+-function r(){return{before({doc:e,d:o}){o.style(e.documentElement,"overflow","hidden")}}}export{r as preventScroll};
++function r(){return{before({doc:e,d:o}){o.style(e.documentElement,"overflow","clip")}}}export{r as preventScroll};
