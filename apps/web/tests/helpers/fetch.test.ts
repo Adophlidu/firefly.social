@@ -1,0 +1,65 @@
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
+const runtime = vi.hoisted(() => ({ isServer: true }));
+
+vi.mock('@tanstack/react-query', () => ({
+    get isServer() {
+        return runtime.isServer;
+    },
+}));
+vi.mock('@dimensiondev/envs/web', () => ({ SITE_URL: 'https://firefly.social' }));
+vi.mock('#/libs/Logger.js', () => ({ logger: { warn: vi.fn() } }));
+vi.mock('#/constants/error.js', () => ({ FetchError: { from: vi.fn() } }));
+
+describe.each([true, false])('fetch with isServer=%s', (isServer) => {
+    const originalFetch = vi.fn<typeof globalThis.fetch>();
+    const patchedFetch = vi.fn<typeof globalThis.fetch>();
+    let fetchJson: typeof import('#/helpers/fetchJson.js').fetchJson;
+
+    beforeEach(async () => {
+        vi.resetModules();
+        runtime.isServer = isServer;
+        originalFetch.mockReset().mockImplementation(async () => Response.json({ source: 'original' }));
+        patchedFetch.mockReset().mockImplementation(async () => Response.json({ source: 'patched' }));
+        vi.stubGlobal('fetch', originalFetch);
+        ({ fetchJson } = await import('#/helpers/fetchJson.js'));
+        // Next installs its fetch wrapper after modules may have captured the original.
+        vi.stubGlobal('fetch', patchedFetch);
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    test.each([
+        { url: 'https://api.firefly.land/v1/activity/list', options: undefined },
+        { url: 'https://media.firefly.land/advertisement/config.json', options: undefined },
+        { url: 'https://example.com/config.json', options: { forceStaticMedia: true } },
+    ])('uses the correct fetch for $url', async ({ url, options }) => {
+        const signal = new AbortController().signal;
+        const next = { revalidate: 3600, tags: ['firefly-activity-list'] };
+
+        await expect(fetchJson(url, { next, signal }, options)).resolves.toEqual({
+            source: isServer ? 'patched' : 'original',
+        });
+
+        const expectedFetch = isServer ? patchedFetch : originalFetch;
+        expect(expectedFetch).toHaveBeenCalledExactlyOnceWith(
+            expect.anything(),
+            expect.objectContaining({ next, signal }),
+        );
+        expect(isServer ? originalFetch : patchedFetch).not.toHaveBeenCalled();
+    });
+
+    test('preserves no-store and authorization for private requests', async () => {
+        await fetchJson('https://api.firefly.land/private', {
+            cache: 'no-store',
+            headers: { Authorization: 'Bearer test-token' },
+        });
+
+        const expectedFetch = isServer ? patchedFetch : originalFetch;
+        const init = expectedFetch.mock.calls[0]![1]!;
+        expect(init.cache).toBe('no-store');
+        expect(new Headers(init.headers).get('authorization')).toBe('Bearer test-token');
+    });
+});

@@ -1832,7 +1832,7 @@ Packages with Single Version
 *react-dom@19.2.8
  react-error-boundary@3.1.4
 *react-hook-form@7.53.2
-*react-markdown@9.1.0
+ react-markdown@9.1.0
 *react-qr-code@2.2.0
  react-refresh@0.18.0
  react-remove-scroll@2.7.2
@@ -1859,9 +1859,9 @@ Packages with Single Version
  regjsgen@0.8.0
  regjsparser@0.13.1
  rehype-highlight@7.0.2
-*remark-breaks@4.0.0
-*remark-gfm@4.0.1
-*remark-linkify-regex@1.2.1
+ remark-breaks@4.0.0
+ remark-gfm@4.0.1
+ remark-linkify-regex@1.2.1
  remark-parse@11.0.0
  remark-rehype@11.1.2
  remark-stringify@11.0.0
@@ -1947,7 +1947,7 @@ Packages with Single Version
  strip-indent@4.1.1
  strip-json-comments@3.1.1
  strip-literal@3.1.0
-*strip-markdown@6.0.0
+ strip-markdown@6.0.0
  strnum@1.1.2
  style-to-js@1.1.21
  style-to-object@1.0.14
@@ -2032,10 +2032,10 @@ Packages with Single Version
  unicode-word-regex@1.1.0
  unified@11.0.5
  unist-util-find-after@5.0.0
-*unist-util-flatmap@1.0.0
+ unist-util-flatmap@1.0.0
  unist-util-position@5.0.0
  unist-util-stringify-position@4.0.0
-*unist-util-visit@5.1.0
+ unist-util-visit@5.1.0
  unplugin@3.0.0
  unrs-resolver@1.12.2
  unrun@0.2.39

@@ -67,7 +67,9 @@ const CLIENT_FETCH_TIMEOUT = 3 * 60 * 1000;
 
 function defaultFetcher(input: RequestInfo | URL, init?: RequestInit | undefined) {
     const u = resolveRequestUrl(input);
-    return originalFetch(input, {
+    // Next may install its fetch wrapper after this module loads.
+    const fetcher = isServer ? globalThis.fetch : originalFetch;
+    return fetcher(input, {
         ...init,
         signal: init?.signal ?? AbortSignal.timeout(isServer ? SERVER_FETCH_TIMEOUT : CLIENT_FETCH_TIMEOUT),
         headers: u && isServer ? patchServerHeaders(init?.headers, u) : init?.headers,
@@ -126,14 +128,15 @@ export async function fetch(
 ): Promise<Response> {
     const u = resolveRequestUrl(input);
 
-    // For static media, use native fetch directly to avoid unnecessary overhead
+    // Static media skips API headers and response handling.
     if ((u && isStaticMedia(u)) || options?.forceStaticMedia) {
         if (!options?.forceStaticMedia) {
             logger.warn(
                 `[fetch] try to fetch a static media (url=${u?.toString()}), better use the native fetch directly to avoid unnecessary overhead.`,
             );
         }
-        return originalFetch(input, init);
+        const fetcher = isServer ? globalThis.fetch : originalFetch;
+        return fetcher(input, init);
     }
 
     return executeFetch(input, init, options, u);

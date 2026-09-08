@@ -2,9 +2,12 @@ import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import type { MetadataRoute } from 'next';
 
+// Set to false and redeploy once SSR is ready for search engine crawling.
+const IS_SEO_CRAWLING_PAUSED = true;
+
 export default function robots(): MetadataRoute.Robots {
-    // Block everything on staging, preview, testing, etc
-    if (!IS_PRODUCTION) {
+    // Preserve social link previews while search engine crawling is disabled.
+    if (IS_SEO_CRAWLING_PAUSED || !IS_PRODUCTION) {
         return {
             rules: [
                 {
