@@ -50,36 +50,7 @@ namespace React {
             'w3m-downloads-view': DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>;
             'w3m-connecting-multi-chain-view': DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>;
         }
-
-        // https://github.com/remarkjs/react-markdown/issues/877
-        interface IntrinsicElements {
-            a: IntrinsicElements['a'];
-            p: IntrinsicElements['p'];
-            br: IntrinsicElements['br'];
-            ol: IntrinsicElements['ol'];
-            img: IntrinsicElements['img'];
-            code: IntrinsicElements['code'];
-        }
     }
-}
-
-declare module 'unist-util-flatmap' {
-    import type { Link, Root, Text } from 'mdast';
-
-    type Node = Text | Link;
-
-    export type TransformFn = (node: Node, index: number, parent: Node | Root | null) => Node[] | null;
-
-    function flatMap(ast: Root, fn: TransformFn): Node[];
-
-    export = flatMap;
-}
-
-declare module 'remark-linkify-regex' {
-    import type { Root } from 'mdast';
-
-    function linkifyRegex(regex: RegExp): () => (ast: Root) => Root;
-    export = linkifyRegex;
 }
 
 declare module '*.svg' {
