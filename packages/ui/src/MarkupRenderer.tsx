@@ -9,7 +9,44 @@ export interface MarkupRendererProps {
     document: Document;
     /** Block types to render. Others are dropped (the article "keep-list"). Default: all. */
     allow?: readonly BlockType[];
+    /** Unwrap inline formatting — `strong` / `emphasis` / `strikethrough` / `inlineCode` render as plain text. */
+    plain?: boolean;
     className?: string;
+}
+
+/** Replace `strong`/`emphasis`/`strikethrough`/`inlineCode` with their text content. */
+function flattenFormatting(document: Document): Document {
+    const inlines = (nodes: Inline[]): Inline[] =>
+        nodes.flatMap((node): Inline[] => {
+            switch (node.type) {
+                case 'strong':
+                case 'emphasis':
+                case 'strikethrough':
+                    return inlines(node.children);
+                case 'inlineCode':
+                    return [{ type: 'text', value: node.value }];
+                case 'link':
+                    return [{ ...node, children: inlines(node.children) }];
+                default:
+                    return [node];
+            }
+        });
+    const blocks = (nodes: Block[]): Block[] =>
+        nodes.map((block): Block => {
+            switch (block.type) {
+                case 'paragraph':
+                case 'heading':
+                    return { ...block, children: inlines(block.children) };
+                case 'blockquote':
+                case 'listItem':
+                    return { ...block, children: blocks(block.children) };
+                case 'list':
+                    return { ...block, items: block.items.map((i) => ({ ...i, children: blocks(i.children) })) };
+                default:
+                    return block;
+            }
+        });
+    return { blocks: blocks(document.blocks) };
 }
 
 const ALL_BLOCKS: readonly BlockType[] = [
@@ -258,21 +295,22 @@ function renderBlock(block: Block, key: number, services: MarkupServices): React
  * (the article keep-list); entity chips come from the services or degrade to
  * plain styled text. See GH #10320.
  */
-export const MarkupRenderer = memo<MarkupRendererProps>(function MarkupRenderer({ document, allow, className }) {
+export const MarkupRenderer = memo<MarkupRendererProps>(function MarkupRenderer({ document, allow, plain, className }) {
     const services = useMarkupServices();
     const allowed = useMemo(() => new Set(allow ?? ALL_BLOCKS), [allow]);
+    const rendered = useMemo(() => (plain ? flattenFormatting(document) : document), [document, plain]);
 
     const onImageActivate = services.onImageActivate;
     const activate = useMemo(() => {
         if (!onImageActivate) return undefined;
-        const images = collectImageSrcs(document, services.resolveImageSrc);
+        const images = collectImageSrcs(rendered, services.resolveImageSrc);
         return (src: string) => onImageActivate({ src, images, index: Math.max(images.indexOf(src), 0) });
-    }, [document, onImageActivate, services.resolveImageSrc]);
+    }, [rendered, onImageActivate, services.resolveImageSrc]);
 
     return (
         <ImageActivateContext.Provider value={activate}>
             <div className={className}>
-                {document.blocks
+                {rendered.blocks
                     .filter((block) => allowed.has(block.type))
                     .map((block, i) => renderBlock(block, i, services))}
             </div>

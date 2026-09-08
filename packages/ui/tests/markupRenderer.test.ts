@@ -170,6 +170,30 @@ describe('MarkupRenderer — inline + block variants', () => {
     });
 });
 
+describe('MarkupRenderer — plain mode', () => {
+    it('unwraps strong / emphasis / strikethrough / inline code, keeps links and entities', () => {
+        const doc = detectEntities(
+            parseMarkdown('**bold** *italic* ~~gone~~ `code`, see https://e.example and [x](https://l.example)'),
+            { enabled: ALL_ENTITIES },
+        );
+        const out = html({ document: doc, plain: true });
+        expect(out).not.toMatch(/<(strong|em|del|code)>/);
+        expect(out).toContain('bold');
+        expect(out).toContain('italic');
+        expect(out).toContain('code');
+        // links + url entities survive
+        expect(out).toContain('<a href="https://l.example"');
+        expect(out).toContain('https://e.example');
+    });
+
+    it('keeps paragraph structure and breaks', () => {
+        const doc = parsePlaintext('line one\nline two\n\npara two');
+        const out = html({ document: doc, plain: true, allow: ['paragraph'] });
+        expect(out).toContain('<br/>');
+        expect((out.match(/<p>/g) ?? []).length).toBe(2);
+    });
+});
+
 describe('MarkupRenderer — golden markup', () => {
     it('full-GFM document → stable HTML', () => {
         const doc = detectEntities(

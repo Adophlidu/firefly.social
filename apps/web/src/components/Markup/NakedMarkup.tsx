@@ -1,74 +1,64 @@
 'use client';
 
-import { Code } from '@dimensiondev/ui/Code';
-import { compact } from 'lodash-es';
-import { type DetailedHTMLProps, memo, type OlHTMLAttributes, useMemo } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkBreaks from 'remark-breaks';
-import linkifyRegex from 'remark-linkify-regex';
-import stripMarkdown from 'strip-markdown';
+import { detectEntities, type EntityKind, parsePlaintext } from '@dimensiondev/markup';
+import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
+import {
+    type MarkupLinkComponentProps,
+    type MarkupServices,
+    MarkupServicesProvider,
+} from '@dimensiondev/ui/markupServices';
+import { formatUrl } from '@dimensiondev/utils/formatUrl';
+import { memo, useMemo } from 'react';
 
-import type { MarkupProps } from '#/components/Markup/Markup.js';
-import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
-import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
-import { UrlPlugin } from '#/components/Markup/plugins/UrlPlugin.js';
-import { CHANNEL_REGEX } from '#/constants/regexp.js';
+import { makeFireflyMarkupServices, postMentionFacets } from '#/components/Markup/fireflyMarkupServices.js';
 import { isChannelSupported } from '#/helpers/isChannelSupported.js';
-import type { Pluggable } from '#/types/utility.js';
+import { isValidUrl } from '#/helpers/isValidUrl.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
-const trimify = (value: string): string => value.replace(/\n\n\s*\n/g, '\n\n').trim();
+const BASE_ENTITIES: EntityKind[] = ['mention', 'url', 'hashtag'];
 
-function Ol(props: DetailedHTMLProps<OlHTMLAttributes<HTMLOListElement>, HTMLOListElement>) {
-    return <ol {...props} style={{ counterReset: `list-counter ${props.start ? props.start - 1 : ''}` }} />;
+function PlainLink({ children }: MarkupLinkComponentProps) {
+    const text = typeof children === 'string' ? children : null;
+    return <span>{text && isValidUrl(text) ? formatUrl(text, 30) : children}</span>;
 }
 
-const Markup = memo<MarkupProps>(function Markup({ children, post, ...rest }) {
-    const plugins = useMemo<Pluggable[]>(() => {
-        if (!post?.mentions?.length)
-            return compact([
-                [stripMarkdown, { keep: ['strong', 'emphasis', 'inlineCode', 'list', 'listItem'] }],
-                remarkBreaks,
-                UrlPlugin,
-                isChannelSupported(post?.source) ? linkifyRegex(CHANNEL_REGEX) : undefined,
-                HashTagLink(post?.source),
-            ]);
-        const handles = post.mentions.map((x) => x.fullHandle);
-        const mentionRe = new RegExp(`@(${handles.join('|')})`, 'g');
-        return compact([
-            [stripMarkdown, { keep: ['strong', 'emphasis', 'inlineCode', 'list', 'listItem'] }],
-            remarkBreaks,
-            // Make sure Mention plugin is before URL plugin, to avoid matching
-            // mentioned ens handle as url. For example, @mask.eth should be treat
-            // as a mention rather than link
-            linkifyRegex(mentionRe),
-            UrlPlugin,
-            isChannelSupported(post.source) ? linkifyRegex(CHANNEL_REGEX) : undefined,
-            HashTagLink(post.source),
-        ]);
-    }, [post?.mentions, post?.source]);
+/** Links rendered as plain formatted text — the compact reply preview. */
+const PLAIN_SERVICES: MarkupServices = { LinkComponent: PlainLink };
 
-    if (!children) return null;
+interface NakedMarkupProps {
+    children?: string | null;
+    post?: Post;
+    className?: string;
+    /** Render links as plain formatted text instead of chips (compact reply preview). */
+    plainLinks?: boolean;
+}
+
+/**
+ * A post body with only mention / hashtag / channel / URL entities as chips —
+ * every other markdown construct flattens to plain text. Used for quote and
+ * reply previews.
+ */
+export const NakedMarkup = memo<NakedMarkupProps>(function NakedMarkup({ children, post, className, plainLinks }) {
+    const document = useMemo(() => {
+        if (!children) return null;
+        const enabled = isChannelSupported(post?.source) ? [...BASE_ENTITIES, 'channel' as const] : BASE_ENTITIES;
+        return detectEntities(parsePlaintext(children), {
+            source: post?.source ?? null,
+            enabled,
+            facets: { mentions: postMentionFacets(post) },
+        });
+    }, [children, post]);
+
+    const services = useMemo(
+        () => (plainLinks ? PLAIN_SERVICES : makeFireflyMarkupServices({ post })),
+        [plainLinks, post],
+    );
+
+    if (!document) return null;
 
     return (
-        <ReactMarkdown
-            {...rest}
-            remarkPlugins={plugins}
-            components={{
-                // eslint-disable-next-line react/no-unstable-nested-components
-                a: (props) => <MarkupLink title={props.title} post={post} source={post?.source} />,
-                ol: Ol,
-                code: Code,
-                ...rest.components,
-            }}
-        >
-            {trimify(children)}
-        </ReactMarkdown>
+        <MarkupServicesProvider value={services}>
+            <MarkupRenderer document={document} plain allow={['paragraph']} className={className} />
+        </MarkupServicesProvider>
     );
 });
-
-// Render without tags, but leave <br/> and <p/> to keep paragraphs
-const allowedElements = ['br', 'p', 'a'];
-
-export function NakedMarkup(props: MarkupProps) {
-    return <Markup {...props} allowedElements={allowedElements} unwrapDisallowed />;
-}

@@ -1,7 +1,13 @@
 'use client';
 
 import { AttachmentType, Source } from '@dimensiondev/enums';
-import { type BlockType, detectEntities, type EntityKind, parseMarkdown, unescapeEscapedMarkdownStrong } from '@dimensiondev/markup';
+import {
+    type BlockType,
+    detectEntities,
+    type EntityKind,
+    parseMarkdown,
+    unescapeEscapedMarkdownStrong,
+} from '@dimensiondev/markup';
 import { remarkCjkFriendlyStrong } from '@dimensiondev/ui/cjkFriendlyStrong';
 import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
 import {

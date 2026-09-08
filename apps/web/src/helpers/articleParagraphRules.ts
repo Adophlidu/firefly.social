@@ -34,13 +34,16 @@ function mapBlocks(blocks: Block[]): Block[] {
         switch (block.type) {
             case 'paragraph':
                 if (isBlank(block.children)) return [];
-                if (isStandaloneStrong(block.children)) return [{ type: 'heading', level: 2, children: block.children }];
+                if (isStandaloneStrong(block.children))
+                    return [{ type: 'heading', level: 2, children: block.children }];
                 return [block];
             case 'blockquote':
             case 'listItem':
                 return [{ ...block, children: mapBlocks(block.children) }];
             case 'list':
-                return [{ ...block, items: block.items.map((item) => ({ ...item, children: mapBlocks(item.children) })) }];
+                return [
+                    { ...block, items: block.items.map((item) => ({ ...item, children: mapBlocks(item.children) })) },
+                ];
             default:
                 return [block];
         }

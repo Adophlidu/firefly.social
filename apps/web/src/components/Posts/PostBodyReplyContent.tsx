@@ -4,25 +4,17 @@ import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatUrl } from '@dimensiondev/utils/formatUrl';
 import { Select, Trans } from '@lingui/react/macro';
-import { type HTMLProps, memo, useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 
 import { NakedMarkup } from '#/components/Markup/NakedMarkup.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
-import { isValidUrl } from '#/helpers/isValidUrl.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface PostBodyReplyContentProps {
     post: Post;
 }
-
-const overrideComponents = {
-    a: function Anchor({ title }: HTMLProps<HTMLAnchorElement>) {
-        return <span>{title && isValidUrl(title) ? formatUrl(title, 30) : title}</span>;
-    },
-};
 
 export const PostBodyReplyContent = memo<PostBodyReplyContentProps>(function PostBodyReplyContent({ post }) {
     const liteRawContent = post.metadata.content?.content;
@@ -46,7 +38,7 @@ export const PostBodyReplyContent = memo<PostBodyReplyContentProps>(function Pos
                 })}
                 style={{ WebkitLineClamp: multiple * 4 }}
             >
-                <NakedMarkup post={post} components={overrideComponents}>
+                <NakedMarkup post={post} plainLinks>
                     {liteRawContent}
                 </NakedMarkup>
             </div>
