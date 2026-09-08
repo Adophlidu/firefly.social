@@ -3,13 +3,11 @@
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
-import type { Components } from 'react-markdown';
 
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
@@ -28,15 +26,6 @@ interface ProfileInListProps {
     index?: number;
     watchingFollowStatus?: boolean;
 }
-
-// Render the bio as a single line of plain text (no <p> block, no <br> line breaks) so it
-// truncates cleanly under the stretched-link overlay. <a> is intentionally NOT overridden
-// here: BioMarkup's default renderer makes @-handles (and other links) highlighted and
-// clickable above the z-0 overlay.
-const bioComponents: Components = {
-    p: PlainParagraph,
-    br: VoidLineBreak,
-};
 
 export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
     profile,
@@ -156,9 +145,10 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
                             tabIndex={-1}
                             aria-hidden="true"
                         />
+                        {/* Collapse the bio to one truncating line — paragraph renders inline,
+                            line breaks hidden — so it sits cleanly under the stretched-link overlay. */}
                         <BioMarkup
-                            className="truncate text-sm [&_a]:relative [&_a]:z-1"
-                            components={bioComponents}
+                            className="truncate text-sm [&_a]:relative [&_a]:z-1 [&>p]:inline [&_br]:hidden"
                             source={profile.source}
                             profile={profile}
                         >

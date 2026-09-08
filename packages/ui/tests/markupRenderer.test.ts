@@ -127,6 +127,17 @@ describe('MarkupRenderer — MarkupServices injection', () => {
         expect(out).toContain('href="https://real.example/full"');
     });
 
+    it('lets renderUrl fully replace a url token (async t.co component)', () => {
+        const out = htmlWith(
+            { renderUrl: (u) => createElement('span', { 'data-tco': u.raw }, 'resolving…') },
+            { document: post },
+        );
+        expect(out).toContain('data-tco="t.co/x9"');
+        expect(out).toContain('resolving…');
+        // renderUrl wins over the default LinkComponent path
+        expect(out).not.toMatch(/<a[^>]+>t\.co\/x9<\/a>/);
+    });
+
     it('rewrites an image src through resolveImageSrc, and drops it when that returns undefined', () => {
         const doc = parseMarkdown('![a](ipfs://QmX)\n\n![b](ipfs://QmDrop)');
         const rewritten = htmlWith(

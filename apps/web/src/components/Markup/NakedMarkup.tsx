@@ -2,28 +2,15 @@
 
 import { detectEntities, type EntityKind, parsePlaintext } from '@dimensiondev/markup';
 import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
-import {
-    type MarkupLinkComponentProps,
-    type MarkupServices,
-    MarkupServicesProvider,
-} from '@dimensiondev/ui/markupServices';
-import { formatUrl } from '@dimensiondev/utils/formatUrl';
+import { MarkupServicesProvider } from '@dimensiondev/ui/markupServices';
 import { memo, useMemo } from 'react';
 
 import { makeFireflyMarkupServices, postMentionFacets } from '#/components/Markup/fireflyMarkupServices.js';
+import { PLAIN_MARKUP_SERVICES } from '#/components/Markup/plainMarkupServices.js';
 import { isChannelSupported } from '#/helpers/isChannelSupported.js';
-import { isValidUrl } from '#/helpers/isValidUrl.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 const BASE_ENTITIES: EntityKind[] = ['mention', 'url', 'hashtag'];
-
-function PlainLink({ children }: MarkupLinkComponentProps) {
-    const text = typeof children === 'string' ? children : null;
-    return <span>{text && isValidUrl(text) ? formatUrl(text, 30) : children}</span>;
-}
-
-/** Links rendered as plain formatted text — the compact reply preview. */
-const PLAIN_SERVICES: MarkupServices = { LinkComponent: PlainLink };
 
 interface NakedMarkupProps {
     children?: string | null;
@@ -50,7 +37,7 @@ export const NakedMarkup = memo<NakedMarkupProps>(function NakedMarkup({ childre
     }, [children, post]);
 
     const services = useMemo(
-        () => (plainLinks ? PLAIN_SERVICES : makeFireflyMarkupServices({ post })),
+        () => (plainLinks ? PLAIN_MARKUP_SERVICES : makeFireflyMarkupServices({ post })),
         [plainLinks, post],
     );
 

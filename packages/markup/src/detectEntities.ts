@@ -150,6 +150,7 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
                                 handle: mention.handle,
                                 source: mention.source ?? ctx.source,
                                 profileId: mention.profileId ?? null,
+                                resolved: true,
                                 raw,
                             }),
                         });
@@ -185,6 +186,7 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
                 handle: raw.replace(/^@/, ''),
                 source: ctx.source,
                 profileId: null,
+                resolved: false,
                 raw,
             }),
             { boundary: true },

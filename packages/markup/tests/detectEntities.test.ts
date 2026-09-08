@@ -195,7 +195,13 @@ describe('detectEntities — address / email / t.co', () => {
 describe('detectEntities — mention resolution', () => {
     it('falls back to the regex when there is no known-mention list', () => {
         const [mention] = detect('hi @alice', { source: Source.Farcaster });
-        expect(mention).toMatchObject({ type: 'mention', handle: 'alice', profileId: null, source: Source.Farcaster });
+        expect(mention).toMatchObject({
+            type: 'mention',
+            handle: 'alice',
+            profileId: null,
+            source: Source.Farcaster,
+            resolved: false,
+        });
     });
 
     it('uses the source-specific mention pattern', () => {
@@ -213,7 +219,19 @@ describe('detectEntities — mention resolution', () => {
             source: Source.Lens,
             knownMentions: [{ handle: 'stani', fullHandle: 'lens/stani', profileId: '5', source: Source.Lens }],
         });
-        expect(mention).toMatchObject({ type: 'mention', handle: 'stani', profileId: '5' });
+        expect(mention).toMatchObject({ type: 'mention', handle: 'stani', profileId: '5', resolved: true });
+    });
+
+    it('marks a facets-matched mention resolved and a regex one unresolved', () => {
+        const doc = detectEntities(parsePlaintext('@dwr.eth and @stranger'), {
+            source: Source.Farcaster,
+            facets: { mentions: [{ handle: 'dwr.eth', profileId: '3', source: Source.Farcaster }] },
+        });
+        const mentions = (doc.blocks[0] as { children: Inline[] }).children.filter((c) => c.type === 'mention');
+        expect(mentions).toMatchObject([
+            { handle: 'dwr.eth', resolved: true },
+            { handle: 'stranger', resolved: false },
+        ]);
     });
 
     it('keeps adjacent mentions separate with the whitespace between them', () => {

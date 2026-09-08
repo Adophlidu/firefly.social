@@ -189,6 +189,7 @@ function renderInline(inline: Inline, key: number, services: MarkupServices): Re
                 </Fragment>
             );
         case 'url': {
+            if (services.renderUrl) return <Fragment key={key}>{services.renderUrl(inline)}</Fragment>;
             const href = services.resolveUrl?.(inline) ?? inline.href;
             return (
                 <services.LinkComponent key={key} href={href} className="text-highlight hover:underline">

@@ -48,11 +48,12 @@ export const ProfileSlide = memo<ProfileSlideProps>(function ProfileSlide({ prof
                 {hideFollowers ? null : (
                     <FollowersLink profile={profile} className="relative z-1 text-xs leading-6 text-second" />
                 )}
+                {/* Inside the slide's link-overlay — keep the bio non-interactive. */}
                 <BioMarkup
                     className={classNames('text-xs text-lightMain', hideFollowers ? 'line-clamp-4' : 'line-clamp-2')}
                     source={profile.source}
                     profile={profile}
-                    components={{ a: 'a' }}
+                    plainLinks
                 >
                     {profile.bio ?? '-'}
                 </BioMarkup>

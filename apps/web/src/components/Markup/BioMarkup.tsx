@@ -1,82 +1,61 @@
 'use client';
 
 import type { SocialSource } from '@dimensiondev/enums';
-import { Code } from '@dimensiondev/ui/Code';
-import { trimify } from '@dimensiondev/utils/trimify';
-import { compact } from 'lodash-es';
-import { type HTMLProps, memo, useMemo } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkBreaks from 'remark-breaks';
-import linkifyRegex from 'remark-linkify-regex';
-import stripMarkdown from 'strip-markdown';
+import { detectEntities, type EntityKind, parseMarkdown } from '@dimensiondev/markup';
+import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
+import { MarkupServicesProvider } from '@dimensiondev/ui/markupServices';
+import { memo, useMemo } from 'react';
 
-import type { MarkupProps } from '#/components/Markup/Markup.js';
-import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
-import { DisableItalicPlugin } from '#/components/Markup/plugins/DisableItalicPlugin.js';
-import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
-import { MentionPlugin } from '#/components/Markup/plugins/MentionPlugin.js';
-import { MergeAdjacentTextPlugin } from '#/components/Markup/plugins/MergeAdjacentTextPlugin.js';
-import {
-    BIO_TWITTER_PROFILE_REGEX,
-    CHANNEL_REGEX,
-    EMAIL_REGEX,
-    SYMBOL_REGEX,
-    TCO_URL_REGEX,
-    URL_REGEX,
-} from '#/constants/regexp.js';
+import { makeFireflyMarkupServices, profileMentionFacets } from '#/components/Markup/fireflyMarkupServices.js';
+import { PLAIN_MARKUP_SERVICES } from '#/components/Markup/plainMarkupServices.js';
 import { isChannelSupported } from '#/helpers/isChannelSupported.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
-import type { Pluggable } from '#/types/utility.js';
 
-interface BioMarkupProps extends MarkupProps {
+/** A bio opts into mentions, bare URLs, hashtags and `$SYMBOL` tickers — no addresses. */
+const BIO_ENTITIES: EntityKind[] = ['mention', 'url', 'hashtag', 'cashtag'];
+
+interface BioMarkupProps {
+    children?: string | null;
+    className?: string;
     source?: SocialSource;
     profile?: Profile;
+    /** Render links / entities as plain formatted text instead of interactive chips. */
+    plainLinks?: boolean;
 }
 
-export const BioMarkup = memo<BioMarkupProps>(function BioMarkup({ children, post, source, profile, ...rest }) {
-    const bioPlugins = useMemo<Pluggable[]>(() => {
-        return compact([
-            [stripMarkdown, { keep: ['strong', 'emphasis', 'inlineCode'] }],
-            remarkBreaks,
-            DisableItalicPlugin,
-            MergeAdjacentTextPlugin,
-            linkifyRegex(TCO_URL_REGEX), // Make sure tco url is before email which is more aggressive
-            linkifyRegex(EMAIL_REGEX),
-            linkifyRegex(BIO_TWITTER_PROFILE_REGEX),
-            MentionPlugin(source),
-            linkifyRegex(URL_REGEX),
-            HashTagLink(source),
-            linkifyRegex(SYMBOL_REGEX),
-            isChannelSupported(source) ? linkifyRegex(CHANNEL_REGEX) : undefined,
-        ]);
-    }, [source]);
+/**
+ * A profile bio or channel description. Parsed as CommonMark (no GFM — bare URLs
+ * are left for the entity pass, matching the old regex-linkify pipeline) but
+ * rendered paragraphs-only: `allow: ['paragraph']` drops headings / lists /
+ * quotes, while inline bold + italic + code are kept and a single newline
+ * becomes a line break. The shared entity pass then adds mention / hashtag /
+ * cashtag / channel / URL chips. See GH #10320.
+ *
+ * Mentions resolve against `profile.bioContext.mentions` — a matched handle
+ * renders the ProfileTippy chip, an unmatched one falls back to an API lookup.
+ */
+export const BioMarkup = memo<BioMarkupProps>(function BioMarkup({ children, className, source, profile, plainLinks }) {
+    const document = useMemo(() => {
+        const trimmed = children?.trim();
+        if (!trimmed) return null;
+        const enabled = isChannelSupported(source) ? [...BIO_ENTITIES, 'channel' as const] : BIO_ENTITIES;
+        return detectEntities(parseMarkdown(trimmed, { gfm: false, hardBreaks: true }), {
+            source: source ?? null,
+            enabled,
+            facets: { mentions: profileMentionFacets(profile) },
+        });
+    }, [children, source, profile]);
 
-    const LinkComponent = useMemo(() => {
-        return function Link(props: HTMLProps<HTMLAnchorElement>) {
-            const matched = props.title?.startsWith('@') && props.title.endsWith('.');
-            const title = matched ? props.title?.slice(0, -1) : props.title;
-            return (
-                <>
-                    <MarkupLink title={title} post={post} source={source} profile={profile} />
-                    {matched ? '.' : null}
-                </>
-            );
-        };
-    }, [profile, post, source]);
+    const services = useMemo(
+        () => (plainLinks ? PLAIN_MARKUP_SERVICES : makeFireflyMarkupServices({ source })),
+        [plainLinks, source],
+    );
 
-    if (!children) return null;
+    if (!document) return null;
 
     return (
-        <ReactMarkdown
-            {...rest}
-            remarkPlugins={bioPlugins}
-            components={{
-                a: LinkComponent,
-                code: Code,
-                ...rest.components,
-            }}
-        >
-            {trimify(children)}
-        </ReactMarkdown>
+        <MarkupServicesProvider value={services}>
+            <MarkupRenderer document={document} allow={['paragraph']} className={className} />
+        </MarkupServicesProvider>
     );
 });

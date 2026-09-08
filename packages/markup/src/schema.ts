@@ -165,6 +165,8 @@ export interface MentionInline {
     handle: string;
     source: SocialSource | null;
     profileId: string | null;
+    /** `true` when matched against a `facets` mention (the source API confirmed it), not the regex. */
+    resolved: boolean;
     /** Verbatim matched text, so the renderer can show it unchanged. */
     raw: string;
 }

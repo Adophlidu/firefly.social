@@ -3,7 +3,6 @@
 import { Source } from '@dimensiondev/enums';
 import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
@@ -31,15 +30,6 @@ interface ChannelInListProps extends HTMLProps<HTMLDivElement> {
     showSourceAvatarWhenNoAvatar?: boolean;
     hideFollowersCount?: boolean;
 }
-
-// Render the description as a single line of plain text (no <p> block, no <br> line breaks)
-// so it truncates cleanly under the stretched-link overlay. <a> is intentionally NOT
-// overridden here: BioMarkup's default renderer makes links highlighted and clickable above
-// the z-0 overlay.
-const descriptionComponents = {
-    p: PlainParagraph,
-    br: VoidLineBreak,
-};
 
 export const ChannelInList = memo(function ChannelInList({
     channel,
@@ -161,10 +151,11 @@ export const ChannelInList = memo(function ChannelInList({
                             </>
                         )}
                     </div>
+                    {/* One truncating line under the stretched-link overlay — paragraph renders
+                        inline (`[&>p]:inline`), line breaks hidden. */}
                     {!dense && channel.description && !hideDescription ? (
                         <BioMarkup
-                            className="mt-1.5 truncate text-sm [&_a]:relative [&_a]:z-1"
-                            components={descriptionComponents}
+                            className="mt-1.5 truncate text-sm [&_a]:relative [&_a]:z-1 [&>p]:inline [&_br]:hidden"
                             source={channel.source}
                         >
                             {channel.description ?? '-'}
