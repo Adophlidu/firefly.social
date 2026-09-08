@@ -12,6 +12,28 @@ function roundTrip(intent: PerpsIntent) {
     return decodePerpsIntent(encodePerpsIntent(intent));
 }
 
+describe('perpetual acknowledgement notification correlation', () => {
+    const payload = {
+        type: 'PERPS_MUTATION_SETTLED',
+        operation: 'cancel-all',
+        status: 'success',
+        address: '0x1111111111111111111111111111111111111111',
+        orderNotifications: [{ orderId: 12, status: 'canceled' }],
+        keepWalletOpen: true,
+    };
+
+    it('preserves the account, order status and wallet presentation fields', () => {
+        expect(decodePerpsMutationSettled(payload)).toEqual({ ok: true, value: payload });
+    });
+
+    it.each([null, {}, [null], [{ orderId: '12', status: 'filled' }], [{ orderId: 12, status: 'wrong' }]])(
+        'rejects malformed correlation data: %j',
+        (orderNotifications) => {
+            expect(decodePerpsMutationSettled({ ...payload, orderNotifications })).toMatchObject({ ok: false });
+        },
+    );
+});
+
 describe('Perpetuals web-to-wallet intent contract', () => {
     it.each([{ kind: 'account' }, { kind: 'deposit' }, { kind: 'withdraw' }] satisfies PerpsIntent[])(
         'round-trips the $kind wallet destination',

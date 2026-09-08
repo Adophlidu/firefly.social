@@ -11,9 +11,7 @@ import { type PerpsAddress, perpsQueryKeys } from '@dimensiondev/perps-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
-import { getPerpsMutationSuccessMessage } from '#/components/Perps/getPerpsMutationSuccessMessage.js';
 import { resolvePerpsMutationReconciliation } from '#/components/Perps/resolvePerpsMutationReconciliation.js';
-import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export function usePerpsMutationSubscriber(
@@ -28,6 +26,7 @@ export function usePerpsMutationSubscriber(
         const unsubscribe = subscribeToWalletEvents('PERPS_MUTATION_SETTLED', (data) => {
             const decoded = decodePerpsMutationSettled(data);
             if (!decoded.ok) return;
+            if (decoded.value.address && decoded.value.address.toLowerCase() !== address?.toLowerCase()) return;
             const reconciliation = resolvePerpsMutationReconciliation(decoded.value);
             const scopes = new Set(reconciliation.invalidate);
             if (address && (scopes.has('account') || scopes.has('positions'))) {
@@ -55,13 +54,12 @@ export function usePerpsMutationSubscriber(
                 });
             }
 
-            const successMessage = getPerpsMutationSuccessMessage(decoded.value);
-            if (!successMessage) return;
+            if (decoded.value.status !== 'success') return;
             if (decoded.value.operation === 'place-order' && decoded.value.orderOutcome) {
                 onOrderOutcome?.(decoded.value.orderOutcome);
             }
-            updateFireflyWalletIsOpen(false);
-            enqueueSuccessMessage(successMessage);
+            // Notification delivery is owned by the global account listener on every page.
+            if (!decoded.value.keepWalletOpen) updateFireflyWalletIsOpen(false);
         });
         return unsubscribe;
     }, [address, onOrderOutcome, queryClient, subscribeToWalletEvents, updateFireflyWalletIsOpen]);

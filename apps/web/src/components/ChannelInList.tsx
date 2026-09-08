@@ -155,7 +155,7 @@ export const ChannelInList = memo(function ChannelInList({
                         inline (`[&>p]:inline`), line breaks hidden. */}
                     {!dense && channel.description && !hideDescription ? (
                         <BioMarkup
-                            className="mt-1.5 truncate text-sm [&_a]:relative [&_a]:z-1 [&>p]:inline [&_br]:hidden"
+                            className="mt-1.5 truncate text-sm [&>p]:inline [&_a]:relative [&_a]:z-1 [&_br]:hidden"
                             source={channel.source}
                         >
                             {channel.description ?? '-'}

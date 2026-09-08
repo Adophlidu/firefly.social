@@ -602,6 +602,9 @@ msgstr "Posted via {0} <0>{platformName}</0>"
 msgid "{head} among {total} identities"
 msgstr "{head} among {total} identities"
 
+msgid "Limit order placed successfully: {coin}"
+msgstr "Limit order placed successfully: {coin}"
+
 msgid "Finals"
 msgstr "Finals"
 
@@ -928,6 +931,9 @@ msgstr "Anti whale can be modified."
 msgid "Remove image"
 msgstr "Remove image"
 
+msgid "Insufficient margin."
+msgstr "Insufficient margin."
+
 msgid "I understand"
 msgstr "I understand"
 
@@ -1005,6 +1011,9 @@ msgstr "Show less"
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
+
+msgid "Positions liquidated: {coins} ({margin})."
+msgstr "Positions liquidated: {coins} ({margin})."
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "Scan and Get Firefly Mobile App"
@@ -1973,6 +1982,9 @@ msgstr "Bracket"
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
 
+msgid "Cross"
+msgstr "Cross"
+
 msgid "Event detail"
 msgstr "Event detail"
 
@@ -2083,6 +2095,9 @@ msgstr "Custom amount"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
+
+msgid "The post-only order would execute immediately."
+msgstr "The post-only order would execute immediately."
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2696,6 +2711,9 @@ msgstr "Resolution"
 msgid "Show more"
 msgstr "Show more"
 
+msgid "Insufficient liquidity."
+msgstr "Insufficient liquidity."
+
 msgid "Could not save. Try again."
 msgstr "Could not save. Try again."
 
@@ -2704,6 +2722,9 @@ msgstr "Sign Typed Data"
 
 msgid "Set as primary wallet"
 msgstr "Set as primary wallet"
+
+msgid "Self-trade prevention."
+msgstr "Self-trade prevention."
 
 msgid "Upload to change"
 msgstr "Upload to change"
@@ -2782,6 +2803,9 @@ msgstr "There is no proxy in the contract. The proxy contract means contract own
 
 msgid "User Name should be at least {extra} characters"
 msgstr "User Name should be at least {extra} characters"
+
+msgid "Scheduled cancellation."
+msgstr "Scheduled cancellation."
 
 msgid "Received"
 msgstr "Received"
@@ -3505,6 +3529,9 @@ msgstr "Your post will be sent on {0} at {1} <0>View</0>"
 msgid "GIF count limit reached"
 msgstr "GIF count limit reached"
 
+msgid "Order filled: {side} {amount} {coin}"
+msgstr "Order filled: {side} {amount} {coin}"
+
 msgid "Unsaved draft found"
 msgstr "Unsaved draft found"
 
@@ -3839,6 +3866,9 @@ msgstr "Results"
 msgid "Create {0} Profile"
 msgstr "Create {0} Profile"
 
+msgid "Isolated"
+msgstr "Isolated"
+
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
@@ -3960,6 +3990,9 @@ msgstr "Live Stats"
 
 msgid "Order canceled."
 msgstr "Order canceled."
+
+msgid "Order failed: {coin} — {reason}"
+msgstr "Order failed: {coin} — {reason}"
 
 msgid "Time"
 msgstr "Time"
@@ -4218,6 +4251,9 @@ msgstr "Follow"
 
 msgid "Repost"
 msgstr "Repost"
+
+msgid "Order canceled: {coin}"
+msgstr "Order canceled: {coin}"
 
 msgid "Address verified on Farcaster"
 msgstr "Address verified on Farcaster"
@@ -4726,6 +4762,9 @@ msgstr "Failed to report @{0}."
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "You may lose your assets if giving approval to the website of this token."
+
+msgid "Order value is below the minimum."
+msgstr "Order value is below the minimum."
 
 msgid "Your Firefly Identity is now active."
 msgstr "Your Firefly Identity is now active."
@@ -5308,6 +5347,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "Post collected successfully!"
 
+msgid "Invalid price increment."
+msgstr "Invalid price increment."
+
 msgid "Reposts"
 msgstr "Reposts"
 
@@ -5531,6 +5573,9 @@ msgstr "Halftime"
 
 msgid "Your Telegram account is now connected"
 msgstr "Your Telegram account is now connected"
+
+msgid "Invalid take-profit or stop-loss price."
+msgstr "Invalid take-profit or stop-loss price."
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -5946,6 +5991,9 @@ msgstr "Search clubs"
 msgid "No open orders"
 msgstr "No open orders"
 
+msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr "Order filled: {side} {amount} {coin} @ ${averagePrice}"
+
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "Failed to get recovery phrase. Please try again."
 
@@ -6118,6 +6166,9 @@ msgstr "at"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "The contract owner has restrictions on trading cooldown."
+
+msgid "Partially filled: {amount}/{total} {coin}"
+msgstr "Partially filled: {amount}/{total} {coin}"
 
 msgid "Replying to"
 msgstr "Replying to"
@@ -6331,6 +6382,9 @@ msgstr "Show more tokens"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>You</0> recasted"
+
+msgid "The market was delisted."
+msgstr "The market was delisted."
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
@@ -6768,6 +6822,9 @@ msgstr "Loaded {count} skills"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 
+msgid "Order canceled: {coin} — {reason}"
+msgstr "Order canceled: {coin} — {reason}"
+
 msgid "This Lens account has expired, please log in again."
 msgstr "This Lens account has expired, please log in again."
 
@@ -6958,6 +7015,9 @@ msgstr "Fake KYC found."
 
 msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "You can turn it back on anytime in <0>Settings > Content preference</0>"
+
+msgid "The reduce-only order would increase the position."
+msgstr "The reduce-only order would increase the position."
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

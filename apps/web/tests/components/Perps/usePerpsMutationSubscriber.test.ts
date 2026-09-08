@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, renderHook } from '@testing-library/react';
+import { act, cleanup, renderHook } from '@testing-library/react';
 import { createElement, type PropsWithChildren } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { setPerpsNotificationsActive } from '#/components/Perps/perpsNotificationSession.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -17,6 +18,7 @@ vi.mock('#/helpers/enqueueMessage.js', () => ({
 }));
 
 describe('usePerpsMutationSubscriber', () => {
+    afterEach(cleanup);
     let queryClient: QueryClient;
 
     beforeEach(() => {
@@ -47,7 +49,7 @@ describe('usePerpsMutationSubscriber', () => {
 
         expect(onOrderOutcome).toHaveBeenCalledWith(orderOutcome);
         expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(false);
-        expect(mocks.enqueueSuccessMessage).toHaveBeenCalledWith('Order submitted.');
+        expect(mocks.enqueueSuccessMessage).not.toHaveBeenCalled();
     });
 
     it('keeps failed orders in the wallet without changing account tabs', () => {
@@ -64,6 +66,39 @@ describe('usePerpsMutationSubscriber', () => {
 
         expect(onOrderOutcome).not.toHaveBeenCalled();
         expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(true);
+        expect(mocks.enqueueSuccessMessage).not.toHaveBeenCalled();
+    });
+
+    it('leaves cancellation notifications to the active account stream while still closing the wallet', () => {
+        const address = '0x1111111111111111111111111111111111111111';
+        setPerpsNotificationsActive(address, true);
+        try {
+            renderHook(() => usePerpsMutationSubscriber(address), { wrapper });
+            act(() => {
+                useGlobalState.getState().publishWalletEvent('PERPS_MUTATION_SETTLED', {
+                    type: 'PERPS_MUTATION_SETTLED',
+                    operation: 'cancel-order',
+                    status: 'success',
+                    orderId: '1',
+                });
+            });
+            expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(false);
+            expect(mocks.enqueueSuccessMessage).not.toHaveBeenCalled();
+        } finally {
+            setPerpsNotificationsActive(address, false);
+        }
+    });
+
+    it('leaves cancellation feedback to the global listener even when the stream is unavailable', () => {
+        renderHook(() => usePerpsMutationSubscriber(), { wrapper });
+        act(() => {
+            useGlobalState.getState().publishWalletEvent('PERPS_MUTATION_SETTLED', {
+                type: 'PERPS_MUTATION_SETTLED',
+                operation: 'cancel-order',
+                status: 'success',
+                orderId: '1',
+            });
+        });
         expect(mocks.enqueueSuccessMessage).not.toHaveBeenCalled();
     });
 });

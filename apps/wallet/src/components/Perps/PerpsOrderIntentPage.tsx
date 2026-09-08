@@ -37,6 +37,7 @@ import {
     getPerpsLeveragePositionLimit,
     type PerpsMarginTier,
 } from '#/components/Perps/getPerpsLeveragePositionLimit.js';
+import { getPerpsOrderNotificationResults } from '#/components/Perps/getPerpsOrderNotificationResults.js';
 import { isPerpsReduceOnlyOrderTooLarge } from '#/components/Perps/isPerpsReduceOnlyOrderTooLarge.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
 import {
@@ -404,7 +405,12 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         async onSuccess(response) {
             setSizeInput('');
             setSizePercentage(0);
-            await publishCurrentPerpsMutation('success', { orderOutcome: resolvePerpsOrderOutcome(response) });
+            await publishCurrentPerpsMutation('success', {
+                address: address ?? undefined,
+                orderOutcome: resolvePerpsOrderOutcome(response),
+                // Attached TP/SL orders have their own later execution notifications.
+                orderNotifications: getPerpsOrderNotificationResults(response, true),
+            });
             const didCloseWallet = await closeFireflyWallet();
             if (!didCloseWallet) toast.success(<Trans>Order submitted.</Trans>);
             handleClose();

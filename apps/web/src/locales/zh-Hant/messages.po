@@ -599,6 +599,9 @@ msgstr "透過 {0}<0>{platformName}</0> 發佈"
 msgid "{head} among {total} identities"
 msgstr "{head} 等 {total} 個身分"
 
+msgid "Limit order placed successfully: {coin}"
+msgstr ""
+
 msgid "Finals"
 msgstr "決賽"
 
@@ -923,6 +926,9 @@ msgstr "鯨魚限制機制可被修改。"
 msgid "Remove image"
 msgstr "移除圖片"
 
+msgid "Insufficient margin."
+msgstr ""
+
 msgid "I understand"
 msgstr "我明白了"
 
@@ -999,6 +1005,9 @@ msgstr "折疊"
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "您正透過 {0} 帳戶 <0>@{1}</0> 登入其他 Firefly 帳戶。繼續操作將<1>登出</1>目前帳戶。"
+
+msgid "Positions liquidated: {coins} ({margin})."
+msgstr ""
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "掃描QR碼下載 Firefly 行動版應用"
@@ -1963,6 +1972,9 @@ msgstr "淘汰賽"
 msgid "Making 1 wallet lookup"
 msgstr "正在查詢 1 個錢包"
 
+msgid "Cross"
+msgstr ""
+
 msgid "Event detail"
 msgstr "市場詳情"
 
@@ -2073,6 +2085,9 @@ msgstr "自訂數額"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly 正式推出 <1>Polymarket 交易功能</1>，將鏈上預測市場與您的社交動態完美結合！我們誠邀您作為早期貢獻者加入，從參與我們的 <2>內容賞金任務</2>開始！</0><3>💰 創作高品質內容的用戶，每人可獲得 <4>100 USDC</4> 獎勵。</3><5>🧩 在 Firefly 上發佈貼文，分享您的 Polymarket 交易故事。您可以聊聊您的預測、交易策略、見解、成功的經驗，甚至是失敗的教訓。我們將根據內容品質、創意、深度、可讀性和影響力進行評選。獲獎名單將在 <6>@thefireflyapp</6> 公佈，並透過私訊聯繫。</5><7>📌 如何參與：</7><8><9><10>撰寫</10>一篇文章或長推文，分享您的 <11>Polymarket 交易故事</11>，並發佈在 Firefly 支援的任何社交平台上。</9><12><13>關注並標記</13> <14>@thefireflyapp</14>。</12><15><16>填寫</16>此表單以登記您的參賽作品。</15></8>"
+
+msgid "The post-only order would execute immediately."
+msgstr ""
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2682,6 +2697,9 @@ msgstr "結算結果"
 msgid "Show more"
 msgstr "顯示更多"
 
+msgid "Insufficient liquidity."
+msgstr ""
+
 msgid "Could not save. Try again."
 msgstr ""
 
@@ -2690,6 +2708,9 @@ msgstr "簽署類型化資料"
 
 msgid "Set as primary wallet"
 msgstr "設為主要錢包"
+
+msgid "Self-trade prevention."
+msgstr ""
 
 msgid "Upload to change"
 msgstr "上傳以變更"
@@ -2768,6 +2789,9 @@ msgstr "合約未包含代理機制。代理合約允許持有者修改代幣功
 
 msgid "User Name should be at least {extra} characters"
 msgstr "使用者名稱長度至少需為 {extra} 個字元"
+
+msgid "Scheduled cancellation."
+msgstr ""
 
 msgid "Received"
 msgstr "收到"
@@ -3483,6 +3507,9 @@ msgstr "貼文將於 {0} {1} 發布 <0>查看</0>"
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
 
+msgid "Order filled: {side} {amount} {coin}"
+msgstr ""
+
 msgid "Unsaved draft found"
 msgstr "發現未儲存的草稿"
 
@@ -3814,6 +3841,9 @@ msgstr "結果"
 msgid "Create {0} Profile"
 msgstr "建立 {0} 個人檔案"
 
+msgid "Isolated"
+msgstr ""
+
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
@@ -3934,6 +3964,9 @@ msgstr "即時數據"
 
 msgid "Order canceled."
 msgstr "訂單已取消。"
+
+msgid "Order failed: {coin} — {reason}"
+msgstr ""
 
 msgid "Time"
 msgstr "時間"
@@ -4190,6 +4223,9 @@ msgstr "追蹤"
 
 msgid "Repost"
 msgstr "轉發"
+
+msgid "Order canceled: {coin}"
+msgstr ""
 
 msgid "Address verified on Farcaster"
 msgstr "地址已在 Farcaster 驗證"
@@ -4695,6 +4731,9 @@ msgstr "檢舉 @{0} 失敗。"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "授權此代幣給此網站，可能導致資產損失。"
+
+msgid "Order value is below the minimum."
+msgstr ""
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已啟用"
@@ -5273,6 +5312,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "貼文鑄造收集成功！"
 
+msgid "Invalid price increment."
+msgstr ""
+
 msgid "Reposts"
 msgstr "轉發"
 
@@ -5496,6 +5538,9 @@ msgstr "中場"
 
 msgid "Your Telegram account is now connected"
 msgstr "您的 Telegram 帳戶已綁定"
+
+msgid "Invalid take-profit or stop-loss price."
+msgstr ""
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -5910,6 +5955,9 @@ msgstr "搜尋群組"
 msgid "No open orders"
 msgstr "暫無委託訂單"
 
+msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr ""
+
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "無法取得助記詞。請重試。"
 
@@ -6082,6 +6130,9 @@ msgstr "價格"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合約擁有者對交易冷卻時間有限制。"
+
+msgid "Partially filled: {amount}/{total} {coin}"
+msgstr ""
 
 msgid "Replying to"
 msgstr "正在回覆"
@@ -6294,6 +6345,9 @@ msgstr "顯示更多代幣"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>您</0>轉發了"
+
+msgid "The market was delisted."
+msgstr ""
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名單功能未啟用。如果存在白名單，某些地址可能無法正常交易（詐騙風險）。"
@@ -6730,6 +6784,9 @@ msgstr "已載入 {count} 個技能"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "確定要移除此紅包嗎？您可以在 24 小時後從歷史紀錄中申請退款。"
 
+msgid "Order canceled: {coin} — {reason}"
+msgstr ""
+
 msgid "This Lens account has expired, please log in again."
 msgstr "此 Lens 帳號已過期，請重新登入。"
 
@@ -6919,6 +6976,9 @@ msgstr "檢測到偽造 KYC。"
 
 msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "可在 <0>設定 > 內容偏好</0> 隨時重新開啟"
+
+msgid "The reduce-only order would increase the position."
+msgstr ""
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

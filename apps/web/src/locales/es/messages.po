@@ -603,6 +603,9 @@ msgstr "Publicado vía {0} <0>{platformName}</0>"
 msgid "{head} among {total} identities"
 msgstr "{head} entre {total} identidades"
 
+msgid "Limit order placed successfully: {coin}"
+msgstr ""
+
 msgid "Finals"
 msgstr "Finales"
 
@@ -929,6 +932,9 @@ msgstr "El Anti whale se puede modificar."
 msgid "Remove image"
 msgstr "Eliminar imagen"
 
+msgid "Insufficient margin."
+msgstr ""
+
 msgid "I understand"
 msgstr "Entiendo"
 
@@ -1006,6 +1012,9 @@ msgstr "Mostrar menos"
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "Está iniciando sesión en una cuenta diferente de Firefly con la cuenta {0} <0>@{1}</0>. Continuar <1>cerrará la sesión</1> de su cuenta actual de Firefly."
+
+msgid "Positions liquidated: {coins} ({margin})."
+msgstr ""
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "Escanea y Obtén la App Móvil de Firefly"
@@ -1974,6 +1983,9 @@ msgstr "Cuadro"
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
 
+msgid "Cross"
+msgstr ""
+
 msgid "Event detail"
 msgstr "Detalle del evento"
 
@@ -2084,6 +2096,9 @@ msgstr "Cantidad personalizada"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>¡Firefly está lanzando <1>el trading de Polymarket</1>, conectando los mercados de predicción onchain con tu feed social! Te invitamos a unirte como colaborador inicial, ¡empezando por nuestras <2>tareas de recompensa de contenido</2>!</0><3>💰 Los usuarios que produzcan contenido de alta calidad pueden ganar <4>100 USDC</4> cada uno.</3><5>🧩 Crea una publicación en Firefly para compartir tu historia de trading en Polymarket. Puedes hablar de tus predicciones, estrategias de trading, ideas, éxitos o incluso fracasos en Polymarket. Las propuestas se evaluarán según la calidad del contenido, la creatividad, la profundidad, la legibilidad y el alcance. Los ganadores se anunciarán en <6>@thefireflyapp</6> y se les contactará por DM.</5><7>📌 Cómo participar:</7><8><9><10>Crea</10> un artículo o un hilo largo compartiendo tu <11>historia de trading en Polymarket</11>, y publícalo en cualquier plataforma social compatible con Firefly.</9><12><13>Sigue y menciona</13> a <14>@thefireflyapp</14>.</12><15><16>Registra</16> tu propuesta rellenando este formulario.</15></8>"
+
+msgid "The post-only order would execute immediately."
+msgstr ""
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2697,6 +2712,9 @@ msgstr "Resolución"
 msgid "Show more"
 msgstr "Mostrar más"
 
+msgid "Insufficient liquidity."
+msgstr ""
+
 msgid "Could not save. Try again."
 msgstr ""
 
@@ -2705,6 +2723,9 @@ msgstr "Firmar datos tipados"
 
 msgid "Set as primary wallet"
 msgstr "Establecer como cartera principal"
+
+msgid "Self-trade prevention."
+msgstr ""
 
 msgid "Upload to change"
 msgstr "Subir para cambiar"
@@ -2783,6 +2804,9 @@ msgstr "No hay proxy en el contrato. El contrato proxy significa que el propieta
 
 msgid "User Name should be at least {extra} characters"
 msgstr "El nombre de usuario debe tener al menos {extra} caracteres"
+
+msgid "Scheduled cancellation."
+msgstr ""
 
 msgid "Received"
 msgstr "Recibido"
@@ -3506,6 +3530,9 @@ msgstr "Tu publicación se enviará el {0} a las {1} <0>Ver</0>"
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
 
+msgid "Order filled: {side} {amount} {coin}"
+msgstr ""
+
 msgid "Unsaved draft found"
 msgstr "Borrador sin guardar encontrado"
 
@@ -3840,6 +3867,9 @@ msgstr "Resultados"
 msgid "Create {0} Profile"
 msgstr "Crear perfil de {0}"
 
+msgid "Isolated"
+msgstr ""
+
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
@@ -3961,6 +3991,9 @@ msgstr "Estadísticas en vivo"
 
 msgid "Order canceled."
 msgstr "Orden cancelada."
+
+msgid "Order failed: {coin} — {reason}"
+msgstr ""
 
 msgid "Time"
 msgstr "Hora"
@@ -4219,6 +4252,9 @@ msgstr "Seguir"
 
 msgid "Repost"
 msgstr "Republicar"
+
+msgid "Order canceled: {coin}"
+msgstr ""
 
 msgid "Address verified on Farcaster"
 msgstr "Dirección verificada en Farcaster"
@@ -4727,6 +4763,9 @@ msgstr "No se pudo denunciar a @{0}."
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
+
+msgid "Order value is below the minimum."
+msgstr ""
 
 msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
@@ -5309,6 +5348,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "¡Publicación recogida con éxito!"
 
+msgid "Invalid price increment."
+msgstr ""
+
 msgid "Reposts"
 msgstr "Republicaciones"
 
@@ -5532,6 +5574,9 @@ msgstr "Descanso"
 
 msgid "Your Telegram account is now connected"
 msgstr "Tu cuenta de Telegram ahora está conectada"
+
+msgid "Invalid take-profit or stop-loss price."
+msgstr ""
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -5947,6 +5992,9 @@ msgstr "Buscar clubes"
 msgid "No open orders"
 msgstr "Sin órdenes abiertas"
 
+msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr ""
+
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "No se pudo obtener la frase de recuperación. Vuelva a intentarlo."
 
@@ -6119,6 +6167,9 @@ msgstr "a"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."
+
+msgid "Partially filled: {amount}/{total} {coin}"
+msgstr ""
 
 msgid "Replying to"
 msgstr "Respondiendo a"
@@ -6332,6 +6383,9 @@ msgstr "Mostrar más tokens"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>Tú</0> recompartiste"
+
+msgid "The market was delisted."
+msgstr ""
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista blanca no está incluida. Si existe una lista blanca, algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
@@ -6769,6 +6823,9 @@ msgstr "Cargó {count} habilidades"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "¿Confirmar la eliminación de este Lucky drop? Puedes solicitar un reembolso desde tu historial después de 24 horas."
 
+msgid "Order canceled: {coin} — {reason}"
+msgstr ""
+
 msgid "This Lens account has expired, please log in again."
 msgstr "Esta cuenta de Lens ha caducado, por favor vuelva a iniciar sesión."
 
@@ -6959,6 +7016,9 @@ msgstr "Se encontró KYC falso."
 
 msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "Puedes volver a activarlo en cualquier momento en <0>Configuración > Preferencia de contenido</0>"
+
+msgid "The reduce-only order would increase the position."
+msgstr ""
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

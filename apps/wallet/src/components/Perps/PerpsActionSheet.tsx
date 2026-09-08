@@ -1,5 +1,5 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
-import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
+import type { PerpsIntent, PerpsOrderNotificationResult } from '@dimensiondev/iframe-bridge';
 import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import {
     buildClosePositionOrder,
@@ -24,6 +24,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -40,6 +41,7 @@ import { buildPerpsModifyOrder } from '#/components/Perps/buildPerpsModifyOrder.
 import { buildPerpsPositionTpsl } from '#/components/Perps/buildPerpsPositionTpsl.js';
 import { formatPerpsPnlUsdc, formatPerpsPriceUsd } from '#/components/Perps/formatPerpsPresentation.js';
 import { getPerpsActionTargetStatus } from '#/components/Perps/getPerpsActionTargetStatus.js';
+import { getPerpsOrderNotificationResults } from '#/components/Perps/getPerpsOrderNotificationResults.js';
 import { getTopLevelOpenOrders } from '#/components/Perps/getTopLevelOpenOrders.js';
 import { PerpsAdjustMarginDrawer } from '#/components/Perps/PerpsAdjustMarginDrawer.js';
 import { toPerpsCoinDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
@@ -188,7 +190,7 @@ export function PerpsActionSheet({
 
     const mutation = useMutation({
         mutationFn: () =>
-            withSkipPinCodeCheck(async () => {
+            withSkipPinCodeCheck(async (): Promise<PerpsOrderNotificationResult[] | undefined> => {
                 if (!walletClient) throw new Error('Wallet is unavailable.');
                 if (!markets.data) throw new Error('Market metadata is unavailable.');
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
@@ -196,20 +198,22 @@ export function PerpsActionSheet({
                 if (intent.kind === 'cancel-order') {
                     if (!targetOrder || !coinInfo) throw new Error('The order is no longer available.');
                     await exchange.cancel({ cancels: [{ a: coinInfo.index, o: targetOrder.oid }] });
-                    return;
+                    return [{ orderId: targetOrder.oid, status: 'canceled' }];
                 }
                 if (intent.kind === 'modify-order') {
                     if (!targetOrder || !coinInfo) throw new Error('The order is no longer available.');
-                    await exchange.modify(
-                        buildPerpsModifyOrder({
-                            order: targetOrder,
-                            asset: coinInfo.index,
-                            szDecimals: coinInfo.szDecimals,
-                            field: intent.field,
-                            value: intent.value,
-                        }),
-                    );
-                    return;
+                    const response = await exchange.batchModify({
+                        modifies: [
+                            buildPerpsModifyOrder({
+                                order: targetOrder,
+                                asset: coinInfo.index,
+                                szDecimals: coinInfo.szDecimals,
+                                field: intent.field,
+                                value: intent.value,
+                            }),
+                        ],
+                    });
+                    return getPerpsOrderNotificationResults(response);
                 }
                 if (intent.kind === 'cancel-all') {
                     const selected = getTopLevelOpenOrders(
@@ -221,7 +225,7 @@ export function PerpsActionSheet({
                     }));
                     if (!cancels.length) throw new Error('There are no open orders.');
                     await exchange.cancel({ cancels });
-                    return;
+                    return cancels.map(({ o }) => ({ orderId: o, status: 'canceled' }));
                 }
                 if (intent.kind === 'close-all') {
                     const selected = intent.coin
@@ -247,8 +251,8 @@ export function PerpsActionSheet({
                         }).orders;
                     });
                     if (!closeOrders.length) throw new Error('There are no positions to close.');
-                    await exchange.order({ grouping: 'na', orders: closeOrders });
-                    return;
+                    const response = await exchange.order({ grouping: 'na', orders: closeOrders });
+                    return getPerpsOrderNotificationResults(response);
                 }
                 if (!targetPosition || !coinInfo) throw new Error('The position is no longer available.');
 
@@ -310,7 +314,7 @@ export function PerpsActionSheet({
                 }
                 if (!size.isFinite() || size.lte(0) || size.gt(new BigNumber(targetPosition.szi).abs()))
                     throw new Error('Enter a valid close size.');
-                await exchange.order(
+                const response = await exchange.order(
                     buildClosePositionOrder({
                         asset: coinInfo.index,
                         positionSize: targetPosition.szi,
@@ -323,9 +327,12 @@ export function PerpsActionSheet({
                         orderType: intent.kind === 'market-close' ? 'market' : 'limit',
                     }),
                 );
+                return getPerpsOrderNotificationResults(response);
             }),
-        async onSuccess() {
+        async onSuccess(orderNotifications) {
             await publishPerpsMutation(intent.kind, 'success', {
+                address: address ?? undefined,
+                orderNotifications,
                 ...('coin' in intent ? { coin: intent.coin } : {}),
                 ...('positionId' in intent ? { positionId: intent.positionId } : {}),
                 ...('orderId' in intent ? { orderId: intent.orderId } : {}),
@@ -350,8 +357,15 @@ export function PerpsActionSheet({
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
                 await exchange.cancel({ cancels: [{ a: coinInfo.index, o: orderId }] });
             }),
-        async onSuccess() {
-            toast.success(<Trans>TP/SL canceled.</Trans>);
+        async onSuccess(_response, orderId) {
+            if (isRunningInIframe()) {
+                await publishPerpsMutation('cancel-order', 'success', {
+                    address: address ?? undefined,
+                    orderId: String(orderId),
+                    orderNotifications: [{ orderId, status: 'canceled' }],
+                    keepWalletOpen: true,
+                });
+            } else toast.success(<Trans>TP/SL canceled.</Trans>);
         },
         onError(error) {
             const rawMessage = error instanceof Error ? error.message : '';

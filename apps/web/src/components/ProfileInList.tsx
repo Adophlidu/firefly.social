@@ -148,7 +148,7 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
                         {/* Collapse the bio to one truncating line — paragraph renders inline,
                             line breaks hidden — so it sits cleanly under the stretched-link overlay. */}
                         <BioMarkup
-                            className="truncate text-sm [&_a]:relative [&_a]:z-1 [&>p]:inline [&_br]:hidden"
+                            className="truncate text-sm [&>p]:inline [&_a]:relative [&_a]:z-1 [&_br]:hidden"
                             source={profile.source}
                             profile={profile}
                         >

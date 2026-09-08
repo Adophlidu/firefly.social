@@ -28,6 +28,11 @@ export type PerpsMutationOperation = Exclude<PerpsIntent['kind'], 'account'>;
 export type PerpsMutationStatus = 'success' | 'failed' | 'cancelled';
 export type PerpsOrderOutcome = 'filled' | 'resting';
 
+export interface PerpsOrderNotificationResult {
+    orderId: number;
+    status: 'open' | 'filled' | 'canceled';
+}
+
 export interface PerpsMutationSettled {
     type: 'PERPS_MUTATION_SETTLED';
     operation: PerpsMutationOperation;
@@ -38,6 +43,9 @@ export interface PerpsMutationSettled {
     message?: string;
     partial?: boolean;
     orderOutcome?: PerpsOrderOutcome;
+    address?: string;
+    orderNotifications?: PerpsOrderNotificationResult[];
+    keepWalletOpen?: boolean;
 }
 
 export interface PerpsFavoriteChanged {
@@ -167,6 +175,18 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
         !candidate.status ||
         !['success', 'failed', 'cancelled'].includes(candidate.status) ||
         (candidate.partial !== undefined && typeof candidate.partial !== 'boolean') ||
+        (candidate.address !== undefined &&
+            (typeof candidate.address !== 'string' || !/^0x[\da-f]{40}$/i.test(candidate.address))) ||
+        (candidate.keepWalletOpen !== undefined && typeof candidate.keepWalletOpen !== 'boolean') ||
+        (candidate.orderNotifications !== undefined &&
+            (!Array.isArray(candidate.orderNotifications) ||
+                !candidate.orderNotifications.every(
+                    (result) =>
+                        result &&
+                        Number.isSafeInteger(result.orderId) &&
+                        result.orderId >= 0 &&
+                        ['open', 'filled', 'canceled'].includes(result.status),
+                ))) ||
         (candidate.orderOutcome !== undefined &&
             (candidate.operation !== 'place-order' ||
                 candidate.status !== 'success' ||

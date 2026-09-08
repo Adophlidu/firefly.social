@@ -599,6 +599,9 @@ msgstr "{0} <0>{platformName}</0>을(를) 통해 게시됨"
 msgid "{head} among {total} identities"
 msgstr "{head} 외 신원 {total}개"
 
+msgid "Limit order placed successfully: {coin}"
+msgstr ""
+
 msgid "Finals"
 msgstr "결승"
 
@@ -923,6 +926,9 @@ msgstr "반고래 메커니즘을 수정할 수 있습니다."
 msgid "Remove image"
 msgstr "이미지 제거"
 
+msgid "Insufficient margin."
+msgstr ""
+
 msgid "I understand"
 msgstr "이해했습니다"
 
@@ -999,6 +1005,9 @@ msgstr "접기"
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "{0} 계정 <0>@{1}</0>을(를) 통해 다른 Firefly 계정으로 로그인하고 있습니다. 계속하면 현재 Firefly 계정에서 <1>로그아웃</1>됩니다."
+
+msgid "Positions liquidated: {coins} ({margin})."
+msgstr ""
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "QR 코드를 스캔하여 Firefly 모바일 앱 다운로드"
@@ -1963,6 +1972,9 @@ msgstr "토너먼트"
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
 
+msgid "Cross"
+msgstr ""
+
 msgid "Event detail"
 msgstr "이벤트 상세"
 
@@ -2073,6 +2085,9 @@ msgstr "사용자 지정 금액"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly가 <1>Polymarket 거래</1>를 출시하여 온체인 예측 시장을 소셜 피드와 연결합니다! <2>콘텐츠 바운티 작업</2>부터 시작해 초기 기여자로 참여해 주세요!</0><3>💰 고품질 콘텐츠를 제작한 사용자는 각각 <4>100 USDC</4>를 받을 수 있습니다.</3><5>🧩 Firefly에 Polymarket 거래 이야기를 공유하는 게시물을 작성하세요. 예측, 거래 전략, 인사이트, 성공 또는 실패를 이야기할 수 있습니다. 제출물은 콘텐츠 품질, 창의성, 깊이, 가독성 및 도달 범위를 기준으로 평가됩니다. 수상자는 <6>@thefireflyapp</6>에서 발표되며 DM으로 연락드립니다.</5><7>📌 참여 방법:</7><8><9><10>작성</10> Firefly가 지원하는 소셜 플랫폼에 <11>Polymarket 거래 이야기</11>를 담은 아티클 또는 긴 스레드를 게시하세요.</9><12><13>팔로우 및 멘션</13> <14>@thefireflyapp</14>.</12><15><16>등록</16> 이 양식을 작성하여 제출물을 등록하세요.</15></8>"
+
+msgid "The post-only order would execute immediately."
+msgstr ""
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2682,6 +2697,9 @@ msgstr "결산"
 msgid "Show more"
 msgstr "더 보기"
 
+msgid "Insufficient liquidity."
+msgstr ""
+
 msgid "Could not save. Try again."
 msgstr ""
 
@@ -2690,6 +2708,9 @@ msgstr "타입 데이터 서명"
 
 msgid "Set as primary wallet"
 msgstr "기본 지갑으로 설정"
+
+msgid "Self-trade prevention."
+msgstr ""
 
 msgid "Upload to change"
 msgstr "업로드하여 변경"
@@ -2768,6 +2789,9 @@ msgstr "컨트랙트에 프록시가 없습니다. 프록시 컨트랙트는 컨
 
 msgid "User Name should be at least {extra} characters"
 msgstr "사용자 이름은 최소 {extra}자 이상이어야 합니다"
+
+msgid "Scheduled cancellation."
+msgstr ""
 
 msgid "Received"
 msgstr "수신됨"
@@ -3483,6 +3507,9 @@ msgstr "게시물이 {0} {1}에 전송됩니다 <0>보기</0>"
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
 
+msgid "Order filled: {side} {amount} {coin}"
+msgstr ""
+
 msgid "Unsaved draft found"
 msgstr "저장되지 않은 임시 저장을 찾았습니다"
 
@@ -3814,6 +3841,9 @@ msgstr "결과"
 msgid "Create {0} Profile"
 msgstr "{0} 프로필 만들기"
 
+msgid "Isolated"
+msgstr ""
+
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
@@ -3934,6 +3964,9 @@ msgstr "실시간 통계"
 
 msgid "Order canceled."
 msgstr "주문이 취소되었습니다."
+
+msgid "Order failed: {coin} — {reason}"
+msgstr ""
 
 msgid "Time"
 msgstr "시간"
@@ -4190,6 +4223,9 @@ msgstr "팔로우"
 
 msgid "Repost"
 msgstr "리포스트"
+
+msgid "Order canceled: {coin}"
+msgstr ""
 
 msgid "Address verified on Farcaster"
 msgstr "Farcaster에서 인증된 주소"
@@ -4695,6 +4731,9 @@ msgstr "@{0} 신고에 실패했습니다."
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 있습니다."
+
+msgid "Order value is below the minimum."
+msgstr ""
 
 msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
@@ -5273,6 +5312,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "게시물 수집에 성공했습니다!"
 
+msgid "Invalid price increment."
+msgstr ""
+
 msgid "Reposts"
 msgstr "리포스트"
 
@@ -5496,6 +5538,9 @@ msgstr "하프타임"
 
 msgid "Your Telegram account is now connected"
 msgstr "Telegram 계정이 연결되었습니다"
+
+msgid "Invalid take-profit or stop-loss price."
+msgstr ""
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -5910,6 +5955,9 @@ msgstr "클럽 검색"
 msgid "No open orders"
 msgstr "미체결 주문이 없습니다"
 
+msgid "Order filled: {side} {amount} {coin} @ ${averagePrice}"
+msgstr ""
+
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "복구 구문을 가져오지 못했습니다. 다시 시도해 주세요."
 
@@ -6082,6 +6130,9 @@ msgstr "가격"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."
+
+msgid "Partially filled: {amount}/{total} {coin}"
+msgstr ""
 
 msgid "Replying to"
 msgstr "답글 대상"
@@ -6294,6 +6345,9 @@ msgstr "더 많은 토큰 표시"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>회원님</0>이 리캐스트함"
+
+msgid "The market was delisted."
+msgstr ""
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트리스트가 있으면 일부 주소는 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
@@ -6730,6 +6784,9 @@ msgstr "스킬 {count}개를 불러옴"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "이 Lucky drop을 제거하시겠습니까? 24시간 후 기록에서 환불을 요청할 수 있습니다."
 
+msgid "Order canceled: {coin} — {reason}"
+msgstr ""
+
 msgid "This Lens account has expired, please log in again."
 msgstr "이 Lens 계정이 만료되었습니다. 다시 로그인해 주세요."
 
@@ -6919,6 +6976,9 @@ msgstr "가짜 KYC가 발견되었습니다."
 
 msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "<0>설정 > 콘텐츠 환경설정</0>에서 언제든지 다시 켤 수 있습니다"
+
+msgid "The reduce-only order would increase the position."
+msgstr ""
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

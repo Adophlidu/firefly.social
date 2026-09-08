@@ -17,6 +17,7 @@ import { isServer } from '@tanstack/react-query';
 import { usePathname } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 
+import { dynamic } from '#/esm/dynamic.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { persistSharerSession } from '#/helpers/sharerSession.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
@@ -35,6 +36,11 @@ import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 // Configure exception tracker at module load (runs before any component render)
 configureErrorCapture();
 initGlobalErrorHandlers();
+
+const PerpsNotifications = dynamic(
+    () => import('#/components/Perps/PerpsNotifications.js').then((module) => module.PerpsNotifications),
+    { ssr: false },
+);
 
 export const InitialProviders = memo(function Providers(props: { children: ReactNode }) {
     const isDarkMode = useIsDarkMode();
@@ -143,6 +149,7 @@ export const InitialProviders = memo(function Providers(props: { children: React
                 variantInfo: classNames('!bg-warn'),
             }}
         >
+            {isLogin ? <PerpsNotifications /> : null}
             {props.children}
         </SnackbarProvider>
     );

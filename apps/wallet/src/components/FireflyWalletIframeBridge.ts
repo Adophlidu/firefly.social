@@ -197,12 +197,14 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                     const connector = await resolveEvmConnector(address, PRIVY_CONNECTOR_ID);
                     if (!connector) throw new Error('Wallet is unavailable.');
                     const walletClient = await getWalletClient(config, { connector });
-                    await executePerpsModifyOrder({
+                    const orderNotifications = await executePerpsModifyOrder({
                         intent,
                         address,
                         walletClient: walletClient as PerpsWalletClient,
                     });
                     await publishPerpsMutation(intent.kind, 'success', {
+                        address,
+                        orderNotifications,
                         coin: intent.coin,
                         orderId: intent.orderId,
                     });

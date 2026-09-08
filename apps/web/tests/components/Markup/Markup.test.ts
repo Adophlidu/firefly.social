@@ -36,11 +36,7 @@ const EVM = '0x1111111111111111111111111111111111111111';
 describe('Markup — post body', () => {
     test('detects the full entity set', () => {
         const { container } = render(
-            createElement(
-                Markup,
-                { post: POST },
-                `gm @alice $DEGEN #onchain read https://example.com tip ${EVM}`,
-            ),
+            createElement(Markup, { post: POST }, `gm @alice $DEGEN #onchain read https://example.com tip ${EVM}`),
         );
         const kinds = [...container.querySelectorAll('[data-entity]')].map((el) => el.getAttribute('data-entity'));
         expect(kinds).toEqual(expect.arrayContaining(['mention', 'cashtag', 'hashtag', 'url', 'address']));

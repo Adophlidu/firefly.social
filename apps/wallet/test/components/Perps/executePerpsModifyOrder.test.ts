@@ -5,7 +5,7 @@ import { executePerpsModifyOrder } from '#/components/Perps/executePerpsModifyOr
 
 const mocks = vi.hoisted(() => ({
     close: vi.fn(),
-    modify: vi.fn(),
+    batchModify: vi.fn(),
     allPerpMetas: vi.fn(),
     frontendOpenOrders: vi.fn(),
     createPerpsClient: vi.fn(),
@@ -38,6 +38,10 @@ const limitOrder = {
 describe('executePerpsModifyOrder', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        mocks.batchModify.mockResolvedValue({
+            status: 'ok',
+            response: { type: 'order', data: { statuses: [{ resting: { oid: 8 } }] } },
+        });
         mocks.allPerpMetas.mockResolvedValue([{ universe: [{ name: 'ETH', szDecimals: 4 }] }]);
         mocks.frontendOpenOrders.mockResolvedValue([limitOrder]);
         mocks.createPerpsClient.mockReturnValue({
@@ -45,7 +49,7 @@ describe('executePerpsModifyOrder', () => {
                 allPerpMetas: mocks.allPerpMetas,
                 frontendOpenOrders: mocks.frontendOpenOrders,
             },
-            createExchangeClient: () => ({ modify: mocks.modify }),
+            createExchangeClient: () => ({ batchModify: mocks.batchModify }),
             close: mocks.close,
         });
     });
@@ -53,7 +57,7 @@ describe('executePerpsModifyOrder', () => {
     it('modifies the current order without opening a wallet route', async () => {
         const walletClient = {} as never;
 
-        await executePerpsModifyOrder({
+        const results = await executePerpsModifyOrder({
             intent: { kind: 'modify-order', coin: 'ETH-USDC', orderId: '7', field: 'price', value: '2100' },
             address: '0x0000000000000000000000000000000000000001',
             walletClient,
@@ -63,9 +67,14 @@ describe('executePerpsModifyOrder', () => {
             user: '0x0000000000000000000000000000000000000001',
             dex: '',
         });
-        expect(mocks.modify).toHaveBeenCalledWith({
-            oid: 7,
-            order: { a: 0, b: true, p: '2100', s: '0.01', r: false, t: { limit: { tif: 'Gtc' } } },
+        expect(results).toEqual([{ orderId: 8, status: 'open' }]);
+        expect(mocks.batchModify).toHaveBeenCalledWith({
+            modifies: [
+                {
+                    oid: 7,
+                    order: { a: 0, b: true, p: '2100', s: '0.01', r: false, t: { limit: { tif: 'Gtc' } } },
+                },
+            ],
         });
         expect(mocks.close).toHaveBeenCalledOnce();
     });
@@ -80,7 +89,7 @@ describe('executePerpsModifyOrder', () => {
                 walletClient: {} as never,
             }),
         ).rejects.toThrow('The order is no longer available.');
-        expect(mocks.modify).not.toHaveBeenCalled();
+        expect(mocks.batchModify).not.toHaveBeenCalled();
         expect(mocks.close).toHaveBeenCalledOnce();
     });
 });
