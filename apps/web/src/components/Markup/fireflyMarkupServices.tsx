@@ -2,6 +2,7 @@
 
 import { type SocialSource, Source } from '@dimensiondev/enums';
 import type {
+    AddressInline,
     CashtagInline,
     ChannelInline,
     HashtagInline,
@@ -15,20 +16,26 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import type { ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
+import { AddressTag } from '#/components/Markup/MarkupLink/AddressTag.js';
 import { ChannelTag } from '#/components/Markup/MarkupLink/ChannelTag.js';
+import { DomainTag } from '#/components/Markup/MarkupLink/DomainTag.js';
 import { ExternalLink } from '#/components/Markup/MarkupLink/ExternalLink.js';
 import { Hashtag } from '#/components/Markup/MarkupLink/Hashtag.js';
 import { MentionLinkWithQueryProfile } from '#/components/Markup/MarkupLink/MentionLinkWithQueryProfile.js';
 import { SymbolTag } from '#/components/Markup/MarkupLink/SymbolTag.js';
 import { TcoLink } from '#/components/Markup/MarkupLink/TcoLink.js';
+import { ToggleMore } from '#/components/Markup/MarkupLink/ToggleMore.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
-import { BIO_TWITTER_PROFILE_REGEX } from '#/constants/regexp.js';
+import { BIO_TWITTER_PROFILE_REGEX, FULL_ENS_REGEXP, LENS_HANDLE_REGEXP } from '#/constants/regexp.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isTcoLink } from '#/helpers/resolveTcoLink.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { getLensHandleFromMentionTitle } from '#/providers/lens/getLensHandleFromMentionTitle.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
+
+/** The sentinel PostMarkup appends to a truncated post — renders the inline "Show more" toggle. */
+const TOGGLE_MORE_TAG = '#SYSTOGGLEMORE';
 
 /** apps/web's confirm-leaving Link, styled like the old MarkupLink external links. */
 export function FireflyMarkupLink({ href, title, className, children }: MarkupLinkComponentProps): ReactNode {
@@ -46,9 +53,19 @@ export function FireflyMarkupLink({ href, title, className, children }: MarkupLi
     );
 }
 
-function FireflyMention({ mention }: { mention: MentionInline }): ReactNode {
+function FireflyMention({ mention, post }: { mention: MentionInline; post?: Post }): ReactNode {
     const { source } = mention;
     if (!source) return mention.raw;
+
+    if (source === Source.Twitter && post?.isTruthSocial) {
+        return (
+            <MentionLink
+                handle={mention.handle}
+                href={`https://truthsocial.com/@${mention.handle}`}
+                LinkComponent={Link}
+            />
+        );
+    }
 
     // Not resolved against the source's mention list — look the profile up via the API.
     if (!mention.resolved) {
@@ -100,19 +117,29 @@ export interface FireflyMarkupServicesOptions {
 
 /**
  * The apps/web {@link MarkupServices} — wires the MarkupLink tag components as
- * typed entity renderers: mentions (ProfileTippy + MentionLink, API fallback),
- * hashtags, channels, `$symbols`, `t.co` / `*.twitter` / external URLs, and the
- * confirm-leaving link.
+ * typed entity renderers: mentions (ProfileTippy + MentionLink, API fallback,
+ * Truth Social), hashtags (+ the `#SYSTOGGLEMORE` toggle and channel-name tags),
+ * channels, `$symbols`, addresses, `t.co` / `*.twitter` / `*.lens` / `*.eth` /
+ * external URLs, and the confirm-leaving link.
  */
 export function makeFireflyMarkupServices({ post, source }: FireflyMarkupServicesOptions = {}): MarkupServices {
     return {
         LinkComponent: FireflyMarkupLink,
-        renderMention: (mention: MentionInline) => <FireflyMention mention={mention} />,
-        renderHashtag: (hashtag: HashtagInline) => <Hashtag title={hashtag.raw} source={hashtag.source ?? undefined} />,
+        renderMention: (mention: MentionInline) => <FireflyMention mention={mention} post={post} />,
+        renderHashtag: (hashtag: HashtagInline) => {
+            if (hashtag.raw === TOGGLE_MORE_TAG) return post ? <ToggleMore post={post} /> : null;
+            // A #tag that names one of the post's channels renders as that channel.
+            const group = post?.groups?.find((entry) => entry.name === hashtag.raw);
+            if (group) return <ChannelTag title={hashtag.raw} source={hashtag.source ?? source} id={group.id} />;
+            return <Hashtag title={hashtag.raw} source={hashtag.source ?? undefined} />;
+        },
         renderChannel: (channel: ChannelInline) => (
             <ChannelTag title={channel.raw} source={channel.source ?? undefined} />
         ),
         renderCashtag: (cashtag: CashtagInline) => <SymbolTag title={cashtag.raw} source={source} />,
+        renderAddress: (address: AddressInline) => (
+            <AddressTag title={address.raw} address={address.value} source={source} />
+        ),
         renderUrl: (url: UrlInline) => {
             const withProtocol = /^https?:\/\//.test(url.raw) ? url.raw : `https://${url.raw}`;
             if (isTcoLink(withProtocol)) return <TcoLink title={withProtocol} post={post} />;
@@ -124,6 +151,16 @@ export function makeFireflyMarkupServices({ post, source }: FireflyMarkupService
                     </FireflyMarkupLink>
                 );
             }
+            if (LENS_HANDLE_REGEXP.test(url.raw)) {
+                return (
+                    <FireflyMarkupLink
+                        href={getProfileUrl({ source: Source.Lens, handle: url.raw.replace('.lens', '') })}
+                    >
+                        {url.raw}
+                    </FireflyMarkupLink>
+                );
+            }
+            if (FULL_ENS_REGEXP.test(url.raw)) return <DomainTag title={url.raw} source={source} />;
             return <ExternalLink title={url.raw} />;
         },
     };

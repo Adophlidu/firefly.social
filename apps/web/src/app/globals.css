@@ -522,6 +522,8 @@ body {
 .markup code {
     word-break: break-all;
     white-space: pre-wrap;
+    /* the inline-code pill the old `code: Code` component rendered */
+    @apply rounded-lg bg-gray-300 px-[5px] py-[2px] text-sm dark:bg-gray-700;
 }
 
 .snapshot-markup p,

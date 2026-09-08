@@ -1,145 +1,66 @@
 'use client';
 
-import { Code } from '@dimensiondev/ui/Code';
+import { detectEntities, type EntityKind, parseMarkdown } from '@dimensiondev/markup';
+import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
+import { MarkupServicesProvider } from '@dimensiondev/ui/markupServices';
 import { trimifyPost } from '@dimensiondev/utils/trimify';
-import { compact } from 'lodash-es';
-import {
-    Children,
-    cloneElement,
-    type DetailedHTMLProps,
-    isValidElement,
-    memo,
-    type OlHTMLAttributes,
-    type PropsWithChildren,
-    useMemo,
-} from 'react';
-import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
-import remarkBreaks from 'remark-breaks';
-import linkifyRegex from 'remark-linkify-regex';
+import { memo, useMemo } from 'react';
 
-import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
+import { makeFireflyMarkupServices, postMentionFacets } from '#/components/Markup/fireflyMarkupServices.js';
 import { DisableItalicPlugin } from '#/components/Markup/plugins/DisableItalicPlugin.js';
-import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
 import { MergeAdjacentTextPlugin } from '#/components/Markup/plugins/MergeAdjacentTextPlugin.js';
-import { preserveListNumbers } from '#/components/Markup/plugins/preserveListNumber.js';
-import { UrlPlugin } from '#/components/Markup/plugins/UrlPlugin.js';
-import {
-    CHANNEL_REGEX,
-    EMAIL_REGEX,
-    ENS_REGEXP,
-    EVM_ADDRESS,
-    LENS_HANDLE_REGEXP,
-    SOLANA_ADDRESS,
-    SPECIAL_TOKEN_SYMBOLS_REGEX,
-    SYMBOL_REGEX,
-    TCO_URL_REGEX,
-} from '#/constants/regexp.js';
 import { isChannelSupported } from '#/helpers/isChannelSupported.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
-import type { Pluggable } from '#/types/utility.js';
 
-export interface MarkupProps extends Omit<ReactMarkdownOptions, 'children'> {
-    children?: ReactMarkdownOptions['children'] | null;
+export interface MarkupProps {
+    children?: string | null;
     post?: Post;
+    className?: string;
 }
 
-type ListItemProps = PropsWithChildren<{
-    ordered?: boolean;
-    index?: number;
-    'data-marker'?: string;
-}>;
+/** Posts opt into the full entity set — mentions, `$symbols`, hashtags, URLs, addresses, emails. */
+const POST_ENTITIES: EntityKind[] = ['mention', 'cashtag', 'hashtag', 'url', 'address', 'email'];
 
-function Ol({ children, ...props }: DetailedHTMLProps<OlHTMLAttributes<HTMLOListElement>, HTMLOListElement>) {
-    const start = props.start ?? 1;
-    let validIndex = 0;
+/** Block markdown a post keeps. No `table` (posts never ran remark-gfm). */
+const POST_ALLOW = [
+    'paragraph',
+    'heading',
+    'list',
+    'listItem',
+    'blockquote',
+    'code',
+    'image',
+    'thematicBreak',
+] as const;
+
+/** Italic is disabled in posts (`*x*` → literal `_x_`); adjacent text runs are merged for the entity pass. */
+const REMARK_PLUGINS = [DisableItalicPlugin, MergeAdjacentTextPlugin];
+
+/**
+ * A social post body. CommonMark (no GFM) with hard breaks, rendered through the
+ * shared {@link MarkupRenderer}; the entity pass adds mention / cashtag / hashtag
+ * / channel / url / address / email chips, wired to apps/web behaviour by
+ * {@link makeFireflyMarkupServices}. See GH #10320.
+ */
+export const Markup = memo<MarkupProps>(function Markup({ children, post, className }) {
+    const document = useMemo(() => {
+        const trimmed = children ? trimifyPost(children) : '';
+        if (!trimmed) return null;
+        const enabled = isChannelSupported(post?.source) ? [...POST_ENTITIES, 'channel' as const] : POST_ENTITIES;
+        return detectEntities(parseMarkdown(trimmed, { gfm: false, hardBreaks: true, plugins: REMARK_PLUGINS }), {
+            source: post?.source ?? null,
+            enabled,
+            facets: { mentions: postMentionFacets(post) },
+        });
+    }, [children, post]);
+
+    const services = useMemo(() => makeFireflyMarkupServices({ post, source: post?.source }), [post]);
+
+    if (!document) return null;
 
     return (
-        <ol {...props} style={{ counterReset: `list-counter ${props.start ? props.start - 1 : ''}` }}>
-            {Children.map(children, (child) => {
-                if (!isValidElement<ListItemProps>(child)) return child;
-
-                const currentIndex = validIndex;
-                validIndex += 1;
-
-                return cloneElement(child, {
-                    ordered: true,
-                    index: start + currentIndex,
-                });
-            })}
-        </ol>
-    );
-}
-
-function Ul({ children }: React.HTMLAttributes<HTMLUListElement>) {
-    return <div>{children}</div>;
-}
-
-function Li({ children, ordered, index, 'data-marker': marker }: ListItemProps) {
-    const prefix = ordered ? `${index}. ` : `${marker || '-'} `;
-    return (
-        <div className="flex">
-            <span className="shrink-0 whitespace-pre">{prefix}</span>
-            <span>{children}</span>
-        </div>
-    );
-}
-
-export const Markup = memo<MarkupProps>(function Markup({ children, post, ...rest }) {
-    const withinPost = !!post;
-    const mentions = post?.mentions;
-    const source = post?.source;
-    const plugins = useMemo<Pluggable[]>(() => {
-        let MentionPlugin: Pluggable | null = null;
-        if (mentions?.length) {
-            const handles = mentions.map((x) => x.fullHandle);
-            const mentionRe = new RegExp(`@(${handles.join('|')})`, 'gi');
-            MentionPlugin = linkifyRegex(mentionRe);
-        }
-        return compact([
-            remarkBreaks,
-            linkifyRegex(TCO_URL_REGEX), // Make sure tco url is before email which is more aggressive
-            linkifyRegex(EMAIL_REGEX),
-            // Make sure Mention plugin is before URL plugin, to avoid matching
-            // mentioned ens handle as url. For example, @mask.eth should be treat
-            // as a mention rather than link
-            DisableItalicPlugin,
-            MergeAdjacentTextPlugin,
-            MentionPlugin,
-            UrlPlugin,
-            // parsing handle after url
-            // for example https://images.lens.phaver.com/insecure/raw:t/plain/3daf21dbbf8ce530685bbfabf5de325d
-            linkifyRegex(LENS_HANDLE_REGEXP),
-            linkifyRegex(ENS_REGEXP),
-            isChannelSupported(source) ? linkifyRegex(CHANNEL_REGEX) : undefined,
-            HashTagLink(source),
-            linkifyRegex(SYMBOL_REGEX),
-            linkifyRegex(SPECIAL_TOKEN_SYMBOLS_REGEX),
-            // Only apply to posts
-            // These two address regexes must be last
-            withinPost ? linkifyRegex(EVM_ADDRESS) : null,
-            withinPost ? linkifyRegex(SOLANA_ADDRESS) : null,
-            preserveListNumbers,
-        ]);
-    }, [mentions, withinPost, source]);
-
-    if (!children) return null;
-
-    return (
-        <ReactMarkdown
-            {...rest}
-            remarkPlugins={plugins}
-            components={{
-                // eslint-disable-next-line react/no-unstable-nested-components
-                a: (props) => <MarkupLink {...props} post={post} source={post?.source} />,
-                code: Code,
-                ol: Ol,
-                ul: Ul,
-                li: Li,
-                ...rest.components,
-            }}
-            unwrapDisallowed={false}
-        >
-            {trimifyPost(children)}
-        </ReactMarkdown>
+        <MarkupServicesProvider value={services}>
+            <MarkupRenderer document={document} allow={POST_ALLOW} className={className} />
+        </MarkupServicesProvider>
     );
 });
