@@ -1,5 +1,3 @@
-import '@dimensiondev/ui/SnapshotMarkup.css';
-
 import { SnapshotState } from '@dimensiondev/enums';
 import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 
@@ -16,10 +14,6 @@ import {
     SnapshotRankChoicesDemo,
     SnapshotSingleChoicesDemo,
 } from '#/components/catalog/product/snapshot/SnapshotChoicesDemo.js';
-import {
-    SnapshotMarkupFallbackDemo,
-    SnapshotMarkupProposalDemo,
-} from '#/components/catalog/product/snapshot/SnapshotMarkupDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const snapshotCategory: CatalogCategory = {
@@ -75,31 +69,6 @@ import { SnapshotResults } from '@dimensiondev/ui/SnapshotResults';
   title={fallback.title}
   proposalBody={<SnapshotMarkup>{fallback.body}</SnapshotMarkup>}
 />`,
-                },
-            ],
-        },
-        {
-            slug: 'snapshot-markup',
-            title: 'Snapshot Markup',
-            description:
-                'Live @dimensiondev/ui/SnapshotMarkup — the markdown renderer for a proposal body. GitHub Flavored Markdown plus single-newline line breaks, mention / $symbol / #hashtag / URL linkification, dStorage-gateway image rewriting, and a horizontally scrollable table wrapper. Fills the proposalBody slot of SnapshotCard in components/Snapshot/SnapshotBody.tsx.',
-            examples: [
-                {
-                    label: 'proposal body',
-                    description:
-                        'Headings, a GFM table, a list, a blockquote, an autolinked URL, and inline code — the shapes a Snapshot proposal actually uses.',
-                    render: <SnapshotMarkupProposalDemo />,
-                    usage: `import { SnapshotMarkup } from '@dimensiondev/ui/SnapshotMarkup';
-
-<SnapshotMarkup className="no-scrollbar overflow-auto text-sm leading-[18px] text-secondary">
-  {snapshot.body}
-</SnapshotMarkup>`,
-                },
-                {
-                    label: 'fallback body',
-                    description: 'Plain text with a bare URL — what renders when the proposal body failed to resolve.',
-                    render: <SnapshotMarkupFallbackDemo />,
-                    usage: `<SnapshotMarkup>{fallback.body}</SnapshotMarkup>`,
                 },
             ],
         },

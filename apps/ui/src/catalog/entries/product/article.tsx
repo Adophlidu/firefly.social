@@ -1,5 +1,3 @@
-import '@dimensiondev/ui/ArticleMarkup.css';
-
 import type { CatalogCategory } from '#/catalog/types.js';
 import {
     ArticleCardClickableDemo,
@@ -9,10 +7,6 @@ import {
 import { ArticleCardTitleDemo } from '#/components/catalog/product/article/ArticleCardTitleDemo.js';
 import { ArticleExcerptPreviewDemo } from '#/components/catalog/product/article/ArticleExcerptPreviewDemo.js';
 import { ARTICLE_EXCERPT_PREVIEW_SAMPLES } from '#/components/catalog/product/article/articleExcerptPreviewSamples.js';
-import {
-    ArticleMarkupBodyDemo,
-    ArticleMarkupClampedDemo,
-} from '#/components/catalog/product/article/ArticleMarkupDemo.js';
 
 export const articleCategory: CatalogCategory = {
     slug: 'article',
@@ -117,32 +111,6 @@ import { ArticleCardTitle } from '@dimensiondev/ui/ArticleCardTitle';
                     description: 'Headings, lists, and emphasis flatten into regular-weight inline text.',
                     render: <ArticleExcerptPreviewDemo markdown={ARTICLE_EXCERPT_PREVIEW_SAMPLES.mixed} />,
                     usage: `<ArticleExcerptPreview markdown={preview} />`,
-                },
-            ],
-        },
-        {
-            slug: 'article-markup',
-            title: 'Article Markup',
-            description:
-                'Live @dimensiondev/ui/ArticleMarkup — the full article-body renderer. Strips everything except a safe block subset, promotes a standalone-bold paragraph to an h2, drops blank paragraphs, linkifies emails / *.twitter handles / URLs, and highlights fenced code. Links and images render as plain elements here; apps/web injects its MarkupLink + confirm-leaving Link and ImageAsset in components/Markup/ArticleMarkup.tsx.',
-            examples: [
-                {
-                    label: 'article body',
-                    description:
-                        'A standalone-bold lead promoted to a heading, an h2, a list, an autolinked URL, a linkified handle, and a blockquote.',
-                    render: <ArticleMarkupBodyDemo />,
-                    usage: `import { ArticleMarkup } from '@dimensiondev/ui/ArticleMarkup';
-
-<ArticleMarkup className="markup break-words text-medium">{article.content}</ArticleMarkup>`,
-                },
-                {
-                    label: 'clamped (X article)',
-                    description:
-                        'disableImage plus a fixed height and fade — the TwitterArticleBody preview. Images are dropped entirely.',
-                    render: <ArticleMarkupClampedDemo />,
-                    usage: `<ArticleMarkup disableImage className="markup break-words text-sm leading-[18px] text-secondary">
-  {content}
-</ArticleMarkup>`,
                 },
             ],
         },

@@ -1,5 +1,4 @@
-import '@dimensiondev/ui/ArticleMarkup.css';
-import '@dimensiondev/ui/SnapshotMarkup.css';
+import '@dimensiondev/ui/MarkupRenderer.css';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import {

@@ -1,9 +1,107 @@
 /*
- * Block styles for a rendered Snapshot proposal body (`.snapshot-markup`).
- * Deliberate duplicate of the same rules in apps/web/src/app/globals.css — apps/web
- * keeps its copy for runtime, this one lets apps/ui render the catalog demo faithfully.
- * Keep the two in sync (mirrors the packages/ui/src/calendar/CalendarCard.css pattern).
+ * Block styles for a rendered markup body — `.markup` (post / article) and
+ * `.snapshot-markup` (Snapshot proposal). Plain-CSS port of the same rules in
+ * apps/web/src/app/globals.css (which stays authoritative for apps/web); this
+ * copy lets apps/ui render the @dimensiondev/ui/MarkupRenderer catalog demos
+ * faithfully. Keep the two in sync — mirrors packages/ui/src/calendar/CalendarCard.css.
  */
+
+/* ── .markup (post / article body) ────────────────────────────────────────── */
+
+.markup > p,
+.markup > ul,
+.markup > ol {
+    line-height: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .markup > p,
+    .markup > ul,
+    .markup > ol {
+        line-height: 1.25rem;
+    }
+}
+
+.markup > p:not(:last-child),
+.markup > ul:not(:last-child),
+.markup > ol:not(:last-child) {
+    margin-bottom: 1.5rem;
+}
+
+.markup > h1,
+.markup > h2,
+.markup > h3,
+.markup > h4,
+.markup > h5,
+.markup > h6 {
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: rgb(var(--color-main));
+}
+
+.markup > h1 {
+    font-size: 1.25em;
+}
+
+.markup > h2 {
+    font-size: 1.15em;
+}
+
+.markup > h3,
+.markup > h4,
+.markup > h5,
+.markup > h6 {
+    font-size: 1.05em;
+}
+
+.markup > h1:first-child,
+.markup > h2:first-child,
+.markup > h3:first-child,
+.markup > h4:first-child,
+.markup > h5:first-child,
+.markup > h6:first-child {
+    margin-top: 0;
+}
+
+.markup img {
+    display: block;
+    margin-block: 1rem;
+}
+
+.markup ol {
+    list-style: decimal outside;
+    padding-left: 1.5rem;
+}
+
+.markup ul {
+    list-style: disc outside;
+    padding-left: 1.5rem;
+}
+
+/* Loose markdown lists wrap each item in a <p>; keep the marker on the same line. */
+.markup li > p {
+    display: inline;
+    margin: 0;
+}
+
+.markup li + li {
+    margin-top: 0.5rem;
+}
+
+.markup li > ul,
+.markup li > ol {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.markup code {
+    word-break: break-all;
+    white-space: pre-wrap;
+}
+
+/* ── .snapshot-markup (Snapshot proposal body) ────────────────────────────── */
 
 .snapshot-markup p,
 .snapshot-markup ul,
