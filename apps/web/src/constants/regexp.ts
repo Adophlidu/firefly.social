@@ -1,4 +1,3 @@
-export const TCO_URL_REGEX = /(https?:\/\/)?t\.co\/[a-zA-Z0-9]+/g;
 export const URL_REGEX =
     /((https?:\/\/)?[a-zA-Z0-9]+([-.]{1}[a-zA-Z0-9]+)*\.[a-zA-Z]{2,}(:[0-9]{1,5})?([/?](?:[^ \n,)>]+|,[^ \n)>]+|\)[^ \n,)>]+)*)?)/gi;
 
@@ -18,10 +17,10 @@ export const FARCASTER_MENTION_REGEX = /@(([a-zA-Z0-9_-]{1,256}\.)+eth|[^\s()@:%
 export const LENS_USERNAME_REGEXP = /^[\dA-Za-z]\w{4,25}$/g; // from hey
 export const FARCASTER_USERNAME_REGEXP = /^[a-z0-9][a-z0-9-]{0,15}$/; // same as signup on farcaster mobile app
 
-/** Financial symbol */
+/** Financial symbol — `$SYMBOL`. Kept for its dedicated test suite; the live
+ *  entity pass uses `@dimensiondev/markup`'s `CASHTAG_REGEX`. */
 export const SYMBOL_REGEX = /(^|\s)(\$([a-zA-Z0-9]|\p{Script=Han})+)/gu;
-export const EVM_ADDRESS = /\b(0x[a-fA-F0-9]{40})\b/gu;
-export const SOLANA_ADDRESS = /\b([1-9A-HJ-NP-Za-km-z]{32,44})\b/gu;
+
 export const EXIST_EVM_ADDRESS = /\b(0x[a-fA-F0-9]{40})\b/gu;
 export const EXIST_SOLANA_ADDRESS = /\b([1-9A-HJ-NP-Za-km-z]{32,44})\b/gu;
 
@@ -62,9 +61,6 @@ export const IPFS_REGEXP =
     /ipfs:\/\/(Qm[1-9A-HJ-NP-Za-km-z]{44,}|b[2-7A-Za-z]{58,}|B[2-7A-Z]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|F[\\dA-F]{50,})/;
 
 export const FIREFLY_DISPLAY_NAME_REGEXP = /^(?!\s*$).+/;
-
-export const SPECIAL_TOKEN_SYMBOLS = ['the network state'];
-export const SPECIAL_TOKEN_SYMBOLS_REGEX = new RegExp(`\\b(${SPECIAL_TOKEN_SYMBOLS.join('|')})\\b`, 'i');
 
 // From x api error message: "The `query` query parameter value [x] does not match ^[A-Za-z0-9_' ]{1,50}$ (code: undefined)"
 export const TWITTER_PROFILE_SEARCH_REGEXP = /^[A-Za-z0-9_' ]{1,50}$/;

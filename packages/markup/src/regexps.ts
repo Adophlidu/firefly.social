@@ -1,9 +1,13 @@
 import { type SocialSource, Source } from '@dimensiondev/enums';
 
 /**
- * Canonical entity patterns. Copied from apps/web/src/constants/regexp.ts so the
- * shared entity pass has no apps/web dependency; apps/web re-exports these once
- * the model lands. All are global (`g`) so the entity pass can scan a text run.
+ * The canonical entity patterns for the `detectEntities` pass. Purpose-built for
+ * the scan: all global (`g`), no capture groups, and leading boundaries are
+ * checked in code rather than baked into the pattern.
+ *
+ * These are deliberately distinct from apps/web/src/constants/regexp.ts, whose
+ * copies serve `.test()` validation, whole-string matching, and `linkifyRegex`
+ * (which needs capture groups) — not a scan. Do not try to merge the two.
  */
 
 /** t.co short link — matched before the generic URL pattern. */
