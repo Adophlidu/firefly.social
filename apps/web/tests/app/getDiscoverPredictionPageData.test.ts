@@ -4,45 +4,21 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import type { DeadlineResult } from '#/helpers/withDeadline.js';
 
-const { cacheLife, getDiscoverPredictionList, recordHomeFeedServeTrace, traceHomeFeed, withDeadline } = vi.hoisted(
-    () => {
-        const traceHomeFeed = vi.fn(
-            async (
-                _name: string,
-                _attributes: Record<string, unknown>,
-                load: (span: { setAttribute: ReturnType<typeof vi.fn> }) => Promise<unknown>,
-            ) => load({ setAttribute: vi.fn() }),
-        );
-        return {
-            cacheLife: vi.fn(),
-            getDiscoverPredictionList: vi.fn(),
-            withDeadline: vi.fn(
-                async (load: (signal: AbortSignal) => Promise<unknown>): Promise<DeadlineResult<unknown>> => ({
-                    done: true,
-                    value: await load(new AbortController().signal),
-                }),
-            ),
-            recordHomeFeedServeTrace: vi.fn(
-                async (attributes: Record<string, unknown>, failure?: { error: unknown }) => {
-                    await traceHomeFeed('home.feed.serve', attributes, async () => {
-                        if (failure) throw failure.error;
-                    }).catch(() => undefined);
-                },
-            ),
-            traceHomeFeed,
-        };
-    },
-);
+const { cacheLife, getDiscoverPredictionList, withDeadline } = vi.hoisted(() => {
+    return {
+        cacheLife: vi.fn(),
+        getDiscoverPredictionList: vi.fn(),
+        withDeadline: vi.fn(
+            async (load: (signal: AbortSignal) => Promise<unknown>): Promise<DeadlineResult<unknown>> => ({
+                done: true,
+                value: await load(new AbortController().signal),
+            }),
+        ),
+    };
+});
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/helpers/withDeadline.js', () => ({ withDeadline }));
-vi.mock('#/helpers/homeFeedTracing.js', () => ({
-    getHomeFeedCacheAge: () => 0,
-    getHomeFeedTelemetryTimestamp: () => 0,
-    HomeFeedProviderTimeoutError: class HomeFeedProviderTimeoutError extends Error {},
-    recordHomeFeedServeTrace,
-    traceHomeFeed,
-}));
 vi.mock('#/providers/firefly/prediction/getDiscoverPredictionList.js', () => ({ getDiscoverPredictionList }));
 
 import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
@@ -101,13 +77,6 @@ describe('getDiscoverPredictionPageData', () => {
             status: 'complete',
         });
         expect(cacheLife).toHaveBeenCalledWith('homeFeed');
-        expect(seed).not.toHaveProperty('generatedAt');
-        expect(traceHomeFeed.mock.calls.map(([name]) => name)).toContain('home.feed.serve');
-        expect(recordHomeFeedServeTrace).toHaveBeenCalledWith({
-            cache_age_ms: 0,
-            duration_ms: expect.any(Number),
-            route: 'prediction',
-        });
     });
 
     test('does not cache provider failures', async () => {
@@ -115,10 +84,6 @@ describe('getDiscoverPredictionPageData', () => {
 
         await expect(getDiscoverPredictionPageData(Locale.en)).rejects.toThrow('Unavailable');
         expect(cacheLife).not.toHaveBeenCalled();
-        expect(recordHomeFeedServeTrace).toHaveBeenCalledWith(
-            { duration_ms: expect.any(Number), route: 'prediction' },
-            { error: expect.any(Error) },
-        );
     });
 
     test('returns a short-cached empty seed when the provider misses the deadline', async () => {

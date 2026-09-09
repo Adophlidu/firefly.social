@@ -30,7 +30,7 @@ export async function reportExceptionServer(
         const base = cfg.baseUrl.replace(/\/$/, '');
         const url = `${base}/api/exceptions`;
 
-        // OTel trace correlation (sync callback — getTraceContext in config).
+        // Trace correlation (sync callback — getTraceContext in config).
         const trace = resolveTraceContextSync();
         const traceId = payload.trace_id ?? trace.traceId;
         const spanId = payload.span_id ?? trace.spanId;

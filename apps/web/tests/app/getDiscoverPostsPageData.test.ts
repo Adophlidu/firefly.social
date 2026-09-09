@@ -3,56 +3,23 @@ import { Source } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const { buildDiscoverFeedInitialData, cacheLife, providerCalls, recordHomeFeedServeTrace, spans, traceHomeFeed } =
-    vi.hoisted(() => {
-        const spans: Array<{
-            attributes: Record<string, unknown>;
-            name: string;
-            setAttribute: ReturnType<typeof vi.fn>;
-        }> = [];
-        const traceHomeFeed = vi.fn(
-            async (
-                name: string,
-                attributes: Record<string, unknown>,
-                load: (span: { setAttribute: ReturnType<typeof vi.fn> }) => Promise<unknown>,
-            ) => {
-                const setAttribute = vi.fn();
-                spans.push({ attributes, name, setAttribute });
-                return load({ setAttribute });
-            },
-        );
-        return {
-            buildDiscoverFeedInitialData: vi.fn((page: unknown, pageParam: string) => ({
-                pages: [page],
-                pageParams: [pageParam],
-            })),
-            cacheLife: vi.fn(),
-            providerCalls: {
-                Bsky: vi.fn(),
-                Farcaster: vi.fn(),
-                Lens: vi.fn(),
-            } as Record<string, ReturnType<typeof vi.fn>>,
-            recordHomeFeedServeTrace: vi.fn(
-                async (attributes: Record<string, unknown>, failure?: { error: unknown }) => {
-                    await traceHomeFeed('home.feed.serve', attributes, async () => {
-                        if (failure) throw failure.error;
-                    }).catch(() => undefined);
-                },
-            ),
-            spans,
-            traceHomeFeed,
-        };
-    });
+const { buildDiscoverFeedInitialData, cacheLife, providerCalls } = vi.hoisted(() => {
+    return {
+        buildDiscoverFeedInitialData: vi.fn((page: unknown, pageParam: string) => ({
+            pages: [page],
+            pageParams: [pageParam],
+        })),
+        cacheLife: vi.fn(),
+        providerCalls: {
+            Bsky: vi.fn(),
+            Farcaster: vi.fn(),
+            Lens: vi.fn(),
+        } as Record<string, ReturnType<typeof vi.fn>>,
+    };
+});
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/helpers/buildDiscoverFeedInitialData.js', () => ({ buildDiscoverFeedInitialData }));
-vi.mock('#/helpers/homeFeedTracing.js', () => ({
-    getHomeFeedCacheAge: () => 0,
-    getHomeFeedTelemetryTimestamp: () => 0,
-    HomeFeedProviderTimeoutError: class HomeFeedProviderTimeoutError extends Error {},
-    recordHomeFeedServeTrace,
-    traceHomeFeed,
-}));
 vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
     resolveSocialMediaProvider: (source: string) => ({ discoverPosts: providerCalls[source] }),
 }));
@@ -67,7 +34,6 @@ function createProviderPage(source: string) {
 describe('getDiscoverPostsPageData', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        spans.length = 0;
         for (const source of SOCIAL_DISCOVER_SOURCE) {
             providerCalls[source].mockResolvedValue(createProviderPage(source));
         }
@@ -84,7 +50,6 @@ describe('getDiscoverPostsPageData', () => {
             expect.arrayContaining(SOCIAL_DISCOVER_SOURCE),
         );
         expect(result.status).toBe('complete');
-        expect(result).not.toHaveProperty('generatedAt');
         expect(cacheLife).toHaveBeenCalledWith('homeFeed');
         for (const source of SOCIAL_DISCOVER_SOURCE) {
             expect(providerCalls[source]).toHaveBeenCalledWith(
@@ -93,23 +58,6 @@ describe('getDiscoverPostsPageData', () => {
                 { withSession: false },
             );
         }
-        expect(traceHomeFeed.mock.calls.map(([name]) => name)).toEqual([
-            'home.feed.cache_fill',
-            'home.feed.provider',
-            'home.feed.provider',
-            'home.feed.provider',
-            'home.feed.serve',
-        ]);
-        expect(spans.find((span) => span.name === 'home.feed.serve')?.attributes).toEqual({
-            cache_age_ms: 0,
-            duration_ms: expect.any(Number),
-            route: 'posts',
-        });
-        expect(recordHomeFeedServeTrace).toHaveBeenCalledWith({
-            cache_age_ms: 0,
-            duration_ms: expect.any(Number),
-            route: 'posts',
-        });
     });
 
     test('fetches and full-caches only the normalized source subset', async () => {
@@ -183,9 +131,5 @@ describe('getDiscoverPostsPageData', () => {
         );
         expect(cacheLife).not.toHaveBeenCalled();
         expect(buildDiscoverFeedInitialData).not.toHaveBeenCalled();
-        expect(recordHomeFeedServeTrace).toHaveBeenCalledWith(
-            { duration_ms: expect.any(Number), route: 'posts' },
-            { error: expect.any(Error) },
-        );
     });
 });

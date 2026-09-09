@@ -7,7 +7,6 @@ import { bom } from '@dimensiondev/utils/bom';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
-import { getTraceContext } from '#/providers/errorCapture/getTraceContext.js';
 import { settings } from '#/settings/index.js';
 
 /**
@@ -24,8 +23,6 @@ export function configureErrorCapture(): void {
         // chunk/css assets as CHUNK_LOAD_ERROR (+ one-shot reload) and keep the
         // rest (IMG/etc.) silent.
         reportChunkResourceErrors: true,
-        // Correlate each report with its active OTel span (sync — sendBeacon can't await).
-        getTraceContext,
         // Breadcrumbs: record what the user did immediately before an error.
         breadcrumbs: {
             enabled: true,

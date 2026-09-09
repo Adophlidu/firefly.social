@@ -2,23 +2,10 @@ import { ActivitiesPlatform, Source } from '@dimensiondev/enums';
 import { createPageable } from '@dimensiondev/utils/pageable';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const { cacheLife, getForYouActivities, recordHomeFeedServeTrace, traceHomeFeed } = vi.hoisted(() => {
-    const traceHomeFeed = vi.fn(
-        async (
-            _name: string,
-            _attributes: Record<string, unknown>,
-            load: (span: { setAttribute: ReturnType<typeof vi.fn> }) => Promise<unknown>,
-        ) => load({ setAttribute: vi.fn() }),
-    );
+const { cacheLife, getForYouActivities } = vi.hoisted(() => {
     return {
         cacheLife: vi.fn(),
         getForYouActivities: vi.fn(),
-        recordHomeFeedServeTrace: vi.fn(async (attributes: Record<string, unknown>, failure?: { error: unknown }) => {
-            await traceHomeFeed('home.feed.serve', attributes, async () => {
-                if (failure) throw failure.error;
-            }).catch(() => undefined);
-        }),
-        traceHomeFeed,
     };
 });
 
@@ -26,13 +13,6 @@ vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/components/Activities/getActivities.js', () => ({ getForYouActivities }));
 vi.mock('#/helpers/compactArticleForPageTransfer.js', () => ({
     compactArticleForPageTransfer: (article: unknown) => article,
-}));
-vi.mock('#/helpers/homeFeedTracing.js', () => ({
-    getHomeFeedCacheAge: () => 0,
-    getHomeFeedTelemetryTimestamp: () => 0,
-    HomeFeedProviderTimeoutError: class HomeFeedProviderTimeoutError extends Error {},
-    recordHomeFeedServeTrace,
-    traceHomeFeed,
 }));
 
 import { getDiscoverActivitiesPageData } from '#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
@@ -104,13 +84,6 @@ describe('getDiscoverActivitiesPageData', () => {
             });
         }
         expect(cacheLife).toHaveBeenCalledWith('homeFeed');
-        expect(seed).not.toHaveProperty('generatedAt');
-        expect(traceHomeFeed.mock.calls.map(([name]) => name)).toContain('home.feed.serve');
-        expect(recordHomeFeedServeTrace).toHaveBeenCalledWith({
-            cache_age_ms: 0,
-            duration_ms: expect.any(Number),
-            route: 'activities',
-        });
     });
 
     test('returns the fast source at the deadline and short-caches the partial seed', async () => {
@@ -140,9 +113,5 @@ describe('getDiscoverActivitiesPageData', () => {
             getDiscoverActivitiesPageData([], [ActivitiesPlatform.Snapshot, ActivitiesPlatform.Paragraph], 'en'),
         ).rejects.toThrow('All pageable queries failed.');
         expect(cacheLife).not.toHaveBeenCalled();
-        expect(recordHomeFeedServeTrace).toHaveBeenCalledWith(
-            { duration_ms: expect.any(Number), route: 'activities' },
-            { error: expect.any(Error) },
-        );
     });
 });
