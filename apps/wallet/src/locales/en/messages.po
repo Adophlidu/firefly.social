@@ -742,9 +742,6 @@ msgstr "Unlimited {0}"
 msgid "Next"
 msgstr "Next"
 
-msgid "The market price is stale. Check your connection and try again."
-msgstr "The market price is stale. Check your connection and try again."
-
 msgid "Recipient"
 msgstr "Recipient"
 

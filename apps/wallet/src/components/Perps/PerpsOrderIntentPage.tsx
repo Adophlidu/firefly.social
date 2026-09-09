@@ -108,10 +108,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         connector: connectors.find((connector) => connector.id === PRIVY_CONNECTOR_ID),
     });
     const { isBlocked, isLoading: isGeoblockLoading } = useIsPerpsBlocked();
-    const { activeAssetData, coinInfo, dex, isMarketDataFresh, rawCoin } = usePerpsMarketData(
-        coin,
-        address ?? undefined,
-    );
+    const { activeAssetData, coinInfo, dex, rawCoin } = usePerpsMarketData(coin, address ?? undefined);
     const coinDisplayName = toPerpsCoinDisplayName(rawCoin);
     const [marginMode, setMarginMode] = useState<MarginMode>('isolated');
     const [leverage, setLeverage] = useState(() => getDefaultLeverage(coinInfo?.maxLeverage));
@@ -169,7 +166,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const availableToTrade = activeAssetData?.availableToTrade;
     const available = getPerpsDirectionalAvailableMargin(availableToTrade, direction);
     const availableDisplay = getPerpsAvailableMarginDisplayValue(availableToTrade);
-    const orderPrice = orderType === 'market' ? markPrice : limitPrice;
+    const orderPrice = orderType === 'market' ? midPrice : limitPrice;
     const estimatedFillPrice =
         orderType === 'limit' ? resolveEstimatedFillPrice({ direction, limitPrice, markPrice }) : orderPrice;
     const size = useMemo(() => {
@@ -332,14 +329,17 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             withSkipPinCodeCheck(async () => {
                 if (!walletClient || !perpsAddress) throw new Error('Wallet is unavailable.');
                 if (isBlocked) throw new Error('Perpetuals are unavailable in this region.');
-                if (!coinInfo || dex === undefined || !orderPrice || new BigNumber(orderPrice).lte(0)) {
+                if (
+                    !coinInfo ||
+                    dex === undefined ||
+                    !orderPrice ||
+                    !new BigNumber(orderPrice).isFinite() ||
+                    new BigNumber(orderPrice).lte(0)
+                ) {
                     throw new Error('Market price is unavailable.');
                 }
                 if (orderType === 'limit' && !validatePerpsPriceInput(orderPrice, coinInfo.szDecimals)) {
                     throw new Error('Enter a valid limit price.');
-                }
-                if (orderType === 'market' && !isMarketDataFresh()) {
-                    throw new Error('The market price is stale. Check your connection and try again.');
                 }
                 if (new BigNumber(size).lte(0)) throw new Error('Enter an order size.');
                 if (!reduceOnly && hasInsufficientMargin) throw new Error('Insufficient margin.');

@@ -742,9 +742,6 @@ msgstr "无限 {0}"
 msgid "Next"
 msgstr "下一步"
 
-msgid "The market price is stale. Check your connection and try again."
-msgstr "市场价格已过期，请检查网络连接后重试。"
-
 msgid "Recipient"
 msgstr "收款方"
 

@@ -23,8 +23,6 @@ export function resolvePerpsOrderErrorMessage(message: string) {
             return t`Mark price is unavailable.`;
         case 'Perpetuals are unavailable in this region.':
             return t`Perpetuals are unavailable in this region.`;
-        case 'The market price is stale. Check your connection and try again.':
-            return t`The market price is stale. Check your connection and try again.`;
         case 'The order is no longer available.':
             return t`The order is no longer available.`;
         case 'The position is no longer available.':
