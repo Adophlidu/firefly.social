@@ -1,0 +1,114 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    // Dead-code detection for the pnpm workspace. Only the `files` rule is blocking for
+    // now; unused exports/types are reported as warnings so the check can land without a
+    // large refactor. Dependency checks are off in this first pass -- they would require
+    // touching every package.json.
+    "rules": {
+        "files": "error",
+        "exports": "warn",
+        "types": "warn",
+        "duplicates": "warn",
+        "binaries": "off",
+        "dependencies": "off",
+        "devDependencies": "off",
+        "enumMembers": "off",
+        "nsExports": "off",
+        "nsTypes": "off",
+        "optionalPeerDependencies": "off",
+        "unlisted": "off",
+        "unresolved": "off"
+    },
+    "ignore": [
+        // Generated: TanStack Router route tree, Lingui catalogs, ambient declarations.
+        "**/routeTree.gen.ts",
+        "**/src/locales/**",
+        "**/*.d.ts"
+    ],
+    "ignoreBinaries": ["wrangler"],
+    "workspaces": {
+        ".": {
+            "entry": [
+                // ESLint flat config helpers and the shared Vitest setup are loaded by
+                // tooling, never imported from source.
+                "eslint.shared.mjs",
+                "rules/*.mjs",
+                "setups/index.ts"
+            ],
+            "playwright": {
+                // `pnpm test:e2e:ci` passes the hermetic config explicitly.
+                "config": ["playwright.config.ts", "playwright.hermetic.config.ts"]
+            }
+        },
+        "apps/*": {
+            // `lingui.config.*` is read by the Lingui CLI (`pnpm lingui`) by convention.
+            "entry": ["lingui.config.{js,ts}"]
+        },
+        "apps/chat": {
+            "entry": [
+                "lingui.config.{js,ts}",
+                // Aliased from vitest.config.ts so the Lingui macros resolve under Vitest.
+                "src/stubs/*.ts"
+            ]
+        },
+        "apps/dm": {
+            // The Lingui Vite plugin resolves its config from process.cwd(), which is the
+            // repo root when knip evaluates config files, so loading these configs throws.
+            // Declare the entry points by hand instead.
+            "vite": false,
+            "vitest": false,
+            "entry": [
+                "lingui.config.{js,ts}",
+                "vite.config.ts",
+                "vitest.config.ts",
+                "src/main.tsx",
+                "src/routes/**/*.{ts,tsx}",
+                "tests/setup.ts",
+                "tests/**/*.test.{ts,tsx}"
+            ]
+        },
+        "apps/wallet": {
+            // Same Lingui-plugin limitation as apps/dm.
+            "vite": false,
+            "vitest": false,
+            "entry": [
+                "lingui.config.{js,ts}",
+                "vite.config.ts",
+                "vitest.config.ts",
+                "src/entry-client.tsx",
+                "src/entry-server.tsx",
+                "src/routes/**/*.{ts,tsx}",
+                // Aliased by module id in vite.config.ts.
+                "src/shims/*.ts",
+                "test/**/*.test.{ts,tsx}"
+            ],
+            "ignore": [
+                // Temporarily disabled feature: the only call site is commented out in
+                // `components/DepositModal/index.tsx`, so keep the component around.
+                "src/components/DepositModal/QrCodeEntrance.tsx"
+            ]
+        },
+        "apps/web": {
+            "entry": [
+                "lingui.config.{js,ts}",
+                // Bundled by .vercel-config/build-scripts.mjs, not imported from source.
+                "src/service-workers/*.ts",
+                // Swapped in by module id in .next-config/webpack.config.ts.
+                "src/libs/LoggerNative.ts",
+                "src/libs/parseHtmlNative.ts",
+                // Aliased from vitest.config.ts.
+                "src/stubs/*.ts"
+            ],
+            "ignore": [
+                // Standalone Rollup bundle built by .vercel-config/build-polyfills.sh.
+                "src/polyfills/**"
+            ]
+        },
+        "packages/ui": {
+            // Aliased from vitest.config.ts.
+            "entry": ["src/stubs/*.ts"]
+        },
+        "packages/*": {},
+        "workers/*": {}
+    }
+}

@@ -15,7 +15,7 @@ export default defineConfig({
         jsxImportSource: 'react',
     },
     test: {
-        include: ['tests/**/*.ts'],
+        include: ['tests/**/*.{ts,tsx}'],
     },
     resolve: {
         // apps/web and packages/web3 each resolve wagmi from different pnpm

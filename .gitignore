@@ -96,3 +96,6 @@ workers/**/types/
 # local worker secrets for `wrangler dev`
 .dev.vars
 .dev.vars.*
+
+# jscpd duplication reports
+.jscpd-report/

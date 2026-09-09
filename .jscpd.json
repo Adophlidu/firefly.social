@@ -1,0 +1,23 @@
+{
+    "format": ["typescript", "tsx", "javascript", "jsx"],
+    "minLines": 10,
+    "minTokens": 70,
+    "threshold": 2.5,
+    "ignore": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/.next/**",
+        "**/.output/**",
+        "**/.turbo/**",
+        "**/public/**",
+        "**/src/locales/**",
+        "**/*.d.ts",
+        "**/routeTree.gen.ts",
+        "**/tests/**",
+        "**/test/**",
+        "**/e2e/**"
+    ],
+    "reporters": ["console", "json"],
+    "output": ".jscpd-report",
+    "absolute": false
+}

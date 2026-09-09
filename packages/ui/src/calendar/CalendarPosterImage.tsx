@@ -14,8 +14,7 @@ export interface CalendarPosterImageProps {
 
 /**
  * Event poster thumbnail with a load spinner and a broken-image fallback.
- * Presentational — the app passes a pre-resolved `fallbackSrc` (see apps/web
- * `components/Calendar/ImageLoader.tsx`).
+ * Presentational — the app passes a pre-resolved `fallbackSrc`.
  */
 export const CalendarPosterImage = memo(function CalendarPosterImage({
     src,
