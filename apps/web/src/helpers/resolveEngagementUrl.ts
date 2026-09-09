@@ -1,10 +1,10 @@
 import { SORTED_ENGAGEMENT_TAB_TYPE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { EngagementType, Source } from '@dimensiondev/enums';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function resolveEngagementUrl(id: string, source: SocialSource, type: EngagementType) {

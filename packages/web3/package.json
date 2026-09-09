@@ -81,6 +81,7 @@
     "dependencies": {
         "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
+        "@dimensiondev/utils": "workspace:^",
         "bignumber.js": "9.3.1",
         "punycode": "^2.3.1",
         "urlcat": "^3.1.0",

@@ -1,11 +1,11 @@
 import { isFollowCategory } from '@dimensiondev/constants/computed';
 import { SocialProfileCategory, WalletProfileCategory } from '@dimensiondev/enums';
+import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers';
 import { type NextRequest, NextResponse } from 'next/server.js';
 import urlcat from 'urlcat';
 
 import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';
 import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
-import { resolveProfileSourceInURL } from '#/helpers/resolveSourceInUrl.js';
 
 export function handleProfileRoutes(request: NextRequest, next: () => NextResponse | undefined) {
     const pathname = request.nextUrl.pathname;

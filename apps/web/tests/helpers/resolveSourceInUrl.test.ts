@@ -9,7 +9,7 @@ import {
     resolveSocialSourceInUrl,
     resolveSourceInUrl,
     resolveSourceInUrlForApi,
-} from '#/helpers/resolveSourceInUrl.js';
+} from '@dimensiondev/web3/resolvers';
 
 describe('resolveSourceInUrlForApi', () => {
     test('maps Twitter to its API segment (not the X display alias)', () => {

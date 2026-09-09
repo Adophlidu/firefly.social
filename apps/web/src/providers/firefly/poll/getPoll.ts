@@ -1,10 +1,10 @@
 import type { SocialSource } from '@dimensiondev/enums';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
 
 import { formatFireflyPoll } from '#/helpers/formatFireflyPoll.js';
 import { getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
-import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { GetPollResponse, Poll } from '#/providers/types/Poll.js';
 import { settings } from '#/settings/index.js';

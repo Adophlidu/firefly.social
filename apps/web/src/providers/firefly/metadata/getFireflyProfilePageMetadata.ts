@@ -1,11 +1,11 @@
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { createFireflyProfileMetadataFromAccount } from '#/providers/firefly/metadata/createFireflyProfileMetadataFromAccount.js';
 import { getFireflyProfilePageData } from '#/providers/firefly/metadata/getFireflyProfilePageData.js';
 

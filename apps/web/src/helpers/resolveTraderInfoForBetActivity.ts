@@ -1,10 +1,10 @@
 import { Source } from '@dimensiondev/enums';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
+import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
 import { resolveWatchTypeToSource } from '#/helpers/resolveWatchTypeToSource.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 

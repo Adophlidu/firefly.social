@@ -1,8 +1,7 @@
 import { Locale } from '@dimensiondev/enums';
+import { resolveLanguageLocale } from '@dimensiondev/utils/resolveLanguageLocale';
 import { hasLocalePrefix } from '@dimensiondev/utils/stripLocalePathname';
 import { type NextRequest, NextResponse } from 'next/server.js';
-
-import { resolveLanguageLocale } from '#/helpers/resolveLocale.js';
 
 const SUPPORTED_LOCALES = Object.values(Locale) as string[];
 

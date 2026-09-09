@@ -1,12 +1,12 @@
 import { Source } from '@dimensiondev/enums';
 import { createBatcher } from '@dimensiondev/utils/createBatcher';
+import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
 import { compact } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { createProfileMutedQueryKey, resolveProfileMutedViewerSource } from '#/helpers/createProfileMutedQueryKey.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
-import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
 import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 import { getBlockRelation } from '#/providers/firefly/endpoint/getBlockRelation.js';

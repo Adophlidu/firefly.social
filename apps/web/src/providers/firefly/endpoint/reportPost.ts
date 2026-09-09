@@ -1,6 +1,6 @@
+import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
 
-import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { settings } from '#/settings/index.js';

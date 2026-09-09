@@ -3,6 +3,7 @@ import type { ProfilePageSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
 import { formatAddressEthereum, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo } from 'react';
@@ -14,7 +15,7 @@ import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
-import { resolveSocialSourceFromFireflyPlatform, resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
 import type { Profile } from '#/providers/types/Firefly.js';
 
 interface CrossProfileItemProps extends HTMLProps<HTMLAnchorElement> {

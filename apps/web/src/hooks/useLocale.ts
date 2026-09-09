@@ -1,9 +1,10 @@
 import { Locale, SiteCookies } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
+import { resolveLanguageLocale } from '@dimensiondev/utils/resolveLanguageLocale';
 import { useLingui } from '@lingui/react';
 
-import { resolveLanguageLocale, resolveLocale } from '#/helpers/resolveLocale.js';
+import { resolveLocale } from '#/helpers/resolveLocale.js';
 import { useCookie } from '#/hooks/useCookie.js';
 
 export function useLocale(): Locale {

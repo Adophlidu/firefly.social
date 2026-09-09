@@ -3,14 +3,13 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
+import { resolveSocialSourceInUrl, resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
 import { isValidAddress, isValidAddressEthereum, isValidAddressSolana, isZeroAddress } from '@dimensiondev/web3/utils';
 import { compact, first, uniq } from 'lodash-es';
 import type { Address } from 'viem';
 
 import type { RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
-import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import type { Profile as FireflyProfile, SearchProfileListItem } from '#/providers/types/Firefly.js';
 
 function isAddressContained(item: SearchProfileListItem, networkType: NetworkType) {

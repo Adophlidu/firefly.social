@@ -1,7 +1,7 @@
 import { ClubType, SearchType, Source } from '@dimensiondev/enums';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
 
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import type { SearchPredictionEventStatus } from '#/store/useSearchPredictionFilterStore.js';
 
 const TYPES_WITHOUT_SOURCE = [SearchType.Profiles, SearchType.Tokens, SearchType.Prediction];

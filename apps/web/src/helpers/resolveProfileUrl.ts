@@ -6,10 +6,9 @@ import {
 } from '@dimensiondev/constants/computed';
 import type { ProfileCategory, ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers';
 import { getAddressType } from '@dimensiondev/web3/utils';
 import urlcat from 'urlcat';
-
-import { resolveProfileSourceInURL } from '#/helpers/resolveSourceInUrl.js';
 
 function getDefaultProfileCategory(source: ProfilePageSource, handle?: string, isCurrentProfile = false) {
     if (source === Source.Wallet || source === Source.WalletMix) {

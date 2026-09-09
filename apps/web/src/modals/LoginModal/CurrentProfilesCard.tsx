@@ -14,6 +14,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { usePathname } from 'next/navigation.js';
@@ -29,7 +30,6 @@ import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueu
 import { isSameAccount } from '#/helpers/isSameAccount.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';

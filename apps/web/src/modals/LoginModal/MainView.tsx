@@ -11,6 +11,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch, useRouter } from '@tanstack/react-router';
 import { signIn } from 'next-auth/react';
@@ -23,7 +24,6 @@ import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFiref
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSource } from '#/helpers/resolveSource.js';
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnectionsFormattedWithProfiles.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';

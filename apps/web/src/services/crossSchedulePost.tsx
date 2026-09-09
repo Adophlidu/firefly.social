@@ -1,6 +1,7 @@
 import { SUPPORTED_FRAME_SOURCES } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
 import { UnauthorizedError } from '@dimensiondev/utils/error';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { Trans } from '@lingui/react/macro';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import dayjs from 'dayjs';
@@ -16,7 +17,6 @@ import { getCompositePost } from '#/helpers/getCompositePost.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getPostMediaTypes } from '#/helpers/getPostMediaTypes.js';
 import { resolveCreateSchedulePostPayload } from '#/helpers/resolveCreateSchedulePostPayload.js';
-import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
 import { schedulePost } from '#/providers/firefly/post/schedulePost.js';
 import { captureComposeSchedulePostEvent } from '#/providers/telemetry/captureComposeEvent.js';

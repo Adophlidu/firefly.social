@@ -1,12 +1,12 @@
 import { TIPS_SUPPORT_NETWORKS } from '@dimensiondev/constants/computed';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
 import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useCallback, useMemo, useState } from 'react';
 
 import { TipsModelRouter, TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
-import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { TipsModalRefType, TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import type { FireflyProfile, FireflyTipsProfile, Profile, WalletProfile } from '#/providers/types/Firefly.js';

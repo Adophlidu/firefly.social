@@ -6,12 +6,12 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { Trans } from '@lingui/react/macro';
 import { signIn } from 'next-auth/react';
 
 import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { getTelegramLoginUrl } from '#/providers/firefly/auth/getTelegramLoginUrl.js';
 
 interface Props {

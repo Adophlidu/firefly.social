@@ -2,6 +2,7 @@ import type { NotificationSourceInURL } from '@dimensiondev/enums';
 import { SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
+import { resolveNotificationSource } from '@dimensiondev/web3/resolvers';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
@@ -11,7 +12,6 @@ import { NotificationTabs } from '#/components/Notification/NotificationTabs.js'
 import { SignedIn } from '#/components/SignedIn.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
-import { resolveNotificationSource } from '#/helpers/resolveSourceInUrl.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
 
 const NOTIFICATION_SOURCE_PARAMS: string[] = [

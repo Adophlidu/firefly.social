@@ -1,9 +1,9 @@
 import { EXPLORE_DEFAULT_SOURCE } from '@dimensiondev/constants/computed';
 import type { ExploreSource } from '@dimensiondev/enums';
 import { ExploreType } from '@dimensiondev/enums';
+import { resolveExploreSourceInURL } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
 
-import { resolveExploreSourceInURL } from '#/helpers/resolveSourceInUrl.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 
 export function resolveExploreUrl(explore: ExploreType, source?: ExploreSource) {

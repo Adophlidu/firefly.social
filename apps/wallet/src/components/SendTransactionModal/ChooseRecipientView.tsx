@@ -1,6 +1,7 @@
 import type { NetworkType, ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -19,7 +20,6 @@ import {
 } from '#/components/SendTransactionModal/RecipientItem.js';
 import { type FormValues, RoutePath } from '#/components/SendTransactionModal/types.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
-import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { filterAndSortWalletProfiles, isFireflyVerified } from '#/helpers/sortWalletProfiles.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';

@@ -1,6 +1,6 @@
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
 
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function getPostImageUrl({ source, postId, slug }: Post, index: number, isPostPage?: boolean) {

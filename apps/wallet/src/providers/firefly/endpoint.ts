@@ -1,12 +1,12 @@
 import { Locale, type PredictionPlatform, type SocialSource } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
 import type { Address, Hex } from 'viem';
 
 import { EmailCodeLimitExceededError, InvalidPolymarketAccountError } from '#/constants/error.js';
 import { decodeRobinhoodTokenNames } from '#/helpers/decodeRobinhoodTokenNames.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
-import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
 import { Fetch } from '#/lib/Fetch.js';
 import { resolveRelatedProfileParams } from '#/providers/firefly/resolveRelatedProfileParams.js';
 import {

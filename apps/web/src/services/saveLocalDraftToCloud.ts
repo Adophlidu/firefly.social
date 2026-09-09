@@ -1,12 +1,12 @@
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import { CharTag, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { compact, entries, first, isUndefined, values } from 'lodash-es';
 
 import { readChars } from '#/helpers/chars.js';
 import { getPollDurationSeconds } from '#/helpers/polls.js';
 import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
-import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { logger } from '#/libs/Logger.js';
 import { createCloudDraft } from '#/providers/firefly/cloud-draft/createCloudDraft.js';
 import {

@@ -1,6 +1,6 @@
+import { ALLOWED_EVERYTHING, isGeoBlocked } from '@dimensiondev/constants/geoblock';
 import { useQuery } from '@tanstack/react-query';
 
-import { ALLOWED_EVERYTHING, isGeoBlocked } from '#/constants/geoblock.js';
 import { getGeoblock } from '#/providers/firefly/getGeoblock.js';
 
 const STALE_TIME_DAY = 1000 * 60 * 60 * 24;

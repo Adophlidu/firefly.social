@@ -1,11 +1,11 @@
 import { LensSignType, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Modal } from '@dimensiondev/ui/Modal';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { createMemoryHistory, createRouter, RouterProvider } from '@tanstack/react-router';
 import { type Ref, useRef, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import { MainView } from '#/modals/LoginModal/MainView.js';

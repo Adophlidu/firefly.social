@@ -2,6 +2,7 @@
 
 import { Avatar, type AvatarProps } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import type { HTMLProps } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -9,7 +10,6 @@ import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import type { FireflyProfile } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 

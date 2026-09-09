@@ -1,9 +1,9 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { sha256, toHex } from 'viem';
 
-import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { getPublicKeyInHexFromPrivateKey } from '#/providers/farcaster/ed25519.js';
 import type { FarcasterSession } from '#/providers/farcaster/Session.js';
 import type { LensSession } from '#/providers/lens/Session.js';

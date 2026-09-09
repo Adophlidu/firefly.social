@@ -27,10 +27,6 @@ vi.mock('@dimensiondev/assets/more-circle.svg', () => ({ default: () => null }))
 vi.mock('@dimensiondev/assets/sold.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/swap.svg', () => ({ default: () => null }));
 
-vi.mock('@dimensiondev/enums', () => ({
-    NetworkType: { Ethereum: 'ethereum', Solana: 'solana' },
-    Source: { Wallet: 'Wallet' },
-}));
 vi.mock('@dimensiondev/ui/EnsName', () => ({
     EnsName: ({ ens }: { ens: string }) => createElement('span', null, ens),
 }));

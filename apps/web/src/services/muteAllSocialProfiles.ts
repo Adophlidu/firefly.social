@@ -1,9 +1,9 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers';
 import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
-import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
 import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
 import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
 import { getAllPlatformProfileByIdentity } from '#/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';

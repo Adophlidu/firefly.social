@@ -1,11 +1,12 @@
 import { Locale } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 import { getDayjsLocaleName } from '@dimensiondev/utils/dayjsLocale';
+import { resolveLanguageLocale } from '@dimensiondev/utils/resolveLanguageLocale';
 import { i18n as i18nCore, type Messages, setupI18n } from '@lingui/core';
 import { setI18n } from '@lingui/react/server';
 import dayjs from 'dayjs';
 
-import { getLocalFromClientCookies, resolveLanguageLocale } from '#/helpers/getCookies.js';
+import { getLocalFromClientCookies } from '#/helpers/getCookies.js';
 import { logger } from '#/lib/Logger.js';
 import { messages as en } from '#/locales/en/messages.js';
 import { messages as es } from '#/locales/es/messages.js';

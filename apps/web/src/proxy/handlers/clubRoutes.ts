@@ -1,9 +1,9 @@
 import { ChannelTabType } from '@dimensiondev/enums';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { type NextRequest, NextResponse } from 'next/server.js';
 import urlcat from 'urlcat';
 
 import { parseClubUrl } from '#/helpers/parseClubUrl.js';
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 
 export function handleClubRoutes(request: NextRequest, next: () => NextResponse | undefined) {
     const parsedClubUrl = parseClubUrl(request.nextUrl);

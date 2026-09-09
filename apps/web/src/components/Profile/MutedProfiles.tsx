@@ -1,12 +1,12 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { MutedProfileItem } from '#/components/Profile/MutedProfileItem.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
-import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { getBlockedProfiles } from '#/services/getBlockedProfiles.js';
 

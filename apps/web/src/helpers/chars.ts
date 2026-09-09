@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { CharTag, SessionType, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
 
 import {
@@ -11,7 +12,6 @@ import {
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
-import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
 import { addSharerParam } from '#/helpers/sharerUrl.js';
 import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';
 import type { Chars, PromoteLinkChars } from '#/types/chars.js';

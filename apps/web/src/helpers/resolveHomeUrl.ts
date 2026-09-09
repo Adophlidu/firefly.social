@@ -1,9 +1,8 @@
 import type { Source } from '@dimensiondev/enums';
 import { HomeTab, PageRoute } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
 import urlcat from 'urlcat';
-
-import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 
 export function resolveHomeUrl(tab: HomeTab, source: Source) {
     switch (tab) {

@@ -1,9 +1,10 @@
 import { Locale, SiteCookies } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 import { readCookieValue } from '@dimensiondev/utils/readCookie';
+import { resolveLanguageLocale } from '@dimensiondev/utils/resolveLanguageLocale';
 import { cookies, headers } from 'next/headers.js';
 
-import { resolveLanguageLocale, resolveLocale } from '#/helpers/resolveLocale.js';
+import { resolveLocale } from '#/helpers/resolveLocale.js';
 
 export function getClientCookies(name: SiteCookies) {
     return readCookieValue(bom.document?.cookie ?? '', name);

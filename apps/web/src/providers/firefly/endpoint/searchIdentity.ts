@@ -1,11 +1,11 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource, SourceInURL } from '@dimensiondev/enums';
 import { createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers';
 import { uniq } from 'lodash-es';
 import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
-import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { SearchProfileResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

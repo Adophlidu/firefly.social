@@ -28,5 +28,5 @@
     },
     "include": ["src/**/*"],
     "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.spec.ts"],
-    "references": [{ "path": "../constants" }, { "path": "../enums" }]
+    "references": [{ "path": "../constants" }, { "path": "../enums" }, { "path": "../utils" }]
 }

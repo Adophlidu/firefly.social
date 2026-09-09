@@ -24,6 +24,11 @@
             "types": "./dist/computed.d.ts",
             "import": "./dist/computed.js",
             "require": "./dist/computed.cjs"
+        },
+        "./geoblock": {
+            "types": "./dist/geoblock.d.ts",
+            "import": "./dist/geoblock.js",
+            "require": "./dist/geoblock.cjs"
         }
     },
     "dependencies": {
