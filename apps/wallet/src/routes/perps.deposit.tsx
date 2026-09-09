@@ -41,6 +41,7 @@ import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 export const Route = createFileRoute('/perps/deposit')({
     component: PerpsDepositPage,
@@ -118,6 +119,7 @@ function PerpsDepositClient() {
         depositToken,
         amount,
         quote: isSameToken ? null : quote,
+        freeGasTxType: FreeGasTxType.TokenTransfer,
     });
     const { isInsufficientGas: isTransferGasInsufficient, isLoading: isTransferGasLoading } =
         useCheckGasForPerpsArbUsdcDeposit({
@@ -186,7 +188,7 @@ function PerpsDepositClient() {
     const isReceiveAmountLoading = isSameToken ? false : isQuoteLoading;
     const routeFromSymbol = isSameToken ? 'Arbitrum USDC' : depositToken?.symbol;
     const handleSubmit = async () => {
-        if (isSubmittingRef.current || isPending || !depositToken || !embeddedAddress) return;
+        if (disabled || isSubmittingRef.current || isPending || !depositToken || !embeddedAddress) return;
 
         isSubmittingRef.current = true;
 

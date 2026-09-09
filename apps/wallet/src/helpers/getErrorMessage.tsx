@@ -1,6 +1,7 @@
-import { AbortError } from '@dimensiondev/utils/error';
+import { AbortError, UserRejectionError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
+import { InsufficientFundsError, UserRejectedRequestError } from 'viem';
 
 import { InsufficientGasError } from '#/constants/error.js';
 
@@ -57,9 +58,10 @@ const ERROR_HANDLERS: ErrorHandler[] = [
         id: 'insufficient-gas',
         test: (error, details) =>
             InsufficientGasError.is(error) ||
-            /insufficient\s+gas/i.test(details) ||
-            /insufficient\s+funds/i.test(details) ||
-            /gas\s+required\s+exceeds\s+allowance/i.test(details) ||
+            error instanceof InsufficientFundsError ||
+            /insufficient\s+(gas|funds)|gas\s+required\s+exceeds\s+allowance/i.test(
+                getErrorMessage(error, { firstLineOnly: false }),
+            ) ||
             /intrinsic gas too low/i.test(details) ||
             /out of gas/i.test(details) ||
             /gas\s+limit/i.test(details) ||
@@ -85,7 +87,11 @@ const ERROR_HANDLERS: ErrorHandler[] = [
     },
     {
         id: 'user-rejected',
-        test: (_error, details) => /user rejected|rejected the request|denied transaction|canceled/i.test(details),
+        test: (error, details) =>
+            error instanceof UserRejectionError ||
+            error instanceof UserRejectedRequestError ||
+            (typeof error === 'object' && error !== null && 'code' in error && error.code === 4001) ||
+            /user (rejected|denied)|rejected the request|denied transaction|^(cancelled|canceled)$/i.test(details),
         renderMessage: () => <Trans>Transaction was rejected.</Trans>,
     },
     {
@@ -131,9 +137,23 @@ const ERROR_HANDLERS: ErrorHandler[] = [
 
 export function getUserFacingErrorMessage(error: unknown): UserFacingError {
     const details = getErrorMessage(error);
-    const matched = ERROR_HANDLERS.find((h) => h.test(error, details));
-    if (matched) {
-        return { id: matched.id, message: matched.renderMessage(error, details), details };
+    const causes: unknown[] = [];
+    let cause = error;
+    while (cause !== undefined && !causes.includes(cause)) {
+        causes.push(cause);
+        cause = typeof cause === 'object' && cause !== null && 'cause' in cause ? cause.cause : undefined;
     }
+
+    for (const handler of ERROR_HANDLERS) {
+        const matched = causes.find((item) => handler.test(item, getErrorMessage(item)));
+        if (matched !== undefined) {
+            return {
+                id: handler.id,
+                message: handler.renderMessage(matched, getErrorMessage(matched)),
+                details,
+            };
+        }
+    }
+
     return { id: 'unknown', message: <Trans>Something went wrong.</Trans>, details };
 }

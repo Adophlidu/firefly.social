@@ -65,6 +65,7 @@ export interface SwapExecutionError {
 }
 
 function classifySwapExecutionError(error: unknown): SwapExecutionErrorCode {
+    if (getUserFacingErrorMessage(error).id === 'user-rejected') return SwapExecutionErrorCode.UserRejected;
     if (!(error instanceof Error)) return SwapExecutionErrorCode.Failed;
     const normalizedMessage = error.message.toLowerCase();
     if (normalizedMessage.includes('quote') && normalizedMessage.includes('changed')) {
@@ -72,13 +73,6 @@ function classifySwapExecutionError(error: unknown): SwapExecutionErrorCode {
     }
     if (normalizedMessage.includes('quote') && normalizedMessage.includes('expired')) {
         return SwapExecutionErrorCode.QuoteExpired;
-    }
-    if (
-        normalizedMessage.includes('rejected') ||
-        normalizedMessage.includes('denied') ||
-        normalizedMessage.includes('cancelled')
-    ) {
-        return SwapExecutionErrorCode.UserRejected;
     }
     return SwapExecutionErrorCode.Failed;
 }

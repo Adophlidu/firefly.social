@@ -29,9 +29,14 @@ export function useCheckGasForPerpsArbUsdcDeposit({ amount, walletAddress, enabl
         return bn.isFinite() && bn.gt(0);
     }, [amount]);
 
-    const { data: feeInfo, isLoading: isEstimatingGas } = useQuery({
+    const {
+        data: feeInfo,
+        error,
+        isLoading: isEstimatingGas,
+    } = useQuery({
         queryKey: ['perps-deposit-gas-fee', embedded, amount],
         staleTime: 60_000,
+        retry: 0,
         enabled: enabled && Boolean(embedded && amountPositive),
         queryFn: async () => {
             const parsedValue = parseUnits(amount, ARBITRUM_USDC_DECIMALS);
@@ -53,7 +58,7 @@ export function useCheckGasForPerpsArbUsdcDeposit({ amount, walletAddress, enabl
         },
     });
 
-    const hasEnoughEth = feeInfo ? feeInfo.nativeBalanceWei >= feeInfo.feeWei : true;
+    const hasEnoughEth = !feeInfo || !!error || feeInfo.nativeBalanceWei >= feeInfo.feeWei;
 
     const { data: freeGasEligible, isLoading: isFreeGasLoading } = useQuery({
         queryKey: ['perps-deposit-free-gas-check', chainId, embedded],

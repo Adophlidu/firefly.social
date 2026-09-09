@@ -20,6 +20,7 @@ import {
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { config } from '../../src/configs/wagmiClient.js';
+import { toastLoading } from '../../src/helpers/toastLoading.js';
 import { SwapExecutionErrorCode, useSwapExecuteCore } from '../../src/hooks/swap/useSwapExecuteCore.js';
 import { getStockSwapQuoteQueryKey, useSwapQuoteCore } from '../../src/hooks/swap/useSwapQuoteCore.js';
 import type { SwapEndpoint } from '../../src/providers/swap/swapEndpoint.js';
@@ -73,12 +74,6 @@ vi.mock('wagmi/actions', () => ({
 }));
 vi.mock('#/connectors/PrivySolanaWalletAdapter.js', () => ({ privySolanaProvider: {} }));
 vi.mock('#/helpers/freeGas/tryFreeGasTransaction.js', () => ({ tryFreeGasTransaction: vi.fn() }));
-vi.mock('#/helpers/getErrorMessage.js', () => ({
-    getUserFacingErrorMessage: (error: unknown) => ({
-        message: error instanceof Error ? error.message : String(error),
-        details: error instanceof Error ? error.message : String(error),
-    }),
-}));
 vi.mock('#/helpers/resolveEvmConnector.js', () => ({
     switchEvmConnectorChain: mocks.switchEvmConnectorChain,
 }));
@@ -523,6 +518,25 @@ describe('useSwapExecuteCore stock execution', () => {
         expect(endpoint.createStockOrder).not.toHaveBeenCalled();
         expect(callbacks.onFromAmountChange).not.toHaveBeenCalled();
         expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.UserRejected);
+    });
+
+    it('reports a gas shortfall as a failure even when the provider says rejected', async () => {
+        const endpoint = createEndpoint();
+        const quote = createQuote({ mode: 'INTENT', quoteId: 'quote-1', signData: createSignData() });
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(quote);
+        mocks.walletRequest.mockRejectedValue(
+            new Error('Transaction rejected: insufficient funds for gas * price + value'),
+        );
+        mocks.endpoint = endpoint;
+        const callbacks = createCallbacks();
+        await renderHook(callbacks);
+
+        await execute();
+
+        expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.Failed);
+        expect(toast.error).toHaveBeenCalled();
+        expect(toastLoading).not.toHaveBeenCalledWith('User rejected', expect.anything());
+        expect(callbacks.onFromAmountChange).not.toHaveBeenCalled();
     });
 
     it('creates, signs, and confirms a Solana stock transaction', async () => {
