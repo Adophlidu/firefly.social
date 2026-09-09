@@ -75,12 +75,6 @@ export const SportEventDetailContent = memo(function SportEventDetailContent({
                 eventSlug={eventSlug}
                 eventTitle={event.title}
             />
-            <PredictionBaseInfoTabContent
-                showResolution={showResolution}
-                platform={event.platform}
-                eventSlug={eventSlug}
-                eventTitle={event.title}
-            />
             {/* Context-driven — reads the live-price-overlaid mergedEvent from the provider, so the
                 FW-8151 leading-market pick matches what the page's buy buttons render. */}
             <PredictionEventWalletContextSetter />

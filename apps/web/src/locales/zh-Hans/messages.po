@@ -4680,9 +4680,6 @@ msgstr "贴纸"
 msgid "Estimated cost"
 msgstr "预估成本"
 
-msgid "{homeLabel} holders"
-msgstr "{homeLabel} 持有者"
-
 msgid "No trade records"
 msgstr "暂无交易记录"
 
@@ -4862,9 +4859,6 @@ msgstr "减仓"
 #. js-lingui-explicit-id
 msgid "perps.feed.action.reversed"
 msgstr "反转"
-
-msgid "{awayLabel} holders"
-msgstr "{awayLabel} 持有者"
 
 msgid "ALL"
 msgstr "全部"
@@ -5094,9 +5088,6 @@ msgstr "新闻"
 
 msgid "Truth Social"
 msgstr "Truth Social"
-
-msgid "Version {versionNumber}"
-msgstr "版本 {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "关联钱包"
@@ -6371,9 +6362,6 @@ msgstr "选择代币"
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} 份"
-
-msgid "Latest"
-msgstr "最新"
 
 msgid "Members"
 msgstr "成员"

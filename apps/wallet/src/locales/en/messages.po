@@ -590,9 +590,6 @@ msgstr "Order placed"
 msgid "Failed to place buy order. "
 msgstr "Failed to place buy order. "
 
-msgid "Draft"
-msgstr "Draft"
-
 msgid "Domain"
 msgstr "Domain"
 
@@ -1580,9 +1577,6 @@ msgstr "Trading Activities"
 
 msgid "Lost"
 msgstr "Lost"
-
-msgid "Clear"
-msgstr "Clear"
 
 msgid "Revoked"
 msgstr "Revoked"

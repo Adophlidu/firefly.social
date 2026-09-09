@@ -4711,9 +4711,6 @@ msgstr "Stickers"
 msgid "Estimated cost"
 msgstr "Estimated cost"
 
-msgid "{homeLabel} holders"
-msgstr "{homeLabel} holders"
-
 msgid "No trade records"
 msgstr "No trade records"
 
@@ -4893,9 +4890,6 @@ msgstr "Reduced"
 #. js-lingui-explicit-id
 msgid "perps.feed.action.reversed"
 msgstr "Reversed"
-
-msgid "{awayLabel} holders"
-msgstr "{awayLabel} holders"
 
 msgid "ALL"
 msgstr "ALL"
@@ -5128,9 +5122,6 @@ msgstr "News"
 
 msgid "Truth Social"
 msgstr "Truth Social"
-
-msgid "Version {versionNumber}"
-msgstr "Version {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "Associated wallets"
@@ -6408,9 +6399,6 @@ msgstr "Select Token"
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} shares"
-
-msgid "Latest"
-msgstr "Latest"
 
 msgid "Members"
 msgstr "Members"

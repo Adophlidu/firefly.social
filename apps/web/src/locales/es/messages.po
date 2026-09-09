@@ -4712,9 +4712,6 @@ msgstr "Pegatinas"
 msgid "Estimated cost"
 msgstr "Costo estimado"
 
-msgid "{homeLabel} holders"
-msgstr "Poseedores de {homeLabel}"
-
 msgid "No trade records"
 msgstr "No hay registros de operaciones"
 
@@ -4894,9 +4891,6 @@ msgstr "Reducido"
 #. js-lingui-explicit-id
 msgid "perps.feed.action.reversed"
 msgstr "Invertido"
-
-msgid "{awayLabel} holders"
-msgstr "tenedores de {awayLabel}"
 
 msgid "ALL"
 msgstr "TODOS"
@@ -5129,9 +5123,6 @@ msgstr "Noticias"
 
 msgid "Truth Social"
 msgstr "Truth Social"
-
-msgid "Version {versionNumber}"
-msgstr "Versión {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "Carteras asociadas"
@@ -6409,9 +6400,6 @@ msgstr "Seleccionar Token"
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} acciones"
-
-msgid "Latest"
-msgstr "Más reciente"
 
 msgid "Members"
 msgstr "Miembros"

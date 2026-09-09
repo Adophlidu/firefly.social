@@ -4680,9 +4680,6 @@ msgstr "ステッカー"
 msgid "Estimated cost"
 msgstr "推定コスト"
 
-msgid "{homeLabel} holders"
-msgstr "{homeLabel} 保有者"
-
 msgid "No trade records"
 msgstr "取引記録がありません"
 
@@ -4862,9 +4859,6 @@ msgstr "減少"
 #. js-lingui-explicit-id
 msgid "perps.feed.action.reversed"
 msgstr "反転"
-
-msgid "{awayLabel} holders"
-msgstr "{awayLabel} 保有者"
 
 msgid "ALL"
 msgstr "すべて"
@@ -5094,9 +5088,6 @@ msgstr "ニュース"
 
 msgid "Truth Social"
 msgstr "Truth Social"
-
-msgid "Version {versionNumber}"
-msgstr "バージョン {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "関連ウォレット"
@@ -6371,9 +6362,6 @@ msgstr "トークンを選択"
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} シェア"
-
-msgid "Latest"
-msgstr "最新"
 
 msgid "Members"
 msgstr "メンバー"

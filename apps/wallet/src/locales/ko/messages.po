@@ -590,9 +590,6 @@ msgstr "주문 완료"
 msgid "Failed to place buy order. "
 msgstr "매수 주문 실패. "
 
-msgid "Draft"
-msgstr "임시저장"
-
 msgid "Domain"
 msgstr "도메인"
 
@@ -1580,9 +1577,6 @@ msgstr "거래 활동"
 
 msgid "Lost"
 msgstr "손실"
-
-msgid "Clear"
-msgstr "지우기"
 
 msgid "Revoked"
 msgstr "취소됨"

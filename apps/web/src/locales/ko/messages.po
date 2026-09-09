@@ -4680,9 +4680,6 @@ msgstr "스티커"
 msgid "Estimated cost"
 msgstr "예상 비용"
 
-msgid "{homeLabel} holders"
-msgstr "{homeLabel} 보유자"
-
 msgid "No trade records"
 msgstr "거래 기록 없음"
 
@@ -4862,9 +4859,6 @@ msgstr "감소됨"
 #. js-lingui-explicit-id
 msgid "perps.feed.action.reversed"
 msgstr "반전됨"
-
-msgid "{awayLabel} holders"
-msgstr "{awayLabel} 보유자"
 
 msgid "ALL"
 msgstr "전체"
@@ -5094,9 +5088,6 @@ msgstr "뉴스"
 
 msgid "Truth Social"
 msgstr "Truth Social"
-
-msgid "Version {versionNumber}"
-msgstr "버전 {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "연결된 지갑"
@@ -6371,9 +6362,6 @@ msgstr "토큰 선택"
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0}주"
-
-msgid "Latest"
-msgstr "최신"
 
 msgid "Members"
 msgstr "멤버"

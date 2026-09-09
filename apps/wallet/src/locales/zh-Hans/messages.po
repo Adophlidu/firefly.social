@@ -590,9 +590,6 @@ msgstr "下单成功"
 msgid "Failed to place buy order. "
 msgstr "下单买入失败。"
 
-msgid "Draft"
-msgstr "草稿"
-
 msgid "Domain"
 msgstr "域名"
 
@@ -1580,9 +1577,6 @@ msgstr "交易活动"
 
 msgid "Lost"
 msgstr "亏损"
-
-msgid "Clear"
-msgstr "清除"
 
 msgid "Revoked"
 msgstr "已撤销授权"

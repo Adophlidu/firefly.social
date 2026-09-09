@@ -590,9 +590,6 @@ msgstr "注文しました"
 msgid "Failed to place buy order. "
 msgstr "買い注文の発注に失敗しました。"
 
-msgid "Draft"
-msgstr "下書き"
-
 msgid "Domain"
 msgstr "ドメイン"
 
@@ -1580,9 +1577,6 @@ msgstr "取引履歴"
 
 msgid "Lost"
 msgstr "損失"
-
-msgid "Clear"
-msgstr "クリア"
 
 msgid "Revoked"
 msgstr "取り消し済み"
