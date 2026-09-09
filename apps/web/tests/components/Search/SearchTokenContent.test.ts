@@ -1,10 +1,13 @@
 /// @vitest-environment jsdom
 
 import { TokenPlatformType } from '@dimensiondev/enums';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { QueryClient } from '@tanstack/react-query';
 import { createElement, Suspense, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
 import { SearchTokenContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchTokenContent.js';
 import { findRWATokensByStockCandidates, searchRWATokens } from '#/providers/firefly/endpoint/searchRWATokens.js';
@@ -19,7 +22,7 @@ vi.mock('@dimensiondev/ui/Empty', () => ({ Empty: () => createElement('span', nu
 vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({
     NoResultsFallback: ({ message }: { message: ReactNode }) => createElement('div', null, message),
 }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('next/navigation.js', () => ({ redirect: vi.fn() }));
 vi.mock('#/components/Search/SearchTokenResults.js', () => ({
     SearchTokenResults: ({ groups }: { groups: { rwa: unknown[]; coins: unknown[]; dex: unknown[] } }) =>
@@ -58,9 +61,15 @@ afterEach(() => {
     cleanup();
 });
 
+function renderSearchTokenContent(queryClient: QueryClient) {
+    return render(createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)), {
+        wrapper: createQueryClientWrapper(queryClient),
+    });
+}
+
 describe('SearchTokenContent', () => {
     test('does not reuse the suggestion-list array cache for grouped token results', async () => {
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+        const queryClient = createTestQueryClient();
         queryClient.setQueryData(['search-tokens', 'AAPL'], [{ symbol: 'AAPL' }]);
         vi.mocked(searchTokensBulk).mockResolvedValue([]);
         vi.mocked(searchRWATokens).mockResolvedValue([
@@ -76,13 +85,7 @@ describe('SearchTokenContent', () => {
             },
         ]);
 
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        renderSearchTokenContent(queryClient);
 
         await waitFor(() => expect(screen.getByText('stock-results:1')).toBeTruthy());
         expect(searchTokensBulk).toHaveBeenCalledWith('AAPL', true);
@@ -114,14 +117,8 @@ describe('SearchTokenContent', () => {
         vi.mocked(searchRWATokens).mockResolvedValue([]);
         vi.mocked(findRWATokensByStockCandidates).mockResolvedValue(exactRWATokens);
 
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        const queryClient = createTestQueryClient();
+        renderSearchTokenContent(queryClient);
 
         await waitFor(() => expect(screen.getByText('stock-results:9')).toBeTruthy());
         expect(searchTokensBulk).toHaveBeenCalledWith('Apple', true);
@@ -147,14 +144,8 @@ describe('SearchTokenContent', () => {
         vi.mocked(searchRWATokens).mockResolvedValue([]);
         vi.mocked(findRWATokensByStockCandidates).mockRejectedValue(new Error('exact RWA lookup unavailable'));
 
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        const queryClient = createTestQueryClient();
+        renderSearchTokenContent(queryClient);
 
         await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
         expect(screen.getByRole('alert').textContent).toContain('Some search results could not be loaded.');
@@ -162,7 +153,7 @@ describe('SearchTokenContent', () => {
     });
 
     test('keeps partial results visible and offers to retry a failed source', async () => {
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+        const queryClient = createTestQueryClient();
         vi.mocked(searchTokensBulk).mockRejectedValue(new Error('coin search unavailable'));
         vi.mocked(searchRWATokens).mockResolvedValue([
             {
@@ -174,13 +165,7 @@ describe('SearchTokenContent', () => {
             },
         ]);
 
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        renderSearchTokenContent(queryClient);
 
         await waitFor(() => expect(screen.getByText('stock-results:1')).toBeTruthy());
         expect(screen.getByRole('alert').textContent).toContain('Some search results could not be loaded.');
@@ -260,14 +245,8 @@ describe('SearchTokenContent', () => {
             },
         ]);
 
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        const queryClient = createTestQueryClient();
+        renderSearchTokenContent(queryClient);
 
         const results = await screen.findByTestId('search-token-results');
         expect(results.getAttribute('data-rwa-count')).toBe('1');
@@ -299,14 +278,8 @@ describe('SearchTokenContent', () => {
         ]);
         vi.mocked(searchRWATokens).mockResolvedValue([]);
 
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        const queryClient = createTestQueryClient();
+        renderSearchTokenContent(queryClient);
 
         await waitFor(() => expect(screen.getByText('empty')).toBeTruthy());
         expect(screen.queryByTestId('search-token-results')).toBeNull();
@@ -330,14 +303,8 @@ describe('SearchTokenContent', () => {
         ]);
         vi.mocked(searchRWATokens).mockRejectedValue(new Error('stock search unavailable'));
 
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        const queryClient = createTestQueryClient();
+        renderSearchTokenContent(queryClient);
 
         await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
         expect(screen.getByRole('alert').textContent).toContain('Some search results could not be loaded.');
@@ -345,19 +312,13 @@ describe('SearchTokenContent', () => {
     });
 
     test('shows a retryable error instead of no results when both sources fail', async () => {
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+        const queryClient = createTestQueryClient();
         vi.mocked(searchTokensBulk).mockRejectedValue(new Error('coin search unavailable'));
         vi.mocked(searchRWATokens)
             .mockRejectedValueOnce(new Error('stock search unavailable'))
             .mockResolvedValueOnce([]);
 
-        render(
-            createElement(
-                QueryClientProvider,
-                { client: queryClient },
-                createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)),
-            ),
-        );
+        renderSearchTokenContent(queryClient);
 
         await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
         expect(screen.getByRole('alert').textContent).toContain('Search results could not be loaded.');

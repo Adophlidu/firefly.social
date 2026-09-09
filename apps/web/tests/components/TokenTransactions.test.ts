@@ -13,6 +13,9 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { createTestIdComponent } from '@tests/fixtures/components.js';
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+
 import { Transactions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Transactions.js';
 
 // Per-test knobs. tx drives the active subcategory (mirrors the `?tx=` search param).
@@ -35,13 +38,9 @@ vi.mock('#/components/Swap/SwapTimeline.js', () => ({
 // foxact's noSSR() only bails when `window` is undefined, so in jsdom the wrapped and unwrapped
 // paths would render identically. Wrap children in a marker so we can assert the SwapTimeline
 // branches routed through NoSSR (client-only) — i.e. the server never executes them.
-vi.mock('#/components/NoSSR.js', () => ({
-    NoSSR: ({ children }: { children: ReactNode }) => createElement('div', { 'data-testid': 'no-ssr' }, children),
-}));
+vi.mock('#/components/NoSSR.js', () => ({ NoSSR: createTestIdComponent('no-ssr') }));
 
-vi.mock('#/components/NotLoginFallback.js', () => ({
-    NotLoginFallback: () => createElement('div', { 'data-testid': 'not-login-fallback' }),
-}));
+vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: createTestIdComponent('not-login-fallback') }));
 
 vi.mock('@dimensiondev/ui/Avatar', () => ({
     Avatar: () => createElement('div', { 'data-testid': 'avatar' }),
@@ -81,7 +80,7 @@ vi.mock('#/helpers/swapActivityToTradeRecord.js', () => ({
 }));
 
 vi.mock('@lingui/core/macro', () => ({ t: (strings: TemplateStringsArray) => strings[0] }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: ReactNode }) => children }));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
 function setSearchParam(tx: string | null) {
     searchParamsMock.mockReturnValue(new URLSearchParams(tx ? `tx=${tx}` : ''));

@@ -2,10 +2,12 @@
 
 import { MediaSource } from '@dimensiondev/enums';
 import type { GifPickerProps } from '@dimensiondev/ui/GifPicker';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, waitFor } from '@testing-library/react';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
+import { createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
 import { KlipyGifPicker } from '#/components/Gif/KlipyGifPicker.js';
 import { fetchKlipyGifs } from '#/services/fetchKlipyGifs.js';
@@ -42,7 +44,7 @@ function createGif(id: string): PickedGif {
 }
 
 function renderPicker(onSelected: (gif: PickedGif) => boolean) {
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const client = createTestQueryClient();
     render(
         createElement(
             QueryClientProvider,

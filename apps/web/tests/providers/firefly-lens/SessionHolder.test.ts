@@ -1,6 +1,8 @@
 import { SessionType } from '@dimensiondev/enums';
 import { beforeEach, expect, test, vi } from 'vitest';
 
+import { createLensLikeSession } from '@tests/fixtures/lensAccount.js';
+
 const mocks = vi.hoisted(() => ({
     createFireflyLensSessionClient: vi.fn(),
     ensureLensResult: vi.fn(async (result) => result),
@@ -34,16 +36,7 @@ import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
 import { fireflyLensSessionHolder } from '#/providers/firefly-lens/SessionHolder.js';
 
 function createSession(profileId: string): FireflyLensSession {
-    return {
-        createdAt: 0,
-        expiresAt: Number.POSITIVE_INFINITY,
-        parent: null,
-        profileId,
-        refreshToken: `refresh-${profileId}`,
-        serialize: vi.fn(() => profileId),
-        token: `token-${profileId}`,
-        type: SessionType.FireflyLens,
-    } as unknown as FireflyLensSession;
+    return createLensLikeSession<FireflyLensSession>(profileId, SessionType.FireflyLens);
 }
 
 beforeEach(() => {

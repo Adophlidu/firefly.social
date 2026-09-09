@@ -5,6 +5,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+
 import { SearchTokenResults } from '#/components/Search/SearchTokenResults.js';
 import type { TokenSearchGroups } from '#/helpers/resolveTokenSearchGroups.js';
 
@@ -12,7 +14,7 @@ vi.mock('@dimensiondev/ui/Empty', () => ({ Empty: () => createElement('span', nu
 vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({
     NoResultsFallback: ({ message }: { message: ReactNode }) => createElement('div', null, message),
 }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('#/components/Search/SearchableRWATokenItem.js', () => ({
     SearchableRWATokenItem: () => createElement('div', null, 'stock-row'),
 }));

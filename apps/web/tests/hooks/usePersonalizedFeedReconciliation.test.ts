@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
 import { usePersonalizedFeedReconciliation } from '#/hooks/usePersonalizedFeedReconciliation.js';
 
@@ -12,9 +12,8 @@ afterEach(cleanup);
 
 describe('usePersonalizedFeedReconciliation', () => {
     test('blocks pagination until a personalized first page replaces the anonymous pages', async () => {
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        const wrapper = ({ children }: { children: ReactNode }) =>
-            createElement(QueryClientProvider, { client: queryClient }, children);
+        const queryClient = createTestQueryClient();
+        const wrapper = createQueryClientWrapper(queryClient);
         const feedQueryKey = ['feed', 'viewer'];
         const refreshQueryKey = ['feed', 'viewer-refresh'];
         const firstPage = createPageable(['anonymous-first'], createIndicator());
@@ -51,9 +50,8 @@ describe('usePersonalizedFeedReconciliation', () => {
     });
 
     test('settles in anonymous mode when first-page reconciliation fails', async () => {
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        const wrapper = ({ children }: { children: ReactNode }) =>
-            createElement(QueryClientProvider, { client: queryClient }, children);
+        const queryClient = createTestQueryClient();
+        const wrapper = createQueryClientWrapper(queryClient);
         const feedQueryKey = ['feed', 'viewer'];
         const anonymousData = {
             pageParams: [''],

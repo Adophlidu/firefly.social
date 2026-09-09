@@ -4,6 +4,10 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { NullComponent } from '@tests/fixtures/components.js';
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+import { createSwapActivity } from '@tests/fixtures/swapActivity.js';
+
 import { SwapTimeline } from '#/components/Swap/SwapTimeline.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 
@@ -25,7 +29,7 @@ vi.mock('@bprogress/next', () => ({
     useRouter: () => ({ push: vi.fn() }),
 }));
 vi.mock('@tanstack/react-query', () => ({ useSuspenseInfiniteQuery }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: ReactNode }) => children }));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
 vi.mock('#/components/ListInPage.js', () => ({
     ListInPage: ({
@@ -43,7 +47,7 @@ vi.mock('#/components/ListInPage.js', () => ({
             ),
         ),
 }));
-vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: () => null }));
+vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: NullComponent }));
 vi.mock('#/components/Swap/SwapActivityItem.js', () => ({
     SwapActivityItem: ({
         activity,
@@ -79,27 +83,7 @@ vi.mock('#/store/useTransactionsStore.js', () => ({
 }));
 
 function createActivity(hash: string): SwapActivity {
-    return {
-        owner: '0x1111111111111111111111111111111111111111',
-        chain_id: 1,
-        tx_status: 'success',
-        error_msg: '',
-        hash,
-        router_address: '',
-        dex_name: '',
-        dex_logo: '',
-        timestamp: '1',
-        block_number: '1',
-        from_token: null,
-        to_token: null,
-        source: '',
-        like_count: 0,
-        is_like: false,
-        is_repost: false,
-        is_cross_chain: false,
-        repost_count: 0,
-        followingSources: [],
-    };
+    return createSwapActivity({ hash });
 }
 
 beforeEach(() => {

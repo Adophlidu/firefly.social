@@ -5,6 +5,8 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { NullComponent } from '@tests/fixtures/components.js';
+
 const { fireflyStore, getFollowingTransactions, state, useMultiInfiniteQueryPageable, usePersistHydrated } = vi.hoisted(
     () => {
         const state = {
@@ -26,9 +28,9 @@ const { fireflyStore, getFollowingTransactions, state, useMultiInfiniteQueryPage
 );
 
 vi.mock('@dimensiondev/hooks/useMultiInfiniteQueryPageable', () => ({ useMultiInfiniteQueryPageable }));
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: () => null }));
-vi.mock('#/components/ListInPage.js', () => ({ ListInPage: () => null }));
-vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: () => null }));
+vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: NullComponent }));
+vi.mock('#/components/ListInPage.js', () => ({ ListInPage: NullComponent }));
+vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: NullComponent }));
 vi.mock('#/components/Transactions/getTransactions.js', () => ({ getFollowingTransactions }));
 vi.mock('#/components/Transactions/getTransactionsItemContent.js', () => ({
     getTransactionsItemContent: vi.fn(),

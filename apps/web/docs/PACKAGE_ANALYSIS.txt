@@ -3,7 +3,7 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2086
+Total packages: 2073
 Packages with multiple versions: 289
 
 Legend:
@@ -683,15 +683,7 @@ Packages with Single Version
  @oozcitak/infra@2.0.2
  @oozcitak/url@3.0.0
  @oozcitak/util@10.0.0
-*@opentelemetry/api@1.9.1
- @opentelemetry/api-logs@0.219.0
- @opentelemetry/core@2.8.0
- @opentelemetry/instrumentation@0.219.0
- @opentelemetry/resources@2.8.0
- @opentelemetry/sdk-logs@0.219.0
- @opentelemetry/sdk-metrics@2.8.0
- @opentelemetry/sdk-trace-base@2.8.0
- @opentelemetry/semantic-conventions@1.43.0
+ @opentelemetry/api@1.9.1
  @oxc-minify/binding-android-arm-eabi@0.110.0
  @oxc-minify/binding-android-arm64@0.110.0
  @oxc-minify/binding-darwin-arm64@0.110.0
@@ -1117,7 +1109,6 @@ Packages with Single Version
 *@vercel/analytics@2.0.1
  @vercel/kv@1.0.1
  @vercel/oidc@3.2.0
-*@vercel/otel@2.1.3
 *@vercel/speed-insights@2.0.0
  @vitejs/plugin-react@5.2.0
  @vitest/expect@3.2.7
@@ -1262,7 +1253,6 @@ Packages with Single Version
  chrome-trace-event@1.0.4
  ci-info@4.4.0
  cipher-base@1.0.7
- cjs-module-lexer@2.2.0
  class-variance-authority@0.7.1
  cldr-core@45.0.0
  clean-regexp@1.0.0
@@ -1498,7 +1488,6 @@ Packages with Single Version
  immediate@3.0.6
 *immer@10.2.0
  import-fresh@3.3.1
- import-in-the-middle@3.3.3
  import-without-cache@0.3.3
  imurmurhash@0.1.4
  incur@0.3.25
@@ -1696,7 +1685,6 @@ Packages with Single Version
  minimist@1.2.8
  minipass@7.1.3
  mipd@0.0.7
- module-details-from-path@1.0.4
  moo@0.5.3
  motion@12.40.0
  motion-dom@12.40.0
@@ -1867,7 +1855,6 @@ Packages with Single Version
  remark-stringify@11.0.0
  require-directory@2.1.1
  require-from-string@2.0.2
- require-in-the-middle@8.0.1
  require-main-filename@2.0.0
  resize-observer-polyfill@1.5.1
  resolve-from@4.0.0

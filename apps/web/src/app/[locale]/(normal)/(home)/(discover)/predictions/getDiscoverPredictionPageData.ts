@@ -24,7 +24,9 @@ function stripPredictionViewerState(activity: BetsActivity): BetsActivity {
     };
 }
 
-async function getCachedDiscoverPredictionPageData(locale: Locale): Promise<HomeFeedSeed<DiscoverPredictionInitialData>> {
+async function getCachedDiscoverPredictionPageData(
+    locale: Locale,
+): Promise<HomeFeedSeed<DiscoverPredictionInitialData>> {
     'use cache';
 
     const indicator = createIndicator(undefined, '', HOME_PREDICTION_PAGE_SIZE);

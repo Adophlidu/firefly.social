@@ -5,15 +5,15 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { createTestIdComponent } from '@tests/fixtures/components.js';
+
 const state = vi.hoisted(() => ({
     hydrated: false,
     session: null as null | { profileId: string },
     status: undefined as unknown as AsyncStatus,
 }));
 
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({
-    FollowingFeedSkeleton: () => createElement('div', { 'data-testid': 'skeleton' }),
-}));
+vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: createTestIdComponent('skeleton') }));
 vi.mock('#/components/HomeSessionRecovery.js', () => ({
     HomeSessionRecovery: () => createElement('div', { 'data-testid': 'recovery' }),
 }));

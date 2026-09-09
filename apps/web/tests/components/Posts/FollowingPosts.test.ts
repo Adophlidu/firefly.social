@@ -5,6 +5,8 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { NullComponent } from '@tests/fixtures/components.js';
+
 const { discoverPostsById, fallbacks, state, stores, useMultiInfiniteQueryPageable } = vi.hoisted(() => {
     const store = (key: string, source: string) => ({
         key,
@@ -40,8 +42,8 @@ const { discoverPostsById, fallbacks, state, stores, useMultiInfiniteQueryPageab
 });
 
 vi.mock('@dimensiondev/hooks/useMultiInfiniteQueryPageable', () => ({ useMultiInfiniteQueryPageable }));
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: () => null }));
-vi.mock('#/components/ListInPage.js', () => ({ ListInPage: () => null }));
+vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: NullComponent }));
+vi.mock('#/components/ListInPage.js', () => ({ ListInPage: NullComponent }));
 vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: fallbacks.notLogin }));
 vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({ NoResultsFallback: fallbacks.noResults }));
 vi.mock('#/components/VirtualList/getPostItemContent.js', () => ({ getPostItemContent: vi.fn() }));

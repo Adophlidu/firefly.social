@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
+import { createSwapActivity } from '@tests/fixtures/swapActivity.js';
+
 import { swapActivityToTradeRecord } from '#/helpers/swapActivityToTradeRecord.js';
 import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 
@@ -18,29 +20,14 @@ function createToken(address: string, symbol: string): SwapToken {
 }
 
 function createActivity(overrides: Partial<SwapActivity> = {}): SwapActivity {
-    return {
-        owner: '0x1111111111111111111111111111111111111111',
-        chain_id: 1,
-        tx_status: 'success',
-        error_msg: '',
-        hash: '0xhash',
-        router_address: '',
+    return createSwapActivity({
         dex_name: 'Uniswap',
-        dex_logo: '',
-        timestamp: '1',
-        block_number: '1',
         from_token: createToken('0xsame', 'FROM'),
         to_token: createToken('0xsame', 'TO'),
-        source: '',
-        like_count: 0,
-        is_like: false,
-        is_repost: false,
         is_cross_chain: true,
-        repost_count: 0,
         to_chain_id: 137,
-        followingSources: [],
         ...overrides,
-    };
+    });
 }
 
 describe('swapActivityToTradeRecord', () => {

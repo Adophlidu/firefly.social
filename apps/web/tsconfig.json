@@ -22,7 +22,11 @@
                 "name": "next"
             }
         ],
-        "lib": ["ES2024", "DOM", "DOM.Iterable", "DOM.AsyncIterable"]
+        "lib": ["ES2024", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+        "paths": {
+            // Shared test fixtures; mirrors the "@tests" alias in vitest.config.ts.
+            "@tests/*": ["./tests/*"]
+        }
     },
     "include": [
         "globals.d.ts",

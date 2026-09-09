@@ -1,8 +1,8 @@
 /// @vitest-environment jsdom
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { useCustomFungibleTokens } from '#/hooks/useCustomFungibleTokens.js';
 import { useEvmTokens } from '#/hooks/useEvmTokens.js';
@@ -18,13 +18,6 @@ vi.mock('#/hooks/useCustomFungibleTokens.js', () => ({
 
 const fetchTokens = vi.mocked(getMultiChainTokenList);
 const useCustom = vi.mocked(useCustomFungibleTokens);
-
-function createWrapper() {
-    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    return function Wrapper({ children }: { children: ReactNode }) {
-        return createElement(QueryClientProvider, { client: queryClient }, children);
-    };
-}
 
 function asset(over: Partial<TokenAsset> & { chainIndex: string; tokenAddress: string }): TokenAsset {
     return {
@@ -51,7 +44,7 @@ describe('useEvmTokens (FW-7873)', () => {
     // the token universe never diverges between the two surfaces.
     it('uses the muti-chain source and passes the caller chainIds through', async () => {
         fetchTokens.mockResolvedValue([]);
-        renderHook(() => useEvmTokens('0xABC', [1, 56]), { wrapper: createWrapper() });
+        renderHook(() => useEvmTokens('0xABC', [1, 56]), { wrapper: createQueryClientWrapper() });
         await waitFor(() => expect(fetchTokens).toHaveBeenCalledWith(['0xABC'], [1, 56]));
     });
 
@@ -83,7 +76,7 @@ describe('useEvmTokens (FW-7873)', () => {
                 balance: '9',
             }),
         ]);
-        const { result } = renderHook(() => useEvmTokens('0xabc', [1]), { wrapper: createWrapper() });
+        const { result } = renderHook(() => useEvmTokens('0xabc', [1]), { wrapper: createQueryClientWrapper() });
         await waitFor(() => expect(result.current.tokens.length).toBe(2));
         expect(result.current.tokens.map((t) => t.symbol).sort()).toEqual(['KEEP', 'ZERO']);
     });
@@ -105,7 +98,7 @@ describe('useEvmTokens (FW-7873)', () => {
                 balance: '2',
             }),
         ]);
-        const { result } = renderHook(() => useEvmTokens('0xabc', [1]), { wrapper: createWrapper() });
+        const { result } = renderHook(() => useEvmTokens('0xabc', [1]), { wrapper: createQueryClientWrapper() });
         await waitFor(() => expect(result.current.tokens.length).toBe(2));
         expect(result.current.tokens.map((t) => t.symbol)).toEqual(['BIG', 'SMALL']);
     });
@@ -127,7 +120,7 @@ describe('useEvmTokens (FW-7873)', () => {
                 balance: '1',
             }),
         ]);
-        const { result } = renderHook(() => useEvmTokens('0xabc', [1]), { wrapper: createWrapper() });
+        const { result } = renderHook(() => useEvmTokens('0xabc', [1]), { wrapper: createQueryClientWrapper() });
         await waitFor(() => expect(result.current.tokens.length).toBe(1));
         expect(result.current.tokens[0].symbol).toBe('ETH_TKN');
     });

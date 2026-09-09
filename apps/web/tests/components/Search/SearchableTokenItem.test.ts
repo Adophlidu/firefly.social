@@ -2,20 +2,20 @@
 
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { cleanup, render, screen } from '@testing-library/react';
-import { createElement, type HTMLAttributes, type ReactNode } from 'react';
+import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { AnchorLink } from '@tests/fixtures/components.js';
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 
-vi.mock('#/components/Link.js', () => ({
-    Link: ({ children, href, ...props }: HTMLAttributes<HTMLAnchorElement> & { children: ReactNode; href: string }) =>
-        createElement('a', { ...props, href }, children),
-}));
+vi.mock('#/components/Link.js', () => ({ Link: AnchorLink }));
 vi.mock('@dimensiondev/ui/TokenIcon', () => ({
     TokenIcon: () => createElement('span', { 'data-testid': 'token-icon' }),
 }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('@tanstack/react-query', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@tanstack/react-query')>()),
     useQuery: () => ({ data: undefined }),

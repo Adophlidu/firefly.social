@@ -1,6 +1,8 @@
 import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { beforeEach, expect, test, vi } from 'vitest';
 
+import { createLensLikeAccount } from '@tests/fixtures/lensAccount.js';
+
 const mocks = vi.hoisted(() => ({
     ensureFireflyLensSessionInStore: vi.fn(),
     fireflyLensSessionHolder: {
@@ -40,32 +42,16 @@ vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({
     },
 }));
 
-import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { ProfileState } from '#/store/useProfileStore/createProfileState.js';
 import '#/store/useProfileStore/useFireflyLensProfileStore.js';
 
 function createAccount(profileId: string): Account {
-    return {
-        profile: {
-            displayName: profileId,
-            handle: profileId,
-            pfp: '',
-            profileId,
-            profileSource: Source.FireflyLens,
-            source: Source.Lens,
-        },
-        session: {
-            createdAt: 0,
-            expiresAt: Number.POSITIVE_INFINITY,
-            parent: null,
-            profileId,
-            refreshToken: `refresh-${profileId}`,
-            serialize: vi.fn(() => profileId),
-            token: `token-${profileId}`,
-            type: SessionType.FireflyLens,
-        } as unknown as FireflyLensSession,
-    } as unknown as Account;
+    return createLensLikeAccount(profileId, {
+        profileSource: Source.FireflyLens,
+        source: Source.Lens,
+        type: SessionType.FireflyLens,
+    });
 }
 
 function createState(initial: Account): ProfileState {

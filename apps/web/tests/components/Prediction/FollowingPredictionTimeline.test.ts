@@ -5,6 +5,8 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { NullComponent } from '@tests/fixtures/components.js';
+
 const { state, useSuspenseInfiniteQuery, withDeadline } = vi.hoisted(() => ({
     state: {
         hydrated: false,
@@ -17,9 +19,9 @@ const { state, useSuspenseInfiniteQuery, withDeadline } = vi.hoisted(() => ({
 
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => null }));
 vi.mock('@tanstack/react-query', () => ({ useSuspenseInfiniteQuery }));
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: () => null }));
-vi.mock('#/components/ListInPage.js', () => ({ ListInPage: () => null }));
-vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: () => null }));
+vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: NullComponent }));
+vi.mock('#/components/ListInPage.js', () => ({ ListInPage: NullComponent }));
+vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: NullComponent }));
 vi.mock('#/components/Prediction/PredictionActivityItem.js', () => ({ PredictionActivityItem: () => null }));
 vi.mock('#/helpers/withDeadline.js', () => ({ withDeadline }));
 vi.mock('#/hooks/useLocale.js', () => ({ useLocale: () => 'en' }));

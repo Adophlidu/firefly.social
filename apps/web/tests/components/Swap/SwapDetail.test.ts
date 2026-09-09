@@ -4,6 +4,10 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { PassthroughComponent } from '@tests/fixtures/components.js';
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+import { createSwapActivity } from '@tests/fixtures/swapActivity.js';
+
 import { SwapDetail } from '#/components/Swap/SwapDetail.js';
 import type { SwapActivity, SwapToken, SwapTradeType } from '#/providers/types/Firefly.js';
 
@@ -44,11 +48,7 @@ vi.mock('@dimensiondev/web3/chains', () => ({
     isSolanaChain: (chainId: number) => chainId === 101 || chainId === 501,
 }));
 vi.mock('@dimensiondev/web3/utils', () => ({ formatAddress: () => '0x1111...1111' }));
-vi.mock('@lingui/react/macro', () => ({
-    Select: ({ value, other, ...labels }: { value: string; other: string; [key: string]: string }) =>
-        createElement('span', null, labels[`_${value}`] ?? other),
-    Trans: ({ children }: { children?: ReactNode }) => children,
-}));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('@tanstack/react-query', () => ({ useQuery }));
 vi.mock('next/navigation.js', () => ({
     notFound,
@@ -70,7 +70,7 @@ vi.mock('#/components/Image.js', () => ({ Image: () => null }));
 vi.mock('#/components/Link.js', () => ({
     Link: ({ children, href }: { children?: ReactNode; href: string }) => createElement('a', { href }, children),
 }));
-vi.mock('#/components/NoSSR.js', () => ({ NoSSR: ({ children }: { children?: ReactNode }) => children }));
+vi.mock('#/components/NoSSR.js', () => ({ NoSSR: PassthroughComponent }));
 vi.mock('#/components/Swap/SwapActions.js', () => ({
     SwapActions: ({ isIntent }: { isIntent?: boolean }) =>
         createElement('button', { 'data-is-intent': isIntent ? 'true' : 'false' }, 'Trade'),
@@ -127,28 +127,15 @@ const targetToken = createToken({
 });
 
 function createActivity(overrides: Partial<SwapActivity> = {}): SwapActivity {
-    return {
-        owner: '0x1111111111111111111111111111111111111111',
-        chain_id: 1,
-        tx_status: 'success',
-        error_msg: '',
+    return createSwapActivity({
         hash: '0xswap',
-        router_address: '',
         dex_name: 'Uniswap',
-        dex_logo: '',
         timestamp: '1700000000',
         block_number: '123',
         from_token: payToken,
         to_token: receiveToken,
-        source: '',
-        like_count: 0,
-        is_like: false,
-        is_repost: false,
-        is_cross_chain: false,
-        repost_count: 0,
-        followingSources: [],
         ...overrides,
-    };
+    });
 }
 
 function renderDetail(activity: SwapActivity) {

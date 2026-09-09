@@ -1,6 +1,8 @@
 import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { beforeEach, expect, test, vi } from 'vitest';
 
+import { createLensLikeAccount } from '@tests/fixtures/lensAccount.js';
+
 const mocks = vi.hoisted(() => ({
     captureException: vi.fn(),
     ensureProfileSessionInStore: vi.fn(),
@@ -35,32 +37,16 @@ vi.mock('#/store/useProfileStore/createProfileState.js', () => ({
 }));
 
 import { SessionTransitionSupersededError } from '#/providers/base/SessionHolder.js';
-import type { LensSession } from '#/providers/lens/Session.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { ProfileState } from '#/store/useProfileStore/createProfileState.js';
 import '#/store/useProfileStore/useLensProfileStore.js';
 
 function createAccount(profileId: string): Account {
-    return {
-        profile: {
-            displayName: profileId,
-            handle: profileId,
-            pfp: '',
-            profileId,
-            profileSource: Source.Lens,
-            source: Source.Lens,
-        },
-        session: {
-            createdAt: 0,
-            expiresAt: Number.POSITIVE_INFINITY,
-            parent: null,
-            profileId,
-            refreshToken: `refresh-${profileId}`,
-            serialize: vi.fn(() => profileId),
-            token: `token-${profileId}`,
-            type: SessionType.Lens,
-        } as unknown as LensSession,
-    } as unknown as Account;
+    return createLensLikeAccount(profileId, {
+        profileSource: Source.Lens,
+        source: Source.Lens,
+        type: SessionType.Lens,
+    });
 }
 
 function createState(initial: Account): ProfileState {

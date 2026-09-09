@@ -3,6 +3,9 @@ import { Source } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type Pageable } from '@dimensiondev/utils/pageable';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { createPredictionPosition } from '@tests/fixtures/prediction.js';
+import { createTestQueryClient } from '@tests/fixtures/queryClient.js';
+
 import {
     applyOptimisticSell,
     parseSellPayload,
@@ -16,32 +19,9 @@ import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 const INDICATOR = createIndicator(undefined, '');
 
-function makePosition(
-    overrides: Partial<PredictionPositionDataForUI> & { conditionId: string },
-): PredictionPositionDataForUI {
-    const tokenId = overrides.tokenId ?? `token-${overrides.conditionId}`;
-    return {
-        Id: tokenId,
-        vote_status: 'Yes',
-        event_slugs: [],
-        marketSlug: `market-${overrides.conditionId}`,
-        shares: 10,
-        avg_price: 0.5,
-        cur_price: 0.6,
-        pnl: 1,
-        pnl_rate: 0.2,
-        total_buy: 5,
-        IsClaim: false,
-        is_closed: false,
-        tokenId,
-        outcomeIndex: 0,
-        ...overrides,
-    };
-}
-
-const yesRow = makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', vote_status: 'Yes' });
-const noRow = makePosition({ conditionId: 'cond-1', tokenId: 'token-no', vote_status: 'No', shares: 5 });
-const otherRow = makePosition({ conditionId: 'cond-2', tokenId: 'token-other' });
+const yesRow = createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', vote_status: 'Yes' });
+const noRow = createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-no', vote_status: 'No', shares: 5 });
+const otherRow = createPredictionPosition({ conditionId: 'cond-2', tokenId: 'token-other' });
 
 describe('webPositionMatches', () => {
     it('matches by tokenId first, even across outcomes of the same condition', () => {
@@ -93,7 +73,7 @@ describe('subtractSharesFromPositions', () => {
     it('drops dust remainders below the backend visibility threshold, keeps larger partials', () => {
         // FW-8150: 2.390238 held, 2.39 sold → 0.000238 dust the backend stops serving.
         const dust = subtractSharesFromPositions(
-            [makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 2.390238 })],
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 2.390238 })],
             { conditionId: 'cond-1', tokenId: 'token-yes' },
             2.39,
         );
@@ -105,7 +85,7 @@ describe('subtractSharesFromPositions', () => {
         // Remainders the backend still serves stay visible — including an exact-0.1
         // remainder, which float subtraction computes as 0.0999…96.
         const exactTenth = subtractSharesFromPositions(
-            [makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 12.5 })],
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 12.5 })],
             { conditionId: 'cond-1', tokenId: 'token-yes' },
             12.4,
         );
@@ -125,7 +105,7 @@ describe('subtractSharesFromPositions', () => {
     it('removes the row on the wallet fullSell verdict regardless of cached shares', () => {
         // The cache can be stale-high vs the wallet's fresh availableShares.
         const result = subtractSharesFromPositions(
-            [makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 5 })],
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 5 })],
             { conditionId: 'cond-1', tokenId: 'token-yes' },
             2.39,
             undefined,
@@ -138,7 +118,12 @@ describe('subtractSharesFromPositions', () => {
     });
 
     it('rescales current_value with the new share count on a partial sell', () => {
-        const row = makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10, cur_price: 0.6 });
+        const row = createPredictionPosition({
+            conditionId: 'cond-1',
+            tokenId: 'token-yes',
+            shares: 10,
+            cur_price: 0.6,
+        });
         row.current_value = 6;
         const result = subtractSharesFromPositions([row], { conditionId: 'cond-1', tokenId: 'token-yes' }, 4);
         expect(result.positions[0]?.shares).toBe(6);
@@ -292,8 +277,11 @@ describe('pollSoldPositionUntilConverged', () => {
 
     beforeEach(() => {
         vi.useFakeTimers();
-        queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        page = createPageable([makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })], INDICATOR);
+        queryClient = createTestQueryClient();
+        page = createPageable(
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })],
+            INDICATOR,
+        );
         queryFn = vi.fn(() => page);
     });
     afterEach(() => {
@@ -356,7 +344,10 @@ describe('pollSoldPositionUntilConverged', () => {
         expect(queryFn).toHaveBeenCalledTimes(2);
         expect(firstRowShares(key)).toBe(6);
 
-        page = createPageable([makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 6 })], INDICATOR);
+        page = createPageable(
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 6 })],
+            INDICATOR,
+        );
         await vi.advanceTimersByTimeAsync(3_000);
 
         expect(queryFn).toHaveBeenCalledTimes(3);
@@ -413,7 +404,10 @@ describe('pollSoldPositionUntilConverged', () => {
         await seedInfinite(key);
         // Backend converges to 6 while the client cache held nothing at sell time —
         // without a pre-sell baseline, subtracting would over-subtract.
-        page = createPageable([makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 6 })], INDICATOR);
+        page = createPageable(
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 6 })],
+            INDICATOR,
+        );
 
         pollSoldPositionUntilConverged(queryClient, {
             queryKey: key,
@@ -445,7 +439,7 @@ describe('pollSoldPositionUntilConverged', () => {
                 queryClient.setQueryData(key, {
                     pages: [
                         createPageable(
-                            [makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })],
+                            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })],
                             INDICATOR,
                         ),
                     ],
@@ -463,7 +457,10 @@ describe('pollSoldPositionUntilConverged', () => {
         });
         expect(queryFn).toHaveBeenCalledTimes(1);
 
-        page = createPageable([makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 6 })], INDICATOR);
+        page = createPageable(
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 6 })],
+            INDICATOR,
+        );
         failNext.current = true;
         pollSoldPositionUntilConverged(queryClient, {
             queryKey: key,
@@ -490,7 +487,7 @@ describe('syncSoldPositionToQueries', () => {
 
     beforeEach(() => {
         vi.useFakeTimers();
-        queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+        queryClient = createTestQueryClient();
     });
     afterEach(() => {
         queryClient.clear();
@@ -503,7 +500,7 @@ describe('syncSoldPositionToQueries', () => {
         const pageableKey = [Source.Prediction, 'user-current-positions', 'event'];
         const closedKey = ['bets', 'positions', 'a', 'closed'];
         const lagged = createPageable(
-            [makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })],
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })],
             INDICATOR,
         );
         const infiniteFn = vi.fn(() => lagged);

@@ -65,10 +65,34 @@ Follow the existing layout and conventions (read a couple of neighbouring tests 
 - apps/web → `apps/web/tests/<area>/<name>.test.ts(x)`
 - apps/wallet → `apps/wallet/test/<area>/<name>.test.tsx`
 
-These files **are linted and typechecked**, so obey repo rules: `#/...` (or legacy `#/...`) imports with `.js` extension,
+These files are **typechecked** (and **linted only under `apps/dm`** — `eslint.config.mjs` globally ignores
+`apps/**/tests/**`, so nothing lints `apps/web/tests`). Obey the repo rules anyway: `#/...` imports with `.js` extension,
 **no relative `../` imports**, `classNames` (web) / `cn` (wallet) for class strings, ESM shims for
 `next/*`. One `describe` per unit; one `it` per acceptance criterion or branch (happy path + the
 negative/edge paths the spec calls out). Make assertions specific — assert values/states, not just "truthy."
+
+## Test budget rules
+
+More tests are not better tests. Before adding a file, apply all four:
+
+1. **Reuse `apps/web/tests/fixtures/`.** Shared mock factories and render helpers live there — e.g.
+   `createQueryClientWrapper()` / `createTestQueryClient()` (`queryClient.js`), `NullComponent` /
+   `PassthroughComponent` / `AnchorLink` / `createTestIdComponent()` (`components.js`),
+   `createLinguiMacroMock()` (`lingui.js`), and the data builders (`swapActivity.js`,
+   `prediction.js`, `lensAccount.js`). Import them as `@tests/fixtures/<file>.js`. Don't hand-write a
+   fresh `vi.mock` body for something already covered; extend the fixture instead.
+   Two vitest hoisting rules when a fixture feeds a `vi.mock`:
+   - Put the `@tests/fixtures/*` import **before** the `#/...` import of the module under test —
+     `vi.mock` is hoisted above the imports, so a later fixture import is not initialised yet.
+   - Call the factory **inside a closure** — `vi.mock(path, () => createLinguiMacroMock())`, never
+     `vi.mock(path, createLinguiMacroMock)`, because the bare reference is dereferenced at hoist time.
+2. **No test file for a trivial source file.** A source file under ~20 lines, or with a single
+   importer, does not get its own `*.test.ts` — assert its behaviour through the caller's test.
+3. **No structure-only tests.** Mocking every child component and then asserting the rendered DOM
+   tree shape tests the mocks, not the product. Assert behaviour: what the user sees change, what the
+   provider was called with, what state the store ended in.
+4. **Prefer behaviour tests over more pure-helper tests.** A pure helper with a handful of branches is
+   cheap to cover once; the risk lives in components, hooks, and services. Spend the budget there.
 
 ## Step 2 — E2E tests (Playwright)
 

@@ -1,16 +1,15 @@
 /// @vitest-environment jsdom
 
 import { cleanup, render, screen } from '@testing-library/react';
-import { createElement, type HTMLAttributes, type ReactNode } from 'react';
+import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { AnchorLink } from '@tests/fixtures/components.js';
 
 import { SearchableRWATokenItem } from '#/components/Search/SearchableRWATokenItem.js';
 import type { RWAToken } from '#/providers/types/Firefly.js';
 
-vi.mock('#/components/Link.js', () => ({
-    Link: ({ children, href, ...props }: HTMLAttributes<HTMLAnchorElement> & { children: ReactNode; href: string }) =>
-        createElement('a', { ...props, href }, children),
-}));
+vi.mock('#/components/Link.js', () => ({ Link: AnchorLink }));
 vi.mock('@dimensiondev/ui/TokenIcon', () => ({
     TokenIcon: () => createElement('span', { 'data-testid': 'token-icon' }),
 }));

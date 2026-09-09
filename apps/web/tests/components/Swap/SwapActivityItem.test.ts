@@ -4,6 +4,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type HTMLAttributes, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { createSwapActivity } from '@tests/fixtures/swapActivity.js';
+
 import type { SwapActivity, SwapToken, SwapTradeType } from '#/providers/types/Firefly.js';
 
 const { captureSwapActions } = vi.hoisted(() => ({
@@ -116,31 +118,17 @@ const TO_TOKEN = createToken({
 });
 
 function createActivity(overrides: Partial<SwapActivity> = {}): SwapActivity {
-    return {
-        owner: '0x1111111111111111111111111111111111111111',
-        chain_id: 1,
-        tx_status: 'success',
-        error_msg: '',
-        hash: '0xhash',
+    return createSwapActivity({
         router_address: '0x2222222222222222222222222222222222222222',
         dex_name: 'Uniswap',
         dex_logo: 'https://example.com/uniswap.png',
-        timestamp: '1',
-        block_number: '1',
         from_token: FROM_TOKEN,
         to_token: TO_TOKEN,
         type: 'buy',
         target_token: createToken(),
-        source: '',
-        like_count: 0,
-        is_like: false,
-        is_repost: false,
-        is_cross_chain: false,
-        repost_count: 0,
         to_chain_id: 1,
-        followingSources: [],
         ...overrides,
-    };
+    });
 }
 
 function renderHeader(activity: SwapActivity) {

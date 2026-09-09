@@ -1,9 +1,9 @@
 /// @vitest-environment jsdom
 import { Source } from '@dimensiondev/enums';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { useSortFireflyProfiles } from '#/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
@@ -15,13 +15,6 @@ vi.mock('#/hooks/useCurrentProfile.js', () => ({
 }));
 
 const useCurrentProfilesAllMock = vi.mocked(useCurrentProfilesAll);
-
-function createWrapper() {
-    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    return function Wrapper({ children }: { children: ReactNode }) {
-        return createElement(QueryClientProvider, { client: queryClient }, children);
-    };
-}
 
 function makeProfile(id: string, source: Source, overrides: Partial<FireflyProfile> = {}): FireflyProfile {
     return {
@@ -57,7 +50,7 @@ describe('useSortFireflyProfiles', () => {
         const primaryLens = makeProfile('p_l_p', Source.Lens, { isDefault: true });
         const loggedInLens = makeProfile('oickill', Source.Lens);
 
-        const { result } = renderHook(() => useSortFireflyProfiles(), { wrapper: createWrapper() });
+        const { result } = renderHook(() => useSortFireflyProfiles(), { wrapper: createQueryClientWrapper() });
         const sortFn = result.current;
 
         // primary must sort before the merely-logged-in account
@@ -73,7 +66,7 @@ describe('useSortFireflyProfiles', () => {
         const routeLens = makeProfile('route-lens', Source.Lens);
         const primaryLens = makeProfile('primary-lens', Source.Lens, { isDefault: true });
 
-        const { result } = renderHook(() => useSortFireflyProfiles(), { wrapper: createWrapper() });
+        const { result } = renderHook(() => useSortFireflyProfiles(), { wrapper: createQueryClientWrapper() });
         const sortFn = result.current;
 
         // route identity (level 5) still beats a same-source primary (level 4)
@@ -87,7 +80,7 @@ describe('useSortFireflyProfiles', () => {
         const loggedInLens = makeProfile('oickill', Source.Lens);
         const plainLens = makeProfile('someone-else', Source.Lens);
 
-        const { result } = renderHook(() => useSortFireflyProfiles(), { wrapper: createWrapper() });
+        const { result } = renderHook(() => useSortFireflyProfiles(), { wrapper: createQueryClientWrapper() });
         const sortFn = result.current;
 
         // logged-in (level 3) still wins over a plain profile (level 0)

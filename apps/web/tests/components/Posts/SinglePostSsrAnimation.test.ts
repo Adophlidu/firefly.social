@@ -3,6 +3,8 @@ import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test, vi } from 'vitest';
 
+import { PassthroughComponent } from '@tests/fixtures/components.js';
+
 vi.mock('@dimensiondev/hooks/useHover', () => ({ useHover: () => false }));
 vi.mock('@dimensiondev/hooks/useEverSeen', () => ({ useEverSeen: () => [false, vi.fn()] }));
 vi.mock('@dimensiondev/hooks/useForkRef', () => ({ useForkRef: () => vi.fn() }));
@@ -19,7 +21,7 @@ vi.mock('#/components/Markup/NakedMarkup.js', () => ({
     NakedMarkup: ({ children }: { children?: ReactNode }) => createElement('span', null, children),
 }));
 vi.mock('#/components/Markup/PostMarkup.js', () => ({ PostMarkup: () => null }));
-vi.mock('#/components/NoSSR.js', () => ({ NoSSR: ({ children }: { children: ReactNode }) => children }));
+vi.mock('#/components/NoSSR.js', () => ({ NoSSR: PassthroughComponent }));
 vi.mock('#/components/Poll/FramePoll.js', () => ({ FramePoll: () => null }));
 vi.mock('#/components/Poll/PollCard.js', () => ({ PollCard: () => null }));
 vi.mock('#/components/Posts/ActionType.js', () => ({ FeedActionType: () => null }));

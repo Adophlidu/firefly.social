@@ -3,8 +3,10 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { cleanup, render } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { createTestIdComponent } from '@tests/fixtures/components.js';
 
 import { ProfileContext } from '#/components/Profile/ProfileContext.js';
 import { SocialProfileContentList } from '#/components/Profile/SocialProfileContentList.js';
@@ -20,9 +22,7 @@ vi.mock('#/components/Profile/FeedList.js', () => ({
 // foxact's noSSR() bails only when `window` is undefined, so in jsdom both branches would
 // otherwise render identically. Wrap children in a marker so we can assert whether the Feed
 // branch routed through NoSSR (client-only) vs rendered FeedList directly (SSR path).
-vi.mock('#/components/NoSSR.js', () => ({
-    NoSSR: ({ children }: { children: ReactNode }) => createElement('div', { 'data-testid': 'no-ssr' }, children),
-}));
+vi.mock('#/components/NoSSR.js', () => ({ NoSSR: createTestIdComponent('no-ssr') }));
 
 // The non-Feed tabs import .svg assets and react-query providers; they are never reached by
 // the Feed branch, so stub them to keep the test isolated and free of asset-loader churn.

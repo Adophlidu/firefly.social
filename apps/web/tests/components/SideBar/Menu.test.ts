@@ -4,6 +4,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+
 import { Menu } from '#/components/SideBar/Menu.js';
 
 const { menuState } = vi.hoisted(() => ({
@@ -16,9 +18,7 @@ vi.mock('@dimensiondev/assets/perpetuals.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/setting.selected.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/setting.svg', () => ({ default: () => null }));
 
-vi.mock('@lingui/react/macro', () => ({
-    Trans: ({ children }: { children?: unknown }) => children,
-}));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
     useIsLarge: () => true,

@@ -1,8 +1,7 @@
 /// @vitest-environment jsdom
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient } from '@tanstack/react-query';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -11,6 +10,8 @@ import {
     perpsAggregatedFillsQueryKey,
     perpsOpenOrdersQueryKeyPrefix,
 } from '@dimensiondev/perps/perpsAccountSubscriptions';
+
+import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 
@@ -91,8 +92,7 @@ describe('Perpetuals account subscriptions', () => {
 
     it('streams account data into the HTTP query caches', async () => {
         const queryClient = new QueryClient();
-        const wrapper = ({ children }: { children: ReactNode }) =>
-            createElement(QueryClientProvider, { client: queryClient }, children);
+        const wrapper = createQueryClientWrapper(queryClient);
         const { unmount } = renderHook(() => usePerpsAccountSubscriptions(ADDRESS), { wrapper });
 
         await waitFor(() => expect(allDexsClearinghouseState).toHaveBeenCalledOnce());

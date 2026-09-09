@@ -1,6 +1,8 @@
-import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 import { describe, expect, test } from 'vitest';
 
+import { createSwapActivity } from '@tests/fixtures/swapActivity.js';
+
+import type { SwapToken } from '#/providers/types/Firefly.js';
 import {
     isSwapIntentActivity,
     resolveSwapActivityStatus,
@@ -23,31 +25,6 @@ function createToken(overrides: Partial<SwapToken> = {}): SwapToken {
     };
 }
 
-function createActivity(overrides: Partial<SwapActivity> = {}): SwapActivity {
-    return {
-        owner: '0x1111111111111111111111111111111111111111',
-        chain_id: 1,
-        tx_status: 'success',
-        error_msg: '',
-        hash: '0xhash',
-        router_address: '',
-        dex_name: '',
-        dex_logo: '',
-        timestamp: '1',
-        block_number: '1',
-        from_token: null,
-        to_token: null,
-        source: '',
-        like_count: 0,
-        is_like: false,
-        is_repost: false,
-        is_cross_chain: false,
-        repost_count: 0,
-        followingSources: [],
-        ...overrides,
-    };
-}
-
 describe('isSwapIntentActivity', () => {
     test.each([
         [{ is_intent: true }, false],
@@ -66,17 +43,19 @@ describe('isSwapIntentActivity', () => {
 
 describe('resolveSwapActivityStatus', () => {
     test.each([-7, -6, -2, -1])('maps intent status %i to failed', (intentStatus) => {
-        expect(resolveSwapActivityStatus(createActivity({ intent_status: intentStatus, tx_status: 'pending' }))).toBe(
-            'fail',
-        );
+        expect(
+            resolveSwapActivityStatus(createSwapActivity({ intent_status: intentStatus, tx_status: 'pending' })),
+        ).toBe('fail');
     });
 
     test('maps settled intent orders to success', () => {
-        expect(resolveSwapActivityStatus(createActivity({ intent_status: 1, tx_status: 'pending' }))).toBe('success');
+        expect(resolveSwapActivityStatus(createSwapActivity({ intent_status: 1, tx_status: 'pending' }))).toBe(
+            'success',
+        );
     });
 
     test.each([0, 3, 5, 99])('maps pending and unknown intent status %i to pending', (intentStatus) => {
-        expect(resolveSwapActivityStatus(createActivity({ intent_status: intentStatus, tx_status: 'fail' }))).toBe(
+        expect(resolveSwapActivityStatus(createSwapActivity({ intent_status: intentStatus, tx_status: 'fail' }))).toBe(
             'pending',
         );
     });
@@ -106,7 +85,7 @@ describe('resolveSwapActivityStatus', () => {
 
 describe('resolveSwapDetailRefetchInterval', () => {
     test('keeps an unindexed intent mounted until a later poll returns activity', () => {
-        const states = [null, createActivity({ is_intent: true, intent_status: 3 })].map((activity) =>
+        const states = [null, createSwapActivity({ is_intent: true, intent_status: 3 })].map((activity) =>
             shouldKeepSwapDetailPending({ activity, polling: false, isIntent: true }),
         );
 
@@ -121,7 +100,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test('keeps polling a pending intent even after owner data is available', () => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: createActivity({ is_intent: true, intent_status: 3 }),
+                activity: createSwapActivity({ is_intent: true, intent_status: 3 }),
                 polling: false,
                 isIntent: false,
             }),
@@ -174,7 +153,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test.each([-1, 1])('stops polling terminal intent status %i', (intentStatus) => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: createActivity({ is_intent: true, intent_status: intentStatus }),
+                activity: createSwapActivity({ is_intent: true, intent_status: intentStatus }),
                 polling: true,
                 isIntent: true,
             }),
@@ -184,7 +163,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test('stops polling a fully indexed swap', () => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: createActivity({
+                activity: createSwapActivity({
                     tx_status: 'success',
                     from_token: createToken(),
                     to_token: createToken(),
@@ -198,7 +177,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test('stops polling a failed swap even before its token legs are indexed', () => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: createActivity({ owner: '', tx_status: 'fail' }),
+                activity: createSwapActivity({ owner: '', tx_status: 'fail' }),
                 polling: true,
                 isIntent: false,
             }),
@@ -211,7 +190,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     ] as const)('keeps polling a successful swap with %s', (_, tokens) => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: createActivity({ tx_status: 'success', ...tokens }),
+                activity: createSwapActivity({ tx_status: 'success', ...tokens }),
                 polling: true,
                 isIntent: false,
             }),
@@ -223,7 +202,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test('keeps polling an unindexed swap opened outside the post-swap flow', () => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: createActivity({
+                activity: createSwapActivity({
                     owner: '',
                     tx_status: 'success',
                     from_token: createToken(),
@@ -237,7 +216,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
 
     test('gives up once the poll window is spent', () => {
         const options = {
-            activity: createActivity({ tx_status: 'pending' }),
+            activity: createSwapActivity({ tx_status: 'pending' }),
             polling: true,
             isIntent: false,
         };

@@ -1,16 +1,9 @@
 /// @vitest-environment jsdom
 import { usePreloadImage } from '@dimensiondev/hooks/usePreloadImage';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-function createWrapper() {
-    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    return function Wrapper({ children }: { children: ReactNode }) {
-        return createElement(QueryClientProvider, { client: queryClient }, children);
-    };
-}
+import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 let shouldFail = false;
 
@@ -39,7 +32,7 @@ describe('usePreloadImage', () => {
 
     test('resolves once the image finishes loading', async () => {
         const { result } = renderHook(() => usePreloadImage('https://example.com/a.png'), {
-            wrapper: createWrapper(),
+            wrapper: createQueryClientWrapper(),
         });
 
         expect(result.current.isLoading).toBe(true);
@@ -47,14 +40,14 @@ describe('usePreloadImage', () => {
     });
 
     test('is disabled when the URL is undefined', () => {
-        const { result } = renderHook(() => usePreloadImage(undefined), { wrapper: createWrapper() });
+        const { result } = renderHook(() => usePreloadImage(undefined), { wrapper: createQueryClientWrapper() });
         expect(result.current.fetchStatus).toBe('idle');
         expect(result.current.isLoading).toBe(false);
     });
 
     test('is disabled when enabled=false', () => {
         const { result } = renderHook(() => usePreloadImage('https://example.com/a.png', false), {
-            wrapper: createWrapper(),
+            wrapper: createQueryClientWrapper(),
         });
         expect(result.current.fetchStatus).toBe('idle');
     });
@@ -62,7 +55,7 @@ describe('usePreloadImage', () => {
     test('surfaces an error when the image fails to load', async () => {
         shouldFail = true;
         const { result } = renderHook(() => usePreloadImage('https://example.com/broken.png'), {
-            wrapper: createWrapper(),
+            wrapper: createQueryClientWrapper(),
         });
 
         await waitFor(() => expect(result.current.isError).toBe(true));

@@ -4,6 +4,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { NullComponent } from '@tests/fixtures/components.js';
+
 import { HomeEntry } from '#/components/SideBar/HomeEntry.js';
 
 const { homeState } = vi.hoisted(() => ({
@@ -23,7 +25,7 @@ vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
         createElement('a', { href, 'data-selected': String(isSelected) }, icon),
 }));
 
-vi.mock('#/components/Link.js', () => ({ Link: () => null }));
+vi.mock('#/components/Link.js', () => ({ Link: NullComponent }));
 
 vi.mock('next/navigation.js', () => ({
     usePathname: () => homeState.pathname,

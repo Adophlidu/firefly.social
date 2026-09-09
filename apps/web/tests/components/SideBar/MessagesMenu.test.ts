@@ -4,6 +4,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+
 import { MessagesMenu } from '#/components/SideBar/MessagesMenu.js';
 
 const { dmPanelState, useActiveDmIdentityMock, useDmCountersMock } = vi.hoisted(() => ({
@@ -18,7 +20,7 @@ vi.mock('@lingui/core/macro', () => ({
     plural: (count: number, forms: { one: string; other: string }) =>
         (count === 1 ? forms.one : forms.other).split('#').join(String(count)),
 }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
     BaseMenuItem: ({ icon, menuName }: { icon: ReactNode; menuName: ReactNode }) =>
         createElement('div', null, icon, menuName),

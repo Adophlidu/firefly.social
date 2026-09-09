@@ -1,8 +1,10 @@
 /// @vitest-environment jsdom
 
 import { cleanup, render, screen } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { createElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { createTestIdComponent } from '@tests/fixtures/components.js';
 
 import { ExploreSubnav } from '#/components/Explores/ExploreSubnav.js';
 
@@ -26,9 +28,7 @@ vi.mock('#/components/SourceNav/ExploreSourceNav.js', () => ({
     ExploreSourceNav: () => createElement('div', { 'data-testid': 'explore-source-nav' }),
 }));
 
-vi.mock('#/components/NoSSR.js', () => ({
-    NoSSR: ({ children }: { children: ReactNode }) => createElement('div', { 'data-testid': 'no-ssr' }, children),
-}));
+vi.mock('#/components/NoSSR.js', () => ({ NoSSR: createTestIdComponent('no-ssr') }));
 
 afterEach(() => {
     cleanup();

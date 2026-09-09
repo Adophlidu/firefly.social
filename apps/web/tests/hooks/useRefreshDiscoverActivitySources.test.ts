@@ -2,10 +2,10 @@
 
 import { Source } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
 import { useRefreshDiscoverActivitySources } from '#/hooks/useRefreshDiscoverActivitySources.js';
 import type { ActivitiesItem } from '#/providers/types/Firefly.js';
@@ -18,9 +18,8 @@ afterEach(cleanup);
 
 describe('useRefreshDiscoverActivitySources', () => {
     test('merges successful source pages while retaining a failed source and its cursor', async () => {
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        const wrapper = ({ children }: { children: ReactNode }) =>
-            createElement(QueryClientProvider, { client: queryClient }, children);
+        const queryClient = createTestQueryClient();
+        const wrapper = createQueryClientWrapper(queryClient);
         const feedQueryKey = ['activities', 'viewer'];
         const firstIndicator = createIndicator(undefined, 'initial', 5);
         const articleCursor = createNextIndicator(firstIndicator, 'article-cursor');

@@ -4,6 +4,8 @@ import { cleanup, render, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { NullComponent } from '@tests/fixtures/components.js';
+
 const { replace, state, writeHomeSessionHint } = vi.hoisted(() => ({
     replace: vi.fn(),
     state: {
@@ -12,7 +14,7 @@ const { replace, state, writeHomeSessionHint } = vi.hoisted(() => ({
     writeHomeSessionHint: vi.fn(),
 }));
 
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: () => null }));
+vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: NullComponent }));
 vi.mock('@bprogress/next', () => ({
     useRouter: () => ({ replace }),
 }));

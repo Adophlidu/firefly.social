@@ -1,6 +1,6 @@
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -16,6 +16,8 @@ export default defineConfig({
     },
     test: {
         include: ['tests/**/*.{ts,tsx}'],
+        // tests/fixtures holds shared mock factories and render helpers, not suites.
+        exclude: [...configDefaults.exclude, 'tests/fixtures/**'],
     },
     resolve: {
         // apps/web and packages/web3 each resolve wagmi from different pnpm
@@ -24,6 +26,8 @@ export default defineConfig({
         dedupe: ['wagmi', '@wagmi/core'],
         alias: {
             '@': resolve(__dirname, 'src'),
+            // Shared test fixtures; mirrors the "@tests/*" path mapping in tsconfig.json.
+            '@tests': resolve(__dirname, 'tests'),
             // mdast is types-only, point to stub file for runtime
             mdast: resolve(__dirname, 'src/stubs/mdast.ts'),
             // @lingui/core/macro and @lingui/react/macro require SWC/Babel transform; stub for tests

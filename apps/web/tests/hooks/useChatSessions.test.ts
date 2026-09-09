@@ -1,9 +1,9 @@
 /// @vitest-environment jsdom
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
 import { CHAT_SESSIONS_QUERY_KEY, useChatSessions } from '#/hooks/useChatSessions.js';
 import { listChatSessions, type ChatSessionRow } from '#/libs/ChatSessionsApi.js';
@@ -28,12 +28,6 @@ function session(over: Partial<ChatSessionRow> & { sessionId: string }): ChatSes
     };
 }
 
-function createWrapper(queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
-    return function Wrapper({ children }: { children: ReactNode }) {
-        return createElement(QueryClientProvider, { client: queryClient }, children);
-    };
-}
-
 beforeEach(() => {
     fetchSessions.mockReset();
 });
@@ -44,7 +38,7 @@ describe('useChatSessions', () => {
         fetchSessions.mockResolvedValue({ sessions: rows });
 
         const { result, rerender } = renderHook(({ open }: { open: boolean }) => useChatSessions(open), {
-            wrapper: createWrapper(),
+            wrapper: createQueryClientWrapper(),
             initialProps: { open: true },
         });
 
@@ -62,10 +56,10 @@ describe('useChatSessions', () => {
     it('reuses a cached list immediately after the host remounts', async () => {
         const rows = [session({ sessionId: 's1' })];
         fetchSessions.mockResolvedValue({ sessions: rows });
-        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+        const queryClient = createTestQueryClient();
         queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, rows);
 
-        const { result } = renderHook(() => useChatSessions(true), { wrapper: createWrapper(queryClient) });
+        const { result } = renderHook(() => useChatSessions(true), { wrapper: createQueryClientWrapper(queryClient) });
 
         expect(result.current.data).toEqual(rows);
         expect(result.current.isLoading).toBe(false);

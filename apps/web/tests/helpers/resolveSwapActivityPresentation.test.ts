@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
+import { createSwapActivity } from '@tests/fixtures/swapActivity.js';
+
 import {
     getSafeSwapDisplayLabel,
     getSwapTokenAddress,
@@ -30,31 +32,15 @@ const TO_TOKEN = createToken('0xTo', 'TO');
 const TARGET_TOKEN = createToken('0xTarget', 'TARGET');
 
 function createActivity(overrides: Partial<SwapActivity> = {}): SwapActivity {
-    return {
-        owner: '0x1111111111111111111111111111111111111111',
-        chain_id: 1,
-        tx_status: 'success',
-        error_msg: '',
-        hash: '0xhash',
-        router_address: '',
+    return createSwapActivity({
         dex_name: 'Uniswap',
-        dex_logo: '',
-        timestamp: '1',
-        block_number: '1',
         from_token: FROM_TOKEN,
         to_token: TO_TOKEN,
         type: 'buy',
         target_token: TARGET_TOKEN,
-        source: '',
-        like_count: 0,
-        is_like: false,
-        is_repost: false,
-        is_cross_chain: false,
-        repost_count: 0,
         to_chain_id: 42161,
-        followingSources: [],
         ...overrides,
-    };
+    });
 }
 
 describe('resolveSwapActivityPresentation feed surface', () => {

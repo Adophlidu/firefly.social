@@ -6,6 +6,9 @@ import { createIndicator, createPageable, type Pageable } from '@dimensiondev/ut
 import { createElement, type PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { createPredictionPosition } from '@tests/fixtures/prediction.js';
+import { createTestQueryClient } from '@tests/fixtures/queryClient.js';
+
 import { usePolymarketPositionOperationSubscriber } from '#/components/Prediction/usePolymarketPositionOperationSubscriber.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import type { PredictionPositionDataForUI } from '#/types/prediction.js';
@@ -15,29 +18,6 @@ const OTHER_WALLET = '0x2222222222222222222222222222222222222222';
 const CURRENT_KEY = ['bets', 'positions', 'user', 'current', 'polymarket'];
 const PREFIX_KEY = ['bets', 'positions', 'user'];
 const INDICATOR = createIndicator(undefined, '');
-
-function makePosition(
-    overrides: Partial<PredictionPositionDataForUI> & { conditionId: string },
-): PredictionPositionDataForUI {
-    const tokenId = overrides.tokenId ?? `token-${overrides.conditionId}`;
-    return {
-        Id: tokenId,
-        vote_status: 'Yes',
-        event_slugs: [],
-        marketSlug: `market-${overrides.conditionId}`,
-        shares: 10,
-        avg_price: 0.5,
-        cur_price: 0.6,
-        pnl: 1,
-        pnl_rate: 0.2,
-        total_buy: 5,
-        IsClaim: false,
-        is_closed: false,
-        tokenId,
-        outcomeIndex: 0,
-        ...overrides,
-    };
-}
 
 const SELL_PAYLOAD = {
     action: 'sell',
@@ -67,8 +47,11 @@ describe('usePolymarketPositionOperationSubscriber', () => {
 
     beforeEach(() => {
         vi.useFakeTimers();
-        queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        page = createPageable([makePosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })], INDICATOR);
+        queryClient = createTestQueryClient();
+        page = createPageable(
+            [createPredictionPosition({ conditionId: 'cond-1', tokenId: 'token-yes', shares: 10 })],
+            INDICATOR,
+        );
         queryFn = vi.fn(() => page);
     });
     afterEach(() => {

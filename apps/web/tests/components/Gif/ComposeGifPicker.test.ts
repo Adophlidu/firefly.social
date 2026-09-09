@@ -2,8 +2,10 @@
 
 import { MediaSource, Source } from '@dimensiondev/enums';
 import { cleanup, render, screen } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
+import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { ComposeGifPicker } from '#/components/Gif/ComposeGifPicker.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
@@ -31,7 +33,7 @@ function createPickerStub(provider: string) {
 
 vi.mock('#/components/Gif/KlipyGifPicker.js', () => ({ KlipyGifPicker: createPickerStub('klipy') }));
 vi.mock('#/components/Gif/GiphyGifPicker.js', () => ({ GiphyGifPicker: createPickerStub('giphy') }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueErrorMessage: vi.fn() }));
 vi.mock('#/helpers/getCurrentPostImageLimits.js', () => ({
     getCurrentPostImageLimits: () => composeState.maxImageCount,
