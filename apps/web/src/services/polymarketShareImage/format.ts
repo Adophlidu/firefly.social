@@ -24,7 +24,8 @@ export function formatSignedPercent(rate: number): string {
 }
 
 export function isFullLoss(pnlRate: number): boolean {
-    // clients compute the rate in floating point (pnl / cost * 100), so a real full loss often
-    // arrives as e.g. -99.99999994 — compare at the displayed (2-decimal) precision
+    // a realized full loss from `computePositionShareMetrics` is exactly -100 (BigNumber cost math
+    // plus the -1 clamp), but timeline rates are still floating point ((cur - avg) / avg * 100) and
+    // can arrive as e.g. -99.99999994 — compare at the displayed (2-decimal) precision
     return Math.round(pnlRate * 100) / 100 === -100;
 }

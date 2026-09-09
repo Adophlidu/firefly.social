@@ -1,12 +1,11 @@
+import { formatExpirationEtDate, resolveOpenOrderExpiresAt } from '@dimensiondev/utils/formatExpirationEt';
 import { describe, expect, it, vi } from 'vitest';
 
 import {
     BetLimitExpirationRule,
     BET_LIMIT_EXPIRATION_RULES,
     expirationRuleToAnalyticsValue,
-    formatExpirationEtDate,
     nextMidnightEtUnixSeconds,
-    resolveOpenOrderExpiresAt,
     zonedTimeToUtcMs,
 } from '#/helpers/polymarketExpiration.js';
 

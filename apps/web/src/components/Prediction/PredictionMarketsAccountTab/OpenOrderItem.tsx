@@ -4,6 +4,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatExpirationEtDate, resolveOpenOrderExpiresAt } from '@dimensiondev/utils/formatExpirationEt';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy, safe } from '@dimensiondev/web3/numbers';
@@ -13,7 +14,6 @@ import { BigNumber } from 'bignumber.js';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
-import { formatOrderExpirationEt, resolveOpenOrderExpiresAt } from '#/helpers/prediction/formatOrderExpirationEt.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
@@ -41,7 +41,7 @@ export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ o
     const expiresAt = resolveOpenOrderExpiresAt(order);
     const isExpired = expiresAt !== undefined && expiresAt * 1000 <= Date.now();
     // Named to match the wallet picker's placeholder so lingui msgids stay identical.
-    const dayEtDateText = expiresAt === undefined || isExpired ? null : formatOrderExpirationEt(expiresAt, locale);
+    const dayEtDateText = expiresAt === undefined || isExpired ? null : formatExpirationEtDate(expiresAt, locale);
 
     const [{ loading }, cancelOrder] = useAsyncFn(async () => {
         if (!useFireflyWalletStore.getState().isAuthorized) {

@@ -1,4 +1,6 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { computePositionShareMetrics } from '@dimensiondev/utils/computePositionShareMetrics';
+import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
 import { formatAddress, formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
@@ -15,8 +17,6 @@ import {
     type PolymarketShareSportTeam,
     resolvePredictedSide,
 } from '#/helpers/polymarketShareImage.js';
-import { pickWalletProfileByAddress } from '#/helpers/prediction/pickWalletProfileByAddress.js';
-import { computePositionShareMetrics } from '#/helpers/prediction/polymarket/computePositionShareMetrics.js';
 import { findMatchingPosition } from '#/helpers/prediction/polymarket/findMatchingPosition.js';
 import type { PolymarketShareImagePayload } from '#/hooks/prediction/usePolymarketShareImageActions.js';
 import { getClosedPositions } from '#/providers/firefly/prediction/getClosedPositions.js';
@@ -235,7 +235,7 @@ function resolveActivityShareIdentity(proxyAddress: string): Promise<PolymarketS
         const polymarketProfile = profileResponse.status === 'fulfilled' ? profileResponse.value : null;
         if (!walletProfiles && !polymarketProfile) return null;
 
-        const profile = pickWalletProfileByAddress(walletProfiles, proxyAddress);
+        const profile = pickWalletProfileByAddress(walletProfiles?.data?.walletAddress, proxyAddress);
         if (polymarketProfile?.platform_name && !profile?.account) {
             return {
                 displayName: polymarketProfile.platform_name,

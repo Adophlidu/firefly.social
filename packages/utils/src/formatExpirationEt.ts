@@ -10,11 +10,10 @@ const expirationDateFormatterOptions: Intl.DateTimeFormatOptions = {
 };
 
 /**
- * e.g. "Aug 25, 12:00 AM". Callers append the literal " ET" — never
+ * e.g. "Aug 13, 12:00 AM". Callers append the literal " ET" — never
  * `timeZoneName`, which would print EDT/EST instead of the spec's "ET".
- * Mirrors apps/wallet formatExpirationEtDate (apps cannot import each other).
  */
-export function formatOrderExpirationEt(unixSeconds: number, locale: string) {
+export function formatExpirationEtDate(unixSeconds: number, locale: string) {
     let formatter = expirationDateFormatters.get(locale);
     if (!formatter) {
         formatter = new Intl.DateTimeFormat(locale, expirationDateFormatterOptions);

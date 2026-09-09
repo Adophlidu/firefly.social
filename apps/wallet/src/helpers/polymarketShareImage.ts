@@ -1,11 +1,17 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import type {
+    PolymarketShareBridgeIdentity,
     PolymarketShareBridgeParams,
     PolymarketSharePositionBridgeParams,
     PolymarketShareWinningsBridgeParams,
 } from '@dimensiondev/iframe-bridge';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { computePositionShareMetrics } from '@dimensiondev/utils/computePositionShareMetrics';
+import {
+    buildPolymarketEventShareUrl as buildEventShareUrl,
+    buildPolymarketProfileShareUrl as buildProfileShareUrl,
+} from '@dimensiondev/utils/polymarketShareUrl';
+import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
 import { BigNumber } from 'bignumber.js';
 import { first } from 'lodash-es';
 
@@ -19,10 +25,8 @@ import type { PolymarketPosition, WalletProfileInfoListResponse, WalletProfiles 
  * in sync through the bridge package's structural types).
  */
 
-export interface PolymarketShareIdentity {
-    displayName: string;
-    avatarUrl?: string;
-}
+/** Aliases the bridge's definition so the wallet payload and the host renderer stay one type. */
+export type PolymarketShareIdentity = PolymarketShareBridgeIdentity;
 
 export interface PolymarketShareImagePayload {
     params: PolymarketShareBridgeParams;
@@ -30,16 +34,12 @@ export interface PolymarketShareImagePayload {
     link: string;
 }
 
-function appendSid(url: string, sharerUid?: string) {
-    return sharerUid ? `${url}?sid=${encodeURIComponent(sharerUid)}` : url;
-}
-
 export function buildPolymarketEventShareUrl(eventSlug: string, sharerUid?: string): string {
-    return appendSid(`${SITE_URL_OFFICIAL}/polymarket/event/${encodeURIComponent(eventSlug)}`, sharerUid);
+    return buildEventShareUrl(eventSlug, { baseUrl: SITE_URL_OFFICIAL, sharerUid });
 }
 
 export function buildPolymarketProfileShareUrl(proxyAddress: string, sharerUid?: string): string {
-    return appendSid(`${SITE_URL_OFFICIAL}/polymarket/profile/${encodeURIComponent(proxyAddress)}`, sharerUid);
+    return buildProfileShareUrl(proxyAddress, { baseUrl: SITE_URL_OFFICIAL, sharerUid });
 }
 
 function shortenAddress(address: string) {
@@ -51,25 +51,6 @@ export function fallbackShareIdentity(address: string): PolymarketShareIdentity 
 }
 
 type WalletProfileInfoListData = NonNullable<WalletProfileInfoListResponse['data']>;
-
-/**
- * Picks the social profiles of `proxyAddress` from a `/v2/wallet/profileinfo/list` response. The
- * response keys each wallet's entry by its resolved on-chain address, so we match the proxy address
- * against those keys. Mirrors apps/web's `useProxyWalletInfo`.
- */
-function pickWalletProfile(
-    data: WalletProfileInfoListData | null | undefined,
-    proxyAddress: string,
-): WalletProfiles | null {
-    const firstEntry = first(data?.walletAddress);
-    if (!firstEntry) return null;
-
-    for (const key in firstEntry) {
-        if (isSameEthereumAddress(key, proxyAddress)) return firstEntry[key];
-    }
-
-    return null;
-}
 
 /**
  * Extracts the holder's display identity from their social profiles, following the same source
@@ -123,7 +104,7 @@ export function resolveShareIdentityFromProfile(
     data: WalletProfileInfoListData | null | undefined,
     proxyAddress: string,
 ): PolymarketShareIdentity {
-    const profile = pickWalletProfile(data, proxyAddress);
+    const profile = pickWalletProfileByAddress(data?.walletAddress, proxyAddress);
     const identity = profile ? extractShareIdentity(profile) : {};
     return {
         displayName: identity.displayName?.trim() || shortenAddress(proxyAddress),
@@ -144,40 +125,14 @@ export function getPositionShareImagePayload(
 
     const link = buildPolymarketEventShareUrl(eventSlug);
 
-    if (position.is_closed) {
-        const totalBought = position.total_buy || position.shares;
-        const totalTrade = BigNumber(position.avg_price).times(totalBought);
-        const pnlRate = totalTrade.gt(0)
-            ? Math.max(BigNumber(position.pnl).div(totalTrade).toNumber(), -1) * 100
-            : position.pnl_rate * 100;
-        const params: PolymarketSharePositionBridgeParams = {
-            type: 'position',
-            title: position.title,
-            outcome: position.vote_status,
-            status: position.pnl > 0 ? 'won' : 'lost',
-            pnlRate,
-            totalCost: totalTrade.toNumber(),
-            avgPrice: position.avg_price,
-            currentPnl: position.pnl,
-            identity,
-            imageUrl: position.image || undefined,
-            eventSlug,
-        };
-        return { link, params };
-    }
-
     const params: PolymarketSharePositionBridgeParams = {
         type: 'position',
         title: position.title,
         outcome: position.vote_status,
-        status: 'active',
-        pnlRate: position.pnl_rate * 100,
-        totalCost: BigNumber(position.avg_price).times(position.shares).toNumber(),
-        avgPrice: position.avg_price,
-        currentPnl: position.pnl,
         identity,
         imageUrl: position.image || undefined,
         eventSlug,
+        ...computePositionShareMetrics(position),
     };
     return { link, params };
 }

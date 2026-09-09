@@ -1,3 +1,4 @@
+import { formatExpirationEtDate } from '@dimensiondev/utils/formatExpirationEt';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { Check, ChevronDown } from 'lucide-react';
@@ -7,7 +8,6 @@ import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/co
 import {
     BET_LIMIT_EXPIRATION_RULES,
     BetLimitExpirationRule,
-    formatExpirationEtDate,
     nextMidnightEtUnixSeconds,
 } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';

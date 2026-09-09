@@ -1,12 +1,19 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
-import urlcat from 'urlcat';
+import type { PolymarketShareBridgeIdentity } from '@dimensiondev/iframe-bridge';
+import type { PolymarketSharePositionStatus } from '@dimensiondev/utils/computePositionShareMetrics';
+import {
+    buildPolymarketEventShareUrl as buildEventShareUrl,
+    buildPolymarketProfileShareUrl as buildProfileShareUrl,
+} from '@dimensiondev/utils/polymarketShareUrl';
 
 import { matchesTeamLabel, normalizeLabel } from '#/helpers/prediction/sportScoreUtils.js';
 
-export interface PolymarketShareIdentity {
-    displayName: string;
-    avatarUrl?: string;
-}
+/**
+ * The identity rendered on the share card. Aliases the bridge's structural definition so the
+ * apps/wallet payloads that arrive over the iframe bridge and the ones apps/web builds itself stay
+ * one type.
+ */
+export type PolymarketShareIdentity = PolymarketShareBridgeIdentity;
 
 export interface PolymarketShareIdentityCandidates {
     firefly?: PolymarketShareIdentity;
@@ -54,25 +61,22 @@ export interface SharePnlHeadline {
  */
 export function formatSharePnlHeadline(pnlRate: number): SharePnlHeadline {
     const rounded = Math.round(pnlRate * 100) / 100;
-    // rates come from floating-point pnl / cost math, so a real full loss can arrive as
-    // -99.99999994 — compare at the displayed precision
+    // a realized full loss from `computePositionShareMetrics` is exactly -100 (BigNumber cost math
+    // plus the -1 clamp), but the timeline rate is still floating point ((cur - avg) / avg * 100)
+    // and can arrive as -99.99999994 — compare at the displayed precision
     if (rounded === -100) return { label: 'Full Loss', positive: false };
     const sign = rounded >= 0 ? '+' : '';
     return { label: `${sign}${rounded}%`, positive: rounded >= 0 };
 }
 
-function appendSid(url: string, sharerUid?: string) {
-    return sharerUid ? `${url}?sid=${encodeURIComponent(sharerUid)}` : url;
-}
-
 /** FW-7696 — market detail link encoded into the single-position QR code. */
 export function buildPolymarketEventShareUrl(eventSlug: string, sharerUid?: string): string {
-    return appendSid(urlcat(SITE_URL, '/polymarket/event/:slug', { slug: eventSlug }), sharerUid);
+    return buildEventShareUrl(eventSlug, { baseUrl: SITE_URL, sharerUid });
 }
 
 /** FW-7696 — wallet profile link encoded into the multi-winnings QR code. */
 export function buildPolymarketProfileShareUrl(proxyAddress: string, sharerUid?: string): string {
-    return appendSid(urlcat(SITE_URL, '/polymarket/profile/:address', { address: proxyAddress }), sharerUid);
+    return buildProfileShareUrl(proxyAddress, { baseUrl: SITE_URL, sharerUid });
 }
 
 export type PredictedSide = 'home' | 'away' | 'draw';
@@ -165,7 +169,11 @@ export function resolvePredictedSide(params: {
     return outcomeIndex === 1 ? 'away' : 'home';
 }
 
-export type PolymarketSharePositionStatus = 'active' | 'won' | 'lost';
+/**
+ * The card's verdict. Owned by `computePositionShareMetrics`, which produces it — re-exported here
+ * so the render params keep their single import site.
+ */
+export type { PolymarketSharePositionStatus };
 
 /** One side of a sports matchup rendered on the share image. */
 export interface PolymarketShareSportTeam {
