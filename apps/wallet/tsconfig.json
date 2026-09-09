@@ -33,6 +33,7 @@
         { "path": "../../packages/native-bridge" },
         { "path": "../../packages/perps" },
         { "path": "../../packages/types" },
+        { "path": "../../packages/ui" },
         { "path": "../../packages/utils" },
         { "path": "../../packages/web3" },
         { "path": "../../workers/client" }

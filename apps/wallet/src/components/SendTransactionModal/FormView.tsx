@@ -6,6 +6,8 @@ import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useAutoHeightTextarea } from '@dimensiondev/hooks/useAutoHeightTextarea';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
@@ -33,8 +35,6 @@ import { type Address, formatEther } from 'viem';
 import { useConnections } from 'wagmi';
 
 import { ActionButton } from '#/components/ActionButton.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import {
     isOnlyAddress,

@@ -16,12 +16,12 @@ Layer 1 (Layer 0 only):
   @dimensiondev/constants, /envs, /hooks, /singleton-modal, /web3, /web3-utils,
   /native-bridge, /iframe-bridge, /rn-ui
        ↓
-Layer 1.5 (Layer 0 + 1; Tailwind Next apps only):
+Layer 1.5 (Layer 0 + 1; Tailwind/React apps only — the bundler is irrelevant):
   @dimensiondev/ui
        ↓
 Layer 2:
-  apps/web, apps/ui, apps/chat — may import @dimensiondev/ui
-  apps/wallet — never imports @dimensiondev/ui
+  apps/web, apps/ui, apps/chat, apps/dm, apps/wallet — all may import @dimensiondev/ui
+  (chat: ADR 0007, dm: ADR 0008, wallet: ADR 0009; nothing in Layer 0/1 may import it back)
 ```
 
 **Rule**: Layer 1 packages must NOT import sibling Layer 1 packages. If shared logic is needed, move it to a Layer 0 package (typically `@dimensiondev/utils`).

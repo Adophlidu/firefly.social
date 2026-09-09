@@ -1,6 +1,6 @@
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { memo } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { cn } from '#/lib/utils.js';
 
 export interface ActionButtonProps extends ClickableButtonProps {

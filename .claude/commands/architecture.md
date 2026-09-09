@@ -25,14 +25,16 @@ Layer 1 (Layer 0 only):
   @dimensiondev/orb-chat
   @dimensiondev/markup  — content token model + parsers; see GH issue #10320
 
-Layer 1.5 (Layer 0 + 1 only; only Tailwind Next apps may depend on it):
-  @dimensiondev/ui — see docs/adr/0005-ui-package-layer-tier.md and docs/adr/0007-allow-chat-to-import-ui.md
+Layer 1.5 (Layer 0 + 1 only; only Tailwind/React apps may depend on it):
+  @dimensiondev/ui — see docs/adr/0005-ui-package-layer-tier.md, docs/adr/0007-allow-chat-to-import-ui.md,
+                     docs/adr/0008-allow-dm-to-import-ui.md and docs/adr/0009-allow-wallet-to-import-ui.md
 
-Layer 2 (Layer 0 + 1 [+ 1.5 for web/ui/chat]):
+Layer 2 (Layer 0 + 1 + 1.5 — every app may import @dimensiondev/ui):
   apps/web    — may import @dimensiondev/ui
   apps/ui     — may import @dimensiondev/ui
   apps/chat   — may import @dimensiondev/ui (same Tailwind stack as web)
-  apps/wallet — never imports @dimensiondev/ui (Tamagui/@dimensiondev/rn-ui only, see CLAUDE.md)
+  apps/dm     — may import @dimensiondev/ui (Vite SPA, same Tailwind stack)
+  apps/wallet — may import @dimensiondev/ui (see docs/adr/0009-allow-wallet-to-import-ui.md)
 ```
 
 **Rule**: Layer 1 packages must NOT import sibling Layer 1 packages. `@dimensiondev/ui` is the one exception to "must not import sibling/lower packages outside its own layer" — it may import both Layer 0 and Layer 1 packages, but nothing in Layer 0 or Layer 1 may import it back.

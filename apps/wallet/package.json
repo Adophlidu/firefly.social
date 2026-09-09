@@ -38,6 +38,7 @@
         "@dimensiondev/perps-core": "^1.3.3",
         "@dimensiondev/perps-react": "^1.2.2",
         "@dimensiondev/types": "workspace:^",
+        "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/web3": "workspace:^",
         "@dimensiondev/workers-client": "workspace:^",

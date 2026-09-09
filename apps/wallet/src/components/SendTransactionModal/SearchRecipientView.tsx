@@ -2,6 +2,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import type { ErrorPageProps } from '@dimensiondev/types';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import {
     isValidAddressEthereum,
@@ -22,7 +23,6 @@ import type { Address } from 'viem';
 import { BaseNotFound } from '#/components/BaseNotFound.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { RecipientItem, type RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
 import { type FormValues, RoutePath } from '#/components/SendTransactionModal/types.js';

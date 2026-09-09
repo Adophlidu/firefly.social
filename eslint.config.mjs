@@ -18,7 +18,7 @@ import {
 } from './rules/eslint-envs-app-boundaries.mjs';
 import { importArchitecturalLayerZones } from './rules/eslint-import-architecture-zones.mjs';
 import { webNavigationRestrictedPaths } from './rules/eslint-next-navigation-boundary.mjs';
-import { packageBoundaryConfigs, walletUiBoundaryPatterns } from './rules/eslint-package-layer-boundaries.mjs';
+import { packageBoundaryConfigs } from './rules/eslint-package-layer-boundaries.mjs';
 import useClientNewline from './rules/eslint-plugin-use-client-newline.mjs';
 import { walletStackLazyBoundaryConfigs } from './rules/eslint-wallet-stack-lazy-boundary.mjs';
 
@@ -390,10 +390,9 @@ export default defineConfig([
                 },
             ],
 
-            'no-restricted-imports': [
-                'error',
-                { patterns: [...walletEnvsImportRestriction[1].patterns, ...walletUiBoundaryPatterns] },
-            ],
+            // apps/wallet may import @dimensiondev/ui (docs/adr/0009-allow-wallet-to-import-ui.md);
+            // only the @dimensiondev/envs boundary is restricted here.
+            'no-restricted-imports': walletEnvsImportRestriction,
         },
     },
 

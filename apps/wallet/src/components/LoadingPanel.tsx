@@ -1,6 +1,6 @@
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import type { PropsWithChildren } from 'react';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { cn } from '#/lib/utils.js';
 
 export function LoadingPanel({ children, className }: PropsWithChildren<{ className?: string }>) {

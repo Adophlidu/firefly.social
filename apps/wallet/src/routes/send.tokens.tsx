@@ -1,3 +1,5 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { solana, visibleChains } from '@dimensiondev/web3/chains';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -9,8 +11,6 @@ import { useFormContext } from 'react-hook-form';
 import { z } from 'zod';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';

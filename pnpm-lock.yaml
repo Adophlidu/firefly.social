@@ -594,6 +594,9 @@ importers:
       '@dimensiondev/types':
         specifier: workspace:^
         version: link:../../packages/types
+      '@dimensiondev/ui':
+        specifier: workspace:^
+        version: link:../../packages/ui
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils

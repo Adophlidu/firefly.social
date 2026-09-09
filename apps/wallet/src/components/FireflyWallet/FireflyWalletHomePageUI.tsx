@@ -2,6 +2,7 @@ import DollarIcon from '@dimensiondev/assets/dollar.svg';
 import ReceiveIcon from '@dimensiondev/assets/qrcode.svg';
 import SendIcon from '@dimensiondev/assets/send2.svg';
 import SwapIcon from '@dimensiondev/assets/swap2.svg';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { Trans } from '@lingui/react/macro';
 import type {
@@ -14,7 +15,6 @@ import type {
 } from 'react';
 
 import { CurrencyAmount } from '#/components/Bet/CurrencyAmount.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { cn } from '#/lib/utils.js';
 
 interface ActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

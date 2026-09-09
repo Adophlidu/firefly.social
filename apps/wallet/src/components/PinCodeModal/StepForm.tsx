@@ -1,8 +1,8 @@
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { memo, useCallback } from 'react';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { CodeInputPanel } from '#/components/PinCodeModal/CodeInputPanel.js';
 import { EmailCodeCountdown } from '#/components/PinCodeModal/EmailCodeCountdown.js';
 import { PIN_CODE_LENGTH, PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';

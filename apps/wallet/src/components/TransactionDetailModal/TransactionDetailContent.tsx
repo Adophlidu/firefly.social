@@ -1,5 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { getChainName } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Select, Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import { mainnet } from 'viem/chains';
 import { useEnsName } from 'wagmi';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Image } from '#/components/Image.js';
 import { AddressLink } from '#/components/TransactionDetailModal/AddressLink.js';
 import { InlineTarget } from '#/components/TransactionDetailModal/InlineTarget.js';

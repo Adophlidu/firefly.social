@@ -1,11 +1,11 @@
 import SwitchIcon from '@dimensiondev/assets/swap2.svg';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
 import { toast } from 'sonner';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { Button } from '#/components/ui/button.js';
 import { resolveCoinbaseBuyerUrl } from '#/helpers/resolveCoinbaseBuyerUrl.js';
 import { logger } from '#/lib/Logger.js';

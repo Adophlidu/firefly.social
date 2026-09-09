@@ -1,13 +1,13 @@
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Md5 } from '@dimensiondev/md5';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Loading } from '@dimensiondev/ui/Loading';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Confirm } from '#/components/ConfirmModal.js';
-import { Loading } from '#/components/Loading.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { Switch } from '#/components/ui/switch.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { PinCodeWorkflow } from '#/constants/pinCode.js';

@@ -8,6 +8,7 @@ module.exports = {
         './src/hooks/**/*.{js,ts,jsx,tsx,mdx}',
         './src/modals/**/*.{js,ts,jsx,tsx,mdx}',
         './src/routes/**/*.{js,ts,jsx,tsx,mdx}',
+        '../../packages/ui/src/**/*.{js,ts,jsx,tsx}',
     ],
     safelist: ['!bg-warn', 'link-overlay'],
     theme: {

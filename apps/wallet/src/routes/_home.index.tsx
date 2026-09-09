@@ -1,5 +1,6 @@
 import AddIcon from '@dimensiondev/assets/add-small.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
@@ -7,7 +8,6 @@ import { type ReactNode, useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { AddCustomERC20Modal } from '#/components/AddCustomERC20Modal.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { TokenItem } from '#/components/TokenItem.js';

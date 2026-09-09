@@ -1,5 +1,6 @@
 import type { NetworkType, ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -9,7 +10,6 @@ import { useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import { BaseNotFound } from '#/components/BaseNotFound.js';
-import { Loading } from '#/components/Loading.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { FireflyTag } from '#/components/SendTransactionModal/FireflyTag.js';
 import {
