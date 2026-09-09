@@ -74,7 +74,7 @@ export function PredictionMarketsPriceLineChart({
     eventSlug,
 }: PredictionMarketsPriceLineChartProps) {
     const [outcomeId, setOutcomeId] = useState(first(markets)?.outcomes?.[0]?.id || '');
-    const [timeRange, setTimeRange] = useState(BetsPriceTimeRange.All);
+    const [timeRange, setTimeRange] = useState(BetsPriceTimeRange.OneWeek);
     const [payload, setPayload] = useState<Array<{ dataKey: string; value?: number }>>();
     const [marketsWithSettings, setMarketsWithSettings] = useState<BetsMarketWithSettings[]>(
         toMarketsWithSettings(filterResolvedMarkets ? markets.filter((m) => !m.isResolved && !m.isClosed) : markets),
