@@ -3,9 +3,9 @@
 import { BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import type { BookmarkSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { SolidSourceTabs } from '@dimensiondev/ui/SolidSourceTabs';
 
-import { Link } from '#/components/Link.js';
+import { SourceTabs } from '#/components/SourceTabs/index.js';
+import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
 import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
 import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
 import { captureBookmarkTabClick } from '#/providers/telemetry/captureBookmarkTabEvent.js';
@@ -17,18 +17,21 @@ interface Props {
 
 export function BookmarkSourceTabs({ source }: Props) {
     return (
-        <SolidSourceTabs
-            active={source}
-            sources={BOOKMARK_SOURCES.map((s) => ({
-                source: s,
-                link: resolveBookmarkUrl(s),
-            }))}
-            onChange={(source) => {
-                captureBookmarkTabClick(source as BookmarkSource);
-                if (source === Source.Tokens) captureBookmarkTokenViewEvent('direct');
-            }}
-            itemRender={resolveSourceUIName}
-            LinkComponent={Link}
-        />
+        <SourceTabs className="!static !z-auto">
+            {BOOKMARK_SOURCES.map((s) => (
+                <SourceTab
+                    key={s}
+                    href={resolveBookmarkUrl(s)}
+                    isActive={s === source}
+                    className="whitespace-nowrap !px-2 text-base md:!h-[45px] md:!px-4 md:!py-2.5"
+                    onClick={() => {
+                        captureBookmarkTabClick(s);
+                        if (s === Source.Tokens) captureBookmarkTokenViewEvent('direct');
+                    }}
+                >
+                    {resolveSourceUIName(s)}
+                </SourceTab>
+            ))}
+        </SourceTabs>
     );
 }

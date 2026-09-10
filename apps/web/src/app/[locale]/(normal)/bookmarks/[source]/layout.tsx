@@ -48,9 +48,7 @@ export default async function Layout(props: Props) {
             <SignedIn>
                 <div className="sticky top-[54px] z-20 bg-primaryBottom md:top-0">
                     <TimelineTitle title={<Trans>Bookmarks</Trans>} />
-                    <div className="px-4">
-                        <BookmarkSourceTabs source={source} />
-                    </div>
+                    <BookmarkSourceTabs source={source} />
                 </div>
             </SignedIn>
             <div className={classNames('flex grow flex-col', source !== Source.Tokens ? 'px-4' : null)}>
