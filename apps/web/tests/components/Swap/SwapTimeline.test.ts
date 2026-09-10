@@ -72,8 +72,8 @@ vi.mock('#/helpers/resolveExploreUrl.js', () => ({ resolveExploreUrl: () => '/ex
 vi.mock('#/helpers/resolveSwapActivityPresentation.js', () => ({ resolveRenderableSwapActivityPresentation }));
 vi.mock('#/hooks/useCurrentProfile.js', () => ({ useCurrentProfileIds: () => [] }));
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => state.isLogin }));
-vi.mock('#/providers/firefly/endpoint/getFollowingSwapTimeline.js', () => ({
-    getFollowingSwapTimeline: vi.fn(),
+vi.mock('#/providers/firefly/feed/getFollowingSwapsFeed.js', () => ({
+    getFollowingSwapsFeed: vi.fn(),
 }));
 vi.mock('#/providers/firefly/endpoint/getSwapTimelineByAddress.js', () => ({
     getSwapTimelineByAddress: vi.fn(),

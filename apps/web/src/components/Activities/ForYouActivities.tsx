@@ -17,7 +17,7 @@ import { resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
 import { withDeadline } from '#/helpers/withDeadline.js';
 import { useHomeFeedInitialData } from '#/hooks/useHomeFeedInitialData.js';
 import { useRefreshDiscoverActivitySources } from '#/hooks/useRefreshDiscoverActivitySources.js';
-import type { DiscoverArticleLanguage } from '#/providers/firefly/article/discoverArticles.js';
+import type { DiscoverArticleLanguage } from '#/providers/firefly/feed/getDiscoverArticlesFeed.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import type { HomeFeedSeed } from '#/types/HomeFeedSeed.js';
 

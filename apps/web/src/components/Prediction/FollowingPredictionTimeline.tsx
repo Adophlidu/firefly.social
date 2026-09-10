@@ -14,7 +14,7 @@ import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/follow
 import { withDeadline } from '#/helpers/withDeadline.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
-import { getFollowingPredictionList } from '#/providers/firefly/prediction/getFollowingPredictionList.js';
+import { getFollowingBetsFeed } from '#/providers/firefly/feed/getFollowingBetsFeed.js';
 import { captureFollowingPredictionsClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -34,7 +34,7 @@ function FollowingPredictionTimelineContent({ scope }: { scope: string }) {
             const indicator = createIndicator(undefined, pageParam);
             const result = await withDeadline(
                 (signal) =>
-                    getFollowingPredictionList({
+                    getFollowingBetsFeed({
                         indicator,
                         platforms: PLATFORMS,
                         locale,

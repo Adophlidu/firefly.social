@@ -7,13 +7,16 @@ const { discoverArticles, discoverSnapshotActivity } = vi.hoisted(() => ({
     discoverSnapshotActivity: vi.fn(),
 }));
 
-vi.mock('#/providers/firefly/article/discoverArticles.js', () => ({ discoverArticles }));
 vi.mock('#/providers/firefly/article/discoverArticlesByAddress.js', () => ({ discoverArticlesByAddress: vi.fn() }));
-vi.mock('#/providers/firefly/article/getFollowingArticles.js', () => ({ getFollowingArticles: vi.fn() }));
-vi.mock('#/providers/firefly/endpoint/discoverSnapshotActivity.js', () => ({ discoverSnapshotActivity }));
 vi.mock('#/providers/firefly/endpoint/getFollowingSnapshotActivity.js', () => ({
     getFollowingSnapshotActivity: vi.fn(),
 }));
+vi.mock('#/providers/firefly/feed/getDiscoverArticlesFeed.js', () => ({ getDiscoverArticlesFeed: discoverArticles }));
+vi.mock('#/providers/firefly/feed/getDiscoverSnapshotFeed.js', () => ({
+    getDiscoverSnapshotFeed: discoverSnapshotActivity,
+}));
+vi.mock('#/providers/firefly/feed/getFollowingArticlesFeed.js', () => ({ getFollowingArticlesFeed: vi.fn() }));
+vi.mock('#/providers/firefly/feed/getFollowingSnapshotFeed.js', () => ({ getFollowingSnapshotFeed: vi.fn() }));
 
 import { getForYouActivities } from '#/components/Activities/getActivities.js';
 

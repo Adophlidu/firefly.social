@@ -13,7 +13,7 @@ import { getForYouActivities } from '#/components/Activities/getActivities.js';
 import { HOME_PUBLIC_FEED_TIMEOUT_MS, HomeFeedProviderTimeoutError } from '#/constants/homeFeed.js';
 import { compactArticleForPageTransfer } from '#/helpers/compactArticleForPageTransfer.js';
 import { withDeadline } from '#/helpers/withDeadline.js';
-import type { DiscoverArticleLanguage } from '#/providers/firefly/article/discoverArticles.js';
+import type { DiscoverArticleLanguage } from '#/providers/firefly/feed/getDiscoverArticlesFeed.js';
 import type { ActivitiesItem } from '#/providers/types/Firefly.js';
 import type { HomeFeedSeed } from '#/types/HomeFeedSeed.js';
 

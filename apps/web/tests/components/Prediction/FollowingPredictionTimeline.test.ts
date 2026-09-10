@@ -26,8 +26,8 @@ vi.mock('#/components/Prediction/PredictionActivityItem.js', () => ({ Prediction
 vi.mock('#/helpers/withDeadline.js', () => ({ withDeadline }));
 vi.mock('#/hooks/useLocale.js', () => ({ useLocale: () => 'en' }));
 vi.mock('#/hooks/usePersistHydrated.js', () => ({ usePersistHydrated: () => state.hydrated }));
-vi.mock('#/providers/firefly/prediction/getFollowingPredictionList.js', () => ({
-    getFollowingPredictionList: vi.fn(),
+vi.mock('#/providers/firefly/feed/getFollowingBetsFeed.js', () => ({
+    getFollowingBetsFeed: vi.fn(),
 }));
 vi.mock('#/providers/telemetry/capturePolymarketEvent.js', () => ({
     captureFollowingPredictionsClick: vi.fn(),

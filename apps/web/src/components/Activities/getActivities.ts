@@ -5,11 +5,15 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { compact } from 'lodash-es';
 
 import { resolveArticlePlatform } from '#/components/Activities/resolveArticlePlatform.js';
-import { type DiscoverArticleLanguage, discoverArticles } from '#/providers/firefly/article/discoverArticles.js';
 import { discoverArticlesByAddress } from '#/providers/firefly/article/discoverArticlesByAddress.js';
-import { getFollowingArticles } from '#/providers/firefly/article/getFollowingArticles.js';
-import { discoverSnapshotActivity } from '#/providers/firefly/endpoint/discoverSnapshotActivity.js';
 import { getFollowingSnapshotActivity } from '#/providers/firefly/endpoint/getFollowingSnapshotActivity.js';
+import {
+    type DiscoverArticleLanguage,
+    getDiscoverArticlesFeed,
+} from '#/providers/firefly/feed/getDiscoverArticlesFeed.js';
+import { getDiscoverSnapshotFeed } from '#/providers/firefly/feed/getDiscoverSnapshotFeed.js';
+import { getFollowingArticlesFeed } from '#/providers/firefly/feed/getFollowingArticlesFeed.js';
+import { getFollowingSnapshotFeed } from '#/providers/firefly/feed/getFollowingSnapshotFeed.js';
 import type { Article } from '#/providers/types/Article.js';
 import type { ActivitiesItem, FollowingSnapshotActivity } from '#/providers/types/Firefly.js';
 
@@ -98,13 +102,13 @@ function createActivitiesFetcher(
 }
 
 export const getFollowingActivities = createActivitiesFetcher(
-    (indicator, platforms, signal) => getFollowingArticles(indicator, platforms, signal),
-    (indicator, signal) => getFollowingSnapshotActivity({ indicator, signal }),
+    (indicator, platforms, signal) => getFollowingArticlesFeed(indicator, platforms, signal),
+    (indicator, signal) => getFollowingSnapshotFeed({ indicator, signal }),
 );
 
 export const getForYouActivities = createActivitiesFetcher(
-    (indicator, platforms, signal, options) => discoverArticles(indicator, platforms, signal, options),
-    (indicator, signal, options) => discoverSnapshotActivity(indicator, signal, options),
+    (indicator, platforms, signal, options) => getDiscoverArticlesFeed(indicator, platforms, signal, options),
+    (indicator, signal, options) => getDiscoverSnapshotFeed(indicator, signal, options),
 );
 
 export function getProfileActivities(

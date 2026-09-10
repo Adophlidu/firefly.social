@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const {
-    getDiscoverPredictionList,
+    getDiscoverBetsFeed,
     listInPage,
     predictionActivityItem,
     state,
@@ -13,7 +13,7 @@ const {
     usePersonalizedFeedReconciliation,
     useSuspenseInfiniteQuery,
 } = vi.hoisted(() => ({
-    getDiscoverPredictionList: vi.fn(),
+    getDiscoverBetsFeed: vi.fn(),
     listInPage: vi.fn(),
     predictionActivityItem: vi.fn(),
     state: {
@@ -38,7 +38,7 @@ vi.mock('#/components/Prediction/PredictionActivityItem.js', () => ({
 vi.mock('#/hooks/useHomeFeedInitialData.js', () => ({ useHomeFeedInitialData }));
 vi.mock('#/hooks/useLocale.js', () => ({ useLocale: () => Locale.en }));
 vi.mock('#/hooks/usePersonalizedFeedReconciliation.js', () => ({ usePersonalizedFeedReconciliation }));
-vi.mock('#/providers/firefly/prediction/getDiscoverPredictionList.js', () => ({ getDiscoverPredictionList }));
+vi.mock('#/providers/firefly/feed/getDiscoverBetsFeed.js', () => ({ getDiscoverBetsFeed }));
 vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({
     useFireflyProfileStore: {
         use: {
@@ -83,9 +83,7 @@ describe('DiscoverPredictionTimeline', () => {
         state.mounted = false;
         state.refresh = { isPersonalized: false, isRefreshing: false };
         state.session = null;
-        getDiscoverPredictionList.mockImplementation((options) =>
-            Promise.resolve(createPageable([], options.indicator)),
-        );
+        getDiscoverBetsFeed.mockImplementation((options) => Promise.resolve(createPageable([], options.indicator)));
     });
 
     test('renders seeded predictions without starting the client query', () => {
@@ -116,7 +114,7 @@ describe('DiscoverPredictionTimeline', () => {
             queryKey: ['bets', 'list', 'discover', 'anonymous', Locale.en],
             staleTime: 60_000,
         });
-        expect(getDiscoverPredictionList).not.toHaveBeenCalled();
+        expect(getDiscoverBetsFeed).not.toHaveBeenCalled();
     });
 
     test('keeps pagination anonymous until the personalized first page is reconciled', async () => {
@@ -138,7 +136,7 @@ describe('DiscoverPredictionTimeline', () => {
 
         const signal = new AbortController().signal;
         await options.queryFn({ pageParam: '', signal });
-        expect(getDiscoverPredictionList).toHaveBeenCalledWith(
+        expect(getDiscoverBetsFeed).toHaveBeenCalledWith(
             expect.objectContaining({
                 indicator: expect.objectContaining({ size: 10 }),
                 locale: Locale.en,
@@ -155,6 +153,6 @@ describe('DiscoverPredictionTimeline', () => {
             }),
         );
         await getQueryOptions().queryFn({ pageParam: 'personalized-cursor', signal });
-        expect(getDiscoverPredictionList).toHaveBeenCalledWith(expect.objectContaining({ withSession: true }));
+        expect(getDiscoverBetsFeed).toHaveBeenCalledWith(expect.objectContaining({ withSession: true }));
     });
 });

@@ -23,7 +23,6 @@ import { resolveFidFromAbnormalFarHandle } from '#/providers/farcaster/isAbnorma
 import { registerFarcasterAccount } from '#/providers/farcaster/registerFarcasterAccount.js';
 import type { FarcasterSession } from '#/providers/farcaster/Session.js';
 import { bookmark } from '#/providers/firefly/endpoint/bookmark.js';
-import { discoverPosts } from '#/providers/firefly/endpoint/discoverPosts.js';
 import { discoverPostsById } from '#/providers/firefly/endpoint/discoverPostsById.js';
 import { getBookmarks } from '#/providers/firefly/endpoint/getBookmarks.js';
 import { getLikedPostsByProfileId } from '#/providers/firefly/endpoint/getLikedPostsByProfileId.js';
@@ -61,6 +60,7 @@ import { getRepostReactors } from '#/providers/firefly/farcaster-hub-v3/getRepos
 import { getThreadByPostId } from '#/providers/firefly/farcaster-hub-v3/getThreadByPostId.js';
 import { searchPosts } from '#/providers/firefly/farcaster-hub-v3/searchPosts.js';
 import { unblockChannel } from '#/providers/firefly/farcaster-hub-v3/unblockChannel.js';
+import { discoverFarcasterFeed } from '#/providers/firefly/feed/discoverFarcasterFeed.js';
 import { reportProfile } from '#/providers/firefly/report/reportProfile.js';
 import { neynarSocialMediaProvider } from '#/providers/neynar/SocialMedia.js';
 import { updateProfile } from '#/providers/neynar/updateProfile.js';
@@ -195,7 +195,7 @@ class FarcasterSocialMedia implements Provider {
         signal?: AbortSignal,
         options?: DiscoverPostsOptions,
     ): Promise<Pageable<Post, PageIndicator>> {
-        return discoverPosts(indicator, signal, options);
+        return discoverFarcasterFeed(indicator, signal, options);
     }
 
     async discoverPostsById(profileId: string, indicator?: PageIndicator, signal?: AbortSignal) {

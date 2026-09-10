@@ -17,7 +17,7 @@ import { withDeadline } from '#/helpers/withDeadline.js';
 import { useHomeFeedInitialData } from '#/hooks/useHomeFeedInitialData.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { usePersonalizedFeedReconciliation } from '#/hooks/usePersonalizedFeedReconciliation.js';
-import { getDiscoverPredictionList } from '#/providers/firefly/prediction/getDiscoverPredictionList.js';
+import { getDiscoverBetsFeed } from '#/providers/firefly/feed/getDiscoverBetsFeed.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import type { HomeFeedSeed } from '#/types/HomeFeedSeed.js';
@@ -81,7 +81,7 @@ export function DiscoverPredictionTimeline({
         async (signal: AbortSignal) => {
             const result = await withDeadline(
                 (deadlineSignal) =>
-                    getDiscoverPredictionList({
+                    getDiscoverBetsFeed({
                         indicator: createIndicator(undefined, '', SSR_LIST_LIMIT),
                         platforms: PLATFORMS,
                         locale,
@@ -110,7 +110,7 @@ export function DiscoverPredictionTimeline({
             const indicator = createIndicator(undefined, pageParam, SSR_LIST_LIMIT);
             const result = await withDeadline(
                 (deadlineSignal) =>
-                    getDiscoverPredictionList({
+                    getDiscoverBetsFeed({
                         indicator,
                         platforms: PLATFORMS,
                         locale,

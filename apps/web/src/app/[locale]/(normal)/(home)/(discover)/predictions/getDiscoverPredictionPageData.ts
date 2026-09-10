@@ -5,7 +5,7 @@ import { cacheLife } from 'next/cache.js';
 
 import { HOME_PUBLIC_FEED_TIMEOUT_MS, HomeFeedProviderTimeoutError } from '#/constants/homeFeed.js';
 import { withDeadline } from '#/helpers/withDeadline.js';
-import { getDiscoverPredictionList } from '#/providers/firefly/prediction/getDiscoverPredictionList.js';
+import { getDiscoverBetsFeed } from '#/providers/firefly/feed/getDiscoverBetsFeed.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 import type { HomeFeedSeed } from '#/types/HomeFeedSeed.js';
 
@@ -33,7 +33,7 @@ async function getCachedDiscoverPredictionPageData(
     try {
         const result = await withDeadline(
             (signal) =>
-                getDiscoverPredictionList({
+                getDiscoverBetsFeed({
                     indicator,
                     locale,
                     platforms: [PredictionPlatform.Polymarket],

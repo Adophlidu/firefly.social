@@ -18,8 +18,8 @@ import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { resolveRenderableSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { getFollowingSwapTimeline } from '#/providers/firefly/endpoint/getFollowingSwapTimeline.js';
 import { getSwapTimelineByAddress } from '#/providers/firefly/endpoint/getSwapTimelineByAddress.js';
+import { getFollowingSwapsFeed } from '#/providers/firefly/feed/getFollowingSwapsFeed.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
@@ -96,7 +96,7 @@ export function SwapTimeline({
                     createIndicator(undefined, pageParam),
                 );
             } else {
-                return getFollowingSwapTimeline(
+                return getFollowingSwapsFeed(
                     chainId ? [chainId] : [],
                     tokenAddress,
                     createIndicator(undefined, pageParam),

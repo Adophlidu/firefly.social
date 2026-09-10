@@ -4,10 +4,10 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import type { DeadlineResult } from '#/helpers/withDeadline.js';
 
-const { cacheLife, getDiscoverPredictionList, withDeadline } = vi.hoisted(() => {
+const { cacheLife, getDiscoverBetsFeed, withDeadline } = vi.hoisted(() => {
     return {
         cacheLife: vi.fn(),
-        getDiscoverPredictionList: vi.fn(),
+        getDiscoverBetsFeed: vi.fn(),
         withDeadline: vi.fn(
             async (load: (signal: AbortSignal) => Promise<unknown>): Promise<DeadlineResult<unknown>> => ({
                 done: true,
@@ -19,7 +19,7 @@ const { cacheLife, getDiscoverPredictionList, withDeadline } = vi.hoisted(() => 
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/helpers/withDeadline.js', () => ({ withDeadline }));
-vi.mock('#/providers/firefly/prediction/getDiscoverPredictionList.js', () => ({ getDiscoverPredictionList }));
+vi.mock('#/providers/firefly/feed/getDiscoverBetsFeed.js', () => ({ getDiscoverBetsFeed }));
 
 import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
@@ -42,7 +42,7 @@ describe('getDiscoverPredictionPageData', () => {
                 value: await load(new AbortController().signal),
             }),
         );
-        getDiscoverPredictionList.mockImplementation((options) =>
+        getDiscoverBetsFeed.mockImplementation((options) =>
             Promise.resolve(createPageable([activity], options.indicator)),
         );
     });
@@ -50,7 +50,7 @@ describe('getDiscoverPredictionPageData', () => {
     test('uses the full locale and strips viewer state from the anonymous ten-item seed', async () => {
         const seed = await getDiscoverPredictionPageData(Locale.zhHant);
 
-        expect(getDiscoverPredictionList).toHaveBeenCalledWith(
+        expect(getDiscoverBetsFeed).toHaveBeenCalledWith(
             expect.objectContaining({
                 indicator: expect.objectContaining({ size: 10 }),
                 locale: Locale.zhHant,
@@ -80,7 +80,7 @@ describe('getDiscoverPredictionPageData', () => {
     });
 
     test('does not cache provider failures', async () => {
-        getDiscoverPredictionList.mockRejectedValue(new Error('Unavailable'));
+        getDiscoverBetsFeed.mockRejectedValue(new Error('Unavailable'));
 
         await expect(getDiscoverPredictionPageData(Locale.en)).rejects.toThrow('Unavailable');
         expect(cacheLife).not.toHaveBeenCalled();
@@ -99,6 +99,6 @@ describe('getDiscoverPredictionPageData', () => {
             status: 'partial',
         });
         expect(cacheLife).toHaveBeenCalledWith('homeFeedPartial');
-        expect(getDiscoverPredictionList).not.toHaveBeenCalled();
+        expect(getDiscoverBetsFeed).not.toHaveBeenCalled();
     });
 });

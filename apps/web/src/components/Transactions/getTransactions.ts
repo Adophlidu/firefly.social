@@ -3,9 +3,9 @@ import { createIndicator, createPageable, type Pageable, type PageIndicator } fr
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { polygon } from 'viem/chains';
 
-import { getFollowingSwapTimeline } from '#/providers/firefly/endpoint/getFollowingSwapTimeline.js';
 import { getSwapTimelineByAddress } from '#/providers/firefly/endpoint/getSwapTimelineByAddress.js';
-import { getFollowingPerpsTimeline } from '#/providers/firefly/perps/getFollowingPerpsTimeline.js';
+import { getFollowingPerpsFeed } from '#/providers/firefly/feed/getFollowingPerpsFeed.js';
+import { getFollowingSwapsFeed } from '#/providers/firefly/feed/getFollowingSwapsFeed.js';
 import { getPerpsTimelineByAddress } from '#/providers/firefly/perps/getPerpsTimelineByAddress.js';
 import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '#/providers/types/Firefly.js';
 
@@ -75,10 +75,9 @@ function createTransactionsFetcher(
 }
 
 export const getFollowingTransactions = createTransactionsFetcher(
-    (indicator, chainId, signal) =>
-        getFollowingSwapTimeline(chainId ? [chainId] : [], undefined, indicator, 30, signal),
+    (indicator, chainId, signal) => getFollowingSwapsFeed(chainId ? [chainId] : [], undefined, indicator, 30, signal),
     (indicator) => Promise.resolve(createPageable([] as BetsActivity[], createIndicator(indicator))),
-    (indicator, signal) => getFollowingPerpsTimeline(undefined, indicator, 30, signal),
+    (indicator, signal) => getFollowingPerpsFeed(undefined, indicator, 30, signal),
 );
 
 export function getProfileTransactions(
