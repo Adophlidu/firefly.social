@@ -1,8 +1,6 @@
-import { Source } from '@dimensiondev/enums';
 import { msg } from '@lingui/core/macro';
 import type { ReactNode } from 'react';
 
-import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
@@ -12,7 +10,6 @@ export async function generateMetadata() {
     });
 }
 
-// Every /club/* route requires a signed-in user.
-export default async function DetailLayout({ children }: { children: ReactNode }) {
-    return <LoginRequiredGuard source={Source.Posts}>{children}</LoginRequiredGuard>;
+export default function DetailLayout({ children }: { children: ReactNode }) {
+    return children;
 }

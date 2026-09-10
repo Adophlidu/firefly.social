@@ -14,7 +14,9 @@ import { notFound } from 'next/navigation.js';
 import { Suspense, use, useCallback } from 'react';
 import urlcat from 'urlcat';
 
+import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { PreviewMediaModalContent } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';
@@ -76,12 +78,14 @@ export default function Page(props: Props) {
                 onClick={isMedium ? close : undefined}
             >
                 <Suspense fallback={<Loading className="flex-1 !text-white" />}>
-                    <PhotoContent
-                        postId={postId}
-                        source={currentSource}
-                        index={Number.isNaN(+index) ? 0 : +index}
-                        onClose={close}
-                    />
+                    <LoginRequiredGuard source={currentSource} required={isRequestedLoginSource(currentSource)}>
+                        <PhotoContent
+                            postId={postId}
+                            source={currentSource}
+                            index={Number.isNaN(+index) ? 0 : +index}
+                            onClose={close}
+                        />
+                    </LoginRequiredGuard>
                 </Suspense>
             </div>
         </Modal>

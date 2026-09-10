@@ -2,6 +2,8 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { notFound } from 'next/navigation.js';
 
 import { EngagementLayout } from '#/app/[locale]/(normal)/post/[source]/[id]/pages/EngagementLayout.js';
+import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
+import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { isEngagementType } from '#/helpers/parseEngagementUrl.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
@@ -16,9 +18,13 @@ export default async function Layout(props: Props) {
 
     if (!isEngagementType(params.type)) notFound();
 
+    // Engagement lists on requested-login sources (X) need a client session;
+    // keep them gated now that the blanket post/layout.tsx guard is gone.
     return (
         <EngagementLayout source={source} id={params.id} type={params.type}>
-            {props.children}
+            <LoginRequiredGuard source={source} required={isRequestedLoginSource(source)}>
+                {props.children}
+            </LoginRequiredGuard>
         </EngagementLayout>
     );
 }
