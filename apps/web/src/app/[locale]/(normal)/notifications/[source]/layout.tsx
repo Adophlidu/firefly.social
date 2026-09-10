@@ -39,15 +39,18 @@ export default async function Layout(props: Props) {
     setupLocaleFromParams(params.locale);
 
     const source = params.source as NotificationSourceInURL;
+    const notificationSource = resolveNotificationSource(source);
 
     return (
         <div className="flex w-full grow flex-col">
             <SignedIn>
                 <div className="sticky top-[54px] z-30 flex w-full flex-col bg-primaryBottom md:top-0">
                     <TimelineTitle title={<Trans>Notifications</Trans>} />
-                    <div className="flex items-center justify-between px-4">
-                        <NotificationTabs source={resolveNotificationSource(source)} />
-                        <NotificationSettings source={resolveNotificationSource(source)} />
+                    <div className="flex items-stretch">
+                        <NotificationTabs source={notificationSource} />
+                        <div className="flex shrink-0 items-center border-b border-line pr-4">
+                            <NotificationSettings source={notificationSource} />
+                        </div>
                     </div>
                 </div>
             </SignedIn>
