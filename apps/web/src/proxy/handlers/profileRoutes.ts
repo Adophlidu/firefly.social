@@ -10,6 +10,19 @@ import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
 export function handleProfileRoutes(request: NextRequest, next: () => NextResponse | undefined) {
     const pathname = request.nextUrl.pathname;
 
+    // Firefly addresses Lens profiles by bare local name (/profile/lens/foo), but external
+    // link sources (NextID / Web3Bio / the Maskbook extension) emit full handles (foo.lens).
+    if (pathname.startsWith('/profile/lens/')) {
+        const pathArray = pathname.split('/');
+        const handle = pathArray[3];
+        if (handle?.endsWith('.lens')) {
+            const destination = request.nextUrl.clone();
+            pathArray[3] = handle.replace(/\.lens$/u, '');
+            destination.pathname = pathArray.join('/');
+            return NextResponse.redirect(destination, { status: 302 });
+        }
+    }
+
     // Redirect old /bets URLs to /prediction
     if (pathname.includes('/bets') && !pathname.includes('/prediction')) {
         const destination = request.nextUrl.clone();
@@ -58,17 +71,6 @@ export function handleProfileRoutes(request: NextRequest, next: () => NextRespon
         });
         destination.searchParams.set('_internal', 'true');
         return NextResponse.rewrite(destination, { request });
-    }
-
-    if (pathname.startsWith('/profile/lens/')) {
-        const pathArray = pathname.split('/');
-        const handle = pathArray[3];
-        if (handle.endsWith('.lens')) {
-            const destination = request.nextUrl.clone();
-            pathArray[3] = handle.replace('.lens', '');
-            destination.pathname = pathArray.join('/');
-            return NextResponse.redirect(destination);
-        }
     }
 
     return next();
