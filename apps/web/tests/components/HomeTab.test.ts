@@ -20,6 +20,8 @@ const { navigationState } = vi.hoisted(() => ({
 vi.mock('@dimensiondev/assets/arrow-circle-down.svg', () => ({
     default: () => null,
 }));
+vi.mock('@dimensiondev/assets/arrow-left.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/arrow-right.svg', () => ({ default: () => null }));
 
 vi.mock('@headlessui/react', () => ({
     MenuButton: ({ children }: { children?: ReactNode }) => createElement('button', null, children),
