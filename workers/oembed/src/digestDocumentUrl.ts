@@ -96,12 +96,15 @@ export async function digestDocumentUrl(documentUrl: string, c: Context): Promis
 
     if (shouldIgnoreUrl(url)) return null;
 
-    const headers: Record<string, string> = {
-        'User-Agent': 'Twitterbot',
-    };
-
+    // Present as a crawler so sites that gate their Open Graph tags behind a
+    // known bot UA (e.g. farcaster.xyz) return SSR HTML instead of a JS shell.
+    // `keepUserAgent` stops fetchWithContext from forcing the default Firefly UA.
     const response = await fetchWithContext(url, {
-        headers,
+        headers: {
+            Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+            'User-Agent': 'Twitterbot/1.0',
+        },
+        keepUserAgent: true,
         context: c,
     });
     if (!response.ok || (response.status >= 500 && response.status < 600)) {

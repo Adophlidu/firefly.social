@@ -29,10 +29,14 @@ export async function getEmbedUrl(url: string, c: Context): Promise<string | nul
     if (!parsedUrl) return null;
 
     try {
+        // Crawler UA so OG-gated pages return SSR markup; `keepUserAgent` stops
+        // fetchWithContext from forcing the default Firefly UA.
         const response = await fetchWithContext(parsedUrl, {
             headers: {
-                'User-Agent': 'Twitterbot',
+                Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+                'User-Agent': 'Twitterbot/1.0',
             },
+            keepUserAgent: true,
             context: c,
         });
 

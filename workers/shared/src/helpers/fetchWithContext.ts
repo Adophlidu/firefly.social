@@ -7,7 +7,18 @@ const DEFAULT_UA = 'Mozilla/5.0 (compatible; Firefly/1.0)';
 
 const VERCEL_PROTECTION_BYPASS = 'p3KZ9yR2tFbM6XcV7dN1wQ8eL4uH0jTg';
 
-export async function fetchWithContext(input: RequestInfo | URL, init: RequestInit & { context: Context }) {
+export async function fetchWithContext(
+    input: RequestInfo | URL,
+    init: RequestInit & {
+        context: Context;
+        /**
+         * Keep the `User-Agent` the caller set in `init.headers` instead of
+         * forcing the default Firefly UA. Only third-party HTML scrapers
+         * (oembed / og) need this so crawler-gated pages return SSR markup.
+         */
+        keepUserAgent?: boolean;
+    },
+) {
     const mergedHeaders = new Headers();
 
     // Step 1: Headers from `Request` if input is a Request
@@ -35,8 +46,10 @@ export async function fetchWithContext(input: RequestInfo | URL, init: RequestIn
         mergedHeaders.set('Content-Type', 'application/json');
     }
 
-    // Step 5: Override UA
-    mergedHeaders.set('User-Agent', DEFAULT_UA);
+    // Step 5: Override UA (unless the caller opted out via `keepUserAgent`)
+    if (!init.keepUserAgent) {
+        mergedHeaders.set('User-Agent', DEFAULT_UA);
+    }
 
     // Step 6: Override Referer
     mergedHeaders.set('Referer', FIREFLY_WORKER_URL);
