@@ -69,15 +69,20 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
 
     if (!isLoggedIn) return <>{fallback ?? null}</>;
     if (!isLoading && (!sportData || !recommendations.length)) return <>{fallback ?? null}</>;
-    if (isLoading) return <SportRecommendationsSkeleton />;
 
+    // The advertisement is independent of the recommendations query, so render it
+    // right away and only skeleton the "You might like" list while it loads.
     return (
         <>
             {advertisement}
-            <SportRecommendationsSidebar
-                categorySlug={result?.categorySlug || leagueSlug || 'live'}
-                events={recommendations}
-            />
+            {isLoading ? (
+                <SportRecommendationsSkeleton />
+            ) : (
+                <SportRecommendationsSidebar
+                    categorySlug={result?.categorySlug || leagueSlug || 'live'}
+                    events={recommendations}
+                />
+            )}
         </>
     );
 });
