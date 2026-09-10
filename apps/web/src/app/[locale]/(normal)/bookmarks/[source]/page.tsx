@@ -12,6 +12,7 @@ import { ArticleBookmarkList } from '#/app/[locale]/(normal)/bookmarks/ArticleBo
 import { BookmarkList } from '#/app/[locale]/(normal)/bookmarks/BookmarkList.js';
 import { PredictionBookmarkList } from '#/app/[locale]/(normal)/bookmarks/PredictionBookmarkList.js';
 import { TokenBookmarkList } from '#/app/[locale]/(normal)/bookmarks/TokenBookmarkList.js';
+import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { SnapshotBookmarkList } from '#/components/Snapshot/SnapshotBookmarkList.js';
 import { resolveSource } from '#/helpers/resolveSource.js';
 
@@ -46,8 +47,10 @@ export default function Page(props: Props) {
     if (!mounted) return null;
 
     return (
-        <Suspense fallback={<Loading />}>
-            <BookmarkListContent source={source} />
-        </Suspense>
+        <ErrorBoundary>
+            <Suspense fallback={<Loading />}>
+                <BookmarkListContent source={source} />
+            </Suspense>
+        </ErrorBoundary>
     );
 }
