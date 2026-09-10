@@ -1,11 +1,17 @@
 /// @vitest-environment jsdom
 
 import { Source } from '@dimensiondev/enums';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { HomeTabs } from '#/components/HomeTab/index.js';
+
+const SOURCE_LABEL: Partial<Record<Source, string>> = {
+    [Source.Posts]: 'Posts',
+    [Source.Prediction]: 'Predictions',
+    [Source.Activities]: 'Activities',
+};
 
 const { navigationState } = vi.hoisted(() => ({
     navigationState: { pathname: '/following/posts' },
@@ -24,10 +30,8 @@ vi.mock('@headlessui/react', () => ({
 vi.mock('#/components/HomeTab/ActivitiesFilter.js', () => ({ ActivitiesFilter: () => null }));
 vi.mock('#/components/HomeTab/DiscoverFilter.js', () => ({ DiscoverFilter: () => null }));
 vi.mock('#/components/HomeTab/IntentPrefetchLink.js', () => ({
-    IntentPrefetchLink: ({ children, href }: { children?: ReactNode; href: string }) =>
-        createElement('a', { href }, children),
-    NoPrefetchLink: ({ children, href }: { children?: ReactNode; href: string }) =>
-        createElement('a', { href }, children),
+    IntentPrefetchLink: ({ children, ...rest }: { children?: ReactNode }) => createElement('a', rest, children),
+    NoPrefetchLink: ({ children, ...rest }: { children?: ReactNode }) => createElement('a', rest, children),
 }));
 vi.mock('#/components/Swap/ChainFilter.js', () => ({ ChainFilter: () => null }));
 vi.mock('#/components/Transactions/TradesTypeFilter.js', () => ({ TradesTypeFilter: () => null }));
@@ -39,15 +43,6 @@ vi.mock('#/components/Link.js', () => ({
 vi.mock('#/components/MoreActionMenu.js', () => ({
     MoreActionMenu: ({ renderMenu }: { renderMenu: ({ close }: { close: () => void }) => ReactNode }) =>
         createElement('div', null, renderMenu({ close: vi.fn() })),
-}));
-
-vi.mock('#/components/Tabs/SolidTabs.js', () => ({
-    SolidTabs: ({ data, isSelected }: { data: Source[]; isSelected: (source: Source) => boolean }) =>
-        createElement('div', {
-            'data-testid': 'home-sources',
-            'data-source-count': String(data.length),
-            'data-selected-source': data.find(isSelected),
-        }),
 }));
 
 vi.mock('next/navigation.js', () => ({
@@ -146,10 +141,15 @@ describe('HomeTabs', () => {
 
         render(createElement(HomeTabs));
 
-        expect(screen.getByRole('button', { name: expectedTab })).toBeTruthy();
         expect(screen.queryByText('Home')).toBeNull();
-        const homeSources = screen.getByTestId('home-sources');
-        expect(homeSources.getAttribute('data-source-count')).toBe(expectedSourceCount);
-        expect(homeSources.getAttribute('data-selected-source')).toBe(expectedSource);
+
+        // navs[0] = first-level feed tabs, navs[1] = second-level source tabs
+        const [feedNav, sourceNav] = screen.getAllByRole('navigation');
+
+        expect(within(feedNav).getAllByRole('link')).toHaveLength(2);
+        expect(feedNav.querySelector('[aria-current="page"]')?.textContent).toBe(expectedTab);
+
+        expect(within(sourceNav).getAllByRole('link')).toHaveLength(Number(expectedSourceCount));
+        expect(sourceNav.querySelector('[aria-current="page"]')?.textContent).toBe(SOURCE_LABEL[expectedSource]);
     });
 });
