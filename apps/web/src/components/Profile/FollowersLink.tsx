@@ -21,9 +21,13 @@ export const FollowersLink = memo<FollowersLinkProps>(function FollowersLink({ p
         <Link
             href={getProfileUrl(profile, FollowCategory.Followers)}
             prefetch={false}
-            className={classNames('gap-1 hover:underline', className, {
-                'pointer-events-none': profile.source !== Source.Farcaster && profile.source !== Source.Lens,
-            })}
+            className={classNames(
+                'gap-1 hover:underline',
+                {
+                    'pointer-events-none': profile.source !== Source.Farcaster && profile.source !== Source.Lens,
+                },
+                className,
+            )}
         >
             <data value={followerCount}>
                 <span className="font-bold text-lightMain">{nFormatter(followerCount)} </span>

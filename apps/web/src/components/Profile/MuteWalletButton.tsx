@@ -54,10 +54,10 @@ export const ToggleMuteWalletButton = memo(function ToggleMuteWalletButton({
         <ClickableButton
             className={classNames(
                 'flex h-8 min-w-[100px] items-center justify-center rounded-lg border-danger px-2 text-medium font-semibold transition-all',
-                className,
                 buttonState === State.Muted ? 'border' : '',
                 buttonState === State.Unmute ? 'border border-danger border-opacity-50' : '',
                 isMuted ? 'bg-danger text-white' : 'text-danger',
+                className,
             )}
             {...rest}
             disabled={loading}

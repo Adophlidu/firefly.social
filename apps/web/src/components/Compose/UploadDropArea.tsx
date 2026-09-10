@@ -80,11 +80,11 @@ export function UploadDropArea({ loading, children, ref, onDropFiles, ...props }
             {...props}
             className={classNames(
                 'relative',
-                props.className,
                 isDragging ? 'border-dashed border-highlight' : 'border-secondaryLine',
                 {
                     'cursor-not-allowed [&_*]:cursor-not-allowed': !canDrop && isDragging,
                 },
+                props.className,
             )}
             ref={forkedRef}
         >

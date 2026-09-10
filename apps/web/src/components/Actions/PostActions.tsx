@@ -67,9 +67,13 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
 
     return (
         <footer
-            className={classNames('mt-2 text-xs text-second', className, {
-                'pl-[52px]': !noLeftPadding,
-            })}
+            className={classNames(
+                'mt-2 text-xs text-second',
+                {
+                    'pl-[52px]': !noLeftPadding,
+                },
+                className,
+            )}
             {...rest}
         >
             <ClickableArea className="flex justify-between">

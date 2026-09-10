@@ -33,11 +33,14 @@ export const ClickableButton = memo(function ClickableButton({
             role="button"
             {...props}
             disabled={props.disabled || loading}
-            className={classNames(props.className, {
-                'outline-none': !enableOutline,
-                'disabled:cursor-not-allowed disabled:opacity-50': !!props.disabled || loading,
-                'flex items-center justify-center gap-1': loading,
-            })}
+            className={classNames(
+                {
+                    'outline-none': !enableOutline,
+                    'disabled:cursor-not-allowed disabled:opacity-50': !!props.disabled || loading,
+                    'flex items-center justify-center gap-1': loading,
+                },
+                props.className,
+            )}
             ref={ref}
             onClick={(event) => {
                 if (props.disabled || loading) return;

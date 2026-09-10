@@ -1869,6 +1869,9 @@ importers:
       bs58:
         specifier: ^6.0.0
         version: 6.0.0
+      clsx:
+        specifier: ^2.1.1
+        version: 2.1.1
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
@@ -1878,6 +1881,9 @@ importers:
       react:
         specifier: 19.2.8
         version: 19.2.8
+      tailwind-merge:
+        specifier: ^3.5.0
+        version: 3.6.0
     devDependencies:
       '@types/lodash-es':
         specifier: ^4.17.12

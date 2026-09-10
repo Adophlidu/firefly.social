@@ -58,7 +58,7 @@ export const ToggleMore = memo<Props>(function ToggleMore({ post, ...rest }) {
     return (
         <span
             {...rest}
-            className={classNames(rest.className, 'cursor-pointer font-bold text-highlight hover:underline')}
+            className={classNames('cursor-pointer font-bold text-highlight hover:underline', rest.className)}
             onClick={async (e) => {
                 e.stopPropagation();
                 toggleQueryData(post, collapsed);

@@ -17,9 +17,13 @@ export const ClearButton = memo(function ClearButton({ size = 24, tooltip, IconP
         <IconButton size={size} tooltip={tooltip ?? <Trans>Clear</Trans>} aria-label={t`Clear`} {...rest}>
             <CloseCircleIcon
                 {...IconProps}
-                className={classNames('text-main', IconProps?.className, {
-                    'cursor-pointer': !rest.disabled,
-                })}
+                className={classNames(
+                    'text-main',
+                    {
+                        'cursor-pointer': !rest.disabled,
+                    },
+                    IconProps?.className,
+                )}
                 width={size}
                 height={size}
             />

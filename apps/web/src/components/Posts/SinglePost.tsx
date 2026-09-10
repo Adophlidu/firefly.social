@@ -161,10 +161,10 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
             exit={{ opacity: 0 }}
             className={classNames(
                 'cursor-pointer border-b border-line bg-bottom px-3 py-2 md:px-4 md:py-3',
-                className,
                 {
                     'hover:bg-bg': !isDetail,
                 },
+                className,
             )}
             onClick={onClick(false)}
             data-href={href}

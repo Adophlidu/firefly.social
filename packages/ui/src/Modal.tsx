@@ -119,13 +119,13 @@ export const Modal = memo(function Modal({
                                 <div
                                     className={classNames(
                                         'bg-lightBottom dark:bg-darkBottom relative z-10 flex flex-col rounded-md md:rounded-xl',
-                                        className,
                                         {
                                             'w-[520px]': size === 'lg',
                                             'w-[485px]': size === 'md',
                                             'w-[400px]': size === 'sm',
                                             'w-[355px]': size === 'xs',
                                         },
+                                        className,
                                     )}
                                     onClick={stopPropagation}
                                 >

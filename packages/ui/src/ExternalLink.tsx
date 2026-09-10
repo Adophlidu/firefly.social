@@ -41,9 +41,13 @@ export const ExternalLink = memo<ExternalLinkProps>(function ExternalLink({
             onClick={(event) => event.stopPropagation()}
             href={u.href}
             title={u.href}
-            className={classNames('text-highlight', className, {
-                'hover:underline': !!u,
-            })}
+            className={classNames(
+                'text-highlight',
+                {
+                    'hover:underline': !!u,
+                },
+                className,
+            )}
             target={!isSelfReference(u.href) ? '_blank' : '_self'}
         >
             {title ? formatUrl(title, 30) : title}

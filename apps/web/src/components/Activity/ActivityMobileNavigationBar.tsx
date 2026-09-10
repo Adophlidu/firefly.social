@@ -40,10 +40,10 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
                 <div
                     className={classNames(
                         'grid h-[44px] w-full grid-cols-[24px_1fr_24px] items-center justify-between gap-2 bg-primaryBottom px-4 text-center text-lg font-bold',
-                        className,
                         {
                             'dark:bg-[#181a20]': IS_ANDROID,
                         },
+                        className,
                     )}
                 >
                     <div

@@ -21,8 +21,9 @@ export const PostBodyDecryption = memo(function PostBodyDecryption({ ref, ...pro
     return (
         <div
             className={classNames({
+                'mb-2': !props.isQuote,
+                'mt-2': !props.isQuote && !!noLeftPadding,
                 '-mt-3 pl-[52px]': !noLeftPadding,
-                'my-2': !props.isQuote,
             })}
             ref={ref}
         >

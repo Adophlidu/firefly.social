@@ -75,7 +75,6 @@ export const WatchButton = memo(function WatchButton({
             className={classNames(
                 'flex h-8 items-center justify-center rounded-lg text-medium font-semibold transition-all',
                 variantClassName,
-                className,
                 {
                     [watchButtonClassName]: buttonState === State.Watch,
                     [watchingButtonClassName]: buttonState === State.Watching,
@@ -84,6 +83,7 @@ export const WatchButton = memo(function WatchButton({
                     'border border-current border-opacity-50 bg-danger bg-opacity-20 text-danger':
                         buttonState === State.Unwatch,
                 },
+                className,
             )}
             {...rest}
             ref={ref}

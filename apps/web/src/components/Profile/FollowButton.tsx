@@ -84,7 +84,7 @@ export const FollowButton = memo(function FollowButton({
             <ToggleBlockedProfileButton
                 variant={variant}
                 profile={profile}
-                className={classNames(className, 'rounded-lg px-5')}
+                className={classNames('rounded-lg px-5', className)}
                 {...rest}
             />
         );
@@ -95,7 +95,7 @@ export const FollowButton = memo(function FollowButton({
             <TwitterFollowButton
                 isPending
                 variant={variant}
-                className={classNames(className, 'rounded-lg px-5')}
+                className={classNames('rounded-lg px-5', className)}
                 {...rest}
             />
         );
@@ -107,7 +107,7 @@ export const FollowButton = memo(function FollowButton({
                 variant={variant}
                 muted={muted}
                 profile={profile}
-                className={classNames(className, 'rounded-lg px-5')}
+                className={classNames('rounded-lg px-5', className)}
                 {...rest}
             />
         );
@@ -133,7 +133,6 @@ export const FollowButton = memo(function FollowButton({
             className={classNames(
                 'flex h-8 items-center justify-center rounded-lg text-medium font-semibold transition-all',
                 variantClassName,
-                className,
                 {
                     'bg-main text-primaryBottom hover:opacity-80': buttonState === State.Follow,
                     'border border-current text-lightMain': buttonState === State.Following,
@@ -143,6 +142,7 @@ export const FollowButton = memo(function FollowButton({
                     [followingButtonClassName]: buttonState === State.Following,
                     'border border-opacity-50 bg-opacity-20 text-main': buttonState === State.FollowPending,
                 },
+                className,
             )}
             {...rest}
             onMouseEnter={() => setHovering(true)}

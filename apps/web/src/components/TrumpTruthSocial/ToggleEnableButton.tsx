@@ -73,8 +73,8 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
             <SourceTab
                 className={classNames(
                     'relative block whitespace-nowrap text-base md:!h-[45px] md:!py-2.5',
-                    className,
                     inProfile ? '!px-3 font-extrabold' : 'md:!px-4',
+                    className,
                 )}
                 href={link}
                 isActive={isActive}

@@ -131,7 +131,7 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
             className={classNames('size-5', {
                 'cursor-wait opacity-50': loading,
                 'cursor-not-allowed opacity-50': !loading && rpDisabled,
-                'cursor-pointer': !rpDisabled,
+                'cursor-pointer': !loading && !rpDisabled,
             })}
             onClick={() => {
                 if (rpDisabled) return;

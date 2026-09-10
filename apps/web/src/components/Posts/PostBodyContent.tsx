@@ -177,8 +177,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
         return (
             <CollapsedContent
                 className={classNames({
+                    'mb-2': !isQuote,
+                    'mt-2': !isQuote && noLeftPadding,
                     '-mt-3 pl-[52px]': !noLeftPadding,
-                    'my-2': !isQuote,
                 })}
                 ref={ref}
                 authorMuted={muted}

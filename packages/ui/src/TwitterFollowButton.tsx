@@ -37,13 +37,13 @@ export function TwitterFollowButton({
             ref={hoverRef}
             className={classNames(
                 'text-medium flex h-8 items-center justify-center rounded-full border font-semibold transition-all hover:cursor-default',
-                className,
                 variantClassName,
                 {
                     'border-danger bg-danger text-white': !!isBlocked,
                     'border-danger bg-danger': isBlocked === false && isPending === undefined,
                     'bg-primaryBottom text-main': !!isPending,
                 },
+                className,
             )}
             {...rest}
         >

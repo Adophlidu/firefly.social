@@ -86,9 +86,7 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
                         {displayName}
                     </span>
                     {displayName ? (
-                        <span className="text-lightSecond text-xs leading-[14px]">
-                            {formatAddressEthereum(address, 4)}
-                        </span>
+                        <span className="text-xs leading-[14px] text-second">{formatAddressEthereum(address, 4)}</span>
                     ) : null}
                 </div>
             </Link>

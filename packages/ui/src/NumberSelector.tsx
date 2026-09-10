@@ -42,7 +42,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                             className={classNames(
                                 'bg-lightBg w-full rounded-md border border-transparent px-2 py-1.5 md:rounded-2xl md:px-3 md:py-2.5',
                                 disabled ? 'opacity-50' : '',
-                                open ? 'border-lightSecond' : '',
+                                open ? 'border-second' : '',
                             )}
                         >
                             <div className="text-second text-left text-[13px]">{label}</div>

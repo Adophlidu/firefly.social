@@ -78,8 +78,8 @@ export function NotificationConfigItem({
         <div
             className={classNames(
                 'flex items-center gap-2',
-                className,
                 disabled ? 'cursor-not-allowed opacity-50' : '',
+                className,
             )}
         >
             <div className="min-w-0 flex-1 truncate">

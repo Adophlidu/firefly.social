@@ -38,7 +38,7 @@ export const ChannelAnchor = memo<ChannelAnchorProps>(function ChannelAnchor({
     return (
         <div
             {...rest}
-            className={classNames(rest.className, 'flex justify-end text-[12px] leading-[16px] text-main')}
+            className={classNames('flex justify-end text-[12px] leading-[16px] text-main', rest.className)}
             onClick={(event) => {
                 event.stopPropagation();
                 onClick?.(event);

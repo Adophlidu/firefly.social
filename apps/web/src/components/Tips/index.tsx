@@ -109,12 +109,16 @@ export function Tips({
 
     return (
         <ClickableArea
-            className={classNames('flex cursor-pointer items-center text-second md:space-x-2', className, {
-                'opacity-50': disabled,
-                'md:hover:text-lightWarn': !toolbar && !disabled && !label && !loading,
-                'max-md:active:text-lightWarn': !toolbar && !disabled && !label && !loading,
-                'w-min': !label,
-            })}
+            className={classNames(
+                'flex cursor-pointer items-center text-second md:space-x-2',
+                {
+                    'opacity-50': disabled,
+                    'md:hover:text-lightWarn': !toolbar && !disabled && !label && !loading,
+                    'max-md:active:text-lightWarn': !toolbar && !disabled && !label && !loading,
+                    'w-min': !label,
+                },
+                className,
+            )}
         >
             <Tooltip
                 content={<Trans>Send a tip</Trans>}

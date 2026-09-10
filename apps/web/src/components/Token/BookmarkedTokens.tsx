@@ -43,7 +43,7 @@ export default memo(function BookmarkedTokens(props: HTMLProps<HTMLDivElement>) 
     if (!tokens.length) return null;
 
     return (
-        <div {...props} className={classNames(props.className, 'flex flex-col gap-2')}>
+        <div {...props} className={classNames('flex flex-col gap-2', props.className)}>
             <AsideTitle
                 caption={<Trans>Bookmarked Token</Trans>}
                 more={

@@ -75,9 +75,13 @@ export const PostActionsWithGrid = memo<PostActionsWithGridProps>(function PostA
 
     return (
         <ClickableArea
-            className={classNames('mt-2 flex items-center justify-between text-second', className, {
-                'pl-[52px]': !disablePadding,
-            })}
+            className={classNames(
+                'mt-2 flex items-center justify-between text-second',
+                {
+                    'pl-[52px]': !disablePadding,
+                },
+                className,
+            )}
         >
             {actions}
         </ClickableArea>

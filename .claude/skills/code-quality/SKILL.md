@@ -48,6 +48,7 @@ Don't duplicate the rules here — read the authoritative docs and use ESLint to
 - **Layer hierarchy** (in-app and workspace package layers, SingletonModal pattern, common violations) → `/architecture`
 - **Import paths** (`#/` alias with `.js` extension, no relative `../`, no `next/image`/`next/link`/`next/dynamic` direct, `useRouter` only from `@bprogress/next`) → `CLAUDE.md` + `/architecture`
 - **Class names** (`classNames` from `@dimensiondev/utils/classNames` in apps/web, `cn` from `#/lib/utils.js` in apps/wallet; no `clsx`, no template literals) → `CLAUDE.md`
+- **Conflicting Tailwind classes**: `classNames` / `cn` merge conflicting utilities (tailwind-merge: the later class wins). One call must not emit two classes for the same CSS property under conditions that can both be true — the winner would depend on argument or object-key order. Make the conditions mutually exclusive (`'mb-2': !isQuote, 'mt-2': !isQuote && noLeftPadding, '-mt-3': !noLeftPadding`), or pass a deliberate override as a separate, later argument; never rely on object-key order.
 - **Client/server components** (`'use client'` as the first line + blank line, then imports) → `CLAUDE.md`
 - **i18n** (Lingui macros from `@lingui/react/macro` and `@lingui/core/macro` — NOT `@lingui/macro`) → `/i18n`
 - **rn-ui imports** (whole-screen + Provider only from the external `@dimensiondev/rn-ui` package; tamagui is never authored in this repo) → `CLAUDE.md` (Tamagui boundary)
@@ -236,6 +237,7 @@ Before opening a PR:
 - [ ] No commented-out code
 - [ ] No relative `../` imports; `#/` imports include `.js` extension
 - [ ] No `clsx` / template-literal class names (apps/web uses `classNames`, apps/wallet uses `cn`)
+- [ ] No `classNames` / `cn` call emits two classes for the same property under conditions that can both hold (conditions mutually exclusive, or the override passed last on purpose)
 - [ ] No direct `next/image` / `next/link` / `next/dynamic` imports; `useRouter` only from `@bprogress/next` (other `next/navigation` exports go direct)
 - [ ] User-visible strings wrapped with Lingui macros (`<Trans>` / ` t` ``)
 - [ ] Non-trivial components wrapped with `memo(function Name() { ... })`

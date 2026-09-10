@@ -88,7 +88,9 @@ export const TipMessage = memo(function TipMessage({
                         <span
                             className={classNames('grid size-10 place-items-center rounded-lg', {
                                 'bg-green-500/10 text-green-500': isCompleted && !isSelf,
-                                'bg-fireflyBrand/10 text-fireflyBrand': !isCompleted || isSelf,
+                                // `fireflyBrand` is a bare `var()` colour, so Tailwind cannot compile
+                                // `bg-fireflyBrand/10`; spell the 10% tint out instead.
+                                'bg-[rgba(146,80,255,0.1)] text-fireflyBrand': !isCompleted || isSelf,
                             })}
                         >
                             <DollarIcon width={22} height={22} />

@@ -17,9 +17,13 @@ export const BackButton = memo(function BackButton({ size = 24, tooltip, IconPro
         <IconButton size={size} tooltip={tooltip ?? <Trans>Back</Trans>} aria-label={t`Back`} {...rest}>
             <LeftArrowIcon
                 {...IconProps}
-                className={classNames('text-main', IconProps?.className, {
-                    'cursor-pointer': !rest.disabled,
-                })}
+                className={classNames(
+                    'text-main',
+                    {
+                        'cursor-pointer': !rest.disabled,
+                    },
+                    IconProps?.className,
+                )}
                 width={size}
                 height={size}
             />

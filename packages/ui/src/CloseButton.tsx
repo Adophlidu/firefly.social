@@ -17,9 +17,13 @@ export const CloseButton = memo(function CloseButton({ size = 24, tooltip, IconP
         <IconButton size={size} tooltip={tooltip ?? <Trans>Close</Trans>} aria-label={t`Close`} {...rest}>
             <CloseIcon
                 {...IconProps}
-                className={classNames('text-main', IconProps?.className, {
-                    'cursor-pointer': !rest.disabled,
-                })}
+                className={classNames(
+                    'text-main',
+                    {
+                        'cursor-pointer': !rest.disabled,
+                    },
+                    IconProps?.className,
+                )}
                 width={size}
                 height={size}
             />
