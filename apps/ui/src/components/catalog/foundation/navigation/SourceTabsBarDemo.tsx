@@ -20,7 +20,12 @@ export const SourceTabsBarDemo = memo(function SourceTabsBarDemo() {
         <div className="flex flex-col gap-6">
             <SourceTabsBar className="static">
                 {TABS.map((tab) => (
-                    <button key={tab} type="button" className={tabClassName(active === tab)} onClick={() => setActive(tab)}>
+                    <button
+                        key={tab}
+                        type="button"
+                        className={tabClassName(active === tab)}
+                        onClick={() => setActive(tab)}
+                    >
                         {tab}
                     </button>
                 ))}

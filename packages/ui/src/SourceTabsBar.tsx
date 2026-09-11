@@ -32,13 +32,13 @@ export function SourceTabsBar({ className, children, isStickyOffset }: SourceTab
                 <button
                     type="button"
                     className={classNames(
-                        'absolute left-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100 hover:text-highlight',
+                        'hover:text-highlight absolute top-0 left-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100',
                         hiddenLeft ? 'pointer-events-none opacity-0' : '',
                     )}
                     aria-label={t`Scroll tabs left`}
                     onClick={() => scrollBy('left')}
                 >
-                    <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute top-0 left-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ArrowLeftIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -46,13 +46,13 @@ export function SourceTabsBar({ className, children, isStickyOffset }: SourceTab
                 <button
                     type="button"
                     className={classNames(
-                        'absolute right-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100 hover:text-highlight',
+                        'hover:text-highlight absolute top-0 right-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100',
                         hiddenRight ? 'pointer-events-none opacity-0' : '',
                     )}
                     aria-label={t`Scroll tabs right`}
                     onClick={() => scrollBy('right')}
                 >
-                    <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute top-0 right-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ArrowRightIcon className="relative h-2 w-auto shrink-0" />
                     </span>
