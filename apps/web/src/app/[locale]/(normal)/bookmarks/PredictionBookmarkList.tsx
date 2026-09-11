@@ -43,6 +43,9 @@ export function PredictionBookmarkList() {
                 computeItemKey: (index, item) => `${item.slug}-${index}`,
                 itemContent: (index, item) => getPredictionActivityItem(index, item),
             }}
+            NoResultsFallbackProps={{
+                className: 'mt-20',
+            }}
         />
     );
 }
