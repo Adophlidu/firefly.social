@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react';
 import { createIndicator, createPageable, type Pageable } from '@dimensiondev/utils/pageable';
 import { createElement, type PropsWithChildren } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 import { createPredictionPosition } from '@tests/fixtures/prediction.js';
 import { createTestQueryClient } from '@tests/fixtures/queryClient.js';
@@ -42,7 +42,7 @@ function currentRows(queryClient: QueryClient): PredictionPositionDataForUI[] {
 
 describe('usePolymarketPositionOperationSubscriber', () => {
     let queryClient: QueryClient;
-    let queryFn: ReturnType<typeof vi.fn>;
+    let queryFn: Mock<() => Pageable<PredictionPositionDataForUI>>;
     let page: Pageable<PredictionPositionDataForUI>;
 
     beforeEach(() => {

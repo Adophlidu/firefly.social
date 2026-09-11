@@ -1,7 +1,7 @@
 import { QueryClient, type InfiniteData } from '@tanstack/react-query';
 import { Source } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type Pageable } from '@dimensiondev/utils/pageable';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 import { createPredictionPosition } from '@tests/fixtures/prediction.js';
 import { createTestQueryClient } from '@tests/fixtures/queryClient.js';
@@ -272,7 +272,7 @@ describe('applyOptimisticSell', () => {
 
 describe('pollSoldPositionUntilConverged', () => {
     let queryClient: QueryClient;
-    let queryFn: ReturnType<typeof vi.fn>;
+    let queryFn: Mock<() => Pageable<PredictionPositionDataForUI>>;
     let page: Pageable<PredictionPositionDataForUI>;
 
     beforeEach(() => {

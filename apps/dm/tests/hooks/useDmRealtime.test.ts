@@ -1,3 +1,7 @@
+/// <reference types="node" />
+
+import { Buffer } from 'node:buffer';
+
 import { describe, expect, test, vi } from 'vitest';
 
 import {
