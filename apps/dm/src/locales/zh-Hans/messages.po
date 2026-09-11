@@ -133,6 +133,9 @@ msgstr "{head} 等 {total} 个身份"
 msgid "Blocked"
 msgstr "被屏蔽"
 
+msgid "Scroll tabs right"
+msgstr ""
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 授权已完成。"
 
@@ -310,6 +313,9 @@ msgstr "播放器发生无法恢复的错误。"
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "授权 {who} 支出 {formatted} {0}"
+
+msgid "Scroll tabs left"
+msgstr ""
 
 msgid "Search conversation"
 msgstr "搜索对话"

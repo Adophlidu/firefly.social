@@ -128,6 +128,9 @@ msgstr "Conversación compactada."
 msgid "Blocked"
 msgstr "Bloqueado"
 
+msgid "Scroll tabs right"
+msgstr ""
+
 msgid "{displayName} authorization completed."
 msgstr "Autorización de {displayName} completada."
 
@@ -276,6 +279,9 @@ msgstr "Error irrecuperable del reproductor."
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Aprobar que {who} gaste {formatted} {0}"
+
+msgid "Scroll tabs left"
+msgstr ""
 
 msgid "Reset failed."
 msgstr "Error al reiniciar."

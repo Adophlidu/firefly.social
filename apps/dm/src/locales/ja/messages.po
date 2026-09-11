@@ -133,6 +133,9 @@ msgstr "{head} ほか全 {total} 件のアイデンティティ"
 msgid "Blocked"
 msgstr "ブロック済み"
 
+msgid "Scroll tabs right"
+msgstr ""
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} の認証が完了しました。"
 
@@ -310,6 +313,9 @@ msgstr "回復できないプレーヤーエラーです。"
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who} が {formatted} {0} を使用することを承認"
+
+msgid "Scroll tabs left"
+msgstr ""
 
 msgid "Search conversation"
 msgstr "会話を検索"

@@ -133,6 +133,9 @@ msgstr "{head} 외 신원 {total}개"
 msgid "Blocked"
 msgstr "차단됨"
 
+msgid "Scroll tabs right"
+msgstr ""
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 인증이 완료되었습니다."
 
@@ -310,6 +313,9 @@ msgstr "복구할 수 없는 플레이어 오류입니다."
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
+
+msgid "Scroll tabs left"
+msgstr ""
 
 msgid "Search conversation"
 msgstr "대화 검색"

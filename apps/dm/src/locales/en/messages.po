@@ -133,6 +133,9 @@ msgstr "{head} among {total} identities"
 msgid "Blocked"
 msgstr "Blocked"
 
+msgid "Scroll tabs right"
+msgstr "Scroll tabs right"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} authorization completed."
 
@@ -311,6 +314,9 @@ msgstr "Unrecoverable player error."
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Approve {who} to spend {formatted} {0}"
+
+msgid "Scroll tabs left"
+msgstr "Scroll tabs left"
 
 msgid "Search conversation"
 msgstr "Search conversation"
