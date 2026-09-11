@@ -10,6 +10,7 @@ import { FootnoteLinkDemo } from '#/components/catalog/foundation/navigation/Foo
 import { MentionLinkDemo } from '#/components/catalog/foundation/navigation/MentionLinkDemo.js';
 import { PureLinkDemo } from '#/components/catalog/foundation/navigation/PureLinkDemo.js';
 import { SecondTabsDemo } from '#/components/catalog/foundation/navigation/SecondTabsDemo.js';
+import { SidebarMenuDemo } from '#/components/catalog/foundation/navigation/SidebarMenuDemo.js';
 import { SolidSourceTabsDemo } from '#/components/catalog/foundation/navigation/SolidSourceTabsDemo.js';
 import { SolidTabsDemo } from '#/components/catalog/foundation/navigation/SolidTabsDemo.js';
 import { SourceNavDemo } from '#/components/catalog/foundation/navigation/SourceNavDemo.js';
@@ -276,6 +277,35 @@ import { Link } from '#/components/Link.js';
   collapsed={collapsed}
   menuName={<Trans>Home</Trans>}
   icon={<HomeIcon width={20} height={20} />}
+  LinkComponent={Link}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'sidebar-menu',
+            title: 'Sidebar Menu',
+            description:
+                'A stack of @dimensiondev/ui/BaseMenuItem rows using real sidebar icon pairs, showing the pattern every sidebar entry follows: the solid "selected" icon shows on hover AND on the active route — never one without the other. Click a row to move the active state; hover any row to preview its solid icon.',
+            examples: [
+                {
+                    render: <SidebarMenuDemo />,
+                    usage: `import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import HomeIcon from '@dimensiondev/assets/home.svg';
+import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
+import { Link } from '#/components/Link.js';
+
+<BaseMenuItem
+  href="/home"
+  isSelected={isSelected}
+  collapsed={collapsed}
+  menuName={<Trans>Home</Trans>}
+  icon={
+    <span className="relative flex size-5 items-center justify-center">
+      <HomeIcon width={20} height={20} className={isSelected ? 'hidden' : 'block group-hover:hidden'} />
+      <HomeSelectedIcon width={20} height={20} className={isSelected ? 'block' : 'hidden group-hover:block'} />
+    </span>
+  }
   LinkComponent={Link}
 />`,
                 },
