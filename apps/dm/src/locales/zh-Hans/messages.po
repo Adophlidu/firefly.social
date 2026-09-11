@@ -134,7 +134,7 @@ msgid "Blocked"
 msgstr "被屏蔽"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "向右滚动标签"
 
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 授权已完成。"
@@ -315,7 +315,7 @@ msgid "Approve {who} to spend {formatted} {0}"
 msgstr "授权 {who} 支出 {formatted} {0}"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "向左滚动标签"
 
 msgid "Search conversation"
 msgstr "搜索对话"

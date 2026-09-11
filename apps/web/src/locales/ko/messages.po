@@ -626,7 +626,7 @@ msgid_plural "Members"
 msgstr[0] "멤버"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "탭 오른쪽으로 스크롤"
 
 #. placeholder {0}: post.mirrors.length - 1
 msgid "<0>You</0> and {0} others recasted"
@@ -673,7 +673,7 @@ msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "유효하지 않은 비밀번호입니다. 6자리 숫자인지 확인해 주세요."
 
 msgid "Updated {updatedAt}"
-msgstr ""
+msgstr "{updatedAt}에 업데이트됨"
 
 msgid "Props"
 msgstr "Props"
@@ -883,7 +883,7 @@ msgid "Sticker"
 msgstr "스티커"
 
 msgid "API keys"
-msgstr ""
+msgstr "API 키"
 
 msgid "Trying auto login..."
 msgstr "자동 로그인 시도 중..."
@@ -930,7 +930,7 @@ msgid "Remove image"
 msgstr "이미지 제거"
 
 msgid "Insufficient margin."
-msgstr ""
+msgstr "마진이 부족합니다."
 
 msgid "I understand"
 msgstr "이해했습니다"
@@ -1010,7 +1010,7 @@ msgid "You are logging into a different Firefly account by {0} account <0>@{1}</
 msgstr "{0} 계정 <0>@{1}</0>을(를) 통해 다른 Firefly 계정으로 로그인하고 있습니다. 계속하면 현재 Firefly 계정에서 <1>로그아웃</1>됩니다."
 
 msgid "Positions liquidated: {coins} ({margin})."
-msgstr ""
+msgstr "포지션 청산됨: {coins} ({margin})."
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "QR 코드를 스캔하여 Firefly 모바일 앱 다운로드"
@@ -1162,7 +1162,7 @@ msgid "Confirm"
 msgstr "확인"
 
 msgid "Failed to load."
-msgstr ""
+msgstr "불러오기에 실패했습니다."
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -1251,7 +1251,7 @@ msgid "The self-destruct function is not included. If there is a self-destruct f
 msgstr "자기 소멸 기능이 포함되어 있지 않습니다. 자기 소멸 기능이 있을 경우 프로젝트 소유자가 컨트랙트를 소멸시킬 수 있습니다."
 
 msgid "{label} (optional)"
-msgstr ""
+msgstr "{label} (선택 사항)"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "민팅 기능이 투명하거나 존재하지 않습니다. 숨겨진 민팅 기능은 유통 토큰 수를 늘려 토큰 가격에 영향을 줄 수 있습니다."
@@ -1377,7 +1377,7 @@ msgid "Functions with retrievable ownership"
 msgstr "소유권 회수 가능한 기능"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "탭 왼쪽으로 스크롤"
 
 msgid "Enter your password to confirm your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
@@ -1979,7 +1979,7 @@ msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
 
 msgid "Cross"
-msgstr ""
+msgstr "교차"
 
 msgid "Event detail"
 msgstr "이벤트 상세"
@@ -2093,7 +2093,7 @@ msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain pre
 msgstr "<0>Firefly가 <1>Polymarket 거래</1>를 출시하여 온체인 예측 시장을 소셜 피드와 연결합니다! <2>콘텐츠 바운티 작업</2>부터 시작해 초기 기여자로 참여해 주세요!</0><3>💰 고품질 콘텐츠를 제작한 사용자는 각각 <4>100 USDC</4>를 받을 수 있습니다.</3><5>🧩 Firefly에 Polymarket 거래 이야기를 공유하는 게시물을 작성하세요. 예측, 거래 전략, 인사이트, 성공 또는 실패를 이야기할 수 있습니다. 제출물은 콘텐츠 품질, 창의성, 깊이, 가독성 및 도달 범위를 기준으로 평가됩니다. 수상자는 <6>@thefireflyapp</6>에서 발표되며 DM으로 연락드립니다.</5><7>📌 참여 방법:</7><8><9><10>작성</10> Firefly가 지원하는 소셜 플랫폼에 <11>Polymarket 거래 이야기</11>를 담은 아티클 또는 긴 스레드를 게시하세요.</9><12><13>팔로우 및 멘션</13> <14>@thefireflyapp</14>.</12><15><16>등록</16> 이 양식을 작성하여 제출물을 등록하세요.</15></8>"
 
 msgid "The post-only order would execute immediately."
-msgstr ""
+msgstr "포스트온리 주문이 즉시 체결됩니다."
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2710,10 +2710,10 @@ msgid "Show more"
 msgstr "더 보기"
 
 msgid "Insufficient liquidity."
-msgstr ""
+msgstr "유동성이 부족합니다."
 
 msgid "Could not save. Try again."
-msgstr ""
+msgstr "저장하지 못했습니다. 다시 시도해 주세요."
 
 msgid "Sign Typed Data"
 msgstr "타입 데이터 서명"
@@ -2722,7 +2722,7 @@ msgid "Set as primary wallet"
 msgstr "기본 지갑으로 설정"
 
 msgid "Self-trade prevention."
-msgstr ""
+msgstr "자기거래 방지."
 
 msgid "Upload to change"
 msgstr "업로드하여 변경"
@@ -2803,7 +2803,7 @@ msgid "User Name should be at least {extra} characters"
 msgstr "사용자 이름은 최소 {extra}자 이상이어야 합니다"
 
 msgid "Scheduled cancellation."
-msgstr ""
+msgstr "예약된 취소."
 
 msgid "Received"
 msgstr "수신됨"
@@ -3010,7 +3010,7 @@ msgid "Total Losses"
 msgstr "총 손실"
 
 msgid "This service can't be configured here."
-msgstr ""
+msgstr "이 서비스는 여기에서 설정할 수 없습니다."
 
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} 팔로우"
@@ -3133,7 +3133,7 @@ msgid "1H"
 msgstr "1시간"
 
 msgid "Nothing to configure here."
-msgstr ""
+msgstr "여기에는 설정할 항목이 없습니다."
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3626,7 +3626,7 @@ msgid "Updating…"
 msgstr "업데이트 중…"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "연결 중…"
 
 msgid "No GIFs found"
 msgstr "GIF를 찾을 수 없습니다"
@@ -3854,7 +3854,7 @@ msgid "Create {0} Profile"
 msgstr "{0} 프로필 만들기"
 
 msgid "Isolated"
-msgstr ""
+msgstr "격리"
 
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
@@ -4190,7 +4190,7 @@ msgid "No financial crime involved."
 msgstr "금융 범죄가 관련되어 있지 않습니다."
 
 msgid "OKX API FAQ"
-msgstr ""
+msgstr "OKX API 자주 묻는 질문"
 
 msgid "Sign Up"
 msgstr "가입"
@@ -4259,7 +4259,7 @@ msgid "One Firefly account manages all your social accounts"
 msgstr "하나의 Firefly 계정으로 모든 소셜 계정을 관리하세요"
 
 msgid "Disconnecting…"
-msgstr ""
+msgstr "연결 해제 중…"
 
 msgid "Portfolio"
 msgstr "포트폴리오"
@@ -4690,7 +4690,7 @@ msgid "No trade records"
 msgstr "거래 기록 없음"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr ""
+msgstr "이 키는 본인만 사용할 수 있습니다. 저장된 후에는 다시 표시되지 않습니다."
 
 msgid "(Isolated)"
 msgstr "(격리)"
@@ -4736,7 +4736,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 있습니다."
 
 msgid "Order value is below the minimum."
-msgstr ""
+msgstr "주문 금액이 최소값보다 낮습니다."
 
 msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
@@ -5310,7 +5310,7 @@ msgid "Post collected successfully!"
 msgstr "게시물 수집에 성공했습니다!"
 
 msgid "Invalid price increment."
-msgstr ""
+msgstr "잘못된 가격 단위입니다."
 
 msgid "Reposts"
 msgstr "리포스트"
@@ -5522,7 +5522,7 @@ msgid "Party"
 msgstr "축하"
 
 msgid "Create an API key on OKX"
-msgstr ""
+msgstr "OKX에서 API 키 생성"
 
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
@@ -5537,7 +5537,7 @@ msgid "Your Telegram account is now connected"
 msgstr "Telegram 계정이 연결되었습니다"
 
 msgid "Invalid take-profit or stop-loss price."
-msgstr ""
+msgstr "익절 또는 손절 가격이 잘못되었습니다."
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -6126,7 +6126,7 @@ msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."
 
 msgid "Partially filled: {amount}/{total} {coin}"
-msgstr ""
+msgstr "부분 체결: {amount}/{total} {coin}"
 
 msgid "Replying to"
 msgstr "답글 대상"
@@ -6344,7 +6344,7 @@ msgid "<0>You</0> recasted"
 msgstr "<0>회원님</0>이 리캐스트함"
 
 msgid "The market was delisted."
-msgstr ""
+msgstr "마켓이 상장 폐지되었습니다."
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트리스트가 있으면 일부 주소는 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
@@ -6863,7 +6863,7 @@ msgid "2nd Half Totals"
 msgstr "후반 합계"
 
 msgid "Could not disconnect. Try again."
-msgstr ""
+msgstr "연결을 해제하지 못했습니다. 다시 시도해 주세요."
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -6969,7 +6969,7 @@ msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "<0>설정 > 콘텐츠 환경설정</0>에서 언제든지 다시 켤 수 있습니다"
 
 msgid "The reduce-only order would increase the position."
-msgstr ""
+msgstr "리듀스온리 주문이 포지션을 증가시킵니다."
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "주문 체결: {side} {amount} {coin}"

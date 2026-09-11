@@ -626,7 +626,7 @@ msgid_plural "Members"
 msgstr[0] "メンバー"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "タブを右にスクロール"
 
 #. placeholder {0}: post.mirrors.length - 1
 msgid "<0>You</0> and {0} others recasted"
@@ -673,7 +673,7 @@ msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "無効なパスワードです。6桁の数字で入力してください。"
 
 msgid "Updated {updatedAt}"
-msgstr ""
+msgstr "{updatedAt}に更新"
 
 msgid "Props"
 msgstr "プロップス"
@@ -883,7 +883,7 @@ msgid "Sticker"
 msgstr "ステッカー"
 
 msgid "API keys"
-msgstr ""
+msgstr "APIキー"
 
 msgid "Trying auto login..."
 msgstr "自動ログインを試みています..."
@@ -930,7 +930,7 @@ msgid "Remove image"
 msgstr "画像を削除"
 
 msgid "Insufficient margin."
-msgstr ""
+msgstr "証拠金が不足しています。"
 
 msgid "I understand"
 msgstr "了解しました"
@@ -1010,7 +1010,7 @@ msgid "You are logging into a different Firefly account by {0} account <0>@{1}</
 msgstr "{0} アカウント <0>@{1}</0> で別の Firefly アカウントにログインしようとしています。続行すると現在の Firefly アカウントが <1>ログアウト</1> されます。"
 
 msgid "Positions liquidated: {coins} ({margin})."
-msgstr ""
+msgstr "ポジションが強制決済されました：{coins}（{margin}）。"
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "QR コードをスキャンして Firefly モバイルアプリをダウンロード"
@@ -1162,7 +1162,7 @@ msgid "Confirm"
 msgstr "確認"
 
 msgid "Failed to load."
-msgstr ""
+msgstr "読み込みに失敗しました。"
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -1251,7 +1251,7 @@ msgid "The self-destruct function is not included. If there is a self-destruct f
 msgstr "自己破壊機能は含まれていません。自己破壊機能がある場合、プロジェクトオーナーがコントラクトを破壊できる可能性があります。"
 
 msgid "{label} (optional)"
-msgstr ""
+msgstr "{label}（任意）"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "ミント機能は透明または存在しません。隠されたミント機能はトークンの流通量を増やし、価格に影響を与える可能性があります。"
@@ -1377,7 +1377,7 @@ msgid "Functions with retrievable ownership"
 msgstr "所有権を回復できる機能"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "タブを左にスクロール"
 
 msgid "Enter your password to confirm your identity."
 msgstr "本人確認のためパスワードを入力してください。"
@@ -1979,7 +1979,7 @@ msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
 
 msgid "Cross"
-msgstr ""
+msgstr "クロス"
 
 msgid "Event detail"
 msgstr "イベント詳細"
@@ -2093,7 +2093,7 @@ msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain pre
 msgstr "<0>Firefly は <1>Polymarket 取引</1>を開始し、オンチェーンの予測市場をソーシャルフィードとつなぎます！<2>コンテンツバウンティタスク</2>から、早期コントリビューターとしての参加を歓迎します！</0><3>💰 高品質なコンテンツを制作したユーザーは、それぞれ <4>100 USDC</4> を獲得できます。</3><5>🧩 Firefly で投稿を作成し、Polymarket での取引ストーリーを共有してください。予測、取引戦略、洞察、成功、失敗などについて語ることができます。投稿はコンテンツの質、創造性、深さ、読みやすさ、リーチに基づいて評価されます。受賞者は <6>@thefireflyapp</6> で発表され、DM で連絡します。</5><7>📌 参加方法:</7><8><9><10>作成</10> Firefly がサポートする任意のソーシャルプラットフォームで、<11>Polymarket 取引ストーリー</11>を共有する記事または長いスレッドを公開する。</9><12><13>フォロー＆メンション</13> <14>@thefireflyapp</14>。</12><15><16>登録</16> このフォームに記入して投稿を登録する。</15></8>"
 
 msgid "The post-only order would execute immediately."
-msgstr ""
+msgstr "ポストオンリー注文が即座に約定してしまいます。"
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2710,10 +2710,10 @@ msgid "Show more"
 msgstr "もっと見る"
 
 msgid "Insufficient liquidity."
-msgstr ""
+msgstr "流動性が不足しています。"
 
 msgid "Could not save. Try again."
-msgstr ""
+msgstr "保存できませんでした。もう一度お試しください。"
 
 msgid "Sign Typed Data"
 msgstr "型付きデータに署名"
@@ -2722,7 +2722,7 @@ msgid "Set as primary wallet"
 msgstr "プライマリウォレットに設定"
 
 msgid "Self-trade prevention."
-msgstr ""
+msgstr "自己取引防止。"
 
 msgid "Upload to change"
 msgstr "アップロードして変更"
@@ -2803,7 +2803,7 @@ msgid "User Name should be at least {extra} characters"
 msgstr "ユーザー名は {extra} 文字以上にしてください"
 
 msgid "Scheduled cancellation."
-msgstr ""
+msgstr "キャンセル予定。"
 
 msgid "Received"
 msgstr "受信済み"
@@ -3010,7 +3010,7 @@ msgid "Total Losses"
 msgstr "総損失"
 
 msgid "This service can't be configured here."
-msgstr ""
+msgstr "このサービスはここでは設定できません。"
 
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} をフォロー"
@@ -3133,7 +3133,7 @@ msgid "1H"
 msgstr "1時間"
 
 msgid "Nothing to configure here."
-msgstr ""
+msgstr "ここには設定する項目がありません。"
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3626,7 +3626,7 @@ msgid "Updating…"
 msgstr "更新中…"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "接続中…"
 
 msgid "No GIFs found"
 msgstr "GIF が見つかりません"
@@ -3854,7 +3854,7 @@ msgid "Create {0} Profile"
 msgstr "{0} プロフィールを作成"
 
 msgid "Isolated"
-msgstr ""
+msgstr "分離"
 
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
@@ -4190,7 +4190,7 @@ msgid "No financial crime involved."
 msgstr "金融犯罪は関与していません。"
 
 msgid "OKX API FAQ"
-msgstr ""
+msgstr "OKX API よくある質問"
 
 msgid "Sign Up"
 msgstr "登録"
@@ -4259,7 +4259,7 @@ msgid "One Firefly account manages all your social accounts"
 msgstr "1 つの Firefly アカウントですべてのソーシャルアカウントを管理"
 
 msgid "Disconnecting…"
-msgstr ""
+msgstr "切断中…"
 
 msgid "Portfolio"
 msgstr "ポートフォリオ"
@@ -4690,7 +4690,7 @@ msgid "No trade records"
 msgstr "取引記録がありません"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr ""
+msgstr "これらのキーを使用できるのはあなただけです。保存後は二度と表示されません。"
 
 msgid "(Isolated)"
 msgstr "(分離)"
@@ -4736,7 +4736,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "このトークンのウェブサイトに承認を与えると、資産を失う可能性があります。"
 
 msgid "Order value is below the minimum."
-msgstr ""
+msgstr "注文金額が最小値を下回っています。"
 
 msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
@@ -5310,7 +5310,7 @@ msgid "Post collected successfully!"
 msgstr "投稿のコレクトに成功しました！"
 
 msgid "Invalid price increment."
-msgstr ""
+msgstr "価格の刻み幅が無効です。"
 
 msgid "Reposts"
 msgstr "リポスト"
@@ -5522,7 +5522,7 @@ msgid "Party"
 msgstr "お祝い"
 
 msgid "Create an API key on OKX"
-msgstr ""
+msgstr "OKXでAPIキーを作成"
 
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
@@ -5537,7 +5537,7 @@ msgid "Your Telegram account is now connected"
 msgstr "あなたの Telegram アカウントが接続されました"
 
 msgid "Invalid take-profit or stop-loss price."
-msgstr ""
+msgstr "利確または損切り価格が無効です。"
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -6126,7 +6126,7 @@ msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"
 
 msgid "Partially filled: {amount}/{total} {coin}"
-msgstr ""
+msgstr "一部約定：{amount}/{total} {coin}"
 
 msgid "Replying to"
 msgstr "返信先"
@@ -6344,7 +6344,7 @@ msgid "<0>You</0> recasted"
 msgstr "<0>あなた</0>がリキャストしました"
 
 msgid "The market was delisted."
-msgstr ""
+msgstr "マーケットが上場廃止されました。"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "ホワイトリスト機能は含まれていません。ホワイトリストがある場合、一部のアドレスは正常に取引できない可能性があります（ハニーポットリスク）。"
@@ -6863,7 +6863,7 @@ msgid "2nd Half Totals"
 msgstr "後半合計"
 
 msgid "Could not disconnect. Try again."
-msgstr ""
+msgstr "切断できませんでした。もう一度お試しください。"
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -6969,7 +6969,7 @@ msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "<0>設定 > コンテンツ設定</0> からいつでも再度有効にできます"
 
 msgid "The reduce-only order would increase the position."
-msgstr ""
+msgstr "リデュースオンリー注文がポジションを増加させてしまいます。"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "注文約定：{side} {amount} {coin}"

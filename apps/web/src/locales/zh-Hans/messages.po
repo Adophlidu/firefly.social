@@ -626,7 +626,7 @@ msgid_plural "Members"
 msgstr[0] "成员"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "向右滚动标签"
 
 #. placeholder {0}: post.mirrors.length - 1
 msgid "<0>You</0> and {0} others recasted"
@@ -673,7 +673,7 @@ msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "密码无效，请输入6位数字密码。"
 
 msgid "Updated {updatedAt}"
-msgstr ""
+msgstr "已于 {updatedAt} 更新"
 
 msgid "Props"
 msgstr "玩法"
@@ -883,7 +883,7 @@ msgid "Sticker"
 msgstr "贴纸"
 
 msgid "API keys"
-msgstr ""
+msgstr "API 密钥"
 
 msgid "Trying auto login..."
 msgstr "正在尝试自动登录..."
@@ -930,7 +930,7 @@ msgid "Remove image"
 msgstr "移除图片"
 
 msgid "Insufficient margin."
-msgstr ""
+msgstr "保证金不足。"
 
 msgid "I understand"
 msgstr "我已知悉"
@@ -1010,7 +1010,7 @@ msgid "You are logging into a different Firefly account by {0} account <0>@{1}</
 msgstr "你正在通过 {0} 账户 <0>@{1}</0> 登录到另一个 Firefly 账户。继续操作将 <1>退出</1> 当前 Firefly 账户。"
 
 msgid "Positions liquidated: {coins} ({margin})."
-msgstr ""
+msgstr "仓位已强平：{coins}（{margin}）。"
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "扫描二维码下载 Firefly 移动端应用"
@@ -1162,7 +1162,7 @@ msgid "Confirm"
 msgstr "确认"
 
 msgid "Failed to load."
-msgstr ""
+msgstr "加载失败。"
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -1251,7 +1251,7 @@ msgid "The self-destruct function is not included. If there is a self-destruct f
 msgstr "未包含自毁功能。如果存在，项目所有者可能有能力销毁合约。"
 
 msgid "{label} (optional)"
-msgstr ""
+msgstr "{label}（可选）"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "铸币功能是透明的或不存在的。隐藏的铸币功能可能会增加代币的流通量并影响代币的价格。"
@@ -1377,7 +1377,7 @@ msgid "Functions with retrievable ownership"
 msgstr "具有可回收所有权的函数"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "向左滚动标签"
 
 msgid "Enter your password to confirm your identity."
 msgstr "请输入密码以验证您的身份。"
@@ -1979,7 +1979,7 @@ msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
 
 msgid "Cross"
-msgstr ""
+msgstr "全仓"
 
 msgid "Event detail"
 msgstr "市场明细"
@@ -2093,7 +2093,7 @@ msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain pre
 msgstr "<0>Firefly 正在上线 <1>Polymarket 交易</1>，把链上的预测市场带进你的社交动态中！我们诚邀你作为早期贡献者，参与我们的 <2>内容赏金任务</2>！</0><3>💰 产出高质量内容的用户可获得 <4>100 USDC</4> 奖励。</3><5>🧩 在 Firefly 上发布一篇分享你 Polymarket 交易经历的内容。你可以聊聊你的预测、交易策略、洞察、成功，甚至失败。作品将根据内容质量、创意、深度、可读性和传播度进行评审。获奖者将在 <6>@thefireflyapp</6> 公布并通过私信联系。</5><7>📌 参与方式：</7><8><9><10>创作</10> 一篇文章或长线程，分享你的 <11>Polymarket 交易故事</11>，并发布在任意 Firefly 支持的社交平台。</9><12><13>关注并提及</13> <14>@thefireflyapp</14>。</12><15><16>填写表单</16> 完成投稿登记。</15></8>"
 
 msgid "The post-only order would execute immediately."
-msgstr ""
+msgstr "只做挂单委托会立即成交。"
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2710,10 +2710,10 @@ msgid "Show more"
 msgstr "显示更多"
 
 msgid "Insufficient liquidity."
-msgstr ""
+msgstr "流动性不足。"
 
 msgid "Could not save. Try again."
-msgstr ""
+msgstr "保存失败，请重试。"
 
 msgid "Sign Typed Data"
 msgstr "签名类型化数据"
@@ -2722,7 +2722,7 @@ msgid "Set as primary wallet"
 msgstr "设置为主钱包"
 
 msgid "Self-trade prevention."
-msgstr ""
+msgstr "自成交保护。"
 
 msgid "Upload to change"
 msgstr "上传以修改"
@@ -2803,7 +2803,7 @@ msgid "User Name should be at least {extra} characters"
 msgstr "用户名长度至少需要 {extra} 个字符"
 
 msgid "Scheduled cancellation."
-msgstr ""
+msgstr "定时撤单。"
 
 msgid "Received"
 msgstr "收到"
@@ -3010,7 +3010,7 @@ msgid "Total Losses"
 msgstr "总损失"
 
 msgid "This service can't be configured here."
-msgstr ""
+msgstr "该服务无法在此处配置。"
 
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "关注 {handleOrEnsOrAddress}"
@@ -3133,7 +3133,7 @@ msgid "1H"
 msgstr "1小时"
 
 msgid "Nothing to configure here."
-msgstr ""
+msgstr "这里没有可配置的内容。"
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3626,7 +3626,7 @@ msgid "Updating…"
 msgstr "更新中…"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "连接中…"
 
 msgid "No GIFs found"
 msgstr "未找到 GIF"
@@ -3854,7 +3854,7 @@ msgid "Create {0} Profile"
 msgstr "创建 {0} 个人账户"
 
 msgid "Isolated"
-msgstr ""
+msgstr "逐仓"
 
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
@@ -4190,7 +4190,7 @@ msgid "No financial crime involved."
 msgstr "未识别到金融犯罪。"
 
 msgid "OKX API FAQ"
-msgstr ""
+msgstr "OKX API 常见问题"
 
 msgid "Sign Up"
 msgstr "注册"
@@ -4259,7 +4259,7 @@ msgid "One Firefly account manages all your social accounts"
 msgstr "一个 Firefly 账户即可管理所有社交账号"
 
 msgid "Disconnecting…"
-msgstr ""
+msgstr "断开连接中…"
 
 msgid "Portfolio"
 msgstr "资产组合"
@@ -4690,7 +4690,7 @@ msgid "No trade records"
 msgstr "暂无交易记录"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr ""
+msgstr "只有你可以使用这些密钥，保存后将不再显示。"
 
 msgid "(Isolated)"
 msgstr "（逐仓）"
@@ -4736,7 +4736,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "如果你授权此代币给这个网站，你可能会丢失您的资产。"
 
 msgid "Order value is below the minimum."
-msgstr ""
+msgstr "订单金额低于最小限额。"
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已激活"
@@ -5310,7 +5310,7 @@ msgid "Post collected successfully!"
 msgstr "帖子铸造收集成功！"
 
 msgid "Invalid price increment."
-msgstr ""
+msgstr "价格精度无效。"
 
 msgid "Reposts"
 msgstr "转发"
@@ -5522,7 +5522,7 @@ msgid "Party"
 msgstr "庆祝"
 
 msgid "Create an API key on OKX"
-msgstr ""
+msgstr "在 OKX 创建 API 密钥"
 
 msgid "View on explorer"
 msgstr "在区块链浏览器查看"
@@ -5537,7 +5537,7 @@ msgid "Your Telegram account is now connected"
 msgstr "您的 Telegram 账户已绑定"
 
 msgid "Invalid take-profit or stop-loss price."
-msgstr ""
+msgstr "止盈或止损价格无效。"
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -6126,7 +6126,7 @@ msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合约所有者对交易冷却时间有限制。"
 
 msgid "Partially filled: {amount}/{total} {coin}"
-msgstr ""
+msgstr "部分成交：{amount}/{total} {coin}"
 
 msgid "Replying to"
 msgstr "正在回复"
@@ -6344,7 +6344,7 @@ msgid "<0>You</0> recasted"
 msgstr "<0>你</0> 转发了"
 
 msgid "The market was delisted."
-msgstr ""
+msgstr "该市场已下架。"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名单功能未启用。如果存在白名单，某些地址可能无法正常交易（欺诈风险）。"
@@ -6863,7 +6863,7 @@ msgid "2nd Half Totals"
 msgstr "下半场总分"
 
 msgid "Could not disconnect. Try again."
-msgstr ""
+msgstr "断开连接失败，请重试。"
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -6969,7 +6969,7 @@ msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "可在 <0>设置 > 内容偏好</0> 随时重新开启"
 
 msgid "The reduce-only order would increase the position."
-msgstr ""
+msgstr "只减仓委托会增加仓位。"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "订单已成交：{side} {amount} {coin}"

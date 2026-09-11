@@ -128,7 +128,7 @@ msgid "Blocked"
 msgstr "차단됨"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "탭 오른쪽으로 스크롤"
 
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 인증이 완료되었습니다."
@@ -279,7 +279,7 @@ msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "탭 왼쪽으로 스크롤"
 
 msgid "Reset failed."
 msgstr "재설정에 실패했습니다."

@@ -631,7 +631,7 @@ msgstr[0] "Miembro"
 msgstr[1] "Miembros"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "Desplazar pestañas a la derecha"
 
 #. placeholder {0}: post.mirrors.length - 1
 msgid "<0>You</0> and {0} others recasted"
@@ -678,7 +678,7 @@ msgid "Invalid password. Please ensure it is a 6-digit number."
 msgstr "Contraseña no válida. Asegúrese de que sea un número de 6 dígitos."
 
 msgid "Updated {updatedAt}"
-msgstr ""
+msgstr "Actualizado {updatedAt}"
 
 msgid "Props"
 msgstr "Mercados"
@@ -889,7 +889,7 @@ msgid "Sticker"
 msgstr "Pegatina"
 
 msgid "API keys"
-msgstr ""
+msgstr "Claves de API"
 
 msgid "Trying auto login..."
 msgstr "Intentando inicio de sesión automático..."
@@ -936,7 +936,7 @@ msgid "Remove image"
 msgstr "Eliminar imagen"
 
 msgid "Insufficient margin."
-msgstr ""
+msgstr "Margen insuficiente."
 
 msgid "I understand"
 msgstr "Entiendo"
@@ -1017,7 +1017,7 @@ msgid "You are logging into a different Firefly account by {0} account <0>@{1}</
 msgstr "Está iniciando sesión en una cuenta diferente de Firefly con la cuenta {0} <0>@{1}</0>. Continuar <1>cerrará la sesión</1> de su cuenta actual de Firefly."
 
 msgid "Positions liquidated: {coins} ({margin})."
-msgstr ""
+msgstr "Posiciones liquidadas: {coins} ({margin})."
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "Escanea y Obtén la App Móvil de Firefly"
@@ -1171,7 +1171,7 @@ msgid "Confirm"
 msgstr "Confirmar"
 
 msgid "Failed to load."
-msgstr ""
+msgstr "Error al cargar."
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -1260,7 +1260,7 @@ msgid "The self-destruct function is not included. If there is a self-destruct f
 msgstr "La función de autodestrucción no está incluida. Si existe una función de autodestrucción, el propietario del proyecto puede tener la capacidad de destruir el contrato."
 
 msgid "{label} (optional)"
-msgstr ""
+msgstr "{label} (opcional)"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "La función de acuñado es transparente o inexistente. Las funciones de acuñado ocultas pueden aumentar la cantidad de tokens en circulación y afectar el precio del token."
@@ -1386,7 +1386,7 @@ msgid "Functions with retrievable ownership"
 msgstr "Funciones con propiedad recuperable"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "Desplazar pestañas a la izquierda"
 
 msgid "Enter your password to confirm your identity."
 msgstr "Introduzca su contraseña para confirmar su identidad."
@@ -1990,7 +1990,7 @@ msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
 
 msgid "Cross"
-msgstr ""
+msgstr "Cruzado"
 
 msgid "Event detail"
 msgstr "Detalle del evento"
@@ -2104,7 +2104,7 @@ msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain pre
 msgstr "<0>¡Firefly está lanzando <1>el trading de Polymarket</1>, conectando los mercados de predicción onchain con tu feed social! Te invitamos a unirte como colaborador inicial, ¡empezando por nuestras <2>tareas de recompensa de contenido</2>!</0><3>💰 Los usuarios que produzcan contenido de alta calidad pueden ganar <4>100 USDC</4> cada uno.</3><5>🧩 Crea una publicación en Firefly para compartir tu historia de trading en Polymarket. Puedes hablar de tus predicciones, estrategias de trading, ideas, éxitos o incluso fracasos en Polymarket. Las propuestas se evaluarán según la calidad del contenido, la creatividad, la profundidad, la legibilidad y el alcance. Los ganadores se anunciarán en <6>@thefireflyapp</6> y se les contactará por DM.</5><7>📌 Cómo participar:</7><8><9><10>Crea</10> un artículo o un hilo largo compartiendo tu <11>historia de trading en Polymarket</11>, y publícalo en cualquier plataforma social compatible con Firefly.</9><12><13>Sigue y menciona</13> a <14>@thefireflyapp</14>.</12><15><16>Registra</16> tu propuesta rellenando este formulario.</15></8>"
 
 msgid "The post-only order would execute immediately."
-msgstr ""
+msgstr "La orden solo de publicación se ejecutaría de inmediato."
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -2725,10 +2725,10 @@ msgid "Show more"
 msgstr "Mostrar más"
 
 msgid "Insufficient liquidity."
-msgstr ""
+msgstr "Liquidez insuficiente."
 
 msgid "Could not save. Try again."
-msgstr ""
+msgstr "No se pudo guardar. Inténtalo de nuevo."
 
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
@@ -2737,7 +2737,7 @@ msgid "Set as primary wallet"
 msgstr "Establecer como cartera principal"
 
 msgid "Self-trade prevention."
-msgstr ""
+msgstr "Prevención de autonegociación."
 
 msgid "Upload to change"
 msgstr "Subir para cambiar"
@@ -2818,7 +2818,7 @@ msgid "User Name should be at least {extra} characters"
 msgstr "El nombre de usuario debe tener al menos {extra} caracteres"
 
 msgid "Scheduled cancellation."
-msgstr ""
+msgstr "Cancelación programada."
 
 msgid "Received"
 msgstr "Recibido"
@@ -3028,7 +3028,7 @@ msgid "Total Losses"
 msgstr "Pérdidas Totales"
 
 msgid "This service can't be configured here."
-msgstr ""
+msgstr "Este servicio no se puede configurar aquí."
 
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "Seguir a {handleOrEnsOrAddress}"
@@ -3152,7 +3152,7 @@ msgid "1H"
 msgstr "1H"
 
 msgid "Nothing to configure here."
-msgstr ""
+msgstr "No hay nada que configurar aquí."
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -3650,7 +3650,7 @@ msgid "Updating…"
 msgstr "Actualizando…"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Conectando…"
 
 msgid "No GIFs found"
 msgstr "No se encontraron GIF"
@@ -3880,7 +3880,7 @@ msgid "Create {0} Profile"
 msgstr "Crear perfil de {0}"
 
 msgid "Isolated"
-msgstr ""
+msgstr "Aislado"
 
 #. placeholder {0}: dayjs(scheduleTime).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
@@ -4219,7 +4219,7 @@ msgid "No financial crime involved."
 msgstr "No hay delitos financieros involucrados."
 
 msgid "OKX API FAQ"
-msgstr ""
+msgstr "Preguntas frecuentes sobre la API de OKX"
 
 msgid "Sign Up"
 msgstr "Registrarse"
@@ -4288,7 +4288,7 @@ msgid "One Firefly account manages all your social accounts"
 msgstr "Una cuenta de Firefly gestiona todas tus cuentas de redes sociales"
 
 msgid "Disconnecting…"
-msgstr ""
+msgstr "Desconectando…"
 
 msgid "Portfolio"
 msgstr "Portafolio"
@@ -4722,7 +4722,7 @@ msgid "No trade records"
 msgstr "No hay registros de operaciones"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
-msgstr ""
+msgstr "Solo tú puedes usar estas claves. Nunca se vuelven a mostrar después de guardarlas."
 
 msgid "(Isolated)"
 msgstr "(Aislado)"
@@ -4768,7 +4768,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
 
 msgid "Order value is below the minimum."
-msgstr ""
+msgstr "El valor de la orden está por debajo del mínimo."
 
 msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
@@ -5346,7 +5346,7 @@ msgid "Post collected successfully!"
 msgstr "¡Publicación recogida con éxito!"
 
 msgid "Invalid price increment."
-msgstr ""
+msgstr "Incremento de precio no válido."
 
 msgid "Reposts"
 msgstr "Republicaciones"
@@ -5558,7 +5558,7 @@ msgid "Party"
 msgstr "Fiesta"
 
 msgid "Create an API key on OKX"
-msgstr ""
+msgstr "Crea una clave de API en OKX"
 
 msgid "View on explorer"
 msgstr "Ver en el explorador"
@@ -5573,7 +5573,7 @@ msgid "Your Telegram account is now connected"
 msgstr "Tu cuenta de Telegram ahora está conectada"
 
 msgid "Invalid take-profit or stop-loss price."
-msgstr ""
+msgstr "Precio de toma de ganancias o límite de pérdidas no válido."
 
 #. placeholder {0}: notification.comment.commentOn.type
 msgid "<0/> commented on your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -6163,7 +6163,7 @@ msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."
 
 msgid "Partially filled: {amount}/{total} {coin}"
-msgstr ""
+msgstr "Ejecutado parcialmente: {amount}/{total} {coin}"
 
 msgid "Replying to"
 msgstr "Respondiendo a"
@@ -6382,7 +6382,7 @@ msgid "<0>You</0> recasted"
 msgstr "<0>Tú</0> recompartiste"
 
 msgid "The market was delisted."
-msgstr ""
+msgstr "El mercado fue retirado de la lista."
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista blanca no está incluida. Si existe una lista blanca, algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
@@ -6902,7 +6902,7 @@ msgid "2nd Half Totals"
 msgstr "Totales 2.ª parte"
 
 msgid "Could not disconnect. Try again."
-msgstr ""
+msgstr "No se pudo desconectar. Inténtalo de nuevo."
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -7009,7 +7009,7 @@ msgid "You can turn it back on anytime in <0>Settings > Content preference</0>"
 msgstr "Puedes volver a activarlo en cualquier momento en <0>Configuración > Preferencia de contenido</0>"
 
 msgid "The reduce-only order would increase the position."
-msgstr ""
+msgstr "La orden de solo reducción aumentaría la posición."
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "Orden ejecutada: {side} {amount} {coin}"

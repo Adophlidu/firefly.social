@@ -134,7 +134,7 @@ msgid "Blocked"
 msgstr "Bloqueado"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "Desplazar pestañas a la derecha"
 
 msgid "{displayName} authorization completed."
 msgstr "Autorización de {displayName} completada."
@@ -316,7 +316,7 @@ msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Aprobar que {who} gaste {formatted} {0}"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "Desplazar pestañas a la izquierda"
 
 msgid "Search conversation"
 msgstr "Buscar conversación"

@@ -128,7 +128,7 @@ msgid "Blocked"
 msgstr "ブロック済み"
 
 msgid "Scroll tabs right"
-msgstr ""
+msgstr "タブを右にスクロール"
 
 msgid "{displayName} authorization completed."
 msgstr "{displayName} の認証が完了しました。"
@@ -279,7 +279,7 @@ msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who} が {formatted} {0} を使用することを承認"
 
 msgid "Scroll tabs left"
-msgstr ""
+msgstr "タブを左にスクロール"
 
 msgid "Reset failed."
 msgstr "リセットに失敗しました。"
