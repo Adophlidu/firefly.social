@@ -15,6 +15,7 @@ const { dmPanelState, useActiveDmIdentityMock, useDmCountersMock } = vi.hoisted(
 }));
 
 vi.mock('@dimensiondev/assets/messages.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/messages.selected.svg', () => ({ default: () => null }));
 vi.mock('@lingui/core/macro', () => ({
     t: (strings: TemplateStringsArray) => strings[0],
     plural: (count: number, forms: { one: string; other: string }) =>
