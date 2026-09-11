@@ -1,59 +1,61 @@
 'use client';
 
-import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { PlusIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
-import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCurrentVisitingChannel } from '#/hooks/useCurrentVisitingChannel.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
 
 interface PostProps {
     collapsed?: boolean;
 }
 
 export function Post({ collapsed = false }: PostProps) {
-    const mounted = useMounted();
     const isLogin = useIsLogin();
-    const isSyncing = useAsyncStatusAll();
     const currentChannel = useCurrentVisitingChannel();
+    const state = useSignedInSlotState(isLogin);
 
-    if (!mounted) return null;
+    if (state === 'signed-out') return null;
 
-    return isLogin && !isSyncing ? (
-        collapsed ? (
-            <li className="mt-6 flex justify-center">
-                <Tooltip content={<Trans>Post</Trans>} placement="right">
-                    <ClickableButton
-                        className="flex size-10 items-center justify-center rounded-full bg-main p-0 text-primaryBottom"
-                        onClick={() =>
-                            openComposeModal({
-                                type: 'compose',
-                                channel: currentChannel,
-                            })
-                        }
-                    >
-                        <PlusIcon className="size-5" aria-hidden="true" />
-                    </ClickableButton>
-                </Tooltip>
-            </li>
-        ) : (
-            <li className="px-2">
+    // While the session is unknown the button still occupies its row so the menu keeps its height.
+    // `data-session-only` lets globals.css drop that row for visitors whose session hint cookie
+    // says there is no session to wait for. Clicks are ignored until then (a `disabled` attribute
+    // would dim the button through `disabled:opacity-50` and flash once the session resolves), so
+    // a click on the reserved row cannot open the composer.
+    const reserved = state === 'pending';
+    const onClick = () => {
+        if (reserved) return;
+        openComposeModal({
+            type: 'compose',
+            channel: currentChannel,
+        });
+    };
+
+    return collapsed ? (
+        <li className="mt-6 flex justify-center" data-session-only={reserved ? '' : undefined}>
+            <Tooltip content={<Trans>Post</Trans>} placement="right">
                 <ClickableButton
-                    className="mt-6 hidden w-full rounded-2xl bg-main p-2 text-xl font-bold leading-6 text-primaryBottom md:block"
-                    onClick={() => {
-                        openComposeModal({
-                            type: 'compose',
-                            channel: currentChannel,
-                        });
-                    }}
+                    className="flex size-10 items-center justify-center rounded-full bg-main p-0 text-primaryBottom"
+                    aria-disabled={reserved}
+                    onClick={onClick}
                 >
-                    <Trans>Post</Trans>
+                    <PlusIcon className="size-5" aria-hidden="true" />
                 </ClickableButton>
-            </li>
-        )
-    ) : null;
+            </Tooltip>
+        </li>
+    ) : (
+        <li className="px-2" data-session-only={reserved ? '' : undefined}>
+            <ClickableButton
+                className="mt-6 hidden w-full rounded-2xl bg-main p-2 text-xl font-bold leading-6 text-primaryBottom md:block"
+                aria-disabled={reserved}
+                onClick={onClick}
+            >
+                <Trans>Post</Trans>
+            </ClickableButton>
+        </li>
+    );
 }

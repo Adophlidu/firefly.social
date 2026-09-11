@@ -10,6 +10,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
@@ -33,6 +34,7 @@ import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
 import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
@@ -53,8 +55,14 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
     const isLoginFirefly = useIsLoginFirefly();
     const { updateSidebarOpen } = useNavigatorState();
 
+    const sessionState = useSignedInSlotState(isLogin || isLoginFirefly);
+
     const settingsHref = mounted && isDesktop ? '/settings/general' : PageRoute.Settings;
-    const showAccountMenus = mounted && (isLogin || isLoginFirefly);
+    // Keep the account entries in the list while the session is still unknown so the shell never
+    // grows a row after hydration. Their `data-session-only` marks them as reserved space, which
+    // globals.css hides for visitors whose session hint cookie says there is nothing to reserve.
+    const showAccountMenus = sessionState !== 'signed-out';
+    const reservesAccountMenus = sessionState === 'pending';
 
     return (
         <nav className="relative flex min-h-[658px] flex-1 flex-col">
@@ -94,6 +102,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       href: PageRoute.Notifications,
                                       name: <Trans>Notifications</Trans>,
                                       match: () => pathname.startsWith(PageRoute.Notifications),
+                                      signedInOnly: true,
                                   }
                                 : null,
                             showAccountMenus
@@ -101,6 +110,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       href: PageRoute.Bookmarks,
                                       name: <Trans>Bookmarks</Trans>,
                                       match: () => isRoutePathname(pathname, PageRoute.Bookmarks),
+                                      signedInOnly: true,
                                   }
                                 : null,
                             showAccountMenus && envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled
@@ -108,12 +118,14 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       href: PageRoute.Chat,
                                       name: <Trans>Chat</Trans>,
                                       match: () => isRoutePathname(pathname, PageRoute.Chat),
+                                      signedInOnly: true,
                                   }
                                 : null,
                             showAccountMenus
                                 ? {
                                       href: '/profile',
                                       name: <Trans>Profile</Trans>,
+                                      signedInOnly: true,
                                   }
                                 : null,
                             {
@@ -137,11 +149,19 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                 : (NormalIcon ?? SelectedIcon);
                             const isPerpetuals = item.href.startsWith(`${PageRoute.Perpetuals}/`);
                             const iconSize = isPerpetuals ? {} : { width: 20, height: 20 };
+                            // A stale `firefly_session_hint=1` cookie keeps these rows painted for a
+                            // visitor who turns out to be signed out, so the reserved space must stay
+                            // inert until the session resolves — otherwise the links are live.
+                            const isReserved = Boolean(reservesAccountMenus && item.signedInOnly);
 
                             return (
                                 <li
-                                    className="flex w-full rounded-lg text-main outline-none"
+                                    className={classNames('flex w-full rounded-lg text-main outline-none', {
+                                        'pointer-events-none': isReserved,
+                                    })}
                                     key={item.href}
+                                    aria-disabled={isReserved || undefined}
+                                    data-session-only={isReserved ? '' : undefined}
                                     onClick={() => {
                                         if (isPerpetuals) capturePerpsEvent(EventId.PERPS_CLICK, {});
                                         updateSidebarOpen(false);

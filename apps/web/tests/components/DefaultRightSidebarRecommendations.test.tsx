@@ -1,0 +1,192 @@
+/// @vitest-environment jsdom
+
+import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
+import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
+import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
+import { cleanup, render } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
+import { DefaultRightSidebarRecommendations } from '#/components/DefaultRightSidebarRecommendations.js';
+
+const { advertisement, calendar, sidebarState, suggestedChannels, suggestedFollows } = vi.hoisted(() => ({
+    advertisement: vi.fn(),
+    calendar: vi.fn(),
+    suggestedChannels: vi.fn(),
+    suggestedFollows: vi.fn(),
+    sidebarState: {
+        isDesktop: false,
+        isLogin: false,
+        profilesReady: true,
+        segments: ['posts'] as string[],
+    },
+}));
+
+vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsLarge: () => sidebarState.isDesktop }));
+vi.mock('next/navigation.js', () => ({ useSelectedLayoutSegments: () => sidebarState.segments }));
+vi.mock('#/hooks/useIsLogin.js', () => ({ useIsLogin: () => sidebarState.isLogin }));
+vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
+    usePersistedProfilesReady: () => sidebarState.profilesReady,
+}));
+
+// The three data-fetching children are `dynamic(…, { ssr: false })` (or render their own skeleton
+// while loading), so their first paint is the skeleton reproduced here. Mounting them is observed
+// through the spies while the markup stays the one the placeholders have to match.
+vi.mock('#/components/HomeAdvertisement.js', () => ({
+    HomeAdvertisement: () => {
+        advertisement();
+        return <AdvertisementSkeleton />;
+    },
+}));
+
+vi.mock('#/components/Calendar/Calendar.js', () => ({
+    Calendar: () => {
+        calendar();
+        return <CalendarCardSkeleton />;
+    },
+}));
+
+vi.mock('#/components/SuggestedChannels/SuggestedChannels.js', () => ({
+    SuggestedChannels: () => {
+        suggestedChannels();
+        return <CardSkeleton height={160} />;
+    },
+}));
+
+vi.mock('#/components/SuggestedFollows/SuggestedFollows.js', () => ({
+    SuggestedFollows: () => {
+        suggestedFollows();
+        return <CardSkeleton height={247} />;
+    },
+}));
+
+function sectionTitles(container: HTMLElement) {
+    return Array.from(container.querySelectorAll('section > h2')).map((x) => x.textContent);
+}
+
+describe('DefaultRightSidebarRecommendations', () => {
+    beforeEach(() => {
+        sidebarState.isDesktop = false;
+        sidebarState.isLogin = false;
+        sidebarState.profilesReady = true;
+        sidebarState.segments = ['posts'];
+        advertisement.mockClear();
+        calendar.mockClear();
+        suggestedChannels.mockClear();
+        suggestedFollows.mockClear();
+    });
+
+    afterEach(cleanup);
+
+    test('renders one structure for every breakpoint and login state while the session is unknown', () => {
+        const markups = new Set<string>();
+        // The session stays unknown until every persisted profile store has rehydrated, whatever
+        // the login flag already claims.
+        const unresolvedSessions = [
+            { profilesReady: false, isLogin: false },
+            { profilesReady: false, isLogin: true },
+        ];
+
+        for (const segments of [['posts'], ['(discover)']]) {
+            for (const session of unresolvedSessions) {
+                for (const isDesktop of [false, true]) {
+                    Object.assign(sidebarState, session, { segments, isDesktop });
+                    const { container } = render(<DefaultRightSidebarRecommendations />);
+                    markups.add(`${segments[0]}:${container.innerHTML}`);
+                    cleanup();
+                }
+            }
+        }
+
+        // One markup per route, shared by all 4 breakpoint/login combinations of that route.
+        expect(markups.size).toBe(2);
+    });
+
+    test('reserves the suggestion heights behind the session hint while the session is unknown', () => {
+        sidebarState.profilesReady = false;
+        sidebarState.isDesktop = true;
+        sidebarState.isLogin = true;
+
+        const { container } = render(<DefaultRightSidebarRecommendations />);
+
+        const reserved = container.querySelector<HTMLElement>('[data-session-only]');
+        expect(reserved).toBeTruthy();
+        expect(Array.from(reserved!.children).map((x) => (x as HTMLElement).style.height)).toEqual(['247px', '160px']);
+        expect(suggestedFollows).not.toHaveBeenCalled();
+        expect(suggestedChannels).not.toHaveBeenCalled();
+    });
+
+    test('reserves the calendar section behind the session hint on discover routes', () => {
+        sidebarState.profilesReady = false;
+        sidebarState.isDesktop = true;
+        sidebarState.segments = ['(discover)'];
+
+        const { container } = render(<DefaultRightSidebarRecommendations />);
+
+        const reserved = container.querySelector<HTMLElement>('[data-session-only]');
+        expect(reserved).toBeTruthy();
+        expect(sectionTitles(reserved!)).toEqual(['Web3 Calendar']);
+        expect(calendar).not.toHaveBeenCalled();
+    });
+
+    test('mounts the suggestions for a signed-in desktop visitor', () => {
+        sidebarState.isDesktop = true;
+        sidebarState.isLogin = true;
+
+        const { container } = render(<DefaultRightSidebarRecommendations />);
+
+        expect(advertisement).toHaveBeenCalledOnce();
+        expect(suggestedFollows).toHaveBeenCalledOnce();
+        expect(suggestedChannels).toHaveBeenCalledOnce();
+        expect(calendar).not.toHaveBeenCalled();
+        expect(container.querySelector('[data-session-only]')).toBeNull();
+    });
+
+    test('mounts the calendar instead of the suggestions on discover routes', () => {
+        sidebarState.isDesktop = true;
+        sidebarState.isLogin = true;
+        sidebarState.segments = ['(discover)'];
+
+        const { container } = render(<DefaultRightSidebarRecommendations />);
+
+        expect(calendar).toHaveBeenCalledOnce();
+        expect(suggestedFollows).not.toHaveBeenCalled();
+        expect(suggestedChannels).not.toHaveBeenCalled();
+        expect(sectionTitles(container)).toEqual(['Advertisement', 'Web3 Calendar']);
+    });
+
+    test('keeps only the advertisement once the visitor is known to be signed out', () => {
+        sidebarState.isDesktop = true;
+
+        const { container } = render(<DefaultRightSidebarRecommendations />);
+
+        expect(sectionTitles(container)).toEqual(['Advertisement']);
+        expect(container.querySelector('[data-session-only]')).toBeNull();
+        expect(advertisement).toHaveBeenCalledOnce();
+        expect(suggestedFollows).not.toHaveBeenCalled();
+        expect(suggestedChannels).not.toHaveBeenCalled();
+        expect(calendar).not.toHaveBeenCalled();
+    });
+
+    test('keeps only the advertisement on discover routes once the visitor is known to be signed out', () => {
+        sidebarState.isDesktop = true;
+        sidebarState.segments = ['(discover)'];
+
+        const { container } = render(<DefaultRightSidebarRecommendations />);
+
+        expect(sectionTitles(container)).toEqual(['Advertisement']);
+        expect(calendar).not.toHaveBeenCalled();
+    });
+
+    test('does not mount request-heavy content below the desktop breakpoint', () => {
+        sidebarState.isLogin = true;
+
+        const { container } = render(<DefaultRightSidebarRecommendations />);
+
+        expect(advertisement).not.toHaveBeenCalled();
+        expect(calendar).not.toHaveBeenCalled();
+        expect(suggestedChannels).not.toHaveBeenCalled();
+        expect(suggestedFollows).not.toHaveBeenCalled();
+        // The aside is `display: none` below `lg`, so dropping the slot entirely is invisible.
+        expect(sectionTitles(container)).toEqual(['Advertisement']);
+    });
+});

@@ -13,6 +13,7 @@ import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { Script } from '#/esm/Script.js';
 import { inter } from '#/fonts/inter.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { HOME_SESSION_HINT_INIT_SCRIPT } from '#/helpers/homeSessionHint.js';
 
 export const metadata = createSiteMetadata('/');
 
@@ -49,6 +50,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                         __html: `(function(){try{var a=new URLSearchParams(location.search).get('agent');if(a==='firefly_app'){document.documentElement.dataset.agent=a}}catch(e){}})();`,
                     }}
                 />
+                {/* Pre-paint: mirror the firefly_session_hint cookie onto <html data-session="1">
+                    so the signed-in placeholders in the shell are already visible on the first
+                    paint. The session itself lives in localStorage, which only the client can
+                    read, so this stays client-side; the hint is advisory and the hydrated stores
+                    remain the source of truth. The matching CSS lives in globals.css.
+                    Update cspHandler.ts script-src if you edit this. */}
+                <script dangerouslySetInnerHTML={{ __html: HOME_SESSION_HINT_INIT_SCRIPT }} />
                 {/* eslint-enable react/no-danger */}
                 <Script src="/js/polyfills/base.js" strategy="beforeInteractive" />
                 {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? (

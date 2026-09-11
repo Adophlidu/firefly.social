@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
 
+import { createHash } from 'node:crypto';
+
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import {
+    HOME_SESSION_HINT_COOKIE,
+    HOME_SESSION_HINT_INIT_SCRIPT,
+    HOME_SESSION_HINT_INIT_SCRIPT_CSP_HASH,
     HOME_SESSION_HINT_MAX_AGE_SECONDS,
     parseHomeSessionHint,
     resolveHomeSessionHint,
@@ -11,7 +16,10 @@ import {
 } from '#/helpers/homeSessionHint.js';
 
 describe('home session hint', () => {
-    afterEach(() => vi.restoreAllMocks());
+    afterEach(() => {
+        vi.restoreAllMocks();
+        delete document.documentElement.dataset.session;
+    });
 
     test.each([
         ['0', '0'],
@@ -50,5 +58,53 @@ describe('home session hint', () => {
     test('reports whether the written cookie is observable by the server', () => {
         expect(writeHomeSessionHint('1')).toBe(true);
         expect(document.cookie).toContain('firefly_session_hint=1');
+    });
+
+    // The pre-paint script only runs once, so an in-page login or logout has to move the CSS gate.
+    test('marks the document element when a session starts in-page', () => {
+        writeHomeSessionHint('1');
+
+        expect(document.documentElement.dataset.session).toBe('1');
+    });
+
+    test('clears the mark on the document element when the session ends in-page', () => {
+        writeHomeSessionHint('1');
+        writeHomeSessionHint('0');
+
+        expect(document.documentElement.dataset.session).toBeUndefined();
+    });
+});
+
+describe('home session hint init script', () => {
+    afterEach(() => {
+        writeHomeSessionHint('0');
+        delete document.documentElement.dataset.session;
+    });
+
+    function runInitScript() {
+        // Execute the exact string the layout embeds, so the cookie regex is covered too.
+        new Function(HOME_SESSION_HINT_INIT_SCRIPT)();
+    }
+
+    test('reads the session hint cookie', () => {
+        expect(HOME_SESSION_HINT_INIT_SCRIPT).toContain(`${HOME_SESSION_HINT_COOKIE}=`);
+        expect(HOME_SESSION_HINT_INIT_SCRIPT).toContain('document.cookie');
+    });
+
+    test('marks the document only when a session hint exists', () => {
+        writeHomeSessionHint('1');
+        runInitScript();
+        expect(document.documentElement.dataset.session).toBe('1');
+    });
+
+    test('leaves the document unmarked for signed-out and unknown visitors', () => {
+        writeHomeSessionHint('0');
+        runInitScript();
+        expect(document.documentElement.dataset.session).toBeUndefined();
+    });
+
+    test('matches the CSP hash the proxy serves', () => {
+        const digest = createHash('sha256').update(HOME_SESSION_HINT_INIT_SCRIPT).digest('base64');
+        expect(HOME_SESSION_HINT_INIT_SCRIPT_CSP_HASH).toBe(`'sha256-${digest}'`);
     });
 });

@@ -16,6 +16,14 @@ html[data-agent='firefly_app'] [data-sidebar] {
     display: none;
 }
 
+/* Anti-shift: the inline head script sets <html data-session="1"> before first paint when
+   the firefly_session_hint cookie says a session exists. Signed-in-only placeholders carry
+   data-session-only and stay hidden for visitors without that hint, so the first paint
+   already has the shape the hydrated app will settle into. */
+html:not([data-session='1']) [data-session-only] {
+    display: none;
+}
+
 @layer utilities {
     /* Hide scrollbar for Chrome, Safari and Opera */
     .no-scrollbar::-webkit-scrollbar {

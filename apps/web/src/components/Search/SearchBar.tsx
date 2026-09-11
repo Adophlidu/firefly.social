@@ -9,11 +9,19 @@ import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Section } from '@dimensiondev/ui/Section';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
+import {
+    SEARCH_BAR_FIELD_CLASS_NAME,
+    SEARCH_BAR_INPUT_CLASS_NAME,
+    SEARCH_BAR_SLOT_CLASS_NAMES,
+    SearchBarSkeleton,
+    type SearchBarSlot,
+} from '#/components/Search/SearchBarSkeleton.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
@@ -26,7 +34,17 @@ import { useSearchHistoryStateStore } from '#/store/useSearchHistoryStore.js';
 import { type SearchState, useSearchStateStore } from '#/store/useSearchStore.js';
 
 interface SearchBarProps extends HTMLProps<HTMLDivElement> {
-    slot: 'header' | 'secondary';
+    slot: SearchBarSlot;
+}
+
+// Both slots are route-gated: the header bar exists only on /search and /explore, the aside bar
+// only outside them. The Suspense wrappers below need the same answer to decide whether their
+// fallback should reserve height, so the rule lives in one place. `isRoutePathname` compares
+// segments, so every caller has to strip the locale prefix first — `/ja/search` is still /search.
+function isSearchBarVisible(slot: SearchBarSlot, pathname: string) {
+    const isSearchOrExplore =
+        isRoutePathname(pathname, PageRoute.Search) || isRoutePathname(pathname, PageRoute.Explore);
+    return slot === 'header' ? isSearchOrExplore : !isSearchOrExplore;
 }
 
 const SEARCH_TYPE_TO_EXPLORE: Partial<Record<SearchType, ExploreType>> = {
@@ -61,9 +79,8 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
     const { searchKeyword, searchType, updateState } = useSearchStateStore();
     const { addRecord } = useSearchHistoryStateStore();
 
-    const pathname = usePathname();
+    const pathname = stripLocalePathname(usePathname());
     const isSearchPage = isRoutePathname(pathname, PageRoute.Search);
-    const isExplorePage = isRoutePathname(pathname, PageRoute.Explore);
     const rootRef = useRef<HTMLDivElement>(null!);
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -134,15 +151,19 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
         !!data.contract_info &&
         (data.contract_type === 'ERC20' || data.contract_type === 'token');
 
-    if (slot === 'header' && !isSearchPage && !isExplorePage) return null;
-    if (slot === 'secondary' && (isSearchPage || isExplorePage)) return null;
+    if (!isSearchBarVisible(slot, pathname)) return null;
 
     return (
-        <div className={classNames('hidden items-center pt-2.5 md:flex', className)} {...rest} ref={rootRef}>
+        <div className={classNames(SEARCH_BAR_SLOT_CLASS_NAMES[slot], className)} {...rest} ref={rootRef}>
             {isSearchPage && slot === 'header' ? (
                 <BackButton className="mr-7 cursor-pointer" onClick={comeback} />
             ) : null}
-            <div className="group relative flex grow items-center rounded-xl border border-transparent bg-lightBg px-3 text-main focus-within:border-highlight focus-within:bg-primaryBottom">
+            <div
+                className={classNames(
+                    SEARCH_BAR_FIELD_CLASS_NAME,
+                    'group bg-lightBg text-main focus-within:border-highlight focus-within:bg-primaryBottom',
+                )}
+            >
                 <SearchIcon
                     width={18}
                     height={18}
@@ -178,7 +199,7 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
                     }}
                 >
                     <SearchInput
-                        className="box-border h-[35px] focus:text-main"
+                        className={classNames(SEARCH_BAR_INPUT_CLASS_NAME, 'focus:text-main')}
                         value={inputText}
                         onChange={(ev) => {
                             const newValue = ev.currentTarget.value;
@@ -212,28 +233,40 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
     );
 }
 
+// SearchBar reads useSearchParams (through useSearchStateStore), so under cacheComponents it is a
+// hole in the static shell and the fallback is what the first paint shows. usePathname is not a
+// dynamic API, so resolving the route here — outside the boundary — keeps these wrappers in the
+// shell, and lets the fallback reserve height only on the routes where the real bar renders
+// something. On the other routes both wrappers bail out before the boundary, so there is no
+// fallback to collapse when the streamed chunk arrives.
 export function HeaderSearchBar() {
+    const pathname = stripLocalePathname(usePathname());
+
+    if (!isSearchBarVisible('header', pathname)) return null;
+
     return (
-        <Suspense fallback={null}>
-            <SearchBar slot="header" className="px-4 py-2.5" />
+        <Suspense fallback={<SearchBarSkeleton slot="header" />}>
+            <SearchBar slot="header" />
         </Suspense>
     );
 }
 
-function AsideSearchBarContent() {
-    const pathname = usePathname();
-    const isSearchPage = !isRoutePathname(pathname, PageRoute.Search);
-    return isSearchPage ? (
-        <Section title="Search Bar">
-            <SearchBar slot="secondary" />
-        </Section>
-    ) : null;
-}
-
 export function AsideSearchBar() {
+    const pathname = stripLocalePathname(usePathname());
+
+    if (!isSearchBarVisible('secondary', pathname)) return null;
+
     return (
-        <Suspense fallback={null}>
-            <AsideSearchBarContent />
+        <Suspense
+            fallback={
+                <Section title="Search Bar">
+                    <SearchBarSkeleton slot="secondary" />
+                </Section>
+            }
+        >
+            <Section title="Search Bar">
+                <SearchBar slot="secondary" />
+            </Section>
         </Suspense>
     );
 }

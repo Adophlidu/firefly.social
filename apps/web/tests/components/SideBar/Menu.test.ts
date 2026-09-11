@@ -9,8 +9,18 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { Menu } from '#/components/SideBar/Menu.js';
 
 const { menuState } = vi.hoisted(() => ({
-    menuState: { isLogin: false, isLoginFirefly: false, mounted: true },
+    menuState: { isLogin: false, isLoginFirefly: false, mounted: true, profilesReady: true },
 }));
+
+const ACCOUNT_MENUS = ['Notifications', 'Bookmarks', 'Chat', 'Profile'];
+
+function accountMenuItems() {
+    return ACCOUNT_MENUS.map((name) => screen.getByText(name).closest('li'));
+}
+
+function sessionOnlyAttributes() {
+    return accountMenuItems().map((item) => item?.getAttribute('data-session-only'));
+}
 
 vi.mock('@dimensiondev/assets/circle-share.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/perpetuals.selected.svg', () => ({ default: () => null }));
@@ -109,6 +119,10 @@ vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
     useIsLoginFirefly: () => menuState.isLoginFirefly,
 }));
 
+vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
+    usePersistedProfilesReady: () => menuState.profilesReady,
+}));
+
 vi.mock('#/providers/telemetry/capturePerpsEvent.js', () => ({
     capturePerpsEvent: () => undefined,
 }));
@@ -126,10 +140,11 @@ afterEach(() => {
     menuState.isLogin = false;
     menuState.isLoginFirefly = false;
     menuState.mounted = true;
+    menuState.profilesReady = true;
 });
 
 describe('Menu', () => {
-    test('hides notifications, bookmarks, chat, and profile when the user is logged out', () => {
+    test('drops notifications, bookmarks, chat, and profile once the user is known to be logged out', () => {
         render(createElement(Menu));
 
         expect(screen.queryByText('Notifications')).toBeNull();
@@ -145,10 +160,7 @@ describe('Menu', () => {
 
         render(createElement(Menu));
 
-        expect(screen.getByText('Notifications')).toBeTruthy();
-        expect(screen.getByText('Bookmarks')).toBeTruthy();
-        expect(screen.getByText('Chat')).toBeTruthy();
-        expect(screen.getByText('Profile')).toBeTruthy();
+        expect(sessionOnlyAttributes()).toEqual([null, null, null, null]);
     });
 
     test('shows notifications, bookmarks, chat, and profile after a Firefly login', () => {
@@ -156,21 +168,36 @@ describe('Menu', () => {
 
         render(createElement(Menu));
 
-        expect(screen.getByText('Notifications')).toBeTruthy();
-        expect(screen.getByText('Bookmarks')).toBeTruthy();
-        expect(screen.getByText('Chat')).toBeTruthy();
-        expect(screen.getByText('Profile')).toBeTruthy();
+        expect(sessionOnlyAttributes()).toEqual([null, null, null, null]);
     });
 
-    test('keeps account menus hidden until the client has mounted', () => {
-        menuState.isLogin = true;
-        menuState.mounted = false;
+    test('reserves the account menus until the persisted profiles are ready', () => {
+        menuState.profilesReady = false;
 
         render(createElement(Menu));
 
-        expect(screen.queryByText('Notifications')).toBeNull();
-        expect(screen.queryByText('Bookmarks')).toBeNull();
-        expect(screen.queryByText('Chat')).toBeNull();
-        expect(screen.queryByText('Profile')).toBeNull();
+        expect(sessionOnlyAttributes()).toEqual(['', '', '', '']);
+    });
+
+    test('keeps the reserved account menus inert so a stale session hint exposes no live links', () => {
+        menuState.profilesReady = false;
+
+        render(createElement(Menu));
+
+        for (const item of accountMenuItems()) {
+            expect(item?.className.split(' ')).toContain('pointer-events-none');
+            expect(item?.getAttribute('aria-disabled')).toBe('true');
+        }
+    });
+
+    test('makes the account menus interactive once the session has resolved', () => {
+        menuState.isLogin = true;
+
+        render(createElement(Menu));
+
+        for (const item of accountMenuItems()) {
+            expect(item?.className.split(' ')).not.toContain('pointer-events-none');
+            expect(item?.hasAttribute('aria-disabled')).toBe(false);
+        }
     });
 });
