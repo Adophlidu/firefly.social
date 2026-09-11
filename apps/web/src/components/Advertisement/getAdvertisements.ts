@@ -7,6 +7,12 @@ import type { Advertisement } from '#/types/advertisement.js';
 
 const STATIC_ADS: Advertisement[] = [
     {
+        sort: 1,
+        image: '/image/lpl-grand-finals.webp',
+        link: '/post/x/2097944711172608212',
+        type: AdvertisementType.Link,
+    },
+    {
         sort: 0,
         image: 'https://media.firefly.land/advertisement/download.png',
         link: 'https://about.firefly.social/',
