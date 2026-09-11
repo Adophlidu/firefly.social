@@ -4,7 +4,6 @@ import { createIndicator, createNextIndicator, createPageable, type PageIndicato
 import urlcat from 'urlcat';
 
 import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
-import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { BetsActivity, Response as FireflyResponse } from '#/providers/types/Firefly.js';
@@ -32,7 +31,6 @@ export async function getDiscoverBetsFeed(options: Options) {
         platform: options.platforms?.join(',') || undefined,
         size: options.indicator?.size ?? options.size ?? 20,
         cursor,
-        locale: resolvePolymarketLocale(options.locale),
     });
     const response = await fireflySessionHolder.fetch<
         FireflyResponse<{

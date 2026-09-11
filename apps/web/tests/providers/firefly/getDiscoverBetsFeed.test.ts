@@ -11,9 +11,6 @@ vi.mock('urlcat', () => ({ default: urlcat }));
 vi.mock('#/helpers/formatPolymarketFromFirefly.js', () => ({
     formatPolymarketFromFirefly: (activity: unknown) => activity,
 }));
-vi.mock('#/helpers/prediction/resolvePolymarketLocale.js', () => ({
-    resolvePolymarketLocale: (locale: Locale) => `resolved-${locale}`,
-}));
 vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({
     resolveFireflyResponseData: () => ({ cursor: 'next', result: [{ slug: 'prediction' }] }),
 }));
@@ -29,7 +26,7 @@ describe('getDiscoverBetsFeed', () => {
         urlcat.mockClear();
     });
 
-    test('forwards size, cursor, locale, cancellation, and anonymous session policy', async () => {
+    test('forwards size, cursor, cancellation, and anonymous session policy', async () => {
         const signal = new AbortController().signal;
         const indicator = createIndicator(undefined, 'cursor', 7);
 
@@ -46,10 +43,14 @@ describe('getDiscoverBetsFeed', () => {
             '/v2/feed/discover/bets',
             expect.objectContaining({
                 cursor: 'cursor',
-                locale: `resolved-${Locale.zhHant}`,
                 platform: PredictionPlatform.Polymarket,
                 size: 7,
             }),
+        );
+        expect(urlcat).not.toHaveBeenCalledWith(
+            'https://example.com',
+            '/v2/feed/discover/bets',
+            expect.objectContaining({ locale: expect.anything() }),
         );
         expect(fetch).toHaveBeenCalledWith(
             'https://example.com/feed/discover/bets',
