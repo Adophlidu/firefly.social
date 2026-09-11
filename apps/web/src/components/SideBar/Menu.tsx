@@ -130,8 +130,13 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                             },
                         ]).map((item) => {
                             const isSelected = Boolean(item.match?.());
-                            const Icon = isSelected ? item.selectedIcon : item.icon;
+                            const NormalIcon = item.icon;
+                            const SelectedIcon = item.selectedIcon;
+                            const FallbackIcon = isSelected
+                                ? (SelectedIcon ?? NormalIcon)
+                                : (NormalIcon ?? SelectedIcon);
                             const isPerpetuals = item.href.startsWith(`${PageRoute.Perpetuals}/`);
+                            const iconSize = isPerpetuals ? {} : { width: 20, height: 20 };
 
                             return (
                                 <li
@@ -170,14 +175,23 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                             collapsed={collapsed}
                                             menuName={item.name}
                                             icon={
-                                                Icon ? (
-                                                    isPerpetuals ? (
-                                                        <span className="flex size-5 items-center justify-center">
-                                                            <Icon />
-                                                        </span>
-                                                    ) : (
-                                                        <Icon width={20} height={20} />
-                                                    )
+                                                NormalIcon && SelectedIcon ? (
+                                                    <span className="relative flex size-5 items-center justify-center">
+                                                        <NormalIcon
+                                                            {...iconSize}
+                                                            className={
+                                                                isSelected ? 'hidden' : 'block group-hover:hidden'
+                                                            }
+                                                        />
+                                                        <SelectedIcon
+                                                            {...iconSize}
+                                                            className={
+                                                                isSelected ? 'block' : 'hidden group-hover:block'
+                                                            }
+                                                        />
+                                                    </span>
+                                                ) : FallbackIcon ? (
+                                                    <FallbackIcon {...iconSize} />
                                                 ) : (
                                                     <></>
                                                 )

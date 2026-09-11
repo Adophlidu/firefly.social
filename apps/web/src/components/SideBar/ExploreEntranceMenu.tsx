@@ -37,15 +37,26 @@ export const ExploreEntranceMenu = memo<ExploreEntranceMenuProps>(function Explo
         return firstTab.link || resolveExploreUrl(DEFAULT_EXPLORE_TYPE);
     }, [exploreTabs]);
 
-    const Icon = isSelected ? ExploreSelectedIcon : ExploreIcon;
-
     return (
         <BaseMenuItem
             href={href}
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Explore</Trans>}
-            icon={<Icon width={size} height={size} />}
+            icon={
+                <span className="relative flex size-5 items-center justify-center">
+                    <ExploreIcon
+                        width={size}
+                        height={size}
+                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
+                    />
+                    <ExploreSelectedIcon
+                        width={size}
+                        height={size}
+                        className={isSelected ? 'block' : 'hidden group-hover:block'}
+                    />
+                </span>
+            }
             LinkComponent={ExploreEntranceLink}
         />
     );

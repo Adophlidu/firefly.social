@@ -42,15 +42,26 @@ export const BookmarkMenu = memo<BookmarkMenuProps>(function BookmarkMenu({ isSe
         return resolveBookmarkUrl(expectedSource || DEFAULT_BOOKMARK_SOURCE);
     }, [allProfiles]);
 
-    const Icon = isSelected ? BookmarkSelectedIcon : BookmarkIcon;
-
     return (
         <BaseMenuItem
             href={bookmarkUrl}
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Bookmarks</Trans>}
-            icon={<Icon width={20} height={20} />}
+            icon={
+                <span className="relative flex size-5 items-center justify-center">
+                    <BookmarkIcon
+                        width={20}
+                        height={20}
+                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
+                    />
+                    <BookmarkSelectedIcon
+                        width={20}
+                        height={20}
+                        className={isSelected ? 'block' : 'hidden group-hover:block'}
+                    />
+                </span>
+            }
             LinkComponent={Link}
         />
     );

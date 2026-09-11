@@ -34,7 +34,6 @@ export function HomeEntry({ collapsed }: HomeEntryProps) {
     const homeUrl = isLogin ? resolveFollowingUrl(DEFAULT_SOCIAL_SOURCE) : resolveDiscoverUrl(DEFAULT_SOCIAL_SOURCE);
 
     const isSelected = pathname === PageRoute.Home || isDiscoverPath(pathname) || !!parseFollowingPageUrl(pathname);
-    const Icon = isSelected ? HomeSelectedIcon : HomeIcon;
 
     return (
         <li
@@ -48,7 +47,20 @@ export function HomeEntry({ collapsed }: HomeEntryProps) {
                 isSelected={isSelected}
                 collapsed={collapsed}
                 menuName={<Trans>Home</Trans>}
-                icon={<Icon width={20} height={20} />}
+                icon={
+                    <span className="relative flex size-5 items-center justify-center">
+                        <HomeIcon
+                            width={20}
+                            height={20}
+                            className={isSelected ? 'hidden' : 'block group-hover:hidden'}
+                        />
+                        <HomeSelectedIcon
+                            width={20}
+                            height={20}
+                            className={isSelected ? 'block' : 'hidden group-hover:block'}
+                        />
+                    </span>
+                }
                 LinkComponent={Link}
             />
         </li>

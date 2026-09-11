@@ -8,6 +8,7 @@ import NotificationDotIcon from '@dimensiondev/assets/notification-dot.svg';
 import NotificationDotSelectedIcon from '@dimensiondev/assets/notification-dot-selected.svg';
 import { NotificationSourceType, PageRoute, Source } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -60,13 +61,9 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
         }
     }, [hasNewNotification]);
 
-    const Icon = isSelected
-        ? hasNewNotification
-            ? NotificationDotSelectedIcon
-            : NotificationSelectedIcon
-        : hasNewNotification
-          ? NotificationDotIcon
-          : NotificationIcon;
+    const NormalIcon = hasNewNotification ? NotificationDotIcon : NotificationIcon;
+    const SelectedIcon = hasNewNotification ? NotificationDotSelectedIcon : NotificationSelectedIcon;
+    const swingClassName = hasNewNotification ? 'swing-animation' : '';
 
     return (
         <BaseMenuItem
@@ -76,7 +73,20 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Notifications</Trans>}
-            icon={<Icon className={hasNewNotification ? 'swing-animation' : ''} width={size} height={size} />}
+            icon={
+                <span className="relative flex size-5 items-center justify-center">
+                    <NormalIcon
+                        className={classNames(swingClassName, isSelected ? 'hidden' : 'block group-hover:hidden')}
+                        width={size}
+                        height={size}
+                    />
+                    <SelectedIcon
+                        className={classNames(swingClassName, isSelected ? 'block' : 'hidden group-hover:block')}
+                        width={size}
+                        height={size}
+                    />
+                </span>
+            }
             onClick={onLinkClick}
             LinkComponent={Link}
         />

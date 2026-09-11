@@ -1,5 +1,6 @@
 'use client';
 
+import MessagesSelectedIcon from '@dimensiondev/assets/messages.selected.svg';
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -63,7 +64,16 @@ export const MessagesMenu = memo<MessagesMenuProps>(function MessagesMenu({ isSe
             }
             icon={
                 <span className="relative flex size-5 items-center justify-center">
-                    <MessagesIcon width={size} height={size} />
+                    <MessagesIcon
+                        width={size}
+                        height={size}
+                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
+                    />
+                    <MessagesSelectedIcon
+                        width={size}
+                        height={size}
+                        className={isSelected ? 'block' : 'hidden group-hover:block'}
+                    />
                     {collapsed ? <UnreadBadge count={unreadCount} collapsed /> : null}
                 </span>
             }

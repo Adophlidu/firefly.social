@@ -25,7 +25,7 @@ export const ExclusiveEvents = memo<ExclusiveEventsProps>(function ExclusiveEven
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Exclusive Events</Trans>}
-            icon={<EventGiftIcon className="size-5" playing={isHovering} />}
+            icon={<EventGiftIcon className="size-5" playing={isHovering || isSelected} />}
             LinkComponent={Link}
             prefetch={false}
         />

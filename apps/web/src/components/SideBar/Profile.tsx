@@ -68,15 +68,26 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
         return pathname === PageRoute.Profile || !!matchPath(`/profile/:source`, pathname, false);
     }, [pathname, profiles]);
 
-    const Icon = isSelected ? ProfileSelectedIcon : ProfileIcon;
-
     return (
         <BaseMenuItem
             href={href}
             isSelected={isSelected}
             collapsed={sideBarCollapsed}
             menuName={<Trans>Profile</Trans>}
-            icon={<Icon width={20} height={20} />}
+            icon={
+                <span className="relative flex size-5 items-center justify-center">
+                    <ProfileIcon
+                        width={20}
+                        height={20}
+                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
+                    />
+                    <ProfileSelectedIcon
+                        width={20}
+                        height={20}
+                        className={isSelected ? 'block' : 'hidden group-hover:block'}
+                    />
+                </span>
+            }
             LinkComponent={Link}
         />
     );
