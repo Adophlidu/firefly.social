@@ -76,24 +76,6 @@ export function useDmChannels(account: string | undefined, params: GetChannelsPa
     });
 }
 
-export function useDmTargetChannel(account: string | undefined, targetAccount: string) {
-    const queryClient = useQueryClient();
-    return useQuery({
-        queryKey: dmKeys.targetChannel(account ?? '__signed-out__', targetAccount),
-        queryFn: async () => {
-            const channel = await resolveDmChannel(account as string, targetAccount);
-            await queryClient.invalidateQueries({
-                queryKey: dmKeys.channelsRoot(account as string),
-                refetchType: 'none',
-            });
-            return channel;
-        },
-        enabled: Boolean(account && targetAccount),
-        retry: false,
-        staleTime: 30_000,
-    });
-}
-
 function dedupeByIdAndSort<T extends { id: string }>(items: T[], compare: (a: T, b: T) => number): T[] {
     const byId = new Map<string, T>();
     for (const item of items) byId.set(item.id, item);

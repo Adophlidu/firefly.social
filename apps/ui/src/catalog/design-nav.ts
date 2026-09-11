@@ -102,6 +102,3 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
         ],
     },
 ];
-
-/** Flattened entries in nav order — for prev/next or "does any match the filter". */
-export const DESIGN_NAV_ENTRIES: readonly DesignNavEntry[] = DESIGN_NAV.flatMap((group) => group.entries);

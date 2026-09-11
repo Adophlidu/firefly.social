@@ -111,11 +111,6 @@ export function putCredential(
     });
 }
 
-/** Immediate revocation — the agent loses the key on its next tool call. Idempotent. */
-export function deleteCredential(provider: string): Promise<Record<string, never>> {
-    return apiFetch(`/api/credentials/${encodeURIComponent(provider)}`, { method: 'DELETE' });
-}
-
 type SessionControl = 'clear' | 'compact' | 'reset';
 
 /**

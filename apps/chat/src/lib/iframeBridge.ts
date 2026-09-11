@@ -19,22 +19,6 @@ export function requestHostLogin() {
     void iframeBridgeProvider.request(IframeBridgeMethod.LOGIN, { source: 'chat' });
 }
 
-/** Ask the host to show a toast. No-op outside an iframe. */
-export function notifyHost(type: 'success' | 'error' | 'info' | 'warning', message: string) {
-    if (!isEmbedded()) return;
-    void iframeBridgeProvider.request(IframeBridgeMethod.ENQUEUE_MESSAGE, { type, message });
-}
-
-/**
- * Best-effort ping after a wallet-signing approval completes, so the host
- * wallet UI (balances, tx history) refreshes. Safe to call unconditionally —
- * the bridge is a no-op outside an iframe.
- */
-export function requestHostWalletRefresh() {
-    if (!isEmbedded()) return;
-    void iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_REFRESH, {});
-}
-
 /**
  * Ask the host wrapper to mirror this session id into ITS OWN top-level URL
  * (`/chat/<sessionId>`). Not part of `@dimensiondev/iframe-bridge`: that

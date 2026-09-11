@@ -6,15 +6,6 @@
 import { Locale } from '@dimensiondev/enums';
 import { type I18n, i18n as i18nCore, type Messages, setupI18n } from '@lingui/core';
 
-export const supportedLocales: Record<Locale, string> = {
-    [Locale.en]: 'English',
-    [Locale.es]: 'Español',
-    [Locale.ja]: '日本語',
-    [Locale.ko]: '한국어',
-    [Locale.zhHans]: '简体中文',
-    [Locale.zhHant]: '繁體中文',
-};
-
 /**
  * Maps a BCP 47 language tag onto a supported catalog. Mirrors
  * apps/web/src/helpers/resolveLocale.ts so every Firefly surface agrees on which
