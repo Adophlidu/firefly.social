@@ -61,7 +61,7 @@ export const TokenIcon = memo(function TokenIcon({
             {!resource.failed ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                    className="bg-secondary rounded-full border object-cover"
+                    className="rounded-full border bg-white object-cover"
                     alt=""
                     src={resource.src!}
                     width={size}
