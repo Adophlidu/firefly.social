@@ -5,7 +5,7 @@ export interface AddressSegments {
 }
 
 /** Number of leading/trailing characters highlighted on a deposit address. */
-export const DEPOSIT_ADDRESS_HIGHLIGHT_SIZE = 6;
+const DEPOSIT_ADDRESS_HIGHLIGHT_SIZE = 6;
 
 /**
  * Split a deposit address into head/middle/tail segments so the first-6 and

@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
-export class Logger {
+class Logger {
     debug(message: string, ...args: unknown[]): void {
         if (!IS_PRODUCTION) {
             console.debug(`[DEBUG] ${message}`, ...args);

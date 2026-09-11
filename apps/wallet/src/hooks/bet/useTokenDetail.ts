@@ -41,7 +41,7 @@ export const pusdTokenFallback = {
     networkType: NetworkType.Ethereum,
 };
 
-export const usdcPolygonTokenFallback = {
+const usdcPolygonTokenFallback = {
     amount: 0,
     decimals: 6,
     id: '0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359',

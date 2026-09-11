@@ -4,21 +4,21 @@ import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 import { readCookieValue } from '@dimensiondev/utils/readCookie';
 import { resolveLanguageLocale } from '@dimensiondev/utils/resolveLanguageLocale';
 
-export function resolveLocale(locale: string): Locale {
+function resolveLocale(locale: string): Locale {
     return isValidEnumValue(locale, Locale) ? (locale as Locale) : resolveLanguageLocale(bom.navigator?.language);
 }
 
-export function getClientCookies(name: SiteCookies) {
+function getClientCookies(name: SiteCookies) {
     return readCookieValue(bom.document?.cookie ?? '', name);
 }
 
-export async function getCookie(name: SiteCookies) {
+async function getCookie(name: SiteCookies) {
     // In TanStack Start, cookies are only accessible client-side via document.cookie
     // For server-side, cookies should be passed through route loaders
     return getClientCookies(name);
 }
 
-export async function resolveClientLocale() {
+async function resolveClientLocale() {
     // In client environment, use navigator.language
     return resolveLanguageLocale(bom.navigator?.language);
 }
@@ -33,7 +33,7 @@ export function getLocalFromClientCookies() {
     return locale ? resolveLocale(locale) : resolveLanguageLocale(bom.navigator?.language);
 }
 
-export function useCookie(key: SiteCookies) {
+function useCookie(key: SiteCookies) {
     return getClientCookies(key);
 }
 

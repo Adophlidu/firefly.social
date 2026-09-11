@@ -48,7 +48,7 @@ const customTokensStorageAtom = atomWithStorage<CustomTokensStorableStore>(
     },
 );
 
-export const customTokensAtom = atom(async (get) => {
+const customTokensAtom = atom(async (get) => {
     const state = await get(customTokensStorageAtom);
     if (!state || (typeof state === 'object' && 'then' in state)) {
         return [];

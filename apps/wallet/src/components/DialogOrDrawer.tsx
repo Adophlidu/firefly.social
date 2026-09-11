@@ -185,7 +185,6 @@ export {
     DialogOrDrawer,
     DialogOrDrawerClose,
     DialogOrDrawerContent,
-    DialogOrDrawerDescription,
     DialogOrDrawerFooter,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,

@@ -197,21 +197,9 @@ export function createPerpsDepositTelemetryParameters({
     };
 }
 
-export function capturePerpsActionClick(intent: PerpsActionIntent, fireflyWalletAddress: string) {
-    const parameters = { firefly_wallet_address: fireflyWalletAddress };
-    return capturePerpsWalletEvent(resolvePerpsActionClickEvent(intent), parameters);
-}
-
 export function capturePerpsActionClickAndWait(intent: PerpsActionIntent, fireflyWalletAddress: string) {
     const parameters = { firefly_wallet_address: fireflyWalletAddress };
     return capturePerpsWalletEventAndWait(resolvePerpsActionClickEvent(intent), parameters);
-}
-
-export function capturePerpsActionConfirm(intent: PerpsActionIntent, fireflyWalletAddress: string, amountUsd?: number) {
-    return capturePerpsWalletEvent(
-        resolvePerpsActionConfirmEvent(intent),
-        getPerpsActionConfirmParameters(intent, fireflyWalletAddress, amountUsd),
-    );
 }
 
 export function capturePerpsActionConfirmAndWait(

@@ -41,7 +41,7 @@ export interface TransactionDetailContentProps {
     onClose?: () => void;
 }
 
-export const TransactionDetailContentCard = memo(function TransactionDetailContentCard({
+const TransactionDetailContentCard = memo(function TransactionDetailContentCard({
     presentation,
     onNavigate,
 }: {

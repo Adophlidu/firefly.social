@@ -29,7 +29,7 @@ export const ARBITRUM_USDC_DECIMALS = 6;
 export const HYPERLIQUID_CHAIN_ID = 1337;
 
 /** Relay's special currency identifier for Hyperliquid perps USDC. */
-export const HYPERLIQUID_USDC_ADDRESS = '0x00000000000000000000000000000000';
+const HYPERLIQUID_USDC_ADDRESS = '0x00000000000000000000000000000000';
 
 // -----------------------------------------------------------------------------
 // Bridge / deposit (same addresses as OneKey `packages/shared/types/hyperliquid/perp.constants.ts`)

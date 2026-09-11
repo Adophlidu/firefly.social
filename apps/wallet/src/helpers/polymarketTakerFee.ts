@@ -19,7 +19,7 @@ export function parsePolymarketTakerFeeRate(
     return r.isFinite() && r.gte(0) ? r : BigNumber(0);
 }
 
-export function computePolymarketMarketBuyShares(inputUsd: BigNumber.Value, avgPrice: BigNumber.Value): BigNumber {
+function computePolymarketMarketBuyShares(inputUsd: BigNumber.Value, avgPrice: BigNumber.Value): BigNumber {
     const input = BigNumber(inputUsd);
     const p = BigNumber(avgPrice);
     if (!input.isFinite() || input.lte(0) || !p.isFinite() || p.lte(0) || p.gte(1)) return BigNumber(0);
@@ -29,11 +29,7 @@ export function computePolymarketMarketBuyShares(inputUsd: BigNumber.Value, avgP
 /**
  * Taker fee in USD: shares * feeRate * price * (1 - price), rounded to 5 dp (PolymarketMarketBuyPresenter / Limit parity).
  */
-export function computePolymarketTakerFeeUsd(params: {
-    shares: BigNumber;
-    feeRate: BigNumber;
-    price: BigNumber;
-}): BigNumber {
+function computePolymarketTakerFeeUsd(params: { shares: BigNumber; feeRate: BigNumber; price: BigNumber }): BigNumber {
     const { shares, feeRate, price } = params;
     if (!feeRate.isFinite() || feeRate.lte(0)) return BigNumber(0);
     if (!shares.isFinite() || shares.lte(0)) return BigNumber(0);

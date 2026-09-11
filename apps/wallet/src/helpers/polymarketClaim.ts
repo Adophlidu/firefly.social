@@ -1,7 +1,7 @@
 /**
  * Converts a number to micros (multiplied by 1,000,000) as a bigint.
  */
-export function toMicros(value: number): bigint {
+function toMicros(value: number): bigint {
     return BigInt(Math.trunc(value * 1_000_000));
 }
 

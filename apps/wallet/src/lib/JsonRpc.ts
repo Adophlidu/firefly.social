@@ -18,7 +18,7 @@ export interface Response<T> {
     };
 }
 
-export class JsonRpcError extends Error {
+class JsonRpcError extends Error {
     constructor(
         message: string,
         public readonly code: number,

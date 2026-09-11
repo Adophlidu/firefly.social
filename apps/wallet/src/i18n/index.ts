@@ -15,7 +15,7 @@ import { messages as ko } from '#/locales/ko/messages.js';
 import { messages as zhHans } from '#/locales/zh-Hans/messages.js';
 import { messages as zhHant } from '#/locales/zh-Hant/messages.js';
 
-export const supportedLocales: Record<Locale, string> = {
+const supportedLocales: Record<Locale, string> = {
     [Locale.en]: 'English',
     [Locale.es]: 'Español',
     [Locale.ja]: '日本語',

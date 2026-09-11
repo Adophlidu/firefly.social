@@ -10,15 +10,6 @@ export {
     type StockTokenItemProps,
 } from '#/components/SwapUI/TokenSelector/StockTokenItem.js';
 export {
-    DEFAULT_VISIBLE_STOCK_TOKEN_COUNT,
-    formatStockMarketCap,
-    formatStockPriceChange,
-    formatStockTokenAddress,
-    formatStockTokenBalance,
-    formatStockTokenUsdValue,
-    getStockPriceChangeState,
-    getVisibleStockTokens,
-    hasMoreStockTokens,
     resolveStockSelectorBlockingError,
     type StockPriceChangeState,
     type StockTokenNumericValue,

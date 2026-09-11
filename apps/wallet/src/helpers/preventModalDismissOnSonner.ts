@@ -3,7 +3,7 @@ interface DismissibleLayerEvent {
     preventDefault: () => void;
 }
 
-export function isSonnerInteractionTarget(target: EventTarget | null): boolean {
+function isSonnerInteractionTarget(target: EventTarget | null): boolean {
     return target instanceof Element && target.closest('[data-sonner-toaster]') !== null;
 }
 

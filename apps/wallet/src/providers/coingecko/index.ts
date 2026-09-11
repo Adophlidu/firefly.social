@@ -134,7 +134,7 @@ function getCoinGeckoConstants(chainId: number) {
     };
 }
 
-export class CoinGecko extends Fetch {
+class CoinGecko extends Fetch {
     getFungibleTokenPrice(chainId: number, address: string) {
         const isSolana = isValidChainIdSolana(chainId);
         const { PLATFORM_ID = '', COIN_ID = '' } = isSolana

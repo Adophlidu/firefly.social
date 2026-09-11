@@ -7,7 +7,7 @@ import { polygon } from 'viem/chains';
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
 import type { TokenAsset } from '#/providers/types/Firefly.js';
 
-export function getPolymarketBalanceQueryKey(proxyAddress: Address) {
+function getPolymarketBalanceQueryKey(proxyAddress: Address) {
     return ['multi-chain-token', proxyAddress.toLowerCase(), polygon.id] as const;
 }
 

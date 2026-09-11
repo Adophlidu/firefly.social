@@ -9,7 +9,7 @@ export async function getNativeTokenBalance(address: string, _chainId: number) {
     return { value: data.value.toString() ?? '0' };
 }
 
-export async function getSplTokenBalance(tokenAddress: string, address: string, _chainId: number) {
+async function getSplTokenBalance(tokenAddress: string, address: string, _chainId: number) {
     const programs = await solanaRPC.getProgramAccounts(TOKEN_PROGRAM_ID.toBase58(), {
         encoding: 'jsonParsed',
         filters: [

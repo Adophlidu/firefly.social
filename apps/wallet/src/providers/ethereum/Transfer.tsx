@@ -13,7 +13,7 @@ import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import type { Token, TransactionOptions, TransferProvider } from '#/providers/types/Transfer.js';
 
-export class EthereumTransferProvider implements TransferProvider<number, Address, Hash> {
+class EthereumTransferProvider implements TransferProvider<number, Address, Hash> {
     constructor(protected config: Config) {}
 
     async transfer(options: TransactionOptions<number, Address>): Promise<Address> {

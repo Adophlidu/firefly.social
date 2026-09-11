@@ -182,7 +182,7 @@ interface PositionSharePreviewDialogProps {
 }
 
 /** The share-image preview with Copy / Download / Post (FW-7696 AC-16). */
-export function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSharePreviewDialogProps) {
+function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSharePreviewDialogProps) {
     const { data: imageUrl, isLoading, isError } = useShareImageDataUrl(payload, open);
     const ready = !!imageUrl && !isLoading && !isError;
     const { mutate: postWithImage, isPending } = usePostWithShareImage(payload, () => onOpenChange(false));

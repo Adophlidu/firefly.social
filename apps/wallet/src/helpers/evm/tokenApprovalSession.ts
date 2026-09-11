@@ -13,7 +13,7 @@ import {
 
 const MaxUint128Decimal = toFixed('0xffffffffffffffffffffffffffffffff');
 
-export const ERC20_APPROVE_SELECTOR = '0x095ea7b3' as Hex;
+const ERC20_APPROVE_SELECTOR = '0x095ea7b3' as Hex;
 
 export type TokenApprovalKind = 'erc20Approve' | 'eip2612Permit' | 'permit2Single';
 

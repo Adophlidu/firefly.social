@@ -23,7 +23,7 @@ type ReverseResponse = ResponseJson<{
     domain: string | null;
 }>;
 
-export class FireflyWorkerEndpoint {
+class FireflyWorkerEndpoint {
     async lookup(domain: string, options?: { signal?: AbortSignal }): Promise<string | null> {
         const res = await ensWorker.ens.lookup.$get({ query: { domain } }, { init: { signal: options?.signal } });
         const data = (await res.json()) as LookupResponse;

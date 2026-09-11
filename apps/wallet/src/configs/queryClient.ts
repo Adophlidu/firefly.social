@@ -10,7 +10,7 @@ function shouldReportError(error: unknown): boolean {
     return true;
 }
 
-export const queryClientConfig: QueryClientConfig = {
+const queryClientConfig: QueryClientConfig = {
     queryCache: new QueryCache({
         onError(error) {
             if (shouldReportError(error)) {

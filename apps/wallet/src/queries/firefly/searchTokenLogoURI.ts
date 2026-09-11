@@ -5,7 +5,7 @@ import { queryClient } from '#/configs/queryClient.js';
 import type { SearchTokenResponse } from '#/providers/types/Firefly.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
-export function getSearchTokensQuery(query: string) {
+function getSearchTokensQuery(query: string) {
     return {
         queryKey: ['search-tokens', query],
         async queryFn() {
@@ -15,7 +15,7 @@ export function getSearchTokensQuery(query: string) {
     };
 }
 
-export function extractLogoURI(data: SearchTokenResponse['data'] | null): string | null {
+function extractLogoURI(data: SearchTokenResponse['data'] | null): string | null {
     if (!data?.coins?.length) {
         return null;
     }

@@ -12,7 +12,7 @@ interface FetchJsonResult<T> {
     raw?: Response;
 }
 
-export class PolymarketGammaEndpoint extends Fetch {
+class PolymarketGammaEndpoint extends Fetch {
     async getMarketBySlug(
         slug: string,
         options?: { includeTag?: boolean },

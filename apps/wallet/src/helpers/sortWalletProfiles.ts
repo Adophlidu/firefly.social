@@ -9,11 +9,11 @@ export function isFireflyVerified(wallet: WalletProfile): boolean {
     );
 }
 
-export function hasENS(wallet: WalletProfile): boolean {
+function hasENS(wallet: WalletProfile): boolean {
     return !!(wallet.primary_ens || wallet.ens?.length);
 }
 
-export function isRiskWallet(wallet: WalletProfile): boolean {
+function isRiskWallet(wallet: WalletProfile): boolean {
     return wallet.blocked === true || wallet.hacked === true;
 }
 

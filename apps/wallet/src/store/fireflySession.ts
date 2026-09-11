@@ -12,7 +12,7 @@ import { store } from '#/store/index.js';
  * shared `firefly-state` session. The policy follows the JWT v3 rollout flag:
  * `auto` (upgrade + v3) when enabled, `legacy` (serve the legacy token) otherwise.
  */
-export const fireflyAuthClient = new FireflyAuthClient({
+const fireflyAuthClient = new FireflyAuthClient({
     fireflyRootUrl: envs.external.NEXT_PUBLIC_FIREFLY_ROOT_URL,
     policy: envs.external.NEXT_PUBLIC_FIREFLY_JWT_V3 === STATUS.Enabled ? 'auto' : 'legacy',
     // `globalThis.process` guards the Vite client bundle (no `process` there); resolves the

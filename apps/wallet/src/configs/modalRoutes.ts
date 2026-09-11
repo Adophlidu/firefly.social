@@ -12,7 +12,7 @@ export interface RouteModalProps {
     onClose: (typeId: ModalType, skipRedirect?: boolean) => void;
 }
 
-export const MODAL_REDIRECTS = [
+const MODAL_REDIRECTS = [
     { from: '/receive', to: '/', modal: ModalType.Receive },
     { from: '/bet/export-key', to: '/bet', modal: ModalType.ExportBetKey },
     { from: '/bet/deposit-via-crypto', to: '/bet', modal: ModalType.DepositViaCrypto },

@@ -17,7 +17,7 @@ export interface PolymarketUserValueResponse {
     value: number;
 }
 
-export class PolymarketDataEndpoint extends Fetch {
+class PolymarketDataEndpoint extends Fetch {
     async getUserValue(user: Address): Promise<FetchJsonResult<PolymarketUserValueResponse[]>> {
         const url = urlcat('/value', { user });
         return this.get<PolymarketUserValueResponse[]>(url);

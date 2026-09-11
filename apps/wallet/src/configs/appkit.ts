@@ -7,7 +7,7 @@ import { wagmiAdapter, wagmiNetworks } from '#/configs/wagmiClient.js';
 
 const networks = [...wagmiNetworks, ...solanaNetworks] as [AppKitNetwork, ...AppKitNetwork[]];
 
-export const appkit = createAppKit({
+createAppKit({
     adapters: [wagmiAdapter, solanaAdapter],
     networks,
     projectId: envs.external.NEXT_PUBLIC_W3M_PROJECT_ID,
