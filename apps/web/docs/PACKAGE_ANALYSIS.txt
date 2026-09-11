@@ -3,8 +3,8 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2109
-Packages with multiple versions: 291
+Total packages: 2066
+Packages with multiple versions: 287
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -22,7 +22,7 @@ Packages with Multiple Versions
 *@dimensiondev/perps-core@1.3.0,1.3.3
 *@dimensiondev/perps-react@1.2.2,1.3.0
  @emnapi/core@1.10.0,1.11.2,1.11.3
- @emnapi/runtime@1.10.0,1.11.2,1.11.3,2.0.0-alpha.3
+ @emnapi/runtime@1.10.0,1.11.2,1.11.3
  @emnapi/wasi-threads@1.2.1,1.2.2,1.2.3
  @esbuild/aix-ppc64@0.25.12,0.27.3,0.28.1
  @esbuild/android-arm@0.25.12,0.27.3,0.28.1
@@ -193,13 +193,12 @@ Packages with Multiple Versions
 *core-js@2.6.12,3.49.0
  cosmiconfig@7.1.0,8.3.6
 *cross-fetch@3.2.0,4.1.0
- crossws@0.3.5,0.4.12,0.4.6
+ crossws@0.3.5,0.4.12
  css-select@5.2.2,7.0.0
  css-tree@1.1.3,2.2.1,3.2.1
  css-what@6.2.2,8.0.0
 *date-fns@2.30.0,3.6.0
 *dayjs@1.11.13,1.11.23
- db0@0.3.4,0.4.1
  debug@3.2.7,4.4.3
  define-lazy-prop@2.0.0,3.0.0
  dom-serializer@2.0.0,3.1.1
@@ -226,7 +225,7 @@ Packages with Multiple Versions
  glob@13.0.6,8.1.0
  glob-parent@5.1.2,6.0.2
  globals@14.0.0,16.4.0,16.5.0
- h3@1.15.11,2.0.1-rc.20,2.0.1-rc.22,2.0.1-rc.31
+ h3@1.15.11,2.0.1-rc.20,2.0.1-rc.31
  hash-base@3.0.5,3.1.2
  highlight.js@11.11.2,11.12.0
  html-escaper@2.0.2,3.0.3
@@ -248,11 +247,8 @@ Packages with Multiple Versions
  mime-db@1.52.0,1.54.0
  minimatch@10.2.6,3.1.5,5.1.9
  neverthrow@6.2.2,8.2.0
- nf3@0.3.17,0.3.24
- nitro@3.0.1-alpha.2,3.0.260903-beta
  nth-check@2.1.1,3.0.1
  object-hash@2.2.0,3.0.0
- ofetch@1.5.1,2.0.0-alpha.3
  open@11.0.0,8.4.2
  ox@0.14.15,0.14.29,0.14.44,0.4.4,0.6.9,0.9.3
  p-limit@2.3.0,3.1.0
@@ -272,7 +268,7 @@ Packages with Multiple Versions
  semver@6.3.1,7.7.2,7.8.4,7.8.5
  sharp@0.34.5,0.35.3
  source-map@0.5.6,0.6.1,0.7.6
- srvx@0.10.1,0.11.16,0.11.22,1.0.3
+ srvx@0.11.22,1.0.3
  string_decoder@1.1.1,1.3.0
  string-width@4.2.3,7.2.0
  strip-ansi@6.0.1,7.2.0
@@ -288,7 +284,7 @@ Packages with Multiple Versions
  undici-types@6.21.0,7.29.0
  unist-util-is@2.1.3,6.0.1
  unist-util-visit-parents@2.0.1,6.0.2
- unstorage@1.17.5,2.0.0-alpha.10,2.0.0-alpha.7
+ unstorage@1.17.5,2.0.0-alpha.10
  uuid@11.1.1,14.0.0,8.3.2,9.0.1
 *viem@2.52.2,2.56.3
  webidl-conversions@3.0.1,8.0.1
@@ -686,26 +682,6 @@ Packages with Single Version
  @oozcitak/url@3.0.0
  @oozcitak/util@10.0.0
  @opentelemetry/api@1.9.1
- @oxc-minify/binding-android-arm-eabi@0.110.0
- @oxc-minify/binding-android-arm64@0.110.0
- @oxc-minify/binding-darwin-arm64@0.110.0
- @oxc-minify/binding-darwin-x64@0.110.0
- @oxc-minify/binding-freebsd-x64@0.110.0
- @oxc-minify/binding-linux-arm-gnueabihf@0.110.0
- @oxc-minify/binding-linux-arm-musleabihf@0.110.0
- @oxc-minify/binding-linux-arm64-gnu@0.110.0
- @oxc-minify/binding-linux-arm64-musl@0.110.0
- @oxc-minify/binding-linux-ppc64-gnu@0.110.0
- @oxc-minify/binding-linux-riscv64-gnu@0.110.0
- @oxc-minify/binding-linux-riscv64-musl@0.110.0
- @oxc-minify/binding-linux-s390x-gnu@0.110.0
- @oxc-minify/binding-linux-x64-gnu@0.110.0
- @oxc-minify/binding-linux-x64-musl@0.110.0
- @oxc-minify/binding-openharmony-arm64@0.110.0
- @oxc-minify/binding-wasm32-wasi@0.110.0
- @oxc-minify/binding-win32-arm64-msvc@0.110.0
- @oxc-minify/binding-win32-ia32-msvc@0.110.0
- @oxc-minify/binding-win32-x64-msvc@0.110.0
  @oxc-parser/binding-android-arm-eabi@0.147.0
  @oxc-parser/binding-android-arm64@0.147.0
  @oxc-parser/binding-darwin-arm64@0.147.0
@@ -744,26 +720,6 @@ Packages with Single Version
  @oxc-resolver/binding-wasm32-wasi@11.24.2
  @oxc-resolver/binding-win32-arm64-msvc@11.24.2
  @oxc-resolver/binding-win32-x64-msvc@11.24.2
- @oxc-transform/binding-android-arm-eabi@0.110.0
- @oxc-transform/binding-android-arm64@0.110.0
- @oxc-transform/binding-darwin-arm64@0.110.0
- @oxc-transform/binding-darwin-x64@0.110.0
- @oxc-transform/binding-freebsd-x64@0.110.0
- @oxc-transform/binding-linux-arm-gnueabihf@0.110.0
- @oxc-transform/binding-linux-arm-musleabihf@0.110.0
- @oxc-transform/binding-linux-arm64-gnu@0.110.0
- @oxc-transform/binding-linux-arm64-musl@0.110.0
- @oxc-transform/binding-linux-ppc64-gnu@0.110.0
- @oxc-transform/binding-linux-riscv64-gnu@0.110.0
- @oxc-transform/binding-linux-riscv64-musl@0.110.0
- @oxc-transform/binding-linux-s390x-gnu@0.110.0
- @oxc-transform/binding-linux-x64-gnu@0.110.0
- @oxc-transform/binding-linux-x64-musl@0.110.0
- @oxc-transform/binding-openharmony-arm64@0.110.0
- @oxc-transform/binding-wasm32-wasi@0.110.0
- @oxc-transform/binding-win32-arm64-msvc@0.110.0
- @oxc-transform/binding-win32-ia32-msvc@0.110.0
- @oxc-transform/binding-win32-x64-msvc@0.110.0
  @panva/hkdf@1.2.1
  @phosphor-icons/webcomponents@2.1.5
  @pinojs/redact@0.4.0
@@ -1333,6 +1289,7 @@ Packages with Single Version
  data-view-buffer@1.0.2
  data-view-byte-length@1.0.2
  data-view-byte-offset@1.0.1
+ db0@0.4.1
  debounce@1.2.1
  decamelize@1.2.0
  decimal.js@10.6.0
@@ -1734,6 +1691,8 @@ Packages with Single Version
  neo-async@2.6.2
 *next@16.3.3
 *next-auth@4.24.15
+ nf3@0.3.24
+ nitro@3.0.260903-beta
  no-case@3.0.4
  node-exports-info@1.6.0
  node-fetch@2.7.0
@@ -1759,7 +1718,7 @@ Packages with Single Version
  observable-fns@0.6.1
  obug@2.1.4
  ocache@0.3.0
- ohash@2.0.11
+ ofetch@1.5.1
  oidc-token-hash@5.2.0
  on-exit-leak-free@2.1.2
  once@1.4.0
@@ -1772,10 +1731,8 @@ Packages with Single Version
  ora@5.4.1
  os-browserify@0.3.0
  own-keys@1.0.1
- oxc-minify@0.110.0
  oxc-parser@0.147.0
  oxc-resolver@11.24.2
- oxc-transform@0.110.0
  p-try@2.2.0
  package-manager-detector@1.8.0
  parent-module@1.0.1
