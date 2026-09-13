@@ -147,9 +147,15 @@ describe('lensSocialApi', () => {
     it('uses social-api routes for profile relationship actions', async () => {
         fetchMock
             .mockReset()
-            .mockImplementation(() =>
-                Promise.resolve(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 })),
-            );
+            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }))
+            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }))
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ success: true, data: { muted: true } }), { status: 200 }),
+            )
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ success: true, data: { unmuted: true } }), { status: 200 }),
+            )
+            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }));
 
         await followLensProfileViaSocialApi('0xprofile/1');
         await unfollowLensProfileViaSocialApi('0xprofile/1');
@@ -164,6 +170,18 @@ describe('lensSocialApi', () => {
             ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/mute', 'DELETE'],
             ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/report', 'POST'],
         ]);
+    });
+
+    it('rejects mute responses that do not confirm the requested state', async () => {
+        fetchMock
+            .mockReset()
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ success: true, data: { muted: false } }), { status: 200 }),
+            )
+            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }));
+
+        await expect(muteLensProfileViaSocialApi('0xprofile')).rejects.toThrow('failed to mute');
+        await expect(unmuteLensProfileViaSocialApi('0xprofile')).rejects.toThrow('failed to unmute');
     });
 
     it('reads profile friendship through social-api', async () => {

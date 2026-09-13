@@ -233,7 +233,8 @@ export async function unfollowLensProfileViaSocialApi(profileId: string): Promis
 
 export async function muteLensProfileViaSocialApi(profileId: string): Promise<boolean> {
     const data = await requestLensProfileAction(profileId, 'mute', 'POST');
-    return data?.muted ?? true;
+    if (data?.muted !== true) throw new Error('Lens Social API failed to mute profile');
+    return true;
 }
 
 export async function blockLensProfileViaSocialApi(profileId: string): Promise<boolean> {
@@ -248,7 +249,8 @@ export async function unblockLensProfileViaSocialApi(profileId: string): Promise
 
 export async function unmuteLensProfileViaSocialApi(profileId: string): Promise<boolean> {
     const data = await requestLensProfileAction(profileId, 'mute', 'DELETE');
-    return data?.unmuted ?? true;
+    if (data?.unmuted !== true) throw new Error('Lens Social API failed to unmute profile');
+    return true;
 }
 
 export async function reportLensProfileViaSocialApi(profileId: string): Promise<boolean> {

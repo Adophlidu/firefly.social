@@ -18,3 +18,4 @@ public/js/*.js
 public/js/polyfills/*.js
 
 .vercel
+.env*
