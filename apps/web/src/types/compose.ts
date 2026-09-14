@@ -87,3 +87,8 @@ export interface PostFunctionParams {
     keepPostLinks?: boolean;
     signal?: AbortSignal;
 }
+
+export enum DraftPageTab {
+    Draft = 'Draft',
+    Scheduled = 'Scheduled',
+}

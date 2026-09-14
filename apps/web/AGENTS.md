@@ -1,3 +1,14 @@
+# apps/web
+
+The main site. The root `AGENTS.md` describes its conventions; this is the map.
+
+- Next.js 16 App Router: pages under `src/app/[locale]/**`, route handlers under `src/app/api/**`, `src/proxy.ts` (the request proxy, Next 16's middleware), `src/instrumentation*.ts`. Dev on :3000 with Turbopack (`next dev` default port; apps/ui uses the same default, so don't run both without `-p`).
+- `src/providers/<network>/` wraps each network (bsky, farcaster, lens, twitter, firefly, ...) behind the `Provider` interface in `providers/types/SocialMedia.ts`; a new capability is added to the interface and to every provider, not to one caller.
+- `src/services/` business logic, `src/store/` Zustand stores, `src/helpers/` pure functions, `src/contexts/` React contexts shared by components and hooks, `src/modals/` SingletonModal components, `src/esm/` the Next shims, `src/configs/` wagmi/AppKit (lazy by ESLint rule; see `docs/architecture.md`), `src/libs/` shared infrastructure, `src/connectors/` wallet connectors.
+- Tests mirror `src/` under `apps/web/tests/`; fixtures in `tests/fixtures/`; `tests/architecture/` guards dependency boundaries. One file: `pnpm --filter @dimensiondev/firefly-web exec vitest run tests/<path>`.
+- i18n catalogs in `src/locales/<locale>/messages.po`; `pnpm --filter @dimensiondev/firefly-web lingui`.
+- The wallet (`apps/wallet`) and DM (`apps/dm`) apps are embedded through iframes; the message contracts live in `@dimensiondev/iframe-bridge`. Change both sides together.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

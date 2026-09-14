@@ -16,7 +16,7 @@
         "start": "next start",
         "lint": "eslint --cache --cache-location .eslintcache .",
         "lint:fix": "eslint --fix --cache --cache-location .eslintcache .",
-        "test": "vitest",
+        "test": "vitest run",
         "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "clean": "rm -rf .next .turbo",
         "lingui:compile": "lingui compile",
@@ -25,7 +25,8 @@
         "ssr:collect": "node ./scripts/collect-ssr-pages.mjs --config-paths-only",
         "ssr:collect:all": "node ./scripts/collect-ssr-pages.mjs",
         "ssr:routes:verify": "node ./scripts/collect-ssr-pages.mjs --verify-routes",
-        "ssr:analyze": "node ./scripts/collect-ssr-pages.mjs --analyze-only"
+        "ssr:analyze": "node ./scripts/collect-ssr-pages.mjs --analyze-only",
+        "test:watch": "vitest"
     },
     "dependencies": {
         "@atproto/api": "^0.18.21",

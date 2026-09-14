@@ -13,9 +13,9 @@ import { useContext } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { pinnedPostQueryOptions } from '#/components/Posts/queries/pinnedPostQueryOptions.js';
-import { ProfileContext } from '#/components/Profile/ProfileContext.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { getPostsSelector } from '#/helpers/getPostsSelector.js';
 import { isSamePost } from '#/helpers/isSamePost.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';

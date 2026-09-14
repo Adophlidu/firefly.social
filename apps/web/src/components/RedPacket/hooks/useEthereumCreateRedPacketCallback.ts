@@ -14,10 +14,10 @@ import { type Address, decodeEventLog, parseEventLogs } from 'viem';
 import { getChainId, getTransactionReceipt, switchChain, writeContract } from 'wagmi/actions';
 
 import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
-import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { DEFAULT_THEME_ID, RED_PACKET_CONTRACT_VERSION, RED_PACKET_DURATION } from '#/constants/rp.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { formatSenderName } from '#/helpers/formatSenderName.js';
 import { useChainContext } from '#/hooks/useChainContext.js';
 import { RedPacketContext } from '#/modals/RedPacketModal/RedPacketContext.js';
 import { getEvmNativeTokenAddress } from '#/providers/ethereum/getNativeTokenAddress.js';

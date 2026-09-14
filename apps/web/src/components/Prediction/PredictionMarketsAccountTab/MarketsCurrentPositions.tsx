@@ -12,7 +12,6 @@ import { first } from 'lodash-es';
 import { memo, useMemo, useState } from 'react';
 
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
-import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
 import {
     getEventPositionsQueryKey,
     getEventPositionsQueryKeyPrefix,
@@ -25,6 +24,7 @@ import { PredictionPositionAction } from '#/components/Prediction/PredictionPosi
 import { PredictionPositionItem } from '#/components/Prediction/PredictionPositionItem.js';
 import { usePolymarketPositionOperationSubscriber } from '#/components/Prediction/usePolymarketPositionOperationSubscriber.js';
 import { useLocale } from '#/hooks/useLocale.js';
+import { getPredictionPositionList } from '#/services/getPredictionPositionList.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
 

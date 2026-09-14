@@ -11,7 +11,6 @@ export default {
         {
             path: 'src/locales/{locale}/messages',
             include: [
-                'src/app/**',
                 'src/configs/**',
                 'src/components/**',
                 'src/constants/**',
@@ -23,7 +22,6 @@ export default {
                 'src/store/**',
                 'src/services/**',
                 'src/routes/**',
-                'src/mask/**',
             ],
         },
     ],

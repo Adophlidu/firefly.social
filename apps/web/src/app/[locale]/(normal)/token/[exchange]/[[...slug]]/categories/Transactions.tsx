@@ -18,7 +18,7 @@ import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug
 import { NoSSR } from '#/components/NoSSR.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapTimeline, type SwapTimelineProps } from '#/components/Swap/SwapTimeline.js';
-import { TokenContext } from '#/components/Token/TokenContext.js';
+import { TokenContext } from '#/contexts/TokenContext.js';
 import { Link } from '#/esm/Link.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';

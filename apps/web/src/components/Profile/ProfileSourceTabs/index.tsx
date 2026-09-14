@@ -12,11 +12,11 @@ import { first } from 'lodash-es';
 import { useContext, useState } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { ProfileContext } from '#/components/Profile/ProfileContext.js';
 import { ProfileMenuItem, TopProfileMenuItem } from '#/components/Profile/ProfileSourceTabs/ProfileMenuItems.js';
 import { ProfileSourceTabsContainer } from '#/components/Profile/ProfileSourceTabs/ProfileSourceTabsContainer.js';
 import { TriggerButton } from '#/components/Profile/ProfileSourceTabs/TriggerButton.js';
 import { useSortFireflyProfiles } from '#/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';

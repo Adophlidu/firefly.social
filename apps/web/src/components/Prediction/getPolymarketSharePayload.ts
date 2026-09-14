@@ -4,8 +4,7 @@ import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
 import { formatAddress, formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
-import { extractFallbackInfo } from '#/components/Prediction/extractFallbackInfo.js';
-import { computePositionConfirming, mapV2ToUI } from '#/components/Prediction/getPredictionPositionList.js';
+import { extractFallbackInfo } from '#/helpers/extractFallbackInfo.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import {
@@ -26,6 +25,7 @@ import { getProfile } from '#/providers/firefly/prediction/getProfile.js';
 import { getRedeemablePositions } from '#/providers/firefly/prediction/getRedeemablePositions.js';
 import { getWalletProfileInfoList } from '#/providers/firefly/prediction/getWalletProfileInfoList.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
+import { computePositionConfirming, mapV2ToUI } from '#/services/getPredictionPositionList.js';
 import type { BetsEventDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
 
 /** Minimal team shape shared by `SportActivityTeam` (timeline) and `SportTeam` (event detail). */

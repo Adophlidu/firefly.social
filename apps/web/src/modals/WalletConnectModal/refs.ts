@@ -1,15 +1,8 @@
-import type { ClickOrigin, NetworkType } from '@dimensiondev/enums';
 import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
 
-export interface WalletConnectModalOpenProps {
-    origin?: ClickOrigin;
-    networkType?: NetworkType;
-    customTitle?: string;
-}
+import type { WalletConnectModalCloseProps, WalletConnectModalOpenProps } from '#/types/walletConnect.js';
 
-export interface WalletConnectModalCloseProps {
-    networkType: NetworkType;
-}
+export type { WalletConnectModalCloseProps, WalletConnectModalOpenProps };
 
 export type WalletConnectModalRefType = SingletonModalRefCreator<
     WalletConnectModalOpenProps | void,

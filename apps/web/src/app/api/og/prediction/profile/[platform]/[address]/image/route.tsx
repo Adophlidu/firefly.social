@@ -8,8 +8,8 @@ import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { extractFallbackInfo } from '#/components/Prediction/extractFallbackInfo.js';
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
+import { extractFallbackInfo } from '#/helpers/extractFallbackInfo.js';
 import { fetchImageAsBase64FromUrls } from '#/helpers/fetchAvatarAsBase64.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';

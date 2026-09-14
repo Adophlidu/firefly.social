@@ -8,9 +8,9 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { CountdownCircle } from '#/components/Compose/CountdownCircle.js';
+import { useSetEditorContent } from '#/components/Compose/hooks/useSetEditorContent.js';
 import { measureChars } from '#/helpers/chars.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
 import { captureThreadClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 

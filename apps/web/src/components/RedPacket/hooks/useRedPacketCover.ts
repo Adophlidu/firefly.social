@@ -3,8 +3,8 @@ import { minus, toFixed } from '@dimensiondev/web3/numbers';
 import { useQuery } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
-import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import { DEFAULT_THEME } from '#/constants/rp.js';
+import { formatSenderName } from '#/helpers/formatSenderName.js';
 import { getTheme } from '#/providers/firefly/red-packet/getTheme.js';
 import type { RedPacketJSONPayload, ThemeByIdOptions, ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
 

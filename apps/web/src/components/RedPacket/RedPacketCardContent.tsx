@@ -23,7 +23,6 @@ import type { Address } from 'viem';
 
 import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
 import { AmountProgressText } from '#/components/RedPacket/AmountProgressText.js';
-import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import { useAvailabilityComputed } from '#/components/RedPacket/hooks/useAvailabilityComputed.js';
 import { useRedPacketCover } from '#/components/RedPacket/hooks/useRedPacketCover.js';
 import { useRefundCallback } from '#/components/RedPacket/hooks/useRefundCallback.js';
@@ -34,6 +33,7 @@ import { Timer } from '#/components/RedPacket/Timer.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { openRedPacketModal } from '#/controllers/openRedPacketModal.js';
 import { Image } from '#/esm/Image.js';
+import { formatSenderName } from '#/helpers/formatSenderName.js';
 import { getNativeToken } from '#/helpers/getNativeToken.js';
 import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';

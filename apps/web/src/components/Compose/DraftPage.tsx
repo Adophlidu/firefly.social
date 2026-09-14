@@ -11,11 +11,7 @@ import { memo, Suspense, useState } from 'react';
 import { DraftList } from '#/components/Compose/DraftList/index.js';
 import { ScheduleTaskList } from '#/components/Compose/ScheduleTaskList.js';
 import { captureScheduleTabClickEvent } from '#/providers/telemetry/captureClickEvent.js';
-
-export enum DraftPageTab {
-    Draft = 'Draft',
-    Scheduled = 'Scheduled',
-}
+import { DraftPageTab } from '#/types/compose.js';
 
 export const DraftPage = memo(function DraftPage() {
     const [currentTab, setCurrentTab] = useState(DraftPageTab.Draft);

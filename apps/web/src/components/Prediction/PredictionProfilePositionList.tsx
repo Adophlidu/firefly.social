@@ -11,7 +11,6 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useMemo, useState } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
-import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
 import {
     getProfilePositionsQueryKey,
     getProfilePositionsQueryPrefix,
@@ -23,6 +22,7 @@ import type { PolymarketShareIdentity } from '#/helpers/polymarketShareImage.js'
 import { useAllProxyWallets } from '#/hooks/prediction/useAllProxyWallets.js';
 import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
 import { useLocale } from '#/hooks/useLocale.js';
+import { getPredictionPositionList } from '#/services/getPredictionPositionList.js';
 import type { PredictionPositionDataForUI, PredictionProfileDataForUI } from '#/types/prediction.js';
 
 const CONFIRMING_POSITION_REFETCH_MS = 15_000;

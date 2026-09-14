@@ -22,6 +22,8 @@ import { type Ref, useCallback, useRef } from 'react';
 import urlcat from 'urlcat';
 
 import { router } from '#/components/Compose/ComposeRouter.js';
+import { useApplyTempDraftPost } from '#/components/Compose/hooks/useApplyDraftPost.js';
+import { useSetEditorContent } from '#/components/Compose/hooks/useSetEditorContent.js';
 import { MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
@@ -30,9 +32,7 @@ import { getCompositePost } from '#/helpers/getCompositePost.js';
 import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
-import { useApplyTempDraftPost } from '#/hooks/useApplyDraftPost.js';
 import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
-import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import { ComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { CloseAction } from '#/modals/ComposeModal/refs.js';

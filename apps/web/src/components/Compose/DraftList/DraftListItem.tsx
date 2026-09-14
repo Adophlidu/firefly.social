@@ -17,6 +17,7 @@ import dayjs from 'dayjs';
 import { compact, first, values } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
+import { useApplyDraftPost } from '#/components/Compose/hooks/useApplyDraftPost.js';
 import { Link } from '#/components/Link.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { queryClient } from '#/configs/queryClient.js';
@@ -24,7 +25,6 @@ import { openAndWaitForCloseConfirmModal, openConfirmModal } from '#/controllers
 import { readChars } from '#/helpers/chars.js';
 import { enqueueErrorMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { useApplyDraftPost } from '#/hooks/useApplyDraftPost.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
 import { deleteCloudDraft } from '#/providers/firefly/cloud-draft/deleteCloudDraft.js';
 import { captureDraftDeleteClickEvent } from '#/providers/telemetry/captureClickEvent.js';

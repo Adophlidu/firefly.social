@@ -8,7 +8,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { createTestIdComponent } from '@tests/fixtures/components.js';
 
-import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { SocialProfileContentList } from '#/components/Profile/SocialProfileContentList.js';
 import type { ProfileFeedInitialData } from '#/providers/firefly/metadata/getProfilePageData.js';
 
@@ -44,7 +44,7 @@ vi.mock('#/hooks/useAsyncStatus.js', () => ({
 // auth/fetcher chain (which fires background fetches under jsdom). The component reads
 // `initialFeedPage` via useContext at runtime; tsgo still resolves the real module's types
 // for this import, so the Provider value below is checked against the full context type.
-vi.mock('#/components/Profile/ProfileContext.js', async () => {
+vi.mock('#/contexts/ProfileContext.js', async () => {
     const { createContext } = await import('react');
     return { ProfileContext: createContext(null) };
 });

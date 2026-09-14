@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd=$(jq -r '.tool_input.command // empty'); [ -z \"$cmd\" ] && exit 0; printf '%s' \"$cmd\" | grep -qE -- '--no-verify' && { echo 'Blocked: --no-verify bypasses commit checks. Fix the failing check instead.' >&2; exit 2; }; printf '%s' \"$cmd\" | grep -qE 'git push [^|;&]*(--force( |$)|-f( |$))' && { echo 'Blocked: force push. Ask the user first; use --force-with-lease if they approve.' >&2; exit 2; }; case \"$cmd\" in *'checkout -b'*|*'switch -c'*) exit 0;; *'git commit'*) br=$(git branch --show-current 2>/dev/null); case \"$br\" in main|released) echo \"Blocked: direct commit on $br. Create a feature branch first.\" >&2; exit 2;; esac;; esac; exit 0",
+            "timeout": 10,
+            "statusMessage": "git safety check"
+          }
+        ]
+      }
+    ]
+  }
+}

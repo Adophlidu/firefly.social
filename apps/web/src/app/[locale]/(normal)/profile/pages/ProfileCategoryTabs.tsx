@@ -21,10 +21,10 @@ import { type ReactNode, useContext, useMemo } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { Link } from '#/components/Link.js';
-import { ProfileContext } from '#/components/Profile/ProfileContext.js';
 import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
 import { ToggleEnableButton } from '#/components/TrumpTruthSocial/ToggleEnableButton.js';
 import { TRUMP_TWITTER_PROFILE } from '#/constants/mentions.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';

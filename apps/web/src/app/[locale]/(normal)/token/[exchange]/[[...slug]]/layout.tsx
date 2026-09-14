@@ -10,7 +10,7 @@ import { MobileSwapButton } from '#/app/[locale]/(normal)/token/[exchange]/[[...
 import { resolveTokenDetailQueryOptions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/resolveTokenDetailQueryOptions.js';
 import { WrapTokenMarketData } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/WrapTokenMarketData.js';
 import { Comeback } from '#/components/Comeback.js';
-import { TokenContextProvider } from '#/components/Token/TokenContext.js';
+import { TokenContextProvider } from '#/contexts/TokenContext.js';
 import { getTokenDetailPageData } from '#/providers/firefly/metadata/getTokenDetailPageData.js';
 import { getTokenDetailPageMetadata } from '#/providers/firefly/metadata/getTokenDetailPageMetadata.js';
 

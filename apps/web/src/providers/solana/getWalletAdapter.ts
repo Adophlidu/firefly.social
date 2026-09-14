@@ -7,7 +7,7 @@ import type { Provider } from '@reown/appkit-utils/solana';
 
 import { WalletNotConnectedError } from '#/constants/error.js';
 import { openAndWaitForCloseWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
-import type { WalletConnectModalOpenProps } from '#/modals/WalletConnectModal/refs.js';
+import type { WalletConnectModalOpenProps } from '#/types/walletConnect.js';
 
 export function getWalletAdapter() {
     if (!('solana' in CoreProviderController.state.providers)) throw new WalletNotConnectedError();

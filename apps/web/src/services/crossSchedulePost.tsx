@@ -7,7 +7,6 @@ import { ConnectorNotConnectedError } from '@wagmi/core';
 import dayjs from 'dayjs';
 import urlcat from 'urlcat';
 
-import { DraftPageTab } from '#/components/Compose/DraftPage.js';
 import { CreateScheduleError } from '#/constants/error.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { readChars } from '#/helpers/chars.js';
@@ -26,6 +25,7 @@ import { ensureSchedulePostPassword } from '#/services/ensureSchedulePostPasswor
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 import type { ComposeType, CompositePost } from '#/types/compose.js';
+import { DraftPageTab } from '#/types/compose.js';
 
 export async function createSchedulePostsPayload(
     type: ComposeType,

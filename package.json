@@ -12,6 +12,7 @@
         "build": "turbo build",
         "start": "turbo start",
         "lint": "turbo lint",
+        "lint:ci": "NODE_OPTIONS=--max_old_space_size=8192 eslint . --quiet --cache --cache-location .eslintcache --cache-strategy content",
         "test": "turbo test",
         "test:e2e": "playwright test",
         "test:e2e:ci": "playwright test --config=playwright.hermetic.config.ts",

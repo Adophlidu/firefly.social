@@ -2,10 +2,10 @@ import { PasswordWorkflow } from '@dimensiondev/enums';
 
 import { FireflyResponseCode } from '#/constants/responseCode.js';
 import { openAndWaitForClosePasswordModal } from '#/controllers/openPasswordModal.js';
-import type { StepDescriptions } from '#/modals/PasswordModal/StepDescription.js';
 import { checkPasscode } from '#/providers/firefly/metrics/checkPasscode.js';
 import { getMetricsStatus } from '#/providers/firefly/metrics/getMetricsStatus.js';
 import { useTokenPasswordStore } from '#/store/useTokenPasswordStore.js';
+import type { StepDescriptions } from '#/types/password.js';
 
 interface VerifyAndGetPasswordOptions {
     skipCheck?: boolean;

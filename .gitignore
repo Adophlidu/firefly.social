@@ -69,13 +69,10 @@ workers/*/types/
 .eslintcache
 *.har
 profiling-data.*.json
-.agents/
-.codex/
+.codex/config.toml
 .cursor/
 .gstack/
-.agents/
-.codex/
-.claude/settings*
+.claude/settings.local.json
 .claude/worktrees/
 .ff-task/
 .worktrees/
@@ -83,7 +80,6 @@ profiling-data.*.json
 .playwright-mcp/
 test-results/
 playwright-report/
-docs/agents/
 
 .venv-translate/
 # SSR page collection artifacts (apps/web/scripts/collect-ssr-pages.mjs)

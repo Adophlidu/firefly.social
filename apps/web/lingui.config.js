@@ -22,7 +22,6 @@ export default {
                 'src/modals/**',
                 'src/store/**',
                 'src/services/**',
-                'src/mask/**',
                 '../../packages/ui/src/**',
             ],
         },

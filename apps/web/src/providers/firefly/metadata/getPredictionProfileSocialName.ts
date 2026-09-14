@@ -4,7 +4,7 @@ import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 import { cacheLife } from 'next/cache.js';
 
-import { extractFallbackInfo } from '#/components/Prediction/extractFallbackInfo.js';
+import { extractFallbackInfo } from '#/helpers/extractFallbackInfo.js';
 import { getWalletProfileInfoList } from '#/providers/firefly/prediction/getWalletProfileInfoList.js';
 
 export async function getPredictionProfileSocialName(address: string, platform: PredictionPlatform) {

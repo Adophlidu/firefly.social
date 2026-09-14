@@ -6,9 +6,9 @@ import { toArray } from 'lodash-es';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
+import { createRedPacketImage } from '#/components/RedPacket/createRedPacketImage.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
-import { createRedPacketImage } from '#/services/createRedPacketImage.js';
 import { UsageType } from '#/types/rp.js';
 
 const TokenSchema = z.object({

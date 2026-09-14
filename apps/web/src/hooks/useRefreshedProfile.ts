@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { use } from 'react';
 
-import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';

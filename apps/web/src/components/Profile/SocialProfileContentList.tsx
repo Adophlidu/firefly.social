@@ -12,9 +12,9 @@ import { CollectedList } from '#/components/Profile/CollectedList.js';
 import { FeedList } from '#/components/Profile/FeedList.js';
 import { LikedFeedList } from '#/components/Profile/LikedFeedList.js';
 import { MediaList } from '#/components/Profile/MediaList.js';
-import { ProfileContext } from '#/components/Profile/ProfileContext.js';
 import { RepliesList } from '#/components/Profile/RepliesList.js';
 import { TrumpTruthSocialPosts } from '#/components/TrumpTruthSocial/TrumpTruthSocialPosts.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 
 export const SocialProfileContentList = memo(function SocialProfileContentList({

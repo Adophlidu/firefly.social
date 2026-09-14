@@ -7,7 +7,7 @@ import { defineConfig } from '@playwright/test';
  * so the browser is logged into Firefly and wallet-connected. They are NOT spawned in a
  * fresh Chromium and are therefore NOT CI-reproducible — they need a Chrome started with
  * `--remote-debugging-port=9222` and a dev server running locally. Run them via `pnpm test:e2e`
- * (typically driven by the `/ff-task` skill), not in CI.
+ * (driven by the `resolve-jira-issue` skill's browser verification), not in CI.
  *
  * Browsers are not downloaded: `.npmrc` sets `ignore-scripts=true`, and we connect over CDP
  * instead of launching Playwright's bundled browsers.
@@ -15,6 +15,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
     testDir: './e2e',
     testMatch: '**/*.spec.ts',
+    testIgnore: ['**/hermetic/**'], // Tier 1 lives in playwright.hermetic.config.ts
     fullyParallel: false,
     workers: 1,
     timeout: 60_000,

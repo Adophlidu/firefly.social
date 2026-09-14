@@ -2,7 +2,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useMemo } from 'react';
 
-import { extractFallbackInfo } from '#/components/Prediction/extractFallbackInfo.js';
+import { extractFallbackInfo } from '#/helpers/extractFallbackInfo.js';
 import { useProxyWalletInfo } from '#/hooks/prediction/useProxyWalletInfo.js';
 
 interface Options {

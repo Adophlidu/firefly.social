@@ -18,6 +18,6 @@ it's really helpful.
 - [ ] Documented what's new
 - [ ] Added in-code documentation (wherever needed)
 - [ ] Wrote tests for new components/features
+- [ ] Updated `AGENTS.md` / `docs/` if this changes a command, port, dependency, layer, workflow or product behaviour agents rely on
 - [ ] Ran the linter to ensure style guidelines were followed <!-- Try to run `npx prettier -w ./ && npx eslint --fix ./` -->
-- [ ] Created a story
 - [ ] **AI PRs:** Manually verified the changes work as intended <!-- AI may miss edge cases -->

@@ -1,9 +1,11 @@
 import { PasswordStep, PasswordWorkflow } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode } from 'react';
+import { memo } from 'react';
 
-export type StepDescriptions = Partial<Record<`${PasswordWorkflow}-${PasswordStep}`, ReactNode>>;
+import type { StepDescriptions } from '#/types/password.js';
+
+export type { StepDescriptions };
 
 interface StepDescriptionProps {
     workflow: PasswordWorkflow;

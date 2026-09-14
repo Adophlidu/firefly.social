@@ -1,0 +1,100 @@
+# AGENTS.md
+
+Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in this repository. `CLAUDE.md` imports this file, so edit only this one. Every line here is loaded into every session: keep it short and put detail in `docs/` or in the nested `AGENTS.md` of the directory it concerns.
+
+## Repository
+
+Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and EVM/Solana wallets. pnpm workspaces + Turbo, Node from `.node-version`, `pnpm@11.6.0` pinned via `packageManager` (no npm or yarn).
+
+| Directory              | What it is                                                                                                            | Nested guide            |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `apps/web`             | The main site: Next.js 16 App Router, Tailwind, ~3k source files                                                      | `apps/web/AGENTS.md`    |
+| `apps/wallet`          | Wallet and perps trading: TanStack Start on Vite, shadcn/ui + `@dimensiondev/ui`                                      | `apps/wallet/AGENTS.md` |
+| `apps/dm`              | Direct messages: browser-only Vite SPA embedded through an iframe bridge                                              | `apps/dm/AGENTS.md`     |
+| `apps/chat`, `apps/ui` | Small Next.js apps: AI chat on the `eve` agent backend; the design catalog                                            | their `AGENTS.md`       |
+| `packages/*`           | 22 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`    |
+| `workers/*`            | 20 Cloudflare Workers (bsky, farcaster, lens, x, ens, link-preview, og, ...) plus the `shared` and `client` libraries | `workers/AGENTS.md`     |
+| `e2e/`                 | Playwright: hermetic CI suite plus a CDP-attached local suite                                                         | `e2e/AGENTS.md`         |
+
+## Setup
+
+- `@dimensiondev/perps-core`, `perps-react` and `kline-*` come from GitHub Packages (`.npmrc` maps the scope there). `pnpm install` needs a GitHub token with `read:packages` in your user-level `~/.npmrc` as `//npm.pkg.github.com/:_authToken=...`. Never put a token in the repo `.npmrc`.
+- `.npmrc` sets `ignore-scripts=true`, so Playwright browsers are not installed automatically: run `npx playwright install chromium` once before e2e.
+- Tools the skills assume: `jq` (used by the git-safety hook), the Atlassian MCP server (Jira) and the Figma MCP server (designs), configured in your own harness. Codex users also need `[features] codex_hooks = true` in `~/.codex/config.toml` for the shared hook to run.
+- The dev servers need env files that are not in the repo (`.env.local` at the root and `apps/web/.env.local`; ask a teammate). Without them `next dev` never becomes ready and the hermetic e2e suite times out after 180 s. `packages/envs` validates the schema at startup.
+- After `pnpm install`, run `pnpm packages:build` once: apps and workers import the built output of the workspace packages, and `next dev` fails with "Can't resolve '@dimensiondev/...'" without it. Re-run it after changing a package that another workspace consumes.
+
+## Verification
+
+CI blocks on `typecheck`, `eslint`, `test`, `code-health` (knip + jscpd), the conventional-commit PR title, the Jira key in the PR title, and the agent-config check. Local checks have no production access; run the ones your change touches and say which ran.
+
+```bash
+pnpm typecheck        # TypeScript 7 native tsc --build (typescript@7 via pnpm dlx), not tsgo/tsc from node_modules
+pnpm lint             # per-app ESLint scripts via Turbo (quick; skips workers, packages without a lint script, rules/, e2e/)
+pnpm lint:ci          # what CI runs: eslint over the whole repo; run this before pushing
+pnpm test             # Vitest once per workspace (apps/web/tests, apps/wallet/test, apps/dm/tests, apps/chat/src/**/*.test.ts, packages/*)
+pnpm --filter @dimensiondev/firefly-web exec vitest run tests/<path>   # one test file
+pnpm test:e2e:ci      # hermetic Playwright suite (default e2e for agents; see e2e/AGENTS.md)
+pnpm code-health      # knip (unused files fail) + jscpd
+pnpm dev:apps         # dev servers: web :3000, wallet :3001, chat :3002, dm :3003 (ui has no fixed port and collides with web; run it alone with -p)
+pnpm lingui           # extract/compile i18n catalogs for every app
+node .github/scripts/validate-agent-config.mjs   # after editing AGENTS.md, docs/ or .agents/
+```
+
+## Reference docs
+
+Read the one your task needs, not all of them.
+
+- `docs/architecture.md` when adding an import across layers or packages, when ESLint reports a layer violation, when creating a package, or when opening a modal from a non-component layer.
+- `docs/i18n.md` when adding or changing user-visible strings or translating catalogs.
+- `docs/adr/` before changing an area an ADR covers: X session handling (0001, 0002), the Firefly Lens account (0003), `@dimensiondev/ui` and which apps may import it (0004, 0005, 0007, 0008, 0009), apps/ui category URLs (0006), package layer assignment (0010).
+- `docs/domain.md` for what the product is: sources, sessions, wallet, betting, perps, DMs, the request path, releases.
+- `CONTEXT.md` for the domain glossary; use its terms in code, issues and PRs.
+- The header comment of each rule in `rules/*.mjs` explains why that ESLint rule exists.
+
+## Rules ESLint enforces
+
+`pnpm lint` fails on these; fix the code, don't suppress the rule.
+
+- Internal imports use the `#/` alias with a `.js` extension: `import { Foo } from '#/components/Foo.js'`. No relative `../` imports.
+- In apps/web, `next/image`, `next/link` and `next/dynamic` are imported through `#/esm/Image.js`, `#/esm/Link.js` and `#/esm/dynamic.js`; `next/navigation.js` is imported directly except `useRouter`, which comes from `@bprogress/next`.
+- In-app layers in apps/web: `helpers → store → services/providers → hooks → components/modals/app` only import downward; React contexts live in `contexts/` and feature-bound hooks next to their feature (`components/<Feature>/hooks/`).
+- Cross-package layers: a package never imports a sibling of its own layer or anything above it (`enums` is the base everyone may import; `ui`, `auth`, `miniapps`, `web3` are Layer 1.5, may import each other, and only apps depend on them). Map in `docs/architecture.md`.
+- Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`).
+- In apps/web, the wagmi/AppKit stack is reached only through `configs/wagmiClientLoader.ts`; a raw `import('#/configs/wagmiClient.js')` elsewhere adds ~540 KB to every page.
+
+## Conventions ESLint does not enforce
+
+- Class names: `classNames(...)` from `@dimensiondev/utils/classNames` in apps/web and the Next.js apps, `cn(...)` from `#/lib/utils.js` in apps/wallet. No `clsx`, `cx` or template literals in either.
+- Client components start with `'use client'`, a blank line, then imports. Page components in `app/` stay server components unless they need client APIs.
+- Non-trivial components are wrapped with `memo()`: `export const Foo = memo(function Foo(props) { ... })`.
+- User-visible strings go through Lingui: `<Trans>` from `@lingui/react/macro` in JSX, `` t`...` `` from `@lingui/core/macro` in JS. Every new `msgid` needs a translation in every locale; a missing one renders as a hash id.
+- Before adding a component to an app, check `packages/ui` and the app's `components/` for an existing one; shared Tailwind components belong in `packages/ui` (ADR 0004). Before adding a helper, search `apps/web/src/helpers/` and `packages/utils`. A new helper gets a test next to the existing ones.
+- Nothing imports `react-native`, `tamagui` or `@dimensiondev/rn-ui`; an architecture test in `apps/web/tests/architecture/` fails if it does.
+- No `as any`. `@ts-expect-error` needs a trailing comment saying why.
+- Code comments and committed docs are in English.
+- Adding an npm dependency needs the user's approval.
+
+## Git and PRs
+
+- Base branch is `origin/main`. Never commit on `main` or `released`; create a `feat/...`, `fix/...`, `chore/...` or `refactor/...` branch first.
+- Commit messages and PR titles use `type(scope): description`. When the work has a Jira issue, append its key to the PR title: `fix(web): description (FW-1234)`.
+- No AI attribution lines in commit messages or PR bodies.
+- Run `npx prettier --write` on the files you changed before committing; otherwise the maintenance bot adds a formatting commit to your branch. When it has, `git pull --rebase` before your next push (never force-push over it).
+- Adding an env var: declare it in the app's schema in `packages/envs/src/<app>.ts`, then add the value to the local env file (`.env.local` / `apps/web/.env.local`) and to the Vercel project; ask before editing `.env*` files.
+- Adding a page: apps/web routes live under `src/app/[locale]/<group>/` (groups in `docs/domain.md` §9) and may need entries in `src/proxy.ts`; apps/wallet routes are flat files under `src/routes/` and the router plugin regenerates `routeTree.gen.ts` on `dev`.
+- PR bodies follow `.github/PULL_REQUEST_TEMPLATE.md`: `Closes FW-XXXX` first, Description, Screenshots for visual changes, then the `Ready?` checklist. Passing `--body` to `gh pr create` replaces the template, so reproduce it. Tick "Manually verified" only when the user says they did.
+- Run a review pass on the diff before opening a PR; the `code-review-pr` skill has the Firefly checklist and a `scripts/check-diff.sh` that flags the mechanical violations.
+- Issues live in Jira at `mask.atlassian.net`, project `FW`. Use the Atlassian MCP tools when available; otherwise ask the user to paste the issue.
+
+## Working style
+
+- Do the task as asked. No drive-by refactors, renames or clean-ups outside the change.
+- For a feature that spans several files, post a short plan and wait for the user's go-ahead before writing code. A single-file fix does not need a plan.
+- When the user reports that a fix did not work, form a new hypothesis about the root cause instead of retrying the same change with small tweaks.
+- For a visual bug, confirm the surface (which app) and expected vs actual behavior before changing code.
+- Dev servers, tests, lint and the hermetic e2e suite are safe to run without asking. Confirm before pushing, force-pushing, editing `.env*` files, deploying a worker, or sending an on-chain transaction.
+
+## Skills
+
+Reusable workflows live in `.agents/skills/<name>/SKILL.md` (`.claude/skills` is a symlink to the directory): `commit`, `create-pr`, `code-review-pr`, `code-quality`, `resolve-jira-issue`, `monitor-pr-ci`, `pkg-upgrade-review`, `implementing-figma-designs`, `ff-spec` (requirement to spec) and `audit-agent-docs`. Each `SKILL.md` says when it applies. Claude Code exposes them as `/<name>`, Codex as `$<name>`; if your harness does not list them, open the file by path. `commit`, `create-pr`, `monitor-pr-ci`, `pkg-upgrade-review` and `audit-agent-docs` push, post or edit shared state: run them only when the user asks, whether or not your harness enforces the `disable-model-invocation` flag.

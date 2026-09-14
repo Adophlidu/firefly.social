@@ -6,8 +6,8 @@ on:
             - opened
             - edited
             - synchronize
-        branches:
-            - '!l10n_tolgee_action'
+        branches-ignore:
+            - l10n_tolgee_action
     merge_group:
         types: [checks_requested]
 

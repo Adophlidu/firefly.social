@@ -1,33 +1,32 @@
 /**
  * Workspace package dependency layers.
  *
- *   Layer 0 – Foundation (no @dimensiondev deps):
- *     utils · types · assets · client-tools · perps
+ *   Base – @dimensiondev/enums: plain enums, imports nothing from the workspace,
+ *     importable from every layer (utils and constants need it).
+ *   Layer 0 – Foundation (base only): utils, types, assets, client-tools, design, md5, perps, short-link.
+ *   Layer 1 – Core packages (base + Layer 0): constants, envs, exception-tracker, hooks,
+ *     iframe-bridge, markup, native-bridge, orb-chat, singleton-modal.
+ *   Layer 1.5 – Composite packages (base + Layer 0 + Layer 1): ui, auth, miniapps, web3.
+ *     Only apps/* and other Layer 1.5 packages may depend on them. ui additionally is limited to
+ *     Tailwind apps, see docs/adr/0005-ui-package-layer-tier.md, 0007, 0008, 0009; the tier itself
+ *     is generalised in docs/adr/0010-assign-every-package-a-layer.md.
+ *   Layer 2 – Applications (everything).
  *
- *   Layer 1 – Core packages (may only import Layer 0):
- *     constants · envs · exception-tracker · hooks
- *     iframe-bridge · native-bridge · orb-chat · singleton-modal · rn-ui
- *
- *   Layer 1.5 – @dimensiondev/ui (may import Layer 0 + Layer 1):
- *     ui — see docs/adr/0005-ui-package-layer-tier.md. Only Tailwind apps
- *     (web, ui, chat, dm, wallet) may depend on it; it must not be imported by
- *     any Layer 0 or Layer 1 package. See docs/adr/0007-allow-chat-to-import-ui.md
- *     and docs/adr/0009-allow-wallet-to-import-ui.md.
- *
- *   Layer 2 – Applications (may import Layer 0 + Layer 1 + Layer 1.5):
- *     apps/web · apps/ui · apps/chat · apps/dm · apps/wallet
- *
- * Packages must not import "sideways" into a sibling Layer 1 package.
+ * Packages must not import "sideways" into a sibling package of the same layer (except base).
  * Move shared logic down to @dimensiondev/utils or @dimensiondev/types.
  */
-const LAYER_0_PACKAGES = [
+export const LAYER_BASE_PACKAGES = ['@dimensiondev/enums'];
+export const LAYER_0_PACKAGES = [
     '@dimensiondev/utils',
     '@dimensiondev/types',
     '@dimensiondev/assets',
     '@dimensiondev/client-tools',
+    '@dimensiondev/design',
+    '@dimensiondev/md5',
     '@dimensiondev/perps',
+    '@dimensiondev/short-link',
 ];
-const LAYER_1_PACKAGES = [
+export const LAYER_1_PACKAGES = [
     '@dimensiondev/constants',
     '@dimensiondev/envs',
     '@dimensiondev/exception-tracker',
@@ -38,7 +37,12 @@ const LAYER_1_PACKAGES = [
     '@dimensiondev/orb-chat',
     '@dimensiondev/singleton-modal',
 ];
-const LAYER_1_5_PACKAGES = ['@dimensiondev/ui'];
+export const LAYER_1_5_PACKAGES = [
+    '@dimensiondev/auth',
+    '@dimensiondev/miniapps',
+    '@dimensiondev/ui',
+    '@dimensiondev/web3',
+];
 
 /** Returns a no-restricted-imports rule config that blocks the given package names. */
 function packageBoundaryRule(disallowed) {
@@ -59,29 +63,22 @@ function packageBoundaryRule(disallowed) {
  * Overrides the baseline no-restricted-imports with layer-aware restrictions.
  */
 export const packageBoundaryConfigs = [
-    {
-        srcDir: 'packages/utils/src',
-        disallowed: [
-            ...LAYER_0_PACKAGES.filter((p) => p !== '@dimensiondev/utils'),
-            ...LAYER_1_PACKAGES,
-            ...LAYER_1_5_PACKAGES,
-        ],
-    },
-    {
-        srcDir: 'packages/types/src',
-        disallowed: [
-            ...LAYER_0_PACKAGES.filter((p) => p !== '@dimensiondev/types'),
-            ...LAYER_1_PACKAGES,
-            ...LAYER_1_5_PACKAGES,
-        ],
-    },
+    ...LAYER_BASE_PACKAGES.map((pkg) => ({
+        srcDir: `packages/${pkg.replace('@dimensiondev/', '')}/src`,
+        // Base packages import nothing from the workspace.
+        disallowed: [...LAYER_0_PACKAGES, ...LAYER_1_PACKAGES, ...LAYER_1_5_PACKAGES],
+    })),
+    ...LAYER_0_PACKAGES.map((pkg) => ({
+        srcDir: `packages/${pkg.replace('@dimensiondev/', '')}/src`,
+        disallowed: [...LAYER_0_PACKAGES.filter((p) => p !== pkg), ...LAYER_1_PACKAGES, ...LAYER_1_5_PACKAGES],
+    })),
     ...LAYER_1_PACKAGES.map((pkg) => ({
         srcDir: `packages/${pkg.replace('@dimensiondev/', '')}/src`,
         disallowed: [...LAYER_1_PACKAGES.filter((p) => p !== pkg), ...LAYER_1_5_PACKAGES],
     })),
     ...LAYER_1_5_PACKAGES.map((pkg) => ({
         srcDir: `packages/${pkg.replace('@dimensiondev/', '')}/src`,
-        // May import Layer 0 + Layer 1 freely; only apps/* may depend on it in the other direction.
+        // May import base, Layer 0 and Layer 1 freely; only apps/* and other Layer 1.5 packages depend on it.
         disallowed: [],
     })),
 ].map(({ srcDir, disallowed }) => ({

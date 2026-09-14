@@ -124,9 +124,9 @@ export default defineConfig([
             ...sharedEslintRulesWithoutRelativePaths,
             'use-client-newline/require-newline-after-use-client': 'warn',
 
-            // Architectural import boundaries (see rules/eslint-import-architecture-zones.mjs). Warn until legacy edges are removed.
+            // Architectural import boundaries (see rules/eslint-import-architecture-zones.mjs).
             'import/no-restricted-paths': [
-                'warn',
+                'error',
                 {
                     zones: importArchitecturalLayerZones,
                 },
@@ -193,7 +193,7 @@ export default defineConfig([
             'use-client-newline/require-newline-after-use-client': 'warn',
 
             'import/no-restricted-paths': [
-                'warn',
+                'error',
                 {
                     zones: importArchitecturalLayerZones,
                 },

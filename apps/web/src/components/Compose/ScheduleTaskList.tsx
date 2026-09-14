@@ -19,6 +19,7 @@ import dayjs from 'dayjs';
 import { first, uniq } from 'lodash-es';
 import { memo, useCallback } from 'react';
 
+import { useSetEditorContent } from '#/components/Compose/hooks/useSetEditorContent.js';
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
@@ -30,7 +31,6 @@ import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
 import { deleteScheduledPost } from '#/providers/firefly/post/deleteScheduledPost.js';
 import { getScheduledPosts } from '#/providers/firefly/post/getScheduledPosts.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

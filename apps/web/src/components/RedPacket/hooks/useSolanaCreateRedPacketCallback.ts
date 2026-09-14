@@ -11,7 +11,6 @@ import { omit, pick } from 'lodash-es';
 import { useContext } from 'react';
 import urlcat from 'urlcat';
 
-import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import {
     DEFAULT_THEME_ID,
     RED_PACKET_CONTRACT_VERSION,
@@ -19,6 +18,7 @@ import {
     RED_PACKET_MIN_SHARES,
 } from '#/constants/rp.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { formatSenderName } from '#/helpers/formatSenderName.js';
 import { getRpMaxShares } from '#/helpers/getRpLimitations.js';
 import { useChainContext } from '#/hooks/useChainContext.js';
 import RedPacketIDL from '#/idls/redpacket.json' with { type: 'json' };

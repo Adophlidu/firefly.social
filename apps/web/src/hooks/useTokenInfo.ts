@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { isEqual } from 'lodash-es';
 import { useContext } from 'react';
 
-import { TokenContext } from '#/components/Token/TokenContext.js';
+import { TokenContext } from '#/contexts/TokenContext.js';
 import { searchToken } from '#/providers/firefly/worker/searchToken.js';
 
 export function useTokenInfo(options: GetTokenOptions, enabled = true) {

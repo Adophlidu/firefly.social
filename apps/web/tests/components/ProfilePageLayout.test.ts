@@ -7,7 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { Component, createElement, type ReactNode, useContext } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { ProfilePageLayout } from '#/components/Profile/ProfilePageLayout.js';
 import { AccountSuspendedError } from '#/constants/error.js';
 import type { ProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';

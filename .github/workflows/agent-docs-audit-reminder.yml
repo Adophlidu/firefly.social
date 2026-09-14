@@ -1,0 +1,44 @@
+name: Agent Docs Audit Reminder
+
+on:
+    schedule:
+        # 1st of every month, 02:00 UTC (10:00 Asia/Shanghai)
+        - cron: '0 2 1 * *'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    issues: write
+
+jobs:
+    remind:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Open the monthly audit issue unless one is still open
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  GH_REPO: ${{ github.repository }}
+                  # Who picks up the audit. Change here to rotate.
+                  AUDIT_ASSIGNEE: dudu0506
+              run: |
+                  existing=$(gh issue list --label agent-docs-audit --state open --json number --jq '.[0].number')
+                  if [ -n "$existing" ]; then
+                    echo "Audit issue #$existing is still open; not creating another."
+                    exit 0
+                  fi
+                  gh label create agent-docs-audit --description "Monthly audit of AGENTS.md, docs/ and .agents/skills" --color 0E8A16 2>/dev/null || true
+                  last=$(grep -m1 -E '^## [0-9]{4}-[0-9]{2}-[0-9]{2}' docs/agent-docs-audit.md | sed 's/## //')
+                  cat > /tmp/body.md <<EOF
+                  Monthly semantic audit of the coding-agent docs.
+
+                  - Last audit entry: ${last:-none} (see \`docs/agent-docs-audit.md\`)
+                  - Run the \`audit-agent-docs\` skill (Claude Code: \`/audit-agent-docs\`, Codex: \`\$audit-agent-docs\`). It verifies every concrete claim in \`AGENTS.md\`, the nested guides, \`docs/\` and \`.agents/skills\` against the tree and runs the fresh-eyes review.
+                  - Open a PR with the corrections and a new entry in \`docs/agent-docs-audit.md\`, then close this issue with a link to it.
+
+                  The structural validator (\`node .github/scripts/validate-agent-config.mjs\`) runs in CI on every push; this audit covers what it cannot see.
+                  EOF
+                  gh issue create --title "Run audit-agent-docs ($(date -u +%Y-%m))" --label agent-docs-audit --assignee "$AUDIT_ASSIGNEE" --body-file /tmp/body.md
