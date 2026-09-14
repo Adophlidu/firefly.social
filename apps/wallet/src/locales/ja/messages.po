@@ -739,6 +739,9 @@ msgstr "受取済み"
 msgid "Unlimited {0}"
 msgstr "無制限 {0}"
 
+msgid "Order expires at {dayEtDateText} ET."
+msgstr "注文は東部時間 {dayEtDateText} に期限切れになります。"
+
 msgid "Next"
 msgstr "次へ"
 

@@ -739,6 +739,9 @@ msgstr "Reclamado"
 msgid "Unlimited {0}"
 msgstr "Ilimitado {0}"
 
+msgid "Order expires at {dayEtDateText} ET."
+msgstr "La orden caduca el {dayEtDateText} ET."
+
 msgid "Next"
 msgstr "Siguiente"
 

@@ -739,6 +739,9 @@ msgstr "수령됨"
 msgid "Unlimited {0}"
 msgstr "무제한 {0}"
 
+msgid "Order expires at {dayEtDateText} ET."
+msgstr "주문은 동부시간 {dayEtDateText}에 만료됩니다."
+
 msgid "Next"
 msgstr "다음"
 

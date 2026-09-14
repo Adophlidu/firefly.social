@@ -116,7 +116,7 @@ function TabNavigation() {
     ];
 
     return (
-        <div className="sticky top-0 z-10 mb-2 mt-4 flex w-full items-center gap-4 bg-primaryBottom px-4">
+        <div className="sticky top-0 z-10 mt-4 flex w-full items-center gap-4 bg-primaryBottom px-4">
             <Tabs
                 className="min-w-0 flex-1"
                 value={pathnameInTab}

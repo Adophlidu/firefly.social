@@ -111,7 +111,6 @@ export function OpenOrders() {
     return (
         <>
             <ListInPage<PolymarketOpenOrderDetail>
-                className="pt-4"
                 queryResult={queryResult}
                 VirtualListProps={{
                     listKey: `polymarket-open-orders`,
@@ -262,15 +261,6 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                             </div>
                         </div>
                     </div>
-                    {expiresAt !== undefined ? (
-                        <div className="text-xs leading-4 text-second">
-                            {isExpired ? (
-                                <Trans>Expired</Trans>
-                            ) : (
-                                dayEtDateText && <Trans>Expires {dayEtDateText} ET</Trans>
-                            )}
-                        </div>
-                    ) : null}
                 </div>
             </button>
 
@@ -291,6 +281,16 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                     <Trans>Cancel</Trans>
                 </Button>
             </CancelPolymarketOrderModal>
+
+            {expiresAt !== undefined ? (
+                <div className="text-center text-xs leading-4 text-second">
+                    {isExpired ? (
+                        <Trans>Expired</Trans>
+                    ) : (
+                        dayEtDateText && <Trans>Order expires at {dayEtDateText} ET.</Trans>
+                    )}
+                </div>
+            ) : null}
         </div>
     );
 }

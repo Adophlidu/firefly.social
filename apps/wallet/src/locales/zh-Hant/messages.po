@@ -739,6 +739,9 @@ msgstr "已領取"
 msgid "Unlimited {0}"
 msgstr "無限 {0}"
 
+msgid "Order expires at {dayEtDateText} ET."
+msgstr "訂單將於美東時間 {dayEtDateText} 到期。"
+
 msgid "Next"
 msgstr "下一步"
 
