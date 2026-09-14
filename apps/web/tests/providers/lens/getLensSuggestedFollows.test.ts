@@ -1,3 +1,4 @@
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -100,5 +101,72 @@ describe('getLensSuggestedFollows', () => {
             .mockRejectedValueOnce(new Error('fallback failed'));
 
         await expect(getLensSuggestedFollows()).rejects.toThrow('fallback failed');
+    });
+
+    it('skips recommendations on account-score pages (untagged cursor) even when signed in', async () => {
+        mocks.getSessionFromStorage.mockReturnValue(SESSION);
+        mocks.fetchAccounts.mockReturnValue('accounts-request');
+        mocks.ensureLensResult.mockResolvedValue(page(['a2'], 'accounts-cursor-3'));
+
+        const result = await getLensSuggestedFollows(createIndicator(undefined, 'accounts-cursor-2'));
+
+        expect(mocks.fetchAccountRecommendations).not.toHaveBeenCalled();
+        expect(mocks.fetchAccounts).toHaveBeenCalledWith('lens-client', {
+            cursor: 'accounts-cursor-2',
+            pageSize: 'FIFTY',
+            orderBy: 'ACCOUNT_SCORE',
+        });
+        expect(mocks.captureException).not.toHaveBeenCalled();
+        // an accounts-sourced page must keep the chain untagged even while signed in
+        expect(result).toMatchObject({ nextIndicator: { id: 'accounts-cursor-3' } });
+    });
+
+    it('tags the next cursor when the page came from recommendations', async () => {
+        mocks.getSessionFromStorage.mockReturnValue(SESSION);
+        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
+        mocks.ensureLensResult.mockResolvedValue(page(['r1'], 'recs-cursor-2'));
+
+        const result = await getLensSuggestedFollows();
+
+        expect(result).toMatchObject({ nextIndicator: { id: 'lens-recs:recs-cursor-2' } });
+    });
+
+    it('strips the tag when paginating a recommendations chain', async () => {
+        mocks.getSessionFromStorage.mockReturnValue(SESSION);
+        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
+        mocks.ensureLensResult.mockResolvedValue(page(['r2'], 'recs-cursor-3'));
+
+        await getLensSuggestedFollows(createIndicator(undefined, 'lens-recs:recs-cursor-2'));
+
+        expect(mocks.fetchAccountRecommendations).toHaveBeenCalledWith('lens-client', {
+            cursor: 'recs-cursor-2',
+            pageSize: 'FIFTY',
+            account: SESSION.profileId,
+        });
+        expect(mocks.fetchAccounts).not.toHaveBeenCalled();
+    });
+
+    it('ends the list when a recommendations chain breaks mid-way', async () => {
+        mocks.getSessionFromStorage.mockReturnValue(SESSION);
+        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
+        mocks.ensureLensResult.mockRejectedValueOnce(new Error('[GraphQL] Bad user input - Invalid cursor'));
+
+        const result = await getLensSuggestedFollows(createIndicator(undefined, 'lens-recs:recs-cursor-2'));
+
+        expect(result.data).toEqual([]);
+        expect(result.nextIndicator).toBeUndefined();
+        expect(mocks.fetchAccounts).not.toHaveBeenCalled();
+        expect(mocks.captureException).toHaveBeenCalledOnce();
+    });
+
+    it('ends the list without telemetry when the session disappears mid-chain', async () => {
+        // getSessionFromStorage defaults to null (signed out)
+        const result = await getLensSuggestedFollows(createIndicator(undefined, 'lens-recs:recs-cursor-2'));
+
+        expect(result.data).toEqual([]);
+        expect(result.nextIndicator).toBeUndefined();
+        expect(mocks.fetchAccountRecommendations).not.toHaveBeenCalled();
+        expect(mocks.fetchAccounts).not.toHaveBeenCalled();
+        expect(mocks.captureException).not.toHaveBeenCalled();
     });
 });
