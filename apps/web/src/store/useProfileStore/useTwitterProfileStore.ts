@@ -4,7 +4,7 @@ import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { AsyncStatus, SessionType } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils/bom';
-import { AuthenticationError, ForbiddenError } from '@dimensiondev/utils/error';
+import { AbortError, AuthenticationError, ForbiddenError } from '@dimensiondev/utils/error';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
@@ -163,6 +163,10 @@ const state = createProfileState(
                     if (isRevokedAppCredential) checkTwitterAppCredentialError(error, { showToast: true });
                     return;
                 }
+
+                // Page teardown (crawler renderers, tab close/navigation) cancels the
+                // in-flight login POST; a plain abort is not worth toasting or reporting.
+                if (AbortError.is(error)) return;
 
                 enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
                 state.clear();

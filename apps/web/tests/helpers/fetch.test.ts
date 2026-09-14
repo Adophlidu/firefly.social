@@ -51,6 +51,42 @@ describe.each([true, false])('fetch with isServer=%s', (isServer) => {
         expect(isServer ? originalFetch : patchedFetch).not.toHaveBeenCalled();
     });
 
+    test('wraps a fetch TypeError into a NetworkError carrying the request url', async () => {
+        const rejection = new TypeError('Failed to fetch');
+        originalFetch.mockImplementation(() => Promise.reject(rejection));
+        patchedFetch.mockImplementation(() => Promise.reject(rejection));
+
+        const url = 'https://api.firefly.land/v1/activity/list';
+        const error = await fetchJson(url).then(
+            () => {
+                throw new Error('expected fetchJson to reject');
+            },
+            (e: unknown) => e,
+        );
+        // Assert by name/message: the workspace package resolves to a second
+        // module instance under vitest, so `instanceof NetworkError` fails.
+        expect((error as Error).name).toBe('NetworkError');
+        expect((error as Error).message).toBe(`Failed to fetch ${url}: TypeError: Failed to fetch`);
+    });
+
+    test('resolves client-relative urls and strips query strings in the NetworkError message', async () => {
+        vi.stubGlobal('location', { origin: 'https://firefly.social' });
+        const rejection = new TypeError('Failed to fetch');
+        originalFetch.mockImplementation(() => Promise.reject(rejection));
+        patchedFetch.mockImplementation(() => Promise.reject(rejection));
+
+        const error = await fetchJson('/api/twitter/login?token=secret-token').then(
+            () => {
+                throw new Error('expected fetchJson to reject');
+            },
+            (e: unknown) => e,
+        );
+        expect((error as Error).name).toBe('NetworkError');
+        expect((error as Error).message).toBe(
+            'Failed to fetch https://firefly.social/api/twitter/login: TypeError: Failed to fetch',
+        );
+    });
+
     test('preserves no-store and authorization for private requests', async () => {
         await fetchJson('https://api.firefly.land/private', {
             cache: 'no-store',

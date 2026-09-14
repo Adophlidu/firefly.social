@@ -2,7 +2,7 @@
 
 import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
-import { ForbiddenError } from '@dimensiondev/utils/error';
+import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 import { getSession, signOut } from 'next-auth/react';
@@ -114,6 +114,10 @@ const state = createProfileState(
                     enqueueWarningMessage(t`This ${session.type} account is already linked`);
                     return;
                 }
+
+                // Page teardown (crawler renderers, tab close/navigation) cancels the
+                // in-flight requests; a plain abort is not worth toasting or reporting.
+                if (AbortError.is(error)) return;
 
                 enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
 

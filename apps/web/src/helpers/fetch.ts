@@ -43,6 +43,19 @@ function resolveRequestUrl(input: RequestInfo | URL) {
     return parseUrl(url, { autoFixProtocol: false });
 }
 
+// Renders the request URL for error messages. The query string is stripped so
+// tokens in params (e.g. the Farcaster signer token) never leak into toasts or
+// reports; client-relative paths are resolved against the current origin,
+// which resolveRequestUrl only does server-side.
+function describeRequestUrl(u: URL | null, input: RequestInfo | URL) {
+    if (u) return `${u.origin}${u.pathname}`;
+    if (typeof input === 'string' && input.startsWith('/') && bom.location) {
+        const parsed = parseUrl(urlcat(bom.location.origin, input), { autoFixProtocol: false });
+        if (parsed) return `${parsed.origin}${parsed.pathname}`;
+    }
+    return '(unknown url)';
+}
+
 function patchServerHeaders(headers: HeadersInit | undefined, u: URL) {
     const fireflyHeaders = isFireflyApi(u)
         ? {
@@ -97,13 +110,17 @@ async function executeFetch(
         response = await defaultFetcher(u ?? input, init);
     } catch (error) {
         if (error instanceof TypeError && error.message.includes('fetch')) {
-            throw new NetworkError(error.message);
+            // `${error}` stringifies as "TypeError: <message>", keeping the raw
+            // browser error class in the report detail.
+            throw new NetworkError(`Failed to fetch ${describeRequestUrl(u, input)}: ${error}`);
         }
         throw error;
     }
 
     // If the request is not successful and the network is offline, throw a network error
-    if (!response.ok && bom.navigator?.onLine === false) throw new NetworkError();
+    if (!response.ok && bom.navigator?.onLine === false) {
+        throw new NetworkError(`Request failed while offline: ${describeRequestUrl(u, input)}`);
+    }
 
     // On client side, the <AuthGuard /> warning will be triggered when a firefly api request is 403 forbidden
     if (response.status === 403 && bom.document && u && isFireflyLandApi(u)) {
