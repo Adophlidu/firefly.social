@@ -5,13 +5,12 @@ import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { oembedWorker } from '@dimensiondev/workers-client';
 import { useQuery } from '@tanstack/react-query';
-import { first, isUndefined } from 'lodash-es';
+import { isUndefined } from 'lodash-es';
 import { memo, type MouseEvent, useCallback, useRef } from 'react';
 
 import { ActivityCellArticleAction } from '#/components/ActivityCell/Article/ActivityCellArticleAction.js';
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
 import { SingleArticleHeader } from '#/components/Article/SingleArticleHeader.js';
-import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
 import { resolveArticleCoverUrlSync } from '#/helpers/resolveArticleCoverUrl.js';
@@ -85,7 +84,6 @@ export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProp
             className="border-b border-line bg-bottom px-3 py-2 hover:bg-bg max-md:px-4 max-md:py-3 md:px-4 md:py-3"
         >
             <ShareButtonWithAnimationContext value={isHover}>
-                {!isBookmark ? <FeedFollowSource source={first(article.followingSources)} /> : null}
                 <SingleArticleHeader article={article} isBookmark={isBookmark} onClickLink={handleLinkClick} />
                 {isMuted ? (
                     <CollapsedContent className="mt-2 pl-[52px]" authorMuted isQuote={false} />

@@ -6,11 +6,9 @@ import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { formatAddress } from '@dimensiondev/web3/utils';
-import { first } from 'lodash-es';
 import { memo, useCallback, useRef } from 'react';
 import type { Address } from 'viem';
 
-import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Link } from '#/components/Link.js';
 import { PredictionActivityAction } from '#/components/Prediction/PredictionActivityAction.js';
 import { PredictionActivityBody } from '#/components/Prediction/PredictionActivityBody.js';
@@ -40,7 +38,7 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     const profileUrl = walletAddress
         ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
         : '';
-    const ensName = getEnsNameFromDisplayInfo(activity, walletAddress);
+    const ensName = getEnsNameFromDisplayInfo(activity);
     const { data: defiUnitedTier } = useDefiUnitedBadge(walletAddress);
     const root = useRef(null!);
     const isHover = useHover(root);
@@ -66,9 +64,6 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     return (
         <div className="border-b border-line px-4 py-3" ref={root}>
             <ShareButtonWithAnimationContext value={isHover}>
-                {activity.followingSources?.length ? (
-                    <FeedFollowSource source={first(activity.followingSources)} />
-                ) : null}
                 <div className="flex gap-x-3">
                     <div>
                         {profileUrl ? (

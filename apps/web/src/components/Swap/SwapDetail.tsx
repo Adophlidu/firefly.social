@@ -173,7 +173,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
         : isSolana
           ? `https://solscan.io/tx/${activity.hash}`
           : resolveExplorerLink(activity.chain_id, activity.hash, 'tx');
-    const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
+    const ensHandle = getEnsNameFromDisplayInfo(activity);
     const txStatus = resolveSwapActivityStatus(activity);
     const isFailed = txStatus === 'fail';
     const presentation = resolveSwapActivityPresentation(activity, { surface: 'detail' });

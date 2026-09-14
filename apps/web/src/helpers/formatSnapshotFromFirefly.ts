@@ -11,7 +11,7 @@ export function formatSnapshotActivityFromFirefly(snapshot: FireflySnapshotActiv
     return {
         author: {
             id: authorId,
-            handle: getEnsNameFromDisplayInfo(snapshot, authorId) ?? '',
+            handle: getEnsNameFromDisplayInfo(snapshot) ?? '',
             avatar: snapshot.displayInfo.avatarUrl ?? '',
             isFollowing: snapshot.followingSources.some(
                 (x) => x.type === WatchType.Wallet && isSameEthereumAddress(x.walletAddress, authorId),

@@ -262,7 +262,6 @@ export interface Article {
     };
     author: string;
     displayInfo: FireflyDisplayInfo;
-    displayInfoV2?: FireflyDisplayInfoV2;
     authorship:
         | {
               id: string;
@@ -310,7 +309,6 @@ export interface FireflySnapshotActivity {
         proposal_body: string;
     };
     displayInfo: FireflyDisplayInfo;
-    displayInfoV2?: FireflyDisplayInfoV2;
     followingSources: FollowingSource[];
     has_bookmarked: boolean;
 }
@@ -1258,7 +1256,6 @@ export interface BetsActivity {
     conditionOutcomes: string[];
     conditionRawData: {};
     displayInfo: FireflyDisplayInfo;
-    displayInfoV2?: FireflyDisplayInfoV2;
     endDate: string;
     followingSources: FollowingSource[];
     icon: string;
@@ -1842,7 +1839,6 @@ export interface SwapActivity {
     to_chain_id?: number;
     to_chain_hash?: string;
     displayInfo?: FireflyDisplayInfo;
-    displayInfoV2?: FireflyDisplayInfoV2;
     followingSources: FollowingSource[];
 }
 
@@ -1852,18 +1848,6 @@ export interface FireflyDisplayInfo {
     fireflyName: string | null;
     fireflyUid: string | null;
     fireflyAvatarUrl: string | null;
-}
-
-export interface FireflyDisplayInfoV2 {
-    avatarUrl: string | null;
-    id: string | null;
-    name: string | null;
-    platform:
-        | FireflyPlatform.Firefly
-        | FireflyPlatform.Twitter
-        | FireflyPlatform.Lens
-        | FireflyPlatform.Farcaster
-        | FireflyPlatform.Wallet;
 }
 
 export type SwapActivityDetail = Response<SwapActivity[]>;

@@ -362,12 +362,10 @@ export function getActivityShareImagePayload(
     if (!activity.title || !activity.outcome) return null;
 
     // FW-7696 AC-14 — the share image must show the same user the timeline cell renders. Reuse the
-    // list item's identity source (getEnsNameFromDisplayInfo + getWalletProfileAvatar), which already
-    // resolves the display name/avatar by the firefly > social account priority via displayInfoV2.
+    // list item's identity source (getEnsNameFromDisplayInfo + getWalletProfileAvatar).
     const walletAddress = activity.wallet || activity.proxyWallet || activity.owner;
     const displayName =
-        getEnsNameFromDisplayInfo(activity, walletAddress ?? '') ??
-        (walletAddress ? formatAddress(walletAddress, 4) : undefined);
+        getEnsNameFromDisplayInfo(activity) ?? (walletAddress ? formatAddress(walletAddress, 4) : undefined);
     if (!displayName) return null;
     const resolvedIdentity: PolymarketShareIdentity = {
         displayName,

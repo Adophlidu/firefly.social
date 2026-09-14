@@ -17,11 +17,10 @@ import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
-import { first, isUndefined } from 'lodash-es';
+import { isUndefined } from 'lodash-es';
 import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
-import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Link } from '#/components/Link.js';
 import { SwapActions } from '#/components/Swap/SwapActions.js';
 import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
@@ -174,7 +173,7 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
 
     const detailUrl = resolveTxPageUrl(activity.hash, activity.chain_id, activity);
     const disableScrollRestore = useDisableScrollRestore();
-    const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
+    const ensHandle = getEnsNameFromDisplayInfo(activity);
     const presentation = resolveRenderableSwapActivityPresentation(activity, {
         surface,
         chainId: tokenChainId,
@@ -207,7 +206,6 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
             }}
             className="flex cursor-pointer flex-col border-b border-line px-4 py-3"
         >
-            {activity.followingSources?.length ? <FeedFollowSource source={first(activity.followingSources)} /> : null}
             <div className="flex gap-x-3">
                 <div>
                     <Link href={profileUrl} onClick={stopPropagation}>

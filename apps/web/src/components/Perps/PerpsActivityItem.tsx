@@ -16,11 +16,10 @@ import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
-import { first, isUndefined } from 'lodash-es';
+import { isUndefined } from 'lodash-es';
 import { memo, type ReactNode, useRef } from 'react';
 import type { Address } from 'viem';
 
-import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
@@ -105,7 +104,6 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
             }}
             className="flex cursor-pointer flex-col border-b border-line px-4 py-3"
         >
-            {activity.followingSources?.length ? <FeedFollowSource source={first(activity.followingSources)} /> : null}
             <div className="flex gap-x-3">
                 <div>
                     <Link href={profileUrl} onClick={stopPropagation}>

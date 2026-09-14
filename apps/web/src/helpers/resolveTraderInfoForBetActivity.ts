@@ -1,11 +1,7 @@
 import { Source } from '@dimensiondev/enums';
-import { runInSafe } from '@dimensiondev/utils/runInSafe';
-import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
-import { first } from 'lodash-es';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { resolveWatchTypeToSource } from '#/helpers/resolveWatchTypeToSource.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 function shortAddress(address: string) {
@@ -25,16 +21,6 @@ export function resolveBetActivityTraderInfo(activity: BetsActivity): {
     const addressName = formatAddress(walletAddress, 4);
     const walletAvatarUrl = getStampAvatarByProfileId(Source.Wallet, walletAddress);
 
-    if (activity.displayInfoV2?.name && activity.displayInfoV2.avatarUrl) {
-        const platform = activity.displayInfoV2.platform;
-
-        return {
-            displayName: shortAddress(activity.displayInfoV2.name),
-            avatarUrl: activity.displayInfoV2.avatarUrl,
-            source: platform ? runInSafe(() => resolveSourceFromFireflyPlatform(platform)) : undefined,
-        };
-    }
-
     if (activity.displayInfo?.fireflyUid) {
         return {
             displayName: shortAddress(
@@ -42,18 +28,6 @@ export function resolveBetActivityTraderInfo(activity: BetsActivity): {
             ),
             avatarUrl: activity.displayInfo.fireflyAvatarUrl || activity.displayInfo.avatarUrl || walletAvatarUrl,
             source: Source.Firefly,
-        };
-    }
-
-    const followingSource = first(activity.followingSources);
-    const followingName = followingSource?.name || followingSource?.handle;
-    if (followingName) {
-        const source = runInSafe(() => resolveWatchTypeToSource(followingSource.type));
-        return {
-            source,
-            displayName: shortAddress(followingName),
-            avatarUrl:
-                source && followingSource.id ? getStampAvatarByProfileId(source, followingSource.id) : walletAvatarUrl,
         };
     }
 

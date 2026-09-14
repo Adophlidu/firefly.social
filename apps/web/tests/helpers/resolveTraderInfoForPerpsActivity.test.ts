@@ -1,4 +1,4 @@
-import { Source, WatchType } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -64,19 +64,7 @@ describe('resolvePerpsActivityTraderInfo', () => {
         expect(info.avatarUrl).toBe('https://img/alice.png');
     });
 
-    it('falls back to the first following source when no fireflyUid', () => {
-        mocks.getStampAvatarByProfileId.mockReturnValue('stamp-url');
-        const info = resolvePerpsActivityTraderInfo(
-            makeActivity({
-                followingSources: [{ type: WatchType.Wallet, name: 'bob', id: 'id-bob' }],
-            }),
-        );
-        expect(info.displayName).toBe('bob');
-        expect(info.source).toBe(Source.Wallet);
-        expect(info.avatarUrl).toBe('stamp-url');
-    });
-
-    it('falls back to the ENS handle when no fireflyUid and no following source', () => {
+    it('falls back to the ENS handle when no fireflyUid', () => {
         mocks.getStampAvatarByProfileId.mockReturnValue('wallet-stamp');
         const info = resolvePerpsActivityTraderInfo(
             makeActivity({

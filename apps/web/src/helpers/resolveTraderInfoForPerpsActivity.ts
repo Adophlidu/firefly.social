@@ -1,10 +1,7 @@
 import { Source } from '@dimensiondev/enums';
-import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
-import { first } from 'lodash-es';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { resolveWatchTypeToSource } from '#/helpers/resolveWatchTypeToSource.js';
 import type { PerpsActivity } from '#/providers/types/Firefly.js';
 
 function shortAddress(address: string) {
@@ -31,18 +28,6 @@ export function resolvePerpsActivityTraderInfo(activity: PerpsActivity): {
             ),
             avatarUrl: activity.displayInfo.fireflyAvatarUrl || activity.displayInfo.avatarUrl || walletAvatarUrl,
             source: Source.Firefly,
-        };
-    }
-
-    const followingSource = first(activity.followingSources);
-    const followingName = followingSource?.name || followingSource?.handle;
-    if (followingName) {
-        const source = runInSafe(() => resolveWatchTypeToSource(followingSource.type));
-        return {
-            source,
-            displayName: shortAddress(followingName),
-            avatarUrl:
-                source && followingSource.id ? getStampAvatarByProfileId(source, followingSource.id) : walletAvatarUrl,
         };
     }
 
