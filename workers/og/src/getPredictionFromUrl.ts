@@ -6,6 +6,8 @@ import { getEventDetail } from '#/prediction/getEventDetail.js';
 import { getPredictionProfile } from '#/prediction/getPredictionProfile.js';
 import type { BetPortfolioItem, BetsEventDataForUI, OpinionMarketDetail, PolymarketEvent } from '#/prediction/types.js';
 import {
+    FIREFLY_OPINION_EVENT_REGEX,
+    FIREFLY_POLYMARKET_EVENT_REGEX,
     OPINION_EVENT_REGEX,
     OPINION_PROFILE_REGEX,
     POLYMARKET_EVENT_REGEX,
@@ -143,6 +145,14 @@ function formatOpinionEvent(detail: OpinionMarketDetail): BetsEventDataForUI {
     };
 }
 
+async function resolveOpinionEvent(topicId: string, isMutil: boolean, c: Context): Promise<PredictionResult | null> {
+    const eventData = await getEventDetail(PredictionPlatform.Opinion, { id: topicId, isMutil }, c);
+    if (!eventData) return null;
+
+    const event = formatOpinionEvent(eventData as OpinionMarketDetail);
+    return { prediction_event: event };
+}
+
 export async function getPredictionFromUrl(url: string, c: Context): Promise<PredictionResult | null> {
     try {
         // Polymarket profile with username
@@ -168,8 +178,8 @@ export async function getPredictionFromUrl(url: string, c: Context): Promise<Pre
             return { prediction_profile: profile };
         }
 
-        // Polymarket event
-        const eventMatch = url.match(POLYMARKET_EVENT_REGEX);
+        // Polymarket event (polymarket.com or firefly.social share link)
+        const eventMatch = url.match(POLYMARKET_EVENT_REGEX) ?? url.match(FIREFLY_POLYMARKET_EVENT_REGEX);
         if (eventMatch) {
             const slug = eventMatch[1];
             const eventData = await getEventDetail(PredictionPlatform.Polymarket, { id: slug }, c);
@@ -195,11 +205,16 @@ export async function getPredictionFromUrl(url: string, c: Context): Promise<Pre
             const topicId = opinionEventMatch[1];
             const isMutil = opinionEventMatch[2] === 'multi';
 
-            const eventData = await getEventDetail(PredictionPlatform.Opinion, { id: topicId, isMutil }, c);
-            if (!eventData) return null;
+            return resolveOpinionEvent(topicId, isMutil, c);
+        }
 
-            const event = formatOpinionEvent(eventData as OpinionMarketDetail);
-            return { prediction_event: event };
+        // Firefly-hosted Opinion event (https://firefly.social/opinion/event/<topicId>?type=multi&sid=…)
+        const fireflyOpinionEventMatch = url.match(FIREFLY_OPINION_EVENT_REGEX);
+        if (fireflyOpinionEventMatch) {
+            const topicId = fireflyOpinionEventMatch[1];
+            const isMutil = new URL(url).searchParams.get('type') === 'multi';
+
+            return resolveOpinionEvent(topicId, isMutil, c);
         }
 
         return null;

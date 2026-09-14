@@ -97,7 +97,7 @@ export async function classifyLink(
             }),
             createCachedAttempt(
                 'prediction',
-                0,
+                1,
                 async () => {
                     const result = await getPredictionFromUrl(url, c);
                     if (!result) return null;
@@ -176,7 +176,7 @@ export async function classifyLink(
 
                 return { frame: frameResult.frame };
             }),
-            createCachedAttempt('oembed', 1, async () => {
+            createCachedAttempt('oembed', 2, async () => {
                 const oembed = await digestOembedDocumentUrl(url, c);
                 if (!oembed) return null;
 
