@@ -7,6 +7,8 @@ import type { TokenHolderItem, TokenHolderPlatform } from '#/providers/types/Tok
 export interface HolderDisplay {
     /** The most human-readable name the backend display info can offer. */
     primaryName: string;
+    /** Whether primaryName is a real name/handle — false when it's the truncated-address fallback. */
+    hasName: boolean;
     avatar?: string;
     /** Platform the primary name was resolved from — drives the badge next to the name. */
     source?: ProfileSource;
@@ -30,17 +32,22 @@ export function resolveHolderDisplay(item: TokenHolderItem): HolderDisplay {
     const info = item.owerDisplayInfo;
     const avatar = info?.avatarUrl || undefined;
     const fallbackName = formatAddress(item.address, 4);
-    if (!info) return { primaryName: fallbackName };
+    if (!info) return { primaryName: fallbackName, hasName: false };
     const source = NAME_SOURCE[info.platform];
 
+    // Priority order differs per platform: firefly leads with the profile name,
+    // social platforms with the handle, plain wallets with ENS.
+    let nameFields: Array<string | undefined>;
     if (info.platform === 'firefly') {
-        return { primaryName: info.name || info.handle || info.ensHandle || fallbackName, avatar, source };
+        nameFields = [info.name, info.handle, info.ensHandle];
+    } else if (SOCIAL_PLATFORMS.includes(info.platform)) {
+        nameFields = [info.handle, info.name, info.ensHandle];
+    } else {
+        // evm / solana
+        nameFields = [info.ensHandle, info.name, info.handle];
     }
-    if (SOCIAL_PLATFORMS.includes(info.platform)) {
-        return { primaryName: info.handle || info.name || info.ensHandle || fallbackName, avatar, source };
-    }
-    // evm / solana
-    return { primaryName: info.ensHandle || info.name || info.handle || fallbackName, avatar };
+    const primaryName = nameFields.find(Boolean) || fallbackName;
+    return { primaryName, hasName: primaryName !== fallbackName, avatar, source };
 }
 
 /** Which "Following on …" badge a holder row should show, derived from the first following source. */

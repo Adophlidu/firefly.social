@@ -21,7 +21,11 @@ function buildItem(overrides: Partial<TokenHolderItem> = {}): TokenHolderItem {
 
 describe('resolveHolderDisplay', () => {
     test('falls back to a truncated address without display info', () => {
-        expect(resolveHolderDisplay(buildItem())).toEqual({ primaryName: FORMATTED_OWNER, avatar: undefined });
+        expect(resolveHolderDisplay(buildItem())).toEqual({
+            primaryName: FORMATTED_OWNER,
+            hasName: false,
+            avatar: undefined,
+        });
     });
 
     test('prefers the profile name for firefly', () => {
@@ -36,6 +40,7 @@ describe('resolveHolderDisplay', () => {
         });
         expect(resolveHolderDisplay(item)).toEqual({
             primaryName: 'Alice',
+            hasName: true,
             avatar: 'https://example.com/a.png',
             source: Source.Firefly,
         });
@@ -89,6 +94,20 @@ describe('resolveHolderDisplay', () => {
             owerDisplayInfo: { handle: '', name: '', platformId: 'x', avatarUrl: '', platform: 'solana' },
         });
         expect(resolveHolderDisplay(item).primaryName).toBe('So11...1112');
+    });
+
+    test('reports hasName=false when no display-info field resolves to a name', () => {
+        const item = buildItem({
+            owerDisplayInfo: { handle: '', name: '', platformId: OWNER, avatarUrl: '', platform: 'evm' },
+        });
+        expect(resolveHolderDisplay(item).hasName).toBe(false);
+    });
+
+    test('reports hasName=true when a handle resolves', () => {
+        const item = buildItem({
+            owerDisplayInfo: { handle: 'alice.lens', name: '', platformId: '1', avatarUrl: '', platform: 'lens' },
+        });
+        expect(resolveHolderDisplay(item).hasName).toBe(true);
     });
 });
 

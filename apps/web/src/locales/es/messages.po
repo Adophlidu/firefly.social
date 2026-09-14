@@ -6288,9 +6288,6 @@ msgstr "Hándicap de Nashor"
 msgid "Perpetuals"
 msgstr "Perpetuos"
 
-msgid "Address on Watching Lists"
-msgstr "Dirección en Listas de Seguimiento"
-
 msgid "Please confirm the login with X."
 msgstr "Por favor confirma el inicio de sesión con X."
 

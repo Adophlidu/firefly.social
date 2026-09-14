@@ -6250,9 +6250,6 @@ msgstr "ナッシャーハンディキャップ"
 msgid "Perpetuals"
 msgstr "無期限契約"
 
-msgid "Address on Watching Lists"
-msgstr "ウォッチリストのアドレス"
-
 msgid "Please confirm the login with X."
 msgstr "X でログインを確認してください。"
 

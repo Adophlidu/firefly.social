@@ -25,7 +25,7 @@ const FOLLOWING_SOURCE = {
 } as const;
 
 export const TokenHolderRow = memo<TokenHolderRowProps>(function TokenHolderRow({ item }) {
-    const { primaryName, avatar, source } = resolveHolderDisplay(item);
+    const { primaryName, hasName, avatar, source } = resolveHolderDisplay(item);
     const followingBadge = resolveFollowingBadge(item.followingSources?.[0]);
     const profileUrl = getProfileUrl(
         { source: Source.Wallet, profileId: item.address },
@@ -35,7 +35,9 @@ export const TokenHolderRow = memo<TokenHolderRowProps>(function TokenHolderRow(
     return (
         <Link href={profileUrl} className="flex flex-col py-3 hover:bg-bg">
             <div className="flex items-center gap-3">
-                <span className="shrink-0 text-[13px] font-medium leading-[17px] text-lightMain">#{item.rank}</span>
+                <span className="w-[25px] shrink-0 text-[13px] font-medium leading-[17px] text-lightMain">
+                    #{item.rank}
+                </span>
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                     <Avatar
                         alt={item.address}
@@ -50,19 +52,22 @@ export const TokenHolderRow = memo<TokenHolderRowProps>(function TokenHolderRow(
                             </span>
                             {source ? <ProfileSourceIcon className="shrink-0" source={source} size={20} /> : null}
                         </div>
-                        <div className="flex min-w-0 items-center gap-1 text-sm leading-[18px] text-second">
-                            <span className="truncate">{formatAddress(item.address, 4)}</span>
-                            {followingBadge ? (
-                                <span className="flex shrink-0 items-center gap-1 whitespace-nowrap">
-                                    |<Trans>Following on</Trans>
-                                    <ProfileSourceIcon
-                                        className="shrink-0"
-                                        source={FOLLOWING_SOURCE[followingBadge]}
-                                        size={16}
-                                    />
-                                </span>
-                            ) : null}
-                        </div>
+                        {hasName || followingBadge ? (
+                            <div className="flex min-w-0 items-center gap-1 text-sm leading-[18px] text-second">
+                                {hasName ? <span className="truncate">{formatAddress(item.address, 4)}</span> : null}
+                                {followingBadge ? (
+                                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap">
+                                        {hasName ? '|' : null}
+                                        <Trans>Following on</Trans>
+                                        <ProfileSourceIcon
+                                            className="shrink-0"
+                                            source={FOLLOWING_SOURCE[followingBadge]}
+                                            size={16}
+                                        />
+                                    </span>
+                                ) : null}
+                            </div>
+                        ) : null}
                     </div>
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1">

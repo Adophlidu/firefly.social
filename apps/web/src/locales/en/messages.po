@@ -6287,9 +6287,6 @@ msgstr "Nashor Handicap"
 msgid "Perpetuals"
 msgstr "Perpetuals"
 
-msgid "Address on Watching Lists"
-msgstr "Address on Watching Lists"
-
 msgid "Please confirm the login with X."
 msgstr "Please confirm the login with X."
 

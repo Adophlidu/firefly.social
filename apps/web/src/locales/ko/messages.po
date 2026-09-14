@@ -6250,9 +6250,6 @@ msgstr "내셔 핸디캡"
 msgid "Perpetuals"
 msgstr "무기한 계약"
 
-msgid "Address on Watching Lists"
-msgstr "관심 목록의 주소"
-
 msgid "Please confirm the login with X."
 msgstr "X에서 로그인을 확인해 주세요."
 

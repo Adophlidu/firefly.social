@@ -2,7 +2,7 @@
 
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { LinkProps } from 'next/link.js';
-import { memo, type PropsWithChildren, useLayoutEffect, useRef } from 'react';
+import { memo, type PropsWithChildren, useRef } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
@@ -21,11 +21,6 @@ export const SourceTab = memo(function SourceTab({
     ...rest
 }: SourceTabProps) {
     const tabRef = useRef<HTMLAnchorElement>(null);
-    useLayoutEffect(() => {
-        if (isActive && tabRef.current) {
-            tabRef.current.scrollIntoView({ behavior: 'smooth' });
-        }
-    }, [isActive]);
     return (
         <Link
             className={classNames(
@@ -37,6 +32,9 @@ export const SourceTab = memo(function SourceTab({
             ref={tabRef}
             {...rest}
             onClick={(e) => {
+                // Reveal the clicked tab in the strip. Activation driven by data
+                // (default-tab flips on mount/navigation) must not hijack the page scroll.
+                tabRef.current?.scrollIntoView({ behavior: 'smooth' });
                 if (eventId) TelemetryProvider.captureEventInSafe(eventId, {});
                 rest.onClick?.(e);
             }}

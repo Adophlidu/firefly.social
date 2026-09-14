@@ -6250,9 +6250,6 @@ msgstr "納什男爵讓分"
 msgid "Perpetuals"
 msgstr "永續合約"
 
-msgid "Address on Watching Lists"
-msgstr "關注名單地址"
-
 msgid "Please confirm the login with X."
 msgstr "請至 X 確認登入。"
 
