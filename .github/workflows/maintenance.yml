@@ -1,20 +1,42 @@
 name: Maintenance
 
+# Formats, lints and extracts i18n catalogs, then pushes the result back to
+# the PR branch. Its output only matters once a branch is up for review, so it
+# runs on pull requests rather than on every push, and a newer push cancels
+# the run for the previous commit so two runs never race to push to the same
+# branch.
+
 on:
-    push:
-        branches:
-            - '**'
-            - '!main'
-            - '!released'
+    pull_request:
+        types:
+            - opened
+            - synchronize
+            - reopened
     workflow_dispatch:
+
+permissions:
+    contents: write
+    # Explicit permissions reset everything else to none; the install step
+    # still needs to read @dimensiondev/* packages from GitHub Packages.
+    packages: read
+
+concurrency:
+    group: maintenance-${{ github.head_ref || github.ref }}
+    cancel-in-progress: true
 
 jobs:
     maintenance:
         runs-on: ubuntu-latest
+        # Pushing back requires the head branch to live in this repository.
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
 
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
+              with:
+                  # Check out the PR head branch itself rather than the synthetic
+                  # merge commit, so the bot commit can be pushed back to it.
+                  ref: ${{ github.head_ref || github.ref_name }}
 
             - name: Install pnpm
               uses: pnpm/action-setup@v4
@@ -58,8 +80,11 @@ jobs:
 
                   if [[ $(git status --porcelain) ]]; then
                     git add ./
-                    git commit -m "chore: code maintenance [bot]"
-                    git push origin
+                    # [skip ci] keeps this push from re-triggering the PR
+                    # workflows, which would otherwise start another
+                    # Maintenance run stuck waiting for approval.
+                    git commit -m "chore: code maintenance [bot] [skip ci]"
+                    git push origin HEAD:${{ github.head_ref || github.ref_name }}
                   else
                     echo "No changes to commit."
                   fi

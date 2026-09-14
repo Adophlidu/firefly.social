@@ -1,0 +1,120 @@
+name: CI
+
+# One job per push instead of four (ESLint, Typecheck, Unit Tests, Code Health).
+# The org shares a small pool of hosted runners, so a single runner that installs
+# once and runs every check sequentially waits in the queue once and frees up
+# three slots per push. Each check still runs even if an earlier one fails, so a
+# single push reports every problem at once.
+
+on:
+    push:
+        branches:
+            - '**'
+            - '!main'
+            - '!released'
+    workflow_dispatch:
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    ci:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Install pnpm
+              uses: pnpm/action-setup@v4
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version-file: '.node-version'
+                  cache: 'pnpm'
+
+            - name: Authenticate NPM
+              uses: DimensionDev/github-token-action@latest
+              with:
+                  registry: true
+
+            - name: Setup Github Actions
+              run: .github/scripts/setup.sh
+
+            - name: Compute ESLint cache key
+              id: eslint-cache-key
+              run: |
+                  echo "config=${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json', 'apps/*/package.json', 'packages/*/package.json', 'workers/*/package.json', 'tsconfig*.json', 'apps/*/tsconfig*.json', 'apps/*/src/**/tsconfig*.json', 'packages/*/tsconfig*.json', 'workers/tsconfig*.json', 'workers/*/tsconfig*.json', 'eslint.config.mjs', 'eslint.shared.mjs', 'rules/**', 'apps/*/tailwind.config.*') }}" >> "$GITHUB_OUTPUT"
+                  echo "week=$(/bin/date -u +'%G-W%V')" >> "$GITHUB_OUTPUT"
+
+            - name: Restore ESLint cache
+              id: eslint-cache
+              uses: actions/cache/restore@v4
+              with:
+                  path: .eslintcache
+                  key: eslint-${{ runner.os }}-${{ steps.eslint-cache-key.outputs.config }}-${{ steps.eslint-cache-key.outputs.week }}
+                  restore-keys: |
+                      eslint-${{ runner.os }}-${{ steps.eslint-cache-key.outputs.config }}-
+                      eslint-${{ runner.os }}-
+
+            - name: ESLint
+              id: eslint
+              run: NODE_OPTIONS=--max_old_space_size=8192 npx eslint . --quiet --cache --cache-location .eslintcache --cache-strategy content
+
+            - name: Save ESLint cache
+              if: steps.eslint.outcome == 'success' && steps.eslint-cache.outputs.cache-hit != 'true'
+              uses: actions/cache/save@v4
+              with:
+                  path: .eslintcache
+                  key: ${{ steps.eslint-cache.outputs.cache-primary-key }}
+
+            - name: Typecheck
+              id: typecheck
+              if: ${{ !cancelled() }}
+              run: NODE_OPTIONS="--max-old-space-size=6144" pnpm run typecheck
+
+            - name: Unit tests
+              id: test
+              if: ${{ !cancelled() }}
+              run: pnpm run test
+
+            - name: Detect unused files and exports (knip)
+              id: knip
+              if: ${{ !cancelled() }}
+              run: pnpm run knip
+
+            - name: Detect copy-pasted code (jscpd)
+              id: jscpd
+              if: ${{ !cancelled() }}
+              run: pnpm run jscpd
+
+            - name: Summary
+              if: ${{ !cancelled() }}
+              env:
+                  RESULT_ESLINT: ${{ steps.eslint.outcome }}
+                  RESULT_TYPECHECK: ${{ steps.typecheck.outcome }}
+                  RESULT_TEST: ${{ steps.test.outcome }}
+                  RESULT_KNIP: ${{ steps.knip.outcome }}
+                  RESULT_JSCPD: ${{ steps.jscpd.outcome }}
+              run: |
+                  set -euo pipefail
+                  failed=0
+                  table='| Check | Result |
+                  | --- | --- |'
+                  for entry in "ESLint:$RESULT_ESLINT" "Typecheck:$RESULT_TYPECHECK" "Unit tests:$RESULT_TEST" "knip:$RESULT_KNIP" "jscpd:$RESULT_JSCPD"; do
+                    name="${entry%%:*}"
+                    outcome="${entry##*:}"
+                    if [ "$outcome" = "success" ]; then
+                      table="$table
+                  | $name | ✅ passed |"
+                    else
+                      table="$table
+                  | $name | ❌ $outcome |"
+                      failed=1
+                    fi
+                  done
+                  echo "$table"
+                  echo "$table" >> "$GITHUB_STEP_SUMMARY"
+                  exit "$failed"

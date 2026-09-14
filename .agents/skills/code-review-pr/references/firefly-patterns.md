@@ -140,15 +140,12 @@ Firefly CI runs these checks on every PR:
 
 | Check        | Workflow                      | What it runs                                                                                |
 | ------------ | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `typecheck`  | `typecheck.yml`               | `pnpm run typecheck` (TypeScript 7 native `tsc --build`)                                    |
-| `eslint`     | `eslint.yml`                  | `npx eslint . --quiet --cache`                                                              |
-| `test`       | `test.yaml`                   | `pnpm run test` (Vitest per package via turbo)                                              |
-| `code-health`| `code-health.yml`             | knip (unused files block; unused exports/types warn) and jscpd                              |
+| `ci`         | `ci.yml`                      | One job, in order: `npx eslint . --quiet --cache`, `pnpm run typecheck` (TypeScript 7 native `tsc --build`), `pnpm run test` (Vitest per package via turbo), knip (unused files block; unused exports/types warn), jscpd. Later steps still run after a failure; the Summary step lists every result |
 | `validate`   | `conventional-commits.yml`    | PR title follows the conventional commit format                                             |
 | `publish`    | `jira-issue-key-checking.yml` | PR title contains a `FW-XXXX` Jira key                                                      |
 | `validate`   | `agent-config.yml`            | `node .github/scripts/validate-agent-config.mjs` (shared agent config, skills, hooks)       |
 
-`maintenance.yml` runs lingui, prettier and `eslint --fix` on every non-main push and commits the result as the bot, so a PR may gain a bot commit after the author's last push. `deploy-workers.yml` deploys `workers/**` on push to `main`; `publish-packages.yml` publishes packages to GitHub Packages on manual dispatch.
+`maintenance.yml` runs lingui, prettier and `eslint --fix` on every push to an open PR (a newer push cancels the run for the previous commit) and commits the result as the bot with `[skip ci]`, so a PR may gain a bot commit after the author's last push. `deploy-workers.yml` deploys `workers/**` on push to `main`; `publish-packages.yml` publishes packages to GitHub Packages on manual dispatch.
 
 If a PR changes `.github/workflows/*.yml`, review the change carefully for:
 

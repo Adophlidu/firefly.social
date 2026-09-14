@@ -4,23 +4,20 @@ Firefly CI check names, the workflow each comes from, and where to start when on
 
 | Check name    | Workflow                                        | Start here                                                     |
 | ------------- | ----------------------------------------------- | -------------------------------------------------------------- |
-| `typecheck`   | `.github/workflows/typecheck.yml`               | `pnpm typecheck`                                               |
-| `eslint`      | `.github/workflows/eslint.yml`                  | scoped `eslint --fix` on the PR's files (below)                |
-| `test`        | `.github/workflows/test.yaml`                   | `pnpm test`                                                    |
-| `code-health` | `.github/workflows/code-health.yml`             | `pnpm knip`, then `pnpm jscpd`                                 |
+| `ci`          | `.github/workflows/ci.yml`                      | one job running the ESLint, Typecheck, Unit tests, knip and jscpd steps in order; open the run's Summary table (or the failed step) to see which step failed, then follow that step's section below |
 | `validate`    | `.github/workflows/conventional-commits.yml`    | fix the PR title to `type(scope): description`                 |
 | `publish`     | `.github/workflows/jira-issue-key-checking.yml` | append `FW-XXXX` to the PR title                               |
 | `validate`    | `.github/workflows/agent-config.yml`            | `node .github/scripts/validate-agent-config.mjs`               |
 
 A rerun can expose a different failure in the same check once the first error is fixed. Treat every new failed-check result as a fresh item until no failed checks remain.
 
-`maintenance.yml` also runs on every non-main push: it applies `pnpm lingui`, prettier and `eslint --fix` and commits the result as the bot. Pull before pushing a fix so you don't race that commit.
+`maintenance.yml` also runs on every push to an open PR: it applies `pnpm lingui`, prettier and `eslint --fix` and commits the result as the bot (with `[skip ci]`, so that commit gets no `ci` run of its own). Pull before pushing a fix so you don't race that commit.
 
-## typecheck
+## ci: Typecheck step
 
 Run `pnpm typecheck` locally; it is faster than reading the CI log. Fix type errors at their source. Common causes: a missing `.js` extension on a `#/` import, and layer-rule violations surfaced by type-only imports (see `docs/architecture.md`).
 
-## eslint
+## ci: ESLint step
 
 Auto-fix only the files this PR changed. A repo-wide `--fix` sweeps unrelated files into the PR's commits.
 
@@ -38,11 +35,11 @@ If something remains, read the violation and fix it by hand. The recurring Firef
 - env access outside the app's own `@dimensiondev/envs/<app>` entry (`eslint-envs-app-boundaries`).
 - apps/web importing `#/configs/wagmiClient.js` directly instead of through `configs/wagmiClientLoader.ts` (`eslint-wallet-stack-lazy-boundary`).
 
-## test
+## ci: Unit tests step
 
 Run `pnpm test` locally, or a single file with `pnpm --filter @dimensiondev/firefly-web exec vitest run tests/<path>`. Fix the code under test, not the expectations, unless the expectation is what the PR intentionally changed.
 
-## code-health
+## ci: knip and jscpd steps
 
 Two tools, run in order by `pnpm code-health` (`knip.json` and `.jscpd.json` at the repo root):
 
