@@ -50,7 +50,7 @@ jobs:
 
             - name: Restore turbo cache
               id: turbo-cache
-              uses: actions/cache/restore@v4
+              uses: actions/cache/restore@v6
               with:
                   path: .turbo/cache
                   key: turbo-${{ runner.os }}-${{ github.sha }}
@@ -68,7 +68,7 @@ jobs:
 
             - name: Restore ESLint cache
               id: eslint-cache
-              uses: actions/cache/restore@v4
+              uses: actions/cache/restore@v6
               with:
                   path: .eslintcache
                   key: eslint-${{ runner.os }}-${{ steps.eslint-cache-key.outputs.config }}-${{ steps.eslint-cache-key.outputs.week }}
@@ -83,7 +83,7 @@ jobs:
 
             - name: Save ESLint cache
               if: steps.eslint.outcome == 'success' && steps.eslint-cache.outputs.cache-hit != 'true'
-              uses: actions/cache/save@v4
+              uses: actions/cache/save@v6
               with:
                   path: .eslintcache
                   key: ${{ steps.eslint-cache.outputs.cache-primary-key }}
@@ -131,7 +131,7 @@ jobs:
             # (a re-run of the same commit) and when nothing was built.
             - name: Save turbo cache
               if: ${{ !cancelled() && steps.turbo-cache.outputs.cache-hit != 'true' && hashFiles('.turbo/cache/**') != '' }}
-              uses: actions/cache/save@v4
+              uses: actions/cache/save@v6
               with:
                   path: .turbo/cache
                   key: turbo-${{ runner.os }}-${{ github.sha }}
