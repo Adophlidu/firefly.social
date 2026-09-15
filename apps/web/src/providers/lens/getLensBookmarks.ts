@@ -5,12 +5,12 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
-import { PageSize } from '@lens-protocol/client';
 import { fetchPostBookmarks } from '@lens-protocol/client/actions';
 
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
+import { PageSize } from '#/providers/lens/lensEnums.js';
 import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

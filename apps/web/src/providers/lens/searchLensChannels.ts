@@ -8,7 +8,7 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
-import { GroupsOrderBy, PageSize } from '@lens-protocol/client';
+import { GroupsOrderBy } from '@lens-protocol/client';
 import { fetchGroups } from '@lens-protocol/client/actions';
 
 import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
@@ -17,6 +17,7 @@ import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensChannelFromGroup } from '#/providers/lens/formatLensChannel.js';
 import { getLensClient } from '#/providers/lens/getLensClient.js';
 import { getLensProfilesByIds } from '#/providers/lens/getLensProfilesById.js';
+import { PageSize } from '#/providers/lens/lensEnums.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export async function searchLensChannels(

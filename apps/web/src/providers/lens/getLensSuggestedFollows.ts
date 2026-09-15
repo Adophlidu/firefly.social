@@ -9,7 +9,6 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { AccountsOrderBy, PageSize } from '@lens-protocol/client';
 import { fetchAccountRecommendations, fetchAccounts } from '@lens-protocol/client/actions';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
@@ -18,6 +17,7 @@ import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
 import { getLensClient } from '#/providers/lens/getLensClient.js';
+import { AccountsOrderBy, PageSize } from '#/providers/lens/lensEnums.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 // Lens cursors are signed per resolver: a cursor issued by `fetchAccounts` is

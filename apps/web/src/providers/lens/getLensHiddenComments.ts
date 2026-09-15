@@ -1,11 +1,12 @@
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
-import { PageSize, PostReferenceType, PostVisibilityFilter, ReferenceRelevancyFilter } from '@lens-protocol/client';
+import { PostReferenceType, PostVisibilityFilter, ReferenceRelevancyFilter } from '@lens-protocol/client';
 import { fetchPostReferences } from '@lens-protocol/client/actions';
 
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { getLensClient } from '#/providers/lens/getLensClient.js';
+import { PageSize } from '#/providers/lens/lensEnums.js';
 
 export async function getLensHiddenComments(postId: string, indicator?: PageIndicator) {
     const result = await ensureLensResult(

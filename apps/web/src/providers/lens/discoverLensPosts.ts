@@ -5,7 +5,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
-import { PageSize, PostType } from '@lens-protocol/client';
+import { PostType } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 import { compact } from 'lodash-es';
 
@@ -13,6 +13,7 @@ import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { getLensClient } from '#/providers/lens/getLensClient.js';
+import { PageSize } from '#/providers/lens/lensEnums.js';
 import type { DiscoverPostsOptions, Post } from '#/providers/types/SocialMedia.js';
 
 export async function discoverLensPosts(

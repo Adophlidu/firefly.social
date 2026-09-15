@@ -42,7 +42,7 @@ async function uploadMetricsAfterForceRefresh(account: Account) {
     }
 }
 
-async function retryOnAutoRefreshError(_error: unknown) {
+export async function retryOnAutoRefreshError(_error?: unknown) {
     try {
         const lensSession = getSessionFromStorage(SessionType.Lens);
         if (!lensSession) return null;

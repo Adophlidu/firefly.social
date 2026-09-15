@@ -1,6 +1,7 @@
 import { createIndicator } from '@dimensiondev/utils/pageable';
-import { PageSize } from '@lens-protocol/client';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+
+import { PageSize } from '#/providers/lens/lensEnums.js';
 
 const { fetchPosts, getLensClient } = vi.hoisted(() => ({ fetchPosts: vi.fn(), getLensClient: vi.fn(() => ({})) }));
 

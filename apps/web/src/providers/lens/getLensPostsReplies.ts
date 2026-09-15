@@ -5,7 +5,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
-import { PageSize, PostType } from '@lens-protocol/client';
+import { PostType } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
@@ -13,6 +13,7 @@ import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { getLensClient } from '#/providers/lens/getLensClient.js';
+import { PageSize } from '#/providers/lens/lensEnums.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function getLensPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
