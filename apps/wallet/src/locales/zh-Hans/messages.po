@@ -389,6 +389,9 @@ msgstr "下单失败。"
 msgid "Predict Wallet Pay"
 msgstr "预测钱包支付"
 
+msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
+msgstr "订单将在下一个美东时间午夜 12 点到期({dayEtDateText})。"
+
 msgid "Insufficient Margin"
 msgstr "保证金不足"
 

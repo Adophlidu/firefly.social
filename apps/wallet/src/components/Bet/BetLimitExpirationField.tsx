@@ -37,12 +37,16 @@ function ruleTitle(rule: BetLimitExpirationRule) {
     }
 }
 
-function ruleDescription(rule: BetLimitExpirationRule) {
+function ruleDescription(rule: BetLimitExpirationRule, dayEtDateText: string | null) {
     switch (rule) {
         case BetLimitExpirationRule.GTC:
             return <Trans>Order remains open until filled or canceled.</Trans>;
         case BetLimitExpirationRule.DAY_ET:
-            return <Trans>Order expires at the next 12:00 AM ET.</Trans>;
+            return dayEtDateText === null ? (
+                <Trans>Order expires at the next 12:00 AM ET.</Trans>
+            ) : (
+                <Trans>Order expires at the next 12:00 AM ET ({dayEtDateText} ET).</Trans>
+            );
     }
 }
 
@@ -93,55 +97,52 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
 
             <DialogOrDrawer open={open} onOpenChange={setOpen}>
                 <DialogOrDrawerContent>
-                    <div className="w-full space-y-6 pt-6">
-                        <DialogOrDrawerTitle className="text-xl font-semibold leading-6 text-main">
+                    <div className="flex w-full flex-col gap-6 pt-6">
+                        <DialogOrDrawerTitle className="text-left text-xl font-semibold leading-6 text-main">
                             <Trans>Expiration</Trans>
                         </DialogOrDrawerTitle>
-                        {BET_LIMIT_EXPIRATION_RULES.map((rule) => {
-                            const isSelected = rule === value;
-                            const optionBody = (
-                                <div className="flex min-h-[68px] w-full items-center justify-between gap-3">
-                                    <div className="flex min-w-0 flex-col text-left">
-                                        <div className="text-base font-semibold leading-6 text-main">
-                                            {ruleTitle(rule)}
-                                        </div>
-                                        <div className="text-sm font-medium leading-5 text-second">
-                                            {ruleDescription(rule)}
-                                        </div>
-                                        {rule === BetLimitExpirationRule.DAY_ET && dayEtDateText !== null ? (
-                                            <div className="text-sm font-medium leading-5 text-second">
-                                                <Trans>Expires {dayEtDateText} ET</Trans>
+                        <div className="w-full">
+                            {BET_LIMIT_EXPIRATION_RULES.map((rule) => {
+                                const isSelected = rule === value;
+                                const optionBody = (
+                                    <div className="flex min-h-[68px] w-full items-center justify-between gap-3">
+                                        <div className="flex min-w-0 flex-col text-left">
+                                            <div className="text-base font-semibold leading-6 text-main">
+                                                {ruleTitle(rule)}
                                             </div>
-                                        ) : null}
+                                            <div className="text-sm font-medium leading-5 text-second">
+                                                {ruleDescription(rule, dayEtDateText)}
+                                            </div>
+                                        </div>
+                                        <span
+                                            className={cn(
+                                                'flex size-6 shrink-0 items-center justify-center rounded-full border',
+                                                isSelected
+                                                    ? 'border-transparent bg-main text-primaryBottom'
+                                                    : // Design spec stroke #CBD1D7 — no matching wallet line token.
+                                                      'border-[#cbd1d7] text-transparent',
+                                            )}
+                                        >
+                                            <Check className="size-4" />
+                                        </span>
                                     </div>
-                                    <span
-                                        className={cn(
-                                            'flex size-6 shrink-0 items-center justify-center rounded-full border',
-                                            isSelected
-                                                ? 'border-transparent bg-main text-primaryBottom'
-                                                : // Design spec stroke #CBD1D7 — no matching wallet line token.
-                                                  'border-[#cbd1d7] text-transparent',
-                                        )}
-                                    >
-                                        <Check className="size-4" />
-                                    </span>
-                                </div>
-                            );
+                                );
 
-                            return (
-                                <button
-                                    key={rule}
-                                    type="button"
-                                    className="w-full"
-                                    onClick={() => {
-                                        onChange(rule);
-                                        setOpen(false);
-                                    }}
-                                >
-                                    {optionBody}
-                                </button>
-                            );
-                        })}
+                                return (
+                                    <button
+                                        key={rule}
+                                        type="button"
+                                        className="w-full"
+                                        onClick={() => {
+                                            onChange(rule);
+                                            setOpen(false);
+                                        }}
+                                    >
+                                        {optionBody}
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
                 </DialogOrDrawerContent>
             </DialogOrDrawer>

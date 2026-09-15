@@ -389,6 +389,9 @@ msgstr "Order failed."
 msgid "Predict Wallet Pay"
 msgstr "Predict Wallet Pay"
 
+msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
+msgstr "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
+
 msgid "Insufficient Margin"
 msgstr "Insufficient Margin"
 
