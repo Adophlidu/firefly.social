@@ -54,14 +54,14 @@ export function ActivityCellHeader({
                     {displayName && typeof displayName === 'string' ? <EnsName ens={displayName} /> : mainContent}
                 </ConditionalLink>
 
-                {displayName ? (
+                {displayName && username ? (
                     <ConditionalLink
                         href={authorUrl}
                         className="relative z-1 ml-2 block min-w-0 max-w-full truncate text-secondary max-md:hidden"
                         target={target}
                         onClick={onClickLink}
                     >
-                        {username ? <>@{username}</> : <address className="truncate not-italic">{addressText}</address>}
+                        @{username}
                     </ConditionalLink>
                 ) : null}
 
