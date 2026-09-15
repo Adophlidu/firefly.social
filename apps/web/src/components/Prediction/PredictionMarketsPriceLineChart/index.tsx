@@ -15,7 +15,6 @@ import { MarketSettings } from '#/components/Prediction/PredictionMarketsPriceLi
 import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
 import { MAX_MARKETS_COUNT_SELECTABLE, PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import type { BetsMarketDataForUI, BetsMarketWithSettings } from '#/types/prediction.js';
 
 const PriceHistoryChart = dynamic(
@@ -95,10 +94,7 @@ export function PredictionMarketsPriceLineChart({
                         id: market.id,
                         label: market.title,
                         color: market.color,
-                        value:
-                            isUndefined(yesPercent) || !isActive
-                                ? undefined
-                                : `${toFixedTrimmed(yesPercent * 100, 2)}%`,
+                        value: isUndefined(yesPercent) || !isActive ? undefined : `${(yesPercent * 100).toFixed(2)}%`,
                     };
                 });
         }
@@ -119,7 +115,7 @@ export function PredictionMarketsPriceLineChart({
             {
                 id: outcome.id,
                 label: outcome.label,
-                value: isUndefined(yesPercent) || !isActive ? undefined : `${toFixedTrimmed(yesPercent * 100, 2)}%`,
+                value: isUndefined(yesPercent) || !isActive ? undefined : `${(yesPercent * 100).toFixed(2)}%`,
                 color: outcome.color,
                 isResolved: firstMarket?.resolvedOutcomeId === outcome.id,
             },

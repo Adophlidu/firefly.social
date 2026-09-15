@@ -41,7 +41,13 @@ export const ChartLabels = memo<ChartLabelsProps>(function ChartLabels({ labels,
                                     <Trans>Final Outcome</Trans>
                                 </>
                             ) : label.value ? (
-                                ` ${label.value}`
+                                <>
+                                    {' '}
+                                    {/* Fixed width + tabular digits keep the row from re-wrapping as hover values change */}
+                                    <span className="inline-block min-w-[4em] text-left tabular-nums">
+                                        {label.value}
+                                    </span>
+                                </>
                             ) : (
                                 ''
                             )}
