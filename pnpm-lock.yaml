@@ -443,13 +443,13 @@ importers:
         version: 7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)
       vite-plugin-svgr:
         specifier: ^4.5.0
-        version: 4.5.0(@typescript/typescript6@6.0.2)(rollup@4.62.4)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.5.0(@typescript/typescript6@6.0.2)(rollup@4.62.5)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       vite-tsconfig-paths:
         specifier: ^6.1.1
         version: 6.1.1(@typescript/typescript6@6.0.2)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   apps/ui:
     dependencies:
@@ -666,10 +666,10 @@ importers:
         version: 0.4.15(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(utf-8-validate@6.0.6)
       '@solana/wallet-adapter-base':
         specifier: 0.9.27
-        version: 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+        version: 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@solana/wallet-adapter-phantom':
         specifier: ^0.9.29
-        version: 0.9.29(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+        version: 0.9.29(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@solana/web3.js':
         specifier: 1.98.4
         version: 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -928,7 +928,7 @@ importers:
         version: 6.1.1(@typescript/typescript6@6.0.2)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   apps/web:
     dependencies:
@@ -1021,10 +1021,10 @@ importers:
         version: link:../../workers/client
       '@farcaster/core':
         specifier: ^0.18.11
-        version: 0.18.11(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76)
+        version: 0.18.11(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@farcaster/miniapp-host':
         specifier: ^0.2.16
-        version: 0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.8)(zod@3.25.76)
+        version: 0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1036,7 +1036,7 @@ importers:
         version: 1.0.6
       '@lens-protocol/client':
         specifier: 0.0.0-canary-20250430134539
-        version: 0.0.0-canary-20250430134539(patch_hash=fbddbb1cb15cf186d59a2b3a579f1fd95abc62664e0bf8215d31f1ffc4eec81d)(@typescript/typescript6@6.0.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
+        version: 0.0.0-canary-20250430134539(patch_hash=fbddbb1cb15cf186d59a2b3a579f1fd95abc62664e0bf8215d31f1ffc4eec81d)(@typescript/typescript6@6.0.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
       '@lexical/hashtag':
         specifier: ^0.18.0
         version: 0.18.0
@@ -1063,28 +1063,28 @@ importers:
         version: 1.7.5
       '@reown/appkit':
         specifier: 1.8.23
-        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)
+        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-adapter-solana':
         specifier: 1.8.23
-        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)
+        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-adapter-wagmi':
         specifier: 1.8.23
-        version: 1.8.23(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(@wagmi/core@3.6.5)(accounts@0.8.10)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(wagmi@3.7.7)(zod@3.25.76)
+        version: 1.8.23(7a01230251e91ec998358ec6f11782ee)
       '@reown/appkit-controllers':
         specifier: 1.8.23
-        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
+        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-utils':
         specifier: 1.8.23
-        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+        version: 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
       '@solana/spl-token':
         specifier: ^0.4.15
         version: 0.4.15(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(utf-8-validate@6.0.6)
       '@solana/wallet-adapter-base':
         specifier: 0.9.27
-        version: 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+        version: 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@solana/wallet-adapter-phantom':
         specifier: ^0.9.29
-        version: 0.9.29(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+        version: 0.9.29(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@solana/web3.js':
         specifier: 1.98.4
         version: 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -1114,10 +1114,10 @@ importers:
         version: 2.0.0(next@16.3.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       '@wagmi/core':
         specifier: ^3.6.5
-        version: 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
+        version: 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
       accounts:
         specifier: ~0.8.10
-        version: 0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(wagmi@3.7.7)
+        version: 0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(wagmi@3.7.7)
       bignumber.js:
         specifier: 9.3.1
         version: 9.3.1
@@ -1261,7 +1261,7 @@ importers:
         version: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
       wagmi:
         specifier: ^3.7.7
-        version: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.8))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
+        version: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.8))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -1319,7 +1319,7 @@ importers:
         version: 5.9.5(@typescript/typescript6@6.0.2)
       '@lingui/loader':
         specifier: ^5.9.5
-        version: 5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))
+        version: 5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))
       '@lingui/react':
         specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)(react@19.2.8)
@@ -1331,7 +1331,7 @@ importers:
         version: 0.2.1
       '@next/bundle-analyzer':
         specifier: 16.3.1
-        version: 16.3.1(bufferutil@4.1.0)
+        version: 16.3.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@rollup/plugin-commonjs':
         specifier: ^25.0.8
         version: 25.0.8(rollup@4.62.5)
@@ -1340,7 +1340,7 @@ importers:
         version: 15.3.1(rollup@4.62.5)
       '@statoscope/webpack-plugin':
         specifier: ^5.29.0
-        version: 5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))
+        version: 5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))
       '@svgr/webpack':
         specifier: ^8.1.0
         version: 8.1.0(@typescript/typescript6@6.0.2)
@@ -1399,8 +1399,8 @@ importers:
         specifier: ^16.6.1
         version: 16.6.1
       esbuild:
-        specifier: ^0.28.1
-        version: 0.28.1
+        specifier: ^0.28.2
+        version: 0.28.2
       eslint-config-next:
         specifier: 16.3.1
         version: 16.3.1(@typescript-eslint/parser@8.65.0(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0))
@@ -1445,7 +1445,7 @@ importers:
         version: 4.5.0(@typescript/typescript6@6.0.2)(rollup@4.62.5)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/assets: {}
 
@@ -1469,7 +1469,7 @@ importers:
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.24.2)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/client-tools: {}
 
@@ -1524,7 +1524,7 @@ importers:
         version: 0.21.10(oxc-resolver@11.24.2)(typescript@6.0.3)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/hooks:
     dependencies:
@@ -1593,7 +1593,7 @@ importers:
         version: 0.21.10(oxc-resolver@11.24.2)(typescript@6.0.3)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/md5:
     devDependencies:
@@ -1618,7 +1618,7 @@ importers:
     devDependencies:
       '@farcaster/miniapp-host':
         specifier: ^0.2.16
-        version: 0.2.16(bufferutil@4.1.0)(react@19.2.8)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.4.3)
+        version: 0.2.16(react@19.2.8)(typescript@6.0.3)(zod@4.4.3)
       '@types/react':
         specifier: ^19.2.18
         version: 19.2.18
@@ -1659,7 +1659,7 @@ importers:
     devDependencies:
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/perps:
     devDependencies:
@@ -1693,7 +1693,7 @@ importers:
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.24.2)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/types:
     dependencies:
@@ -1863,7 +1863,7 @@ importers:
         version: 19.2.8(react@19.2.8)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/utils:
     dependencies:
@@ -1903,7 +1903,7 @@ importers:
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.24.2)
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/web3:
     dependencies:
@@ -2177,7 +2177,7 @@ importers:
         version: 22.19.21
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       wrangler:
         specifier: '>=4.59.1'
         version: 4.100.0(@cloudflare/workers-types@4.20260613.1)(@types/node@22.19.21)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -2255,7 +2255,7 @@ importers:
         version: 22.19.21
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       wrangler:
         specifier: '>=4.59.1'
         version: 4.100.0(@cloudflare/workers-types@4.20260613.1)(@types/node@22.19.21)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -2286,7 +2286,7 @@ importers:
         version: 22.19.21
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       wrangler:
         specifier: '>=4.59.1'
         version: 4.100.0(@cloudflare/workers-types@4.20260613.1)(@types/node@22.19.21)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -3639,6 +3639,9 @@ packages:
     resolution: {integrity: sha512-Tdjr+Lcgk3NgCSzkE9fy+NCtibd9vFoUH53WPQXxwlcjiWOc1vb07UIb8L8f4QEs+0mhm5kyRuUzThZ7ymIFsQ==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-core/1.3.0/e409ea86da439851f59fe5f576d36e804b580f22}
     peerDependencies:
       react: 19.2.8
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@dimensiondev/kline-hyperliquid@1.3.0':
     resolution: {integrity: sha512-1WMq5xxVfQa6favZkwfon+vr0P8i33HCkCerWRxOMB3tPJrqShNKN6uDaXrvJ0V3Cy/nb5KJIsSegJerSBZSpg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-hyperliquid/1.3.0/c1a137af633663fdf170903b67d2d3fda7f85992}
@@ -3737,6 +3740,12 @@ packages:
     cpu: [ppc64]
     os: [aix]
 
+  '@esbuild/aix-ppc64@0.28.2':
+    resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
+    engines: {node: '>=18'}
+    cpu: [ppc64]
+    os: [aix]
+
   '@esbuild/android-arm64@0.25.12':
     resolution: {integrity: sha512-6AAmLG7zwD1Z159jCKPvAxZd4y/VTO0VkprYy+3N2FtJ8+BQWFXU+OxARIwA46c5tdD9SsKGZ/1ocqBS/gAKHg==}
     engines: {node: '>=18'}
@@ -3751,6 +3760,12 @@ packages:
 
   '@esbuild/android-arm64@0.28.1':
     resolution: {integrity: sha512-34EGEbCIAgosYz6goLcopX6Mo7NyGv9tfwEM2/7Ce2VcVRk568iSvniGWcUXIy7wEDR1wzolcxcriFVrWYcwBg==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [android]
+
+  '@esbuild/android-arm64@0.28.2':
+    resolution: {integrity: sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A==}
     engines: {node: '>=18'}
     cpu: [arm64]
     os: [android]
@@ -3773,6 +3788,12 @@ packages:
     cpu: [arm]
     os: [android]
 
+  '@esbuild/android-arm@0.28.2':
+    resolution: {integrity: sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg==}
+    engines: {node: '>=18'}
+    cpu: [arm]
+    os: [android]
+
   '@esbuild/android-x64@0.25.12':
     resolution: {integrity: sha512-5jbb+2hhDHx5phYR2By8GTWEzn6I9UqR11Kwf22iKbNpYrsmRB18aX/9ivc5cabcUiAT/wM+YIZ6SG9QO6a8kg==}
     engines: {node: '>=18'}
@@ -3787,6 +3808,12 @@ packages:
 
   '@esbuild/android-x64@0.28.1':
     resolution: {integrity: sha512-dbwY7ltSMDWsRatcRpCnES4F+im88OCUgGZjy52shC7GqHRE/cYlxNbB4Z4UpJswpcc4Qxd2oE/ufM0p61IKng==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [android]
+
+  '@esbuild/android-x64@0.28.2':
+    resolution: {integrity: sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q==}
     engines: {node: '>=18'}
     cpu: [x64]
     os: [android]
@@ -3809,6 +3836,12 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
+  '@esbuild/darwin-arm64@0.28.2':
+    resolution: {integrity: sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [darwin]
+
   '@esbuild/darwin-x64@0.25.12':
     resolution: {integrity: sha512-HQ9ka4Kx21qHXwtlTUVbKJOAnmG1ipXhdWTmNXiPzPfWKpXqASVcWdnf2bnL73wgjNrFXAa3yYvBSd9pzfEIpA==}
     engines: {node: '>=18'}
@@ -3823,6 +3856,12 @@ packages:
 
   '@esbuild/darwin-x64@0.28.1':
     resolution: {integrity: sha512-zfdzgK9ACBNZLI/CyHTOx81SyNbM6YXn7rxSgX97VjyiPl9W1i4Ka4fgKECEoFCKGpvBj5qArWIGgQjOwkgskQ==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@esbuild/darwin-x64@0.28.2':
+    resolution: {integrity: sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw==}
     engines: {node: '>=18'}
     cpu: [x64]
     os: [darwin]
@@ -3845,6 +3884,12 @@ packages:
     cpu: [arm64]
     os: [freebsd]
 
+  '@esbuild/freebsd-arm64@0.28.2':
+    resolution: {integrity: sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [freebsd]
+
   '@esbuild/freebsd-x64@0.25.12':
     resolution: {integrity: sha512-TGbO26Yw2xsHzxtbVFGEXBFH0FRAP7gtcPE7P5yP7wGy7cXK2oO7RyOhL5NLiqTlBh47XhmIUXuGciXEqYFfBQ==}
     engines: {node: '>=18'}
@@ -3859,6 +3904,12 @@ packages:
 
   '@esbuild/freebsd-x64@0.28.1':
     resolution: {integrity: sha512-i7dZ9vQgnvSCzi/rYCXNgtF/U+eKZNJBzu3eTQbRgHnM7tNSizLOkRFAl3qzVc/Op/u5YkHHa4pf/3DOYHthLQ==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@esbuild/freebsd-x64@0.28.2':
+    resolution: {integrity: sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg==}
     engines: {node: '>=18'}
     cpu: [x64]
     os: [freebsd]
@@ -3881,6 +3932,12 @@ packages:
     cpu: [arm64]
     os: [linux]
 
+  '@esbuild/linux-arm64@0.28.2':
+    resolution: {integrity: sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [linux]
+
   '@esbuild/linux-arm@0.25.12':
     resolution: {integrity: sha512-lPDGyC1JPDou8kGcywY0YILzWlhhnRjdof3UlcoqYmS9El818LLfJJc3PXXgZHrHCAKs/Z2SeZtDJr5MrkxtOw==}
     engines: {node: '>=18'}
@@ -3895,6 +3952,12 @@ packages:
 
   '@esbuild/linux-arm@0.28.1':
     resolution: {integrity: sha512-qVXBOHQS+d5Y722GwJzJUtOLlX7km3CraOaGormF1pDtPd2C/l1SHRPgjLunLGe51Sh5YYWKMFDyV4SxgMQYTQ==}
+    engines: {node: '>=18'}
+    cpu: [arm]
+    os: [linux]
+
+  '@esbuild/linux-arm@0.28.2':
+    resolution: {integrity: sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w==}
     engines: {node: '>=18'}
     cpu: [arm]
     os: [linux]
@@ -3917,6 +3980,12 @@ packages:
     cpu: [ia32]
     os: [linux]
 
+  '@esbuild/linux-ia32@0.28.2':
+    resolution: {integrity: sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ==}
+    engines: {node: '>=18'}
+    cpu: [ia32]
+    os: [linux]
+
   '@esbuild/linux-loong64@0.25.12':
     resolution: {integrity: sha512-h///Lr5a9rib/v1GGqXVGzjL4TMvVTv+s1DPoxQdz7l/AYv6LDSxdIwzxkrPW438oUXiDtwM10o9PmwS/6Z0Ng==}
     engines: {node: '>=18'}
@@ -3931,6 +4000,12 @@ packages:
 
   '@esbuild/linux-loong64@0.28.1':
     resolution: {integrity: sha512-M5sRjUVZrkm1OAPR3dlOYzNmN+loZKGVi1VUQGrwuqLcbR6qeAz+famMhjASeH3YVKvZz+zT1jlh/keC3Rj/lg==}
+    engines: {node: '>=18'}
+    cpu: [loong64]
+    os: [linux]
+
+  '@esbuild/linux-loong64@0.28.2':
+    resolution: {integrity: sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ==}
     engines: {node: '>=18'}
     cpu: [loong64]
     os: [linux]
@@ -3953,6 +4028,12 @@ packages:
     cpu: [mips64el]
     os: [linux]
 
+  '@esbuild/linux-mips64el@0.28.2':
+    resolution: {integrity: sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA==}
+    engines: {node: '>=18'}
+    cpu: [mips64el]
+    os: [linux]
+
   '@esbuild/linux-ppc64@0.25.12':
     resolution: {integrity: sha512-9meM/lRXxMi5PSUqEXRCtVjEZBGwB7P/D4yT8UG/mwIdze2aV4Vo6U5gD3+RsoHXKkHCfSxZKzmDssVlRj1QQA==}
     engines: {node: '>=18'}
@@ -3967,6 +4048,12 @@ packages:
 
   '@esbuild/linux-ppc64@0.28.1':
     resolution: {integrity: sha512-slScBsMAb3GFDcdrCgLwZtPYRoH2H/youv10QiZyRjmsP48fznoveWytSgCI/R0ZcUgpc0ZhIUEx6LHts8yrfQ==}
+    engines: {node: '>=18'}
+    cpu: [ppc64]
+    os: [linux]
+
+  '@esbuild/linux-ppc64@0.28.2':
+    resolution: {integrity: sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ==}
     engines: {node: '>=18'}
     cpu: [ppc64]
     os: [linux]
@@ -3989,6 +4076,12 @@ packages:
     cpu: [riscv64]
     os: [linux]
 
+  '@esbuild/linux-riscv64@0.28.2':
+    resolution: {integrity: sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA==}
+    engines: {node: '>=18'}
+    cpu: [riscv64]
+    os: [linux]
+
   '@esbuild/linux-s390x@0.25.12':
     resolution: {integrity: sha512-MsKncOcgTNvdtiISc/jZs/Zf8d0cl/t3gYWX8J9ubBnVOwlk65UIEEvgBORTiljloIWnBzLs4qhzPkJcitIzIg==}
     engines: {node: '>=18'}
@@ -4003,6 +4096,12 @@ packages:
 
   '@esbuild/linux-s390x@0.28.1':
     resolution: {integrity: sha512-/lAIjX8aYFRByhh6L5rYtPEDRqa9de/4V/juOXcta5frjvzXO4/sqEtyytse0g3zZFuWu5cDN0MkLz2qRDD2Ag==}
+    engines: {node: '>=18'}
+    cpu: [s390x]
+    os: [linux]
+
+  '@esbuild/linux-s390x@0.28.2':
+    resolution: {integrity: sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg==}
     engines: {node: '>=18'}
     cpu: [s390x]
     os: [linux]
@@ -4025,6 +4124,12 @@ packages:
     cpu: [x64]
     os: [linux]
 
+  '@esbuild/linux-x64@0.28.2':
+    resolution: {integrity: sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [linux]
+
   '@esbuild/netbsd-arm64@0.25.12':
     resolution: {integrity: sha512-xXwcTq4GhRM7J9A8Gv5boanHhRa/Q9KLVmcyXHCTaM4wKfIpWkdXiMog/KsnxzJ0A1+nD+zoecuzqPmCRyBGjg==}
     engines: {node: '>=18'}
@@ -4039,6 +4144,12 @@ packages:
 
   '@esbuild/netbsd-arm64@0.28.1':
     resolution: {integrity: sha512-oks0DYbLwWMmaakTsCb+zL4E+aHRVLom9IJZOAthMQEPiQmydXHkziYEsGYRx0uNV/IjEKGAV941JzH02pflqw==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [netbsd]
+
+  '@esbuild/netbsd-arm64@0.28.2':
+    resolution: {integrity: sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw==}
     engines: {node: '>=18'}
     cpu: [arm64]
     os: [netbsd]
@@ -4061,6 +4172,12 @@ packages:
     cpu: [x64]
     os: [netbsd]
 
+  '@esbuild/netbsd-x64@0.28.2':
+    resolution: {integrity: sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [netbsd]
+
   '@esbuild/openbsd-arm64@0.25.12':
     resolution: {integrity: sha512-fF96T6KsBo/pkQI950FARU9apGNTSlZGsv1jZBAlcLL1MLjLNIWPBkj5NlSz8aAzYKg+eNqknrUJ24QBybeR5A==}
     engines: {node: '>=18'}
@@ -4075,6 +4192,12 @@ packages:
 
   '@esbuild/openbsd-arm64@0.28.1':
     resolution: {integrity: sha512-MEFJe5C3R8pwXdZ5Y21oo6m7ePiS0d9pWucn99O/wvyJZChoIQKrQDxKrGeW8F5+T0okTHesAmDeiHDTIq0V/Q==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [openbsd]
+
+  '@esbuild/openbsd-arm64@0.28.2':
+    resolution: {integrity: sha512-AL2qJILH7lNjrDmCQDvdxMfAUIv8KMNZOvrwAQ8i8//ntL9FflhOyMJ8OZSMBb8/AWXe3/5v5S20y3zCoZWKoQ==}
     engines: {node: '>=18'}
     cpu: [arm64]
     os: [openbsd]
@@ -4097,6 +4220,12 @@ packages:
     cpu: [x64]
     os: [openbsd]
 
+  '@esbuild/openbsd-x64@0.28.2':
+    resolution: {integrity: sha512-QtiuPytchRyC4rwUKhexJdQKvDuZ6hWloi3igqPQNUJCS1/v9EiO3UTOXR6A3FoMo4fnAKbWJdqaIwhOzh8qEw==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [openbsd]
+
   '@esbuild/openharmony-arm64@0.25.12':
     resolution: {integrity: sha512-rm0YWsqUSRrjncSXGA7Zv78Nbnw4XL6/dzr20cyrQf7ZmRcsovpcRBdhD43Nuk3y7XIoW2OxMVvwuRvk9XdASg==}
     engines: {node: '>=18'}
@@ -4111,6 +4240,12 @@ packages:
 
   '@esbuild/openharmony-arm64@0.28.1':
     resolution: {integrity: sha512-ge+Z7EXFNt2BO1oAMsVpiQ8EwndV9i1xXerAeTIK7AtPs3bKFXQM7nlRxDSIUIMeueR1CNXxqztLzdNeReKBJg==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [openharmony]
+
+  '@esbuild/openharmony-arm64@0.28.2':
+    resolution: {integrity: sha512-WkhYDmpTjLvGlScA1rwjRUmhl4k8oXR3cIbtqWmELgU/dFeHHlEllxDvdWcNJV9rbzCexB5vz8gtNewWLgCT7Q==}
     engines: {node: '>=18'}
     cpu: [arm64]
     os: [openharmony]
@@ -4133,6 +4268,12 @@ packages:
     cpu: [x64]
     os: [sunos]
 
+  '@esbuild/sunos-x64@0.28.2':
+    resolution: {integrity: sha512-GPMSkTOtMnv2U2F8gxe4Io6qmVs+YKyp832Etqqxr0hFngmXQ3rzwytelm3GIn7T4VviRUlf3sOgBOiTdvaf7g==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [sunos]
+
   '@esbuild/win32-arm64@0.25.12':
     resolution: {integrity: sha512-rMmLrur64A7+DKlnSuwqUdRKyd3UE7oPJZmnljqEptesKM8wx9J8gx5u0+9Pq0fQQW8vqeKebwNXdfOyP+8Bsg==}
     engines: {node: '>=18'}
@@ -4147,6 +4288,12 @@ packages:
 
   '@esbuild/win32-arm64@0.28.1':
     resolution: {integrity: sha512-lCv9eK/H6ZJWbE7bh2nw54CZ9M2nupBxJcTsdk/QQnWkdSjKGuxmmH8/GWrlT1eMmZfn4dGcCjRte397WqfQXA==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@esbuild/win32-arm64@0.28.2':
+    resolution: {integrity: sha512-PIhhEkE9uPBleRBrQEJpUn7MBnibZzbGzYWPmY3x+YoVg/95zbjB4CxPPOQ8l5tYYM4mMaCthF8/1DIfBQQyWQ==}
     engines: {node: '>=18'}
     cpu: [arm64]
     os: [win32]
@@ -4169,6 +4316,12 @@ packages:
     cpu: [ia32]
     os: [win32]
 
+  '@esbuild/win32-ia32@0.28.2':
+    resolution: {integrity: sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA==}
+    engines: {node: '>=18'}
+    cpu: [ia32]
+    os: [win32]
+
   '@esbuild/win32-x64@0.25.12':
     resolution: {integrity: sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA==}
     engines: {node: '>=18'}
@@ -4183,6 +4336,12 @@ packages:
 
   '@esbuild/win32-x64@0.28.1':
     resolution: {integrity: sha512-bm4Mowrv+GXMlpWX++EcXw/iLyd1o3+bJkC2DkWXYVvgZCqD/bSj9ctZeAMC3cIxgjRVR2Dufaiu4YPxr5gW1A==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [win32]
+
+  '@esbuild/win32-x64@0.28.2':
+    resolution: {integrity: sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g==}
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
@@ -10562,6 +10721,11 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
+  esbuild@0.28.2:
+    resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   escalade@3.2.0:
     resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
     engines: {node: '>=6'}
@@ -16461,7 +16625,7 @@ snapshots:
   '@coral-xyz/anchor@0.32.1(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)':
     dependencies:
       '@coral-xyz/anchor-errors': 0.31.1
-      '@coral-xyz/borsh': 0.31.1(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+      '@coral-xyz/borsh': 0.31.1(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@noble/hashes': 1.8.0
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       bn.js: 5.2.3
@@ -16479,7 +16643,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@coral-xyz/borsh@0.31.1(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))':
+  '@coral-xyz/borsh@0.31.1(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))':
     dependencies:
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       bn.js: 5.2.3
@@ -16514,7 +16678,7 @@ snapshots:
   '@csstools/css-tokenizer@4.0.0': {}
 
   '@dimensiondev/kline-core@1.3.0(react@19.2.8)':
-    dependencies:
+    optionalDependencies:
       react: 19.2.8
 
   '@dimensiondev/kline-hyperliquid@1.3.0(@dimensiondev/kline-core@1.3.0(react@19.2.8))(@dimensiondev/perps-core@1.3.0(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))':
@@ -16633,6 +16797,9 @@ snapshots:
   '@esbuild/aix-ppc64@0.28.1':
     optional: true
 
+  '@esbuild/aix-ppc64@0.28.2':
+    optional: true
+
   '@esbuild/android-arm64@0.25.12':
     optional: true
 
@@ -16640,6 +16807,9 @@ snapshots:
     optional: true
 
   '@esbuild/android-arm64@0.28.1':
+    optional: true
+
+  '@esbuild/android-arm64@0.28.2':
     optional: true
 
   '@esbuild/android-arm@0.25.12':
@@ -16651,6 +16821,9 @@ snapshots:
   '@esbuild/android-arm@0.28.1':
     optional: true
 
+  '@esbuild/android-arm@0.28.2':
+    optional: true
+
   '@esbuild/android-x64@0.25.12':
     optional: true
 
@@ -16658,6 +16831,9 @@ snapshots:
     optional: true
 
   '@esbuild/android-x64@0.28.1':
+    optional: true
+
+  '@esbuild/android-x64@0.28.2':
     optional: true
 
   '@esbuild/darwin-arm64@0.25.12':
@@ -16669,6 +16845,9 @@ snapshots:
   '@esbuild/darwin-arm64@0.28.1':
     optional: true
 
+  '@esbuild/darwin-arm64@0.28.2':
+    optional: true
+
   '@esbuild/darwin-x64@0.25.12':
     optional: true
 
@@ -16676,6 +16855,9 @@ snapshots:
     optional: true
 
   '@esbuild/darwin-x64@0.28.1':
+    optional: true
+
+  '@esbuild/darwin-x64@0.28.2':
     optional: true
 
   '@esbuild/freebsd-arm64@0.25.12':
@@ -16687,6 +16869,9 @@ snapshots:
   '@esbuild/freebsd-arm64@0.28.1':
     optional: true
 
+  '@esbuild/freebsd-arm64@0.28.2':
+    optional: true
+
   '@esbuild/freebsd-x64@0.25.12':
     optional: true
 
@@ -16694,6 +16879,9 @@ snapshots:
     optional: true
 
   '@esbuild/freebsd-x64@0.28.1':
+    optional: true
+
+  '@esbuild/freebsd-x64@0.28.2':
     optional: true
 
   '@esbuild/linux-arm64@0.25.12':
@@ -16705,6 +16893,9 @@ snapshots:
   '@esbuild/linux-arm64@0.28.1':
     optional: true
 
+  '@esbuild/linux-arm64@0.28.2':
+    optional: true
+
   '@esbuild/linux-arm@0.25.12':
     optional: true
 
@@ -16712,6 +16903,9 @@ snapshots:
     optional: true
 
   '@esbuild/linux-arm@0.28.1':
+    optional: true
+
+  '@esbuild/linux-arm@0.28.2':
     optional: true
 
   '@esbuild/linux-ia32@0.25.12':
@@ -16723,6 +16917,9 @@ snapshots:
   '@esbuild/linux-ia32@0.28.1':
     optional: true
 
+  '@esbuild/linux-ia32@0.28.2':
+    optional: true
+
   '@esbuild/linux-loong64@0.25.12':
     optional: true
 
@@ -16730,6 +16927,9 @@ snapshots:
     optional: true
 
   '@esbuild/linux-loong64@0.28.1':
+    optional: true
+
+  '@esbuild/linux-loong64@0.28.2':
     optional: true
 
   '@esbuild/linux-mips64el@0.25.12':
@@ -16741,6 +16941,9 @@ snapshots:
   '@esbuild/linux-mips64el@0.28.1':
     optional: true
 
+  '@esbuild/linux-mips64el@0.28.2':
+    optional: true
+
   '@esbuild/linux-ppc64@0.25.12':
     optional: true
 
@@ -16748,6 +16951,9 @@ snapshots:
     optional: true
 
   '@esbuild/linux-ppc64@0.28.1':
+    optional: true
+
+  '@esbuild/linux-ppc64@0.28.2':
     optional: true
 
   '@esbuild/linux-riscv64@0.25.12':
@@ -16759,6 +16965,9 @@ snapshots:
   '@esbuild/linux-riscv64@0.28.1':
     optional: true
 
+  '@esbuild/linux-riscv64@0.28.2':
+    optional: true
+
   '@esbuild/linux-s390x@0.25.12':
     optional: true
 
@@ -16766,6 +16975,9 @@ snapshots:
     optional: true
 
   '@esbuild/linux-s390x@0.28.1':
+    optional: true
+
+  '@esbuild/linux-s390x@0.28.2':
     optional: true
 
   '@esbuild/linux-x64@0.25.12':
@@ -16777,6 +16989,9 @@ snapshots:
   '@esbuild/linux-x64@0.28.1':
     optional: true
 
+  '@esbuild/linux-x64@0.28.2':
+    optional: true
+
   '@esbuild/netbsd-arm64@0.25.12':
     optional: true
 
@@ -16784,6 +16999,9 @@ snapshots:
     optional: true
 
   '@esbuild/netbsd-arm64@0.28.1':
+    optional: true
+
+  '@esbuild/netbsd-arm64@0.28.2':
     optional: true
 
   '@esbuild/netbsd-x64@0.25.12':
@@ -16795,6 +17013,9 @@ snapshots:
   '@esbuild/netbsd-x64@0.28.1':
     optional: true
 
+  '@esbuild/netbsd-x64@0.28.2':
+    optional: true
+
   '@esbuild/openbsd-arm64@0.25.12':
     optional: true
 
@@ -16802,6 +17023,9 @@ snapshots:
     optional: true
 
   '@esbuild/openbsd-arm64@0.28.1':
+    optional: true
+
+  '@esbuild/openbsd-arm64@0.28.2':
     optional: true
 
   '@esbuild/openbsd-x64@0.25.12':
@@ -16813,6 +17037,9 @@ snapshots:
   '@esbuild/openbsd-x64@0.28.1':
     optional: true
 
+  '@esbuild/openbsd-x64@0.28.2':
+    optional: true
+
   '@esbuild/openharmony-arm64@0.25.12':
     optional: true
 
@@ -16820,6 +17047,9 @@ snapshots:
     optional: true
 
   '@esbuild/openharmony-arm64@0.28.1':
+    optional: true
+
+  '@esbuild/openharmony-arm64@0.28.2':
     optional: true
 
   '@esbuild/sunos-x64@0.25.12':
@@ -16831,6 +17061,9 @@ snapshots:
   '@esbuild/sunos-x64@0.28.1':
     optional: true
 
+  '@esbuild/sunos-x64@0.28.2':
+    optional: true
+
   '@esbuild/win32-arm64@0.25.12':
     optional: true
 
@@ -16838,6 +17071,9 @@ snapshots:
     optional: true
 
   '@esbuild/win32-arm64@0.28.1':
+    optional: true
+
+  '@esbuild/win32-arm64@0.28.2':
     optional: true
 
   '@esbuild/win32-ia32@0.25.12':
@@ -16849,6 +17085,9 @@ snapshots:
   '@esbuild/win32-ia32@0.28.1':
     optional: true
 
+  '@esbuild/win32-ia32@0.28.2':
+    optional: true
+
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
@@ -16856,6 +17095,9 @@ snapshots:
     optional: true
 
   '@esbuild/win32-x64@0.28.1':
+    optional: true
+
+  '@esbuild/win32-x64@0.28.2':
     optional: true
 
   '@eslint-community/eslint-utils@4.10.1(eslint@9.39.5(jiti@2.7.0))':
@@ -16915,7 +17157,7 @@ snapshots:
 
   '@faker-js/faker@7.6.0': {}
 
-  '@farcaster/core@0.18.11(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76)':
+  '@farcaster/core@0.18.11(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
       '@faker-js/faker': 7.6.0
       '@noble/curves': 1.9.2
@@ -16943,7 +17185,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@farcaster/miniapp-core@0.5.1(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)':
+  '@farcaster/miniapp-core@0.5.1(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)':
     dependencies:
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       ox: 0.4.4(@typescript/typescript6@6.0.2)(zod@3.25.76)
@@ -16965,9 +17207,20 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@farcaster/miniapp-host@0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.8)(zod@3.25.76)':
+  '@farcaster/miniapp-core@0.5.1(typescript@6.0.3)':
     dependencies:
-      '@farcaster/miniapp-core': 0.5.1(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)
+      '@solana/web3.js': 1.98.4(typescript@6.0.3)
+      ox: 0.4.4(typescript@6.0.3)(zod@3.25.76)
+      zod: 3.25.76
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+
+  '@farcaster/miniapp-host@0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)':
+    dependencies:
+      '@farcaster/miniapp-core': 0.5.1(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       ox: 0.4.4(@typescript/typescript6@6.0.2)(zod@3.25.76)
       react: 19.2.8
     transitivePeerDependencies:
@@ -16980,6 +17233,18 @@ snapshots:
   '@farcaster/miniapp-host@0.2.16(bufferutil@4.1.0)(react@19.2.8)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.4.3)':
     dependencies:
       '@farcaster/miniapp-core': 0.5.1(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)
+      ox: 0.4.4(typescript@6.0.3)(zod@4.4.3)
+      react: 19.2.8
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+      - zod
+
+  '@farcaster/miniapp-host@0.2.16(react@19.2.8)(typescript@6.0.3)(zod@4.4.3)':
+    dependencies:
+      '@farcaster/miniapp-core': 0.5.1(typescript@6.0.3)
       ox: 0.4.4(typescript@6.0.3)(zod@4.4.3)
       react: 19.2.8
     transitivePeerDependencies:
@@ -17556,7 +17821,7 @@ snapshots:
 
   '@lens-chain/storage-client@1.0.6': {}
 
-  '@lens-protocol/client@0.0.0-canary-20250430134539(patch_hash=fbddbb1cb15cf186d59a2b3a579f1fd95abc62664e0bf8215d31f1ffc4eec81d)(@typescript/typescript6@6.0.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))':
+  '@lens-protocol/client@0.0.0-canary-20250430134539(patch_hash=fbddbb1cb15cf186d59a2b3a579f1fd95abc62664e0bf8215d31f1ffc4eec81d)(@typescript/typescript6@6.0.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))':
     dependencies:
       '@lens-protocol/env': 0.0.0-canary-20250430134539
       '@lens-protocol/graphql': 0.0.0-canary-20250430134539(@typescript/typescript6@6.0.2)
@@ -17835,12 +18100,12 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@lingui/loader@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))':
+  '@lingui/loader@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))':
     dependencies:
       '@babel/runtime': 7.29.7
       '@lingui/cli': 5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)
       '@lingui/conf': 5.9.5(@typescript/typescript6@6.0.2)
-      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
@@ -18075,9 +18340,9 @@ snapshots:
       '@tybys/wasm-util': 0.10.3
     optional: true
 
-  '@next/bundle-analyzer@16.3.1(bufferutil@4.1.0)':
+  '@next/bundle-analyzer@16.3.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)':
     dependencies:
-      webpack-bundle-analyzer: 4.10.1(bufferutil@4.1.0)
+      webpack-bundle-analyzer: 4.10.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -18991,7 +19256,7 @@ snapshots:
       '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.3.4)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@solana/spl-token': 0.4.14(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(utf-8-validate@6.0.6)
-      '@solana/wallet-adapter-base': 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+      '@solana/wallet-adapter-base': 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@solana/wallet-standard-features': 1.3.0
       '@solana/wallet-standard-util': 1.1.2
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -19038,16 +19303,16 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-adapter-solana@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)':
+  '@reown/appkit-adapter-solana@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
-      '@reown/appkit': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-polyfills': 1.8.23
-      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@solana/spl-token': 0.4.14(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(utf-8-validate@6.0.6)
-      '@solana/wallet-adapter-base': 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+      '@solana/wallet-adapter-base': 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@solana/wallet-standard-features': 1.3.0
       '@solana/wallet-standard-util': 1.1.2
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -19055,7 +19320,7 @@ snapshots:
       '@wallet-standard/base': 1.1.0
       '@wallet-standard/features': 1.1.0
       '@walletconnect/types': 2.23.7(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(db0@0.4.1)
-      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)
+      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)
       valtio: 2.1.7(@types/react@19.2.18)(react@19.2.8)
     optionalDependencies:
       borsh: 0.7.0
@@ -19094,22 +19359,22 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-adapter-wagmi@1.8.23(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(@wagmi/core@3.6.5)(accounts@0.8.10)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(wagmi@3.7.7)(zod@3.25.76)':
+  '@reown/appkit-adapter-wagmi@1.8.23(7a01230251e91ec998358ec6f11782ee)':
     dependencies:
-      '@reown/appkit': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-polyfills': 1.8.23
-      '@reown/appkit-scaffold-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
-      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-scaffold-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
-      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)
+      '@wagmi/core': 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
+      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)
       valtio: 2.1.7(@types/react@19.2.18)(react@19.2.8)
       viem: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      wagmi: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.8))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
+      wagmi: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.8))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
     optionalDependencies:
-      '@wagmi/connectors': 8.0.26(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(accounts@0.8.10)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
+      '@wagmi/connectors': 8.0.26(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(accounts@0.8.10)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -19267,11 +19532,11 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-controllers@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)':
+  '@reown/appkit-controllers@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
-      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)
+      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)
       valtio: 2.1.7(@types/react@19.2.18)(react@19.2.8)
       viem: 2.52.2(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
     transitivePeerDependencies:
@@ -19344,12 +19609,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-pay@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)':
+  '@reown/appkit-pay@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
-      '@reown/appkit-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
-      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
+      '@reown/appkit-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
       lit: 3.3.0
       valtio: 2.1.7(@types/react@19.2.18)(react@19.2.8)
     transitivePeerDependencies:
@@ -19434,13 +19699,13 @@ snapshots:
       - valtio
       - zod
 
-  '@reown/appkit-scaffold-ui@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)':
+  '@reown/appkit-scaffold-ui@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)':
     dependencies:
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
-      '@reown/appkit-pay': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)
-      '@reown/appkit-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
-      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
+      '@reown/appkit-pay': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
+      '@reown/appkit-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       lit: 3.3.0
     transitivePeerDependencies:
@@ -19514,11 +19779,11 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-ui@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)':
+  '@reown/appkit-ui@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
       '@phosphor-icons/webcomponents': 2.1.5
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       lit: 3.3.0
       qrcode: 1.5.3
@@ -19601,16 +19866,16 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-utils@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)':
+  '@reown/appkit-utils@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)':
     dependencies:
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-polyfills': 1.8.23
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@wallet-standard/wallet': 1.1.0
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)
+      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)
       valtio: 2.1.7(@types/react@19.2.18)(react@19.2.8)
       viem: 2.52.2(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
     optionalDependencies:
@@ -19714,17 +19979,17 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)':
+  '@reown/appkit@1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
       '@reown/appkit-common': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
-      '@reown/appkit-pay': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-controllers': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
+      '@reown/appkit-pay': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
       '@reown/appkit-polyfills': 1.8.23
-      '@reown/appkit-scaffold-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
-      '@reown/appkit-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(zod@3.25.76)
-      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-scaffold-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
+      '@reown/appkit-ui': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(react@19.2.8)(utf-8-validate@6.0.6)(zod@3.25.76)
+      '@reown/appkit-utils': 1.8.23(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(fastestsmallesttextencoderdecoder@1.0.22)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(valtio@2.1.7(@types/react@19.2.18)(react@19.2.8))(zod@3.25.76)
       '@reown/appkit-wallet': 1.8.23(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
-      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)
+      '@walletconnect/universal-provider': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)
       bs58: 6.0.0
       semver: 7.7.2
       valtio: 2.1.7(@types/react@19.2.18)(react@19.2.8)
@@ -21371,7 +21636,7 @@ snapshots:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/spl-token-group@0.0.7(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)':
+  '@solana/spl-token-group@0.0.7(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)':
     dependencies:
       '@solana/codecs': 2.0.0-rc.1(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -21379,7 +21644,7 @@ snapshots:
       - fastestsmallesttextencoderdecoder
       - typescript
 
-  '@solana/spl-token-metadata@0.1.6(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)':
+  '@solana/spl-token-metadata@0.1.6(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)':
     dependencies:
       '@solana/codecs': 2.0.0-rc.1(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -21391,8 +21656,8 @@ snapshots:
     dependencies:
       '@solana/buffer-layout': 4.0.1
       '@solana/buffer-layout-utils': 0.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
-      '@solana/spl-token-group': 0.0.7(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
-      '@solana/spl-token-metadata': 0.1.6(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
+      '@solana/spl-token-group': 0.0.7(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
+      '@solana/spl-token-metadata': 0.1.6(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       buffer: 6.0.3
     transitivePeerDependencies:
@@ -21406,8 +21671,8 @@ snapshots:
     dependencies:
       '@solana/buffer-layout': 4.0.1
       '@solana/buffer-layout-utils': 0.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
-      '@solana/spl-token-group': 0.0.7(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
-      '@solana/spl-token-metadata': 0.1.6(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
+      '@solana/spl-token-group': 0.0.7(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
+      '@solana/spl-token-metadata': 0.1.6(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@typescript/typescript6@6.0.2)(fastestsmallesttextencoderdecoder@1.0.22)
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       buffer: 6.0.3
     transitivePeerDependencies:
@@ -21558,7 +21823,7 @@ snapshots:
       - fastestsmallesttextencoderdecoder
     optional: true
 
-  '@solana/wallet-adapter-base@0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))':
+  '@solana/wallet-adapter-base@0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))':
     dependencies:
       '@solana/wallet-standard-features': 1.3.0
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
@@ -21566,9 +21831,9 @@ snapshots:
       '@wallet-standard/features': 1.1.1
       eventemitter3: 5.0.4
 
-  '@solana/wallet-adapter-phantom@0.9.29(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))':
+  '@solana/wallet-adapter-phantom@0.9.29(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))':
     dependencies:
-      '@solana/wallet-adapter-base': 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0))
+      '@solana/wallet-adapter-base': 0.9.27(@solana/web3.js@1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       '@solana/web3.js': 1.98.4(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
 
   '@solana/wallet-standard-chains@1.1.1':
@@ -21610,6 +21875,29 @@ snapshots:
       - utf-8-validate
 
   '@solana/web3.js@1.98.4(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)':
+    dependencies:
+      '@babel/runtime': 7.29.7
+      '@noble/curves': 1.9.2
+      '@noble/hashes': 1.8.0
+      '@solana/buffer-layout': 4.0.1
+      '@solana/codecs-numbers': 2.3.0(typescript@6.0.3)
+      agentkeepalive: 4.6.0
+      bn.js: 5.2.3
+      borsh: 0.7.0
+      bs58: 4.0.1
+      buffer: 6.0.3
+      fast-stable-stringify: 1.0.0
+      jayson: 4.3.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
+      node-fetch: 2.7.0
+      rpc-websockets: 9.3.9
+      superstruct: 2.0.2
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+
+  '@solana/web3.js@1.98.4(typescript@6.0.3)':
     dependencies:
       '@babel/runtime': 7.29.7
       '@noble/curves': 1.9.2
@@ -21688,7 +21976,7 @@ snapshots:
     dependencies:
       '@statoscope/stats': 5.28.1
 
-  '@statoscope/webpack-model@5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)':
+  '@statoscope/webpack-model@5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)':
     dependencies:
       '@statoscope/extensions': 5.28.1
       '@statoscope/helpers': 5.28.1
@@ -21699,7 +21987,7 @@ snapshots:
       '@statoscope/stats-extension-stats-validation-result': 5.28.1
       '@statoscope/types': 5.28.1
       '@types/md5': 2.3.6
-      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
       md5: 2.3.0
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -21716,7 +22004,7 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@statoscope/webpack-plugin@5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))':
+  '@statoscope/webpack-plugin@5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))':
     dependencies:
       '@discoveryjs/json-ext': 0.5.7
       '@statoscope/report-writer': 5.28.1
@@ -21724,14 +22012,14 @@ snapshots:
       '@statoscope/stats-extension-compressed': 5.28.1
       '@statoscope/stats-extension-custom-reports': 5.28.1
       '@statoscope/types': 5.28.1
-      '@statoscope/webpack-model': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
-      '@statoscope/webpack-stats-extension-compressed': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))
-      '@statoscope/webpack-stats-extension-package-info': 5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))
+      '@statoscope/webpack-model': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
+      '@statoscope/webpack-stats-extension-compressed': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))
+      '@statoscope/webpack-stats-extension-package-info': 5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))
       '@statoscope/webpack-ui': 5.29.0
       '@types/node': 22.19.21
-      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
       open: 8.4.2
-      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@rspack/core'
@@ -21748,13 +22036,13 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@statoscope/webpack-stats-extension-compressed@5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))':
+  '@statoscope/webpack-stats-extension-compressed@5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))':
     dependencies:
       '@statoscope/stats': 5.28.1
       '@statoscope/stats-extension-compressed': 5.28.1
-      '@statoscope/webpack-model': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
-      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
-      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      '@statoscope/webpack-model': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
+      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
+      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@swc/core'
@@ -21770,14 +22058,14 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@statoscope/webpack-stats-extension-package-info@5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))':
+  '@statoscope/webpack-stats-extension-package-info@5.29.0(@rspack/core@1.7.11(@swc/helpers@0.5.23))(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))':
     dependencies:
       '@rspack/core': 1.7.11(@swc/helpers@0.5.23)
       '@statoscope/stats': 5.28.1
       '@statoscope/stats-extension-package-info': 5.28.1
-      '@statoscope/webpack-model': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
-      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
-      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      '@statoscope/webpack-model': 5.29.0(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
+      '@types/webpack': 5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
+      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@swc/core'
@@ -22397,11 +22685,11 @@ snapshots:
 
   '@types/web@0.0.354': {}
 
-  '@types/webpack@5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)':
+  '@types/webpack@5.28.5(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)':
     dependencies:
       '@types/node': 22.19.21
       tapable: 2.3.3
-      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@swc/core'
@@ -22769,18 +23057,6 @@ snapshots:
       typescript: '@typescript/typescript6@6.0.2'
     optional: true
 
-  '@wagmi/connectors@8.0.26(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(accounts@0.8.10)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))':
-    dependencies:
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
-      viem: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-    optionalDependencies:
-      '@coinbase/wallet-sdk': 4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@safe-global/safe-apps-provider': 0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@safe-global/safe-apps-sdk': 9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      accounts: 0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(wagmi@3.7.7)
-      typescript: '@typescript/typescript6@6.0.2'
-    optional: true
-
   '@wagmi/connectors@8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(accounts@0.8.10)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))':
     dependencies:
       '@wagmi/core': 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
@@ -22792,17 +23068,6 @@ snapshots:
       accounts: 0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(wagmi@3.7.7)
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@wagmi/connectors@8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(accounts@0.8.10)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))':
-    dependencies:
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
-      viem: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-    optionalDependencies:
-      '@coinbase/wallet-sdk': 4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@safe-global/safe-apps-provider': 0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@safe-global/safe-apps-sdk': 9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      accounts: 0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(wagmi@3.7.7)
-      typescript: '@typescript/typescript6@6.0.2'
-
   '@wagmi/core@3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))':
     dependencies:
       eventemitter3: 5.0.1
@@ -22812,22 +23077,6 @@ snapshots:
     optionalDependencies:
       '@tanstack/query-core': 5.85.9
       accounts: 0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(wagmi@3.7.7)
-      typescript: '@typescript/typescript6@6.0.2'
-    transitivePeerDependencies:
-      - '@types/react'
-      - immer
-      - react
-      - use-sync-external-store
-
-  '@wagmi/core@3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))':
-    dependencies:
-      eventemitter3: 5.0.1
-      mipd: 0.0.7(@typescript/typescript6@6.0.2)
-      viem: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      zustand: 5.0.0(@types/react@19.2.18)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))
-    optionalDependencies:
-      '@tanstack/query-core': 5.85.9
-      accounts: 0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(wagmi@3.7.7)
       typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
       - '@types/react'
@@ -22899,7 +23148,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/core@2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)':
+  '@walletconnect/core@2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
@@ -23101,9 +23350,9 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/sign-client@2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)':
+  '@walletconnect/sign-client@2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
-      '@walletconnect/core': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)
+      '@walletconnect/core': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@walletconnect/events': 1.0.1
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-utils': 1.0.8
@@ -23297,7 +23546,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/universal-provider@2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)':
+  '@walletconnect/universal-provider@2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/jsonrpc-http-connection': 1.0.8
@@ -23306,7 +23555,7 @@ snapshots:
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(db0@0.4.1)
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/sign-client': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(zod@3.25.76)
+      '@walletconnect/sign-client': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(bufferutil@4.1.0)(db0@0.4.1)(utf-8-validate@6.0.6)(zod@3.25.76)
       '@walletconnect/types': 2.23.9(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(db0@0.4.1)
       '@walletconnect/utils': 2.23.9(@typescript/typescript6@6.0.2)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(db0@0.4.1)(zod@3.25.76)
       es-toolkit: 1.44.0
@@ -23584,7 +23833,7 @@ snapshots:
       hono: 4.13.2
       idb-keyval: 6.2.5
       mipd: 0.0.7(@typescript/typescript6@6.0.2)
-      mppx: 0.6.5(@typescript/typescript6@6.0.2)(hono@4.13.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
+      mppx: 0.6.5(@typescript/typescript6@6.0.2)(hono@4.13.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
       ox: 0.14.29(@typescript/typescript6@6.0.2)(zod@4.4.3)
       webauthx: 0.1.2(@typescript/typescript6@6.0.2)(zod@4.4.3)
       zod: 4.4.3
@@ -23594,30 +23843,6 @@ snapshots:
       react: 19.2.8
       viem: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
       wagmi: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.8))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76))
-    transitivePeerDependencies:
-      - '@modelcontextprotocol/sdk'
-      - '@types/react'
-      - elysia
-      - express
-      - immer
-      - typescript
-      - use-sync-external-store
-
-  accounts@0.8.10(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(wagmi@3.7.7):
-    dependencies:
-      hono: 4.13.2
-      idb-keyval: 6.2.5
-      mipd: 0.0.7(@typescript/typescript6@6.0.2)
-      mppx: 0.6.5(@typescript/typescript6@6.0.2)(hono@4.13.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
-      ox: 0.14.29(@typescript/typescript6@6.0.2)(zod@4.4.3)
-      webauthx: 0.1.2(@typescript/typescript6@6.0.2)(zod@4.4.3)
-      zod: 4.4.3
-      zustand: 5.0.14(@types/react@19.2.18)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))
-    optionalDependencies:
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
-      react: 19.2.8
-      viem: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-      wagmi: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.8))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
       - '@types/react'
@@ -24962,6 +25187,35 @@ snapshots:
       '@esbuild/win32-ia32': 0.28.1
       '@esbuild/win32-x64': 0.28.1
 
+  esbuild@0.28.2:
+    optionalDependencies:
+      '@esbuild/aix-ppc64': 0.28.2
+      '@esbuild/android-arm': 0.28.2
+      '@esbuild/android-arm64': 0.28.2
+      '@esbuild/android-x64': 0.28.2
+      '@esbuild/darwin-arm64': 0.28.2
+      '@esbuild/darwin-x64': 0.28.2
+      '@esbuild/freebsd-arm64': 0.28.2
+      '@esbuild/freebsd-x64': 0.28.2
+      '@esbuild/linux-arm': 0.28.2
+      '@esbuild/linux-arm64': 0.28.2
+      '@esbuild/linux-ia32': 0.28.2
+      '@esbuild/linux-loong64': 0.28.2
+      '@esbuild/linux-mips64el': 0.28.2
+      '@esbuild/linux-ppc64': 0.28.2
+      '@esbuild/linux-riscv64': 0.28.2
+      '@esbuild/linux-s390x': 0.28.2
+      '@esbuild/linux-x64': 0.28.2
+      '@esbuild/netbsd-arm64': 0.28.2
+      '@esbuild/netbsd-x64': 0.28.2
+      '@esbuild/openbsd-arm64': 0.28.2
+      '@esbuild/openbsd-x64': 0.28.2
+      '@esbuild/openharmony-arm64': 0.28.2
+      '@esbuild/sunos-x64': 0.28.2
+      '@esbuild/win32-arm64': 0.28.2
+      '@esbuild/win32-ia32': 0.28.2
+      '@esbuild/win32-x64': 0.28.2
+
   escalade@3.2.0: {}
 
   escape-html@1.0.3: {}
@@ -26068,7 +26322,7 @@ snapshots:
 
   isomorphic.js@0.2.5: {}
 
-  isows@1.0.7(ws@8.21.3(bufferutil@4.1.0)):
+  isows@1.0.7(ws@8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)):
     dependencies:
       ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
 
@@ -26915,7 +27169,7 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
-  mppx@0.6.5(@typescript/typescript6@6.0.2)(hono@4.13.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76)):
+  mppx@0.6.5(@typescript/typescript6@6.0.2)(hono@4.13.2)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)):
     dependencies:
       incur: 0.3.25
       ox: 0.14.15(@typescript/typescript6@6.0.2)(zod@4.4.3)
@@ -28962,16 +29216,16 @@ snapshots:
 
   tapable@2.3.3: {}
 
-  terser-webpack-plugin@5.6.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)):
+  terser-webpack-plugin@5.6.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.3.3
       terser: 5.48.0
-      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)
+      webpack: 5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)
     optionalDependencies:
       '@swc/core': 1.15.41(@swc/helpers@0.5.23)
-      esbuild: 0.28.1
+      esbuild: 0.28.2
       lightningcss: 1.32.0
       postcss: 8.5.28
 
@@ -29584,7 +29838,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(@typescript/typescript6@6.0.2)(zod@3.22.4)
-      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0))
+      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       ox: 0.14.29(@typescript/typescript6@6.0.2)(zod@3.22.4)
       ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     optionalDependencies:
@@ -29601,7 +29855,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(@typescript/typescript6@6.0.2)(zod@3.25.76)
-      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0))
+      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       ox: 0.14.29(@typescript/typescript6@6.0.2)(zod@3.25.76)
       ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     optionalDependencies:
@@ -29618,7 +29872,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(@typescript/typescript6@6.0.2)(zod@4.4.3)
-      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0))
+      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       ox: 0.14.29(@typescript/typescript6@6.0.2)(zod@4.4.3)
       ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     optionalDependencies:
@@ -29635,7 +29889,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@7.0.2)(zod@4.4.3)
-      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0))
+      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       ox: 0.14.29(typescript@7.0.2)(zod@4.4.3)
       ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     optionalDependencies:
@@ -29652,7 +29906,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(@typescript/typescript6@6.0.2)(zod@3.25.76)
-      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0))
+      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       ox: 0.14.44(@typescript/typescript6@6.0.2)(zod@3.25.76)
       ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     optionalDependencies:
@@ -29669,7 +29923,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@6.0.3)(zod@4.4.3)
-      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0))
+      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       ox: 0.14.44(typescript@6.0.3)(zod@4.4.3)
       ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     optionalDependencies:
@@ -29686,17 +29940,6 @@ snapshots:
       vite: 7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)
     transitivePeerDependencies:
       - rollup
-
-  vite-plugin-svgr@4.5.0(@typescript/typescript6@6.0.2)(rollup@4.62.4)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)):
-    dependencies:
-      '@rollup/pluginutils': 5.4.0(rollup@4.62.4)
-      '@svgr/core': 8.1.0(@typescript/typescript6@6.0.2)
-      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(@typescript/typescript6@6.0.2))
-      vite: 7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)
-    transitivePeerDependencies:
-      - rollup
-      - supports-color
-      - typescript
 
   vite-plugin-svgr@4.5.0(@typescript/typescript6@6.0.2)(rollup@4.62.5)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)):
     dependencies:
@@ -29784,7 +30027,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitest@4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)):
+  vitest@4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.11
       '@vitest/mocker': 4.1.11(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
@@ -29841,28 +30084,6 @@ snapshots:
       - accounts
       - immer
 
-  wagmi@3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.8))(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76)):
-    dependencies:
-      '@tanstack/react-query': 5.85.9(react@19.2.8)
-      '@wagmi/connectors': 8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(immer@10.2.0)(preact-render-to-string@5.2.6)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(zod@3.25.76))(@safe-global/safe-apps-provider@0.18.6(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@safe-global/safe-apps-sdk@9.1.0(patch_hash=7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))(@typescript/typescript6@6.0.2)(@wagmi/core@3.6.5)(accounts@0.8.10)(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))(viem@2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@3.25.76))
-      react: 19.2.8
-      use-sync-external-store: 1.5.0(react@19.2.8)
-      viem: 2.56.3(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
-    optionalDependencies:
-      typescript: '@typescript/typescript6@6.0.2'
-    transitivePeerDependencies:
-      - '@base-org/account'
-      - '@coinbase/wallet-sdk'
-      - '@metamask/connect-evm'
-      - '@safe-global/safe-apps-provider'
-      - '@safe-global/safe-apps-sdk'
-      - '@tanstack/query-core'
-      - '@types/react'
-      - '@walletconnect/ethereum-provider'
-      - accounts
-      - immer
-
   walk-up-path@4.0.0: {}
 
   watchpack@2.5.2:
@@ -29886,7 +30107,7 @@ snapshots:
 
   webidl-conversions@8.0.1: {}
 
-  webpack-bundle-analyzer@4.10.1(bufferutil@4.1.0):
+  webpack-bundle-analyzer@4.10.1(bufferutil@4.1.0)(utf-8-validate@6.0.6):
     dependencies:
       '@discoveryjs/json-ext': 0.5.7
       acorn: 8.18.0
@@ -29909,7 +30130,7 @@ snapshots:
 
   webpack-virtual-modules@0.6.2: {}
 
-  webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28):
+  webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28):
     dependencies:
       '@types/estree': 1.0.9
       '@types/json-schema': 7.0.15
@@ -29931,7 +30152,7 @@ snapshots:
       neo-async: 2.6.2
       schema-utils: 4.3.3
       tapable: 2.3.3
-      terser-webpack-plugin: 5.6.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.1)(lightningcss@1.32.0)(postcss@8.5.28))
+      terser-webpack-plugin: 5.6.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.28.2)(lightningcss@1.32.0)(postcss@8.5.28))
       watchpack: 2.5.2
       webpack-sources: 3.5.0
     transitivePeerDependencies:
@@ -30370,7 +30591,7 @@ time:
   dompurify@3.4.15: '2026-09-06T11:39:57.312Z'
   dotenv@16.6.1: '2025-06-27T16:45:01.088Z'
   emoji-picker-react@4.19.4: '2026-09-01T21:36:33.185Z'
-  esbuild@0.28.1: '2026-06-11T22:47:05.085Z'
+  esbuild@0.28.2: '2026-08-08T20:00:55.454Z'
   eslint-config-next@16.2.12: '2026-07-25T20:45:14.519Z'
   eslint-config-next@16.3.1: '2026-08-13T22:35:19.167Z'
   eslint-import-resolver-typescript@3.10.1: '2025-04-21T07:13:52.857Z'
@@ -30421,6 +30642,7 @@ time:
   pino@10.1.1: '2026-01-09T18:24:49.278Z'
   plyr-react@5.3.0: '2023-06-12T22:50:21.153Z'
   pofile@1.1.4: '2022-12-14T14:50:42.659Z'
+  postcss@8.5.28: '2026-09-03T15:13:59.819Z'
   prettier-plugin-tailwindcss@0.8.1: '2026-07-15T11:40:28.072Z'
   prettier@3.8.5: '2026-06-26T12:58:13.266Z'
   punycode@2.3.1: '2023-10-30T18:28:32.512Z'

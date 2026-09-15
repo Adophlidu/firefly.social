@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/wallet
 
 Total packages: 2100
-Packages with multiple versions: 291
+Packages with multiple versions: 292
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -24,32 +24,32 @@ Packages with Multiple Versions
  @emnapi/core@1.10.0,1.11.2,1.11.3
  @emnapi/runtime@1.10.0,1.11.2,1.11.3,2.0.0-alpha.3
  @emnapi/wasi-threads@1.2.1,1.2.2,1.2.3
- @esbuild/aix-ppc64@0.25.12,0.27.3,0.28.1
- @esbuild/android-arm@0.25.12,0.27.3,0.28.1
- @esbuild/android-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/android-x64@0.25.12,0.27.3,0.28.1
- @esbuild/darwin-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/darwin-x64@0.25.12,0.27.3,0.28.1
- @esbuild/freebsd-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/freebsd-x64@0.25.12,0.27.3,0.28.1
- @esbuild/linux-arm@0.25.12,0.27.3,0.28.1
- @esbuild/linux-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/linux-ia32@0.25.12,0.27.3,0.28.1
- @esbuild/linux-loong64@0.25.12,0.27.3,0.28.1
- @esbuild/linux-mips64el@0.25.12,0.27.3,0.28.1
- @esbuild/linux-ppc64@0.25.12,0.27.3,0.28.1
- @esbuild/linux-riscv64@0.25.12,0.27.3,0.28.1
- @esbuild/linux-s390x@0.25.12,0.27.3,0.28.1
- @esbuild/linux-x64@0.25.12,0.27.3,0.28.1
- @esbuild/netbsd-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/netbsd-x64@0.25.12,0.27.3,0.28.1
- @esbuild/openbsd-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/openbsd-x64@0.25.12,0.27.3,0.28.1
- @esbuild/openharmony-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/sunos-x64@0.25.12,0.27.3,0.28.1
- @esbuild/win32-arm64@0.25.12,0.27.3,0.28.1
- @esbuild/win32-ia32@0.25.12,0.27.3,0.28.1
- @esbuild/win32-x64@0.25.12,0.27.3,0.28.1
+ @esbuild/aix-ppc64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/android-arm@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/android-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/android-x64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/darwin-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/darwin-x64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/freebsd-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/freebsd-x64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-arm@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-ia32@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-loong64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-mips64el@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-ppc64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-riscv64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-s390x@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/linux-x64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/netbsd-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/netbsd-x64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/openbsd-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/openbsd-x64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/openharmony-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/sunos-x64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/win32-arm64@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/win32-ia32@0.25.12,0.27.3,0.28.1,0.28.2
+ @esbuild/win32-x64@0.25.12,0.27.3,0.28.1,0.28.2
  @eslint-community/eslint-utils@4.10.1,4.9.1
  @jridgewell/trace-mapping@0.3.31,0.3.9
  @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.3
@@ -209,7 +209,7 @@ Packages with Multiple Versions
  domutils@3.2.2,4.0.2
  emoji-regex@10.6.0,8.0.0,9.2.2
  entities@4.5.0,7.0.1,8.0.0
- esbuild@0.25.12,0.27.3,0.28.1
+ esbuild@0.25.12,0.27.3,0.28.1,0.28.2
  escape-string-regexp@1.0.5,4.0.0,5.0.0
 *eslint-config-next@16.2.12,16.3.1
 *eslint-plugin-react-hooks@5.2.0,7.1.1
@@ -259,6 +259,7 @@ Packages with Multiple Versions
  p-locate@4.1.0,5.0.0
  pako@0.2.9,1.0.11,2.1.0
  picomatch@4.0.4,4.0.5,4.0.7
+*postcss@8.5.26,8.5.28
  pretty-format@27.5.1,29.7.0,3.8.0
 *punycode@1.4.1,2.3.1
  react-is@16.13.1,17.0.2,18.3.1
@@ -1007,7 +1008,7 @@ Packages with Single Version
  @tanstack/virtual-core@3.17.0
  @tanstack/virtual-file-routes@1.162.0
  @testing-library/dom@10.4.1
- @testing-library/react@16.3.2
+ @testing-library/react@16.3.3
  @tippyjs/react@4.2.6
  @toon-format/toon@2.3.1
  @turbo/darwin-64@2.9.18
@@ -1805,7 +1806,6 @@ Packages with Single Version
  pngjs@5.0.0
  pofile@1.1.4
  possible-typed-array-names@1.1.0
-*postcss@8.5.26
  postcss-import@15.1.0
  postcss-js@4.1.0
  postcss-load-config@6.0.1
