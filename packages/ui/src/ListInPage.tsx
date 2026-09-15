@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
 
+import { Loading } from '#/Loading.js';
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/NoResultsFallback.js';
 import { VirtualList, type VirtualListProps } from '#/VirtualList.js';
 import { VirtualListFooter } from '#/VirtualListFooter.js';
@@ -97,6 +98,11 @@ export function ListInPage<T = unknown, C = unknown>({
     }
 
     if (noResultsFallbackRequired && !data.length) {
+        // An empty list that is still fetching is not a settled "no results" state —
+        // otherwise RSC partial seeds flash the empty message before the client refill.
+        if (isFetching) {
+            return <Loading />;
+        }
         return (
             <NoResultsFallback
                 {...NoResultsFallbackProps}

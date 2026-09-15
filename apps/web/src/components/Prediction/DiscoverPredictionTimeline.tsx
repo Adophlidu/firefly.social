@@ -2,6 +2,7 @@
 
 import { AsyncStatus, PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
@@ -34,6 +35,11 @@ export function DiscoverPredictionTimelineFallback({
     initialFeedSeed?: HomeFeedSeed<DiscoverPredictionInitialData>;
 }) {
     const activities = initialFeedSeed?.data.pages.flatMap((page) => page.data).slice(0, SSR_LIST_LIMIT) ?? [];
+
+    // Timeout seeds are empty by design so the client can refill — show a spinner, not "no data".
+    if (!activities.length && initialFeedSeed?.status === 'partial') {
+        return <Loading />;
+    }
 
     return (
         <StaticListInPage
@@ -131,9 +137,18 @@ export function DiscoverPredictionTimeline({
             initialFeedSeed || fireflyAccountId
                 ? { rscSeededByProp: !!initialFeedSeed, viewerScoped: !!fireflyAccountId }
                 : undefined,
-        staleTime: fireflyAccountId ? Infinity : initialFeedSeed?.status === 'partial' ? 10_000 : 60_000,
+        // Partial empty seeds must refetch immediately; a non-zero staleTime left the
+        // empty message on screen for the full freshness window.
+        staleTime: fireflyAccountId ? Infinity : initialFeedSeed?.status === 'partial' ? 0 : 60_000,
     });
-    const visibleQueryResult = viewerRefresh.isRefreshing ? { ...queryResult, hasNextPage: false } : queryResult;
+    const awaitingPartialRefetch =
+        initialFeedSeed?.status === 'partial' && queryResult.data.length === 0 && !queryResult.isFetchedAfterMount;
+    const awaitingViewerRefresh = viewerRefresh.isRefreshing && queryResult.data.length === 0;
+    const visibleQueryResult = {
+        ...queryResult,
+        hasNextPage: viewerRefresh.isRefreshing ? false : queryResult.hasNextPage,
+        isFetching: queryResult.isFetching || awaitingPartialRefetch || awaitingViewerRefresh,
+    };
 
     return (
         <ListInPage

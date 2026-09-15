@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 const {
     getDiscoverBetsFeed,
     listInPage,
+    loading,
     predictionActivityItem,
     state,
     useHomeFeedInitialData,
@@ -15,6 +16,7 @@ const {
 } = vi.hoisted(() => ({
     getDiscoverBetsFeed: vi.fn(),
     listInPage: vi.fn(),
+    loading: vi.fn(() => null),
     predictionActivityItem: vi.fn(),
     state: {
         mounted: false,
@@ -23,10 +25,11 @@ const {
     },
     useHomeFeedInitialData: vi.fn(({ initialData }) => (initialData ? { initialData, initialDataUpdatedAt: 42 } : {})),
     usePersonalizedFeedReconciliation: vi.fn(() => state.refresh),
-    useSuspenseInfiniteQuery: vi.fn(() => ({ data: [] })),
+    useSuspenseInfiniteQuery: vi.fn(() => ({ data: [], isFetchedAfterMount: false, isFetching: false })),
 }));
 
 vi.mock('@dimensiondev/hooks/useMounted', () => ({ useMounted: () => state.mounted }));
+vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: loading }));
 vi.mock('@tanstack/react-query', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@tanstack/react-query')>()),
     useSuspenseInfiniteQuery,
@@ -115,6 +118,31 @@ describe('DiscoverPredictionTimeline', () => {
             staleTime: 60_000,
         });
         expect(getDiscoverBetsFeed).not.toHaveBeenCalled();
+    });
+
+    test('shows a loading state for an empty partial seed instead of the no-results fallback', () => {
+        renderToStaticMarkup(
+            createElement(DiscoverPredictionTimelineFallback, {
+                initialFeedSeed: { data: initialData, status: 'partial' },
+            }),
+        );
+
+        expect(loading).toHaveBeenCalled();
+        expect(listInPage).not.toHaveBeenCalled();
+    });
+
+    test('refetches a partial seed immediately and marks the empty list as fetching', () => {
+        renderToStaticMarkup(
+            createElement(DiscoverPredictionTimeline, {
+                initialFeedSeed: { data: initialData, status: 'partial' },
+            }),
+        );
+
+        expect(getQueryOptions().staleTime).toBe(0);
+        expect(listInPage.mock.calls[0]?.[0].queryResult).toMatchObject({
+            data: [],
+            isFetching: true,
+        });
     });
 
     test('keeps pagination anonymous until the personalized first page is reconciled', async () => {
