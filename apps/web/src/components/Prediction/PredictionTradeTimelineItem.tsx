@@ -28,7 +28,15 @@ interface PredictionTradeTimelineItemProps {
 export function PredictionTradeTimelineItem({ trade, platform, eventSlug }: PredictionTradeTimelineItemProps) {
     const walletAddress = trade.proxyWallet || trade.wallet;
     const addressName = formatAddress(walletAddress, 4);
-    const betsProfileUrl = RouteResolver.betsProfile(walletAddress, { platform });
+    const { displayName, avatarUrl, source } = resolveBetActivityTraderInfo(trade);
+    const handle = trade.displayInfo?.handle;
+    // Prefer the linked social identity from displayInfo: the wallet-keyed profile page
+    // looks up the EOA by proxy wallet address, which can fail to resolve and lose the
+    // social identity that's already known here.
+    const betsProfileUrl =
+        isSocialSource(source) && handle
+            ? RouteResolver.profile({ source, handle })
+            : RouteResolver.betsProfile(walletAddress, { platform });
 
     const handleProfileClick = () => {
         if (!eventSlug || !walletAddress) return;
@@ -41,7 +49,6 @@ export function PredictionTradeTimelineItem({ trade, platform, eventSlug }: Pred
     const marketTitle =
         platform === PredictionPlatform.Polymarket ? trade.rawData?.groupItemTitle || trade.title : trade.title;
     const usdValue = multipliedBy(trade.size, trade.price).toNumber();
-    const { displayName, avatarUrl, source } = resolveBetActivityTraderInfo(trade);
 
     return (
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">
