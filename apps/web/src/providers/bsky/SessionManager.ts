@@ -8,6 +8,8 @@ import { EVENT_FIREFLY_SESSION_EXPIRED } from '#/constants/event.js';
 import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
+import { waitWithAbortSignal } from '#/helpers/waitWithAbortSignal.js';
+import { BskyErrorCode } from '#/providers/bsky/bskyEnums.js';
 import { getPdsServiceUrlFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
 import { isErrorResponse } from '#/providers/bsky/isErrorResponse.js';
 import { refreshBskySession } from '#/providers/bsky/refreshBskySession.js';
@@ -49,8 +51,9 @@ export class SessionManager {
     }
 
     async fetchHandler(url: string, init?: RequestInit): Promise<Response> {
+        init?.signal?.throwIfAborted();
         if (this.refreshSessionPromise && !isServer) {
-            await this.refreshSessionPromise;
+            await waitWithAbortSignal(this.refreshSessionPromise, init?.signal);
         }
 
         const initialUri = new URL(url, this.dispatchUrl);
@@ -66,13 +69,19 @@ export class SessionManager {
         const refreshJwt = getSessionFromStorage(SessionType.Bsky)?.sessionPayload?.refreshJwt;
         if (!refreshJwt) return initialRes;
 
-        const isExpiredError = await isErrorResponse(initialRes, [400], ['ExpiredToken']);
+        const isExpiredError = await isErrorResponse(initialRes, [400], [BskyErrorCode.ExpiredToken]);
         if (!isExpiredError) return initialRes;
+
+        init?.signal?.throwIfAborted();
 
         // try refresh session and fetch again
         try {
-            await this.refreshSession();
+            await waitWithAbortSignal(this.refreshSession(), init?.signal);
         } catch (err) {
+            if (init?.signal?.aborted) {
+                await initialRes.body?.cancel().catch(() => undefined);
+                init.signal.throwIfAborted();
+            }
             if (err instanceof SessionExpiredError) {
                 dispatchCustomEvent(EVENT_FIREFLY_SESSION_EXPIRED, { source: Source.Bsky });
                 throw err;
@@ -87,9 +96,7 @@ export class SessionManager {
             return initialRes;
         }
 
-        if (init?.signal?.aborted) {
-            return initialRes;
-        }
+        init?.signal?.throwIfAborted();
 
         // The stream was already consumed, cannot retry the request
         if (ReadableStream && init?.body instanceof ReadableStream) {

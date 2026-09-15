@@ -1,12 +1,12 @@
-import { Agent } from '@atproto/api';
-
+import { BskyClient } from '#/providers/bsky/BskyClient.js';
 import { SessionManager } from '#/providers/bsky/SessionManager.js';
 
 export function createBskyPublicAgent(serviceUrl: string | URL) {
-    return new Agent(serviceUrl);
+    return new BskyClient({
+        fetchHandler: (url, init) => globalThis.fetch(new URL(url, serviceUrl), init),
+    });
 }
 
-// ! This agent is based on profile store
 export function createBskySessionAgent() {
-    return new Agent(new SessionManager());
+    return new BskyClient(new SessionManager());
 }

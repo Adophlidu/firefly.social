@@ -1,3 +1,5 @@
+import { BskyType } from '#/providers/bsky/bskyEnums.js';
+
 class AtUri {
     constructor(
         public did: string,
@@ -20,7 +22,7 @@ class AtUri {
 
 export class PostAtUri extends AtUri {
     constructor(did: string, cid: string) {
-        super(did, 'app.bsky.feed.post', cid);
+        super(did, BskyType.FeedPost, cid);
     }
 
     static from(uri: string) {
@@ -38,7 +40,7 @@ export class PostAtUri extends AtUri {
 
 export class ChannelAtUri extends AtUri {
     constructor(did: string, cid: string) {
-        super(did, 'app.bsky.feed.generator', cid);
+        super(did, BskyType.FeedGenerator, cid);
     }
 
     static from(uri: string) {

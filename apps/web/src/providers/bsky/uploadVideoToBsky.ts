@@ -9,6 +9,7 @@ import urlcat from 'urlcat';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { resolveExtFromMimeType } from '#/helpers/resolveExtFromMimeType.js';
+import { BskyMethod } from '#/providers/bsky/bskyEnums.js';
 import { getPdsServiceUrlFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
@@ -68,12 +69,12 @@ async function checkUploadLimits(file: File, signal?: AbortSignal) {
     const getLimitsAuthToken = await getServiceAuthToken(
         {
             aud: 'did:web:video.bsky.app',
-            lxm: 'app.bsky.video.getUploadLimits',
+            lxm: BskyMethod.VideoGetUploadLimits,
         },
         signal,
     );
     const limits = await fetchJson<UploadLimits>(
-        urlcat(BSKY_VIDEO_ENDPOINT, '/app.bsky.video.getUploadLimits'),
+        urlcat(BSKY_VIDEO_ENDPOINT, `/${BskyMethod.VideoGetUploadLimits}`),
         {
             headers: { Authorization: `Bearer ${getLimitsAuthToken}` },
             signal,
@@ -95,13 +96,13 @@ async function checkUploadLimits(file: File, signal?: AbortSignal) {
 async function setupUploadJob(profileId: string, file: File, signal?: AbortSignal) {
     const uploadAuthToken = await getServiceAuthToken(
         {
-            lxm: 'com.atproto.repo.uploadBlob',
+            lxm: BskyMethod.RepoUploadBlob,
             exp: Date.now() / 1000 + 60 * 30, // 30 minutes
         },
         signal,
     );
     const job = await fetchJson<UploadJob>(
-        urlcat(BSKY_VIDEO_ENDPOINT, '/app.bsky.video.uploadVideo', {
+        urlcat(BSKY_VIDEO_ENDPOINT, `/${BskyMethod.VideoUploadVideo}`, {
             did: profileId,
             name: `${crypto.randomUUID()}.${resolveExtFromMimeType(file.type as FileMimeType)}`,
         }),
@@ -132,7 +133,7 @@ async function waitForJobCompletion(jobId: string, signal?: AbortSignal) {
 
     while (retryCount > 0) {
         const { jobStatus } = await fetchJson<UploadJobStatus>(
-            urlcat(BSKY_VIDEO_ENDPOINT, '/app.bsky.video.getJobStatus', { jobId }),
+            urlcat(BSKY_VIDEO_ENDPOINT, `/${BskyMethod.VideoGetJobStatus}`, { jobId }),
             { signal },
         );
         if (jobStatus.state === 'JOB_STATE_FAILED') {

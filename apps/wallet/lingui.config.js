@@ -1,4 +1,4 @@
-import { formatter } from '@lingui/format-po';
+import { formatter } from '@lingui/format-po-gettext';
 
 const locales = ['en', 'es', 'ko', 'ja', 'zh-Hans', 'zh-Hant'];
 

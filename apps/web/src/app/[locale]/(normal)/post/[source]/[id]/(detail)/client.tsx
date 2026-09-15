@@ -19,7 +19,6 @@ import { getPostDetailQuery, getPostThreadQuery } from '#/app/[locale]/(normal)/
 import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';
 import { PostStatistics } from '#/components/Actions/PostStatistics.js';
 import { QuickReply } from '#/components/Actions/QuickReply.js';
-import { CommentList } from '#/components/Comments/index.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { NotFound } from '#/components/NotFound.js';
@@ -29,12 +28,18 @@ import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { TweetUnavailableError } from '#/constants/error.js';
+import { dynamic } from '#/esm/dynamic.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
 import { clearPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { resolvePostDetailAllPosts } from '#/helpers/resolvePostDetailAllPosts.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { getPostById } from '#/services/getPostById.js';
+
+const CommentList = dynamic(
+    () => import('#/components/Comments/index.js').then((module) => ({ default: module.CommentList })),
+    { ssr: false },
+);
 
 interface Props {
     id: string;
@@ -182,7 +187,7 @@ export function PageDetail({ id: postId, source, initialPost }: Props) {
                 </>
             )}
             <Section title="Post Comments">
-                <NoSSR>
+                <NoSSR mode="mounted">
                     <ErrorBoundary>
                         <Suspense
                             fallback={

@@ -112,11 +112,11 @@ class BskySocialMedia implements Provider {
     async deletePost(postId: string): Promise<boolean> {
         return deleteBskyPost(postId);
     }
-    async mirrorPost(postId: string, authorId?: number): Promise<string> {
-        return mirrorBskyPost(postId, authorId);
+    async mirrorPost(postId: string): Promise<string> {
+        return mirrorBskyPost(postId);
     }
-    async unmirrorPost(postId: string, authorId?: number): Promise<void> {
-        await unmirrorBskyPost(postId, authorId);
+    async unmirrorPost(postId: string): Promise<void> {
+        await unmirrorBskyPost(postId);
     }
     async quotePost(
         postId: string,

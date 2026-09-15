@@ -1,8 +1,11 @@
-import { type $Typed, type AppBskyFeedThreadgate, ComAtprotoRepoApplyWrites, RichText } from '@atproto/api';
+import type { $Typed, AppBskyFeedThreadgate, ComAtprotoRepoApplyWrites } from '@atproto/api';
 import { BskyEmbedType, PostType, RestrictionType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { compact, first } from 'lodash-es';
 
+import { BskyType } from '#/providers/bsky/bskyEnums.js';
+import { BskyRichText as RichText } from '#/providers/bsky/BskyRichText.js';
+import { isBsky } from '#/providers/bsky/bskyTypes.js';
 import { resolveBskyEmbed } from '#/providers/bsky/resolveBskyEmbed.js';
 import { retryOnBskyWhenNetworkError } from '#/providers/bsky/retryOnBskyWhenNetworkError.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
@@ -23,11 +26,11 @@ function resolveRestriction(
         restrictions.map((restriction) => {
             switch (restriction) {
                 case RestrictionType.MentionedProfiles:
-                    return { $type: 'app.bsky.feed.threadgate#mentionRule' };
+                    return { $type: BskyType.FeedThreadgateMentionRule };
                 case RestrictionType.OnlyPeopleYouFollow:
-                    return { $type: 'app.bsky.feed.threadgate#followingRule' };
+                    return { $type: BskyType.FeedThreadgateFollowingRule };
                 case RestrictionType.YouFollower:
-                    return { $type: 'app.bsky.feed.threadgate#followerRule' };
+                    return { $type: BskyType.FeedThreadgateFollowerRule };
                 case RestrictionType.Everyone:
                 case RestrictionType.Nobody:
                     return null;
@@ -104,16 +107,16 @@ async function publishOnce(
     const text = post.metadata.content?.content;
     const richText = text ? new RichText({ text }) : undefined;
     if (richText) {
-        await richText.detectFacets(bskySessionHolder.agent);
+        await richText.detectFacets(bskySessionHolder.agent, signal);
     }
 
     const writes: Array<$Typed<ComAtprotoRepoApplyWrites.Create>> = [
         {
-            $type: 'com.atproto.repo.applyWrites#create',
-            collection: 'app.bsky.feed.post',
+            $type: BskyType.RepoWriteCreate,
+            collection: BskyType.FeedPost,
             rkey,
             value: {
-                $type: 'app.bsky.feed.post',
+                $type: BskyType.FeedPost,
                 createdAt: new Date().toISOString(),
                 text: richText ? richText.text : (text ?? ''),
                 facets: richText ? richText.facets : undefined,
@@ -134,7 +137,7 @@ async function publishOnce(
                 langs: options?.langs?.length ? options.langs.slice(0, 3) : [],
                 labels: options?.labels?.length
                     ? {
-                          $type: 'com.atproto.label.defs#selfLabels',
+                          $type: BskyType.SelfLabels,
                           values: options.labels.map((label) => ({ val: label })),
                       }
                     : undefined,
@@ -144,11 +147,11 @@ async function publishOnce(
 
     if (post.type !== PostType.Comment && post.restrictions?.some((x) => x !== RestrictionType.Everyone)) {
         writes.push({
-            $type: 'com.atproto.repo.applyWrites#create',
-            collection: 'app.bsky.feed.threadgate',
+            $type: BskyType.RepoWriteCreate,
+            collection: BskyType.FeedThreadgate,
             rkey,
             value: {
-                $type: 'app.bsky.feed.threadgate',
+                $type: BskyType.FeedThreadgate,
                 post: uri,
                 createdAt: new Date().toISOString(),
                 allow: resolveRestriction(post.restrictions),
@@ -159,15 +162,15 @@ async function publishOnce(
 
     if (post.type !== PostType.Comment && options?.disableQuote) {
         writes.push({
-            $type: 'com.atproto.repo.applyWrites#create',
-            collection: 'app.bsky.feed.postgate',
+            $type: BskyType.RepoWriteCreate,
+            collection: BskyType.FeedPostgate,
             rkey,
             value: {
-                $type: 'app.bsky.feed.postgate',
+                $type: BskyType.FeedPostgate,
                 createdAt: new Date().toISOString(),
                 post: uri,
                 detachedEmbeddingUris: [],
-                embeddingRules: [{ $type: 'app.bsky.feed.postgate#disableRule' }],
+                embeddingRules: [{ $type: BskyType.PostgateDisableRule }],
             },
         });
     }
@@ -181,7 +184,7 @@ async function publishOnce(
         { signal },
     );
     const postData = first(result.data?.results);
-    if (!result.success || !postData || !ComAtprotoRepoApplyWrites.isCreateResult(postData)) {
+    if (!result.success || !postData || !isBsky.repoWriteCreateResult(postData)) {
         throw new Error('Failed to publish post to Bsky');
     }
 

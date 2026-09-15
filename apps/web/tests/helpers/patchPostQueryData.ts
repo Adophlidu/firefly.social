@@ -39,6 +39,39 @@ afterEach(() => {
 });
 
 describe('patchPostQueryData', () => {
+    it('increments and reverses interaction counts once in detail and action caches', () => {
+        const keys = [
+            [Source.Bsky, 'post-detail', 'target'],
+            [Source.Bsky, 'post-detail', 'actions', 'target', false],
+        ];
+        for (const key of keys) {
+            queryClient.setQueryData(key, createPost('target', { source: Source.Bsky }));
+        }
+
+        const unrelatedKey = [Source.Bsky, 'post-detail', 'other'];
+        queryClient.setQueryData(unrelatedKey, createPost('other', { source: Source.Bsky }));
+
+        for (const delta of [1, -1]) {
+            patchPostQueryData(Source.Bsky, 'target', (draft) => {
+                draft.stats = {
+                    comments: 0,
+                    reactions: (draft.stats?.reactions ?? 0) + delta,
+                    mirrors: (draft.stats?.mirrors ?? 0) + delta,
+                };
+            });
+
+            for (const key of keys) {
+                expect(queryClient.getQueryData<Post>(key)?.stats).toEqual({
+                    comments: 0,
+                    reactions: delta === 1 ? 1 : 0,
+                    mirrors: delta === 1 ? 1 : 0,
+                });
+            }
+        }
+
+        expect(queryClient.getQueryData<Post>(unrelatedKey)?.stats).toBeUndefined();
+    });
+
     it('patches posts with missing child relations without throwing', () => {
         queryClient.setQueryData([Source.Twitter, 'post-detail', 'root-post'], createPost('root-post'));
 

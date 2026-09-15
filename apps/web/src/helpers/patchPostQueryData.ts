@@ -66,13 +66,6 @@ export function patchPostQueryData(source: Source, postId: Matcher, patcher: Pat
         });
     });
 
-    queryClient.setQueriesData<Post>({ queryKey: [source, 'post-detail', 'actions'] }, (old) => {
-        if (!old) return old;
-        return produce(old, (draft) => {
-            patchPostTree(draft, matcher, patcher, createVisited());
-        });
-    });
-
     updateQueryForPosts(source, (posts) => {
         const visited = createVisited();
         for (const post of posts) {

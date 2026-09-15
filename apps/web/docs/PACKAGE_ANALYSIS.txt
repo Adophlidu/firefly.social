@@ -1998,7 +1998,7 @@ Packages with Single Version
  tinyglobby@0.2.17
  tinyrainbow@3.1.1
  tippy.js@6.3.7
- tlds@1.261.0
+*tlds@1.261.0
  tldts@7.4.2
  tldts-core@7.4.2
  to-buffer@1.2.2

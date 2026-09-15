@@ -31,13 +31,17 @@ function isValidPostLink(url: string, enableFilter = false) {
     return true;
 }
 
-export async function getPostOembed(url: string, post?: Pick<Post, 'quoteOn'>): Promise<LinkDigested | null> {
+export async function getPostOembed(
+    url: string,
+    post?: Pick<Post, 'quoteOn'>,
+    signal?: AbortSignal,
+): Promise<LinkDigested | null> {
     if (envs.external.NEXT_PUBLIC_OPENGRAPH !== STATUS.Enabled) return null;
     if (post?.quoteOn) return null;
     const normalizedUrl = removeSharerParam(url);
     if (!normalizedUrl || !isValidPostLink(normalizedUrl)) return null;
 
-    const res = await oembedWorker.oembed.$get({ query: { link: normalizedUrl } });
+    const res = await oembedWorker.oembed.$get({ query: { link: normalizedUrl } }, { init: { signal } });
     if (!res.ok) return null;
     const json = await res.json();
     return json.success ? (json.data as LinkDigested) : null;

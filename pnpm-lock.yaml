@@ -932,9 +932,6 @@ importers:
 
   apps/web:
     dependencies:
-      '@atproto/api':
-        specifier: ^0.18.21
-        version: 0.18.21
       '@bprogress/next':
         specifier: ^3.2.12
         version: 3.2.12(next@16.3.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1241,6 +1238,9 @@ importers:
       thread-stream:
         specifier: ^3.1.0
         version: 3.2.0
+      tlds:
+        specifier: 1.261.0
+        version: 1.261.0
       twemoji-parser:
         specifier: ^14.0.0
         version: 14.0.0
@@ -1269,6 +1269,9 @@ importers:
         specifier: ^5.0.15
         version: 5.0.15(@types/react@19.2.18)(immer@10.2.0)(react@19.2.8)(use-sync-external-store@1.5.0(react@19.2.8))
     devDependencies:
+      '@atproto/api':
+        specifier: ^0.18.21
+        version: 0.18.21
       '@dimensiondev/workers-frame':
         specifier: workspace:*
         version: link:../../workers/frame

@@ -1,9 +1,10 @@
-import { AppBskyActorDefs } from '@atproto/api';
+import type { AppBskyActorDefs } from '@atproto/api';
 import { Source } from '@dimensiondev/enums';
 import { first } from 'lodash-es';
 
 import { BSKY_MENTION_REGEX } from '#/constants/regexp.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { isBsky } from '#/providers/bsky/bskyTypes.js';
 import { AppBskyProfile } from '#/providers/bsky/contentChecker.js';
 import { type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
@@ -23,7 +24,7 @@ function parseBioContext(bio: string) {
 }
 
 function getProfileStatus(status?: AppBskyActorDefs.StatusView) {
-    return AppBskyActorDefs.isStatusView(status)
+    return isBsky.actorStatusView(status)
         ? (status.isActive ?? true)
             ? ProfileStatus.Active
             : ProfileStatus.Inactive

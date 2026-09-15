@@ -1,31 +1,19 @@
-import {
-    AppBskyActorDefs,
-    AppBskyEmbedExternal,
-    AppBskyEmbedImages,
-    AppBskyEmbedRecord,
-    AppBskyEmbedVideo,
-    AppBskyFeedDefs,
-    AppBskyRichtextFacet,
-} from '@atproto/api';
+import { isBsky } from '#/providers/bsky/bskyTypes.js';
 
 export const AppBskyEmbed = {
-    isImage: (v: unknown): v is AppBskyEmbedImages.View => AppBskyEmbedImages.isView(v),
-    isExternal: (v: unknown): v is AppBskyEmbedExternal.View => AppBskyEmbedExternal.isView(v),
-    isVideo: (v: unknown): v is AppBskyEmbedVideo.View => AppBskyEmbedVideo.isView(v),
-    isLinkFacet: (v: unknown): v is AppBskyRichtextFacet.Link => AppBskyRichtextFacet.isLink(v),
+    isImage: isBsky.embedImagesView,
+    isExternal: isBsky.embedExternalView,
+    isVideo: isBsky.embedVideoView,
+    isLinkFacet: isBsky.richtextFacetLink,
 };
-export const AppBskyRecord = {
-    isEmbedRecord: (v: unknown): v is AppBskyEmbedRecord.ViewRecord => AppBskyEmbedRecord.isViewRecord(v),
-};
+export const AppBskyRecord = { isEmbedRecord: isBsky.embedRecordViewRecord };
 export const AppBskyFeed = {
-    isThreadViewPost: (v: unknown): v is AppBskyFeedDefs.ThreadViewPost => AppBskyFeedDefs.isThreadViewPost(v),
-    isPostView: (v: unknown): v is AppBskyFeedDefs.PostView => AppBskyFeedDefs.isPostView(v),
-    isReasonRepost: (v: unknown): v is AppBskyFeedDefs.ReasonRepost => AppBskyFeedDefs.isReasonRepost(v),
+    isThreadViewPost: isBsky.feedThreadViewPost,
+    isPostView: isBsky.feedPostView,
+    isReasonRepost: isBsky.feedReasonRepost,
 };
-
 export const AppBskyProfile = {
-    isProfileViewBasic: (v: unknown): v is AppBskyActorDefs.ProfileViewBasic => AppBskyActorDefs.isProfileViewBasic(v),
-    isProfileView: (v: unknown): v is AppBskyActorDefs.ProfileView => AppBskyActorDefs.isProfileView(v),
-    isProfileViewDetailed: (v: unknown): v is AppBskyActorDefs.ProfileViewDetailed =>
-        AppBskyActorDefs.isProfileViewDetailed(v),
+    isProfileViewBasic: isBsky.actorProfileViewBasic,
+    isProfileView: isBsky.actorProfileView,
+    isProfileViewDetailed: isBsky.actorProfileViewDetailed,
 };

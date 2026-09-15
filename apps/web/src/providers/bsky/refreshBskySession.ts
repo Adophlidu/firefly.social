@@ -1,6 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 
 import { SessionExpiredError } from '#/constants/error.js';
+import { BskyErrorCode } from '#/providers/bsky/bskyEnums.js';
 import { createBskyPublicAgent } from '#/providers/bsky/createBskyAgent.js';
 import { BskySession } from '#/providers/bsky/Session.js';
 
@@ -29,7 +30,11 @@ export async function refreshBskySession(oldSession: BskySession, signal?: Abort
             didDoc: res.data.didDoc,
         });
     } catch (err) {
-        if (err instanceof Error && 'error' in err && ['ExpiredToken', 'InvalidToken'].includes(err.error as string)) {
+        if (
+            err instanceof Error &&
+            'error' in err &&
+            [BskyErrorCode.ExpiredToken, BskyErrorCode.InvalidToken].some((code) => code === err.error)
+        ) {
             throw new SessionExpiredError(Source.Bsky, `${err.error}-${err.message}`);
         }
 

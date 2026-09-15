@@ -1,4 +1,4 @@
-import type { AppBskyEmbedExternal, AppBskyEmbedImages, AppBskyEmbedVideo, RichText } from '@atproto/api';
+import type { AppBskyEmbedExternal, AppBskyEmbedImages, AppBskyEmbedVideo } from '@atproto/api';
 import { AttachmentType, BskyEmbedType, FileMimeType } from '@dimensiondev/enums';
 import { base64ToFile } from '@dimensiondev/utils/base64ToFile';
 import { blobToBase64 } from '@dimensiondev/utils/blobToBase64';
@@ -9,12 +9,14 @@ import { first } from 'lodash-es';
 import { BSKY_IMAGE_LIMITATION } from '#/constants/limitation.js';
 import { fetchBlob } from '#/helpers/fetchBlob.js';
 import { buildGifEmbedUri } from '#/helpers/klipyGif.js';
+import type { BskyRichText as RichText } from '#/providers/bsky/BskyRichText.js';
 import { AppBskyEmbed } from '#/providers/bsky/contentChecker.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 import { getPostOembed } from '#/providers/firefly/worker/getPostOembed.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function resolveBskyEmbed(post: Post, richText?: RichText, signal?: AbortSignal) {
+    signal?.throwIfAborted();
     const images = post.mediaObjects?.filter((media) => media.type === AttachmentType.Image && !!media.blobRef);
     const gifs = post.mediaObjects?.filter(
         (media) => media.type === AttachmentType.Image && media.mimeType === FileMimeType.GIF && !!media.blobRef,
@@ -64,9 +66,9 @@ export async function resolveBskyEmbed(post: Post, richText?: RichText, signal?:
     const linkFeature = linkFacet?.features.find((feature) => AppBskyEmbed.isLinkFacet(feature));
     const link = linkFeature?.uri && typeof linkFeature.uri === 'string' ? linkFeature.uri : undefined;
     if (link) {
-        const urlData = await runInSafeAsync(() => getPostOembed(link));
+        const urlData = await runInSafeAsync(() => getPostOembed(link, undefined, signal));
         const ogImage = urlData?.og?.image?.url
-            ? await fetchBlob(urlData.og.image.url)
+            ? await fetchBlob(urlData.og.image.url, { signal })
                   .then((blob) => blobToBase64(blob))
                   .catch(() => undefined)
             : undefined;
@@ -76,6 +78,7 @@ export async function resolveBskyEmbed(post: Post, richText?: RichText, signal?:
                   format: FileMimeType.JPEG,
               })
             : undefined;
+        signal?.throwIfAborted();
         const thumbBlob = compressed?.file
             ? await bskySessionHolder.agent.uploadBlob(compressed.file, { signal })
             : undefined;

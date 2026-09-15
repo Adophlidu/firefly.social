@@ -52,6 +52,10 @@ export const CommentList = memo<CommentListProps>(function CommentList({
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
+        refetchOnMount: source === Source.Bsky ? 'always' : undefined,
+        // Bsky replies are filtered with the signed-in user's moderation preferences.
+        // Do not hydrate a server-side anonymous result into the user's query cache.
+        meta: source === Source.Bsky ? { viewerScoped: true } : undefined,
         select(data) {
             return data.pages.flatMap((x) => x.data).filter((x) => !excludePostIds.includes(x.postId));
         },

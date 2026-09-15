@@ -1,6 +1,5 @@
 'use client';
 
-import type { AuthFactorTokenRequiredError } from '@atproto/api/dist/client/types/com/atproto/server/createSession.js';
 import AtIcon from '@dimensiondev/assets/at.svg';
 import GlobalIcon from '@dimensiondev/assets/global.svg';
 import LockIcon from '@dimensiondev/assets/lock.svg';
@@ -33,6 +32,7 @@ import {
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { BskyErrorCode } from '#/providers/bsky/bskyEnums.js';
 import { createBskyPublicAgent } from '#/providers/bsky/createBskyAgent.js';
 import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
 import { retryOnBskyWhenNetworkError } from '#/providers/bsky/retryOnBskyWhenNetworkError.js';
@@ -211,7 +211,8 @@ export function LoginBsky() {
             } catch (error) {
                 if (
                     error instanceof Error &&
-                    (error as AuthFactorTokenRequiredError).error === 'AuthFactorTokenRequired'
+                    'error' in error &&
+                    error.error === BskyErrorCode.AuthFactorTokenRequired
                 ) {
                     setShow2FAInput(true);
                     setFocus('authFactorToken');

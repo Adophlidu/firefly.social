@@ -729,8 +729,10 @@ msgid "Deposit detected and processing..."
 msgstr "入金を検出し、処理中..."
 
 #. placeholder {0}: shares.count
-msgid "{0, plural, one {# share} other {# shares}}"
-msgstr "{0, plural, one {# 口} other {# 口}}"
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
+msgid "# share"
+msgid_plural "# shares"
+msgstr[0] "# 口"
 
 msgid "Receive Wallet"
 msgstr "受取ウォレット"

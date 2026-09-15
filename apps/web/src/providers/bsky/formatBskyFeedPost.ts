@@ -1,11 +1,4 @@
-import {
-    AppBskyEmbedRecord,
-    AppBskyEmbedRecordWithMedia,
-    AppBskyFeedDefs,
-    AppBskyFeedPost,
-    AppBskyFeedThreadgate,
-    RichText,
-} from '@atproto/api';
+import type { AppBskyEmbedRecord, AppBskyEmbedRecordWithMedia, AppBskyFeedDefs, AppBskyFeedPost } from '@atproto/api';
 import { AttachmentType, PostType, RestrictionType, SessionType, Source } from '@dimensiondev/enums';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { produce } from 'immer';
@@ -17,6 +10,9 @@ import { isFireflyPostUrl } from '#/helpers/fireflyPostUrl.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { parseKlipyGifUri } from '#/helpers/klipyGif.js';
 import { PostAtUri } from '#/providers/bsky/AtUri.js';
+import { BskyType } from '#/providers/bsky/bskyEnums.js';
+import { BskyRichText as RichText } from '#/providers/bsky/BskyRichText.js';
+import { isBsky } from '#/providers/bsky/bskyTypes.js';
 import { AppBskyEmbed, AppBskyFeed, AppBskyRecord } from '#/providers/bsky/contentChecker.js';
 import { formatBskyModeratorProfile } from '#/providers/bsky/formatBskyModeratorProfile.js';
 import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
@@ -93,20 +89,20 @@ function formatBskyMedia(embed: unknown): Post['metadata']['content'] {
 }
 
 function resolveRestrictions(gatedPost: AppBskyFeedDefs.ThreadgateView) {
-    if (AppBskyFeedThreadgate.isRecord(gatedPost.record)) {
+    if (isBsky.feedThreadgate(gatedPost.record)) {
         const { allow } = gatedPost.record;
         if (!allow || !Array.isArray(allow)) return [RestrictionType.Everyone];
         if (allow.length === 0) return [RestrictionType.Nobody];
 
         return compact(
             allow.map((rule) => {
-                if (AppBskyFeedThreadgate.isFollowingRule(rule)) {
+                if (isBsky.feedThreadgateFollowingRule(rule)) {
                     return RestrictionType.OnlyPeopleYouFollow;
                 }
-                if (AppBskyFeedThreadgate.isFollowerRule(rule)) {
+                if (isBsky.feedThreadgateFollowerRule(rule)) {
                     return RestrictionType.YouFollower;
                 }
-                if (AppBskyFeedThreadgate.isMentionRule(rule)) {
+                if (isBsky.feedThreadgateMentionRule(rule)) {
                     return RestrictionType.MentionedProfiles;
                 }
 
@@ -120,7 +116,7 @@ function resolveRestrictions(gatedPost: AppBskyFeedDefs.ThreadgateView) {
 
 function formatBskyPostView(original: AppBskyFeedDefs.PostView): Post {
     const record = (
-        AppBskyFeedPost.isMain(original.record) ? original.record : { text: '', langs: ['en'] }
+        isBsky.feedPost(original.record) ? original.record : { text: '', langs: ['en'] }
     ) as AppBskyFeedPost.Main;
     const createdAt = original.indexedAt;
 
@@ -156,7 +152,7 @@ function formatBskyPostView(original: AppBskyFeedDefs.PostView): Post {
         moderationReasons: moderationLabels?.map((label) => label.val),
         isModerated: !!moderationLabel,
     };
-    if (AppBskyFeedPost.isMain(original.record)) {
+    if (isBsky.feedPost(original.record)) {
         const { contentArr, mentions, oembedUrls } = [
             ...new RichText({ text: record.text, facets: record.facets }).segments(),
         ].reduce<{
@@ -228,7 +224,7 @@ function formatBskyViewRecordWithMedia(post: Post, original: AppBskyEmbedRecordW
             draft.quoteOn = formatBskyPostView({
                 ...original.record.record,
                 record: original.record.record.value,
-                $type: 'app.bsky.feed.defs#postView',
+                $type: BskyType.FeedPostView,
             });
             draft.parentPostId = draft.quoteOn.postId;
             draft.parentContentURI = draft.quoteOn.metadata.contentURI;
@@ -247,11 +243,11 @@ function formatBskyViewRecordWithMedia(post: Post, original: AppBskyEmbedRecordW
 
 export function formatBskyPost(original: AppBskyFeedDefs.PostView) {
     let post: Post = formatBskyPostView(original);
-    if (AppBskyEmbedRecord.isView(original.embed) && AppBskyEmbedRecord.isViewRecord(original.embed.record)) {
+    if (isBsky.embedRecordView(original.embed) && isBsky.embedRecordViewRecord(original.embed.record)) {
         post.type = PostType.Quote;
         post.quoteOn = formatBskyViewRecord(original.embed.record);
     }
-    if (AppBskyEmbedRecordWithMedia.isView(original.embed)) {
+    if (isBsky.embedRecordWithMediaView(original.embed)) {
         post.type = PostType.Quote;
         post = formatBskyViewRecordWithMedia(post, original.embed);
     }
@@ -294,7 +290,7 @@ export function formatBskyFeedPost(original: AppBskyFeedDefs.FeedViewPost | AppB
 
         return post;
     }
-    if (AppBskyEmbedRecord.isView(original.post.embed) && AppBskyEmbedRecord.isViewRecord(original.post.embed.record)) {
+    if (isBsky.embedRecordView(original.post.embed) && isBsky.embedRecordViewRecord(original.post.embed.record)) {
         post.type = PostType.Quote;
         post.quoteOn = formatBskyViewRecord(original.post.embed.record);
         post.parentPostId = post.quoteOn.publicationId;
@@ -302,7 +298,7 @@ export function formatBskyFeedPost(original: AppBskyFeedDefs.FeedViewPost | AppB
         post.rootPostId = post.quoteOn.postId;
         post.rootContentURI = post.quoteOn.metadata.contentURI;
     }
-    if (AppBskyEmbedRecordWithMedia.isView(original.post.embed)) {
+    if (isBsky.embedRecordWithMediaView(original.post.embed)) {
         post.type = PostType.Quote;
         post = formatBskyViewRecordWithMedia(post, original.post.embed);
     }
@@ -310,7 +306,7 @@ export function formatBskyFeedPost(original: AppBskyFeedDefs.FeedViewPost | AppB
 }
 
 function formatBskyThreadParentPosts(thread: AppBskyFeedDefs.ThreadViewPost, posts: Post[] = []): Post[] {
-    if (!thread.parent || !AppBskyFeedDefs.isThreadViewPost(thread.parent)) {
+    if (!thread.parent || !isBsky.feedThreadViewPost(thread.parent)) {
         return thread.post ? [formatBskyPostView(thread.post), ...posts] : posts;
     }
     const post = formatBskyPostView(thread.post);
@@ -325,9 +321,9 @@ function formatBskyThreadReplyPosts(
 ): Post[] {
     if (!thread.replies) return posts;
     const reply = thread.replies.find(
-        (reply) => AppBskyFeedDefs.isThreadViewPost(reply) && reply.post.author.did === keyPost.author.did,
+        (reply) => isBsky.feedThreadViewPost(reply) && reply.post.author.did === keyPost.author.did,
     );
-    if (!reply || !AppBskyFeedDefs.isThreadViewPost(reply)) return posts;
+    if (!reply || !isBsky.feedThreadViewPost(reply)) return posts;
     const post = formatBskyPostView(reply.post);
     post.type = PostType.Comment;
     return formatBskyThreadReplyPosts(keyPost, reply, [...posts, post]);

@@ -29,7 +29,6 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@atproto/api": "^0.18.21",
         "@bprogress/next": "^3.2.12",
         "@coral-xyz/anchor": "^0.32.1",
         "@dimensiondev/assets": "workspace:^",
@@ -132,6 +131,7 @@
         "satori": "^0.18.4",
         "swiper": "^12.1.4",
         "thread-stream": "^3.1.0",
+        "tlds": "1.261.0",
         "twemoji-parser": "^14.0.0",
         "twitter-api-v2": "^1.28.0",
         "unstated-next": "^1.1.0",
@@ -143,6 +143,7 @@
         "zustand": "^5.0.15"
     },
     "devDependencies": {
+        "@atproto/api": "^0.18.21",
         "@dimensiondev/workers-frame": "workspace:*",
         "@dimensiondev/workers-iframe-blocker": "workspace:*",
         "@dimensiondev/workers-lens": "workspace:*",

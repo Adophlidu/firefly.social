@@ -1,4 +1,3 @@
-import { BlockedActorError } from '@atproto/api/dist/client/types/app/bsky/feed/getAuthorFeed.js';
 import {
     createIndicator,
     createNextIndicator,
@@ -7,6 +6,8 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
 
+import { BskyXrpcError } from '#/providers/bsky/BskyClient.js';
+import { BskyErrorCode } from '#/providers/bsky/bskyEnums.js';
 import { formatBskyFeedPost } from '#/providers/bsky/formatBskyFeedPost.js';
 import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
@@ -33,7 +34,7 @@ export async function getBskyPostsByProfileId(
             data.cursor ? createNextIndicator(indicator, data.cursor) : undefined,
         );
     } catch (error) {
-        if (error instanceof BlockedActorError) {
+        if (error instanceof BskyXrpcError && error.error === BskyErrorCode.BlockedActor) {
             return createPageable([], createIndicator(indicator), undefined);
         }
         throw error;

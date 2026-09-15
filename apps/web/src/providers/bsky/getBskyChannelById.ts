@@ -27,7 +27,7 @@ export async function getBskyChannelById(
 
     const session = getSessionFromStorage(SessionType.Bsky);
     if (session?.profileId && includeFollowingStatus) {
-        const response = await runInSafeAsync(() => bskySessionHolder.agent.getPreferences(), { signal });
+        const response = await runInSafeAsync(() => bskySessionHolder.agent.getPreferences({ signal }), { signal });
         channel.isMember = response?.savedFeeds.some((x) => x.value === channel.url);
     }
 
