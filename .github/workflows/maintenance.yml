@@ -70,7 +70,7 @@ jobs:
 
             - name: Install pnpm
               if: steps.gate.outputs.run == 'true'
-              uses: pnpm/action-setup@v4
+              uses: pnpm/action-setup@v6
 
             - name: Set up Node.js
               if: steps.gate.outputs.run == 'true'
