@@ -700,6 +700,7 @@ export enum WatchType {
     Twitter = 'twitter',
     Lens = 'lens',
     Farcaster = 'farcaster',
+    Bluesky = 'bluesky',
 }
 
 export enum TokenType {

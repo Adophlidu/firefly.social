@@ -8,6 +8,7 @@ const SOURCE_BY_WATCH_TYPE: Partial<Record<WatchType, Source>> = {
     [WatchType.Twitter]: Source.Twitter,
     [WatchType.Lens]: Source.Lens,
     [WatchType.Farcaster]: Source.Farcaster,
+    [WatchType.Bluesky]: Source.Bsky,
 };
 
 function shortAddress(address: string) {

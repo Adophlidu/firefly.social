@@ -66,6 +66,24 @@ describe('resolvePerpsActivityTraderInfo', () => {
         expect(info.avatarUrl).toBe('https://img/alice.png');
     });
 
+    it('maps a bluesky display info type to its source badge', () => {
+        mocks.getStampAvatarByProfileId.mockReturnValue('stamp-url');
+        const info = resolvePerpsActivityTraderInfo(
+            makeActivity({
+                displayInfo: {
+                    id: 'bluesky-1',
+                    handle: 'alice.bsky.social',
+                    name: 'alice',
+                    avatar: 'https://img/alice.png',
+                    type: WatchType.Bluesky,
+                    socialId: 'bluesky-1',
+                    walletAddress: null,
+                },
+            }),
+        );
+        expect(info.source).toBe(Source.Bsky);
+    });
+
     it('falls back to the wallet handle when the display info type is a wallet', () => {
         mocks.getStampAvatarByProfileId.mockReturnValue('wallet-stamp');
         const info = resolvePerpsActivityTraderInfo(
