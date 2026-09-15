@@ -87,7 +87,7 @@ export function PredictionTradeTimelineItem({ trade, platform, eventSlug }: Pred
                             className="text-main hover:underline"
                             onClick={handleProfileClick}
                         >
-                            {trade.displayInfo?.ensHandle || addressName}
+                            {trade.displayInfo?.handle || addressName}
                         </Link>{' '}
                         Sold{' '}
                         <span

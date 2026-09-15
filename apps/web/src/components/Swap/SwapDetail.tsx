@@ -187,7 +187,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
             alt={activity.owner}
             className="size-10 shrink-0 rounded-full"
             src={
-                activity.displayInfo?.avatarUrl ??
+                activity.displayInfo?.avatar ??
                 (activity.owner ? getStampAvatarByProfileId(Source.Wallet, activity.owner) : '')
             }
             size={40}

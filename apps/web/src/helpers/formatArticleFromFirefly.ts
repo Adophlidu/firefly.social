@@ -10,7 +10,7 @@ import type { Article as FireflyArticle } from '#/providers/types/Firefly.js';
 
 function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
     const isMattersArticle = article.platform === ArticlePlatform.Matters;
-    let handle: string = article.displayInfo.ensHandle || '';
+    let handle: string = article.displayInfo.handle || '';
     let userName: string = handle;
     let displayName: string = handle;
     let info = { ethAddress: '' };
@@ -24,7 +24,7 @@ function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
             info = { ethAddress: article.authorship.contributor };
         } else {
             handle =
-                (isMattersArticle ? article.authorship?.displayName : article.displayInfo.ensHandle) ||
+                (isMattersArticle ? article.authorship?.displayName : article.displayInfo.handle) ||
                 article.authorship?.displayName ||
                 article.authorship?.userName ||
                 'NaN';
@@ -52,11 +52,11 @@ function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
     }
     return {
         handle,
-        avatar: article.displayInfo.avatarUrl ?? '',
+        avatar: article.displayInfo.avatar ?? '',
         id: authorId,
-        isFollowing: article.followingSources.some(
-            (x) => x.type === WatchType.Wallet && isSameEthereumAddress(x.walletAddress, authorId),
-        ),
+        isFollowing:
+            article.displayInfo.type === WatchType.Wallet &&
+            isSameEthereumAddress(article.displayInfo.walletAddress, authorId),
         /** Article in timeline are all not muted */
         isMuted: false,
         username: userName,
@@ -91,7 +91,6 @@ export function formatArticleFromFirefly(article: FireflyArticle): Article {
         hasBookmarked: article.has_bookmarked,
         isLiked: article.is_like,
         likeCount: article.like_count,
-        followingSources: article.followingSources,
         slug: article.paragraph_raw_data?.slug,
         // paragraph only
         json: article.paragraph_raw_data?.json,

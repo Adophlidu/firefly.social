@@ -1,8 +1,14 @@
-import { Source } from '@dimensiondev/enums';
+import { Source, WatchType } from '@dimensiondev/enums';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { PerpsActivity } from '#/providers/types/Firefly.js';
+
+const SOURCE_BY_WATCH_TYPE: Partial<Record<WatchType, Source>> = {
+    [WatchType.Twitter]: Source.Twitter,
+    [WatchType.Lens]: Source.Lens,
+    [WatchType.Farcaster]: Source.Farcaster,
+};
 
 function shortAddress(address: string) {
     if (isValidAddressEthereum(address) || isValidAddressSolana(address)) {
@@ -20,19 +26,11 @@ export function resolvePerpsActivityTraderInfo(activity: PerpsActivity): {
     const walletAddress = activity.wallet || activity.owner;
     const addressName = formatAddress(walletAddress, 4);
     const walletAvatarUrl = getStampAvatarByProfileId(Source.Wallet, walletAddress);
-
-    if (activity.displayInfo?.fireflyUid) {
-        return {
-            displayName: shortAddress(
-                activity.displayInfo.fireflyName || activity.displayInfo.ensHandle || addressName,
-            ),
-            avatarUrl: activity.displayInfo.fireflyAvatarUrl || activity.displayInfo.avatarUrl || walletAvatarUrl,
-            source: Source.Firefly,
-        };
-    }
+    const displayInfo = activity.displayInfo;
 
     return {
-        displayName: activity.displayInfo?.ensHandle || addressName,
-        avatarUrl: walletAvatarUrl,
+        displayName: shortAddress(displayInfo?.name || displayInfo?.handle || addressName),
+        avatarUrl: displayInfo?.avatar || walletAvatarUrl,
+        source: displayInfo?.type ? SOURCE_BY_WATCH_TYPE[displayInfo.type] : undefined,
     };
 }

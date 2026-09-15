@@ -45,7 +45,7 @@ async function SwapOpenGraphImage({ swap, sharerHandle }: { swap: SwapActivity; 
     const fromTokenAmountNum = Number(swap.from_token?.amount_num);
     const toTokenAmountNum = Number(swap.to_token?.amount_num);
 
-    const avatarUrl = swap.displayInfo?.avatarUrl || getStampAvatarByProfileId(Source.Wallet, swap.owner);
+    const avatarUrl = swap.displayInfo?.avatar || getStampAvatarByProfileId(Source.Wallet, swap.owner);
     const avatar = await fetchImageAsBase64(avatarUrl, OG_FALLBACK_AVATAR);
 
     // Use absolute paths for SVG files
@@ -233,12 +233,16 @@ async function SwapOpenGraphImage({ swap, sharerHandle }: { swap: SwapActivity; 
                 ) : null}
                 <span>
                     {' '}
-                    {swap.displayInfo?.fireflyName ||
-                        (swap.displayInfo?.ensHandle ? (
-                            <span>
-                                {swap.displayInfo.ensHandle.split('.')[0]}
-                                <span className="text-second">.{swap.displayInfo.ensHandle.split('.')[1]}</span>
-                            </span>
+                    {swap.displayInfo?.name ||
+                        (swap.displayInfo?.handle ? (
+                            swap.displayInfo.handle.includes('.') ? (
+                                <span>
+                                    {swap.displayInfo.handle.split('.')[0]}
+                                    <span className="text-second">.{swap.displayInfo.handle.split('.')[1]}</span>
+                                </span>
+                            ) : (
+                                swap.displayInfo.handle
+                            )
                         ) : (
                             formatAddress(swap.owner, 4)
                         ))}

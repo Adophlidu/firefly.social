@@ -1,5 +1,8 @@
+import { WatchType } from '@dimensiondev/enums';
+
 import type { FireflyDisplayInfo } from '#/providers/types/Firefly.js';
 
 export function getEnsNameFromDisplayInfo(data: { displayInfo?: FireflyDisplayInfo }) {
-    return data.displayInfo?.ensHandle || undefined;
+    if (data.displayInfo?.type !== WatchType.Wallet) return undefined;
+    return data.displayInfo.handle || undefined;
 }

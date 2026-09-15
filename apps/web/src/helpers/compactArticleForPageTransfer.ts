@@ -6,12 +6,5 @@ export function compactArticleForPageTransfer(article: Article): Article {
         ...article,
         json: undefined,
         customPayload: undefined,
-        displayInfo: {
-            avatarUrl: article.displayInfo.avatarUrl,
-            ensHandle: article.displayInfo.ensHandle,
-            fireflyName: article.displayInfo.fireflyName,
-            fireflyUid: article.displayInfo.fireflyUid,
-            fireflyAvatarUrl: article.displayInfo.fireflyAvatarUrl,
-        },
     };
 }

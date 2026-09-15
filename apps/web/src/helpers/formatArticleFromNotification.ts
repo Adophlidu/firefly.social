@@ -10,7 +10,7 @@ export function formatArticleFromNotification(data: UnifiedNotification['data'])
         author: {
             id: data.owner || data.author,
             handle: data.author,
-            avatar: data.displayInfo?.avatarUrl,
+            avatar: data.displayInfo?.avatar,
             username: data.authorship?.userName || '',
             displayName: data.authorship?.displayName || '',
             info: data.authorship?.info || {},
@@ -22,6 +22,5 @@ export function formatArticleFromNotification(data: UnifiedNotification['data'])
         hash: data.hash || '',
         type: 'post' as const,
         displayInfo: data.displayInfo,
-        followingSources: [],
     } as Article;
 }

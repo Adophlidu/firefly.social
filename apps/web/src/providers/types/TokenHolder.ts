@@ -1,4 +1,15 @@
-import type { FollowingSource } from '#/providers/types/Firefly.js';
+import type { WatchType } from '@dimensiondev/enums';
+import type { Address } from 'viem';
+
+/** Why a holder is already connected to the viewer, as reported by `/v1/token/holder`. */
+export interface TokenHolderFollowingSource {
+    id?: string;
+    handle?: string;
+    name?: string;
+    type: WatchType;
+    socialId?: string;
+    walletAddress?: Address;
+}
 
 /** Where the holder's display info comes from, as reported by the backend. */
 export type TokenHolderPlatform = 'firefly' | 'twitter' | 'farcaster' | 'lens' | 'evm' | 'solana';
@@ -24,7 +35,7 @@ export interface TokenHolderItem {
     value: string;
     label?: string;
     owerDisplayInfo?: TokenHolderDisplayInfo;
-    followingSources?: FollowingSource[];
+    followingSources?: TokenHolderFollowingSource[];
 }
 
 export interface EvmHoldersDistribution {

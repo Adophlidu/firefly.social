@@ -26,7 +26,6 @@ export function createSwapActivity(overrides: Partial<SwapActivity> = {}): SwapA
         is_repost: false,
         is_cross_chain: false,
         repost_count: 0,
-        followingSources: [],
         ...overrides,
     };
 }

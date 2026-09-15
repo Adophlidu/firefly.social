@@ -16,7 +16,6 @@ const HOME_PREDICTION_PAGE_SIZE = 10;
 function stripPredictionViewerState(activity: BetsActivity): BetsActivity {
     return {
         ...activity,
-        followingSources: [],
         has_bookmarked: false,
         hasBookmarked: false,
         is_like: false,

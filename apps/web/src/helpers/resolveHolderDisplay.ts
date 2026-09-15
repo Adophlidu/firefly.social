@@ -1,8 +1,11 @@
 import { type ProfileSource, Source, WatchType } from '@dimensiondev/enums';
 import { formatAddress } from '@dimensiondev/web3/utils';
 
-import type { FollowingSource } from '#/providers/types/Firefly.js';
-import type { TokenHolderItem, TokenHolderPlatform } from '#/providers/types/TokenHolder.js';
+import type {
+    TokenHolderFollowingSource,
+    TokenHolderItem,
+    TokenHolderPlatform,
+} from '#/providers/types/TokenHolder.js';
 
 export interface HolderDisplay {
     /** The most human-readable name the backend display info can offer. */
@@ -53,7 +56,7 @@ export function resolveHolderDisplay(item: TokenHolderItem): HolderDisplay {
 /** Which "Following on …" badge a holder row should show, derived from the first following source. */
 export type HolderFollowingBadge = 'x' | 'farcaster' | 'lens';
 
-export function resolveFollowingBadge(source?: FollowingSource): HolderFollowingBadge | null {
+export function resolveFollowingBadge(source?: TokenHolderFollowingSource): HolderFollowingBadge | null {
     if (!source) return null;
 
     switch (source.type) {

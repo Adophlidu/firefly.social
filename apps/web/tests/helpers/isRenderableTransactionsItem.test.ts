@@ -41,7 +41,6 @@ function createSwapItem(overrides: Partial<SwapActivity> = {}): TransactionsItem
         is_repost: false,
         is_cross_chain: false,
         repost_count: 0,
-        followingSources: [],
         ...overrides,
     };
 

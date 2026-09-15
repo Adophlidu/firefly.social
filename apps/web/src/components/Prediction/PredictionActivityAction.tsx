@@ -61,7 +61,7 @@ export const PredictionActivityAction = memo<PredictionActivityActionProps>(func
 
                 <Tips
                     identity={identity}
-                    handle={activity.displayInfo?.ensHandle}
+                    handle={activity.displayInfo?.handle}
                     className="hover:bg-fireflyBrand/[.20] inline-flex size-7 items-center justify-center rounded-full"
                     pureWallet
                 />

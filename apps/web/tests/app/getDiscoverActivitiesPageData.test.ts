@@ -22,7 +22,6 @@ import type { ActivitiesItem } from '#/providers/types/Firefly.js';
 const article = {
     data: {
         author: { isFollowing: true },
-        followingSources: [{ type: 'wallet' }],
         hasBookmarked: true,
         isLiked: true,
     },
@@ -70,7 +69,6 @@ describe('getDiscoverActivitiesPageData', () => {
         });
         expect(seed.data.pages[0]?.data[1]?.data).toMatchObject({
             author: { isFollowing: false },
-            followingSources: [],
             hasBookmarked: undefined,
             isLiked: undefined,
         });

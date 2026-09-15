@@ -278,7 +278,6 @@ export interface Article {
     article_id: string;
     cover_img_url: string | null;
     has_bookmarked?: boolean;
-    followingSources: FollowingSource[];
     paragraph_raw_data?: {
         slug: string;
         staticHtml: string;
@@ -309,7 +308,6 @@ export interface FireflySnapshotActivity {
         proposal_body: string;
     };
     displayInfo: FireflyDisplayInfo;
-    followingSources: FollowingSource[];
     has_bookmarked: boolean;
 }
 
@@ -541,15 +539,6 @@ export type SearchChannelsResponse = Response<{
     cursor: string;
     size: number;
 }>;
-
-export interface FollowingSource {
-    id?: string;
-    handle?: string;
-    name?: string;
-    type: WatchType;
-    socialId?: string;
-    walletAddress?: Address;
-}
 
 export interface VerifiedSource {
     source: RelatedWalletSource;
@@ -1257,7 +1246,6 @@ export interface BetsActivity {
     conditionRawData: {};
     displayInfo: FireflyDisplayInfo;
     endDate: string;
-    followingSources: FollowingSource[];
     icon: string;
     image: string;
     outcome: string;
@@ -1839,15 +1827,16 @@ export interface SwapActivity {
     to_chain_id?: number;
     to_chain_hash?: string;
     displayInfo?: FireflyDisplayInfo;
-    followingSources: FollowingSource[];
 }
 
 export interface FireflyDisplayInfo {
-    ensHandle: string | null;
-    avatarUrl: string | null;
-    fireflyName: string | null;
-    fireflyUid: string | null;
-    fireflyAvatarUrl: string | null;
+    id: string | null;
+    handle: string | null;
+    name: string | null;
+    avatar: string | null;
+    type: WatchType | null;
+    socialId: string | null;
+    walletAddress: Address | null;
 }
 
 export type SwapActivityDetail = Response<SwapActivity[]>;
@@ -1918,7 +1907,6 @@ export interface PerpsActivity {
     like_count: number;
     is_like: boolean;
     displayInfo?: FireflyDisplayInfo;
-    followingSources?: FollowingSource[];
 }
 
 export type PerpsActivityDetail = Response<PerpsActivity | null>;

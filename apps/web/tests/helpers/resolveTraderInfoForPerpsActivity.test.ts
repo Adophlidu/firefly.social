@@ -1,4 +1,4 @@
-import { Source } from '@dimensiondev/enums';
+import { Source, WatchType } from '@dimensiondev/enums';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -46,37 +46,42 @@ function makeActivity(overrides: Partial<PerpsActivity> = {}): PerpsActivity {
 }
 
 describe('resolvePerpsActivityTraderInfo', () => {
-    it('prefers the Firefly display info when fireflyUid is present', () => {
+    it('prefers the display info name and maps a social type to its source badge', () => {
         mocks.getStampAvatarByProfileId.mockReturnValue('stamp-url');
         const info = resolvePerpsActivityTraderInfo(
             makeActivity({
                 displayInfo: {
-                    ensHandle: null,
-                    avatarUrl: null,
-                    fireflyName: 'alice',
-                    fireflyUid: 'uid-1',
-                    fireflyAvatarUrl: 'https://img/alice.png',
+                    id: 'twitter-1',
+                    handle: 'alice',
+                    name: 'alice',
+                    avatar: 'https://img/alice.png',
+                    type: WatchType.Twitter,
+                    socialId: 'twitter-1',
+                    walletAddress: null,
                 },
             }),
         );
-        expect(info.source).toBe(Source.Firefly);
+        expect(info.source).toBe(Source.Twitter);
         expect(info.displayName).toBe('alice');
         expect(info.avatarUrl).toBe('https://img/alice.png');
     });
 
-    it('falls back to the ENS handle when no fireflyUid', () => {
+    it('falls back to the wallet handle when the display info type is a wallet', () => {
         mocks.getStampAvatarByProfileId.mockReturnValue('wallet-stamp');
         const info = resolvePerpsActivityTraderInfo(
             makeActivity({
                 displayInfo: {
-                    ensHandle: 'trader.eth',
-                    avatarUrl: null,
-                    fireflyName: null,
-                    fireflyUid: null,
-                    fireflyAvatarUrl: null,
+                    id: null,
+                    handle: 'trader.eth',
+                    name: null,
+                    avatar: null,
+                    type: WatchType.Wallet,
+                    socialId: null,
+                    walletAddress: OWNER,
                 },
             }),
         );
+        expect(info.source).toBeUndefined();
         expect(info.displayName).toBe('trader.eth');
         expect(info.avatarUrl).toBe('wallet-stamp');
     });

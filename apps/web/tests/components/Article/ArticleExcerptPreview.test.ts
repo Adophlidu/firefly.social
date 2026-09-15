@@ -28,16 +28,17 @@ function article(overrides: Partial<Article>): Article {
             info: { ethAddress: '' },
         },
         displayInfo: {
-            avatarUrl: '',
-            ensHandle: '',
-            fireflyName: '',
-            fireflyUid: '',
-            fireflyAvatarUrl: '',
+            id: null,
+            handle: null,
+            name: null,
+            avatar: '',
+            type: null,
+            socialId: null,
+            walletAddress: null,
         },
         timestamp: '0',
         id: 'id',
         coverUrl: null,
-        followingSources: [],
         ...overrides,
     };
 }

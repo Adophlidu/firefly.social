@@ -42,12 +42,8 @@ function toggleWatch(address: string, status: boolean) {
     });
     queryClient.setQueryData(['follow-wallet', address.toLowerCase()], status);
 
-    patchTransactionsQuery(Source.Prediction, undefined, ({ followingSources }) => {
-        return !(
-            followingSources?.length === 1 &&
-            followingSources[0]?.type === WatchType.Wallet &&
-            isSameEthereumAddress(followingSources[0].walletAddress, address)
-        );
+    patchTransactionsQuery(Source.Prediction, undefined, ({ displayInfo }) => {
+        return !(displayInfo?.type === WatchType.Wallet && isSameEthereumAddress(displayInfo.walletAddress, address));
     });
 }
 

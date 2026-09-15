@@ -27,6 +27,7 @@ import { PerpsActions } from '#/components/Perps/PerpsActions.js';
 import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
+import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolvePerpsActivityTraderInfo } from '#/helpers/resolveTraderInfoForPerpsActivity.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
@@ -136,7 +137,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                         <ClickableArea className="shrink-0">
                             <WalletBaseMoreAction
                                 address={walletAddress as Address}
-                                ens={activity.displayInfo?.ensHandle || undefined}
+                                ens={getEnsNameFromDisplayInfo(activity)}
                             />
                         </ClickableArea>
                     </div>

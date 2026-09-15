@@ -59,10 +59,7 @@ async function PerpsOpenGraphImage({
     const logoUrl = activity.coin_info?.logo ?? resolvePerpsMarketIconUrl(activity.coin);
     const coinLogo = await fetchImageAsBase64(logoUrl, OG_FALLBACK_AVATAR);
 
-    const avatarUrl =
-        activity.displayInfo?.fireflyAvatarUrl ||
-        activity.displayInfo?.avatarUrl ||
-        getStampAvatarByProfileId(Source.Wallet, walletAddress);
+    const avatarUrl = activity.displayInfo?.avatar || getStampAvatarByProfileId(Source.Wallet, walletAddress);
     const avatar = await fetchImageAsBase64(avatarUrl, OG_FALLBACK_AVATAR);
 
     const isLong = isPerpsActivityLong(activity);
@@ -203,8 +200,8 @@ async function PerpsOpenGraphImage({
                     <Image src={avatar} alt="avatar" width={88} height={88} style={{ borderRadius: '999px' }} />
                 ) : null}
                 <span>
-                    {activity.displayInfo?.fireflyName ||
-                        activity.displayInfo?.ensHandle ||
+                    {activity.displayInfo?.name ||
+                        activity.displayInfo?.handle ||
                         formatAddress(walletAddress, 4)}
                 </span>
             </div>

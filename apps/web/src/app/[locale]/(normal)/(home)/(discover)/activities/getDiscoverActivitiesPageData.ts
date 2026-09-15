@@ -29,7 +29,6 @@ function compactActivityForPageTransfer(activity: ActivitiesItem): ActivitiesIte
             data: {
                 ...article,
                 author: { ...article.author, isFollowing: false },
-                followingSources: [],
                 hasBookmarked: undefined,
                 isLiked: undefined,
             },

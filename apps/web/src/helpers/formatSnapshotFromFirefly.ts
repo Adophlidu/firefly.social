@@ -12,10 +12,10 @@ export function formatSnapshotActivityFromFirefly(snapshot: FireflySnapshotActiv
         author: {
             id: authorId,
             handle: getEnsNameFromDisplayInfo(snapshot) ?? '',
-            avatar: snapshot.displayInfo.avatarUrl ?? '',
-            isFollowing: snapshot.followingSources.some(
-                (x) => x.type === WatchType.Wallet && isSameEthereumAddress(x.walletAddress, authorId),
-            ),
+            avatar: snapshot.displayInfo.avatar ?? '',
+            isFollowing:
+                snapshot.displayInfo.type === WatchType.Wallet &&
+                isSameEthereumAddress(snapshot.displayInfo.walletAddress, authorId),
             isMuted: false,
         },
         isLiked: snapshot.is_like,

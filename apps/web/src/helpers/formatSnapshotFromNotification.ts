@@ -57,8 +57,13 @@ export function formatSnapshotActivityFromNotification(data: UnifiedNotification
         isLiked: data.isLiked || false,
         likeCount: data.likeCount || 0,
         displayInfo: {
-            ensHandle: data.author?.handle || '',
-            avatarUrl: data.author?.avatar || '',
+            id: null,
+            handle: data.author?.handle || '',
+            name: null,
+            avatar: data.author?.avatar || '',
+            type: null,
+            socialId: null,
+            walletAddress: null,
         },
         fallback_content: {
             title: data.fallback_content?.title || '',

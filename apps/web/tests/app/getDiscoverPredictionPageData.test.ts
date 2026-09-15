@@ -25,7 +25,6 @@ import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(d
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 const activity = {
-    followingSources: [{ type: 'wallet' }],
     has_bookmarked: true,
     hasBookmarked: true,
     is_like: true,
@@ -63,7 +62,6 @@ describe('getDiscoverPredictionPageData', () => {
                     expect.objectContaining({
                         data: [
                             expect.objectContaining({
-                                followingSources: [],
                                 has_bookmarked: false,
                                 hasBookmarked: false,
                                 is_like: false,

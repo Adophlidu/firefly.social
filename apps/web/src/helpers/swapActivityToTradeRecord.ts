@@ -25,7 +25,7 @@ export function swapActivityToTradeRecord(
         chainId: activity.chain_id,
         hash: activity.hash,
         user: {
-            name: activity.displayInfo?.ensHandle ?? undefined,
+            name: activity.displayInfo?.handle ?? undefined,
             avatar:
                 getWalletProfileAvatar(activity.displayInfo) ||
                 getStampAvatarByProfileId(Source.Wallet, activity.owner),
