@@ -1,0 +1,43 @@
+name: PR Lint
+
+# Both checks read only the pull request's title and body and finish in a few
+# seconds, so they share one job instead of each taking a runner from the
+# shared pool. Each step is its own line in the job log; the failing one names
+# what to fix.
+
+on:
+    pull_request:
+        types:
+            - opened
+            - edited
+            - synchronize
+            - labeled
+            - unlabeled
+    merge_group:
+        types: [checks_requested]
+
+permissions:
+    contents: read
+    pull-requests: read
+
+jobs:
+    pr-lint:
+        runs-on: ubuntu-latest
+        steps:
+            # `wip` is intentionally off: it posted a second, separately named
+            # status on every PR. Use a draft PR for work in progress instead.
+            - name: Conventional commit format
+              if: github.event_name == 'pull_request'
+              uses: amannn/action-semantic-pull-request@v5
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+            # Label a PR `no-jira` when it has no ticket (release PRs, CI
+            # housekeeping) to skip the check instead of merging over a red
+            # status. Dependabot PRs never carry a ticket and are skipped outright.
+            - name: Jira issue key
+              if: ${{ github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' && !contains(github.event.pull_request.labels.*.name, 'no-jira') }}
+              uses: DimensionDev/jira-issue-key-checker@master
+              with:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  jira-prefix: 'FW'

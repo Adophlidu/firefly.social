@@ -19,7 +19,7 @@ Rules live in `AGENTS.md` (root and nested) and `docs/`. Skills reference them. 
 
 Three layers keep these files from drifting away from the code:
 
-1. **Every push**: `agent-config.yml` runs `validate-agent-config.mjs`. It fails on broken paths, commands that no longer exist, dev ports that differ from the `dev` scripts, a package missing from the layer map, an app without a guide, a CI job missing from `monitor-pr-ci`, hooks that differ between Claude and Codex, and harness-specific tool names in a skill.
+1. **Every push**: the `code-checks` job (`ci.yml`) runs `validate-agent-config.mjs` as its last step. It fails on broken paths, commands that no longer exist, dev ports that differ from the `dev` scripts, a package missing from the layer map, an app without a guide, a CI job missing from `monitor-pr-ci`, hooks that differ between Claude and Codex, and harness-specific tool names in a skill.
 2. **Every PR**: the PR template asks whether `AGENTS.md` / `docs/` were updated when a command, port, dependency, layer, workflow or product behaviour changed. Reviewers hold the line on that box.
 3. **Every month**: `agent-docs-audit-reminder.yml` opens an issue labelled `agent-docs-audit`; assigned to the `AUDIT_ASSIGNEE` set in that workflow (change it there to rotate); the assignee runs the `audit-agent-docs` skill (claim-by-claim verification plus a fresh-eyes review by a context-free sub-agent), opens a PR, appends to `docs/agent-docs-audit.md` and closes the issue.
 

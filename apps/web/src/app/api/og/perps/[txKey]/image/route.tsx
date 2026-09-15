@@ -200,9 +200,7 @@ async function PerpsOpenGraphImage({
                     <Image src={avatar} alt="avatar" width={88} height={88} style={{ borderRadius: '999px' }} />
                 ) : null}
                 <span>
-                    {activity.displayInfo?.name ||
-                        activity.displayInfo?.handle ||
-                        formatAddress(walletAddress, 4)}
+                    {activity.displayInfo?.name || activity.displayInfo?.handle || formatAddress(walletAddress, 4)}
                 </span>
             </div>
         </div>

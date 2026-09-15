@@ -1,5 +1,5 @@
 // Validates the shared coding-agent configuration (AGENTS.md files, docs/, .agents/skills, .claude, .codex).
-// Run locally with `node .github/scripts/validate-agent-config.mjs`; CI runs it on every push that touches them.
+// Run locally with `node .github/scripts/validate-agent-config.mjs`; the code-checks job in ci.yml runs it on every push.
 import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync } from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';

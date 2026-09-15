@@ -1,10 +1,15 @@
 name: Maintenance
 
-# Formats, lints and extracts i18n catalogs, then pushes the result back to
+# Formats source and extracts i18n catalogs, then pushes the result back to
 # the PR branch. Its output only matters once a branch is up for review, so it
 # runs on pull requests rather than on every push, and a newer push cancels
 # the run for the previous commit so two runs never race to push to the same
 # branch.
+#
+# ESLint --fix is deliberately not part of this job. CI already fails on
+# ESLint errors, so a fix pass here can only touch warnings, and an uncached
+# whole-repo --fix took ~17 minutes per run while producing a handful of
+# one-line commits a year. Prettier covers formatting.
 
 on:
     pull_request:
@@ -19,6 +24,10 @@ permissions:
     # Explicit permissions reset everything else to none; the install step
     # still needs to read @dimensiondev/* packages from GitHub Packages.
     packages: read
+    # A push made with GITHUB_TOKEN triggers the PR's pull_request workflows
+    # but not push workflows, so CI would never run on the bot commit;
+    # `actions: write` lets this job dispatch it explicitly.
+    actions: write
 
 concurrency:
     group: maintenance-${{ github.head_ref || github.ref }}
@@ -31,7 +40,28 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
 
         steps:
+            # The bot's own push re-triggers this workflow through pull_request
+            # (synchronize). Running again on that commit is at best three wasted
+            # minutes and at worst, if two formatters ever disagree, an endless
+            # chain of bot commits. Look at the head commit's author first; every
+            # later step is conditional on the answer.
+            - name: Skip when the head commit is this workflow's own
+              id: gate
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+              run: |
+                  set -euo pipefail
+                  author="$(gh api "repos/${{ github.repository }}/commits/$SHA" --jq .commit.author.name)"
+                  if [ "$author" = "github-actions[bot]" ]; then
+                    echo "Head commit $SHA is the maintenance bot's own; nothing to do."
+                    echo "run=false" >> "$GITHUB_OUTPUT"
+                  else
+                    echo "run=true" >> "$GITHUB_OUTPUT"
+                  fi
+
             - name: Checkout code
+              if: steps.gate.outputs.run == 'true'
               uses: actions/checkout@v4
               with:
                   # Check out the PR head branch itself rather than the synthetic
@@ -39,52 +69,71 @@ jobs:
                   ref: ${{ github.head_ref || github.ref_name }}
 
             - name: Install pnpm
+              if: steps.gate.outputs.run == 'true'
               uses: pnpm/action-setup@v4
 
             - name: Set up Node.js
+              if: steps.gate.outputs.run == 'true'
               uses: actions/setup-node@v4
               with:
                   node-version-file: '.node-version'
                   cache: 'pnpm'
 
             - name: Authenticate NPM
+              if: steps.gate.outputs.run == 'true'
               uses: DimensionDev/github-token-action@latest
               with:
                   registry: true
 
-            - name: Setup Github Actions
-              run: .github/scripts/setup.sh
+            # Nothing left in this job reads built packages, worker types or
+            # compiled catalogs: lingui extracts from source, prettier formats
+            # source and the package analysis reads package.json files. A plain
+            # install is enough; setup.sh's full build was only for eslint.
+            - name: Install dependencies
+              if: steps.gate.outputs.run == 'true'
+              run: pnpm install --frozen-lockfile
 
             - name: Run Lingui
+              if: steps.gate.outputs.run == 'true'
               run: pnpm -r --filter='./apps/*' run lingui
 
             - name: Run Prettier
+              if: steps.gate.outputs.run == 'true'
               run: npx prettier . -w
 
-            - name: Run ESLint
-              run: |
-                  NODE_OPTIONS=--max_old_space_size=8192 npx eslint --fix . || echo "ESLint completed with warnings"
-
-            # setup.sh's unfrozen install can re-resolve the lockfile
-            # (resolutionMode: time-based); restore it so analysis matches local.
-            - name: Restore committed lockfile
-              run: git checkout -- pnpm-lock.yaml
-
             - name: Generate Package Analysis
+              if: steps.gate.outputs.run == 'true'
               run: node .github/scripts/generate-package-analysis.mjs
 
             - name: Commit and Push changes if necessary
+              if: steps.gate.outputs.run == 'true'
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  BRANCH: ${{ github.head_ref || github.ref_name }}
               run: |
+                  set -euo pipefail
+
+                  if [ -z "$(git status --porcelain)" ]; then
+                    echo "No changes to commit."
+                    exit 0
+                  fi
+
+                  base_head="$(git rev-parse HEAD)"
                   git config --global user.name "github-actions[bot]"
                   git config --global user.email "github-actions[bot]@users.noreply.github.com"
+                  git add ./
+                  git commit -m "chore: code maintenance [bot]"
 
-                  if [[ $(git status --porcelain) ]]; then
-                    git add ./
-                    # [skip ci] keeps this push from re-triggering the PR
-                    # workflows, which would otherwise start another
-                    # Maintenance run stuck waiting for approval.
-                    git commit -m "chore: code maintenance [bot] [skip ci]"
-                    git push origin HEAD:${{ github.head_ref || github.ref_name }}
-                  else
-                    echo "No changes to commit."
+                  # The lease makes the server reject the push unless the branch
+                  # still points at the commit this run checked out. That covers
+                  # both a newer push (which has its own Maintenance run) and a
+                  # PR merged meanwhile, whose branch is usually deleted: a plain
+                  # push would silently recreate it with only the bot commit.
+                  if ! git push --force-with-lease="refs/heads/$BRANCH:$base_head" origin "HEAD:refs/heads/$BRANCH"; then
+                    echo "Branch $BRANCH moved or was deleted since checkout; not pushing."
+                    exit 0
                   fi
+
+                  # A GITHUB_TOKEN push does not trigger push workflows, so run
+                  # CI on the new head explicitly.
+                  gh workflow run ci.yml --ref "$BRANCH"

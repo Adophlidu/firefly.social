@@ -1177,7 +1177,7 @@ msgstr "[影片]"
 msgid "Loading token details"
 msgstr "正在載入代幣詳情"
 
-#. placeholder {0}: trade.displayInfo?.ensHandle || addressName
+#. placeholder {0}: trade.displayInfo?.handle || addressName
 #. placeholder {1}: toFixedTrimmed(+trade.size, 2)
 #. placeholder {2}: trade.outcome
 #. placeholder {3}: toFixedTrimmed(+trade.price * 100, 1)

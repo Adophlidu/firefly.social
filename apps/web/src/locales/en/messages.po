@@ -1185,7 +1185,7 @@ msgstr "[Video]"
 msgid "Loading token details"
 msgstr "Loading token details"
 
-#. placeholder {0}: trade.displayInfo?.ensHandle || addressName
+#. placeholder {0}: trade.displayInfo?.handle || addressName
 #. placeholder {1}: toFixedTrimmed(+trade.size, 2)
 #. placeholder {2}: trade.outcome
 #. placeholder {3}: toFixedTrimmed(+trade.price * 100, 1)

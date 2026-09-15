@@ -101,14 +101,11 @@ updates:
                 - version-update:semver-major
                 - version-update:semver-minor
 
-    # GitHub Actions
+    # GitHub Actions. Majors are not ignored here: action majors are how
+    # runtime upgrades (node16 -> node20 -> ...) ship, and ignoring them is
+    # what left checkout@v2 / setup-node@v2 in place for years.
     - package-ecosystem: 'github-actions'
       directory: '/'
       schedule:
           interval: 'weekly'
       open-pull-requests-limit: 20
-      ignore:
-          - dependency-name: '*'
-            update-types:
-                - version-update:semver-major
-                - version-update:semver-minor

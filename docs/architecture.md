@@ -55,7 +55,7 @@ External `@dimensiondev/*` packages that are not in this workspace (`perps-core`
 
 1. Create `packages/<name>` with `"name": "@dimensiondev/<name>"`, `"type": "module"`, a `tsdown` build (copy `packages/constants` as the template), `src/`, and `test/` with a `vitest.config.ts` if it has logic worth testing.
 2. Add it to the right `LAYER_*` array in `rules/eslint-package-layer-boundaries.mjs` and to the list above. A package that imports nothing but `enums` is Layer 0; one that only needs Layer 0 is Layer 1; one that needs Layer 1 is Layer 1.5. The validator fails if the two lists disagree.
-3. If workers or the CI setup need it built before use, add it to `.github/scripts/setup.sh`.
+3. CI builds every `packages/*` and `workers/*` workspace through turbo in `.github/scripts/setup.sh`; a new package with a `build` script is picked up automatically.
 4. Publishable packages (`"private"` absent) are released by `publish-packages.yml` (manual dispatch) to GitHub Packages; the team's other repos consume them.
 
 ## In-App Layers (apps/web/src)

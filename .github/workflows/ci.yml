@@ -1,4 +1,4 @@
-name: CI
+name: Code Checks
 
 # One job per push instead of four (ESLint, Typecheck, Unit Tests, Code Health).
 # The org shares a small pool of hosted runners, so a single runner that installs
@@ -9,17 +9,25 @@ name: CI
 on:
     push:
         branches:
+            # main is included on purpose even though every commit on it has
+            # already passed CI on its branch: GitHub Actions caches are only
+            # shared from the default branch (and the current branch) to a
+            # workflow run, so a run on main is what lets every new feature
+            # branch start with a warm pnpm store, .eslintcache and
+            # .turbo/cache instead of downloading and building everything cold.
             - '**'
-            - '!main'
             - '!released'
     workflow_dispatch:
 
 concurrency:
     group: ci-${{ github.ref }}
-    cancel-in-progress: true
+    # On a branch a newer push supersedes the run. On main the run only exists
+    # to refresh the caches, and a cancelled run saves nothing, so let main
+    # runs queue instead.
+    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-    ci:
+    code-checks:
         runs-on: ubuntu-latest
 
         steps:
@@ -39,6 +47,15 @@ jobs:
               uses: DimensionDev/github-token-action@latest
               with:
                   registry: true
+
+            - name: Restore turbo cache
+              id: turbo-cache
+              uses: actions/cache/restore@v4
+              with:
+                  path: .turbo/cache
+                  key: turbo-${{ runner.os }}-${{ github.sha }}
+                  restore-keys: |
+                      turbo-${{ runner.os }}-
 
             - name: Setup Github Actions
               run: .github/scripts/setup.sh
@@ -61,6 +78,7 @@ jobs:
 
             - name: ESLint
               id: eslint
+              if: ${{ !cancelled() }}
               run: NODE_OPTIONS=--max_old_space_size=8192 npx eslint . --quiet --cache --cache-location .eslintcache --cache-strategy content
 
             - name: Save ESLint cache
@@ -90,6 +108,34 @@ jobs:
               if: ${{ !cancelled() }}
               run: pnpm run jscpd
 
+            # Structural check of AGENTS.md, docs/ and .agents/skills. It is a
+            # one-second node script, so it rides along here rather than
+            # taking a runner of its own on every push.
+            - name: Validate agent config
+              id: agent-config
+              if: ${{ !cancelled() }}
+              run: node .github/scripts/validate-agent-config.mjs
+
+            # turbo never evicts from its local cache, so drop entries no run
+            # has written in two weeks before the directory is saved again;
+            # otherwise the archive grows with every push on main.
+            - name: Prune stale turbo cache entries
+              if: ${{ !cancelled() }}
+              run: |
+                  [ -d .turbo/cache ] || exit 0
+                  find .turbo/cache -type f -mtime +14 -delete
+
+            # Saved under the commit's own key so the next run's restore-keys
+            # prefix picks up the newest cache. Saved even when a later check
+            # failed: the builds are still valid. Skipped on an exact hit
+            # (a re-run of the same commit) and when nothing was built.
+            - name: Save turbo cache
+              if: ${{ !cancelled() && steps.turbo-cache.outputs.cache-hit != 'true' && hashFiles('.turbo/cache/**') != '' }}
+              uses: actions/cache/save@v4
+              with:
+                  path: .turbo/cache
+                  key: turbo-${{ runner.os }}-${{ github.sha }}
+
             - name: Summary
               if: ${{ !cancelled() }}
               env:
@@ -98,12 +144,13 @@ jobs:
                   RESULT_TEST: ${{ steps.test.outcome }}
                   RESULT_KNIP: ${{ steps.knip.outcome }}
                   RESULT_JSCPD: ${{ steps.jscpd.outcome }}
+                  RESULT_AGENT_CONFIG: ${{ steps.agent-config.outcome }}
               run: |
                   set -euo pipefail
                   failed=0
                   table='| Check | Result |
                   | --- | --- |'
-                  for entry in "ESLint:$RESULT_ESLINT" "Typecheck:$RESULT_TYPECHECK" "Unit tests:$RESULT_TEST" "knip:$RESULT_KNIP" "jscpd:$RESULT_JSCPD"; do
+                  for entry in "ESLint:$RESULT_ESLINT" "Typecheck:$RESULT_TYPECHECK" "Unit tests:$RESULT_TEST" "knip:$RESULT_KNIP" "jscpd:$RESULT_JSCPD" "Agent config:$RESULT_AGENT_CONFIG"; do
                     name="${entry%%:*}"
                     outcome="${entry##*:}"
                     if [ "$outcome" = "success" ]; then

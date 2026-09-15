@@ -1,27 +1,23 @@
 #!/bin/bash
 
-npm i -g pnpm@11.6.0
+# Fail on the first error: without this a broken package build was masked by
+# whichever command happened to run last.
+set -euo pipefail
 
-pnpm install
+# pnpm itself comes from pnpm/action-setup (version from packageManager).
+# --frozen-lockfile keeps resolutionMode: time-based from rewriting the
+# lockfile in CI; an out-of-date lockfile fails here instead of being
+# silently re-resolved.
+pnpm install --frozen-lockfile
 
-# Build packages (workers depend on @dimensiondev/enums and @dimensiondev/web3,
-# so these must be built before the workers are bundled)
-pnpm --filter @dimensiondev/enums build
-pnpm --filter @dimensiondev/constants build
-pnpm --filter @dimensiondev/types build
-pnpm --filter @dimensiondev/md5 build
-pnpm --filter @dimensiondev/utils build
-pnpm --filter @dimensiondev/miniapps build
-pnpm --filter @dimensiondev/envs build
-pnpm --filter @dimensiondev/web3 build
-pnpm --filter @dimensiondev/iframe-bridge build
-pnpm --filter @dimensiondev/native-bridge build
-pnpm --filter @dimensiondev/exception-tracker build
-pnpm --filter @dimensiondev/auth build
-pnpm --filter @dimensiondev/short-link build
-
-# Build workers (depends on the packages built above)
-pnpm --filter "@dimensiondev/workers-*" build
+# Build packages and workers through turbo rather than one pnpm --filter at a
+# time. turbo orders them by the `build` -> `^build` dependency in turbo.json,
+# and, more importantly, records every output in .turbo/cache. `pnpm run test`
+# (turbo test, which depends on ^build) then reuses those builds instead of
+# rebuilding every package from scratch a second time, and the CI workflow
+# restores .turbo/cache from a previous run so unchanged packages skip the
+# build entirely.
+pnpm exec turbo run build --filter='./packages/*' --filter='./workers/*' --output-logs=new-only
 
 # Generate worker type declarations (required for TypeScript resolution in apps/web)
 # workers-shared is compiled before other packages. this is a hack before we introduce proper TypeScript composite options.
