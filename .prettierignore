@@ -8,7 +8,7 @@ build/
 *.min.css
 
 # Ignore locales
-*.po
+locales/
 
 # Ignore files based on wildcard patterns
 **/vendor/**/*.js
