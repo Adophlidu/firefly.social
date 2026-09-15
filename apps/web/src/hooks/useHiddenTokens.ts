@@ -10,6 +10,15 @@ export const HIDDEN_TOKENS_QUERY_KEY = ['hidden-tokens'] as const;
 
 const EMPTY_SET = new Set<string>();
 
+type HiddenTokenList = Awaited<ReturnType<typeof getHiddenTokens>>;
+
+// Module-level so the reference is stable. React Query only reuses a `select` result
+// when the function identity is unchanged; an inline arrow produced a fresh Set on
+// every render, which made every `useMemo([hiddenKeys])` downstream recompute per render.
+function selectHiddenKeys(list: HiddenTokenList | null | undefined) {
+    return new Set((list ?? []).map((x) => getHiddenTokenKey(x.chain_id, x.address)));
+}
+
 /**
  * The signed-in user's hidden tokens, as a set of `getHiddenTokenKey` keys.
  * Disabled (empty) when logged out. `select` derives the set at read time so
@@ -22,7 +31,7 @@ export function useHiddenTokens() {
         enabled: isLogin,
         staleTime: STALE_TIMES.MINUTE_5,
         queryFn: () => getHiddenTokens(),
-        select: (list) => new Set((list ?? []).map((x) => getHiddenTokenKey(x.chain_id, x.address))),
+        select: selectHiddenKeys,
     });
 
     return {

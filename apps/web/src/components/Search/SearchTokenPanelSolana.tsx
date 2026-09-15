@@ -30,28 +30,30 @@ export const SearchTokenPanelSolana = memo<SearchSolanaTokenPanelProps>(function
     isSelected,
 }) {
     const [showSmall, setShowSmall] = useState(false);
-    const [showMore, setShowMore] = useState(false);
 
     const { data: tokens, isLoading } = useSolanaTokens(address);
     const { hiddenKeys } = useHiddenTokens();
 
     const [keyword, setKeyword] = useState('');
-    const filteredTokens = useMemo(() => {
-        const result = (tokens || []).filter(
+    const visibleTokens = useMemo(() => {
+        const kw = keyword.toLowerCase();
+        return (tokens || []).filter(
             (token) =>
-                [token.name, token.symbol, token.id].some((value) =>
-                    value.toLowerCase().includes(keyword.toLowerCase()),
-                ) &&
+                [token.name, token.symbol, token.id].some((value) => value.toLowerCase().includes(kw)) &&
                 // Hidden tokens are filtered at render time — the shared token cache stays untouched.
                 !hiddenKeys.has(getHiddenTokenKey(token.chainId, token.id)),
         );
-        const canExpand =
-            result.some((token) => isGreaterThan(token.usdValue, 1)) &&
-            result.some((token) => isLessThan(token.usdValue, 1));
-        setShowMore(canExpand);
-
-        return showSmall || !canExpand ? result : result.filter((token) => isGreaterThan(token.usdValue, 1));
-    }, [tokens, showSmall, keyword, hiddenKeys]);
+    }, [tokens, keyword, hiddenKeys]);
+    // Derived during render, never via setState: a setState inside useMemo re-ran on every
+    // render whenever a dependency was referentially unstable and tripped React error #301.
+    const canExpand = useMemo(
+        () =>
+            visibleTokens.some((token) => isGreaterThan(token.usdValue, 1)) &&
+            visibleTokens.some((token) => isLessThan(token.usdValue, 1)),
+        [visibleTokens],
+    );
+    const filteredTokens =
+        showSmall || !canExpand ? visibleTokens : visibleTokens.filter((token) => isGreaterThan(token.usdValue, 1));
 
     return (
         <SearchContentPanel<Token, unknown>
@@ -66,7 +68,7 @@ export const SearchTokenPanelSolana = memo<SearchSolanaTokenPanelProps>(function
             listKey={(token) => token.id}
             isSelected={isSelected}
         >
-            {showMore ? (
+            {canExpand ? (
                 <ClickableButton
                     className="mt-2 flex w-full items-center justify-center gap-0.5 rounded-lg py-2 text-sm font-bold text-highlight hover:bg-lightBg"
                     onClick={() => setShowSmall((prev) => !prev)}
