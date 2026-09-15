@@ -1051,9 +1051,6 @@ msgstr "Enviar {0} {symbol} a {1}"
 msgid "Search {id}"
 msgstr "Buscar {id}"
 
-msgid "Follow more friends to see their posts here."
-msgstr "Sigue a más amigos para ver sus publicaciones aquí."
-
 msgid "Skip"
 msgstr "Omitir"
 

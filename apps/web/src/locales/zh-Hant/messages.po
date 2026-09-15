@@ -1043,9 +1043,6 @@ msgstr "向 {1} 傳送 {0} {symbol}"
 msgid "Search {id}"
 msgstr "搜尋 {id}"
 
-msgid "Follow more friends to see their posts here."
-msgstr "追蹤更多朋友，他們的貼文就會顯示在這裡。"
-
 msgid "Skip"
 msgstr "跳過"
 

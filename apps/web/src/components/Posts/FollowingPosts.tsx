@@ -168,7 +168,11 @@ export const FollowingPosts = memo(function FollowingPosts() {
         return (
             <NoResultsFallback
                 className="mt-20"
-                message={<Trans>Follow more friends to see their posts here.</Trans>}
+                message={
+                    <p className="mt-10">
+                        <Trans>There is no data available for display.</Trans>
+                    </p>
+                }
             />
         );
     }

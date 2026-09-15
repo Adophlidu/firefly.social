@@ -1050,9 +1050,6 @@ msgstr "Send {0} {symbol} to {1}"
 msgid "Search {id}"
 msgstr "Search {id}"
 
-msgid "Follow more friends to see their posts here."
-msgstr "Follow more friends to see their posts here."
-
 msgid "Skip"
 msgstr "Skip"
 
