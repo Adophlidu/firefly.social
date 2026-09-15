@@ -45,13 +45,24 @@ jobs:
             # minutes and at worst, if two formatters ever disagree, an endless
             # chain of bot commits. Look at the head commit's author first; every
             # later step is conditional on the answer.
-            - name: Skip when the head commit is this workflow's own
+            #
+            # The same step also checks that the branch still exists. A PR that is
+            # merged within seconds of its last push has its branch deleted
+            # before Checkout runs, and Checkout fails on a branch it cannot
+            # fetch; there is nothing to push back to in that case anyway.
+            - name: Skip when the branch is gone or the head commit is this workflow's own
               id: gate
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  BRANCH: ${{ github.head_ref || github.ref_name }}
                   SHA: ${{ github.event.pull_request.head.sha || github.sha }}
               run: |
                   set -euo pipefail
+                  if ! gh api "repos/${{ github.repository }}/git/ref/heads/$BRANCH" --silent 2>/dev/null; then
+                    echo "Branch $BRANCH no longer exists (PR merged or closed); nothing to do."
+                    echo "run=false" >> "$GITHUB_OUTPUT"
+                    exit 0
+                  fi
                   author="$(gh api "repos/${{ github.repository }}/commits/$SHA" --jq .commit.author.name)"
                   if [ "$author" = "github-actions[bot]" ]; then
                     echo "Head commit $SHA is the maintenance bot's own; nothing to do."
