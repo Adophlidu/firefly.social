@@ -262,6 +262,8 @@ export interface Article {
     };
     author: string;
     displayInfo: FireflyDisplayInfo;
+    /** The viewer's own follow-relationship to this article's author; empty when the viewer follows through none of their linked platforms. */
+    followingSources?: FireflyDisplayInfo[];
     authorship:
         | {
               id: string;
@@ -308,6 +310,8 @@ export interface FireflySnapshotActivity {
         proposal_body: string;
     };
     displayInfo: FireflyDisplayInfo;
+    /** The viewer's own follow-relationship to this snapshot's author; empty when the viewer follows through none of their linked platforms. */
+    followingSources?: FireflyDisplayInfo[];
     has_bookmarked: boolean;
 }
 

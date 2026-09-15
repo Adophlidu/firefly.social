@@ -8,13 +8,12 @@ import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
-import { EnsName } from '@dimensiondev/ui/EnsName';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
-import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
+import { formatTokenAmount } from '@dimensiondev/web3/utils';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
@@ -28,8 +27,6 @@ import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import {
     getSafeSwapDisplayLabel,
     getSwapTokenAddress,
@@ -37,6 +34,7 @@ import {
     resolveRenderableSwapActivityPresentation,
     type SwapActivitySurface,
 } from '#/helpers/resolveSwapActivityPresentation.js';
+import { resolveSwapActivityTraderInfo } from '#/helpers/resolveTraderInfoForSwapActivity.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
@@ -168,12 +166,12 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
 }) {
     const setScrollIndex = useGlobalState.use.setScrollIndex();
     const router = useRouter();
-    const addressName = formatAddress(activity.owner, 4);
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: activity.owner });
 
     const detailUrl = resolveTxPageUrl(activity.hash, activity.chain_id, activity);
     const disableScrollRestore = useDisableScrollRestore();
     const ensHandle = getEnsNameFromDisplayInfo(activity);
+    const { displayName, avatarUrl } = resolveSwapActivityTraderInfo(activity);
     const presentation = resolveRenderableSwapActivityPresentation(activity, {
         surface,
         chainId: tokenChainId,
@@ -209,15 +207,7 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
             <div className="flex gap-x-3">
                 <div>
                     <Link href={profileUrl} onClick={stopPropagation}>
-                        <Avatar
-                            alt={activity.owner}
-                            className="size-10 rounded-full"
-                            src={
-                                getWalletProfileAvatar(activity.displayInfo) ??
-                                getStampAvatarByProfileId(Source.Wallet, activity.owner)
-                            }
-                            size={40}
-                        />
+                        <Avatar alt={activity.owner} className="size-10 rounded-full" src={avatarUrl} size={40} />
                     </Link>
                 </div>
                 <div className="min-w-0 flex-1 overflow-hidden">
@@ -228,13 +218,8 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
                                 className="min-w-0 max-w-full truncate font-bold text-lightMain"
                                 onClick={stopPropagation}
                             >
-                                {ensHandle ? <EnsName ens={ensHandle} /> : addressName}
+                                {displayName}
                             </Link>
-                            {ensHandle ? (
-                                <Link href={profileUrl} className="ml-2 max-md:hidden" onClick={stopPropagation}>
-                                    {addressName}
-                                </Link>
-                            ) : null}
                             {defiUnitedTier ? (
                                 <DefiUnitedBadge
                                     tier={defiUnitedTier.tier}
@@ -262,7 +247,7 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
                                 token={presentation.targetToken}
                                 chainId={presentation.targetChainId}
                                 owner={activity.owner}
-                                traderName={ensHandle}
+                                traderName={displayName}
                                 mode="market"
                             />
                         ) : presentation.cardMode === 'both' ? (
@@ -271,14 +256,14 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
                                     token={activity.from_token}
                                     chainId={activity.chain_id}
                                     owner={activity.owner}
-                                    traderName={ensHandle}
+                                    traderName={displayName}
                                     mode="pay"
                                 />
                                 <SwapTokenCard
                                     token={activity.to_token}
                                     chainId={activity.to_chain_id ?? activity.chain_id}
                                     owner={activity.owner}
-                                    traderName={ensHandle}
+                                    traderName={displayName}
                                     mode="receive"
                                 />
                             </>

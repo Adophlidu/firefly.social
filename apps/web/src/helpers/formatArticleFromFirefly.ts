@@ -54,9 +54,13 @@ function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
         handle,
         avatar: article.displayInfo.avatar ?? '',
         id: authorId,
+        // `followingSources` is the viewer's own follow-relationship to this author, one
+        // entry per linked platform they follow them through; a `Wallet` entry whose
+        // address matches the author means the viewer already watches this wallet.
         isFollowing:
-            article.displayInfo.type === WatchType.Wallet &&
-            isSameEthereumAddress(article.displayInfo.walletAddress, authorId),
+            article.followingSources?.some(
+                (source) => source.type === WatchType.Wallet && isSameEthereumAddress(source.walletAddress, authorId),
+            ) ?? false,
         /** Article in timeline are all not muted */
         isMuted: false,
         username: userName,

@@ -5,14 +5,12 @@ import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
-import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { chains, isSolanaChain } from '@dimensiondev/web3/chains';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
-import { formatAddress } from '@dimensiondev/web3/utils';
 import { Select, Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -31,7 +29,6 @@ import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isIntentSwapDetail } from '#/helpers/isIntentSwapDetail.js';
 import { resolveExplorerLink } from '#/helpers/resolveExplorerLink.js';
 import {
@@ -46,6 +43,7 @@ import {
     resolveSwapDetailRefetchInterval,
     shouldKeepSwapDetailPending,
 } from '#/helpers/resolveSwapActivityStatus.js';
+import { resolveSwapActivityTraderInfo } from '#/helpers/resolveTraderInfoForSwapActivity.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
 import type { SwapToken } from '#/providers/types/Firefly.js';
 
@@ -161,7 +159,6 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
         notFound();
     }
 
-    const addressName = formatAddress(activity.owner ?? '', 4);
     const profileUrl = activity.owner ? getProfileUrl({ source: Source.Wallet, profileId: activity.owner }) : '';
 
     // The backend reports Solana as 501, which no EVM chain list knows about.
@@ -174,6 +171,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
           ? `https://solscan.io/tx/${activity.hash}`
           : resolveExplorerLink(activity.chain_id, activity.hash, 'tx');
     const ensHandle = getEnsNameFromDisplayInfo(activity);
+    const { displayName, avatarUrl } = resolveSwapActivityTraderInfo(activity);
     const txStatus = resolveSwapActivityStatus(activity);
     const isFailed = txStatus === 'fail';
     const presentation = resolveSwapActivityPresentation(activity, { surface: 'detail' });
@@ -182,17 +180,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
         notFound();
     }
 
-    const avatar = (
-        <Avatar
-            alt={activity.owner}
-            className="size-10 shrink-0 rounded-full"
-            src={
-                activity.displayInfo?.avatar ??
-                (activity.owner ? getStampAvatarByProfileId(Source.Wallet, activity.owner) : '')
-            }
-            size={40}
-        />
-    );
+    const avatar = <Avatar alt={activity.owner} className="size-10 shrink-0 rounded-full" src={avatarUrl} size={40} />;
     return (
         <div className="flex flex-col">
             <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
@@ -214,15 +202,8 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                     <div className="flex min-w-0 items-center gap-1">
                         <div className="flex min-w-0 items-center gap-x-1 text-medium">
                             <Link href={profileUrl} className="min-w-0 truncate font-bold text-lightMain">
-                                {ensHandle ? <EnsName className="min-w-0 truncate" ens={ensHandle} /> : addressName}
+                                {displayName}
                             </Link>
-                        </div>
-                        <div className="flex items-center gap-x-1 text-sm text-second">
-                            {ensHandle ? (
-                                <Link href={profileUrl} className="text-second">
-                                    {addressName}
-                                </Link>
-                            ) : null}
                         </div>
                     </div>
                 </div>
@@ -236,14 +217,14 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                         token={activity.from_token}
                         chainId={activity.chain_id}
                         owner={activity.owner}
-                        traderName={ensHandle}
+                        traderName={displayName}
                         direction="pay"
                     />
                     <SwapDetailTokenCard
                         token={activity.to_token}
                         chainId={activity.to_chain_id ?? activity.chain_id}
                         owner={activity.owner}
-                        traderName={ensHandle}
+                        traderName={displayName}
                         direction="receive"
                     />
 

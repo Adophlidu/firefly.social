@@ -2,10 +2,8 @@ import { Source, WalletProfileCategory } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
-import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { formatAddress } from '@dimensiondev/web3/utils';
 import { memo, useCallback, useRef } from 'react';
 import type { Address } from 'viem';
 
@@ -16,7 +14,7 @@ import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
+import { resolveBetActivityTraderInfo } from '#/helpers/resolveTraderInfoForBetActivity.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
@@ -34,11 +32,11 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     const walletAddress = activity.wallet || activity.proxyWallet || activity.owner || '';
     const isMyProfile = useIsMyRelatedProfile(Source.Wallet, walletAddress);
 
-    const addressName = walletAddress ? formatAddress(walletAddress, 4) : '';
     const profileUrl = walletAddress
         ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
         : '';
     const ensName = getEnsNameFromDisplayInfo(activity);
+    const { displayName, avatarUrl } = resolveBetActivityTraderInfo(activity);
     const { data: defiUnitedTier } = useDefiUnitedBadge(walletAddress);
     const root = useRef(null!);
     const isHover = useHover(root);
@@ -71,39 +69,23 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
                                 <Avatar
                                     alt={walletAddress}
                                     className="size-10 rounded-full"
-                                    src={getWalletProfileAvatar(activity.displayInfo)}
+                                    src={avatarUrl}
                                     size={40}
                                 />
                             </Link>
                         ) : (
-                            <Avatar
-                                alt={walletAddress}
-                                className="size-10 rounded-full"
-                                src={getWalletProfileAvatar(activity.displayInfo)}
-                                size={40}
-                            />
+                            <Avatar alt={walletAddress} className="size-10 rounded-full" src={avatarUrl} size={40} />
                         )}
                     </div>
                     <div className="min-w-0 flex-1 overflow-hidden">
                         <div className="flex items-center gap-x-1 text-medium text-second">
                             {profileUrl ? (
                                 <Link href={profileUrl} className="min-w-0 truncate font-bold text-lightMain">
-                                    {ensName ? <EnsName ens={ensName} /> : addressName}
+                                    {displayName}
                                 </Link>
                             ) : (
-                                <span className="min-w-0 truncate font-bold text-lightMain">
-                                    {ensName ? <EnsName ens={ensName} /> : addressName}
-                                </span>
+                                <span className="min-w-0 truncate font-bold text-lightMain">{displayName}</span>
                             )}
-                            {ensName ? (
-                                profileUrl ? (
-                                    <Link href={profileUrl} className="ml-2 max-md:hidden">
-                                        {addressName}
-                                    </Link>
-                                ) : (
-                                    <span className="ml-2 max-md:hidden">{addressName}</span>
-                                )
-                            ) : null}
                             {defiUnitedTier ? (
                                 <DefiUnitedBadge
                                     tier={defiUnitedTier.tier}

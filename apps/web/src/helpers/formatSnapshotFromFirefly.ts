@@ -13,9 +13,14 @@ export function formatSnapshotActivityFromFirefly(snapshot: FireflySnapshotActiv
             id: authorId,
             handle: getEnsNameFromDisplayInfo(snapshot) ?? '',
             avatar: snapshot.displayInfo.avatar ?? '',
+            // `followingSources` is the viewer's own follow-relationship to this author, one
+            // entry per linked platform they follow them through; a `Wallet` entry whose
+            // address matches the author means the viewer already watches this wallet.
             isFollowing:
-                snapshot.displayInfo.type === WatchType.Wallet &&
-                isSameEthereumAddress(snapshot.displayInfo.walletAddress, authorId),
+                snapshot.followingSources?.some(
+                    (source) =>
+                        source.type === WatchType.Wallet && isSameEthereumAddress(source.walletAddress, authorId),
+                ) ?? false,
             isMuted: false,
         },
         isLiked: snapshot.is_like,

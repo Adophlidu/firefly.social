@@ -1,11 +1,10 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { computePositionShareMetrics } from '@dimensiondev/utils/computePositionShareMetrics';
 import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
-import { formatAddress, formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
 import { extractFallbackInfo } from '#/helpers/extractFallbackInfo.js';
-import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import {
     buildPolymarketEventShareUrl,
@@ -17,6 +16,7 @@ import {
     resolvePredictedSide,
 } from '#/helpers/polymarketShareImage.js';
 import { findMatchingPosition } from '#/helpers/prediction/polymarket/findMatchingPosition.js';
+import { resolveBetActivityTraderInfo } from '#/helpers/resolveTraderInfoForBetActivity.js';
 import type { PolymarketShareImagePayload } from '#/hooks/prediction/usePolymarketShareImageActions.js';
 import { getClosedPositions } from '#/providers/firefly/prediction/getClosedPositions.js';
 import { getCurrentPositions } from '#/providers/firefly/prediction/getCurrentPositions.js';
@@ -362,14 +362,12 @@ export function getActivityShareImagePayload(
     if (!activity.title || !activity.outcome) return null;
 
     // FW-7696 AC-14 — the share image must show the same user the timeline cell renders. Reuse the
-    // list item's identity source (getEnsNameFromDisplayInfo + getWalletProfileAvatar).
-    const walletAddress = activity.wallet || activity.proxyWallet || activity.owner;
-    const displayName =
-        getEnsNameFromDisplayInfo(activity) ?? (walletAddress ? formatAddress(walletAddress, 4) : undefined);
+    // list item's identity source (resolveBetActivityTraderInfo).
+    const { displayName, avatarUrl } = resolveBetActivityTraderInfo(activity);
     if (!displayName) return null;
     const resolvedIdentity: PolymarketShareIdentity = {
         displayName,
-        avatarUrl: getWalletProfileAvatar(activity.displayInfo),
+        avatarUrl,
     };
 
     const averagePrice = Number.parseFloat(activity.avgPrice || activity.price);
