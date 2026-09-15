@@ -17,6 +17,7 @@ import { Time } from '@dimensiondev/ui/Time';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { CodeBlockDemo } from '#/components/catalog/foundation/data-display/CodeBlockDemo.js';
 import { StickerMessageDemo } from '#/components/catalog/foundation/data-display/StickerMessageDemo.js';
+import { TimestampFormatterDemo } from '#/components/catalog/foundation/data-display/TimestampFormatterDemo.js';
 import { VerifyIcon } from '#/components/catalog/shared/real-icons.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
@@ -201,6 +202,20 @@ export const dataDisplayCategory: CatalogCategory = {
                     usage: `import { Time } from '@dimensiondev/ui/Time';
 
 <Time dateTime="2026-03-01T12:00:00Z">Mar 1, 2026</Time>`,
+                },
+            ],
+        },
+        {
+            slug: 'timestamp-formatter',
+            title: 'Timestamp Formatter',
+            description:
+                'Live @dimensiondev/ui/TimestampFormatter — relative/absolute post timestamp in the Twitter-style format (e.g. "5m", "3h", "Jun 13", "Jun 15, 2025"), localized per the required locale prop. Renders nothing until mounted, to avoid a relative-time hydration mismatch.',
+            examples: [
+                {
+                    render: <TimestampFormatterDemo />,
+                    usage: `import { TimestampFormatter } from '@dimensiondev/ui/TimestampFormatter';
+
+<TimestampFormatter time={post.timestamp} locale={locale} />`,
                 },
             ],
         },
