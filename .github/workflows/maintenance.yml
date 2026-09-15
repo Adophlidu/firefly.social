@@ -62,7 +62,7 @@ jobs:
 
             - name: Checkout code
               if: steps.gate.outputs.run == 'true'
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   # Check out the PR head branch itself rather than the synthetic
                   # merge commit, so the bot commit can be pushed back to it.
