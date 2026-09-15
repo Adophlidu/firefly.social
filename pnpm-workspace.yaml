@@ -7,6 +7,7 @@ resolutionMode: time-based
 
 overrides:
     '@babel/plugin-transform-modules-systemjs': '>=7.29.4'
+    '@toon-format/toon': '>=2.3.1 <3.0.0'
     # Keep every workspace on the same @lingui version. This pins the version only —
     # pnpm still forks @lingui/react / @lingui/core into peer-distinct physical copies
     # (apps/web vs packages/ui), so the actual single-instance guarantee for the
@@ -28,11 +29,14 @@ overrides:
     '@walletconnect/logger': 3.0.2
     '@walletconnect/universal-provider': 2.23.9
     axios: '>=1.19.0'
+    baseline-browser-mapping: '>=2.11.0 <3.0.0'
     bigint-buffer: npm:four-flap-bigint-buffer@^1.1.6
+    brace-expansion@2: '>=2.1.4 <3.0.0'
+    browserslist: '>=4.28.7 <5.0.0'
     core-js-compat: 3.49.0
     crypto-js@<4.2.0: '>=4.2.0'
     elliptic: '>=6.6.1'
-    fast-uri: '>=4.1.2'
+    fast-uri: '>=4.1.3 <5.0.0'
     fast-xml-parser@>=4.1.3 <4.5.4: 4.5.6
     flatted: '>=3.4.2'
     glob@10: '>=10.5.0'
@@ -47,13 +51,19 @@ overrides:
     pino: 10.1.1
     postcss: '>=8.5.26'
     preact: '>=10.27.3'
-    protobufjs@<7.5.5: 7.5.9
+    protobufjs: '>=7.6.5 <8.0.0'
+    qs: '>=6.16.0 <7.0.0'
     react: 19.2.8
     react-dom: 19.2.8
     react-use: 17.6.1
     serialize-javascript: '>=7.0.3'
     sha.js: 2.4.12
-    svgo@3: '>=3.3.3'
+    sharp: '>=0.35.4 <0.36.0'
+    # @svgr/plugin-svgo and svgo-loader both declare "svgo": "^3.x", but this
+    # floor has no cap so pnpm's time-based resolution already drifted them to
+    # svgo@4.0.1 (vulnerable to GHSA removeScripts bypasses). Target the fixed
+    # 4.x line explicitly instead of floating past it again.
+    svgo@3: '>=4.1.0 <5.0.0'
     '@typescript/typescript6>typescript': 5.9.3
     rolldown-plugin-dts>typescript: npm:@typescript/typescript6@^6.0.0
     tsdown>typescript: npm:@typescript/typescript6@^6.0.0
@@ -65,6 +75,7 @@ overrides:
     # and miniflare (both 7.24.8) all want the 7.x line.
     undici: '>=7.28.0 <8'
     use-sync-external-store: 1.5.0
+    valibot: '>=1.4.2 <2.0.0'
     ws@8: '>=8.21.3'
     wrangler: '>=4.59.1'
 
