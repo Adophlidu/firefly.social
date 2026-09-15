@@ -1768,8 +1768,8 @@ importers:
         specifier: ^1.11.23
         version: 1.11.23
       emoji-picker-react:
-        specifier: ^4.12.4
-        version: 4.19.1(react@19.2.8)
+        specifier: ^4.19.4
+        version: 4.19.4(react@19.2.8)
       framer-motion:
         specifier: ^12.38.0
         version: 12.40.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -10448,8 +10448,8 @@ packages:
   elliptic@6.6.1:
     resolution: {integrity: sha512-RaddvvMatK2LJHqFJ+YA4WysVN5Ita9E35botqIYspQ4TkRAlCicdzKOjlyv/1Za5RyTNn7di//eEV0uTAfe3g==}
 
-  emoji-picker-react@4.19.1:
-    resolution: {integrity: sha512-BmDdqInKFVYJpv7qS9WI6L9656cDAC+FkDvUjJds56nKHbaVTBNeDmLwKBytRnzu37zWHs9Isg7gt5PT43y6xA==}
+  emoji-picker-react@4.19.4:
+    resolution: {integrity: sha512-QPhs9+y6btRXH80eTe67d678ufgv+vjd4YETU1mp9b8LqYS4bMP3OxmpVzG6Y11AhyvzaizZiuxD5I4HYeIPVw==}
     engines: {node: '>=10'}
     peerDependencies:
       react: 19.2.8
@@ -24715,7 +24715,7 @@ snapshots:
       minimalistic-assert: 1.0.1
       minimalistic-crypto-utils: 1.0.1
 
-  emoji-picker-react@4.19.1(react@19.2.8):
+  emoji-picker-react@4.19.4(react@19.2.8):
     dependencies:
       flairup: 1.0.0
       react: 19.2.8
@@ -30359,7 +30359,7 @@ time:
   dayjs@1.11.23: '2026-08-17T11:52:35.217Z'
   dompurify@3.4.15: '2026-09-06T11:39:57.312Z'
   dotenv@16.6.1: '2025-06-27T16:45:01.088Z'
-  emoji-picker-react@4.19.1: '2026-04-27T10:01:50.992Z'
+  emoji-picker-react@4.19.4: '2026-09-01T21:36:33.185Z'
   esbuild@0.28.1: '2026-06-11T22:47:05.085Z'
   eslint-config-next@16.2.12: '2026-07-25T20:45:14.519Z'
   eslint-config-next@16.3.1: '2026-08-13T22:35:19.167Z'
