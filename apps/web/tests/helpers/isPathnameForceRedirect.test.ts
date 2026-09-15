@@ -4,8 +4,8 @@ import { describe, expect, test } from 'vitest';
 import { isPathnameForceRedirect } from '#/helpers/isPathnameForceRedirect.js';
 
 describe('isPathnameForceRedirect', () => {
-    test('forces signed-out visitors off the following feed', () => {
-        expect(isPathnameForceRedirect(PageRoute.FollowingPosts)).toBe(true);
+    test('does not force signed-out visitors off the following feed', () => {
+        expect(isPathnameForceRedirect(PageRoute.FollowingPosts)).toBe(false);
     });
 
     test('does not force redirect from `/` — it only hops to the public /posts feed', () => {

@@ -11,17 +11,12 @@ function request(pathname: string, hint?: string, method = 'GET', headers: Recor
 }
 
 describe('home access handler', () => {
-    test.each(['/following/posts', '/zh-Hans/following/posts'])('redirects a signed-out hint for %s', (pathname) => {
-        const response = handleHomeAccess(request(`${pathname}?source=lens`, '0'));
-        const locale = pathname.startsWith('/en/') ? '/en' : pathname.startsWith('/zh-Hans/') ? '/zh-Hans' : '';
-
-        expect(response?.status).toBe(307);
-        expect(response?.headers.get('location')).toBe(`https://firefly.social${locale}/signup`);
-    });
-
-    test.each(['/posts', '/en/posts'])('keeps the public discover feed %s browsable while signed out', (pathname) => {
-        expect(handleHomeAccess(request(`${pathname}?source=lens`, '0'))).toBeUndefined();
-    });
+    test.each(['/following/posts', '/zh-Hans/following/posts', '/posts', '/en/posts'])(
+        'does not redirect signed-out navigations for %s',
+        (pathname) => {
+            expect(handleHomeAccess(request(`${pathname}?source=lens`, '0'))).toBeUndefined();
+        },
+    );
 
     test.each([undefined, '1', 'forged', ''])('lets the client recover hint %s', (hint) => {
         expect(handleHomeAccess(request('/following/posts', hint))).toBeUndefined();
@@ -37,17 +32,9 @@ describe('home access handler', () => {
         { 'next-router-prefetch': '1' },
         { 'next-router-segment-prefetch': '/_tree' },
         { 'sec-fetch-dest': 'empty' },
+        { 'sec-fetch-dest': 'document' },
     ];
-    test.each(routerRequestHeaders)('never redirects a router/RSC request (%o) so its cache stays clean', (headers) => {
+    test.each(routerRequestHeaders)('never redirects any request shape (%o)', (headers) => {
         expect(handleHomeAccess(request('/following/posts', '0', 'GET', headers))).toBeUndefined();
-    });
-
-    test('never redirects an RSC request marked only by the _rsc search param', () => {
-        expect(handleHomeAccess(request('/following/posts?_rsc=abc123', '0'))).toBeUndefined();
-    });
-
-    test('still redirects a signed-out document navigation with sec-fetch-dest', () => {
-        const response = handleHomeAccess(request('/following/posts', '0', 'GET', { 'sec-fetch-dest': 'document' }));
-        expect(response?.status).toBe(307);
     });
 });

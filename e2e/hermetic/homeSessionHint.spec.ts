@@ -14,14 +14,14 @@ async function expectHint(page: Page, value: '0' | '1') {
 }
 
 base.describe('home session hint without a persisted session', () => {
-    base('cookie 0 gates both posts entry points before private code mounts', async ({ context, page }) => {
+    base('cookie 0 keeps following and discover on-page while signed out', async ({ context, page }) => {
         await context.addCookies([{ name: HINT_COOKIE, value: '0', url: 'http://localhost:3000', sameSite: 'Lax' }]);
 
         await page.goto('/following/posts');
-        await expect(page).toHaveURL(/\/signup$/);
+        await expect(page).toHaveURL(/\/following\/posts$/);
 
         await page.goto('/posts');
-        await expect(page).toHaveURL(/\/signup$/);
+        await expect(page).toHaveURL(/\/posts$/);
     });
 
     base(
@@ -39,7 +39,7 @@ base.describe('home session hint without a persisted session', () => {
 
             await page.goto('/following/posts');
 
-            await expect(page).toHaveURL(/\/signup$/);
+            await expect(page).toHaveURL(/\/following\/posts$/);
             await expectHint(page, '0');
             expect(privateRequests).toEqual([]);
         },
@@ -58,7 +58,7 @@ base.describe('home session hint without a persisted session', () => {
 
         await page.goto('/following/posts');
 
-        await expect(page).toHaveURL(/\/signup$/);
+        await expect(page).toHaveURL(/\/following\/posts$/);
         await expectHint(page, '0');
     });
 });

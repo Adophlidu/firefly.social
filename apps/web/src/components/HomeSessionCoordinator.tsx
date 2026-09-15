@@ -1,9 +1,6 @@
 'use client';
 
-import { AsyncStatus, PageRoute } from '@dimensiondev/enums';
-import { hasLocalePrefix, stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-// eslint-disable-next-line no-restricted-imports -- this coordinator renders above ProgressProvider (see layout-body.tsx), so @bprogress/next's useRouter would throw "useProgress must be used within a ProgressProvider"
-import { usePathname, useRouter } from 'next/navigation.js';
+import { AsyncStatus } from '@dimensiondev/enums';
 import { createContext, memo, type PropsWithChildren, useContext, useEffect, useSyncExternalStore } from 'react';
 
 import { resolveHomeSessionHint, writeHomeSessionHint } from '#/helpers/homeSessionHint.js';
@@ -31,22 +28,13 @@ function getFireflySessionHintSnapshot() {
 
 function useHomeSessionHintSync() {
     const hint = useSyncExternalStore(subscribeToFireflySession, getFireflySessionHintSnapshot, () => undefined);
-    const pathname = usePathname();
-    // The root coordinator is mounted above ProgressProvider, so the progress-aware router is unavailable here.
-    const router = useRouter();
 
     useEffect(() => {
         if (!hint) return;
+        // Keep the cookie in sync for `/` routing; do not bounce signed-out
+        // visitors off /following/posts — that page shows NotLoginFallback.
         writeHomeSessionHint(hint);
-
-        const route = stripLocalePathname(pathname);
-        // The public Discover feed (/posts) stays browsable while signed out;
-        // only the personalized Following feed redirects to signup.
-        if (hint !== '0' || route !== PageRoute.FollowingPosts) return;
-
-        const localePrefix = hasLocalePrefix(pathname) ? `/${pathname.split('/')[1]}` : '';
-        router.replace(`${localePrefix}${PageRoute.Signup}`);
-    }, [hint, pathname, router]);
+    }, [hint]);
 }
 
 export const HomeSessionCoordinator = memo(function HomeSessionCoordinator({ children }: PropsWithChildren) {

@@ -8,7 +8,7 @@ import { HomeSessionRecovery } from '#/components/HomeSessionRecovery.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
-/** Client-side verification for routes where the server cookie is only a hint. */
+/** Waits for Firefly restore; signed-out visitors get NotLoginFallback via HomeSessionRecovery. */
 export function HomeAccessReadyBoundary({ children }: PropsWithChildren) {
     const hydrated = usePersistHydrated(useFireflyProfileStore);
     const status = useFireflyProfileStore.use.status();

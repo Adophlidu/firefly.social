@@ -25,8 +25,6 @@ export function FireflyAccountChecker() {
         if (hasFireflyAccount || isLoading) return;
         if (!isForceRedirect) return;
         if (isForbiddenError) return;
-        // /following/posts is already gated to signup when signed out.
-        // Do not also open the create-profile guide modal on this route.
         if (hasLoggedIn) return;
         bom.location.href = PageRoute.Signup;
     }, [pathname, hasFireflyAccount, isLoading, isForceRedirect, hasLoggedIn, isForbiddenError]);
