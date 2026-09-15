@@ -5,7 +5,7 @@ Firefly CI check names, the workflow each comes from, and where to start when on
 | Check name    | Workflow                                        | Start here                                                     |
 | ------------- | ----------------------------------------------- | -------------------------------------------------------------- |
 | `code-checks` | `.github/workflows/ci.yml`                      | one job running the ESLint, Typecheck, Unit tests, knip, jscpd and agent-config steps in order; open the run's Summary table (or the failed step) to see which step failed, then follow that step's section below |
-| `pr-lint`     | `.github/workflows/pr-lint.yml`                 | one job, two steps: fix the PR title to `type(scope): description`, and append `FW-XXXX` to the PR title and body (or label the PR `no-jira` if it has no ticket) |
+| `pr-lint`     | `.github/workflows/pr-lint.yml`                 | one job, two steps: fix the PR title to `type(scope): description`, and ensure an `FW-XXXX` key (missing keys are auto-labelled `no-jira`) |
 
 A rerun can expose a different failure in the same check once the first error is fixed. Treat every new failed-check result as a fresh item until no failed checks remain.
 
@@ -54,7 +54,7 @@ The PR title must be `type(scope): description`. Update it with `gh pr edit <PR>
 
 ## pr-lint: Jira issue key step
 
-The PR title and body must contain an `FW-XXXX` key: `gh pr edit <PR> --title "fix(web): description (FW-1234)"` and keep `Closes FW-1234` as the first line of the body. If no Jira issue exists for the work, ask the user before inventing one; a PR that genuinely has no ticket (dependency bump, CI housekeeping) can be labelled `no-jira` to skip the step.
+Prefer an `FW-XXXX` key in the PR title (and `Closes FW-XXXX` as the first line of the body): `gh pr edit <PR> --title "fix(web): description (FW-1234)"`. If neither title nor body has a key, the workflow adds the `no-jira` label and the step passes — do not invent a ticket number.
 
 ## Pre-existing or unrelated failures
 

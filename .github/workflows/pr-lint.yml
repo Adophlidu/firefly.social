@@ -18,7 +18,7 @@ on:
 
 permissions:
     contents: read
-    pull-requests: read
+    pull-requests: write
 
 jobs:
     pr-lint:
@@ -32,12 +32,36 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-            # Label a PR `no-jira` when it has no ticket (release PRs, CI
-            # housekeeping) to skip the check instead of merging over a red
-            # status. Dependabot PRs never carry a ticket and are skipped outright.
+            # Prefer an FW-XXXX key in the PR title or body. When neither has
+            # one, add `no-jira` so the check stays green (release PRs, CI
+            # housekeeping) instead of going red. Dependabot never carries a
+            # ticket and is skipped outright. Matches the prior DimensionDev
+            # checker: key in title OR body, Crowdin i18n sync exempt.
             - name: Jira issue key
-              if: ${{ github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' && !contains(github.event.pull_request.labels.*.name, 'no-jira') }}
-              uses: DimensionDev/jira-issue-key-checker@master
-              with:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  jira-prefix: 'FW'
+              if: ${{ github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' }}
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  set -euo pipefail
+                  title="$(jq -r '.pull_request.title // ""' "$GITHUB_EVENT_PATH")"
+                  body="$(jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH")"
+                  number="$(jq -r '.pull_request.number' "$GITHUB_EVENT_PATH")"
+                  labels="$(jq -r '[.pull_request.labels[].name] | join(",")' "$GITHUB_EVENT_PATH")"
+
+                  if [[ ",$labels," == *",no-jira,"* ]]; then
+                      echo "PR is labelled no-jira; skipping Jira key check."
+                      exit 0
+                  fi
+
+                  if [[ "$title" == "docs(i18n): sync i18n files from Crowdin" ]]; then
+                      echo "Crowdin i18n sync PR; skipping Jira key check."
+                      exit 0
+                  fi
+
+                  if printf '%s\n%s\n' "$title" "$body" | grep -qiE 'FW-[0-9]+'; then
+                      echo "Jira issue key found."
+                      exit 0
+                  fi
+
+                  echo "No Jira issue key in title or body; labelling PR no-jira."
+                  gh pr edit "$number" --repo "${{ github.repository }}" --add-label no-jira

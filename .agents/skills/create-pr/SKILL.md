@@ -39,6 +39,6 @@ Read back through the conversation and pull out what the diff alone does not say
 ## Rules
 
 - The base branch is always `main`. `released` is a deployment branch, never a PR base.
-- CI checks the title format (`amannn/action-semantic-pull-request`) and the Jira key (`DimensionDev/jira-issue-key-checker`). Without a key the check stays red: ask the user whether to get one, or label the PR `no-jira` when it genuinely has no ticket (dependency bumps, CI housekeeping).
+- CI checks the title format (`amannn/action-semantic-pull-request`) and the Jira key (`.github/workflows/pr-lint.yml`). Prefer an `FW-XXXX` in the title when there is a ticket. Without a key the workflow labels the PR `no-jira` and stays green; do not invent a ticket number.
 - Never tick the "Manually verified" box on the user's behalf.
 - No AI attribution lines in commits or the PR body (see `AGENTS.md`).

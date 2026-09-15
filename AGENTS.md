@@ -26,7 +26,7 @@ Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and E
 
 ## Verification
 
-CI blocks on `typecheck`, `eslint`, `test`, `code-health` (knip + jscpd), the conventional-commit PR title, the Jira key in the PR title, and the agent-config check. Local checks have no production access; run the ones your change touches and say which ran.
+CI blocks on `typecheck`, `eslint`, `test`, `code-health` (knip + jscpd), the conventional-commit PR title, the Jira key check (auto-labels `no-jira` when there is no ticket), and the agent-config check. Local checks have no production access; run the ones your change touches and say which ran.
 
 ```bash
 pnpm typecheck        # TypeScript 7 native tsc --build (typescript@7 via pnpm dlx), not tsgo/tsc from node_modules

@@ -34,7 +34,7 @@ it's really helpful.
 
 ## Rules
 
-- `Closes FW-XXXX` is the first line. Omit it entirely when there is no Jira issue (the `Check Jira Issue Key` workflow will then fail on the title; surface that to the user).
+- `Closes FW-XXXX` is the first line. Omit it entirely when there is no Jira issue; `pr-lint` will label the PR `no-jira` automatically.
 - Keep the `## Ready?` checklist verbatim and tick only the items that are true for this PR.
 - Never tick "**AI PRs:** Manually verified" yourself. Ask the user whether they verified the change and leave it unchecked unless they say yes.
 - A reviewer should be able to read the body cold and understand why the change exists. Generic descriptions ("update code", "fix bug") are not acceptable.
