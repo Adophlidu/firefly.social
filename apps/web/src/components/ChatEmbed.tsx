@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -94,7 +95,13 @@ interface ChatEmbedProps {
  *   focus).
  *
  * The iframe itself is background-transparent so the site-wide AmbientBackground
- * (painted on LayoutBody, behind this column) shows through.
+ * (painted on LayoutBody, behind this column) shows through. Until the child
+ * document's `load` event fires that transparency shows nothing but the bare
+ * page background — apps/chat is a separate deployment behind the
+ * `/chat-iframe` reverse proxy, so its HTML + JS round-trip is a visible
+ * blank — hence the host paints a spinner over the frame until then. It's
+ * keyed on `iframeKey`, so a session switch (which remounts the iframe)
+ * brings it back without an effect-driven reset.
  */
 export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) {
     const router = useRouter();
@@ -109,6 +116,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const iframeRef = useRef<HTMLIFrameElement>(null);
     const pendingComposerFocus = useRef(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
+    const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
 
     const openMediaViewer = useMediaViewerStore.use.open();
     const closeMediaViewer = useMediaViewerStore.use.close();
@@ -117,6 +125,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const setMediaViewerEntries = useMediaViewerStore.use.setEntries();
     const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
     const iframeKey = sessionId ?? `new-${blankChatNonce}`;
+    const isIframeLoaded = loadedIframeKey === iframeKey;
 
     // pendingComposerFocus is deliberately NOT set here: it exists only to
     // survive the history drawer's close transition (see onExited below), and
@@ -241,6 +250,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                         src={sessionId ? `/chat-iframe/${sessionId}` : '/chat-iframe'}
                         className="chat-embed-frame size-full border-0 bg-transparent"
                         onLoad={() => {
+                            setLoadedIframeKey(iframeKey);
                             // History-drawer close pings after its leave transition
                             // — Headless UI's trap still holds focus until then.
                             if (pendingComposerFocus.current) return;
@@ -258,6 +268,15 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                             );
                         }}
                     />
+                    {isIframeLoaded ? null : (
+                        <div
+                            role="status"
+                            aria-busy
+                            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                        >
+                            <LoadingIcon size={28} className="text-second" />
+                        </div>
+                    )}
                 </div>
 
                 <MediaViewerPanel />

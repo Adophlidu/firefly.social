@@ -1,0 +1,66 @@
+/// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createElement } from 'react';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+
+vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
+vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }));
+vi.mock('#/components/ChatHistoryDrawer.js', () => ({ ChatHistoryDrawer: () => null }));
+vi.mock('#/components/ChatCredentialsModal.js', () => ({ ChatCredentialsModal: () => null }));
+vi.mock('#/components/MediaViewerPanel.js', () => ({ MediaViewerPanel: () => null }));
+vi.mock('#/store/useMediaViewerStore.js', () => {
+    const noop = () => {};
+    return {
+        useMediaViewerStore: {
+            use: {
+                open: () => noop,
+                close: () => noop,
+                reset: () => noop,
+                refresh: () => noop,
+                setEntries: () => noop,
+                isOpen: () => false,
+            },
+            getState: () => ({ isOpen: false }),
+        },
+    };
+});
+
+import { ChatEmbed } from '#/components/ChatEmbed.js';
+
+function renderEmbed(sessionId?: string) {
+    const result = render(createElement(ChatEmbed, { sessionId }));
+    return { frame: screen.getByTitle('Firefly Chat'), ...result };
+}
+
+afterEach(() => {
+    cleanup();
+});
+
+// apps/chat is a separate deployment behind the /chat-iframe proxy, so the
+// iframe sits blank until its document loads — the host covers that gap.
+describe('ChatEmbed loading state', () => {
+    test('shows a spinner until the iframe document loads', () => {
+        const { frame } = renderEmbed();
+        expect(screen.getByRole('status')).toBeTruthy();
+
+        fireEvent.load(frame);
+        expect(screen.queryByRole('status')).toBeNull();
+    });
+
+    test('brings the spinner back when a session switch remounts the iframe', () => {
+        const { frame, rerender } = renderEmbed('session-a');
+        fireEvent.load(frame);
+        expect(screen.queryByRole('status')).toBeNull();
+
+        rerender(createElement(ChatEmbed, { sessionId: 'session-b' }));
+        const nextFrame = screen.getByTitle('Firefly Chat');
+        expect(nextFrame).not.toBe(frame);
+        expect(nextFrame.getAttribute('src')).toBe('/chat-iframe/session-b');
+        expect(screen.getByRole('status')).toBeTruthy();
+
+        fireEvent.load(nextFrame);
+        expect(screen.queryByRole('status')).toBeNull();
+    });
+});
