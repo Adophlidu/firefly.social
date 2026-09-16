@@ -1,10 +1,10 @@
-import { Source, WatchType } from '@dimensiondev/enums';
+import { Source, WatchType, type SocialSource } from '@dimensiondev/enums';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { FireflyDisplayInfo } from '#/providers/types/Firefly.js';
 
-const SOURCE_BY_WATCH_TYPE: Partial<Record<WatchType, Source>> = {
+const SOURCE_BY_WATCH_TYPE: Partial<Record<WatchType, SocialSource>> = {
     [WatchType.Twitter]: Source.Twitter,
     [WatchType.Lens]: Source.Lens,
     [WatchType.Farcaster]: Source.Farcaster,
@@ -26,7 +26,7 @@ export function resolveTraderIdentity(
 ): {
     displayName: string;
     avatarUrl: string;
-    source?: Source;
+    source?: SocialSource;
 } {
     const addressName = formatAddress(walletAddress, 4);
     const walletAvatarUrl = getStampAvatarByProfileId(Source.Wallet, walletAddress);
