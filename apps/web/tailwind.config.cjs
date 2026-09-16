@@ -16,6 +16,20 @@ module.exports = {
         extend: {
             colors: {
                 ...sharedColors,
+                // Isolated palette for the firefly-hotpot-iframe promo page only.
+                // Namespaced (not `brand`) so it never collides with shared tokens.
+                hotpot: {
+                    red: '#CE261E',
+                    darkred: '#96140E',
+                    deepred: '#6D0B06',
+                    cream: '#FFF8EB',
+                    parchment: '#FBEED6',
+                    border: '#1A1818',
+                    orange: '#FF7A00',
+                    yellow: '#FFC837',
+                    lime: '#7ED957',
+                    purple: '#8C52FF',
+                },
             },
             backgroundImage: {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -37,9 +51,22 @@ module.exports = {
                 xCard: '4px 4px 4px 0px rgb(var(--color-main))',
                 lightHighlightCard: '4px 4px 4px 0px rgb(var(--color-light-highlight))',
                 dangerCard: '4px 4px 4px 0px rgb(var(--color-danger))',
+                // firefly-hotpot-iframe comic shadows.
+                hotpotComicSm: '3px 3px 0px #1A1818',
+                hotpotComic: '5px 5px 0px #1A1818',
+                hotpotComicLg: '8px 8px 0px #1A1818',
+                hotpotComicXl: '12px 12px 0px #1A1818',
+                hotpotComicHover: '2px 2px 0px #1A1818',
             },
             fontFamily: {
                 inter: ['var(--font-inter)'],
+                // firefly-hotpot-iframe comic fonts. Namespaced so `font-mono` etc.
+                // elsewhere in the app keep their default value.
+                hotpotBungee: ['var(--font-hotpot-bungee)', 'cursive'],
+                hotpotChango: ['var(--font-hotpot-chango)', 'cursive'],
+                hotpotFredoka: ['var(--font-hotpot-fredoka)', 'sans-serif'],
+                hotpotHans: ['var(--font-hotpot-noto-sans-sc)', 'sans-serif'],
+                hotpotMono: ['var(--font-hotpot-space-mono)', 'monospace'],
             },
             fontWeight: {
                 inherit: 'inherit',

@@ -27,5 +27,8 @@ export const imagesConfig: NextConfig['images'] = {
         { hostname: 'cdn.simplehash.com' },
         { protocol: 'https', hostname: '*.amazonaws.com' },
         { protocol: 'https', hostname: 'images.opinion.trade' },
+        // TODO: temporary prototype asset for /firefly-hotpot-iframe — replace with a
+        // Firefly-hosted CDN URL and drop this entry before the page ships to production.
+        { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],
 };
