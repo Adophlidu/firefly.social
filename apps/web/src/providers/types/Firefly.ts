@@ -812,10 +812,6 @@ export type BindWalletV3Response = Response<{
     account_id: string;
 }>;
 
-export type IsMutedAllResponse = Response<{
-    isBlockAll: boolean;
-}>;
-
 export type MuteAllResponse = Response<Relationship[]>;
 
 export interface FarcasterSuggestedFollowUser {
