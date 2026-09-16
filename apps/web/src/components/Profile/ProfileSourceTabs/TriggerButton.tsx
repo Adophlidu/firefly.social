@@ -55,7 +55,10 @@ export function TriggerButton({
                     return;
                 }
             }
-            ref.current?.scrollIntoView({ behavior: 'auto' });
+            // Reveal the active source chip inside the horizontal strip. Without the explicit
+            // `nearest` alignment the default `block: 'start'` also scrolls the document, so the
+            // profile header jumps under the sticky title bar on every load.
+            ref.current?.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' });
         }
     }, [isLast, isCurrentSource]);
 

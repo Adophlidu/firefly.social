@@ -34,7 +34,7 @@ export const SourceTab = memo(function SourceTab({
             onClick={(e) => {
                 // Reveal the clicked tab in the strip. Activation driven by data
                 // (default-tab flips on mount/navigation) must not hijack the page scroll.
-                tabRef.current?.scrollIntoView({ behavior: 'smooth' });
+                tabRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
                 if (eventId) TelemetryProvider.captureEventInSafe(eventId, {});
                 rest.onClick?.(e);
             }}

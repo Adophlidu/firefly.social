@@ -62,7 +62,7 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
 
     useLayoutEffect(() => {
         if (isActive && spanRef.current) {
-            spanRef.current.scrollIntoView({ behavior: 'smooth' });
+            spanRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
         }
     }, [isActive]);
 
