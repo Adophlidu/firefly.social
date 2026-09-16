@@ -40,7 +40,7 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
     return (
         <>
             <IfPathname isOneOf={['/perpetuals']}>
-                <main className="w-full md:pl-[72px]">{children}</main>
+                <main className="w-full md:pl-[93px] lg:pl-[117px]">{children}</main>
                 {modal}
             </IfPathname>
             <IfPathname isOneOf={['/messages', '/chat']}>
