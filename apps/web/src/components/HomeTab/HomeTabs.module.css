@@ -1,0 +1,71 @@
+/**
+ * Frosted-glass backdrop for the sticky home tab bar.
+ *
+ * This lives in a dedicated absolutely positioned layer rather than on the
+ * sticky container itself: `backdrop-filter` makes an element the containing
+ * block for `position: fixed` descendants, which would break the anchored
+ * HeadlessUI menu popover rendered inside the mobile header.
+ */
+.layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: rgb(var(--color-bottom));
+    transition:
+        background-color 200ms ease,
+        -webkit-backdrop-filter 200ms ease,
+        backdrop-filter 200ms ease;
+}
+
+/* Stay fully opaque where the blur cannot be rendered, so the bar never turns
+ * into a plain translucent panel with feed content bleeding through it. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .layer.stuck {
+        background-color: rgb(var(--color-bottom) / 0.82);
+        -webkit-backdrop-filter: saturate(180%) blur(30px);
+        backdrop-filter: saturate(180%) blur(30px);
+    }
+}
+
+/**
+ * Specular hairline along the bottom edge — the cue that reads as "glass"
+ * rather than plain blur. Only the bottom edge is drawn: once stuck, the bar is
+ * flush with the viewport top. Deriving it from --color-main keeps it dark on
+ * light backgrounds and bright on dark ones without a theme-specific selector.
+ */
+.layer::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    opacity: 0;
+    transition: opacity 200ms ease;
+    background: linear-gradient(
+        90deg,
+        rgb(var(--color-main) / 0) 0%,
+        rgb(var(--color-main) / 0.14) 20%,
+        rgb(var(--color-main) / 0.14) 80%,
+        rgb(var(--color-main) / 0) 100%
+    );
+}
+
+.layer.stuck::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .layer.stuck {
+        background-color: rgb(var(--color-bottom));
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .layer,
+    .layer::after {
+        transition: none;
+    }
+}

@@ -3,7 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 
 import { HomeTabs } from '#/components/HomeTab/index.js';
 
@@ -58,6 +58,28 @@ vi.mock('#/providers/telemetry/index.js', () => ({
 vi.mock('#/store/useTransactionsStore.js', () => ({
     useTransactionsStateStore: () => ({ hasOpenSwap: true, setHasOpenSwap: vi.fn() }),
 }));
+
+// The sticky bar observes a sentinel to decide when its glass backdrop turns
+// on. jsdom ships no IntersectionObserver, and these tests only assert the tab
+// markup, so a no-op stub is enough — the sentinel simply never reports.
+beforeAll(() => {
+    vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+            observe = vi.fn();
+            unobserve = vi.fn();
+            disconnect = vi.fn();
+            takeRecords = vi.fn(() => []);
+            root = null;
+            rootMargin = '';
+            thresholds = [];
+        },
+    );
+});
+
+afterAll(() => {
+    vi.unstubAllGlobals();
+});
 
 afterEach(() => {
     cleanup();
