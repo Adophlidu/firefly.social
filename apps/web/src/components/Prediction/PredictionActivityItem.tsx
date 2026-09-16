@@ -32,14 +32,11 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     const walletAddress = activity.wallet || activity.proxyWallet || activity.owner || '';
     const isMyProfile = useIsMyRelatedProfile(Source.Wallet, walletAddress);
 
+    const profileUrl = walletAddress
+        ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
+        : '';
     const ensName = getEnsNameFromDisplayInfo(activity);
-    const { displayName, avatarUrl, source } = resolveBetActivityTraderInfo(activity);
-    const profileUrl =
-        source && activity.displayInfo?.handle
-            ? getProfileUrl({ source, handle: activity.displayInfo.handle })
-            : walletAddress
-              ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
-              : '';
+    const { displayName, avatarUrl } = resolveBetActivityTraderInfo(activity);
     const { data: defiUnitedTier } = useDefiUnitedBadge(walletAddress);
     const root = useRef(null!);
     const isHover = useHover(root);
