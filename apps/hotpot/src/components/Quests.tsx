@@ -48,9 +48,11 @@ function ChatIcon() {
 export const Quests = memo(function Quests() {
     return (
         <section className="space-y-6" data-purpose="quest-verification" id="quests">
-            <h2 className="font-rise text-brand-cream comic-stroke text-center text-2xl sm:text-4xl">SOCIAL QUESTS</h2>
+            <h2 className="font-rise text-brand-cream comic-stroke text-center text-3xl sm:text-5xl sm:leading-[60px]">
+                SOCIAL QUESTS
+            </h2>
 
-            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {/* Quest List Card */}
                 <div className="bg-brand-parchment comic-border-thick shadow-comic-lg space-y-4 rounded-3xl p-6 sm:p-8 lg:col-span-2">
                     <div className="flex flex-wrap items-center justify-between gap-4">

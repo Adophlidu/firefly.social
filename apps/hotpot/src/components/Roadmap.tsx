@@ -4,7 +4,9 @@ export const Roadmap = memo(function Roadmap() {
     return (
         <section className="space-y-6" data-purpose="participation-roadmap" id="roadmap">
             <div className="space-y-2 text-center">
-                <h2 className="font-rise text-brand-cream comic-stroke text-2xl sm:text-4xl">ROADMAP</h2>
+                <h2 className="font-rise text-brand-cream comic-stroke text-3xl sm:text-5xl sm:leading-[60px]">
+                    ROADMAP
+                </h2>
                 <p className="font-fredoka text-brand-cream text-sm font-medium sm:text-base">
                     简单四步，从链上社交互动直达海底捞美味火锅
                 </p>

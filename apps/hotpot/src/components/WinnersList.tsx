@@ -30,7 +30,9 @@ export const WinnersList = memo(function WinnersList() {
     return (
         <section className="space-y-6" data-purpose="winners-list">
             <div className="space-y-2 text-center">
-                <h2 className="font-rise text-brand-cream comic-stroke text-2xl sm:text-4xl">ROUND WINNERS</h2>
+                <h2 className="font-rise text-brand-cream comic-stroke text-3xl sm:text-5xl sm:leading-[60px]">
+                    ROUND WINNERS
+                </h2>
                 <p className="font-fredoka text-brand-cream text-sm font-medium sm:text-base">
                     活动分为 3 轮有序推进，确保每位参会者均有机会品尝鲜美火锅
                 </p>
