@@ -16,6 +16,7 @@ const STORE_LOCATIONS = [
 ];
 
 const VOUCHER_QR_VALUE = 'https://firefly.social/hotpot/redeem/DEMO-SG50-TOKEN2049';
+const FIREFLY_LOGO_SRC = '/firefly-hotpot-iframe/images/firefly-logo.png';
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
     return new Promise((resolve) => {
@@ -39,7 +40,7 @@ async function saveVoucherQrCode(qrCode: HTMLDivElement | null) {
     const qrCodeUrl = URL.createObjectURL(
         new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
     );
-    const [qrCodeImage, logoImage] = await Promise.all([loadImage(qrCodeUrl), loadImage('/images/firefly-logo.png')]);
+    const [qrCodeImage, logoImage] = await Promise.all([loadImage(qrCodeUrl), loadImage(FIREFLY_LOGO_SRC)]);
     URL.revokeObjectURL(qrCodeUrl);
     if (!qrCodeImage) return;
 
@@ -81,7 +82,7 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
             </button>
 
             <dialog
-                className="bg-brand-parchment border-brand-border m-auto w-[calc(100%-2rem)] max-w-[578px] overflow-hidden rounded-[18px] border-[2.25px] p-0 shadow-[9px_9px_0_#1a1818] backdrop:bg-black/60 open:flex open:flex-col"
+                className="bg-brand-parchment border-brand-border m-auto w-[calc(100%-2rem)] max-w-[342px] overflow-hidden rounded-[18px] border-[2.25px] p-0 shadow-[9px_9px_0_#1a1818] backdrop:bg-black/60 open:flex open:flex-col sm:max-w-[578px]"
                 onClick={(event) => {
                     if (event.target === dialogRef.current) dialogRef.current.close();
                 }}
@@ -89,16 +90,18 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
             >
                 <div className="relative">
                     {/* Ticket stub notches */}
-                    <div className="border-brand-border pointer-events-none absolute top-[221px] left-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-r-[2.25px] bg-[#d3281e] shadow-[inset_-2.25px_0_0_rgba(0,0,0,0.2)]" />
-                    <div className="border-brand-border pointer-events-none absolute top-[221px] right-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-l-[2.25px] bg-[#d3281e] shadow-[inset_2.25px_0_0_rgba(0,0,0,0.2)]" />
+                    <div className="border-brand-border pointer-events-none absolute top-1/2 left-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-r-[2.25px] bg-[#b8281f] shadow-[inset_-2.25px_0_0_rgba(0,0,0,0.2)] sm:top-[221px] sm:bg-[#d3281e]" />
+                    <div className="border-brand-border pointer-events-none absolute top-1/2 right-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-l-[2.25px] bg-[#b8281f] shadow-[inset_2.25px_0_0_rgba(0,0,0,0.2)] sm:top-[221px] sm:bg-[#d3281e]" />
 
                     {/* Voucher Top Header Banner */}
-                    <div className="border-brand-border flex h-[66px] items-center border-b-[3px] bg-[#a40800] py-[15px] pr-[15px] pl-6">
-                        <div className="flex flex-col items-start">
-                            <p className="font-chango text-brand-yellow text-[10px] leading-[21px] tracking-[0.34px] whitespace-nowrap sm:text-[15px]">
-                                HAIDILAO SINGAPORE × MASK NETWORK
+                    <div className="border-brand-border flex h-[79px] items-center justify-center border-b-[3px] bg-[#a40800] px-[15px] py-[15px] sm:h-[66px] sm:justify-start sm:pr-[15px] sm:pl-6">
+                        <div className="flex flex-col items-center sm:items-start">
+                            <p className="font-chango text-brand-yellow text-center text-[15px] leading-[21px] tracking-[0.34px] whitespace-nowrap sm:text-left">
+                                <span className="block sm:inline">HAIDILAO SINGAPORE</span>
+                                <span className="block sm:inline"> × </span>
+                                <span className="block sm:inline">MASK NETWORK</span>
                             </p>
-                            <p className="font-mono text-[8px] leading-[11px] font-bold whitespace-nowrap text-[#fff8eb]/80 sm:text-[10px]">
+                            <p className="hidden font-mono text-[10px] leading-[11px] font-bold whitespace-nowrap text-[#fff8eb]/80 sm:block">
                                 OFFICIAL DINING PASS · TOKEN2049 SINGAPORE EDITION
                             </p>
                         </div>
@@ -130,26 +133,26 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                             </div>
 
                             {/* QR Code Mock with Hotpot Center */}
-                            <div className="bg-brand-parchment border-brand-border relative flex size-[174px] flex-shrink-0 items-center justify-center rounded-[18.65px] border-[4.66px] p-[17px] shadow-[0_1.5px_1.5px_rgba(0,0,0,0.05)]">
+                            <div className="bg-brand-parchment border-brand-border relative flex size-[190px] flex-shrink-0 items-center justify-center rounded-[20px] border-[5px] p-[8px] shadow-[0_1.5px_1.5px_rgba(0,0,0,0.05)] sm:size-[174px] sm:rounded-[18.65px] sm:border-[4.66px] sm:p-[17px]">
                                 <div
-                                    className="flex size-[140px] items-center justify-center overflow-hidden bg-white"
+                                    className="flex size-[153px] items-center justify-center overflow-hidden bg-white sm:size-[140px]"
                                     ref={qrCodeRef}
                                 >
                                     <QRCode
                                         bgColor="#ffffff"
-                                        className="size-[140px]"
+                                        className="size-[153px] sm:size-[140px]"
                                         fgColor="#1a1818"
                                         level="H"
                                         value={VOUCHER_QR_VALUE}
                                     />
                                 </div>
-                                <div className="pointer-events-none absolute inset-0 m-auto flex size-[35px] items-center justify-center overflow-hidden bg-white">
+                                <div className="pointer-events-none absolute inset-0 m-auto flex size-[38px] items-center justify-center overflow-hidden bg-white sm:size-[35px]">
                                     <Image
                                         alt={t`Firefly`}
-                                        className="size-[30px] max-w-none flex-none object-contain"
-                                        height={30}
-                                        src="/images/firefly-logo.png"
-                                        width={30}
+                                        className="size-[33px] max-w-none flex-none object-contain sm:size-[30px]"
+                                        height={33}
+                                        src={FIREFLY_LOGO_SRC}
+                                        width={33}
                                     />
                                 </div>
                             </div>
@@ -160,10 +163,10 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                             <div className="font-bungee text-brand-deepred text-center text-[9px] leading-3 sm:text-left">
                                 <Trans>APPLICABLE STORE LOCATIONS :</Trans>
                             </div>
-                            <div className="grid w-full grid-cols-1 gap-[9px] sm:grid-cols-3">
+                            <div className="grid w-full grid-cols-1 justify-items-center gap-[9px] sm:grid-cols-3 sm:justify-items-stretch">
                                 {STORE_LOCATIONS.map((store) => (
                                     <div
-                                        className="bg-brand-cream border-brand-border w-full max-w-[220px] space-y-[1.5px] rounded-[9px] border-[2.25px] p-[9.75px] sm:max-w-none"
+                                        className="bg-brand-cream border-brand-border w-full max-w-[169px] space-y-[1.5px] rounded-[9px] border-[2.25px] p-[9.75px] sm:max-w-none"
                                         key={store.name}
                                     >
                                         <div className="font-hans text-brand-border text-[9px] leading-3 font-bold">

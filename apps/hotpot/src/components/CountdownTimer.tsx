@@ -42,28 +42,36 @@ export const CountdownTimer = memo(function CountdownTimer() {
     }, []);
 
     return (
-        <div className="grid grid-cols-4 gap-2 sm:gap-4" id="countdown-timer">
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
-                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.days)}</span>
-                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+        <div className="grid grid-cols-4 gap-[5px] sm:gap-4" id="countdown-timer">
+            <div className="bg-brand-cream border-brand-border rounded-[5px] border p-1.5 text-center shadow-[1.6px_1.6px_0_#1a1818] sm:rounded-2xl sm:border-[3.5px] sm:p-[19px] sm:shadow-[5px_5px_0_#1a1818]">
+                <span className="font-chango text-brand-red block text-xs leading-[13px] sm:text-4xl sm:leading-normal">
+                    {pad(time.days)}
+                </span>
+                <span className="mt-px block font-mono text-[4px] leading-[5px] font-bold text-gray-700 uppercase sm:mt-1 sm:text-xs sm:leading-normal">
                     <Trans>DAYS</Trans>
                 </span>
             </div>
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
-                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.hours)}</span>
-                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+            <div className="bg-brand-cream border-brand-border rounded-[5px] border p-1.5 text-center shadow-[1.6px_1.6px_0_#1a1818] sm:rounded-2xl sm:border-[3.5px] sm:p-[19px] sm:shadow-[5px_5px_0_#1a1818]">
+                <span className="font-chango text-brand-red block text-xs leading-[13px] sm:text-4xl sm:leading-normal">
+                    {pad(time.hours)}
+                </span>
+                <span className="mt-px block font-mono text-[4px] leading-[5px] font-bold text-gray-700 uppercase sm:mt-1 sm:text-xs sm:leading-normal">
                     <Trans>HOURS</Trans>
                 </span>
             </div>
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
-                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.mins)}</span>
-                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+            <div className="bg-brand-cream border-brand-border rounded-[5px] border p-1.5 text-center shadow-[1.6px_1.6px_0_#1a1818] sm:rounded-2xl sm:border-[3.5px] sm:p-[19px] sm:shadow-[5px_5px_0_#1a1818]">
+                <span className="font-chango text-brand-red block text-xs leading-[13px] sm:text-4xl sm:leading-normal">
+                    {pad(time.mins)}
+                </span>
+                <span className="mt-px block font-mono text-[4px] leading-[5px] font-bold text-gray-700 uppercase sm:mt-1 sm:text-xs sm:leading-normal">
                     <Trans>MINS</Trans>
                 </span>
             </div>
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
-                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.secs)}</span>
-                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+            <div className="bg-brand-cream border-brand-border rounded-[5px] border p-1.5 text-center shadow-[1.6px_1.6px_0_#1a1818] sm:rounded-2xl sm:border-[3.5px] sm:p-[19px] sm:shadow-[5px_5px_0_#1a1818]">
+                <span className="font-chango text-brand-red block text-xs leading-[13px] sm:text-4xl sm:leading-normal">
+                    {pad(time.secs)}
+                </span>
+                <span className="mt-px block font-mono text-[4px] leading-[5px] font-bold text-gray-700 uppercase sm:mt-1 sm:text-xs sm:leading-normal">
                     <Trans>SECS</Trans>
                 </span>
             </div>

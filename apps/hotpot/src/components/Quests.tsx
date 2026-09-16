@@ -51,15 +51,15 @@ function ChatIcon() {
 
 export const Quests = memo(function Quests() {
     return (
-        <section className="space-y-8 sm:space-y-10" data-purpose="quest-verification" id="quests">
-            <h2 className="font-rise text-brand-cream comic-stroke text-center text-3xl sm:text-[70px] sm:leading-[70px]">
+        <section className="space-y-6 sm:space-y-10" data-purpose="quest-verification" id="quests">
+            <h2 className="font-rise text-brand-cream comic-stroke text-center text-5xl leading-[60px] sm:text-[70px] sm:leading-[70px]">
                 SOCIAL QUESTS
             </h2>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {/* Quest List Card */}
-                <div className="bg-brand-parchment comic-border-thick shadow-comic-lg space-y-4 rounded-3xl p-6 sm:p-8 lg:col-span-2">
-                    <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="bg-brand-parchment comic-border-thick shadow-comic-lg space-y-3 rounded-[20px] p-[22px] sm:space-y-4 sm:rounded-3xl sm:p-8 lg:col-span-2">
+                    <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:flex-wrap sm:gap-4 sm:text-left">
                         <div>
                             <div className="text-brand-deepred font-mono text-xs font-bold tracking-widest uppercase">
                                 <Trans>QUEST GUIDE</Trans>
@@ -81,9 +81,9 @@ export const Quests = memo(function Quests() {
                     {/* Task Items */}
                     <div className="space-y-3">
                         {/* Task 1: Twitter */}
-                        <div className="bg-brand-cream comic-border-thick shadow-comic-sm flex flex-col items-start justify-between gap-4 rounded-2xl p-4 transition hover:translate-x-0.5 sm:flex-row sm:items-center sm:p-5">
-                            <div className="flex items-start space-x-3.5">
-                                <div className="border-brand-border flex h-[33px] w-[33px] flex-shrink-0 items-center justify-center rounded-xl border-2 bg-black">
+                        <div className="bg-brand-cream comic-border-thick shadow-comic-sm flex flex-col items-center justify-between gap-3 rounded-[13px] p-[19px] transition hover:translate-x-0.5 sm:flex-row sm:gap-4 sm:rounded-2xl sm:p-5">
+                            <div className="flex w-full items-center space-x-3">
+                                <div className="border-brand-border flex size-10 flex-shrink-0 items-center justify-center rounded-[10px] border-2 bg-black sm:size-[33px] sm:rounded-xl">
                                     <XIcon />
                                 </div>
                                 <div className="space-y-1">
@@ -104,7 +104,7 @@ export const Quests = memo(function Quests() {
                                 </div>
                             </div>
                             <button
-                                className="font-bungee comic-border-thick shadow-comic-sm w-full flex-shrink-0 rounded-xl bg-[#e24c4c] px-4 py-2 text-xs text-white hover:brightness-105 sm:w-auto"
+                                className="font-bungee comic-border-thick shadow-comic-sm flex-shrink-0 rounded-[10px] bg-[#e24c4c] px-4 py-2 text-[10px] text-white hover:brightness-105 sm:rounded-xl sm:text-xs"
                                 type="button"
                             >
                                 <Trans>Complete it →</Trans>
@@ -112,9 +112,9 @@ export const Quests = memo(function Quests() {
                         </div>
 
                         {/* Task 2: Lens / Farcaster */}
-                        <div className="bg-brand-cream comic-border-thick shadow-comic-sm flex flex-col items-start justify-between gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:p-5">
-                            <div className="flex items-start space-x-3.5">
-                                <div className="bg-brand-purple border-brand-border flex h-[33px] w-[33px] flex-shrink-0 items-center justify-center rounded-xl border-2">
+                        <div className="bg-brand-cream comic-border-thick shadow-comic-sm flex flex-col items-center justify-between gap-3 rounded-[13px] p-[19px] sm:flex-row sm:gap-4 sm:rounded-2xl sm:p-5">
+                            <div className="flex w-full items-center space-x-3">
+                                <div className="bg-brand-purple border-brand-border flex size-10 flex-shrink-0 items-center justify-center rounded-[10px] border-2 sm:size-[33px] sm:rounded-xl">
                                     <SunIcon />
                                 </div>
                                 <div className="space-y-1">
@@ -132,7 +132,7 @@ export const Quests = memo(function Quests() {
                                 </div>
                             </div>
                             <button
-                                className="font-bungee comic-border-thick shadow-comic-sm w-full flex-shrink-0 rounded-xl bg-[#16af4f] px-4 py-2 text-xs text-white hover:brightness-105 sm:w-auto"
+                                className="font-bungee comic-border-thick shadow-comic-sm flex-shrink-0 rounded-[10px] bg-[#16af4f] px-4 py-2 text-[10px] text-white hover:brightness-105 sm:rounded-xl sm:text-xs"
                                 type="button"
                             >
                                 <Trans>Complete it →</Trans>
@@ -140,9 +140,9 @@ export const Quests = memo(function Quests() {
                         </div>
 
                         {/* Task 3: Community */}
-                        <div className="bg-brand-cream comic-border-thick shadow-comic-sm flex flex-col items-start justify-between gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:p-5">
-                            <div className="flex items-start space-x-3.5">
-                                <div className="bg-brand-orange border-brand-border flex h-[33px] w-[33px] flex-shrink-0 items-center justify-center rounded-xl border-2">
+                        <div className="bg-brand-cream comic-border-thick shadow-comic-sm flex flex-col items-center justify-between gap-3 rounded-[13px] p-[19px] sm:flex-row sm:gap-4 sm:rounded-2xl sm:p-5">
+                            <div className="flex w-full items-center space-x-3">
+                                <div className="bg-brand-orange border-brand-border flex size-10 flex-shrink-0 items-center justify-center rounded-[10px] border-2 sm:size-[33px] sm:rounded-xl">
                                     <ChatIcon />
                                 </div>
                                 <div className="space-y-1">
@@ -160,7 +160,7 @@ export const Quests = memo(function Quests() {
                                 </div>
                             </div>
                             <button
-                                className="font-bungee comic-border-thick shadow-comic-sm w-full flex-shrink-0 rounded-xl bg-[#e57f40] px-4 py-2 text-xs text-white hover:brightness-105 sm:w-auto"
+                                className="font-bungee comic-border-thick shadow-comic-sm flex-shrink-0 rounded-[10px] bg-[#e57f40] px-4 py-2 text-[10px] text-white hover:brightness-105 sm:rounded-xl sm:text-xs"
                                 type="button"
                             >
                                 <Trans>Complete it →</Trans>
@@ -170,7 +170,7 @@ export const Quests = memo(function Quests() {
                 </div>
 
                 {/* Quick Rules Comic Callout */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic-lg flex h-full flex-col justify-between gap-4 rounded-3xl p-6">
+                <div className="bg-brand-cream comic-border-thick shadow-comic-lg flex h-full flex-col justify-between gap-3 rounded-[20px] p-[22px] sm:gap-4 sm:rounded-3xl sm:p-6">
                     <div className="space-y-4">
                         <div className="flex items-center space-x-2">
                             <span className="text-2xl">📋</span>
@@ -216,11 +216,14 @@ export const Quests = memo(function Quests() {
                             </li>
                         </ul>
                     </div>
-                    <div className="bg-brand-parchment comic-border-thick flex flex-1 items-center justify-center rounded-xl border-dashed p-3 text-center">
+                    <button
+                        className="bg-brand-parchment comic-border-thick flex w-full flex-shrink-0 items-center justify-center rounded-xl border-dashed p-3 text-center"
+                        type="button"
+                    >
                         <span className="text-brand-darkred font-mono text-xs font-bold">
                             <Trans>CONTACT US</Trans>
                         </span>
-                    </div>
+                    </button>
                 </div>
             </div>
         </section>

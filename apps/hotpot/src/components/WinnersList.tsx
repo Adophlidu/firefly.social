@@ -32,7 +32,7 @@ const PHASE_2_WINNERS = [
 
 function WinnerRow({ handle, emoji, bg }: { handle: string; emoji: string; bg: string }) {
     return (
-        <div className="bg-brand-parchment comic-border-thick flex items-center justify-between rounded-xl p-2 font-mono text-xs font-bold">
+        <div className="bg-brand-parchment comic-border-thick flex items-center justify-between rounded-[10px] p-[9px] font-mono text-[10px] font-bold sm:rounded-xl sm:p-2 sm:text-xs">
             <div className="flex items-center gap-2">
                 <span className={`${bg} flex h-5 w-5 items-center justify-center rounded text-[10px] text-white`}>
                     {emoji}
@@ -48,19 +48,19 @@ function WinnerRow({ handle, emoji, bg }: { handle: string; emoji: string; bg: s
 
 export const WinnersList = memo(function WinnersList() {
     return (
-        <section className="space-y-8 sm:space-y-10" data-purpose="winners-list">
-            <div className="space-y-2 text-center">
-                <h2 className="font-rise text-brand-cream comic-stroke text-3xl sm:text-[70px] sm:leading-[70px]">
+        <section className="space-y-6 sm:space-y-10" data-purpose="winners-list">
+            <div className="space-y-3 text-center sm:space-y-2">
+                <h2 className="font-rise text-brand-cream comic-stroke text-5xl leading-[60px] sm:text-[70px] sm:leading-[70px]">
                     ROUND WINNERS
                 </h2>
-                <p className="font-fredoka text-brand-cream text-sm font-medium sm:text-base">
+                <p className="font-fredoka text-brand-cream mx-auto max-w-[254px] text-base leading-6 font-medium sm:max-w-none">
                     <Trans>The event runs across 3 orderly rounds, so every participant gets a chance at hotpot</Trans>
                 </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {/* Phase 1: Completed */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic rounded-3xl p-6">
+                <div className="bg-brand-cream comic-border-thick shadow-comic mx-auto w-full max-w-[328px] rounded-[20px] p-[22px] sm:max-w-none sm:rounded-3xl sm:p-6">
                     <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
                         <div>
                             <span className="font-mono text-xs font-bold text-gray-500">PHASE 01 (09.30)</span>
@@ -72,7 +72,7 @@ export const WinnersList = memo(function WinnersList() {
                             ✓
                         </span>
                     </div>
-                    <div className="no-scrollbar mt-4 max-h-[310px] space-y-2.5 overflow-y-auto pr-1">
+                    <div className="no-scrollbar mt-4 max-h-[254px] space-y-2 overflow-y-auto pr-1 sm:max-h-[310px] sm:space-y-2.5">
                         {PHASE_1_WINNERS.map((winner) => (
                             <WinnerRow key={winner.handle} {...winner} />
                         ))}
@@ -83,7 +83,7 @@ export const WinnersList = memo(function WinnersList() {
                 </div>
 
                 {/* Phase 2: Completed */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic rounded-3xl p-6">
+                <div className="bg-brand-cream comic-border-thick shadow-comic mx-auto w-full max-w-[328px] rounded-[20px] p-[22px] sm:max-w-none sm:rounded-3xl sm:p-6">
                     <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
                         <div>
                             <span className="font-mono text-xs font-bold text-gray-500">PHASE 02 (10.02)</span>
@@ -95,7 +95,7 @@ export const WinnersList = memo(function WinnersList() {
                             ✓
                         </span>
                     </div>
-                    <div className="no-scrollbar mt-4 max-h-[310px] space-y-2.5 overflow-y-auto pr-1">
+                    <div className="no-scrollbar mt-4 max-h-[254px] space-y-2 overflow-y-auto pr-1 sm:max-h-[310px] sm:space-y-2.5">
                         {PHASE_2_WINNERS.map((winner) => (
                             <WinnerRow key={winner.handle} {...winner} />
                         ))}
@@ -106,7 +106,7 @@ export const WinnersList = memo(function WinnersList() {
                 </div>
 
                 {/* Phase 3: Locked */}
-                <div className="bg-brand-cream/90 comic-border-thick shadow-comic flex h-full flex-col space-y-4 rounded-3xl p-6">
+                <div className="bg-brand-cream/90 comic-border-thick shadow-comic mx-auto flex min-h-[389px] w-full max-w-[328px] flex-col space-y-3 rounded-[20px] p-[22px] sm:min-h-0 sm:max-w-none sm:space-y-4 sm:rounded-3xl sm:p-6">
                     <div className="border-brand-border border-b-2 pb-3">
                         <span className="font-mono text-xs font-bold text-gray-500">PHASE 03 (10.01)</span>
                         <h3 className="font-chango text-base text-gray-700">
