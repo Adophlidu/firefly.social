@@ -577,7 +577,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const composer = (
         <ChatInput
-            className="max-w-2xl"
+            className={classNames('max-w-2xl', {
+                'rounded-3xl bg-primaryBottom shadow-sm ring-1 ring-secondaryLine': !hasMessages,
+            })}
             textareaRef={textareaRef}
             autoFocus
             filled={hasMessages}
