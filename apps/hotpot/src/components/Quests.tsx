@@ -1,3 +1,6 @@
+'use client';
+
+import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 function XIcon() {
@@ -33,7 +36,8 @@ function ChatIcon() {
         <svg
             fill="none"
             height="17"
-            viewBox="0 0 17 17"
+            viewBox="-1 0 19 19"
+            width="17"
             stroke="white"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -47,8 +51,8 @@ function ChatIcon() {
 
 export const Quests = memo(function Quests() {
     return (
-        <section className="space-y-6" data-purpose="quest-verification" id="quests">
-            <h2 className="font-rise text-brand-cream comic-stroke text-center text-3xl sm:text-6xl sm:leading-[60px]">
+        <section className="space-y-8 sm:space-y-10" data-purpose="quest-verification" id="quests">
+            <h2 className="font-rise text-brand-cream comic-stroke text-center text-3xl sm:text-[70px] sm:leading-[70px]">
                 SOCIAL QUESTS
             </h2>
 
@@ -58,15 +62,15 @@ export const Quests = memo(function Quests() {
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <div>
                             <div className="text-brand-deepred font-mono text-xs font-bold tracking-widest uppercase">
-                                QUEST GUIDE
+                                <Trans>QUEST GUIDE</Trans>
                             </div>
                             <h3 className="font-chango text-brand-deepred text-xl sm:text-2xl">
-                                完成社媒任务并核验资格
+                                <Trans>Complete social quests and verify eligibility</Trans>
                             </h3>
                         </div>
                         <div className="flex flex-col items-center gap-1">
                             <span className="text-brand-deepred font-fredoka text-xs font-medium">
-                                进度指示：已达成 0%
+                                <Trans>Progress: 0% complete</Trans>
                             </span>
                             <div className="comic-border-thick h-3 w-40 overflow-hidden rounded-full bg-gray-200">
                                 <div className="bg-brand-red h-full rounded-full" style={{ width: '0%' }} />
@@ -83,16 +87,19 @@ export const Quests = memo(function Quests() {
                                     <XIcon />
                                 </div>
                                 <div className="space-y-1">
-                                    <div className="flex items-center gap-2">
-                                        <h4 className="font-fredoka text-brand-border text-sm font-bold sm:text-base">
-                                            转发 Twitter 活动推文并提及 @Firefly &amp; @Haidilao
+                                    <div>
+                                        <h4 className="font-fredoka text-brand-border inline text-sm font-bold sm:text-base">
+                                            <Trans>Share This Giveaway</Trans>
                                         </h4>
-                                        <span className="rounded bg-red-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-red-700">
-                                            Social
+                                        <span className="ml-2 inline-block rounded bg-red-100 px-1.5 py-0.5 align-middle font-mono text-[10px] font-bold text-red-700">
+                                            <Trans>Social</Trans>
                                         </span>
                                     </div>
                                     <p className="text-xs font-medium text-gray-600">
-                                        转发活动官方海报，带标签 #Web3Hotpot #TOKEN2049 并艾特两位好友
+                                        <Trans>
+                                            Quote our X giveaway post, mention Firefly &amp; Orb, and cross-post to 2+
+                                            social platforms.
+                                        </Trans>
                                     </p>
                                 </div>
                             </div>
@@ -100,7 +107,7 @@ export const Quests = memo(function Quests() {
                                 className="font-bungee comic-border-thick shadow-comic-sm w-full flex-shrink-0 rounded-xl bg-[#e24c4c] px-4 py-2 text-xs text-white hover:brightness-105 sm:w-auto"
                                 type="button"
                             >
-                                Complete it →
+                                <Trans>Complete it →</Trans>
                             </button>
                         </div>
 
@@ -111,16 +118,16 @@ export const Quests = memo(function Quests() {
                                     <SunIcon />
                                 </div>
                                 <div className="space-y-1">
-                                    <div className="flex items-center gap-2">
-                                        <h4 className="font-fredoka text-brand-border text-sm font-bold sm:text-base">
-                                            关注 Firefly 官方 Lens &amp; Farcaster 频道
+                                    <div>
+                                        <h4 className="font-fredoka text-brand-border inline text-sm font-bold sm:text-base">
+                                            <Trans>Follow Us</Trans>
                                         </h4>
-                                        <span className="rounded bg-green-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-green-700">
-                                            Verified
+                                        <span className="ml-2 inline-block rounded bg-green-100 px-1.5 py-0.5 align-middle font-mono text-[10px] font-bold text-green-700">
+                                            <Trans>Verified</Trans>
                                         </span>
                                     </div>
                                     <p className="text-xs font-medium text-gray-600">
-                                        已自动核验绑定地址在去中心化社交协议上的关注关系
+                                        <Trans>Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X.</Trans>
                                     </p>
                                 </div>
                             </div>
@@ -128,7 +135,7 @@ export const Quests = memo(function Quests() {
                                 className="font-bungee comic-border-thick shadow-comic-sm w-full flex-shrink-0 rounded-xl bg-[#16af4f] px-4 py-2 text-xs text-white hover:brightness-105 sm:w-auto"
                                 type="button"
                             >
-                                Complete it →
+                                <Trans>Complete it →</Trans>
                             </button>
                         </div>
 
@@ -139,16 +146,16 @@ export const Quests = memo(function Quests() {
                                     <ChatIcon />
                                 </div>
                                 <div className="space-y-1">
-                                    <div className="flex items-center gap-2">
-                                        <h4 className="font-fredoka text-brand-border text-sm font-bold sm:text-base">
-                                            参与社区互动留言并分享最爱锅底配方
+                                    <div>
+                                        <h4 className="font-fredoka text-brand-border inline text-sm font-bold sm:text-base">
+                                            <Trans>Submit Your Entry</Trans>
                                         </h4>
-                                        <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-800">
-                                            Community
+                                        <span className="ml-2 inline-block rounded bg-amber-100 px-1.5 py-0.5 align-middle font-mono text-[10px] font-bold text-amber-800">
+                                            <Trans>Community</Trans>
                                         </span>
                                     </div>
                                     <p className="text-xs font-medium text-gray-600">
-                                        番茄牛尾、清油麻辣还是三鲜？在社区专栏投下你的一票
+                                        <Trans>Reply to the X giveaway post with a link to your Firefly profile.</Trans>
                                     </p>
                                 </div>
                             </div>
@@ -156,7 +163,7 @@ export const Quests = memo(function Quests() {
                                 className="font-bungee comic-border-thick shadow-comic-sm w-full flex-shrink-0 rounded-xl bg-[#e57f40] px-4 py-2 text-xs text-white hover:brightness-105 sm:w-auto"
                                 type="button"
                             >
-                                Complete it →
+                                <Trans>Complete it →</Trans>
                             </button>
                         </div>
                     </div>
@@ -167,34 +174,52 @@ export const Quests = memo(function Quests() {
                     <div className="space-y-4">
                         <div className="flex items-center space-x-2">
                             <span className="text-2xl">📋</span>
-                            <h4 className="font-chango text-brand-deepred text-lg">抽奖参与细则</h4>
+                            <h4 className="font-chango text-brand-deepred text-lg">
+                                <Trans>Draw participation rules</Trans>
+                            </h4>
                         </div>
                         <ul className="font-fredoka space-y-3 text-xs font-semibold text-gray-800 sm:text-sm">
                             <li className="flex items-start gap-2">
                                 <span className="text-brand-red font-mono font-bold">01.</span>
                                 <span>
-                                    每个 Firefly 账号只有一次 SG$50 抵扣券抽奖机会。重复、自动化或虚假报名将被取消资格。
+                                    <Trans>
+                                        Each Firefly account gets one SG$50 voucher draw entry. Duplicate, automated, or
+                                        fraudulent entries will be disqualified.
+                                    </Trans>
                                 </span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-brand-red font-mono font-bold">02.</span>
-                                <span>中奖后将核实关注状态及动态真实性；不符合要求的报名将由备选中奖者递补。</span>
+                                <span>
+                                    <Trans>
+                                        Winners&apos; follow status and activity authenticity will be verified; entries
+                                        that don&apos;t qualify will be replaced by backup winners.
+                                    </Trans>
+                                </span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-brand-red font-mono font-bold">03.</span>
-                                <span>报名后将分三轮随机抽奖，非先到先得。</span>
+                                <span>
+                                    <Trans>
+                                        Entries are drawn randomly across three rounds, not first-come-first-served.
+                                    </Trans>
+                                </span>
                             </li>
                             <li className="flex items-start gap-2">
                                 <span className="text-brand-red font-mono font-bold">04.</span>
                                 <span>
-                                    代金券仅适用于新加坡 Marina Bay Sands，Bugis+, Marina Square 海底捞门店，并须于 2026
-                                    年 10 月 31 日前完成核销。
+                                    <Trans>
+                                        Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square
+                                        Haidilao branches in Singapore, and must be redeemed by October 31, 2026.
+                                    </Trans>
                                 </span>
                             </li>
                         </ul>
                     </div>
-                    <div className="bg-brand-parchment comic-border-thick rounded-xl border-dashed p-3 text-center">
-                        <span className="text-brand-darkred font-mono text-xs font-bold">CONTACT US</span>
+                    <div className="bg-brand-parchment comic-border-thick flex flex-1 items-center justify-center rounded-xl border-dashed p-3 text-center">
+                        <span className="text-brand-darkred font-mono text-xs font-bold">
+                            <Trans>CONTACT US</Trans>
+                        </span>
                     </div>
                 </div>
             </div>

@@ -1,6 +1,13 @@
 'use client';
 
+import { Trans, useLingui } from '@lingui/react/macro';
+import NextImage from 'next/image.js';
 import { memo, useRef } from 'react';
+import QRCode from 'react-qr-code';
+
+// TS7's NodeNext resolution reads the default export as the whole module namespace here
+// (see apps/web/src/esm/Image.ts, which hits the same thing).
+const Image = NextImage as unknown as typeof NextImage.default;
 
 const STORE_LOCATIONS = [
     { name: 'Marina Bay Sands', detail: 'The Shoppes, L1-01' },
@@ -8,88 +15,163 @@ const STORE_LOCATIONS = [
     { name: 'Marina Square', detail: 'Marina Square, #01-19' },
 ];
 
-const QR_PATTERN = Array.from({ length: 64 }, (_, index) => (index * 37 + Math.floor(index / 8) * 13) % 5 === 0);
+const VOUCHER_QR_VALUE = 'https://firefly.social/hotpot/redeem/DEMO-SG50-TOKEN2049';
+
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+    return new Promise((resolve) => {
+        const image = new window.Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = src;
+    });
+}
+
+async function saveVoucherQrCode(qrCode: HTMLDivElement | null) {
+    const svg = qrCode?.querySelector('svg');
+    if (!svg) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 560;
+    canvas.height = 560;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    const qrCodeUrl = URL.createObjectURL(
+        new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
+    );
+    const [qrCodeImage, logoImage] = await Promise.all([loadImage(qrCodeUrl), loadImage('/images/firefly-logo.png')]);
+    URL.revokeObjectURL(qrCodeUrl);
+    if (!qrCodeImage) return;
+
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(qrCodeImage, 0, 0, canvas.width, canvas.height);
+
+    if (logoImage) {
+        context.fillRect(210, 210, 140, 140);
+        context.drawImage(logoImage, 220, 220, 120, 120);
+    }
+
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) return;
+
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = 'firefly-hotpot-voucher-qr.png';
+    link.click();
+    URL.revokeObjectURL(downloadUrl);
+}
 
 export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
     const dialogRef = useRef<HTMLDialogElement>(null);
+    const qrCodeRef = useRef<HTMLDivElement>(null);
+    // useLingui (not the bare `t` macro) subscribes this component to I18nContext, so aria-label
+    // and alt text re-render when LinguiClientProvider switches locale.
+    const { t } = useLingui();
 
     return (
         <>
             <button
-                className="bg-brand-yellow text-brand-border font-chango comic-border-thick shadow-comic hover:shadow-comic-hover fixed right-4 bottom-4 z-30 flex items-center gap-2 rounded-full px-5 py-3 text-sm transition hover:translate-x-0.5 hover:translate-y-0.5 sm:right-8 sm:bottom-8"
+                className="bg-brand-yellow text-brand-border font-chango comic-border-thick shadow-comic hover:shadow-comic-hover fixed right-4 bottom-4 z-30 flex cursor-pointer items-center gap-2 rounded-full px-5 py-3 text-sm transition hover:translate-x-0.5 hover:translate-y-0.5 sm:right-8 sm:bottom-8"
                 onClick={() => dialogRef.current?.showModal()}
                 type="button"
             >
-                🎫 我的代金券
+                <Trans>My Voucher</Trans>
             </button>
 
             <dialog
-                className="bg-brand-parchment comic-border-thick shadow-comic-xl m-auto w-[calc(100%-2rem)] max-w-xl rounded-3xl p-0 backdrop:bg-black/60 open:flex open:flex-col"
+                className="bg-brand-parchment border-brand-border m-auto w-[calc(100%-2rem)] max-w-[578px] overflow-hidden rounded-[18px] border-[2.25px] p-0 shadow-[9px_9px_0_#1a1818] backdrop:bg-black/60 open:flex open:flex-col"
+                onClick={(event) => {
+                    if (event.target === dialogRef.current) dialogRef.current.close();
+                }}
                 ref={dialogRef}
             >
                 <div className="relative">
-                    <button
-                        aria-label="Close"
-                        className="bg-brand-cream comic-border-thick text-brand-border absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-sm"
-                        onClick={() => dialogRef.current?.close()}
-                        type="button"
-                    >
-                        ✕
-                    </button>
+                    {/* Ticket stub notches */}
+                    <div className="border-brand-border pointer-events-none absolute top-[221px] left-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-r-[2.25px] bg-[#d3281e] shadow-[inset_-2.25px_0_0_rgba(0,0,0,0.2)]" />
+                    <div className="border-brand-border pointer-events-none absolute top-[221px] right-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-l-[2.25px] bg-[#d3281e] shadow-[inset_2.25px_0_0_rgba(0,0,0,0.2)]" />
 
                     {/* Voucher Top Header Banner */}
-                    <div className="border-brand-border rounded-t-3xl border-b-4 bg-[#a40800] p-4 sm:p-5">
-                        <div>
-                            <div className="font-chango text-brand-yellow text-sm tracking-wide sm:text-base">
+                    <div className="border-brand-border flex h-[66px] items-center border-b-[3px] bg-[#a40800] py-[15px] pr-[15px] pl-6">
+                        <div className="flex flex-col items-start">
+                            <p className="font-chango text-brand-yellow text-[10px] leading-[21px] tracking-[0.34px] whitespace-nowrap sm:text-[15px]">
                                 HAIDILAO SINGAPORE × MASK NETWORK
-                            </div>
-                            <p className="text-brand-cream/80 font-mono text-[10px]">
+                            </p>
+                            <p className="font-mono text-[8px] leading-[11px] font-bold whitespace-nowrap text-[#fff8eb]/80 sm:text-[10px]">
                                 OFFICIAL DINING PASS · TOKEN2049 SINGAPORE EDITION
                             </p>
                         </div>
                     </div>
 
                     {/* Voucher Inner Content */}
-                    <div className="space-y-6 p-6 sm:p-8">
-                        <div className="flex flex-col items-start justify-between gap-6 border-b-2 border-dashed border-gray-400 pb-6 sm:flex-row">
-                            <div className="space-y-3">
-                                <div className="font-mono text-xs font-bold text-gray-500">REDEEMABLE AMOUNT</div>
-                                <div className="font-chango text-brand-red text-4xl tracking-tight">SG$ 50.00</div>
-                                <p className="font-fredoka max-w-[220px] text-xs font-semibold text-gray-700">
-                                    凭此电子凭证于新加坡门店直接向店员展示即可全额抵扣 SG$50无门槛堂食代金券
+                    <div className="flex flex-col gap-[18px] px-6 pt-6 pb-[14px]">
+                        <div className="flex flex-col-reverse items-center gap-6 border-b-[1.5px] border-dashed border-gray-400 pb-[19.5px] sm:flex-row sm:justify-between sm:gap-0">
+                            <div className="flex flex-col items-center gap-[15px] text-center sm:items-start sm:text-left">
+                                <div className="font-mono text-xs leading-3 font-bold text-[#6b7280]">
+                                    <Trans>REDEEMABLE AMOUNT</Trans>
+                                </div>
+                                <div className="font-chango text-brand-red text-[40px] leading-9 tracking-[-0.9px] whitespace-nowrap">
+                                    SG$ 50.00
+                                </div>
+                                <p className="max-w-[250px] text-[9px] leading-3 font-medium text-[#374151]">
+                                    <Trans>
+                                        Show this e-voucher to staff at a Singapore branch to redeem the full SG$50
+                                        no-minimum-spend dine-in voucher
+                                    </Trans>
                                 </p>
                                 <button
-                                    className="bg-brand-yellow text-brand-border font-bungee comic-border-thick shadow-comic-sm rounded-xl px-4 py-2 text-xs"
+                                    className="bg-brand-yellow text-brand-border font-bungee rounded-xl border-[3px] px-[19px] py-[11px] text-xs leading-4 uppercase shadow-[3px_3px_0_#1a1818]"
+                                    onClick={() => void saveVoucherQrCode(qrCodeRef.current)}
                                     type="button"
                                 >
-                                    save qr code →
+                                    <Trans>save qr code →</Trans>
                                 </button>
                             </div>
 
                             {/* QR Code Mock with Hotpot Center */}
-                            <div className="bg-brand-parchment comic-border-thick relative flex h-32 w-32 flex-shrink-0 items-center justify-center rounded-2xl p-3 shadow-sm">
-                                <div className="grid h-full w-full grid-cols-8 gap-px overflow-hidden rounded bg-white p-1">
-                                    {QR_PATTERN.map((filled, index) => (
-                                        <span className={filled ? 'bg-brand-border rounded-[1px]' : ''} key={index} />
-                                    ))}
+                            <div className="bg-brand-parchment border-brand-border relative flex size-[174px] flex-shrink-0 items-center justify-center rounded-[18.65px] border-[4.66px] p-[17px] shadow-[0_1.5px_1.5px_rgba(0,0,0,0.05)]">
+                                <div
+                                    className="flex size-[140px] items-center justify-center overflow-hidden bg-white"
+                                    ref={qrCodeRef}
+                                >
+                                    <QRCode
+                                        bgColor="#ffffff"
+                                        className="size-[140px]"
+                                        fgColor="#1a1818"
+                                        level="H"
+                                        value={VOUCHER_QR_VALUE}
+                                    />
                                 </div>
-                                <div className="bg-brand-purple border-brand-border pointer-events-none absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs">
-                                    🔥
+                                <div className="pointer-events-none absolute inset-0 m-auto flex size-[35px] items-center justify-center overflow-hidden bg-white">
+                                    <Image
+                                        alt={t`Firefly`}
+                                        className="size-[30px] max-w-none flex-none object-contain"
+                                        height={30}
+                                        src="/images/firefly-logo.png"
+                                        width={30}
+                                    />
                                 </div>
                             </div>
                         </div>
 
                         {/* Applicable Store Locations */}
-                        <div className="space-y-2">
-                            <div className="font-bungee text-brand-deepred text-xs">APPLICABLE STORE LOCATIONS:</div>
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <div className="flex flex-col items-center gap-1.5 sm:h-[66px] sm:items-start">
+                            <div className="font-bungee text-brand-deepred text-center text-[9px] leading-3 sm:text-left">
+                                <Trans>APPLICABLE STORE LOCATIONS :</Trans>
+                            </div>
+                            <div className="grid w-full grid-cols-1 gap-[9px] sm:grid-cols-3">
                                 {STORE_LOCATIONS.map((store) => (
                                     <div
-                                        className="bg-brand-cream comic-border-thick space-y-0.5 rounded-xl p-2.5 text-xs"
+                                        className="bg-brand-cream border-brand-border w-full max-w-[220px] space-y-[1.5px] rounded-[9px] border-[2.25px] p-[9.75px] sm:max-w-none"
                                         key={store.name}
                                     >
-                                        <div className="text-brand-border font-bold">📍 {store.name}</div>
-                                        <div className="font-mono text-[11px] text-gray-600">{store.detail}</div>
+                                        <div className="font-hans text-brand-border text-[9px] leading-3 font-bold">
+                                            📍 {store.name}
+                                        </div>
+                                        <div className="font-mono text-[8.25px] leading-3 font-bold text-gray-600">
+                                            {store.detail}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -97,13 +179,18 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                     </div>
 
                     {/* Bottom Security Stamp */}
-                    <div className="bg-brand-parchment rounded-b-3xl border-t-2 border-dashed border-gray-300 px-6 py-3">
-                        <p className="font-fredoka text-center text-[11px] leading-relaxed text-gray-600">
-                            活动声明: 参与本活动即表示同意 Mask Network
-                            引用或转发参与者公开发布的活动内容，用于本活动相关宣传。Mask Network
-                            及新加坡海底捞不对代金券兑换、平台技术问题或代金券使用争议承担责任。报名所提交的信息（包括 X
-                            账号、产品账号/钱包地址及动态链接）仅用于活动执行与资格核实，并依照 Mask Network
-                            隐私政策处理。Mask Network 保留因技术故障、作弊或其他必要情况修改、暂停或终止活动的权利。
+                    <div className="bg-brand-parchment rounded-b-[18px] border-t-[1.5px] border-dashed border-gray-300 px-[18px] pt-[15px] pb-[9px]">
+                        <p className="text-left text-[6px] leading-[10px] tracking-[0.41px] text-gray-600">
+                            <Trans>
+                                Event disclaimer: participation constitutes consent for Mask Network to quote or repost
+                                participants&apos; publicly posted event content for related promotion. Mask Network and
+                                Haidilao Singapore bear no responsibility for voucher redemption, platform technical
+                                issues, or voucher usage disputes. Information submitted for registration (including X
+                                account, product account/wallet address, and post links) is used only for event
+                                execution and eligibility verification, and is handled per Mask Network&apos;s privacy
+                                policy. Mask Network reserves the right to modify, suspend, or terminate the event in
+                                case of technical failure, fraud, or other necessity.
+                            </Trans>
                         </p>
                     </div>
                 </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
 const INITIAL_TIME = { days: 6, hours: 23, mins: 59, secs: 59 };
@@ -45,25 +46,25 @@ export const CountdownTimer = memo(function CountdownTimer() {
             <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
                 <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.days)}</span>
                 <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
-                    DAYS
+                    <Trans>DAYS</Trans>
                 </span>
             </div>
             <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
                 <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.hours)}</span>
                 <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
-                    HOURS
+                    <Trans>HOURS</Trans>
                 </span>
             </div>
             <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
                 <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.mins)}</span>
                 <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
-                    MINS
+                    <Trans>MINS</Trans>
                 </span>
             </div>
             <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
                 <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.secs)}</span>
                 <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
-                    SECS
+                    <Trans>SECS</Trans>
                 </span>
             </div>
         </div>

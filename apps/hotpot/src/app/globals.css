@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+button {
+    cursor: pointer;
+}
+
 @theme inline {
     --color-brand-red: #ce261e;
     --color-brand-darkred: #96140e;
@@ -24,6 +28,15 @@
     --shadow-comic-lg: 8px 8px 0px #1a1818;
     --shadow-comic-xl: 12px 12px 0px #1a1818;
     --shadow-comic-hover: 2px 2px 0px #1a1818;
+}
+
+/* Hide scrollbar for Chrome, Safari, Opera, IE, Edge and Firefox */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 /* Halftone risograph dot background pattern */

@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-09-16 19:42+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: zh-Hant\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+msgid "SG$50 winner"
+msgstr "SG$50 中獎"
+
+msgid "First draw · Announced"
+msgstr "首發開獎 · 已公佈"
+
+msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
+msgstr "代金券僅適用於新加坡 Marina Bay Sands、Bugis+、Marina Square 海底撈門店，並須於 2026 年 10 月 31 日前完成核銷。"
+
+msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
+msgstr "引用我們的 X 抽獎貼文，提及 Firefly 和 Orb，並同步發佈至 2 個以上社交平台。"
+
+msgid "Scan in-store to redeem hotpot"
+msgstr "門店掃碼核銷吃火鍋"
+
+msgid "Complete social quests"
+msgstr "完成社媒互動任務"
+
+msgid "QUEST GUIDE"
+msgstr "任務指南"
+
+msgid "70 final vouchers pending draw"
+msgstr "70 張終局代金券待抽"
+
+msgid "Each Firefly account gets one SG$50 voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
+msgstr "每個 Firefly 帳號只有一次 SG$50 折扣券抽獎機會。重複、自動化或虛假報名將被取消資格。"
+
+msgid "Register for the event"
+msgstr "報名活動"
+
+msgid "During Token2049 Singapore, complete simple social quests for a chance to win <0>up to SG$13,000 in Haidilao vouchers</0>"
+msgstr "Token2049 新加坡期間，完成簡單社交任務，抽取<0>高達 SG$13,000 海底撈代金券</0>"
+
+msgid "APPLICABLE STORE LOCATIONS :"
+msgstr "適用門店："
+
+msgid "Community"
+msgstr "社群"
+
+msgid "save qr code →"
+msgstr "儲存 QR Code →"
+
+msgid "IN PROGRESS"
+msgstr "進行中"
+
+msgid "Complete social quests and verify eligibility"
+msgstr "完成社媒任務並核驗資格"
+
+msgid "Locked"
+msgstr "待解鎖"
+
+msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
+msgstr "在社交平台轉發活動，關注指定官方頻道，留言互動點燃社群熱度。"
+
+msgid "Eligibility pending"
+msgstr "資格待啟用"
+
+msgid "Show this e-voucher to staff at a Singapore branch to redeem the full SG$50 no-minimum-spend dine-in voucher"
+msgstr "憑此電子憑證於新加坡門店直接向店員出示即可全額折抵 SG$50 無門檻堂食代金券"
+
+msgid "First batch of 100 vouchers issued"
+msgstr "首批 100 張憑證已發放"
+
+msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
+msgstr "Web3 火鍋大派送 - 新加坡海底撈漫畫插畫"
+
+msgid "Opens promptly at 12:00 on Oct 1"
+msgstr "10 月 1 日 12:00 準時開啟"
+
+msgid "Complete it →"
+msgstr "去完成 →"
+
+msgid "Social"
+msgstr "社交"
+
+msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
+msgstr "出示 QR Code 於新加坡指定海底撈門店（<0>MBS, Bugis+, Marina Square</0>）享用火鍋折抵。"
+
+msgid "Firefly"
+msgstr "Firefly"
+
+msgid "Entries are drawn randomly across three rounds, not first-come-first-served."
+msgstr "報名後將分三輪隨機抽獎，非先到先得。"
+
+msgid "Follow Us"
+msgstr "關注我們"
+
+msgid "HOURS"
+msgstr "時"
+
+msgid "MINS"
+msgstr "分"
+
+msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
+msgstr "TOKEN2049 新加坡專屬活動"
+
+msgid "2/3 done"
+msgstr "2/3 完成"
+
+msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
+msgstr "活動分為 3 輪有序推進，確保每位參加者皆有機會品嚐鮮美火鍋"
+
+msgid "Four simple steps from onchain social engagement straight to Haidilao hotpot"
+msgstr "簡單四步，從鏈上社交互動直達海底撈美味火鍋"
+
+msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
+msgstr "中獎後將核實關注狀態及動態真實性；不符合要求的報名將由備選中獎者遞補。"
+
+msgid "Submit Your Entry"
+msgstr "提交參與資訊"
+
+msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
+msgstr "完成全部任務即可啟用海底撈抽獎機會，有三輪機會獲得無門檻堂食代金券。"
+
+msgid "Verified"
+msgstr "已核驗"
+
+msgid "Event disclaimer: participation constitutes consent for Mask Network to quote or repost participants' publicly posted event content for related promotion. Mask Network and Haidilao Singapore bear no responsibility for voucher redemption, platform technical issues, or voucher usage disputes. Information submitted for registration (including X account, product account/wallet address, and post links) is used only for event execution and eligibility verification, and is handled per Mask Network's privacy policy. Mask Network reserves the right to modify, suspend, or terminate the event in case of technical failure, fraud, or other necessity."
+msgstr "活動聲明：參與本活動即表示同意 Mask Network 引用或轉發參與者公開發佈的活動內容，用於本活動相關宣傳。Mask Network 及新加坡海底撈不對代金券兌換、平台技術問題或代金券使用爭議承擔責任。報名所提交的資訊（包括 X 帳號、產品帳號/錢包地址及動態連結）僅用於活動執行與資格核實，並依照 Mask Network 隱私政策處理。Mask Network 保留因技術故障、作弊或其他必要情況修改、暫停或終止活動的權利。"
+
+msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
+msgstr "註冊或登入你的 Firefly 帳號以報名參與新加坡線下專屬活動。"
+
+msgid "Draw participation rules"
+msgstr "抽獎參與細則"
+
+msgid "CONTACT US"
+msgstr "聯絡我們"
+
+msgid "SG$50 voucher draw"
+msgstr "SG$50 代金券抽獎"
+
+msgid "SECS"
+msgstr "秒"
+
+msgid "My Voucher"
+msgstr "我的代金券"
+
+msgid "Reply to the X giveaway post with a link to your Firefly profile."
+msgstr "回覆 X 抽獎貼文，並附上你的 Firefly 個人檔案連結。"
+
+msgid "Share This Giveaway"
+msgstr "分享本次抽獎"
+
+msgid "Draw pending"
+msgstr "抽獎待完成"
+
+msgid "Registered ✓"
+msgstr "已報名 ✓"
+
+msgid "DAYS"
+msgstr "天"
+
+msgid "Announced"
+msgstr "已公佈"
+
+msgid "Progress: 0% complete"
+msgstr "進度指示：已達成 0%"
+
+msgid "Second batch of 100 vouchers issued"
+msgstr "次批 100 張憑證已發放"
+
+msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
+msgstr "在 X 上關注 @masknetwork、@thefireflyapp、@LC 和 @orb_club。"
+
+msgid "REDEEMABLE AMOUNT"
+msgstr "可兌換金額"

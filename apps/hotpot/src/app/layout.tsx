@@ -3,16 +3,14 @@ import '#/app/globals.css';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { Metadata } from 'next';
 // @ts-expect-error -- TS7's NodeNext resolution can't find next/font/google's types without an exports map (see apps/web/src/fonts/hotpot.ts).
-import { Bungee, Chango, Fredoka, Noto_Sans_SC, Space_Mono } from 'next/font/google';
+import { Chango, Fredoka, Noto_Sans_SC, Space_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { LangSync } from '#/components/LangSync.js';
+import { LanguageSwitcher } from '#/components/LanguageSwitcher.js';
+import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
+import { bungee } from '#/fonts/bungee/index.js';
 import { rise } from '#/fonts/rise/index.js';
-
-const bungee = Bungee({
-    weight: '400',
-    subsets: ['latin'],
-    variable: '--font-bungee-nf',
-});
 
 const chango = Chango({
     weight: '400',
@@ -39,15 +37,21 @@ const spaceMono = Space_Mono({
     variable: '--font-space-mono-nf',
 });
 
+// Metadata stays in the source locale (English) and isn't resolved per-request: reading
+// the client's Accept-Language here (via next/headers) would force this route from a
+// static, CDN-cacheable page into server-rendered-on-every-request — a bad tradeoff for
+// a marketing splash page shared over a live-event QR code. The client-side locale
+// switch below (LinguiClientProvider + LanguageSwitcher) covers on-page content instead.
 export const metadata: Metadata = {
     title: 'Web3 Hotpot Giveaway - Haidilao Singapore × Firefly',
-    description: '在新加坡区块链黄金周期间完成去中心化社交任务，抽取官方 SG$50 海底捞无门槛代金券！',
+    description:
+        "Complete decentralized social quests during Singapore's blockchain golden week to win an official SG$50 no-minimum-spend Haidilao voucher!",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
     return (
         <html
-            lang="zh-CN"
+            lang="en"
             className={classNames(
                 'scroll-smooth',
                 bungee.variable,
@@ -59,7 +63,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             )}
         >
             <body className="font-hans selection:bg-brand-yellow selection:text-brand-deepred text-[#1A1818] antialiased">
-                {children}
+                <LinguiClientProvider locale="en">
+                    <LangSync />
+                    <LanguageSwitcher />
+                    {children}
+                </LinguiClientProvider>
             </body>
         </html>
     );

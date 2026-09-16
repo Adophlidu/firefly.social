@@ -1,15 +1,33 @@
+'use client';
+
+import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 const PHASE_1_WINNERS = [
     { handle: '@alex.ff', emoji: '🥑', bg: 'bg-brand-red' },
     { handle: '@marina_hdl.ff', emoji: '🦀', bg: 'bg-brand-yellow' },
     { handle: '@neo_sg.ff', emoji: '⚡', bg: 'bg-brand-purple' },
+    { handle: '@satoshi_sg.ff', emoji: '🍢', bg: 'bg-brand-orange' },
+    { handle: '@night_owl.ff', emoji: '🦉', bg: 'bg-brand-lime' },
+    { handle: '@base_betty.ff', emoji: '🍡', bg: 'bg-brand-red' },
+    { handle: '@zora_zack.ff', emoji: '🍥', bg: 'bg-brand-yellow' },
+    { handle: '@op_olivia.ff', emoji: '🦑', bg: 'bg-brand-orange' },
+    { handle: '@arb_amy.ff', emoji: '🦀', bg: 'bg-brand-lime' },
+    { handle: '@gm_gary.ff', emoji: '☀️', bg: 'bg-brand-purple' },
 ];
 
 const PHASE_2_WINNERS = [
     { handle: '@crypto_chef.ff', emoji: '🍜', bg: 'bg-brand-orange' },
     { handle: '@cyber_noodle.ff', emoji: '🌶️', bg: 'bg-brand-lime' },
     { handle: '@sarah_web3.ff', emoji: '🍄', bg: 'bg-brand-purple' },
+    { handle: '@degen_lala.ff', emoji: '🦐', bg: 'bg-brand-red' },
+    { handle: '@hotpot_hunter.ff', emoji: '🍲', bg: 'bg-brand-yellow' },
+    { handle: '@sg_builder.ff', emoji: '🏗️', bg: 'bg-brand-orange' },
+    { handle: '@moon_mei.ff', emoji: '🌙', bg: 'bg-brand-lime' },
+    { handle: '@web3_wendy.ff', emoji: '🔥', bg: 'bg-brand-purple' },
+    { handle: '@onchain_oscar.ff', emoji: '🦞', bg: 'bg-brand-red' },
+    { handle: '@lens_lucy.ff', emoji: '🍱', bg: 'bg-brand-yellow' },
+    { handle: '@farcaster_fan.ff', emoji: '🎣', bg: 'bg-brand-orange' },
 ];
 
 function WinnerRow({ handle, emoji, bg }: { handle: string; emoji: string; bg: string }) {
@@ -21,78 +39,88 @@ function WinnerRow({ handle, emoji, bg }: { handle: string; emoji: string; bg: s
                 </span>
                 <span>{handle}</span>
             </div>
-            <span className="text-brand-deepred">SG$50 中奖</span>
+            <span className="text-brand-deepred">
+                <Trans>SG$50 winner</Trans>
+            </span>
         </div>
     );
 }
 
 export const WinnersList = memo(function WinnersList() {
     return (
-        <section className="space-y-6" data-purpose="winners-list">
+        <section className="space-y-8 sm:space-y-10" data-purpose="winners-list">
             <div className="space-y-2 text-center">
-                <h2 className="font-rise text-brand-cream comic-stroke text-3xl sm:text-5xl sm:leading-[60px]">
+                <h2 className="font-rise text-brand-cream comic-stroke text-3xl sm:text-[70px] sm:leading-[70px]">
                     ROUND WINNERS
                 </h2>
                 <p className="font-fredoka text-brand-cream text-sm font-medium sm:text-base">
-                    活动分为 3 轮有序推进，确保每位参会者均有机会品尝鲜美火锅
+                    <Trans>The event runs across 3 orderly rounds, so every participant gets a chance at hotpot</Trans>
                 </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {/* Phase 1: Completed */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic space-y-4 rounded-3xl p-6">
+                <div className="bg-brand-cream comic-border-thick shadow-comic rounded-3xl p-6">
                     <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
                         <div>
                             <span className="font-mono text-xs font-bold text-gray-500">PHASE 01 (09.30)</span>
-                            <h3 className="font-chango text-brand-border text-base">首发开奖 · 已公布</h3>
+                            <h3 className="font-chango text-brand-border text-base">
+                                <Trans>First draw · Announced</Trans>
+                            </h3>
                         </div>
                         <span className="border-brand-border flex h-7 w-7 items-center justify-center rounded-full border-2 bg-green-100 text-xs font-bold text-green-700">
                             ✓
                         </span>
                     </div>
-                    <div className="space-y-2.5">
+                    <div className="no-scrollbar mt-4 max-h-[310px] space-y-2.5 overflow-y-auto pr-1">
                         {PHASE_1_WINNERS.map((winner) => (
                             <WinnerRow key={winner.handle} {...winner} />
                         ))}
                     </div>
-                    <div className="text-center font-mono text-[11px] font-semibold text-gray-500">
-                        首批 100 张凭据已发放
+                    <div className="mt-4 text-center font-mono text-[11px] font-semibold text-gray-500">
+                        <Trans>First batch of 100 vouchers issued</Trans>
                     </div>
                 </div>
 
                 {/* Phase 2: Completed */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic space-y-4 rounded-3xl p-6">
+                <div className="bg-brand-cream comic-border-thick shadow-comic rounded-3xl p-6">
                     <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
                         <div>
                             <span className="font-mono text-xs font-bold text-gray-500">PHASE 02 (10.02)</span>
-                            <h3 className="font-chango text-brand-border text-base">已公布</h3>
+                            <h3 className="font-chango text-brand-border text-base">
+                                <Trans>Announced</Trans>
+                            </h3>
                         </div>
                         <span className="border-brand-border flex h-7 w-7 items-center justify-center rounded-full border-2 bg-green-100 text-xs font-bold text-green-700">
                             ✓
                         </span>
                     </div>
-                    <div className="space-y-2.5">
+                    <div className="no-scrollbar mt-4 max-h-[310px] space-y-2.5 overflow-y-auto pr-1">
                         {PHASE_2_WINNERS.map((winner) => (
                             <WinnerRow key={winner.handle} {...winner} />
                         ))}
                     </div>
-                    <div className="text-center font-mono text-[11px] font-semibold text-gray-500">
-                        次批 100 张凭据已发放
+                    <div className="mt-4 text-center font-mono text-[11px] font-semibold text-gray-500">
+                        <Trans>Second batch of 100 vouchers issued</Trans>
                     </div>
                 </div>
 
                 {/* Phase 3: Locked */}
-                <div className="bg-brand-cream/90 comic-border-thick shadow-comic space-y-4 rounded-3xl p-6">
+                <div className="bg-brand-cream/90 comic-border-thick shadow-comic flex h-full flex-col space-y-4 rounded-3xl p-6">
                     <div className="border-brand-border border-b-2 pb-3">
                         <span className="font-mono text-xs font-bold text-gray-500">PHASE 03 (10.01)</span>
-                        <h3 className="font-chango text-base text-gray-700">待解锁</h3>
+                        <h3 className="font-chango text-base text-gray-700">
+                            <Trans>Locked</Trans>
+                        </h3>
                     </div>
-                    <div className="bg-brand-parchment/60 comic-border-thick flex flex-col items-center justify-center space-y-2 rounded-2xl border-dashed p-8 text-center">
+                    <div className="bg-brand-parchment/60 comic-border-thick flex flex-1 flex-col items-center justify-center space-y-2 rounded-2xl border-dashed p-8 text-center">
                         <div className="text-4xl">🍲</div>
-                        <div className="font-fredoka text-brand-deepred text-sm">70 张终局代金券待抽</div>
+                        <div className="font-fredoka text-brand-deepred text-sm">
+                            <Trans>70 final vouchers pending draw</Trans>
+                        </div>
                     </div>
                     <div className="text-center font-mono text-[11px] font-semibold text-gray-500">
-                        10月1日 12:00准时开启
+                        <Trans>Opens promptly at 12:00 on Oct 1</Trans>
                     </div>
                 </div>
             </div>

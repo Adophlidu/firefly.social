@@ -35,7 +35,6 @@ vi.mock('#/components/Transactions/getTransactions.js', () => ({ getFollowingTra
 vi.mock('#/components/Transactions/getTransactionsItemContent.js', () => ({
     getTransactionsItemContent: vi.fn(),
 }));
-vi.mock('#/components/Transactions/shuffleTransactions.js', () => ({ shuffleTransactions: vi.fn((items) => items) }));
 vi.mock('#/hooks/usePersistHydrated.js', () => ({ usePersistHydrated }));
 vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({ useFireflyProfileStore: fireflyStore }));
 vi.mock('#/store/useTradesTypeFilterStore.js', () => ({

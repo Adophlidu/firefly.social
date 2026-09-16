@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-09-16 19:42+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: es\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+msgid "SG$50 winner"
+msgstr "Ganador de SG$50"
+
+msgid "First draw · Announced"
+msgstr "Primer sorteo · Anunciado"
+
+msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
+msgstr "Los cupones solo son válidos en las sucursales de Haidilao en Marina Bay Sands, Bugis+ y Marina Square en Singapur, y deben canjearse antes del 31 de octubre de 2026."
+
+msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
+msgstr "Cita nuestra publicación del sorteo en X, menciona a Firefly y Orb, y compártela en más de 2 plataformas sociales."
+
+msgid "Scan in-store to redeem hotpot"
+msgstr "Escanea en la tienda para canjear el hotpot"
+
+msgid "Complete social quests"
+msgstr "Completa las misiones sociales"
+
+msgid "QUEST GUIDE"
+msgstr "GUÍA DE MISIONES"
+
+msgid "70 final vouchers pending draw"
+msgstr "70 cupones finales pendientes de sorteo"
+
+msgid "Each Firefly account gets one SG$50 voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
+msgstr "Cada cuenta de Firefly tiene una sola participación en el sorteo del cupón de SG$50. Las participaciones duplicadas, automatizadas o fraudulentas serán descalificadas."
+
+msgid "Register for the event"
+msgstr "Regístrate para el evento"
+
+msgid "During Token2049 Singapore, complete simple social quests for a chance to win <0>up to SG$13,000 in Haidilao vouchers</0>"
+msgstr "Durante Token2049 Singapur, completa misiones sociales sencillas para tener la oportunidad de ganar <0>hasta SG$13,000 en cupones de Haidilao</0>"
+
+msgid "APPLICABLE STORE LOCATIONS :"
+msgstr "SUCURSALES PARTICIPANTES :"
+
+msgid "Community"
+msgstr "Comunidad"
+
+msgid "save qr code →"
+msgstr "guardar código QR →"
+
+msgid "IN PROGRESS"
+msgstr "EN PROGRESO"
+
+msgid "Complete social quests and verify eligibility"
+msgstr "Completa las misiones sociales y verifica tu elegibilidad"
+
+msgid "Locked"
+msgstr "Bloqueado"
+
+msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
+msgstr "Comparte el evento en redes sociales, sigue los canales oficiales y comenta para animar a la comunidad."
+
+msgid "Eligibility pending"
+msgstr "Elegibilidad pendiente"
+
+msgid "Show this e-voucher to staff at a Singapore branch to redeem the full SG$50 no-minimum-spend dine-in voucher"
+msgstr "Muestra este cupón electrónico al personal de una sucursal en Singapur para canjear el cupón completo de SG$50 sin gasto mínimo"
+
+msgid "First batch of 100 vouchers issued"
+msgstr "Primer lote de 100 cupones emitido"
+
+msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
+msgstr "Regalo Web3 Hotpot - Arte cómico de Haidilao Singapur"
+
+msgid "Opens promptly at 12:00 on Oct 1"
+msgstr "Abre puntualmente a las 12:00 del 1 de octubre"
+
+msgid "Complete it →"
+msgstr "Completar →"
+
+msgid "Social"
+msgstr "Social"
+
+msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
+msgstr "Muestra tu código QR en una sucursal designada de Haidilao en Singapur (<0>MBS, Bugis+, Marina Square</0>) para canjear tu descuento de hotpot."
+
+msgid "Firefly"
+msgstr "Firefly"
+
+msgid "Entries are drawn randomly across three rounds, not first-come-first-served."
+msgstr "Las participaciones se sortean al azar en tres rondas, no por orden de llegada."
+
+msgid "Follow Us"
+msgstr "Síguenos"
+
+msgid "HOURS"
+msgstr "HORAS"
+
+msgid "MINS"
+msgstr "MIN"
+
+msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
+msgstr "EVENTO EXCLUSIVO DE TOKEN2049 SINGAPUR"
+
+msgid "2/3 done"
+msgstr "2/3 completado"
+
+msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
+msgstr "El evento se desarrolla en 3 rondas ordenadas, para que todos los participantes tengan la oportunidad de disfrutar del hotpot"
+
+msgid "Four simple steps from onchain social engagement straight to Haidilao hotpot"
+msgstr "Cuatro simples pasos, desde la interacción social on-chain hasta el delicioso hotpot de Haidilao"
+
+msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
+msgstr "Se verificará el estado de seguimiento y la autenticidad de la actividad de los ganadores; las participaciones que no cumplan los requisitos serán reemplazadas por ganadores suplentes."
+
+msgid "Submit Your Entry"
+msgstr "Envía tu participación"
+
+msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
+msgstr "Completa todas las misiones para activar tu participación en el sorteo de Haidilao: tres rondas de oportunidades para ganar un cupón de comida en el local sin gasto mínimo."
+
+msgid "Verified"
+msgstr "Verificado"
+
+msgid "Event disclaimer: participation constitutes consent for Mask Network to quote or repost participants' publicly posted event content for related promotion. Mask Network and Haidilao Singapore bear no responsibility for voucher redemption, platform technical issues, or voucher usage disputes. Information submitted for registration (including X account, product account/wallet address, and post links) is used only for event execution and eligibility verification, and is handled per Mask Network's privacy policy. Mask Network reserves the right to modify, suspend, or terminate the event in case of technical failure, fraud, or other necessity."
+msgstr "Aviso legal del evento: la participación implica el consentimiento para que Mask Network cite o vuelva a publicar el contenido del evento publicado públicamente por los participantes, con fines de promoción relacionados con este evento. Mask Network y Haidilao Singapur no asumen responsabilidad alguna por el canje de cupones, problemas técnicos de la plataforma o disputas sobre el uso de los cupones. La información enviada durante el registro (incluida la cuenta de X, la cuenta de producto/dirección de billetera y los enlaces a publicaciones) se utiliza únicamente para la ejecución del evento y la verificación de elegibilidad, y se gestiona conforme a la política de privacidad de Mask Network. Mask Network se reserva el derecho de modificar, suspender o finalizar el evento en caso de fallos técnicos, fraude u otra necesidad."
+
+msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
+msgstr "Regístrate o inicia sesión con tu cuenta de Firefly para unirte al evento exclusivo presencial en Singapur."
+
+msgid "Draw participation rules"
+msgstr "Reglas de participación del sorteo"
+
+msgid "CONTACT US"
+msgstr "CONTÁCTANOS"
+
+msgid "SG$50 voucher draw"
+msgstr "Sorteo de cupón de SG$50"
+
+msgid "SECS"
+msgstr "SEG"
+
+msgid "My Voucher"
+msgstr "Mi cupón"
+
+msgid "Reply to the X giveaway post with a link to your Firefly profile."
+msgstr "Responde a la publicación del sorteo en X con un enlace a tu perfil de Firefly."
+
+msgid "Share This Giveaway"
+msgstr "Comparte este sorteo"
+
+msgid "Draw pending"
+msgstr "Sorteo pendiente"
+
+msgid "Registered ✓"
+msgstr "Registrado ✓"
+
+msgid "DAYS"
+msgstr "DÍAS"
+
+msgid "Announced"
+msgstr "Anunciado"
+
+msgid "Progress: 0% complete"
+msgstr "Progreso: 0% completado"
+
+msgid "Second batch of 100 vouchers issued"
+msgstr "Segundo lote de 100 cupones emitido"
+
+msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
+msgstr "Sigue a @masknetwork, @thefireflyapp, @LC y @orb_club en X."
+
+msgid "REDEEMABLE AMOUNT"
+msgstr "MONTO CANJEABLE"

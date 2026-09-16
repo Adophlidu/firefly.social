@@ -10,7 +10,6 @@ import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { getFollowingTransactions } from '#/components/Transactions/getTransactions.js';
 import { getTransactionsItemContent } from '#/components/Transactions/getTransactionsItemContent.js';
-import { shuffleTransactions } from '#/components/Transactions/shuffleTransactions.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
 import { isRenderableTransactionsItem } from '#/helpers/isRenderableTransactionsItem.js';
@@ -49,10 +48,12 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
             },
         })),
         (data) => {
-            const feeds = data.pages.flatMap((page) => page.data).filter(isRenderableTransactionsItem);
-            return feeds;
+            return data.pages
+                .flatMap((page) => page.data)
+                .filter(isRenderableTransactionsItem)
+                .sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
         },
-        { formatter: shuffleTransactions, gcTime: 10 * 60 * 1000, staleTime: 10 * 60 * 1000 },
+        { gcTime: 10 * 60 * 1000, staleTime: 10 * 60 * 1000 },
     );
 
     const { data: transactions, fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } = queryResult;
