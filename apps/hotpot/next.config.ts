@@ -1,15 +1,6 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
-    images: {
-        remotePatterns: [
-            {
-                protocol: 'https',
-                // TODO: replace with a Firefly-hosted asset once the real hero image is ready.
-                hostname: 'lh3.googleusercontent.com',
-            },
-        ],
-    },
     // Type-checking is `pnpm typecheck` (tsgo) at the repo root, not this build — same
     // as apps/web and apps/chat (see their next.config.ts for the same setting).
     typescript: {

@@ -41,22 +41,30 @@ export const CountdownTimer = memo(function CountdownTimer() {
     }, []);
 
     return (
-        <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" id="countdown-timer">
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl p-3 text-center sm:p-4">
-                <span className="font-chango text-brand-red block text-2xl sm:text-4xl">{pad(time.days)}</span>
-                <span className="mt-1 block font-mono text-xs font-bold text-gray-700 uppercase">DAYS (天)</span>
+        <div className="grid grid-cols-4 gap-2 sm:gap-4" id="countdown-timer">
+            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
+                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.days)}</span>
+                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+                    DAYS
+                </span>
             </div>
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl p-3 text-center sm:p-4">
-                <span className="font-chango text-brand-red block text-2xl sm:text-4xl">{pad(time.hours)}</span>
-                <span className="mt-1 block font-mono text-xs font-bold text-gray-700 uppercase">HOURS (小时)</span>
+            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
+                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.hours)}</span>
+                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+                    HOURS
+                </span>
             </div>
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl p-3 text-center sm:p-4">
-                <span className="font-chango text-brand-red block text-2xl sm:text-4xl">{pad(time.mins)}</span>
-                <span className="mt-1 block font-mono text-xs font-bold text-gray-700 uppercase">MINS (分)</span>
+            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
+                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.mins)}</span>
+                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+                    MINS
+                </span>
             </div>
-            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl p-3 text-center sm:p-4">
-                <span className="font-chango text-brand-red block text-2xl sm:text-4xl">{pad(time.secs)}</span>
-                <span className="mt-1 block font-mono text-xs font-bold text-gray-700 uppercase">SECS (秒)</span>
+            <div className="bg-brand-cream comic-border-thick shadow-comic rounded-2xl px-2 py-2.5 text-center sm:p-[19px]">
+                <span className="font-chango text-brand-red block text-xl sm:text-4xl">{pad(time.secs)}</span>
+                <span className="mt-1 block font-mono text-[9px] font-bold text-gray-700 uppercase sm:text-xs">
+                    SECS
+                </span>
             </div>
         </div>
     );

@@ -17,6 +17,7 @@
     --font-fredoka: var(--font-fredoka-nf), sans-serif;
     --font-hans: var(--font-noto-sans-sc-nf), sans-serif;
     --font-mono: var(--font-space-mono-nf), monospace;
+    --font-rise: var(--font-rise-nf), cursive;
 
     --shadow-comic-sm: 3px 3px 0px #1a1818;
     --shadow-comic: 5px 5px 0px #1a1818;

@@ -6,6 +6,8 @@ import type { Metadata } from 'next';
 import { Bungee, Chango, Fredoka, Noto_Sans_SC, Space_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { rise } from '#/fonts/rise/index.js';
+
 const bungee = Bungee({
     weight: '400',
     subsets: ['latin'],
@@ -53,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                 fredoka.variable,
                 notoSansSC.variable,
                 spaceMono.variable,
+                rise.variable,
             )}
         >
             <body className="font-hans selection:bg-brand-yellow selection:text-brand-deepred text-[#1A1818] antialiased">
