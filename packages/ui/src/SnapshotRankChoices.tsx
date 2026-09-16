@@ -44,7 +44,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                                         },
                                     )}
                                 >
-                                    <span className="flex-1 truncate pr-2 text-sm leading-[18px] font-bold">
+                                    <span className="flex-1 truncate pr-2 text-sm font-bold leading-[18px]">
                                         #{index + 1} {choice}
                                     </span>
                                     <ReorderIcon width={16} height={16} className="shrink-0" />
@@ -71,7 +71,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                                 onChange?.([...selectedChoices, choice].map((x) => choices.indexOf(x) + 1));
                             }}
                         >
-                            <span className="flex-1 truncate text-sm leading-[18px] font-bold">{choice}</span>
+                            <span className="flex-1 truncate text-sm font-bold leading-[18px]">{choice}</span>
                         </div>
                     ))}
             </div>

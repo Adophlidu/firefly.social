@@ -14,7 +14,7 @@ export const Switch = memo<SwitchProps>(function Switch({ className, loading, si
         <HeadlessSwitch
             {...rest}
             className={classNames(
-                'group bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight inline-flex shrink-0 items-center rounded-full transition',
+                'bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight group inline-flex shrink-0 items-center rounded-full transition',
                 {
                     'h-[18px] w-[32px]': size === 'small',
                     'h-[22px] w-11': size === 'medium',

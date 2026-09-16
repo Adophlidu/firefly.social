@@ -21,7 +21,7 @@ export const ChatModelMenu = memo(function ChatModelMenu({ options, selectedId, 
     return (
         <div
             ref={ref}
-            className="border-line bg-primaryBottom shadow-popover absolute right-0 bottom-full z-10 mb-2 w-56 overflow-hidden rounded-2xl border"
+            className="border-line bg-primaryBottom shadow-popover absolute bottom-full right-0 z-10 mb-2 w-56 overflow-hidden rounded-2xl border"
         >
             <div className="flex flex-col gap-0.5 p-2">
                 {options.map((option) => (

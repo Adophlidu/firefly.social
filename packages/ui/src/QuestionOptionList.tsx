@@ -123,7 +123,7 @@ export const QuestionOptionList = memo(function QuestionOptionList({
                             />
                             <span
                                 className={classNames(
-                                    'min-w-0 flex-1 leading-5 whitespace-pre-wrap',
+                                    'min-w-0 flex-1 whitespace-pre-wrap leading-5',
                                     highlighted
                                         ? option.style === 'danger'
                                             ? 'text-danger'

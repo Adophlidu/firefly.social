@@ -48,7 +48,7 @@ export const CalendarEventItem = memo(function CalendarEventItem({
                             height={24}
                             alt={event.host_name}
                         />
-                        <p className="text-xs leading-4 font-bold">{event.host_name}</p>
+                        <p className="text-xs font-bold leading-4">{event.host_name}</p>
                     </div>
                 </div>
             ) : null}

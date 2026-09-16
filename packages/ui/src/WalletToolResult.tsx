@@ -79,7 +79,7 @@ function JsonPayload({ source }: { source: string }) {
                         tooltipProps={{ appendTo: () => document.body }}
                     />
                 </div>
-                <pre className="max-h-48 overflow-y-auto px-2.5 py-2 text-xs leading-5 whitespace-pre">
+                <pre className="max-h-48 overflow-y-auto whitespace-pre px-2.5 py-2 text-xs leading-5">
                     <code>{renderHighlightNodes(highlighted)}</code>
                 </pre>
             </div>
@@ -97,13 +97,13 @@ function WarningList({ warnings }: { warnings: readonly string[] }) {
             {visible.map((warning) => (
                 <div
                     key={warning}
-                    className="bg-warn/15 text-warn relative rounded-xl py-2 pr-7 pl-3 text-xs leading-4"
+                    className="bg-warn/15 text-warn relative rounded-xl py-2 pl-3 pr-7 text-xs leading-4"
                 >
                     <p>{warning}</p>
                     <button
                         type="button"
                         aria-label={t`Close`}
-                        className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-md"
+                        className="absolute right-1 top-1 flex size-5 items-center justify-center rounded-md"
                         onClick={() => {
                             setDismissed((current) => new Set(current).add(warning));
                         }}
@@ -333,7 +333,7 @@ export const WalletToolResult = memo(function WalletToolResult({
                             <JsonPayload source={display.payload} />
                         ) : (
                             <div className="border-line border-b px-3 py-2.5 dark:border-b-0">
-                                <p className="bg-primaryBottom text-main max-h-24 overflow-y-auto rounded-xl px-2.5 py-2 text-sm leading-5 break-words whitespace-pre-wrap">
+                                <p className="bg-primaryBottom text-main max-h-24 overflow-y-auto whitespace-pre-wrap break-words rounded-xl px-2.5 py-2 text-sm leading-5">
                                     {display.payload}
                                 </p>
                             </div>

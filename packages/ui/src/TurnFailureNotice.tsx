@@ -24,7 +24,7 @@ export const TurnFailureNotice = memo(function TurnFailureNotice({ failure }: Tu
                 <span className="text-second text-xs">{title}</span>
             </div>
             {detail ? (
-                <p className="text-second ml-[21px] text-xs leading-5 [overflow-wrap:anywhere] break-words whitespace-pre-wrap">
+                <p className="text-second ml-[21px] whitespace-pre-wrap break-words text-xs leading-5 [overflow-wrap:anywhere]">
                     {detail}
                 </p>
             ) : null}

@@ -26,7 +26,7 @@ export function NoResultsFallback({
                 'flex flex-col items-center',
                 isSmall ? 'text-second justify-center gap-3' : 'text-secondary py-12',
                 {
-                    'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform-gpu p-[2px] whitespace-nowrap':
+                    'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform-gpu whitespace-nowrap p-[2px]':
                         position === 'absolute',
                 },
                 className,
@@ -37,7 +37,7 @@ export function NoResultsFallback({
             {isSmall ? (
                 <p className="text-second mt-1.5">{message}</p>
             ) : (
-                <div className="text-medium mt-3 text-center font-bold break-all">{message}</div>
+                <div className="text-medium mt-3 break-all text-center font-bold">{message}</div>
             )}
         </div>
     );

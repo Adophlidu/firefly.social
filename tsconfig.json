@@ -3,6 +3,7 @@
     "references": [
         { "path": "./apps/chat" },
         { "path": "./apps/dm" },
+        { "path": "./apps/hotpot" },
         { "path": "./apps/ui" },
         { "path": "./apps/wallet" },
         { "path": "./apps/web" }

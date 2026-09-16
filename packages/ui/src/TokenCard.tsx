@@ -63,7 +63,7 @@ function Stat({ label, value }: { label: ReactNode; value: string }) {
     return (
         <div className="flex min-w-0 flex-col gap-0.5">
             <span className="text-second truncate text-xs leading-4">{label}</span>
-            <span className="text-main truncate text-sm leading-5 font-medium">{value}</span>
+            <span className="text-main truncate text-sm font-medium leading-5">{value}</span>
         </div>
     );
 }
@@ -168,9 +168,9 @@ export const TokenCard = memo(function TokenCard({
             <div className="flex items-center gap-2">
                 <TokenLogo src={data.logo} symbol={data.symbol} />
                 <div className="flex min-w-0 items-baseline gap-1.5">
-                    <span className="text-main truncate text-base leading-5 font-bold">{data.name}</span>
+                    <span className="text-main truncate text-base font-bold leading-5">{data.name}</span>
                     {data.symbol ? (
-                        <span className="text-second shrink-0 text-sm leading-5 uppercase">{data.symbol}</span>
+                        <span className="text-second shrink-0 text-sm uppercase leading-5">{data.symbol}</span>
                     ) : null}
                 </div>
                 {data.rank ? (
@@ -181,7 +181,7 @@ export const TokenCard = memo(function TokenCard({
             </div>
 
             <div className="mt-3 flex items-center gap-2">
-                <span className="text-main text-2xl leading-7 font-bold">
+                <span className="text-main text-2xl font-bold leading-7">
                     $<ShrankPrice shrank={price} />
                 </span>
                 {isUp === undefined ? null : (

@@ -13,7 +13,7 @@ export const RestrictedRegionButton = memo<RestrictedRegionButtonProps>(function
         <Tooltip content={<Trans>This feature is currently unavailable in your region.</Trans>}>
             <ClickableButton
                 className={classNames(
-                    'text-second cursor-not-allowed rounded-lg bg-[var(--color-bg03)] px-4 py-2 text-sm leading-6 font-bold',
+                    'text-second cursor-not-allowed rounded-lg bg-[var(--color-bg03)] px-4 py-2 text-sm font-bold leading-6',
                     className,
                 )}
                 disabled

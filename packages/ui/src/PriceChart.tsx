@@ -25,7 +25,7 @@ function TradeTooltip({ x: _x, y: _y, trade, className, ...rest }: TradeTooltipP
     return (
         <div
             className={classNames(
-                'h-[18px] rounded-[12px] px-2 font-mono text-sm leading-[18px] font-bold text-white',
+                'h-[18px] rounded-[12px] px-2 font-mono text-sm font-bold leading-[18px] text-white',
                 className,
             )}
             {...rest}

@@ -133,7 +133,7 @@ export function DatePicker({
     return (
         <div
             className={classNames(
-                'border-line bg-bgModal absolute top-12 right-[15px] z-50 flex w-[320px] flex-col gap-[6px] rounded-2xl border px-[6px] pt-[6px]',
+                'border-line bg-bgModal absolute right-[15px] top-12 z-50 flex w-[320px] flex-col gap-[6px] rounded-2xl border px-[6px] pt-[6px]',
                 className,
             )}
         >

@@ -68,7 +68,7 @@ function Stat({ label, value, tone }: { label: ReactNode; value: string; tone?: 
             <span className="text-second truncate text-xs leading-4">{label}</span>
             <span
                 className={classNames(
-                    'truncate text-sm leading-5 font-medium tabular-nums',
+                    'truncate text-sm font-medium tabular-nums leading-5',
                     tone === 'up' ? 'text-success' : tone === 'down' ? 'text-fail' : 'text-main',
                 )}
             >
@@ -171,7 +171,7 @@ export const PredictionTraderCard = memo(function PredictionTraderCard({
             <div className="flex items-center gap-2">
                 <Avatar src={data.avatar} name={data.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-main truncate text-sm leading-5 font-bold">{data.name}</span>
+                    <span className="text-main truncate text-sm font-bold leading-5">{data.name}</span>
                     <span className="text-second truncate font-mono text-xs leading-4">{data.address}</span>
                 </div>
                 <PredictionPlatformIcon platform={PLATFORM_ENUM[data.platform]} size={14} className="shrink-0" />

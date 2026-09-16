@@ -56,7 +56,7 @@ export function PredictionMarketResolution({ market }: PredictionMarketResolutio
                     <Fragment key={`${status}-${i}`}>
                         <div
                             className={classNames(
-                                'flex h-12 max-w-full min-w-0 items-center justify-center truncate rounded-2xl border-2 border-dashed px-4 text-sm font-semibold',
+                                'flex h-12 min-w-0 max-w-full items-center justify-center truncate rounded-2xl border-2 border-dashed px-4 text-sm font-semibold',
                                 isOdd
                                     ? 'border-[#8E96FF] bg-[rgba(142,150,255,0.10)] text-[#5E69FF]'
                                     : 'border-[#FFB100] bg-[rgba(255,177,0,0.10)] text-[#FFAA16]',

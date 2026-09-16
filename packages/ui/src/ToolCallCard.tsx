@@ -129,7 +129,7 @@ function ChosenAnswer({ answer, layout }: { answer: string; layout: 'summary' | 
     return (
         <div className="text-main flex items-center gap-2.5 px-2 py-1.5 text-sm">
             <CheckIcon width={14} height={14} className="shrink-0" aria-hidden />
-            <span className="leading-5 whitespace-pre-wrap">{answer}</span>
+            <span className="whitespace-pre-wrap leading-5">{answer}</span>
         </div>
     );
 }
@@ -226,7 +226,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                     {questionExpanded ? (
                         <>
                             {questionPrompt ? (
-                                <p className="text-main text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
+                                <p className="text-main whitespace-pre-wrap text-sm leading-5">{questionPrompt}</p>
                             ) : null}
                             <ChosenAnswer layout="choice" answer={inputAnswer} />
                         </>
@@ -274,7 +274,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                     {pending ? <span className="text-second text-xs">· {t`Needs your approval`}</span> : null}
                 </div>
                 {questionPrompt ? (
-                    <p className="text-main text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
+                    <p className="text-main whitespace-pre-wrap text-sm leading-5">{questionPrompt}</p>
                 ) : null}
                 {walletApproval ? (
                     <WalletToolResult
@@ -342,7 +342,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 }}
                             >
                                 <input
-                                    className="border-line text-main placeholder:text-second focus:border-line flex-1 rounded-full border bg-transparent px-3 py-1.5 text-sm outline-none focus:ring-0 focus:outline-none"
+                                    className="border-line text-main placeholder:text-second focus:border-line flex-1 rounded-full border bg-transparent px-3 py-1.5 text-sm outline-none focus:outline-none focus:ring-0"
                                     value={freeformText}
                                     onChange={(event) => setFreeformText(event.target.value)}
                                     placeholder={t`Reply`}
@@ -428,7 +428,7 @@ export const ToolCallCard = memo(function ToolCallCard({
     const showFailureTone = paintFailure && !hideFailurePhrase;
     const summaryText = hideFailurePhrase ? model.summary : (failurePhrase ?? toolRowDetail(model));
     const summaryInner = (
-        <span className={classNames('flex max-w-full min-w-0 items-center', isRunning ? css.pulse : undefined)}>
+        <span className={classNames('flex min-w-0 max-w-full items-center', isRunning ? css.pulse : undefined)}>
             <span className="text-second shrink-0 text-xs">{model.title}</span>
             {summaryText ? (
                 <ToolRowPhrase running={isRunning} href={summaryHref} danger={showFailureTone}>

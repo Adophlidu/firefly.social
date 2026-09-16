@@ -22,7 +22,7 @@ export const ArticleCardTitle = memo(function ArticleCardTitle({
         as,
         {
             className: classNames(
-                'line-clamp-2 text-left leading-5 font-bold',
+                'line-clamp-2 text-left font-bold leading-5',
                 clampHeightFallback ? 'max-h-[40px]' : undefined,
                 className,
             ),

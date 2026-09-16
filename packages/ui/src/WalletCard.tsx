@@ -142,7 +142,7 @@ export const WalletCard = memo(function WalletCard({
             <div className="flex items-center gap-2">
                 <Avatar src={data.avatar} name={data.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-main truncate text-sm leading-5 font-bold">{data.name}</span>
+                    <span className="text-main truncate text-sm font-bold leading-5">{data.name}</span>
                     <span className="text-second truncate font-mono text-xs leading-4">{data.address}</span>
                 </div>
                 {data.netWorthUsd !== undefined ? (
@@ -150,7 +150,7 @@ export const WalletCard = memo(function WalletCard({
                         <span className="text-second text-xs leading-4">
                             <Trans>Net worth</Trans>
                         </span>
-                        <span className="text-main text-sm leading-5 font-medium tabular-nums">
+                        <span className="text-main text-sm font-medium tabular-nums leading-5">
                             {formatMarketCap(data.netWorthUsd, 1, '$')}
                         </span>
                     </div>

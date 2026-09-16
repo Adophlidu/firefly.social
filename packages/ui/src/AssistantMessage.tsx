@@ -278,7 +278,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                     reloadLabel={onReload ? t`Reload` : undefined}
                     onShare={hasQuestion ? undefined : onShare}
                     onReload={onReload}
-                    className="mt-4 -ml-1.5"
+                    className="-ml-1.5 mt-4"
                 />
             ) : null}
             {!isStreaming && onSendFollowup ? (

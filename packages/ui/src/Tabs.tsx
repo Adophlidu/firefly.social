@@ -172,7 +172,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label="Scroll tabs left"
                     onClick={() => onScrollTo('left')}
                 >
-                    <span className="to-primaryBottom absolute top-0 left-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ArrowLeftIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -186,7 +186,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label="Scroll tabs right"
                     onClick={() => onScrollTo('right')}
                 >
-                    <span className="to-primaryBottom absolute top-0 right-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ArrowRightIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -223,7 +223,7 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
     const variantClassName = (
         {
             default: classNames(
-                'hover:text-main h-[43px] border-b-2 px-4 text-center leading-[43px] font-bold hover:cursor-pointer md:h-[60px] md:py-[18px] md:leading-6',
+                'hover:text-main h-[43px] border-b-2 px-4 text-center font-bold leading-[43px] hover:cursor-pointer md:h-[60px] md:py-[18px] md:leading-6',
                 currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
             ),
             second: classNames(
@@ -239,7 +239,7 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
                 currentTab === value ? 'border-secondaryLine bg-bg' : 'text-third border-transparent',
             ),
             main: classNames(
-                'hover:text-highlight h-12 cursor-pointer border-b-4 text-base !leading-[48px] font-bold duration-100',
+                'hover:text-highlight h-12 cursor-pointer border-b-4 text-base font-bold !leading-[48px] duration-100',
                 currentTab === value ? 'border-highlight text-highlight' : 'text-third border-transparent',
             ),
         } satisfies Record<Variant, string>

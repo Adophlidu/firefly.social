@@ -28,7 +28,7 @@ export function SourceNav<T>({
 }: SourceNavProps<T>) {
     if (!sources) return null;
     return (
-        <nav className={classNames('flex space-x-2 px-1.5 pt-3 pb-1.5', className)} aria-label="Tabs" {...rest}>
+        <nav className={classNames('flex space-x-2 px-1.5 pb-1.5 pt-3', className)} aria-label="Tabs" {...rest}>
             {sources.map((x, index) => (
                 <LinkComponent
                     key={index}

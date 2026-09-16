@@ -442,7 +442,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 e.stopPropagation();
                 togglePlay();
             }}
-            className={`group relative flex aspect-video cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-black shadow-2xl select-none ${className}`}
+            className={`group relative flex aspect-video cursor-pointer select-none items-center justify-center overflow-hidden rounded-2xl bg-black shadow-2xl ${className}`}
         >
             {(loading || isBuffering) && !error ? (
                 <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-black/40 backdrop-blur-sm">
@@ -514,7 +514,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
             <div
                 className={classNames(
-                    'absolute inset-x-0 bottom-0 z-1 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-1 pt-20 pb-1 transition-opacity duration-500',
+                    'z-1 absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-1 pb-1 pt-20 transition-opacity duration-500',
                     showControls || mode === 'gif' ? 'opacity-100' : 'opacity-0',
                 )}
             >
@@ -589,12 +589,12 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                 </div>
 
                                 {mode === 'live' ? (
-                                    <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-white uppercase">
+                                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white">
                                         <span className="size-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
                                         <Trans>LIVE</Trans>
                                     </div>
                                 ) : (
-                                    <div className="font-mono text-xs font-medium tracking-wider text-white tabular-nums">
+                                    <div className="font-mono text-xs font-medium tabular-nums tracking-wider text-white">
                                         <span>{formatTime(currentTime)}</span>
                                         <span className="mx-1 text-white/40">/</span>
                                         <span className="text-white/60">{formatTime(duration)}</span>
@@ -641,7 +641,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                 </svg>
                             )}
                         </button>
-                        <span className="rounded border border-white/10 bg-white/20 px-1 py-0.5 text-[10px] leading-4 font-bold tracking-widest text-white uppercase">
+                        <span className="rounded border border-white/10 bg-white/20 px-1 py-0.5 text-[10px] font-bold uppercase leading-4 tracking-widest text-white">
                             <Trans>GIF</Trans>
                         </span>
                     </div>

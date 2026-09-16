@@ -81,7 +81,7 @@ export const ResizableDivider = memo(function ResizableDivider({
 
     return (
         <div
-            className="group relative z-10 flex w-1 shrink-0 cursor-col-resize touch-none items-center justify-center select-none"
+            className="group relative z-10 flex w-1 shrink-0 cursor-col-resize touch-none select-none items-center justify-center"
             onPointerDown={handlePointerDown}
             role="separator"
             aria-orientation="vertical"

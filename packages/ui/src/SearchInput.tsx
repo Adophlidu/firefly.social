@@ -29,7 +29,7 @@ export const SearchInput = memo(function SearchInput({
                 ref={inputRef}
                 {...rest}
                 className={classNames(
-                    'placeholder:text-secondary dark:text-input w-full border-0 bg-transparent py-2 focus:border-0 focus:ring-0 focus:outline-0 sm:text-sm sm:leading-6',
+                    'placeholder:text-secondary dark:text-input w-full border-0 bg-transparent py-2 focus:border-0 focus:outline-0 focus:ring-0 sm:text-sm sm:leading-6',
                     rest.className,
                 )}
             />

@@ -231,7 +231,7 @@ export const ChatInput = memo(function ChatInput({
                     ref={setTextareaNode}
                     autoFocus={autoFocus}
                     rows={1}
-                    className="text-main placeholder:text-second max-h-[200px] min-h-6 w-full resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:ring-0 focus:outline-none"
+                    className="text-main placeholder:text-second max-h-[200px] min-h-6 w-full resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:outline-none focus:ring-0"
                     placeholder={resolvedPlaceholder}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}

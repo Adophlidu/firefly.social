@@ -100,15 +100,15 @@ export const SpaceCard = memo<SpaceCardProps>(function SpaceCard({
                     ))}
                 </div>
             ) : null}
-            <h3 className="line-clamp-2 min-h-6 text-lg leading-6 font-bold">{title}</h3>
+            <h3 className="line-clamp-2 min-h-6 text-lg font-bold leading-6">{title}</h3>
             {host ? (
                 <div className="flex h-6 items-center leading-6">
                     <span className="mr-2 flex size-[18px] shrink-0">{host.avatar}</span>
-                    <span className="text-medium mr-1 truncate leading-5 font-bold">{host.name}</span>
+                    <span className="text-medium mr-1 truncate font-bold leading-5">{host.name}</span>
                     {host.badge ? (
                         <span className="flex shrink-0 items-center space-x-1 sm:mr-2">{host.badge}</span>
                     ) : null}
-                    <div className="flex items-center space-x-1 rounded-lg bg-[rgba(24,26,32,0.5)] px-2 text-xs leading-[18px] font-semibold">
+                    <div className="flex items-center space-x-1 rounded-lg bg-[rgba(24,26,32,0.5)] px-2 text-xs font-semibold leading-[18px]">
                         <Trans>Host</Trans>
                     </div>
                 </div>

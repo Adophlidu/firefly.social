@@ -126,7 +126,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                 <div className="grid shrink-0 grid-cols-1 grid-rows-1 items-center justify-items-end">
                     <span
                         className={classNames(
-                            'text-second col-start-1 row-start-1 flex items-center gap-1 text-xs whitespace-nowrap',
+                            'text-second col-start-1 row-start-1 flex items-center gap-1 whitespace-nowrap text-xs',
                             {
                                 invisible: menuOpen || (isActive && !isStreaming),
                                 'group-hover:invisible': !isActive && !menuOpen,

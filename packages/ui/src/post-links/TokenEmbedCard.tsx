@@ -101,7 +101,7 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                     {marketCap ? (
                         <div className="flex min-h-[22px] items-center gap-1 leading-[22px]">
                             <Trans>
-                                <strong className="text-2xl leading-[22px] font-bold">{marketCap}</strong>
+                                <strong className="text-2xl font-bold leading-[22px]">{marketCap}</strong>
                                 <span className="text-medium text-secondary" title={t`Market Cap`}>
                                     MC
                                 </span>

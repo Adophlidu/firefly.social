@@ -50,7 +50,7 @@ export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeInde
             aria-label={t`Jump to question`}
             aria-expanded={expanded}
             className={classNames(
-                'absolute top-1/2 right-1 z-10 hidden max-h-[calc(100%-2rem)] -translate-y-1/2 flex-col outline-none md:right-2 md:flex',
+                'absolute right-1 top-1/2 z-10 hidden max-h-[calc(100%-2rem)] -translate-y-1/2 flex-col outline-none md:right-2 md:flex',
                 {
                     'cursor-pointer': !expanded,
                     'border-line bg-primaryBottom/95 shadow-popover w-72 gap-0.5 overflow-y-auto overscroll-contain rounded-2xl border p-1.5 backdrop-blur-md':

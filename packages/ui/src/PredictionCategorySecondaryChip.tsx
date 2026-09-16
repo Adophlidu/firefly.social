@@ -11,7 +11,7 @@ interface Props {
 
 export const secondaryChipClassName = (isActive: boolean) =>
     classNames(
-        'flex shrink-0 items-center gap-1 rounded-[20px] px-3 py-2 text-base leading-6 font-semibold transition-colors',
+        'flex shrink-0 items-center gap-1 rounded-[20px] px-3 py-2 text-base font-semibold leading-6 transition-colors',
         isActive ? 'border-secondaryLine bg-bg text-main border' : 'border-secondaryLine text-main hover:bg-bg border',
     );
 

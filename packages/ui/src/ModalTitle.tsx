@@ -65,7 +65,7 @@ export const ModalTitle = memo(function ModalTitle({
                     />
                 </IconButton>
             ) : null}
-            <div className="text-main h-6 shrink grow basis-0 text-center text-lg leading-snug font-bold">{title}</div>
+            <div className="text-main h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug">{title}</div>
             <div className="flex size-8 items-center justify-end">{actions}</div>
         </DialogTitle>
     );

@@ -45,7 +45,7 @@ export const ContactAvatar = memo(function ContactAvatar({
                 )}
             </span>
             {isOnline ? (
-                <span className="border-primaryBottom absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 bg-[#42C776]" />
+                <span className="border-primaryBottom absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 bg-[#42C776]" />
             ) : null}
         </span>
     );

@@ -12,6 +12,7 @@ Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and E
 | `apps/wallet`          | Wallet and perps trading: TanStack Start on Vite, shadcn/ui + `@dimensiondev/ui`                                      | `apps/wallet/AGENTS.md` |
 | `apps/dm`              | Direct messages: browser-only Vite SPA embedded through an iframe bridge                                              | `apps/dm/AGENTS.md`     |
 | `apps/chat`, `apps/ui` | Small Next.js apps: AI chat on the `eve` agent backend; the design catalog                                            | their `AGENTS.md`       |
+| `apps/hotpot`          | Standalone promo microsite (Web3 Hotpot Giveaway), no shared deps                                                     | `apps/hotpot/AGENTS.md` |
 | `packages/*`           | 22 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`    |
 | `workers/*`            | 20 Cloudflare Workers (bsky, farcaster, lens, x, ens, link-preview, og, ...) plus the `shared` and `client` libraries | `workers/AGENTS.md`     |
 | `e2e/`                 | Playwright: hermetic CI suite plus a CDP-attached local suite                                                         | `e2e/AGENTS.md`         |

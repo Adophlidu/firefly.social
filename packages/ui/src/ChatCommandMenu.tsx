@@ -30,13 +30,13 @@ export const ChatCommandMenu = memo(function ChatCommandMenu({
             ref={ref}
             className="border-line bg-primaryBottom shadow-popover absolute bottom-full left-0 mb-2 w-auto max-w-md overflow-hidden rounded-2xl border"
         >
-            <div className="text-second px-3 pt-3 pb-1 text-xs font-medium">{heading}</div>
+            <div className="text-second px-3 pb-1 pt-3 text-xs font-medium">{heading}</div>
             <div className="flex flex-col gap-0.5 p-2">
                 {commands.map((command, index) => (
                     <button
                         key={command.name}
                         type="button"
-                        className={classNames('flex items-baseline gap-2 rounded-xl p-2 text-left whitespace-nowrap', {
+                        className={classNames('flex items-baseline gap-2 whitespace-nowrap rounded-xl p-2 text-left', {
                             'bg-lightBg': index === highlightedIndex,
                         })}
                         onMouseEnter={() => onHover(index)}

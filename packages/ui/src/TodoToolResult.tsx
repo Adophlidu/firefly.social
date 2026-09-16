@@ -51,7 +51,7 @@ export const TodoToolResult = memo(function TodoToolResult({ items }: TodoToolRe
                         </span>
                         <span
                             className={classNames(
-                                'text-second min-w-0 text-xs leading-5 break-words whitespace-pre-wrap',
+                                'text-second min-w-0 whitespace-pre-wrap break-words text-xs leading-5',
                                 done ? 'line-through' : undefined,
                             )}
                         >

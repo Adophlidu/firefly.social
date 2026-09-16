@@ -196,7 +196,7 @@ export function SnackbarProvider({ autoHideDuration, children }: SnackbarProvide
     return (
         <SnackbarContext.Provider value={snackbarContent}>
             {children}
-            <div className="fixed top-4 right-4 z-50 flex flex-col gap-2">
+            <div className="fixed right-4 top-4 z-50 flex flex-col gap-2">
                 {items.map((snack, index) => (
                     <Transition
                         key={snack.id}
@@ -321,7 +321,7 @@ export const SnackbarContent = forwardRef<
         <div
             ref={ref}
             className={classNames(
-                'relative flex max-w-[560px] min-w-[300px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg',
+                'relative flex min-w-[300px] max-w-[560px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg',
                 variantClasses[variant],
                 className,
             )}

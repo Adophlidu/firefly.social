@@ -60,7 +60,7 @@ function OutcomeRow({ label, percent }: { label: string; percent: number }) {
         <div className="flex flex-col gap-1">
             <div className="flex items-baseline justify-between gap-2">
                 <span className="text-main truncate text-sm leading-4">{label}</span>
-                <span className="text-second shrink-0 text-sm leading-4 font-medium tabular-nums">
+                <span className="text-second shrink-0 text-sm font-medium tabular-nums leading-4">
                     {Math.round(percent)}%
                 </span>
             </div>
@@ -165,7 +165,7 @@ export const PredictionEventCard = memo(function PredictionEventCard({
             <div className="flex gap-2">
                 <EventImage src={data.image} title={data.title} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="text-main line-clamp-2 text-sm leading-5 font-bold">{data.title}</span>
+                    <span className="text-main line-clamp-2 text-sm font-bold leading-5">{data.title}</span>
                     <div className="text-second flex items-center gap-1.5 text-xs leading-4">
                         <PredictionPlatformIcon platform={PLATFORM_ENUM[data.platform]} size={12} />
                         {data.closed ? (

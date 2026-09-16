@@ -56,7 +56,7 @@ export const ChatNotificationCard = memo(function ChatNotificationCard({
             <button
                 type="button"
                 aria-label={dismissLabel}
-                className="hover:bg-line absolute top-3 right-3 shrink-0 rounded p-0.5"
+                className="hover:bg-line absolute right-3 top-3 shrink-0 rounded p-0.5"
                 onClick={(event) => {
                     event.stopPropagation();
                     onClose();

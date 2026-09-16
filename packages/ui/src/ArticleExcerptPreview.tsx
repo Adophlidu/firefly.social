@@ -64,7 +64,7 @@ export const ArticleExcerptPreview = memo(function ArticleExcerptPreview({ markd
 
     return (
         <div className={ARTICLE_COVER_FRAME_CLASSNAME}>
-            <div className="text-second p-3 text-left text-sm leading-[22px] font-normal not-italic [&_*]:m-0 [&_*]:inline [&_*]:font-normal [&_*]:not-italic">
+            <div className="text-second p-3 text-left text-sm font-normal not-italic leading-[22px] [&_*]:m-0 [&_*]:inline [&_*]:font-normal [&_*]:not-italic">
                 <ReactMarkdown remarkPlugins={PREVIEW_PLUGINS} components={PREVIEW_COMPONENTS}>
                     {markdown}
                 </ReactMarkdown>

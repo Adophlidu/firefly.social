@@ -16,7 +16,7 @@ export const SportScoreWithPenalty = memo(function SportScoreWithPenalty({
     return (
         <span className="inline-flex items-start">
             {score}
-            {penaltyScore ? <span className="ml-px text-[0.65em] leading-none font-bold">{penaltyScore}</span> : null}
+            {penaltyScore ? <span className="ml-px text-[0.65em] font-bold leading-none">{penaltyScore}</span> : null}
         </span>
     );
 });

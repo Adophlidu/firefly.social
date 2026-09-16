@@ -11,7 +11,7 @@ export function ActivityCellActionTag({ icon, className, children }: PropsWithCh
     return (
         <div
             className={classNames(
-                'border-main flex h-[22px] items-center rounded-lg border px-2 text-sm leading-[22px] font-normal whitespace-nowrap',
+                'border-main flex h-[22px] items-center whitespace-nowrap rounded-lg border px-2 text-sm font-normal leading-[22px]',
                 className,
             )}
         >

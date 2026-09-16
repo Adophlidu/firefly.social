@@ -73,7 +73,7 @@ export const UserMessage = memo(function UserMessage({ message, ref }: UserMessa
             {text ? (
                 <div
                     className={classNames(
-                        'bg-lightBg text-main max-w-[min(525px,82%)] min-w-0 rounded-[22px] px-4 py-2.5 text-base leading-6 [overflow-wrap:anywhere] break-words whitespace-pre-wrap',
+                        'bg-lightBg text-main min-w-0 max-w-[min(525px,82%)] whitespace-pre-wrap break-words rounded-[22px] px-4 py-2.5 text-base leading-6 [overflow-wrap:anywhere]',
                         pending ? pulseCss.pulse : undefined,
                     )}
                 >

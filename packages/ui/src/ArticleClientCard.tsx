@@ -149,7 +149,7 @@ export const ArticleClientCard = memo(function ArticleClientCard({
             className={classNames(shellClass, 'hover:border-main transition-colors')}
         >
             {data.cover ? <Cover src={data.cover} title={data.title} /> : null}
-            <span className="text-main line-clamp-2 text-sm leading-5 font-bold">{data.title}</span>
+            <span className="text-main line-clamp-2 text-sm font-bold leading-5">{data.title}</span>
             {data.excerpt ? (
                 <span className="text-second mt-1 line-clamp-2 text-sm leading-5">{data.excerpt}</span>
             ) : null}

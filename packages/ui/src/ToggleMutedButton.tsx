@@ -55,7 +55,7 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
             className={classNames(
                 'border-danger text-medium flex h-8 items-center justify-center rounded-full font-semibold transition-all',
                 buttonState === MuteLabel.Muted ? 'border' : '',
-                buttonState === MuteLabel.Unmute ? 'border-danger border-opacity-50 border' : '',
+                buttonState === MuteLabel.Unmute ? 'border-danger border border-opacity-50' : '',
                 isMuted ? 'bg-danger text-white' : 'text-danger',
                 className,
                 variantClassName,

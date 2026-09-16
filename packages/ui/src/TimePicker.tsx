@@ -83,7 +83,7 @@ export const TimePicker = memo(function TimePicker({ value, onChange, open, onTo
 
     if (!open) return null;
     return (
-        <div className="border-line bg-bgModal absolute top-12 right-[15px] z-50 flex flex-col gap-[6px] rounded-2xl border px-1 pt-2">
+        <div className="border-line bg-bgModal absolute right-[15px] top-12 z-50 flex flex-col gap-[6px] rounded-2xl border px-1 pt-2">
             <div className="flex items-center justify-center gap-4 p-1">
                 <TimeColumn
                     value={value.getHours()}

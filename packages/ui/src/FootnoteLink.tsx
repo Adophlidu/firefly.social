@@ -23,7 +23,7 @@ export const FootnoteLink = memo<FootnoteLinkProps>(function FootnoteLink({ href
             href={href}
             target="_blank"
             onClick={(event) => event.stopPropagation()}
-            className="text-secondary mt-1 ml-auto flex justify-end text-sm hover:underline"
+            className="text-secondary ml-auto mt-1 flex justify-end text-sm hover:underline"
         >
             {parsed.hostname}
         </LinkComponent>

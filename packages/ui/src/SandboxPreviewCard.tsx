@@ -125,7 +125,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                             aria-busy={downloading}
                             aria-label={downloadLabel}
                             className={classNames(
-                                'hover:bg-bg focus-visible:ring-main text-second relative z-10 flex size-8 shrink-0 items-center justify-center rounded-lg focus-visible:ring-2 focus-visible:outline-none',
+                                'hover:bg-bg focus-visible:ring-main text-second relative z-10 flex size-8 shrink-0 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2',
                                 busy || downloading ? 'cursor-wait' : 'cursor-pointer',
                             )}
                             onClick={onDownload}
@@ -142,8 +142,8 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                     aria-busy={busy}
                     aria-label={viewLabel}
                     className={classNames(
-                        'focus-visible:ring-main rounded-[inherit] focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
-                        showDownload ? 'absolute inset-y-0 right-11 left-0' : 'absolute inset-0',
+                        'focus-visible:ring-main rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset',
+                        showDownload ? 'absolute inset-y-0 left-0 right-11' : 'absolute inset-0',
                         busy || downloading ? 'cursor-wait' : 'cursor-pointer',
                     )}
                     onClick={onClick}

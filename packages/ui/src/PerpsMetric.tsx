@@ -31,7 +31,7 @@ export const PerpsMetric = memo(function PerpsMetric({
                     type="button"
                     aria-label={helpLabel}
                     aria-expanded={isOpen}
-                    className="text-third focus-visible:ring-highlight text-xs leading-[14px] whitespace-nowrap outline-none focus-visible:rounded focus-visible:ring-2"
+                    className="text-third focus-visible:ring-highlight whitespace-nowrap text-xs leading-[14px] outline-none focus-visible:rounded focus-visible:ring-2"
                     onClick={() => setIsOpen((value) => !value)}
                     onKeyDown={(event) => {
                         if (event.key === 'Escape') setIsOpen(false);
@@ -40,13 +40,13 @@ export const PerpsMetric = memo(function PerpsMetric({
                     {label}
                 </button>
             ) : (
-                <span className="text-third text-xs leading-[14px] whitespace-nowrap">{label}</span>
+                <span className="text-third whitespace-nowrap text-xs leading-[14px]">{label}</span>
             )}
             <span
                 data-testid="perps-market-metric-value"
                 title={valueTitle}
                 className={classNames(
-                    'block text-sm leading-5 font-semibold whitespace-nowrap tabular-nums',
+                    'block whitespace-nowrap text-sm font-semibold tabular-nums leading-5',
                     valueClassName ?? 'text-main',
                 )}
             >
@@ -55,7 +55,7 @@ export const PerpsMetric = memo(function PerpsMetric({
             {isOpen ? (
                 <span
                     role="tooltip"
-                    className="bg-tooltipBg text-primaryBottom absolute top-12 left-2 z-40 w-64 rounded-lg p-3 text-xs leading-5 shadow-lg"
+                    className="bg-tooltipBg text-primaryBottom absolute left-2 top-12 z-40 w-64 rounded-lg p-3 text-xs leading-5 shadow-lg"
                 >
                     {description}
                 </span>

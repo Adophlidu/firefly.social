@@ -85,7 +85,7 @@ export const SnapshotResults = memo<SnapshotResultsProps>(function SnapshotResul
                 })}
             </div>
 
-            <div className="text-main mt-4 mb-2 flex gap-1 text-base font-bold">
+            <div className="text-main mb-2 mt-4 flex gap-1 text-base font-bold">
                 <Trans>Votes</Trans>
                 <span className="text-secondary">({votes.toLocaleString('en-US')})</span>
             </div>

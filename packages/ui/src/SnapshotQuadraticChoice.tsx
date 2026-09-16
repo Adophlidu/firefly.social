@@ -33,7 +33,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                 },
             )}
         >
-            <span className="flex-1 truncate pr-2 text-sm leading-[18px] font-bold">{label}</span>
+            <span className="flex-1 truncate pr-2 text-sm font-bold leading-[18px]">{label}</span>
 
             <div className="flex shrink-0 items-center gap-[6px]">
                 <div
@@ -67,7 +67,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                         <PlusIcon />
                     </div>
                 </div>
-                <div className="w-10 text-right text-sm leading-[18px] font-bold">{Math.round(percentage)}%</div>
+                <div className="w-10 text-right text-sm font-bold leading-[18px]">{Math.round(percentage)}%</div>
             </div>
         </ClickableArea>
     );

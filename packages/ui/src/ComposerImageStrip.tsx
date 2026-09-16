@@ -36,7 +36,7 @@ export const ComposerImageStrip = memo(function ComposerImageStrip({ attachments
                         <button
                             type="button"
                             aria-label={t`Remove image`}
-                            className="bg-main text-primaryBottom absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full"
+                            className="bg-main text-primaryBottom absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full"
                             onClick={() => onRemove(attachment.id)}
                         >
                             <XMarkIcon width={12} height={12} strokeWidth={2.5} />

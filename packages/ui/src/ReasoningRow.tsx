@@ -71,7 +71,7 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                 <span
                     ref={summaryRef}
                     className={classNames(
-                        'min-w-0 flex-1 truncate overflow-hidden text-sm whitespace-nowrap',
+                        'min-w-0 flex-1 overflow-hidden truncate whitespace-nowrap text-sm',
                         running ? 'text-second' : 'text-third ml-1.5',
                     )}
                 >

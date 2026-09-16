@@ -65,10 +65,10 @@ function SlideDigits({ value }: { value: number }) {
 function CountdownUnit({ value, label }: { value: number; label: string }) {
     return (
         <div className="flex flex-col items-end gap-0.5">
-            <span className="text-danger text-base leading-tight font-black">
+            <span className="text-danger text-base font-black leading-tight">
                 <SlideDigits value={value} />
             </span>
-            <span className="text-second text-[10px] font-bold tracking-wider uppercase">{label}</span>
+            <span className="text-second text-[10px] font-bold uppercase tracking-wider">{label}</span>
         </div>
     );
 }

@@ -20,7 +20,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
     return (
         <div
             ref={ref}
-            className="border-line bg-primaryBottom shadow-popover absolute top-full right-0 z-10 mt-1 w-36 overflow-hidden rounded-xl border"
+            className="border-line bg-primaryBottom shadow-popover absolute right-0 top-full z-10 mt-1 w-36 overflow-hidden rounded-xl border"
         >
             <button
                 type="button"

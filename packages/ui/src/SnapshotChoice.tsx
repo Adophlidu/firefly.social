@@ -32,7 +32,7 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
                 onClick(value);
             }}
         >
-            <span className="flex-1 truncate text-left text-sm leading-[18px] font-bold">{value}</span>
+            <span className="flex-1 truncate text-left text-sm font-bold leading-[18px]">{value}</span>
             {selected ? <SelectedIcon width={24} height={24} className="ml-2 shrink-0" /> : null}
         </ClickableArea>
     );

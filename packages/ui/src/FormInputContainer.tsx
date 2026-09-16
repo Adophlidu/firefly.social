@@ -24,9 +24,9 @@ export function FormInputContainer<
     return (
         <div className={classNames('relative', className)} {...props}>
             {children}
-            {isLoading ? <LoadingIcon className="absolute right-2 bottom-2" /> : null}
+            {isLoading ? <LoadingIcon className="absolute bottom-2 right-2" /> : null}
             {maxLength && value && value.length > maxLength ? (
-                <div className="text-medium text-fail absolute right-3 bottom-2 leading-6 font-normal">
+                <div className="text-medium text-fail absolute bottom-2 right-3 font-normal leading-6">
                     {value.length}/{maxLength}
                 </div>
             ) : null}

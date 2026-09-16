@@ -82,7 +82,7 @@ function PillRow({ items, activeId, className, onSelect }: PillRowProps) {
     return (
         <div
             className={classNames(
-                'no-scrollbar bg-lightBg w-fit max-w-full shrink-0 overflow-x-auto rounded-3xl px-4 py-1 whitespace-nowrap',
+                'no-scrollbar bg-lightBg w-fit max-w-full shrink-0 overflow-x-auto whitespace-nowrap rounded-3xl px-4 py-1',
                 className,
             )}
         >
@@ -93,7 +93,7 @@ function PillRow({ items, activeId, className, onSelect }: PillRowProps) {
                         key={item.id}
                         aria-pressed={isActive}
                         className={classNames(
-                            'rounded-full text-base leading-7 font-bold',
+                            'rounded-full text-base font-bold leading-7',
                             item.icon
                                 ? 'mx-1 inline-flex size-7 items-center justify-center md:mx-0 md:w-auto md:px-4'
                                 : 'inline-block h-7 px-4',
@@ -354,8 +354,8 @@ function GifPickerInner<T>({
                 tabIndex={-1}
                 className="border-line bg-lightBottom dark:bg-darkBottom shadow-popover z-modal absolute bottom-full left-0 mb-2 flex h-[min(480px,60dvh)] w-[min(400px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl border"
             >
-                <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-3 pb-2">
-                    <span id={titleId} className="text-main truncate text-base leading-snug font-bold">
+                <div className="flex shrink-0 items-center justify-between gap-2 px-3 pb-2 pt-3">
+                    <span id={titleId} className="text-main truncate text-base font-bold leading-snug">
                         {resolvedTitle}
                     </span>
                     <CloseButton size={20} onClick={onClose} />

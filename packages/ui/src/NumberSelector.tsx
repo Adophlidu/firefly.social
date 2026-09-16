@@ -61,14 +61,14 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                             leaveTo="opacity-0 translate-y-1"
                         >
                             <Popover.Panel
-                                className="bg-lightBottom text-medium shadow-popover dark:border-line dark:bg-darkBottom absolute right-0 bottom-full flex max-h-[200px] w-full -translate-y-2 flex-col gap-2 overflow-y-auto rounded-lg py-3 md:max-h-[300px] dark:border dark:shadow-none"
+                                className="bg-lightBottom text-medium shadow-popover dark:border-line dark:bg-darkBottom absolute bottom-full right-0 flex max-h-[200px] w-full -translate-y-2 flex-col gap-2 overflow-y-auto rounded-lg py-3 md:max-h-[300px] dark:border dark:shadow-none"
                                 ref={panelRef}
                             >
                                 {options.map((option) => (
                                     <ClickableButton
                                         key={option}
                                         className={classNames(
-                                            'text-lightMain h-6 cursor-pointer text-center text-base leading-6 font-bold',
+                                            'text-lightMain h-6 cursor-pointer text-center text-base font-bold leading-6',
                                             value === option ? 'bg-lightBg' : '',
                                         )}
                                         onClick={() => {

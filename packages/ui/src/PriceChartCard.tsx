@@ -235,7 +235,7 @@ export const PriceChartCard = memo(function PriceChartCard({
                 <div className="flex items-center gap-2">
                     <TokenLogo src={logo.url} ticker={ticker} pending={logo.pending} />
                     <div className="min-w-0">
-                        <div className="text-main truncate text-lg leading-6 font-bold uppercase">{ticker}</div>
+                        <div className="text-main truncate text-lg font-bold uppercase leading-6">{ticker}</div>
                         {title ? <div className="text-second truncate text-sm leading-5">{title}</div> : null}
                     </div>
                 </div>
