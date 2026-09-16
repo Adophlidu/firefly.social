@@ -48,7 +48,7 @@ function ChatIcon() {
 export const Quests = memo(function Quests() {
     return (
         <section className="space-y-6" data-purpose="quest-verification" id="quests">
-            <h2 className="font-rise text-brand-cream comic-stroke text-center text-3xl sm:text-5xl sm:leading-[60px]">
+            <h2 className="font-rise text-brand-cream comic-stroke text-center text-3xl sm:text-6xl sm:leading-[60px]">
                 SOCIAL QUESTS
             </h2>
 
@@ -163,34 +163,36 @@ export const Quests = memo(function Quests() {
                 </div>
 
                 {/* Quick Rules Comic Callout */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic-lg space-y-4 rounded-3xl p-6">
-                    <div className="flex items-center space-x-2">
-                        <span className="text-2xl">📋</span>
-                        <h4 className="font-chango text-brand-deepred text-lg">抽奖参与细则</h4>
+                <div className="bg-brand-cream comic-border-thick shadow-comic-lg flex h-full flex-col justify-between gap-4 rounded-3xl p-6">
+                    <div className="space-y-4">
+                        <div className="flex items-center space-x-2">
+                            <span className="text-2xl">📋</span>
+                            <h4 className="font-chango text-brand-deepred text-lg">抽奖参与细则</h4>
+                        </div>
+                        <ul className="font-fredoka space-y-3 text-xs font-semibold text-gray-800 sm:text-sm">
+                            <li className="flex items-start gap-2">
+                                <span className="text-brand-red font-mono font-bold">01.</span>
+                                <span>
+                                    每个 Firefly 账号只有一次 SG$50 抵扣券抽奖机会。重复、自动化或虚假报名将被取消资格。
+                                </span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-brand-red font-mono font-bold">02.</span>
+                                <span>中奖后将核实关注状态及动态真实性；不符合要求的报名将由备选中奖者递补。</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-brand-red font-mono font-bold">03.</span>
+                                <span>报名后将分三轮随机抽奖，非先到先得。</span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-brand-red font-mono font-bold">04.</span>
+                                <span>
+                                    代金券仅适用于新加坡 Marina Bay Sands，Bugis+, Marina Square 海底捞门店，并须于 2026
+                                    年 10 月 31 日前完成核销。
+                                </span>
+                            </li>
+                        </ul>
                     </div>
-                    <ul className="font-fredoka space-y-3 text-xs font-semibold text-gray-800 sm:text-sm">
-                        <li className="flex items-start gap-2">
-                            <span className="text-brand-red font-mono font-bold">01.</span>
-                            <span>
-                                每个 Firefly 账号只有一次 SG$50 抵扣券抽奖机会。重复、自动化或虚假报名将被取消资格。
-                            </span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                            <span className="text-brand-red font-mono font-bold">02.</span>
-                            <span>中奖后将核实关注状态及动态真实性；不符合要求的报名将由备选中奖者递补。</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                            <span className="text-brand-red font-mono font-bold">03.</span>
-                            <span>报名后将分三轮随机抽奖，非先到先得。</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                            <span className="text-brand-red font-mono font-bold">04.</span>
-                            <span>
-                                代金券仅适用于新加坡 Marina Bay Sands，Bugis+, Marina Square 海底捞门店，并须于 2026 年
-                                10 月 31 日前完成核销。
-                            </span>
-                        </li>
-                    </ul>
                     <div className="bg-brand-parchment comic-border-thick rounded-xl border-dashed p-3 text-center">
                         <span className="text-brand-darkred font-mono text-xs font-bold">CONTACT US</span>
                     </div>

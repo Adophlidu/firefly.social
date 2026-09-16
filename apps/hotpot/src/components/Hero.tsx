@@ -15,7 +15,7 @@ export const Hero = memo(function Hero() {
                 <div className="bg-brand-yellow text-brand-border comic-border-thick shadow-comic-sm font-bungee inline-flex -rotate-1 transform items-center gap-2 rounded-full px-4 py-1.5 text-xs tracking-wider uppercase">
                     <span>🌶️ TOKEN2049 SINGAPORE EXCLUSIVE EVENT</span>
                 </div>
-                <h1 className="font-rise text-brand-cream comic-stroke text-4xl leading-tight tracking-wide uppercase sm:text-6xl md:text-7xl">
+                <h1 className="font-rise text-brand-cream comic-stroke text-5xl leading-[0.9] tracking-wide uppercase sm:text-7xl md:text-[80px]">
                     WEB3 HOTPOT
                     <br />
                     <span className="text-brand-yellow">GIVEAWAY!</span>
