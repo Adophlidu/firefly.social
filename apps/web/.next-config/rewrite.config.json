@@ -65,8 +65,8 @@
         "production": "https://onramp.firefly.social"
     },
     "/firefly-hotpot-iframe": {
-        "staging": "https://firefly-hotpot.vercel.app",
-        "canary": "https://firefly-hotpot.vercel.app",
-        "production": "https://firefly-hotpot.vercel.app"
+        "staging": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe",
+        "canary": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe",
+        "production": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe"
     }
 }

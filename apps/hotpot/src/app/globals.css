@@ -2,6 +2,14 @@
 
 button {
     cursor: pointer;
+    transition:
+        box-shadow 150ms,
+        transform 150ms;
+}
+
+button:active {
+    box-shadow: 1px 1px 0 #1a1818;
+    transform: translate(3px, 3px);
 }
 
 @theme inline {
