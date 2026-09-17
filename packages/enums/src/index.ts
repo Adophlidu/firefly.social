@@ -307,6 +307,7 @@ export enum PageRoute {
     SettingsMutes = '/settings/mutes',
     Signup = '/signup',
     WorldCup = '/world-cup',
+    FireflyHotpot = '/firefly-hotpot',
     PredictionCategory = '/predictions/category',
     Perpetuals = '/perpetuals',
 }

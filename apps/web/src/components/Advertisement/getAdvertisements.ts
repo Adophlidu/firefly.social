@@ -1,11 +1,17 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { ActivityStatus, AdvertisementType } from '@dimensiondev/enums';
+import { ActivityStatus, AdvertisementType, PageRoute } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { getFireflyActivityList } from '#/providers/firefly/activity/getFireflyActivityList.js';
 import type { Advertisement } from '#/types/advertisement.js';
 
 const STATIC_ADS: Advertisement[] = [
+    {
+        sort: 1,
+        image: '/image/web3-hotpot-giveaway.webp',
+        link: PageRoute.FireflyHotpot,
+        type: AdvertisementType.Link,
+    },
     {
         sort: 0,
         image: 'https://media.firefly.land/advertisement/download.png',
