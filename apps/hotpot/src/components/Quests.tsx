@@ -2,10 +2,24 @@
 
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode, useMemo, useState } from 'react';
+import { memo, type ReactNode, useEffect, useMemo, useRef } from 'react';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
+import { getFireflyProfileUrl } from '#/lib/auth.js';
+import { requestCompose, requestFollowTwitter, requestTwitterLogin } from '#/lib/login.js';
+
+const SHARE_COMPOSE_TEXT =
+    "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @Firefly & @Orb. Who's pulling up for hotpot? 👇";
+
+/**
+ * Temporary test giveaway status until backend replaces `REPLACE_GIVEAWAY_TWEET_ID`.
+ * https://x.com/Richard66462488/status/2080107282986406354
+ */
+const TEST_GIVEAWAY_TWEET_ID = '2080107282986406354';
+
+/** Landing-page follow targets (used when task config has no pending handle yet). */
+const LANDING_FOLLOW_HANDLES = ['masknetwork', 'thefireflyapp', 'LC', 'orb_club'] as const;
 
 function XIcon() {
     return (
@@ -102,100 +116,85 @@ function findTask(tasks: HotpotTask[], name: TaskName) {
     return tasks.find((task) => task.taskName === name);
 }
 
+function resolveGiveawayTweetId(tweetId: string | undefined) {
+    if (!tweetId || tweetId.startsWith('REPLACE_')) return TEST_GIVEAWAY_TWEET_ID;
+    return tweetId;
+}
+
+function tweetPermalink(tweetId: string) {
+    return `https://x.com/i/status/${tweetId}`;
+}
+
 function openShare(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as ShareCondition | undefined;
-    const tweetId = condition?.tweet_id;
-    if (!tweetId || tweetId.startsWith('REPLACE_')) {
-        window.open('https://x.com/thefireflyapp', '_blank', 'noopener,noreferrer');
-        return;
-    }
-    window.open(
-        `https://x.com/intent/retweet?tweet_id=${encodeURIComponent(tweetId)}`,
-        '_blank',
-        'noopener,noreferrer',
-    );
+    const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
+    const permalink = tweetPermalink(tweetId);
+    const text = `${SHARE_COMPOSE_TEXT}\n${permalink}`;
+    const fallback = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(permalink)}`;
+    requestCompose(text, fallback, { type: 'quote', tweetId });
 }
 
 function openSubmit(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as SubmitCondition | undefined;
-    const tweetId = condition?.tweet_id;
-    if (!tweetId || tweetId.startsWith('REPLACE_')) {
-        window.open('https://x.com/thefireflyapp', '_blank', 'noopener,noreferrer');
-        return;
-    }
-    const text = encodeURIComponent('My Firefly profile: https://firefly.social/profile');
-    window.open(
-        `https://x.com/intent/tweet?in_reply_to=${encodeURIComponent(tweetId)}&text=${text}`,
-        '_blank',
-        'noopener,noreferrer',
-    );
+    const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
+    const profileUrl = getFireflyProfileUrl();
+    const text = `My Firefly profile: ${profileUrl}`;
+    const fallback = `https://x.com/intent/tweet?in_reply_to=${encodeURIComponent(tweetId)}&text=${encodeURIComponent(text)}`;
+    requestCompose(text, fallback, { type: 'reply', tweetId });
 }
 
-function openFollow(task: HotpotTask | undefined) {
+async function openFollow(task: HotpotTask | undefined) {
     const conditions = (task?.config?.conditions ?? []) as FollowCondition[];
     const pending = conditions.find((item) => item.type === 'follow_users' && item.status !== 'completed');
-    const handle = pending?.handle ?? conditions[0]?.handle;
-    if (!handle) {
-        window.open('https://x.com/thefireflyapp', '_blank', 'noopener,noreferrer');
-        return;
-    }
-    window.open(
-        `https://x.com/intent/follow?screen_name=${encodeURIComponent(handle)}`,
-        '_blank',
-        'noopener,noreferrer',
-    );
+    const handle = pending?.handle ?? conditions[0]?.handle ?? LANDING_FOLLOW_HANDLES[0];
+    await requestFollowTwitter(handle);
 }
 
 function QuestRow({
     taskName,
     task,
     disabled,
-    opened,
-    onOpened,
-    onClaim,
+    needsTwitter,
+    onComplete,
 }: {
     taskName: TaskName;
     task: HotpotTask | undefined;
     disabled: boolean;
-    opened: boolean;
-    onOpened: () => void;
-    onClaim: () => void;
+    needsTwitter: boolean;
+    onComplete: () => void;
 }) {
     const meta = TASK_META[taskName];
     const status = task?.status ?? null;
     const isClaimed = status === 'claimed';
-    const canClaimFollow = taskName === 'follow_users' && status === 'completed';
-    const isClientTask = taskName === 'share_event' || taskName === 'submit_entry';
-    const canVerify = canClaimFollow || (isClientTask && opened && !isClaimed);
 
     let label: ReactNode = <Trans>Complete it →</Trans>;
     let buttonClass = meta.buttonClass;
     let textClass = 'text-white';
 
-    if (isClaimed) {
-        // Figma "已完成任务": mint fill + dark label (design file has typo "COMPLTETED").
+    if (needsTwitter && !isClaimed) {
+        label = <Trans>Sign in to X →</Trans>;
+        buttonClass = 'bg-black';
+        textClass = 'text-white';
+    } else if (isClaimed) {
         label = <Trans>COMPLETED</Trans>;
         buttonClass = 'bg-[#bbf7d0]';
         textClass = 'text-brand-border';
-    } else if (canVerify) {
-        // Figma header/row verify CTA after the user finishes the external action.
-        label = <Trans>VERIFY now ⚡</Trans>;
-        buttonClass = 'bg-[#ce261e]';
-        textClass = 'text-white';
     } else if (taskName === 'follow_users' && status === 'in_progress') {
         label = <Trans>Continue →</Trans>;
     }
 
     const onClick = () => {
         if (isClaimed || disabled) return;
-        if (canVerify) {
-            onClaim();
+        if (needsTwitter) {
+            requestTwitterLogin();
             return;
         }
-        if (taskName === 'share_event') openShare(task);
-        else if (taskName === 'submit_entry') openSubmit(task);
-        else openFollow(task);
-        onOpened();
+        void (async () => {
+            if (taskName === 'share_event') openShare(task);
+            else if (taskName === 'submit_entry') openSubmit(task);
+            else await openFollow(task);
+            onComplete();
+        })();
     };
 
     return (
@@ -250,14 +249,28 @@ function QuestRow({
 }
 
 export const Quests = memo(function Quests() {
-    const { me, tasks, activity, actionPending, claim, requireLogin, register, isLoggedIn, refresh } = useHotpotData();
-    const [openedTasks, setOpenedTasks] = useState<Partial<Record<TaskName, boolean>>>({});
+    const {
+        me,
+        tasks,
+        activity,
+        actionPending,
+        claim,
+        claimAllClientReady,
+        requireLogin,
+        register,
+        isLoggedIn,
+        hasTwitter,
+        refresh,
+    } = useHotpotData();
+    const claimedClientRef = useRef<Partial<Record<TaskName, boolean>>>({});
 
     const claimedCount = me?.claimed_task_count ?? tasks.filter((task) => task.status === 'claimed').length;
     const totalCount = me?.total_task_count ?? 3;
     const progressPct = totalCount > 0 ? Math.round((claimedCount / totalCount) * 100) : 0;
     const prizeAmount = activity?.default_prize_amount ?? 50;
     const registered = Boolean(me?.registered);
+    // FW-8193: Verify Now only when progress hits 3/3 claimed tasks.
+    const showHeaderVerify = claimedCount >= totalCount && totalCount > 0;
 
     const taskByName = useMemo(() => {
         const map = {} as Partial<Record<TaskName, HotpotTask>>;
@@ -268,19 +281,7 @@ export const Quests = memo(function Quests() {
         return map;
     }, [tasks]);
 
-    const claimableTaskNames = useMemo(() => {
-        return TASK_ORDER.filter((taskName) => {
-            const task = taskByName[taskName];
-            const status = task?.status ?? null;
-            if (status === 'claimed') return false;
-            if (taskName === 'follow_users') return status === 'completed';
-            return Boolean(openedTasks[taskName]);
-        });
-    }, [openedTasks, taskByName]);
-
-    const allClaimed = claimedCount >= totalCount && totalCount > 0;
-    // Figma "Quest List Card已完成" puts VERIFY in the header once quests are done / ready to verify.
-    const showHeaderVerify = claimableTaskNames.length > 0 || allClaimed;
+    const needsTwitter = isLoggedIn && !hasTwitter;
 
     const ensureReady = async () => {
         if (!requireLogin()) return false;
@@ -290,24 +291,41 @@ export const Quests = memo(function Quests() {
         return true;
     };
 
-    const onClaim = async (taskName: TaskName) => {
-        const ready = await ensureReady();
-        if (!ready) return;
-        await claim(taskName);
-    };
-
     const onHeaderVerify = async () => {
         const ready = await ensureReady();
         if (!ready) return;
-        if (claimableTaskNames.length > 0) {
-            for (const taskName of claimableTaskNames) {
-                await claim(taskName);
-            }
-
-            return;
-        }
+        await claimAllClientReady({
+            share_event: true,
+            follow_users: true,
+            submit_entry: true,
+        });
         await refresh({ silent: true });
     };
+
+    const onTaskComplete = async (taskName: TaskName) => {
+        const ready = await ensureReady();
+        if (!ready) return;
+
+        if (taskName === 'follow_users') {
+            // Backend validates follows — claim happens when status becomes completed.
+            await refresh({ silent: true });
+            return;
+        }
+
+        if (claimedClientRef.current[taskName]) return;
+        claimedClientRef.current[taskName] = true;
+        await claim(taskName);
+    };
+
+    // Auto-claim Follow Us once the backend marks it completed.
+    useEffect(() => {
+        if (!isLoggedIn || !registered || actionPending || needsTwitter) return;
+        const follow = taskByName.follow_users;
+        if (follow?.status !== 'completed') return;
+        if (claimedClientRef.current.follow_users) return;
+        claimedClientRef.current.follow_users = true;
+        void claim('follow_users');
+    }, [actionPending, claim, isLoggedIn, needsTwitter, registered, taskByName.follow_users]);
 
     return (
         <section className="space-y-6 sm:space-y-10" data-purpose="quest-verification" id="quests">
@@ -328,7 +346,7 @@ export const Quests = memo(function Quests() {
                         </div>
                         {showHeaderVerify ? (
                             <button
-                                className="font-bungee comic-border-thick shadow-comic-sm bg-[#ce261e] flex-shrink-0 rounded-[10px] px-[22px] py-[11px] text-xs text-white hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-[10px]"
+                                className="font-bungee comic-border-thick shadow-comic-sm flex-shrink-0 rounded-[10px] bg-[#ce261e] px-[22px] py-[11px] text-xs text-white hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-[10px]"
                                 disabled={actionPending}
                                 onClick={() => void onHeaderVerify()}
                                 type="button"
@@ -355,9 +373,8 @@ export const Quests = memo(function Quests() {
                             <QuestRow
                                 disabled={actionPending}
                                 key={taskName}
-                                onClaim={() => void onClaim(taskName)}
-                                onOpened={() => setOpenedTasks((prev) => ({ ...prev, [taskName]: true }))}
-                                opened={Boolean(openedTasks[taskName])}
+                                needsTwitter={needsTwitter}
+                                onComplete={() => void onTaskComplete(taskName)}
                                 task={taskByName[taskName]}
                                 taskName={taskName}
                             />

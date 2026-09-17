@@ -185,6 +185,8 @@ export enum IframeBridgeMethod {
     NAVIGATE = 'navigate',
     ENQUEUE_MESSAGE = 'enqueueMessage',
     DOWNLOAD_APP = 'downloadApp',
+    /** Hotpot (and similar iframes) ask the host to follow an X account with the bound Twitter session. */
+    FOLLOW_TWITTER = 'follow_twitter',
 
     // firefly.social/wallet-iframe
     FIREFLY_WALLET_NAVIGATE = 'firefly_wallet_navigate',
@@ -272,6 +274,17 @@ export interface IframeBridgeRequestArguments {
         text: Chars;
         /** Remote images (e.g. the FW-7696 position share image) the host fetches and attaches to the compose editor. */
         imageUrls?: string[];
+        /**
+         * When set with {@link tweetId}, the host opens Compose as a quote or reply to that X post
+         * (using the bound Twitter session) instead of a plain root compose.
+         */
+        type?: 'compose' | 'quote' | 'reply';
+        /** X status id for quote / reply. Ignored when `type` is omitted or `'compose'`. */
+        tweetId?: string;
+    };
+    [IframeBridgeMethod.FOLLOW_TWITTER]: {
+        /** X handle without `@` (e.g. `thefireflyapp`). */
+        handle: string;
     };
     [IframeBridgeMethod.ENQUEUE_MESSAGE]: {
         type: 'success' | 'error' | 'info' | 'warning';
@@ -420,6 +433,11 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.ENQUEUE_MESSAGE]: void;
     [IframeBridgeMethod.LOGIN]: void;
     [IframeBridgeMethod.DOWNLOAD_APP]: void;
+    /**
+     * `true` when follow succeeded. `null` when the host could not attempt it (no Twitter
+     * session — login modal was opened instead).
+     */
+    [IframeBridgeMethod.FOLLOW_TWITTER]: { followed: true } | null;
     [IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_OPEN]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_CLOSE]: void;

@@ -13,11 +13,20 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Redeem failed. Please try again."
+msgstr "Redeem failed. Please try again."
+
 msgid "Redeemed"
 msgstr "Redeemed"
 
+msgid "In the draw pool"
+msgstr "In the draw pool"
+
 msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
 msgstr "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
+
+msgid "Staff Redeem"
+msgstr "Staff Redeem"
 
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
@@ -31,6 +40,9 @@ msgstr "Ended"
 msgid "Drawn"
 msgstr "Drawn"
 
+msgid "Already Redeemed"
+msgstr "Already Redeemed"
+
 msgid "Progress: {progressPct}% complete"
 msgstr "Progress: {progressPct}% complete"
 
@@ -39,6 +51,9 @@ msgstr "Complete social quests"
 
 msgid "QUEST GUIDE"
 msgstr "QUEST GUIDE"
+
+msgid "Sign in to X →"
+msgstr "Sign in to X →"
 
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
@@ -53,14 +68,18 @@ msgstr "During Token2049 Singapore, complete simple social quests for a chance t
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "APPLICABLE STORE LOCATIONS :"
 
-msgid "Vouchers pending draw"
-msgstr "Vouchers pending draw"
-
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 
+#. placeholder {0}: code.toUpperCase()
+msgid "Code: {0}"
+msgstr "Code: {0}"
+
 msgid "Community"
 msgstr "Community"
+
+msgid "Redeemed at"
+msgstr "Redeemed at"
 
 msgid "save qr code →"
 msgstr "save qr code →"
@@ -79,20 +98,30 @@ msgstr "Complete social quests and verify eligibility"
 msgid "Register"
 msgstr "Register"
 
+#. placeholder {0}: round.voucherCount
+msgid "{0} vouchers to share"
+msgstr "{0} vouchers to share"
+
 msgid "Locked"
 msgstr "Locked"
 
 msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
 msgstr "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
 
-msgid "Eligibility pending"
-msgstr "Eligibility pending"
+msgid "Amount"
+msgstr "Amount"
+
+msgid "Valid Voucher — {prizeLabel}"
+msgstr "Valid Voucher — {prizeLabel}"
 
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 
 msgid "Complete it →"
 msgstr "Complete it →"
+
+msgid "Confirming…"
+msgstr "Confirming…"
 
 msgid "Social"
 msgstr "Social"
@@ -109,6 +138,9 @@ msgstr "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bug
 msgid "Followed {0}/{1}"
 msgstr "Followed {0}/{1}"
 
+msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
+msgstr "To be redeemed by staff only. Self-redemption will invalidate this reward."
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -118,6 +150,16 @@ msgstr "Entries are drawn randomly across three rounds, not first-come-first-ser
 msgid "Follow Us"
 msgstr "Follow Us"
 
+#. placeholder {0}: round.unlockLabel
+msgid "Unlocks on {0}"
+msgstr "Unlocks on {0}"
+
+msgid "Confirm Redeem"
+msgstr "Confirm Redeem"
+
+msgid "Store"
+msgstr "Store"
+
 msgid "HOURS"
 msgstr "HOURS"
 
@@ -126,6 +168,9 @@ msgstr "MINS"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
+
+msgid "Select store (required)"
+msgstr "Select store (required)"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
@@ -162,6 +207,9 @@ msgstr "Ready to redeem"
 msgid "Redeemed{0}. Code: {1}"
 msgstr "Redeemed{0}. Code: {1}"
 
+msgid "Checking voucher…"
+msgstr "Checking voucher…"
+
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 
@@ -179,6 +227,9 @@ msgstr "SECS"
 
 msgid "My Voucher"
 msgstr "My Voucher"
+
+msgid "Invalid Voucher Code"
+msgstr "Invalid Voucher Code"
 
 msgid "Reply to the X giveaway post with a link to your Firefly profile."
 msgstr "Reply to the X giveaway post with a link to your Firefly profile."
@@ -225,3 +276,9 @@ msgstr "REDEEMABLE AMOUNT"
 
 msgid "Completed ✓"
 msgstr "Completed ✓"
+
+msgid "Did not win"
+msgstr "Did not win"
+
+msgid "Redeem now →"
+msgstr "Redeem now →"

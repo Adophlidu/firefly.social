@@ -1,10 +1,11 @@
 'use client';
 
 import { useFireflyAccessToken } from '@dimensiondev/auth/react';
-import { createContext, type PropsWithChildren, use, useCallback, useEffect, useMemo, useState } from 'react';
+import { createContext, type PropsWithChildren, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
     claimTask,
+    getAccountConnections,
     getActivity,
     getMe,
     getTasks,
@@ -20,18 +21,25 @@ import {
 import { fireflyAuthClient } from '#/lib/auth.js';
 import { requestLogin } from '#/lib/login.js';
 
+const TASK_ORDER: TaskName[] = ['share_event', 'follow_users', 'submit_entry'];
+
 interface HotpotDataValue {
     activity: HotpotActivity | null;
     me: HotpotMe | null;
     tasks: HotpotTask[];
     winners: HotpotWinner[];
     isLoggedIn: boolean;
+    hasTwitter: boolean;
+    isActivityEnded: boolean;
     loading: boolean;
     actionPending: boolean;
+    voucherDialogOpen: boolean;
+    setVoucherDialogOpen: (open: boolean) => void;
     requireLogin: () => boolean;
     refresh: (options?: { silent?: boolean }) => Promise<void>;
     register: () => Promise<boolean>;
     claim: (taskName: TaskName) => Promise<boolean>;
+    claimAllClientReady: (opened: Partial<Record<TaskName, boolean>>) => Promise<boolean>;
 }
 
 const HotpotDataContext = createContext<HotpotDataValue | null>(null);
@@ -50,8 +58,13 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
     const [me, setMe] = useState<HotpotMe | null>(null);
     const [tasks, setTasks] = useState<HotpotTask[]>([]);
     const [winners, setWinners] = useState<HotpotWinner[]>([]);
+    const [hasTwitter, setHasTwitter] = useState(false);
     const [loading, setLoading] = useState(true);
     const [actionPending, setActionPending] = useState(false);
+    const [voucherDialogOpen, setVoucherDialogOpen] = useState(false);
+    const autoVerifiedRef = useRef(false);
+
+    const isActivityEnded = activity?.status === 'ended' || me?.status === 'ended';
 
     const requireLogin = useCallback(() => {
         if (isLoggedIn) return true;
@@ -71,17 +84,24 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             if (!token) {
                 setMe(null);
                 setTasks([]);
+                setHasTwitter(false);
                 return;
             }
 
-            const [nextMe, nextTasks] = await Promise.all([getMe(), getTasks()]);
+            const [nextMe, nextTasks, connections] = await Promise.all([
+                getMe(),
+                getTasks(),
+                getAccountConnections().catch(() => null),
+            ]);
             setMe(nextMe);
             setTasks(nextTasks.tasks);
+            setHasTwitter(Boolean(connections?.twitter?.connected?.length));
         } catch (error) {
             // 401 on /me or /task means signed-out or expired — keep public data.
             if (error instanceof HotpotApiError && error.code === 401) {
                 setMe(null);
                 setTasks([]);
+                setHasTwitter(false);
             }
         } finally {
             if (!options?.silent) setLoading(false);
@@ -144,6 +164,54 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
         [requireLogin],
     );
 
+    const claimAllClientReady = useCallback(
+        async (opened: Partial<Record<TaskName, boolean>>) => {
+            if (!requireLogin()) return false;
+            setActionPending(true);
+
+            try {
+                const currentTasks = (await getTasks()).tasks;
+                for (const taskName of TASK_ORDER) {
+                    const task = currentTasks.find((item) => item.taskName === taskName);
+                    if (!task || task.status === 'claimed') continue;
+                    if (taskName === 'follow_users') {
+                        if (task.status !== 'completed') continue;
+                    } else if (!opened[taskName] && task.status !== 'completed') {
+                        continue;
+                    }
+                    await claimTask(taskName);
+                }
+
+                const [nextMe, nextTasks] = await Promise.all([getMe(), getTasks()]);
+                setMe(nextMe);
+                setTasks(nextTasks.tasks);
+                return true;
+            } catch {
+                return false;
+            } finally {
+                setActionPending(false);
+            }
+        },
+        [requireLogin],
+    );
+
+    // FW-8193: entering the page with all tasks done should auto-advance into the draw pool (Step 3).
+    useEffect(() => {
+        if (!isLoggedIn || isActivityEnded || actionPending || autoVerifiedRef.current) return;
+        if (!me?.registered) return;
+        if (me.status === 'eligible' || me.status === 'won') {
+            autoVerifiedRef.current = true;
+            return;
+        }
+
+        const claimed = me.claimed_task_count ?? 0;
+        const total = me.total_task_count ?? 3;
+        if (claimed < total || total <= 0) return;
+
+        autoVerifiedRef.current = true;
+        void refresh({ silent: true });
+    }, [actionPending, isActivityEnded, isLoggedIn, me, refresh]);
+
     const value = useMemo<HotpotDataValue>(
         () => ({
             activity,
@@ -151,14 +219,35 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             tasks,
             winners,
             isLoggedIn,
+            hasTwitter,
+            isActivityEnded,
             loading,
             actionPending,
+            voucherDialogOpen,
+            setVoucherDialogOpen,
             requireLogin,
             refresh,
             register,
             claim,
+            claimAllClientReady,
         }),
-        [activity, me, tasks, winners, isLoggedIn, loading, actionPending, requireLogin, refresh, register, claim],
+        [
+            activity,
+            me,
+            tasks,
+            winners,
+            isLoggedIn,
+            hasTwitter,
+            isActivityEnded,
+            loading,
+            actionPending,
+            voucherDialogOpen,
+            requireLogin,
+            refresh,
+            register,
+            claim,
+            claimAllClientReady,
+        ],
     );
 
     return <HotpotDataContext value={value}>{children}</HotpotDataContext>;

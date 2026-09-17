@@ -189,3 +189,46 @@ export function claimTask(taskName: TaskName) {
         }),
     });
 }
+
+export type RedeemLookupStatus = 'valid' | 'redeemed' | 'invalid';
+
+export interface RedeemLookup {
+    status: RedeemLookupStatus;
+    code: string;
+    prize_amount?: number;
+    currency?: string;
+    redeemed_at?: string | null;
+    redeemed_shop?: HotpotShop | null;
+    shops?: HotpotShop[];
+}
+
+export interface RedeemResult {
+    code: string;
+    prize_amount: number;
+    currency: string;
+    redeemed_shop: HotpotShop;
+    redeemed_at: string;
+}
+
+export function getRedeemLookup(code: string) {
+    return request<RedeemLookup>(`/v1/t2049-hotpot/redeem/${encodeURIComponent(code)}`);
+}
+
+export function redeemVoucher(code: string, shop: HotpotShop) {
+    return request<RedeemResult>('/v1/t2049-hotpot/redeem', {
+        method: 'POST',
+        body: JSON.stringify({ code, shop }),
+    });
+}
+
+/** Linked social accounts on the Firefly profile (used to detect X binding). */
+export interface AccountConnections {
+    twitter?: {
+        connected?: Array<{ id?: string }>;
+        unconnected?: Array<{ id?: string }>;
+    };
+}
+
+export function getAccountConnections() {
+    return request<AccountConnections>('/v1/accountConnection', { auth: true });
+}

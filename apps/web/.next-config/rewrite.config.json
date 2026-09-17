@@ -68,5 +68,10 @@
         "staging": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe",
         "canary": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe",
         "production": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe"
+    },
+    "/haidilaoredeem": {
+        "staging": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe/haidilaoredeem",
+        "canary": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe/haidilaoredeem",
+        "production": "https://firefly-hotpot.vercel.app/firefly-hotpot-iframe/haidilaoredeem"
     }
 }

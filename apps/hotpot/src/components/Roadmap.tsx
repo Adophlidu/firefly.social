@@ -7,7 +7,10 @@ import { memo } from 'react';
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { MeStatus } from '#/lib/api.js';
 
-function activeStep(status: MeStatus | null | undefined): 1 | 2 | 3 | 4 {
+function activeStep(status: MeStatus | null | undefined, activityEnded: boolean): 1 | 2 | 3 | 4 | null {
+    // After the activity ends, only Step 4 stays highlighted for winners.
+    if (activityEnded && status !== 'won') return null;
+
     switch (status) {
         case 'registered':
             return 2;
@@ -16,17 +19,18 @@ function activeStep(status: MeStatus | null | undefined): 1 | 2 | 3 | 4 {
         case 'won':
             return 4;
         case 'ended':
-            return 4;
+            return null;
         case 'not_registered':
         default:
-            return 1;
+            return activityEnded ? null : 1;
     }
 }
 
 export const Roadmap = memo(function Roadmap() {
-    const { me, activity, actionPending, register, requireLogin, isLoggedIn } = useHotpotData();
+    const { me, activity, actionPending, register, requireLogin, isLoggedIn, isActivityEnded, setVoucherDialogOpen } =
+        useHotpotData();
     const status = me?.status;
-    const current = activeStep(status);
+    const current = activeStep(status, isActivityEnded);
     const claimed = me?.claimed_task_count ?? 0;
     const total = me?.total_task_count ?? 3;
     const allQuestsDone = claimed >= total && total > 0;
@@ -43,6 +47,15 @@ export const Roadmap = memo(function Roadmap() {
         if (!requireLogin()) return;
         void register();
     };
+
+    const step4Badge = (() => {
+        if (status === 'won') {
+            if (me?.voucher?.redeemed_at) return <Trans>Redeemed</Trans>;
+            return <Trans>Ready to redeem</Trans>;
+        }
+        if (isActivityEnded || status === 'ended') return <Trans>Did not win</Trans>;
+        return <Trans>Draw pending</Trans>;
+    })();
 
     return (
         <section className="space-y-6 sm:space-y-10" data-purpose="participation-roadmap" id="roadmap">
@@ -82,6 +95,10 @@ export const Roadmap = memo(function Roadmap() {
                         {registered ? (
                             <span className={doneBadgeClass}>
                                 <Trans>Registered ✓</Trans>
+                            </span>
+                        ) : isActivityEnded ? (
+                            <span className={pendingBadgeClass}>
+                                <Trans>Ended</Trans>
                             </span>
                         ) : (
                             <button
@@ -130,7 +147,7 @@ export const Roadmap = memo(function Roadmap() {
                         <span className={allQuestsDone ? doneBadgeClass : pendingBadgeClass}>
                             {allQuestsDone ? (
                                 <Trans>Completed ✓</Trans>
-                            ) : registered ? (
+                            ) : registered && !isActivityEnded ? (
                                 <Trans>
                                     {claimed}/{total} done
                                 </Trans>
@@ -182,8 +199,8 @@ export const Roadmap = memo(function Roadmap() {
                             {status === 'won' ? (
                                 <Trans>Drawn</Trans>
                             ) : status === 'eligible' ? (
-                                <Trans>Eligibility pending</Trans>
-                            ) : status === 'ended' ? (
+                                <Trans>In the draw pool</Trans>
+                            ) : isActivityEnded || status === 'ended' ? (
                                 <Trans>Ended</Trans>
                             ) : (
                                 <Trans>Locked</Trans>
@@ -215,7 +232,7 @@ export const Roadmap = memo(function Roadmap() {
                             <Trans>READY</Trans>
                         </div>
                     ) : null}
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                         <span
                             className={classNames(
                                 'rounded px-2 py-0.5 font-mono text-xs font-bold text-white',
@@ -224,16 +241,8 @@ export const Roadmap = memo(function Roadmap() {
                         >
                             STEP 04
                         </span>
-                        <span className="text-brand-deepred border-brand-border rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold">
-                            {status === 'won' ? (
-                                me?.voucher?.redeemed_at ? (
-                                    <Trans>Redeemed</Trans>
-                                ) : (
-                                    <Trans>Ready to redeem</Trans>
-                                )
-                            ) : (
-                                <Trans>Draw pending</Trans>
-                            )}
+                        <span className="text-brand-deepred border-brand-border rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold whitespace-nowrap">
+                            {step4Badge}
                         </span>
                     </div>
                     <h3 className="font-chango text-brand-deepred text-[15px] leading-6 sm:text-lg">
@@ -246,6 +255,15 @@ export const Roadmap = memo(function Roadmap() {
                             discount.
                         </Trans>
                     </p>
+                    {status === 'won' && me?.voucher && !me.voucher.redeemed_at ? (
+                        <button
+                            className="bg-brand-red font-bungee comic-border-thick shadow-comic-sm mt-1 rounded-xl px-3 py-2 text-[10px] text-white hover:brightness-105"
+                            onClick={() => setVoucherDialogOpen(true)}
+                            type="button"
+                        >
+                            <Trans>Redeem now →</Trans>
+                        </button>
+                    ) : null}
                 </div>
             </div>
         </section>

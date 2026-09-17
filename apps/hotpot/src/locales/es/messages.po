@@ -13,11 +13,20 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Redeem failed. Please try again."
+msgstr "Error al canjear. Inténtalo de nuevo."
+
 msgid "Redeemed"
 msgstr "Canjeado"
 
+msgid "In the draw pool"
+msgstr "En el sorteo"
+
 msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
 msgstr "Los cupones solo son válidos en las sucursales de Haidilao en Marina Bay Sands, Bugis+ y Marina Square en Singapur, y deben canjearse antes del 31 de octubre de 2026."
+
+msgid "Staff Redeem"
+msgstr "Canje de personal"
 
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "Cita nuestra publicación del sorteo en X, menciona a Firefly y Orb, y compártela en más de 2 plataformas sociales."
@@ -31,6 +40,9 @@ msgstr "Finalizado"
 msgid "Drawn"
 msgstr "Sorteado"
 
+msgid "Already Redeemed"
+msgstr "Ya canjeado"
+
 msgid "Progress: {progressPct}% complete"
 msgstr "Progreso: {progressPct}% completado"
 
@@ -39,6 +51,9 @@ msgstr "Completa las misiones sociales"
 
 msgid "QUEST GUIDE"
 msgstr "GUÍA DE MISIONES"
+
+msgid "Sign in to X →"
+msgstr "Inicia sesión en X →"
 
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
@@ -53,14 +68,18 @@ msgstr "Durante Token2049 Singapur, completa misiones sociales sencillas para te
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "SUCURSALES PARTICIPANTES :"
 
-msgid "Vouchers pending draw"
-msgstr "Vales pendientes de sorteo"
-
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Cada cuenta de Firefly obtiene una participación para un vale de SG${prizeAmount}. Las entradas duplicadas, automatizadas o fraudulentas serán descalificadas."
 
+#. placeholder {0}: code.toUpperCase()
+msgid "Code: {0}"
+msgstr "Código: {0}"
+
 msgid "Community"
 msgstr "Comunidad"
+
+msgid "Redeemed at"
+msgstr "Canjeado el"
 
 msgid "save qr code →"
 msgstr "guardar código QR →"
@@ -79,20 +98,30 @@ msgstr "Completa las misiones sociales y verifica tu elegibilidad"
 msgid "Register"
 msgstr "Registrarse"
 
+#. placeholder {0}: round.voucherCount
+msgid "{0} vouchers to share"
+msgstr "{0} vales por repartir"
+
 msgid "Locked"
 msgstr "Bloqueado"
 
 msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
 msgstr "Comparte el evento en redes sociales, sigue los canales oficiales y comenta para animar a la comunidad."
 
-msgid "Eligibility pending"
-msgstr "Elegibilidad pendiente"
+msgid "Amount"
+msgstr "Importe"
+
+msgid "Valid Voucher — {prizeLabel}"
+msgstr "Vale válido — {prizeLabel}"
 
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Regalo Web3 Hotpot - Arte cómico de Haidilao Singapur"
 
 msgid "Complete it →"
 msgstr "Completar →"
+
+msgid "Confirming…"
+msgstr "Confirmando…"
 
 msgid "Social"
 msgstr "Social"
@@ -109,6 +138,9 @@ msgstr "Muestra tu código QR en una sucursal designada de Haidilao en Singapur 
 msgid "Followed {0}/{1}"
 msgstr "Seguidos {0}/{1}"
 
+msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
+msgstr "Solo personal. El canje personal invalidará esta recompensa."
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -118,6 +150,16 @@ msgstr "Las participaciones se sortean al azar en tres rondas, no por orden de l
 msgid "Follow Us"
 msgstr "Síguenos"
 
+#. placeholder {0}: round.unlockLabel
+msgid "Unlocks on {0}"
+msgstr "Se desbloquea el {0}"
+
+msgid "Confirm Redeem"
+msgstr "Confirmar canje"
+
+msgid "Store"
+msgstr "Tienda"
+
 msgid "HOURS"
 msgstr "HORAS"
 
@@ -126,6 +168,9 @@ msgstr "MIN"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "EVENTO EXCLUSIVO DE TOKEN2049 SINGAPUR"
+
+msgid "Select store (required)"
+msgstr "Selecciona tienda (obligatorio)"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "El evento se desarrolla en 3 rondas ordenadas, para que todos los participantes tengan la oportunidad de disfrutar del hotpot"
@@ -162,6 +207,9 @@ msgstr "Listo para canjear"
 msgid "Redeemed{0}. Code: {1}"
 msgstr "Canjeado{0}. Código: {1}"
 
+msgid "Checking voucher…"
+msgstr "Comprobando vale…"
+
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Regístrate o inicia sesión con tu cuenta de Firefly para unirte al evento exclusivo presencial en Singapur."
 
@@ -179,6 +227,9 @@ msgstr "SEG"
 
 msgid "My Voucher"
 msgstr "Mi cupón"
+
+msgid "Invalid Voucher Code"
+msgstr "Código de vale no válido"
 
 msgid "Reply to the X giveaway post with a link to your Firefly profile."
 msgstr "Responde a la publicación del sorteo en X con un enlace a tu perfil de Firefly."
@@ -225,3 +276,9 @@ msgstr "MONTO CANJEABLE"
 
 msgid "Completed ✓"
 msgstr "Completado ✓"
+
+msgid "Did not win"
+msgstr "No ganaste"
+
+msgid "Redeem now →"
+msgstr "Canjear ahora →"

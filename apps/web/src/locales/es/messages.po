@@ -499,6 +499,9 @@ msgstr "Ganancias/Pérdidas"
 msgid "Failed to follow {handleOrEnsOrAddress} on Firefly."
 msgstr "No se pudo seguir a {handleOrEnsOrAddress} en Firefly."
 
+msgid "Failed to follow @{handle} on X."
+msgstr "No se pudo seguir a @{handle} en X."
+
 msgid "Comment on X always"
 msgstr "Comentar siempre en X"
 
@@ -3510,6 +3513,9 @@ msgstr "Desplazar categorías a la izquierda"
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
 msgstr "¿Confirmas que quieres silenciar /{0}?"
+
+msgid "Failed to open the X post. Please try again."
+msgstr "No se pudo abrir la publicación de X. Inténtalo de nuevo."
 
 msgid "No profile found"
 msgstr "No se encontró perfil"

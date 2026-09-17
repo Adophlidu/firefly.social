@@ -2,6 +2,7 @@
 
 import { useRouter } from '@bprogress/next';
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import {
     type EvmRpcResult,
     IframeBridgeMethod,
@@ -260,9 +261,57 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             const images = params.imageUrls?.length
                 ? await Promise.all(params.imageUrls.slice(0, 4).map((url) => fetchImageAsMediaObject(url)))
                 : undefined;
+
+            const composeType = params.type ?? 'compose';
+            if ((composeType === 'quote' || composeType === 'reply') && params.tweetId) {
+                if (!getProfileState(Source.Twitter).currentProfile) {
+                    openLoginModalWithGuard({ source: Source.Twitter });
+                    return undefined;
+                }
+                try {
+                    const provider = resolveSocialMediaProvider(Source.Twitter);
+                    const post = await provider.getPostById(params.tweetId);
+                    const result = await openAndWaitForCloseComposeModal({
+                        type: composeType,
+                        chars,
+                        images,
+                        post,
+                        source: Source.Twitter,
+                    });
+                    if (result) return result.post?.postId;
+                    return undefined;
+                } catch (error) {
+                    logger.error('[iframe-bridge] COMPOSE quote/reply failed to load tweet', params.tweetId, error);
+                    enqueueErrorMessage(t`Failed to open the X post. Please try again.`);
+                    return undefined;
+                }
+            }
+
             const result = await openAndWaitForCloseComposeModal({ type: 'compose', chars, images });
             if (result) return result.post?.postId;
             return undefined;
+        },
+        [IframeBridgeMethod.FOLLOW_TWITTER]: async (
+            params: IframeBridgeRequestArguments[IframeBridgeMethod.FOLLOW_TWITTER],
+        ) => {
+            if (!getProfileState(Source.Twitter).currentProfile) {
+                openLoginModalWithGuard({ source: Source.Twitter });
+                return null;
+            }
+            const handle = params.handle.replace(/^@/, '').trim();
+            if (!handle) {
+                throw new Error('Missing Twitter handle');
+            }
+            try {
+                const provider = resolveSocialMediaProvider(Source.Twitter);
+                const profile = await provider.getProfileByHandle(handle);
+                await provider.follow(profile.profileId);
+                return { followed: true as const };
+            } catch (error) {
+                logger.error('[iframe-bridge] FOLLOW_TWITTER failed', handle, error);
+                enqueueErrorMessage(t`Failed to follow @${handle} on X.`);
+                throw error instanceof Error ? error : new Error(`Failed to follow @${handle}`);
+            }
         },
         [IframeBridgeMethod.ENQUEUE_MESSAGE]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.ENQUEUE_MESSAGE],

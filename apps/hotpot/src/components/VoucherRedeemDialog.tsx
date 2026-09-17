@@ -69,7 +69,7 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const qrCodeRef = useRef<HTMLDivElement>(null);
     const { t } = useLingui();
-    const { me, activity } = useHotpotData();
+    const { me, activity, voucherDialogOpen, setVoucherDialogOpen } = useHotpotData();
 
     const voucher = me?.voucher;
     const canShow = me?.status === 'won' && Boolean(voucher);
@@ -80,8 +80,17 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
     const qrValue = voucher?.redeem_url ?? '';
 
     useEffect(() => {
-        if (!canShow) dialogRef.current?.close();
-    }, [canShow]);
+        if (!canShow) {
+            dialogRef.current?.close();
+            setVoucherDialogOpen(false);
+        }
+    }, [canShow, setVoucherDialogOpen]);
+
+    useEffect(() => {
+        if (!canShow) return;
+        if (voucherDialogOpen) dialogRef.current?.showModal();
+        else dialogRef.current?.close();
+    }, [canShow, voucherDialogOpen]);
 
     if (!canShow || !voucher) return null;
 
@@ -89,7 +98,7 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
         <>
             <button
                 className="bg-brand-yellow text-brand-border font-chango comic-border-thick shadow-comic hover:shadow-comic-hover fixed right-4 bottom-4 z-30 flex cursor-pointer items-center gap-2 rounded-full px-5 py-3 text-sm transition hover:translate-x-0.5 hover:translate-y-0.5 sm:right-8 sm:bottom-8"
-                onClick={() => dialogRef.current?.showModal()}
+                onClick={() => setVoucherDialogOpen(true)}
                 type="button"
             >
                 <Trans>My Voucher</Trans>
@@ -98,8 +107,12 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
             <dialog
                 className="bg-brand-parchment border-brand-border m-auto w-[calc(100%-2rem)] max-w-[342px] overflow-hidden rounded-[18px] border-[2.25px] p-0 shadow-[9px_9px_0_#1a1818] backdrop:bg-black/60 open:flex open:flex-col sm:max-w-[578px]"
                 onClick={(event) => {
-                    if (event.target === dialogRef.current) dialogRef.current.close();
+                    if (event.target === dialogRef.current) {
+                        dialogRef.current.close();
+                        setVoucherDialogOpen(false);
+                    }
                 }}
+                onClose={() => setVoucherDialogOpen(false)}
                 ref={dialogRef}
             >
                 <div className="relative">

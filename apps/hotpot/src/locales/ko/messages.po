@@ -13,11 +13,20 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Redeem failed. Please try again."
+msgstr "교환에 실패했습니다. 다시 시도해 주세요."
+
 msgid "Redeemed"
 msgstr "사용 완료"
 
+msgid "In the draw pool"
+msgstr "추첨 풀 진입"
+
 msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
 msgstr "쿠폰은 싱가포르 Marina Bay Sands, Bugis+, Marina Square 하이디라오 매장에서만 사용 가능하며, 2026년 10월 31일까지 사용해야 합니다."
+
+msgid "Staff Redeem"
+msgstr "매장 교환"
 
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "X 경품 이벤트 게시물을 인용하고 Firefly와 Orb를 멘션한 뒤, 2개 이상의 소셜 플랫폼에도 게시하세요."
@@ -31,6 +40,9 @@ msgstr "종료"
 msgid "Drawn"
 msgstr "추첨 완료"
 
+msgid "Already Redeemed"
+msgstr "이미 교환됨"
+
 msgid "Progress: {progressPct}% complete"
 msgstr "진행률: {progressPct}% 완료"
 
@@ -39,6 +51,9 @@ msgstr "소셜 퀘스트 완료"
 
 msgid "QUEST GUIDE"
 msgstr "퀘스트 가이드"
+
+msgid "Sign in to X →"
+msgstr "X에 로그인 →"
 
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
@@ -53,14 +68,18 @@ msgstr "Token2049 싱가포르 기간 동안 간단한 소셜 퀘스트를 완�
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "이용 가능 매장 :"
 
-msgid "Vouchers pending draw"
-msgstr "추첨 대기 중인 바우처"
-
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Firefly 계정마다 SG${prizeAmount} 바우처 추첨 기회가 한 번 주어집니다. 중복·자동화·부정 응모는 실격 처리됩니다."
 
+#. placeholder {0}: code.toUpperCase()
+msgid "Code: {0}"
+msgstr "코드: {0}"
+
 msgid "Community"
 msgstr "커뮤니티"
+
+msgid "Redeemed at"
+msgstr "교환 시각"
 
 msgid "save qr code →"
 msgstr "QR 코드 저장 →"
@@ -79,20 +98,30 @@ msgstr "소셜 퀘스트 완료 및 자격 확인"
 msgid "Register"
 msgstr "등록하기"
 
+#. placeholder {0}: round.voucherCount
+msgid "{0} vouchers to share"
+msgstr "나눌 바우처 {0}장"
+
 msgid "Locked"
 msgstr "잠김"
 
 msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
 msgstr "소셜 플랫폼에서 이벤트를 리포스트하고, 공식 채널을 팔로우하고, 댓글로 커뮤니티 분위기를 달구세요."
 
-msgid "Eligibility pending"
-msgstr "자격 활성화 대기 중"
+msgid "Amount"
+msgstr "금액"
+
+msgid "Valid Voucher — {prizeLabel}"
+msgstr "유효한 바우처 — {prizeLabel}"
 
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Web3 훠궈 증정 이벤트 - 하이디라오 싱가포르 코믹 아트"
 
 msgid "Complete it →"
 msgstr "지금 완료하기 →"
+
+msgid "Confirming…"
+msgstr "확인 중…"
 
 msgid "Social"
 msgstr "소셜"
@@ -109,6 +138,9 @@ msgstr "지정된 싱가포르 하이디라오 매장(<0>MBS, Bugis+, Marina Squ
 msgid "Followed {0}/{1}"
 msgstr "팔로우 완료 {0}/{1}"
 
+msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
+msgstr "직원만 교환할 수 있습니다. 자가 교환 시 보상이 무효화됩니다."
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -118,6 +150,16 @@ msgstr "응모는 선착순이 아니라 3라운드에 걸쳐 무작위로 추�
 msgid "Follow Us"
 msgstr "팔로우하기"
 
+#. placeholder {0}: round.unlockLabel
+msgid "Unlocks on {0}"
+msgstr "{0}에 잠금 해제"
+
+msgid "Confirm Redeem"
+msgstr "교환 확인"
+
+msgid "Store"
+msgstr "매장"
+
 msgid "HOURS"
 msgstr "시간"
 
@@ -126,6 +168,9 @@ msgstr "분"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 싱가포르 단독 이벤트"
+
+msgid "Select store (required)"
+msgstr "매장 선택 (필수)"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "이벤트는 3라운드에 걸쳐 순서대로 진행되어 모든 참가자에게 훠궈를 맛볼 기회가 주어집니다"
@@ -162,6 +207,9 @@ msgstr "사용 가능"
 msgid "Redeemed{0}. Code: {1}"
 msgstr "사용 완료{0}. 코드: {1}"
 
+msgid "Checking voucher…"
+msgstr "바우처 확인 중…"
+
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Firefly 계정으로 가입하거나 로그인하여 싱가포르 오프라인 단독 이벤트에 참여하세요."
 
@@ -179,6 +227,9 @@ msgstr "초"
 
 msgid "My Voucher"
 msgstr "내 쿠폰"
+
+msgid "Invalid Voucher Code"
+msgstr "유효하지 않은 바우처 코드"
 
 msgid "Reply to the X giveaway post with a link to your Firefly profile."
 msgstr "Firefly 프로필 링크를 포함해 X 경품 이벤트 게시물에 답글을 남기세요."
@@ -225,3 +276,9 @@ msgstr "사용 가능 금액"
 
 msgid "Completed ✓"
 msgstr "완료 ✓"
+
+msgid "Did not win"
+msgstr "미당첨"
+
+msgid "Redeem now →"
+msgstr "지금 교환 →"

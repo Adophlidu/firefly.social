@@ -13,11 +13,20 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Redeem failed. Please try again."
+msgstr "核销失败，请重试。"
+
 msgid "Redeemed"
 msgstr "已核销"
 
+msgid "In the draw pool"
+msgstr "已进入奖池"
+
 msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
 msgstr "代金券仅适用于新加坡 Marina Bay Sands、Bugis+、Marina Square 海底捞门店，并须于 2026 年 10 月 31 日前完成核销。"
+
+msgid "Staff Redeem"
+msgstr "店员核销"
 
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "引用我们的 X 抽奖推文，提及 Firefly 和 Orb，并同步发布至 2 个以上社交平台。"
@@ -31,6 +40,9 @@ msgstr "已结束"
 msgid "Drawn"
 msgstr "已开奖"
 
+msgid "Already Redeemed"
+msgstr "该券已被核销"
+
 msgid "Progress: {progressPct}% complete"
 msgstr "进度：已完成 {progressPct}%"
 
@@ -39,6 +51,9 @@ msgstr "完成社媒互动任务"
 
 msgid "QUEST GUIDE"
 msgstr "任务指南"
+
+msgid "Sign in to X →"
+msgstr "登录 X →"
 
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
@@ -53,14 +68,18 @@ msgstr "Token2049 新加坡期间，完成简单社交任务，抽取<0>高达 S
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "适用门店："
 
-msgid "Vouchers pending draw"
-msgstr "代金券待开奖"
-
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "每个 Firefly 账户可获得一次 SG${prizeAmount} 代金券抽奖资格。重复、自动化或欺诈性报名将被取消资格。"
 
+#. placeholder {0}: code.toUpperCase()
+msgid "Code: {0}"
+msgstr "核销码：{0}"
+
 msgid "Community"
 msgstr "社区"
+
+msgid "Redeemed at"
+msgstr "核销时间"
 
 msgid "save qr code →"
 msgstr "保存二维码 →"
@@ -79,20 +98,30 @@ msgstr "完成社媒任务并核验资格"
 msgid "Register"
 msgstr "报名"
 
+#. placeholder {0}: round.voucherCount
+msgid "{0} vouchers to share"
+msgstr "待瓜分 {0} 张券"
+
 msgid "Locked"
 msgstr "待解锁"
 
 msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
 msgstr "在社交平台转发活动，关注指定官方频道，留言互动点燃社区热度。"
 
-msgid "Eligibility pending"
-msgstr "资格待激活"
+msgid "Amount"
+msgstr "面额"
+
+msgid "Valid Voucher — {prizeLabel}"
+msgstr "有效未核销 — {prizeLabel}"
 
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Web3 火锅大派送 - 新加坡海底捞漫画插画"
 
 msgid "Complete it →"
 msgstr "去完成 →"
+
+msgid "Confirming…"
+msgstr "确认中…"
 
 msgid "Social"
 msgstr "社交"
@@ -109,6 +138,9 @@ msgstr "出示二维码于新加坡指定海底捞门店（<0>MBS, Bugis+, Marin
 msgid "Followed {0}/{1}"
 msgstr "已关注 {0}/{1}"
 
+msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
+msgstr "仅限店员核销。自行核销将使奖励失效。"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -118,6 +150,16 @@ msgstr "报名后将分三轮随机抽奖，非先到先得。"
 msgid "Follow Us"
 msgstr "关注我们"
 
+#. placeholder {0}: round.unlockLabel
+msgid "Unlocks on {0}"
+msgstr "{0} 解锁"
+
+msgid "Confirm Redeem"
+msgstr "确认核销"
+
+msgid "Store"
+msgstr "门店"
+
 msgid "HOURS"
 msgstr "时"
 
@@ -126,6 +168,9 @@ msgstr "分"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 新加坡专属活动"
+
+msgid "Select store (required)"
+msgstr "选择门店（必选）"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "活动分为 3 轮有序推进，确保每位参会者均有机会品尝鲜美火锅"
@@ -162,6 +207,9 @@ msgstr "可核销"
 msgid "Redeemed{0}. Code: {1}"
 msgstr "已核销{0}。核销码：{1}"
 
+msgid "Checking voucher…"
+msgstr "正在查询核销码…"
+
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "注册或登录你的Firefly账号报名参与新加坡线下专属活动。"
 
@@ -179,6 +227,9 @@ msgstr "秒"
 
 msgid "My Voucher"
 msgstr "我的代金券"
+
+msgid "Invalid Voucher Code"
+msgstr "无效的兑换码"
 
 msgid "Reply to the X giveaway post with a link to your Firefly profile."
 msgstr "回复 X 抽奖推文，并附上你的 Firefly 个人主页链接。"
@@ -225,3 +276,9 @@ msgstr "可兑换金额"
 
 msgid "Completed ✓"
 msgstr "已完成 ✓"
+
+msgid "Did not win"
+msgstr "未中奖"
+
+msgid "Redeem now →"
+msgstr "立即核销 →"

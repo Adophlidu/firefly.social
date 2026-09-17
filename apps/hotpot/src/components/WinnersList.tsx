@@ -5,6 +5,7 @@ import { memo, useMemo } from 'react';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { HotpotWinner } from '#/lib/api.js';
+import { getRoundSchedule, ROUND_SCHEDULE } from '#/lib/rounds.js';
 
 const AVATAR_STYLES = [
     { emoji: '🥑', bg: 'bg-brand-red' },
@@ -67,12 +68,18 @@ export const WinnersList = memo(function WinnersList() {
             byRound.set(winner.round_no, list);
         }
 
-        const known = [...byRound.keys()].sort((a, b) => a - b);
-        const maxRound = Math.max(3, ...known, 0);
+        const maxRound = Math.max(ROUND_SCHEDULE.length, ...byRound.keys(), 0);
         return Array.from({ length: maxRound }, (_, index) => {
             const roundNo = index + 1;
             const list = byRound.get(roundNo) ?? [];
-            return { roundNo, winners: list, announcedAt: list[0]?.created_at };
+            const schedule = getRoundSchedule(roundNo);
+            return {
+                roundNo,
+                winners: list,
+                announcedAt: list[0]?.created_at,
+                unlockLabel: schedule.unlockLabel,
+                voucherCount: schedule.voucherCount,
+            };
         });
     }, [winners]);
 
@@ -108,8 +115,11 @@ export const WinnersList = memo(function WinnersList() {
                                 </div>
                                 <div className="bg-brand-parchment/60 comic-border-thick flex flex-1 flex-col items-center justify-center space-y-2 rounded-2xl border-dashed p-8 text-center">
                                     <div className="text-4xl">🍲</div>
-                                    <div className="font-fredoka text-brand-deepred text-sm">
-                                        <Trans>Vouchers pending draw</Trans>
+                                    <div className="font-fredoka text-brand-deepred text-sm font-semibold">
+                                        <Trans>Unlocks on {round.unlockLabel}</Trans>
+                                    </div>
+                                    <div className="font-mono text-[11px] font-bold text-gray-500">
+                                        <Trans>{round.voucherCount} vouchers to share</Trans>
                                     </div>
                                 </div>
                             </div>

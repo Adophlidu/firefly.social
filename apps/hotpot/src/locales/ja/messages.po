@@ -13,11 +13,20 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Redeem failed. Please try again."
+msgstr "引き換えに失敗しました。もう一度お試しください。"
+
 msgid "Redeemed"
 msgstr "利用済み"
 
+msgid "In the draw pool"
+msgstr "抽選プール入り"
+
 msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
 msgstr "クーポンはシンガポールの Marina Bay Sands、Bugis+、Marina Square のハイディーラオ店舗のみで有効です。2026年10月31日までにご利用ください。"
+
+msgid "Staff Redeem"
+msgstr "店舗引き換え"
 
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "X のプレゼント投稿を引用し、Firefly と Orb をメンションして、2つ以上のSNSにも投稿してください。"
@@ -31,6 +40,9 @@ msgstr "終了"
 msgid "Drawn"
 msgstr "抽選済み"
 
+msgid "Already Redeemed"
+msgstr "引き換え済み"
+
 msgid "Progress: {progressPct}% complete"
 msgstr "進捗: {progressPct}% 完了"
 
@@ -39,6 +51,9 @@ msgstr "ソーシャルクエストを完了"
 
 msgid "QUEST GUIDE"
 msgstr "クエストガイド"
+
+msgid "Sign in to X →"
+msgstr "X にサインイン →"
 
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
@@ -53,14 +68,18 @@ msgstr "Token2049 シンガポール開催期間中、簡単なソーシャル�
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "対象店舗："
 
-msgid "Vouchers pending draw"
-msgstr "抽選待ちのバウチャー"
-
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Firefly アカウントごとに SG${prizeAmount} バウチャー抽選への参加資格が 1 回付与されます。重複・自動・不正な応募は失格となります。"
 
+#. placeholder {0}: code.toUpperCase()
+msgid "Code: {0}"
+msgstr "コード: {0}"
+
 msgid "Community"
 msgstr "コミュニティ"
+
+msgid "Redeemed at"
+msgstr "引き換え日時"
 
 msgid "save qr code →"
 msgstr "QRコードを保存 →"
@@ -79,20 +98,30 @@ msgstr "ソーシャルクエストを完了して資格を確認"
 msgid "Register"
 msgstr "登録する"
 
+#. placeholder {0}: round.voucherCount
+msgid "{0} vouchers to share"
+msgstr "配布予定 {0} 枚"
+
 msgid "Locked"
 msgstr "ロック中"
 
 msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
 msgstr "SNSでイベントをリポストし、公式チャンネルをフォローし、コメントしてコミュニティを盛り上げよう"
 
-msgid "Eligibility pending"
-msgstr "資格有効化待ち"
+msgid "Amount"
+msgstr "金額"
+
+msgid "Valid Voucher — {prizeLabel}"
+msgstr "有効なバウチャー — {prizeLabel}"
 
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Web3 ホットポットプレゼント企画 - ハイディーラオ シンガポール コミックアート"
 
 msgid "Complete it →"
 msgstr "今すぐ完了 →"
+
+msgid "Confirming…"
+msgstr "確認中…"
 
 msgid "Social"
 msgstr "ソーシャル"
@@ -109,6 +138,9 @@ msgstr "シンガポールの指定ハイディーラオ店舗（<0>MBS、Bugis+
 msgid "Followed {0}/{1}"
 msgstr "フォロー済み {0}/{1}"
 
+msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
+msgstr "スタッフのみ引き換え可能。自己引き換えは無効になります。"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -118,6 +150,16 @@ msgstr "応募は先着順ではなく、3回に分けてランダムに抽選�
 msgid "Follow Us"
 msgstr "フォローする"
 
+#. placeholder {0}: round.unlockLabel
+msgid "Unlocks on {0}"
+msgstr "{0} に解除"
+
+msgid "Confirm Redeem"
+msgstr "引き換えを確定"
+
+msgid "Store"
+msgstr "店舗"
+
 msgid "HOURS"
 msgstr "時間"
 
@@ -126,6 +168,9 @@ msgstr "分"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 シンガポール限定イベント"
+
+msgid "Select store (required)"
+msgstr "店舗を選択（必須）"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "イベントは3ラウンドに分けて進行し、すべての参加者にホットポットを楽しむチャンスがあります"
@@ -162,6 +207,9 @@ msgstr "利用可能"
 msgid "Redeemed{0}. Code: {1}"
 msgstr "利用済み{0}。コード: {1}"
 
+msgid "Checking voucher…"
+msgstr "バウチャーを確認中…"
+
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Firefly アカウントで登録またはログインして、シンガポールの限定オフラインイベントに参加しよう。"
 
@@ -179,6 +227,9 @@ msgstr "秒"
 
 msgid "My Voucher"
 msgstr "マイクーポン"
+
+msgid "Invalid Voucher Code"
+msgstr "無効なバウチャーコード"
 
 msgid "Reply to the X giveaway post with a link to your Firefly profile."
 msgstr "X のプレゼント投稿に、あなたの Firefly プロフィールへのリンクを添えて返信してください。"
@@ -225,3 +276,9 @@ msgstr "利用可能金額"
 
 msgid "Completed ✓"
 msgstr "完了 ✓"
+
+msgid "Did not win"
+msgstr "未当選"
+
+msgid "Redeem now →"
+msgstr "今すぐ引き換え →"

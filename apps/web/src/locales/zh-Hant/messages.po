@@ -495,6 +495,9 @@ msgstr "盈虧"
 msgid "Failed to follow {handleOrEnsOrAddress} on Firefly."
 msgstr "無法在 Firefly 上追蹤 {handleOrEnsOrAddress}。"
 
+msgid "Failed to follow @{handle} on X."
+msgstr "在 X 上追蹤 @{handle} 失敗。"
+
 msgid "Comment on X always"
 msgstr "始終在 X 上留言"
 
@@ -3487,6 +3490,9 @@ msgstr "向左滾動分類"
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
 msgstr "你確認要隱藏 /{0} 嗎？"
+
+msgid "Failed to open the X post. Please try again."
+msgstr "無法開啟該 X 貼文，請再試一次。"
 
 msgid "No profile found"
 msgstr "找不到個人檔案"

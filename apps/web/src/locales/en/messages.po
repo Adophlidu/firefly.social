@@ -498,6 +498,9 @@ msgstr "Profit/Loss"
 msgid "Failed to follow {handleOrEnsOrAddress} on Firefly."
 msgstr "Failed to follow {handleOrEnsOrAddress} on Firefly."
 
+msgid "Failed to follow @{handle} on X."
+msgstr "Failed to follow @{handle} on X."
+
 msgid "Comment on X always"
 msgstr "Comment on X always"
 
@@ -3509,6 +3512,9 @@ msgstr "Scroll categories left"
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
 msgstr "Confirm you want to mute /{0}?"
+
+msgid "Failed to open the X post. Please try again."
+msgstr "Failed to open the X post. Please try again."
 
 msgid "No profile found"
 msgstr "No profile found"
