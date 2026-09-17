@@ -25,7 +25,7 @@ function getRequest() {
     return {
         url,
         init,
-        body: JSON.parse(String(init.body)) as {
+        body: JSON.parse(init.body as string) as {
             operationName: string;
             variables: Record<string, unknown>;
             query: string;
@@ -131,6 +131,36 @@ describe('lensProfileApi', () => {
         expect((mocks.fetchJson.mock.calls[1]?.[1] as RequestInit).headers).toEqual({
             'X-Access-Token': 'fresh-token',
         });
+    });
+
+    it('shares one refresh across concurrent authenticated requests', async () => {
+        const account = { address: '0x1234' };
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'expired-token' });
+        mocks.retryOnAutoRefreshError.mockResolvedValue({ accessToken: 'fresh-token' });
+        mocks.fetchJson.mockImplementation((_url: string, init: RequestInit) => {
+            if ((init.headers as Record<string, string>)['X-Access-Token'] === 'fresh-token') {
+                return Promise.resolve({ data: { account } });
+            }
+            return Promise.resolve({ errors: [{ message: 'Expired', extensions: { code: 'UNAUTHENTICATED' } }] });
+        });
+
+        await expect(
+            Promise.all([fetchLensAccount({ address: '0x1234' }), fetchLensAccount({ address: '0x5678' })]),
+        ).resolves.toEqual([account, account]);
+
+        expect(mocks.retryOnAutoRefreshError).toHaveBeenCalledTimes(1);
+        expect(mocks.fetchJson).toHaveBeenCalledTimes(4);
+    });
+
+    it('surfaces the authentication error when refresh fails', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'expired-token' });
+        mocks.retryOnAutoRefreshError.mockResolvedValue(null);
+        mocks.fetchJson.mockResolvedValue({
+            errors: [{ message: 'Expired', extensions: { code: 'UNAUTHENTICATED' } }],
+        });
+
+        await expect(fetchLensAccount({ address: '0x1234' })).rejects.toThrow('Expired');
+        expect(mocks.fetchJson).toHaveBeenCalledTimes(1);
     });
 
     it('surfaces Lens GraphQL errors', async () => {

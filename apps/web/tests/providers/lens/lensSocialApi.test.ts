@@ -2,21 +2,16 @@ import { RestrictionType } from '@dimensiondev/enums';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
-    bookmarkLensPostViaSocialApi,
     commentLensPostViaSocialApi,
     followLensProfileViaSocialApi,
-    getLensProfileFriendshipViaSocialApi,
     mirrorLensPostViaSocialApi,
+    muteLensProfileViaSocialApi,
     publishLensPostViaSocialApi,
     quoteLensPostViaSocialApi,
     reportLensProfileViaSocialApi,
-    muteLensProfileViaSocialApi,
-    unmuteLensProfileViaSocialApi,
     unfollowLensProfileViaSocialApi,
-    unbookmarkLensPostViaSocialApi,
     unmirrorLensPostViaSocialApi,
-    unlikeLensPostViaSocialApi,
-    likeLensPostViaSocialApi,
+    unmuteLensProfileViaSocialApi,
     updateLensProfileViaSocialApi,
 } from '#/providers/lens/lensSocialApi.js';
 
@@ -58,7 +53,7 @@ describe('lensSocialApi', () => {
             'Content-Type': 'application/json',
             'X-Platform-Token': btoa(JSON.stringify({ accessToken: 'lens-access-token' })),
         });
-        expect(JSON.parse(String(init.body))).toEqual({
+        expect(JSON.parse(init.body as string)).toEqual({
             content: 'lens://metadata',
             feed: '0x1234567890123456789012345678901234567890',
             rules: {
@@ -86,28 +81,6 @@ describe('lensSocialApi', () => {
         expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/quote');
 
         await expect(quoteLensPostViaSocialApi('post-2', 'intro')).rejects.toThrow('Lens rejected post');
-    });
-
-    it('uses the social-api action routes for like and bookmark toggles', async () => {
-        fetchMock
-            .mockReset()
-            .mockImplementation(() =>
-                Promise.resolve(
-                    new Response(JSON.stringify({ success: true, data: { liked: true } }), { status: 200 }),
-                ),
-            );
-
-        await likeLensPostViaSocialApi('post/1');
-        await unlikeLensPostViaSocialApi('post/1');
-        await bookmarkLensPostViaSocialApi('post/1');
-        await unbookmarkLensPostViaSocialApi('post/1');
-
-        expect(fetchMock.mock.calls.map(([url, init]) => [url, init.method])).toEqual([
-            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/like', 'POST'],
-            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/like', 'DELETE'],
-            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/bookmark', 'POST'],
-            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/bookmark', 'DELETE'],
-        ]);
     });
 
     it('uses the mirror route and returns the created repost id', async () => {
@@ -184,27 +157,6 @@ describe('lensSocialApi', () => {
         await expect(unmuteLensProfileViaSocialApi('0xprofile')).rejects.toThrow('failed to unmute');
     });
 
-    it('reads profile friendship through social-api', async () => {
-        fetchMock.mockReset().mockResolvedValue(
-            new Response(
-                JSON.stringify({
-                    success: true,
-                    data: { isFollowing: true, isFollowedBack: false },
-                }),
-                { status: 200 },
-            ),
-        );
-
-        await expect(getLensProfileFriendshipViaSocialApi('profile/1')).resolves.toEqual({
-            isFollowing: true,
-            isFollowedBack: false,
-        });
-        expect(fetchMock.mock.calls[0]?.[0]).toBe(
-            'https://firefly-graph.r2d2.to/v1/profiles/lens/profile%2F1/friendship',
-        );
-        expect(fetchMock.mock.calls[0]?.[1].method).toBeUndefined();
-    });
-
     it('updates Lens profile metadata through social-api', async () => {
         fetchMock
             .mockReset()
@@ -217,6 +169,6 @@ describe('lensSocialApi', () => {
         const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
         expect(url).toBe('https://firefly-graph.r2d2.to/v1/profiles/lens/me');
         expect(init.method).toBe('PUT');
-        expect(JSON.parse(String(init.body))).toEqual({ displayName: 'Leif', bio: 'Builder' });
+        expect(JSON.parse(init.body as string)).toEqual({ displayName: 'Leif', bio: 'Builder' });
     });
 });

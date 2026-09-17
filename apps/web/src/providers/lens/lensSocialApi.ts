@@ -18,10 +18,6 @@ interface LensSocialApiResponse {
     success: boolean;
     data?: {
         postId?: string;
-        liked?: boolean;
-        unliked?: boolean;
-        bookmarked?: boolean;
-        unbookmarked?: boolean;
         mirrored?: boolean;
         followed?: boolean;
         unfollowed?: boolean;
@@ -128,35 +124,6 @@ async function requestLensProfileAction(
     return payload.data;
 }
 
-async function getLensProfileFriendship(
-    profileId: string,
-): Promise<{ isFollowing: boolean; isFollowedBack: boolean } | null> {
-    const session = await getValidLensSession();
-    const response = await fetch(
-        `${SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/friendship`,
-        {
-            headers: {
-                'X-Platform-Token': encodePlatformToken(session.token),
-            },
-        },
-        { noStrictOK: true },
-    );
-
-    const payload = (await response.json()) as LensSocialApiResponse & {
-        data?: { isFollowing?: boolean; isFollowedBack?: boolean };
-    };
-    if (!response.ok || !payload.success) {
-        throw new Error(payload.error?.message || `Lens Social API request failed (${response.status})`);
-    }
-
-    return payload.data
-        ? {
-              isFollowing: payload.data.isFollowing === true,
-              isFollowedBack: payload.data.isFollowedBack === true,
-          }
-        : null;
-}
-
 export function publishLensPostViaSocialApi(
     contentUri: string,
     restrictions?: RestrictionType[],
@@ -188,24 +155,6 @@ export function quoteLensPostViaSocialApi(
     });
 }
 
-export async function likeLensPostViaSocialApi(postId: string): Promise<void> {
-    await requestLensPostAction(`/${encodeURIComponent(postId)}/like`, 'POST');
-}
-
-export async function unlikeLensPostViaSocialApi(postId: string): Promise<void> {
-    await requestLensPostAction(`/${encodeURIComponent(postId)}/like`, 'DELETE');
-}
-
-export async function bookmarkLensPostViaSocialApi(postId: string): Promise<boolean> {
-    await requestLensPostAction(`/${encodeURIComponent(postId)}/bookmark`, 'POST');
-    return true;
-}
-
-export async function unbookmarkLensPostViaSocialApi(postId: string): Promise<boolean> {
-    await requestLensPostAction(`/${encodeURIComponent(postId)}/bookmark`, 'DELETE');
-    return true;
-}
-
 export async function mirrorLensPostViaSocialApi(postId: string): Promise<string> {
     const data = await requestLensPostAction(`/${encodeURIComponent(postId)}/mirror`, 'POST');
     return data?.postId ?? postId;
@@ -218,12 +167,6 @@ export async function unmirrorLensPostViaSocialApi(postId: string): Promise<void
 export async function followLensProfileViaSocialApi(profileId: string): Promise<boolean> {
     const data = await requestLensProfileAction(profileId, 'follow', 'POST');
     return data?.followed ?? true;
-}
-
-export function getLensProfileFriendshipViaSocialApi(
-    profileId: string,
-): Promise<{ isFollowing: boolean; isFollowedBack: boolean } | null> {
-    return getLensProfileFriendship(profileId);
 }
 
 export async function unfollowLensProfileViaSocialApi(profileId: string): Promise<boolean> {

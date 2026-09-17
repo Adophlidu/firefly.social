@@ -1,5 +1,5 @@
-import { likeLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { addLensPostReaction } from '#/providers/lens/lensPostInteractionApi.js';
 
 export async function likeLensPost(postId: string): Promise<void> {
-    await likeLensPostViaSocialApi(postId);
+    await addLensPostReaction(postId);
 }

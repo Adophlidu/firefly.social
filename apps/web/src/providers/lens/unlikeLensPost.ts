@@ -1,5 +1,5 @@
-import { unlikeLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { undoLensPostReaction } from '#/providers/lens/lensPostInteractionApi.js';
 
 export async function unlikeLensPost(postId: string): Promise<void> {
-    await unlikeLensPostViaSocialApi(postId);
+    await undoLensPostReaction(postId);
 }

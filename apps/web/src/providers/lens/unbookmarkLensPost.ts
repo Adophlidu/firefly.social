@@ -1,5 +1,6 @@
-import { unbookmarkLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { undoLensPostBookmark } from '#/providers/lens/lensPostInteractionApi.js';
 
 export async function unbookmarkLensPost(postId: string): Promise<boolean> {
-    return unbookmarkLensPostViaSocialApi(postId);
+    await undoLensPostBookmark(postId);
+    return true;
 }

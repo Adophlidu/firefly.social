@@ -1,5 +1,6 @@
-import { bookmarkLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { addLensPostBookmark } from '#/providers/lens/lensPostInteractionApi.js';
 
 export async function bookmarkLensPost(postId: string): Promise<boolean> {
-    return bookmarkLensPostViaSocialApi(postId);
+    await addLensPostBookmark(postId);
+    return true;
 }
