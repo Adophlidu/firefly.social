@@ -42,9 +42,7 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     // identity that's already known here.
     const socialProfileUrl = isSocialSource(source) && handle ? RouteResolver.profile({ source, handle }) : '';
     const profileUrl = socialProfileUrl
-        ? walletAddress
-            ? appendPredictionsWalletRedirect(socialProfileUrl, walletAddress)
-            : socialProfileUrl
+        ? appendPredictionsWalletRedirect(socialProfileUrl)
         : walletAddress
           ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
           : '';

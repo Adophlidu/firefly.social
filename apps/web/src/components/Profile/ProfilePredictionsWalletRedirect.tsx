@@ -7,23 +7,23 @@ import { useContext, useEffect } from 'react';
 import { ProfileContext } from '#/contexts/ProfileContext.js';
 import {
     getPredictionsWalletRedirectUrl,
-    PREDICTIONS_WALLET_REDIRECT_PARAM,
+    PREDICTIONS_REDIRECT_PARAM,
     resolvePredictionsRedirectWalletProfile,
 } from '#/helpers/predictionsWalletRedirect.js';
 
-/** Landed on a trader's social profile from a prediction activity; hop to their wallet's predictions tab once related profiles are in. */
+/** Landed on a trader's social profile from a prediction activity; hop to their first linked wallet's predictions tab once related profiles are in. */
 export function ProfilePredictionsWalletRedirect() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { profiles } = useContext(ProfileContext);
-    const targetWallet = searchParams.get(PREDICTIONS_WALLET_REDIRECT_PARAM);
+    const shouldRedirect = searchParams.get(PREDICTIONS_REDIRECT_PARAM) === '1';
 
     useEffect(() => {
-        if (!targetWallet || !profiles.length) return;
-        const walletProfile = resolvePredictionsRedirectWalletProfile(profiles, targetWallet);
+        if (!shouldRedirect || !profiles.length) return;
+        const walletProfile = resolvePredictionsRedirectWalletProfile(profiles);
         if (!walletProfile) return;
         router.replace(getPredictionsWalletRedirectUrl(walletProfile));
-    }, [targetWallet, profiles, router]);
+    }, [shouldRedirect, profiles, router]);
 
     return null;
 }

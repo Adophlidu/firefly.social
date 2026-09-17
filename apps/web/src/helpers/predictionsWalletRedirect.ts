@@ -5,24 +5,18 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import type { FireflyProfile } from '#/providers/types/Firefly.js';
 
 /**
- * Carries the wallet address that triggered a prediction activity across the jump to the
- * trader's linked social profile, so the profile page can land on that wallet's predictions
- * tab once its related profiles are loaded.
+ * Marks the jump to a trader's linked social profile as coming from a prediction activity, so
+ * the profile page knows to land on a wallet's predictions tab once its related profiles load.
  */
-export const PREDICTIONS_WALLET_REDIRECT_PARAM = 'predictionsWallet';
+export const PREDICTIONS_REDIRECT_PARAM = 'predictionsRedirect';
 
-export function appendPredictionsWalletRedirect(url: string, walletAddress: string) {
-    return urlcat(url, { [PREDICTIONS_WALLET_REDIRECT_PARAM]: walletAddress });
+export function appendPredictionsWalletRedirect(url: string) {
+    return urlcat(url, { [PREDICTIONS_REDIRECT_PARAM]: 1 });
 }
 
-/** Prefers the wallet that produced the activity; falls back to the account's default wallet. */
-export function resolvePredictionsRedirectWalletProfile(profiles: FireflyProfile[], targetWallet: string) {
-    const walletProfiles = profiles.filter((profile) => profile.identity.source === Source.Wallet);
-    return (
-        walletProfiles.find((profile) => profile.identity.id.toLowerCase() === targetWallet.toLowerCase()) ??
-        walletProfiles.find((profile) => profile.isDefault) ??
-        walletProfiles[0]
-    );
+/** Predictions only exist on a wallet profile, so land on the account's first linked wallet. */
+export function resolvePredictionsRedirectWalletProfile(profiles: FireflyProfile[]) {
+    return profiles.find((profile) => profile.identity.source === Source.Wallet);
 }
 
 export function getPredictionsWalletRedirectUrl(profile: FireflyProfile) {
