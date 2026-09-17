@@ -28,8 +28,6 @@ interface HotpotDataValue {
     isLoggedIn: boolean;
     loading: boolean;
     actionPending: boolean;
-    lastError: string | null;
-    clearError: () => void;
     requireLogin: () => boolean;
     refresh: (options?: { silent?: boolean }) => Promise<void>;
     register: () => Promise<boolean>;
@@ -44,12 +42,6 @@ export function useHotpotData(): HotpotDataValue {
     return context;
 }
 
-function errorMessage(error: unknown): string {
-    if (error instanceof HotpotApiError) return error.messages[0] ?? error.message;
-    if (error instanceof Error) return error.message;
-    return 'Something went wrong';
-}
-
 export function HotpotDataProvider({ children }: PropsWithChildren) {
     const accessToken = useFireflyAccessToken(fireflyAuthClient);
     const isLoggedIn = Boolean(accessToken);
@@ -60,9 +52,6 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
     const [winners, setWinners] = useState<HotpotWinner[]>([]);
     const [loading, setLoading] = useState(true);
     const [actionPending, setActionPending] = useState(false);
-    const [lastError, setLastError] = useState<string | null>(null);
-
-    const clearError = useCallback(() => setLastError(null), []);
 
     const requireLogin = useCallback(() => {
         if (isLoggedIn) return true;
@@ -71,10 +60,7 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
     }, [isLoggedIn]);
 
     const refresh = useCallback(async (options?: { silent?: boolean }) => {
-        if (!options?.silent) {
-            setLoading(true);
-            setLastError(null);
-        }
+        if (!options?.silent) setLoading(true);
 
         try {
             const [nextActivity, nextWinners] = await Promise.all([getActivity(), getWinners()]);
@@ -96,8 +82,6 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             if (error instanceof HotpotApiError && error.code === 401) {
                 setMe(null);
                 setTasks([]);
-            } else if (!options?.silent) {
-                setLastError(errorMessage(error));
             }
         } finally {
             if (!options?.silent) setLoading(false);
@@ -121,7 +105,6 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
     const register = useCallback(async () => {
         if (!requireLogin()) return false;
         setActionPending(true);
-        setLastError(null);
 
         try {
             await registerActivity();
@@ -135,7 +118,6 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
                 setMe(nextMe);
                 return true;
             }
-            setLastError(errorMessage(error));
             return false;
         } finally {
             setActionPending(false);
@@ -146,7 +128,6 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
         async (taskName: TaskName) => {
             if (!requireLogin()) return false;
             setActionPending(true);
-            setLastError(null);
 
             try {
                 await claimTask(taskName);
@@ -154,8 +135,7 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
                 setMe(nextMe);
                 setTasks(nextTasks.tasks);
                 return true;
-            } catch (error) {
-                setLastError(errorMessage(error));
+            } catch {
                 return false;
             } finally {
                 setActionPending(false);
@@ -173,28 +153,12 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             isLoggedIn,
             loading,
             actionPending,
-            lastError,
-            clearError,
             requireLogin,
             refresh,
             register,
             claim,
         }),
-        [
-            activity,
-            me,
-            tasks,
-            winners,
-            isLoggedIn,
-            loading,
-            actionPending,
-            lastError,
-            clearError,
-            requireLogin,
-            refresh,
-            register,
-            claim,
-        ],
+        [activity, me, tasks, winners, isLoggedIn, loading, actionPending, requireLogin, refresh, register, claim],
     );
 
     return <HotpotDataContext value={value}>{children}</HotpotDataContext>;

@@ -237,8 +237,7 @@ function QuestRow({
 }
 
 export const Quests = memo(function Quests() {
-    const { me, tasks, activity, actionPending, claim, requireLogin, register, isLoggedIn, lastError, clearError } =
-        useHotpotData();
+    const { me, tasks, activity, actionPending, claim, requireLogin, register, isLoggedIn } = useHotpotData();
     const [openedTasks, setOpenedTasks] = useState<Partial<Record<TaskName, boolean>>>({});
 
     const claimedCount = me?.claimed_task_count ?? tasks.filter((task) => task.status === 'claimed').length;
@@ -275,19 +274,6 @@ export const Quests = memo(function Quests() {
             <h2 className="font-rise text-brand-cream comic-stroke text-center text-5xl leading-[60px] sm:text-[70px] sm:leading-[70px]">
                 SOCIAL QUESTS
             </h2>
-
-            {lastError ? (
-                <div className="bg-brand-cream comic-border-thick mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-xl px-4 py-3">
-                    <p className="font-fredoka text-brand-deepred text-sm font-semibold">{lastError}</p>
-                    <button
-                        className="font-mono text-xs font-bold text-gray-600 underline"
-                        onClick={clearError}
-                        type="button"
-                    >
-                        <Trans>Dismiss</Trans>
-                    </button>
-                </div>
-            ) : null}
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <div className="bg-brand-parchment comic-border-thick shadow-comic-lg space-y-3 rounded-[20px] p-[22px] sm:space-y-4 sm:rounded-3xl sm:p-8 lg:col-span-2">

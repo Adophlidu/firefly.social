@@ -1,8 +1,11 @@
-import { FIREFLY_ROOT_URL } from '@dimensiondev/constants/static';
+import { FIREFLY_ROOT_URL_DEV } from '@dimensiondev/constants/static';
 
 import { getAuthHeaders } from '#/lib/auth.js';
 
 export const HOTPOT_ACTIVITY_NAME = 't2049_hotpot_2026';
+
+/** Activity is provisioned on api-dev first; prod returns 2620 until backend ships it. */
+const HOTPOT_API_ROOT = FIREFLY_ROOT_URL_DEV;
 
 export type ActivityStatus = 'upcoming' | 'ongoing' | 'ended';
 export type MeStatus = 'not_registered' | 'registered' | 'eligible' | 'won' | 'ended';
@@ -128,7 +131,7 @@ async function request<T>(path: string, init?: RequestInit & { auth?: boolean })
         }
     }
 
-    const response = await fetch(`${FIREFLY_ROOT_URL}${path}`, {
+    const response = await fetch(`${HOTPOT_API_ROOT}${path}`, {
         ...rest,
         headers,
     });
