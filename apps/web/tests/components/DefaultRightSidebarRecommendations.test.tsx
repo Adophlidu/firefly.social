@@ -14,14 +14,16 @@ const { advertisement, calendar, sidebarState, suggestedChannels, suggestedFollo
     suggestedChannels: vi.fn(),
     suggestedFollows: vi.fn(),
     sidebarState: {
-        isDesktop: false,
+        viewportWidth: 820,
         isLogin: false,
         profilesReady: true,
         segments: ['posts'] as string[],
     },
 }));
 
-vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsLarge: () => sidebarState.isDesktop }));
+vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
+    useMediaQuery: (query: string) => sidebarState.viewportWidth >= Number(query.match(/min-width: (\d+)px/)?.[1]),
+}));
 vi.mock('next/navigation.js', () => ({ useSelectedLayoutSegments: () => sidebarState.segments }));
 vi.mock('#/hooks/useIsLogin.js', () => ({ useIsLogin: () => sidebarState.isLogin }));
 vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
@@ -65,7 +67,7 @@ function sectionTitles(container: HTMLElement) {
 
 describe('DefaultRightSidebarRecommendations', () => {
     beforeEach(() => {
-        sidebarState.isDesktop = false;
+        sidebarState.viewportWidth = 820;
         sidebarState.isLogin = false;
         sidebarState.profilesReady = true;
         sidebarState.segments = ['posts'];
@@ -88,8 +90,8 @@ describe('DefaultRightSidebarRecommendations', () => {
 
         for (const segments of [['posts'], ['(discover)']]) {
             for (const session of unresolvedSessions) {
-                for (const isDesktop of [false, true]) {
-                    Object.assign(sidebarState, session, { segments, isDesktop });
+                for (const viewportWidth of [820, 1024, 1280]) {
+                    Object.assign(sidebarState, session, { segments, viewportWidth });
                     const { container } = render(<DefaultRightSidebarRecommendations />);
                     markups.add(`${segments[0]}:${container.innerHTML}`);
                     cleanup();
@@ -97,13 +99,13 @@ describe('DefaultRightSidebarRecommendations', () => {
             }
         }
 
-        // One markup per route, shared by all 4 breakpoint/login combinations of that route.
+        // One markup per route, shared by every breakpoint/login combination of that route.
         expect(markups.size).toBe(2);
     });
 
     test('reserves the suggestion heights behind the session hint while the session is unknown', () => {
         sidebarState.profilesReady = false;
-        sidebarState.isDesktop = true;
+        sidebarState.viewportWidth = 1280;
         sidebarState.isLogin = true;
 
         const { container } = render(<DefaultRightSidebarRecommendations />);
@@ -117,7 +119,7 @@ describe('DefaultRightSidebarRecommendations', () => {
 
     test('reserves the calendar section behind the session hint on discover routes', () => {
         sidebarState.profilesReady = false;
-        sidebarState.isDesktop = true;
+        sidebarState.viewportWidth = 1280;
         sidebarState.segments = ['(discover)'];
 
         const { container } = render(<DefaultRightSidebarRecommendations />);
@@ -128,8 +130,8 @@ describe('DefaultRightSidebarRecommendations', () => {
         expect(calendar).not.toHaveBeenCalled();
     });
 
-    test('mounts the suggestions for a signed-in desktop visitor', () => {
-        sidebarState.isDesktop = true;
+    test.each([1024, 1180, 1280])('mounts the suggestions for a signed-in visitor at %ipx', (width) => {
+        sidebarState.viewportWidth = width;
         sidebarState.isLogin = true;
 
         const { container } = render(<DefaultRightSidebarRecommendations />);
@@ -141,8 +143,8 @@ describe('DefaultRightSidebarRecommendations', () => {
         expect(container.querySelector('[data-session-only]')).toBeNull();
     });
 
-    test('mounts the calendar instead of the suggestions on discover routes', () => {
-        sidebarState.isDesktop = true;
+    test.each([1024, 1280])('mounts the calendar instead of the suggestions on discover routes at %ipx', (width) => {
+        sidebarState.viewportWidth = width;
         sidebarState.isLogin = true;
         sidebarState.segments = ['(discover)'];
 
@@ -155,7 +157,7 @@ describe('DefaultRightSidebarRecommendations', () => {
     });
 
     test('keeps only the advertisement once the visitor is known to be signed out', () => {
-        sidebarState.isDesktop = true;
+        sidebarState.viewportWidth = 1280;
 
         const { container } = render(<DefaultRightSidebarRecommendations />);
 
@@ -168,7 +170,7 @@ describe('DefaultRightSidebarRecommendations', () => {
     });
 
     test('keeps only the advertisement on discover routes once the visitor is known to be signed out', () => {
-        sidebarState.isDesktop = true;
+        sidebarState.viewportWidth = 1280;
         sidebarState.segments = ['(discover)'];
 
         const { container } = render(<DefaultRightSidebarRecommendations />);
@@ -177,7 +179,8 @@ describe('DefaultRightSidebarRecommendations', () => {
         expect(calendar).not.toHaveBeenCalled();
     });
 
-    test('does not mount request-heavy content below the desktop breakpoint', () => {
+    test.each([390, 820, 1023])('does not mount request-heavy content at %ipx', (width) => {
+        sidebarState.viewportWidth = width;
         sidebarState.isLogin = true;
 
         const { container } = render(<DefaultRightSidebarRecommendations />);
@@ -186,7 +189,7 @@ describe('DefaultRightSidebarRecommendations', () => {
         expect(calendar).not.toHaveBeenCalled();
         expect(suggestedChannels).not.toHaveBeenCalled();
         expect(suggestedFollows).not.toHaveBeenCalled();
-        // The aside is `display: none` below `lg`, so dropping the slot entirely is invisible.
+        // The aside is hidden below 1024px, so dropping the slot entirely is invisible.
         expect(sectionTitles(container)).toEqual(['Advertisement']);
     });
 });

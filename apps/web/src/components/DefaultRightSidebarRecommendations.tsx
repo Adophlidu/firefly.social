@@ -1,6 +1,6 @@
 'use client';
 
-import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
@@ -24,22 +24,21 @@ const suggestionsSkeleton = (
 );
 
 export const DefaultRightSidebarRecommendations = memo(function DefaultRightSidebarRecommendations() {
-    // The aside is `hidden lg:flex`, so below the desktop breakpoint we keep the skeletons to avoid
-    // fetching ads, suggestions and events nobody sees. The breakpoint must not change the structure
-    // though: it is `false` until the client mounts, and a structural difference would shift the layout.
-    const isDesktop = useIsLarge();
+    // Match the aside's 1024px breakpoint so visible tablet sidebars load their content too.
+    // Keep the same skeleton structure until hydration to avoid shifting the layout.
+    const isSidebarVisible = useMediaQuery('(min-width: 1024px)');
     const isLogin = useIsLogin();
 
     // Folding the breakpoint into the slot's own session flag keeps one source of truth for both:
     // the slot renders `pending` until the persisted profiles are ready whatever this says, so the
-    // SSR markup is unchanged, and afterwards a non-desktop visitor simply gets nothing — the aside
+    // SSR markup is unchanged, and afterwards a narrow-screen visitor simply gets nothing — the aside
     // is `display: none` there, so there is no height left to reserve.
-    const signedIn = isLogin && isDesktop;
+    const signedIn = isLogin && isSidebarVisible;
 
     return (
         <>
             <Section title="Advertisement" className="first:mt-4">
-                {isDesktop ? <HomeAdvertisement /> : <AdvertisementSkeleton />}
+                {isSidebarVisible ? <HomeAdvertisement /> : <AdvertisementSkeleton />}
             </Section>
             <WithinDiscover
                 otherwise={
