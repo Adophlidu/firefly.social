@@ -10,9 +10,9 @@ import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { getFollowingTransactions } from '#/components/Transactions/getTransactions.js';
 import { getTransactionsItemContent } from '#/components/Transactions/getTransactionsItemContent.js';
+import { mergeSortedTransactionsPages } from '#/components/Transactions/mergeSortedTransactionsPages.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
-import { isRenderableTransactionsItem } from '#/helpers/isRenderableTransactionsItem.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import type { TransactionsItem } from '#/providers/types/Firefly.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -47,12 +47,7 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
                 );
             },
         })),
-        (data) => {
-            return data.pages
-                .flatMap((page) => page.data)
-                .filter(isRenderableTransactionsItem)
-                .sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
-        },
+        (data) => mergeSortedTransactionsPages(data.pages),
         { gcTime: 10 * 60 * 1000, staleTime: 10 * 60 * 1000 },
     );
 
