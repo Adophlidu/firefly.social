@@ -1,24 +1,16 @@
-import { type RestrictionType, Source } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 
 import { SOCIAL_API_URL } from '#/constants/socialApi.js';
 import { fetch } from '#/helpers/fetch.js';
 import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
 import { ensureLensSessionIsValid } from '#/providers/lens/ensureLensSessionIsValid.js';
-import { formatLensPostRules } from '#/providers/lens/formatLensPostRules.js';
 import type { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import type { ProfileEditable } from '#/providers/types/SocialMedia.js';
 
-interface LensSocialApiPostOptions {
-    feed?: string;
-    rules?: ReturnType<typeof formatLensPostRules>;
-}
-
 interface LensSocialApiResponse {
     success: boolean;
     data?: {
-        postId?: string;
-        mirrored?: boolean;
         blocked?: boolean;
         unblocked?: boolean;
         updated?: boolean;
@@ -38,58 +30,6 @@ async function getValidLensSession(): Promise<LensSession> {
         await lensSessionHolder.resumeSession(validSession);
     }
     return validSession;
-}
-
-async function createLensPost(
-    path: string,
-    content: string,
-    options: LensSocialApiPostOptions = {},
-): Promise<{ postId: string }> {
-    const session = await getValidLensSession();
-    const response = await fetch(
-        `${SOCIAL_API_URL}/v1/posts/lens${path}`,
-        {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Platform-Token': encodePlatformToken(session.token),
-            },
-            body: JSON.stringify({
-                content,
-                ...(options.feed ? { feed: options.feed } : {}),
-                ...(options.rules ? { rules: options.rules } : {}),
-            }),
-        },
-        { noStrictOK: true },
-    );
-
-    const payload = (await response.json()) as LensSocialApiResponse;
-    if (!response.ok || !payload.success || !payload.data?.postId) {
-        throw new Error(payload.error?.message || `Lens Social API request failed (${response.status})`);
-    }
-
-    return { postId: payload.data.postId };
-}
-
-async function requestLensPostAction(path: string, method: 'DELETE' | 'POST'): Promise<LensSocialApiResponse['data']> {
-    const session = await getValidLensSession();
-    const response = await fetch(
-        `${SOCIAL_API_URL}/v1/posts/lens${path}`,
-        {
-            method,
-            headers: {
-                'X-Platform-Token': encodePlatformToken(session.token),
-            },
-        },
-        { noStrictOK: true },
-    );
-
-    const payload = (await response.json()) as LensSocialApiResponse;
-    if (!response.ok || !payload.success) {
-        throw new Error(payload.error?.message || `Lens Social API request failed (${response.status})`);
-    }
-
-    return payload.data;
 }
 
 async function requestLensBlockAction(
@@ -114,46 +54,6 @@ async function requestLensBlockAction(
     }
 
     return payload.data;
-}
-
-export function publishLensPostViaSocialApi(
-    contentUri: string,
-    restrictions?: RestrictionType[],
-    feed?: string,
-): Promise<{ postId: string }> {
-    return createLensPost('', contentUri, {
-        feed,
-        rules: formatLensPostRules(restrictions),
-    });
-}
-
-export function commentLensPostViaSocialApi(
-    postId: string,
-    content: string,
-    feed?: string,
-): Promise<{ postId: string }> {
-    return createLensPost(`/${encodeURIComponent(postId)}/comment`, content, { feed });
-}
-
-export function quoteLensPostViaSocialApi(
-    postId: string,
-    content: string,
-    restrictions?: RestrictionType[],
-    feed?: string,
-): Promise<{ postId: string }> {
-    return createLensPost(`/${encodeURIComponent(postId)}/quote`, content, {
-        feed,
-        rules: formatLensPostRules(restrictions),
-    });
-}
-
-export async function mirrorLensPostViaSocialApi(postId: string): Promise<string> {
-    const data = await requestLensPostAction(`/${encodeURIComponent(postId)}/mirror`, 'POST');
-    return data?.postId ?? postId;
-}
-
-export async function unmirrorLensPostViaSocialApi(postId: string): Promise<void> {
-    await requestLensPostAction(`/${encodeURIComponent(postId)}/mirror`, 'DELETE');
 }
 
 export async function blockLensProfileViaSocialApi(profileId: string): Promise<boolean> {

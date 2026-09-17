@@ -1,5 +1,5 @@
-import { mirrorLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { repostLensPostDirect } from '#/providers/lens/lensPostActionApi.js';
 
 export async function mirrorLensPost(postId: string): Promise<string> {
-    return mirrorLensPostViaSocialApi(postId);
+    return repostLensPostDirect(postId);
 }

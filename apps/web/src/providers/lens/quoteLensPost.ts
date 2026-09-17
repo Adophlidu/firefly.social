@@ -1,13 +1,15 @@
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
-import { quoteLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { formatLensPostRules } from '#/providers/lens/formatLensPostRules.js';
+import { quoteLensPostDirect } from '#/providers/lens/lensPostActionApi.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function quoteLensPost(postId: string, draftPost: Post): Promise<{ postId: string }> {
-    const intro = draftPost.metadata.content?.content ?? '';
-    return quoteLensPostViaSocialApi(
+    const contentUri = draftPost.metadata.contentURI ?? draftPost.metadata.content?.content;
+    if (!contentUri) throw new Error('No content to publish.');
+    return quoteLensPostDirect(
         postId,
-        intro,
-        draftPost.restrictions,
+        contentUri,
+        formatLensPostRules(draftPost.restrictions),
         draftPost.channel?.id ? safeEvmAddress(draftPost.channel.id) : undefined,
     );
 }

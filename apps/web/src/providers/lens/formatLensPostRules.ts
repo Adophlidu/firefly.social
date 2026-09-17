@@ -1,7 +1,14 @@
 import { RestrictionType } from '@dimensiondev/enums';
-import type { CreatePostRequest } from '@lens-protocol/client';
 
-export function formatLensPostRules(restrictions?: RestrictionType[]): CreatePostRequest['rules'] {
+export interface LensPostRules {
+    required: Array<{
+        followersOnlyRule: {
+            repliesRestricted: boolean;
+        };
+    }>;
+}
+
+export function formatLensPostRules(restrictions?: RestrictionType[]): LensPostRules | undefined {
     const followersOnly = restrictions?.includes(RestrictionType.YouFollower);
     if (!followersOnly) return;
 
