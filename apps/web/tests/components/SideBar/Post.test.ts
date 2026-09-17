@@ -9,9 +9,11 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { Post } from '#/components/SideBar/Post.js';
 
-const { postState, openComposeModal } = vi.hoisted(() => ({
+const { postState, openComposeModal, activateComposeModalOnIdle, cancelIdleActivation } = vi.hoisted(() => ({
     postState: { isLogin: false, profilesReady: true },
     openComposeModal: vi.fn(),
+    cancelIdleActivation: vi.fn(),
+    activateComposeModalOnIdle: vi.fn(() => cancelIdleActivation),
 }));
 
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
@@ -21,6 +23,8 @@ vi.mock('@dimensiondev/ui/Tooltip', () => ({
 }));
 
 vi.mock('#/controllers/openComposeModal.js', () => ({ openComposeModal }));
+
+vi.mock('#/controllers/activateComposeModal.js', () => ({ activateComposeModalOnIdle }));
 
 vi.mock('#/hooks/useCurrentVisitingChannel.js', () => ({
     useCurrentVisitingChannel: () => null,
@@ -39,6 +43,8 @@ vi.mock('#/components/Link.js', () => ({ Link: PassthroughComponent }));
 afterEach(() => {
     cleanup();
     openComposeModal.mockReset();
+    activateComposeModalOnIdle.mockClear();
+    cancelIdleActivation.mockClear();
     postState.isLogin = false;
     postState.profilesReady = true;
 });
@@ -85,6 +91,25 @@ describe('Post', () => {
 
         button.click();
         expect(openComposeModal).not.toHaveBeenCalled();
+    });
+
+    test('warms the composer on idle once signed in and cancels on unmount', () => {
+        postState.isLogin = true;
+
+        const { unmount } = render(createElement(Post));
+        expect(activateComposeModalOnIdle).toHaveBeenCalledTimes(1);
+
+        unmount();
+        expect(cancelIdleActivation).toHaveBeenCalledTimes(1);
+    });
+
+    test('does not warm the composer while the session is pending or signed out', () => {
+        postState.profilesReady = false;
+        render(createElement(Post));
+        cleanup();
+
+        render(createElement(Post));
+        expect(activateComposeModalOnIdle).not.toHaveBeenCalled();
     });
 
     test('renders nothing once the user is known to be logged out', () => {

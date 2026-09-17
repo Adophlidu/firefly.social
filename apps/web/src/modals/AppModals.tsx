@@ -8,8 +8,6 @@ import { CollectArticleModal } from '#/modals/CollectArticleModal/CollectArticle
 import { CollectArticleModalRef } from '#/modals/CollectArticleModal/refs.js';
 import { CollectPostModal } from '#/modals/CollectPostModal/CollectPostModal.js';
 import { CollectPostModalRef } from '#/modals/CollectPostModal/refs.js';
-import { ComposeModal } from '#/modals/ComposeModal/ComposeModal.js';
-import { ComposeModalRef } from '#/modals/ComposeModal/refs.js';
 import { ConfirmLeavingModal } from '#/modals/ConfirmLeavingModal/ConfirmLeavingModal.js';
 import { ConfirmLeavingModalRef } from '#/modals/ConfirmLeavingModal/refs.js';
 import { CreateFireflyAccountGuideModal } from '#/modals/CreateFireflyAccountGuideModal/CreateFireflyAccountGuideModal.js';
@@ -45,8 +43,8 @@ import { VerifiedAddressModal } from '#/modals/VerifiedAddressModal/VerifiedAddr
  * The deferred non-critical modal cluster: split into its own chunk and mounted
  * only after the first open of any modal in it (see `activateAppModals` and the
  * gate in `controllers/dispatchModalEvent.ts`), so the heavy dependencies these
- * modals pull in (red packet / compose / tips / token selector) stay out of the
- * eager bundle. Opens dispatched while unmounted are re-dispatched after the
+ * modals pull in (red packet / tips / token selector) stay out of the eager
+ * bundle. The composer has its own host (`ComposeModals.tsx`). Opens dispatched while unmounted are re-dispatched after the
  * cluster mounts.
  */
 export function AppModals() {
@@ -56,7 +54,6 @@ export function AppModals() {
             <AddWalletModal ref={AddWalletModalRef.register} />
             <CollectArticleModal ref={CollectArticleModalRef.register} />
             <CollectPostModal ref={CollectPostModalRef.register} />
-            <ComposeModal ref={ComposeModalRef.register} />
             <ConfirmLeavingModal ref={ConfirmLeavingModalRef.register} />
             <CreateFireflyAccountGuideModal ref={CreateFireflyAccountGuideModalRef.register} />
             <EditCrossAtModal ref={EditCrossAtModalRef.register} />

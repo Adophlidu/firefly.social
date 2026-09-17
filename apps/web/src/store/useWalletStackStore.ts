@@ -21,6 +21,14 @@ interface WalletStackState {
      */
     appModalsActive: boolean;
     activateAppModals: () => void;
+    /**
+     * Whether the deferred compose host (`modals/ComposeModals.tsx`) has been
+     * mounted. Split from `appModalsActive` so opening the composer does not
+     * pay for the red packet / token selector / frame viewer chunks (see
+     * `activateComposeModal` and `controllers/dispatchModalEvent.ts`).
+     */
+    composeModalActive: boolean;
+    activateComposeModal: () => void;
 }
 
 export const useWalletStackStore = create<WalletStackState>((set) => ({
@@ -28,4 +36,6 @@ export const useWalletStackStore = create<WalletStackState>((set) => ({
     activate: () => set({ active: true }),
     appModalsActive: false,
     activateAppModals: () => set({ appModalsActive: true }),
+    composeModalActive: false,
+    activateComposeModal: () => set({ composeModalActive: true }),
 }));

@@ -1,5 +1,6 @@
 'use client';
 
+import { runWhenIdle } from '#/helpers/runWhenIdle.js';
 import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
 /**
@@ -23,4 +24,15 @@ export async function activateAppModals(): Promise<void> {
     }
 
     useWalletStackStore.getState().activateAppModals();
+}
+
+/**
+ * Warm the cluster once the browser is idle. The composer calls this when it
+ * opens: the schedule / red packet / post restriction modals it reaches live
+ * here, and scheduling on idle keeps the chunk execution and the 19 mounts
+ * off the composer's 300 ms open animation.
+ */
+export function activateAppModalsOnIdle(): void {
+    if (useWalletStackStore.getState().appModalsActive) return;
+    runWhenIdle(() => void activateAppModals());
 }

@@ -25,6 +25,7 @@ import { router } from '#/components/Compose/ComposeRouter.js';
 import { useApplyTempDraftPost } from '#/components/Compose/hooks/useApplyDraftPost.js';
 import { useSetEditorContent } from '#/components/Compose/hooks/useSetEditorContent.js';
 import { MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
+import { activateAppModalsOnIdle } from '#/controllers/activateAppModals.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -117,6 +118,11 @@ function ComposeModalUI({ ref }: Props) {
         }) => {
             // Close firefly wallet when compose modal opens
             updateFireflyWalletIsOpen(false);
+
+            // The schedule / red packet / post restriction modals reached from the
+            // composer live in the deferred AppModals cluster: warm it now, off the
+            // open animation, so the first click on them does not wait for the chunk.
+            activateAppModalsOnIdle();
 
             controller.current.abort();
             const newType = type || 'compose';

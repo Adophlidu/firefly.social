@@ -3,6 +3,7 @@ import { bom } from '@dimensiondev/utils/bom';
 
 import { EVENT_MODAL } from '#/constants/event.js';
 import { activateAppModals } from '#/controllers/activateAppModals.js';
+import { activateComposeModal } from '#/controllers/activateComposeModal.js';
 import { activateWalletStack } from '#/controllers/activateWalletStack.js';
 import { logger } from '#/libs/Logger.js';
 
@@ -69,7 +70,6 @@ const APP_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEvents>([
     'add-custom-erc20-modal',
     'add-wallet-modal',
     'collect-post-modal',
-    'compose-modal',
     'confirm-leaving-modal',
     'create-firefly-account-guide-modal',
     'edit-cross-at-modal',
@@ -86,6 +86,11 @@ const APP_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEvents>([
     'token-selector-modal',
     'verified-address-modal',
 ]);
+
+/**
+ * The composer lives in its own deferred host (`modals/ComposeModals.tsx`).
+ */
+const COMPOSE_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEvents>(['compose-modal']);
 
 /**
  * Wallet-flow modals: opening them means a wallet interaction is starting, so
@@ -113,6 +118,7 @@ const WALLET_FLOW_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEv
 function ensureModalHost(name: keyof ModalEvents): Promise<unknown> | null {
     const tasks: Array<Promise<void>> = [];
     if (APP_MODALS.has(name)) tasks.push(activateAppModals());
+    if (COMPOSE_MODALS.has(name)) tasks.push(activateComposeModal());
     if (WALLET_STACK_MODALS.has(name)) tasks.push(activateWalletStack());
     return tasks.length ? Promise.all(tasks) : null;
 }

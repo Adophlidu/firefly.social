@@ -4,7 +4,9 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { PlusIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
+import { useEffect } from 'react';
 
+import { activateComposeModalOnIdle } from '#/controllers/activateComposeModal.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { useCurrentVisitingChannel } from '#/hooks/useCurrentVisitingChannel.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -18,6 +20,13 @@ export function Post({ collapsed = false }: PostProps) {
     const isLogin = useIsLogin();
     const currentChannel = useCurrentVisitingChannel();
     const state = useSignedInSlotState(isLogin);
+
+    // A signed-in visitor is likely to post: mount the deferred composer while
+    // the browser is idle so the click below opens it without a chunk download.
+    useEffect(() => {
+        if (state !== 'signed-in') return;
+        return activateComposeModalOnIdle();
+    }, [state]);
 
     if (state === 'signed-out') return null;
 

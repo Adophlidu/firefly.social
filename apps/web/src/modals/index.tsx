@@ -43,6 +43,12 @@ import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 // `controllers/activateAppModals.ts`).
 const AppModals = dynamic(() => import('#/modals/AppModals.js').then((m) => m.AppModals), { ssr: false });
 
+// Deferred compose host: the editor stack, mounted on the first open of the
+// composer (see `controllers/activateComposeModal.ts`).
+const ComposeModals = dynamic(() => import('#/modals/ComposeModals.js').then((m) => m.ComposeModals), {
+    ssr: false,
+});
+
 // Deferred wallet modals (WalletConnect + MyWallets + AppKit init). Rendered
 // only once the wallet stack is active.
 const WalletModals = dynamic(() => import('#/modals/WalletModals.js').then((m) => m.WalletModals), { ssr: false });
@@ -82,10 +88,11 @@ const ModalsWalletBoundary = memo(function ModalsWalletBoundary({
 export const Modals = memo(function Modals() {
     const active = useWalletStackStore((state) => state.active);
     const appModalsActive = useWalletStackStore((state) => state.appModalsActive);
+    const composeModalActive = useWalletStackStore((state) => state.composeModalActive);
 
     return (
         <NoSSR>
-            <ModalsWalletBoundary withProvider={active || appModalsActive}>
+            <ModalsWalletBoundary withProvider={active || appModalsActive || composeModalActive}>
                 {/* Shared Modals */}
                 <DisconnectFireflyAccountModal ref={DisconnectFireflyAccountModalRef.register} />
                 <DownloadMobileAppModal ref={DownloadMobileAppModalRef.register} />
@@ -112,6 +119,9 @@ export const Modals = memo(function Modals() {
                     `controllers/dispatchModalEvent.ts`, which re-dispatches the
                     pending open after the mount). */}
                 {appModalsActive ? <AppModals /> : null}
+
+                {/* The composer: its own chunk, mounted on the first open. */}
+                {composeModalActive ? <ComposeModals /> : null}
             </ModalsWalletBoundary>
         </NoSSR>
     );
