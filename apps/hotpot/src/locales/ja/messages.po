@@ -22,9 +22,6 @@ msgstr "クーポンはシンガポールの Marina Bay Sands、Bugis+、Marina 
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "X のプレゼント投稿を引用し、Firefly と Orb をメンションして、2つ以上のSNSにも投稿してください。"
 
-msgid "Dismiss"
-msgstr "閉じる"
-
 msgid "Scan in-store to redeem hotpot"
 msgstr "店舗でQRコードを提示してホットポットを利用"
 
@@ -121,9 +118,6 @@ msgstr "応募は先着順ではなく、3回に分けてランダムに抽選�
 msgid "Follow Us"
 msgstr "フォローする"
 
-msgid "Done ✓"
-msgstr "完了 ✓"
-
 msgid "HOURS"
 msgstr "時間"
 
@@ -192,8 +186,8 @@ msgstr "X のプレゼント投稿に、あなたの Firefly プロフィール�
 msgid "READY"
 msgstr "準備完了"
 
-msgid "Claim →"
-msgstr "受け取る →"
+msgid "COMPLETED"
+msgstr "完了"
 
 msgid "Share This Giveaway"
 msgstr "プレゼント企画をシェア"
@@ -220,8 +214,14 @@ msgstr "シンガポール店舗のスタッフにこの電子バウチャーを
 msgid "Continue →"
 msgstr "続ける →"
 
+msgid "VERIFY now ⚡"
+msgstr "今すぐ確認 ⚡"
+
 msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 msgstr "X で @masknetwork、@thefireflyapp、@LC、@orb_club をフォローしてください。"
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "利用可能金額"
+
+msgid "Completed ✓"
+msgstr "完了 ✓"

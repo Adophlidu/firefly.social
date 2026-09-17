@@ -22,9 +22,6 @@ msgstr "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Squa
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 
-msgid "Dismiss"
-msgstr "Dismiss"
-
 msgid "Scan in-store to redeem hotpot"
 msgstr "Scan in-store to redeem hotpot"
 
@@ -121,9 +118,6 @@ msgstr "Entries are drawn randomly across three rounds, not first-come-first-ser
 msgid "Follow Us"
 msgstr "Follow Us"
 
-msgid "Done ✓"
-msgstr "Done ✓"
-
 msgid "HOURS"
 msgstr "HOURS"
 
@@ -192,8 +186,8 @@ msgstr "Reply to the X giveaway post with a link to your Firefly profile."
 msgid "READY"
 msgstr "READY"
 
-msgid "Claim →"
-msgstr "Claim →"
+msgid "COMPLETED"
+msgstr "COMPLETED"
 
 msgid "Share This Giveaway"
 msgstr "Share This Giveaway"
@@ -220,8 +214,14 @@ msgstr "Show this e-voucher to staff at a Singapore branch to redeem the full {p
 msgid "Continue →"
 msgstr "Continue →"
 
+msgid "VERIFY now ⚡"
+msgstr "VERIFY now ⚡"
+
 msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 msgstr "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "REDEEMABLE AMOUNT"
+
+msgid "Completed ✓"
+msgstr "Completed ✓"

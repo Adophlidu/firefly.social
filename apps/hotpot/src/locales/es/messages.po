@@ -22,9 +22,6 @@ msgstr "Los cupones solo son válidos en las sucursales de Haidilao en Marina Ba
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "Cita nuestra publicación del sorteo en X, menciona a Firefly y Orb, y compártela en más de 2 plataformas sociales."
 
-msgid "Dismiss"
-msgstr "Cerrar"
-
 msgid "Scan in-store to redeem hotpot"
 msgstr "Escanea en la tienda para canjear el hotpot"
 
@@ -121,9 +118,6 @@ msgstr "Las participaciones se sortean al azar en tres rondas, no por orden de l
 msgid "Follow Us"
 msgstr "Síguenos"
 
-msgid "Done ✓"
-msgstr "Hecho ✓"
-
 msgid "HOURS"
 msgstr "HORAS"
 
@@ -192,8 +186,8 @@ msgstr "Responde a la publicación del sorteo en X con un enlace a tu perfil de 
 msgid "READY"
 msgstr "LISTO"
 
-msgid "Claim →"
-msgstr "Reclamar →"
+msgid "COMPLETED"
+msgstr "COMPLETADO"
 
 msgid "Share This Giveaway"
 msgstr "Comparte este sorteo"
@@ -220,8 +214,14 @@ msgstr "Muestra este vale electrónico al personal de una sucursal de Singapur p
 msgid "Continue →"
 msgstr "Continuar →"
 
+msgid "VERIFY now ⚡"
+msgstr "VERIFICAR ahora ⚡"
+
 msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 msgstr "Sigue a @masknetwork, @thefireflyapp, @LC y @orb_club en X."
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "MONTO CANJEABLE"
+
+msgid "Completed ✓"
+msgstr "Completado ✓"

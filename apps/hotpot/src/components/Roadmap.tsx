@@ -29,10 +29,15 @@ export const Roadmap = memo(function Roadmap() {
     const current = activeStep(status);
     const claimed = me?.claimed_task_count ?? 0;
     const total = me?.total_task_count ?? 3;
+    const allQuestsDone = claimed >= total && total > 0;
     const prizeAmount = activity?.default_prize_amount ?? 50;
     const registered =
         Boolean(me?.registered) ||
         (status !== undefined && status !== null && status !== 'not_registered' && status !== 'ended');
+    const doneBadgeClass =
+        'rounded-full border border-green-800 bg-green-100 px-2 py-0.5 font-mono text-xs font-bold text-green-700';
+    const pendingBadgeClass =
+        'text-brand-deepred border-brand-border rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold';
 
     const onRegister = () => {
         if (!requireLogin()) return;
@@ -54,10 +59,10 @@ export const Roadmap = memo(function Roadmap() {
                 {/* Step 1 */}
                 <div
                     className={classNames(
-                        'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:order-none sm:w-full sm:gap-3 sm:rounded-2xl',
+                        'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 1
-                            ? 'bg-brand-yellow shadow-comic-lg relative order-1 border-4 md:-translate-y-2'
-                            : 'bg-brand-cream shadow-comic order-2',
+                            ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
+                            : 'bg-brand-cream shadow-comic',
                     )}
                 >
                     {current === 1 ? (
@@ -75,7 +80,7 @@ export const Roadmap = memo(function Roadmap() {
                             STEP 01
                         </span>
                         {registered ? (
-                            <span className="rounded-full border border-green-800 bg-green-100 px-2 py-0.5 font-mono text-xs font-bold text-green-700">
+                            <span className={doneBadgeClass}>
                                 <Trans>Registered ✓</Trans>
                             </span>
                         ) : (
@@ -102,10 +107,10 @@ export const Roadmap = memo(function Roadmap() {
                 {/* Step 2 */}
                 <div
                     className={classNames(
-                        'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:order-none sm:w-full sm:gap-3 sm:rounded-2xl',
+                        'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 2
-                            ? 'bg-brand-yellow shadow-comic-lg relative order-1 border-4 md:-translate-y-2'
-                            : 'bg-brand-cream shadow-comic order-3',
+                            ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
+                            : 'bg-brand-cream shadow-comic',
                     )}
                 >
                     {current === 2 ? (
@@ -122,8 +127,10 @@ export const Roadmap = memo(function Roadmap() {
                         >
                             STEP 02
                         </span>
-                        <span className="text-brand-deepred border-brand-border rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold">
-                            {registered ? (
+                        <span className={allQuestsDone ? doneBadgeClass : pendingBadgeClass}>
+                            {allQuestsDone ? (
+                                <Trans>Completed ✓</Trans>
+                            ) : registered ? (
                                 <Trans>
                                     {claimed}/{total} done
                                 </Trans>
@@ -153,8 +160,8 @@ export const Roadmap = memo(function Roadmap() {
                     className={classNames(
                         'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 3
-                            ? 'bg-brand-yellow shadow-comic-lg relative order-1 border-4 md:-translate-y-2'
-                            : 'bg-brand-cream shadow-comic order-3',
+                            ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
+                            : 'bg-brand-cream shadow-comic',
                     )}
                 >
                     {current === 3 ? (
@@ -171,18 +178,11 @@ export const Roadmap = memo(function Roadmap() {
                         >
                             STEP 03
                         </span>
-                        <span className="text-brand-deepred border-brand-border max-w-[120px] overflow-hidden rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold whitespace-nowrap">
+                        <span className="text-brand-deepred border-brand-border rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold whitespace-nowrap">
                             {status === 'won' ? (
                                 <Trans>Drawn</Trans>
                             ) : status === 'eligible' ? (
-                                <span className="animate-status-marquee">
-                                    <span className="pr-4">
-                                        <Trans>Eligibility pending</Trans>
-                                    </span>
-                                    <span aria-hidden="true" className="pr-4">
-                                        <Trans>Eligibility pending</Trans>
-                                    </span>
-                                </span>
+                                <Trans>Eligibility pending</Trans>
                             ) : status === 'ended' ? (
                                 <Trans>Ended</Trans>
                             ) : (
@@ -206,8 +206,8 @@ export const Roadmap = memo(function Roadmap() {
                     className={classNames(
                         'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 4 && status === 'won'
-                            ? 'bg-brand-yellow shadow-comic-lg relative order-1 border-4 md:-translate-y-2'
-                            : 'bg-brand-cream shadow-comic order-4',
+                            ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
+                            : 'bg-brand-cream shadow-comic',
                     )}
                 >
                     {current === 4 && status === 'won' ? (

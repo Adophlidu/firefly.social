@@ -166,16 +166,29 @@ function QuestRow({
     const isClaimed = status === 'claimed';
     const canClaimFollow = taskName === 'follow_users' && status === 'completed';
     const isClientTask = taskName === 'share_event' || taskName === 'submit_entry';
-    const canClaimClient = isClientTask && opened && !isClaimed;
+    const canVerify = canClaimFollow || (isClientTask && opened && !isClaimed);
 
     let label: ReactNode = <Trans>Complete it →</Trans>;
-    if (isClaimed) label = <Trans>Done ✓</Trans>;
-    else if (canClaimFollow || canClaimClient) label = <Trans>Claim →</Trans>;
-    else if (taskName === 'follow_users' && status === 'in_progress') label = <Trans>Continue →</Trans>;
+    let buttonClass = meta.buttonClass;
+    let textClass = 'text-white';
+
+    if (isClaimed) {
+        // Figma "已完成任务": mint fill + dark label (design file has typo "COMPLTETED").
+        label = <Trans>COMPLETED</Trans>;
+        buttonClass = 'bg-[#bbf7d0]';
+        textClass = 'text-brand-border';
+    } else if (canVerify) {
+        // Figma header/row verify CTA after the user finishes the external action.
+        label = <Trans>VERIFY now ⚡</Trans>;
+        buttonClass = 'bg-[#ce261e]';
+        textClass = 'text-white';
+    } else if (taskName === 'follow_users' && status === 'in_progress') {
+        label = <Trans>Continue →</Trans>;
+    }
 
     const onClick = () => {
         if (isClaimed || disabled) return;
-        if (canClaimFollow || canClaimClient) {
+        if (canVerify) {
             onClaim();
             return;
         }
@@ -222,9 +235,9 @@ function QuestRow({
             </div>
             <button
                 className={classNames(
-                    'font-bungee comic-border-thick shadow-comic-sm flex-shrink-0 rounded-[10px] px-4 py-2 text-[10px] text-white hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-xl sm:text-xs',
-                    meta.buttonClass,
-                    isClaimed ? 'bg-gray-500' : null,
+                    'font-bungee comic-border-thick shadow-comic-sm flex-shrink-0 rounded-[10px] px-4 py-2 text-[10px] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-xl sm:text-xs',
+                    buttonClass,
+                    textClass,
                 )}
                 disabled={disabled || isClaimed}
                 onClick={onClick}
@@ -237,7 +250,7 @@ function QuestRow({
 }
 
 export const Quests = memo(function Quests() {
-    const { me, tasks, activity, actionPending, claim, requireLogin, register, isLoggedIn } = useHotpotData();
+    const { me, tasks, activity, actionPending, claim, requireLogin, register, isLoggedIn, refresh } = useHotpotData();
     const [openedTasks, setOpenedTasks] = useState<Partial<Record<TaskName, boolean>>>({});
 
     const claimedCount = me?.claimed_task_count ?? tasks.filter((task) => task.status === 'claimed').length;
@@ -255,6 +268,20 @@ export const Quests = memo(function Quests() {
         return map;
     }, [tasks]);
 
+    const claimableTaskNames = useMemo(() => {
+        return TASK_ORDER.filter((taskName) => {
+            const task = taskByName[taskName];
+            const status = task?.status ?? null;
+            if (status === 'claimed') return false;
+            if (taskName === 'follow_users') return status === 'completed';
+            return Boolean(openedTasks[taskName]);
+        });
+    }, [openedTasks, taskByName]);
+
+    const allClaimed = claimedCount >= totalCount && totalCount > 0;
+    // Figma "Quest List Card已完成" puts VERIFY in the header once quests are done / ready to verify.
+    const showHeaderVerify = claimableTaskNames.length > 0 || allClaimed;
+
     const ensureReady = async () => {
         if (!requireLogin()) return false;
         if (!registered) {
@@ -267,6 +294,19 @@ export const Quests = memo(function Quests() {
         const ready = await ensureReady();
         if (!ready) return;
         await claim(taskName);
+    };
+
+    const onHeaderVerify = async () => {
+        const ready = await ensureReady();
+        if (!ready) return;
+        if (claimableTaskNames.length > 0) {
+            for (const taskName of claimableTaskNames) {
+                await claim(taskName);
+            }
+
+            return;
+        }
+        await refresh({ silent: true });
     };
 
     return (
@@ -286,17 +326,28 @@ export const Quests = memo(function Quests() {
                                 <Trans>Complete social quests and verify eligibility</Trans>
                             </h3>
                         </div>
-                        <div className="flex flex-col items-center gap-1">
-                            <span className="text-brand-deepred font-fredoka text-xs font-medium">
-                                <Trans>Progress: {progressPct}% complete</Trans>
-                            </span>
-                            <div className="comic-border-thick h-3 w-40 overflow-hidden rounded-full bg-gray-200">
-                                <div
-                                    className="bg-brand-red h-full rounded-full"
-                                    style={{ width: `${progressPct}%` }}
-                                />
+                        {showHeaderVerify ? (
+                            <button
+                                className="font-bungee comic-border-thick shadow-comic-sm bg-[#ce261e] flex-shrink-0 rounded-[10px] px-[22px] py-[11px] text-xs text-white hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-[10px]"
+                                disabled={actionPending}
+                                onClick={() => void onHeaderVerify()}
+                                type="button"
+                            >
+                                <Trans>VERIFY now ⚡</Trans>
+                            </button>
+                        ) : (
+                            <div className="flex flex-col items-center gap-1">
+                                <span className="text-brand-deepred font-fredoka text-xs font-medium">
+                                    <Trans>Progress: {progressPct}% complete</Trans>
+                                </span>
+                                <div className="comic-border-thick h-3 w-40 overflow-hidden rounded-full bg-gray-200">
+                                    <div
+                                        className="bg-brand-red h-full rounded-full"
+                                        style={{ width: `${progressPct}%` }}
+                                    />
+                                </div>
                             </div>
-                        </div>
+                        )}
                     </div>
 
                     <div className="space-y-3">

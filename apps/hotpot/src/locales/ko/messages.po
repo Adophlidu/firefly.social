@@ -22,9 +22,6 @@ msgstr "쿠폰은 싱가포르 Marina Bay Sands, Bugis+, Marina Square 하이디
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "X 경품 이벤트 게시물을 인용하고 Firefly와 Orb를 멘션한 뒤, 2개 이상의 소셜 플랫폼에도 게시하세요."
 
-msgid "Dismiss"
-msgstr "닫기"
-
 msgid "Scan in-store to redeem hotpot"
 msgstr "매장에서 QR 코드를 스캔해 훠궈 이용하기"
 
@@ -121,9 +118,6 @@ msgstr "응모는 선착순이 아니라 3라운드에 걸쳐 무작위로 추�
 msgid "Follow Us"
 msgstr "팔로우하기"
 
-msgid "Done ✓"
-msgstr "완료 ✓"
-
 msgid "HOURS"
 msgstr "시간"
 
@@ -192,8 +186,8 @@ msgstr "Firefly 프로필 링크를 포함해 X 경품 이벤트 게시물에 �
 msgid "READY"
 msgstr "준비 완료"
 
-msgid "Claim →"
-msgstr "수령 →"
+msgid "COMPLETED"
+msgstr "완료"
 
 msgid "Share This Giveaway"
 msgstr "경품 이벤트 공유하기"
@@ -220,8 +214,14 @@ msgstr "싱가포르 매장 직원에게 이 전자 바우처를 제시하여 �
 msgid "Continue →"
 msgstr "계속 →"
 
+msgid "VERIFY now ⚡"
+msgstr "지금 인증 ⚡"
+
 msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 msgstr "X에서 @masknetwork, @thefireflyapp, @LC, @orb_club을 팔로우하세요."
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "사용 가능 금액"
+
+msgid "Completed ✓"
+msgstr "완료 ✓"

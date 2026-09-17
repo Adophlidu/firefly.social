@@ -22,9 +22,6 @@ msgstr "代金券仅适用于新加坡 Marina Bay Sands、Bugis+、Marina Square
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "引用我们的 X 抽奖推文，提及 Firefly 和 Orb，并同步发布至 2 个以上社交平台。"
 
-msgid "Dismiss"
-msgstr "关闭"
-
 msgid "Scan in-store to redeem hotpot"
 msgstr "门店扫码核销吃火锅"
 
@@ -121,9 +118,6 @@ msgstr "报名后将分三轮随机抽奖，非先到先得。"
 msgid "Follow Us"
 msgstr "关注我们"
 
-msgid "Done ✓"
-msgstr "已完成 ✓"
-
 msgid "HOURS"
 msgstr "时"
 
@@ -192,8 +186,8 @@ msgstr "回复 X 抽奖推文，并附上你的 Firefly 个人主页链接。"
 msgid "READY"
 msgstr "已就绪"
 
-msgid "Claim →"
-msgstr "领取 →"
+msgid "COMPLETED"
+msgstr "已完成"
 
 msgid "Share This Giveaway"
 msgstr "分享本次抽奖"
@@ -220,8 +214,14 @@ msgstr "向新加坡门店员工出示此电子券，即可核销全额 {prizeLa
 msgid "Continue →"
 msgstr "继续 →"
 
+msgid "VERIFY now ⚡"
+msgstr "立即核验 ⚡"
+
 msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 msgstr "在 X 上关注 @masknetwork、@thefireflyapp、@LC 和 @orb_club。"
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "可兑换金额"
+
+msgid "Completed ✓"
+msgstr "已完成 ✓"

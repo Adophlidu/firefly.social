@@ -144,14 +144,6 @@ body {
 .animate-marquee:hover {
     animation-play-state: paused;
 }
-.animate-status-marquee {
-    display: inline-flex;
-    width: max-content;
-    animation: marquee 6s linear infinite;
-}
-.animate-status-marquee:hover {
-    animation-play-state: paused;
-}
 .tape-badge {
     background: rgba(255, 238, 180, 0.9);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
