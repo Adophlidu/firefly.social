@@ -19,19 +19,12 @@ interface LensSocialApiResponse {
     data?: {
         postId?: string;
         mirrored?: boolean;
-        followed?: boolean;
-        unfollowed?: boolean;
         blocked?: boolean;
         unblocked?: boolean;
-        muted?: boolean;
-        unmuted?: boolean;
-        reported?: boolean;
         updated?: boolean;
     };
     error?: { message?: string };
 }
-
-type LensProfileAction = 'follow' | 'block' | 'mute' | 'report';
 
 function encodePlatformToken(accessToken: string): string {
     return btoa(JSON.stringify({ accessToken }));
@@ -99,14 +92,13 @@ async function requestLensPostAction(path: string, method: 'DELETE' | 'POST'): P
     return payload.data;
 }
 
-async function requestLensProfileAction(
+async function requestLensBlockAction(
     profileId: string,
-    action: LensProfileAction,
     method: 'DELETE' | 'POST',
 ): Promise<LensSocialApiResponse['data']> {
     const session = await getValidLensSession();
     const response = await fetch(
-        `${SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/${action}`,
+        `${SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/block`,
         {
             method,
             headers: {
@@ -164,41 +156,14 @@ export async function unmirrorLensPostViaSocialApi(postId: string): Promise<void
     await requestLensPostAction(`/${encodeURIComponent(postId)}/mirror`, 'DELETE');
 }
 
-export async function followLensProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await requestLensProfileAction(profileId, 'follow', 'POST');
-    return data?.followed ?? true;
-}
-
-export async function unfollowLensProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await requestLensProfileAction(profileId, 'follow', 'DELETE');
-    return data?.unfollowed ?? true;
-}
-
-export async function muteLensProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await requestLensProfileAction(profileId, 'mute', 'POST');
-    if (data?.muted !== true) throw new Error('Lens Social API failed to mute profile');
-    return true;
-}
-
 export async function blockLensProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await requestLensProfileAction(profileId, 'block', 'POST');
+    const data = await requestLensBlockAction(profileId, 'POST');
     return data?.blocked ?? true;
 }
 
 export async function unblockLensProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await requestLensProfileAction(profileId, 'block', 'DELETE');
+    const data = await requestLensBlockAction(profileId, 'DELETE');
     return data?.unblocked ?? true;
-}
-
-export async function unmuteLensProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await requestLensProfileAction(profileId, 'mute', 'DELETE');
-    if (data?.unmuted !== true) throw new Error('Lens Social API failed to unmute profile');
-    return true;
-}
-
-export async function reportLensProfileViaSocialApi(profileId: string): Promise<boolean> {
-    const data = await requestLensProfileAction(profileId, 'report', 'POST');
-    return data?.reported ?? true;
 }
 
 export async function updateLensProfileViaSocialApi(profile: ProfileEditable): Promise<boolean> {

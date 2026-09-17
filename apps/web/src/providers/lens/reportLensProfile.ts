@@ -1,5 +1,6 @@
-import { reportLensProfileViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { reportLensAccount } from '#/providers/lens/lensProfileActionApi.js';
 
 export async function reportLensProfile(profileId: string) {
-    return reportLensProfileViaSocialApi(profileId);
+    await reportLensAccount(profileId);
+    return true;
 }

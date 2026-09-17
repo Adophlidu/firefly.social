@@ -1,5 +1,6 @@
-import { followLensProfileViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { followLensAccount } from '#/providers/lens/lensProfileActionApi.js';
 
 export async function followLensProfile(profileId: string): Promise<boolean> {
-    return followLensProfileViaSocialApi(profileId);
+    await followLensAccount(profileId);
+    return true;
 }

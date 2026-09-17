@@ -1,5 +1,6 @@
-import { unfollowLensProfileViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { unfollowLensAccount } from '#/providers/lens/lensProfileActionApi.js';
 
 export async function unfollowLensProfile(profileId: string): Promise<boolean> {
-    return unfollowLensProfileViaSocialApi(profileId);
+    await unfollowLensAccount(profileId);
+    return true;
 }

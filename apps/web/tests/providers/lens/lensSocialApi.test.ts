@@ -3,15 +3,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
     commentLensPostViaSocialApi,
-    followLensProfileViaSocialApi,
     mirrorLensPostViaSocialApi,
-    muteLensProfileViaSocialApi,
     publishLensPostViaSocialApi,
     quoteLensPostViaSocialApi,
-    reportLensProfileViaSocialApi,
-    unfollowLensProfileViaSocialApi,
     unmirrorLensPostViaSocialApi,
-    unmuteLensProfileViaSocialApi,
     updateLensProfileViaSocialApi,
 } from '#/providers/lens/lensSocialApi.js';
 
@@ -115,46 +110,6 @@ describe('lensSocialApi', () => {
 
         await expect(commentLensPostViaSocialApi('post-1', 'comment')).resolves.toEqual({ postId: 'comment-1' });
         expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post-1/comment');
-    });
-
-    it('uses social-api routes for profile relationship actions', async () => {
-        fetchMock
-            .mockReset()
-            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }))
-            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }))
-            .mockResolvedValueOnce(
-                new Response(JSON.stringify({ success: true, data: { muted: true } }), { status: 200 }),
-            )
-            .mockResolvedValueOnce(
-                new Response(JSON.stringify({ success: true, data: { unmuted: true } }), { status: 200 }),
-            )
-            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }));
-
-        await followLensProfileViaSocialApi('0xprofile/1');
-        await unfollowLensProfileViaSocialApi('0xprofile/1');
-        await muteLensProfileViaSocialApi('0xprofile/1');
-        await unmuteLensProfileViaSocialApi('0xprofile/1');
-        await reportLensProfileViaSocialApi('0xprofile/1');
-
-        expect(fetchMock.mock.calls.map(([url, init]) => [url, init.method])).toEqual([
-            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/follow', 'POST'],
-            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/follow', 'DELETE'],
-            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/mute', 'POST'],
-            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/mute', 'DELETE'],
-            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/report', 'POST'],
-        ]);
-    });
-
-    it('rejects mute responses that do not confirm the requested state', async () => {
-        fetchMock
-            .mockReset()
-            .mockResolvedValueOnce(
-                new Response(JSON.stringify({ success: true, data: { muted: false } }), { status: 200 }),
-            )
-            .mockResolvedValueOnce(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 }));
-
-        await expect(muteLensProfileViaSocialApi('0xprofile')).rejects.toThrow('failed to mute');
-        await expect(unmuteLensProfileViaSocialApi('0xprofile')).rejects.toThrow('failed to unmute');
     });
 
     it('updates Lens profile metadata through social-api', async () => {

@@ -1,5 +1,6 @@
-import { unmuteLensProfileViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { unmuteLensAccount } from '#/providers/lens/lensProfileActionApi.js';
 
 export async function unmuteLensProfile(profileId: string) {
-    return unmuteLensProfileViaSocialApi(profileId);
+    await unmuteLensAccount(profileId);
+    return true;
 }
