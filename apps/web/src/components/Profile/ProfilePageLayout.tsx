@@ -10,7 +10,6 @@ import { ErrorHandler } from '#/components/ErrorHandler.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FireflyAccountInfo } from '#/components/Profile/FireflyAccountInfo.js';
 import { ProfileInfoCard } from '#/components/Profile/ProfileInfoCard.js';
-import { ProfilePredictionsWalletRedirect } from '#/components/Profile/ProfilePredictionsWalletRedirect.js';
 import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
 import { SuspendedAccountFallback } from '#/components/SuspendedAccountFallback.js';
 import { STALE_TIMES } from '#/constants/query.js';
@@ -39,7 +38,6 @@ const ProfileHeader = memo(function ProfileHeader({
 }: ProfileHeaderProps) {
     return (
         <>
-            <ProfilePredictionsWalletRedirect />
             <FireflyAccountInfo relatedProfile={relatedProfile} identity={identity} walletProfile={walletProfile} />
             <ProfileSourceTabs identity={identity} identityFromUrl={identityFromUrl} />
         </>

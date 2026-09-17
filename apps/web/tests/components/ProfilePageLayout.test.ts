@@ -39,9 +39,6 @@ vi.mock('next/navigation.js', () => ({
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => 'Loading profile' }));
 vi.mock('#/components/Profile/FireflyAccountInfo.js', () => ({ FireflyAccountInfo: () => 'Account header' }));
 vi.mock('#/components/Profile/ProfileSourceTabs/index.js', () => ({ ProfileSourceTabs: () => 'Source tabs' }));
-vi.mock('#/components/Profile/ProfilePredictionsWalletRedirect.js', () => ({
-    ProfilePredictionsWalletRedirect: () => null,
-}));
 vi.mock('#/components/Profile/ProfileInfoCard.js', () => ({
     ProfileInfoCard: () => useContext(ProfileContext).refreshedSocialProfile?.displayName,
 }));

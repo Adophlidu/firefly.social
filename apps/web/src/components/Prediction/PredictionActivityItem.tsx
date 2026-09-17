@@ -14,8 +14,6 @@ import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { isSocialSource } from '#/helpers/isSource.js';
-import { appendPredictionsWalletRedirect } from '#/helpers/predictionsWalletRedirect.js';
 import { resolveBetActivityTraderInfo } from '#/helpers/resolveTraderInfoForBetActivity.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
@@ -31,21 +29,14 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     activity,
     onLinkClick,
 }) {
-    const walletAddress = activity.wallet || activity.proxyWallet || activity.owner || '';
+    const walletAddress = activity.wallet || activity.owner || activity.displayInfo?.walletAddress || '';
     const isMyProfile = useIsMyRelatedProfile(Source.Wallet, walletAddress);
 
     const ensName = getEnsNameFromDisplayInfo(activity);
-    const { displayName, avatarUrl, source } = resolveBetActivityTraderInfo(activity);
-    const handle = activity.displayInfo?.handle;
-    // Prefer the linked social identity from displayInfo: the wallet-keyed profile page looks
-    // up the EOA by proxy wallet address, which can fail to resolve and lose the social
-    // identity that's already known here.
-    const socialProfileUrl = isSocialSource(source) && handle ? RouteResolver.profile({ source, handle }) : '';
-    const profileUrl = socialProfileUrl
-        ? appendPredictionsWalletRedirect(socialProfileUrl)
-        : walletAddress
-          ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
-          : '';
+    const { displayName, avatarUrl } = resolveBetActivityTraderInfo(activity);
+    const profileUrl = walletAddress
+        ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
+        : '';
     const { data: defiUnitedTier } = useDefiUnitedBadge(walletAddress);
     const root = useRef(null!);
     const isHover = useHover(root);
