@@ -26,21 +26,22 @@ afterEach(() => {
 });
 
 describe('ChatMenu', () => {
-    test('uses the outline icon when Chat is not selected', () => {
+    test('renders the animated outline glyph when Chat is not selected', () => {
         const { container } = render(createElement(ChatMenu, { isSelected: false, collapsed: false }));
-        const [outline, solid] = container.querySelectorAll('svg');
+        const icons = container.querySelectorAll('svg');
 
-        expect(outline?.getAttribute('class')).toBe('block group-hover:hidden');
-        expect(solid?.getAttribute('class')).toBe('hidden group-hover:block');
-        expect(solid?.getAttribute('fill')).toBe('currentColor');
+        expect(icons).toHaveLength(1);
+        expect(icons[0]?.getAttribute('class')).toBe('sidebar-menu-icon smi-chat');
+        expect(icons[0]?.getAttribute('stroke')).toBe('currentColor');
+        expect(icons[0]?.getAttribute('fill')).toBe('none');
     });
 
-    test('uses the solid icon when Chat is selected', () => {
+    test('renders only the solid icon when Chat is selected', () => {
         const { container } = render(createElement(ChatMenu, { isSelected: true, collapsed: false }));
-        const [outline, solid] = container.querySelectorAll('svg');
+        const icons = container.querySelectorAll('svg');
 
-        expect(outline?.getAttribute('class')).toBe('hidden');
-        expect(solid?.getAttribute('class')).toBe('block');
-        expect(solid?.getAttribute('fill')).toBe('currentColor');
+        expect(icons).toHaveLength(1);
+        expect(icons[0]?.getAttribute('class')).toBeNull();
+        expect(icons[0]?.getAttribute('fill')).toBe('currentColor');
     });
 });

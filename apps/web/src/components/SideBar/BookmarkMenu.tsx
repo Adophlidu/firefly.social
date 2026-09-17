@@ -1,7 +1,6 @@
 'use client';
 
 import BookmarkSelectedIcon from '@dimensiondev/assets/bookmark.selected.svg';
-import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { BOOKMARK_SOURCES, DEFAULT_BOOKMARK_SOURCE } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -10,6 +9,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
+import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 
@@ -48,20 +48,7 @@ export const BookmarkMenu = memo<BookmarkMenuProps>(function BookmarkMenu({ isSe
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Bookmarks</Trans>}
-            icon={
-                <span className="relative flex size-5 items-center justify-center">
-                    <BookmarkIcon
-                        width={20}
-                        height={20}
-                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
-                    />
-                    <BookmarkSelectedIcon
-                        width={20}
-                        height={20}
-                        className={isSelected ? 'block' : 'hidden group-hover:block'}
-                    />
-                </span>
-            }
+            icon={<MenuIcon name="bookmarks" SelectedIcon={BookmarkSelectedIcon} isSelected={isSelected} size={size} />}
             LinkComponent={Link}
         />
     );

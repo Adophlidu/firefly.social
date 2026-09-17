@@ -2,9 +2,7 @@
 
 import CircleShareIcon from '@dimensiondev/assets/circle-share.svg';
 import PerpetualsSelectedIcon from '@dimensiondev/assets/perpetuals.selected.svg';
-import PerpetualsIcon from '@dimensiondev/assets/perpetuals.svg';
 import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
-import SettingsIcon from '@dimensiondev/assets/setting.svg';
 import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
@@ -25,6 +23,7 @@ import { ChatMenu } from '#/components/SideBar/ChatMenu.js';
 import { ExclusiveEvents } from '#/components/SideBar/ExclusiveEvents.js';
 import { ExploreEntranceMenu } from '#/components/SideBar/ExploreEntranceMenu.js';
 import { HomeEntry } from '#/components/SideBar/HomeEntry.js';
+import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { MessagesMenu } from '#/components/SideBar/MessagesMenu.js';
 import { NotificationMenu } from '#/components/SideBar/NotificationMenu.js';
 import { Post } from '#/components/SideBar/Post.js';
@@ -80,7 +79,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                 ? {
                                       href: toPerpsMarketPath(DEFAULT_PERPS_MARKET),
                                       name: <Trans>Perpetuals</Trans>,
-                                      icon: PerpetualsIcon,
+                                      iconName: 'perpetuals' as const,
                                       selectedIcon: PerpetualsSelectedIcon,
                                       match: () => pathname.startsWith(PageRoute.Perpetuals),
                                   }
@@ -136,19 +135,13 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                             {
                                 href: settingsHref,
                                 name: <Trans>Settings</Trans>,
-                                icon: SettingsIcon,
+                                iconName: 'settings' as const,
                                 selectedIcon: SettingsSelectedIcon,
                                 match: () => isRoutePathname(pathname, PageRoute.Settings),
                             },
                         ]).map((item) => {
                             const isSelected = Boolean(item.match?.());
-                            const NormalIcon = item.icon;
-                            const SelectedIcon = item.selectedIcon;
-                            const FallbackIcon = isSelected
-                                ? (SelectedIcon ?? NormalIcon)
-                                : (NormalIcon ?? SelectedIcon);
                             const isPerpetuals = item.href.startsWith(`${PageRoute.Perpetuals}/`);
-                            const iconSize = isPerpetuals ? {} : { width: 20, height: 20 };
                             // A stale `firefly_session_hint=1` cookie keeps these rows painted for a
                             // visitor who turns out to be signed out, so the reserved space must stay
                             // inert until the session resolves — otherwise the links are live.
@@ -195,23 +188,12 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                             collapsed={collapsed}
                                             menuName={item.name}
                                             icon={
-                                                NormalIcon && SelectedIcon ? (
-                                                    <span className="relative flex size-5 items-center justify-center">
-                                                        <NormalIcon
-                                                            {...iconSize}
-                                                            className={
-                                                                isSelected ? 'hidden' : 'block group-hover:hidden'
-                                                            }
-                                                        />
-                                                        <SelectedIcon
-                                                            {...iconSize}
-                                                            className={
-                                                                isSelected ? 'block' : 'hidden group-hover:block'
-                                                            }
-                                                        />
-                                                    </span>
-                                                ) : FallbackIcon ? (
-                                                    <FallbackIcon {...iconSize} />
+                                                item.iconName && item.selectedIcon ? (
+                                                    <MenuIcon
+                                                        name={item.iconName}
+                                                        SelectedIcon={item.selectedIcon}
+                                                        isSelected={isSelected}
+                                                    />
                                                 ) : (
                                                     <></>
                                                 )

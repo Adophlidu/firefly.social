@@ -1,43 +1,39 @@
 'use client';
 
 import ExploreSelectedIcon from '@dimensiondev/assets/explore.selected.svg';
-import ExploreIcon from '@dimensiondev/assets/explore.svg';
 import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
-import HomeIcon from '@dimensiondev/assets/home.svg';
 import MessagesSelectedIcon from '@dimensiondev/assets/messages.selected.svg';
-import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
-import SettingsIcon from '@dimensiondev/assets/setting.svg';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { SidebarMenuIcon, type SidebarMenuIconName } from '@dimensiondev/ui/SidebarMenuIcon';
 import { type ComponentType, type SVGProps, useState } from 'react';
 
 import { DemoAnchor } from '#/components/catalog/foundation/navigation/DemoAnchor.js';
 
 interface SidebarMenuItemConfig {
-    key: string;
+    key: SidebarMenuIconName;
     label: string;
-    Icon: ComponentType<SVGProps<SVGSVGElement>>;
     SelectedIcon: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
 const ITEMS: SidebarMenuItemConfig[] = [
-    { key: 'home', label: 'Home', Icon: HomeIcon, SelectedIcon: HomeSelectedIcon },
-    { key: 'explore', label: 'Explore', Icon: ExploreIcon, SelectedIcon: ExploreSelectedIcon },
-    { key: 'messages', label: 'Messages', Icon: MessagesIcon, SelectedIcon: MessagesSelectedIcon },
-    { key: 'settings', label: 'Settings', Icon: SettingsIcon, SelectedIcon: SettingsSelectedIcon },
+    { key: 'home', label: 'Home', SelectedIcon: HomeSelectedIcon },
+    { key: 'explore', label: 'Explore', SelectedIcon: ExploreSelectedIcon },
+    { key: 'messages', label: 'Messages', SelectedIcon: MessagesSelectedIcon },
+    { key: 'settings', label: 'Settings', SelectedIcon: SettingsSelectedIcon },
 ];
 
 /**
- * Every row swaps to its solid "selected" icon on hover AND on the active route — never one
- * without the other. Click a row to move the active state; hover any row to see it preview
- * the same solid icon it would show if it were active.
+ * The active route shows the solid icon; every other row shows its SidebarMenuIcon outline, which
+ * plays its own one-shot motion when the row is hovered (BaseMenuItem drives the trigger). Click a
+ * row to move the active state.
  */
 export function SidebarMenuDemo() {
     const [selected, setSelected] = useState('messages');
 
     return (
         <div className="w-56 rounded-lg border border-secondaryLine p-1 [&_.sidebar-nav-link:hover>span]:bg-lightBg">
-            {ITEMS.map(({ key, label, Icon, SelectedIcon }) => {
+            {ITEMS.map(({ key, label, SelectedIcon }) => {
                 const isSelected = selected === key;
                 return (
                     <BaseMenuItem
@@ -48,16 +44,7 @@ export function SidebarMenuDemo() {
                         menuName={label}
                         icon={
                             <span className="relative flex size-5 items-center justify-center">
-                                <Icon
-                                    width={20}
-                                    height={20}
-                                    className={isSelected ? 'hidden' : 'block group-hover:hidden'}
-                                />
-                                <SelectedIcon
-                                    width={20}
-                                    height={20}
-                                    className={isSelected ? 'block' : 'hidden group-hover:block'}
-                                />
+                                {isSelected ? <SelectedIcon width={20} height={20} /> : <SidebarMenuIcon name={key} />}
                             </span>
                         }
                         LinkComponent={DemoAnchor}

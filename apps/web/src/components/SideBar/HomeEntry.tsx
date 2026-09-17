@@ -1,7 +1,6 @@
 'use client';
 
 import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
-import HomeIcon from '@dimensiondev/assets/home.svg';
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { PageRoute, SourceInURL } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -10,6 +9,7 @@ import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 
 import { Link } from '#/components/Link.js';
+import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
@@ -47,20 +47,7 @@ export function HomeEntry({ collapsed }: HomeEntryProps) {
                 isSelected={isSelected}
                 collapsed={collapsed}
                 menuName={<Trans>Home</Trans>}
-                icon={
-                    <span className="relative flex size-5 items-center justify-center">
-                        <HomeIcon
-                            width={20}
-                            height={20}
-                            className={isSelected ? 'hidden' : 'block group-hover:hidden'}
-                        />
-                        <HomeSelectedIcon
-                            width={20}
-                            height={20}
-                            className={isSelected ? 'block' : 'hidden group-hover:block'}
-                        />
-                    </span>
-                }
+                icon={<MenuIcon name="home" SelectedIcon={HomeSelectedIcon} isSelected={isSelected} />}
                 LinkComponent={Link}
             />
         </li>

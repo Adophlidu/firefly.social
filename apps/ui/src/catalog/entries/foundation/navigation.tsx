@@ -286,12 +286,12 @@ import { Link } from '#/components/Link.js';
             slug: 'sidebar-menu',
             title: 'Sidebar Menu',
             description:
-                'A stack of @dimensiondev/ui/BaseMenuItem rows using real sidebar icon pairs, showing the pattern every sidebar entry follows: the solid "selected" icon shows on hover AND on the active route — never one without the other. Click a row to move the active state; hover any row to preview its solid icon.',
+                'A stack of @dimensiondev/ui/BaseMenuItem rows showing the pattern every sidebar entry follows: the active route shows the solid "selected" asset, every other row shows its @dimensiondev/ui/SidebarMenuIcon outline, and hovering a row plays that glyph\'s own one-shot motion (the bell rings, the gear turns a notch) on a shared duration and easing. BaseMenuItem drives the trigger. Click a row to move the active state.',
             examples: [
                 {
                     render: <SidebarMenuDemo />,
                     usage: `import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
-import HomeIcon from '@dimensiondev/assets/home.svg';
+import { SidebarMenuIcon } from '@dimensiondev/ui/SidebarMenuIcon';
 import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
 import { Link } from '#/components/Link.js';
 
@@ -302,8 +302,7 @@ import { Link } from '#/components/Link.js';
   menuName={<Trans>Home</Trans>}
   icon={
     <span className="relative flex size-5 items-center justify-center">
-      <HomeIcon width={20} height={20} className={isSelected ? 'hidden' : 'block group-hover:hidden'} />
-      <HomeSelectedIcon width={20} height={20} className={isSelected ? 'block' : 'hidden group-hover:block'} />
+      {isSelected ? <HomeSelectedIcon width={20} height={20} /> : <SidebarMenuIcon name="home" />}
     </span>
   }
   LinkComponent={Link}

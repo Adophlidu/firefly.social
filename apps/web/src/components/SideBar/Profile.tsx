@@ -1,7 +1,6 @@
 'use client';
 
 import ProfileSelectedIcon from '@dimensiondev/assets/profile.selected.svg';
-import ProfileIcon from '@dimensiondev/assets/profile.svg';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -11,6 +10,7 @@ import { usePathname } from 'next/navigation.js';
 import { useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
+import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
@@ -74,20 +74,7 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
             isSelected={isSelected}
             collapsed={sideBarCollapsed}
             menuName={<Trans>Profile</Trans>}
-            icon={
-                <span className="relative flex size-5 items-center justify-center">
-                    <ProfileIcon
-                        width={20}
-                        height={20}
-                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
-                    />
-                    <ProfileSelectedIcon
-                        width={20}
-                        height={20}
-                        className={isSelected ? 'block' : 'hidden group-hover:block'}
-                    />
-                </span>
-            }
+            icon={<MenuIcon name="profile" SelectedIcon={ProfileSelectedIcon} isSelected={isSelected} />}
             LinkComponent={Link}
         />
     );

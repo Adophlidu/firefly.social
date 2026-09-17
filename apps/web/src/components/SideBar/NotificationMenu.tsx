@@ -3,12 +3,9 @@
 import '#/styles/notification.css';
 
 import NotificationSelectedIcon from '@dimensiondev/assets/notification.selected.svg';
-import NotificationIcon from '@dimensiondev/assets/notification.svg';
 import NotificationDotIcon from '@dimensiondev/assets/notification-dot.svg';
-import NotificationDotSelectedIcon from '@dimensiondev/assets/notification-dot-selected.svg';
 import { NotificationSourceType, PageRoute, Source } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
-import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -16,6 +13,7 @@ import { usePathname } from 'next/navigation.js';
 import { memo, useCallback } from 'react';
 
 import { Link } from '#/components/Link.js';
+import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { useNewestNotification } from '#/hooks/useNewestNotification.js';
 import { captureNotificationMenuClick } from '#/providers/telemetry/captureNotificationEvent.js';
@@ -61,10 +59,6 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
         }
     }, [hasNewNotification]);
 
-    const NormalIcon = hasNewNotification ? NotificationDotIcon : NotificationIcon;
-    const SelectedIcon = hasNewNotification ? NotificationDotSelectedIcon : NotificationSelectedIcon;
-    const swingClassName = hasNewNotification ? 'swing-animation' : '';
-
     return (
         <BaseMenuItem
             href={resolveNotificationUrl(
@@ -74,18 +68,20 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
             collapsed={collapsed}
             menuName={<Trans>Notifications</Trans>}
             icon={
-                <span className="relative flex size-5 items-center justify-center">
-                    <NormalIcon
-                        className={classNames(swingClassName, isSelected ? 'hidden' : 'block group-hover:hidden')}
-                        width={size}
-                        height={size}
+                // Unread items keep the looping swing on the dotted bell (never the current route, so
+                // never selected); the hover ring only plays on the plain outline bell.
+                hasNewNotification ? (
+                    <span className="relative flex size-5 items-center justify-center">
+                        <NotificationDotIcon className="swing-animation" width={size} height={size} />
+                    </span>
+                ) : (
+                    <MenuIcon
+                        name="notifications"
+                        SelectedIcon={NotificationSelectedIcon}
+                        isSelected={isSelected}
+                        size={size}
                     />
-                    <SelectedIcon
-                        className={classNames(swingClassName, isSelected ? 'block' : 'hidden group-hover:block')}
-                        width={size}
-                        height={size}
-                    />
-                </span>
+                )
             }
             onClick={onLinkClick}
             LinkComponent={Link}

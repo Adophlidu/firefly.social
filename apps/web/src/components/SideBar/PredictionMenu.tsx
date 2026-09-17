@@ -1,13 +1,13 @@
 'use client';
 
 import PredictionSelectedIcon from '@dimensiondev/assets/prediction.selected.svg';
-import PredictionIcon from '@dimensiondev/assets/prediction.svg';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
+import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
@@ -40,18 +40,12 @@ export const PredictionMenu = memo<PredictionMenuProps>(function PredictionMenu(
             collapsed={collapsed}
             menuName={<Trans>Predictions</Trans>}
             icon={
-                <span className="relative flex size-5 items-center justify-center">
-                    <PredictionIcon
-                        width={size}
-                        height={size}
-                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
-                    />
-                    <PredictionSelectedIcon
-                        width={size}
-                        height={size}
-                        className={isSelected ? 'block' : 'hidden group-hover:block'}
-                    />
-                </span>
+                <MenuIcon
+                    name="predictions"
+                    SelectedIcon={PredictionSelectedIcon}
+                    isSelected={isSelected}
+                    size={size}
+                />
             }
             LinkComponent={Link}
         />

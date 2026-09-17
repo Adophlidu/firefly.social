@@ -1,7 +1,6 @@
 'use client';
 
 import ExploreSelectedIcon from '@dimensiondev/assets/explore.selected.svg';
-import ExploreIcon from '@dimensiondev/assets/explore.svg';
 import { DEFAULT_EXPLORE_TYPE } from '@dimensiondev/constants/computed';
 import { BaseMenuItem, type BaseMenuItemLinkProps } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
@@ -9,6 +8,7 @@ import { first } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
+import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { useExploreTabs } from '#/hooks/useExploreTabs.js';
 
@@ -43,20 +43,7 @@ export const ExploreEntranceMenu = memo<ExploreEntranceMenuProps>(function Explo
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Explore</Trans>}
-            icon={
-                <span className="relative flex size-5 items-center justify-center">
-                    <ExploreIcon
-                        width={size}
-                        height={size}
-                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
-                    />
-                    <ExploreSelectedIcon
-                        width={size}
-                        height={size}
-                        className={isSelected ? 'block' : 'hidden group-hover:block'}
-                    />
-                </span>
-            }
+            icon={<MenuIcon name="explore" SelectedIcon={ExploreSelectedIcon} isSelected={isSelected} size={size} />}
             LinkComponent={ExploreEntranceLink}
         />
     );

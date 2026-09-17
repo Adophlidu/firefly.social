@@ -1,0 +1,354 @@
+/**
+ * SidebarMenuIcon — one-shot hover motion for the sidebar glyphs.
+ *
+ * Every glyph has its own move (the bell rings, the gear turns a notch, the chat bubble pops from
+ * its tail), but they all run on the same clock: one duration, one spring, one ease-out. The row
+ * link (`.sidebar-nav-link`, see BaseMenuItem) gets `data-icon-playing` on pointer enter and drops
+ * it when the animation-end event bubbles up, so the motion always finishes even when the pointer
+ * leaves early. All parts of a glyph share the full duration and stagger through keyframe
+ * percentages, so the first animation-end event means the whole glyph is at rest.
+ */
+
+.sidebar-menu-icon {
+    --smi-duration: 600ms;
+    --smi-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --smi-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    display: block;
+    overflow: visible;
+}
+
+/* Inner groups pivot around a point in viewBox units. */
+.sidebar-menu-icon > g {
+    transform-box: view-box;
+}
+
+/* home: the house hops, the door follows a beat later. */
+.smi-home .smi-house,
+.smi-home .smi-door {
+    transform-origin: 10px 17.6px;
+}
+
+/* explore: the glass looks around its lens centre. */
+.smi-explore .smi-lens {
+    transform-origin: 9.8px 9.8px;
+}
+
+/* perpetuals: a pulse runs one lap of the loop while the loop itself dims. */
+.smi-perpetuals .smi-runner {
+    stroke-dasharray: 0.16 0.84;
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+/* predictions: the star spins while the ball swells. */
+.smi-predictions .smi-ball,
+.smi-predictions .smi-star {
+    transform-origin: 10px 8.23px;
+}
+
+/* notifications: the bell swings from its hanger, the clapper lags behind it. */
+.smi-notifications .smi-bell {
+    transform-origin: 10px 2.4px;
+}
+
+.smi-notifications .smi-clapper {
+    transform-origin: 10px 15.3px;
+}
+
+/* chat: the bubble pops from its tail. */
+.smi-chat .smi-bubble {
+    transform-origin: 5.9px 21px;
+}
+
+/* settings: the nut turns one facet. */
+.smi-settings .smi-nut {
+    transform-origin: 10px 10px;
+}
+
+@media (hover: hover) {
+    .sidebar-nav-link[data-icon-playing] .smi-home .smi-house {
+        animation: smi-hop var(--smi-duration) var(--smi-spring) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-home .smi-door {
+        animation: smi-hop-late var(--smi-duration) var(--smi-spring) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-explore .smi-lens {
+        animation: smi-peek var(--smi-duration) var(--smi-spring) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-perpetuals .smi-loop {
+        animation: smi-dim var(--smi-duration) ease-in-out both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-perpetuals .smi-runner {
+        animation: smi-lap var(--smi-duration) ease-in-out both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-predictions .smi-ball {
+        animation: smi-swell var(--smi-duration) var(--smi-spring) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-predictions .smi-star {
+        animation: smi-twinkle var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-messages .smi-dot:nth-of-type(1) {
+        animation: smi-dot-1 var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-messages .smi-dot:nth-of-type(2) {
+        animation: smi-dot-2 var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-messages .smi-dot:nth-of-type(3) {
+        animation: smi-dot-3 var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-notifications .smi-bell {
+        animation: smi-ring var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-notifications .smi-clapper {
+        animation: smi-clap var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-bookmarks {
+        animation: smi-flip var(--smi-duration) var(--smi-spring) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-chat .smi-bubble {
+        animation: smi-pop var(--smi-duration) var(--smi-spring) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-profile .smi-head {
+        animation: smi-nod var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-settings .smi-nut {
+        animation: smi-turn var(--smi-duration) var(--smi-spring) both;
+    }
+}
+
+@keyframes smi-hop {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-1.8px);
+    }
+    60% {
+        transform: translateY(0.3px);
+    }
+    80% {
+        transform: translateY(-0.4px);
+    }
+}
+
+@keyframes smi-hop-late {
+    0%,
+    10%,
+    100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-1.8px);
+    }
+    68% {
+        transform: translateY(0.3px);
+    }
+    86% {
+        transform: translateY(-0.4px);
+    }
+}
+
+@keyframes smi-peek {
+    0%,
+    100% {
+        transform: rotate(0) scale(1);
+    }
+    30% {
+        transform: rotate(-16deg) scale(1.08);
+    }
+    62% {
+        transform: rotate(10deg) scale(1.08);
+    }
+}
+
+@keyframes smi-dim {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    15%,
+    85% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes smi-lap {
+    0% {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    12%,
+    88% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes smi-swell {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.07);
+    }
+}
+
+@keyframes smi-twinkle {
+    0% {
+        transform: rotate(0) scale(1);
+    }
+    50% {
+        transform: rotate(90deg) scale(1.35);
+    }
+    100% {
+        transform: rotate(180deg) scale(1);
+    }
+}
+
+@keyframes smi-dot-1 {
+    0%,
+    40%,
+    100% {
+        transform: translateY(0);
+    }
+    20% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes smi-dot-2 {
+    0%,
+    14%,
+    54%,
+    100% {
+        transform: translateY(0);
+    }
+    34% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes smi-dot-3 {
+    0%,
+    28%,
+    68%,
+    100% {
+        transform: translateY(0);
+    }
+    48% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes smi-ring {
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+    20% {
+        transform: rotate(13deg);
+    }
+    45% {
+        transform: rotate(-10deg);
+    }
+    66% {
+        transform: rotate(5deg);
+    }
+    84% {
+        transform: rotate(-2deg);
+    }
+}
+
+@keyframes smi-clap {
+    0%,
+    8%,
+    100% {
+        transform: rotate(0);
+    }
+    30% {
+        transform: rotate(-12deg);
+    }
+    55% {
+        transform: rotate(9deg);
+    }
+    76% {
+        transform: rotate(-4deg);
+    }
+}
+
+@keyframes smi-flip {
+    0% {
+        transform: perspective(60px) rotateY(0);
+    }
+    100% {
+        transform: perspective(60px) rotateY(180deg);
+    }
+}
+
+@keyframes smi-pop {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(0.86);
+    }
+    60% {
+        transform: scale(1.12);
+    }
+    82% {
+        transform: scale(0.97);
+    }
+}
+
+@keyframes smi-nod {
+    0%,
+    44%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+    22% {
+        transform: translateY(1.3px);
+    }
+    62% {
+        transform: translateY(0.9px);
+    }
+}
+
+@keyframes smi-turn {
+    0% {
+        transform: rotate(0);
+    }
+    100% {
+        transform: rotate(60deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-menu-icon,
+    .sidebar-menu-icon * {
+        animation: none !important;
+    }
+}
