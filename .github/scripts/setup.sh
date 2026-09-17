@@ -29,3 +29,4 @@ pnpm --filter @dimensiondev/firefly-web lingui:compile
 pnpm --filter @dimensiondev/firefly-wallet lingui:compile
 pnpm --filter @dimensiondev/firefly-chat lingui:compile
 pnpm --filter @dimensiondev/firefly-dm lingui:compile
+pnpm --filter @dimensiondev/firefly-hotpot lingui:compile
