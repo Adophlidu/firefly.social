@@ -456,9 +456,18 @@ importers:
 
   apps/hotpot:
     dependencies:
+      '@dimensiondev/auth':
+        specifier: workspace:^
+        version: link:../../packages/auth
+      '@dimensiondev/constants':
+        specifier: workspace:^
+        version: link:../../packages/constants
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/iframe-bridge':
+        specifier: workspace:^
+        version: link:../../packages/iframe-bridge
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
@@ -492,7 +501,7 @@ importers:
         version: 5.9.5(@typescript/typescript6@6.0.2)
       '@lingui/swc-plugin':
         specifier: ^5.9.5
-        version: 5.11.0(@lingui/core@5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0))(@swc/core@1.15.41(@swc/helpers@0.5.23))(next@16.3.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))
+        version: 5.11.0(@lingui/core@5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0))(next@16.3.3(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))
       '@masknet/config':
         specifier: ^0.2.1
         version: 0.2.1
@@ -18311,6 +18320,12 @@ snapshots:
       '@lingui/core': 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
     optionalDependencies:
       '@swc/core': 1.15.41(@swc/helpers@0.5.23)
+      next: 16.3.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+
+  '@lingui/swc-plugin@5.11.0(@lingui/core@5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0))(next@16.3.3(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))':
+    dependencies:
+      '@lingui/core': 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
+    optionalDependencies:
       next: 16.3.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
 
   '@lingui/vite-plugin@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))':

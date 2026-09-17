@@ -19,7 +19,10 @@
         "lingui": "pnpm run lingui:extract && pnpm run lingui:compile"
     },
     "dependencies": {
+        "@dimensiondev/auth": "workspace:^",
+        "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
+        "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "@lingui/core": "^5.9.5",
         "@lingui/react": "^5.9.5",

@@ -3,43 +3,35 @@
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
-const INITIAL_TIME = { days: 6, hours: 23, mins: 59, secs: 59 };
+import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 
 function pad(value: number) {
     return value < 10 ? `0${value}` : `${value}`;
 }
 
+function remainingUntil(endTimeMs: number) {
+    const diff = Math.max(0, endTimeMs - Date.now());
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    return { days, hours, mins, secs };
+}
+
 export const CountdownTimer = memo(function CountdownTimer() {
-    const [time, setTime] = useState(INITIAL_TIME);
+    const { activity } = useHotpotData();
+    const endTimeMs = activity ? new Date(activity.end_time).getTime() : null;
+    const [time, setTime] = useState(() =>
+        endTimeMs ? remainingUntil(endTimeMs) : { days: 0, hours: 0, mins: 0, secs: 0 },
+    );
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setTime((prev) => {
-                let { days, hours, mins, secs } = prev;
+        if (endTimeMs === null || Number.isNaN(endTimeMs)) return;
 
-                if (secs > 0) {
-                    secs -= 1;
-                } else {
-                    secs = 59;
-                    if (mins > 0) {
-                        mins -= 1;
-                    } else {
-                        mins = 59;
-                        if (hours > 0) {
-                            hours -= 1;
-                        } else {
-                            hours = 23;
-                            if (days > 0) days -= 1;
-                        }
-                    }
-                }
-
-                return { days, hours, mins, secs };
-            });
-        }, 1000);
-
+        setTime(remainingUntil(endTimeMs));
+        const interval = setInterval(() => setTime(remainingUntil(endTimeMs)), 1000);
         return () => clearInterval(interval);
-    }, []);
+    }, [endTimeMs]);
 
     return (
         <div className="grid grid-cols-4 gap-[5px] sm:gap-4" id="countdown-timer">

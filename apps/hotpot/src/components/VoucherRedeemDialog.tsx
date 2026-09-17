@@ -2,20 +2,16 @@
 
 import { Trans, useLingui } from '@lingui/react/macro';
 import NextImage from 'next/image.js';
-import { memo, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import QRCode from 'react-qr-code';
+
+import { useHotpotData } from '#/contexts/HotpotDataContext.js';
+import { resolveShopDetails } from '#/lib/shops.js';
 
 // TS7's NodeNext resolution reads the default export as the whole module namespace here
 // (see apps/web/src/esm/Image.ts, which hits the same thing).
 const Image = NextImage as unknown as typeof NextImage.default;
 
-const STORE_LOCATIONS = [
-    { name: 'Marina Bay Sands', detail: 'The Shoppes, L1-01' },
-    { name: 'Bugis+', detail: 'Bugis+, Level 4 (#04-01)' },
-    { name: 'Marina Square', detail: 'Marina Square, #01-19' },
-];
-
-const VOUCHER_QR_VALUE = 'https://firefly.social/hotpot/redeem/DEMO-SG50-TOKEN2049';
 const FIREFLY_LOGO_SRC = '/firefly-hotpot-iframe/images/firefly-logo.png';
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -64,12 +60,30 @@ async function saveVoucherQrCode(qrCode: HTMLDivElement | null) {
     URL.revokeObjectURL(downloadUrl);
 }
 
+function formatPrize(amount: number, currency: string) {
+    if (currency === 'SGD') return `SG$ ${amount.toFixed(2)}`;
+    return `${currency} ${amount.toFixed(2)}`;
+}
+
 export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const qrCodeRef = useRef<HTMLDivElement>(null);
-    // useLingui (not the bare `t` macro) subscribes this component to I18nContext, so aria-label
-    // and alt text re-render when LinguiClientProvider switches locale.
     const { t } = useLingui();
+    const { me, activity } = useHotpotData();
+
+    const voucher = me?.voucher;
+    const canShow = me?.status === 'won' && Boolean(voucher);
+    const shops = resolveShopDetails(activity?.shops);
+    const prizeLabel = voucher
+        ? formatPrize(voucher.prize_amount, voucher.currency)
+        : formatPrize(activity?.default_prize_amount ?? 50, activity?.currency ?? 'SGD');
+    const qrValue = voucher?.redeem_url ?? '';
+
+    useEffect(() => {
+        if (!canShow) dialogRef.current?.close();
+    }, [canShow]);
+
+    if (!canShow || !voucher) return null;
 
     return (
         <>
@@ -89,11 +103,9 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                 ref={dialogRef}
             >
                 <div className="relative">
-                    {/* Ticket stub notches */}
                     <div className="border-brand-border pointer-events-none absolute top-1/2 left-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-r-[2.25px] bg-[#b8281f] shadow-[inset_-2.25px_0_0_rgba(0,0,0,0.2)] sm:top-[221px] sm:bg-[#d3281e]" />
                     <div className="border-brand-border pointer-events-none absolute top-1/2 right-[-12px] z-10 size-6 -translate-y-1/2 rounded-full border-l-[2.25px] bg-[#b8281f] shadow-[inset_2.25px_0_0_rgba(0,0,0,0.2)] sm:top-[221px] sm:bg-[#d3281e]" />
 
-                    {/* Voucher Top Header Banner */}
                     <div className="border-brand-border flex h-[79px] items-center justify-center border-b-[3px] bg-[#a40800] px-[15px] py-[15px] sm:h-[66px] sm:justify-start sm:pr-[15px] sm:pl-6">
                         <div className="flex flex-col items-center sm:items-start">
                             <p className="font-chango text-brand-yellow text-center text-[15px] leading-[21px] tracking-[0.34px] whitespace-nowrap sm:text-left">
@@ -107,7 +119,6 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                         </div>
                     </div>
 
-                    {/* Voucher Inner Content */}
                     <div className="flex flex-col gap-[18px] px-6 pt-6 pb-[14px]">
                         <div className="flex flex-col-reverse items-center gap-6 border-b-[1.5px] border-dashed border-gray-400 pb-[19.5px] sm:flex-row sm:justify-between sm:gap-0">
                             <div className="flex flex-col items-center gap-[15px] text-center sm:items-start sm:text-left">
@@ -115,14 +126,24 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                                     <Trans>REDEEMABLE AMOUNT</Trans>
                                 </div>
                                 <div className="font-chango text-brand-red text-[40px] leading-9 tracking-[-0.9px] whitespace-nowrap">
-                                    SG$ 50.00
+                                    {prizeLabel}
                                 </div>
-                                <p className="max-w-[250px] text-[9px] leading-3 font-medium text-[#374151]">
-                                    <Trans>
-                                        Show this e-voucher to staff at a Singapore branch to redeem the full SG$50
-                                        no-minimum-spend dine-in voucher
-                                    </Trans>
-                                </p>
+                                {voucher.redeemed_at ? (
+                                    <p className="max-w-[250px] text-[9px] leading-3 font-medium text-[#374151]">
+                                        <Trans>
+                                            Redeemed
+                                            {voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''}. Code:{' '}
+                                            {voucher.code}
+                                        </Trans>
+                                    </p>
+                                ) : (
+                                    <p className="max-w-[250px] text-[9px] leading-3 font-medium text-[#374151]">
+                                        <Trans>
+                                            Show this e-voucher to staff at a Singapore branch to redeem the full{' '}
+                                            {prizeLabel} no-minimum-spend dine-in voucher. Code: {voucher.code}
+                                        </Trans>
+                                    </p>
+                                )}
                                 <button
                                     className="bg-brand-yellow text-brand-border font-bungee rounded-xl border-[3px] px-[19px] py-[11px] text-xs leading-4 uppercase shadow-[3px_3px_0_#1a1818]"
                                     onClick={() => void saveVoucherQrCode(qrCodeRef.current)}
@@ -132,7 +153,6 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                                 </button>
                             </div>
 
-                            {/* QR Code Mock with Hotpot Center */}
                             <div className="bg-brand-parchment border-brand-border relative flex size-[190px] flex-shrink-0 items-center justify-center rounded-[20px] border-[5px] p-[8px] shadow-[0_1.5px_1.5px_rgba(0,0,0,0.05)] sm:size-[174px] sm:rounded-[18.65px] sm:border-[4.66px] sm:p-[17px]">
                                 <div
                                     className="flex size-[153px] items-center justify-center overflow-hidden bg-white sm:size-[140px]"
@@ -143,7 +163,7 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                                         className="size-[153px] sm:size-[140px]"
                                         fgColor="#1a1818"
                                         level="H"
-                                        value={VOUCHER_QR_VALUE}
+                                        value={qrValue}
                                     />
                                 </div>
                                 <div className="pointer-events-none absolute inset-0 m-auto flex size-[38px] items-center justify-center overflow-hidden bg-white sm:size-[35px]">
@@ -158,16 +178,15 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                             </div>
                         </div>
 
-                        {/* Applicable Store Locations */}
                         <div className="flex flex-col items-center gap-1.5 sm:h-[66px] sm:items-start">
                             <div className="font-bungee text-brand-deepred text-center text-[9px] leading-3 sm:text-left">
                                 <Trans>APPLICABLE STORE LOCATIONS :</Trans>
                             </div>
                             <div className="grid w-full grid-cols-1 justify-items-center gap-[9px] sm:grid-cols-3 sm:justify-items-stretch">
-                                {STORE_LOCATIONS.map((store) => (
+                                {shops.map((store) => (
                                     <div
                                         className="bg-brand-cream border-brand-border w-full max-w-[169px] space-y-[1.5px] rounded-[9px] border-[2.25px] p-[9.75px] sm:max-w-none"
-                                        key={store.name}
+                                        key={store.shop}
                                     >
                                         <div className="font-hans text-brand-border text-[9px] leading-3 font-bold">
                                             📍 {store.name}
@@ -181,7 +200,6 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                         </div>
                     </div>
 
-                    {/* Bottom Security Stamp */}
                     <div className="bg-brand-parchment rounded-b-[18px] border-t-[1.5px] border-dashed border-gray-300 px-[18px] pt-[15px] pb-[9px]">
                         <p className="text-left text-[6px] leading-[10px] tracking-[0.41px] text-gray-600">
                             <Trans>

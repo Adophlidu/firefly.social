@@ -1,52 +1,81 @@
 'use client';
 
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
-const PHASE_1_WINNERS = [
-    { handle: '@alex.ff', emoji: '🥑', bg: 'bg-brand-red' },
-    { handle: '@marina_hdl.ff', emoji: '🦀', bg: 'bg-brand-yellow' },
-    { handle: '@neo_sg.ff', emoji: '⚡', bg: 'bg-brand-purple' },
-    { handle: '@satoshi_sg.ff', emoji: '🍢', bg: 'bg-brand-orange' },
-    { handle: '@night_owl.ff', emoji: '🦉', bg: 'bg-brand-lime' },
-    { handle: '@base_betty.ff', emoji: '🍡', bg: 'bg-brand-red' },
-    { handle: '@zora_zack.ff', emoji: '🍥', bg: 'bg-brand-yellow' },
-    { handle: '@op_olivia.ff', emoji: '🦑', bg: 'bg-brand-orange' },
-    { handle: '@arb_amy.ff', emoji: '🦀', bg: 'bg-brand-lime' },
-    { handle: '@gm_gary.ff', emoji: '☀️', bg: 'bg-brand-purple' },
-];
+import { useHotpotData } from '#/contexts/HotpotDataContext.js';
+import type { HotpotWinner } from '#/lib/api.js';
 
-const PHASE_2_WINNERS = [
-    { handle: '@crypto_chef.ff', emoji: '🍜', bg: 'bg-brand-orange' },
-    { handle: '@cyber_noodle.ff', emoji: '🌶️', bg: 'bg-brand-lime' },
-    { handle: '@sarah_web3.ff', emoji: '🍄', bg: 'bg-brand-purple' },
-    { handle: '@degen_lala.ff', emoji: '🦐', bg: 'bg-brand-red' },
-    { handle: '@hotpot_hunter.ff', emoji: '🍲', bg: 'bg-brand-yellow' },
-    { handle: '@sg_builder.ff', emoji: '🏗️', bg: 'bg-brand-orange' },
-    { handle: '@moon_mei.ff', emoji: '🌙', bg: 'bg-brand-lime' },
-    { handle: '@web3_wendy.ff', emoji: '🔥', bg: 'bg-brand-purple' },
-    { handle: '@onchain_oscar.ff', emoji: '🦞', bg: 'bg-brand-red' },
-    { handle: '@lens_lucy.ff', emoji: '🍱', bg: 'bg-brand-yellow' },
-    { handle: '@farcaster_fan.ff', emoji: '🎣', bg: 'bg-brand-orange' },
-];
+const AVATAR_STYLES = [
+    { emoji: '🥑', bg: 'bg-brand-red' },
+    { emoji: '🦀', bg: 'bg-brand-yellow' },
+    { emoji: '⚡', bg: 'bg-brand-purple' },
+    { emoji: '🍢', bg: 'bg-brand-orange' },
+    { emoji: '🦉', bg: 'bg-brand-lime' },
+    { emoji: '🍡', bg: 'bg-brand-red' },
+    { emoji: '🍥', bg: 'bg-brand-yellow' },
+    { emoji: '🦑', bg: 'bg-brand-orange' },
+    { emoji: '🍜', bg: 'bg-brand-lime' },
+    { emoji: '🌶️', bg: 'bg-brand-purple' },
+] as const;
 
-function WinnerRow({ handle, emoji, bg }: { handle: string; emoji: string; bg: string }) {
+function winnerHandle(winner: HotpotWinner) {
+    if (winner.display_name?.trim()) return winner.display_name.trim();
+    return `#${winner.account_id}`;
+}
+
+function WinnerRow({ winner, index }: { winner: HotpotWinner; index: number }) {
+    const style = AVATAR_STYLES[index % AVATAR_STYLES.length];
     return (
         <div className="bg-brand-parchment comic-border-thick flex items-center justify-between rounded-[10px] p-[9px] font-mono text-[10px] font-bold sm:rounded-xl sm:p-2 sm:text-xs">
             <div className="flex items-center gap-2">
-                <span className={`${bg} flex h-5 w-5 items-center justify-center rounded text-[10px] text-white`}>
-                    {emoji}
+                <span className={`${style.bg} flex h-5 w-5 items-center justify-center rounded text-[10px] text-white`}>
+                    {style.emoji}
                 </span>
-                <span>{handle}</span>
+                <span className="max-w-[140px] truncate">{winnerHandle(winner)}</span>
             </div>
             <span className="text-brand-deepred">
-                <Trans>SG$50 winner</Trans>
+                {winner.currency === 'SGD' ? (
+                    <Trans>SG${winner.prize_amount} winner</Trans>
+                ) : (
+                    <Trans>
+                        {winner.currency} {winner.prize_amount} winner
+                    </Trans>
+                )}
             </span>
         </div>
     );
 }
 
+function formatRoundDate(iso: string | undefined) {
+    if (!iso) return null;
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return null;
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${month}.${day}`;
+}
+
 export const WinnersList = memo(function WinnersList() {
+    const { winners } = useHotpotData();
+
+    const rounds = useMemo(() => {
+        const byRound = new Map<number, HotpotWinner[]>();
+        for (const winner of winners) {
+            const list = byRound.get(winner.round_no) ?? [];
+            list.push(winner);
+            byRound.set(winner.round_no, list);
+        }
+
+        const known = [...byRound.keys()].sort((a, b) => a - b);
+        const maxRound = Math.max(3, ...known, 0);
+        return Array.from({ length: maxRound }, (_, index) => {
+            const roundNo = index + 1;
+            const list = byRound.get(roundNo) ?? [];
+            return { roundNo, winners: list, announcedAt: list[0]?.created_at };
+        });
+    }, [winners]);
+
     return (
         <section className="space-y-6 sm:space-y-10" data-purpose="winners-list">
             <div className="space-y-3 text-center sm:space-y-2">
@@ -59,70 +88,65 @@ export const WinnersList = memo(function WinnersList() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                {/* Phase 1: Completed */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic mx-auto w-full max-w-[328px] rounded-[20px] p-[22px] sm:max-w-none sm:rounded-3xl sm:p-6">
-                    <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
-                        <div>
-                            <span className="font-mono text-xs font-bold text-gray-500">PHASE 01 (09.30)</span>
-                            <h3 className="font-chango text-brand-border text-base">
-                                <Trans>First draw · Announced</Trans>
-                            </h3>
-                        </div>
-                        <span className="border-brand-border flex h-7 w-7 items-center justify-center rounded-full border-2 bg-green-100 text-xs font-bold text-green-700">
-                            ✓
-                        </span>
-                    </div>
-                    <div className="no-scrollbar mt-4 max-h-[254px] space-y-2 overflow-y-auto pr-1 sm:max-h-[310px] sm:space-y-2.5">
-                        {PHASE_1_WINNERS.map((winner) => (
-                            <WinnerRow key={winner.handle} {...winner} />
-                        ))}
-                    </div>
-                    <div className="mt-4 text-center font-mono text-[11px] font-semibold text-gray-500">
-                        <Trans>First batch of 100 vouchers issued</Trans>
-                    </div>
-                </div>
+                {rounds.map((round) => {
+                    const dateLabel = formatRoundDate(round.announcedAt);
+                    const phaseLabel = dateLabel
+                        ? `PHASE ${String(round.roundNo).padStart(2, '0')} (${dateLabel})`
+                        : `PHASE ${String(round.roundNo).padStart(2, '0')}`;
 
-                {/* Phase 2: Completed */}
-                <div className="bg-brand-cream comic-border-thick shadow-comic mx-auto w-full max-w-[328px] rounded-[20px] p-[22px] sm:max-w-none sm:rounded-3xl sm:p-6">
-                    <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
-                        <div>
-                            <span className="font-mono text-xs font-bold text-gray-500">PHASE 02 (10.02)</span>
-                            <h3 className="font-chango text-brand-border text-base">
-                                <Trans>Announced</Trans>
-                            </h3>
-                        </div>
-                        <span className="border-brand-border flex h-7 w-7 items-center justify-center rounded-full border-2 bg-green-100 text-xs font-bold text-green-700">
-                            ✓
-                        </span>
-                    </div>
-                    <div className="no-scrollbar mt-4 max-h-[254px] space-y-2 overflow-y-auto pr-1 sm:max-h-[310px] sm:space-y-2.5">
-                        {PHASE_2_WINNERS.map((winner) => (
-                            <WinnerRow key={winner.handle} {...winner} />
-                        ))}
-                    </div>
-                    <div className="mt-4 text-center font-mono text-[11px] font-semibold text-gray-500">
-                        <Trans>Second batch of 100 vouchers issued</Trans>
-                    </div>
-                </div>
+                    if (round.winners.length === 0) {
+                        return (
+                            <div
+                                className="bg-brand-cream/90 comic-border-thick shadow-comic mx-auto flex min-h-[389px] w-full max-w-[328px] flex-col space-y-3 rounded-[20px] p-[22px] sm:min-h-0 sm:max-w-none sm:space-y-4 sm:rounded-3xl sm:p-6"
+                                key={round.roundNo}
+                            >
+                                <div className="border-brand-border border-b-2 pb-3">
+                                    <span className="font-mono text-xs font-bold text-gray-500">{phaseLabel}</span>
+                                    <h3 className="font-chango text-base text-gray-700">
+                                        <Trans>Locked</Trans>
+                                    </h3>
+                                </div>
+                                <div className="bg-brand-parchment/60 comic-border-thick flex flex-1 flex-col items-center justify-center space-y-2 rounded-2xl border-dashed p-8 text-center">
+                                    <div className="text-4xl">🍲</div>
+                                    <div className="font-fredoka text-brand-deepred text-sm">
+                                        <Trans>Vouchers pending draw</Trans>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    }
 
-                {/* Phase 3: Locked */}
-                <div className="bg-brand-cream/90 comic-border-thick shadow-comic mx-auto flex min-h-[389px] w-full max-w-[328px] flex-col space-y-3 rounded-[20px] p-[22px] sm:min-h-0 sm:max-w-none sm:space-y-4 sm:rounded-3xl sm:p-6">
-                    <div className="border-brand-border border-b-2 pb-3">
-                        <span className="font-mono text-xs font-bold text-gray-500">PHASE 03 (10.01)</span>
-                        <h3 className="font-chango text-base text-gray-700">
-                            <Trans>Locked</Trans>
-                        </h3>
-                    </div>
-                    <div className="bg-brand-parchment/60 comic-border-thick flex flex-1 flex-col items-center justify-center space-y-2 rounded-2xl border-dashed p-8 text-center">
-                        <div className="text-4xl">🍲</div>
-                        <div className="font-fredoka text-brand-deepred text-sm">
-                            <Trans>70 final vouchers pending draw</Trans>
+                    return (
+                        <div
+                            className="bg-brand-cream comic-border-thick shadow-comic mx-auto w-full max-w-[328px] rounded-[20px] p-[22px] sm:max-w-none sm:rounded-3xl sm:p-6"
+                            key={round.roundNo}
+                        >
+                            <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
+                                <div>
+                                    <span className="font-mono text-xs font-bold text-gray-500">{phaseLabel}</span>
+                                    <h3 className="font-chango text-brand-border text-base">
+                                        <Trans>Announced</Trans>
+                                    </h3>
+                                </div>
+                                <span className="border-brand-border flex h-7 w-7 items-center justify-center rounded-full border-2 bg-green-100 text-xs font-bold text-green-700">
+                                    ✓
+                                </span>
+                            </div>
+                            <div className="no-scrollbar mt-4 max-h-[254px] space-y-2 overflow-y-auto pr-1 sm:max-h-[310px] sm:space-y-2.5">
+                                {round.winners.map((winner, index) => (
+                                    <WinnerRow
+                                        index={index}
+                                        key={`${winner.account_id}-${winner.created_at}`}
+                                        winner={winner}
+                                    />
+                                ))}
+                            </div>
+                            <div className="mt-4 text-center font-mono text-[11px] font-semibold text-gray-500">
+                                <Trans>{round.winners.length} vouchers issued</Trans>
+                            </div>
                         </div>
-                    </div>
-                    <div className="text-center font-mono text-[11px] font-semibold text-gray-500">
-                        <Trans>Opens promptly at 12:00 on Oct 1</Trans>
-                    </div>
-                </div>
+                    );
+                })}
             </div>
         </section>
     );

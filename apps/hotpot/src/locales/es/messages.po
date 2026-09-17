@@ -13,11 +13,8 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "SG$50 winner"
-msgstr "Ganador de SG$50"
-
-msgid "First draw · Announced"
-msgstr "Primer sorteo · Anunciado"
+msgid "Redeemed"
+msgstr "Canjeado"
 
 msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
 msgstr "Los cupones solo son válidos en las sucursales de Haidilao en Marina Bay Sands, Bugis+ y Marina Square en Singapur, y deben canjearse antes del 31 de octubre de 2026."
@@ -25,8 +22,20 @@ msgstr "Los cupones solo son válidos en las sucursales de Haidilao en Marina Ba
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "Cita nuestra publicación del sorteo en X, menciona a Firefly y Orb, y compártela en más de 2 plataformas sociales."
 
+msgid "Dismiss"
+msgstr "Cerrar"
+
 msgid "Scan in-store to redeem hotpot"
 msgstr "Escanea en la tienda para canjear el hotpot"
+
+msgid "Ended"
+msgstr "Finalizado"
+
+msgid "Drawn"
+msgstr "Sorteado"
+
+msgid "Progress: {progressPct}% complete"
+msgstr "Progreso: {progressPct}% completado"
 
 msgid "Complete social quests"
 msgstr "Completa las misiones sociales"
@@ -34,11 +43,9 @@ msgstr "Completa las misiones sociales"
 msgid "QUEST GUIDE"
 msgstr "GUÍA DE MISIONES"
 
-msgid "70 final vouchers pending draw"
-msgstr "70 cupones finales pendientes de sorteo"
-
-msgid "Each Firefly account gets one SG$50 voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
-msgstr "Cada cuenta de Firefly tiene una sola participación en el sorteo del cupón de SG$50. Las participaciones duplicadas, automatizadas o fraudulentas serán descalificadas."
+#. placeholder {0}: round.winners.length
+msgid "{0} vouchers issued"
+msgstr "{0} vales emitidos"
 
 msgid "Register for the event"
 msgstr "Regístrate para el evento"
@@ -49,6 +56,12 @@ msgstr "Durante Token2049 Singapur, completa misiones sociales sencillas para te
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "SUCURSALES PARTICIPANTES :"
 
+msgid "Vouchers pending draw"
+msgstr "Vales pendientes de sorteo"
+
+msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
+msgstr "Cada cuenta de Firefly obtiene una participación para un vale de SG${prizeAmount}. Las entradas duplicadas, automatizadas o fraudulentas serán descalificadas."
+
 msgid "Community"
 msgstr "Comunidad"
 
@@ -58,8 +71,16 @@ msgstr "guardar código QR →"
 msgid "IN PROGRESS"
 msgstr "EN PROGRESO"
 
+#. placeholder {0}: winner.currency
+#. placeholder {1}: winner.prize_amount
+msgid "{0} {1} winner"
+msgstr "Ganador de {0} {1}"
+
 msgid "Complete social quests and verify eligibility"
 msgstr "Completa las misiones sociales y verifica tu elegibilidad"
+
+msgid "Register"
+msgstr "Registrarse"
 
 msgid "Locked"
 msgstr "Bloqueado"
@@ -70,17 +91,8 @@ msgstr "Comparte el evento en redes sociales, sigue los canales oficiales y come
 msgid "Eligibility pending"
 msgstr "Elegibilidad pendiente"
 
-msgid "Show this e-voucher to staff at a Singapore branch to redeem the full SG$50 no-minimum-spend dine-in voucher"
-msgstr "Muestra este cupón electrónico al personal de una sucursal en Singapur para canjear el cupón completo de SG$50 sin gasto mínimo"
-
-msgid "First batch of 100 vouchers issued"
-msgstr "Primer lote de 100 cupones emitido"
-
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Regalo Web3 Hotpot - Arte cómico de Haidilao Singapur"
-
-msgid "Opens promptly at 12:00 on Oct 1"
-msgstr "Abre puntualmente a las 12:00 del 1 de octubre"
 
 msgid "Complete it →"
 msgstr "Completar →"
@@ -88,8 +100,17 @@ msgstr "Completar →"
 msgid "Social"
 msgstr "Social"
 
+#. placeholder {0}: winner.prize_amount
+msgid "SG${0} winner"
+msgstr "Ganador de SG${0}"
+
 msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 msgstr "Muestra tu código QR en una sucursal designada de Haidilao en Singapur (<0>MBS, Bugis+, Marina Square</0>) para canjear tu descuento de hotpot."
+
+#. placeholder {0}: task.progress.completedQuestCount
+#. placeholder {1}: task.progress.totalQuestCount
+msgid "Followed {0}/{1}"
+msgstr "Seguidos {0}/{1}"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -100,6 +121,9 @@ msgstr "Las participaciones se sortean al azar en tres rondas, no por orden de l
 msgid "Follow Us"
 msgstr "Síguenos"
 
+msgid "Done ✓"
+msgstr "Hecho ✓"
+
 msgid "HOURS"
 msgstr "HORAS"
 
@@ -108,9 +132,6 @@ msgstr "MIN"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "EVENTO EXCLUSIVO DE TOKEN2049 SINGAPUR"
-
-msgid "2/3 done"
-msgstr "2/3 completado"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "El evento se desarrolla en 3 rondas ordenadas, para que todos los participantes tengan la oportunidad de disfrutar del hotpot"
@@ -127,11 +148,25 @@ msgstr "Envía tu participación"
 msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
 msgstr "Completa todas las misiones para activar tu participación en el sorteo de Haidilao: tres rondas de oportunidades para ganar un cupón de comida en el local sin gasto mínimo."
 
+msgid "Log in with your Firefly account to track and claim quests."
+msgstr "Inicia sesión con tu cuenta de Firefly para seguir y reclamar las misiones."
+
+msgid "{claimed}/{total} done"
+msgstr "{claimed}/{total} hechas"
+
 msgid "Verified"
 msgstr "Verificado"
 
 msgid "Event disclaimer: participation constitutes consent for Mask Network to quote or repost participants' publicly posted event content for related promotion. Mask Network and Haidilao Singapore bear no responsibility for voucher redemption, platform technical issues, or voucher usage disputes. Information submitted for registration (including X account, product account/wallet address, and post links) is used only for event execution and eligibility verification, and is handled per Mask Network's privacy policy. Mask Network reserves the right to modify, suspend, or terminate the event in case of technical failure, fraud, or other necessity."
 msgstr "Aviso legal del evento: la participación implica el consentimiento para que Mask Network cite o vuelva a publicar el contenido del evento publicado públicamente por los participantes, con fines de promoción relacionados con este evento. Mask Network y Haidilao Singapur no asumen responsabilidad alguna por el canje de cupones, problemas técnicos de la plataforma o disputas sobre el uso de los cupones. La información enviada durante el registro (incluida la cuenta de X, la cuenta de producto/dirección de billetera y los enlaces a publicaciones) se utiliza únicamente para la ejecución del evento y la verificación de elegibilidad, y se gestiona conforme a la política de privacidad de Mask Network. Mask Network se reserva el derecho de modificar, suspender o finalizar el evento en caso de fallos técnicos, fraude u otra necesidad."
+
+msgid "Ready to redeem"
+msgstr "Listo para canjear"
+
+#. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
+#. placeholder {1}: voucher.code
+msgid "Redeemed{0}. Code: {1}"
+msgstr "Canjeado{0}. Código: {1}"
 
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Regístrate o inicia sesión con tu cuenta de Firefly para unirte al evento exclusivo presencial en Singapur."
@@ -139,11 +174,11 @@ msgstr "Regístrate o inicia sesión con tu cuenta de Firefly para unirte al eve
 msgid "Draw participation rules"
 msgstr "Reglas de participación del sorteo"
 
+msgid "Log in"
+msgstr "Iniciar sesión"
+
 msgid "CONTACT US"
 msgstr "CONTÁCTANOS"
-
-msgid "SG$50 voucher draw"
-msgstr "Sorteo de cupón de SG$50"
 
 msgid "SECS"
 msgstr "SEG"
@@ -153,6 +188,12 @@ msgstr "Mi cupón"
 
 msgid "Reply to the X giveaway post with a link to your Firefly profile."
 msgstr "Responde a la publicación del sorteo en X con un enlace a tu perfil de Firefly."
+
+msgid "READY"
+msgstr "LISTO"
+
+msgid "Claim →"
+msgstr "Reclamar →"
 
 msgid "Share This Giveaway"
 msgstr "Comparte este sorteo"
@@ -169,11 +210,15 @@ msgstr "DÍAS"
 msgid "Announced"
 msgstr "Anunciado"
 
-msgid "Progress: 0% complete"
-msgstr "Progreso: 0% completado"
+msgid "SG${prizeAmount} voucher draw"
+msgstr "Sorteo de vale SG${prizeAmount}"
 
-msgid "Second batch of 100 vouchers issued"
-msgstr "Segundo lote de 100 cupones emitido"
+#. placeholder {0}: voucher.code
+msgid "Show this e-voucher to staff at a Singapore branch to redeem the full {prizeLabel} no-minimum-spend dine-in voucher. Code: {0}"
+msgstr "Muestra este vale electrónico al personal de una sucursal de Singapur para canjear el vale completo de {prizeLabel} sin gasto mínimo. Código: {0}"
+
+msgid "Continue →"
+msgstr "Continuar →"
 
 msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 msgstr "Sigue a @masknetwork, @thefireflyapp, @LC y @orb_club en X."

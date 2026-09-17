@@ -13,11 +13,8 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "SG$50 winner"
-msgstr "SG$50 中奖"
-
-msgid "First draw · Announced"
-msgstr "首发开奖 · 已公布"
+msgid "Redeemed"
+msgstr "已核销"
 
 msgid "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Square Haidilao branches in Singapore, and must be redeemed by October 31, 2026."
 msgstr "代金券仅适用于新加坡 Marina Bay Sands、Bugis+、Marina Square 海底捞门店，并须于 2026 年 10 月 31 日前完成核销。"
@@ -25,8 +22,20 @@ msgstr "代金券仅适用于新加坡 Marina Bay Sands、Bugis+、Marina Square
 msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 msgstr "引用我们的 X 抽奖推文，提及 Firefly 和 Orb，并同步发布至 2 个以上社交平台。"
 
+msgid "Dismiss"
+msgstr "关闭"
+
 msgid "Scan in-store to redeem hotpot"
 msgstr "门店扫码核销吃火锅"
+
+msgid "Ended"
+msgstr "已结束"
+
+msgid "Drawn"
+msgstr "已开奖"
+
+msgid "Progress: {progressPct}% complete"
+msgstr "进度：已完成 {progressPct}%"
 
 msgid "Complete social quests"
 msgstr "完成社媒互动任务"
@@ -34,11 +43,9 @@ msgstr "完成社媒互动任务"
 msgid "QUEST GUIDE"
 msgstr "任务指南"
 
-msgid "70 final vouchers pending draw"
-msgstr "70 张终局代金券待抽"
-
-msgid "Each Firefly account gets one SG$50 voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
-msgstr "每个 Firefly 账号只有一次 SG$50 抵扣券抽奖机会。重复、自动化或虚假报名将被取消资格。"
+#. placeholder {0}: round.winners.length
+msgid "{0} vouchers issued"
+msgstr "已发放 {0} 张代金券"
 
 msgid "Register for the event"
 msgstr "报名活动"
@@ -49,6 +56,12 @@ msgstr "Token2049 新加坡期间，完成简单社交任务，抽取<0>高达 S
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "适用门店："
 
+msgid "Vouchers pending draw"
+msgstr "代金券待开奖"
+
+msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
+msgstr "每个 Firefly 账户可获得一次 SG${prizeAmount} 代金券抽奖资格。重复、自动化或欺诈性报名将被取消资格。"
+
 msgid "Community"
 msgstr "社区"
 
@@ -58,8 +71,16 @@ msgstr "保存二维码 →"
 msgid "IN PROGRESS"
 msgstr "进行中"
 
+#. placeholder {0}: winner.currency
+#. placeholder {1}: winner.prize_amount
+msgid "{0} {1} winner"
+msgstr "{0} {1} 中奖者"
+
 msgid "Complete social quests and verify eligibility"
 msgstr "完成社媒任务并核验资格"
+
+msgid "Register"
+msgstr "报名"
 
 msgid "Locked"
 msgstr "待解锁"
@@ -70,17 +91,8 @@ msgstr "在社交平台转发活动，关注指定官方频道，留言互动点
 msgid "Eligibility pending"
 msgstr "资格待激活"
 
-msgid "Show this e-voucher to staff at a Singapore branch to redeem the full SG$50 no-minimum-spend dine-in voucher"
-msgstr "凭此电子凭证于新加坡门店直接向店员展示即可全额抵扣 SG$50无门槛堂食代金券"
-
-msgid "First batch of 100 vouchers issued"
-msgstr "首批 100 张凭据已发放"
-
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Web3 火锅大派送 - 新加坡海底捞漫画插画"
-
-msgid "Opens promptly at 12:00 on Oct 1"
-msgstr "10月1日 12:00准时开启"
 
 msgid "Complete it →"
 msgstr "去完成 →"
@@ -88,8 +100,17 @@ msgstr "去完成 →"
 msgid "Social"
 msgstr "社交"
 
+#. placeholder {0}: winner.prize_amount
+msgid "SG${0} winner"
+msgstr "SG${0} 中奖者"
+
 msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 msgstr "出示二维码于新加坡指定海底捞门店（<0>MBS, Bugis+, Marina Square</0>）享用火锅抵扣。"
+
+#. placeholder {0}: task.progress.completedQuestCount
+#. placeholder {1}: task.progress.totalQuestCount
+msgid "Followed {0}/{1}"
+msgstr "已关注 {0}/{1}"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -100,6 +121,9 @@ msgstr "报名后将分三轮随机抽奖，非先到先得。"
 msgid "Follow Us"
 msgstr "关注我们"
 
+msgid "Done ✓"
+msgstr "已完成 ✓"
+
 msgid "HOURS"
 msgstr "时"
 
@@ -108,9 +132,6 @@ msgstr "分"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 新加坡专属活动"
-
-msgid "2/3 done"
-msgstr "2/3 完成"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "活动分为 3 轮有序推进，确保每位参会者均有机会品尝鲜美火锅"
@@ -127,11 +148,25 @@ msgstr "提交参与信息"
 msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
 msgstr "完成全部任务即可激活海底捞抽奖机会，有三轮机会获得无门槛堂食代金券。"
 
+msgid "Log in with your Firefly account to track and claim quests."
+msgstr "使用 Firefly 账号登录以追踪并领取任务。"
+
+msgid "{claimed}/{total} done"
+msgstr "已完成 {claimed}/{total}"
+
 msgid "Verified"
 msgstr "已核验"
 
 msgid "Event disclaimer: participation constitutes consent for Mask Network to quote or repost participants' publicly posted event content for related promotion. Mask Network and Haidilao Singapore bear no responsibility for voucher redemption, platform technical issues, or voucher usage disputes. Information submitted for registration (including X account, product account/wallet address, and post links) is used only for event execution and eligibility verification, and is handled per Mask Network's privacy policy. Mask Network reserves the right to modify, suspend, or terminate the event in case of technical failure, fraud, or other necessity."
 msgstr "活动声明: 参与本活动即表示同意 Mask Network 引用或转发参与者公开发布的活动内容，用于本活动相关宣传。Mask Network 及新加坡海底捞不对代金券兑换、平台技术问题或代金券使用争议承担责任。报名所提交的信息（包括 X 账号、产品账号/钱包地址及动态链接）仅用于活动执行与资格核实，并依照 Mask Network 隐私政策处理。Mask Network 保留因技术故障、作弊或其他必要情况修改、暂停或终止活动的权利。"
+
+msgid "Ready to redeem"
+msgstr "可核销"
+
+#. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
+#. placeholder {1}: voucher.code
+msgid "Redeemed{0}. Code: {1}"
+msgstr "已核销{0}。核销码：{1}"
 
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "注册或登录你的Firefly账号报名参与新加坡线下专属活动。"
@@ -139,11 +174,11 @@ msgstr "注册或登录你的Firefly账号报名参与新加坡线下专属活�
 msgid "Draw participation rules"
 msgstr "抽奖参与细则"
 
+msgid "Log in"
+msgstr "登录"
+
 msgid "CONTACT US"
 msgstr "联系我们"
-
-msgid "SG$50 voucher draw"
-msgstr "SG$50 代金券抽奖"
 
 msgid "SECS"
 msgstr "秒"
@@ -153,6 +188,12 @@ msgstr "我的代金券"
 
 msgid "Reply to the X giveaway post with a link to your Firefly profile."
 msgstr "回复 X 抽奖推文，并附上你的 Firefly 个人主页链接。"
+
+msgid "READY"
+msgstr "已就绪"
+
+msgid "Claim →"
+msgstr "领取 →"
 
 msgid "Share This Giveaway"
 msgstr "分享本次抽奖"
@@ -169,11 +210,15 @@ msgstr "天"
 msgid "Announced"
 msgstr "已公布"
 
-msgid "Progress: 0% complete"
-msgstr "进度指示：已达成 0%"
+msgid "SG${prizeAmount} voucher draw"
+msgstr "SG${prizeAmount} 代金券抽奖"
 
-msgid "Second batch of 100 vouchers issued"
-msgstr "次批 100 张凭据已发放"
+#. placeholder {0}: voucher.code
+msgid "Show this e-voucher to staff at a Singapore branch to redeem the full {prizeLabel} no-minimum-spend dine-in voucher. Code: {0}"
+msgstr "向新加坡门店员工出示此电子券，即可核销全额 {prizeLabel}、无最低消费的堂食代金券。核销码：{0}"
+
+msgid "Continue →"
+msgstr "继续 →"
 
 msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 msgstr "在 X 上关注 @masknetwork、@thefireflyapp、@LC 和 @orb_club。"
