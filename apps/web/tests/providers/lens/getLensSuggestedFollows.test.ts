@@ -88,7 +88,8 @@ describe('getLensSuggestedFollows', () => {
             pageSize: 'FIFTY',
             orderBy: 'ACCOUNT_SCORE',
         });
-        expect(mocks.captureException).toHaveBeenCalledOnce();
+        // the Spanner-outage NotFound signature is suppressed: known upstream degradation
+        expect(mocks.captureException).not.toHaveBeenCalled();
         expect(result).toMatchObject({ data: [{ profileId: 'f1' }, { profileId: 'f2' }] });
     });
 

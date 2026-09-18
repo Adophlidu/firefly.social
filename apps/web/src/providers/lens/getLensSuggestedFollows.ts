@@ -51,11 +51,16 @@ export async function getLensSuggestedFollows(indicator?: PageIndicator): Promis
                           }),
                       ),
                   {
-                      onError: (error) =>
+                      onError: (error) => {
+                          // Lens' ML Spanner instance is gone upstream: every recommendations call fails
+                          // with RPC NotFound and the account-score fallback below handles it (FW-8101).
+                          // Reporting each occurrence is noise, not signal.
+                          if (error instanceof Error && error.message.includes('RPC error: status: NotFound')) return;
                           captureException(ExceptionId.RUNTIME_ERROR, error, {
                               handler: 'getLensSuggestedFollows',
                               op: 'fetchAccountRecommendations',
-                          }),
+                          });
+                      },
                   },
               )
             : null;
