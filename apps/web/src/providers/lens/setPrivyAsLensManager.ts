@@ -32,21 +32,23 @@ export async function setPrivyAsLensManager(account: Account): Promise<Boolean> 
         ),
     );
 
-    // 3. get lens owner address
+    // 3. check if already bound — expected on re-login: the Firefly wallet already
+    //    owns/manages this profile, so there is nothing to bind and no owner
+    //    permission needed.
+    const profiles = await getProfilesByAddress(privyEvmAddress);
+    if (profiles.some((x) => isSameEthereumAddress(account.profile.profileId, x.profileId))) {
+        return true;
+    }
+
+    // 4. get lens owner address
     const ownerAddress = await getLensProfileOwner(account.profile);
     if (!ownerAddress) throw new Error('Failed to find lens profile owner.');
 
-    // 4. ensure current wallet is owner
+    // 5. ensure current wallet is owner
     const { wagmiConfig } = await loadWagmiClient();
     const walletClient = await getWalletClientRequired(wagmiConfig, undefined, { silent: true });
     if (!isSameEthereumAddress(walletClient.account.address, ownerAddress))
         throw new Error('Only lens owner can bind manager.');
-
-    // 5. check if already bound
-    const profiles = await getProfilesByAddress(privyEvmAddress);
-    if (profiles.some((x) => isSameEthereumAddress(account.profile.profileId, x.profileId))) {
-        throw new Error('This privy wallet is already a owner or manager of current lens account.');
-    }
 
     closeLoginModal();
 
