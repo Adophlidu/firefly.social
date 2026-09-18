@@ -34,36 +34,64 @@ export function requestTwitterLogin() {
     requestLogin(Source.Twitter);
 }
 
+/** Compose / tip-style flows wait on a person; default 3 min is too short. */
+const INTERACTIVE_REQUEST_TIMEOUT_MS = 30 * 60 * 1000;
+
+function composeSucceeded(result: Record<string, string | null> | void): boolean {
+    if (!result || typeof result !== 'object') return false;
+    return Object.values(result).some((id) => Boolean(id));
+}
+
 /**
  * Open Firefly Compose when embedded. For quote/reply, pass `type` + `tweetId` so the host
- * uses the bound X session against that status. Outside an iframe, opens `fallbackUrl`.
+ * uses the bound X session against that status. Resolves `true` only when the host reports a
+ * published post id — closing the modal without posting returns `false`. Outside an iframe,
+ * opens `fallbackUrl` and returns `false` (success cannot be verified).
  */
-export function requestCompose(
+export async function requestCompose(
     text: string,
     fallbackUrl: string,
     options?: { type?: 'compose' | 'quote' | 'reply'; tweetId?: string },
-) {
+): Promise<boolean> {
     if (isEmbedded()) {
-        void iframeBridgeProvider.request(IframeBridgeMethod.COMPOSE, {
-            text,
-            type: options?.type,
-            tweetId: options?.tweetId,
-        });
-        return;
+        try {
+            // COMPOSE is request-only by default; await the host so dismiss ≠ success.
+            const result = await iframeBridgeProvider.request(
+                IframeBridgeMethod.COMPOSE,
+                {
+                    text,
+                    type: options?.type,
+                    tweetId: options?.tweetId,
+                },
+                { awaitResponse: true, timeoutMs: INTERACTIVE_REQUEST_TIMEOUT_MS },
+            );
+            return composeSucceeded(result);
+        } catch {
+            return false;
+        }
     }
     window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    return false;
 }
 
-/** Follow an X handle via the host's Twitter session when embedded; otherwise open the intent URL. */
-export async function requestFollowTwitter(handle: string) {
+/**
+ * Follow an X handle via the host's Twitter session when embedded. Returns `true` only when
+ * the host confirms the follow. Outside an iframe, opens the intent URL and returns `false`
+ * (success cannot be verified).
+ */
+export async function requestFollowTwitter(handle: string): Promise<boolean> {
     const cleaned = handle.replace(/^@/, '').trim();
     if (!cleaned) return false;
 
     if (isEmbedded()) {
-        const result = await iframeBridgeProvider.request(IframeBridgeMethod.FOLLOW_TWITTER, {
-            handle: cleaned,
-        });
-        return Boolean(result?.followed);
+        try {
+            const result = await iframeBridgeProvider.request(IframeBridgeMethod.FOLLOW_TWITTER, {
+                handle: cleaned,
+            });
+            return Boolean(result?.followed);
+        } catch {
+            return false;
+        }
     }
 
     window.open(
@@ -71,5 +99,5 @@ export async function requestFollowTwitter(handle: string) {
         '_blank',
         'noopener,noreferrer',
     );
-    return true;
+    return false;
 }

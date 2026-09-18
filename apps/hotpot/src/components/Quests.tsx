@@ -173,29 +173,29 @@ function tweetPermalink(tweetId: string) {
     return `https://x.com/i/status/${tweetId}`;
 }
 
-function openShare(task: HotpotTask | undefined) {
+async function openShare(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as ShareCondition | undefined;
     const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
     const permalink = tweetPermalink(tweetId);
     const text = `${SHARE_COMPOSE_TEXT}\n${permalink}`;
     const fallback = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(permalink)}`;
-    requestCompose(text, fallback, { type: 'quote', tweetId });
+    return requestCompose(text, fallback, { type: 'quote', tweetId });
 }
 
-function openSubmit(task: HotpotTask | undefined) {
+async function openSubmit(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as SubmitCondition | undefined;
     const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
     const profileUrl = getFireflyProfileUrl();
     const text = `My Firefly profile: ${profileUrl}`;
     const fallback = `https://x.com/intent/tweet?in_reply_to=${encodeURIComponent(tweetId)}&text=${encodeURIComponent(text)}`;
-    requestCompose(text, fallback, { type: 'reply', tweetId });
+    return requestCompose(text, fallback, { type: 'reply', tweetId });
 }
 
 async function openFollow(task: HotpotTask | undefined) {
     const conditions = (task?.config?.conditions ?? []) as FollowCondition[];
     const pending = conditions.find((item) => item.type === 'follow_users' && item.status !== 'completed');
     const handle = pending?.handle ?? conditions[0]?.handle ?? LANDING_FOLLOW_HANDLES[0];
-    await requestFollowTwitter(handle);
+    return requestFollowTwitter(handle);
 }
 
 function QuestRow({
@@ -238,10 +238,15 @@ function QuestRow({
             return;
         }
         void (async () => {
-            if (taskName === 'share_event') openShare(task);
-            else if (taskName === 'submit_entry') openSubmit(task);
-            else await openFollow(task);
-            onComplete();
+            // Only advance after a real quote / follow / reply succeeds — closing the
+            // compose modal without posting must not claim the quest.
+            const ok =
+                taskName === 'share_event'
+                    ? await openShare(task)
+                    : taskName === 'submit_entry'
+                      ? await openSubmit(task)
+                      : await openFollow(task);
+            if (ok) onComplete();
         })();
     };
 
