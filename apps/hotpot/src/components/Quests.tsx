@@ -48,7 +48,7 @@ function FollowHandlesDescription({ task }: { task: HotpotTask | undefined }) {
                 <Fragment key={item.handle}>
                     {index > 0 ? (index === handles.length - 1 ? ' & ' : ', ') : null}
                     <a
-                        className="text-brand-deepred font-semibold underline underline-offset-2 hover:brightness-110"
+                        className="text-brand-deepred font-semibold hover:brightness-110"
                         href={fireflyTwitterProfileUrl(item.handle)}
                         rel="noopener noreferrer"
                         target="_blank"
