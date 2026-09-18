@@ -28,7 +28,7 @@ jobs:
             # status on every PR. Use a draft PR for work in progress instead.
             - name: Conventional commit format
               if: github.event_name == 'pull_request'
-              uses: amannn/action-semantic-pull-request@v5
+              uses: amannn/action-semantic-pull-request@v6
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
