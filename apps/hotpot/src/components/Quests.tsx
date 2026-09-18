@@ -33,28 +33,21 @@ function FollowHandlesDescription({ task }: { task: HotpotTask | undefined }) {
         (item): item is FollowCondition =>
             typeof item === 'object' && item !== null && (item as FollowCondition).type === 'follow_users',
     );
-    const allDone = task?.status === 'claimed' || task?.status === 'completed';
     const handles =
-        conditions.length > 0
-            ? conditions.map((item) => ({
-                  handle: item.handle.replace(/^@/, ''),
-                  completed: allDone || item.status === 'completed',
-              }))
-            : LANDING_FOLLOW_HANDLES.map((handle) => ({ handle, completed: allDone }));
+        conditions.length > 0 ? conditions.map((item) => item.handle.replace(/^@/, '')) : [...LANDING_FOLLOW_HANDLES];
 
     const handlesNode = (
         <>
-            {handles.map((item, index) => (
-                <Fragment key={item.handle}>
+            {handles.map((handle, index) => (
+                <Fragment key={handle}>
                     {index > 0 ? (index === handles.length - 1 ? ' & ' : ', ') : null}
                     <a
                         className="text-brand-deepred font-semibold hover:brightness-110"
-                        href={fireflyTwitterProfileUrl(item.handle)}
+                        href={fireflyTwitterProfileUrl(handle)}
                         rel="noopener noreferrer"
                         target="_blank"
                     >
-                        @{item.handle}
-                        {item.completed ? <span aria-label="followed"> ✓</span> : null}
+                        @{handle}
                     </a>
                 </Fragment>
             ))}
