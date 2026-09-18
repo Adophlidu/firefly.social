@@ -110,6 +110,9 @@ msgstr "報名"
 msgid "{0} vouchers to share"
 msgstr "待瓜分 {0} 張券"
 
+msgid "Follow {handlesNode} on X."
+msgstr "在 X 上關注 {handlesNode}。"
+
 msgid "Locked"
 msgstr "待解鎖"
 
@@ -302,9 +305,6 @@ msgstr "繼續 →"
 
 msgid "VERIFY now ⚡"
 msgstr "立即核驗 ⚡"
-
-msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
-msgstr "在 X 上關注 @masknetwork、@thefireflyapp、@LC 和 @orb_club。"
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "可兌換金額"

@@ -110,6 +110,9 @@ msgstr "登録する"
 msgid "{0} vouchers to share"
 msgstr "配布予定 {0} 枚"
 
+msgid "Follow {handlesNode} on X."
+msgstr "X で {handlesNode} をフォロー。"
+
 msgid "Locked"
 msgstr "ロック中"
 
@@ -302,9 +305,6 @@ msgstr "続ける →"
 
 msgid "VERIFY now ⚡"
 msgstr "今すぐ確認 ⚡"
-
-msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
-msgstr "X で @masknetwork、@thefireflyapp、@LC、@orb_club をフォローしてください。"
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "利用可能金額"

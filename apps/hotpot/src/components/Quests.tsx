@@ -1,8 +1,9 @@
 'use client';
 
+import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode, useEffect, useMemo, useRef } from 'react';
+import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef } from 'react';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
@@ -20,6 +21,52 @@ const TEST_GIVEAWAY_TWEET_ID = '2080107282986406354';
 
 /** Landing-page follow targets (used when task config has no pending handle yet). */
 const LANDING_FOLLOW_HANDLES = ['masknetwork', 'thefireflyapp', 'LC', 'orb_club'] as const;
+
+function fireflyTwitterProfileUrl(handle: string) {
+    const cleaned = handle.replace(/^@/, '');
+    // apps/web resolveProfileUrl maps Source.Twitter → SourceInURL.X (`x`).
+    return `${SITE_URL_OFFICIAL}/profile/x/${encodeURIComponent(cleaned)}`;
+}
+
+function FollowHandlesDescription({ task }: { task: HotpotTask | undefined }) {
+    const conditions = (task?.config?.conditions ?? []).filter(
+        (item): item is FollowCondition =>
+            typeof item === 'object' && item !== null && (item as FollowCondition).type === 'follow_users',
+    );
+    const allDone = task?.status === 'claimed' || task?.status === 'completed';
+    const handles =
+        conditions.length > 0
+            ? conditions.map((item) => ({
+                  handle: item.handle.replace(/^@/, ''),
+                  completed: allDone || item.status === 'completed',
+              }))
+            : LANDING_FOLLOW_HANDLES.map((handle) => ({ handle, completed: allDone }));
+
+    const handlesNode = (
+        <>
+            {handles.map((item, index) => (
+                <Fragment key={item.handle}>
+                    {index > 0 ? (index === handles.length - 1 ? ' & ' : ', ') : null}
+                    <a
+                        className="text-brand-deepred font-semibold underline underline-offset-2 hover:brightness-110"
+                        href={fireflyTwitterProfileUrl(item.handle)}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                    >
+                        @{item.handle}
+                        {item.completed ? <span aria-label="followed"> ✓</span> : null}
+                    </a>
+                </Fragment>
+            ))}
+        </>
+    );
+
+    return (
+        <p className="text-xs font-medium text-gray-600">
+            <Trans>Follow {handlesNode} on X.</Trans>
+        </p>
+    );
+}
 
 function XIcon() {
     return (
@@ -73,7 +120,7 @@ const TASK_META: Record<
         title: ReactNode;
         badge: ReactNode;
         badgeClass: string;
-        description: ReactNode;
+        description: ReactNode | null;
         icon: ReactNode;
         iconClass: string;
         buttonClass: string;
@@ -94,7 +141,8 @@ const TASK_META: Record<
         title: <Trans>Follow Us</Trans>,
         badge: <Trans>Verified</Trans>,
         badgeClass: 'bg-green-100 text-green-700',
-        description: <Trans>Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X.</Trans>,
+        // Rendered by FollowHandlesDescription (linked handles + checkmarks).
+        description: null,
         icon: <SunIcon />,
         iconClass: 'bg-brand-purple',
         buttonClass: 'bg-[#16af4f]',
@@ -222,7 +270,11 @@ function QuestRow({
                             {meta.badge}
                         </span>
                     </div>
-                    <p className="text-xs font-medium text-gray-600">{meta.description}</p>
+                    {taskName === 'follow_users' ? (
+                        <FollowHandlesDescription task={task} />
+                    ) : (
+                        <p className="text-xs font-medium text-gray-600">{meta.description}</p>
+                    )}
                     {taskName === 'follow_users' && task?.progress ? (
                         <p className="font-mono text-[10px] font-bold text-gray-500">
                             <Trans>

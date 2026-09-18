@@ -110,6 +110,9 @@ msgstr "등록하기"
 msgid "{0} vouchers to share"
 msgstr "나눌 바우처 {0}장"
 
+msgid "Follow {handlesNode} on X."
+msgstr "X에서 {handlesNode}을(를) 팔로우하세요."
+
 msgid "Locked"
 msgstr "잠김"
 
@@ -302,9 +305,6 @@ msgstr "계속 →"
 
 msgid "VERIFY now ⚡"
 msgstr "지금 인증 ⚡"
-
-msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
-msgstr "X에서 @masknetwork, @thefireflyapp, @LC, @orb_club을 팔로우하세요."
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "사용 가능 금액"

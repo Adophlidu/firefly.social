@@ -77,7 +77,9 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
     const prizeLabel = voucher
         ? formatPrize(voucher.prize_amount, voucher.currency)
         : formatPrize(activity?.default_prize_amount ?? 50, activity?.currency ?? 'SGD');
-    const qrValue = voucher?.redeem_url ?? '';
+    // Encode only the voucher code — never redeem_url. /haidilaoredeem is a staff-only
+    // surface; putting it in the QR would leak that path to winners.
+    const qrValue = voucher?.code ?? '';
 
     useEffect(() => {
         if (!canShow) {

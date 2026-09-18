@@ -110,6 +110,9 @@ msgstr "Register"
 msgid "{0} vouchers to share"
 msgstr "{0} vouchers to share"
 
+msgid "Follow {handlesNode} on X."
+msgstr "Follow {handlesNode} on X."
+
 msgid "Locked"
 msgstr "Locked"
 
@@ -302,9 +305,6 @@ msgstr "Continue →"
 
 msgid "VERIFY now ⚡"
 msgstr "VERIFY now ⚡"
-
-msgid "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
-msgstr "Follow @masknetwork, @thefireflyapp, @LC, @orb_club on X."
 
 msgid "REDEEMABLE AMOUNT"
 msgstr "REDEEMABLE AMOUNT"
