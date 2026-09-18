@@ -37,6 +37,9 @@ msgstr "店舗でQRコードを提示してホットポットを利用"
 msgid "Ended"
 msgstr "終了"
 
+msgid "Voucher {prizeLabel} has been marked as used."
+msgstr "バウチャー {prizeLabel} は使用済みとして記録されました。"
+
 msgid "Drawn"
 msgstr "抽選済み"
 
@@ -62,8 +65,14 @@ msgstr "{0} 枚のバウチャーを発行"
 msgid "Register for the event"
 msgstr "イベントに登録"
 
+msgid "Scan next voucher"
+msgstr "次のバウチャーをスキャン"
+
 msgid "During Token2049 Singapore, complete simple social quests for a chance to win <0>up to SG$13,000 in Haidilao vouchers</0>"
 msgstr "Token2049 シンガポール開催期間中、簡単なソーシャルクエストを完了して<0>最大 SG$13,000 相当のハイディーラオクーポン</0>が当たるチャンス"
+
+msgid "Code: {displayCode}"
+msgstr "コード: {displayCode}"
 
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "対象店舗："
@@ -71,15 +80,14 @@ msgstr "対象店舗："
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Firefly アカウントごとに SG${prizeAmount} バウチャー抽選への参加資格が 1 回付与されます。重複・自動・不正な応募は失格となります。"
 
-#. placeholder {0}: code.toUpperCase()
-msgid "Code: {0}"
-msgstr "コード: {0}"
-
 msgid "Community"
 msgstr "コミュニティ"
 
 msgid "Redeemed at"
 msgstr "引き換え日時"
+
+msgid "Cancel"
+msgstr "キャンセル"
 
 msgid "save qr code →"
 msgstr "QRコードを保存 →"
@@ -141,6 +149,12 @@ msgstr "フォロー済み {0}/{1}"
 msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
 msgstr "スタッフのみ引き換え可能。自己引き換えは無効になります。"
 
+msgid "Camera QR scan needs Chrome or Edge on this device. You can also open the voucher link from the system camera."
+msgstr "カメラでの QR スキャンにはこの端末の Chrome または Edge が必要です。システムのカメラでバウチャーリンクを開くこともできます。"
+
+msgid "Camera permission denied. Allow camera access and try again."
+msgstr "カメラの権限が拒否されました。アクセスを許可して再試行してください。"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -154,6 +168,9 @@ msgstr "フォローする"
 msgid "Unlocks on {0}"
 msgstr "{0} に解除"
 
+msgid "Scan the customer's voucher QR to redeem"
+msgstr "お客様のバウチャー QR をスキャンして引き換えます"
+
 msgid "Confirm Redeem"
 msgstr "引き換えを確定"
 
@@ -163,14 +180,23 @@ msgstr "店舗"
 msgid "HOURS"
 msgstr "時間"
 
+msgid "Redeemed successfully"
+msgstr "引き換えに成功しました"
+
 msgid "MINS"
 msgstr "分"
+
+msgid "Could not start the camera. Please try again."
+msgstr "カメラを起動できませんでした。もう一度お試しください。"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 シンガポール限定イベント"
 
 msgid "Select store (required)"
 msgstr "店舗を選択（必須）"
+
+msgid "Point the camera at the customer's voucher QR code"
+msgstr "お客様のバウチャー QR コードにカメラを向けてください"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "イベントは3ラウンドに分けて進行し、すべての参加者にホットポットを楽しむチャンスがあります"
@@ -222,11 +248,17 @@ msgstr "ログイン"
 msgid "CONTACT US"
 msgstr "お問い合わせ"
 
+msgid "Scan another code"
+msgstr "別のコードをスキャン"
+
 msgid "SECS"
 msgstr "秒"
 
 msgid "My Voucher"
 msgstr "マイクーポン"
+
+msgid "Could not read a voucher code from that QR. Please try again."
+msgstr "その QR からバウチャーコードを読み取れませんでした。もう一度お試しください。"
 
 msgid "Invalid Voucher Code"
 msgstr "無効なバウチャーコード"
@@ -262,6 +294,9 @@ msgstr "SG${prizeAmount} バウチャー抽選"
 msgid "Show this e-voucher to staff at a Singapore branch to redeem the full {prizeLabel} no-minimum-spend dine-in voucher. Code: {0}"
 msgstr "シンガポール店舗のスタッフにこの電子バウチャーを提示し、最低利用金額なしの {prizeLabel} 食事券を利用してください。コード: {0}"
 
+msgid "Scan QR code"
+msgstr "QR コードをスキャン"
+
 msgid "Continue →"
 msgstr "続ける →"
 
@@ -279,6 +314,9 @@ msgstr "完了 ✓"
 
 msgid "Did not win"
 msgstr "未当選"
+
+msgid "Scan again"
+msgstr "再スキャン"
 
 msgid "Redeem now →"
 msgstr "今すぐ引き換え →"

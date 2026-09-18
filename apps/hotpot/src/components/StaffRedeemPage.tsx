@@ -4,7 +4,9 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useState } from 'react';
 
+import { RedeemQrScanner } from '#/components/RedeemQrScanner.js';
 import { getRedeemLookup, HotpotApiError, type HotpotShop, type RedeemLookup, redeemVoucher } from '#/lib/api.js';
+import { parseRedeemCode } from '#/lib/parseRedeemCode.js';
 import { resolveShopDetails, SHOP_DETAILS } from '#/lib/shops.js';
 
 function formatSgt(iso: string | null | undefined) {
@@ -30,41 +32,78 @@ function shopLabel(shop: HotpotShop | null | undefined) {
     return SHOP_DETAILS[shop]?.name ?? shop;
 }
 
-export const StaffRedeemPage = memo(function StaffRedeemPage({ code }: { code: string }) {
+export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { initialCode?: string }) {
+    const [code, setCode] = useState(() => (initialCode ? parseRedeemCode(initialCode) : null));
+    const [scanning, setScanning] = useState(false);
     const [lookup, setLookup] = useState<RedeemLookup | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(Boolean(initialCode));
     const [shop, setShop] = useState<HotpotShop | ''>('');
     const [pending, setPending] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [justRedeemed, setJustRedeemed] = useState(false);
+    const [scanHint, setScanHint] = useState<string | null>(null);
 
-    const load = useCallback(async () => {
+    const resetToScan = useCallback(() => {
+        setCode(null);
+        setLookup(null);
+        setShop('');
+        setError(null);
+        setJustRedeemed(false);
+        setScanHint(null);
+        setLoading(false);
+        setScanning(false);
+        if (typeof window !== 'undefined' && window.location.search.includes('code=')) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('code');
+            window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+        }
+    }, []);
+
+    const load = useCallback(async (nextCode: string) => {
         setLoading(true);
         setError(null);
+        setJustRedeemed(false);
+        setLookup(null);
 
         try {
-            const next = await getRedeemLookup(code);
+            const next = await getRedeemLookup(nextCode);
             setLookup(next);
             if (next.status === 'valid' && next.shops?.[0]) {
                 setShop(next.shops[0]);
+            } else {
+                setShop('');
             }
         } catch {
-            setLookup({ status: 'invalid', code });
+            setLookup({ status: 'invalid', code: nextCode });
         } finally {
             setLoading(false);
         }
-    }, [code]);
+    }, []);
 
     useEffect(() => {
-        void load();
-    }, [load]);
+        if (!code) return;
+        void load(code);
+    }, [code, load]);
+
+    const onScanDetect = useCallback((raw: string) => {
+        const parsed = parseRedeemCode(raw);
+        setScanning(false);
+        if (!parsed) {
+            setScanHint('unreadable');
+            return;
+        }
+        setScanHint(null);
+        setCode(parsed);
+    }, []);
 
     const onConfirm = async () => {
-        if (!shop || pending) return;
+        if (!code || !shop || pending) return;
         setPending(true);
         setError(null);
 
         try {
             const result = await redeemVoucher(code, shop);
+            setJustRedeemed(true);
             setLookup({
                 status: 'redeemed',
                 code: result.code,
@@ -76,7 +115,7 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ code }: { code: s
         } catch (err) {
             if (err instanceof HotpotApiError) {
                 if (err.code === 2644) {
-                    await load();
+                    await load(code);
                     return;
                 }
                 if (err.code === 2643) {
@@ -96,6 +135,7 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ code }: { code: s
     const prizeAmount = lookup?.prize_amount ?? 50;
     const currency = lookup?.currency ?? 'SGD';
     const prizeLabel = currency === 'SGD' ? `SG$${prizeAmount}` : `${currency} ${prizeAmount}`;
+    const displayCode = (lookup?.code ?? code ?? '').toUpperCase();
 
     return (
         <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 py-10">
@@ -106,19 +146,47 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ code }: { code: s
                 <h1 className="font-chango text-brand-cream text-2xl">
                     <Trans>Staff Redeem</Trans>
                 </h1>
-                <p className="font-mono text-xs font-bold text-[#fff8eb]/80">
-                    <Trans>Code: {code.toUpperCase()}</Trans>
-                </p>
+                {displayCode ? (
+                    <p className="font-mono text-xs font-bold text-[#fff8eb]/80">
+                        <Trans>Code: {displayCode}</Trans>
+                    </p>
+                ) : (
+                    <p className="font-fredoka text-sm font-semibold text-[#fff8eb]/80">
+                        <Trans>Scan the customer&apos;s voucher QR to redeem</Trans>
+                    </p>
+                )}
             </div>
 
             <div className="bg-brand-cream comic-border-thick shadow-comic-lg space-y-5 rounded-3xl p-6">
-                {loading ? (
+                {scanning ? <RedeemQrScanner onCancel={() => setScanning(false)} onDetect={onScanDetect} /> : null}
+
+                {!scanning && !code ? (
+                    <>
+                        <button
+                            className="font-bungee comic-border-thick shadow-comic bg-brand-red w-full rounded-2xl px-4 py-4 text-sm text-white hover:brightness-105"
+                            onClick={() => {
+                                setScanHint(null);
+                                setScanning(true);
+                            }}
+                            type="button"
+                        >
+                            <Trans>Scan QR code</Trans>
+                        </button>
+                        {scanHint === 'unreadable' ? (
+                            <p className="font-fredoka text-center text-xs font-semibold text-red-700">
+                                <Trans>Could not read a voucher code from that QR. Please try again.</Trans>
+                            </p>
+                        ) : null}
+                    </>
+                ) : null}
+
+                {!scanning && code && loading ? (
                     <p className="font-fredoka text-center text-sm text-gray-600">
                         <Trans>Checking voucher…</Trans>
                     </p>
                 ) : null}
 
-                {!loading && lookup?.status === 'valid' ? (
+                {!scanning && !loading && lookup?.status === 'valid' ? (
                     <>
                         <div className="rounded-2xl border-2 border-green-700 bg-green-50 px-4 py-3 text-center">
                             <p className="font-chango text-sm text-green-800">
@@ -158,18 +226,41 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ code }: { code: s
                             {pending ? <Trans>Confirming…</Trans> : <Trans>Confirm Redeem</Trans>}
                         </button>
 
+                        <button
+                            className="font-fredoka w-full text-center text-xs font-bold text-gray-600 underline"
+                            onClick={resetToScan}
+                            type="button"
+                        >
+                            <Trans>Scan another code</Trans>
+                        </button>
+
                         <p className="font-fredoka text-center text-[11px] font-semibold text-amber-800">
                             <Trans>To be redeemed by staff only. Self-redemption will invalidate this reward.</Trans>
                         </p>
                     </>
                 ) : null}
 
-                {!loading && lookup?.status === 'redeemed' ? (
+                {!scanning && !loading && lookup?.status === 'redeemed' ? (
                     <>
-                        <div className="rounded-2xl border-2 border-red-700 bg-red-50 px-4 py-3 text-center">
-                            <p className="font-chango text-sm text-red-800">
-                                <Trans>Already Redeemed</Trans>
+                        <div
+                            className={classNames(
+                                'rounded-2xl border-2 px-4 py-3 text-center',
+                                justRedeemed ? 'border-green-700 bg-green-50' : 'border-red-700 bg-red-50',
+                            )}
+                        >
+                            <p
+                                className={classNames(
+                                    'font-chango text-sm',
+                                    justRedeemed ? 'text-green-800' : 'text-red-800',
+                                )}
+                            >
+                                {justRedeemed ? <Trans>Redeemed successfully</Trans> : <Trans>Already Redeemed</Trans>}
                             </p>
+                            {justRedeemed ? (
+                                <p className="font-fredoka mt-1 text-xs font-semibold text-green-800">
+                                    <Trans>Voucher {prizeLabel} has been marked as used.</Trans>
+                                </p>
+                            ) : null}
                         </div>
                         <dl className="font-fredoka space-y-3 text-sm">
                             <div className="flex justify-between gap-3">
@@ -191,15 +282,31 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ code }: { code: s
                                 <dd className="font-bold">{prizeLabel}</dd>
                             </div>
                         </dl>
+                        <button
+                            className="font-bungee comic-border-thick shadow-comic-sm bg-brand-red w-full rounded-2xl px-4 py-3 text-xs text-white hover:brightness-105"
+                            onClick={resetToScan}
+                            type="button"
+                        >
+                            <Trans>Scan next voucher</Trans>
+                        </button>
                     </>
                 ) : null}
 
-                {!loading && lookup?.status === 'invalid' ? (
-                    <div className="rounded-2xl border-2 border-gray-400 bg-gray-50 px-4 py-6 text-center">
-                        <p className="font-chango text-sm text-gray-700">
-                            <Trans>Invalid Voucher Code</Trans>
-                        </p>
-                    </div>
+                {!scanning && !loading && lookup?.status === 'invalid' ? (
+                    <>
+                        <div className="rounded-2xl border-2 border-gray-400 bg-gray-50 px-4 py-6 text-center">
+                            <p className="font-chango text-sm text-gray-700">
+                                <Trans>Invalid Voucher Code</Trans>
+                            </p>
+                        </div>
+                        <button
+                            className="font-bungee comic-border-thick shadow-comic-sm bg-brand-red w-full rounded-2xl px-4 py-3 text-xs text-white hover:brightness-105"
+                            onClick={resetToScan}
+                            type="button"
+                        >
+                            <Trans>Scan again</Trans>
+                        </button>
+                    </>
                 ) : null}
 
                 {error ? (

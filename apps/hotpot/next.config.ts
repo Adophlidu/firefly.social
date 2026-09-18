@@ -3,6 +3,17 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
     basePath: '/firefly-hotpot-iframe',
 
+    // Legacy voucher.redeem_url is …/haidilaoredeem/{code}; fold into the single staff page.
+    async redirects() {
+        return [
+            {
+                source: '/haidilaoredeem/:code',
+                destination: '/haidilaoredeem?code=:code',
+                permanent: false,
+            },
+        ];
+    },
+
     // Type-checking is `pnpm typecheck` (tsgo) at the repo root, not this build — same
     // as apps/web and apps/chat (see their next.config.ts for the same setting).
     typescript: {

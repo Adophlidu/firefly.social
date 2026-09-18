@@ -37,6 +37,9 @@ msgstr "门店扫码核销吃火锅"
 msgid "Ended"
 msgstr "已结束"
 
+msgid "Voucher {prizeLabel} has been marked as used."
+msgstr "代金券 {prizeLabel} 已标记为已使用。"
+
 msgid "Drawn"
 msgstr "已开奖"
 
@@ -62,8 +65,14 @@ msgstr "已发放 {0} 张代金券"
 msgid "Register for the event"
 msgstr "报名活动"
 
+msgid "Scan next voucher"
+msgstr "扫描下一张券"
+
 msgid "During Token2049 Singapore, complete simple social quests for a chance to win <0>up to SG$13,000 in Haidilao vouchers</0>"
 msgstr "Token2049 新加坡期间，完成简单社交任务，抽取<0>高达 SG$13,000 海底捞代金券</0>"
+
+msgid "Code: {displayCode}"
+msgstr "核销码：{displayCode}"
 
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "适用门店："
@@ -71,15 +80,14 @@ msgstr "适用门店："
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "每个 Firefly 账户可获得一次 SG${prizeAmount} 代金券抽奖资格。重复、自动化或欺诈性报名将被取消资格。"
 
-#. placeholder {0}: code.toUpperCase()
-msgid "Code: {0}"
-msgstr "核销码：{0}"
-
 msgid "Community"
 msgstr "社区"
 
 msgid "Redeemed at"
 msgstr "核销时间"
+
+msgid "Cancel"
+msgstr "取消"
 
 msgid "save qr code →"
 msgstr "保存二维码 →"
@@ -141,6 +149,12 @@ msgstr "已关注 {0}/{1}"
 msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
 msgstr "仅限店员核销。自行核销将使奖励失效。"
 
+msgid "Camera QR scan needs Chrome or Edge on this device. You can also open the voucher link from the system camera."
+msgstr "页内相机扫码需要本机使用 Chrome 或 Edge。也可用系统相机扫描打开代金券链接。"
+
+msgid "Camera permission denied. Allow camera access and try again."
+msgstr "相机权限被拒绝。请允许相机访问后重试。"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -154,6 +168,9 @@ msgstr "关注我们"
 msgid "Unlocks on {0}"
 msgstr "{0} 解锁"
 
+msgid "Scan the customer's voucher QR to redeem"
+msgstr "扫描顾客的代金券二维码进行核销"
+
 msgid "Confirm Redeem"
 msgstr "确认核销"
 
@@ -163,14 +180,23 @@ msgstr "门店"
 msgid "HOURS"
 msgstr "时"
 
+msgid "Redeemed successfully"
+msgstr "核销成功"
+
 msgid "MINS"
 msgstr "分"
+
+msgid "Could not start the camera. Please try again."
+msgstr "无法启动相机，请重试。"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 新加坡专属活动"
 
 msgid "Select store (required)"
 msgstr "选择门店（必选）"
+
+msgid "Point the camera at the customer's voucher QR code"
+msgstr "将相机对准顾客的代金券二维码"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "活动分为 3 轮有序推进，确保每位参会者均有机会品尝鲜美火锅"
@@ -222,11 +248,17 @@ msgstr "登录"
 msgid "CONTACT US"
 msgstr "联系我们"
 
+msgid "Scan another code"
+msgstr "扫描其他核销码"
+
 msgid "SECS"
 msgstr "秒"
 
 msgid "My Voucher"
 msgstr "我的代金券"
+
+msgid "Could not read a voucher code from that QR. Please try again."
+msgstr "无法从该二维码读取核销码，请重试。"
 
 msgid "Invalid Voucher Code"
 msgstr "无效的兑换码"
@@ -262,6 +294,9 @@ msgstr "SG${prizeAmount} 代金券抽奖"
 msgid "Show this e-voucher to staff at a Singapore branch to redeem the full {prizeLabel} no-minimum-spend dine-in voucher. Code: {0}"
 msgstr "向新加坡门店员工出示此电子券，即可核销全额 {prizeLabel}、无最低消费的堂食代金券。核销码：{0}"
 
+msgid "Scan QR code"
+msgstr "扫描二维码"
+
 msgid "Continue →"
 msgstr "继续 →"
 
@@ -279,6 +314,9 @@ msgstr "已完成 ✓"
 
 msgid "Did not win"
 msgstr "未中奖"
+
+msgid "Scan again"
+msgstr "重新扫描"
 
 msgid "Redeem now →"
 msgstr "立即核销 →"
