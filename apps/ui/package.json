@@ -38,7 +38,7 @@
         "react-hook-form": "7.53.2",
         "react-qr-code": "^2.0.21",
         "recharts": "^2.15.4",
-        "shiki": "^4.4.2"
+        "shiki": "^4.4.3"
     },
     "devDependencies": {
         "@lingui/cli": "^5.9.5",
