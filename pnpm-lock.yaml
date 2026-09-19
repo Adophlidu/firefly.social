@@ -1063,8 +1063,8 @@ importers:
         specifier: ^1.3.3
         version: 1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
       '@dimensiondev/perps-react':
-        specifier: ^1.2.7
-        version: 1.2.7(@dimensiondev/perps-core@1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.8))(react@19.2.8)
+        specifier: ^1.3.3
+        version: 1.3.3(@dimensiondev/perps-core@1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.8))(react@19.2.8)
       '@dimensiondev/short-link':
         specifier: workspace:^
         version: link:../../packages/short-link
@@ -3712,6 +3712,9 @@ packages:
     resolution: {integrity: sha512-hWS2hNQWRx/K2ulc9rHrcVnniJwBr4FJpR2y3V2U9pl3fw2Mq5KMQQMKaa6MlXJUWQNZtZKgj3xY8ppHlPfraQ==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-core/1.3.3/33f85087923bf3d0488146b7bf34f9c9634c64fa}
     peerDependencies:
       react: 19.2.8
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@dimensiondev/kline-hyperliquid@1.3.3':
     resolution: {integrity: sha512-j2dkh/WOhWHOWTuXYWqtw9vXTfDDs3PVvuej56lUK6x+Vqb2oSUUcwlRn7kbXOxM+MIssTtc958fsoFgS/E+jA==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-hyperliquid/1.3.3/e459033fad5d3adcc57ba516e26e81194fefbcba}
@@ -3730,6 +3733,14 @@ packages:
     resolution: {integrity: sha512-LVqkejOastG+oJw2KvEPPTnHumlVA8Jboa/4blFp1xAuPKFCUfYQuVlMtPnxleK+tBTeeD0I37Qu4I8cBy6WhQ==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-react/1.2.7/09d2a962aa48e1075e0e85fe1cb03f71eb00c76c}
     peerDependencies:
       '@dimensiondev/perps-core': ^1.2.7
+      '@nktkas/hyperliquid': ^0.32.2
+      '@tanstack/react-query': 5.85.9
+      react: 19.2.8
+
+  '@dimensiondev/perps-react@1.3.3':
+    resolution: {integrity: sha512-rx4HXShoSh79jNh/R6OFmJSz4+umC3DpLOXZVnOYuQFMgeW/Mt4oKhxX39/cd4wKjxhD0z4dxNVa2zOvsJm/Ng==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-react/1.3.3/8a95d30cd0e54a7644b991809cc9f0042d2b17b8}
+    peerDependencies:
+      '@dimensiondev/perps-core': ^1.3.3
       '@nktkas/hyperliquid': ^0.32.2
       '@tanstack/react-query': 5.85.9
       react: 19.2.8
@@ -16855,7 +16866,7 @@ snapshots:
   '@csstools/css-tokenizer@4.0.0': {}
 
   '@dimensiondev/kline-core@1.3.3(react@19.2.8)':
-    dependencies:
+    optionalDependencies:
       react: 19.2.8
 
   '@dimensiondev/kline-hyperliquid@1.3.3(@dimensiondev/kline-core@1.3.3(react@19.2.8))(@dimensiondev/perps-core@1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))':
@@ -16885,6 +16896,13 @@ snapshots:
     dependencies:
       '@dimensiondev/perps-core': 1.3.3(@nktkas/hyperliquid@0.32.2(typescript@6.0.3))(bignumber.js@9.3.1)
       '@nktkas/hyperliquid': 0.32.2(typescript@6.0.3)
+      '@tanstack/react-query': 5.85.9(react@19.2.8)
+      react: 19.2.8
+
+  '@dimensiondev/perps-react@1.3.3(@dimensiondev/perps-core@1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@dimensiondev/perps-core': 1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
+      '@nktkas/hyperliquid': 0.32.2(@typescript/typescript6@6.0.2)
       '@tanstack/react-query': 5.85.9(react@19.2.8)
       react: 19.2.8
 
@@ -30676,6 +30694,7 @@ time:
   '@dimensiondev/kline-hyperliquid@1.3.3': '2026-08-20T06:30:01Z'
   '@dimensiondev/perps-core@1.3.3': '2026-08-20T06:29:53Z'
   '@dimensiondev/perps-react@1.2.7': '2026-08-10T11:06:32Z'
+  '@dimensiondev/perps-react@1.3.3': '2026-08-20T06:29:55Z'
   '@farcaster/core@0.18.11': '2026-05-06T18:59:46.209Z'
   '@farcaster/miniapp-host@0.2.16': '2026-02-05T00:52:21.049Z'
   '@headlessui/react@2.2.10': '2026-04-07T17:12:43.551Z'
