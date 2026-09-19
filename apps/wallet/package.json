@@ -59,7 +59,7 @@
         "@solana-program/token": "^0.6.0",
         "@solana/kit": "^4.0.0",
         "@solana/spl-token": "^0.4.15",
-        "@solana/wallet-adapter-base": "^0.9.27",
+        "@solana/wallet-adapter-base": "^0.9.28",
         "@solana/wallet-adapter-phantom": "^0.9.29",
         "@solana/web3.js": "1.98.4",
         "@tanstack/react-query": "5.85.9",
