@@ -1,7 +1,7 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { FireflyPlatform, PageRoute, Source } from '@dimensiondev/enums';
+import { PageRoute, Source } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { type Mention, nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { timeout } from '@dimensiondev/utils/timeout';
 
 import { fireflyAuthClient } from '#/lib/auth.js';
@@ -145,29 +145,6 @@ function composeSucceeded(result: Record<string, string | null> | void): boolean
     return Object.values(result).some((id) => Boolean(id));
 }
 
-/** An X account to mention in a composed post; `profileId` is its numeric X user id. */
-export interface ComposeMention {
-    handle: string;
-    profileId: string;
-}
-
-function toNativeMention({ handle, profileId }: ComposeMention): Mention {
-    return {
-        content: `@${handle}`,
-        profiles: [
-            {
-                platform_id: profileId,
-                platform: FireflyPlatform.Twitter,
-                handle,
-                name: handle,
-                namespace: '',
-                hit: true,
-                score: 0,
-            },
-        ],
-    };
-}
-
 /**
  * Open Firefly Compose when embedded. For quote/reply, pass `type` + `tweetId` so the host
  * uses the bound X session against that status. Resolves `true` only when the host reports a
@@ -180,7 +157,7 @@ function toNativeMention({ handle, profileId }: ComposeMention): Mention {
 export async function requestCompose(
     text: string,
     fallbackUrl: string,
-    options?: { type?: 'compose' | 'quote' | 'reply'; tweetId?: string; mentions?: ComposeMention[] },
+    options?: { type?: 'compose' | 'quote' | 'reply'; tweetId?: string },
 ): Promise<boolean> {
     if (isEmbedded()) {
         try {
@@ -202,11 +179,7 @@ export async function requestCompose(
 
     if (isNative()) {
         try {
-            await nativeBridgeProvider.request(SupportedMethod.COMPOSE, {
-                text,
-                // Without these the app posts `@handle` as plain text and X may link the wrong account.
-                mentions: options?.mentions?.map(toNativeMention),
-            });
+            await nativeBridgeProvider.request(SupportedMethod.COMPOSE, { text });
             return true;
         } catch {
             return false;
