@@ -5,14 +5,12 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import UserIcon from '@dimensiondev/assets/user.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type HTMLProps, useState } from 'react';
 
@@ -39,8 +37,6 @@ interface ChannelSearchPanelProps extends HTMLProps<HTMLDivElement> {
 }
 
 export function ChannelSearchPanel({ onSelected, className, source, ...rest }: ChannelSearchPanelProps) {
-    const isMedium = useIsMedium();
-
     const [inputText, setInputText] = useState('');
     const { updateChannel } = useComposeStateStore();
     const { channel: selectedChannel, rpPayload } = useCompositePost();
@@ -163,38 +159,10 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
         </div>
     );
 
-    const content = (
-        <div className="flex flex-col gap-2 md:bg-lightBottom md:dark:bg-darkBottom">
+    return (
+        <div className="flex flex-col gap-2 md:bg-lightBottom md:py-3 md:dark:bg-darkBottom">
             {[Source.Farcaster, Source.Lens].includes(source) ? InputBox : null}
             {ListBox}
         </div>
     );
-
-    if (isMedium)
-        return (
-            <Transition
-                as={Fragment}
-                enter="transition ease-out duration-200"
-                enterFrom="opacity-0 translate-y-1"
-                enterTo="opacity-100"
-                leave="transition ease-in duration-150"
-                leaveFrom="opacity-100"
-                leaveTo="opacity-0 translate-y-1"
-            >
-                <PopoverPanel
-                    portal
-                    anchor="top"
-                    className={classNames(
-                        'no-scrollbar absolute bottom-full right-0 z-10 w-[350px] -translate-y-3 rounded-lg bg-lightBottom py-3 text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none',
-                        {
-                            '[--anchor-max-height:264px]': [Source.Farcaster, Source.Lens].includes(source),
-                        },
-                    )}
-                >
-                    {content}
-                </PopoverPanel>
-            </Transition>
-        );
-
-    return content;
 }

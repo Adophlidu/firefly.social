@@ -5,11 +5,11 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 
+import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';
 import { PostBy } from '#/components/Compose/PostBy.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
@@ -17,15 +17,16 @@ import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { postFeatures } from '#/settings/post.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
-interface ActionProps {
+interface ActionProps extends ComposeActionTriggerProps {
     hasError: boolean;
 }
 
-export const PlatformAction = memo(function PlatformAction({ hasError }: ActionProps) {
+export const PlatformAction = memo(function PlatformAction({ hasError, expanded, onToggle }: ActionProps) {
     const { availableSources, parentPost, isAnonymous } = useCompositePost();
     const { type, sealedSource } = useComposeStateStore();
     const profilesAll = useCurrentProfilesAll();
 
+    const pillRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
     const isMedium = useIsMedium();
 
@@ -62,23 +63,24 @@ export const PlatformAction = memo(function PlatformAction({ hasError }: ActionP
 
     if (isMedium)
         return (
-            <Popover as="div" className="relative">
-                {({ open: expanded }) => (
-                    <>
-                        <PopoverButton
-                            className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-default"
-                            disabled={disabled}
-                        >
-                            {renderButtonContent(expanded)}
-                        </PopoverButton>
-                        <PostBy />
-                    </>
-                )}
-            </Popover>
+            <div ref={pillRef} className="flex items-center gap-x-1 rounded-lg border border-secondaryLine p-2">
+                <button
+                    type="button"
+                    className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-default"
+                    disabled={disabled}
+                    aria-haspopup="dialog"
+                    aria-expanded={expanded}
+                    onClick={() => {
+                        if (pillRef.current) onToggle(pillRef.current);
+                    }}
+                >
+                    {renderButtonContent(expanded)}
+                </button>
+            </div>
         );
 
     return (
-        <>
+        <div className="flex items-center gap-x-1 rounded-lg border border-secondaryLine p-2">
             <ClickableButton
                 className="flex items-center gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => setOpen(true)}
@@ -89,6 +91,6 @@ export const PlatformAction = memo(function PlatformAction({ hasError }: ActionP
             <PopoverModal open={open} onClose={() => setOpen(false)}>
                 <PostBy />
             </PopoverModal>
-        </>
+        </div>
     );
 });

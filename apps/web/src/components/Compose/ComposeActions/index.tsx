@@ -1,17 +1,24 @@
-import { Source, STATUS } from '@dimensiondev/enums';
+import { type SocialSource, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { compact, values } from 'lodash-es';
-import { useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { ChannelSearchPanel } from '#/components/Compose/ChannelSearchPanel.js';
 import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
 import { ChooseChannelAction } from '#/components/Compose/ComposeActions/ChannelAction.js';
+import {
+    ComposeActionPopover,
+    type ComposeActionPopoverAnchor,
+} from '#/components/Compose/ComposeActions/ComposeActionPopover.js';
 import { EmojiAction } from '#/components/Compose/ComposeActions/EmojiAction.js';
 import { MediaAction } from '#/components/Compose/ComposeActions/MediaAction.js';
 import { PlatformAction } from '#/components/Compose/ComposeActions/PlatformAction.js';
 import { RedPacketAction } from '#/components/Compose/ComposeActions/RedPacketAction.js';
 import { ReplyRestrictionAction } from '#/components/Compose/ComposeActions/ReplyRestrictionAction.js';
 import { ComposeSend } from '#/components/Compose/ComposeSend.js';
+import { PostBy } from '#/components/Compose/PostBy.js';
+import { ReplyRestriction } from '#/components/Compose/ReplyRestriction.js';
 import { SchedulePostEntryButton } from '#/components/Compose/SchedulePostEntryButton.js';
 import { GifEntryButton } from '#/components/Gif/GifEntryButton.js';
 import { PollButton } from '#/components/Poll/PollButton.js';
@@ -24,11 +31,27 @@ import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
+type ComposeActionKey = 'platform' | 'restriction' | `channel:${SocialSource}`;
+
+function resolvePanelWidth(key: ComposeActionKey) {
+    if (key === 'platform') return 280;
+    if (key === 'restriction') return 320;
+    return 350;
+}
+
 export function ComposeActions() {
     const isMedium = useIsMedium();
-    const { type, posts, lockThread } = useComposeStateStore();
+    const { type, posts, lockThread, updateRestriction } = useComposeStateStore();
     const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
-    const { availableSources, images, videos, poll, rpPayload, isAnonymous } = useCompositePost();
+    const { availableSources, images, videos, poll, rpPayload, isAnonymous, restriction } = useCompositePost();
+
+    // Desktop only: the pills share one popover so switching between them morphs instead of swapping.
+    const rowRef = useRef<HTMLDivElement>(null);
+    const [anchor, setAnchor] = useState<ComposeActionPopoverAnchor | null>(null);
+    const closePopover = useCallback(() => setAnchor(null), []);
+    const togglePopover = useCallback((key: ComposeActionKey, element: HTMLElement) => {
+        setAnchor((prev) => (prev?.key === key ? null : { key, element, width: resolvePanelWidth(key) }));
+    }, []);
 
     const hasError = useMemo(() => {
         return posts.some((x) => !!compact(values(x.postError)).length);
@@ -45,24 +68,77 @@ export function ComposeActions() {
         availableSources.includes(Source.Farcaster) && (type === 'compose' || type === 'quote');
     const showLensChannel = availableSources.includes(Source.Lens) && type === 'compose';
     const showReplyScope = type !== 'reply' && !(type === 'quote' && availableSources.includes(Source.Farcaster));
+    const showRestrictionAction = showReplyScope && !isAnonymous;
+    const showFarcasterChannelAction = showFarcasterChannel && !isAnonymous;
+
+    const renderPanel = () => {
+        switch (anchor?.key) {
+            case 'platform':
+                return <PostBy />;
+            case 'restriction':
+                return showRestrictionAction ? (
+                    <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />
+                ) : null;
+            case `channel:${Source.Farcaster}`:
+                return showFarcasterChannelAction ? (
+                    <ChannelSearchPanel
+                        source={Source.Farcaster}
+                        onSelected={closePopover}
+                        className="md:max-h-[192px]"
+                    />
+                ) : null;
+            case `channel:${Source.Lens}`:
+                return showLensChannel ? (
+                    <ChannelSearchPanel source={Source.Lens} onSelected={closePopover} className="md:max-h-[192px]" />
+                ) : null;
+            default:
+                return null;
+        }
+    };
+    const panel = isMedium ? renderPanel() : null;
+
+    // The open action can disappear underneath the popover (sources change, viewport shrinks).
+    useEffect(() => {
+        if (anchor && !panel) closePopover();
+    }, [anchor, panel, closePopover]);
 
     return (
         <div className="px-4 pb-4">
-            <div className="mb-2 flex flex-wrap gap-2">
-                <div className="flex items-center gap-x-1 rounded-lg border border-secondaryLine p-2">
-                    <PlatformAction hasError={hasError} />
-                </div>
-                {showReplyScope && !isAnonymous ? <ReplyRestrictionAction hasError={hasError} /> : null}
+            <div ref={rowRef} className="relative mb-2 flex flex-wrap gap-2">
+                <PlatformAction
+                    hasError={hasError}
+                    expanded={anchor?.key === 'platform'}
+                    onToggle={(element) => togglePopover('platform', element)}
+                />
+                {showRestrictionAction ? (
+                    <ReplyRestrictionAction
+                        hasError={hasError}
+                        expanded={anchor?.key === 'restriction'}
+                        onToggle={(element) => togglePopover('restriction', element)}
+                    />
+                ) : null}
 
-                {showFarcasterChannel && !isAnonymous ? (
-                    <div className="rounded-lg border border-secondaryLine p-2">
-                        <ChooseChannelAction source={Source.Farcaster} hasError={hasError} />
-                    </div>
+                {showFarcasterChannelAction ? (
+                    <ChooseChannelAction
+                        source={Source.Farcaster}
+                        hasError={hasError}
+                        expanded={anchor?.key === `channel:${Source.Farcaster}`}
+                        onToggle={(element) => togglePopover(`channel:${Source.Farcaster}`, element)}
+                    />
                 ) : null}
                 {showLensChannel ? (
-                    <div className="rounded-lg border border-secondaryLine p-2">
-                        <ChooseChannelAction source={Source.Lens} hasError={hasError} />
-                    </div>
+                    <ChooseChannelAction
+                        source={Source.Lens}
+                        hasError={hasError}
+                        expanded={anchor?.key === `channel:${Source.Lens}`}
+                        onToggle={(element) => togglePopover(`channel:${Source.Lens}`, element)}
+                    />
+                ) : null}
+
+                {isMedium ? (
+                    <ComposeActionPopover containerRef={rowRef} anchor={anchor} onClose={closePopover}>
+                        {panel}
+                    </ComposeActionPopover>
                 ) : null}
             </div>
 

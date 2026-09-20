@@ -5,20 +5,24 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
-import { memo, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 
+import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';
 import { ReplyRestriction } from '#/components/Compose/ReplyRestriction.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useValidRestrictionTypes } from '#/hooks/useValidRestrictionTypes.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
-interface ActionProps {
+interface ActionProps extends ComposeActionTriggerProps {
     hasError: boolean;
 }
 
-export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({ hasError }: ActionProps) {
+export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({
+    hasError,
+    expanded,
+    onToggle,
+}: ActionProps) {
     const isMedium = useIsMedium();
 
     const { restriction, availableSources } = useCompositePost();
@@ -30,6 +34,7 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({ has
         !validTypes.length ||
         (validTypes.length === 1 && validTypes[0] === RestrictionType.Everyone) ||
         availableSources.some((x) => !ENABLED_REPLY_SETTINGS_POST_SOURCES.includes(x));
+    const pillRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
 
     const renderButtonContent = (expanded: boolean) => (
@@ -56,19 +61,20 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({ has
 
     if (isMedium) {
         return (
-            <Popover as="div" className="relative text-nowrap rounded-lg border border-secondaryLine p-2">
-                {({ open: expanded }) => (
-                    <>
-                        <PopoverButton
-                            className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                            disabled={hasError}
-                        >
-                            {renderButtonContent(expanded)}
-                        </PopoverButton>
-                        <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />
-                    </>
-                )}
-            </Popover>
+            <div ref={pillRef} className="text-nowrap rounded-lg border border-secondaryLine p-2">
+                <button
+                    type="button"
+                    className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                    disabled={hasError}
+                    aria-haspopup="dialog"
+                    aria-expanded={expanded}
+                    onClick={() => {
+                        if (pillRef.current) onToggle(pillRef.current);
+                    }}
+                >
+                    {renderButtonContent(expanded)}
+                </button>
+            </div>
         );
     }
     return (

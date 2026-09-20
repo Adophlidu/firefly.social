@@ -6,8 +6,6 @@ import {
     SORTED_SOCIAL_SOURCES,
 } from '@dimensiondev/constants/computed';
 import { FileMimeType } from '@dimensiondev/enums';
-import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { uniq } from 'lodash-es';
 import { useMemo } from 'react';
@@ -103,26 +101,12 @@ export function PostBy() {
         });
     }, [type, sealedSource, poll, scheduleTime, availableSources, images, rpPayload, videos, disabledSources]);
 
-    const content = (
-        <div className="no-scrollbar flex max-h-[156px] flex-col gap-2 overflow-y-auto rounded-lg bg-lightBottom py-3 text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none md:max-h-[188px]">
+    return (
+        <div className="no-scrollbar flex max-h-[156px] flex-col gap-2 overflow-y-auto rounded-lg bg-lightBottom py-3 text-medium dark:bg-darkBottom md:max-h-[188px]">
             {SORTED_SOCIAL_SOURCES.map((source, index) => (
                 <PostByItem key={source} source={source} {...postByDisabled[index]} />
             ))}
             {postFeatures.anonymousPost(sealedSource) ? <PostByAnonymous /> : null}
         </div>
     );
-
-    const isMedium = useIsMedium();
-
-    if (isMedium)
-        return (
-            <PopoverPanel
-                modal
-                transition
-                className="absolute bottom-full right-0 z-10 !min-h-0 w-[280px] -translate-y-3 rounded-lg transition duration-200 ease-out data-[closed]:translate-y-1 data-[closed]:opacity-0"
-            >
-                {content}
-            </PopoverPanel>
-        );
-    return content;
 }
