@@ -141,7 +141,7 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { 
         <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 py-10">
             <div className="space-y-1 text-center">
                 <p className="font-mono text-[10px] font-bold tracking-widest text-[#fff8eb]/70 uppercase">
-                    Haidilao × Firefly
+                    Haidilao × Mask Network
                 </p>
                 <h1 className="font-chango text-brand-cream text-2xl">
                     <Trans>Staff Redeem</Trans>
