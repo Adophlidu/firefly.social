@@ -1,5 +1,6 @@
-import { unblockLensProfileViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import { unblockLensAccount } from '#/providers/lens/lensProfileActionApi.js';
 
-export async function unblockLensProfile(profileId: string) {
-    return unblockLensProfileViaSocialApi(profileId);
+export async function unblockLensProfile(profileId: string): Promise<boolean> {
+    await unblockLensAccount(profileId);
+    return true;
 }

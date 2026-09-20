@@ -1,8 +1,5 @@
-import { bookmarkPost } from '@lens-protocol/client/actions';
-
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { addLensPostBookmark } from '#/providers/lens/lensPostInteractionApi.js';
 
 export async function collectLensPost(postId: string): Promise<void> {
-    await ensureLensResult(bookmarkPost(lensSessionClientHolder.sessionClient, { post: postId }));
+    await addLensPostBookmark(postId);
 }

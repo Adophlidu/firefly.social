@@ -2,8 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
     commentLensPostDirect,
+    deleteLensPostDirect,
     publishLensPostDirect,
     quoteLensPostDirect,
+    reportLensPostDirect,
     repostLensPostDirect,
     undoRepostLensPostDirect,
 } from '#/providers/lens/lensPostActionApi.js';
@@ -170,6 +172,42 @@ describe('lensPostActionApi', () => {
             ['FireflyLensRepostReferences', { request: { referencedPost: 'post-1', referenceTypes: ['REPOST_OF'] } }],
             ['FireflyLensDeletePost', { request: { post: 'repost-own' } }],
         ]);
+    });
+
+    it('deletes a post directly through Lens GraphQL', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token', profileId: '0xauthor' });
+        mocks.fetchJson.mockResolvedValue({
+            data: { value: { __typename: 'DeletePostResponse', hash: '0xdelete' } },
+        });
+
+        await expect(deleteLensPostDirect('post-1')).resolves.toBeUndefined();
+
+        expect(getRequests().map(({ body }) => [body.operationName, body.variables])).toEqual([
+            ['FireflyLensDeletePost', { request: { post: 'post-1' } }],
+        ]);
+    });
+
+    it('reports a post directly through Lens GraphQL', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token', profileId: '0xauthor' });
+        mocks.fetchJson.mockResolvedValue({ data: { value: null } });
+
+        await expect(reportLensPostDirect('post-1')).resolves.toBeUndefined();
+
+        expect(getRequests().map(({ body }) => [body.operationName, body.variables])).toEqual([
+            ['FireflyLensReportPost', { request: { post: 'post-1', reason: 'SCAM' } }],
+        ]);
+    });
+
+    it('rejects failed delete and report operations', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token', profileId: '0xauthor' });
+        mocks.fetchJson
+            .mockResolvedValueOnce({
+                data: { value: { __typename: 'TransactionWillFail', reason: 'Delete transaction rejected' } },
+            })
+            .mockResolvedValueOnce({ data: { value: false } });
+
+        await expect(deleteLensPostDirect('post-1')).rejects.toThrow('Delete transaction rejected');
+        await expect(reportLensPostDirect('post-1')).rejects.toThrow('Lens report post failed');
     });
 
     it('surfaces validation and transaction fallback failures', async () => {

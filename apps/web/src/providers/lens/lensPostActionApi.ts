@@ -72,6 +72,12 @@ const LENS_DELETE_POST_MUTATION = `
     }
 `;
 
+const LENS_REPORT_POST_MUTATION = `
+    mutation FireflyLensReportPost($request: ReportPostRequest!) {
+        value: reportPost(request: $request)
+    }
+`;
+
 const LENS_POST_BY_TRANSACTION_QUERY = `
     query FireflyLensPostByTransaction($request: PostRequest!) {
         value: post(request: $request) {
@@ -122,6 +128,11 @@ interface CreateLensPostRequest {
     rules?: LensPostRules;
     commentOn?: { post: string };
     quoteOf?: { post: string };
+}
+
+interface ReportLensPostRequest {
+    post: string;
+    reason: 'SCAM';
 }
 
 function getLensOperationHash(result: LensPostResult, successType: string) {
@@ -208,6 +219,26 @@ export async function repostLensPostDirect(postId: string, signal?: AbortSignal)
     return retry(() => fetchLensPostIdByTransaction(txHash, signal), { signal });
 }
 
+export async function deleteLensPostDirect(postId: string, signal?: AbortSignal): Promise<void> {
+    const { value } = await queryLensGraphQL<{ value: LensPostResult }, { request: { post: string } }>(
+        'FireflyLensDeletePost',
+        LENS_DELETE_POST_MUTATION,
+        { request: { post: await resolveLensPostId(postId, signal) } },
+        signal,
+    );
+    getLensOperationHash(value, 'DeletePostResponse');
+}
+
+export async function reportLensPostDirect(postId: string, signal?: AbortSignal): Promise<void> {
+    const { value } = await queryLensGraphQL<{ value: unknown }, { request: ReportLensPostRequest }>(
+        'FireflyLensReportPost',
+        LENS_REPORT_POST_MUTATION,
+        { request: { post: await resolveLensPostId(postId, signal), reason: 'SCAM' } },
+        signal,
+    );
+    if (value !== null) throw new Error('Lens report post failed');
+}
+
 export async function undoRepostLensPostDirect(postId: string, signal?: AbortSignal): Promise<void> {
     const session = getSessionFromStorage(SessionType.Lens);
     if (!session) throw new Error('Lens session is required to remove a repost');
@@ -228,11 +259,5 @@ export async function undoRepostLensPostDirect(postId: string, signal?: AbortSig
     );
     if (!ownRepost?.id) throw new Error('Lens repost not found for the current account');
 
-    const { value } = await queryLensGraphQL<{ value: LensPostResult }, { request: { post: string } }>(
-        'FireflyLensDeletePost',
-        LENS_DELETE_POST_MUTATION,
-        { request: { post: ownRepost.id } },
-        signal,
-    );
-    getLensOperationHash(value, 'DeletePostResponse');
+    await deleteLensPostDirect(ownRepost.id, signal);
 }

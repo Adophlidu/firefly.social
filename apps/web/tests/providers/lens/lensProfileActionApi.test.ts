@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    blockLensAccount,
     followLensAccount,
     muteLensAccount,
     reportLensAccount,
+    unblockLensAccount,
     unfollowLensAccount,
     unmuteLensAccount,
 } from '#/providers/lens/lensProfileActionApi.js';
@@ -98,6 +100,33 @@ describe('lensProfileActionApi', () => {
         await expect(unfollowLensAccount('0x1234')).resolves.toBeUndefined();
     });
 
+    it('blocks and unblocks directly through Lens GraphQL', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token' });
+        mocks.fetchJson
+            .mockResolvedValueOnce({ data: { value: { __typename: 'AccountBlockedResponse', hash: '0xblock' } } })
+            .mockResolvedValueOnce({
+                data: { value: { __typename: 'AccountUnblockedResponse', hash: '0xunblock' } },
+            });
+
+        await blockLensAccount('0x1234');
+        await unblockLensAccount('0x1234');
+
+        expect(getRequests().map(({ body }) => [body.operationName, body.variables])).toEqual([
+            ['FireflyLensBlockAccount', { request: { account: '0x1234' } }],
+            ['FireflyLensUnblockAccount', { request: { account: '0x1234' } }],
+        ]);
+    });
+
+    it('preserves idempotent block and unblock behavior', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token' });
+        mocks.fetchJson
+            .mockResolvedValueOnce({ errors: [{ message: 'Account is already blocked' }] })
+            .mockResolvedValueOnce({ errors: [{ message: 'Account has not blocked target' }] });
+
+        await expect(blockLensAccount('0x1234')).resolves.toBeUndefined();
+        await expect(unblockLensAccount('0x1234')).resolves.toBeUndefined();
+    });
+
     it('surfaces follow validation failures and transaction fallbacks', async () => {
         mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token' });
         mocks.fetchJson
@@ -120,6 +149,15 @@ describe('lensProfileActionApi', () => {
 
         await expect(followLensAccount('0x1234')).rejects.toThrow('Follow rule rejected');
         await expect(unfollowLensAccount('0x1234')).rejects.toThrow('Self-funded transaction required');
+    });
+
+    it('surfaces block transaction failures', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token' });
+        mocks.fetchJson.mockResolvedValue({
+            data: { value: { __typename: 'TransactionWillFail', reason: 'Block transaction rejected' } },
+        });
+
+        await expect(blockLensAccount('0x1234')).rejects.toThrow('Block transaction rejected');
     });
 
     it('rejects non-void profile action responses', async () => {

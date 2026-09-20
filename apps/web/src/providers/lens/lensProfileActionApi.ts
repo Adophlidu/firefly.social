@@ -58,6 +58,46 @@ const LENS_REPORT_ACCOUNT_MUTATION = `
     }
 `;
 
+const LENS_BLOCK_ACCOUNT_MUTATION = `
+    mutation FireflyLensBlockAccount($request: BlockRequest!) {
+        value: block(request: $request) {
+            __typename
+            ... on AccountBlockedResponse {
+                hash
+            }
+            ... on SponsoredTransactionRequest {
+                reason
+            }
+            ... on SelfFundedTransactionRequest {
+                reason
+            }
+            ... on TransactionWillFail {
+                reason
+            }
+        }
+    }
+`;
+
+const LENS_UNBLOCK_ACCOUNT_MUTATION = `
+    mutation FireflyLensUnblockAccount($request: BlockRequest!) {
+        value: unblock(request: $request) {
+            __typename
+            ... on AccountUnblockedResponse {
+                hash
+            }
+            ... on SponsoredTransactionRequest {
+                reason
+            }
+            ... on SelfFundedTransactionRequest {
+                reason
+            }
+            ... on TransactionWillFail {
+                reason
+            }
+        }
+    }
+`;
+
 interface LensAccountRequest {
     account: string;
 }
@@ -66,12 +106,12 @@ interface LensReportAccountRequest extends LensAccountRequest {
     reason: 'REPETITIVE_SPAM';
 }
 
-interface LensFollowResult {
+interface LensAccountOperationResult {
     __typename: string;
     reason?: string;
 }
 
-async function executeLensFollowMutation(
+async function executeLensAccountOperation(
     operationName: string,
     mutation: string,
     account: string,
@@ -80,12 +120,10 @@ async function executeLensFollowMutation(
     signal?: AbortSignal,
 ) {
     try {
-        const { value } = await queryLensGraphQL<{ value: LensFollowResult }, { request: LensAccountRequest }>(
-            operationName,
-            mutation,
-            { request: { account } },
-            signal,
-        );
+        const { value } = await queryLensGraphQL<
+            { value: LensAccountOperationResult },
+            { request: LensAccountRequest }
+        >(operationName, mutation, { request: { account } }, signal);
         if (value.__typename === successType || (value.reason && idempotentError.test(value.reason))) return;
         throw new Error(value.reason || `Lens ${operationName} failed`);
     } catch (error) {
@@ -110,7 +148,7 @@ async function executeLensVoidMutation<TRequest>(
 }
 
 export async function followLensAccount(account: string, signal?: AbortSignal): Promise<void> {
-    await executeLensFollowMutation(
+    await executeLensAccountOperation(
         'FireflyLensFollowAccount',
         LENS_FOLLOW_ACCOUNT_MUTATION,
         account,
@@ -121,12 +159,34 @@ export async function followLensAccount(account: string, signal?: AbortSignal): 
 }
 
 export async function unfollowLensAccount(account: string, signal?: AbortSignal): Promise<void> {
-    await executeLensFollowMutation(
+    await executeLensAccountOperation(
         'FireflyLensUnfollowAccount',
         LENS_UNFOLLOW_ACCOUNT_MUTATION,
         account,
         'UnfollowResponse',
         /is not following/i,
+        signal,
+    );
+}
+
+export async function blockLensAccount(account: string, signal?: AbortSignal): Promise<void> {
+    await executeLensAccountOperation(
+        'FireflyLensBlockAccount',
+        LENS_BLOCK_ACCOUNT_MUTATION,
+        account,
+        'AccountBlockedResponse',
+        /already blocked/i,
+        signal,
+    );
+}
+
+export async function unblockLensAccount(account: string, signal?: AbortSignal): Promise<void> {
+    await executeLensAccountOperation(
+        'FireflyLensUnblockAccount',
+        LENS_UNBLOCK_ACCOUNT_MUTATION,
+        account,
+        'AccountUnblockedResponse',
+        /have not blocked|not blocked/i,
         signal,
     );
 }
