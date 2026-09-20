@@ -368,8 +368,9 @@ export const Quests = memo(function Quests() {
     const progressPct = totalCount > 0 ? Math.round((claimedCount / totalCount) * 100) : 0;
     const prizeAmount = activity?.default_prize_amount ?? 50;
     const registered = Boolean(me?.registered);
-    // FW-8193: Verify Now only when progress hits 3/3 claimed tasks.
-    const showHeaderVerify = claimedCount >= totalCount && totalCount > 0;
+    // FW-8193: Verify Now only when progress hits 3/3 claimed tasks, and not once the draw is already entered or won.
+    const showHeaderVerify =
+        claimedCount >= totalCount && totalCount > 0 && me?.status !== 'eligible' && me?.status !== 'won';
 
     const taskByName = useMemo(() => {
         const map = {} as Partial<Record<TaskName, HotpotTask>>;
