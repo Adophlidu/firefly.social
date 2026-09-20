@@ -25,6 +25,7 @@ import {
     handleDmToggleFollow,
     handleDmToggleMute,
 } from '#/components/dmBridgeHandlers.js';
+import { handleRepostTwitter } from '#/components/hotpotBridgeHandlers.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
@@ -268,6 +269,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                     openLoginModalWithGuard({ source: Source.Twitter });
                     return undefined;
                 }
+
                 try {
                     const provider = resolveSocialMediaProvider(Source.Twitter);
                     const post = await provider.getPostById(params.tweetId);
@@ -291,6 +293,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             if (result) return result.post?.postId;
             return undefined;
         },
+        [IframeBridgeMethod.REPOST_TWITTER]: handleRepostTwitter,
         [IframeBridgeMethod.FOLLOW_TWITTER]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.FOLLOW_TWITTER],
         ) => {
@@ -302,6 +305,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             if (!handle) {
                 throw new Error('Missing Twitter handle');
             }
+
             try {
                 const provider = resolveSocialMediaProvider(Source.Twitter);
                 const profile = await provider.getProfileByHandle(handle);

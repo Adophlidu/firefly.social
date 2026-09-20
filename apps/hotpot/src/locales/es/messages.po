@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Open this activity in Firefly to repost and complete this task."
+msgstr "Abre esta actividad en Firefly para repostear y completar esta tarea."
+
 msgid "Redeem failed. Please try again."
 msgstr "Error al canjear. Inténtalo de nuevo."
 
@@ -51,6 +54,9 @@ msgstr "Progreso: {progressPct}% completado"
 
 msgid "Complete social quests"
 msgstr "Completa las misiones sociales"
+
+msgid "Sign in to X and try again."
+msgstr "Inicia sesión en X e inténtalo de nuevo."
 
 msgid "QUEST GUIDE"
 msgstr "GUÍA DE MISIONES"
@@ -116,8 +122,8 @@ msgstr "Sigue a {handlesNode} en X."
 msgid "Locked"
 msgstr "Bloqueado"
 
-msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
-msgstr "Comparte el evento en redes sociales, sigue los canales oficiales y comenta para animar a la comunidad."
+msgid "Could not update task progress. Please try again."
+msgstr "No se pudo actualizar el progreso de la tarea. Inténtalo de nuevo."
 
 msgid "Amount"
 msgstr "Importe"
@@ -133,6 +139,9 @@ msgstr "Completar →"
 
 msgid "Confirming…"
 msgstr "Confirmando…"
+
+msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
+msgstr "Comparte el sorteo en las redes sociales, sigue las cuentas oficiales y repostea la publicación del sorteo en X."
 
 msgid "Social"
 msgstr "Social"
@@ -210,9 +219,6 @@ msgstr "Cuatro simples pasos, desde la interacción social on-chain hasta el del
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "Se verificará el estado de seguimiento y la autenticidad de la actividad de los ganadores; las participaciones que no cumplan los requisitos serán reemplazadas por ganadores suplentes."
 
-msgid "Submit Your Entry"
-msgstr "Envía tu participación"
-
 msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
 msgstr "Completa todas las misiones para activar tu participación en el sorteo de Haidilao: tres rondas de oportunidades para ganar un cupón de comida en el local sin gasto mínimo."
 
@@ -231,6 +237,9 @@ msgstr "Aviso legal del evento: la participación implica el consentimiento para
 msgid "Ready to redeem"
 msgstr "Listo para canjear"
 
+msgid "Repost the X giveaway post to complete your entry."
+msgstr "Repostea la publicación del sorteo en X para completar tu participación."
+
 #. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
 #. placeholder {1}: voucher.code
 msgid "Redeemed{0}. Code: {1}"
@@ -248,6 +257,9 @@ msgstr "Reglas de participación del sorteo"
 msgid "Log in"
 msgstr "Iniciar sesión"
 
+msgid "Repost This Giveaway"
+msgstr "Repostea este sorteo"
+
 msgid "CONTACT US"
 msgstr "CONTÁCTANOS"
 
@@ -263,14 +275,17 @@ msgstr "Mi cupón"
 msgid "Could not read a voucher code from that QR. Please try again."
 msgstr "No se pudo leer un código de vale de ese QR. Inténtalo de nuevo."
 
+msgid "Could not complete this task. Please try again."
+msgstr "No se pudo completar esta tarea. Inténtalo de nuevo."
+
 msgid "Invalid Voucher Code"
 msgstr "Código de vale no válido"
 
-msgid "Reply to the X giveaway post with a link to your Firefly profile."
-msgstr "Responde a la publicación del sorteo en X con un enlace a tu perfil de Firefly."
-
 msgid "READY"
 msgstr "LISTO"
+
+msgid "The giveaway post is not available yet. Please try again later."
+msgstr "La publicación del sorteo aún no está disponible. Inténtalo de nuevo más tarde."
 
 msgid "COMPLETED"
 msgstr "COMPLETADO"

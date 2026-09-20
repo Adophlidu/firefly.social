@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Open this activity in Firefly to repost and complete this task."
+msgstr "Firefly에서 이 이벤트를 열어 리포스트하고 이 미션을 완료하세요."
+
 msgid "Redeem failed. Please try again."
 msgstr "교환에 실패했습니다. 다시 시도해 주세요."
 
@@ -51,6 +54,9 @@ msgstr "진행률: {progressPct}% 완료"
 
 msgid "Complete social quests"
 msgstr "소셜 퀘스트 완료"
+
+msgid "Sign in to X and try again."
+msgstr "X에 로그인한 후 다시 시도해 주세요."
 
 msgid "QUEST GUIDE"
 msgstr "퀘스트 가이드"
@@ -116,8 +122,8 @@ msgstr "X에서 {handlesNode}을(를) 팔로우하세요."
 msgid "Locked"
 msgstr "잠김"
 
-msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
-msgstr "소셜 플랫폼에서 이벤트를 리포스트하고, 공식 채널을 팔로우하고, 댓글로 커뮤니티 분위기를 달구세요."
+msgid "Could not update task progress. Please try again."
+msgstr "미션 진행 상황을 업데이트하지 못했습니다. 다시 시도해 주세요."
 
 msgid "Amount"
 msgstr "금액"
@@ -133,6 +139,9 @@ msgstr "지금 완료하기 →"
 
 msgid "Confirming…"
 msgstr "확인 중…"
+
+msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
+msgstr "소셜 플랫폼에 경품 이벤트를 공유하고, 공식 계정을 팔로우한 뒤 X의 경품 이벤트 게시물을 리포스트하세요."
 
 msgid "Social"
 msgstr "소셜"
@@ -210,9 +219,6 @@ msgstr "온체인 소셜 활동에서 하이디라오의 맛있는 훠궈까지,
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "당첨자의 팔로우 상태와 활동 진위 여부를 확인하며, 자격 요건을 충족하지 못한 응모는 예비 당첨자로 대체됩니다."
 
-msgid "Submit Your Entry"
-msgstr "응모 제출하기"
-
 msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
 msgstr "모든 퀘스트를 완료하면 하이디라오 추첨 응모 자격이 활성화됩니다. 3라운드에 걸쳐 최소 주문 금액 없는 매장 식사 쿠폰에 당첨될 기회를 얻으세요."
 
@@ -231,6 +237,9 @@ msgstr "이벤트 유의사항: 본 이벤트에 참여함으로써 참가자는
 msgid "Ready to redeem"
 msgstr "사용 가능"
 
+msgid "Repost the X giveaway post to complete your entry."
+msgstr "X의 경품 이벤트 게시물을 리포스트하여 응모를 완료하세요."
+
 #. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
 #. placeholder {1}: voucher.code
 msgid "Redeemed{0}. Code: {1}"
@@ -248,6 +257,9 @@ msgstr "추첨 참여 규칙"
 msgid "Log in"
 msgstr "로그인"
 
+msgid "Repost This Giveaway"
+msgstr "이 경품 이벤트 리포스트하기"
+
 msgid "CONTACT US"
 msgstr "문의하기"
 
@@ -263,14 +275,17 @@ msgstr "내 쿠폰"
 msgid "Could not read a voucher code from that QR. Please try again."
 msgstr "해당 QR에서 바우처 코드를 읽을 수 없습니다. 다시 시도해 주세요."
 
+msgid "Could not complete this task. Please try again."
+msgstr "이 미션을 완료하지 못했습니다. 다시 시도해 주세요."
+
 msgid "Invalid Voucher Code"
 msgstr "유효하지 않은 바우처 코드"
 
-msgid "Reply to the X giveaway post with a link to your Firefly profile."
-msgstr "Firefly 프로필 링크를 포함해 X 경품 이벤트 게시물에 답글을 남기세요."
-
 msgid "READY"
 msgstr "준비 완료"
+
+msgid "The giveaway post is not available yet. Please try again later."
+msgstr "경품 이벤트 게시물을 아직 사용할 수 없습니다. 나중에 다시 시도해 주세요."
 
 msgid "COMPLETED"
 msgstr "완료"

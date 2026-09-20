@@ -3,12 +3,17 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef } from 'react';
+import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
-import { getFireflyProfileUrl } from '#/lib/auth.js';
-import { requestCompose, requestFollowTwitter, requestTwitterLogin } from '#/lib/login.js';
+import {
+    isEmbedded,
+    requestCompose,
+    requestFollowTwitter,
+    requestRepostTwitter,
+    requestTwitterLogin,
+} from '#/lib/login.js';
 
 const SHARE_COMPOSE_TEXT =
     "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @Firefly & @Orb. Who's pulling up for hotpot? 👇";
@@ -141,10 +146,10 @@ const TASK_META: Record<
         buttonClass: 'bg-[#16af4f]',
     },
     submit_entry: {
-        title: <Trans>Submit Your Entry</Trans>,
+        title: <Trans>Repost This Giveaway</Trans>,
         badge: <Trans>Community</Trans>,
         badgeClass: 'bg-amber-100 text-amber-800',
-        description: <Trans>Reply to the X giveaway post with a link to your Firefly profile.</Trans>,
+        description: <Trans>Repost the X giveaway post to complete your entry.</Trans>,
         icon: <ChatIcon />,
         iconClass: 'bg-brand-orange',
         buttonClass: 'bg-[#e57f40]',
@@ -175,15 +180,6 @@ async function openShare(task: HotpotTask | undefined) {
     return requestCompose(text, fallback, { type: 'quote', tweetId });
 }
 
-async function openSubmit(task: HotpotTask | undefined) {
-    const condition = task?.config?.conditions?.[0] as SubmitCondition | undefined;
-    const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
-    const profileUrl = getFireflyProfileUrl();
-    const text = `My Firefly profile: ${profileUrl}`;
-    const fallback = `https://x.com/intent/tweet?in_reply_to=${encodeURIComponent(tweetId)}&text=${encodeURIComponent(text)}`;
-    return requestCompose(text, fallback, { type: 'reply', tweetId });
-}
-
 async function openFollow(task: HotpotTask | undefined) {
     const conditions = (task?.config?.conditions ?? []) as FollowCondition[];
     const pending = conditions.find((item) => item.type === 'follow_users' && item.status !== 'completed');
@@ -196,14 +192,19 @@ function QuestRow({
     task,
     disabled,
     needsTwitter,
+    onStart,
     onComplete,
 }: {
     taskName: TaskName;
     task: HotpotTask | undefined;
     disabled: boolean;
     needsTwitter: boolean;
-    onComplete: () => void;
+    onStart: () => Promise<boolean>;
+    onComplete: () => Promise<boolean>;
 }) {
+    const isRunningRef = useRef(false);
+    const [isPending, setIsPending] = useState(false);
+    const [error, setError] = useState<ReactNode>(null);
     const meta = TASK_META[taskName];
     const status = task?.status ?? null;
     const isClaimed = status === 'claimed';
@@ -224,23 +225,55 @@ function QuestRow({
         label = <Trans>Continue →</Trans>;
     }
 
-    const onClick = () => {
-        if (isClaimed || disabled) return;
+    const handleClick = async () => {
+        if (isClaimed || disabled || isRunningRef.current) return;
         if (needsTwitter) {
             requestTwitterLogin();
             return;
         }
-        void (async () => {
-            // Only advance after a real quote / follow / reply succeeds — closing the
-            // compose modal without posting must not claim the quest.
-            const ok =
-                taskName === 'share_event'
-                    ? await openShare(task)
-                    : taskName === 'submit_entry'
-                      ? await openSubmit(task)
-                      : await openFollow(task);
-            if (ok) onComplete();
-        })();
+
+        isRunningRef.current = true;
+        setIsPending(true);
+        setError(null);
+
+        try {
+            if (!(await onStart())) return;
+
+            let tweetId: string | undefined;
+            if (taskName === 'submit_entry') {
+                const condition = task?.config?.conditions?.find((item) => item.type === 'submit_entry') as
+                    | SubmitCondition
+                    | undefined;
+                tweetId = condition?.tweet_id;
+                if (typeof tweetId !== 'string' || !/^[1-9]\d{0,19}$/.test(tweetId)) {
+                    setError(<Trans>The giveaway post is not available yet. Please try again later.</Trans>);
+                    return;
+                }
+                if (!isEmbedded()) {
+                    setError(<Trans>Open this activity in Firefly to repost and complete this task.</Trans>);
+                    return;
+                }
+            }
+
+            const ok = tweetId
+                ? await requestRepostTwitter(tweetId)
+                : taskName === 'share_event'
+                  ? await openShare(task)
+                  : await openFollow(task);
+
+            if (ok) {
+                if (!(await onComplete())) {
+                    setError(<Trans>Could not update task progress. Please try again.</Trans>);
+                }
+            } else if (taskName === 'submit_entry') {
+                setError(<Trans>Sign in to X and try again.</Trans>);
+            }
+        } catch {
+            setError(<Trans>Could not complete this task. Please try again.</Trans>);
+        } finally {
+            isRunningRef.current = false;
+            setIsPending(false);
+        }
     };
 
     return (
@@ -273,6 +306,11 @@ function QuestRow({
                     ) : (
                         <p className="text-xs font-medium text-gray-600">{meta.description}</p>
                     )}
+                    {error ? (
+                        <p className="text-xs font-medium text-red-700" role="alert">
+                            {error}
+                        </p>
+                    ) : null}
                     {taskName === 'follow_users' && task?.progress ? (
                         <p className="font-mono text-[10px] font-bold text-gray-500">
                             <Trans>
@@ -288,8 +326,9 @@ function QuestRow({
                     buttonClass,
                     textClass,
                 )}
-                disabled={disabled || isClaimed}
-                onClick={onClick}
+                aria-busy={isPending}
+                disabled={disabled || isClaimed || isPending}
+                onClick={() => void handleClick()}
                 type="button"
             >
                 {label}
@@ -353,18 +392,17 @@ export const Quests = memo(function Quests() {
     };
 
     const onTaskComplete = async (taskName: TaskName) => {
-        const ready = await ensureReady();
-        if (!ready) return;
-
         if (taskName === 'follow_users') {
             // Backend validates follows — claim happens when status becomes completed.
             await refresh({ silent: true });
-            return;
+            return true;
         }
 
-        if (claimedClientRef.current[taskName]) return;
+        if (claimedClientRef.current[taskName]) return true;
         claimedClientRef.current[taskName] = true;
-        await claim(taskName);
+        const claimed = await claim(taskName);
+        if (!claimed) delete claimedClientRef.current[taskName];
+        return claimed;
     };
 
     // Auto-claim Follow Us once the backend marks it completed.
@@ -424,7 +462,8 @@ export const Quests = memo(function Quests() {
                                 disabled={actionPending}
                                 key={taskName}
                                 needsTwitter={needsTwitter}
-                                onComplete={() => void onTaskComplete(taskName)}
+                                onStart={ensureReady}
+                                onComplete={() => onTaskComplete(taskName)}
                                 task={taskByName[taskName]}
                                 taskName={taskName}
                             />

@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Open this activity in Firefly to repost and complete this task."
+msgstr "Fireflyでこのイベントを開き、リポストしてタスクを完了してください。"
+
 msgid "Redeem failed. Please try again."
 msgstr "引き換えに失敗しました。もう一度お試しください。"
 
@@ -51,6 +54,9 @@ msgstr "進捗: {progressPct}% 完了"
 
 msgid "Complete social quests"
 msgstr "ソーシャルクエストを完了"
+
+msgid "Sign in to X and try again."
+msgstr "Xにログインしてからもう一度お試しください。"
 
 msgid "QUEST GUIDE"
 msgstr "クエストガイド"
@@ -116,8 +122,8 @@ msgstr "X で {handlesNode} をフォロー。"
 msgid "Locked"
 msgstr "ロック中"
 
-msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
-msgstr "SNSでイベントをリポストし、公式チャンネルをフォローし、コメントしてコミュニティを盛り上げよう"
+msgid "Could not update task progress. Please try again."
+msgstr "タスクの進捗を更新できませんでした。もう一度お試しください。"
 
 msgid "Amount"
 msgstr "金額"
@@ -133,6 +139,9 @@ msgstr "今すぐ完了 →"
 
 msgid "Confirming…"
 msgstr "確認中…"
+
+msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
+msgstr "SNSで抽選イベントをシェアし、公式アカウントをフォローして、Xの抽選投稿をリポストしてください。"
 
 msgid "Social"
 msgstr "ソーシャル"
@@ -210,9 +219,6 @@ msgstr "オンチェーンのソーシャル交流からハイディーラオの
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "当選者のフォロー状況と投稿の真正性を確認します。条件を満たさない場合は補欠当選者に繰り上げます。"
 
-msgid "Submit Your Entry"
-msgstr "応募を送信"
-
 msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
 msgstr "すべてのクエストを完了するとハイディーラオ抽選への参加資格が有効になります。3回のチャンスで最低利用額なしのイートインクーポンが当たります。"
 
@@ -231,6 +237,9 @@ msgstr "イベントに関する免責事項：本イベントへの参加は、
 msgid "Ready to redeem"
 msgstr "利用可能"
 
+msgid "Repost the X giveaway post to complete your entry."
+msgstr "Xの抽選投稿をリポストして応募を完了してください。"
+
 #. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
 #. placeholder {1}: voucher.code
 msgid "Redeemed{0}. Code: {1}"
@@ -248,6 +257,9 @@ msgstr "抽選参加ルール"
 msgid "Log in"
 msgstr "ログイン"
 
+msgid "Repost This Giveaway"
+msgstr "この抽選投稿をリポスト"
+
 msgid "CONTACT US"
 msgstr "お問い合わせ"
 
@@ -263,14 +275,17 @@ msgstr "マイクーポン"
 msgid "Could not read a voucher code from that QR. Please try again."
 msgstr "その QR からバウチャーコードを読み取れませんでした。もう一度お試しください。"
 
+msgid "Could not complete this task. Please try again."
+msgstr "このタスクを完了できませんでした。もう一度お試しください。"
+
 msgid "Invalid Voucher Code"
 msgstr "無効なバウチャーコード"
 
-msgid "Reply to the X giveaway post with a link to your Firefly profile."
-msgstr "X のプレゼント投稿に、あなたの Firefly プロフィールへのリンクを添えて返信してください。"
-
 msgid "READY"
 msgstr "準備完了"
+
+msgid "The giveaway post is not available yet. Please try again later."
+msgstr "抽選投稿はまだ利用できません。しばらくしてからもう一度お試しください。"
 
 msgid "COMPLETED"
 msgstr "完了"

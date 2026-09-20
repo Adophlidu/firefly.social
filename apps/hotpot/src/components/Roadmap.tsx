@@ -166,8 +166,8 @@ export const Roadmap = memo(function Roadmap() {
                         )}
                     >
                         <Trans>
-                            Repost the event on social platforms, follow the official channels, and comment to fire up
-                            the community.
+                            Share the giveaway on social platforms, follow the official accounts, and repost the X
+                            giveaway post.
                         </Trans>
                     </p>
                 </div>

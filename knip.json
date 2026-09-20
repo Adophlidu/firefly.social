@@ -36,8 +36,8 @@
                 "setups/index.ts"
             ],
             "playwright": {
-                // `pnpm test:e2e:ci` passes the hermetic config explicitly.
-                "config": ["playwright.config.ts", "playwright.hermetic.config.ts"]
+                // The hermetic suites pass their configs explicitly.
+                "config": ["playwright.config.ts", "playwright.hermetic.config.ts", "playwright.hotpot.config.ts"]
             }
         },
         "apps/*": {

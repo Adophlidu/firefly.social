@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Open this activity in Firefly to repost and complete this task."
+msgstr "请在 Firefly 中打开此活动，转发推文并完成任务。"
+
 msgid "Redeem failed. Please try again."
 msgstr "核销失败，请重试。"
 
@@ -51,6 +54,9 @@ msgstr "进度：已完成 {progressPct}%"
 
 msgid "Complete social quests"
 msgstr "完成社媒互动任务"
+
+msgid "Sign in to X and try again."
+msgstr "请登录 X 后重试。"
 
 msgid "QUEST GUIDE"
 msgstr "任务指南"
@@ -116,8 +122,8 @@ msgstr "在 X 上关注 {handlesNode}。"
 msgid "Locked"
 msgstr "待解锁"
 
-msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
-msgstr "在社交平台转发活动，关注指定官方频道，留言互动点燃社区热度。"
+msgid "Could not update task progress. Please try again."
+msgstr "更新任务进度失败，请重试。"
 
 msgid "Amount"
 msgstr "面额"
@@ -133,6 +139,9 @@ msgstr "去完成 →"
 
 msgid "Confirming…"
 msgstr "确认中…"
+
+msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
+msgstr "在社交平台分享抽奖活动，关注官方账号，并转发 X 抽奖推文。"
 
 msgid "Social"
 msgstr "社交"
@@ -210,9 +219,6 @@ msgstr "简单四步，从链上社交互动直达海底捞美味火锅"
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "中奖后将核实关注状态及动态真实性；不符合要求的报名将由备选中奖者递补。"
 
-msgid "Submit Your Entry"
-msgstr "提交参与信息"
-
 msgid "Complete every quest to activate your Haidilao draw entry — three rounds of chances to win a no-minimum-spend dine-in voucher."
 msgstr "完成全部任务即可激活海底捞抽奖机会，有三轮机会获得无门槛堂食代金券。"
 
@@ -231,6 +237,9 @@ msgstr "活动声明: 参与本活动即表示同意 Mask Network 引用或转�
 msgid "Ready to redeem"
 msgstr "可核销"
 
+msgid "Repost the X giveaway post to complete your entry."
+msgstr "转发 X 抽奖推文，完成参与任务。"
+
 #. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
 #. placeholder {1}: voucher.code
 msgid "Redeemed{0}. Code: {1}"
@@ -248,6 +257,9 @@ msgstr "抽奖参与细则"
 msgid "Log in"
 msgstr "登录"
 
+msgid "Repost This Giveaway"
+msgstr "转发本次抽奖"
+
 msgid "CONTACT US"
 msgstr "联系我们"
 
@@ -263,14 +275,17 @@ msgstr "我的代金券"
 msgid "Could not read a voucher code from that QR. Please try again."
 msgstr "无法从该二维码读取核销码，请重试。"
 
+msgid "Could not complete this task. Please try again."
+msgstr "任务操作失败，请重试。"
+
 msgid "Invalid Voucher Code"
 msgstr "无效的兑换码"
 
-msgid "Reply to the X giveaway post with a link to your Firefly profile."
-msgstr "回复 X 抽奖推文，并附上你的 Firefly 个人主页链接。"
-
 msgid "READY"
 msgstr "已就绪"
+
+msgid "The giveaway post is not available yet. Please try again later."
+msgstr "抽奖推文暂不可用，请稍后重试。"
 
 msgid "COMPLETED"
 msgstr "已完成"

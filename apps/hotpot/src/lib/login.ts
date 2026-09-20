@@ -101,3 +101,9 @@ export async function requestFollowTwitter(handle: string): Promise<boolean> {
     );
     return false;
 }
+
+/** Repost through the host; only an explicit success can advance the quest. */
+export async function requestRepostTwitter(tweetId: string): Promise<boolean> {
+    const result = await iframeBridgeProvider.request(IframeBridgeMethod.REPOST_TWITTER, { tweetId });
+    return result?.reposted === true;
+}
