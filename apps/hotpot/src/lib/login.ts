@@ -1,5 +1,5 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { Source } from '@dimensiondev/enums';
+import { PageRoute, Source } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { timeout } from '@dimensiondev/utils/timeout';
@@ -72,7 +72,7 @@ async function readNativeTwitterLogin(): Promise<boolean | null> {
 
 /**
  * Sign in through the host, resolving to whether it worked. Resolves `null` when the host owns the
- * flow and reports nothing back (the iframe host's login modal, or a navigation to /login).
+ * flow and reports nothing back (the iframe host's login modal, or a navigation to /signup).
  */
 export async function requestLogin(source?: string): Promise<boolean | null> {
     if (isEmbedded()) {
@@ -95,10 +95,7 @@ export async function requestLogin(source?: string): Promise<boolean | null> {
         }
     }
 
-    const url = source
-        ? `${SITE_URL_OFFICIAL}/login?source=${encodeURIComponent(source)}`
-        : `${SITE_URL_OFFICIAL}/login`;
-    window.location.assign(url);
+    window.location.assign(`${SITE_URL_OFFICIAL}${PageRoute.Signup}`);
     return null;
 }
 
