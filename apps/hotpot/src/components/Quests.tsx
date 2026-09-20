@@ -380,7 +380,8 @@ export const Quests = memo(function Quests() {
         return map;
     }, [tasks]);
 
-    const needsTwitter = isLoggedIn && !hasTwitter;
+    // Signed out there is no X binding yet, so the login the row starts is the X sign-in.
+    const needsTwitter = !isLoggedIn || !hasTwitter;
 
     const ensureReady = async () => {
         if (!requireLogin()) return false;

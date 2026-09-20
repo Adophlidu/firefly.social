@@ -220,10 +220,12 @@ test('standalone page explains that a Firefly host is required', async ({ page }
     expect(calls).toEqual({ reposts: [], claims: 0, logins: 0 });
 });
 
-test('logged-out visitors can start login before private task data is available', async ({ page }) => {
-    const { calls, row, button } = await openCampaign(page, { loggedOut: true });
+test('logged-out visitors see Sign in to X and start the X login', async ({ page }) => {
+    const { calls, loginSources, row, button } = await openCampaign(page, { loggedOut: true });
+    await expect(button).toHaveText('Sign in to X →');
     await button.click();
     await expect.poll(() => calls.logins).toBe(1);
+    expect(loginSources).toEqual(['Twitter']);
     await expect(row.getByRole('alert')).toHaveCount(0);
     expect(calls.reposts).toEqual([]);
     expect(calls.claims).toBe(0);
