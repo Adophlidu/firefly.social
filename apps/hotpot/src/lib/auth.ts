@@ -2,10 +2,11 @@ import { FireflyAuthClient } from '@dimensiondev/auth';
 
 /**
  * Reads the shared `firefly-state` localStorage session used across every
- * firefly.social/* sub-site on the same origin. No config needed: defaults
- * to production Firefly and web-mode token maintenance.
+ * firefly.social/* sub-site on the same origin. Inside the Firefly app WebView
+ * (`auto` detects the native bridge) the token comes from the app instead;
+ * in a browser or iframe it stays web-mode.
  */
-export const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
+export const fireflyAuthClient = new FireflyAuthClient({ mode: 'auto' });
 
 /**
  * Resolves the current bearer header, or `{}` when signed out. Never gates

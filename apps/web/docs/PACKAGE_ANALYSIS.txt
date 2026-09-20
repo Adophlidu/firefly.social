@@ -3,7 +3,7 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2115
+Total packages: 2116
 Packages with multiple versions: 293
 
 Legend:
@@ -1618,6 +1618,7 @@ Packages with Single Version
  json-schema@0.4.0
  json-stable-stringify-without-jsonify@1.0.1
  json-stringify-safe@5.0.1
+ jsqr@1.4.0
  jsx-ast-utils@3.3.5
 *jwt-decode@4.0.0
  keyv@4.5.4

@@ -19,7 +19,7 @@ import {
     type TaskName,
 } from '#/lib/api.js';
 import { fireflyAuthClient } from '#/lib/auth.js';
-import { requestLogin } from '#/lib/login.js';
+import { isTwitterLoggedIn, requestLogin, requestTwitterLogin } from '#/lib/login.js';
 
 const TASK_ORDER: TaskName[] = ['share_event', 'follow_users', 'submit_entry'];
 
@@ -36,6 +36,8 @@ interface HotpotDataValue {
     voucherDialogOpen: boolean;
     setVoucherDialogOpen: (open: boolean) => void;
     requireLogin: () => boolean;
+    /** Resolves `false` only when the host reports the X sign-in failed; `null` when it reports nothing. */
+    signInTwitter: () => Promise<boolean | null>;
     refresh: (options?: { silent?: boolean }) => Promise<void>;
     register: () => Promise<boolean>;
     claim: (taskName: TaskName) => Promise<boolean>;
@@ -68,7 +70,7 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
 
     const requireLogin = useCallback(() => {
         if (isLoggedIn) return true;
-        requestLogin();
+        void requestLogin();
         return false;
     }, [isLoggedIn]);
 
@@ -88,14 +90,17 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
                 return;
             }
 
-            const [nextMe, nextTasks, connections] = await Promise.all([
+            const [nextMe, nextTasks, connections, nativeTwitterLoggedIn] = await Promise.all([
                 getMe(),
                 getTasks(),
                 getAccountConnections().catch(() => null),
+                isTwitterLoggedIn(),
             ]);
             setMe(nextMe);
             setTasks(nextTasks.tasks);
-            setHasTwitter(Boolean(connections?.twitter?.connected?.length));
+            // Follow is verified against the account's bound X, but done with the app's X session:
+            // in the app both must be present. `null` (not in the app / unknown) doesn't gate.
+            setHasTwitter(Boolean(connections?.twitter?.connected?.length) && nativeTwitterLoggedIn !== false);
         } catch (error) {
             // 401 on /me or /task means signed-out or expired — keep public data.
             if (error instanceof HotpotApiError && error.code === 401) {
@@ -121,6 +126,13 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
         document.addEventListener('visibilitychange', onVisible);
         return () => document.removeEventListener('visibilitychange', onVisible);
     }, [isLoggedIn, refresh]);
+
+    const signInTwitter = useCallback(async () => {
+        const result = await requestTwitterLogin();
+        // In the app the sign-in finishes in place, so pull the new X binding right away.
+        if (result) await refresh({ silent: true });
+        return result;
+    }, [refresh]);
 
     const register = useCallback(async () => {
         if (!requireLogin()) return false;
@@ -226,6 +238,7 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             voucherDialogOpen,
             setVoucherDialogOpen,
             requireLogin,
+            signInTwitter,
             refresh,
             register,
             claim,
@@ -243,6 +256,7 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             actionPending,
             voucherDialogOpen,
             requireLogin,
+            signInTwitter,
             refresh,
             register,
             claim,

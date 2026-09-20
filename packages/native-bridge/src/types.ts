@@ -36,6 +36,7 @@ export enum SupportedMethod {
     OPEN_URL = 'openUrl',
     ADD_CALENDAR = 'addCalendar',
     LOGIN = 'login',
+    IS_PLATFORM_LOGIN = 'isPlatformLogin',
     SHARE = 'share',
     COMPOSE = 'compose',
     BACK = 'back',
@@ -153,13 +154,17 @@ export interface RequestArguments {
     [SupportedMethod.LOGIN]: {
         platform: string; // FireflyPlatform (app-level) replaced with string to avoid coupling
     };
+    [SupportedMethod.IS_PLATFORM_LOGIN]: {
+        platform: string; // twitter | lens | farcaster | firefly
+    };
     [SupportedMethod.SHARE]: {
         text: string;
     };
     [SupportedMethod.COMPOSE]: {
         text: string;
-        activity: string;
-        mentions: Mention[];
+        // Both are optional on the Android and iOS hosts.
+        activity?: string;
+        mentions?: Mention[];
     };
     [SupportedMethod.BACK]: {};
     [SupportedMethod.CLOSE]: {};
@@ -241,6 +246,7 @@ export interface ResponseResult {
     [SupportedMethod.FOLLOW_LENS_USER]: StringifyBoolean;
     [SupportedMethod.FOLLOW_FARCASTER_USER]: StringifyBoolean;
     [SupportedMethod.LOGIN]: StringifyBoolean;
+    [SupportedMethod.IS_PLATFORM_LOGIN]: StringifyBoolean;
     [SupportedMethod.SHARE]: void;
     [SupportedMethod.COMPOSE]: void;
     [SupportedMethod.BACK]: void;

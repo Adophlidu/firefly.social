@@ -468,6 +468,9 @@ importers:
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
+      '@dimensiondev/native-bridge':
+        specifier: workspace:^
+        version: link:../../packages/native-bridge
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils

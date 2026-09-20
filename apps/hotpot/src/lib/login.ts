@@ -1,9 +1,13 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { timeout } from '@dimensiondev/utils/timeout';
+
+import { fireflyAuthClient } from '#/lib/auth.js';
 
 /** True when mounted inside a same-origin iframe (embedded via /firefly-hotpot-iframe). */
-export function isEmbedded(): boolean {
+function isEmbedded(): boolean {
     try {
         return window.self !== window.top;
     } catch {
@@ -12,26 +16,95 @@ export function isEmbedded(): boolean {
 }
 
 /**
- * Ask the host to open its login flow when embedded; otherwise navigate to
- * firefly.social/login so the shared `firefly-state` session can be established.
+ * True when this page is the top-level page of the Firefly app WebView (Android / iOS). An
+ * iframe inside that WebView still talks to the web host through the iframe bridge.
  */
-export function requestLogin(source?: string) {
+function isNative(): boolean {
+    return !isEmbedded() && nativeBridgeProvider.supported;
+}
+
+/** True when a host (web iframe or native app) can run X actions for the user. */
+export function hasBridgeHost(): boolean {
+    return isEmbedded() || isNative();
+}
+
+/** Cheap native reads (capability probe, login state). */
+const NATIVE_PROBE_TIMEOUT_MS = 3 * 1000;
+
+/** Native actions that hit the X API. iOS never answers `followTwitterUser` without an X session. */
+const NATIVE_ACTION_TIMEOUT_MS = 15 * 1000;
+
+let nativeMethods: Promise<SupportedMethod[]> | undefined;
+
+/** The host's method list, cached. Failures are not cached so a later call can retry. */
+function getNativeMethods(): Promise<SupportedMethod[]> {
+    nativeMethods ??= timeout(
+        nativeBridgeProvider.request(SupportedMethod.GET_SUPPORTED_METHODS, {}),
+        NATIVE_PROBE_TIMEOUT_MS,
+    ).catch(() => {
+        nativeMethods = undefined;
+        return [];
+    });
+    return nativeMethods;
+}
+
+/**
+ * Whether the user is signed in to X inside the Firefly app. Resolves `null` when that cannot be
+ * told: not in the app, an app build without `isPlatformLogin`, or the host did not answer.
+ */
+export async function isTwitterLoggedIn(): Promise<boolean | null> {
+    if (!isNative()) return null;
+
+    try {
+        // One budget for probe + read: the data refresh waits on this, so a silent host must not stall it.
+        return await timeout(readNativeTwitterLogin(), NATIVE_PROBE_TIMEOUT_MS);
+    } catch {
+        return null;
+    }
+}
+
+async function readNativeTwitterLogin(): Promise<boolean | null> {
+    if (!(await getNativeMethods()).includes(SupportedMethod.IS_PLATFORM_LOGIN)) return null;
+
+    const result = await nativeBridgeProvider.request(SupportedMethod.IS_PLATFORM_LOGIN, { platform: 'twitter' });
+    return result === 'true';
+}
+
+/**
+ * Sign in through the host, resolving to whether it worked. Resolves `null` when the host owns the
+ * flow and reports nothing back (the iframe host's login modal, or a navigation to /login).
+ */
+export async function requestLogin(source?: string): Promise<boolean | null> {
     if (isEmbedded()) {
         void iframeBridgeProvider.request(IframeBridgeMethod.LOGIN, {
             source,
             forceOpen: true,
         });
-        return;
+        return null;
     }
+
+    if (isNative()) {
+        const platform = source === Source.Twitter ? 'twitter' : 'firefly';
+        try {
+            const result = await nativeBridgeProvider.request(SupportedMethod.LOGIN, { platform });
+            // The host replies with a token for `firefly` and 'true' / 'false' for social platforms.
+            if (platform === 'firefly') void fireflyAuthClient.refresh();
+            return result !== 'false';
+        } catch {
+            return false;
+        }
+    }
+
     const url = source
         ? `${SITE_URL_OFFICIAL}/login?source=${encodeURIComponent(source)}`
         : `${SITE_URL_OFFICIAL}/login`;
     window.location.assign(url);
+    return null;
 }
 
-/** Open the host login modal focused on X (Twitter) binding. */
+/** Open the host login focused on X (Twitter) binding. */
 export function requestTwitterLogin() {
-    requestLogin(Source.Twitter);
+    return requestLogin(Source.Twitter);
 }
 
 /** Compose / tip-style flows wait on a person; default 3 min is too short. */
@@ -47,6 +120,9 @@ function composeSucceeded(result: Record<string, string | null> | void): boolean
  * uses the bound X session against that status. Resolves `true` only when the host reports a
  * published post id — closing the modal without posting returns `false`. Outside an iframe,
  * opens `fallbackUrl` and returns `false` (success cannot be verified).
+ *
+ * In the Firefly app the compose screen is a hand-off: it cannot quote a post and reports no
+ * result, so this resolves `true` as soon as the app opens it. Put the post link in `text`.
  */
 export async function requestCompose(
     text: string,
@@ -70,16 +146,27 @@ export async function requestCompose(
             return false;
         }
     }
+
+    if (isNative()) {
+        try {
+            await nativeBridgeProvider.request(SupportedMethod.COMPOSE, { text });
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
     window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
     return false;
 }
 
 /**
- * Follow an X handle via the host's Twitter session when embedded. Returns `true` only when
- * the host confirms the follow. Outside an iframe, opens the intent URL and returns `false`
- * (success cannot be verified).
+ * Follow an X account via the host's Twitter session when embedded or in the Firefly app.
+ * Returns `true` only when the host confirms the follow. The app needs the numeric X user id
+ * (`profileId`); without it, it opens the profile instead and returns `false`. Outside a host,
+ * opens the intent URL and returns `false` (success cannot be verified).
  */
-export async function requestFollowTwitter(handle: string): Promise<boolean> {
+export async function requestFollowTwitter(handle: string, profileId?: string): Promise<boolean> {
     const cleaned = handle.replace(/^@/, '').trim();
     if (!cleaned) return false;
 
@@ -94,6 +181,31 @@ export async function requestFollowTwitter(handle: string): Promise<boolean> {
         }
     }
 
+    if (isNative()) {
+        try {
+            if (!profileId) {
+                await nativeBridgeProvider.request(SupportedMethod.OPEN_URL, {
+                    url: `https://x.com/${encodeURIComponent(cleaned)}`,
+                });
+                return false;
+            }
+
+            // iOS drops `followTwitterUser` without replying when X is signed out; don't wait 3 min.
+            if ((await isTwitterLoggedIn()) === false) {
+                void requestTwitterLogin();
+                return false;
+            }
+
+            const result = await timeout(
+                nativeBridgeProvider.request(SupportedMethod.FOLLOW_TWITTER_USER, { id: profileId }),
+                NATIVE_ACTION_TIMEOUT_MS,
+            );
+            return result === 'true';
+        } catch {
+            return false;
+        }
+    }
+
     window.open(
         `https://x.com/intent/follow?screen_name=${encodeURIComponent(cleaned)}`,
         '_blank',
@@ -102,8 +214,23 @@ export async function requestFollowTwitter(handle: string): Promise<boolean> {
     return false;
 }
 
-/** Repost through the host; only an explicit success can advance the quest. */
+/**
+ * Repost through the host; only an explicit success can advance the quest. The Firefly app has
+ * no repost method yet, so there this opens the post in the app for the user to repost and
+ * resolves `true` once opened — the backend does not verify this quest.
+ */
 export async function requestRepostTwitter(tweetId: string): Promise<boolean> {
+    if (isNative()) {
+        try {
+            await nativeBridgeProvider.request(SupportedMethod.OPEN_URL, {
+                url: `https://x.com/i/status/${tweetId}`,
+            });
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
     const result = await iframeBridgeProvider.request(IframeBridgeMethod.REPOST_TWITTER, { tweetId });
     return result?.reposted === true;
 }

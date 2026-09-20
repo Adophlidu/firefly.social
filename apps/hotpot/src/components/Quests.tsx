@@ -7,13 +7,7 @@ import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } 
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
-import {
-    isEmbedded,
-    requestCompose,
-    requestFollowTwitter,
-    requestRepostTwitter,
-    requestTwitterLogin,
-} from '#/lib/login.js';
+import { hasBridgeHost, requestCompose, requestFollowTwitter, requestRepostTwitter } from '#/lib/login.js';
 
 const SHARE_COMPOSE_TEXT =
     "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @Firefly & @Orb. Who's pulling up for hotpot? 👇";
@@ -183,8 +177,8 @@ async function openShare(task: HotpotTask | undefined) {
 async function openFollow(task: HotpotTask | undefined) {
     const conditions = (task?.config?.conditions ?? []) as FollowCondition[];
     const pending = conditions.find((item) => item.type === 'follow_users' && item.status !== 'completed');
-    const handle = pending?.handle ?? conditions[0]?.handle ?? LANDING_FOLLOW_HANDLES[0];
-    return requestFollowTwitter(handle);
+    const target = pending ?? conditions[0];
+    return requestFollowTwitter(target?.handle ?? LANDING_FOLLOW_HANDLES[0], target?.profileId);
 }
 
 function QuestRow({
@@ -192,6 +186,7 @@ function QuestRow({
     task,
     disabled,
     needsTwitter,
+    onSignInTwitter,
     onStart,
     onComplete,
 }: {
@@ -199,6 +194,7 @@ function QuestRow({
     task: HotpotTask | undefined;
     disabled: boolean;
     needsTwitter: boolean;
+    onSignInTwitter: () => Promise<boolean | null>;
     onStart: () => Promise<boolean>;
     onComplete: () => Promise<boolean>;
 }) {
@@ -227,16 +223,18 @@ function QuestRow({
 
     const handleClick = async () => {
         if (isClaimed || disabled || isRunningRef.current) return;
-        if (needsTwitter) {
-            requestTwitterLogin();
-            return;
-        }
 
         isRunningRef.current = true;
         setIsPending(true);
         setError(null);
 
         try {
+            if (needsTwitter) {
+                // `null` = the host owns the flow and reports nothing back; only `false` is a failure.
+                if ((await onSignInTwitter()) === false) setError(<Trans>Sign in to X and try again.</Trans>);
+                return;
+            }
+
             if (!(await onStart())) return;
 
             let tweetId: string | undefined;
@@ -249,7 +247,7 @@ function QuestRow({
                     setError(<Trans>The giveaway post is not available yet. Please try again later.</Trans>);
                     return;
                 }
-                if (!isEmbedded()) {
+                if (!hasBridgeHost()) {
                     setError(<Trans>Open this activity in Firefly to repost and complete this task.</Trans>);
                     return;
                 }
@@ -346,6 +344,7 @@ export const Quests = memo(function Quests() {
         claim,
         claimAllClientReady,
         requireLogin,
+        signInTwitter,
         register,
         isLoggedIn,
         hasTwitter,
@@ -462,6 +461,7 @@ export const Quests = memo(function Quests() {
                                 disabled={actionPending}
                                 key={taskName}
                                 needsTwitter={needsTwitter}
+                                onSignInTwitter={signInTwitter}
                                 onStart={ensureReady}
                                 onComplete={() => onTaskComplete(taskName)}
                                 task={taskByName[taskName]}
