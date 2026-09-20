@@ -19,8 +19,8 @@ msgstr "Fireflyでこのイベントを開き、リポストしてタスクを�
 msgid "Redeem failed. Please try again."
 msgstr "引き換えに失敗しました。もう一度お試しください。"
 
-msgid "Redeemed"
-msgstr "利用済み"
+msgid "Redeemed ✓"
+msgstr "利用済み ✓"
 
 msgid "In the draw pool"
 msgstr "抽選プール入り"
@@ -43,8 +43,8 @@ msgstr "終了"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "バウチャー {prizeLabel} は使用済みとして記録されました。"
 
-msgid "Drawn"
-msgstr "抽選済み"
+msgid "Drawn ✓"
+msgstr "抽選済み ✓"
 
 msgid "Already Redeemed"
 msgstr "引き換え済み"

@@ -19,8 +19,8 @@ msgstr "Firefly에서 이 이벤트를 열어 리포스트하고 이 미션을 �
 msgid "Redeem failed. Please try again."
 msgstr "교환에 실패했습니다. 다시 시도해 주세요."
 
-msgid "Redeemed"
-msgstr "사용 완료"
+msgid "Redeemed ✓"
+msgstr "사용 완료 ✓"
 
 msgid "In the draw pool"
 msgstr "추첨 풀 진입"
@@ -43,8 +43,8 @@ msgstr "종료"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "{prizeLabel} 바우처가 사용됨으로 표시되었습니다."
 
-msgid "Drawn"
-msgstr "추첨 완료"
+msgid "Drawn ✓"
+msgstr "추첨 완료 ✓"
 
 msgid "Already Redeemed"
 msgstr "이미 교환됨"

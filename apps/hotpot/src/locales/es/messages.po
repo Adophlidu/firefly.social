@@ -19,8 +19,8 @@ msgstr "Abre esta actividad en Firefly para repostear y completar esta tarea."
 msgid "Redeem failed. Please try again."
 msgstr "Error al canjear. Inténtalo de nuevo."
 
-msgid "Redeemed"
-msgstr "Canjeado"
+msgid "Redeemed ✓"
+msgstr "Canjeado ✓"
 
 msgid "In the draw pool"
 msgstr "En el sorteo"
@@ -43,8 +43,8 @@ msgstr "Finalizado"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "El vale {prizeLabel} se ha marcado como usado."
 
-msgid "Drawn"
-msgstr "Sorteado"
+msgid "Drawn ✓"
+msgstr "Sorteado ✓"
 
 msgid "Already Redeemed"
 msgstr "Ya canjeado"

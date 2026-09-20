@@ -48,9 +48,10 @@ export const Roadmap = memo(function Roadmap() {
         void register();
     };
 
+    const step4Redeemed = status === 'won' && Boolean(me?.voucher?.redeemed_at);
     const step4Badge = (() => {
         if (status === 'won') {
-            if (me?.voucher?.redeemed_at) return <Trans>Redeemed</Trans>;
+            if (me?.voucher?.redeemed_at) return <Trans>Redeemed ✓</Trans>;
             return <Trans>Ready to redeem</Trans>;
         }
         if (isActivityEnded || status === 'ended') return <Trans>Did not win</Trans>;
@@ -195,9 +196,14 @@ export const Roadmap = memo(function Roadmap() {
                         >
                             STEP 03
                         </span>
-                        <span className="text-brand-deepred border-brand-border rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold whitespace-nowrap">
+                        <span
+                            className={classNames(
+                                status === 'won' ? doneBadgeClass : pendingBadgeClass,
+                                'whitespace-nowrap',
+                            )}
+                        >
                             {status === 'won' ? (
-                                <Trans>Drawn</Trans>
+                                <Trans>Drawn ✓</Trans>
                             ) : status === 'eligible' ? (
                                 <Trans>In the draw pool</Trans>
                             ) : isActivityEnded || status === 'ended' ? (
@@ -241,7 +247,12 @@ export const Roadmap = memo(function Roadmap() {
                         >
                             STEP 04
                         </span>
-                        <span className="text-brand-deepred border-brand-border rounded-full border bg-white/80 px-2 py-0.5 font-mono text-xs font-bold whitespace-nowrap">
+                        <span
+                            className={classNames(
+                                step4Redeemed ? doneBadgeClass : pendingBadgeClass,
+                                'whitespace-nowrap',
+                            )}
+                        >
                             {step4Badge}
                         </span>
                     </div>

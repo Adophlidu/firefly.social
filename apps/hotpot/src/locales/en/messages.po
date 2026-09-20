@@ -19,8 +19,8 @@ msgstr "Open this activity in Firefly to repost and complete this task."
 msgid "Redeem failed. Please try again."
 msgstr "Redeem failed. Please try again."
 
-msgid "Redeemed"
-msgstr "Redeemed"
+msgid "Redeemed ✓"
+msgstr "Redeemed ✓"
 
 msgid "In the draw pool"
 msgstr "In the draw pool"
@@ -43,8 +43,8 @@ msgstr "Ended"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "Voucher {prizeLabel} has been marked as used."
 
-msgid "Drawn"
-msgstr "Drawn"
+msgid "Drawn ✓"
+msgstr "Drawn ✓"
 
 msgid "Already Redeemed"
 msgstr "Already Redeemed"

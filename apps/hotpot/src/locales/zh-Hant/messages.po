@@ -19,8 +19,8 @@ msgstr "請在 Firefly 中開啟此活動，轉發推文並完成任務。"
 msgid "Redeem failed. Please try again."
 msgstr "核銷失敗，請重試。"
 
-msgid "Redeemed"
-msgstr "已核銷"
+msgid "Redeemed ✓"
+msgstr "已核銷 ✓"
 
 msgid "In the draw pool"
 msgstr "已進入獎池"
@@ -43,8 +43,8 @@ msgstr "已結束"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "代金券 {prizeLabel} 已標記為已使用。"
 
-msgid "Drawn"
-msgstr "已開獎"
+msgid "Drawn ✓"
+msgstr "已開獎 ✓"
 
 msgid "Already Redeemed"
 msgstr "該券已被核銷"
