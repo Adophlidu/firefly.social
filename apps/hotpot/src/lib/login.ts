@@ -67,11 +67,8 @@ export async function isTwitterLoggedIn(): Promise<boolean | null> {
 
 async function readEmbeddedTwitterLogin(): Promise<boolean | null> {
     try {
-        const result = await iframeBridgeProvider.request(
-            IframeBridgeMethod.IS_TWITTER_LOGGED_IN,
-            {},
-            { timeoutMs: HOST_PROBE_TIMEOUT_MS },
-        );
+        // No short timeout: the web host answers once its X store has verified the saved session.
+        const result = await iframeBridgeProvider.request(IframeBridgeMethod.IS_TWITTER_LOGGED_IN, {});
         return result.loggedIn;
     } catch {
         return null;

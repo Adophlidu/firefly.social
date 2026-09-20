@@ -1,16 +1,31 @@
-import { Source } from '@dimensiondev/enums';
+import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleRepostTwitter } from '#/components/hotpotBridgeHandlers.js';
+import { handleIsTwitterLoggedIn, handleRepostTwitter } from '#/components/hotpotBridgeHandlers.js';
 
 const mocks = vi.hoisted(() => ({
     getProfileState: vi.fn(),
     openLoginModalWithGuard: vi.fn(),
     mirrorPost: vi.fn(),
+    twitterStore: {
+        hydrated: true,
+        status: 'idle' as string,
+        listeners: new Set<() => void>(),
+    },
 }));
 
 vi.mock('#/helpers/getProfileState.js', () => ({ getProfileState: mocks.getProfileState }));
 vi.mock('#/controllers/openLoginModal.js', () => ({ openLoginModalWithGuard: mocks.openLoginModalWithGuard }));
+vi.mock('#/store/useProfileStore/useTwitterProfileStore.js', () => ({
+    useTwitterProfileStore: {
+        persist: { hasHydrated: () => mocks.twitterStore.hydrated },
+        getState: () => ({ status: mocks.twitterStore.status }),
+        subscribe: (listener: () => void) => {
+            mocks.twitterStore.listeners.add(listener);
+            return () => mocks.twitterStore.listeners.delete(listener);
+        },
+    },
+}));
 vi.mock('#/providers/twitter/SocialMedia.js', () => ({ twitterSocialMediaProxy: { mirrorPost: mocks.mirrorPost } }));
 
 describe('hotpot repost bridge', () => {
@@ -53,5 +68,66 @@ describe('hotpot repost bridge', () => {
         await handleRepostTwitter({ tweetId });
         await expect(handleRepostTwitter({ tweetId })).resolves.toEqual({ reposted: true });
         expect(mocks.mirrorPost).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe('hotpot X login probe bridge', () => {
+    function settleTwitterStore(currentProfile: unknown) {
+        mocks.twitterStore.status = AsyncStatus.Idle;
+        mocks.getProfileState.mockReturnValue({ currentProfile });
+        for (const listener of mocks.twitterStore.listeners) listener();
+    }
+
+    beforeEach(() => {
+        vi.resetAllMocks();
+        mocks.twitterStore.hydrated = true;
+        mocks.twitterStore.status = AsyncStatus.Idle;
+        mocks.twitterStore.listeners.clear();
+    });
+
+    it('answers from the current X profile once the store is ready', async () => {
+        mocks.getProfileState.mockReturnValue({ currentProfile: { profileId: 'viewer' } });
+        await expect(handleIsTwitterLoggedIn()).resolves.toEqual({ loggedIn: true });
+
+        mocks.getProfileState.mockReturnValue({ currentProfile: null });
+        await expect(handleIsTwitterLoggedIn()).resolves.toEqual({ loggedIn: false });
+    });
+
+    it('does not trust the stale persisted profile while the saved session is being verified', async () => {
+        mocks.twitterStore.status = AsyncStatus.Pending;
+        mocks.getProfileState.mockReturnValue({ currentProfile: { profileId: 'stale' } });
+
+        const answer = handleIsTwitterLoggedIn();
+        // The expired session is cleared once verification finishes.
+        settleTwitterStore(null);
+
+        await expect(answer).resolves.toEqual({ loggedIn: false });
+        expect(mocks.twitterStore.listeners.size).toBe(0);
+    });
+
+    it('waits for the store to rehydrate', async () => {
+        mocks.twitterStore.hydrated = false;
+        mocks.twitterStore.status = AsyncStatus.Pending;
+
+        const answer = handleIsTwitterLoggedIn();
+        mocks.twitterStore.hydrated = true;
+        settleTwitterStore({ profileId: 'viewer' });
+
+        await expect(answer).resolves.toEqual({ loggedIn: true });
+    });
+
+    it('stays pending, without a timer, until the store settles', async () => {
+        mocks.twitterStore.status = AsyncStatus.Pending;
+
+        let answered = false;
+        const answer = handleIsTwitterLoggedIn().then((result) => {
+            answered = true;
+            return result;
+        });
+        await Promise.resolve();
+        expect(answered).toBe(false);
+
+        settleTwitterStore(null);
+        await expect(answer).resolves.toEqual({ loggedIn: false });
     });
 });

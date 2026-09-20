@@ -1,4 +1,4 @@
-import { Source } from '@dimensiondev/enums';
+import { AsyncStatus, Source } from '@dimensiondev/enums';
 import type {
     IframeBridgeMethod,
     IframeBridgeRequestArguments,
@@ -8,6 +8,38 @@ import type {
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
+
+/**
+ * Resolves once the X store has rehydrated and finished checking its saved session. The store
+ * bounds that check with its own auth deadlines, so no timer is needed here.
+ */
+function waitForTwitterStoreReady(): Promise<void> {
+    const isReady = () =>
+        useTwitterProfileStore.persist.hasHydrated() &&
+        useTwitterProfileStore.getState().status !== AsyncStatus.Pending;
+    if (isReady()) return Promise.resolve();
+
+    return new Promise((resolve) => {
+        const unsubscribe = useTwitterProfileStore.subscribe(() => {
+            if (!isReady()) return;
+            unsubscribe();
+            resolve();
+        });
+    });
+}
+
+/**
+ * Whether the host has a usable X session. While the store is still verifying the saved session
+ * `currentProfile` is the stale persisted one (an expired session is only cleared afterwards), so
+ * answer only once it has settled.
+ */
+export async function handleIsTwitterLoggedIn(): Promise<
+    IframeBridgeResponseResult[IframeBridgeMethod.IS_TWITTER_LOGGED_IN]
+> {
+    await waitForTwitterStoreReady();
+    return { loggedIn: Boolean(getProfileState(Source.Twitter).currentProfile) };
+}
 
 export async function handleRepostTwitter({
     tweetId,

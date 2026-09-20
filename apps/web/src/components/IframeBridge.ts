@@ -25,7 +25,7 @@ import {
     handleDmToggleFollow,
     handleDmToggleMute,
 } from '#/components/dmBridgeHandlers.js';
-import { handleRepostTwitter } from '#/components/hotpotBridgeHandlers.js';
+import { handleIsTwitterLoggedIn, handleRepostTwitter } from '#/components/hotpotBridgeHandlers.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
@@ -294,9 +294,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             return undefined;
         },
         [IframeBridgeMethod.REPOST_TWITTER]: handleRepostTwitter,
-        [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: async () => ({
-            loggedIn: Boolean(getProfileState(Source.Twitter).currentProfile),
-        }),
+        [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: handleIsTwitterLoggedIn,
         [IframeBridgeMethod.FOLLOW_TWITTER]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.FOLLOW_TWITTER],
         ) => {
