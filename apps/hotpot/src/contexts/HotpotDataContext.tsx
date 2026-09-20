@@ -107,6 +107,11 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             // Follow is verified against the account's bound X, but done with the host's X session
             // (the app's, or the web host's when embedded): both must be present. `null` (no host /
             // unknown) doesn't gate.
+            console.info('[hotpot-probe] refresh', {
+                boundXAccounts: connections?.twitter?.connected?.length ?? null,
+                hostTwitterLoggedIn,
+                hasTwitter: Boolean(connections?.twitter?.connected?.length) && hostTwitterLoggedIn !== false,
+            });
             setHasTwitter(Boolean(connections?.twitter?.connected?.length) && hostTwitterLoggedIn !== false);
         } catch (error) {
             // 401 on /me or /task means signed-out or expired — keep public data.

@@ -4,6 +4,7 @@ import type {
     IframeBridgeRequestArguments,
     IframeBridgeResponseResult,
 } from '@dimensiondev/iframe-bridge';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
@@ -37,8 +38,24 @@ function waitForTwitterStoreReady(): Promise<void> {
 export async function handleIsTwitterLoggedIn(): Promise<
     IframeBridgeResponseResult[IframeBridgeMethod.IS_TWITTER_LOGGED_IN]
 > {
+    const describeStore = () => {
+        const state = useTwitterProfileStore.getState();
+        return {
+            hydrated: useTwitterProfileStore.persist.hasHydrated(),
+            status: state.status,
+            rawProfileId: state.currentProfile?.profileId ?? null,
+            hasSession: Boolean(state.currentProfileSession),
+        };
+    };
+    const startedAt = Date.now();
+    console.info('[hotpot-probe] host received IS_TWITTER_LOGGED_IN', {
+        origin: bom.location?.origin,
+        ...describeStore(),
+    });
     await waitForTwitterStoreReady();
-    return { loggedIn: Boolean(getProfileState(Source.Twitter).currentProfile) };
+    const loggedIn = Boolean(getProfileState(Source.Twitter).currentProfile);
+    console.info('[hotpot-probe] host answering', { loggedIn, waitedMs: Date.now() - startedAt, ...describeStore() });
+    return { loggedIn };
 }
 
 export async function handleRepostTwitter({

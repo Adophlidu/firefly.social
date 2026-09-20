@@ -54,6 +54,11 @@ function getNativeMethods(): Promise<SupportedMethod[]> {
  * `isPlatformLogin`, or the host did not answer.
  */
 export async function isTwitterLoggedIn(): Promise<boolean | null> {
+    console.info('[hotpot-probe] isTwitterLoggedIn', {
+        embedded: isEmbedded(),
+        native: isNative(),
+        origin: window.location.origin,
+    });
     if (isEmbedded()) return readEmbeddedTwitterLogin();
     if (!isNative()) return null;
 
@@ -68,9 +73,13 @@ export async function isTwitterLoggedIn(): Promise<boolean | null> {
 async function readEmbeddedTwitterLogin(): Promise<boolean | null> {
     try {
         // No short timeout: the web host answers once its X store has verified the saved session.
+        const startedAt = Date.now();
+        console.info('[hotpot-probe] IS_TWITTER_LOGGED_IN request sent');
         const result = await iframeBridgeProvider.request(IframeBridgeMethod.IS_TWITTER_LOGGED_IN, {});
+        console.info('[hotpot-probe] IS_TWITTER_LOGGED_IN answered', { result, ms: Date.now() - startedAt });
         return result.loggedIn;
-    } catch {
+    } catch (error) {
+        console.warn('[hotpot-probe] IS_TWITTER_LOGGED_IN failed, treating as unknown', error);
         return null;
     }
 }
