@@ -57,12 +57,17 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
             ) : null}
             <Link
                 href={withLocationParams(href, CARRIED_URL_PARAM_KEYS)}
-                data-disable-progress={blockNavigation}
+                // bprogress reads data-prevent-progress at click time; data-disable-progress
+                // is only checked when the anchor is inserted, before offlineExpired resolves.
+                data-prevent-progress={blockNavigation}
                 className="relative mb-4 flex w-full flex-col rounded-2xl border border-line bg-bg"
                 onClick={(e) => {
                     if (isEnded && isActivityOfflineExpired(data)) {
                         e.preventDefault();
                         e.stopPropagation();
+                        // offline_time may have passed while the page was open; make sure
+                        // the dialog is mounted before opening it.
+                        setOfflineExpired(true);
                         setOpenActivityEndedDialog(true);
                     }
                 }}
