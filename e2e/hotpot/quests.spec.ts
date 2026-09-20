@@ -12,21 +12,27 @@ async function openCampaign(
         configuredId?: string;
         standalone?: boolean;
         loggedOut?: boolean;
+        /** Whether the host has an X session; `false` answers the FW-8200 probe as signed out. */
+        xLoggedIn?: boolean;
         failClaim?: boolean;
         repost?: () => Promise<{ reposted: true } | null>;
     } = {},
 ) {
     const calls = { reposts: [] as string[], claims: 0, logins: 0 };
+    const loginSources: Array<string | undefined> = [];
     let claimed = false;
+    let xLoggedIn = options.xLoggedIn ?? true;
     const state = JSON.parse(fireflyStateValue());
     state.state.currentProfileSession +=
         ':::::' + Buffer.from(JSON.stringify({ accessToken: 'hotpot-test-token' })).toString('base64');
     if (!options.loggedOut) {
         await page.addInitScript((value) => localStorage.setItem('firefly-state', value), JSON.stringify(state));
     }
-    await page.exposeFunction('loginForTest', () => {
+    await page.exposeFunction('loginForTest', (source?: string) => {
         calls.logins += 1;
+        loginSources.push(source);
     });
+    await page.exposeFunction('xLoggedInForTest', () => xLoggedIn);
     await page.exposeFunction('repostForTest', async (id: string) => {
         calls.reposts.push(id);
         return options.repost ? options.repost() : { reposted: true };
@@ -40,7 +46,12 @@ async function openCampaign(
                 const { method, id, params } = event.data;
                 let payload;
                 try {
-                    if (method === 'login') { await window.loginForTest(); return; }
+                    if (method === 'login') { await window.loginForTest(params?.source); return; }
+                    if (method === 'is_twitter_logged_in') {
+                        payload = { result: { loggedIn: await window.xLoggedInForTest() } };
+                        event.source.postMessage({ type: 'iframe-bridge-response', method, id, payload }, { targetOrigin: location.origin });
+                        return;
+                    }
                     if (method !== 'repost_twitter') throw new Error('Unexpected bridge method: ' + method);
                     payload = { result: await window.repostForTest(params.tweetId) };
                 } catch (error) { payload = { error: error.message }; }
@@ -110,7 +121,15 @@ async function openCampaign(
         options.loggedOut ? 0 : 2,
     );
     const row = surface.locator('#quests h4').filter({ hasText: 'Repost This Giveaway' }).locator('../../../..');
-    return { calls, row, button: row.getByRole('button') };
+    return {
+        calls,
+        loginSources,
+        row,
+        button: row.getByRole('button'),
+        setXLoggedIn: (value: boolean) => {
+            xLoggedIn = value;
+        },
+    };
 }
 
 test('reposts the configured post once and claims only after success', async ({ page }) => {
@@ -171,6 +190,27 @@ test('missing X session does not claim the task', async ({ page }) => {
     await button.click();
     await expect(row.getByRole('alert')).toHaveText('Sign in to X and try again.');
     expect(calls.claims).toBe(0);
+});
+
+test('shows Sign in to X while the host has no X session, even if X is bound (FW-8200)', async ({ page }) => {
+    const { calls, loginSources, row, button, setXLoggedIn } = await openCampaign(page, { xLoggedIn: false });
+    await expect(button).toHaveText('Sign in to X →');
+    await expect(button).toBeEnabled();
+    await expect(row).not.toContainText('Complete it');
+
+    await button.click();
+    await expect.poll(() => loginSources).toEqual(['Twitter']);
+    expect(calls.reposts).toEqual([]);
+    expect(calls.claims).toBe(0);
+
+    // The host's login modal reports nothing back; the page picks the new X session up on its own.
+    setXLoggedIn(true);
+    await expect(button).toHaveText('Complete it →', { timeout: 10_000 });
+});
+
+test('a host that answers the X probe as signed in keeps the normal button (FW-8200)', async ({ page }) => {
+    const { button } = await openCampaign(page, { xLoggedIn: true });
+    await expect(button).toHaveText('Complete it →');
 });
 
 test('standalone page explains that a Firefly host is required', async ({ page }) => {

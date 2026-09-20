@@ -19,7 +19,13 @@ import {
     type TaskName,
 } from '#/lib/api.js';
 import { fireflyAuthClient } from '#/lib/auth.js';
-import { isTwitterLoggedIn, requestLogin, requestTwitterLogin } from '#/lib/login.js';
+import {
+    hasBridgeHost,
+    isTwitterLoggedIn,
+    requestLogin,
+    requestTwitterLogin,
+    waitForEmbeddedTwitterLogin,
+} from '#/lib/login.js';
 
 const TASK_ORDER: TaskName[] = ['share_event', 'follow_users', 'submit_entry'];
 
@@ -90,7 +96,7 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
                 return;
             }
 
-            const [nextMe, nextTasks, connections, nativeTwitterLoggedIn] = await Promise.all([
+            const [nextMe, nextTasks, connections, hostTwitterLoggedIn] = await Promise.all([
                 getMe(),
                 getTasks(),
                 getAccountConnections().catch(() => null),
@@ -98,9 +104,10 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
             ]);
             setMe(nextMe);
             setTasks(nextTasks.tasks);
-            // Follow is verified against the account's bound X, but done with the app's X session:
-            // in the app both must be present. `null` (not in the app / unknown) doesn't gate.
-            setHasTwitter(Boolean(connections?.twitter?.connected?.length) && nativeTwitterLoggedIn !== false);
+            // Follow is verified against the account's bound X, but done with the host's X session
+            // (the app's, or the web host's when embedded): both must be present. `null` (no host /
+            // unknown) doesn't gate.
+            setHasTwitter(Boolean(connections?.twitter?.connected?.length) && hostTwitterLoggedIn !== false);
         } catch (error) {
             // 401 on /me or /task means signed-out or expired — keep public data.
             if (error instanceof HotpotApiError && error.code === 401) {
@@ -131,6 +138,12 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
         const result = await requestTwitterLogin();
         // In the app the sign-in finishes in place, so pull the new X binding right away.
         if (result) await refresh({ silent: true });
+        // The web host's login modal reports nothing, so pick the new X session up when it appears.
+        else if (result === null && hasBridgeHost()) {
+            void waitForEmbeddedTwitterLogin().then((loggedIn) => {
+                if (loggedIn) void refresh({ silent: true });
+            });
+        }
         return result;
     }, [refresh]);
 

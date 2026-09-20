@@ -28,8 +28,8 @@ export function hasBridgeHost(): boolean {
     return isEmbedded() || isNative();
 }
 
-/** Cheap native reads (capability probe, login state). */
-const NATIVE_PROBE_TIMEOUT_MS = 3 * 1000;
+/** Cheap host reads (capability probe, login state). */
+const HOST_PROBE_TIMEOUT_MS = 3 * 1000;
 
 /** Native actions that hit the X API. iOS never answers `followTwitterUser` without an X session. */
 const NATIVE_ACTION_TIMEOUT_MS = 15 * 1000;
@@ -40,7 +40,7 @@ let nativeMethods: Promise<SupportedMethod[]> | undefined;
 function getNativeMethods(): Promise<SupportedMethod[]> {
     nativeMethods ??= timeout(
         nativeBridgeProvider.request(SupportedMethod.GET_SUPPORTED_METHODS, {}),
-        NATIVE_PROBE_TIMEOUT_MS,
+        HOST_PROBE_TIMEOUT_MS,
     ).catch(() => {
         nativeMethods = undefined;
         return [];
@@ -49,15 +49,30 @@ function getNativeMethods(): Promise<SupportedMethod[]> {
 }
 
 /**
- * Whether the user is signed in to X inside the Firefly app. Resolves `null` when that cannot be
- * told: not in the app, an app build without `isPlatformLogin`, or the host did not answer.
+ * Whether the host has a usable X session: the Firefly app's X login, or the web host's X profile
+ * when embedded. Resolves `null` when that cannot be told: neither host, an app build without
+ * `isPlatformLogin`, or the host did not answer.
  */
 export async function isTwitterLoggedIn(): Promise<boolean | null> {
+    if (isEmbedded()) return readEmbeddedTwitterLogin();
     if (!isNative()) return null;
 
     try {
         // One budget for probe + read: the data refresh waits on this, so a silent host must not stall it.
-        return await timeout(readNativeTwitterLogin(), NATIVE_PROBE_TIMEOUT_MS);
+        return await timeout(readNativeTwitterLogin(), HOST_PROBE_TIMEOUT_MS);
+    } catch {
+        return null;
+    }
+}
+
+async function readEmbeddedTwitterLogin(): Promise<boolean | null> {
+    try {
+        const result = await iframeBridgeProvider.request(
+            IframeBridgeMethod.IS_TWITTER_LOGGED_IN,
+            {},
+            { timeoutMs: HOST_PROBE_TIMEOUT_MS },
+        );
+        return result.loggedIn;
     } catch {
         return null;
     }
@@ -97,6 +112,24 @@ export async function requestLogin(source?: string): Promise<boolean | null> {
 
     window.location.assign(`${SITE_URL_OFFICIAL}${PageRoute.Signup}`);
     return null;
+}
+
+const EMBEDDED_LOGIN_POLL_INTERVAL_MS = 2 * 1000;
+const EMBEDDED_LOGIN_POLL_TIMEOUT_MS = 2 * 60 * 1000;
+
+/**
+ * The web host's login modal reports nothing back, so watch its X session until it shows up.
+ * Resolves `false` when it did not within two minutes.
+ */
+export async function waitForEmbeddedTwitterLogin(): Promise<boolean> {
+    const deadline = Date.now() + EMBEDDED_LOGIN_POLL_TIMEOUT_MS;
+
+    while (Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, EMBEDDED_LOGIN_POLL_INTERVAL_MS));
+        if ((await readEmbeddedTwitterLogin()) === true) return true;
+    }
+
+    return false;
 }
 
 /** Open the host login focused on X (Twitter) binding. */

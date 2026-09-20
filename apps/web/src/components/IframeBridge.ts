@@ -294,6 +294,9 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             return undefined;
         },
         [IframeBridgeMethod.REPOST_TWITTER]: handleRepostTwitter,
+        [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: async () => ({
+            loggedIn: Boolean(getProfileState(Source.Twitter).currentProfile),
+        }),
         [IframeBridgeMethod.FOLLOW_TWITTER]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.FOLLOW_TWITTER],
         ) => {

@@ -188,6 +188,8 @@ export enum IframeBridgeMethod {
     /** Hotpot (and similar iframes) ask the host to follow an X account with the bound Twitter session. */
     FOLLOW_TWITTER = 'follow_twitter',
     REPOST_TWITTER = 'repost_twitter',
+    /** Hotpot (and similar iframes) ask whether the host has a usable X session, so they can gate X actions. */
+    IS_TWITTER_LOGGED_IN = 'is_twitter_logged_in',
 
     // firefly.social/wallet-iframe
     FIREFLY_WALLET_NAVIGATE = 'firefly_wallet_navigate',
@@ -291,6 +293,7 @@ export interface IframeBridgeRequestArguments {
         /** X handle without `@` (e.g. `thefireflyapp`). */
         handle: string;
     };
+    [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: {};
     [IframeBridgeMethod.ENQUEUE_MESSAGE]: {
         type: 'success' | 'error' | 'info' | 'warning';
         message: string;
@@ -445,6 +448,8 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.FOLLOW_TWITTER]: { followed: true } | null;
     /** Null when X login is required; failures reject the request. */
     [IframeBridgeMethod.REPOST_TWITTER]: { reposted: true } | null;
+    /** Whether the host currently has an X session that can follow / repost. */
+    [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: { loggedIn: boolean };
     [IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_OPEN]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_CLOSE]: void;
