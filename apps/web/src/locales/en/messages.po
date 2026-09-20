@@ -3754,9 +3754,6 @@ msgstr "Add API key"
 msgid "Updated {name}"
 msgstr "Updated {name}"
 
-msgid "Failed to like the X post."
-msgstr "Failed to like the X post."
-
 msgid "Muting..."
 msgstr "Muting..."
 

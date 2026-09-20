@@ -28,6 +28,9 @@ msgstr "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Squa
 msgid "Staff Redeem"
 msgstr "Staff Redeem"
 
+msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
+msgstr "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
+
 msgid "Scan in-store to redeem hotpot"
 msgstr "Scan in-store to redeem hotpot"
 
@@ -113,6 +116,9 @@ msgstr "Follow {handlesNode} on X."
 msgid "Locked"
 msgstr "Locked"
 
+msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
+msgstr "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
+
 msgid "Amount"
 msgstr "Amount"
 
@@ -151,9 +157,6 @@ msgstr "Camera QR scan needs Chrome or Edge on this device. You can also open th
 
 msgid "Camera permission denied. Allow camera access and try again."
 msgstr "Camera permission denied. Allow camera access and try again."
-
-msgid "Like our X giveaway post."
-msgstr "Like our X giveaway post."
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -272,14 +275,14 @@ msgstr "READY"
 msgid "COMPLETED"
 msgstr "COMPLETED"
 
+msgid "Share This Giveaway"
+msgstr "Share This Giveaway"
+
 msgid "Draw pending"
 msgstr "Draw pending"
 
 msgid "Registered ✓"
 msgstr "Registered ✓"
-
-msgid "Like This Giveaway"
-msgstr "Like This Giveaway"
 
 msgid "DAYS"
 msgstr "DAYS"
@@ -308,9 +311,6 @@ msgstr "REDEEMABLE AMOUNT"
 
 msgid "Completed ✓"
 msgstr "Completed ✓"
-
-msgid "Like the event post on X, follow the official channels, and comment to fire up the community."
-msgstr "Like the event post on X, follow the official channels, and comment to fire up the community."
 
 msgid "Did not win"
 msgstr "Did not win"

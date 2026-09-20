@@ -28,6 +28,9 @@ msgstr "クーポンはシンガポールの Marina Bay Sands、Bugis+、Marina 
 msgid "Staff Redeem"
 msgstr "店舗引き換え"
 
+msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
+msgstr "X のプレゼント投稿を引用し、Firefly と Orb をメンションして、2つ以上のSNSにも投稿してください。"
+
 msgid "Scan in-store to redeem hotpot"
 msgstr "店舗でQRコードを提示してホットポットを利用"
 
@@ -113,6 +116,9 @@ msgstr "X で {handlesNode} をフォロー。"
 msgid "Locked"
 msgstr "ロック中"
 
+msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
+msgstr "SNSでイベントをリポストし、公式チャンネルをフォローし、コメントしてコミュニティを盛り上げよう"
+
 msgid "Amount"
 msgstr "金額"
 
@@ -151,9 +157,6 @@ msgstr "カメラでの QR スキャンにはこの端末の Chrome または Ed
 
 msgid "Camera permission denied. Allow camera access and try again."
 msgstr "カメラの権限が拒否されました。アクセスを許可して再試行してください。"
-
-msgid "Like our X giveaway post."
-msgstr "X のプレゼント投稿に「いいね」をしてください。"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -272,14 +275,14 @@ msgstr "準備完了"
 msgid "COMPLETED"
 msgstr "完了"
 
+msgid "Share This Giveaway"
+msgstr "プレゼント企画をシェア"
+
 msgid "Draw pending"
 msgstr "抽選待ち"
 
 msgid "Registered ✓"
 msgstr "登録済み ✓"
-
-msgid "Like This Giveaway"
-msgstr "プレゼント企画にいいね"
 
 msgid "DAYS"
 msgstr "日"
@@ -308,9 +311,6 @@ msgstr "利用可能金額"
 
 msgid "Completed ✓"
 msgstr "完了 ✓"
-
-msgid "Like the event post on X, follow the official channels, and comment to fire up the community."
-msgstr "Xでイベント投稿に「いいね」し、公式チャンネルをフォローし、コメントしてコミュニティを盛り上げよう"
 
 msgid "Did not win"
 msgstr "未当選"

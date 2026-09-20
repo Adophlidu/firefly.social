@@ -187,8 +187,6 @@ export enum IframeBridgeMethod {
     DOWNLOAD_APP = 'downloadApp',
     /** Hotpot (and similar iframes) ask the host to follow an X account with the bound Twitter session. */
     FOLLOW_TWITTER = 'follow_twitter',
-    /** Hotpot (and similar iframes) ask the host to like an X post with the bound Twitter session. */
-    LIKE_TWITTER = 'like_twitter',
 
     // firefly.social/wallet-iframe
     FIREFLY_WALLET_NAVIGATE = 'firefly_wallet_navigate',
@@ -287,10 +285,6 @@ export interface IframeBridgeRequestArguments {
     [IframeBridgeMethod.FOLLOW_TWITTER]: {
         /** X handle without `@` (e.g. `thefireflyapp`). */
         handle: string;
-    };
-    [IframeBridgeMethod.LIKE_TWITTER]: {
-        /** X status id to like. */
-        tweetId: string;
     };
     [IframeBridgeMethod.ENQUEUE_MESSAGE]: {
         type: 'success' | 'error' | 'info' | 'warning';
@@ -444,11 +438,6 @@ export interface IframeBridgeResponseResult {
      * session — login modal was opened instead).
      */
     [IframeBridgeMethod.FOLLOW_TWITTER]: { followed: true } | null;
-    /**
-     * `true` when the like succeeded. `null` when the host could not attempt it (no Twitter
-     * session — login modal was opened instead).
-     */
-    [IframeBridgeMethod.LIKE_TWITTER]: { liked: true } | null;
     [IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_OPEN]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_CLOSE]: void;

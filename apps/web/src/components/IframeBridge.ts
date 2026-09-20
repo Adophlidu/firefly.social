@@ -313,23 +313,6 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 throw error instanceof Error ? error : new Error(`Failed to follow @${handle}`);
             }
         },
-        [IframeBridgeMethod.LIKE_TWITTER]: async (
-            params: IframeBridgeRequestArguments[IframeBridgeMethod.LIKE_TWITTER],
-        ) => {
-            if (!getProfileState(Source.Twitter).currentProfile) {
-                openLoginModalWithGuard({ source: Source.Twitter });
-                return null;
-            }
-            try {
-                const provider = resolveSocialMediaProvider(Source.Twitter);
-                await provider.likePost(params.tweetId);
-                return { liked: true as const };
-            } catch (error) {
-                logger.error('[iframe-bridge] LIKE_TWITTER failed', params.tweetId, error);
-                enqueueErrorMessage(t`Failed to like the X post.`);
-                throw error instanceof Error ? error : new Error(`Failed to like tweet ${params.tweetId}`);
-            }
-        },
         [IframeBridgeMethod.ENQUEUE_MESSAGE]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.ENQUEUE_MESSAGE],
         ) => {

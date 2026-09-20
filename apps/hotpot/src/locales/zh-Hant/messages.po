@@ -28,6 +28,9 @@ msgstr "代金券僅適用於新加坡 Marina Bay Sands、Bugis+、Marina Square
 msgid "Staff Redeem"
 msgstr "店員核銷"
 
+msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
+msgstr "引用我們的 X 抽獎貼文，提及 Firefly 和 Orb，並同步發佈至 2 個以上社交平台。"
+
 msgid "Scan in-store to redeem hotpot"
 msgstr "門店掃碼核銷吃火鍋"
 
@@ -113,6 +116,9 @@ msgstr "在 X 上關注 {handlesNode}。"
 msgid "Locked"
 msgstr "待解鎖"
 
+msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
+msgstr "在社交平台轉發活動，關注指定官方頻道，留言互動點燃社群熱度。"
+
 msgid "Amount"
 msgstr "面額"
 
@@ -151,9 +157,6 @@ msgstr "頁內相機掃碼需要本機使用 Chrome 或 Edge。也可用系統�
 
 msgid "Camera permission denied. Allow camera access and try again."
 msgstr "相機權限被拒絕。請允許相機存取後再試。"
-
-msgid "Like our X giveaway post."
-msgstr "為我們的 X 抽獎貼文點讚。"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -272,14 +275,14 @@ msgstr "已就緒"
 msgid "COMPLETED"
 msgstr "已完成"
 
+msgid "Share This Giveaway"
+msgstr "分享本次抽獎"
+
 msgid "Draw pending"
 msgstr "抽獎待完成"
 
 msgid "Registered ✓"
 msgstr "已報名 ✓"
-
-msgid "Like This Giveaway"
-msgstr "點讚本次抽獎"
 
 msgid "DAYS"
 msgstr "天"
@@ -308,9 +311,6 @@ msgstr "可兌換金額"
 
 msgid "Completed ✓"
 msgstr "已完成 ✓"
-
-msgid "Like the event post on X, follow the official channels, and comment to fire up the community."
-msgstr "為 X 上的活動貼文點讚，關注指定官方頻道，留言互動點燃社群熱度。"
 
 msgid "Did not win"
 msgstr "未中獎"
