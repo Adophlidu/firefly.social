@@ -18,6 +18,40 @@ function getBarcodeDetector(): (new (options?: { formats: string[] }) => Barcode
     return ctor ?? null;
 }
 
+type Decode = (video: HTMLVideoElement) => Promise<string | undefined>;
+
+// iOS browsers (all WebKit) have no BarcodeDetector, so fall back to decoding canvas frames with jsQR.
+const MAX_FRAME_WIDTH = 640;
+
+async function createDecoder(): Promise<Decode> {
+    const Detector = getBarcodeDetector();
+    if (Detector) {
+        try {
+            const detector = new Detector({ formats: ['qr_code'] });
+            return async (video) => (await detector.detect(video))[0]?.rawValue;
+        } catch {
+            // qr_code unsupported by this detector build — use jsQR.
+        }
+    }
+
+    // jsqr's CJS bundle exports the function itself (with a self-referencing `default`) while its typings
+    // declare a default export, so the typed namespace nests one level deeper than the runtime.
+    const jsQR = (await import('jsqr')).default.default;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    return async (video) => {
+        if (!context || !video.videoWidth) return undefined;
+        const scale = Math.min(1, MAX_FRAME_WIDTH / video.videoWidth);
+        const width = Math.round(video.videoWidth * scale);
+        const height = Math.round(video.videoHeight * scale);
+        canvas.width = width;
+        canvas.height = height;
+        context.drawImage(video, 0, 0, width, height);
+        const frame = context.getImageData(0, 0, width, height);
+        return jsQR(frame.data, width, height, { inversionAttempts: 'dontInvert' })?.data;
+    };
+}
+
 export const RedeemQrScanner = memo(function RedeemQrScanner({
     onDetect,
     onCancel,
@@ -47,11 +81,6 @@ export const RedeemQrScanner = memo(function RedeemQrScanner({
         let cancelled = false;
 
         const start = async () => {
-            const Detector = getBarcodeDetector();
-            if (!Detector) {
-                setError('unsupported');
-                return;
-            }
             if (!navigator.mediaDevices?.getUserMedia) {
                 setError('unsupported');
                 return;
@@ -77,15 +106,15 @@ export const RedeemQrScanner = memo(function RedeemQrScanner({
                 video.srcObject = stream;
                 await video.play();
 
-                const detector = new Detector({ formats: ['qr_code'] });
+                const decode = await createDecoder();
+                if (cancelled) return;
 
                 const tick = async () => {
                     if (cancelled || detectedRef.current) return;
 
                     try {
                         if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-                            const codes = await detector.detect(video);
-                            const raw = codes[0]?.rawValue?.trim();
+                            const raw = (await decode(video))?.trim();
                             if (raw) {
                                 detectedRef.current = true;
                                 stop();
@@ -105,6 +134,7 @@ export const RedeemQrScanner = memo(function RedeemQrScanner({
                     void tick();
                 });
             } catch (err) {
+                stop();
                 const name = err instanceof DOMException ? err.name : '';
                 setError(name === 'NotAllowedError' || name === 'SecurityError' ? 'permission' : 'other');
             }
