@@ -8,10 +8,7 @@ import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef } from 'reac
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
 import { getFireflyProfileUrl } from '#/lib/auth.js';
-import { requestCompose, requestFollowTwitter, requestTwitterLogin } from '#/lib/login.js';
-
-const SHARE_COMPOSE_TEXT =
-    "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @Firefly & @Orb. Who's pulling up for hotpot? 👇";
+import { requestCompose, requestFollowTwitter, requestLikeTwitter, requestTwitterLogin } from '#/lib/login.js';
 
 /**
  * Temporary test giveaway status until backend replaces `REPLACE_GIVEAWAY_TWEET_ID`.
@@ -120,12 +117,10 @@ const TASK_META: Record<
     }
 > = {
     share_event: {
-        title: <Trans>Share This Giveaway</Trans>,
+        title: <Trans>Like This Giveaway</Trans>,
         badge: <Trans>Social</Trans>,
         badgeClass: 'bg-red-100 text-red-700',
-        description: (
-            <Trans>Quote our X giveaway post, mention Firefly &amp; Orb, and cross-post to 2+ social platforms.</Trans>
-        ),
+        description: <Trans>Like our X giveaway post.</Trans>,
         icon: <XIcon />,
         iconClass: 'bg-black',
         buttonClass: 'bg-[#e24c4c]',
@@ -162,17 +157,10 @@ function resolveGiveawayTweetId(tweetId: string | undefined) {
     return tweetId;
 }
 
-function tweetPermalink(tweetId: string) {
-    return `https://x.com/i/status/${tweetId}`;
-}
-
 async function openShare(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as ShareCondition | undefined;
     const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
-    const permalink = tweetPermalink(tweetId);
-    const text = `${SHARE_COMPOSE_TEXT}\n${permalink}`;
-    const fallback = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(permalink)}`;
-    return requestCompose(text, fallback, { type: 'quote', tweetId });
+    return requestLikeTwitter(tweetId);
 }
 
 async function openSubmit(task: HotpotTask | undefined) {
@@ -231,7 +219,7 @@ function QuestRow({
             return;
         }
         void (async () => {
-            // Only advance after a real quote / follow / reply succeeds — closing the
+            // Only advance after a real like / follow / reply succeeds — closing the
             // compose modal without posting must not claim the quest.
             const ok =
                 taskName === 'share_event'

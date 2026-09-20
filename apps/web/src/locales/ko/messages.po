@@ -3731,6 +3731,9 @@ msgstr "API 키 추가"
 msgid "Updated {name}"
 msgstr "{name}을(를) 업데이트함"
 
+msgid "Failed to like the X post."
+msgstr ""
+
 msgid "Muting..."
 msgstr "숨기는 중..."
 

@@ -28,9 +28,6 @@ msgstr "쿠폰은 싱가포르 Marina Bay Sands, Bugis+, Marina Square 하이디
 msgid "Staff Redeem"
 msgstr "매장 교환"
 
-msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
-msgstr "X 경품 이벤트 게시물을 인용하고 Firefly와 Orb를 멘션한 뒤, 2개 이상의 소셜 플랫폼에도 게시하세요."
-
 msgid "Scan in-store to redeem hotpot"
 msgstr "매장에서 QR 코드를 스캔해 훠궈 이용하기"
 
@@ -116,9 +113,6 @@ msgstr "X에서 {handlesNode}을(를) 팔로우하세요."
 msgid "Locked"
 msgstr "잠김"
 
-msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
-msgstr "소셜 플랫폼에서 이벤트를 리포스트하고, 공식 채널을 팔로우하고, 댓글로 커뮤니티 분위기를 달구세요."
-
 msgid "Amount"
 msgstr "금액"
 
@@ -157,6 +151,9 @@ msgstr "카메라 QR 스캔은 이 기기에서 Chrome 또는 Edge가 필요합�
 
 msgid "Camera permission denied. Allow camera access and try again."
 msgstr "카메라 권한이 거부되었습니다. 카메라 접근을 허용한 뒤 다시 시도하세요."
+
+msgid "Like our X giveaway post."
+msgstr "X 경품 이벤트 게시물에 좋아요를 눌러주세요."
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -275,14 +272,14 @@ msgstr "준비 완료"
 msgid "COMPLETED"
 msgstr "완료"
 
-msgid "Share This Giveaway"
-msgstr "경품 이벤트 공유하기"
-
 msgid "Draw pending"
 msgstr "추첨 대기 중"
 
 msgid "Registered ✓"
 msgstr "참가 신청 완료 ✓"
+
+msgid "Like This Giveaway"
+msgstr "경품 이벤트에 좋아요 누르기"
 
 msgid "DAYS"
 msgstr "일"
@@ -311,6 +308,9 @@ msgstr "사용 가능 금액"
 
 msgid "Completed ✓"
 msgstr "완료 ✓"
+
+msgid "Like the event post on X, follow the official channels, and comment to fire up the community."
+msgstr "X에서 이벤트 게시물에 좋아요를 누르고, 공식 채널을 팔로우하고, 댓글로 커뮤니티 분위기를 달구세요."
 
 msgid "Did not win"
 msgstr "미당첨"

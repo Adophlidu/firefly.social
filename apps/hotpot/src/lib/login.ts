@@ -101,3 +101,22 @@ export async function requestFollowTwitter(handle: string): Promise<boolean> {
     );
     return false;
 }
+
+/**
+ * Like an X post via the host's Twitter session when embedded. Returns `true` only when the
+ * host confirms the like. Outside an iframe, opens the intent URL and returns `false` (success
+ * cannot be verified).
+ */
+export async function requestLikeTwitter(tweetId: string): Promise<boolean> {
+    if (isEmbedded()) {
+        try {
+            const result = await iframeBridgeProvider.request(IframeBridgeMethod.LIKE_TWITTER, { tweetId });
+            return Boolean(result?.liked);
+        } catch {
+            return false;
+        }
+    }
+
+    window.open(`https://x.com/intent/like?tweet_id=${encodeURIComponent(tweetId)}`, '_blank', 'noopener,noreferrer');
+    return false;
+}

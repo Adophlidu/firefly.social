@@ -28,9 +28,6 @@ msgstr "Los cupones solo son válidos en las sucursales de Haidilao en Marina Ba
 msgid "Staff Redeem"
 msgstr "Canje de personal"
 
-msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
-msgstr "Cita nuestra publicación del sorteo en X, menciona a Firefly y Orb, y compártela en más de 2 plataformas sociales."
-
 msgid "Scan in-store to redeem hotpot"
 msgstr "Escanea en la tienda para canjear el hotpot"
 
@@ -116,9 +113,6 @@ msgstr "Sigue a {handlesNode} en X."
 msgid "Locked"
 msgstr "Bloqueado"
 
-msgid "Repost the event on social platforms, follow the official channels, and comment to fire up the community."
-msgstr "Comparte el evento en redes sociales, sigue los canales oficiales y comenta para animar a la comunidad."
-
 msgid "Amount"
 msgstr "Importe"
 
@@ -157,6 +151,9 @@ msgstr "El escaneo QR con cámara requiere Chrome o Edge en este dispositivo. Ta
 
 msgid "Camera permission denied. Allow camera access and try again."
 msgstr "Permiso de cámara denegado. Permite el acceso a la cámara e inténtalo de nuevo."
+
+msgid "Like our X giveaway post."
+msgstr "Dale me gusta a nuestra publicación del sorteo en X."
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -275,14 +272,14 @@ msgstr "LISTO"
 msgid "COMPLETED"
 msgstr "COMPLETADO"
 
-msgid "Share This Giveaway"
-msgstr "Comparte este sorteo"
-
 msgid "Draw pending"
 msgstr "Sorteo pendiente"
 
 msgid "Registered ✓"
 msgstr "Registrado ✓"
+
+msgid "Like This Giveaway"
+msgstr "Dale me gusta a este sorteo"
 
 msgid "DAYS"
 msgstr "DÍAS"
@@ -311,6 +308,9 @@ msgstr "MONTO CANJEABLE"
 
 msgid "Completed ✓"
 msgstr "Completado ✓"
+
+msgid "Like the event post on X, follow the official channels, and comment to fire up the community."
+msgstr "Dale me gusta a la publicación del evento en X, sigue los canales oficiales y comenta para animar a la comunidad."
 
 msgid "Did not win"
 msgstr "No ganaste"
