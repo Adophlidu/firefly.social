@@ -7,10 +7,21 @@ import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } 
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
-import { hasBridgeHost, requestCompose, requestFollowTwitter, requestRepostTwitter } from '#/lib/login.js';
+import {
+    type ComposeMention,
+    hasBridgeHost,
+    requestCompose,
+    requestFollowTwitter,
+    requestRepostTwitter,
+} from '#/lib/login.js';
 
+// Real X handles: a bare `@Firefly` / `@Orb` links to unrelated accounts on X.
 const SHARE_COMPOSE_TEXT =
-    "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @Firefly & @Orb. Who's pulling up for hotpot? 👇";
+    "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @thefireflyapp & @orb_club. Who's pulling up for hotpot? 👇";
+
+/** Numeric X ids for the mentioned accounts; Orb's id comes from the follow task's `profileId`. */
+const FIREFLY_X_PROFILE_ID = '1583361564479889408';
+const ORB_X_HANDLE = 'orb_club';
 
 /**
  * Temporary test giveaway status until backend replaces `REPLACE_GIVEAWAY_TWEET_ID`.
@@ -165,13 +176,25 @@ function tweetPermalink(tweetId: string) {
     return `https://x.com/i/status/${tweetId}`;
 }
 
-async function openShare(task: HotpotTask | undefined) {
+function buildShareMentions(followTask: HotpotTask | undefined): ComposeMention[] {
+    const orbCondition = (followTask?.config?.conditions ?? []).find(
+        (item): item is FollowCondition =>
+            (item as FollowCondition).type === 'follow_users' &&
+            (item as FollowCondition).handle?.replace(/^@/, '').toLowerCase() === ORB_X_HANDLE,
+    );
+    const mentions: ComposeMention[] = [{ handle: 'thefireflyapp', profileId: FIREFLY_X_PROFILE_ID }];
+    // Skip Orb when its id is unknown; the handle in the text still mentions it on X.
+    if (orbCondition?.profileId) mentions.push({ handle: ORB_X_HANDLE, profileId: orbCondition.profileId });
+    return mentions;
+}
+
+async function openShare(task: HotpotTask | undefined, followTask: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as ShareCondition | undefined;
     const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
     const permalink = tweetPermalink(tweetId);
     const text = `${SHARE_COMPOSE_TEXT}\n${permalink}`;
     const fallback = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(permalink)}`;
-    return requestCompose(text, fallback, { type: 'quote', tweetId });
+    return requestCompose(text, fallback, { type: 'quote', tweetId, mentions: buildShareMentions(followTask) });
 }
 
 async function openFollow(task: HotpotTask | undefined) {
@@ -184,6 +207,7 @@ async function openFollow(task: HotpotTask | undefined) {
 function QuestRow({
     taskName,
     task,
+    followTask,
     disabled,
     needsTwitter,
     onSignInTwitter,
@@ -192,6 +216,7 @@ function QuestRow({
 }: {
     taskName: TaskName;
     task: HotpotTask | undefined;
+    followTask: HotpotTask | undefined;
     disabled: boolean;
     needsTwitter: boolean;
     onSignInTwitter: () => Promise<boolean | null>;
@@ -256,7 +281,7 @@ function QuestRow({
             const ok = tweetId
                 ? await requestRepostTwitter(tweetId)
                 : taskName === 'share_event'
-                  ? await openShare(task)
+                  ? await openShare(task, followTask)
                   : await openFollow(task);
 
             if (ok) {
@@ -464,6 +489,7 @@ export const Quests = memo(function Quests() {
                                 onSignInTwitter={signInTwitter}
                                 onStart={ensureReady}
                                 onComplete={() => onTaskComplete(taskName)}
+                                followTask={taskByName.follow_users}
                                 task={taskByName[taskName]}
                                 taskName={taskName}
                             />
