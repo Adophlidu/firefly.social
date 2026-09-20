@@ -35,18 +35,12 @@ const OKX_INTENT_VERIFYING_CONTRACT = '0x25ed72c3f671b626810a6db597dcfd50f215a42
 const MINIMUM_SIGNING_WINDOW_SECONDS = 30n;
 const MAXIMUM_INTENT_TTL_SECONDS = 300n;
 const COMMISSION_PERCENT_SCALE = 100_000_000;
-const APPROVED_COMMISSION_INFOS = [
-    {
-        feePercent: 4_000_000n,
-        referrerWalletAddress: '0xd062f5fa55ce562ef27f2ef946da26ef9ea2caaa',
-        flag: 72_370_055_773_322_622_139_731_865_630_429_942_408_293_740_416_025_352_524_660_990_004_945_706_024_960n,
-    },
-    {
-        feePercent: 1_000_000n,
-        referrerWalletAddress: '0xfa00a9ed787f3793db668bff3e6e6e7db0f92a1b',
-        flag: 72_822_368_621_905_888_528_105_189_790_620_129_548_345_576_293_625_510_977_940_121_192_476_616_687_616n,
-    },
-] as const;
+// OKX builds commissionInfos from the referrer the Firefly backend passes on the quote request,
+// then appends entries of its own. Only the Firefly entry and the total fee are ours to verify:
+// the flag and any OKX-added entries change without notice and must not block the swap.
+const FIREFLY_REFERRER_WALLET_ADDRESS = '0xd062f5fa55ce562ef27f2ef946da26ef9ea2caaa';
+// 0.10 in COMMISSION_PERCENT_SCALE units, twice the fee configured at the time of writing.
+const MAXIMUM_TOTAL_COMMISSION_PERCENT = 10_000_000n;
 
 const EIP_712_DOMAIN_FIELDS = [
     { name: 'name', type: 'string' },
@@ -135,33 +129,38 @@ function assertBytes32(value: unknown, field: string) {
     }
 }
 
-function assertCommissionInfos(value: unknown) {
-    if (!Array.isArray(value) || value.length !== APPROVED_COMMISSION_INFOS.length) {
+function normalizeCommissionInfos(value: unknown): bigint {
+    if (!Array.isArray(value) || value.length === 0) {
         throw new Error('Invalid stock intent commissionInfos');
     }
 
-    value.forEach((commissionInfo, index) => {
+    const commissionInfos = value.map((commissionInfo) => {
         if (!isRecord(commissionInfo)) throw new Error('Invalid stock intent commissionInfos');
-        const approved = APPROVED_COMMISSION_INFOS[index];
-        if (
-            normalizeInteger(commissionInfo.feePercent, 'feePercent') !== approved.feePercent ||
-            normalizeAddress(commissionInfo.referrerWalletAddress, 'referrerWalletAddress') !==
-                approved.referrerWalletAddress ||
-            normalizeInteger(commissionInfo.flag, 'flag') !== approved.flag
-        ) {
-            throw new Error('Unapproved stock intent commissionInfos');
-        }
+        normalizeInteger(commissionInfo.flag, 'flag');
+        return {
+            feePercent: normalizeInteger(commissionInfo.feePercent, 'feePercent'),
+            referrerWalletAddress: normalizeAddress(commissionInfo.referrerWalletAddress, 'referrerWalletAddress'),
+        };
     });
+
+    const fireflyEntries = commissionInfos.filter(
+        (commissionInfo) => commissionInfo.referrerWalletAddress === FIREFLY_REFERRER_WALLET_ADDRESS,
+    );
+    if (fireflyEntries.length !== 1) {
+        throw new Error('Unapproved stock intent commissionInfos');
+    }
+
+    const totalFeePercent = commissionInfos.reduce((total, commissionInfo) => total + commissionInfo.feePercent, 0n);
+    if (totalFeePercent > MAXIMUM_TOTAL_COMMISSION_PERCENT) {
+        throw new Error('Unapproved stock intent commissionInfos');
+    }
+
+    return totalFeePercent;
 }
 
-export function getApprovedStockIntentCommissionPercent(signData: StockIntentSignDataInput): number {
+export function getStockIntentCommissionPercent(signData: StockIntentSignDataInput): number {
     const { message } = parseStockIntentSignData(signData);
-    assertCommissionInfos(message.commissionInfos);
-    const totalFeePercent = APPROVED_COMMISSION_INFOS.reduce(
-        (total, commissionInfo) => total + commissionInfo.feePercent,
-        0n,
-    );
-    return Number(totalFeePercent) / COMMISSION_PERCENT_SCALE;
+    return Number(normalizeCommissionInfos(message.commissionInfos)) / COMMISSION_PERCENT_SCALE;
 }
 
 export function parseStockIntentSignData(signData: StockIntentSignDataInput): StockIntentSignData {
@@ -228,7 +227,7 @@ export function validateStockIntentContext(signData: StockIntentSignDataInput, c
     if (message.partiallyFillable !== false) {
         throw new Error('Invalid stock intent partiallyFillable');
     }
-    assertCommissionInfos(message.commissionInfos);
+    normalizeCommissionInfos(message.commissionInfos);
 
     if (normalizeInteger(message.fromTokenAmount, 'fromTokenAmount') !== BigInt(context.fromTokenAmount)) {
         throw new Error('Stock intent fromTokenAmount does not match the swap');

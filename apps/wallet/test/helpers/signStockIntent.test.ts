@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
-    getApprovedStockIntentCommissionPercent,
+    getStockIntentCommissionPercent,
     getStockIntentChainId,
     parseStockIntentSignData,
     signStockIntent,
@@ -20,7 +20,7 @@ const walletAddress = '0x1111111111111111111111111111111111111111';
 const receiverAddress = '0x2222222222222222222222222222222222222222';
 const fromTokenAddress = '0x3333333333333333333333333333333333333333';
 const toTokenAddress = '0x4444444444444444444444444444444444444444';
-const approvedCommissionInfos = [
+const observedCommissionInfos = [
     {
         feePercent: '4000000',
         referrerWalletAddress: '0xd062f5fa55ce562ef27f2ef946da26ef9ea2caaa',
@@ -79,7 +79,7 @@ function createValidIntentSignData() {
             appData: `0x${'0'.repeat(64)}`,
             swapMode: `0x${'1'.repeat(64)}`,
             partiallyFillable: false,
-            commissionInfos: approvedCommissionInfos.map((commissionInfo) => ({ ...commissionInfo })),
+            commissionInfos: observedCommissionInfos.map((commissionInfo) => ({ ...commissionInfo })),
         },
     };
 }
@@ -139,7 +139,7 @@ describe('signStockIntent', () => {
 describe('validateStockIntentContext', () => {
     it('accepts the complete OKX Order shape with a realistic lifetime', () => {
         expect(() => validateStockIntentContext(createValidIntentSignData(), intentContext)).not.toThrow();
-        expect(getApprovedStockIntentCommissionPercent(createValidIntentSignData())).toBe(0.05);
+        expect(getStockIntentCommissionPercent(createValidIntentSignData())).toBe(0.05);
     });
 
     it.each([
@@ -175,34 +175,64 @@ describe('validateStockIntentContext', () => {
         expect(() => validateStockIntentContext(intent, intentContext)).toThrow(/stock intent/i);
     });
 
-    it.each([
-        ['fee', { feePercent: '4000001' }],
-        ['referrer', { referrerWalletAddress: '0x5555555555555555555555555555555555555555' }],
-        ['flag', { flag: '1' }],
-    ])('rejects an unapproved commission %s before signing', (_field, commissionOverrides) => {
+    it('ignores the OKX flag and any entries OKX appends next to the Firefly one', () => {
         const intent = createValidIntentSignData();
-        intent.message.commissionInfos[0] = {
-            ...intent.message.commissionInfos[0],
-            ...commissionOverrides,
-        };
+        intent.message.commissionInfos = [
+            { ...intent.message.commissionInfos[0], flag: '1' },
+            {
+                feePercent: '2500000',
+                referrerWalletAddress: '0x5555555555555555555555555555555555555555',
+                flag: '9999',
+            },
+        ];
+
+        expect(() => validateStockIntentContext(intent, intentContext)).not.toThrow();
+        expect(getStockIntentCommissionPercent(intent)).toBe(0.065);
+    });
+
+    it('accepts the Firefly entry in any position', () => {
+        const intent = createValidIntentSignData();
+        intent.message.commissionInfos.reverse();
+
+        expect(() => validateStockIntentContext(intent, intentContext)).not.toThrow();
+    });
+
+    it.each([
+        ['missing', (infos: Array<Record<string, string>>) => infos.slice(1)],
+        [
+            'replaced',
+            (infos: Array<Record<string, string>>) => [
+                { ...infos[0], referrerWalletAddress: '0x5555555555555555555555555555555555555555' },
+                infos[1],
+            ],
+        ],
+        ['duplicated', (infos: Array<Record<string, string>>) => [infos[0], { ...infos[0], feePercent: '1' }]],
+    ])('rejects a %s Firefly commission entry before signing', (_case, transform) => {
+        const intent = createValidIntentSignData();
+        intent.message.commissionInfos = transform(intent.message.commissionInfos);
 
         expect(() => validateStockIntentContext(intent, intentContext)).toThrow(
             'Unapproved stock intent commissionInfos',
         );
     });
 
-    it('rejects missing or reordered commission entries', () => {
-        const missing = createValidIntentSignData();
-        missing.message.commissionInfos = missing.message.commissionInfos.slice(0, 1);
-        expect(() => validateStockIntentContext(missing, intentContext)).toThrow(
-            'Invalid stock intent commissionInfos',
-        );
+    it('rejects a total commission above the cap', () => {
+        const intent = createValidIntentSignData();
+        intent.message.commissionInfos = [
+            { ...intent.message.commissionInfos[0], feePercent: '9000000' },
+            { ...intent.message.commissionInfos[1], feePercent: '1000001' },
+        ];
 
-        const reordered = createValidIntentSignData();
-        reordered.message.commissionInfos.reverse();
-        expect(() => validateStockIntentContext(reordered, intentContext)).toThrow(
+        expect(() => validateStockIntentContext(intent, intentContext)).toThrow(
             'Unapproved stock intent commissionInfos',
         );
+    });
+
+    it('rejects an empty commission list', () => {
+        const intent = createValidIntentSignData();
+        intent.message.commissionInfos = [];
+
+        expect(() => validateStockIntentContext(intent, intentContext)).toThrow('Invalid stock intent commissionInfos');
     });
 
     it('requires enough time to sign before the quote expires', () => {

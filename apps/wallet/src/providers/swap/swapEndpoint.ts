@@ -4,7 +4,7 @@ import BigNumber from 'bignumber.js';
 import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
-import { getApprovedStockIntentCommissionPercent } from '#/helpers/swap/signStockIntent.js';
+import { getStockIntentCommissionPercent } from '#/helpers/swap/signStockIntent.js';
 import { Fetch } from '#/lib/Fetch.js';
 import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
 import type {
@@ -346,7 +346,7 @@ function mapRawStockQuote(raw: RawQuoteData, chainId: number, slippagePercent = 
         platformFeeUsd: parseOptionalNumber(raw.platformFee),
         platformFeePercent:
             intentMinimumToAmount !== undefined && raw.signData
-                ? getApprovedStockIntentCommissionPercent(raw.signData)
+                ? getStockIntentCommissionPercent(raw.signData)
                 : undefined,
         mode: raw.mode,
         quoteId: raw.quoteId,
