@@ -7,7 +7,14 @@ import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } 
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
-import { hasBridgeHost, requestCompose, requestFollowTwitter, requestRepostTwitter } from '#/lib/login.js';
+import {
+    hasBridgeHost,
+    isNative,
+    requestCompose,
+    requestFollowTwitter,
+    requestOpenTwitterPost,
+    requestRepostTwitter,
+} from '#/lib/login.js';
 
 // Real X handles: a bare `@Firefly` / `@Orb` links to unrelated accounts on X.
 const SHARE_COMPOSE_TEXT =
@@ -169,6 +176,9 @@ function tweetPermalink(tweetId: string) {
 async function openShare(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as ShareCondition | undefined;
     const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
+    // The Firefly app has no quote method: open the post and let the user share it themselves.
+    if (isNative()) return requestOpenTwitterPost(tweetId);
+
     const permalink = tweetPermalink(tweetId);
     const text = `${SHARE_COMPOSE_TEXT}\n${permalink}`;
     const fallback = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(permalink)}`;

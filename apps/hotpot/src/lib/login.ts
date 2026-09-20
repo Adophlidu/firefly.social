@@ -1,5 +1,5 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { PageRoute, Source } from '@dimensiondev/enums';
+import { PageRoute, Source, SourceInURL } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { timeout } from '@dimensiondev/utils/timeout';
@@ -19,7 +19,7 @@ function isEmbedded(): boolean {
  * True when this page is the top-level page of the Firefly app WebView (Android / iOS). An
  * iframe inside that WebView still talks to the web host through the iframe bridge.
  */
-function isNative(): boolean {
+export function isNative(): boolean {
     return !isEmbedded() && nativeBridgeProvider.supported;
 }
 
@@ -149,10 +149,8 @@ function composeSucceeded(result: Record<string, string | null> | void): boolean
  * Open Firefly Compose when embedded. For quote/reply, pass `type` + `tweetId` so the host
  * uses the bound X session against that status. Resolves `true` only when the host reports a
  * published post id — closing the modal without posting returns `false`. Outside an iframe,
- * opens `fallbackUrl` and returns `false` (success cannot be verified).
- *
- * In the Firefly app the compose screen is a hand-off: it cannot quote a post and reports no
- * result, so this resolves `true` as soon as the app opens it. Put the post link in `text`.
+ * opens `fallbackUrl` and returns `false` (success cannot be verified). The Firefly app has no
+ * quote method; use `requestOpenTwitterPost` there.
  */
 export async function requestCompose(
     text: string,
@@ -172,15 +170,6 @@ export async function requestCompose(
                 { awaitResponse: true, timeoutMs: INTERACTIVE_REQUEST_TIMEOUT_MS },
             );
             return composeSucceeded(result);
-        } catch {
-            return false;
-        }
-    }
-
-    if (isNative()) {
-        try {
-            await nativeBridgeProvider.request(SupportedMethod.COMPOSE, { text });
-            return true;
         } catch {
             return false;
         }
@@ -214,8 +203,9 @@ export async function requestFollowTwitter(handle: string, profileId?: string): 
     if (isNative()) {
         try {
             if (!profileId) {
+                // A Firefly link, not x.com: the iOS host's `openUrl` drops x.com routes silently.
                 await nativeBridgeProvider.request(SupportedMethod.OPEN_URL, {
-                    url: `https://x.com/${encodeURIComponent(cleaned)}`,
+                    url: `${SITE_URL_OFFICIAL}/profile/${SourceInURL.Twitter}/${encodeURIComponent(cleaned)}`,
                 });
                 return false;
             }
@@ -245,21 +235,35 @@ export async function requestFollowTwitter(handle: string, profileId?: string): 
 }
 
 /**
- * Repost through the host; only an explicit success can advance the quest. The Firefly app has
- * no repost method yet, so there this opens the post in the app for the user to repost and
- * resolves `true` once opened — the backend does not verify this quest.
+ * Firefly app only: open an X post in the app and leave the action (share, repost) to the user.
+ * Resolves `true` once the post is opened; nothing the user does there is verified. Needs an X
+ * session in the app: when signed out it prompts the X sign-in and resolves `false`. An app build
+ * that cannot report X login state is let through, as for Follow.
  */
-export async function requestRepostTwitter(tweetId: string): Promise<boolean> {
-    if (isNative()) {
-        try {
-            await nativeBridgeProvider.request(SupportedMethod.OPEN_URL, {
-                url: `https://x.com/i/status/${tweetId}`,
-            });
-            return true;
-        } catch {
+export async function requestOpenTwitterPost(tweetId: string): Promise<boolean> {
+    try {
+        if ((await isTwitterLoggedIn()) === false) {
+            void requestTwitterLogin();
             return false;
         }
+
+        // Not the x.com link: the iOS host's `openUrl` drops x.com status routes silently, while both
+        // hosts open a Firefly post link on the in-app post detail.
+        await nativeBridgeProvider.request(SupportedMethod.OPEN_URL, {
+            url: `${SITE_URL_OFFICIAL}/post/${SourceInURL.Twitter}/${tweetId}`,
+        });
+        return true;
+    } catch {
+        return false;
     }
+}
+
+/**
+ * Repost through the host; only an explicit success can advance the quest. In the Firefly app
+ * this opens the post for the user to repost themselves and is not verified.
+ */
+export async function requestRepostTwitter(tweetId: string): Promise<boolean> {
+    if (isNative()) return requestOpenTwitterPost(tweetId);
 
     const result = await iframeBridgeProvider.request(IframeBridgeMethod.REPOST_TWITTER, { tweetId });
     return result?.reposted === true;
