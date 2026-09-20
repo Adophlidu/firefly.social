@@ -14,3 +14,24 @@ export function resolveShopDetails(shops: readonly string[] | undefined) {
         detail: SHOP_DETAILS[shop]?.detail ?? '',
     }));
 }
+
+const LAST_SHOP_KEY = 'hotpot:staff-last-shop';
+
+export function readLastShop(available: readonly string[] | undefined): HotpotShop | null {
+    try {
+        const saved = window.localStorage.getItem(LAST_SHOP_KEY);
+        if (!saved || !(saved in SHOP_DETAILS)) return null;
+        const options = resolveShopDetails(available);
+        return options.some((item) => item.shop === saved) ? (saved as HotpotShop) : null;
+    } catch {
+        return null;
+    }
+}
+
+export function saveLastShop(shop: HotpotShop) {
+    try {
+        window.localStorage.setItem(LAST_SHOP_KEY, shop);
+    } catch {
+        // Storage unavailable (private mode, blocked); the picker just won't be remembered.
+    }
+}

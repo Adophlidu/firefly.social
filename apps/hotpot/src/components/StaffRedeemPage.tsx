@@ -7,7 +7,7 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import { RedeemQrScanner } from '#/components/RedeemQrScanner.js';
 import { getRedeemLookup, HotpotApiError, type HotpotShop, type RedeemLookup, redeemVoucher } from '#/lib/api.js';
 import { parseRedeemCode } from '#/lib/parseRedeemCode.js';
-import { resolveShopDetails, SHOP_DETAILS } from '#/lib/shops.js';
+import { readLastShop, resolveShopDetails, saveLastShop, SHOP_DETAILS } from '#/lib/shops.js';
 
 function formatSgt(iso: string | null | undefined) {
     if (!iso) return '—';
@@ -69,7 +69,7 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { 
             const next = await getRedeemLookup(nextCode);
             setLookup(next);
             if (next.status === 'valid' && next.shops?.[0]) {
-                setShop(next.shops[0]);
+                setShop(readLastShop(next.shops) ?? '');
             } else {
                 setShop('');
             }
@@ -103,6 +103,7 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { 
 
         try {
             const result = await redeemVoucher(code, shop);
+            saveLastShop(shop);
             setJustRedeemed(true);
             setLookup({
                 status: 'redeemed',
@@ -200,7 +201,11 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { 
                             </span>
                             <select
                                 className="border-brand-border font-fredoka w-full rounded-xl border-2 bg-white px-3 py-3 text-sm font-semibold"
-                                onChange={(event) => setShop(event.target.value as HotpotShop)}
+                                onChange={(event) => {
+                                    const next = event.target.value as HotpotShop;
+                                    setShop(next);
+                                    saveLastShop(next);
+                                }}
                                 value={shop}
                             >
                                 <option disabled value="">
