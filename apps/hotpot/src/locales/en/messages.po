@@ -56,6 +56,9 @@ msgstr "QUEST GUIDE"
 msgid "Sign in to X →"
 msgstr "Sign in to X →"
 
+msgid "Quote our X giveaway post, mention Firefly & Orb, and share it across your socials."
+msgstr "Quote our X giveaway post, mention Firefly & Orb, and share it across your socials."
+
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
 msgstr "{0} vouchers issued"
@@ -143,11 +146,6 @@ msgstr "SG${0} winner"
 msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 msgstr "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 
-#. placeholder {0}: task.progress.completedQuestCount
-#. placeholder {1}: task.progress.totalQuestCount
-msgid "Followed {0}/{1}"
-msgstr "Followed {0}/{1}"
-
 msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
 msgstr "To be redeemed by staff only. Self-redemption will invalidate this reward."
 
@@ -193,9 +191,6 @@ msgstr "Could not start the camera. Please try again."
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
-
-msgid "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
-msgstr "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
 
 msgid "Select store (required)"
 msgstr "Select store (required)"

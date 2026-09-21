@@ -111,10 +111,7 @@ const TASK_META: Record<
         badge: <Trans>Social</Trans>,
         badgeClass: 'bg-red-100 text-red-700',
         description: (
-            <Trans>
-                Post about this giveaway on X, mention Firefly &amp; Orb, and put a link to our giveaway post at the
-                bottom.
-            </Trans>
+            <Trans>Quote our X giveaway post, mention Firefly &amp; Orb, and share it across your socials.</Trans>
         ),
         icon: <XIcon />,
         iconClass: 'bg-black',
@@ -264,13 +261,6 @@ function QuestRow({
                     {error ? (
                         <p className="text-xs font-medium text-red-700" role="alert">
                             {error}
-                        </p>
-                    ) : null}
-                    {taskName === 'follow_users' && task?.progress ? (
-                        <p className="font-mono text-[10px] font-bold text-gray-500">
-                            <Trans>
-                                Followed {task.progress.completedQuestCount}/{task.progress.totalQuestCount}
-                            </Trans>
                         </p>
                     ) : null}
                 </div>

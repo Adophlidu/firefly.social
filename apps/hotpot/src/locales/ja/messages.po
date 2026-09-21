@@ -56,6 +56,9 @@ msgstr "クエストガイド"
 msgid "Sign in to X →"
 msgstr "X にサインイン →"
 
+msgid "Quote our X giveaway post, mention Firefly & Orb, and share it across your socials."
+msgstr "\"X のプレゼント企画の投稿を引用し、Firefly と Orb をメンションして、ほかのソーシャルにもシェアしてください。"
+
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
 msgstr "{0} 枚のバウチャーを発行"
@@ -143,11 +146,6 @@ msgstr "SG${0} 当選者"
 msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 msgstr "シンガポールの指定ハイディーラオ店舗（<0>MBS、Bugis+、Marina Square</0>）でQRコードを提示してホットポット割引を利用"
 
-#. placeholder {0}: task.progress.completedQuestCount
-#. placeholder {1}: task.progress.totalQuestCount
-msgid "Followed {0}/{1}"
-msgstr "フォロー済み {0}/{1}"
-
 msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
 msgstr "スタッフのみ引き換え可能。自己引き換えは無効になります。"
 
@@ -193,9 +191,6 @@ msgstr "カメラを起動できませんでした。もう一度お試しくだ
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 シンガポール限定イベント"
-
-msgid "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
-msgstr "このプレゼント企画について X に投稿し、Firefly と Orb をメンションして、末尾にプレゼント企画の投稿リンクを載せてください。"
 
 msgid "Select store (required)"
 msgstr "店舗を選択（必須）"

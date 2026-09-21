@@ -56,6 +56,9 @@ msgstr "任务指南"
 msgid "Sign in to X →"
 msgstr "登录 X →"
 
+msgid "Quote our X giveaway post, mention Firefly & Orb, and share it across your socials."
+msgstr "\"引用我们在 X 上的抽奖推文，提及 Firefly 和 Orb，并分享到你的其他社交平台。"
+
 #. placeholder {0}: round.winners.length
 msgid "{0} vouchers issued"
 msgstr "已发放 {0} 张代金券"
@@ -143,11 +146,6 @@ msgstr "SG${0} 中奖者"
 msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 msgstr "出示二维码于新加坡指定海底捞门店（<0>MBS, Bugis+, Marina Square</0>）享用火锅抵扣。"
 
-#. placeholder {0}: task.progress.completedQuestCount
-#. placeholder {1}: task.progress.totalQuestCount
-msgid "Followed {0}/{1}"
-msgstr "已关注 {0}/{1}"
-
 msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
 msgstr "仅限店员核销。自行核销将使奖励失效。"
 
@@ -193,9 +191,6 @@ msgstr "无法启动相机，请重试。"
 
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 新加坡专属活动"
-
-msgid "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
-msgstr "在 X 上发布一条关于本次抽奖的推文，提及 Firefly 和 Orb，并在底部附上我们抽奖推文的链接。"
 
 msgid "Select store (required)"
 msgstr "选择门店（必选）"
