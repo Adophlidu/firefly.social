@@ -59,7 +59,9 @@ export function useHotpotData(): HotpotDataValue {
 }
 
 export function HotpotDataProvider({ children }: PropsWithChildren) {
-    const accessToken = useFireflyAccessToken(fireflyAuthClient);
+    // The Firefly app host may not answer the first read (iOS drops bridge calls made before the
+    // webview has loaded), so keep asking until a token shows up.
+    const accessToken = useFireflyAccessToken(fireflyAuthClient, { pollWhileSignedOut: true });
     const isLoggedIn = Boolean(accessToken);
 
     const [activity, setActivity] = useState<HotpotActivity | null>(null);

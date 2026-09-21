@@ -67,6 +67,17 @@ function Profile() {
 }
 ```
 
+The token is read once on mount. A page that may come up before a session is
+readable (inside the Firefly app webview, whose host can answer late) can opt in
+to `pollWhileSignedOut`, which keeps asking while there is no token: after 1s, 2s,
+4s … up to every 30s, and right away when the page becomes visible again.
+
+```tsx
+const token = useFireflyAccessToken(auth, {
+    pollWhileSignedOut: true,
+});
+```
+
 ## Configuration
 
 Sensible production defaults are baked in; override per environment by passing
