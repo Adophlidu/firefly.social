@@ -4,7 +4,7 @@ import { LENS_PRO_GROUP_ID } from '#/constants/lens.js';
 import type { AccountsOrderBy, PageSize } from '#/providers/lens/lensEnums.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 
-const LENS_PROFILE_FRAGMENT = `
+export const LENS_PROFILE_FRAGMENT = `
     fragment FireflyLensProfile on Account {
         address
         owner

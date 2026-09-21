@@ -8,3 +8,9 @@ export enum AccountsOrderBy {
     AccountScore = 'ACCOUNT_SCORE',
     BestMatch = 'BEST_MATCH',
 }
+
+export enum GroupsOrderBy {
+    LatestFirst = 'LATEST_FIRST',
+    OldestFirst = 'OLDEST_FIRST',
+    Alphabetical = 'ALPHABETICAL',
+}

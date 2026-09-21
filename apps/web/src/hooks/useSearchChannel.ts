@@ -5,8 +5,6 @@ import { Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
-import { type Group, GroupsOrderBy } from '@lens-protocol/client';
-import { fetchGroups } from '@lens-protocol/client/actions';
 import { useQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 
@@ -16,11 +14,10 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensChannelFromGroup } from '#/providers/lens/formatLensChannel.js';
-import { getLensClient } from '#/providers/lens/getLensClient.js';
 import { fetchOrbLensClubs, searchOrbLensClubs } from '#/providers/lens/getOrbLensClubs.js';
-import { PageSize } from '#/providers/lens/lensEnums.js';
+import { GroupsOrderBy, PageSize } from '#/providers/lens/lensEnums.js';
+import { fetchLensGroups } from '#/providers/lens/lensGroupApi.js';
 import type { LensSession } from '#/providers/lens/Session.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
@@ -37,22 +34,20 @@ const PROFILE_CHANNELS_LIMIT = 10;
 async function fetchLensManagedClubs(profileId: string | undefined, includeOwners: boolean) {
     if (!profileId) return EMPTY_LIST as Channel[];
 
-    const result = await ensureLensResult(
-        fetchGroups(getLensClient(), {
-            pageSize: PageSize.Fifty,
-            orderBy: GroupsOrderBy.LatestFirst,
-            filter: {
-                managedBy: {
-                    address: safeEvmAddress(profileId),
-                    includeOwners,
-                },
+    const result = await fetchLensGroups({
+        pageSize: PageSize.Fifty,
+        orderBy: GroupsOrderBy.LatestFirst,
+        filter: {
+            managedBy: {
+                address: safeEvmAddress(profileId),
+                includeOwners,
             },
-        }),
-    );
+        },
+    });
 
     return applyOptimisticLensChannelMemberships(
         result.items
-            .filter((group: Group) => !includeOwners || isSameEthereumAddress(group.owner, profileId))
+            .filter((group) => !includeOwners || isSameEthereumAddress(group.owner, profileId))
             .map(formatLensChannelFromGroup),
         profileId,
     );
@@ -61,28 +56,24 @@ async function fetchLensManagedClubs(profileId: string | undefined, includeOwner
 async function fetchLensJoinedClubs(profileId?: string) {
     if (!profileId) return EMPTY_LIST as Channel[];
 
-    const result = await ensureLensResult(
-        fetchGroups(getLensClient(), {
-            pageSize: PageSize.Fifty,
-            orderBy: GroupsOrderBy.LatestFirst,
-            filter: {
-                member: safeEvmAddress(profileId),
-            },
-        }),
-    );
+    const result = await fetchLensGroups({
+        pageSize: PageSize.Fifty,
+        orderBy: GroupsOrderBy.LatestFirst,
+        filter: {
+            member: safeEvmAddress(profileId),
+        },
+    });
     return applyOptimisticLensChannelMemberships(result.items.map(formatLensChannelFromGroup), profileId);
 }
 
 async function searchLensClubsFromLens(keyword: string, profileId?: string) {
-    const result = await ensureLensResult(
-        fetchGroups(getLensClient(), {
-            pageSize: PageSize.Fifty,
-            orderBy: GroupsOrderBy.LatestFirst,
-            filter: {
-                searchQuery: keyword,
-            },
-        }),
-    );
+    const result = await fetchLensGroups({
+        pageSize: PageSize.Fifty,
+        orderBy: GroupsOrderBy.LatestFirst,
+        filter: {
+            searchQuery: keyword,
+        },
+    });
     return applyOptimisticLensChannelMemberships(result.items.map(formatLensChannelFromGroup), profileId);
 }
 

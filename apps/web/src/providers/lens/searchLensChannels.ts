@@ -8,16 +8,13 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
-import { GroupsOrderBy } from '@lens-protocol/client';
-import { fetchGroups } from '@lens-protocol/client/actions';
 
 import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensChannelFromGroup } from '#/providers/lens/formatLensChannel.js';
-import { getLensClient } from '#/providers/lens/getLensClient.js';
 import { getLensProfilesByIds } from '#/providers/lens/getLensProfilesById.js';
-import { PageSize } from '#/providers/lens/lensEnums.js';
+import { GroupsOrderBy, PageSize } from '#/providers/lens/lensEnums.js';
+import { fetchLensGroups } from '#/providers/lens/lensGroupApi.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export async function searchLensChannels(
@@ -25,16 +22,14 @@ export async function searchLensChannels(
     indicator?: PageIndicator,
     viewerProfileId?: string,
 ): Promise<Pageable<Channel, PageIndicator>> {
-    const result = await ensureLensResult(
-        fetchGroups(getLensClient(), {
-            cursor: ensureCursor(indicator),
-            pageSize: PageSize.Fifty,
-            orderBy: GroupsOrderBy.LatestFirst,
-            filter: {
-                searchQuery: q || undefined,
-            },
-        }),
-    );
+    const result = await fetchLensGroups({
+        cursor: ensureCursor(indicator),
+        pageSize: PageSize.Fifty,
+        orderBy: GroupsOrderBy.LatestFirst,
+        filter: {
+            searchQuery: q || undefined,
+        },
+    });
 
     const ownerIds = result.items.map((x) => x.owner);
     const owners = await runInSafeAsync(() => getLensProfilesByIds(ownerIds));
