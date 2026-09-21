@@ -6,8 +6,8 @@ import { getAuthHeaders } from '#/lib/auth.js';
 
 const IS_DEV_API = envs.external.NEXT_PUBLIC_FIREFLY_DEV_API === STATUS.Enabled;
 
-/** The dev backend keeps its own activity; prod uses `token2049`. */
-export const HOTPOT_ACTIVITY_NAME = IS_DEV_API ? 't2049_hotpot_2026' : 'token2049';
+/** Hardcoded in the backend (`T2049_HOTPOT_ACTIVITY_NAME`), so it is the same on prod and dev. */
+export const HOTPOT_ACTIVITY_NAME = 't2049_hotpot_2026';
 
 const HOTPOT_API_ROOT = IS_DEV_API ? FIREFLY_ROOT_URL_DEV : FIREFLY_ROOT_URL;
 
