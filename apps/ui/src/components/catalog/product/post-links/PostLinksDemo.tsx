@@ -23,6 +23,7 @@ import {
     MINI_APP,
     MINI_APP_MANIFEST,
     OG_LARGE,
+    OG_MINIMIZED,
     OG_NO_IMAGE,
     OG_SMALL,
 } from '#/components/catalog/product/post-links/postLinksFixtures.js';
@@ -121,6 +122,7 @@ export const OpenGraphCardDemo = memo(function OpenGraphCardDemo() {
     return (
         <div className="flex w-full max-w-[480px] flex-col gap-4">
             <OpenGraphCard og={OG_LARGE} LinkComponent={DemoLink} />
+            <OpenGraphCard og={OG_MINIMIZED} minimized LinkComponent={DemoLink} />
             <OpenGraphCard og={OG_SMALL} LinkComponent={DemoLink} />
             <OpenGraphCard og={OG_NO_IMAGE} LinkComponent={DemoLink} />
         </div>

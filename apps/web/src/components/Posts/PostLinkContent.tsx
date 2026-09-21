@@ -28,6 +28,9 @@ interface PostLinkContentProps {
     post: Post;
     isInCompose?: boolean;
     disableAnimate?: boolean;
+    /** Forces a large OG card into the minimized layout; set by PostLinksMultiple
+     *  when frames or other rich embeds share the post. */
+    forceMinimizedOembed?: boolean;
 }
 
 export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkContent({
@@ -36,18 +39,20 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
     post,
     isInCompose,
     disableAnimate = false,
+    forceMinimizedOembed,
 }) {
     const router = useRouter();
 
     const farcasterToken = useMemo(() => parseFarcasterTokenUrl(url), [url]);
 
-    const isLargeOembed = useMemo(() => {
+    const isMinimizedLargeOembed = useMemo(() => {
+        if (!data?.oembed?.og.isLarge) return false;
         const hasAttachments = !!post.metadata.content?.attachments?.length;
-        if (hasAttachments) return false;
-        if (checkIfHasRedPacket(post)) return false;
-        if (post.poll) return false;
-        return data?.oembed?.og.isLarge;
-    }, [data?.oembed?.og.isLarge, post]);
+        if (hasAttachments) return true;
+        if (checkIfHasRedPacket(post)) return true;
+        if (post.poll) return true;
+        return !!forceMinimizedOembed;
+    }, [data?.oembed?.og.isLarge, post, forceMinimizedOembed]);
 
     const quote = useMemo(() => {
         if (!data?.quote) return null;
@@ -100,12 +105,7 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
             {data.prediction_event ? <PredictionEventCard event={data.prediction_event} /> : null}
             {data.prediction_profile ? <PredictionProfileCard profile={data.prediction_profile} /> : null}
             {data.oembed && !post.quoteOn && !isTwitterArticleUrl ? (
-                <OembedLayout
-                    data={{
-                        ...data.oembed,
-                        og: { ...data.oembed.og, isLarge: isLargeOembed ?? data.oembed.og.isLarge },
-                    }}
-                />
+                <OembedLayout data={data.oembed} minimized={isMinimizedLargeOembed} />
             ) : null}
             {data.spaceId ? <TweetSpace spaceId={data.spaceId} /> : null}
         </>

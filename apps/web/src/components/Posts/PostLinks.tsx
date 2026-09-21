@@ -144,22 +144,11 @@ function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, 
                 if (richContentHostnames.has(new URL(lastOpenGraph.url).hostname)) lastOpenGraph = null;
             } catch {}
         }
-        // Make the oembed small when other rich embeds are present. Produce a new
-        // object instead of mutating the cached result from React Query.
-        if (lastOpenGraph && (frames.length >= 1 || otherLinks.length >= 1) && lastOpenGraph.result?.oembed?.og) {
-            lastOpenGraph = {
-                ...lastOpenGraph,
-                result: {
-                    ...lastOpenGraph.result,
-                    oembed: {
-                        ...lastOpenGraph.result.oembed,
-                        og: { ...lastOpenGraph.result.oembed.og, isLarge: false },
-                    },
-                },
-            };
-        }
+        // Minimize the oembed card when other rich embeds are present; the og
+        // payload itself stays unmutated so the cached React Query result is reused.
+        const minimizeLastOpenGraph = !!lastOpenGraph && (frames.length >= 1 || otherLinks.length >= 1);
 
-        return { data, frames, otherLinks, lastOpenGraph };
+        return { data, frames, otherLinks, lastOpenGraph, minimizeLastOpenGraph };
     }, [rawData, urls, hasRpPayload]);
 
     // Stabilize the mapped frame list so FrameSwiper's memo() isn't defeated by a
@@ -171,7 +160,7 @@ function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, 
 
     if (isLoading || !processed) return null;
 
-    const { frames, otherLinks, lastOpenGraph } = processed;
+    const { frames, otherLinks, lastOpenGraph, minimizeLastOpenGraph } = processed;
 
     return (
         <>
@@ -184,6 +173,7 @@ function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, 
                     post={post}
                     isInCompose={isInCompose}
                     disableAnimate={disableAnimate}
+                    forceMinimizedOembed={x === lastOpenGraph ? minimizeLastOpenGraph : undefined}
                 />
             ))}
         </>

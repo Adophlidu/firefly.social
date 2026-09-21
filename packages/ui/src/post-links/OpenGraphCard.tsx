@@ -2,6 +2,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { isSelfReference } from '@dimensiondev/utils/isLinkMatchingHost';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { OpenGraph } from '@dimensiondev/workers-oembed';
+import { GlobeAltIcon } from '@heroicons/react/24/outline';
 import { type ComponentType, memo, type MouseEvent, type ReactNode } from 'react';
 
 import { PureLink, type PureLinkLinkProps } from '#/PureLink.js';
@@ -19,6 +20,13 @@ export interface OpenGraphCardProps {
     og: OpenGraph;
     className?: string;
     /**
+     * Renders a worker-declared large OG in the minimized horizontal layout
+     * (120px image left, title/description/domain right). Set by the app when
+     * the post surfaces its own media or other rich embeds. Ignored when
+     * `!og.isLarge` or the OG has no image.
+     */
+    minimized?: boolean;
+    /**
      * Renders the card anchor and, when the OG payload has no image, the
      * imageless `PureLink` fallback. Injected so this package stays
      * framework-agnostic; apps/web passes its Next.js link shim.
@@ -29,11 +37,18 @@ export interface OpenGraphCardProps {
 /**
  * Presentational OpenGraph link card (a.k.a. oembed card) for a timeline post.
  * `og.isLarge` switches between the hero layout and the compact side-thumbnail
- * layout; without an image it degrades to `PureLink`. The app owns the
- * isLarge decision and the oembed fetch — see apps/web
+ * layout; `minimized` squeezes a large OG into a horizontal card (image left,
+ * text right) when the post surfaces its own media or other rich embeds;
+ * without an image it degrades to `PureLink`. The app owns the isLarge and
+ * minimized decisions and the oembed fetch — see apps/web
  * `components/Oembed/Embed.tsx`.
  */
-export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({ og, className, LinkComponent }) {
+export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({
+    og,
+    className,
+    minimized,
+    LinkComponent,
+}) {
     const parsed = parseUrl(og.url);
     if (!parsed) return null;
 
@@ -49,6 +64,8 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({ o
         );
     }
 
+    const isMinimized = minimized === true && og.isLarge;
+
     return (
         <article className={classNames('mt-4 max-w-full text-sm', className)}>
             <LinkComponent
@@ -58,7 +75,7 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({ o
                 rel="noreferrer noopener"
             >
                 <div className="border-line text-main rounded-xl border bg-white dark:bg-black">
-                    {og.isLarge ? (
+                    {og.isLarge && !isMinimized ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                             className="aspect-[16/9] w-full rounded-t-xl object-cover"
@@ -69,25 +86,54 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({ o
                             loading="lazy"
                         />
                     ) : null}
-                    <div className="flex items-center">
-                        {!og.isLarge ? (
-                            // eslint-disable-next-line @next/next/no-img-element
+                    {isMinimized ? (
+                        <div className="flex items-center gap-4">
+                            {/* OG images come from arbitrary hosts, not the Next image allowlist. */}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                                className="border-line aspect-square h-[90px] shrink-0 rounded-l-xl border-r object-cover md:h-36"
+                                className="h-[120px] w-auto max-w-[60%] shrink-0 rounded-l-xl object-cover"
                                 src={og.image.url}
+                                width={og.image.width}
+                                height={og.image.height}
                                 alt=""
                                 loading="lazy"
                             />
-                        ) : null}
-                        <div className="text-second truncate px-3 py-2 text-left">
-                            <div className="text-main line-clamp-1 max-w-full text-base font-semibold first-letter:uppercase empty:hidden">
-                                {og.title || og.site}
-                            </div>
-                            <div className="text-highlight line-clamp-1 max-w-full text-sm font-medium">
-                                {parsed.hostname || og.url}
+                            <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-2 pr-3 text-left">
+                                <div className="text-main line-clamp-1 max-w-full text-base font-semibold first-letter:uppercase empty:hidden">
+                                    {og.title || og.site}
+                                </div>
+                                {og.description ? (
+                                    <div className="text-second line-clamp-3 max-w-full text-sm">{og.description}</div>
+                                ) : null}
+                                <div className="text-highlight flex items-center gap-1">
+                                    <GlobeAltIcon className="size-4 shrink-0" aria-hidden="true" />
+                                    <span className="line-clamp-1 max-w-full text-sm font-medium">
+                                        {parsed.hostname || og.url}
+                                    </span>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    ) : (
+                        <div className="flex items-center">
+                            {!og.isLarge ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                    className="border-line aspect-square h-[90px] shrink-0 rounded-l-xl border-r object-cover md:h-36"
+                                    src={og.image.url}
+                                    alt=""
+                                    loading="lazy"
+                                />
+                            ) : null}
+                            <div className="text-second truncate px-3 py-2 text-left">
+                                <div className="text-main line-clamp-1 max-w-full text-base font-semibold first-letter:uppercase empty:hidden">
+                                    {og.title || og.site}
+                                </div>
+                                <div className="text-highlight line-clamp-1 max-w-full text-sm font-medium">
+                                    {parsed.hostname || og.url}
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </LinkComponent>
         </article>

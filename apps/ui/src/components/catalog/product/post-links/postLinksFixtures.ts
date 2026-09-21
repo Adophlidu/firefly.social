@@ -49,6 +49,18 @@ export const OG_SMALL = makeOpenGraph({
     isLarge: false,
 });
 
+/** A worker-declared large OG rendered minimized — the post surfaces its own
+ *  media, so the hero shrinks to the horizontal 120px layout. */
+export const OG_MINIMIZED = makeOpenGraph({
+    url: 'https://firefly.social/blog/perps-500-pnl',
+    title: 'Perps 500× PnL: how the leaderboard works',
+    description:
+        'Positions settle against the oracle price feed, not the chart. Here is how realized and unrealized PnL are computed, and when a position leaves the leaderboard.',
+    site: 'firefly.social',
+    image: { url: placeholderImage('OG · 1.91:1', 1200, 630, '#f59e0b'), width: 1200, height: 630 },
+    isLarge: true,
+});
+
 export const OG_NO_IMAGE = makeOpenGraph({
     url: 'https://firefly.social/blog/what-are-post-links',
     title: 'What are post links?',
