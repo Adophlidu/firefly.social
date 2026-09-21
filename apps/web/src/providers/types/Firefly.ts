@@ -2366,9 +2366,65 @@ export interface UnifiedNotification {
     notificationId: string;
 }
 
+/** Firefly account shown in a unified notification (backend NotificationUserDto). */
+export interface FireflyNotificationUser {
+    _id: number;
+    account_id: string;
+    display_name: string;
+    avatar: string;
+}
+
 /**
- * `data` payload for a polymarket reward notification — a "rewards sent" signal with
- * no amount or address (the detail lives in the prediction wallet history).
+ * `data` payload for a like on one of the viewer's swap transactions
+ * (backend `like` notification). `reaction_id` is the swap tx hash; token
+ * details are hydrated client-side via getSwapActivityByHash.
+ */
+export interface LikeSwapNotificationData {
+    reaction_id: string;
+    chain_id: number;
+    reaction_owner_id: string;
+    user: FireflyNotificationUser;
+    all_platform_info?: Record<string, unknown>;
+    created_at: string;
+}
+
+/**
+ * `data` payload for a quote of one of the viewer's swap transactions
+ * (backend `quote` notification, post_type `swap_quote`). No `chain_id` yet —
+ * parsed from the `/tx/:chainId/:hash` embed URL when possible.
+ */
+export interface SwapQuoteNotificationData {
+    target_id: string;
+    platform_post_id: string;
+    text: string;
+    embeds: string[];
+    embeds_type: string[];
+    user: FireflyNotificationUser;
+    all_platform_info?: Record<string, unknown>;
+    created_at: string;
+    chain_id?: number;
+}
+
+export interface LikeSwapNotification {
+    source: Source.Firefly;
+    type: SocialNotificationType.LikeSwap;
+    data: LikeSwapNotificationData;
+    timestamp: number;
+    notificationId: string;
+}
+
+export interface SwapQuoteNotification {
+    source: Source.Firefly;
+    type: SocialNotificationType.Quote;
+    data: SwapQuoteNotificationData;
+    timestamp: number;
+    notificationId: string;
+}
+
+/**
+ * `data` payload for a polymarket reward notification — a reward record from
+ * `/v2/polymarket/user/activity/reward`, whose detail lives in the prediction
+ * wallet history.
  */
 export interface PolymarketRewardNotificationData {
     id?: string;
@@ -2379,6 +2435,12 @@ export interface PolymarketRewardNotificationData {
     /** On-chain transaction hash of the reward distribution. */
     transactionHash?: string;
     createdAt?: string;
+    depositWithdraw?: {
+        tx_type: string;
+        target_address: string;
+        /** USDC amount with 6 decimals, e.g. `"12500000"` = $12.50. */
+        amount: string;
+    };
 }
 
 export interface PolymarketRewardNotification {

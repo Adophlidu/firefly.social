@@ -1,59 +1,81 @@
-import type { NotificationSource, NotificationType } from '@dimensiondev/enums';
-import { Source } from '@dimensiondev/enums';
+import type { SORTED_NOTIFICATION_TABS } from '@dimensiondev/constants/computed';
+import type { NotificationType } from '@dimensiondev/enums';
+import { NotificationTab as Tab, Source } from '@dimensiondev/enums';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
 import { createSelectors } from '#/helpers/createSelector.js';
 
+type NotificationTab = (typeof SORTED_NOTIFICATION_TABS)[number];
+
 type NotificationState = Record<
-    NotificationSource,
+    NotificationTab,
     {
         types: NotificationType[];
         enableQualityFilter: boolean;
     }
 > & {
-    setEnableQualityFilter: (source: NotificationSource, enabled: boolean) => void;
-    setTypes: (source: NotificationSource, types: NotificationType[]) => void;
+    setEnableQualityFilter: (tab: NotificationTab, enabled: boolean) => void;
+    setTypes: (tab: NotificationTab, types: NotificationType[]) => void;
 };
+
+const createDefaultTab = () => ({
+    types: [] as NotificationType[],
+    enableQualityFilter: true,
+});
 
 const useNotificationStateBase = create<NotificationState, [['zustand/persist', unknown], ['zustand/immer', unknown]]>(
     persist(
-        immer((set, get) => ({
-            [Source.Farcaster]: {
-                types: [],
-                enableQualityFilter: true,
-            },
-            [Source.Lens]: {
-                types: [],
-                enableQualityFilter: true,
-            },
-            [Source.Notifications]: {
-                types: [],
-                enableQualityFilter: true,
-            },
-            [Source.Bsky]: {
-                types: [],
-                enableQualityFilter: true,
-            },
-            [Source.Twitter]: {
-                types: [],
-                enableQualityFilter: true,
-            },
-            setTypes: (source, types) => {
+        immer((set) => ({
+            [Tab.All]: createDefaultTab(),
+            [Tab.SystemAlerts]: createDefaultTab(),
+            [Tab.Mentions]: createDefaultTab(),
+            [Tab.Interactions]: createDefaultTab(),
+            [Tab.Lens]: createDefaultTab(),
+            [Tab.Farcaster]: createDefaultTab(),
+            setTypes: (tab, types) => {
                 set((state) => {
-                    state[source].types = types;
+                    state[tab].types = types;
                 });
             },
-            setEnableQualityFilter: (source, enabled) => {
+            setEnableQualityFilter: (tab, enabled) => {
                 set((state) => {
-                    state[source].enableQualityFilter = enabled;
+                    state[tab].enableQualityFilter = enabled;
                 });
             },
         })),
         {
             name: 'firefly-notification',
             storage: createJSONStorage(() => localStorage),
+            version: 1,
+            migrate(persisted) {
+                if (!persisted || typeof persisted !== 'object') return {} as NotificationState;
+
+                // Old shape was keyed by NotificationSource (Notifications/Twitter/Bsky/Lens/Farcaster);
+                // the Twitter/Bsky/Notifications keys all become the merged All tab, with the old
+                // All entry winning because it carried the merged-list filter state.
+                const old = persisted as Record<string, { types?: NotificationType[]; enableQualityFilter?: boolean }>;
+                const read = (key: string | undefined) => ({
+                    types: (key ? old[key]?.types : undefined) ?? [],
+                    enableQualityFilter: (key ? old[key]?.enableQualityFilter : undefined) ?? true,
+                });
+
+                const oldAll =
+                    Source.Notifications in old
+                        ? Source.Notifications
+                        : Source.Twitter in old
+                          ? Source.Twitter
+                          : Source.Bsky;
+                return {
+                    [Tab.All]: read(oldAll),
+                    [Tab.SystemAlerts]: read(undefined),
+                    [Tab.Mentions]: read(undefined),
+                    [Tab.Interactions]: read(undefined),
+                    [Tab.Lens]: read(Source.Lens),
+                    [Tab.Farcaster]: read(Source.Farcaster),
+                } as NotificationState;
+            },
         },
     ),
 );

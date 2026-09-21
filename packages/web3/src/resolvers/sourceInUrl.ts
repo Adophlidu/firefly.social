@@ -1,8 +1,6 @@
 import type {
     ExploreSource,
     ExploreSourceInURL,
-    NotificationSource,
-    NotificationSourceInURL,
     ProfilePageSource,
     ProfilePageSourceInURL,
     SocialSource,
@@ -88,19 +86,6 @@ export const resolveExploreSource = createLookupTableResolver<ExploreSourceInURL
         [TrendingType.Stocks]: TrendingType.Stocks,
         [TrendingType.Trending]: TrendingType.Trending,
         [TrendingType.TopSearches]: TrendingType.TopSearches,
-    },
-    (source) => {
-        throw new UnreachableError('source', source);
-    },
-);
-
-export const resolveNotificationSource = createLookupTableResolver<NotificationSourceInURL, NotificationSource>(
-    {
-        [SourceInURL.Notifications]: Source.Notifications,
-        [SourceInURL.Lens]: Source.Lens,
-        [SourceInURL.Farcaster]: Source.Farcaster,
-        [SourceInURL.Bsky]: Source.Bsky,
-        [SourceInURL.X]: Source.Twitter,
     },
     (source) => {
         throw new UnreachableError('source', source);

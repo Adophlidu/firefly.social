@@ -1,113 +1,97 @@
 'use client';
 
 import FilterIcon from '@dimensiondev/assets/filter.svg';
-import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
-import type { NotificationSource } from '@dimensiondev/enums';
-import { NotificationType, Source } from '@dimensiondev/enums';
+import { SORTED_NOTIFICATION_TABS, UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
+import { NotificationTab as Tab, NotificationType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 
 import { TypeFilter } from '#/components/TypeFilter/index.js';
-import { STALE_TIMES } from '#/constants/query.js';
-import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
-import { getBskyNotificationSettings } from '#/providers/bsky/getBskyNotificationSettings.js';
-import { setBskyNotificationSettings } from '#/providers/bsky/setBskyNotificationSettings.js';
 import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
 import { captureQualityFilterOffEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
 import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
-export function NotificationSettings({ source }: { source: NotificationSource }) {
+type NotificationSettingsTab = (typeof SORTED_NOTIFICATION_TABS)[number];
+
+interface NotificationTypeOption {
+    type: NotificationType;
+    text: React.ReactNode;
+    types: NotificationType[];
+}
+
+const COMMENT_OR_MENTION: NotificationTypeOption = {
+    type: NotificationType.Comment,
+    text: <Trans>Comment or mention</Trans>,
+    types: [NotificationType.Comment, NotificationType.Mention],
+};
+
+const REPOST_OR_QUOTE: NotificationTypeOption = {
+    type: NotificationType.Mirror,
+    text: <Trans>Repost or quote</Trans>,
+    types: [NotificationType.Mirror, NotificationType.Quote],
+};
+
+const LIKE: NotificationTypeOption = {
+    type: NotificationType.Reaction,
+    text: <Trans id="action-like">Like</Trans>,
+    types: [NotificationType.Reaction, NotificationType.LikeSwap, ...UNIFIED_NOTIFICATION_TYPES],
+};
+
+const FOLLOW: NotificationTypeOption = {
+    type: NotificationType.Follow,
+    text: <Trans>Follow</Trans>,
+    types: [NotificationType.Follow],
+};
+
+const COLLECT: NotificationTypeOption = {
+    type: NotificationType.Act,
+    text: <Trans>Collect</Trans>,
+    types: [NotificationType.Act],
+};
+
+const TIP: NotificationTypeOption = {
+    type: NotificationType.Tips,
+    text: <Trans>Tip</Trans>,
+    types: [NotificationType.Tips],
+};
+
+const SCHEDULE: NotificationTypeOption = {
+    type: NotificationType.Schedule,
+    text: <Trans>Schedule</Trans>,
+    types: [NotificationType.Schedule],
+};
+
+const TAB_MENU_ITEMS: Record<NotificationSettingsTab, NotificationTypeOption[]> = {
+    [Tab.All]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT, TIP, SCHEDULE],
+    [Tab.SystemAlerts]: [TIP, SCHEDULE],
+    [Tab.Mentions]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE],
+    [Tab.Interactions]: [LIKE, REPOST_OR_QUOTE, FOLLOW, COLLECT],
+    [Tab.Lens]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT],
+    [Tab.Farcaster]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT],
+};
+
+export function NotificationSettings({ tab }: { tab: NotificationSettingsTab }) {
     const { setTypes, setEnableQualityFilter, ...typesState } = useNotificationStateStore();
-    const { types: selectedTypes, enableQualityFilter } = typesState[source];
-
-    const asyncStatus = useAsyncStatus(Source.Bsky);
-
-    const {
-        data: enabledForBsky,
-        isLoading,
-        refetch,
-    } = useQuery({
-        queryKey: ['bsky-notification-push-switch', asyncStatus],
-        staleTime: STALE_TIMES.MINUTE_3,
-
-        enabled: source === Source.Bsky,
-        queryFn: () => getBskyNotificationSettings(),
-    });
+    const { types: selectedTypes, enableQualityFilter } = typesState[tab];
 
     const [{ loading: switching }, onSwitch] = useAsyncFn(
         async (state: boolean) => {
-            if (source === Source.Bsky) {
-                await setBskyNotificationSettings({
+            // Only Farcaster exposes a remote quality filter; other tabs just persist the flag.
+            if (tab === Tab.Farcaster) {
+                await farcasterSocialMediaProvider.setNotificationSettings({
                     priority: state,
                 });
-                await refetch();
-            } else {
-                if (source === Source.Farcaster)
-                    await farcasterSocialMediaProvider.setNotificationSettings({
-                        priority: state,
-                    });
             }
-            setEnableQualityFilter(source, state);
+            setEnableQualityFilter(tab, state);
             if (!state) captureQualityFilterOffEvent();
         },
-        [source, setEnableQualityFilter, refetch],
+        [tab, setEnableQualityFilter],
     );
 
-    const enabledState = source === Source.Bsky ? (enabledForBsky?.priority ?? false) : enableQualityFilter;
-
-    const menuItems = useMemo(() => {
-        const baseItems = [
-            {
-                type: NotificationType.Comment,
-                text: <Trans>Comment or mention</Trans>,
-                types: [NotificationType.Comment, NotificationType.Mention],
-            },
-            {
-                type: NotificationType.Mirror,
-                text: <Trans>Repost or quote</Trans>,
-                types: [NotificationType.Mirror, NotificationType.Quote],
-            },
-            {
-                type: NotificationType.Reaction,
-                text: <Trans id="action-like">Like</Trans>,
-                types: [NotificationType.Reaction, ...UNIFIED_NOTIFICATION_TYPES],
-            },
-            {
-                type: NotificationType.Follow,
-                text: <Trans>Follow</Trans>,
-                types: [NotificationType.Follow],
-            },
-        ];
-
-        return [Source.Farcaster, Source.Bsky, Source.Twitter].includes(source)
-            ? baseItems
-            : [
-                  ...baseItems,
-                  {
-                      type: NotificationType.Act,
-                      text: <Trans>Collect</Trans>,
-                      types: [NotificationType.Act],
-                  },
-                  ...(source === Source.Notifications
-                      ? [
-                            {
-                                type: NotificationType.Tips,
-                                text: <Trans>Tip</Trans>,
-                                types: [NotificationType.Tips],
-                            },
-                            {
-                                type: NotificationType.Schedule,
-                                text: <Trans>Schedule</Trans>,
-                                types: [NotificationType.Schedule],
-                            },
-                        ]
-                      : []),
-              ];
-    }, [source]);
+    const menuItems = useMemo(() => TAB_MENU_ITEMS[tab], [tab]);
 
     const filterOptions = useMemo(() => {
         return menuItems.map((type) => ({
@@ -125,11 +109,10 @@ export function NotificationSettings({ source }: { source: NotificationSource })
     const handleOptionsChange = useCallback(
         (options: string[]) => {
             const selectedTypes = menuItems.filter((item) => options.includes(item.type)).flatMap((item) => item.types);
-            setTypes(source, selectedTypes);
+            setTypes(tab, selectedTypes);
         },
-        [menuItems, setTypes, source],
+        [menuItems, setTypes, tab],
     );
-    const loading = switching || isLoading;
 
     return (
         <Popover className="relative flex items-center justify-center">
@@ -138,20 +121,18 @@ export function NotificationSettings({ source }: { source: NotificationSource })
             </PopoverButton>
             <PopoverPanel className="absolute right-0 top-10 z-50 flex min-w-[320px] flex-col gap-2 rounded-lg bg-lightBottom text-main shadow-lightS3 dark:bg-darkBottom">
                 <div className={'flex flex-col gap-4 p-4'}>
-                    {source !== Source.Twitter ? (
-                        <div className="flex justify-between">
-                            <span className="text-sm font-semibold">
-                                <Trans>Quality filter</Trans>
-                            </span>
-                            <Switch
-                                checked={enabledState}
-                                loading={loading}
-                                disabled={loading}
-                                onChange={onSwitch}
-                                size="small"
-                            />
-                        </div>
-                    ) : null}
+                    <div className="flex justify-between">
+                        <span className="text-sm font-semibold">
+                            <Trans>Quality filter</Trans>
+                        </span>
+                        <Switch
+                            checked={enableQualityFilter}
+                            loading={switching}
+                            disabled={switching}
+                            onChange={onSwitch}
+                            size="small"
+                        />
+                    </div>
                     <TypeFilter
                         multiple
                         options={filterOptions}

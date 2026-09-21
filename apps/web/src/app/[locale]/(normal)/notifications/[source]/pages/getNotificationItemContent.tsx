@@ -1,14 +1,18 @@
 import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
-import { NotificationType } from '@dimensiondev/enums';
+import { NotificationType, Source } from '@dimensiondev/enums';
 
 import { NotificationItem } from '#/components/Notification/NotificationItem.js';
 import { PolymarketRewardNotificationItem } from '#/components/Notification/PolymarketRewardNotificationItem.js';
 import { ScheduleNotificationItem } from '#/components/Notification/ScheduleNotificationItem.js';
+import { SwapLikeNotificationItem } from '#/components/Notification/SwapLikeNotificationItem.js';
+import { SwapQuoteNotificationItem } from '#/components/Notification/SwapQuoteNotificationItem.js';
 import { TipsNotificationItem } from '#/components/Notification/TipsNotificationItem.js';
 import { UnifiedNotificationItem } from '#/components/Notification/UnifiedNotificationItem.js';
 import type {
+    LikeSwapNotification,
     PolymarketRewardNotification,
     ScheduleNotification,
+    SwapQuoteNotification,
     TipsNotification,
     TipsNotificationData,
     UnifiedNotification,
@@ -37,6 +41,25 @@ export function getNotificationItemContent(index: number, notification: Notifica
         );
     }
 
+    if (notification.type === NotificationType.LikeSwap) {
+        return (
+            <SwapLikeNotificationItem
+                key={notification.notificationId}
+                notification={notification as LikeSwapNotification}
+            />
+        );
+    }
+
+    // `quote` string-collides with the social quote: from Firefly it is a swap quote.
+    if (notification.source === Source.Firefly && notification.type === NotificationType.Quote) {
+        return (
+            <SwapQuoteNotificationItem
+                key={notification.notificationId}
+                notification={notification as SwapQuoteNotification}
+            />
+        );
+    }
+
     if (UNIFIED_NOTIFICATION_TYPES.includes(notification.type as NotificationType)) {
         return (
             <UnifiedNotificationItem
@@ -48,7 +71,12 @@ export function getNotificationItemContent(index: number, notification: Notifica
 
     type SocialNotification = Exclude<
         NotificationObject,
-        UnifiedNotification | TipsNotification | ScheduleNotification | PolymarketRewardNotification
+        | UnifiedNotification
+        | TipsNotification
+        | ScheduleNotification
+        | PolymarketRewardNotification
+        | LikeSwapNotification
+        | SwapQuoteNotification
     >;
     return <NotificationItem key={notification.notificationId} notification={notification as SocialNotification} />;
 }

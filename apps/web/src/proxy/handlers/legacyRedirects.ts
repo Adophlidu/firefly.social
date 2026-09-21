@@ -1,4 +1,4 @@
-import { PageRoute } from '@dimensiondev/enums';
+import { NotificationTab, PageRoute } from '@dimensiondev/enums';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
@@ -54,6 +54,14 @@ export function handleLegacyRedirects(request: NextRequest, next: () => NextResp
             : resolveDiscoverUrl(parsedOldDiscoverUrl.source);
         destination.searchParams.delete('source');
         destination.searchParams.delete('discover');
+        return NextResponse.redirect(destination);
+    }
+
+    // Fast path for the removed notification protocol segments; the notifications
+    // layout is the authoritative redirect (locale-prefixed URLs skip this proxy).
+    if (/^\/notifications\/(?:x|bsky|twitter)\/?$/.test(pathname)) {
+        const destination = request.nextUrl.clone();
+        destination.pathname = resolveNotificationUrl(NotificationTab.All);
         return NextResponse.redirect(destination);
     }
 

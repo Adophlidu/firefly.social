@@ -4,7 +4,6 @@ import { describe, expect, test } from 'vitest';
 import {
     resolveExploreSource,
     resolveExploreSourceInURL,
-    resolveNotificationSource,
     resolveProfileSourceInURL,
     resolveSocialSourceInUrl,
     resolveSourceInUrl,
@@ -73,16 +72,6 @@ describe('resolveExploreSource', () => {
 
     test('passes trending-type segments through unchanged', () => {
         expect(resolveExploreSource(TrendingType.Stocks)).toBe(TrendingType.Stocks);
-    });
-});
-
-describe('resolveNotificationSource', () => {
-    test('maps the X alias back to Source.Twitter', () => {
-        expect(resolveNotificationSource(SourceInURL.X)).toBe(Source.Twitter);
-    });
-
-    test('maps the notifications-index segment to Source.Notifications', () => {
-        expect(resolveNotificationSource(SourceInURL.Notifications)).toBe(Source.Notifications);
     });
 });
 

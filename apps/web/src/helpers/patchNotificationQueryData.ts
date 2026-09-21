@@ -16,6 +16,7 @@ function shouldSkipNotification(notification: Notification) {
     return (
         notification.type === NotificationType.Tips ||
         notification.type === NotificationType.Schedule ||
+        notification.type === NotificationType.LikeSwap ||
         UNIFIED_NOTIFICATION_TYPES.includes(notification.type as NotificationType)
     );
 }
@@ -77,6 +78,7 @@ export function patchNotificationQueryDataOnPost(_source: Source, patcher: PostP
             case NotificationType.Follow:
             case NotificationType.Tips:
             case NotificationType.Schedule:
+            case NotificationType.LikeSwap:
             case NotificationType.LikeMatters:
             case NotificationType.LikeMirror:
             case NotificationType.LikeParagraph:
@@ -142,6 +144,7 @@ export function patchNotificationQueryDataOnAuthor(_source: Source, patcher: Pro
             }
             case NotificationType.Tips:
             case NotificationType.Schedule:
+            case NotificationType.LikeSwap:
             case NotificationType.LikeMatters:
             case NotificationType.LikeMirror:
             case NotificationType.LikeParagraph:

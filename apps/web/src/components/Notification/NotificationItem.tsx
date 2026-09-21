@@ -370,7 +370,7 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                     </div>
                     <div className="max-w-[calc(100%-40px)] flex-1">
                         <div className="flex flex-1 items-center justify-between">
-                            <AvatarGroup profiles={profiles.slice(0, 5)} />
+                            <AvatarGroup profiles={profiles.slice(0, 3)} />
                             <div className="flex items-center space-x-2">
                                 <SocialSourceIcon mono source={notification.source} className="text-second" />
                                 {notification.timestamp &&

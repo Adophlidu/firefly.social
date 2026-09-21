@@ -38,6 +38,9 @@ msgstr "Source {0}"
 msgid "Refunded"
 msgstr "Refunded"
 
+msgid "Mentions"
+msgstr "Mentions"
+
 msgid "Volume"
 msgstr "Volume"
 
@@ -749,6 +752,9 @@ msgstr "Minimize"
 msgid "Trending"
 msgstr "Trending"
 
+msgid "<0>{userName}</0> quoted your <1>transaction</1>"
+msgstr "<0>{userName}</0> quoted your <1>transaction</1>"
+
 msgid "Commands"
 msgstr "Commands"
 
@@ -1131,6 +1137,9 @@ msgstr "This QR code is no longer valid. Please scan a new one to continue."
 
 msgid "Failed to login profile by orb"
 msgstr "Failed to login profile by orb"
+
+msgid "System Alerts"
+msgstr "System Alerts"
 
 msgid "This token cannot be hidden."
 msgstr "This token cannot be hidden."
@@ -1863,6 +1872,9 @@ msgstr "TP/SL"
 msgid "Go the Distance?"
 msgstr "Go the Distance?"
 
+msgid "Interactions"
+msgstr "Interactions"
+
 msgid "Total trade"
 msgstr "Total trade"
 
@@ -2255,6 +2267,9 @@ msgstr "Sign in via Firefly App"
 
 msgid "to"
 msgstr "to"
+
+msgid "<0>{userName}</0> liked your <1>transaction</1>"
+msgstr "<0>{userName}</0> liked your <1>transaction</1>"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
@@ -3282,6 +3297,9 @@ msgstr "Matters article"
 msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 
+msgid "Trading"
+msgstr "Trading"
+
 msgid "Output truncated"
 msgstr "Output truncated"
 
@@ -3598,6 +3616,10 @@ msgstr[1] "# seconds left"
 
 msgid "Your email address"
 msgstr "Your email address"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Predictions Account."
+msgstr "You have <0>{0}</0> rewards sent to your Predictions Account."
 
 msgid "Checking wallet status..."
 msgstr "Checking wallet status..."
@@ -4755,6 +4777,9 @@ msgstr "Just now"
 msgid "Game {0}"
 msgstr "Game {0}"
 
+msgid "Firefly Rewards"
+msgstr "Firefly Rewards"
+
 msgid "The external reference price reported to Hyperliquid."
 msgstr "The external reference price reported to Hyperliquid."
 
@@ -5742,10 +5767,6 @@ msgstr[1] "View # replies"
 
 msgid "Emoji"
 msgstr "Emoji"
-
-#. placeholder {0}: profiles.length - 1
-msgid "<0/> and <1>{0} others</1>"
-msgstr "<0/> and <1>{0} others</1>"
 
 msgid "Token ${symbol} could not be found."
 msgstr "Token ${symbol} could not be found."
@@ -6838,6 +6859,10 @@ msgstr "Display Name should not exceed {extra} characters"
 
 msgid "Exclusivity"
 msgstr "Exclusivity"
+
+#. placeholder {0}: profiles.length - 2
+msgid "<0/>, <1/> and <2>{0} others</2>"
+msgstr "<0/>, <1/> and <2>{0} others</2>"
 
 msgid "No darkweb transactions involved."
 msgstr "No darkweb transactions involved."

@@ -4,7 +4,7 @@ import ArrowLeftIcon from '@dimensiondev/assets/arrow-left.svg';
 import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
-import { type HTMLProps, type PropsWithChildren, useEffect, useRef } from 'react';
+import { type HTMLProps, type PropsWithChildren, useEffect, useLayoutEffect, useRef } from 'react';
 
 import { useScrollArrows } from '#/useScrollArrows.js';
 
@@ -12,9 +12,33 @@ export interface SourceTabsBarProps extends PropsWithChildren<HTMLProps<HTMLDivE
     isStickyOffset?: boolean;
 }
 
+// template.tsx remounts route subtrees on every navigation, discarding the strip's
+// scroll position with the old DOM node. Carry it across the remount (keyed by the
+// strip's first tab so different pages' strips don't bleed into each other), so the
+// active-tab reveal starts from where the user left off instead of jumping to 0.
+let lastStripScroll: { key: string; left: number } | null = null;
+
+function resolveStripKey(element: HTMLElement | null) {
+    return element?.querySelector('a')?.getAttribute('href') ?? '';
+}
+
 export function SourceTabsBar({ className, children, isStickyOffset }: SourceTabsBarProps) {
     const navRef = useRef<HTMLElement>(null);
     const { hiddenLeft, hiddenRight, scrollBy, onScroll, refresh } = useScrollArrows(navRef);
+
+    // Restore before paint; the passive active-tab reveal in SourceTab then animates
+    // from the restored position straight to the new active tab.
+    useLayoutEffect(() => {
+        const element = navRef.current;
+        if (element && lastStripScroll?.key === resolveStripKey(element)) {
+            element.scrollLeft = lastStripScroll.left;
+        }
+        return () => {
+            if (element) {
+                lastStripScroll = { key: resolveStripKey(element), left: element.scrollLeft };
+            }
+        };
+    }, []);
 
     useEffect(() => {
         refresh();

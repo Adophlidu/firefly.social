@@ -5,7 +5,6 @@ import {
     isBookmarkSource,
     isDiscoverSource,
     isFollowingSource,
-    isNotificationSource,
     isProfilePageSource,
     isSocialDiscoverSource,
     isSocialSource,
@@ -42,17 +41,6 @@ describe('isSocialDiscoverSource', () => {
 
     test('rejects Twitter, which requires login and is not in the default discover list', () => {
         expect(isSocialDiscoverSource(Source.Twitter)).toBe(false);
-    });
-});
-
-describe('isNotificationSource', () => {
-    test('accepts the notifications-index pseudo-source and every social source', () => {
-        expect(isNotificationSource(Source.Notifications)).toBe(true);
-        expect(isNotificationSource(Source.Bsky)).toBe(true);
-    });
-
-    test('rejects Twitter, which is not in the notification source list', () => {
-        expect(isNotificationSource(Source.Twitter)).toBe(false);
     });
 });
 

@@ -1,4 +1,4 @@
-import { type ExploreSource, type NotificationSource, Source, TrendingType } from '@dimensiondev/enums';
+import { type ExploreSource, Source, TrendingType } from '@dimensiondev/enums';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { UnreachableError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
@@ -75,19 +75,6 @@ export const resolveExploreSourceName = createLookupTableResolver<ExploreSource,
         [TrendingType.Stocks]: <Trans>Stocks</Trans>,
         [TrendingType.Trending]: <Trans>Trending</Trans>,
         [TrendingType.TopSearches]: <Trans>Top Searches</Trans>,
-    },
-    (source) => {
-        throw new UnreachableError('source', source);
-    },
-);
-
-export const resolveNotificationSourceName = createLookupTableResolver<NotificationSource, string | JSX.Element>(
-    {
-        [Source.Notifications]: <Trans>All</Trans>,
-        [Source.Lens]: 'Lens',
-        [Source.Farcaster]: 'Farcaster',
-        [Source.Bsky]: 'Bluesky',
-        [Source.Twitter]: 'X',
     },
     (source) => {
         throw new UnreachableError('source', source);

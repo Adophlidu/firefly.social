@@ -3,7 +3,6 @@ import type {
     DiscoverSource,
     ExploreSource,
     FollowingSource,
-    NotificationSource,
     ProfilePageSource,
     SocialDiscoverSource,
     SocialSource,
@@ -17,6 +16,7 @@ import {
     FollowCategory,
     MediaSource,
     NetworkType,
+    NotificationTab,
     NotificationType,
     PredictionPlatform,
     ProfileEditableField,
@@ -159,8 +159,6 @@ export const SORTED_POLL_SOURCES: SocialSource[] = [Source.Farcaster, Source.Twi
 
 export const SORTED_SEARCHABLE_POST_BY_PROFILE_SOURCES = [Source.Farcaster];
 
-export const NOTIFICATION_SOURCES = [Source.Notifications, Source.Lens, Source.Farcaster, Source.Bsky];
-
 export const ENABLED_SCHEDULE_POST_SOURCES: SocialSource[] = [Source.Farcaster, Source.Lens, Source.Twitter];
 
 export const ENABLED_REPLY_SOURCES = [Source.Farcaster, Source.Lens, Source.Bsky];
@@ -183,8 +181,6 @@ export const ENABLED_RP_SOURCES: SocialSource[] = [Source.Farcaster, Source.Lens
 export const DEFAULT_SOCIAL_SOURCE = Source.Posts;
 
 export const DEFAULT_BOOKMARK_SOURCE = Source.Lens;
-
-export const DEFAULT_NOTIFICATION_SOURCE = Source.Notifications;
 
 export const DEFAULT_EXPLORE_TYPE = ExploreType.Prediction;
 
@@ -278,13 +274,24 @@ export const BOOKMARK_SOURCES: BookmarkSource[] = [
     Source.DAOs,
 ];
 
-export const SORTED_NOTIFICATIONS_SOURCES: NotificationSource[] = [
-    Source.Notifications,
-    Source.Twitter,
-    Source.Lens,
-    Source.Farcaster,
-    Source.Bsky,
-];
+/** The notification tabs rendered in the tab bar, in design order (Trading is deferred). */
+export const SORTED_NOTIFICATION_TABS = [
+    NotificationTab.All,
+    NotificationTab.SystemAlerts,
+    NotificationTab.Mentions,
+    NotificationTab.Interactions,
+    NotificationTab.Lens,
+    NotificationTab.Farcaster,
+] as const;
+
+/** Tabs whose list is a merged Firefly list, as opposed to a single social protocol list. */
+export type MergedNotificationTab = Extract<
+    NotificationTab.All | NotificationTab.SystemAlerts | NotificationTab.Mentions | NotificationTab.Interactions,
+    NotificationTab
+>;
+
+/** Types that belong to the deferred Trading tab; mapped, never routed, filtered out of All. */
+export const TRADING_NOTIFICATION_TYPES = ['copy', 'perps_filled', 'perps_liquidated', 'perps_sl', 'perps_tp'] as const;
 
 export const ALLOWED_IMAGES_MIMES = [
     FileMimeType.PNG,
@@ -384,6 +391,33 @@ export const SOCIAL_NOTIFICATION_TYPES: NotificationType[] = [
     NotificationType.Mention,
     NotificationType.Act,
 ];
+
+/**
+ * Types requested from `/v1/notification/all` per tab. `All` excludes the Trading types
+ * (they are never requested, and filtered client-side as a second guard).
+ */
+export const NOTIFICATION_TAB_UNIFIED_TYPES: Record<MergedNotificationTab, NotificationType[]> = {
+    [NotificationTab.All]: [NotificationType.Quote, NotificationType.LikeSwap, ...UNIFIED_NOTIFICATION_TYPES],
+    [NotificationTab.SystemAlerts]: [],
+    [NotificationTab.Mentions]: [NotificationType.Quote],
+    [NotificationTab.Interactions]: [NotificationType.LikeSwap, ...UNIFIED_NOTIFICATION_TYPES],
+};
+
+/**
+ * Social notification types kept per tab when merging the per-protocol lists.
+ * `All` keeps the full set minus the Mentions/Interactions split being applied on top.
+ */
+export const NOTIFICATION_TAB_SOCIAL_TYPES: Record<MergedNotificationTab, NotificationType[]> = {
+    [NotificationTab.All]: SOCIAL_NOTIFICATION_TYPES,
+    [NotificationTab.SystemAlerts]: [],
+    [NotificationTab.Mentions]: [NotificationType.Comment, NotificationType.Quote, NotificationType.Mention],
+    [NotificationTab.Interactions]: [
+        NotificationType.Reaction,
+        NotificationType.Mirror,
+        NotificationType.Follow,
+        NotificationType.Act,
+    ],
+};
 
 export const WEB_WALLET_PROFILE_TAB_TYPES: Record<NetworkType, WalletProfileCategory[]> = {
     [NetworkType.Ethereum]: [

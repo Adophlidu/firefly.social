@@ -38,6 +38,9 @@ msgstr "ソース {0}"
 msgid "Refunded"
 msgstr "返金済み"
 
+msgid "Mentions"
+msgstr "メンション"
+
 msgid "Volume"
 msgstr "取引量"
 
@@ -744,6 +747,9 @@ msgstr "最小化"
 msgid "Trending"
 msgstr "トレンド"
 
+msgid "<0>{userName}</0> quoted your <1>transaction</1>"
+msgstr "<0>{userName}</0> があなたの<1>取引</1>を引用しました"
+
 msgid "Commands"
 msgstr "コマンド"
 
@@ -1124,6 +1130,9 @@ msgstr "この QR コードは無効です。新しい QR コードをスキャ�
 
 msgid "Failed to login profile by orb"
 msgstr "Orb によるログインに失敗しました"
+
+msgid "System Alerts"
+msgstr "システム通知"
 
 msgid "This token cannot be hidden."
 msgstr "このトークンは非表示にできません。"
@@ -1853,6 +1862,9 @@ msgstr "利確/損切"
 msgid "Go the Distance?"
 msgstr "最終ラウンドまで続く？"
 
+msgid "Interactions"
+msgstr "インタラクション"
+
 msgid "Total trade"
 msgstr "総取引量"
 
@@ -2244,6 +2256,9 @@ msgstr "Firefly アプリでログイン"
 
 msgid "to"
 msgstr "宛先"
+
+msgid "<0>{userName}</0> liked your <1>transaction</1>"
+msgstr "<0>{userName}</0> があなたの<1>取引</1>にいいねしました"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "X のセッションを更新する必要があります。8月15日までに<0>再接続</0>してください。"
@@ -3262,6 +3277,9 @@ msgstr "Matters 記事"
 msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "最大 {MAX_MARKETS_COUNT_SELECTABLE} 個のオプションを選択"
 
+msgid "Trading"
+msgstr "トレーディング"
+
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
 
@@ -3575,6 +3593,10 @@ msgstr[0] "残り # 秒"
 
 msgid "Your email address"
 msgstr "メールアドレス"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Predictions Account."
+msgstr "<0>{0}</0> の報酬が予測アカウントに送信されました。"
 
 msgid "Checking wallet status..."
 msgstr "ウォレットの状態を確認中..."
@@ -4724,6 +4746,9 @@ msgstr "たった今"
 msgid "Game {0}"
 msgstr "ゲーム {0}"
 
+msgid "Firefly Rewards"
+msgstr "Firefly リワード"
+
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquidに報告される外部参照価格です。"
 
@@ -5706,10 +5731,6 @@ msgstr[0] "#件の返信を表示"
 
 msgid "Emoji"
 msgstr "絵文字"
-
-#. placeholder {0}: profiles.length - 1
-msgid "<0/> and <1>{0} others</1>"
-msgstr "<0/> と <1>他 {0} 人</1>"
 
 msgid "Token ${symbol} could not be found."
 msgstr "トークン ${symbol} が見つかりませんでした。"
@@ -6800,6 +6821,10 @@ msgstr "表示名は {extra} 文字を超えてはいけません"
 
 msgid "Exclusivity"
 msgstr "排他性"
+
+#. placeholder {0}: profiles.length - 2
+msgid "<0/>, <1/> and <2>{0} others</2>"
+msgstr "<0/>、<1/>と他<2>{0}</2>人"
 
 msgid "No darkweb transactions involved."
 msgstr "ダークウェブ取引は関与していません。"

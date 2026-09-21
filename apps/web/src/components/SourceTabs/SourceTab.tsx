@@ -2,7 +2,7 @@
 
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { LinkProps } from 'next/link.js';
-import { memo, type PropsWithChildren, useRef } from 'react';
+import { memo, type PropsWithChildren, useEffect, useRef } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
@@ -21,6 +21,25 @@ export const SourceTab = memo(function SourceTab({
     ...rest
 }: SourceTabProps) {
     const tabRef = useRef<HTMLAnchorElement>(null);
+
+    useEffect(() => {
+        // Navigation remounts the strip at scrollLeft 0, losing the click-time reveal
+        // below; center the active tab again so it stays in view — mirroring the
+        // controlled Tabs in packages/ui. Scrolling the container (not scrollIntoView)
+        // never touches page scroll or outer scrollables.
+        if (!isActive) return;
+        const tab = tabRef.current;
+        const container = tab?.closest('nav');
+        if (!tab || !container) return;
+
+        const targetLeft = tab.offsetLeft - (container.clientWidth - tab.clientWidth) / 2;
+        const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+        const nextLeft = Math.max(0, Math.min(targetLeft, maxScroll));
+        if (Math.abs(container.scrollLeft - nextLeft) > 1) {
+            container.scrollTo({ left: nextLeft, behavior: 'smooth' });
+        }
+    }, [isActive]);
+
     return (
         <Link
             className={classNames(

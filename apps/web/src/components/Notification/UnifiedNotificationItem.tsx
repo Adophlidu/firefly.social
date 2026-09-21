@@ -15,6 +15,7 @@ import { memo, useCallback, useMemo } from 'react';
 
 import { ActivityCellSnapshotAction } from '#/components/ActivityCell/Snapshot/ActivityCellSnapshotAction.js';
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
+import { Link } from '#/components/Link.js';
 import { PredictionActivityBody } from '#/components/Prediction/PredictionActivityBody.js';
 import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { SnapshotFallbackContent } from '#/components/Snapshot/SnapshotFallbackContent.js';
@@ -24,6 +25,7 @@ import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFiref
 import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';
 import { formatSnapshotActivityFromNotification } from '#/helpers/formatSnapshotFromNotification.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 import type { SnapshotActivity } from '#/providers/snapshot/type.js';
 import type { UnifiedNotification } from '#/providers/types/Firefly.js';
 
@@ -38,6 +40,10 @@ interface UnifiedNotificationBaseProps {
     children?: React.ReactNode;
     onClick?: () => void;
     isClickable?: boolean;
+    /** Wraps the avatar in a profile link when provided. */
+    userLink?: string | null;
+    /** Gutter icon; defaults to the like icon this row layout was built for. */
+    icon?: React.ReactNode;
 }
 
 interface LikeNotificationTitleProps {
@@ -53,14 +59,20 @@ function LikeNotificationTitle({ userName, itemType }: LikeNotificationTitleProp
     );
 }
 
-function UnifiedNotificationBase({
+export function UnifiedNotificationBase({
     user,
     timestamp,
     title,
     children,
     onClick,
     isClickable = true,
+    userLink,
+    icon,
 }: UnifiedNotificationBaseProps) {
+    const avatar = user?.avatar ? (
+        <Avatar src={user.avatar} size={40} alt={user.account_id || user.display_name || ''} />
+    ) : null;
+
     return (
         <motion.div
             initial={false}
@@ -74,13 +86,17 @@ function UnifiedNotificationBase({
             <div className="flex justify-between">
                 <div className="flex max-w-full flex-1 items-start gap-4">
                     <div className="flex h-10 items-center">
-                        <LikeIcon className="text-secondary" width={24} height={24} />
+                        {icon ?? <LikeIcon className="text-secondary" width={24} height={24} />}
                     </div>
                     <div className="max-w-[calc(100%-40px)] flex-1">
                         <div className="flex flex-1 items-center justify-between">
-                            {user?.avatar ? (
-                                <Avatar src={user.avatar} size={40} alt={user.account_id || user.display_name || ''} />
-                            ) : null}
+                            {avatar && userLink ? (
+                                <Link href={userLink} onClick={stopPropagation}>
+                                    {avatar}
+                                </Link>
+                            ) : (
+                                avatar
+                            )}
                             <div className="flex items-center space-x-2">
                                 <FireflyMonochromeIcon
                                     fontSize={15}
@@ -230,6 +246,9 @@ export const UnifiedNotificationItem = memo<UnifiedNotificationItemProps>(functi
             return <BetLikeNotification notification={notification} />;
         case NotificationType.LikeDAO:
             return <DAOLikeNotification notification={notification} />;
+        case NotificationType.LikeSwap:
+        // Swap likes are dispatched to SwapLikeNotificationItem in
+        // getNotificationItemContent before reaching here; kept for exhaustiveness.
         case NotificationType.Act:
         case NotificationType.Comment:
         case NotificationType.Follow:

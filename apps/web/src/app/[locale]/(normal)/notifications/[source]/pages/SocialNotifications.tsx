@@ -1,5 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { type NotificationSource, ScrollListKey, Source } from '@dimensiondev/enums';
+import { NotificationTab, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -8,7 +8,6 @@ import { memo, useCallback, useEffect } from 'react';
 import { getNotificationItemContent } from '#/app/[locale]/(normal)/notifications/[source]/pages/getNotificationItemContent.js';
 import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/notifications/[source]/pages/updateNotificationReadStatus.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { mergeNotifications } from '#/helpers/mergeNotifications.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import type { Notification } from '#/providers/types/SocialMedia.js';
@@ -16,15 +15,16 @@ import { listenNotifications } from '#/services/listenNotifications.js';
 import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
 interface SocialNotificationsProps {
-    source: Exclude<NotificationSource, Source.Notifications>;
+    tab: NotificationTab.Lens | NotificationTab.Farcaster;
 }
 
-export const SocialNotifications = memo<SocialNotificationsProps>(function SocialNotifications({ source }) {
+export const SocialNotifications = memo<SocialNotificationsProps>(function SocialNotifications({ tab }) {
+    const source = tab === NotificationTab.Lens ? Source.Lens : Source.Farcaster;
     const profile = useCurrentProfile(source);
     const typesState = useNotificationStateStore();
 
     const isLogin = !!profile?.profileId;
-    const { types, enableQualityFilter } = typesState[source];
+    const { types, enableQualityFilter } = typesState[tab];
 
     // Keep this referentially stable: React Query only memoizes `select`'s output
     // when the function identity is stable, so an inline `select` would hand
@@ -33,13 +33,13 @@ export const SocialNotifications = memo<SocialNotificationsProps>(function Socia
     const select = useCallback(
         (data: InfiniteData<Pageable<Notification, PageIndicator>>) => {
             const list = data.pages.flatMap((x) => x.data);
-            const filteredList = types.length ? list.filter((x) => types.includes(x.type)) : list;
-            return source === Source.Twitter ? mergeNotifications(filteredList) : filteredList;
+            return types.length ? list.filter((x) => types.includes(x.type)) : list;
         },
-        [types, source],
+        [types],
     );
 
     const queryResult = useSuspenseInfiniteQuery({
+        // Keyed by the social source so caches from the protocol tabs survive.
         queryKey: ['notifications', source, profile?.profileId, enableQualityFilter],
         initialPageParam: '',
         // Ride out a transient upstream blip before the error surfaces.
@@ -74,11 +74,11 @@ export const SocialNotifications = memo<SocialNotificationsProps>(function Socia
     return (
         <ListInPage
             source={source}
-            key={source}
+            key={tab}
             queryResult={queryResult}
             loginRequired
             VirtualListProps={{
-                listKey: `${ScrollListKey.Notification}:${source}`,
+                listKey: `${ScrollListKey.Notification}:${tab}`,
                 computeItemKey: (index, notification) => `${notification.notificationId}-${index}`,
                 itemContent: getNotificationItemContent,
             }}

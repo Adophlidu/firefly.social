@@ -4,16 +4,16 @@ import '#/styles/notification.css';
 
 import NotificationSelectedIcon from '@dimensiondev/assets/notification.selected.svg';
 import NotificationDotIcon from '@dimensiondev/assets/notification-dot.svg';
-import { NotificationSourceType, PageRoute, Source } from '@dimensiondev/enums';
+import { NotificationTab, PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import { memo, useCallback } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
+import { resolveNotificationSourceTab } from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { useNewestNotification } from '#/hooks/useNewestNotification.js';
 import { captureNotificationMenuClick } from '#/providers/telemetry/captureNotificationEvent.js';
@@ -22,25 +22,6 @@ interface NotificationMenuProps {
     isSelected: boolean;
     collapsed: boolean;
     size?: number;
-}
-
-function resolveNotificationSource(source: NotificationSourceType) {
-    switch (source) {
-        case NotificationSourceType.Tips:
-        case NotificationSourceType.Schedule:
-            return Source.Notifications;
-        case NotificationSourceType.Farcaster:
-            return Source.Farcaster;
-        case NotificationSourceType.Bsky:
-            return Source.Bsky;
-        case NotificationSourceType.Lens:
-            return Source.Lens;
-        case NotificationSourceType.X:
-            return Source.Twitter;
-        default:
-            safeUnreachable(source);
-            return Source.Notifications;
-    }
 }
 
 export const NotificationMenu = memo<NotificationMenuProps>(function NotificationMenuIcon({
@@ -62,7 +43,7 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
     return (
         <BaseMenuItem
             href={resolveNotificationUrl(
-                recordWithNew?.type ? resolveNotificationSource(recordWithNew.type) : Source.Notifications,
+                recordWithNew?.type ? resolveNotificationSourceTab(recordWithNew.type) : NotificationTab.All,
             )}
             isSelected={isSelected}
             collapsed={collapsed}

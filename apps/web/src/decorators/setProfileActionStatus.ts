@@ -62,6 +62,7 @@ export function setProfileActionStatus(
                     if (
                         notification.type === NotificationType.Tips ||
                         notification.type === NotificationType.Schedule ||
+                        notification.type === NotificationType.LikeSwap ||
                         UNIFIED_NOTIFICATION_TYPES.includes(notification.type as NotificationType)
                     )
                         return true;

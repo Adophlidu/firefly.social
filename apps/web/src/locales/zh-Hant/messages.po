@@ -38,6 +38,9 @@ msgstr "來源 {0}"
 msgid "Refunded"
 msgstr "已退款"
 
+msgid "Mentions"
+msgstr "提及"
+
 msgid "Volume"
 msgstr "交易量"
 
@@ -744,6 +747,9 @@ msgstr "最小化"
 msgid "Trending"
 msgstr "熱門"
 
+msgid "<0>{userName}</0> quoted your <1>transaction</1>"
+msgstr "<0>{userName}</0> 引用了你的<1>交易</1>"
+
 msgid "Commands"
 msgstr "命令"
 
@@ -1124,6 +1130,9 @@ msgstr "該QR碼已過期，請刷新後重試。"
 
 msgid "Failed to login profile by orb"
 msgstr "Orb 登入失敗"
+
+msgid "System Alerts"
+msgstr "系統通知"
 
 msgid "This token cannot be hidden."
 msgstr "無法隱藏該代幣。"
@@ -1853,6 +1862,9 @@ msgstr "止盈/止損"
 msgid "Go the Distance?"
 msgstr "是否打滿全程？"
 
+msgid "Interactions"
+msgstr "互動"
+
 msgid "Total trade"
 msgstr "總交易量"
 
@@ -2244,6 +2256,9 @@ msgstr "透過 Firefly App 登入"
 
 msgid "to"
 msgstr "至"
+
+msgid "<0>{userName}</0> liked your <1>transaction</1>"
+msgstr "<0>{userName}</0> 按赞了你的<1>交易</1>"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "你的 X 登入狀態需要刷新，請在 8 月 15 日前<0>重新連接</0>。"
@@ -3262,6 +3277,9 @@ msgstr "Matters 文章"
 msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "最多可選擇 {MAX_MARKETS_COUNT_SELECTABLE} 個項目"
 
+msgid "Trading"
+msgstr "交易"
+
 msgid "Output truncated"
 msgstr "輸出已截斷"
 
@@ -3575,6 +3593,10 @@ msgstr[0] "剩余 # 秒"
 
 msgid "Your email address"
 msgstr "您的電子郵件地址"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Predictions Account."
+msgstr "您有 <0>{0}</0> 獎勵已發送至您的預測帳戶。"
 
 msgid "Checking wallet status..."
 msgstr "錢包狀態檢查中……"
@@ -4724,6 +4746,9 @@ msgstr "剛剛"
 msgid "Game {0}"
 msgstr "第 {0} 局"
 
+msgid "Firefly Rewards"
+msgstr "Firefly 獎勵"
+
 msgid "The external reference price reported to Hyperliquid."
 msgstr "回報給 Hyperliquid 的外部參考價格。"
 
@@ -5706,10 +5731,6 @@ msgstr[0] "查看#則留言"
 
 msgid "Emoji"
 msgstr "表情"
-
-#. placeholder {0}: profiles.length - 1
-msgid "<0/> and <1>{0} others</1>"
-msgstr "<0/> 及 <1>其他的 {0} 個用户</1>"
 
 msgid "Token ${symbol} could not be found."
 msgstr "未找到代幣 ${symbol}。"
@@ -6800,6 +6821,10 @@ msgstr "顯示名稱不能超過 {extra} 個字元"
 
 msgid "Exclusivity"
 msgstr "獨佔性"
+
+#. placeholder {0}: profiles.length - 2
+msgid "<0/>, <1/> and <2>{0} others</2>"
+msgstr "<0/>、<1/> 和另外 <2>{0}</2> 人"
 
 msgid "No darkweb transactions involved."
 msgstr "未發現暗網交易。"

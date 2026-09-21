@@ -24,6 +24,7 @@ export const resolveNotificationIcon = createLookupTableResolver<
         [NotificationType.Mention]: MessagesIcon,
         [NotificationType.Tips]: TipsIcon,
         [NotificationType.Schedule]: ScheduleIcon,
+        [NotificationType.LikeSwap]: LikeIcon,
         [NotificationType.LikeMatters]: LikeIcon,
         [NotificationType.LikeMirror]: LikeIcon,
         [NotificationType.LikeParagraph]: LikeIcon,

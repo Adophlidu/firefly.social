@@ -2,7 +2,6 @@ import {
     BOOKMARK_SOURCES,
     DISCOVER_SOURCES,
     FOLLOWING_SOURCES,
-    NOTIFICATION_SOURCES,
     PROFILE_PAGE_SOURCES,
     SOCIAL_DISCOVER_SOURCE,
     SORTED_SOCIAL_SOURCES,
@@ -11,7 +10,6 @@ import type {
     BookmarkSource,
     DiscoverSource,
     FollowingSource,
-    NotificationSource,
     ProfilePageSource,
     SocialDiscoverSource,
     SocialSource,
@@ -31,10 +29,6 @@ export function isFollowingSource(source: string): source is FollowingSource {
 
 export function isSocialDiscoverSource(source: string): source is SocialDiscoverSource {
     return SOCIAL_DISCOVER_SOURCE.includes(source as SocialDiscoverSource);
-}
-
-export function isNotificationSource(source: string): source is NotificationSource {
-    return NOTIFICATION_SOURCES.includes(source as NotificationSource);
 }
 
 export function isBookmarkSource(source: string): source is BookmarkSource {

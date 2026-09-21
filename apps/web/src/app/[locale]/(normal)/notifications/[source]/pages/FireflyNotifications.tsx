@@ -1,7 +1,11 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { SOCIAL_NOTIFICATION_TYPES, UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
+import {
+    type MergedNotificationTab,
+    NOTIFICATION_TAB_SOCIAL_TYPES,
+    NOTIFICATION_TAB_UNIFIED_TYPES,
+} from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
-import { NotificationType, ScrollListKey, Source } from '@dimensiondev/enums';
+import { NotificationCategory, NotificationTab, NotificationType, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
@@ -10,10 +14,11 @@ import { memo, useEffect, useMemo } from 'react';
 import { getNotificationItemContent } from '#/app/[locale]/(normal)/notifications/[source]/pages/getNotificationItemContent.js';
 import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/notifications/[source]/pages/updateNotificationReadStatus.js';
 import { ListInPage } from '#/components/ListInPage.js';
+import { resolveNotificationCategory } from '#/helpers/resolveNotificationCategory.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { useNotificationSources } from '#/hooks/useNotificationSources.js';
+import { useNotificationSocialSources } from '#/hooks/useNotificationSocialSources.js';
 import { getAllNotifications } from '#/providers/firefly/endpoint/getAllNotifications.js';
 import { getPolymarketRewardNotifications } from '#/providers/firefly/endpoint/getPolymarketRewardNotifications.js';
 import { getScheduleNotifications } from '#/providers/firefly/endpoint/getScheduleNotifications.js';
@@ -22,64 +27,60 @@ import type { Notification } from '#/providers/types/SocialMedia.js';
 import { listenNotifications } from '#/services/listenNotifications.js';
 import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
-export const FireflyNotifications = memo(function FireflyNotifications() {
+interface FireflyNotificationsProps {
+    tab: MergedNotificationTab;
+}
+
+export const FireflyNotifications = memo<FireflyNotificationsProps>(function FireflyNotifications({ tab }) {
     const allProfiles = useCurrentProfilesAll();
     const isLogin = useIsLoginFirefly();
     const typesState = useNotificationStateStore();
-    const notificationSources = useNotificationSources();
+    const notificationSources = useNotificationSocialSources();
 
-    const { types, enableQualityFilter } = typesState[Source.Notifications];
+    const { types, enableQualityFilter } = typesState[tab];
 
     const unifiedAPITypes = useMemo(() => {
-        const hasReactionLike = types.includes(NotificationType.Reaction);
-        if (hasReactionLike) return UNIFIED_NOTIFICATION_TYPES;
-        const selectedUnifiedTypes = types.filter((type): type is NotificationType =>
-            UNIFIED_NOTIFICATION_TYPES.includes(type as NotificationType),
-        );
-
-        return selectedUnifiedTypes;
-    }, [types]);
+        const tabUnifiedTypes = NOTIFICATION_TAB_UNIFIED_TYPES[tab];
+        // The Like checkbox covers every like variant: checking it requests them all.
+        if (types.includes(NotificationType.Reaction)) return tabUnifiedTypes;
+        return tabUnifiedTypes.filter((type) => types.includes(type));
+    }, [tab, types]);
 
     const querySources = useMemo(() => {
         const sources: Array<'unified' | 'polymarketReward' | SocialSource | NotificationType> = [];
-
-        const socialMediaTypes = types.filter((type): type is NotificationType =>
-            SOCIAL_NOTIFICATION_TYPES.includes(type as NotificationType),
-        );
         const needsTips = types.length === 0 || types.includes(NotificationType.Tips);
         const needsSchedule = types.length === 0 || types.includes(NotificationType.Schedule);
-        const socialSources = notificationSources.filter((source) => source !== Source.Notifications);
 
-        if (types.length === 0) {
-            return [
-                ...socialSources.filter((x) => !!allProfiles[x]?.profileId),
-                NotificationType.Tips,
-                NotificationType.Schedule,
-                'polymarketReward',
-                'unified',
-            ];
+        if (tab === NotificationTab.SystemAlerts) {
+            // System Alerts is composed of the Firefly-only sources; social and unified
+            // lists never contribute to it.
+            if (needsTips) sources.push(NotificationType.Tips);
+            if (needsSchedule) sources.push(NotificationType.Schedule);
+            sources.push('polymarketReward');
+            return sources;
         }
 
         if (unifiedAPITypes.length > 0) {
             sources.push('unified');
         }
 
-        if (socialMediaTypes.length > 0) {
-            sources.push(...socialSources.filter((x) => !!allProfiles[x]?.profileId));
+        const socialTypes = NOTIFICATION_TAB_SOCIAL_TYPES[tab].filter(
+            (type) => types.length === 0 || types.includes(type),
+        );
+        if (socialTypes.length > 0) {
+            sources.push(...notificationSources.filter((x) => !!allProfiles[x]?.profileId));
         }
 
-        if (needsTips) {
-            sources.push(NotificationType.Tips);
-        }
-
-        if (needsSchedule) {
-            sources.push(NotificationType.Schedule);
+        if (tab === NotificationTab.All) {
+            if (needsTips) sources.push(NotificationType.Tips);
+            if (needsSchedule) sources.push(NotificationType.Schedule);
+            sources.push('polymarketReward');
         }
         return sources;
-    }, [types, allProfiles, unifiedAPITypes, notificationSources]);
+    }, [tab, types, allProfiles, unifiedAPITypes, notificationSources]);
 
     const queryResult = useMultiInfiniteQueryPageable(
-        ['notifications', Source.Notifications, isLogin, enableQualityFilter, ...querySources],
+        ['notifications', tab, isLogin, enableQualityFilter, ...querySources],
         querySources.map((x) => ({
             key: x,
             queryFn: async ({ pageParam }) => {
@@ -107,8 +108,26 @@ export const FireflyNotifications = memo(function FireflyNotifications() {
                 }),
             );
 
-            if (!types.length) return list;
-            return list.filter((x) => types.includes(x.type));
+            // Trading is mapped but has no tab yet; it must never leak into All.
+            // Non-All tabs keep only their own category, then the popover filter applies.
+            const filtered = list.filter((x) => {
+                const category = resolveNotificationCategory(x.type);
+                if (category === NotificationCategory.Trading) return false;
+
+                switch (tab) {
+                    case NotificationTab.All:
+                        return true;
+                    case NotificationTab.SystemAlerts:
+                        return category === NotificationCategory.SystemAlerts;
+                    case NotificationTab.Mentions:
+                        return category === NotificationCategory.Mentions;
+                    case NotificationTab.Interactions:
+                        return category === NotificationCategory.Interactions;
+                }
+            });
+
+            if (!types.length) return filtered;
+            return filtered.filter((x) => types.includes(x.type));
         },
     );
 
@@ -124,11 +143,11 @@ export const FireflyNotifications = memo(function FireflyNotifications() {
     return (
         <ListInPage
             source={Source.Notifications}
-            key={Source.Notifications}
+            key={tab}
             queryResult={queryResult}
             loginRequired
             VirtualListProps={{
-                listKey: `${ScrollListKey.Notification}:${Source.Notifications}`,
+                listKey: `${ScrollListKey.Notification}:${tab}`,
                 computeItemKey: (index, notification) => `${notification.notificationId}-${index}`,
                 itemContent: getNotificationItemContent,
             }}

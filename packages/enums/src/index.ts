@@ -168,15 +168,6 @@ export type BookmarkSource =
 
 export type FollowingSource = DiscoverSource | Source.Transactions | Source.Activities | Source.Prediction;
 
-export type NotificationSource = Source.Notifications | Source.Twitter | Source.Lens | Source.Farcaster | Source.Bsky;
-
-export type NotificationSourceInURL =
-    | SourceInURL.Notifications
-    | SourceInURL.X
-    | SourceInURL.Lens
-    | SourceInURL.Farcaster
-    | SourceInURL.Bsky;
-
 export type LoginFallbackSource =
     | SocialSource
     | Source.Article
@@ -635,6 +626,26 @@ export enum NotificationSourceType {
     X = 'x',
 }
 
+/** Behavior-based notification tabs. Values are the URL segments under /notifications/. */
+export enum NotificationTab {
+    All = 'all',
+    SystemAlerts = 'system-alerts',
+    Mentions = 'mentions',
+    Interactions = 'interactions',
+    Lens = 'lens',
+    Farcaster = 'farcaster',
+    /** Mapped for the future Trading tab; never routed to and excluded from All. */
+    Trading = 'trading',
+}
+
+/** Behavior categories a notification type can be sorted into. */
+export enum NotificationCategory {
+    SystemAlerts = 'system-alerts',
+    Mentions = 'mentions',
+    Interactions = 'interactions',
+    Trading = 'trading',
+}
+
 export enum NotificationType {
     Reaction = 'reaction',
     Comment = 'comment',
@@ -645,6 +656,7 @@ export enum NotificationType {
     Act = 'act',
     Tips = 'tips',
     Schedule = 'schedule',
+    LikeSwap = 'like',
     LikeMatters = 'like_matters',
     LikeMirror = 'like_mirror',
     LikeParagraph = 'like_paragraph',

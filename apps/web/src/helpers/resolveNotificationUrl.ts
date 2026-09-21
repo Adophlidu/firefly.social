@@ -1,9 +1,7 @@
-import type { NotificationSource } from '@dimensiondev/enums';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import type { NotificationTab } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-export function resolveNotificationUrl(source: NotificationSource) {
-    return urlcat(`/notifications/:source`, {
-        source: resolveSourceInUrl(source),
-    });
+export function resolveNotificationUrl(tab: NotificationTab) {
+    // Tab values are the URL segments under /notifications/.
+    return urlcat('/notifications/:source', { source: tab });
 }

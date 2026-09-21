@@ -39,6 +39,9 @@ msgstr "Fuente {0}"
 msgid "Refunded"
 msgstr "Reembolsado"
 
+msgid "Mentions"
+msgstr "Menciones"
+
 msgid "Volume"
 msgstr "Volumen"
 
@@ -750,6 +753,9 @@ msgstr "Minimizar"
 msgid "Trending"
 msgstr "Tendencias"
 
+msgid "<0>{userName}</0> quoted your <1>transaction</1>"
+msgstr "<0>{userName}</0> citó tu <1>transacción</1>"
+
 msgid "Commands"
 msgstr "Comandos"
 
@@ -1132,6 +1138,9 @@ msgstr "Este código QR ya no es válido. Por favor escanee uno nuevo para conti
 
 msgid "Failed to login profile by orb"
 msgstr "No se pudo iniciar sesión en el perfil con orb"
+
+msgid "System Alerts"
+msgstr "Alertas del sistema"
 
 msgid "This token cannot be hidden."
 msgstr "Este token no se puede ocultar."
@@ -1864,6 +1873,9 @@ msgstr "Beneficio/Pérdida"
 msgid "Go the Distance?"
 msgstr "¿Llegar hasta el final?"
 
+msgid "Interactions"
+msgstr "Interacciones"
+
 msgid "Total trade"
 msgstr "Total operado"
 
@@ -2256,6 +2268,9 @@ msgstr "Iniciar sesión vía Firefly App"
 
 msgid "to"
 msgstr "a"
+
+msgid "<0>{userName}</0> liked your <1>transaction</1>"
+msgstr "<0>{userName}</0> le gustó tu <1>transacción</1>"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "Tu sesión de X debe actualizarse. Por favor, <0>reconecta</0> antes del 15 de agosto."
@@ -3283,6 +3298,9 @@ msgstr "Artículo de Matters"
 msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "Selecciona hasta {MAX_MARKETS_COUNT_SELECTABLE} opciones"
 
+msgid "Trading"
+msgstr "Trading"
+
 msgid "Output truncated"
 msgstr "Salida truncada"
 
@@ -3599,6 +3617,10 @@ msgstr[1] "# segundos restantes"
 
 msgid "Your email address"
 msgstr "Tu dirección de correo electrónico"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Predictions Account."
+msgstr "Tienes <0>{0}</0> en recompensas enviadas a tu cuenta de predicciones."
 
 msgid "Checking wallet status..."
 msgstr "Comprobando el estado del monedero..."
@@ -4756,6 +4778,9 @@ msgstr "Ahora mismo"
 msgid "Game {0}"
 msgstr "Juego {0}"
 
+msgid "Firefly Rewards"
+msgstr "Recompensas de Firefly"
+
 msgid "The external reference price reported to Hyperliquid."
 msgstr "El precio de referencia externo reportado a Hyperliquid."
 
@@ -5743,10 +5768,6 @@ msgstr[1] "Ver # respuestas"
 
 msgid "Emoji"
 msgstr "Emoji"
-
-#. placeholder {0}: profiles.length - 1
-msgid "<0/> and <1>{0} others</1>"
-msgstr "<0/> y <1>{0} otros</1>"
 
 msgid "Token ${symbol} could not be found."
 msgstr "Token ${symbol} no encontrado."
@@ -6839,6 +6860,10 @@ msgstr "El nombre para mostrar no debe exceder {extra} caracteres"
 
 msgid "Exclusivity"
 msgstr "Exclusividad"
+
+#. placeholder {0}: profiles.length - 2
+msgid "<0/>, <1/> and <2>{0} others</2>"
+msgstr "<0/>, <1/> y <2>{0} más</2>"
 
 msgid "No darkweb transactions involved."
 msgstr "No hay transacciones darkweb involucradas."

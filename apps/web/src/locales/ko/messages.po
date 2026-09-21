@@ -38,6 +38,9 @@ msgstr "소스 {0}"
 msgid "Refunded"
 msgstr "환불됨"
 
+msgid "Mentions"
+msgstr "멘션"
+
 msgid "Volume"
 msgstr "거래량"
 
@@ -744,6 +747,9 @@ msgstr "최소화"
 msgid "Trending"
 msgstr "트렌딩"
 
+msgid "<0>{userName}</0> quoted your <1>transaction</1>"
+msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>를 인용했습니다"
+
 msgid "Commands"
 msgstr "명령어"
 
@@ -1124,6 +1130,9 @@ msgstr "이 QR 코드는 더 이상 유효하지 않습니다. 계속하려면 �
 
 msgid "Failed to login profile by orb"
 msgstr "Orb로 프로필 로그인에 실패했습니다"
+
+msgid "System Alerts"
+msgstr "시스템 알림"
 
 msgid "This token cannot be hidden."
 msgstr "이 토큰은 숨길 수 없습니다."
@@ -1853,6 +1862,9 @@ msgstr "익절/손절"
 msgid "Go the Distance?"
 msgstr "풀라운드 진행 여부?"
 
+msgid "Interactions"
+msgstr "상호작용"
+
 msgid "Total trade"
 msgstr "총 거래량"
 
@@ -2244,6 +2256,9 @@ msgstr "Firefly 앱으로 로그인"
 
 msgid "to"
 msgstr "에게"
+
+msgid "<0>{userName}</0> liked your <1>transaction</1>"
+msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>에 좋아요를 눌렀습니다"
 
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "X 세션을 새로고침해야 합니다. 8월 15일 전에 <0>다시 연결</0>해 주세요."
@@ -3262,6 +3277,9 @@ msgstr "Matters 아티클"
 msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "최대 {MAX_MARKETS_COUNT_SELECTABLE}개 옵션 선택"
 
+msgid "Trading"
+msgstr "트레이딩"
+
 msgid "Output truncated"
 msgstr "출력이 잘림"
 
@@ -3575,6 +3593,10 @@ msgstr[0] "# 초 남음"
 
 msgid "Your email address"
 msgstr "이메일 주소"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Predictions Account."
+msgstr "<0>{0}</0>의 보상이 예측 계정으로 전송되었습니다."
 
 msgid "Checking wallet status..."
 msgstr "지갑 상태 확인 중..."
@@ -4724,6 +4746,9 @@ msgstr "방금"
 msgid "Game {0}"
 msgstr "{0} 게임"
 
+msgid "Firefly Rewards"
+msgstr "Firefly 리워드"
+
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquid에 보고되는 외부 참조 가격입니다."
 
@@ -5706,10 +5731,6 @@ msgstr[0] "답글 #개 보기"
 
 msgid "Emoji"
 msgstr "이모지"
-
-#. placeholder {0}: profiles.length - 1
-msgid "<0/> and <1>{0} others</1>"
-msgstr "<0/> 및 <1>외 {0}명</1>"
 
 msgid "Token ${symbol} could not be found."
 msgstr "토큰 ${symbol}을(를) 찾을 수 없습니다."
@@ -6800,6 +6821,10 @@ msgstr "표시 이름은 {extra}자를 초과할 수 없습니다"
 
 msgid "Exclusivity"
 msgstr "독점성"
+
+#. placeholder {0}: profiles.length - 2
+msgid "<0/>, <1/> and <2>{0} others</2>"
+msgstr "<0/>, <1/> 외 <2>{0}</2>명"
 
 msgid "No darkweb transactions involved."
 msgstr "다크웹 거래가 관련되지 않았습니다."

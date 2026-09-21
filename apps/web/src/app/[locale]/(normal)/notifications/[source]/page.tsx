@@ -1,30 +1,32 @@
 'use client';
 
-import type { NotificationSource, SourceInURL } from '@dimensiondev/enums';
-import { Source } from '@dimensiondev/enums';
+import { NotificationTab } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { use } from 'react';
 
 import { FireflyNotifications } from '#/app/[locale]/(normal)/notifications/[source]/pages/FireflyNotifications.js';
 import { SocialNotifications } from '#/app/[locale]/(normal)/notifications/[source]/pages/SocialNotifications.js';
-import { resolveSource } from '#/helpers/resolveSource.js';
+import { resolveNotificationTabFromSegment } from '#/helpers/resolveNotificationTab.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 
-interface Props extends LayoutProps<{ source: SourceInURL }> {}
+interface Props extends LayoutProps<{ source: string }> {}
 
 export default function Page(props: Props) {
     const params = use(props.params);
-    const source = resolveSource(params.source) as NotificationSource;
     const syncing = useAsyncStatusAll();
 
     if (syncing) {
         return <Loading />;
     }
 
-    if (source === Source.Notifications) {
-        return <FireflyNotifications />;
+    const tab = resolveNotificationTabFromSegment(params.source);
+    // Unknown segments never render: the layout redirects or 404s them first.
+    if (!tab) return null;
+
+    if (tab === NotificationTab.Lens || tab === NotificationTab.Farcaster) {
+        return <SocialNotifications tab={tab} />;
     }
 
-    return <SocialNotifications source={source} />;
+    return <FireflyNotifications tab={tab} />;
 }

@@ -13,12 +13,12 @@ interface Props {
 export function ExtraProfiles({ profiles }: Props) {
     return (
         <Trans>
-            <ProfileLink profile={profiles[0]} /> and{' '}
+            <ProfileLink profile={profiles[0]} />, <ProfileLink profile={profiles[1]} /> and{' '}
             <UserListTippy
-                users={profiles.slice(1)}
+                users={profiles.slice(2)}
                 className="cursor-pointer underline hover:underline md:no-underline"
             >
-                {profiles.length - 1} others
+                {profiles.length - 2} others
             </UserListTippy>
         </Trans>
     );
