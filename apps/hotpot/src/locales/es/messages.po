@@ -13,9 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Open this activity in Firefly to repost and complete this task."
-msgstr "Abre esta actividad en Firefly para repostear y completar esta tarea."
-
 msgid "Redeem failed. Please try again."
 msgstr "Error al canjear. Inténtalo de nuevo."
 
@@ -27,9 +24,6 @@ msgstr "Los cupones solo son válidos en las sucursales de Haidilao en Marina Ba
 
 msgid "Staff Redeem"
 msgstr "Canje de personal"
-
-msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
-msgstr "Cita nuestra publicación del sorteo en X, menciona a Firefly y Orb, y compártela en más de 2 plataformas sociales."
 
 msgid "Scan in-store to redeem hotpot"
 msgstr "Escanea en la tienda para canjear el hotpot"
@@ -83,9 +77,6 @@ msgstr "SUCURSALES PARTICIPANTES :"
 
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Cada cuenta de Firefly obtiene una participación para un vale de SG${prizeAmount}. Las entradas duplicadas, automatizadas o fraudulentas serán descalificadas."
-
-msgid "Community"
-msgstr "Comunidad"
 
 msgid "Redeemed at"
 msgstr "Canjeado el"
@@ -141,9 +132,6 @@ msgstr "Completar →"
 
 msgid "Confirming…"
 msgstr "Confirmando…"
-
-msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
-msgstr "Comparte el sorteo en las redes sociales, sigue las cuentas oficiales y repostea la publicación del sorteo en X."
 
 msgid "Social"
 msgstr "Social"
@@ -206,6 +194,9 @@ msgstr "No se pudo iniciar la cámara. Inténtalo de nuevo."
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "EVENTO EXCLUSIVO DE TOKEN2049 SINGAPUR"
 
+msgid "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
+msgstr "Publica en X sobre este sorteo, menciona a Firefly y Orb, y pon al final el enlace a nuestra publicación del sorteo."
+
 msgid "Select store (required)"
 msgstr "Selecciona tienda (obligatorio)"
 
@@ -242,23 +233,20 @@ msgstr "Aviso legal del evento: la participación implica el consentimiento para
 msgid "Ready to redeem"
 msgstr "Listo para canjear"
 
-msgid "Repost the X giveaway post to complete your entry."
-msgstr "Repostea la publicación del sorteo en X para completar tu participación."
-
 msgid "Checking voucher…"
 msgstr "Comprobando vale…"
 
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Regístrate o inicia sesión con tu cuenta de Firefly para unirte al evento exclusivo presencial en Singapur."
 
+msgid "Post about the giveaway on X with a link to our giveaway post, and follow the official accounts."
+msgstr "Publica en X sobre el sorteo con un enlace a nuestra publicación del sorteo y sigue las cuentas oficiales."
+
 msgid "Draw participation rules"
 msgstr "Reglas de participación del sorteo"
 
 msgid "Log in"
 msgstr "Iniciar sesión"
-
-msgid "Repost This Giveaway"
-msgstr "Repostea este sorteo"
 
 msgid "CONTACT US"
 msgstr "CONTÁCTANOS"
@@ -283,9 +271,6 @@ msgstr "Código de vale no válido"
 
 msgid "READY"
 msgstr "LISTO"
-
-msgid "The giveaway post is not available yet. Please try again later."
-msgstr "La publicación del sorteo aún no está disponible. Inténtalo de nuevo más tarde."
 
 msgid "COMPLETED"
 msgstr "COMPLETADO"

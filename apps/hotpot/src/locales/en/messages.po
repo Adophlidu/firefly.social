@@ -13,9 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Open this activity in Firefly to repost and complete this task."
-msgstr "Open this activity in Firefly to repost and complete this task."
-
 msgid "Redeem failed. Please try again."
 msgstr "Redeem failed. Please try again."
 
@@ -27,9 +24,6 @@ msgstr "Vouchers are valid only at the Marina Bay Sands, Bugis+, and Marina Squa
 
 msgid "Staff Redeem"
 msgstr "Staff Redeem"
-
-msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
-msgstr "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
 
 msgid "Scan in-store to redeem hotpot"
 msgstr "Scan in-store to redeem hotpot"
@@ -83,9 +77,6 @@ msgstr "APPLICABLE STORE LOCATIONS :"
 
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
-
-msgid "Community"
-msgstr "Community"
 
 msgid "Redeemed at"
 msgstr "Redeemed at"
@@ -141,9 +132,6 @@ msgstr "Complete it →"
 
 msgid "Confirming…"
 msgstr "Confirming…"
-
-msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
-msgstr "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
 
 msgid "Social"
 msgstr "Social"
@@ -206,6 +194,9 @@ msgstr "Could not start the camera. Please try again."
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 
+msgid "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
+msgstr "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
+
 msgid "Select store (required)"
 msgstr "Select store (required)"
 
@@ -242,23 +233,20 @@ msgstr "Event disclaimer: participation constitutes consent for Mask Network to 
 msgid "Ready to redeem"
 msgstr "Ready to redeem"
 
-msgid "Repost the X giveaway post to complete your entry."
-msgstr "Repost the X giveaway post to complete your entry."
-
 msgid "Checking voucher…"
 msgstr "Checking voucher…"
 
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 
+msgid "Post about the giveaway on X with a link to our giveaway post, and follow the official accounts."
+msgstr "Post about the giveaway on X with a link to our giveaway post, and follow the official accounts."
+
 msgid "Draw participation rules"
 msgstr "Draw participation rules"
 
 msgid "Log in"
 msgstr "Log in"
-
-msgid "Repost This Giveaway"
-msgstr "Repost This Giveaway"
 
 msgid "CONTACT US"
 msgstr "CONTACT US"
@@ -283,9 +271,6 @@ msgstr "Invalid Voucher Code"
 
 msgid "READY"
 msgstr "READY"
-
-msgid "The giveaway post is not available yet. Please try again later."
-msgstr "The giveaway post is not available yet. Please try again later."
 
 msgid "COMPLETED"
 msgstr "COMPLETED"

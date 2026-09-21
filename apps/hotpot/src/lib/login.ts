@@ -19,7 +19,7 @@ function isEmbedded(): boolean {
  * True when this page is the top-level page of the Firefly app WebView (Android / iOS). An
  * iframe inside that WebView still talks to the web host through the iframe bridge.
  */
-export function isNative(): boolean {
+function isNative(): boolean {
     return !isEmbedded() && nativeBridgeProvider.supported;
 }
 
@@ -152,30 +152,32 @@ function composeSucceeded(result: Record<string, string | null> | void): boolean
 }
 
 /**
- * Open Firefly Compose when embedded. For quote/reply, pass `type` + `tweetId` so the host
- * uses the bound X session against that status. Resolves `true` only when the host reports a
- * published post id — closing the modal without posting returns `false`. Outside an iframe,
- * opens `fallbackUrl` and returns `false` (success cannot be verified). The Firefly app has no
- * quote method; use `requestOpenTwitterPost` there.
+ * Open Firefly Compose with `text` as a plain post (no quote or reply: the Firefly app has no
+ * such method, so any link to a post goes in `text`). Embedded, resolves `true` only when the
+ * host reports a published post id — closing the modal without posting returns `false`. In the
+ * Firefly app the compose screen is a hand-off that reports no result, so this resolves `true`
+ * as soon as it opens. Otherwise opens `fallbackUrl` and returns `false` (success cannot be
+ * verified).
  */
-export async function requestCompose(
-    text: string,
-    fallbackUrl: string,
-    options?: { type?: 'compose' | 'quote' | 'reply'; tweetId?: string },
-): Promise<boolean> {
+export async function requestCompose(text: string, fallbackUrl: string): Promise<boolean> {
     if (isEmbedded()) {
         try {
             // COMPOSE is request-only by default; await the host so dismiss ≠ success.
             const result = await iframeBridgeProvider.request(
                 IframeBridgeMethod.COMPOSE,
-                {
-                    text,
-                    type: options?.type,
-                    tweetId: options?.tweetId,
-                },
+                { text },
                 { awaitResponse: true, timeoutMs: INTERACTIVE_REQUEST_TIMEOUT_MS },
             );
             return composeSucceeded(result);
+        } catch {
+            return false;
+        }
+    }
+
+    if (isNative()) {
+        try {
+            await nativeBridgeProvider.request(SupportedMethod.COMPOSE, { text });
+            return true;
         } catch {
             return false;
         }
@@ -238,39 +240,4 @@ export async function requestFollowTwitter(handle: string, profileId?: string): 
         'noopener,noreferrer',
     );
     return false;
-}
-
-/**
- * Firefly app only: open an X post in the app and leave the action (share, repost) to the user.
- * Resolves `true` once the post is opened; nothing the user does there is verified. Needs an X
- * session in the app: when signed out it prompts the X sign-in and resolves `false`. An app build
- * that cannot report X login state is let through, as for Follow.
- */
-export async function requestOpenTwitterPost(tweetId: string): Promise<boolean> {
-    try {
-        if ((await isTwitterLoggedIn()) === false) {
-            void requestTwitterLogin();
-            return false;
-        }
-
-        // Not the x.com link: the iOS host's `openUrl` drops x.com status routes silently, while both
-        // hosts open a Firefly post link on the in-app post detail.
-        await nativeBridgeProvider.request(SupportedMethod.OPEN_URL, {
-            url: `${SITE_URL_OFFICIAL}/post/${SourceInURL.Twitter}/${tweetId}`,
-        });
-        return true;
-    } catch {
-        return false;
-    }
-}
-
-/**
- * Repost through the host; only an explicit success can advance the quest. In the Firefly app
- * this opens the post for the user to repost themselves and is not verified.
- */
-export async function requestRepostTwitter(tweetId: string): Promise<boolean> {
-    if (isNative()) return requestOpenTwitterPost(tweetId);
-
-    const result = await iframeBridgeProvider.request(IframeBridgeMethod.REPOST_TWITTER, { tweetId });
-    return result?.reposted === true;
 }

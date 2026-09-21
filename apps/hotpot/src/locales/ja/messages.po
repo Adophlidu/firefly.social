@@ -13,9 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Open this activity in Firefly to repost and complete this task."
-msgstr "Fireflyでこのイベントを開き、リポストしてタスクを完了してください。"
-
 msgid "Redeem failed. Please try again."
 msgstr "引き換えに失敗しました。もう一度お試しください。"
 
@@ -27,9 +24,6 @@ msgstr "クーポンはシンガポールの Marina Bay Sands、Bugis+、Marina 
 
 msgid "Staff Redeem"
 msgstr "店舗引き換え"
-
-msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
-msgstr "X のプレゼント投稿を引用し、Firefly と Orb をメンションして、2つ以上のSNSにも投稿してください。"
 
 msgid "Scan in-store to redeem hotpot"
 msgstr "店舗でQRコードを提示してホットポットを利用"
@@ -83,9 +77,6 @@ msgstr "対象店舗："
 
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Firefly アカウントごとに SG${prizeAmount} バウチャー抽選への参加資格が 1 回付与されます。重複・自動・不正な応募は失格となります。"
-
-msgid "Community"
-msgstr "コミュニティ"
 
 msgid "Redeemed at"
 msgstr "引き換え日時"
@@ -141,9 +132,6 @@ msgstr "今すぐ完了 →"
 
 msgid "Confirming…"
 msgstr "確認中…"
-
-msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
-msgstr "SNSで抽選イベントをシェアし、公式アカウントをフォローして、Xの抽選投稿をリポストしてください。"
 
 msgid "Social"
 msgstr "ソーシャル"
@@ -206,6 +194,9 @@ msgstr "カメラを起動できませんでした。もう一度お試しくだ
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 シンガポール限定イベント"
 
+msgid "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
+msgstr "このプレゼント企画について X に投稿し、Firefly と Orb をメンションして、末尾にプレゼント企画の投稿リンクを載せてください。"
+
 msgid "Select store (required)"
 msgstr "店舗を選択（必須）"
 
@@ -242,23 +233,20 @@ msgstr "イベントに関する免責事項：本イベントへの参加は、
 msgid "Ready to redeem"
 msgstr "利用可能"
 
-msgid "Repost the X giveaway post to complete your entry."
-msgstr "Xの抽選投稿をリポストして応募を完了してください。"
-
 msgid "Checking voucher…"
 msgstr "バウチャーを確認中…"
 
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Firefly アカウントで登録またはログインして、シンガポールの限定オフラインイベントに参加しよう。"
 
+msgid "Post about the giveaway on X with a link to our giveaway post, and follow the official accounts."
+msgstr "プレゼント企画について、企画投稿へのリンクを添えて X に投稿し、公式アカウントをフォローしてください。"
+
 msgid "Draw participation rules"
 msgstr "抽選参加ルール"
 
 msgid "Log in"
 msgstr "ログイン"
-
-msgid "Repost This Giveaway"
-msgstr "この抽選投稿をリポスト"
 
 msgid "CONTACT US"
 msgstr "お問い合わせ"
@@ -283,9 +271,6 @@ msgstr "無効なバウチャーコード"
 
 msgid "READY"
 msgstr "準備完了"
-
-msgid "The giveaway post is not available yet. Please try again later."
-msgstr "抽選投稿はまだ利用できません。しばらくしてからもう一度お試しください。"
 
 msgid "COMPLETED"
 msgstr "完了"

@@ -27,7 +27,7 @@ import {
     waitForEmbeddedTwitterLogin,
 } from '#/lib/login.js';
 
-const TASK_ORDER: TaskName[] = ['share_event', 'follow_users', 'submit_entry'];
+const TASK_ORDER: TaskName[] = ['share_event', 'follow_users'];
 
 interface HotpotDataValue {
     activity: HotpotActivity | null;
@@ -235,7 +235,7 @@ export function HotpotDataProvider({ children }: PropsWithChildren) {
         }
 
         const claimed = me.claimed_task_count ?? 0;
-        const total = me.total_task_count ?? 3;
+        const total = me.total_task_count ?? TASK_ORDER.length;
         if (claimed < total || total <= 0) return;
 
         autoVerifiedRef.current = true;

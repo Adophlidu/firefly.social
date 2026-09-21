@@ -13,9 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Open this activity in Firefly to repost and complete this task."
-msgstr "请在 Firefly 中打开此活动，转发推文并完成任务。"
-
 msgid "Redeem failed. Please try again."
 msgstr "核销失败，请重试。"
 
@@ -27,9 +24,6 @@ msgstr "代金券仅适用于新加坡 Marina Bay Sands、Bugis+、Marina Square
 
 msgid "Staff Redeem"
 msgstr "店员核销"
-
-msgid "Quote our X giveaway post, mention Firefly & Orb, and cross-post to 2+ social platforms."
-msgstr "引用我们的 X 抽奖推文，提及 Firefly 和 Orb，并同步发布至 2 个以上社交平台。"
 
 msgid "Scan in-store to redeem hotpot"
 msgstr "门店扫码核销吃火锅"
@@ -83,9 +77,6 @@ msgstr "适用门店："
 
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "每个 Firefly 账户可获得一次 SG${prizeAmount} 代金券抽奖资格。重复、自动化或欺诈性报名将被取消资格。"
-
-msgid "Community"
-msgstr "社区"
 
 msgid "Redeemed at"
 msgstr "核销时间"
@@ -141,9 +132,6 @@ msgstr "去完成 →"
 
 msgid "Confirming…"
 msgstr "确认中…"
-
-msgid "Share the giveaway on social platforms, follow the official accounts, and repost the X giveaway post."
-msgstr "在社交平台分享抽奖活动，关注官方账号，并转发 X 抽奖推文。"
 
 msgid "Social"
 msgstr "社交"
@@ -206,6 +194,9 @@ msgstr "无法启动相机，请重试。"
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 新加坡专属活动"
 
+msgid "Post about this giveaway on X, mention Firefly & Orb, and put a link to our giveaway post at the bottom."
+msgstr "在 X 上发布一条关于本次抽奖的推文，提及 Firefly 和 Orb，并在底部附上我们抽奖推文的链接。"
+
 msgid "Select store (required)"
 msgstr "选择门店（必选）"
 
@@ -242,23 +233,20 @@ msgstr "活动声明: 参与本活动即表示同意 Mask Network 引用或转�
 msgid "Ready to redeem"
 msgstr "可核销"
 
-msgid "Repost the X giveaway post to complete your entry."
-msgstr "转发 X 抽奖推文，完成参与任务。"
-
 msgid "Checking voucher…"
 msgstr "正在查询核销码…"
 
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "注册或登录你的Firefly账号报名参与新加坡线下专属活动。"
 
+msgid "Post about the giveaway on X with a link to our giveaway post, and follow the official accounts."
+msgstr "在 X 上发布一条附有我们抽奖推文链接的推文，并关注官方账号。"
+
 msgid "Draw participation rules"
 msgstr "抽奖参与细则"
 
 msgid "Log in"
 msgstr "登录"
-
-msgid "Repost This Giveaway"
-msgstr "转发本次抽奖"
 
 msgid "CONTACT US"
 msgstr "联系我们"
@@ -283,9 +271,6 @@ msgstr "无效的兑换码"
 
 msgid "READY"
 msgstr "已就绪"
-
-msgid "The giveaway post is not available yet. Please try again later."
-msgstr "抽奖推文暂不可用，请稍后重试。"
 
 msgid "COMPLETED"
 msgstr "已完成"

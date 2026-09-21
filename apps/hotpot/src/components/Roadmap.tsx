@@ -32,7 +32,7 @@ export const Roadmap = memo(function Roadmap() {
     const status = me?.status;
     const current = activeStep(status, isActivityEnded);
     const claimed = me?.claimed_task_count ?? 0;
-    const total = me?.total_task_count ?? 3;
+    const total = me?.total_task_count ?? 2;
     const allQuestsDone = claimed >= total && total > 0;
     const prizeAmount = activity?.default_prize_amount ?? 50;
     const registered =
@@ -167,8 +167,8 @@ export const Roadmap = memo(function Roadmap() {
                         )}
                     >
                         <Trans>
-                            Share the giveaway on social platforms, follow the official accounts, and repost the X
-                            giveaway post.
+                            Post about the giveaway on X with a link to our giveaway post, and follow the official
+                            accounts.
                         </Trans>
                     </p>
                 </div>

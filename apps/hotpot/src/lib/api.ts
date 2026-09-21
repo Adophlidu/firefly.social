@@ -11,7 +11,7 @@ export type ActivityStatus = 'upcoming' | 'ongoing' | 'ended';
 export type MeStatus = 'not_registered' | 'registered' | 'eligible' | 'won' | 'ended';
 export type TaskStatus = 'in_progress' | 'completed' | 'claimed' | null;
 export type HotpotShop = 'Sands' | 'Square' | 'Bugis';
-export type TaskName = 'share_event' | 'follow_users' | 'submit_entry';
+export type TaskName = 'share_event' | 'follow_users';
 
 export interface HotpotActivity {
     name: string;
@@ -71,14 +71,6 @@ export interface ShareCondition {
     min_platforms?: number;
 }
 
-export interface SubmitCondition {
-    id: string;
-    type: 'submit_entry';
-    score: number;
-    tweet_id: string;
-    require_profile_link?: boolean;
-}
-
 export interface HotpotTask {
     id: number;
     taskName: TaskName | string;
@@ -91,7 +83,7 @@ export interface HotpotTask {
     };
     config?: {
         validator: 'client' | 'backend' | string;
-        conditions: Array<FollowCondition | ShareCondition | SubmitCondition | Record<string, unknown>>;
+        conditions: Array<FollowCondition | ShareCondition | Record<string, unknown>>;
     };
 }
 

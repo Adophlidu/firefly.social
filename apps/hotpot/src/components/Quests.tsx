@@ -6,15 +6,8 @@ import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
-import type { FollowCondition, HotpotTask, ShareCondition, SubmitCondition, TaskName } from '#/lib/api.js';
-import {
-    hasBridgeHost,
-    isNative,
-    requestCompose,
-    requestFollowTwitter,
-    requestOpenTwitterPost,
-    requestRepostTwitter,
-} from '#/lib/login.js';
+import type { FollowCondition, HotpotTask, ShareCondition, TaskName } from '#/lib/api.js';
+import { requestCompose, requestFollowTwitter } from '#/lib/login.js';
 
 // Real X handles: a bare `@Firefly` / `@Orb` links to unrelated accounts on X.
 const SHARE_COMPOSE_TEXT =
@@ -96,24 +89,6 @@ function SunIcon() {
     );
 }
 
-function ChatIcon() {
-    return (
-        <svg
-            fill="none"
-            height="17"
-            viewBox="-1 0 19 19"
-            width="17"
-            stroke="white"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.4"
-        >
-            <path d="M6.3 16.2c3.3 1.7 7.3.7 9.5-2.3s1.4-7.1-1.2-9.7-8.1-3-11.1-.8S.4 9.7 2.1 13l-1.7 4.9 5.9-1.7Z" />
-            <path d="M8.3 5.5v3.4M8.3 11.1h.008" />
-        </svg>
-    );
-}
-
 const TASK_META: Record<
     TaskName,
     {
@@ -131,7 +106,10 @@ const TASK_META: Record<
         badge: <Trans>Social</Trans>,
         badgeClass: 'bg-red-100 text-red-700',
         description: (
-            <Trans>Quote our X giveaway post, mention Firefly &amp; Orb, and cross-post to 2+ social platforms.</Trans>
+            <Trans>
+                Post about this giveaway on X, mention Firefly &amp; Orb, and put a link to our giveaway post at the
+                bottom.
+            </Trans>
         ),
         icon: <XIcon />,
         iconClass: 'bg-black',
@@ -147,18 +125,9 @@ const TASK_META: Record<
         iconClass: 'bg-brand-purple',
         buttonClass: 'bg-[#16af4f]',
     },
-    submit_entry: {
-        title: <Trans>Repost This Giveaway</Trans>,
-        badge: <Trans>Community</Trans>,
-        badgeClass: 'bg-amber-100 text-amber-800',
-        description: <Trans>Repost the X giveaway post to complete your entry.</Trans>,
-        icon: <ChatIcon />,
-        iconClass: 'bg-brand-orange',
-        buttonClass: 'bg-[#e57f40]',
-    },
 };
 
-const TASK_ORDER: TaskName[] = ['share_event', 'follow_users', 'submit_entry'];
+const TASK_ORDER: TaskName[] = ['share_event', 'follow_users'];
 
 function findTask(tasks: HotpotTask[], name: TaskName) {
     return tasks.find((task) => task.taskName === name);
@@ -175,14 +144,9 @@ function tweetPermalink(tweetId: string) {
 
 async function openShare(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as ShareCondition | undefined;
-    const tweetId = resolveGiveawayTweetId(condition?.tweet_id);
-    // The Firefly app has no quote method: open the post and let the user share it themselves.
-    if (isNative()) return requestOpenTwitterPost(tweetId);
-
-    const permalink = tweetPermalink(tweetId);
-    const text = `${SHARE_COMPOSE_TEXT}\n${permalink}`;
-    const fallback = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(permalink)}`;
-    return requestCompose(text, fallback, { type: 'quote', tweetId });
+    // The giveaway link goes last: neither host can quote a post, so the link is what points at it.
+    const text = `${SHARE_COMPOSE_TEXT}\n${tweetPermalink(resolveGiveawayTweetId(condition?.tweet_id))}`;
+    return requestCompose(text, `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`);
 }
 
 async function openFollow(task: HotpotTask | undefined) {
@@ -248,34 +212,10 @@ function QuestRow({
 
             if (!(await onStart())) return;
 
-            let tweetId: string | undefined;
-            if (taskName === 'submit_entry') {
-                const condition = task?.config?.conditions?.find((item) => item.type === 'submit_entry') as
-                    | SubmitCondition
-                    | undefined;
-                tweetId = condition?.tweet_id;
-                if (typeof tweetId !== 'string' || !/^[1-9]\d{0,19}$/.test(tweetId)) {
-                    setError(<Trans>The giveaway post is not available yet. Please try again later.</Trans>);
-                    return;
-                }
-                if (!hasBridgeHost()) {
-                    setError(<Trans>Open this activity in Firefly to repost and complete this task.</Trans>);
-                    return;
-                }
-            }
+            const ok = taskName === 'share_event' ? await openShare(task) : await openFollow(task);
 
-            const ok = tweetId
-                ? await requestRepostTwitter(tweetId)
-                : taskName === 'share_event'
-                  ? await openShare(task)
-                  : await openFollow(task);
-
-            if (ok) {
-                if (!(await onComplete())) {
-                    setError(<Trans>Could not update task progress. Please try again.</Trans>);
-                }
-            } else if (taskName === 'submit_entry') {
-                setError(<Trans>Sign in to X and try again.</Trans>);
+            if (ok && !(await onComplete())) {
+                setError(<Trans>Could not update task progress. Please try again.</Trans>);
             }
         } catch {
             setError(<Trans>Could not complete this task. Please try again.</Trans>);
@@ -364,7 +304,7 @@ export const Quests = memo(function Quests() {
     const claimedClientRef = useRef<Partial<Record<TaskName, boolean>>>({});
 
     const claimedCount = me?.claimed_task_count ?? tasks.filter((task) => task.status === 'claimed').length;
-    const totalCount = me?.total_task_count ?? 3;
+    const totalCount = me?.total_task_count ?? TASK_ORDER.length;
     const progressPct = totalCount > 0 ? Math.round((claimedCount / totalCount) * 100) : 0;
     const prizeAmount = activity?.default_prize_amount ?? 50;
     const registered = Boolean(me?.registered);
@@ -398,7 +338,6 @@ export const Quests = memo(function Quests() {
         await claimAllClientReady({
             share_event: true,
             follow_users: true,
-            submit_entry: true,
         });
         await refresh({ silent: true });
     };
