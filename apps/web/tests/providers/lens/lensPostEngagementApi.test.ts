@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { PageSize } from '#/providers/lens/lensEnums.js';
+import { PageSize, PostReactionType } from '#/providers/lens/lensEnums.js';
 import { fetchLensPostReactions, fetchLensWhoReferencedPost } from '#/providers/lens/lensPostEngagementApi.js';
 
 const mocks = vi.hoisted(() => ({
@@ -45,7 +45,7 @@ describe('lensPostEngagementApi', () => {
                 cursor: 'current-page',
                 pageSize: PageSize.Fifty,
                 post: 'post-1',
-                filter: { anyOf: ['UPVOTE'] },
+                filter: { anyOf: [PostReactionType.Upvote] },
             }),
         ).resolves.toBe(page);
 
@@ -58,7 +58,7 @@ describe('lensPostEngagementApi', () => {
                 cursor: 'current-page',
                 pageSize: 'FIFTY',
                 post: 'post-1',
-                filter: { anyOf: ['UPVOTE'] },
+                filter: { anyOf: [PostReactionType.Upvote] },
             },
         });
     });
@@ -97,7 +97,7 @@ describe('lensPostEngagementApi', () => {
             fetchLensPostReactions({
                 pageSize: PageSize.Fifty,
                 post: 'post-1',
-                filter: { anyOf: ['UPVOTE'] },
+                filter: { anyOf: [PostReactionType.Upvote] },
             }),
         ).rejects.toThrow('Invalid post request');
     });

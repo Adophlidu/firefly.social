@@ -1,11 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { AccountsOrderBy, PageSize } from '#/providers/lens/lensEnums.js';
+import { AccountsOrderBy, ManagedAccountsVisibility, PageSize } from '#/providers/lens/lensEnums.js';
 import {
     fetchLensAccount,
+    fetchLensAccountRecommendations,
     fetchLensAccounts,
+    fetchLensAccountsAvailable,
     fetchLensAccountsBulk,
     fetchLensAccountWithStats,
+    fetchLensFollowers,
+    fetchLensFollowersYouKnow,
+    fetchLensFollowing,
 } from '#/providers/lens/lensProfileApi.js';
 
 const mocks = vi.hoisted(() => ({
@@ -92,6 +97,90 @@ describe('lensProfileApi', () => {
                 filter: { searchBy: { localNameQuery: 'alice' } },
             },
         });
+    });
+
+    it('fetches followers and following with direct Lens requests', async () => {
+        const followers = { items: [{ follower: { address: '0x1234' } }], pageInfo: { next: 'followers-next' } };
+        const following = { items: [{ following: { address: '0x5678' } }], pageInfo: { next: 'following-next' } };
+        mocks.getSessionFromStorage.mockReturnValue(null);
+        mocks.fetchJson.mockResolvedValueOnce({ data: { followers } }).mockResolvedValueOnce({ data: { following } });
+
+        await expect(
+            fetchLensFollowers({ account: '0x1234', pageSize: PageSize.Fifty, cursor: 'followers-cursor' }),
+        ).resolves.toBe(followers);
+        expect(getRequest().body).toMatchObject({
+            operationName: 'FireflyLensFollowers',
+            variables: {
+                request: { account: '0x1234', pageSize: 'FIFTY', cursor: 'followers-cursor' },
+            },
+        });
+
+        await expect(fetchLensFollowing({ account: '0x1234', pageSize: PageSize.Fifty })).resolves.toBe(following);
+        expect(getRequest().body).toMatchObject({
+            operationName: 'FireflyLensFollowing',
+            variables: { request: { account: '0x1234', pageSize: 'FIFTY' } },
+        });
+    });
+
+    it('fetches mutual followers and recommendations with their resolver variables', async () => {
+        const mutual = { items: [{ follower: { address: '0x1234' } }], pageInfo: { next: null } };
+        const recommendations = { items: [{ address: '0x5678' }], pageInfo: { next: null } };
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token' });
+        mocks.fetchJson
+            .mockResolvedValueOnce({ data: { followersYouKnow: mutual } })
+            .mockResolvedValueOnce({ data: { mlAccountRecommendations: recommendations } });
+
+        await expect(
+            fetchLensFollowersYouKnow({
+                observer: '0x1111',
+                target: '0x2222',
+                pageSize: PageSize.Fifty,
+            }),
+        ).resolves.toBe(mutual);
+        expect(getRequest().body).toMatchObject({
+            operationName: 'FireflyLensFollowersYouKnow',
+            variables: { request: { observer: '0x1111', target: '0x2222', pageSize: 'FIFTY' } },
+        });
+        expect(getRequest().init.headers).toEqual({ 'X-Access-Token': 'lens-access-token' });
+
+        await expect(fetchLensAccountRecommendations({ account: '0x1111', pageSize: PageSize.Fifty })).resolves.toBe(
+            recommendations,
+        );
+        expect(getRequest().body.operationName).toBe('FireflyLensAccountRecommendations');
+        expect(getRequest().body.variables).toMatchObject({
+            request: { account: '0x1111', pageSize: 'FIFTY' },
+        });
+    });
+
+    it('fetches managed and owned accounts with direct inline fragments', async () => {
+        const accounts = {
+            items: [{ __typename: 'AccountManaged', account: { address: '0x1234' } }],
+            pageInfo: { next: null },
+        };
+        mocks.getSessionFromStorage.mockReturnValue(null);
+        mocks.fetchJson.mockResolvedValue({ data: { accountsAvailable: accounts } });
+
+        await expect(
+            fetchLensAccountsAvailable({
+                managedBy: '0xabcd',
+                includeOwned: true,
+                hiddenFilter: ManagedAccountsVisibility.All,
+                pageSize: PageSize.Fifty,
+            }),
+        ).resolves.toBe(accounts);
+
+        const { body } = getRequest();
+        expect(body.operationName).toBe('FireflyLensAccountsAvailable');
+        expect(body.variables).toMatchObject({
+            request: {
+                managedBy: '0xabcd',
+                includeOwned: true,
+                hiddenFilter: ManagedAccountsVisibility.All,
+                pageSize: 'FIFTY',
+            },
+        });
+        expect(body.query).toContain('... on AccountManaged');
+        expect(body.query).toContain('... on AccountOwned');
     });
 
     it('fetches profile and graph stats in one direct request', async () => {

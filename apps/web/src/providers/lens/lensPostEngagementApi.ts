@@ -1,7 +1,7 @@
 import type { Account } from '@lens-protocol/client';
 
 import { LENS_PRO_GROUP_ID } from '#/constants/lens.js';
-import type { PageSize } from '#/providers/lens/lensEnums.js';
+import type { PageSize, PostReactionType } from '#/providers/lens/lensEnums.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 import { LENS_PROFILE_FRAGMENT } from '#/providers/lens/lensProfileApi.js';
 
@@ -44,7 +44,7 @@ interface LensPostReactionsRequest {
     pageSize: PageSize;
     post: string;
     filter: {
-        anyOf: ['UPVOTE'];
+        anyOf: [PostReactionType.Upvote];
     };
 }
 

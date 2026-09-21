@@ -9,15 +9,13 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { fetchAccountRecommendations, fetchAccounts } from '@lens-protocol/client/actions';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
-import { getLensClient } from '#/providers/lens/getLensClient.js';
 import { AccountsOrderBy, PageSize } from '#/providers/lens/lensEnums.js';
+import { fetchLensAccountRecommendations, fetchLensAccounts } from '#/providers/lens/lensProfileApi.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 // Lens cursors are signed per resolver: a cursor issued by `fetchAccounts` is
@@ -42,14 +40,12 @@ export async function getLensSuggestedFollows(indicator?: PageIndicator): Promis
         session && (!cursor || fromRecommendations)
             ? await runInSafeAsync(
                   () =>
-                      ensureLensResult(
-                          fetchAccountRecommendations(getLensClient(), {
-                              // `lens-recs:` alone would strip to an empty string — send no cursor instead.
-                              cursor: recommendationsCursor || undefined,
-                              pageSize: PageSize.Fifty,
-                              account: safeEvmAddress(session.profileId),
-                          }),
-                      ),
+                      fetchLensAccountRecommendations({
+                          // `lens-recs:` alone would strip to an empty string — send no cursor instead.
+                          cursor: recommendationsCursor || undefined,
+                          pageSize: PageSize.Fifty,
+                          account: safeEvmAddress(session.profileId),
+                      }),
                   {
                       onError: (error) => {
                           // Lens' ML Spanner instance is gone upstream: every recommendations call fails
@@ -74,13 +70,11 @@ export async function getLensSuggestedFollows(indicator?: PageIndicator): Promis
 
     const result =
         recommended ??
-        (await ensureLensResult(
-            fetchAccounts(getLensClient(), {
-                cursor,
-                pageSize: PageSize.Fifty,
-                orderBy: AccountsOrderBy.AccountScore,
-            }),
-        ));
+        (await fetchLensAccounts({
+            cursor,
+            pageSize: PageSize.Fifty,
+            orderBy: AccountsOrderBy.AccountScore,
+        }));
 
     return createPageable(
         result?.items.map(formatLensProfileV3) || EMPTY_LIST,

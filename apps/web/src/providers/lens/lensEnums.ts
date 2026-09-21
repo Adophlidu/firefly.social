@@ -14,3 +14,14 @@ export enum GroupsOrderBy {
     OldestFirst = 'OLDEST_FIRST',
     Alphabetical = 'ALPHABETICAL',
 }
+
+export enum ManagedAccountsVisibility {
+    NoneHidden = 'NONE_HIDDEN',
+    HiddenOnly = 'HIDDEN_ONLY',
+    All = 'ALL',
+}
+
+export enum PostReactionType {
+    Upvote = 'UPVOTE',
+    Downvote = 'DOWNVOTE',
+}

@@ -2,7 +2,7 @@ import { createIndicator, createNextIndicator, createPageable, type PageIndicato
 
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
-import { PageSize } from '#/providers/lens/lensEnums.js';
+import { PageSize, PostReactionType } from '#/providers/lens/lensEnums.js';
 import { fetchLensPostReactions } from '#/providers/lens/lensPostEngagementApi.js';
 
 export async function getLensLikeReactors(postId: string, indicator?: PageIndicator) {
@@ -11,7 +11,7 @@ export async function getLensLikeReactors(postId: string, indicator?: PageIndica
         pageSize: PageSize.Fifty,
         post: postId,
         filter: {
-            anyOf: ['UPVOTE'],
+            anyOf: [PostReactionType.Upvote],
         },
     });
     if (!result) throw new Error('No one likes this post yet.');

@@ -1,3 +1,4 @@
+import { PostReactionType } from '#/providers/lens/lensEnums.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 
 const LENS_ADD_REACTION_MUTATION = `
@@ -48,7 +49,7 @@ interface LensReactionResult {
 
 interface LensReactionRequest {
     post: string;
-    reaction: 'UPVOTE';
+    reaction: PostReactionType.Upvote;
 }
 
 interface LensBookmarkRequest {
@@ -69,7 +70,7 @@ export async function addLensPostReaction(postId: string, signal?: AbortSignal):
     const { value } = await queryLensGraphQL<{ value: LensReactionResult | null }, { request: LensReactionRequest }>(
         'FireflyLensAddReaction',
         LENS_ADD_REACTION_MUTATION,
-        { request: { post: postId, reaction: 'UPVOTE' } },
+        { request: { post: postId, reaction: PostReactionType.Upvote } },
         signal,
     );
     ensureLensReactionSucceeded(value);
@@ -79,7 +80,7 @@ export async function undoLensPostReaction(postId: string, signal?: AbortSignal)
     const { value } = await queryLensGraphQL<{ value: LensReactionResult | null }, { request: LensReactionRequest }>(
         'FireflyLensUndoReaction',
         LENS_UNDO_REACTION_MUTATION,
-        { request: { post: postId, reaction: 'UPVOTE' } },
+        { request: { post: postId, reaction: PostReactionType.Upvote } },
         signal,
     );
     ensureLensReactionSucceeded(value);

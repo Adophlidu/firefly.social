@@ -2,19 +2,13 @@ import { createIndicator } from '@dimensiondev/utils/pageable';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
-    fetchAccountRecommendations: vi.fn(),
-    fetchAccounts: vi.fn(),
-    ensureLensResult: vi.fn(),
+    fetchLensAccountRecommendations: vi.fn(),
+    fetchLensAccounts: vi.fn(),
     getSessionFromStorage: vi.fn(),
-    getLensClient: vi.fn(),
     formatLensProfileV3: vi.fn(),
     captureException: vi.fn(),
 }));
 
-vi.mock('@lens-protocol/client/actions', () => ({
-    fetchAccountRecommendations: mocks.fetchAccountRecommendations,
-    fetchAccounts: mocks.fetchAccounts,
-}));
 vi.mock('@dimensiondev/exception-tracker', () => ({
     captureException: mocks.captureException,
     ExceptionId: { RUNTIME_ERROR: 'RUNTIME_ERROR' },
@@ -22,11 +16,9 @@ vi.mock('@dimensiondev/exception-tracker', () => ({
 vi.mock('#/helpers/getSessionFromStorage.js', () => ({
     getSessionFromStorage: mocks.getSessionFromStorage,
 }));
-vi.mock('#/providers/lens/getLensClient.js', () => ({
-    getLensClient: mocks.getLensClient,
-}));
-vi.mock('#/providers/lens/ensureLensResult.js', () => ({
-    ensureLensResult: mocks.ensureLensResult,
+vi.mock('#/providers/lens/lensProfileApi.js', () => ({
+    fetchLensAccountRecommendations: mocks.fetchLensAccountRecommendations,
+    fetchLensAccounts: mocks.fetchLensAccounts,
 }));
 vi.mock('#/providers/lens/formatLensProfile.js', () => ({
     formatLensProfileV3: mocks.formatLensProfileV3,
@@ -42,20 +34,24 @@ function page(items: string[], next?: string) {
 
 beforeEach(() => {
     vi.clearAllMocks();
-    mocks.getLensClient.mockReturnValue('lens-client');
     mocks.getSessionFromStorage.mockReturnValue(null);
     mocks.formatLensProfileV3.mockImplementation((item: string) => ({ profileId: item }));
 });
 
 describe('getLensSuggestedFollows', () => {
     it('ranks by account score when signed out', async () => {
-        mocks.fetchAccounts.mockReturnValue('accounts-request');
-        mocks.ensureLensResult.mockResolvedValue(page(['a', 'b'], 'cursor-2'));
+        mocks.fetchLensAccounts.mockResolvedValue(page(['a', 'b'], 'cursor-2'));
 
         const result = await getLensSuggestedFollows();
 
-        expect(mocks.fetchAccountRecommendations).not.toHaveBeenCalled();
-        expect(mocks.fetchAccounts).toHaveBeenCalledWith('lens-client', expect.anything());
+        expect(mocks.fetchLensAccountRecommendations).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccounts).toHaveBeenCalledWith(
+            expect.objectContaining({
+                cursor: undefined,
+                pageSize: 'FIFTY',
+                orderBy: 'ACCOUNT_SCORE',
+            }),
+        );
         expect(result).toMatchObject({
             data: [{ profileId: 'a' }, { profileId: 'b' }],
             nextIndicator: { id: 'cursor-2' },
@@ -64,26 +60,27 @@ describe('getLensSuggestedFollows', () => {
 
     it('uses personalized recommendations when signed in', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
-        mocks.ensureLensResult.mockResolvedValue(page(['r1']));
+        mocks.fetchLensAccountRecommendations.mockResolvedValue(page(['r1']));
 
         await getLensSuggestedFollows();
 
-        expect(mocks.fetchAccountRecommendations).toHaveBeenCalledWith('lens-client', expect.anything());
-        expect(mocks.fetchAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccountRecommendations).toHaveBeenCalledWith(
+            expect.objectContaining({
+                account: SESSION.profileId,
+                pageSize: 'FIFTY',
+            }),
+        );
+        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
     });
 
     it('falls back to account-score accounts when the recommendations backend fails', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
-        mocks.fetchAccounts.mockReturnValue('accounts-request');
-        mocks.ensureLensResult
-            .mockRejectedValueOnce(new Error('RPC error: status: NotFound'))
-            .mockResolvedValueOnce(page(['f1', 'f2']));
+        mocks.fetchLensAccountRecommendations.mockRejectedValueOnce(new Error('RPC error: status: NotFound'));
+        mocks.fetchLensAccounts.mockResolvedValueOnce(page(['f1', 'f2']));
 
         const result = await getLensSuggestedFollows();
 
-        expect(mocks.fetchAccounts).toHaveBeenCalledWith('lens-client', {
+        expect(mocks.fetchLensAccounts).toHaveBeenCalledWith({
             cursor: undefined,
             pageSize: 'FIFTY',
             orderBy: 'ACCOUNT_SCORE',
@@ -95,24 +92,20 @@ describe('getLensSuggestedFollows', () => {
 
     it('propagates the error when the fallback list also fails', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
-        mocks.fetchAccounts.mockReturnValue('accounts-request');
-        mocks.ensureLensResult
-            .mockRejectedValueOnce(new Error('RPC error: status: NotFound'))
-            .mockRejectedValueOnce(new Error('fallback failed'));
+        mocks.fetchLensAccountRecommendations.mockRejectedValueOnce(new Error('RPC error: status: NotFound'));
+        mocks.fetchLensAccounts.mockRejectedValueOnce(new Error('fallback failed'));
 
         await expect(getLensSuggestedFollows()).rejects.toThrow('fallback failed');
     });
 
     it('skips recommendations on account-score pages (untagged cursor) even when signed in', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchAccounts.mockReturnValue('accounts-request');
-        mocks.ensureLensResult.mockResolvedValue(page(['a2'], 'accounts-cursor-3'));
+        mocks.fetchLensAccounts.mockResolvedValue(page(['a2'], 'accounts-cursor-3'));
 
         const result = await getLensSuggestedFollows(createIndicator(undefined, 'accounts-cursor-2'));
 
-        expect(mocks.fetchAccountRecommendations).not.toHaveBeenCalled();
-        expect(mocks.fetchAccounts).toHaveBeenCalledWith('lens-client', {
+        expect(mocks.fetchLensAccountRecommendations).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccounts).toHaveBeenCalledWith({
             cursor: 'accounts-cursor-2',
             pageSize: 'FIFTY',
             orderBy: 'ACCOUNT_SCORE',
@@ -124,8 +117,7 @@ describe('getLensSuggestedFollows', () => {
 
     it('tags the next cursor when the page came from recommendations', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
-        mocks.ensureLensResult.mockResolvedValue(page(['r1'], 'recs-cursor-2'));
+        mocks.fetchLensAccountRecommendations.mockResolvedValue(page(['r1'], 'recs-cursor-2'));
 
         const result = await getLensSuggestedFollows();
 
@@ -134,29 +126,29 @@ describe('getLensSuggestedFollows', () => {
 
     it('strips the tag when paginating a recommendations chain', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
-        mocks.ensureLensResult.mockResolvedValue(page(['r2'], 'recs-cursor-3'));
+        mocks.fetchLensAccountRecommendations.mockResolvedValue(page(['r2'], 'recs-cursor-3'));
 
         await getLensSuggestedFollows(createIndicator(undefined, 'lens-recs:recs-cursor-2'));
 
-        expect(mocks.fetchAccountRecommendations).toHaveBeenCalledWith('lens-client', {
+        expect(mocks.fetchLensAccountRecommendations).toHaveBeenCalledWith({
             cursor: 'recs-cursor-2',
             pageSize: 'FIFTY',
             account: SESSION.profileId,
         });
-        expect(mocks.fetchAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
     });
 
     it('ends the list when a recommendations chain breaks mid-way', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchAccountRecommendations.mockReturnValue('recommendations-request');
-        mocks.ensureLensResult.mockRejectedValueOnce(new Error('[GraphQL] Bad user input - Invalid cursor'));
+        mocks.fetchLensAccountRecommendations.mockRejectedValueOnce(
+            new Error('[GraphQL] Bad user input - Invalid cursor'),
+        );
 
         const result = await getLensSuggestedFollows(createIndicator(undefined, 'lens-recs:recs-cursor-2'));
 
         expect(result.data).toEqual([]);
         expect(result.nextIndicator).toBeUndefined();
-        expect(mocks.fetchAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
         expect(mocks.captureException).toHaveBeenCalledOnce();
     });
 
@@ -166,8 +158,8 @@ describe('getLensSuggestedFollows', () => {
 
         expect(result.data).toEqual([]);
         expect(result.nextIndicator).toBeUndefined();
-        expect(mocks.fetchAccountRecommendations).not.toHaveBeenCalled();
-        expect(mocks.fetchAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccountRecommendations).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
         expect(mocks.captureException).not.toHaveBeenCalled();
     });
 });

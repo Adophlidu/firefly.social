@@ -1,24 +1,19 @@
 import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
-import { fetchAccount } from '@lens-protocol/client/actions';
-import type { Address } from 'viem';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
-import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import { fetchLensAccount } from '#/providers/lens/lensProfileApi.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const fetchAccountOwner = memoizePromise(
     async (address: string) => {
-        const account = await ensureLensResult(
-            fetchAccount(lensClientHolder.client, { address: safeEvmAddress(address) }),
-        );
-        return (account?.owner as Address) || null;
+        const account = await fetchLensAccount({ address: safeEvmAddress(address) });
+        return account?.owner || null;
     },
     (address) => address.toLowerCase(),
 );
 
-export async function getLensProfileOwner(profile: Profile): Promise<Address | null> {
+export async function getLensProfileOwner(profile: Profile): Promise<string | null> {
     if (isValidAddressEthereum(profile.ownedBy?.address)) {
         return profile.ownedBy.address;
     }
