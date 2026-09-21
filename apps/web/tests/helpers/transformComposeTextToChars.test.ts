@@ -54,7 +54,7 @@ describe('transformComposeTextToChars', () => {
 
         expect(handles).toEqual({
             [FireflyPlatform.Twitter]: 'orb_club',
-            [FireflyPlatform.Lens]: 'orb_club',
+            [FireflyPlatform.Lens]: 'orb',
             [FireflyPlatform.Farcaster]: 'orbclub',
         });
     });

@@ -66,11 +66,10 @@ export const ORB_FARCASTER_PROFILE: OfficialProfile = {
     score: 0,
 };
 
-// TODO: this is the `lens/orb_club` account; Orb's own is `lens/orb`, whose address is still needed.
 export const ORB_LENS_PROFILE: OfficialProfile = {
-    platform_id: '0xe34a5148182cce410a062111f43db240768811db',
+    platform_id: '0xd8a713bb1de35ed30eac5bd01352ff678c7af69d',
     platform: FireflyPlatform.Lens,
-    handle: 'orb_club',
+    handle: 'orb',
     name: 'orb',
     hit: false,
     score: 0,
