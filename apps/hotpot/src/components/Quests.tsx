@@ -152,11 +152,28 @@ async function openShare(task: HotpotTask | undefined) {
     return requestCompose(text, `https://x.com/intent/tweet?text=${encodeURIComponent(xText)}`, SHARE_MENTIONS);
 }
 
+/**
+ * Follow every account the task still needs, one after another so the host is not hit in parallel.
+ * Resolves `true` when the host confirmed at least one follow, so the caller refreshes the task;
+ * accounts that failed stay pending and the next click retries them.
+ */
 async function openFollow(task: HotpotTask | undefined) {
-    const conditions = (task?.config?.conditions ?? []) as FollowCondition[];
-    const pending = conditions.find((item) => item.type === 'follow_users' && item.status !== 'completed');
-    const target = pending ?? conditions[0];
-    return requestFollowTwitter(target?.handle ?? LANDING_FOLLOW_HANDLES[0], target?.profileId);
+    const conditions = ((task?.config?.conditions ?? []) as FollowCondition[]).filter(
+        (item) => item.type === 'follow_users',
+    );
+    const pending = conditions.filter((item) => item.status !== 'completed');
+    const targets = pending.length > 0 ? pending : conditions;
+    const followTargets =
+        targets.length > 0
+            ? targets.map((item) => ({ handle: item.handle, profileId: item.profileId }))
+            : LANDING_FOLLOW_HANDLES.map((handle) => ({ handle, profileId: undefined }));
+
+    let followed = false;
+    for (const { handle, profileId } of followTargets) {
+        if (await requestFollowTwitter(handle, profileId)) followed = true;
+    }
+
+    return followed;
 }
 
 function QuestRow({
@@ -298,6 +315,7 @@ export const Quests = memo(function Quests() {
         refresh,
     } = useHotpotData();
     const claimedClientRef = useRef<Partial<Record<TaskName, boolean>>>({});
+    const followConfirmedRef = useRef(false);
 
     const claimedCount = me?.claimed_task_count ?? tasks.filter((task) => task.status === 'claimed').length;
     const totalCount = me?.total_task_count ?? TASK_ORDER.length;
@@ -340,7 +358,8 @@ export const Quests = memo(function Quests() {
 
     const onTaskComplete = async (taskName: TaskName) => {
         if (taskName === 'follow_users') {
-            // Backend validates follows — claim happens when status becomes completed.
+            // The host confirmed a follow; the backend then validates them all and the effect below claims.
+            followConfirmedRef.current = true;
             await refresh({ silent: true });
             return true;
         }
@@ -352,9 +371,11 @@ export const Quests = memo(function Quests() {
         return claimed;
     };
 
-    // Auto-claim Follow Us once the backend marks it completed.
+    // Auto-claim Follow Us once the backend marks it completed, but only after the host confirmed a
+    // follow this session: a status left over from before (or registering) must not complete the quest.
     useEffect(() => {
         if (!isLoggedIn || !registered || actionPending || needsTwitter) return;
+        if (!followConfirmedRef.current) return;
         const follow = taskByName.follow_users;
         if (follow?.status !== 'completed') return;
         if (claimedClientRef.current.follow_users) return;
