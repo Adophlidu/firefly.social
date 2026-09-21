@@ -19,9 +19,6 @@ msgstr "Abre esta actividad en Firefly para repostear y completar esta tarea."
 msgid "Redeem failed. Please try again."
 msgstr "Error al canjear. Inténtalo de nuevo."
 
-msgid "Redeemed ✓"
-msgstr "Canjeado ✓"
-
 msgid "In the draw pool"
 msgstr "En el sorteo"
 
@@ -43,14 +40,15 @@ msgstr "Finalizado"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "El vale {prizeLabel} se ha marcado como usado."
 
-msgid "Drawn ✓"
-msgstr "Sorteado ✓"
-
 msgid "Already Redeemed"
 msgstr "Ya canjeado"
 
 msgid "Progress: {progressPct}% complete"
 msgstr "Progreso: {progressPct}% completado"
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed at {redeemedShopName}. Code: {0}"
+msgstr "Canjeado en {redeemedShopName}. Código: {0}"
 
 msgid "Complete social quests"
 msgstr "Completa las misiones sociales"
@@ -124,6 +122,10 @@ msgstr "Bloqueado"
 
 msgid "Could not update task progress. Please try again."
 msgstr "No se pudo actualizar el progreso de la tarea. Inténtalo de nuevo."
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed. Code: {0}"
+msgstr "Canjeado. Código: {0}"
 
 msgid "Amount"
 msgstr "Importe"
@@ -216,6 +218,9 @@ msgstr "El evento se desarrolla en 3 rondas ordenadas, para que todos los partic
 msgid "Four simple steps from onchain social engagement straight to Haidilao hotpot"
 msgstr "Cuatro simples pasos, desde la interacción social on-chain hasta el delicioso hotpot de Haidilao"
 
+msgid "Drawn ✓"
+msgstr "Sorteado ✓"
+
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "Se verificará el estado de seguimiento y la autenticidad de la actividad de los ganadores; las participaciones que no cumplan los requisitos serán reemplazadas por ganadores suplentes."
 
@@ -239,11 +244,6 @@ msgstr "Listo para canjear"
 
 msgid "Repost the X giveaway post to complete your entry."
 msgstr "Repostea la publicación del sorteo en X para completar tu participación."
-
-#. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
-#. placeholder {1}: voucher.code
-msgid "Redeemed{0}. Code: {1}"
-msgstr "Canjeado{0}. Código: {1}"
 
 msgid "Checking voucher…"
 msgstr "Comprobando vale…"
@@ -326,6 +326,9 @@ msgstr "MONTO CANJEABLE"
 
 msgid "Completed ✓"
 msgstr "Completado ✓"
+
+msgid "Redeemed ✓"
+msgstr "Canjeado ✓"
 
 msgid "Did not win"
 msgstr "No ganaste"

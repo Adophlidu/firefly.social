@@ -19,9 +19,6 @@ msgstr "Open this activity in Firefly to repost and complete this task."
 msgid "Redeem failed. Please try again."
 msgstr "Redeem failed. Please try again."
 
-msgid "Redeemed ✓"
-msgstr "Redeemed ✓"
-
 msgid "In the draw pool"
 msgstr "In the draw pool"
 
@@ -43,14 +40,15 @@ msgstr "Ended"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "Voucher {prizeLabel} has been marked as used."
 
-msgid "Drawn ✓"
-msgstr "Drawn ✓"
-
 msgid "Already Redeemed"
 msgstr "Already Redeemed"
 
 msgid "Progress: {progressPct}% complete"
 msgstr "Progress: {progressPct}% complete"
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed at {redeemedShopName}. Code: {0}"
+msgstr "Redeemed at {redeemedShopName}. Code: {0}"
 
 msgid "Complete social quests"
 msgstr "Complete social quests"
@@ -124,6 +122,10 @@ msgstr "Locked"
 
 msgid "Could not update task progress. Please try again."
 msgstr "Could not update task progress. Please try again."
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed. Code: {0}"
+msgstr "Redeemed. Code: {0}"
 
 msgid "Amount"
 msgstr "Amount"
@@ -216,6 +218,9 @@ msgstr "The event runs across 3 orderly rounds, so every participant gets a chan
 msgid "Four simple steps from onchain social engagement straight to Haidilao hotpot"
 msgstr "Four simple steps from onchain social engagement straight to Haidilao hotpot"
 
+msgid "Drawn ✓"
+msgstr "Drawn ✓"
+
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 
@@ -239,11 +244,6 @@ msgstr "Ready to redeem"
 
 msgid "Repost the X giveaway post to complete your entry."
 msgstr "Repost the X giveaway post to complete your entry."
-
-#. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
-#. placeholder {1}: voucher.code
-msgid "Redeemed{0}. Code: {1}"
-msgstr "Redeemed{0}. Code: {1}"
 
 msgid "Checking voucher…"
 msgstr "Checking voucher…"
@@ -326,6 +326,9 @@ msgstr "REDEEMABLE AMOUNT"
 
 msgid "Completed ✓"
 msgstr "Completed ✓"
+
+msgid "Redeemed ✓"
+msgstr "Redeemed ✓"
 
 msgid "Did not win"
 msgstr "Did not win"

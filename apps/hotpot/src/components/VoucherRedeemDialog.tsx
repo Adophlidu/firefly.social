@@ -6,7 +6,7 @@ import { memo, useEffect, useRef } from 'react';
 import QRCode from 'react-qr-code';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
-import { resolveShopDetails } from '#/lib/shops.js';
+import { resolveShopDetails, SHOP_DETAILS } from '#/lib/shops.js';
 
 // TS7's NodeNext resolution reads the default export as the whole module namespace here
 // (see apps/web/src/esm/Image.ts, which hits the same thing).
@@ -74,6 +74,8 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
     const voucher = me?.voucher;
     const canShow = me?.status === 'won' && Boolean(voucher);
     const shops = resolveShopDetails(activity?.shops);
+    const redeemedShop = voucher?.redeemed_shop;
+    const redeemedShopName = redeemedShop ? (SHOP_DETAILS[redeemedShop]?.name ?? redeemedShop) : null;
     const prizeLabel = voucher
         ? formatPrize(voucher.prize_amount, voucher.currency)
         : formatPrize(activity?.default_prize_amount ?? 50, activity?.currency ?? 'SGD');
@@ -145,11 +147,13 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
                                 </div>
                                 {voucher.redeemed_at ? (
                                     <p className="max-w-[250px] text-[9px] leading-3 font-medium text-[#374151]">
-                                        <Trans>
-                                            Redeemed
-                                            {voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''}. Code:{' '}
-                                            {voucher.code}
-                                        </Trans>
+                                        {redeemedShopName ? (
+                                            <Trans>
+                                                Redeemed at {redeemedShopName}. Code: {voucher.code}
+                                            </Trans>
+                                        ) : (
+                                            <Trans>Redeemed. Code: {voucher.code}</Trans>
+                                        )}
                                     </p>
                                 ) : (
                                     <p className="max-w-[250px] text-[9px] leading-3 font-medium text-[#374151]">

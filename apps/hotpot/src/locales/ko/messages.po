@@ -19,9 +19,6 @@ msgstr "Firefly에서 이 이벤트를 열어 리포스트하고 이 미션을 �
 msgid "Redeem failed. Please try again."
 msgstr "교환에 실패했습니다. 다시 시도해 주세요."
 
-msgid "Redeemed ✓"
-msgstr "사용 완료 ✓"
-
 msgid "In the draw pool"
 msgstr "추첨 풀 진입"
 
@@ -43,14 +40,15 @@ msgstr "종료"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "{prizeLabel} 바우처가 사용됨으로 표시되었습니다."
 
-msgid "Drawn ✓"
-msgstr "추첨 완료 ✓"
-
 msgid "Already Redeemed"
 msgstr "이미 교환됨"
 
 msgid "Progress: {progressPct}% complete"
 msgstr "진행률: {progressPct}% 완료"
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed at {redeemedShopName}. Code: {0}"
+msgstr "{redeemedShopName}에서 교환 완료. 코드: {0}"
 
 msgid "Complete social quests"
 msgstr "소셜 퀘스트 완료"
@@ -124,6 +122,10 @@ msgstr "잠김"
 
 msgid "Could not update task progress. Please try again."
 msgstr "미션 진행 상황을 업데이트하지 못했습니다. 다시 시도해 주세요."
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed. Code: {0}"
+msgstr "교환 완료. 코드: {0}"
 
 msgid "Amount"
 msgstr "금액"
@@ -216,6 +218,9 @@ msgstr "이벤트는 3라운드에 걸쳐 순서대로 진행되어 모든 참�
 msgid "Four simple steps from onchain social engagement straight to Haidilao hotpot"
 msgstr "온체인 소셜 활동에서 하이디라오의 맛있는 훠궈까지, 간단한 4단계"
 
+msgid "Drawn ✓"
+msgstr "추첨 완료 ✓"
+
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "당첨자의 팔로우 상태와 활동 진위 여부를 확인하며, 자격 요건을 충족하지 못한 응모는 예비 당첨자로 대체됩니다."
 
@@ -239,11 +244,6 @@ msgstr "사용 가능"
 
 msgid "Repost the X giveaway post to complete your entry."
 msgstr "X의 경품 이벤트 게시물을 리포스트하여 응모를 완료하세요."
-
-#. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
-#. placeholder {1}: voucher.code
-msgid "Redeemed{0}. Code: {1}"
-msgstr "사용 완료{0}. 코드: {1}"
 
 msgid "Checking voucher…"
 msgstr "바우처 확인 중…"
@@ -326,6 +326,9 @@ msgstr "사용 가능 금액"
 
 msgid "Completed ✓"
 msgstr "완료 ✓"
+
+msgid "Redeemed ✓"
+msgstr "사용 완료 ✓"
 
 msgid "Did not win"
 msgstr "미당첨"

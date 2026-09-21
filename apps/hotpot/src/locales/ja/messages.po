@@ -19,9 +19,6 @@ msgstr "Fireflyでこのイベントを開き、リポストしてタスクを�
 msgid "Redeem failed. Please try again."
 msgstr "引き換えに失敗しました。もう一度お試しください。"
 
-msgid "Redeemed ✓"
-msgstr "利用済み ✓"
-
 msgid "In the draw pool"
 msgstr "抽選プール入り"
 
@@ -43,14 +40,15 @@ msgstr "終了"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "バウチャー {prizeLabel} は使用済みとして記録されました。"
 
-msgid "Drawn ✓"
-msgstr "抽選済み ✓"
-
 msgid "Already Redeemed"
 msgstr "引き換え済み"
 
 msgid "Progress: {progressPct}% complete"
 msgstr "進捗: {progressPct}% 完了"
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed at {redeemedShopName}. Code: {0}"
+msgstr "{redeemedShopName}で引き換え済み。コード：{0}"
 
 msgid "Complete social quests"
 msgstr "ソーシャルクエストを完了"
@@ -124,6 +122,10 @@ msgstr "ロック中"
 
 msgid "Could not update task progress. Please try again."
 msgstr "タスクの進捗を更新できませんでした。もう一度お試しください。"
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed. Code: {0}"
+msgstr "引き換え済み。コード：{0}"
 
 msgid "Amount"
 msgstr "金額"
@@ -216,6 +218,9 @@ msgstr "イベントは3ラウンドに分けて進行し、すべての参加�
 msgid "Four simple steps from onchain social engagement straight to Haidilao hotpot"
 msgstr "オンチェーンのソーシャル交流からハイディーラオの美味しいホットポットまで、簡単4ステップ"
 
+msgid "Drawn ✓"
+msgstr "抽選済み ✓"
+
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "当選者のフォロー状況と投稿の真正性を確認します。条件を満たさない場合は補欠当選者に繰り上げます。"
 
@@ -239,11 +244,6 @@ msgstr "利用可能"
 
 msgid "Repost the X giveaway post to complete your entry."
 msgstr "Xの抽選投稿をリポストして応募を完了してください。"
-
-#. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
-#. placeholder {1}: voucher.code
-msgid "Redeemed{0}. Code: {1}"
-msgstr "利用済み{0}。コード: {1}"
 
 msgid "Checking voucher…"
 msgstr "バウチャーを確認中…"
@@ -326,6 +326,9 @@ msgstr "利用可能金額"
 
 msgid "Completed ✓"
 msgstr "完了 ✓"
+
+msgid "Redeemed ✓"
+msgstr "利用済み ✓"
 
 msgid "Did not win"
 msgstr "未当選"

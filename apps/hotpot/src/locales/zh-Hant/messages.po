@@ -19,9 +19,6 @@ msgstr "請在 Firefly 中開啟此活動，轉發推文並完成任務。"
 msgid "Redeem failed. Please try again."
 msgstr "核銷失敗，請重試。"
 
-msgid "Redeemed ✓"
-msgstr "已核銷 ✓"
-
 msgid "In the draw pool"
 msgstr "已進入獎池"
 
@@ -43,14 +40,15 @@ msgstr "已結束"
 msgid "Voucher {prizeLabel} has been marked as used."
 msgstr "代金券 {prizeLabel} 已標記為已使用。"
 
-msgid "Drawn ✓"
-msgstr "已開獎 ✓"
-
 msgid "Already Redeemed"
 msgstr "該券已被核銷"
 
 msgid "Progress: {progressPct}% complete"
 msgstr "進度：已完成 {progressPct}%"
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed at {redeemedShopName}. Code: {0}"
+msgstr "已在 {redeemedShopName} 核銷。核銷碼：{0}"
 
 msgid "Complete social quests"
 msgstr "完成社媒互動任務"
@@ -124,6 +122,10 @@ msgstr "待解鎖"
 
 msgid "Could not update task progress. Please try again."
 msgstr "更新任務進度失敗，請重試。"
+
+#. placeholder {0}: voucher.code
+msgid "Redeemed. Code: {0}"
+msgstr "已核銷。核銷碼：{0}"
 
 msgid "Amount"
 msgstr "面額"
@@ -216,6 +218,9 @@ msgstr "活動分為 3 輪有序推進，確保每位參加者皆有機會品嚐
 msgid "Four simple steps from onchain social engagement straight to Haidilao hotpot"
 msgstr "簡單四步，從鏈上社交互動直達海底撈美味火鍋"
 
+msgid "Drawn ✓"
+msgstr "已開獎 ✓"
+
 msgid "Winners' follow status and activity authenticity will be verified; entries that don't qualify will be replaced by backup winners."
 msgstr "中獎後將核實關注狀態及動態真實性；不符合要求的報名將由備選中獎者遞補。"
 
@@ -239,11 +244,6 @@ msgstr "可核銷"
 
 msgid "Repost the X giveaway post to complete your entry."
 msgstr "轉發 X 抽獎推文，完成參與任務。"
-
-#. placeholder {0}: voucher.redeemed_shop ? ` at ${voucher.redeemed_shop}` : ''
-#. placeholder {1}: voucher.code
-msgid "Redeemed{0}. Code: {1}"
-msgstr "已核銷{0}。核銷碼：{1}"
 
 msgid "Checking voucher…"
 msgstr "正在查詢核銷碼…"
@@ -326,6 +326,9 @@ msgstr "可兌換金額"
 
 msgid "Completed ✓"
 msgstr "已完成 ✓"
+
+msgid "Redeemed ✓"
+msgstr "已核銷 ✓"
 
 msgid "Did not win"
 msgstr "未中獎"
