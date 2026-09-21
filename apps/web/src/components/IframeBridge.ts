@@ -30,7 +30,6 @@ import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
-import { FIREFLY_MENTION } from '#/constants/mentions.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
@@ -46,6 +45,7 @@ import { fetchImageAsMediaObject } from '#/helpers/fetchImageAsMediaObject.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { transformComposeTextToChars } from '#/helpers/transformComposeTextToChars.js';
 import { CHAT_SESSIONS_QUERY_KEY } from '#/hooks/useChatSessions.js';
 import { useWalletTelemetrySubscriber } from '#/hooks/useWalletTelemetrySubscriber.js';
 import type { ChatSessionRow } from '#/libs/ChatSessionsApi.js';
@@ -54,7 +54,6 @@ import { mergeMetrics } from '#/services/metrics.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
-import type { Chars } from '#/types/chars.js';
 
 interface FollowAccountsData {
     accounts: Array<{ source: SocialSource; handle: string; profileId: string }>;
@@ -121,34 +120,6 @@ async function handleHostEvmRpc(args: IframeBridgeRequestArguments[IframeBridgeM
             } as Parameters<WalletClient['request']>[0]) as Promise<EvmRpcResult>;
         }
     }
-}
-
-const FIREFLY_MENTION_IN_TEXT_RE = /@firefly(?![A-Za-z0-9_./-])/gi;
-
-function transformComposeTextToChars(text: string): Chars {
-    const matches = Array.from(text.matchAll(FIREFLY_MENTION_IN_TEXT_RE));
-    if (!matches.length) return text;
-
-    const result: Array<string | typeof FIREFLY_MENTION> = [];
-    let lastIndex = 0;
-
-    for (const match of matches) {
-        if (match.index === undefined) continue;
-        if (match.index > lastIndex) {
-            result.push(text.slice(lastIndex, match.index));
-        }
-        result.push({
-            ...FIREFLY_MENTION,
-            content: match[0],
-        });
-        lastIndex = match.index + match[0].length;
-    }
-
-    if (lastIndex < text.length) {
-        result.push(text.slice(lastIndex));
-    }
-
-    return result;
 }
 
 /**

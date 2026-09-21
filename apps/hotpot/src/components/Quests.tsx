@@ -8,10 +8,15 @@ import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { FollowCondition, HotpotTask, ShareCondition, TaskName } from '#/lib/api.js';
 import { requestCompose, requestFollowTwitter } from '#/lib/login.js';
+import { SHARE_MENTIONS } from '#/lib/mentions.js';
 
-// Real X handles: a bare `@Firefly` / `@Orb` links to unrelated accounts on X.
+// Each mention needs a space after it: the Android host only recognizes `@handle ` as a mention.
+// The hosts swap in each platform's own handle; `@orbclub` is Orb's Farcaster one, not its X one.
 const SHARE_COMPOSE_TEXT =
-    "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @thefireflyapp & @orb_club. Who's pulling up for hotpot? 👇";
+    "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @thefireflyapp & @orbclub — Who's pulling up for hotpot? 👇";
+
+/** Orb's X handle, for the X intent fallback that posts the text as written. */
+const ORB_X_MENTION = '@orb_club';
 
 /**
  * Temporary test giveaway status until backend replaces `REPLACE_GIVEAWAY_TWEET_ID`.
@@ -146,7 +151,8 @@ async function openShare(task: HotpotTask | undefined) {
     const condition = task?.config?.conditions?.[0] as ShareCondition | undefined;
     // The giveaway link goes last: neither host can quote a post, so the link is what points at it.
     const text = `${SHARE_COMPOSE_TEXT}\n${tweetPermalink(resolveGiveawayTweetId(condition?.tweet_id))}`;
-    return requestCompose(text, `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`);
+    const xText = text.replace('@orbclub', ORB_X_MENTION);
+    return requestCompose(text, `https://x.com/intent/tweet?text=${encodeURIComponent(xText)}`, SHARE_MENTIONS);
 }
 
 async function openFollow(task: HotpotTask | undefined) {

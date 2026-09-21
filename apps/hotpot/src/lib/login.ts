@@ -1,10 +1,11 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { PageRoute, Source, SourceInURL } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { type Mention, nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { timeout } from '@dimensiondev/utils/timeout';
 
 import { fireflyAuthClient } from '#/lib/auth.js';
+import { formatAndroidMentions } from '#/lib/mentions.js';
 
 /** True when mounted inside a same-origin iframe (embedded via /firefly-hotpot-iframe). */
 function isEmbedded(): boolean {
@@ -21,6 +22,10 @@ function isEmbedded(): boolean {
  */
 function isNative(): boolean {
     return !isEmbedded() && nativeBridgeProvider.supported;
+}
+
+function isAndroid(): boolean {
+    return /android/i.test(navigator.userAgent);
 }
 
 /** True when a host (web iframe or native app) can run X actions for the user. */
@@ -146,20 +151,22 @@ export function requestTwitterLogin() {
 /** Compose / tip-style flows wait on a person; default 3 min is too short. */
 const INTERACTIVE_REQUEST_TIMEOUT_MS = 30 * 60 * 1000;
 
+/** The quest is an X post: a cross post that only reached other platforms does not count. */
 function composeSucceeded(result: Record<string, string | null> | void): boolean {
     if (!result || typeof result !== 'object') return false;
-    return Object.values(result).some((id) => Boolean(id));
+    return Boolean(result[Source.Twitter]);
 }
 
 /**
  * Open Firefly Compose with `text` as a plain post (no quote or reply: the Firefly app has no
- * such method, so any link to a post goes in `text`). Embedded, resolves `true` only when the
- * host reports a published post id — closing the modal without posting returns `false`. In the
- * Firefly app the compose screen is a hand-off that reports no result, so this resolves `true`
- * as soon as it opens. Otherwise opens `fallbackUrl` and returns `false` (success cannot be
- * verified).
+ * such method, so any link to a post goes in `text`). Compose cross posts to every platform the
+ * user is signed in to. Embedded, the web host turns known handles in `text` into per-platform
+ * mentions and this resolves `true` only when it reports a published X post id — closing the
+ * modal without posting returns `false`. In the Firefly app the mentions go in `mentions`; the
+ * compose screen is a hand-off that reports no result, so this resolves `true` as soon as it
+ * opens. Otherwise opens `fallbackUrl` and returns `false` (success cannot be verified).
  */
-export async function requestCompose(text: string, fallbackUrl: string): Promise<boolean> {
+export async function requestCompose(text: string, fallbackUrl: string, mentions?: Mention[]): Promise<boolean> {
     if (isEmbedded()) {
         try {
             // COMPOSE is request-only by default; await the host so dismiss ≠ success.
@@ -176,7 +183,10 @@ export async function requestCompose(text: string, fallbackUrl: string): Promise
 
     if (isNative()) {
         try {
-            await nativeBridgeProvider.request(SupportedMethod.COMPOSE, { text });
+            await nativeBridgeProvider.request(SupportedMethod.COMPOSE, {
+                text: mentions && isAndroid() ? formatAndroidMentions(text, mentions) : text,
+                mentions,
+            });
             return true;
         } catch {
             return false;

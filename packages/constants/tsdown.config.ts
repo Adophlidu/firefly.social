@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsdown';
 
 export default defineConfig({
-    entry: ['src/runtime.ts', 'src/static.ts', 'src/computed.ts', 'src/geoblock.ts'],
+    entry: ['src/runtime.ts', 'src/static.ts', 'src/computed.ts', 'src/geoblock.ts', 'src/mentions.ts'],
     format: ['esm', 'cjs'],
     fixedExtension: false,
     dts: true,

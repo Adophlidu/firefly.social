@@ -92,6 +92,8 @@ export interface Chain {
 
 export interface MentionProfile {
     platform_id: string;
+    /** The iOS host reads this, not `platform_id`, as the user id of a compose mention. */
+    account_id?: string;
     platform: string; // FireflyPlatform (app-level) replaced with string to avoid coupling
     handle: string;
     name: string;

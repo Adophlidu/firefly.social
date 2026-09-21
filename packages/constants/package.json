@@ -29,6 +29,11 @@
             "types": "./dist/geoblock.d.ts",
             "import": "./dist/geoblock.js",
             "require": "./dist/geoblock.cjs"
+        },
+        "./mentions": {
+            "types": "./dist/mentions.d.ts",
+            "import": "./dist/mentions.js",
+            "require": "./dist/mentions.cjs"
         }
     },
     "dependencies": {

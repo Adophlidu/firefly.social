@@ -1,14 +1,14 @@
-import type { SocialSource } from '@dimensiondev/enums';
-import { Source } from '@dimensiondev/enums';
-import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
-import { UnreachableError } from '@dimensiondev/utils/error';
-
 import {
     FIREFLY_BSKY_PROFILE,
     FIREFLY_FARCASTER_PROFILE,
     FIREFLY_LENS_PROFILE,
     FIREFLY_TWITTER_PROFILE,
-} from '#/constants/mentions.js';
+} from '@dimensiondev/constants/mentions';
+import type { SocialSource } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { UnreachableError } from '@dimensiondev/utils/error';
+
 import type { Profile } from '#/providers/types/Firefly.js';
 
 export const resolveFireflyMention = createLookupTableResolver<SocialSource, Profile>(
