@@ -1,11 +1,20 @@
+const REDEEM_URL = 'https://firefly.social/haidilaoredeem';
+
+/** The URL encoded in a winner's voucher QR: `https://firefly.social/haidilaoredeem?code=<code>`. */
+export function buildRedeemUrl(code: string): string {
+    return `${REDEEM_URL}?code=${encodeURIComponent(code)}`;
+}
+
 /** Extract a 6-char voucher code from a redeem QR payload or raw text. */
 export function parseRedeemCode(raw: string): string | null {
     const trimmed = raw.trim();
     if (!trimmed) return null;
 
-    // Full redeem URL: …/haidilaoredeem/{code} (with optional query/hash).
+    // Full redeem URL: …/haidilaoredeem?code={code} or the legacy …/haidilaoredeem/{code}.
     try {
         const url = new URL(trimmed);
+        const fromQuery = url.searchParams.get('code')?.replace(/[^a-zA-Z0-9]/g, '');
+        if (fromQuery && fromQuery.length >= 4 && fromQuery.length <= 12) return fromQuery.toUpperCase();
         const match = url.pathname.match(/\/haidilaoredeem\/([^/]+)\/?$/i);
         if (match?.[1]) {
             const fromPath = decodeURIComponent(match[1]).replace(/[^a-zA-Z0-9]/g, '');

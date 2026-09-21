@@ -6,6 +6,7 @@ import { memo, useEffect, useRef } from 'react';
 import QRCode from 'react-qr-code';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
+import { buildRedeemUrl } from '#/lib/parseRedeemCode.js';
 import { resolveShopDetails, SHOP_DETAILS } from '#/lib/shops.js';
 
 // TS7's NodeNext resolution reads the default export as the whole module namespace here
@@ -79,9 +80,7 @@ export const VoucherRedeemDialog = memo(function VoucherRedeemDialog() {
     const prizeLabel = voucher
         ? formatPrize(voucher.prize_amount, voucher.currency)
         : formatPrize(activity?.default_prize_amount ?? 50, activity?.currency ?? 'SGD');
-    // Encode only the voucher code — never redeem_url. /haidilaoredeem is a staff-only
-    // surface; putting it in the QR would leak that path to winners.
-    const qrValue = voucher?.code ?? '';
+    const qrValue = voucher ? buildRedeemUrl(voucher.code) : '';
 
     useEffect(() => {
         if (!canShow) {
