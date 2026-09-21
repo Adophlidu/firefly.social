@@ -141,7 +141,7 @@ function resolveGiveawayTweetId(tweetId: string | undefined) {
 }
 
 function tweetPermalink(tweetId: string) {
-    return `https://x.com/i/status/${tweetId}`;
+    return `${SITE_URL_OFFICIAL}/post/x/${tweetId}`;
 }
 
 async function openShare(task: HotpotTask | undefined) {
