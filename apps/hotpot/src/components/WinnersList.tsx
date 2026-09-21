@@ -1,11 +1,16 @@
 'use client';
 
 import { Trans } from '@lingui/react/macro';
-import { memo, useMemo } from 'react';
+import NextImage from 'next/image.js';
+import { memo, useMemo, useState } from 'react';
 
 import { useHotpotData } from '#/contexts/HotpotDataContext.js';
 import type { HotpotWinner } from '#/lib/api.js';
 import { getRoundSchedule, ROUND_SCHEDULE } from '#/lib/rounds.js';
+
+// TS7's NodeNext resolution reads the default export as the whole module namespace here
+// (see apps/web/src/esm/Image.ts, which hits the same thing).
+const Image = NextImage as unknown as typeof NextImage.default;
 
 const AVATAR_STYLES = [
     { emoji: '🥑', bg: 'bg-brand-red' },
@@ -27,12 +32,29 @@ function winnerHandle(winner: HotpotWinner) {
 
 function WinnerRow({ winner, index }: { winner: HotpotWinner; index: number }) {
     const style = AVATAR_STYLES[index % AVATAR_STYLES.length];
+    const [avatarFailed, setAvatarFailed] = useState(false);
+    const avatar = avatarFailed ? null : winner.avatar?.trim();
     return (
         <div className="bg-brand-parchment comic-border-thick flex items-center justify-between rounded-[10px] p-[9px] font-mono text-[10px] font-bold sm:rounded-xl sm:p-2 sm:text-xs">
             <div className="flex items-center gap-2">
-                <span className={`${style.bg} flex h-5 w-5 items-center justify-center rounded text-[10px] text-white`}>
-                    {style.emoji}
-                </span>
+                {avatar ? (
+                    // The avatar host is not in next/image's remote patterns, so skip the optimizer.
+                    <Image
+                        alt=""
+                        className="h-5 w-5 flex-none rounded object-cover"
+                        height={20}
+                        onError={() => setAvatarFailed(true)}
+                        src={avatar}
+                        unoptimized
+                        width={20}
+                    />
+                ) : (
+                    <span
+                        className={`${style.bg} flex h-5 w-5 items-center justify-center rounded text-[10px] text-white`}
+                    >
+                        {style.emoji}
+                    </span>
+                )}
                 <span className="max-w-[140px] truncate">{winnerHandle(winner)}</span>
             </div>
             <span className="text-brand-deepred">
