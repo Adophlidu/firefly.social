@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ActivityStatus, AdvertisementType } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
+import { stripAgentParam } from '#/helpers/stripAgentParam.js';
 import { getFireflyActivityList } from '#/providers/firefly/activity/getFireflyActivityList.js';
 import type { Advertisement } from '#/types/advertisement.js';
 
@@ -23,7 +24,7 @@ export async function getAdvertisements(): Promise<Advertisement[]> {
         .map((activity, index) => ({
             type: AdvertisementType.Link,
             image: activity.web_banner_url!,
-            link: activity.url,
+            link: stripAgentParam(activity.url),
             sort: index + 100,
         }));
 
