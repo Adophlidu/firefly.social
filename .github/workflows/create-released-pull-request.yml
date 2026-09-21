@@ -112,11 +112,11 @@ jobs:
                   release_type="${{ github.event.inputs.release_type }}"
 
                   if [ "$release_type" = "major" ]; then
-                    pr_title="[Release] New release v${{ env.new_version }} (major)"
+                    pr_title="chore(release): new release v${{ env.new_version }} (major)"
                   elif [ "$release_type" = "minor" ]; then
-                    pr_title="[Release] New release v${{ env.new_version }} (minor)"
+                    pr_title="chore(release): new release v${{ env.new_version }} (minor)"
                   else
-                    pr_title="[Release] Hotfix v${{ env.current_version }} => v${{ env.new_version }}"
+                    pr_title="chore(release): hotfix v${{ env.current_version }} => v${{ env.new_version }}"
                   fi
 
                   echo "pr_title=$pr_title" >> $GITHUB_ENV

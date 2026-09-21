@@ -81,7 +81,7 @@ The rewrites that map those paths to the deployed apps per tier are in `apps/web
 
 ## 10. Releases and environments
 
-- `main` is the integration branch; `released` carries what is in production. `create-released-pull-request.yml` (manual) bumps every app's version, opens `[Release] ...` PRs from `main` (major/minor) or from `released` (patch = hotfix), and points `canary.firefly.social` at the `bump-version-*` branch.
+- `main` is the integration branch; `released` carries what is in production. `create-released-pull-request.yml` (manual) bumps every app's version, opens `chore(release): ...` PRs from `main` (major/minor) or from `released` (patch = hotfix), and points `canary.firefly.social` at the `bump-version-*` branch.
 - Deployment tiers in `apps/web/.next-config/rewrites.config.ts`: `production` (Vercel production), `canary` (a `bump-version-*` branch), otherwise `staging`. Each tier rewrites the iframe paths to the matching wallet/dm/chat deployments.
 - apps/web, apps/wallet, apps/dm and apps/ui deploy on Vercel (`vercel.json` + `.vercel-config/setup.sh` build the packages and workers' types first). Workers deploy from `deploy-workers.yml` on push to `main`. Packages publish to GitHub Packages via `publish-packages.yml`. The maintenance bot commits lingui/prettier output on open PRs.
 - Telemetry (`providers/telemetry/`, flag `NEXT_PUBLIC_TELEMETRY`) and exception reporting (`@dimensiondev/exception-tracker`, production only) are the observability layer; there is no Sentry.
