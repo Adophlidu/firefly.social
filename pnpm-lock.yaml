@@ -465,6 +465,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/envs':
+        specifier: workspace:^
+        version: link:../../packages/envs
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
@@ -30845,6 +30848,7 @@ time:
   js-yaml@4.3.2: '2026-08-26T20:42:48.747Z'
   jscpd@5.1.2: '2026-09-03T08:41:30.392Z'
   jsdom@27.4.0: '2025-12-26T10:56:39.553Z'
+  jsqr@1.4.0: '2021-04-24T03:17:20.646Z'
   jwt-decode@4.0.0: '2023-10-27T08:54:17.048Z'
   knip@6.34.0: '2026-08-31T22:54:33.744Z'
   lexical@0.18.0: '2024-09-26T17:26:17.141Z'

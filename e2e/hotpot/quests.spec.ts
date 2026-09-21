@@ -101,7 +101,7 @@ async function openCampaign(
         } else if (path === '/v1/task/claim') {
             calls.claims += 1;
             expect(route.request().postDataJSON()).toEqual({
-                activity_name: 't2049_hotpot_2026',
+                activity_name: 'token2049',
                 task_name: 'submit_entry',
             });
             if (options.failClaim && calls.claims === 1) {

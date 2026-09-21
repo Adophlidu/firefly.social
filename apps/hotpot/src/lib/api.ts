@@ -1,11 +1,15 @@
-import { FIREFLY_ROOT_URL_DEV } from '@dimensiondev/constants/static';
+import { FIREFLY_ROOT_URL, FIREFLY_ROOT_URL_DEV } from '@dimensiondev/constants/static';
+import { STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/hotpot';
 
 import { getAuthHeaders } from '#/lib/auth.js';
 
-export const HOTPOT_ACTIVITY_NAME = 't2049_hotpot_2026';
+const IS_DEV_API = envs.external.NEXT_PUBLIC_FIREFLY_DEV_API === STATUS.Enabled;
 
-/** Activity is provisioned on api-dev first; prod returns 2620 until backend ships it. */
-const HOTPOT_API_ROOT = FIREFLY_ROOT_URL_DEV;
+/** The dev backend keeps its own activity; prod uses `token2049`. */
+export const HOTPOT_ACTIVITY_NAME = IS_DEV_API ? 't2049_hotpot_2026' : 'token2049';
+
+const HOTPOT_API_ROOT = IS_DEV_API ? FIREFLY_ROOT_URL_DEV : FIREFLY_ROOT_URL;
 
 export type ActivityStatus = 'upcoming' | 'ongoing' | 'ended';
 export type MeStatus = 'not_registered' | 'registered' | 'eligible' | 'won' | 'ended';

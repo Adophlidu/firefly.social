@@ -20,7 +20,7 @@ Layer 0 (base only):
 
 Layer 1 (base + Layer 0):
   @dimensiondev/constants
-  @dimensiondev/envs           — per-app entries: envs/web, envs/wallet, envs/dm
+  @dimensiondev/envs           — per-app entries: envs/web, envs/wallet, envs/dm, envs/hotpot
   @dimensiondev/exception-tracker
   @dimensiondev/hooks
   @dimensiondev/iframe-bridge

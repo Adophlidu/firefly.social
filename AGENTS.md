@@ -61,7 +61,7 @@ Read the one your task needs, not all of them.
 - In apps/web, `next/image`, `next/link` and `next/dynamic` are imported through `#/esm/Image.js`, `#/esm/Link.js` and `#/esm/dynamic.js`; `next/navigation.js` is imported directly except `useRouter`, which comes from `@bprogress/next`.
 - In-app layers in apps/web: `helpers → store → services/providers → hooks → components/modals/app` only import downward; React contexts live in `contexts/` and feature-bound hooks next to their feature (`components/<Feature>/hooks/`).
 - Cross-package layers: a package never imports a sibling of its own layer or anything above it (`enums` is the base everyone may import; `ui`, `auth`, `miniapps`, `web3` are Layer 1.5, may import each other, and only apps depend on them). Map in `docs/architecture.md`.
-- Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`).
+- Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`, `hotpot`).
 - In apps/web, the wagmi/AppKit stack is reached only through `configs/wagmiClientLoader.ts`; a raw `import('#/configs/wagmiClient.js')` elsewhere adds ~540 KB to every page.
 
 ## Conventions ESLint does not enforce

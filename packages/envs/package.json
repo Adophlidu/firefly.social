@@ -12,6 +12,11 @@
             "import": "./dist/dm.js",
             "require": "./dist/dm.cjs"
         },
+        "./hotpot": {
+            "types": "./dist/hotpot.d.ts",
+            "import": "./dist/hotpot.js",
+            "require": "./dist/hotpot.cjs"
+        },
         "./wallet": {
             "types": "./dist/wallet.d.ts",
             "import": "./dist/wallet.js",

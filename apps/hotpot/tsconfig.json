@@ -25,6 +25,7 @@
         { "path": "../../packages/auth" },
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },
+        { "path": "../../packages/envs" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/native-bridge" },
         { "path": "../../packages/utils" }
