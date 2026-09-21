@@ -26,6 +26,6 @@ export function timeout<T>(promise: PromiseLike<T>, time: number, rejectReason?:
             timer = setTimeout(() => reject(new Error(rejectReason ?? 'timeout')), time);
         }),
     ]);
-    race.finally(() => clearTimeout(timer));
-    return race;
+    // Return the `finally` chain itself: a discarded one turns every rejection into an unhandled one.
+    return race.finally(() => clearTimeout(timer));
 }

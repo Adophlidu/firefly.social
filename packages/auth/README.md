@@ -114,7 +114,9 @@ Pass `storage: null` to disable web storage entirely (native-only contexts).
   On older builds that lack `GET_REFRESH_TOKEN` (detected via
   `GET_SUPPORTED_METHODS`), the host app owns token freshness, so the package
   simply pulls the current access token via `GET_AUTHORIZATION` when ours nears
-  expiry.
+  expiry. Bridge reads wait for the iOS webview to finish loading (the host drops
+  earlier calls without replying), give up after 5s and retry once, and ignore
+  replies that carry no usable token (`"undefined"`, `"null"`, empty).
 
 Either way, consumers only ever see the newest access token.
 

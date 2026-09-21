@@ -1,7 +1,8 @@
-import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { SupportedMethod } from '@dimensiondev/native-bridge';
 
 import { getAccessTokenExpiresAt, shouldProactivelyRefresh } from '#/internal/jwt.js';
 import { withTokenLock } from '#/internal/locks.js';
+import { normalizeNativeToken, requestNative } from '#/internal/nativeBridge.js';
 import { type FireflyTokenData, isUnauthorized, refreshFireflyToken } from '#/internal/refreshEndpoint.js';
 import { FireflySession, TOKEN_LOCK } from '#/session/FireflySession.js';
 
@@ -68,7 +69,7 @@ export class FireflySessionNative extends FireflySession {
     /** Ask the host for the current access token and adopt it. */
     private async refreshViaAuthorization(): Promise<string | null> {
         try {
-            const token = await nativeBridgeProvider.request(SupportedMethod.GET_AUTHORIZATION, {});
+            const token = normalizeNativeToken(await requestNative(SupportedMethod.GET_AUTHORIZATION, {}));
             if (token) {
                 this.accessToken = token;
                 this.expiresAt = getAccessTokenExpiresAt(token, this.ctx.config.accessTokenTtlMs);
@@ -106,7 +107,7 @@ export class FireflySessionNative extends FireflySession {
     }
 
     private async requestRefreshToken(): Promise<string> {
-        const token = await nativeBridgeProvider.request(SupportedMethod.GET_REFRESH_TOKEN, {});
+        const token = normalizeNativeToken(await requestNative(SupportedMethod.GET_REFRESH_TOKEN, {}));
         if (!token) throw new Error('Native bridge returned no refresh token.');
         return token;
     }
@@ -119,7 +120,7 @@ export class FireflySessionNative extends FireflySession {
 
     private async detectRefreshTokenSupport(): Promise<boolean> {
         try {
-            const methods = await nativeBridgeProvider.request(SupportedMethod.GET_SUPPORTED_METHODS, {});
+            const methods = await requestNative(SupportedMethod.GET_SUPPORTED_METHODS, {});
             return Array.isArray(methods) && methods.includes(SupportedMethod.GET_REFRESH_TOKEN);
         } catch (error) {
             // Can't tell — assume unsupported and lean on GET_AUTHORIZATION.
