@@ -19,7 +19,8 @@ export function pollAccessToken(
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const schedule = () => {
-        timer = setTimeout(check, POLL_DELAYS_MS[Math.min(attempt++, POLL_DELAYS_MS.length - 1)]);
+        timer = setTimeout(check, POLL_DELAYS_MS[Math.min(attempt, POLL_DELAYS_MS.length - 1)]);
+        attempt += 1;
     };
 
     const check = async () => {
