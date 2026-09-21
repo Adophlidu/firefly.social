@@ -19,10 +19,10 @@ const SHARE_COMPOSE_TEXT =
 const ORB_X_MENTION = '@orb_club';
 
 /**
- * Temporary test giveaway status until backend replaces `REPLACE_GIVEAWAY_TWEET_ID`.
- * https://x.com/Richard66462488/status/2080107282986406354
+ * Giveaway post used until the backend supplies a real `tweet_id` (missing or `REPLACE_...`).
+ * https://firefly.social/post/x/2101988268061692309
  */
-const TEST_GIVEAWAY_TWEET_ID = '2080107282986406354';
+const FALLBACK_GIVEAWAY_TWEET_ID = '2101988268061692309';
 
 /** Landing-page follow targets (used when task config has no pending handle yet). */
 const LANDING_FOLLOW_HANDLES = ['masknetwork', 'thefireflyapp', 'LC', 'orb_club'] as const;
@@ -136,7 +136,7 @@ function findTask(tasks: HotpotTask[], name: TaskName) {
 }
 
 function resolveGiveawayTweetId(tweetId: string | undefined) {
-    if (!tweetId || tweetId.startsWith('REPLACE_')) return TEST_GIVEAWAY_TWEET_ID;
+    if (!tweetId || tweetId.startsWith('REPLACE_')) return FALLBACK_GIVEAWAY_TWEET_ID;
     return tweetId;
 }
 
