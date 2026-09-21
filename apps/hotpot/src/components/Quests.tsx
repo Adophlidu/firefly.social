@@ -13,7 +13,7 @@ import { SHARE_MENTIONS } from '#/lib/mentions.js';
 // Each mention needs a space after it: the Android host only recognizes `@handle ` as a mention.
 // The hosts swap in each platform's own handle; `@orbclub` is Orb's Farcaster one, not its X one.
 const SHARE_COMPOSE_TEXT =
-    "Fueling my #TOKEN2049 week with 🍲🔥hotpot giveaway from @thefireflyapp & @orbclub — Who's pulling up for hotpot? 👇";
+    'Pulling up to 🇸🇬 Singapore for #TOKEN2049. Fuelling the week with a hotpot session with @thefireflyapp and @orbclub 🍲🔥 Who’s in town? 👇';
 
 /** Orb's X handle, for the X intent fallback that posts the text as written. */
 const ORB_X_MENTION = '@orb_club';
