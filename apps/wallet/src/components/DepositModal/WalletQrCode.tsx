@@ -1,6 +1,6 @@
 import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';

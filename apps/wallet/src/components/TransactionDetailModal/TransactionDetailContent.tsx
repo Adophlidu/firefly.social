@@ -3,7 +3,7 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainName } from '@dimensiondev/web3/chains';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Select, Trans } from '@lingui/react/macro';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { memo, type MouseEvent, type ReactNode, useCallback, useMemo } from 'react';

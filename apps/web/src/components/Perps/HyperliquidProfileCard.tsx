@@ -3,7 +3,7 @@
 import HypeliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { formatPerpsPnl } from '@dimensiondev/perps-core/utils';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 

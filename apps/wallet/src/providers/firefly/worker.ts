@@ -1,5 +1,6 @@
 import type { ServerErrorCodes } from '@dimensiondev/enums';
-import { isValidAddressEthereum, isValidDomainEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
+import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
 import { bskyWorker, ensWorker } from '@dimensiondev/workers-client';
 
 export type ResponseJson<T> =

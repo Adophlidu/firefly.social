@@ -6,7 +6,7 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { delay } from '@dimensiondev/utils/delay';
 import { estimateSwapGas, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { type ChainId, isSolanaChain } from '@dimensiondev/web3/chains';
-import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';
+import { getSolanaRPCUrl } from '@dimensiondev/web3/utils/getSolanaRPCUrl';
 import { t } from '@lingui/core/macro';
 import type { Provider as SolanaProvider } from '@reown/appkit-adapter-solana';
 import {

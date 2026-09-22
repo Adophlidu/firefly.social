@@ -5,7 +5,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
-import { formatTokenAddress } from '@dimensiondev/web3/utils';
+import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { memo } from 'react';
 
 import { Image } from '#/components/Image.js';

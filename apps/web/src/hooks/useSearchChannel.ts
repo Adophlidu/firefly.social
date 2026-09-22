@@ -4,7 +4,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { createIndicator } from '@dimensiondev/utils/pageable';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { useQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 

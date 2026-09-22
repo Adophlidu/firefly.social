@@ -7,7 +7,8 @@ import { Source, TipsDetailViewType, TipsNotificationType } from '@dimensiondev/
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getChainName } from '@dimensiondev/web3/chains';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
-import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';

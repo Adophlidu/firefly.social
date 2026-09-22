@@ -1,11 +1,8 @@
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils/classNames';
-import {
-    formatAddress,
-    isValidAddressEthereum,
-    isValidAddressSolana,
-    isValidDomainEthereum,
-} from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
+import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, type PropsWithChildren, type ReactNode } from 'react';
 

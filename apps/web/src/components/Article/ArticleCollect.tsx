@@ -9,7 +9,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { isZero } from '@dimensiondev/web3/numbers';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { produce } from 'immer';
 import { useMemo, useState } from 'react';

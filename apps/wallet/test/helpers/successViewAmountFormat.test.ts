@@ -1,5 +1,5 @@
 import { multipliedBy } from '@dimensiondev/web3/numbers';
-import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { describe, expect, it } from 'vitest';
 
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';

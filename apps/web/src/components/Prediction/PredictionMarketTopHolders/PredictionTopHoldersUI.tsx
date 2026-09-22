@@ -3,7 +3,7 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 

@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { isSameConnectionAddress } from '@dimensiondev/web3/utils';
+import { isSameConnectionAddress } from '@dimensiondev/web3/utils/isSameConnectionAddress';
 
 import type {
     AllConnections,

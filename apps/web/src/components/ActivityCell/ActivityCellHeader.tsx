@@ -3,7 +3,7 @@ import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import type { HTMLProps, ReactNode } from 'react';
 import type { Address } from 'viem';
 

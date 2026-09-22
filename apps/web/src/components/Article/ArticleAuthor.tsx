@@ -1,7 +1,8 @@
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatAddressEthereum, isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import type { HTMLProps } from 'react';
 
 import { ConditionalLink } from '#/components/ConditionalLink.js';

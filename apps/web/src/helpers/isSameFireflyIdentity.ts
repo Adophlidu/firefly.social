@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { isSameEthereumAddress, isSameSolanaAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress, isSameSolanaAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 

@@ -1,7 +1,7 @@
 import type { SnackbarMessage } from '@dimensiondev/ui/Snackbar';
 import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 import { UserRejectionError } from '@dimensiondev/utils/error';
-import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils';
+import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils/isUserRejectErrorInWallet';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';

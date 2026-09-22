@@ -6,7 +6,8 @@ import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObse
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
-import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useEffect, useMemo } from 'react';

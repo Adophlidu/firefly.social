@@ -4,7 +4,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils';
+import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils/isUserRejectErrorInWallet';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { memo, useCallback } from 'react';

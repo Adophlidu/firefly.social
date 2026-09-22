@@ -7,7 +7,7 @@ import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { createIndicator } from '@dimensiondev/utils/pageable';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo, useRef } from 'react';

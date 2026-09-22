@@ -1,4 +1,5 @@
-import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 
 export function formatSenderName(originSenderName: string) {
     if (isValidAddressEthereum(originSenderName) || isValidAddressSolana(originSenderName)) {

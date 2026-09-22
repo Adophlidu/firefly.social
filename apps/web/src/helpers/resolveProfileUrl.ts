@@ -7,7 +7,7 @@ import {
 import type { ProfileCategory, ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers';
-import { getAddressType } from '@dimensiondev/web3/utils';
+import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import urlcat from 'urlcat';
 
 function getDefaultProfileCategory(source: ProfilePageSource, handle?: string, isCurrentProfile = false) {

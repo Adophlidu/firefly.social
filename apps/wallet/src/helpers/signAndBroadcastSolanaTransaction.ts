@@ -1,6 +1,6 @@
 import { web3 } from '@coral-xyz/anchor';
 import { SOLANA_RPC_URL } from '@dimensiondev/constants/static';
-import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';
+import { getSolanaRPCUrl } from '@dimensiondev/web3/utils/getSolanaRPCUrl';
 import type { AnyTransaction, Provider as SolanaProvider } from '@reown/appkit-adapter-solana/react';
 
 function getSolanaConnection(connection?: web3.Connection) {

@@ -9,7 +9,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

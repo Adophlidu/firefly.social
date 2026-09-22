@@ -1,7 +1,9 @@
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { multipliedBy, toFixed, ZERO } from '@dimensiondev/web3/numbers';
 import { EthChainResolver } from '@dimensiondev/web3/resolvers';
-import { getTokenAbiForWagmi, isNativeTokenDebank, resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
+import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { BigNumber } from 'bignumber.js';
 import { type Address, parseUnits } from 'viem';
 import { estimateFeesPerGas } from 'wagmi/actions';

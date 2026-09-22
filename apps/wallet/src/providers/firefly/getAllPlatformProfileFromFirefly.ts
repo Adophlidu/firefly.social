@@ -1,7 +1,7 @@
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { resolveValue } from '@dimensiondev/utils/resolveValue';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { getAddressType } from '@dimensiondev/web3/utils';
+import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { isHex } from 'viem';
 
 import type { FireflyIdentity } from '#/providers/types/Firefly.js';

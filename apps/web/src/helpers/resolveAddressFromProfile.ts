@@ -1,4 +1,5 @@
-import { isValidAddress, isZeroAddress } from '@dimensiondev/web3/utils';
+import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
+import { isZeroAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 
 import type { Profile as FireflyProfile } from '#/providers/types/Firefly.js';
 

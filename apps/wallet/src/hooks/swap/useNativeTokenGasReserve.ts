@@ -1,7 +1,7 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { leftShift, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
-import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { useQuery } from '@tanstack/react-query';
 import { estimateFeesPerGas } from 'wagmi/actions';
 

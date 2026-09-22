@@ -3,7 +3,7 @@ import { InvalidResultError } from '@dimensiondev/utils/error';
 import { retry } from '@dimensiondev/utils/retry';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
-import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';

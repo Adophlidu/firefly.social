@@ -1,7 +1,7 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
-import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { type Address, encodeFunctionData, erc20Abi, parseUnits } from 'viem';

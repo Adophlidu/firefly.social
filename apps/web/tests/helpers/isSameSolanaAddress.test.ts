@@ -1,4 +1,4 @@
-import { isSameSolanaAddress } from '@dimensiondev/web3/utils';
+import { isSameSolanaAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { describe, expect, it } from 'vitest';
 
 const USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';

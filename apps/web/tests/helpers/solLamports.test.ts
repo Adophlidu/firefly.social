@@ -1,4 +1,5 @@
-import { formatLamportsToSol, parseSolToLamports } from '@dimensiondev/web3/utils';
+import { formatLamportsToSol } from '@dimensiondev/web3/utils/formatLamportsToSol';
+import { parseSolToLamports } from '@dimensiondev/web3/utils/parseSolToLamports';
 import { describe, expect, it } from 'vitest';
 
 /** Semantics locked against the original `web3.LAMPORTS_PER_SOL` (1e9) based implementation. */

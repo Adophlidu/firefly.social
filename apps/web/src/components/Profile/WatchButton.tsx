@@ -5,7 +5,7 @@ import FollowedIcon from '@dimensiondev/assets/followed.svg';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 import type { Address } from 'viem';

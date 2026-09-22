@@ -12,7 +12,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { getAddressType } from '@dimensiondev/web3/utils';
+import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';

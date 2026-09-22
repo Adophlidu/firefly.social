@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 const { tipsOnClick } = vi.hoisted(() => ({ tipsOnClick: vi.fn<() => void>() }));
 
 vi.mock('wagmi', () => ({ useEnsName: () => ({ data: null }) }));
-vi.mock('@dimensiondev/web3/utils', () => ({ isValidAddressEthereum: () => true }));
+vi.mock('@dimensiondev/web3/utils/isValidAddress', () => ({ isValidAddressEthereum: () => true }));
 vi.mock('@tanstack/react-query', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@tanstack/react-query')>()),
     useQuery: () => ({ data: undefined, isLoading: false }),

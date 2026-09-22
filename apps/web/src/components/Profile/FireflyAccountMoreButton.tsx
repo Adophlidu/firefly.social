@@ -3,7 +3,7 @@
 import MoreIcon from '@dimensiondev/assets/more.svg';
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';

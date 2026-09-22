@@ -5,7 +5,7 @@ import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { memo } from 'react';
 
 import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';

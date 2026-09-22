@@ -1,5 +1,5 @@
 import { FarcasterNetwork } from '@dimensiondev/enums';
-import { ensureHexPrefix } from '@dimensiondev/web3/utils';
+import { ensureHexPrefix } from '@dimensiondev/web3/utils/ensureHexPrefix';
 import { mainnet } from 'viem/chains';
 
 import { Protocol } from '#/constants/farcaster.js';

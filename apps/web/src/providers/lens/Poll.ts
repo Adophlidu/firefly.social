@@ -3,7 +3,7 @@ import { AuthenticationError, NotImplementedError } from '@dimensiondev/utils/er
 import { memoizePromiseWithTime } from '@dimensiondev/utils/memoizePromise';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { sendCustomEip712Transaction, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { first, sumBy } from 'lodash-es';
 import { createPublicClient, getAddress, http } from 'viem';
 import { lens } from 'viem/chains';

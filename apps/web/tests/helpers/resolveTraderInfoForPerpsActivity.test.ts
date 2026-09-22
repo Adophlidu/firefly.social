@@ -1,5 +1,5 @@
 import { Source, WatchType } from '@dimensiondev/enums';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { PerpsActivity } from '#/providers/types/Firefly.js';

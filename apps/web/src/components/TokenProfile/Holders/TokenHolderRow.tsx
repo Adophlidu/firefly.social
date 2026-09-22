@@ -2,7 +2,7 @@
 
 import { Source, WalletProfileCategory } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 

@@ -2,7 +2,9 @@ import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { SOL_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isLessThan, minus } from '@dimensiondev/web3/numbers';
-import { isNativeTokenAddress, isSupportedStablecoin, resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { isSupportedStablecoin } from '@dimensiondev/web3/utils/isSupportedStablecoin';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { useQuery } from '@tanstack/react-query';
 import { type Address, type Hex, parseUnits } from 'viem';
 

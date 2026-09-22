@@ -6,14 +6,11 @@
     "version": "0.1.41",
     "description": "Shared Web3 utility functions for Firefly projects",
     "type": "module",
-    "main": "./dist/utils.js",
-    "module": "./dist/utils.js",
-    "types": "./dist/utils.d.ts",
     "exports": {
-        "./utils": {
-            "types": "./dist/utils.d.ts",
-            "import": "./dist/utils.js",
-            "require": "./dist/utils.cjs"
+        "./utils/*": {
+            "types": "./dist/utils/*.d.ts",
+            "import": "./dist/utils/*.js",
+            "require": "./dist/utils/*.cjs"
         },
         "./constants": {
             "types": "./dist/constants.d.ts",

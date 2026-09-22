@@ -7,7 +7,7 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';

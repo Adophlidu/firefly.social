@@ -1,5 +1,5 @@
 import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { fetchLensAccount } from '#/providers/lens/lensProfileApi.js';

@@ -3,7 +3,8 @@ import { isValidChainIdSolana } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import type { FungibleToken } from '@dimensiondev/web3/types';
-import { isNativeTokenDebank, isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 
 import type { Token } from '#/providers/types/Transfer.js';
 

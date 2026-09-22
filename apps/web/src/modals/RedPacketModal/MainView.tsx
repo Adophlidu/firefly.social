@@ -19,7 +19,7 @@ import {
     ZERO,
 } from '@dimensiondev/web3/numbers';
 import type { FungibleToken } from '@dimensiondev/web3/types';
-import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils';
+import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

@@ -1,5 +1,5 @@
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
-import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { useMemo } from 'react';

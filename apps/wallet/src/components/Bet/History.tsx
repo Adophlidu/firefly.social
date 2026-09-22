@@ -13,7 +13,7 @@ import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
-import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Plural, Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useMutation, useQueryClient, useSuspenseInfiniteQuery, useSuspenseQuery } from '@tanstack/react-query';

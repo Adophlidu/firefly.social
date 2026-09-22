@@ -1,5 +1,5 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { notFound } from 'next/navigation.js';
 
 import { PredictionProfileCategoryTabs } from '#/components/Prediction/PredictionProfileCategoryTabs.js';

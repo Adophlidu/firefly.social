@@ -1,7 +1,8 @@
 import SuccessIcon from '@dimensiondev/assets/success.svg';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
-import { formatTokenItemAmount, getBlockExplorersURL } from '@dimensiondev/web3/utils';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
+import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { Trans } from '@lingui/react/macro';
 import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { omit } from 'lodash-es';

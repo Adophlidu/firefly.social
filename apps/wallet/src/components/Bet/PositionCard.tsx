@@ -5,7 +5,7 @@ import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { parseJson } from '@dimensiondev/utils/parseJson';
-import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';

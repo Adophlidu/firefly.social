@@ -4,7 +4,7 @@ import { SessionType, WalletSource } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
-import { isSupportedStablecoin } from '@dimensiondev/web3/utils';
+import { isSupportedStablecoin } from '@dimensiondev/web3/utils/isSupportedStablecoin';
 import { compact } from 'lodash-es';
 import { type Address, type Hex, numberToHex, type RpcError, SwitchChainError, UserRejectedRequestError } from 'viem';
 import { mainnet } from 'viem/chains';

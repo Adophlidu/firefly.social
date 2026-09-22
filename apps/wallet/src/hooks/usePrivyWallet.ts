@@ -1,4 +1,4 @@
-import { isSameEthereumAddress, isSameSolanaAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress, isSameSolanaAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { useAppKitAccount } from '@reown/appkit/react';
 import { useAtomValue } from 'jotai';
 

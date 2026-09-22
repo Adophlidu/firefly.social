@@ -1,6 +1,7 @@
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
-import { formatTokenAddress, formatTokenItemAmount } from '@dimensiondev/web3/utils';
+import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { BigNumber } from 'bignumber.js';
 
 export const DEFAULT_VISIBLE_STOCK_TOKEN_COUNT = 3;

@@ -10,7 +10,7 @@ import { Section } from '@dimensiondev/ui/Section';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react';

@@ -2,7 +2,7 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';

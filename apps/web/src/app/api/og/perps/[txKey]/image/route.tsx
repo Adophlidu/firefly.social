@@ -6,7 +6,7 @@ import { compose } from '@dimensiondev/utils/compose';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';

@@ -1,7 +1,7 @@
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import { isLessThan } from '@dimensiondev/web3/numbers';
-import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { omit } from 'lodash-es';
 import { type Address, type Hex, keccak256 } from 'viem';
 import { estimateContractGas } from 'viem/actions';

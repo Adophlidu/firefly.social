@@ -1,7 +1,8 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { trimify } from '@dimensiondev/utils/trimify';
-import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
 import { getEnsAvatar, getEnsName } from 'wagmi/actions';

@@ -1,7 +1,7 @@
 'use client';
 
 import { isGreaterThan as isGt, multipliedBy, ZERO } from '@dimensiondev/web3/numbers';
-import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { useMemo } from 'react';
 import { useBalance, useEstimateFeesPerGas } from 'wagmi';
 

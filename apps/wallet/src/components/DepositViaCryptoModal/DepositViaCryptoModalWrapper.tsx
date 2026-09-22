@@ -1,5 +1,5 @@
 import { getChainInfo } from '@dimensiondev/web3/chains';
-import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';

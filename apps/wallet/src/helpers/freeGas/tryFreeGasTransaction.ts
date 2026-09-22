@@ -1,7 +1,8 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains';
-import { isSupportedStablecoin, resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { isSupportedStablecoin } from '@dimensiondev/web3/utils/isSupportedStablecoin';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import type { Address } from 'viem';
 
 import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';

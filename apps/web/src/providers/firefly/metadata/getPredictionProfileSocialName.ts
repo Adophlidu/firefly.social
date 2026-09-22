@@ -1,6 +1,6 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { first } from 'lodash-es';
 import { cacheLife } from 'next/cache.js';
 

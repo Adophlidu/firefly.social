@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 
 import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 

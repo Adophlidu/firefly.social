@@ -1,6 +1,6 @@
 'use client';
 
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { useQueryClient } from '@tanstack/react-query';
 import { isObject } from 'lodash-es';
 import { useEffect, useRef } from 'react';

@@ -8,7 +8,7 @@ import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { isValidAddress } from '@dimensiondev/web3/utils';
+import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 

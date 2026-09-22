@@ -1,7 +1,7 @@
 import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { chains } from '@dimensiondev/web3/chains';
-import { isNativeTokenDebank } from '@dimensiondev/web3/utils';
+import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { useMemo } from 'react';

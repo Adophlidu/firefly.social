@@ -1,5 +1,5 @@
 import { type ProfileSource, Source, WatchType } from '@dimensiondev/enums';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 
 import type {
     TokenHolderFollowingSource,

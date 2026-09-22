@@ -1,5 +1,5 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { useQuery } from '@tanstack/react-query';
 
 import { isProfileMuted } from '#/providers/firefly/endpoint/isProfileMuted.js';

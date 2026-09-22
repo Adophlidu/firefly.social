@@ -4,7 +4,7 @@ import { envs, SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { rightShift, toFixed } from '@dimensiondev/web3/numbers';
 import type { FungibleToken } from '@dimensiondev/web3/types';
-import { isZeroAddressSolana } from '@dimensiondev/web3/utils';
+import { isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { BigNumber } from 'bignumber.js';
 import { omit, pick } from 'lodash-es';

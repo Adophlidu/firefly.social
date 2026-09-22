@@ -9,7 +9,7 @@ import { WalletSource } from '@dimensiondev/enums';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 

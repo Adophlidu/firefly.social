@@ -1,5 +1,5 @@
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { isSameAddress } from '@dimensiondev/web3/utils';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useCallback } from 'react';

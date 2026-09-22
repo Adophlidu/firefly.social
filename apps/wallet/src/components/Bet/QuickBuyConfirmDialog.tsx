@@ -1,7 +1,7 @@
 import LightningIcon from '@dimensiondev/assets/lightning.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSDConditional } from '@dimensiondev/utils/formatTokenUSDConditional';
-import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 

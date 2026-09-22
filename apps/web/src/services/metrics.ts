@@ -5,7 +5,7 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { ensureHexPrefix } from '@dimensiondev/web3/utils';
+import { ensureHexPrefix } from '@dimensiondev/web3/utils/ensureHexPrefix';
 import { t } from '@lingui/core/macro';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';

@@ -4,7 +4,8 @@ import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
 import WarnIcon from '@dimensiondev/assets/warning-circle.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 

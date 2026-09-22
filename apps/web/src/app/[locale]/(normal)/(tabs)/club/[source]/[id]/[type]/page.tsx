@@ -1,7 +1,7 @@
 import type { ChannelTabType, SocialSourceInURL } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps, SearchProps } from '@dimensiondev/types';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation.js';
 

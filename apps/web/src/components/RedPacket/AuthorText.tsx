@@ -1,5 +1,5 @@
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 
 import { getCSSPropertiesFromThemeSettings } from '#/helpers/getCSSPropertiesFromThemeSettings.js';
 import type { ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';

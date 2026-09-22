@@ -1,5 +1,5 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
-import { isSameSolanaAddress } from '@dimensiondev/web3/utils';
+import { isSameSolanaAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import type { UseConnectionsReturnType } from 'wagmi';
 
 import type { AppKitSolanaWallet } from '#/hooks/useAppKitSolanaWallets.js';

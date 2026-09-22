@@ -6,7 +6,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { HackedButton } from '@dimensiondev/ui/HackedButton';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 

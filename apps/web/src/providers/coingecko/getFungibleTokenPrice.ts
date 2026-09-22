@@ -1,5 +1,6 @@
 import { isValidChainIdSolana } from '@dimensiondev/web3/chains';
-import { isValidAddressEthereum, isZeroAddressEthereum, isZeroAddressSolana } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
+import { isZeroAddressEthereum, isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
 
 import { getTokenPriceByAddress } from '#/batches/getTokenPriceByAddress.js';
 import { getCoinGeckoConstants } from '#/providers/coingecko/getCoinGeckoConstants.js';

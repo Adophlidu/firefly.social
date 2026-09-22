@@ -1,6 +1,6 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { groupAndSortByDate } from '@dimensiondev/utils/groupAndSortByDate';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';

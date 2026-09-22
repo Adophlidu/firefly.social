@@ -1,4 +1,4 @@
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 interface Options {
     currentIsManager: boolean;

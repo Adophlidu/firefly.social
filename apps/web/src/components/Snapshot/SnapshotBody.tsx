@@ -9,7 +9,7 @@ import { SnapshotQuadraticChoices } from '@dimensiondev/ui/SnapshotQuadraticChoi
 import { SnapshotRankChoices } from '@dimensiondev/ui/SnapshotRankChoices';
 import { SnapshotSingleChoices } from '@dimensiondev/ui/SnapshotSingleChoices';
 import { Time } from '@dimensiondev/ui/Time';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

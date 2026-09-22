@@ -15,7 +15,8 @@ import {
     WalletProfileCategory,
 } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { getAddressType, isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { type ReactNode, useContext, useMemo } from 'react';
 

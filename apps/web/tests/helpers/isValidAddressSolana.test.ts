@@ -1,4 +1,4 @@
-import { isValidAddress, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { isValidAddress, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { describe, expect, it } from 'vitest';
 
 /**

@@ -1,6 +1,7 @@
 import { getAvailableBalance, switchEthereumChain, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { isGreaterThan, isLessThan, leftShift, multipliedBy, rightShift, ZERO } from '@dimensiondev/web3/numbers';
-import { getTokenAbiForWagmi, isNativeTokenDebank } from '@dimensiondev/web3/utils';
+import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
+import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
 import { type Address, type Hash, parseUnits } from 'viem';
 import { getAccount, getBalance, sendTransaction, writeContract } from 'wagmi/actions';
 

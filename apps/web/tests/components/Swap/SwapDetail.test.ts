@@ -43,8 +43,8 @@ vi.mock('@dimensiondev/web3/chains', () => ({
     chains: [{ id: 1, name: 'Ethereum' }],
     isSolanaChain: (chainId: number) => chainId === 101 || chainId === 501,
 }));
-vi.mock('@dimensiondev/web3/utils', () => ({
-    formatAddress: () => '0x1111...1111',
+vi.mock('@dimensiondev/web3/utils/formatAddress', () => ({ formatAddress: () => '0x1111...1111' }));
+vi.mock('@dimensiondev/web3/utils/isValidAddress', () => ({
     isValidAddressEthereum: (address: string) => address.startsWith('0x'),
     isValidAddressSolana: () => false,
 }));

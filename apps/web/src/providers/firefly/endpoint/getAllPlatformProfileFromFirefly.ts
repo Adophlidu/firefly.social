@@ -1,6 +1,6 @@
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { getAddressType } from '@dimensiondev/web3/utils';
+import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { isHex } from 'viem';
 
 import { isAbnormalFarHandle, resolveFidFromAbnormalFarHandle } from '#/providers/farcaster/isAbnormalFarHandle.js';

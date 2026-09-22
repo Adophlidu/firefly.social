@@ -1,4 +1,4 @@
-import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';
+import { getSolanaRPCUrl } from '@dimensiondev/web3/utils/getSolanaRPCUrl';
 import { describe, expect, it } from 'vitest';
 
 /**

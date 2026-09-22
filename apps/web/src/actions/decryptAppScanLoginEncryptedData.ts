@@ -5,7 +5,7 @@ import { SessionType, SourceInURL } from '@dimensiondev/enums';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { ensureHexPrefix } from '@dimensiondev/web3/utils';
+import { ensureHexPrefix } from '@dimensiondev/web3/utils/ensureHexPrefix';
 import { compact } from 'lodash-es';
 
 import { DEFAULT_SERVICE_URL } from '#/constants/bsky.js';

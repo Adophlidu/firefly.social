@@ -7,7 +7,7 @@ import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { humanize } from '@dimensiondev/utils/nFormatter';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isNil } from 'lodash-es';
 import { memo } from 'react';
 

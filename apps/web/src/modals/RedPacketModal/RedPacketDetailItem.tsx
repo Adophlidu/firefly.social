@@ -7,7 +7,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveTokenLogoURL } from '@dimensiondev/utils/resolveTokenLogoURL';
 import { getChainIcon, solana } from '@dimensiondev/web3/chains';
 import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import dayjs from 'dayjs';

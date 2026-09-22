@@ -1,4 +1,4 @@
-import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { z } from 'zod';
 
 const QueryOptionsSchema = z.object({

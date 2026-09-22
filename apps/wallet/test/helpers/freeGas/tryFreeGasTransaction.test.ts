@@ -22,8 +22,8 @@ vi.mock('@dimensiondev/web3/chains', () => ({
     isFreeGasSupportedChain: () => true,
 }));
 
-vi.mock('@dimensiondev/web3/utils', () => ({
-    isSupportedStablecoin: () => true,
+vi.mock('@dimensiondev/web3/utils/isSupportedStablecoin', () => ({ isSupportedStablecoin: () => true }));
+vi.mock('@dimensiondev/web3/utils/resolvePublicRpcUrl', () => ({
     resolvePublicRpcUrl: () => 'http://localhost:8545',
 }));
 

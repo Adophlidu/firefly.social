@@ -6,7 +6,7 @@ import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isLessThan, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
-import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useLocation, useNavigate } from '@tanstack/react-router';

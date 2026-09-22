@@ -6,7 +6,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';

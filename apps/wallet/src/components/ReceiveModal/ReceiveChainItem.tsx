@@ -4,7 +4,7 @@ import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import type { HTMLProps, ReactNode } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';

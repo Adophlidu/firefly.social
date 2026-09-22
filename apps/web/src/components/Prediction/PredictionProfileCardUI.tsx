@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { PredictionPortfolioCard } from '@dimensiondev/ui/PredictionPortfolioCard';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { memo, useMemo } from 'react';
 
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';

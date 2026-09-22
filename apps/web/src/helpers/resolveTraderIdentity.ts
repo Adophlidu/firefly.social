@@ -1,5 +1,6 @@
 import { Source, WatchType } from '@dimensiondev/enums';
-import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { FireflyDisplayInfo } from '#/providers/types/Firefly.js';

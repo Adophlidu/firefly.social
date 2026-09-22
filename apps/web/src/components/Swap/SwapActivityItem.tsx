@@ -13,7 +13,7 @@ import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
-import { formatTokenAmount } from '@dimensiondev/web3/utils';
+import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';

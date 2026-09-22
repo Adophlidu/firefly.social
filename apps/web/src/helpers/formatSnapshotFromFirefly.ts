@@ -1,5 +1,5 @@
 import { WatchType } from '@dimensiondev/enums';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import type { SnapshotActivity } from '#/providers/snapshot/type.js';

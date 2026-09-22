@@ -1,5 +1,5 @@
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
-import { isValidAddressEthereum as isAddress } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum as isAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import type { Address, Hex } from 'viem';
 
 import type { RequestArguments } from '#/types/ethereum.js';

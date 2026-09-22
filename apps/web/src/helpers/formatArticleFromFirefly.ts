@@ -1,5 +1,6 @@
 import { ArticlePlatform, ArticleType, WatchType } from '@dimensiondev/enums';
-import { formatAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 

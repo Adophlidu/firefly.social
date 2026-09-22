@@ -4,12 +4,9 @@ import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import type { ErrorPageProps } from '@dimensiondev/types';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
-import {
-    isValidAddressEthereum,
-    isValidAddressSolana,
-    isValidDomainEthereum,
-    isZeroAddressEthereum,
-} from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
+import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
+import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';

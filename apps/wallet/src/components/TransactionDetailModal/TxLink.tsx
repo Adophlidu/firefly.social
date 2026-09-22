@@ -1,6 +1,6 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
-import { getBlockExplorersURL } from '@dimensiondev/web3/utils';
+import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { type PropsWithChildren, useMemo } from 'react';
 
 import { bedStead } from '#/fonts/bedStead/index.js';

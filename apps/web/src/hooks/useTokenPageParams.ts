@@ -3,7 +3,7 @@ import { COINGECKO_SOL_COIN_ID } from '@dimensiondev/constants/static';
 import type { TokenCategory } from '@dimensiondev/enums';
 import { solana } from '@dimensiondev/web3/chains';
 import { ETH_NATIVE_TOKEN_ADDRESS, SOL_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
-import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { first, sortBy } from 'lodash-es';
 import { use } from 'react';
 

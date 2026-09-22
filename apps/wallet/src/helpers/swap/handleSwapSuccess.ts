@@ -1,6 +1,6 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { solana } from '@dimensiondev/web3/chains';
-import { getBlockExplorersURL } from '@dimensiondev/web3/utils';
+import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { t } from '@lingui/core/macro';
 
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

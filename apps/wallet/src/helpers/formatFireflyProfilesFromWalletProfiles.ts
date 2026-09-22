@@ -1,5 +1,5 @@
 import { RelatedWalletSource, Source, WalletProfileDataSource } from '@dimensiondev/enums';
-import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { compact } from 'lodash-es';
 
 import type { WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';

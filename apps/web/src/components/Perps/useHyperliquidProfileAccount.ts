@@ -15,7 +15,7 @@ import {
     perpsSpotMarketsQueryOptions,
     perpsUserAbstractionQueryOptions,
 } from '@dimensiondev/perps-react';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { useEffect, useMemo } from 'react';

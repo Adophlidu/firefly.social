@@ -1,6 +1,6 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { parseCAIP19 } from '@dimensiondev/web3/utils';
+import { parseCAIP19 } from '@dimensiondev/web3/utils/parseCAIP19';
 import type { MiniAppHost } from '@farcaster/miniapp-host';
 import { getConnection } from '@wagmi/core';
 import type { Address } from 'viem';

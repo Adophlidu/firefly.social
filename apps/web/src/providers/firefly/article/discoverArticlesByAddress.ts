@@ -2,7 +2,7 @@ import { VITALIK_ADDRESS } from '@dimensiondev/constants/static';
 import { ArticlePlatform } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { isZero } from '@dimensiondev/web3/numbers';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 

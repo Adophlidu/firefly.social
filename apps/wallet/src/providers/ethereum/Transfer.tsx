@@ -1,7 +1,8 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { getBalanceOf, switchEthereumChain, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { isGreaterThan, isLessThan, leftShift, minus, multipliedBy, rightShift } from '@dimensiondev/web3/numbers';
-import { getTokenAbiForWagmi, isNativeTokenDebank } from '@dimensiondev/web3/utils';
+import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
+import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
 import type { Address, Hash } from 'viem';
 import { encodeFunctionData, parseUnits } from 'viem';
 import type { Config } from 'wagmi';

@@ -1,6 +1,6 @@
 import { SORTED_POLL_SOURCES } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import type { LoggedInPostOperations, PostAction, PostStats } from '@lens-protocol/client';
 
 import { ORB_POLL_CONTRACT } from '#/constants/poll.js';

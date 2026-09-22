@@ -1,4 +1,4 @@
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { parseUnits } from 'viem';
 import { optimism } from 'viem/chains';
 import { readContract } from 'wagmi/actions';

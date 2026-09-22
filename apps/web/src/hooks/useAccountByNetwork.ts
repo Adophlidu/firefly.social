@@ -3,7 +3,7 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains';
-import { isSameSolanaAddress } from '@dimensiondev/web3/utils';
+import { isSameSolanaAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { first } from 'lodash-es';
 import { useMemo } from 'react';
 import { useConnection } from 'wagmi';

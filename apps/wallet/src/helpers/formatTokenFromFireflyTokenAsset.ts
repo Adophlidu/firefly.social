@@ -2,7 +2,7 @@ import { NetworkType } from '@dimensiondev/enums';
 import { isValidChainIdEthereum, resolveDebankChain, solana } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { rightShift } from '@dimensiondev/web3/numbers';
-import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { toHex } from 'viem';
 
 import type { TokenAsset } from '#/providers/types/Firefly.js';

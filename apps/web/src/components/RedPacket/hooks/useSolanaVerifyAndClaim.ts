@@ -3,7 +3,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { solana } from '@dimensiondev/web3/chains';
-import { isZeroAddressSolana } from '@dimensiondev/web3/utils';
+import { isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 
 import { useClaimStrategyStatus } from '#/components/RedPacket/hooks/useClaimStrategyStatus.js';

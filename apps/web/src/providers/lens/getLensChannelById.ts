@@ -1,5 +1,5 @@
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 import { applyOptimisticLensChannelMembership } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
 import { getGroupWithMemberCount, getGroupWithOwner } from '#/providers/lens/getFullGroup.js';

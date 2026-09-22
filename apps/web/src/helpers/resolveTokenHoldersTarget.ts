@@ -1,6 +1,6 @@
 import { isSolanaChain, normalizeSolChainId } from '@dimensiondev/web3/chains';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
-import { isValidAddress } from '@dimensiondev/web3/utils';
+import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { sortBy } from 'lodash-es';
 
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';

@@ -1,6 +1,6 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
-import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 

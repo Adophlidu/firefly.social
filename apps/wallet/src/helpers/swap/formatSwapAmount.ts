@@ -1,5 +1,5 @@
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
-import { formatTokenAmount as formatDisplayTokenAmount } from '@dimensiondev/web3/utils';
+import { formatTokenAmount as formatDisplayTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 
 /**
  * Format token amount for display

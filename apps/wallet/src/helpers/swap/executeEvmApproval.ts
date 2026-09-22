@@ -1,7 +1,7 @@
 import { estimateSwapGas, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import type { ChainId } from '@dimensiondev/web3/chains';
 import { rightShift } from '@dimensiondev/web3/numbers';
-import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import BigNumber from 'bignumber.js';
 import { type Address, encodeFunctionData, erc20Abi, type Hex, toHex } from 'viem';
 import { readContract, sendTransaction } from 'wagmi/actions';

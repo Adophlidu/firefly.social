@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { getAddressType } from '@dimensiondev/web3/utils';
+import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 
 import { usePrivyConnections } from '#/hooks/usePrivyConnections.js';
 

@@ -7,7 +7,7 @@ import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isZero } from '@dimensiondev/web3/numbers';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';

@@ -5,7 +5,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
-import { isValidAddress } from '@dimensiondev/web3/utils';
+import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { type HTMLProps, memo } from 'react';
 
 import { Link } from '#/components/Link.js';

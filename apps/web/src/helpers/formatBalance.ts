@@ -1,6 +1,6 @@
 import { NODE_ENV } from '@dimensiondev/enums';
 import { isLessThan, leftShift, scale10 } from '@dimensiondev/web3/numbers';
-import { formatTokenAmount } from '@dimensiondev/web3/utils';
+import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { BigNumber } from 'bignumber.js';
 
 import { logger } from '#/libs/Logger.js';

@@ -6,7 +6,7 @@ import { NotAllowedError } from '@dimensiondev/utils/error';
 import { runInSafe, runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { compact, first } from 'lodash-es';
 import { signOut } from 'next-auth/react';
 

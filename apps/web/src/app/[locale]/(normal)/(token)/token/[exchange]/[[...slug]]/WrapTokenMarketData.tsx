@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { useQuery } from '@tanstack/react-query';
 import { usePathname, useSearchParams } from 'next/navigation.js';
 import { memo, useContext, useMemo } from 'react';

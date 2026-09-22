@@ -10,7 +10,9 @@ import {
     rightShift,
     ZERO,
 } from '@dimensiondev/web3/numbers';
-import { getSolanaRPCUrl, isZeroAddressSolana, parseSolToLamports } from '@dimensiondev/web3/utils';
+import { getSolanaRPCUrl } from '@dimensiondev/web3/utils/getSolanaRPCUrl';
+import { isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
+import { parseSolToLamports } from '@dimensiondev/web3/utils/parseSolToLamports';
 import type { Provider as SolanaProvider } from '@reown/appkit-adapter-solana';
 import {
     createAssociatedTokenAccountInstruction,

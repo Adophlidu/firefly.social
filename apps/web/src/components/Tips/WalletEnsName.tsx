@@ -1,7 +1,8 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 
 import { useEnsName } from '#/hooks/useEnsName.js';
 

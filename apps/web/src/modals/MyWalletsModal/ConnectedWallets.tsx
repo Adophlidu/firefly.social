@@ -6,7 +6,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
-import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';

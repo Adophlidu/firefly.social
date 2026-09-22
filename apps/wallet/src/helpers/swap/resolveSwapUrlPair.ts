@@ -1,4 +1,4 @@
-import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 
 import { type DefaultSwapTokenPair, getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
 import type { SwapToken } from '#/providers/swap/types.js';

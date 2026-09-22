@@ -7,7 +7,7 @@ import {
     SOL_ZERO_ADDRESS,
 } from '@dimensiondev/web3/constants';
 import { rightShift } from '@dimensiondev/web3/numbers';
-import { isSameAddress } from '@dimensiondev/web3/utils';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { toHex } from 'viem';
 
 import type { TokenAsset } from '#/providers/types/Firefly.js';

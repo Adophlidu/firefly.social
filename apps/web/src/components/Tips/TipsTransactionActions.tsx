@@ -12,7 +12,7 @@ import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimat
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

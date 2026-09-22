@@ -1,5 +1,5 @@
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
-import { parseCAIP19 } from '@dimensiondev/web3/utils';
+import { parseCAIP19 } from '@dimensiondev/web3/utils/parseCAIP19';
 import urlcat from 'urlcat';
 
 /** Same URL shape as frame host `viewToken` — relative path for in-app navigation. */

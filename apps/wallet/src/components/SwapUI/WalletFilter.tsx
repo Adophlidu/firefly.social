@@ -2,7 +2,7 @@ import FireflyRoundIcon from '@dimensiondev/assets/firefly.round.svg';
 import SelectedIcon from '@dimensiondev/assets/selected.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapAccessPath } from '@dimensiondev/enums';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useConnections } from 'wagmi';

@@ -1,5 +1,5 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import type { Metadata } from 'next';
 
 import { createPredictionProfileMetadataFromProfile } from '#/providers/firefly/metadata/createPredictionProfileMetadataFromProfile.js';

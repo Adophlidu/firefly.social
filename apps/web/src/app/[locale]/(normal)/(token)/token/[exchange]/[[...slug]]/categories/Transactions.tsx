@@ -8,7 +8,8 @@ import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollResto
 import { classNames } from '@dimensiondev/utils/classNames';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
-import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';

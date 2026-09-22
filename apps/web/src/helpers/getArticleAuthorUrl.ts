@@ -1,5 +1,5 @@
 import { ArticlePlatform, SourceInURL } from '@dimensiondev/enums';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import urlcat from 'urlcat';
 
 import { MATTERS_SITE_URL } from '#/constants/matters.js';

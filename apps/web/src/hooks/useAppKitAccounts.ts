@@ -1,6 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ConnectionSource, NetworkType } from '@dimensiondev/enums';
-import { isSameAddress } from '@dimensiondev/web3/utils';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import type { CaipAddress, Connection } from '@reown/appkit/react';
 import {
     AssetUtil as CoreAssetUtil,

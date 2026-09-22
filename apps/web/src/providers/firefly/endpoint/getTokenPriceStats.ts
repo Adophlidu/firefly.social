@@ -1,5 +1,5 @@
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
-import { isZeroAddressEthereum } from '@dimensiondev/web3/utils';
+import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { sortBy } from 'lodash-es';
 import urlcat from 'urlcat';
 

@@ -8,13 +8,9 @@ import { rpSupportedChains } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero, leftShift } from '@dimensiondev/web3/numbers';
 import type { FungibleToken } from '@dimensiondev/web3/types';
-import {
-    isNativeTokenAddress,
-    isSameAddress,
-    isSameEthereumAddress,
-    isValidAddressEthereum,
-    isZeroAddressSolana,
-} from '@dimensiondev/web3/utils';
+import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
+import { isNativeTokenAddress, isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';

@@ -1,5 +1,5 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { parseCAIP19 } from '@dimensiondev/web3/utils';
+import { parseCAIP19 } from '@dimensiondev/web3/utils/parseCAIP19';
 import type { SnapSendTokenAction } from '@dimensiondev/workers-snap';
 import urlcat from 'urlcat';
 

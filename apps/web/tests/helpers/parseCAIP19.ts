@@ -1,4 +1,4 @@
-import { parseCAIP19 } from '@dimensiondev/web3/utils';
+import { parseCAIP19 } from '@dimensiondev/web3/utils/parseCAIP19';
 import { describe, expect, it, test } from 'vitest';
 
 // Skip tests for unsupported networks.

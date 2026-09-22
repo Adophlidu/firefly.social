@@ -1,4 +1,4 @@
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { getLensProfileOwner } from '#/providers/lens/getLensProfileOwner.js';

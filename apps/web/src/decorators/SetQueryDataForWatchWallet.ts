@@ -1,5 +1,5 @@
 import { Source, WatchType } from '@dimensiondev/enums';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { type Draft, produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';

@@ -1,6 +1,6 @@
 import { MAX_ACCOUNT_COUNT_PER_SOURCE } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { compact } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';

@@ -3,7 +3,7 @@ import { type Chain, Network, SupportedMethod, type Transaction } from '@dimensi
 import { squashCallback } from '@dimensiondev/utils/squashCallback';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
-import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { createInstance } from 'localforage';
 import { toHex } from 'viem';
 import { mainnet } from 'viem/chains';

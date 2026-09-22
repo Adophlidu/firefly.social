@@ -1,7 +1,8 @@
 import LinkOut from '@dimensiondev/assets/link.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { memo } from 'react';
 
 import { Link } from '#/esm/Link.js';

@@ -1,11 +1,8 @@
 import { COINGECKO_ROOT_URL } from '@dimensiondev/constants/static';
 import { isValidChainIdSolana, solana } from '@dimensiondev/web3/chains';
-import {
-    isSameAddress,
-    isValidAddressEthereum,
-    isZeroAddressEthereum,
-    isZeroAddressSolana,
-} from '@dimensiondev/web3/utils';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
+import { isZeroAddressEthereum, isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
 import urlcat from 'urlcat';
 import {
     arbitrum,

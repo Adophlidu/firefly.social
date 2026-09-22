@@ -1,5 +1,5 @@
 import { POLYMARKET_DATA_API_ROOT_URL } from '@dimensiondev/constants/static';
-import { isSameAddress } from '@dimensiondev/web3/utils';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
 

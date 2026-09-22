@@ -1,7 +1,8 @@
 import type { NetworkType } from '@dimensiondev/enums';
 import { WalletSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { t } from '@lingui/core/macro';
 import { first } from 'lodash-es';
 

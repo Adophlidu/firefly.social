@@ -1,7 +1,7 @@
 import { normalizeError } from '@dimensiondev/exception-tracker';
 import { UserRejectionError } from '@dimensiondev/utils/error';
 import { unreachable } from '@dimensiondev/utils/unreachable';
-import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { compact } from 'lodash-es';
 import { type Address, type Chain, createPublicClient, type Hash, type Hex, http, isHex } from 'viem';
 

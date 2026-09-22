@@ -3,7 +3,7 @@
 import { ArticlePlatform } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { memo, useCallback } from 'react';
 
 import { ArticleMoreAction } from '#/components/Actions/ArticleMore.js';

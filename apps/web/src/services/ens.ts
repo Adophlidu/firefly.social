@@ -1,4 +1,5 @@
-import { isValidAddressEthereum, isValidDomainEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
+import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
 import { ensWorker } from '@dimensiondev/workers-client';
 
 import type { ResponseJson } from '#/types/utility.js';

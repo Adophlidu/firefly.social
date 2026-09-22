@@ -8,12 +8,8 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import {
-    formatAddressEthereum,
-    formatAddressSolana,
-    isValidAddressEthereum,
-    isValidAddressSolana,
-} from '@dimensiondev/web3/utils';
+import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';

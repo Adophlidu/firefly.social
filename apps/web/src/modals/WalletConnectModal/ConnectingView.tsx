@@ -1,4 +1,5 @@
-import { getNetworkTypeFromCaipAddress, isSameAddress } from '@dimensiondev/web3/utils';
+import { getNetworkTypeFromCaipAddress } from '@dimensiondev/web3/utils/getNetworkTypeFromCaipAddress';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { ChainController as CoreChainController } from '@reown/appkit-controllers';
 import { useLocation } from '@tanstack/react-router';
 import { last } from 'lodash-es';

@@ -1,6 +1,6 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { solana } from '@dimensiondev/web3/chains';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidElement } from 'react';
 import { describe, expect, it } from 'vitest';
 

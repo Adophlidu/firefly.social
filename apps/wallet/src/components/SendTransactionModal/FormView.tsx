@@ -16,14 +16,10 @@ import { safeUnreachable, unreachable } from '@dimensiondev/utils/unreachable';
 import { resolveWagmiChain, solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { isGreaterThanOrEqualTo, multipliedBy, plus } from '@dimensiondev/web3/numbers';
-import {
-    formatLamportsToSol,
-    isNativeTokenDebank,
-    isSameAddress,
-    isValidAddress,
-    isValidAddressEthereum,
-    isValidAddressSolana,
-} from '@dimensiondev/web3/utils';
+import { formatLamportsToSol } from '@dimensiondev/web3/utils/formatLamportsToSol';
+import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

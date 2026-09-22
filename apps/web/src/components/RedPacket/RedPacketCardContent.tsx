@@ -13,7 +13,7 @@ import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { minus, ZERO } from '@dimensiondev/web3/numbers';
 import { EthChainResolver } from '@dimensiondev/web3/resolvers';
-import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
+import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';

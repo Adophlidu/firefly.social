@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
 import {

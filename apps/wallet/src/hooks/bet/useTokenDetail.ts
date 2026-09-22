@@ -2,7 +2,7 @@ import { BET_DEPOSIT_MIN_USD } from '@dimensiondev/constants/static';
 import { NetworkType } from '@dimensiondev/enums';
 import { isSolanaChain, solana } from '@dimensiondev/web3/chains';
 import { isGreaterThan, multipliedBy } from '@dimensiondev/web3/numbers';
-import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
+import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { useQuery } from '@tanstack/react-query';
 import { useSearch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';

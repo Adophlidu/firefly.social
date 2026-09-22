@@ -1,4 +1,5 @@
-import { getTokenAbiForWagmi, isNativeTokenAddress } from '@dimensiondev/web3/utils';
+import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { useQuery } from '@tanstack/react-query';
 import { readContract } from 'wagmi/actions';
 

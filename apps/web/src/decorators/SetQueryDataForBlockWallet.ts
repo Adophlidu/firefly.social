@@ -1,5 +1,5 @@
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
-import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils';
+import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { type Draft, produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';

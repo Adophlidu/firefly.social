@@ -14,7 +14,7 @@ vi.mock('@dimensiondev/ui/SearchInput', () => ({
     SearchInput: ({ className }: HTMLProps<HTMLInputElement>) =>
         createElement('input', { className, 'data-testid': 'search-input', readOnly: true }),
 }));
-vi.mock('@dimensiondev/web3/utils', () => ({ isValidAddressEthereum: () => false }));
+vi.mock('@dimensiondev/web3/utils/isValidAddress', () => ({ isValidAddressEthereum: () => false }));
 vi.mock('@tanstack/react-query', () => ({ skipToken: Symbol('skipToken'), useQuery: () => ({ data: undefined }) }));
 vi.mock('next/navigation.js', () => ({ usePathname: () => pathname.value }));
 vi.mock('#/components/Search/SearchRecommendation.js', () => ({ SearchRecommendation: () => null }));

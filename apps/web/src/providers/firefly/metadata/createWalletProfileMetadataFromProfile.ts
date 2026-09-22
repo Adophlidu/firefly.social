@@ -1,7 +1,7 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 

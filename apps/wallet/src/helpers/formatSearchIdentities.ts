@@ -4,7 +4,8 @@ import { NetworkType, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { resolveSocialSourceInUrl, resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
-import { isValidAddress, isValidAddressEthereum, isValidAddressSolana, isZeroAddress } from '@dimensiondev/web3/utils';
+import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
+import { isZeroAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { compact, first, uniq } from 'lodash-es';
 import type { Address } from 'viem';
 

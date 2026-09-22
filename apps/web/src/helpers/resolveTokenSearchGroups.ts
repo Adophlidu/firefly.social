@@ -1,6 +1,6 @@
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { normalizeSolChainId } from '@dimensiondev/web3/chains';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 
 import type { RWAToken } from '#/providers/types/Firefly.js';

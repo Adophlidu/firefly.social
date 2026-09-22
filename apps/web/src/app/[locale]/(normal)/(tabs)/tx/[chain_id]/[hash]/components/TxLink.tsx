@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { isSolanaChain, isValidChainIdSolana } from '@dimensiondev/web3/chains';
-import { formatAddress } from '@dimensiondev/web3/utils';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { type PropsWithChildren, useMemo } from 'react';
 
 import { Link } from '#/esm/Link.js';
