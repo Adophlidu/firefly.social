@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { splitAddressForHighlight } from '#/helpers/deposit/splitAddressForHighlight';
+import { splitAddressForHighlight } from '#/utils/splitAddressForHighlight.js';
 
 describe('splitAddressForHighlight', () => {
     it('splits a long EVM address into head/middle/tail of the default size 6', () => {
