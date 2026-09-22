@@ -94,7 +94,7 @@ export function FireflyAccountCard() {
                                     </HeadlessMenuButton>
                                 }
                             >
-                                <MenuGroup className="w-[220px]">
+                                <MenuGroup className="min-w-[220px]">
                                     <MenuItem>
                                         {({ close }) => (
                                             <MenuButton
