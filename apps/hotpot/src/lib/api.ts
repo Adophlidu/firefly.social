@@ -8,6 +8,7 @@ const IS_DEV_API = envs.external.NEXT_PUBLIC_FIREFLY_DEV_API === STATUS.Enabled;
 
 /** Hardcoded in the backend (`T2049_HOTPOT_ACTIVITY_NAME`), so it is the same on prod and dev. */
 export const HOTPOT_ACTIVITY_NAME = 't2049_hotpot_2026';
+export const HOTPOT_ACTIVITY_NAME_IN_PAYLOAD = 'token2049';
 
 const HOTPOT_API_ROOT = IS_DEV_API ? FIREFLY_ROOT_URL_DEV : FIREFLY_ROOT_URL;
 
@@ -171,7 +172,7 @@ export function register() {
 }
 
 export function getTasks() {
-    return request<{ tasks: HotpotTask[] }>(`/v1/task?activity_name=${encodeURIComponent(HOTPOT_ACTIVITY_NAME)}`, {
+    return request<{ tasks: HotpotTask[] }>(`/v1/task?activity_name=${encodeURIComponent(HOTPOT_ACTIVITY_NAME_IN_PAYLOAD)}`, {
         auth: true,
     });
 }
@@ -181,7 +182,7 @@ export function claimTask(taskName: TaskName) {
         method: 'POST',
         auth: true,
         body: JSON.stringify({
-            activity_name: HOTPOT_ACTIVITY_NAME,
+            activity_name: HOTPOT_ACTIVITY_NAME_IN_PAYLOAD,
             task_name: taskName,
         }),
     });
