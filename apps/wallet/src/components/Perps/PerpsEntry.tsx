@@ -1,5 +1,6 @@
 import ArrowRightIcon from '@dimensiondev/assets/arrow-right2.svg';
 import { type PerpsAddress, usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { type MouseEvent, useCallback } from 'react';
@@ -8,7 +9,6 @@ import { formatPerpsHomeBalance } from '#/components/Perps/formatPerpsHomeBalanc
 import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import { cn } from '#/lib/utils.js';
 
 export function PerpsEntry({ className }: { className?: string }) {
     const navigate = useNavigate();
@@ -43,7 +43,10 @@ export function PerpsEntry({ className }: { className?: string }) {
             to="/perps"
             search={{ openId: 'wallet-home', accountOpenTracked: 'true' }}
             onClick={(event) => void handleOpenPerps(event)}
-            className={cn('flex w-full items-center justify-between duration-100 active:scale-[0.99]', className)}
+            className={classNames(
+                'flex w-full items-center justify-between duration-100 active:scale-[0.99]',
+                className,
+            )}
         >
             <span className="flex min-w-0 items-center">
                 <span className="text-base font-semibold leading-6 text-main">

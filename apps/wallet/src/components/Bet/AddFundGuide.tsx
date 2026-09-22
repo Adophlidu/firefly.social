@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 
 import { BetNavigationBar } from '#/components/Bet/BetNavigationBar.js';
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useOpenBetDeposit } from '#/hooks/bet/useOpenBetDeposit.js';

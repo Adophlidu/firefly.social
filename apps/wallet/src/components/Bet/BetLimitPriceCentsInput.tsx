@@ -1,9 +1,9 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { BigNumber } from 'bignumber.js';
 import { Minus, Plus } from 'lucide-react';
 import type React from 'react';
 
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
-import { cn } from '#/lib/utils.js';
 
 const normalize = (raw: string, maxDecimals: number, max: number) =>
     normalizeBetInput(raw, 'limitPriceCents', { maxDecimals, max });
@@ -63,7 +63,7 @@ export function BetLimitPriceCentsInput({
                 value={value}
                 onChange={(e) => handleChange(e.target.value)}
                 onBlur={onBlur}
-                className={cn(
+                className={classNames(
                     'ring-none w-full appearance-none border-none bg-transparent text-center text-lg font-bold tabular-nums leading-6 text-main outline-none focus:ring-0',
                     inputClassName,
                 )}

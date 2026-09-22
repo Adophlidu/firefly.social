@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
 import { BetNavigationBar } from '#/components/Bet/BetNavigationBar.js';
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 interface V2UpgradeModalProps {

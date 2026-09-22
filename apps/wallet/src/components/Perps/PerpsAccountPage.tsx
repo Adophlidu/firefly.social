@@ -25,6 +25,7 @@ import {
     usePerpsComputedAccountValue,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
@@ -65,7 +66,6 @@ import {
 } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
-import { cn } from '#/lib/utils.js';
 
 type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdraw' | 'place-order' }>;
 type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
@@ -199,7 +199,7 @@ const PositionCard = memo(function PositionCard({
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1">
                         <span
-                            className={cn(
+                            className={classNames(
                                 'rounded-full px-1.5 py-0.5 text-xs font-medium leading-[14px]',
                                 isLong ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
                             )}
@@ -214,7 +214,7 @@ const PositionCard = memo(function PositionCard({
                         </span>
                     </div>
                     <strong
-                        className={cn(
+                        className={classNames(
                             'text-sm font-semibold leading-[14px]',
                             pnl.gte(0) ? 'text-success' : 'text-danger',
                         )}
@@ -271,9 +271,9 @@ const PositionCard = memo(function PositionCard({
                     label={<Trans>Funding</Trans>}
                     value={
                         <span
-                            className={cn(
-                                fundingPayment.direction === 'positive' && 'text-success',
-                                fundingPayment.direction === 'negative' && 'text-danger',
+                            className={classNames(
+                                { 'text-success': fundingPayment.direction === 'positive' },
+                                { 'text-danger': fundingPayment.direction === 'negative' },
                             )}
                         >
                             <span aria-label={formattedFundingPayment.exact} title={formattedFundingPayment.exact}>
@@ -348,9 +348,13 @@ function PositionMetric({
     align?: 'left' | 'right';
 }) {
     return (
-        <div className={cn('min-w-0', align === 'right' && 'text-right')}>
+        <div className={classNames('min-w-0', { 'text-right': align === 'right' })}>
             <div className="text-xs leading-[14px] text-second">{label}</div>
-            <div className={cn('mt-0.5 text-sm font-semibold leading-5', align === 'right' && 'flex justify-end')}>
+            <div
+                className={classNames('mt-0.5 text-sm font-semibold leading-5', {
+                    'flex justify-end': align === 'right',
+                })}
+            >
                 {value}
             </div>
         </div>
@@ -405,7 +409,7 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                     </div>
                     <div className="mt-0.5 flex items-center">
                         <span
-                            className={cn(
+                            className={classNames(
                                 'rounded-full px-1.5 py-0.5 text-xs font-medium leading-[14px]',
                                 isLong ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
                             )}
@@ -648,7 +652,12 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                             <dt>
                                 <Trans>Unrealized PnL:</Trans>
                             </dt>
-                            <dd className={cn('font-bold', unrealizedPnl.gte(0) ? 'text-success' : 'text-danger')}>
+                            <dd
+                                className={classNames(
+                                    'font-bold',
+                                    unrealizedPnl.gte(0) ? 'text-success' : 'text-danger',
+                                )}
+                            >
                                 {formatPerpsPnl(unrealizedPnl)}
                             </dd>
                         </div>
@@ -673,7 +682,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                                 )}
                             </dt>
                             <dd
-                                className={cn(
+                                className={classNames(
                                     crossRatio.isFinite() && crossRatio.lt(0.8) ? 'text-success' : 'text-danger',
                                 )}
                             >

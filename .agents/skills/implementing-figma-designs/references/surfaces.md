@@ -1,13 +1,13 @@
 # Surfaces: where a Figma design lands in Firefly
 
-Companion to `implementing-figma-designs`. Repo-wide conventions (imports, ESM shims, `classNames` vs `cn`, `'use client'`, `memo()`) are in `AGENTS.md` and are not repeated here; the layer position of each package is in `docs/architecture.md`.
+Companion to `implementing-figma-designs`. Repo-wide conventions (imports, ESM shims, `classNames`, `'use client'`, `memo()`) are in `AGENTS.md` and are not repeated here; the layer position of each package is in `docs/architecture.md`.
 
 ## Comparison
 
 | Surface                                    | When                                                                   | What you import                                                                                                                          | Styling                                                             |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `apps/web` (Next.js 16 App Router)         | Social pages, feeds, modals, profiles                                  | `@dimensiondev/ui/*`, local components in `apps/web/src/components/`, modals in `apps/web/src/modals/`                                   | Tailwind + `classNames` from `@dimensiondev/utils/classNames`       |
-| `apps/wallet` (TanStack Start + Vite 7)    | Wallet, send/receive, deposits, transaction flows, perps screens       | `@dimensiondev/ui/*`, shadcn/ui primitives in `apps/wallet/src/components/ui/` (Radix), feature composites in `apps/wallet/src/components/` | Tailwind + `cn` from `#/lib/utils.js`; `lucide-react` icons        |
+| `apps/wallet` (TanStack Start + Vite 7)    | Wallet, send/receive, deposits, transaction flows, perps screens       | `@dimensiondev/ui/*`, shadcn/ui primitives in `apps/wallet/src/components/ui/` (Radix), feature composites in `apps/wallet/src/components/` | Tailwind + `classNames` from `@dimensiondev/utils/classNames`; `lucide-react` icons |
 | `apps/chat` (Next.js)                      | The chat app (`src/app/[sessionId]`), built on `@dimensiondev/orb-chat` | `@dimensiondev/ui/*`, local components                                                                                                   | Tailwind + `classNames`                                             |
 | `apps/dm` (Vite SPA, TanStack Router)      | Direct messages, rendered inside the host page through an iframe bridge | `@dimensiondev/ui/*`, local components; talks to the host via `src/bridge/host.ts`                                                       | Tailwind + `classNames`                                             |
 | `apps/ui` (Next.js catalog)                | The design-catalog site (`src/app/[category]`); renders live `@dimensiondev/ui` imports | `@dimensiondev/ui/*`                                                                                                                     | Tailwind + `classNames`                                             |
@@ -55,7 +55,7 @@ Tailwind classes map to the tokens in the project's Tailwind config; prefer spac
 ### apps/wallet (shadcn / Radix / Tailwind)
 
 ```bash
-ls apps/wallet/src/components/ui/                     # shadcn primitives: button, dialog, drawer, input, select, sonner, spinner, switch, tabs, tooltip
+ls apps/wallet/src/components/ui/                     # shadcn primitives: dialog, drawer, select
 ls apps/wallet/src/components/ | grep -i <NAME>       # feature composites (Perps/, Deposit/, SendTransactionModal/, ...)
 ls apps/wallet/src/modals/                            # modal registry
 ls apps/wallet/src/routes/                            # file routes; routeTree.gen.ts is generated, don't edit it
@@ -65,13 +65,14 @@ Imports:
 
 ```tsx
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Dialog, DialogContent, DialogTitle } from '#/components/ui/dialog.js';
-import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.js';
-import { Button } from '#/components/ui/button.js';
-import { cn } from '#/lib/utils.js';
+import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { ArrowRight } from 'lucide-react';
 
-<Button variant="default" className={cn('w-full', isLoading && 'opacity-50')}>
+import { Button } from '#/components/Button.js';
+import { Dialog, DialogContent, DialogTitle } from '#/components/ui/dialog.js';
+
+<Button variant="default" className={classNames('w-full', { 'opacity-50': isLoading })}>
     Submit
 </Button>;
 ```
@@ -79,7 +80,7 @@ import { ArrowRight } from 'lucide-react';
 Notes:
 
 - shadcn's `components.json` is at `apps/wallet/components.json` (style `new-york`, neutral base, lucide icons). New primitives come from `npx shadcn add <component>` and land in `src/components/ui/`.
-- `cn` is shadcn's `clsx` + `tailwind-merge`, on the repo's shared tailwind-merge config; do not import `classNames` from `@dimensiondev/utils/classNames` here.
+- `classNames` from `@dimensiondev/utils/classNames` is the class helper here as in every other app; there is no local `cn`. Conditional classes take its object form (`{ 'opacity-50': isLoading }`), not `isLoading && 'opacity-50'`.
 - Tailwind tokens follow `apps/wallet/tailwind.config.cjs` (neutral base, CSS variables, shared `@dimensiondev/design` colors). Use semantic tokens (`bg-background`, `text-foreground`, `border`) rather than raw colors.
 - State is jotai + TanStack Query; chains through wagmi/viem and `@solana/kit`; env values only via `@dimensiondev/envs/wallet`.
 - The `tailwindcss-safe-area` plugin provides `pt-safe`, `pb-safe-bottom` and similar classes for notched displays in PWA mode.

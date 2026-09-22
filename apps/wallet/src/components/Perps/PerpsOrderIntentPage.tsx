@@ -22,6 +22,7 @@ import {
     usePerpsClient,
     usePerpsComputedAccountValue,
 } from '@dimensiondev/perps-react';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
@@ -31,7 +32,6 @@ import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
 import { ArrowLeftRight, Check, ChevronDown, Minus, Plus, PlusCircle, Star, X } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import { useConnectors, useWalletClient } from 'wagmi';
 
 import {
@@ -55,6 +55,7 @@ import { usePerpsOrderIntentState } from '#/components/Perps/usePerpsOrderIntent
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
 import { Drawer, DrawerContent } from '#/components/ui/drawer.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { subscribeToPerpsFavoriteChanges } from '#/helpers/perpsFavoriteSync.js';
 import {
     publishPerpsFavoriteChanged,
@@ -70,7 +71,6 @@ import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
-import { cn } from '#/lib/utils.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 interface Props {
@@ -274,11 +274,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             setMarginMode(mode);
             setLeverage(nextLeverage);
             setSheet(null);
-            toast.success(<Trans>Position settings updated.</Trans>);
+            enqueueSuccessMessage(<Trans>Position settings updated.</Trans>);
         },
         onError(error) {
             const rawMessage = error instanceof Error ? error.message : undefined;
-            toast.error(
+            enqueueErrorMessage(
                 isOpenPositionMarginError(rawMessage) ? (
                     <Trans>Margin mode cannot be changed while a position is open.</Trans>
                 ) : (
@@ -307,7 +307,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         },
         onError(_error, _nextFavorite, context) {
             setIsFavorite(context?.previousFavorite ?? favorite);
-            toast.error(
+            enqueueErrorMessage(
                 isFavorite ? <Trans>Failed to remove favorite.</Trans> : <Trans>Failed to add favorite.</Trans>,
             );
         },
@@ -440,7 +440,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 orderNotifications,
             });
             const didCloseWallet = await closeFireflyWallet();
-            if (!didCloseWallet) toast.success(<Trans>Order submitted.</Trans>);
+            if (!didCloseWallet) enqueueSuccessMessage(<Trans>Order submitted.</Trans>);
             handleClose();
         },
         onError(error, _variables, context) {
@@ -452,7 +452,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 requestId: context?.requestId,
                 message: message || 'Order failed.',
             });
-            toast.error(message ? t`Order failed: ${message}` : t`Order failed.`);
+            enqueueErrorMessage(message ? t`Order failed: ${message}` : t`Order failed.`);
         },
     });
 
@@ -556,9 +556,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         aria-label="Favorite market"
                         aria-pressed={isFavorite}
                         disabled={favoriteMutation.isPending}
-                        className={cn(
+                        className={classNames(
                             'flex size-[30px] items-center justify-center disabled:cursor-not-allowed disabled:opacity-50',
-                            isFavorite && 'text-warn',
+                            { 'text-warn': isFavorite },
                         )}
                         onClick={() => favoriteMutation.mutate(!isFavorite)}
                     >
@@ -574,7 +574,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         <p className="text-[13px] font-medium leading-[17px] text-second">
                             {coinInfo ? formatPerpsPrice(markPrice, coinInfo.szDecimals) : '--'}{' '}
                             <span
-                                className={cn(new BigNumber(priceChange ?? '').gte(0) ? 'text-success' : 'text-danger')}
+                                className={classNames(
+                                    new BigNumber(priceChange ?? '').gte(0) ? 'text-success' : 'text-danger',
+                                )}
                             >
                                 {priceChange === undefined ? '--' : formatPerpsPercent(priceChange, { signed: true })}
                             </span>
@@ -797,7 +799,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 <button
                     type="button"
                     disabled={submitDisabled}
-                    className={cn(
+                    className={classNames(
                         'h-12 w-full rounded-full text-base font-bold text-white disabled:opacity-40',
                         direction === 'buy' ? 'bg-success' : 'bg-danger',
                     )}
@@ -874,7 +876,7 @@ function DirectionTab({
             type="button"
             role="tab"
             aria-selected={selected}
-            className={cn(
+            className={classNames(
                 'flex-1 rounded px-3 py-1.5 text-sm font-semibold',
                 selected ? (direction === 'buy' ? 'bg-success text-white' : 'bg-danger text-white') : 'text-second',
             )}
@@ -897,7 +899,7 @@ function SizeSlider({ value, onChange }: { value: number; onChange(value: number
             {steps.map((step) => (
                 <span
                     key={step}
-                    className={cn(
+                    className={classNames(
                         'pointer-events-none absolute top-1/2 z-10 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-primaryBottom',
                         step < value ? 'border-main' : 'border-third',
                     )}
@@ -937,7 +939,7 @@ function CheckboxRow({
                 type="button"
                 role="checkbox"
                 aria-checked={checked}
-                className={cn(
+                className={classNames(
                     'flex size-4 items-center justify-center rounded-[3px] border',
                     checked ? 'border-main bg-main text-primaryBottom' : 'border-third',
                 )}
@@ -1133,7 +1135,7 @@ function MarginOption({
         <button type="button" className="w-full text-left" onClick={onClick}>
             <span className="flex items-center gap-1.5 text-base font-medium">
                 <span
-                    className={cn(
+                    className={classNames(
                         'flex size-5 items-center justify-center rounded-[4px] border',
                         selected ? 'border-main bg-main text-primaryBottom' : 'border-main',
                     )}

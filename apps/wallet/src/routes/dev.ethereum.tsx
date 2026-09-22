@@ -8,13 +8,19 @@ import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { type Address, encodeFunctionData, parseUnits, toHex } from 'viem';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
-import { Button } from '#/components/ui/button.js';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '#/components/ui/select.js';
+import { Button } from '#/components/Button.js';
 import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 import { logger } from '#/lib/Logger.js';
 import { getMultiChainTokensQuery } from '#/queries/firefly/multiChainTokens.js';
+
+/**
+ * Dev-only debug page: a native <select> instead of the shared Select, so this route
+ * pulls in no dropdown machinery at all. Icons are dropped and their information folded
+ * into the option text, which <option> can render.
+ */
+const DEV_SELECT_CLASS_NAME =
+    'h-10 shrink-0 rounded-md border border-line bg-transparent px-3 py-2 text-sm shadow-sm outline-none';
 
 export const Route = createFileRoute('/dev/ethereum')({
     component: EthereumDevPage,
@@ -140,69 +146,41 @@ export function EthereumDevPage() {
             <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
                 <div className="flex items-center gap-3">
                     <div className="w-20 shrink-0 text-sm">Chain</div>
-                    <Select
+                    <select
                         value={toHex(chainId)}
-                        onValueChange={(value) => setValue('chainId', Number.parseInt(value, 16))}
+                        onChange={(event) => setValue('chainId', Number.parseInt(event.target.value, 16))}
+                        className={DEV_SELECT_CLASS_NAME}
+                        style={{ width: 220 }}
                     >
-                        <SelectTrigger className="w-[220px]">
-                            <div className="flex items-center">
-                                <ChainIcon chainId={chainId} size={16} className="mr-2" />
-                                <span className="text-sm">
-                                    {chains.find((c) => c.id === chainId)?.name || 'Unknown'}
-                                </span>
-                            </div>
-                        </SelectTrigger>
-                        <SelectContent className="w-[240px]" viewPortClassName="py-2">
-                            {chains.map((c) => (
-                                <SelectItem key={c.id} value={toHex(c.id)} className="hover:bg-bg">
-                                    <div className="flex items-center text-sm">
-                                        <ChainIcon chainId={c.id} size={16} className="mr-2" />
-                                        <span>{c.name}</span>
-                                    </div>
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                        {chains.map((c) => (
+                            <option key={c.id} value={toHex(c.id)}>
+                                {c.name}
+                            </option>
+                        ))}
+                    </select>
                 </div>
 
                 <div className="flex items-center gap-3">
                     <div className="w-20 shrink-0 text-sm">Token</div>
-                    <Select value={tokenId} onValueChange={(value) => setValue('tokenId', value)}>
-                        <SelectTrigger className="w-[300px]">
-                            {selectedToken ? (
-                                <div className="flex items-center">
-                                    <img
-                                        src={selectedToken.logoUrl}
-                                        alt={selectedToken.symbol}
-                                        className="mr-2 size-4 rounded-full"
-                                    />
-                                    <span className="mr-2 text-sm">{selectedToken.symbol}</span>
-                                    <span className="text-[11px] opacity-70">Balance: {selectedToken.amount}</span>
-                                </div>
-                            ) : (
-                                <span className="text-sm opacity-70">Select a token</span>
-                            )}
-                        </SelectTrigger>
-                        <SelectContent className="w-[340px]" viewPortClassName="py-2">
-                            {query.isLoading ? (
-                                <div className="px-3 py-2 text-xs opacity-70">Loading...</div>
-                            ) : chainTokens.length ? (
-                                chainTokens.map((t) => (
-                                    <SelectItem key={`${t.chainId}-${t.id}`} value={t.id} className="hover:bg-bg">
-                                        <div className="flex items-center">
-                                            <img src={t.logoUrl} alt={t.symbol} className="mr-2 size-4 rounded-full" />
-                                            <span className="mr-2 text-sm">{t.symbol}</span>
-                                            <span className="text-[11px] opacity-70">Balance: {t.amount}</span>
-                                        </div>
-                                    </SelectItem>
-                                ))
-                            ) : (
-                                <div className="px-3 py-2 text-xs opacity-70">
-                                    No tokens on this chain or wallet not connected
-                                </div>
-                            )}
-                        </SelectContent>
-                    </Select>
+                    <select
+                        value={tokenId}
+                        onChange={(event) => setValue('tokenId', event.target.value)}
+                        className={DEV_SELECT_CLASS_NAME}
+                        style={{ width: 300 }}
+                    >
+                        <option value="">
+                            {query.isLoading
+                                ? 'Loading...'
+                                : chainTokens.length
+                                  ? 'Select a token'
+                                  : 'No tokens on this chain or wallet not connected'}
+                        </option>
+                        {chainTokens.map((t) => (
+                            <option key={`${t.chainId}-${t.id}`} value={t.id}>
+                                {`${t.symbol} — Balance: ${t.amount}`}
+                            </option>
+                        ))}
+                    </select>
                 </div>
 
                 <div className="flex items-center gap-3">

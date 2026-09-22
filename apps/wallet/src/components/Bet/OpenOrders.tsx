@@ -2,6 +2,7 @@ import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatExpirationEtDate, resolveOpenOrderExpiresAt } from '@dimensiondev/utils/formatExpirationEt';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -18,10 +19,10 @@ import {
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
-import { toast } from 'sonner';
 
 import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
 import { OpenOrdersSkeleton } from '#/components/Bet/OpenOrdersSkeleton.js';
+import { Button } from '#/components/Button.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerClose,
@@ -32,11 +33,16 @@ import {
 } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { Button } from '#/components/ui/button.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import {
+    closeAllSnackbars,
+    closeSnackbar,
+    enqueueErrorMessage,
+    enqueueLoadingMessage,
+    enqueueSuccessMessage,
+} from '#/helpers/enqueueMessage.js';
 import { useLocale } from '#/helpers/getCookies.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { cn } from '#/lib/utils.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
 import type { PolymarketOpenOrderDetail } from '#/providers/types/Firefly.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
@@ -198,7 +204,7 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
         const result = await polymarketGammaEndpoint.getMarketByConditionId(item.market);
         const eventSlug = result.ok ? result.data?.events?.[0]?.slug : undefined;
         if (!eventSlug) {
-            toast.error(<Trans>Unable to open this market.</Trans>);
+            enqueueErrorMessage(<Trans>Unable to open this market.</Trans>);
             return;
         }
         iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
@@ -210,7 +216,7 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
         <div className="w-full space-y-3 p-4">
             <button
                 type="button"
-                className={cn('w-full space-y-3 text-left', isExpired && 'opacity-60')}
+                className={classNames('w-full space-y-3 text-left', { 'opacity-60': isExpired })}
                 onClick={navigateToDetail}
             >
                 <div className="flex w-full items-center gap-2">
@@ -230,9 +236,9 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                 <div className="w-full space-y-2">
                     <div className="grid w-full grid-cols-2 gap-2">
                         <div className="flex flex-col">
-                            <div className={cn('font-bedstead text-sm font-bold leading-5')}>
+                            <div className={classNames('font-bedstead text-sm font-bold leading-5')}>
                                 <span className="capitalize">{sideLabel}</span>-
-                                <span className={cn(isSell ? 'text-danger' : 'text-success')}>{outcome}</span>
+                                <span className={classNames(isSell ? 'text-danger' : 'text-success')}>{outcome}</span>
                             </div>
                             <div className="text-xs leading-4 text-second">
                                 <Trans>Outcome</Trans>
@@ -269,7 +275,7 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                     type="button"
                     variant="outline"
                     size="lg"
-                    className={cn('h-10 w-full rounded-[10px] border-third text-main active:scale-[0.99]')}
+                    className={classNames('h-10 w-full rounded-[10px] border-third text-main active:scale-[0.99]')}
                     onClick={() =>
                         captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_ORDER_CANCEL_CLICK, {
                             proxy_wallet_address: proxyAddress,
@@ -348,8 +354,8 @@ function CancelPolymarketOrderModal({
             return getFireflyEndpoint().cancelPolymarketOrder(orderId);
         },
         onMutate() {
-            toast.dismiss();
-            toast.loading(<Trans>Cancelling order...</Trans>, { id: 'cancel-order' });
+            closeAllSnackbars();
+            enqueueLoadingMessage(<Trans>Cancelling order...</Trans>, { toastId: 'cancel-order' });
 
             const previous = queryClient.getQueryData<InfiniteData<OpenOrdersPage>>(openOrdersQueryKey);
             queryClient.setQueryData<InfiniteData<OpenOrdersPage>>(openOrdersQueryKey, (old) => {
@@ -362,8 +368,8 @@ function CancelPolymarketOrderModal({
             return { previous };
         },
         onSuccess() {
-            toast.dismiss('cancel-order');
-            toast.success(<Trans>Order cancelled</Trans>);
+            closeSnackbar('cancel-order');
+            enqueueSuccessMessage(<Trans>Order cancelled</Trans>);
             // Tell the host page to refresh its open-orders list. Applies to both the
             // inline row trigger and the deep-link auto-opened confirmation.
             iframeBridgeProvider
@@ -374,8 +380,10 @@ function CancelPolymarketOrderModal({
                 .catch(() => undefined);
         },
         onError(error) {
-            toast.dismiss('cancel-order');
-            toast.error(<Trans>Failed to cancel order</Trans>, { description: error?.message ?? String(error) });
+            closeSnackbar('cancel-order');
+            enqueueErrorMessage(<Trans>Failed to cancel order</Trans>, {
+                description: error?.message ?? String(error),
+            });
         },
     });
 

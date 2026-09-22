@@ -9,7 +9,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import bs58 from 'bs58';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { toast } from 'sonner';
 import {
     encodeFunctionData,
     EstimateGasExecutionError,
@@ -19,8 +18,8 @@ import {
 } from 'viem';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { enqueueErrorMessage, enqueueLoadingMessage } from '../../src/helpers/enqueueMessage.js';
 import { config } from '../../src/configs/wagmiClient.js';
-import { toastLoading } from '../../src/helpers/toastLoading.js';
 import { SwapExecutionErrorCode, useSwapExecuteCore } from '../../src/hooks/swap/useSwapExecuteCore.js';
 import { getStockSwapQuoteQueryKey, useSwapQuoteCore } from '../../src/hooks/swap/useSwapQuoteCore.js';
 import type { SwapEndpoint } from '../../src/providers/swap/swapEndpoint.js';
@@ -81,7 +80,6 @@ vi.mock('#/helpers/signAndBroadcastSolanaTransaction.js', () => ({
     signAndBroadcastSolanaTransaction: mocks.signAndBroadcastSolanaTransaction,
 }));
 vi.mock('#/helpers/swap/executeEvmApproval.js', () => ({ executeEvmApproval: mocks.executeEvmApproval }));
-vi.mock('#/helpers/toastLoading.js', () => ({ toastLoading: vi.fn() }));
 vi.mock('#/hooks/useAppKitSolanaWallets.js', () => ({ useAppKitSolanaWallets: () => mocks.solanaWallets }));
 vi.mock('#/lib/Logger.js', () => ({ logger: { error: vi.fn() } }));
 vi.mock('@reown/appkit-controllers', () => ({
@@ -94,8 +92,12 @@ vi.mock('#/store/swapEndpoint.js', () => ({
         return mocks.endpoint;
     },
 }));
-vi.mock('sonner', () => ({
-    toast: { dismiss: vi.fn(), error: vi.fn() },
+vi.mock('#/helpers/enqueueMessage.js', () => ({
+    closeAllSnackbars: vi.fn(),
+    closeSnackbar: vi.fn(),
+    enqueueErrorMessage: vi.fn(),
+    enqueueLoadingMessage: vi.fn(),
+    enqueueSuccessMessage: vi.fn(),
 }));
 
 const walletAddress = '0x1111111111111111111111111111111111111111';
@@ -534,8 +536,8 @@ describe('useSwapExecuteCore stock execution', () => {
         await execute();
 
         expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.Failed);
-        expect(toast.error).toHaveBeenCalled();
-        expect(toastLoading).not.toHaveBeenCalledWith('User rejected', expect.anything());
+        expect(enqueueErrorMessage).toHaveBeenCalled();
+        expect(enqueueLoadingMessage).not.toHaveBeenCalledWith('User rejected', expect.anything());
         expect(callbacks.onFromAmountChange).not.toHaveBeenCalled();
     });
 
@@ -680,9 +682,9 @@ describe('useSwapExecuteCore pre-flight gas estimation', () => {
         expect(callbacks.onFromAmountChange).not.toHaveBeenCalledWith('');
         expect(currentResult?.error).toMatch(/min return not reached/i);
         expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.Failed);
-        expect(toast.error).toHaveBeenCalledWith(
+        expect(enqueueErrorMessage).toHaveBeenCalledWith(
             expect.stringMatching(/minimum return amount not reached/i),
-            expect.anything(),
+            expect.objectContaining({ toastId: expect.any(String) }),
         );
     });
 

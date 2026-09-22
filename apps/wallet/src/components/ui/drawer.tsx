@@ -1,9 +1,9 @@
 import CloseIcon from '@dimensiondev/assets/close.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import * as React from 'react';
 import { Drawer as DrawerPrimitive } from 'vaul';
 
-import { preventModalDismissOnSonner } from '#/helpers/preventModalDismissOnSonner.js';
-import { cn } from '#/lib/utils.js';
+import { preventModalDismissOnSnackbar } from '#/helpers/preventModalDismissOnSnackbar.js';
 
 type DrawerProps = React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Root> & {
     /**
@@ -41,7 +41,7 @@ const DrawerOverlay: ForwardRefComponent<
 > = React.forwardRef(({ className, ...props }, ref) => (
     <DrawerPrimitive.Overlay
         ref={ref}
-        className={cn(
+        className={classNames(
             'fixed inset-0 z-50 bg-main/25 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
             className,
         )}
@@ -63,18 +63,18 @@ const DrawerContent: ForwardRefComponent<
         <DrawerPrimitive.Content
             ref={ref}
             data-vaul-custom-container="true"
-            className={cn(
+            className={classNames(
                 'fixed inset-x-0 bottom-0 z-50 mt-12 flex max-h-[92svh] flex-col overflow-hidden rounded-t-xl bg-lightBottom shadow-lg transition ease-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom-1/4 dark:bg-darkBottom sm:rounded-t-2xl',
                 className,
             )}
             onPointerDownOutside={(event) => {
-                preventModalDismissOnSonner(event);
+                preventModalDismissOnSnackbar(event);
                 onPointerDownOutside?.(event);
             }}
             {...props}
         >
             <div
-                className={cn(
+                className={classNames(
                     'no-scrollbar flex min-h-0 w-full flex-1 flex-col overflow-y-auto px-6 pb-6 pt-0',
                     bodyClassName,
                 )}
@@ -96,7 +96,7 @@ function DrawerHeader({
 }) {
     return (
         <div
-            className={cn(
+            className={classNames(
                 'sticky top-0 z-20 flex w-full flex-row-reverse items-center justify-between bg-lightBottom py-6 text-center dark:bg-darkBottom sm:text-left',
                 className,
             )}
@@ -123,7 +123,7 @@ DrawerHeader.displayName = 'DrawerHeader';
 function DrawerFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
     return (
         <div
-            className={cn('mt-auto flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end', className)}
+            className={classNames('mt-auto flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end', className)}
             {...props}
         />
     );
@@ -137,7 +137,7 @@ const DrawerTitle: ForwardRefComponent<
 > = React.forwardRef(({ className, ...props }, ref) => (
     <DrawerPrimitive.Title
         ref={ref}
-        className={cn('flex-grow text-center text-lg font-bold leading-8 first:mr-6', className)}
+        className={classNames('grow text-center text-lg font-bold leading-8 first:mr-6', className)}
         {...props}
     />
 ));
@@ -147,7 +147,11 @@ const DrawerDescription: ForwardRefComponent<
     React.ElementRef<typeof DrawerPrimitive.Description>,
     React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
 > = React.forwardRef(({ className, ...props }, ref) => (
-    <DrawerPrimitive.Description ref={ref} className={cn('text-muted-foreground text-sm', className)} {...props} />
+    <DrawerPrimitive.Description
+        ref={ref}
+        className={classNames('text-muted-foreground text-sm', className)}
+        {...props}
+    />
 ));
 DrawerDescription.displayName = DrawerPrimitive.Description.displayName;
 

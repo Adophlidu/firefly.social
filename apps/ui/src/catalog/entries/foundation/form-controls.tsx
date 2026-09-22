@@ -2,6 +2,7 @@ import '@dimensiondev/ui/Tooltip.css';
 
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
+import { inputFieldClassName } from '@dimensiondev/ui/Input';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { DatePickerDemo } from '#/components/catalog/foundation/form-controls/DatePickerDemo.js';
@@ -10,6 +11,7 @@ import { ErrorMessageDemo } from '#/components/catalog/foundation/form-controls/
 import { FormInputDemo } from '#/components/catalog/foundation/form-controls/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/foundation/form-controls/FormTextareaDemo.js';
 import { GifPickerDemo } from '#/components/catalog/foundation/form-controls/GifPickerDemo.js';
+import { InputDemo } from '#/components/catalog/foundation/form-controls/InputDemo.js';
 import { NumberSelectorDemo } from '#/components/catalog/foundation/form-controls/NumberSelectorDemo.js';
 import { SwitchDemo } from '#/components/catalog/foundation/form-controls/SwitchDemo.js';
 import { TimePickerDemo } from '#/components/catalog/foundation/form-controls/TimePickerDemo.js';
@@ -26,7 +28,7 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'switch',
             title: 'Switch',
             description:
-                'Live @dimensiondev/ui/Switch — bg-second (off) / data-[checked]:bg-highlight (on), in two sizes. Click to toggle.',
+                'Live @dimensiondev/ui/Switch — bg-second (off) / data-[checked]:bg-highlight (on), in three sizes. tone="none" drops the built-in palette so className owns the track colour, and thumbClassName reaches the thumb. Click to toggle.',
             examples: [
                 {
                     render: (
@@ -37,6 +39,9 @@ export const formControlsCategory: CatalogCategory = {
                             <Swatch label="small">
                                 <SwitchDemo size="small" />
                             </Swatch>
+                            <Swatch label="large">
+                                <SwitchDemo size="large" />
+                            </Swatch>
                             <Swatch label="loading">
                                 <SwitchDemo size="medium" loading />
                             </Swatch>
@@ -46,7 +51,81 @@ export const formControlsCategory: CatalogCategory = {
 
 <Switch size="medium" checked={checked} onChange={setChecked} />
 <Switch size="small" checked={checked} onChange={setChecked} />
+<Switch size="large" checked={checked} onChange={setChecked} />
 <Switch size="medium" checked={checked} onChange={setChecked} loading />`,
+                },
+                {
+                    render: (
+                        <>
+                            <Swatch label='tone="none" — large'>
+                                <SwitchDemo
+                                    size="large"
+                                    tone="none"
+                                    className="cursor-pointer bg-third data-[checked]:bg-main"
+                                    thumbClassName="shadow-sm"
+                                />
+                            </Swatch>
+                            <Swatch label='tone="none" — medium, 14px thumb'>
+                                <SwitchDemo
+                                    size="medium"
+                                    tone="none"
+                                    className="cursor-pointer bg-third data-[checked]:bg-highlight"
+                                    thumbClassName="!size-[14px] group-data-[checked]:!translate-x-[26px]"
+                                />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `<Switch
+  size="large"
+  tone="none"
+  className="cursor-pointer bg-third data-[checked]:bg-main"
+  thumbClassName="shadow-sm"
+  checked={checked}
+  onChange={setChecked}
+/>
+
+// thumbClassName is appended after the size preset, so geometry overrides
+// need the \`!\` modifier to beat it deterministically.
+<Switch
+  size="medium"
+  tone="none"
+  className="cursor-pointer bg-third data-[checked]:bg-highlight"
+  thumbClassName="!size-[14px] group-data-[checked]:!translate-x-[26px]"
+  checked={checked}
+  onChange={setChecked}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'input',
+            title: 'Input',
+            description:
+                'Live @dimensiondev/ui/Input — a plain <input> that adds no class of its own and only defaults autoComplete to "off". The shadcn field skin ships beside it as the inputFieldClassName string, whose colour tokens (border-input, ring-ring, text-muted-foreground) come from the consuming app\'s Tailwind config; callers apply it — and merge their overrides into it — with their own tailwind-merge, since classNames() only concatenates.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="inputFieldClassName">
+                                <InputDemo className={inputFieldClassName} placeholder="Contract address" />
+                            </Swatch>
+                            <Swatch label="inputFieldClassName disabled">
+                                <InputDemo className={inputFieldClassName} placeholder="Contract address" disabled />
+                            </Swatch>
+                            <Swatch label="bare">
+                                <InputDemo
+                                    placeholder="0"
+                                    className="w-full bg-transparent text-[32px] font-semibold leading-8 text-main outline-none placeholder:text-third"
+                                />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
+
+<Input className={inputFieldClassName} placeholder="Contract address" value={value} onChange={onChange} />
+
+// Overriding part of the field skin: merge it at the call site.
+<Input className={cn(inputFieldClassName, 'h-10 rounded-lg border-0 text-sm')} />`,
                 },
             ],
         },
@@ -100,6 +179,7 @@ const methods = useForm({ defaultValues: { bio: '' } });
                 {
                     render: <FormErrorText>User Name is not available</FormErrorText>,
                     usage: `import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
+import { inputFieldClassName } from '@dimensiondev/ui/Input';
 
 <FormErrorText>User Name is not available</FormErrorText>`,
                 },

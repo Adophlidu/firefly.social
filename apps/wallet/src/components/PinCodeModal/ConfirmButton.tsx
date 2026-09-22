@@ -2,7 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo, useMemo } from 'react';
 
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
 import { PinCodeWorkflowSteps } from '#/constants/pinCode.js';
 import { useRunPinCodeWorkflow } from '#/hooks/useRunPinCodeWorkflow.js';
 import { buttonDisabledAtom, isBusyAtom, stepAtom, workflowAtom } from '#/store/pinCode.js';

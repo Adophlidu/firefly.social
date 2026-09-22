@@ -64,7 +64,13 @@ vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
 }));
 vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
 vi.mock('#/store/fireflyEndpoint.js', () => ({ getFireflyEndpoint: vi.fn() }));
-vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock('#/helpers/enqueueMessage.js', () => ({
+    closeAllSnackbars: vi.fn(),
+    closeSnackbar: vi.fn(),
+    enqueueErrorMessage: vi.fn(),
+    enqueueLoadingMessage: vi.fn(),
+    enqueueSuccessMessage: vi.fn(),
+}));
 
 i18n.load('en', {});
 i18n.activate('en');

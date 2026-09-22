@@ -1,3 +1,6 @@
+import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
+import { Switch } from '@dimensiondev/ui/Switch';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { memo, useCallback, useState } from 'react';
@@ -8,8 +11,6 @@ import {
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
-import { Input } from '#/components/ui/input.js';
-import { Switch } from '#/components/ui/switch.js';
 import { setSkipReviewAtom, setSlippageAtom, skipReviewAtom, slippageAtom } from '#/store/swap/swapSettings.js';
 
 export interface SwapSettingsProps {
@@ -128,7 +129,14 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                     <span className="text-base font-semibold">
                                         <Trans>Auto</Trans>
                                     </span>
-                                    <Switch checked={isAuto} onCheckedChange={handleAutoToggle} />
+                                    <Switch
+                                        size="large"
+                                        tone="none"
+                                        className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
+                                        thumbClassName="pointer-events-none shadow-sm dark:bg-third"
+                                        checked={isAuto}
+                                        onChange={handleAutoToggle}
+                                    />
                                 </div>
 
                                 {!isAuto ? (
@@ -142,7 +150,10 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                                 value={customSlippage}
                                                 onChange={handleCustomChange}
                                                 onBlur={handleCustomBlur}
-                                                className="h-6 flex-1 border-0 bg-transparent p-0 text-base leading-6 shadow-none focus-visible:ring-0"
+                                                className={classNames(
+                                                    inputFieldClassName,
+                                                    'h-6 flex-1 border-0 bg-transparent p-0 text-base leading-6 shadow-none focus-visible:ring-0',
+                                                )}
                                                 min={0.5}
                                                 max={100}
                                                 step={0.1}
@@ -168,7 +179,14 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                 <span className="text-base font-semibold">
                                     <Trans>Enable skip reviews</Trans>
                                 </span>
-                                <Switch checked={skipReview} onCheckedChange={setSkipReview} />
+                                <Switch
+                                    size="large"
+                                    tone="none"
+                                    className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
+                                    thumbClassName="pointer-events-none shadow-sm dark:bg-third"
+                                    checked={skipReview}
+                                    onChange={setSkipReview}
+                                />
                             </div>
                         </div>
 

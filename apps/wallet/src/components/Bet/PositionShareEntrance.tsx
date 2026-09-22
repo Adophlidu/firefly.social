@@ -1,7 +1,6 @@
 import ShareIcon from '@dimensiondev/assets/share-solid.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps } from 'react';
-
-import { cn } from '#/lib/utils.js';
 
 interface PositionShareEntranceProps extends HTMLProps<HTMLButtonElement> {
     onClick?: () => void;
@@ -10,7 +9,10 @@ interface PositionShareEntranceProps extends HTMLProps<HTMLButtonElement> {
 export function PositionShareEntrance({ className, onClick, ...rest }: PositionShareEntranceProps) {
     return (
         <button
-            className={cn('flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2]', className)}
+            className={classNames(
+                'flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2]',
+                className,
+            )}
             {...rest}
             type="button"
             onClick={(event) => {

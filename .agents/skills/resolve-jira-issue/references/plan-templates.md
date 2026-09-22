@@ -104,7 +104,7 @@ The full rules are in `AGENTS.md` and `docs/architecture.md`; list in the plan o
 
 - Cross-package layer direction (`docs/architecture.md`): Layer 1 packages don't import siblings; `@dimensiondev/ui` (Layer 1.5) is imported by apps only. ESLint fails on a violation.
 - In-app layer direction in apps/web (`components/modals → hooks → services/providers → store → helpers`): an ESLint error (`import/no-restricted-paths`); a new edge pointing the wrong way needs a different home for the code, not a suppression.
-- Class names: `classNames` from `@dimensiondev/utils/classNames` in apps/web (and the other Tailwind apps); `cn` from `#/lib/utils.js` in apps/wallet. Never `clsx` directly or template literals.
+- Class names: `classNames` from `@dimensiondev/utils/classNames` in every app, apps/wallet included. Never `clsx` directly or template literals.
 - Shared components: check `packages/ui/src/` before adding one to an app, and put a prop-driven, presentational component there when more than one app needs it (`docs/adr/0004-shared-ui-component-package.md`).
 - `#/` imports with `.js`, no relative `../`; `next/image` / `next/link` / `next/dynamic` through the `#/esm/*` shims; `useRouter` from `@bprogress/next` (apps/web).
 - Env access only through the app's own `@dimensiondev/envs/<app>` entry (ESLint rule per app).

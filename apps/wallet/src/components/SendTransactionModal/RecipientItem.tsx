@@ -1,6 +1,7 @@
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.fill.svg';
 import type { SocialSource } from '@dimensiondev/enums';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress, getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { omitBy } from 'lodash-es';
 import type { HTMLProps, ReactNode } from 'react';
@@ -8,7 +9,6 @@ import { mainnet } from 'viem/chains';
 
 import { Image } from '#/components/Image.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
-import { cn } from '#/lib/utils.js';
 
 export interface RecipientItemProps extends Pick<HTMLProps<'div'>, 'className'> {
     address: string;
@@ -42,7 +42,7 @@ export function RecipientItem({
     ...props
 }: RecipientItemProps) {
     return (
-        <div className={cn('flex w-full flex-row text-left', className)} {...props}>
+        <div className={classNames('flex w-full flex-row text-left', className)} {...props}>
             <div className="relative mr-3 size-9">
                 {(!forceAddress || ens) && avatar ? (
                     <Image src={avatar} alt={address} width={36} height={36} className="size-9 rounded-full" />
@@ -70,7 +70,7 @@ export function RecipientItem({
                         </>
                     ) : (
                         <div
-                            className={cn(
+                            className={classNames(
                                 'w-full pr-3 font-bold leading-[18px]',
                                 tags?.length ? 'truncate' : 'line-clamp-2 whitespace-pre-wrap break-all',
                             )}

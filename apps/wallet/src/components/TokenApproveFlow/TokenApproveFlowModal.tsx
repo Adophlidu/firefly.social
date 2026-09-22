@@ -1,3 +1,6 @@
+import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
+import { Switch } from '@dimensiondev/ui/Switch';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { getChainName } from '@dimensiondev/web3/chains';
@@ -10,10 +13,10 @@ import { useQuery } from '@tanstack/react-query';
 import { Pencil, X } from 'lucide-react';
 import { type ChangeEvent, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { createCallable } from 'react-call';
-import { toast } from 'sonner';
 import { type Address, erc20Abi, formatEther, formatUnits, type Hex, isAddress, parseUnits } from 'viem';
 import { getPublicClient, readContract } from 'wagmi/actions';
 
+import { Button } from '#/components/Button.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import {
     DialogOrDrawer,
@@ -23,10 +26,8 @@ import {
 } from '#/components/DialogOrDrawer.js';
 import { Skeleton } from '#/components/Skeleton.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import { Button } from '#/components/ui/button.js';
-import { Input } from '#/components/ui/input.js';
-import { Switch } from '#/components/ui/switch.js';
 import { config } from '#/configs/wagmiClient.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import {
     applyAmountToTypedDataSession,
     type Eip2612PermitSession,
@@ -211,12 +212,12 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                 try {
                     const trimmed = customInput.trim();
                     if (!trimmed) {
-                        toast.error(t`Enter an amount`);
+                        enqueueErrorMessage(t`Enter an amount`);
                         return;
                     }
                     setAmount(parseUnits(trimmed, decimals));
                 } catch {
-                    toast.error(t`Invalid amount`);
+                    enqueueErrorMessage(t`Invalid amount`);
                     return;
                 }
             }
@@ -377,7 +378,10 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                                 placeholder="0"
                                                 inputMode="decimal"
                                                 autoComplete="off"
-                                                className="placeholder:text-second/60 min-w-0 flex-1 border-none bg-transparent text-right text-[20px] font-semibold leading-6 text-main caret-highlight outline-none focus:border-none focus:outline-none"
+                                                className={classNames(
+                                                    inputFieldClassName,
+                                                    'placeholder:text-second/60 min-w-0 flex-1 border-none bg-transparent text-right text-[20px] font-semibold leading-6 text-main caret-highlight outline-none focus:border-none focus:outline-none',
+                                                )}
                                             />
                                         )}
                                     </div>
@@ -386,10 +390,16 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                             <Trans>Unlimited Amount</Trans>
                                         </span>
                                         <Switch
+                                            size="medium"
+                                            tone="none"
                                             checked={customUnlimited}
-                                            onCheckedChange={setCustomUnlimited}
+                                            onChange={setCustomUnlimited}
                                             disabled={metaLoading}
-                                            className="h-[22px] w-[44px] data-[state=checked]:bg-highlight data-[state=unchecked]:bg-[#B7B7B7]/50 [&>span]:size-[14px] data-[state=checked]:[&>span]:translate-x-[26px] data-[state=unchecked]:[&>span]:translate-x-1"
+                                            // `dark:data-[checked]:bg-primaryBottom` is inherited from the old
+                                            // shadcn base -- tailwind-merge kept it because its modifier set
+                                            // differs from `data-[checked]:bg-highlight`.
+                                            className="relative cursor-pointer bg-[#B7B7B7]/50 data-[checked]:bg-highlight dark:data-[checked]:bg-primaryBottom"
+                                            thumbClassName="pointer-events-none shadow-sm !size-[14px] group-data-[checked]:!translate-x-[26px] dark:bg-third"
                                         />
                                     </div>
                                 </div>

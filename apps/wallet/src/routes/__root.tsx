@@ -1,6 +1,9 @@
 import '#/globals.css';
+import '@dimensiondev/ui/Tooltip.css';
 
 import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
+import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import {
     createRootRoute,
@@ -26,11 +29,9 @@ import { ModalRouteLayer } from '#/components/ModalRouteLayer.js';
 import { PerpsProvider } from '#/components/Perps/PerpsProvider.js';
 import { PrivyReadyRequired } from '#/components/PrivyReadyRequired.js';
 import { RouteChangedHandler } from '#/components/RouteChangedHandler.js';
-import { Toaster } from '#/components/ui/sonner.js';
-import { TooltipProvider } from '#/components/ui/tooltip.js';
+import { SnackbarBridge } from '#/components/SnackbarBridge.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { cn } from '#/lib/utils.js';
 import { Modals } from '#/modals/index.js';
 
 const rootSearchSchema = z.object({
@@ -71,11 +72,9 @@ function RootDocument({ children }: { children: ReactNode }) {
     return (
         <html
             lang="en"
-            className={cn(
-                'overscroll-contain',
-                isDarkMode ? 'dark' : 'light',
-                isPerpsRoute && 'h-full overflow-hidden',
-            )}
+            className={classNames('overscroll-contain', isDarkMode ? 'dark' : 'light', {
+                'h-full overflow-hidden': isPerpsRoute,
+            })}
             suppressHydrationWarning
         >
             <head>
@@ -83,24 +82,31 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <ScriptOnce>{THEME_INIT_SCRIPT}</ScriptOnce>
             </head>
             <body
-                className={cn(
-                    'mx-auto flex min-h-screen flex-col items-center bg-primaryBottom text-main',
-                    isPerpsRoute && 'h-full min-h-0 overflow-hidden',
-                )}
+                className={classNames('mx-auto flex min-h-screen flex-col items-center bg-primaryBottom text-main', {
+                    'h-full min-h-0 overflow-hidden': isPerpsRoute,
+                })}
             >
                 <div
-                    className={cn(
-                        'flex w-full max-w-[800px] flex-1 flex-col items-center',
-                        isPerpsRoute && 'min-h-0 overflow-hidden',
-                    )}
+                    className={classNames('flex w-full max-w-[800px] flex-1 flex-col items-center', {
+                        'min-h-0 overflow-hidden': isPerpsRoute,
+                    })}
                 >
                     <LinguiClientProvider>
                         <ClientProviders>
                             <NuqsAdapter>
                                 <LoginRequired>
                                     <PrivyReadyRequired>
-                                        <TooltipProvider>
-                                            <Toaster />
+                                        <SnackbarProvider
+                                            maxSnack={3}
+                                            anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+                                            autoHideDuration={4000}
+                                            classes={{}}
+                                            // Span the iframe width at the top, and stay above the
+                                            // portalled Radix dialogs / vaul drawers (both z-50).
+                                            // The container itself must not swallow clicks.
+                                            containerClassName="pointer-events-none inset-x-4 !z-[999999] [&>*]:pointer-events-auto"
+                                        >
+                                            <SnackbarBridge />
                                             <RouteChangedHandler />
                                             <ErrorBoundary fallback={GlobalError}>
                                                 <PerpsProvider>
@@ -108,7 +114,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                                                     <Modals />
                                                 </PerpsProvider>
                                             </ErrorBoundary>
-                                        </TooltipProvider>
+                                        </SnackbarProvider>
                                     </PrivyReadyRequired>
                                 </LoginRequired>
                             </NuqsAdapter>

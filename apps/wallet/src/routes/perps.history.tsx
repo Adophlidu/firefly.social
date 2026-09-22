@@ -8,6 +8,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
@@ -30,7 +31,6 @@ import { TokenIcon } from '#/components/TokenIcon.js';
 import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
-import { cn } from '#/lib/utils.js';
 
 export const Route = createFileRoute('/perps/history')({ component: PerpsHistory });
 
@@ -119,10 +119,10 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                 </div>
                 {pnl === null ? null : (
                     <strong
-                        className={cn(
+                        className={classNames(
                             'shrink-0 text-sm font-semibold leading-5',
-                            pnl.isPositive() && 'text-[#3dc233]',
-                            pnl.isNegative() && 'text-[#ff3545]',
+                            { 'text-[#3dc233]': pnl.isPositive() },
+                            { 'text-[#ff3545]': pnl.isNegative() },
                         )}
                     >
                         {formatPerpsPnl(pnl)}
@@ -166,7 +166,7 @@ const AccountActivityCard = memo(function AccountActivityCard({
                 </time>
             </div>
             <strong
-                className={cn(
+                className={classNames(
                     'shrink-0 text-sm font-semibold leading-5',
                     presentation.isWithdrawal ? 'text-[#ff3545]' : 'text-[#3dc233]',
                 )}
@@ -302,7 +302,7 @@ function HistoryMetric({
     align?: 'left' | 'right';
 }) {
     return (
-        <div className={cn('min-w-0', align === 'right' && 'text-right')}>
+        <div className={classNames('min-w-0', { 'text-right': align === 'right' })}>
             <dd className="truncate text-sm font-semibold leading-5">{value}</dd>
             <dt className="truncate text-xs font-medium leading-[14px] text-[#767676]">{label}</dt>
         </div>

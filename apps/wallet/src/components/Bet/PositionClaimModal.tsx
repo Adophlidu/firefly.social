@@ -2,28 +2,28 @@ import ClaimIcon from '@dimensiondev/assets/claim-proceeds-success.svg';
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { type PropsWithChildren, type ReactNode, useCallback, useState } from 'react';
-import { toast } from 'sonner';
 import type { Hash } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConfig } from 'wagmi';
 
+import { Button } from '#/components/Button.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerClose,
     DialogOrDrawerContent,
     DialogOrDrawerTrigger,
 } from '#/components/DialogOrDrawer.js';
-import { Button } from '#/components/ui/button.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
 import { getPositionsQueryKeys, optimisticRemovePosition } from '#/helpers/polymarketPositionsCache.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useSignMessageWithPrivy } from '#/hooks/useSignMessageWithPrivy.js';
-import { cn } from '#/lib/utils.js';
 import type { PolymarketPosition } from '#/providers/types/Firefly.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
@@ -99,7 +99,7 @@ export function PositionClaimModal({ position, children, open: controlledOpen, o
             return data;
         },
         async onSuccess() {
-            toast.success(isWin ? <Trans>Claim requested</Trans> : <Trans>Position closed</Trans>);
+            enqueueSuccessMessage(isWin ? <Trans>Claim requested</Trans> : <Trans>Position closed</Trans>);
             handleOpenChange(false);
             if (proxy) {
                 // Cancel in-flight refetches so they don't overwrite our optimistic update
@@ -121,9 +121,12 @@ export function PositionClaimModal({ position, children, open: controlledOpen, o
         },
         onError(error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
-            toast.error(isWin ? <Trans>Failed to claim winnings</Trans> : <Trans>Failed to close position</Trans>, {
-                description: message,
-            });
+            enqueueErrorMessage(
+                isWin ? <Trans>Failed to claim winnings</Trans> : <Trans>Failed to close position</Trans>,
+                {
+                    description: message,
+                },
+            );
         },
         onSettled() {
             store.set(showEmbeddedWalletUIAtom, true);
@@ -158,7 +161,7 @@ export function PositionClaimModal({ position, children, open: controlledOpen, o
                             {isWin ? <Trans>You won</Trans> : <Trans>You lost</Trans>}
                         </div>
                         <div
-                            className={cn(
+                            className={classNames(
                                 'w-full text-center text-lg font-bold leading-6',
                                 isWin ? 'text-success' : 'text-main',
                             )}

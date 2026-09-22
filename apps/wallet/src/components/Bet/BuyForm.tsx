@@ -2,6 +2,7 @@ import LightningIcon from '@dimensiondev/assets/lightning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
@@ -13,7 +14,6 @@ import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-quer
 import { BigNumber } from 'bignumber.js';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { type Address, erc20Abi, parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { type Config, type Connection, useConfig, useConnection, useConnections } from 'wagmi';
@@ -24,12 +24,13 @@ import { BetLimitExpirationField } from '#/components/Bet/BetLimitExpirationFiel
 import { BetLimitPriceCentsInput } from '#/components/Bet/BetLimitPriceCentsInput.js';
 import { QuickBuyConfirmDialog } from '#/components/Bet/QuickBuyConfirmDialog.js';
 import { useSyncLimitPriceCents } from '#/components/Bet/useSyncLimitPriceCents.js';
+import { Button } from '#/components/Button.js';
 import { RestrictedRegionButton } from '#/components/Geoblock/RestrictedRegionButton.js';
 import { Skeleton } from '#/components/Skeleton.js';
-import { Button } from '#/components/ui/button.js';
 import { InsufficientGasError } from '#/constants/error.js';
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
 import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
@@ -42,7 +43,6 @@ import {
 } from '#/helpers/polymarketTakerFee.js';
 import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { cn } from '#/lib/utils.js';
 import type { TokenAsset } from '#/providers/types/Firefly.js';
 import type { Token } from '#/providers/types/Transfer.js';
 import { getBetsAvailableUSDQueryOptions } from '#/queries/firefly/getBetsAvailableUSDQueryOptions.js';
@@ -155,7 +155,8 @@ function useQuickBuyAction(params: {
     const runQuickBuy = useCallback(async () => {
         if (submitDisabled) return;
         if (isSubmittingRef.current || loading || isQuickBuying) return;
-        if (!address || !embeddedWallet) return toast.error(<Trans>Unable to add funds to predictions account.</Trans>);
+        if (!address || !embeddedWallet)
+            return enqueueErrorMessage(<Trans>Unable to add funds to predictions account.</Trans>);
 
         isSubmittingRef.current = true;
 
@@ -186,7 +187,7 @@ function useQuickBuyAction(params: {
                 ]);
             } catch (error: unknown) {
                 const { message: userHint, details } = getUserFacingErrorMessage(error);
-                return toast.error(<Trans>Unable to add funds to predictions account.</Trans>, {
+                return enqueueErrorMessage(<Trans>Unable to add funds to predictions account.</Trans>, {
                     description: userHint || details,
                 });
             } finally {
@@ -355,7 +356,7 @@ export function BuyMarketForm({
                             inputProps={{
                                 placeholder: '$0',
                             }}
-                            inputClassName={cn({
+                            inputClassName={classNames({
                                 'text-danger': isOverTotalBalance || isLessThanMinimum,
                             })}
                         />
@@ -402,7 +403,7 @@ export function BuyMarketForm({
                     {[1, 20, 100, 'Max'].map((price) => (
                         <button
                             key={price}
-                            className={cn(
+                            className={classNames(
                                 'h-8 min-w-[70px] rounded-full bg-lightBg px-4 text-center font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10',
                                 {
                                     'text-highlight': price === 'Max',
@@ -730,7 +731,7 @@ export function BuyLimitForm({
                                 min={0}
                                 {...sharesRegister}
                                 autoComplete="off"
-                                className={cn(
+                                className={classNames(
                                     'ring-none w-full appearance-none border-none bg-transparent text-center text-lg font-bold tabular-nums leading-6 outline-none focus:ring-0',
                                     {
                                         'text-danger': isOverTotalBalance,
@@ -753,7 +754,7 @@ export function BuyLimitForm({
                         ].map((x) => (
                             <button
                                 key={x.delta}
-                                className={cn(
+                                className={classNames(
                                     'flex items-center justify-center gap-2.5 rounded-lg border border-line bg-transparent p-2 active:scale-95',
                                     x.delta === 'max' ? 'text-highlight' : 'text-main',
                                 )}
@@ -790,7 +791,7 @@ export function BuyLimitForm({
                         </div>
                         <Skeleton className="h-5 w-full max-w-24" isLoading={isLoadingWinAmount}>
                             <div
-                                className={cn('text-center text-lg font-bold leading-6 text-success', {
+                                className={classNames('text-center text-lg font-bold leading-6 text-success', {
                                     'text-second': !winAmount,
                                 })}
                             >

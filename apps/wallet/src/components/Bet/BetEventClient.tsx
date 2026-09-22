@@ -8,6 +8,8 @@ import {
     IframeBridgeMethod,
     iframeBridgeProvider,
 } from '@dimensiondev/iframe-bridge';
+import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
@@ -20,16 +22,22 @@ import { useLocation, useNavigate } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { first, isArray, isObject, isUndefined, last } from 'lodash-es';
 import { type ReactNode, useCallback, useEffect, useMemo, useState, useTransition } from 'react';
-import { toast } from 'sonner';
 import { polygon } from 'viem/chains';
 
 import { BuyLimitForm, BuyMarketForm } from '#/components/Bet/BuyForm.js';
 import { SellLimitForm, SellMarketForm } from '#/components/Bet/SellForm.js';
+import { Button } from '#/components/Button.js';
 import { Image } from '#/components/Image.js';
-import { Button } from '#/components/ui/button.js';
-import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.js';
+import { BOLD_TAB_ITEM_CLASS_NAME, BOLD_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { MarketNotFoundError } from '#/constants/error.js';
 import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';
+import {
+    closeAllSnackbars,
+    closeSnackbar,
+    enqueueErrorMessage,
+    enqueueLoadingMessage,
+    enqueueSuccessMessage,
+} from '#/helpers/enqueueMessage.js';
 import { getErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance, optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
 import {
@@ -55,7 +63,6 @@ import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '#
 import { resolveBetEventPageConfig } from '#/helpers/resolveBetEventPageConfig.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useIsBetsBlocked } from '#/hooks/useGeoblock.js';
-import { cn } from '#/lib/utils.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
 import {
     type MarketPriceChangeData,
@@ -351,13 +358,13 @@ export default function BetEventClient({ id }: { id: string }) {
     // toast) when the order must be aborted.
     const buildLimitTif = useCallback((): { orderType: PolymarketLimitOrderType; expiration?: number } | null => {
         if (!BET_LIMIT_EXPIRATION_RULES.includes(expiration)) {
-            toast.error(<Trans>Selected expiration rule is no longer available. Please select again.</Trans>);
+            enqueueErrorMessage(<Trans>Selected expiration rule is no longer available. Please select again.</Trans>);
             return null;
         }
         if (expiration === BetLimitExpirationRule.DAY_ET) {
             const dayEtExpiration = nextMidnightEtUnixSeconds();
             if (dayEtExpiration === null) {
-                toast.error(<Trans>Failed to calculate expiration time. Please retry.</Trans>);
+                enqueueErrorMessage(<Trans>Failed to calculate expiration time. Please retry.</Trans>);
                 return null;
             }
             return { orderType: 'DAY_ET', expiration: dayEtExpiration };
@@ -414,23 +421,23 @@ export default function BetEventClient({ id }: { id: string }) {
             return order;
         },
         onMutate() {
-            toast.dismiss();
-            toast.loading(<Trans>Placing order...</Trans>, { id: PLACE_ORDER_TOAST_ID });
+            closeAllSnackbars();
+            enqueueLoadingMessage(<Trans>Placing order...</Trans>, { toastId: PLACE_ORDER_TOAST_ID });
         },
         async onSuccess(_data, variables) {
-            toast.dismiss(PLACE_ORDER_TOAST_ID);
+            closeSnackbar(PLACE_ORDER_TOAST_ID);
             const isLimitOrder = variables.overrideLimitPrice !== undefined;
 
             if (isLimitOrder) {
-                toast.success(<Trans>Order placed</Trans>);
+                enqueueSuccessMessage(<Trans>Order placed</Trans>);
             } else if (variables?.side === 'SELL') {
-                toast.success(
+                enqueueSuccessMessage(
                     <>
                         <Trans>Sold</Trans> {outcome}
                     </>,
                 );
             } else {
-                toast.success(
+                enqueueSuccessMessage(
                     <>
                         <Trans>Bought</Trans> {outcome}
                     </>,
@@ -582,20 +589,20 @@ export default function BetEventClient({ id }: { id: string }) {
             }
         },
         onError(error: unknown, variables) {
-            toast.dismiss(PLACE_ORDER_TOAST_ID);
+            closeSnackbar(PLACE_ORDER_TOAST_ID);
             const message = getErrorMessage(error);
             if (message === NO_NEW_BETS_ACCEPTED_ERROR_CODE) {
                 return;
             }
             if (variables?.side === 'SELL') {
-                toast.error(
+                enqueueErrorMessage(
                     <>
                         <Trans>Failed to place sell order. </Trans>
                         {message}
                     </>,
                 );
             } else {
-                toast.error(
+                enqueueErrorMessage(
                     <>
                         <Trans>Failed to place buy order. </Trans>
                         {message}
@@ -758,21 +765,21 @@ export default function BetEventClient({ id }: { id: string }) {
                 </Button>
             </div>
             <div className="flex h-8 items-center justify-between px-4">
-                <Tabs
+                <TabBar
                     value={side}
                     onValueChange={(x) => {
                         setQueryParams({ side: x as Side });
                     }}
                 >
-                    <TabsList variant="bold">
-                        <TabsTrigger variant="bold" value={Side.Buy}>
+                    <TabBarList className={BOLD_TAB_LIST_CLASS_NAME}>
+                        <TabBarItem value={Side.Buy} className={BOLD_TAB_ITEM_CLASS_NAME}>
                             <Trans>Buy</Trans>
-                        </TabsTrigger>
-                        <TabsTrigger variant="bold" value={Side.Sell}>
+                        </TabBarItem>
+                        <TabBarItem value={Side.Sell} className={BOLD_TAB_ITEM_CLASS_NAME}>
                             <Trans>Sell</Trans>
-                        </TabsTrigger>
-                    </TabsList>
-                </Tabs>
+                        </TabBarItem>
+                    </TabBarList>
+                </TabBar>
                 <button
                     className="flex items-center space-x-1 text-sm font-medium"
                     onClick={() => {
@@ -830,7 +837,7 @@ export default function BetEventClient({ id }: { id: string }) {
                             key={tokenId ? `${tokenId}-${i}` : `${outcome}-${i}`}
                             variant="secondary"
                             onClick={() => setQueryParams({ outcome: i })}
-                            className={cn('min-w-0 justify-start overflow-hidden', bgColor ? 'text-white' : '')}
+                            className={classNames('min-w-0 justify-start overflow-hidden', bgColor ? 'text-white' : '')}
                             style={
                                 bgColor
                                     ? {

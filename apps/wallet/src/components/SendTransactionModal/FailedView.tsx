@@ -4,11 +4,11 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Trans } from '@lingui/react/macro';
 import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { useRef, useState } from 'react';
-import { toast } from 'sonner';
 
 import { ActionButton } from '#/components/ActionButton.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 
 export function FailedView() {
     const [reported, setReported] = useState(false);
@@ -29,7 +29,7 @@ export function FailedView() {
         });
         setReported(true);
 
-        toast.success(<Trans>Issue reported.</Trans>);
+        enqueueSuccessMessage(<Trans>Issue reported.</Trans>);
     }, []);
 
     if (!errorRef.current) {

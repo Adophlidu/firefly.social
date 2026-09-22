@@ -7,6 +7,7 @@ import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -22,7 +23,6 @@ import { compact } from 'lodash-es';
 import { ArrowDown, ArrowUp, ChevronDown, X } from 'lucide-react';
 import type React from 'react';
 import { useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import { type Address, formatUnits, type Hash, parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConfig } from 'wagmi';
@@ -30,6 +30,7 @@ import { useConfig } from 'wagmi';
 import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
 import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
 import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js';
+import { Button } from '#/components/Button.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerClose,
@@ -39,7 +40,7 @@ import {
 } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { Button } from '#/components/ui/button.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatDate } from '#/helpers/formatDate.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { useLocale } from '#/helpers/getCookies.js';
@@ -53,7 +54,6 @@ import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js'
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
 import { useSignMessageWithPrivy } from '#/hooks/useSignMessageWithPrivy.js';
-import { cn } from '#/lib/utils.js';
 import {
     mapPolymarketV2ToLegacy,
     type PolymarketActivityItem,
@@ -96,7 +96,7 @@ function HistoryTabButton({
     return (
         <button
             type="button"
-            className={cn(
+            className={classNames(
                 'flex min-w-0 items-center justify-center border-b-[2.5px] px-1 text-base font-semibold leading-6',
                 active ? 'border-main text-main' : 'border-transparent text-second',
             )}
@@ -428,7 +428,7 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                         </span>
                     ) : (
                         <span
-                            className={cn(
+                            className={classNames(
                                 'flex shrink-0 items-center gap-0.5 rounded-[10px] py-1 pl-1 pr-1.5 text-xs font-medium leading-[14px]',
                                 isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
                             )}
@@ -455,7 +455,7 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                 ) : (
                     <div className="flex min-w-0 flex-col">
                         <div
-                            className={cn(
+                            className={classNames(
                                 'truncate text-sm font-semibold leading-5',
                                 isWon ? 'text-success' : 'text-danger',
                             )}
@@ -533,7 +533,7 @@ function CloseLossesDialog({
         },
         onError(error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
-            toast.error(<Trans>Failed to close losses</Trans>, { description: message });
+            enqueueErrorMessage(<Trans>Failed to close losses</Trans>, { description: message });
         },
         onSettled() {
             store.set(showEmbeddedWalletUIAtom, true);

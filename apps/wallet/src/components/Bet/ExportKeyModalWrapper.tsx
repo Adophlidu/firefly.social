@@ -11,13 +11,13 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useConnectors, useSignMessage } from 'wagmi';
 
+import { Button } from '#/components/Button.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
-import { Button } from '#/components/ui/button.js';
 import type { RouteModalProps } from '#/configs/modalRoutes.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';

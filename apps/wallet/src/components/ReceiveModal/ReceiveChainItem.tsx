@@ -3,11 +3,11 @@ import CopyIcon from '@dimensiondev/assets/copy-2.svg';
 import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import type { HTMLProps, ReactNode } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { cn } from '#/lib/utils.js';
 
 export interface ReceiveChainItemProps extends Pick<HTMLProps<'div'>, 'className'> {
     chainId: number;
@@ -19,7 +19,7 @@ export interface ReceiveChainItemProps extends Pick<HTMLProps<'div'>, 'className
 export function ReceiveChainItem({ chainId, name, address, onClickQrCodeButton, className }: ReceiveChainItemProps) {
     const [copied, handleCopy] = useCopyText(address);
     return (
-        <div className={cn('flex w-full items-center justify-between rounded-2xl bg-bg p-3', className)}>
+        <div className={classNames('flex w-full items-center justify-between rounded-2xl bg-bg p-3', className)}>
             <div className="flex space-x-2 text-left">
                 <ChainIcon chainId={chainId} className="size-10 shrink-0 !bg-transparent" size={40} />
                 <div>
@@ -37,7 +37,7 @@ export function ReceiveChainItem({ chainId, name, address, onClickQrCodeButton, 
                     <QrCodeIcon width={18} height={18} className="size-[18px] shrink-0" />
                 </ClickableButton>
                 <ClickableButton
-                    className={cn(
+                    className={classNames(
                         'inline-flex size-8 items-center justify-center rounded-full bg-secondaryLine duration-100 hover:scale-105 active:scale-95',
                         {
                             'text-success': copied,

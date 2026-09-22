@@ -1,3 +1,4 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { groupAndSortByDate } from '@dimensiondev/utils/groupAndSortByDate';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -16,7 +17,6 @@ import {
 } from '#/components/TransactionPresentation.js';
 import { formatDate } from '#/helpers/formatDate.js';
 import { useLocale } from '#/helpers/getCookies.js';
-import { cn } from '#/lib/utils.js';
 import { type TransactionHistoryItem, TransactionState } from '#/providers/types/Firefly.js';
 import { getTransactionHistory } from '#/queries/firefly/getTransactionHistory.js';
 
@@ -94,7 +94,7 @@ function TransactionHistoryItem({
                 <TransactionHistoryTokenItem presentation={presentation} />
                 <div>
                     <div
-                        className={cn('text-sm font-medium', {
+                        className={classNames('text-sm font-medium', {
                             'text-fail': item.tx_status === TransactionState.Failed,
                         })}
                     >
@@ -129,8 +129,8 @@ function ItemEnd({ presentation }: { presentation: TransactionPresentation }) {
             {assetEffect.amounts.map((amount) => (
                 <div
                     key={amount.id}
-                    className={cn('truncate', amount.className, {
-                        'text-xs font-normal': amount.compact,
+                    className={classNames('truncate', amount.className, {
+                        'text-xs font-normal': !!amount.compact,
                     })}
                     title={amount.title}
                 >

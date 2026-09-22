@@ -109,7 +109,7 @@ export const overlaysCategory: CatalogCategory = {
             slug: 'tooltip',
             title: 'Tooltip',
             description:
-                'Live @dimensiondev/ui/Tooltip component, forced open via the visible prop — rounded-lg text-xs bg-gray-800, shown on hover with a delay in production.',
+                'Live @dimensiondev/ui/Tooltip component, forced open via the visible prop — rounded-lg text-xs bg-gray-800, shown on hover with a delay in production. alwaysVisible drops the built-in skin (the hidden … sm:block gate plus the !important box rules) so a narrow embed can style the box itself, and enableOnMobile keeps it mounted on touch devices.',
             examples: [
                 {
                     render: (
@@ -125,6 +125,25 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
   <span className="cursor-default rounded-lg border border-secondaryLine px-2.5 py-1 text-xs leading-6 tracking-wide">
     Hover me
   </span>
+</Tooltip>`,
+                },
+                {
+                    render: (
+                        <div className="relative inline-block pt-8">
+                            <TooltipDemo alwaysVisible />
+                        </div>
+                    ),
+                    usage: `<Tooltip
+  alwaysVisible
+  enableOnMobile
+  placement="top"
+  offset={[0, 4]}
+  delay={[700, 0]}
+  zIndex={50}
+  className="!rounded-md !bg-main !text-xs !text-primaryBottom [&_.tippy-content]:px-3 [&_.tippy-content]:py-1.5"
+  content="Helpful hint"
+>
+  <span>Hover me</span>
 </Tooltip>`,
                 },
             ],

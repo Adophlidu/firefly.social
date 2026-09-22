@@ -1,4 +1,5 @@
 import ArrowSwapHorizontalIcon from '@dimensiondev/assets/arrow-swap-horizontal.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -25,7 +26,6 @@ import {
 import { isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
-import { cn } from '#/lib/utils.js';
 import type { CrossChainQuote, StockQuote, SwapQuote } from '#/providers/swap/types.js';
 import { getSlippagePercent, slippageAtom } from '#/store/swap/swapSettings.js';
 import { fromAmountAtom } from '#/store/swap/swapState.js';
@@ -182,7 +182,9 @@ export const SwapReview = memo(function SwapReview({
                                         <Trans>Price Impact</Trans>
                                     </span>
                                     <span
-                                        className={cn('font-medium', isHighPriceImpact(priceImpact) && 'text-danger')}
+                                        className={classNames('font-medium', {
+                                            'text-danger': isHighPriceImpact(priceImpact),
+                                        })}
                                     >
                                         {formatPriceImpact(priceImpact)}
                                     </span>

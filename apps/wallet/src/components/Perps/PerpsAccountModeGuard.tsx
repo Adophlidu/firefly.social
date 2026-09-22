@@ -18,11 +18,11 @@ import { useNavigate } from '@tanstack/react-router';
 import { memo, type PropsWithChildren, useCallback, useEffect, useRef } from 'react';
 import { useConnectors, useWalletClient } from 'wagmi';
 
+import { Button } from '#/components/Button.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { getPerpsAccountModeRequirement } from '#/components/Perps/perpsAccountMode.js';
 import { PerpsFundingGuide } from '#/components/Perps/PerpsFundingGuide.js';
-import { Button } from '#/components/ui/button.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';

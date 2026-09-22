@@ -1,5 +1,7 @@
 import { CustomTokenType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { visibleChains } from '@dimensiondev/web3/chains';
 import { isSameAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -7,7 +9,6 @@ import { Trans } from '@lingui/react/macro';
 import { useSetAtom } from 'jotai';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { type Address, erc20Abi } from 'viem';
 import { mainnet } from 'viem/chains';
 import { useAccount } from 'wagmi';
@@ -21,9 +22,9 @@ import {
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
-import { Input } from '#/components/ui/input.js';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '#/components/ui/select.js';
 import { config } from '#/configs/wagmiClient.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
 import { searchTokenLogoURI } from '#/queries/firefly/searchTokenLogoURI.js';
 import { addCustomTokenAtom } from '#/store/customToken.js';
@@ -113,7 +114,7 @@ function AddCustomERC20ModalContent({
                 });
                 const [decimals, name, symbol] = result.map((x) => x.result) as [number, string, string];
                 if (!decimals || !name || !symbol) {
-                    toast.error(<Trans>Failed to fetch token info</Trans>);
+                    enqueueErrorMessage(<Trans>Failed to fetch token info</Trans>);
                     return;
                 }
                 const logoURI = await searchTokenLogoURI({
@@ -130,10 +131,10 @@ function AddCustomERC20ModalContent({
                     symbol,
                     decimals,
                 });
-                toast.success(<Trans>Token added</Trans>);
+                enqueueSuccessMessage(<Trans>Token added</Trans>);
                 onClose?.();
             } catch (error) {
-                toast.error(<Trans>Failed to add token</Trans>, {
+                enqueueErrorMessage(<Trans>Failed to add token</Trans>, {
                     description: (error instanceof Error ? error.message : String(error)).split('\n')[0],
                 });
             }
@@ -197,7 +198,10 @@ function AddCustomERC20ModalContent({
                             })}
                             autoComplete="off"
                             placeholder={t`Contract address`}
-                            className="h-10 rounded-lg border-0 bg-transparent px-3 py-1.5 text-sm placeholder:text-secondary focus:border-0 focus:outline-0 focus-visible:ring-0"
+                            className={classNames(
+                                inputFieldClassName,
+                                'h-10 rounded-lg border-0 bg-transparent px-3 py-1.5 text-sm placeholder:text-secondary focus:border-0 focus:outline-0 focus-visible:ring-0',
+                            )}
                         />
                     </div>
                 </div>

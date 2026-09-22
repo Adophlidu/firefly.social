@@ -6,6 +6,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import SelectedIcon from '@dimensiondev/assets/selected.svg';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { formatTokenAddress } from '@dimensiondev/web3/utils';
@@ -43,7 +44,6 @@ import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
 import { normalizeRwaSearchKeyword, useRwaTokens } from '#/hooks/swap/useRwaTokens.js';
 import { useSwapSupportedChains } from '#/hooks/swap/useSwapSupportedChains.js';
 import { useSearchTokens, useSwapTokens } from '#/hooks/swap/useSwapTokens.js';
-import { cn } from '#/lib/utils.js';
 import type { SelectTokenSearch, SupportedChain, SwapToken } from '#/providers/swap/types.js';
 import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
 import {
@@ -70,7 +70,7 @@ function sortStockTokensByVolume(tokens: readonly SwapToken[]): SwapToken[] {
 }
 
 function getCryptoNetworkPillClassName(selected: boolean): string {
-    return cn(
+    return classNames(
         'h-8 shrink-0 rounded-full px-3 text-sm leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-v2-surface-background',
         selected
             ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'
@@ -1037,7 +1037,7 @@ const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick }: To
                     ) : null}
                     {priceChange ? (
                         <span
-                            className={cn(
+                            className={classNames(
                                 'text-right text-xs font-medium leading-4',
                                 isPriceDown ? 'text-ui-v2-text-danger' : 'text-ui-v2-text-success',
                             )}

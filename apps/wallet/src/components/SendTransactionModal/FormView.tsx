@@ -8,6 +8,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useAutoHeightTextarea } from '@dimensiondev/hooks/useAutoHeightTextarea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
@@ -51,7 +52,6 @@ import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveE
 import { resolveSwapEvmSigningWallet } from '#/helpers/swap/resolveSwapSigningWallet.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import { cn } from '#/lib/utils.js';
 import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
 import { EthereumTransfer } from '#/providers/ethereum/Transfer.js';
@@ -352,7 +352,7 @@ function Form() {
                 <div className="relative flex w-full rounded-xl bg-line focus-within:bg-primaryBottom focus-within:ring-1 focus-within:ring-highlight">
                     {showRecipient && recipient ? (
                         <div
-                            className={cn(
+                            className={classNames(
                                 'pointer-events-none absolute left-0 top-0 flex w-full cursor-text p-4 duration-100',
                                 {
                                     'opacity-0': isFocusingAddressInput,
@@ -364,7 +364,7 @@ function Form() {
                     ) : null}
                     <label
                         htmlFor="send-transaction-recipient"
-                        className={cn('flex w-full min-w-0 cursor-text items-center p-4 pr-0 duration-100', {
+                        className={classNames('flex w-full min-w-0 cursor-text items-center p-4 pr-0 duration-100', {
                             'opacity-0': !!showRecipient && !isFocusingAddressInput,
                         })}
                     >

@@ -1,4 +1,5 @@
 import ArrowRightIcon from '@dimensiondev/assets/arrow-right2.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
@@ -6,7 +7,6 @@ import type { Address } from 'viem';
 
 import { formatPortfolioUSDCe } from '#/helpers/formatPortfolioUSDCe.js';
 import { usePolymarketBalance } from '#/hooks/usePolymarketBalance.js';
-import { cn } from '#/lib/utils.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketUpgradeTaskQueryOptions } from '#/queries/firefly/getPolymarketUpgradeTaskQueryOptions.js';
 
@@ -29,7 +29,10 @@ export function BetEntry({ className }: { className?: string }) {
     return (
         <Link
             to="/bet"
-            className={cn('flex w-full items-center justify-between duration-100 active:scale-[0.99]', className)}
+            className={classNames(
+                'flex w-full items-center justify-between duration-100 active:scale-[0.99]',
+                className,
+            )}
         >
             <span className="flex min-w-0 items-center">
                 <span className="text-base font-semibold leading-6 text-main">

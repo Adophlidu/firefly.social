@@ -3,15 +3,15 @@ import { Md5 } from '@dimensiondev/md5';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Switch } from '@dimensiondev/ui/Switch';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { toast } from 'sonner';
 
 import { Confirm } from '#/components/ConfirmModal.js';
-import { Switch } from '#/components/ui/switch.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { PinCodeWorkflow } from '#/constants/pinCode.js';
 import { desensitizeEmail } from '#/helpers/desensitizeEmail.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { runPinCodeWorkflow } from '#/helpers/runPinCodeWorkflow.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLogin.js';
 import { logger } from '#/lib/Logger.js';
@@ -40,7 +40,7 @@ export function SecuritySettings() {
                 queryClient.refetchQueries({ queryKey: getSecuritySettingsQuery().queryKey });
             } catch (error) {
                 logger.error('Failed to toggle pin code', error);
-                toast.error(
+                enqueueErrorMessage(
                     checked ? (
                         <Trans>Failed to enable authentication</Trans>
                     ) : (
@@ -96,7 +96,14 @@ export function SecuritySettings() {
                 {loading || isRefetching ? (
                     <LoadingIcon />
                 ) : (
-                    <Switch checked={enabled} onCheckedChange={togglePinCode} />
+                    <Switch
+                        size="large"
+                        tone="none"
+                        className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
+                        thumbClassName="pointer-events-none shadow-sm dark:bg-third"
+                        checked={enabled}
+                        onChange={togglePinCode}
+                    />
                 )}
             </div>
             <ClickableButton

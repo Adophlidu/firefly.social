@@ -1,9 +1,8 @@
 import GlobeIcon from '@dimensiondev/assets/global.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useRef } from 'react';
-
-import { cn } from '#/lib/utils.js';
 
 export type StockNetworkId = string | number;
 
@@ -23,7 +22,7 @@ export interface NetworkFilterBarProps {
 }
 
 function getPillClassName(selected: boolean): string {
-    return cn(
+    return classNames(
         'h-8 shrink-0 rounded-full px-3 text-sm leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-v2-surface-background',
         selected
             ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'
@@ -55,7 +54,7 @@ export const NetworkFilterBar = memo(function NetworkFilterBar({
     }, [value]);
 
     return (
-        <div className={cn('flex h-12 items-center gap-1.5 bg-ui-v2-surface-background px-4', className)}>
+        <div className={classNames('flex h-12 items-center gap-1.5 bg-ui-v2-surface-background px-4', className)}>
             <div className="relative min-w-0 flex-1 overflow-hidden">
                 <div ref={scrollRef} className="no-scrollbar flex gap-2 overflow-x-auto pr-4">
                     {hideAll ? null : (

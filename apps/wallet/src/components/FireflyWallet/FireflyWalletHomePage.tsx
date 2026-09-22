@@ -1,5 +1,7 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
+import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import { useSetAtom } from 'jotai';
@@ -10,7 +12,7 @@ import { BetEntry } from '#/components/Bet/BetEntry.js';
 import { DepositModal } from '#/components/DepositModal/index.js';
 import { FireflyWalletHomePageUI } from '#/components/FireflyWallet/FireflyWalletHomePageUI.js';
 import { PerpsEntry } from '#/components/Perps/PerpsEntry.js';
-import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.js';
+import { SECOND_TAB_ITEM_CLASS_NAME, SECOND_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useTotalBalance } from '#/hooks/useTotalBalance.js';
@@ -64,7 +66,7 @@ export function FireflyWalletHomePage({ children }: PropsWithChildren) {
                 <BetEntry className="mt-3" />
                 {envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled ? <PerpsEntry className="mt-3" /> : null}
             </FireflyWalletHomePageUI>
-            <Tabs
+            <TabBar
                 value={currentPathname}
                 onValueChange={(value) => {
                     if (value === '/transactions') {
@@ -76,24 +78,26 @@ export function FireflyWalletHomePage({ children }: PropsWithChildren) {
                 }}
                 className="sticky top-0 z-10 mb-2 mt-4 w-full max-w-[800px] bg-primaryBottom px-4"
             >
-                <TabsList variant="second" className="w-full">
+                <TabBarList className={classNames(SECOND_TAB_LIST_CLASS_NAME, 'w-full')}>
                     {compact([
                         { pathname: '/', label: <Trans>Tokens</Trans> },
                         { pathname: '/transactions', label: <Trans>Transactions</Trans> },
                     ]).map(({ pathname, label }) => {
                         return (
-                            <TabsTrigger variant="second" asChild value={pathname} key={pathname}>
-                                <Link
-                                    to={pathname}
-                                    onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.preventDefault()}
-                                >
-                                    {label}
-                                </Link>
-                            </TabsTrigger>
+                            <TabBarItem
+                                as={Link}
+                                to={pathname}
+                                value={pathname}
+                                key={pathname}
+                                className={SECOND_TAB_ITEM_CLASS_NAME}
+                                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.preventDefault()}
+                            >
+                                {label}
+                            </TabBarItem>
                         );
                     })}
-                </TabsList>
-            </Tabs>
+                </TabBarList>
+            </TabBar>
             <DepositModal open={isDepositModalOpen} onClose={onDepositModalClose} />
             {children}
         </>

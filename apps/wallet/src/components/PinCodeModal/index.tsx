@@ -1,3 +1,4 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
@@ -15,7 +16,6 @@ import { ErrorMessage } from '#/components/PinCodeModal/ErrorMessage.js';
 import { PinCodeModalHeader } from '#/components/PinCodeModal/PinCodeModalHeader.js';
 import { StepDescription } from '#/components/PinCodeModal/StepDescription.js';
 import { StepForm } from '#/components/PinCodeModal/StepForm.js';
-import { cn } from '#/lib/utils.js';
 
 interface Props {
     hide?: boolean;
@@ -53,7 +53,7 @@ export const PinCodeModal = createCallable<Props, string | null>(function PinCod
                 <div className="flex size-full flex-col">
                     <PinCodeModalHeader onClose={onSuccess} />
                     <div
-                        className={cn(
+                        className={classNames(
                             'flex min-h-0 w-full flex-1 flex-col items-center gap-8',
                             isMobile ? 'pt-10' : 'justify-center',
                         )}

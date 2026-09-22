@@ -1,14 +1,14 @@
 import LightningIcon from '@dimensiondev/assets/lightning.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSDConditional } from '@dimensiondev/utils/formatTokenUSDConditional';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
+import { Button } from '#/components/Button.js';
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerFooter } from '#/components/DialogOrDrawer.js';
-import { Button } from '#/components/ui/button.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { pusdTokenFallback } from '#/hooks/bet/useTokenDetail.js';
-import { cn } from '#/lib/utils.js';
 
 export interface QuickBuyConfirmDialogProps {
     open: boolean;
@@ -106,7 +106,7 @@ export function QuickBuyConfirmDialog({
                         </div>
                     </div>
 
-                    <DialogOrDrawerFooter className={cn('grid w-full grid-cols-2 gap-4 pt-0', 'mt-0')}>
+                    <DialogOrDrawerFooter className={classNames('grid w-full grid-cols-2 gap-4 pt-0', 'mt-0')}>
                         <Button
                             type="button"
                             variant="outline"

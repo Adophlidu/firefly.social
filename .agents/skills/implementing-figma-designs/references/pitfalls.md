@@ -6,12 +6,12 @@ Companion to `implementing-figma-designs`. Each entry is a mistake that has show
 - **Baking translated text into a `packages/ui` component.** The package has no Lingui catalog; take text through props or children and let the app wrap it in `<Trans>`.
 - **Treating apps/wallet like a native app.** It is a TanStack Start + Vite web app with SSR: no iOS/Android build, no AsyncStorage. Use standard web storage and browser APIs.
 - **Looking for the perps UI outside `apps/wallet`.** The perps screens are shadcn + `@dimensiondev/ui` in `apps/wallet/src/components/Perps/` and `apps/wallet/src/routes/perps.*.tsx`; only the framework-agnostic logic lives in `packages/perps` and the published `@dimensiondev/perps-*` / `kline-*` packages. Style them like any other wallet screen.
-- **Mixing `classNames` and `cn`.** apps/web, apps/chat, apps/dm, apps/ui and packages/ui use `classNames` from `@dimensiondev/utils/classNames`; apps/wallet uses `cn` from `#/lib/utils.js`.
+- **Reaching for shadcn's `cn`.** Every app, apps/wallet included, uses `classNames` from `@dimensiondev/utils/classNames`; `#/lib/utils.js` is gone. Its object form (`{ 'opacity-50': isLoading }`) is required for conditional classes -- a bare `isLoading && 'opacity-50'` does not type-check.
 - **Icons from the wrong library.** apps/wallet uses `lucide-react`; shared components and apps/web use SVGs from `@dimensiondev/assets`.
 - **Editing `apps/wallet/src/routeTree.gen.ts`.** It is generated from `src/routes/*.tsx`; add or rename the route file instead.
 - **Wrong `<Trans>` import path.** Use `@lingui/react/macro` (JSX) or `@lingui/core/macro` (JS). `@lingui/macro` silently breaks extraction.
 - **Strings in a directory Lingui does not scan.** See the scanned directory list in `docs/i18n.md`; strings elsewhere never reach the catalogs.
-- **Class strings via template literals or `clsx`.** ESLint rejects them; use `classNames(...)` / `cn(...)`.
+- **Class strings via template literals or `clsx`.** ESLint rejects them; use `classNames(...)`.
 - **Missing `.js` extension on `#/` imports, or relative `../` imports.** ESLint rejects both.
 - **Adding `'use client'` to a page component that does not need it.** Pages stay server components unless they use hooks or event handlers. `'use client'` is Next.js-only and does not apply to apps/wallet or apps/dm.
 - **`'use client'` not on the first line** of an apps/web client component (first line, blank line, then imports).

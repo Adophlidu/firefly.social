@@ -1,4 +1,5 @@
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
+import { classNames } from '@dimensiondev/utils/classNames';
 import * as React from 'react';
 
 import {
@@ -22,7 +23,6 @@ import {
     DrawerTitle,
     DrawerTrigger,
 } from '#/components/ui/drawer.js';
-import { cn } from '#/lib/utils.js';
 
 type DialogRootProps = React.ComponentProps<typeof Dialog>;
 type DrawerRootProps = React.ComponentProps<typeof Drawer>;
@@ -167,7 +167,7 @@ function DialogOrDrawerTopButton({
     return (
         <button
             type="button"
-            className={cn(
+            className={classNames(
                 'dark:hover:bg-darkBg absolute left-0 top-6 cursor-pointer rounded p-1 text-main outline-none transition hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2',
                 className,
             )}

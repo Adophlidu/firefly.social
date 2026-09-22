@@ -1,5 +1,6 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -10,17 +11,16 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { type PropsWithChildren, type ReactNode, useMemo, useState } from 'react';
-import { toast } from 'sonner';
 
 import { PositionClaimModal } from '#/components/Bet/PositionClaimModal.js';
 import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
 import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js';
+import { Button } from '#/components/Button.js';
 import { Image } from '#/components/Image.js';
 import { Skeleton } from '#/components/Skeleton.js';
-import { Button } from '#/components/ui/button.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js';
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
-import { cn } from '#/lib/utils.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
 import type { PolymarketPosition } from '#/providers/types/Firefly.js';
 
@@ -101,7 +101,7 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
         let nextSlug = marketSlug;
         if (!nextSlug && eventSlug) nextSlug = await resolveMarketSlug();
         if (!nextSlug) {
-            toast.error(<Trans>Unable to open this market.</Trans>);
+            enqueueErrorMessage(<Trans>Unable to open this market.</Trans>);
             return;
         }
         navigate({ to: `/bet/event/${encodeURIComponent(nextSlug)}`, search: buildSearch('sell') });
@@ -147,7 +147,12 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                     <Item field={<Trans>{formatTokenItemAmount(position.shares, 2)} shares</Trans>}>
                         <Skeleton className="h-5 w-10" isLoading={outcomeIndex === null}>
-                            <span className={cn('font-bedstead', outcomeIndex === 0 ? 'text-success' : 'text-danger')}>
+                            <span
+                                className={classNames(
+                                    'font-bedstead',
+                                    outcomeIndex === 0 ? 'text-success' : 'text-danger',
+                                )}
+                            >
                                 {position.vote_status}
                             </span>
                         </Skeleton>
@@ -157,7 +162,7 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
                             minDisplay: 0.01,
                         })}
                     >
-                        <span className={cn(position.pnl >= 0 ? 'text-success' : 'text-danger')}>
+                        <span className={classNames(position.pnl >= 0 ? 'text-success' : 'text-danger')}>
                             {position.pnl >= 0 ? '+' : ''}
                             {formatTokenUSD(position.pnl, { integerWhenGte1: true, minDisplay: 0.01 })}(
                             {formatPercentRate(position.pnl_rate)})

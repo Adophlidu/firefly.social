@@ -24,6 +24,8 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
@@ -33,7 +35,6 @@ import { useMutation } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { ArrowLeftRight } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { useConnectors, useWalletClient } from 'wagmi';
 
 import { type AdjustMarginMode, getAdjustMarginInputState } from '#/components/Perps/adjustMarginInput.js';
@@ -52,13 +53,12 @@ import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '#/components/ui/drawer.js';
-import { Spinner } from '#/components/ui/spinner.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { publishPerpsMutation, publishPerpsMutationStarted } from '#/helpers/perpsMutation.js';
 import { capturePerpsActionConfirmAndWait, isPerpsActionIntent } from '#/helpers/perpsTelemetry.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
-import { cn } from '#/lib/utils.js';
 
 type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdraw' | 'place-order' }>;
 type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
@@ -390,7 +390,7 @@ export function PerpsActionSheet({
                 ...('orderId' in intent ? { orderId: intent.orderId } : {}),
             });
             const didCloseWallet = await closeFireflyWallet();
-            if (!didCloseWallet) toast.success(<Trans>Action submitted.</Trans>);
+            if (!didCloseWallet) enqueueSuccessMessage(<Trans>Action submitted.</Trans>);
             onClose();
         },
         async onError(error, _variables, context) {
@@ -405,8 +405,8 @@ export function PerpsActionSheet({
                     : {}),
             });
             if (error instanceof PerpsBatchError && isRunningInIframe()) return;
-            if (intent.kind === 'add-margin') toast.error(t`Action failed.`, { description: message });
-            else toast.error(t`Order failed: ${message}`);
+            if (intent.kind === 'add-margin') enqueueErrorMessage(t`Action failed.`, { description: message });
+            else enqueueErrorMessage(t`Order failed: ${message}`);
         },
     });
     const cancelTpslMutation = useMutation({
@@ -437,7 +437,7 @@ export function PerpsActionSheet({
                     orderNotifications: [{ orderId, status: 'canceled' }],
                     keepWalletOpen: true,
                 });
-            } else toast.success(<Trans>TP/SL canceled.</Trans>);
+            } else enqueueSuccessMessage(<Trans>TP/SL canceled.</Trans>);
         },
         onError(error, _orderId, context) {
             const rawMessage = error instanceof Error ? error.message : '';
@@ -447,7 +447,7 @@ export function PerpsActionSheet({
                 requestId: context?.requestId,
                 message,
             });
-            toast.error(t`Order failed: ${message}`);
+            enqueueErrorMessage(t`Order failed: ${message}`);
         },
     });
     const confirmAction = async () => {
@@ -708,7 +708,7 @@ export function PerpsActionSheet({
                 </DrawerHeader>
                 {isTargetLoading ? (
                     <div className="flex h-32 items-center justify-center">
-                        <Spinner className="size-6 text-highlight" />
+                        <LoadingIcon className="size-6 text-highlight" />
                     </div>
                 ) : null}
                 {isTargetMissing ? (
@@ -850,7 +850,7 @@ function PositionSizeSlider({ value, onChange }: { value: number; onChange(value
             {steps.map((step) => (
                 <span
                     key={step}
-                    className={cn(
+                    className={classNames(
                         'pointer-events-none absolute top-1/2 z-10 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-primaryBottom',
                         step <= value ? 'border-main' : 'border-third',
                     )}
@@ -1041,7 +1041,7 @@ function MetaValueRow({
     return (
         <div className="flex items-center justify-between text-[13px] font-medium leading-[17px] text-second">
             <span>{label}</span>
-            <span className={cn('text-sm leading-[18px] text-main', valueClassName)}>{value}</span>
+            <span className={classNames('text-sm leading-[18px] text-main', valueClassName)}>{value}</span>
         </div>
     );
 }
@@ -1222,7 +1222,12 @@ function ExistingTpslRow({
                 </div>
             </div>
             {expectedPnl ? (
-                <p className={cn('text-right text-xs', expectedPnl.isNegative ? 'text-danger' : 'text-success')}>
+                <p
+                    className={classNames(
+                        'text-right text-xs',
+                        expectedPnl.isNegative ? 'text-danger' : 'text-success',
+                    )}
+                >
                     {expectedPnl.isNegative ? '-' : '+'}${expectedPnl.amountText}
                 </p>
             ) : null}
@@ -1270,7 +1275,7 @@ function TpslInputRow({
                     value={gain}
                     inputMode="decimal"
                     placeholder={percentPlaceholder}
-                    className={cn(inputClassName, 'text-right')}
+                    className={classNames(inputClassName, 'text-right')}
                     onChange={(event) => onGainChange(event.target.value)}
                 />
                 <button

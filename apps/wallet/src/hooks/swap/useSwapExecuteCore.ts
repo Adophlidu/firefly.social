@@ -16,13 +16,13 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import bs58 from 'bs58';
 import { type ReactNode, useCallback, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { type Address, type Hex, toHex } from 'viem';
 import { type Connection, useConnections } from 'wagmi';
 import { getWalletClient, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { closeSnackbar, enqueueErrorMessage, enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
@@ -38,7 +38,6 @@ import {
 } from '#/helpers/swap/resolveSwapSigningWallet.js';
 import { signStockIntent } from '#/helpers/swap/signStockIntent.js';
 import { isSameSwapChain, isStockPairNetworkMismatch, isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
-import { toastLoading } from '#/helpers/toastLoading.js';
 import { getStockSwapQuoteQueryKey } from '#/hooks/swap/useSwapQuoteCore.js';
 import { type AppKitSolanaWallet, useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
 import { logger } from '#/lib/Logger.js';
@@ -307,7 +306,7 @@ async function executeEvmSwap({
     setTxHash(hash);
 
     // Show loading toast, reset amount
-    toastLoading(t`Confirming your transaction...`, { id: toastId });
+    enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
     setFromAmount('');
     setSwapStep('input');
 
@@ -413,9 +412,10 @@ async function executeStockEvmSwap({
                   freeGasTxType,
               });
     setTxHash(hash);
-    toastLoading(execution.kind === 'intent' ? t`Submitting your order...` : t`Confirming your transaction...`, {
-        id: toastId,
-    });
+    enqueueLoadingMessage(
+        execution.kind === 'intent' ? t`Submitting your order...` : t`Confirming your transaction...`,
+        { toastId, dismissible: true },
+    );
     setFromAmount('');
     setSwapStep('input');
 
@@ -479,7 +479,7 @@ async function executeSolanaSwap({
     setTxHash(hash);
 
     // Show loading toast, reset amount
-    toastLoading(t`Confirming your transaction...`, { id: toastId });
+    enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
     setFromAmount('');
     setSwapStep('input');
 
@@ -707,17 +707,17 @@ export function useSwapExecuteCore({
             if (isUserRejection) {
                 errorMessage = t`User rejected`;
                 // icon of `loading` is exactly matching the design.
-                toastLoading(errorMessage, { id: toastId });
+                enqueueLoadingMessage(errorMessage, { toastId, dismissible: true });
                 await delay(2000);
-                toast.dismiss(toastId);
+                closeSnackbar(toastId);
             } else if (errorCode === SwapExecutionErrorCode.QuoteChanged) {
                 logger.error('Swap rejected by a quote change:', err);
                 errorMessage = t`Quote Updated — Review Again`;
-                toast.error(errorMessage, { id: toastId });
+                enqueueErrorMessage(errorMessage, { toastId });
             } else if (errorCode === SwapExecutionErrorCode.QuoteExpired) {
                 logger.error('Swap rejected by an expired quote:', err);
                 errorMessage = t`Quote Expired — Refresh`;
-                toast.error(errorMessage, { id: toastId });
+                enqueueErrorMessage(errorMessage, { toastId });
             } else {
                 logger.error('Swap execution failed:', err);
                 if (err instanceof Error && err.message.toLowerCase().includes('min return not reached')) {
@@ -725,7 +725,7 @@ export function useSwapExecuteCore({
                 } else {
                     errorMessage = getUserFacingErrorMessage(err).message;
                 }
-                toast.error(errorMessage, { id: toastId });
+                enqueueErrorMessage(errorMessage, { toastId });
             }
             const errorDetails = getUserFacingErrorMessage(err).details;
             setError(errorDetails);

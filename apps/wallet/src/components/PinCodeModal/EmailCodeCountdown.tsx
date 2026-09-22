@@ -4,10 +4,10 @@ import { useMount } from '@dimensiondev/hooks/useMount';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
-import { toast } from 'sonner';
 
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
 import { PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { logger } from '#/lib/Logger.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 import { emailAtom, isBusyAtom, stepValueRecordAtom, workflowAtom } from '#/store/pinCode.js';
@@ -44,7 +44,9 @@ export const EmailCodeCountdown = memo(function EmailCodeCountdown() {
             startCountdown();
         } catch (error) {
             logger.error('Failed to resend code to email', { error });
-            toast.error(error instanceof Error ? error.message : 'Failed to resend code. Please try again later.');
+            enqueueErrorMessage(
+                error instanceof Error ? error.message : 'Failed to resend code. Please try again later.',
+            );
         }
     }, [emailAddress, startCountdown, resetCountdown]);
 

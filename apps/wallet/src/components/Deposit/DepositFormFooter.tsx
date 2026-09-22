@@ -1,8 +1,8 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { ReactNode } from 'react';
 
+import { Button } from '#/components/Button.js';
 import { DepositQuickAmountBar } from '#/components/Deposit/DepositQuickAmountBar.js';
-import { Button } from '#/components/ui/button.js';
-import { cn } from '#/lib/utils.js';
 
 interface DepositFormFooterProps {
     receiveRow: ReactNode;
@@ -24,7 +24,7 @@ export function DepositFormFooter({
     className,
 }: DepositFormFooterProps) {
     return (
-        <div className={cn('w-full space-y-4 pb-4', className)}>
+        <div className={classNames('w-full space-y-4 pb-4', className)}>
             {receiveRow}
             <DepositQuickAmountBar onPick={onQuickAmountPick} />
             <Button

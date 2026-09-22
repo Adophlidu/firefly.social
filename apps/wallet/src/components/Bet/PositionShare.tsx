@@ -5,13 +5,13 @@ import SendIcon from '@dimensiondev/assets/send.svg';
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
 
 import {
     DialogOrDrawer,
@@ -19,8 +19,8 @@ import {
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import type { PolymarketShareImagePayload } from '#/helpers/polymarketShareImage.js';
-import { cn } from '#/lib/utils.js';
 
 const SHARE_IMAGE_ASPECT_RATIO = '750 / 1060';
 const SHARE_IMAGE_FILE_NAME = 'firefly_position_share.png';
@@ -91,7 +91,7 @@ function usePostWithShareImage(payload: PolymarketShareImagePayload, onDone?: ()
             onDone?.();
         },
         onError() {
-            toast.error(<Trans>Failed to generate the share image. Please try again.</Trans>);
+            enqueueErrorMessage(<Trans>Failed to generate the share image. Please try again.</Trans>);
         },
     });
 }
@@ -160,7 +160,10 @@ interface ShareActionProps {
 function ShareAction({ label, icon, disabled, loading, onClick }: ShareActionProps) {
     return (
         <div
-            className={cn('flex shrink-0 flex-col items-center gap-1', disabled ? 'cursor-not-allowed opacity-50' : '')}
+            className={classNames(
+                'flex shrink-0 flex-col items-center gap-1',
+                disabled ? 'cursor-not-allowed opacity-50' : '',
+            )}
         >
             <button
                 type="button"
@@ -196,13 +199,13 @@ function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSha
             if (imageUrl) await Promise.all([copyImageToClipboard(imageUrl), delay(MIN_LOADING_DURATION_MS)]);
         },
         onSuccess() {
-            toast.success(<Trans>Copied</Trans>);
+            enqueueSuccessMessage(<Trans>Copied</Trans>);
             setCopied(true);
             clearTimeout(copiedTimerRef.current);
             copiedTimerRef.current = setTimeout(setCopied, 1500, false);
         },
         onError() {
-            toast.error(<Trans>Failed to copy image. Please try again later.</Trans>);
+            enqueueErrorMessage(<Trans>Failed to copy image. Please try again later.</Trans>);
         },
     });
 
@@ -212,7 +215,7 @@ function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSha
                 await Promise.all([downloadImage(imageUrl, SHARE_IMAGE_FILE_NAME), delay(MIN_LOADING_DURATION_MS)]);
         },
         onError() {
-            toast.error(<Trans>Failed to download image. Please try again later.</Trans>);
+            enqueueErrorMessage(<Trans>Failed to download image. Please try again later.</Trans>);
         },
     });
 

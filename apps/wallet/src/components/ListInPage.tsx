@@ -1,4 +1,5 @@
 import { useWindowSize } from '@dimensiondev/hooks/useWindowSize';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Components, VirtuosoHandle } from 'react-virtuoso';
@@ -6,7 +7,6 @@ import type { Components, VirtuosoHandle } from 'react-virtuoso';
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
 import { VirtualList, type VirtualListProps } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
-import { cn } from '#/lib/utils.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> {
     queryResult: UseSuspenseInfiniteQueryResult<T[]>;
@@ -105,7 +105,7 @@ export function ListInPage<T = unknown, C = unknown>({
             key={VirtualListProps?.listKey}
             context={Context as C}
             components={Components}
-            className={cn('max-md:no-scrollbar w-full min-w-0', className)}
+            className={classNames('max-md:no-scrollbar w-full min-w-0', className)}
             virtuosoRef={virtuoso}
         />
     );

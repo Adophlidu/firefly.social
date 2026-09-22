@@ -3,11 +3,11 @@ import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 
 import { type DepositChainOption, DepositViaCryptoModal } from '#/components/DepositViaCryptoModal/index.js';
 import type { RouteModalProps } from '#/configs/modalRoutes.js';
 import { InvalidPolymarketAccountError } from '#/constants/error.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import type { DepositAllSupportedTokenItem } from '#/providers/types/Firefly.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
@@ -57,7 +57,7 @@ export function DepositViaCryptoModalWrapper({ modalType, open, onClose }: Route
             .catch((error) => {
                 if (cancelled) return;
                 const message = error instanceof Error ? error.message : String(error);
-                toast.error(t`Failed to create predict wallet. ${message}`);
+                enqueueErrorMessage(t`Failed to create predict wallet. ${message}`);
                 onCloseRef.current(modalType);
             });
         return () => {

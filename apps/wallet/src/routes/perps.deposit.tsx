@@ -8,7 +8,6 @@ import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 
 import InfoIcon from '#/assets/perps-withdraw/info.svg';
 import ServiceInfoIcon from '#/assets/perps-withdraw/service-info.svg';
@@ -28,6 +27,7 @@ import {
     isArbitrumUsdcToken,
     MIN_HYPERLIQUID_DEPOSIT_USDC,
 } from '#/constants/hyperliquid.js';
+import { closeSnackbar } from '#/helpers/enqueueMessage.js';
 import { getPerpsDepositQuickAmount, getPerpsDepositQuickInputValue } from '#/helpers/getPerpsDepositQuickAmount.js';
 import { capturePerpsWalletEventAndWait, createPerpsDepositTelemetryParameters } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -175,7 +175,7 @@ function PerpsDepositClient() {
     useEffect(() => {
         inputRef.current?.focus();
         return () => {
-            toast.dismiss(TOAST_ID);
+            closeSnackbar(TOAST_ID);
         };
     }, []);
 

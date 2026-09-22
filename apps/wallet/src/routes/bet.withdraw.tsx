@@ -2,6 +2,7 @@ import { BET_DEPOSIT_MIN_USD, PRIVY_CONNECTOR_ID } from '@dimensiondev/constants
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount, isSameEthereumAddress } from '@dimensiondev/web3/utils';
@@ -11,25 +12,28 @@ import { createFileRoute } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConnectors, useSignMessage } from 'wagmi';
 
 import { BetError } from '#/components/Bet/BetError.js';
+import { Button } from '#/components/Button.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import { Button } from '#/components/ui/button.js';
 import { useComeback } from '#/components/useComeback.js';
+import {
+    closeSnackbar,
+    enqueueErrorMessage,
+    enqueueLoadingMessage,
+    enqueueSuccessMessage,
+} from '#/helpers/enqueueMessage.js';
 import { optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { toastLoading } from '#/helpers/toastLoading.js';
 import { waitForPolymarketWithdraw } from '#/helpers/waitForPolymarketWithdraw.js';
 import { useWithdrawToken } from '#/hooks/bet/useTokenDetail.js';
 import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import { cn } from '#/lib/utils.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
 import { getPolymarketWithdrawableAmountQueryOptions } from '#/queries/firefly/getPolymarketWithdrawableAmountQueryOptions.js';
@@ -122,7 +126,10 @@ function WithdrawClient() {
                 throw new Error('Embedded wallet not ready');
             }
 
-            toastLoading(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, { id: toastId });
+            enqueueLoadingMessage(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, {
+                toastId,
+                dismissible: true,
+            });
             store.set(showEmbeddedWalletUIAtom, false);
             const amount = parseUnits(value, 6);
             const originalMessage = 'polymarket withdraw';
@@ -167,14 +174,14 @@ function WithdrawClient() {
                     queryKey: ['multi-chain-token'],
                 }),
             ]);
-            toast.dismiss(toastId);
-            toast.success(<Trans>Your funds have been withdrawn to your Firefly wallet.</Trans>);
+            closeSnackbar(toastId);
+            enqueueSuccessMessage(<Trans>Your funds have been withdrawn to your Firefly wallet.</Trans>);
             comeback();
         },
         onError(error: unknown) {
             store.set(showEmbeddedWalletUIAtom, true);
-            toast.dismiss(toastId);
-            toast.error(<Trans>Failed to withdraw.</Trans>, {
+            closeSnackbar(toastId);
+            enqueueErrorMessage(<Trans>Failed to withdraw.</Trans>, {
                 description: (error instanceof Error ? error.message : String(error)).split('\n')[0],
             });
         },
@@ -225,7 +232,7 @@ function WithdrawClient() {
                         autoComplete="off"
                         ref={inputRef}
                         autoFocus
-                        className={cn(
+                        className={classNames(
                             'h-10 w-full border-none text-center text-[40px] font-bold leading-10 outline-none focus:outline-none focus:ring-0',
                             {
                                 'text-danger': isInsufficientBalance,
@@ -273,7 +280,7 @@ function WithdrawClient() {
                             </div>
                         </div>
                         <div
-                            className={cn(
+                            className={classNames(
                                 'ml-auto min-h-5 max-w-[50%] shrink-0 break-all rounded text-sm font-semibold',
                                 {
                                     'inline-block min-w-12 animate-pulse bg-lightBg text-transparent':

@@ -1,3 +1,4 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { safe } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
@@ -11,15 +12,14 @@ import { BetAmountStepper } from '#/components/Bet/BetAmountStepper.js';
 import { BetLimitExpirationField } from '#/components/Bet/BetLimitExpirationField.js';
 import { BetLimitPriceCentsInput } from '#/components/Bet/BetLimitPriceCentsInput.js';
 import { useSyncLimitPriceCents } from '#/components/Bet/useSyncLimitPriceCents.js';
+import { Button } from '#/components/Button.js';
 import { RestrictedRegionButton } from '#/components/Geoblock/RestrictedRegionButton.js';
 import { Skeleton } from '#/components/Skeleton.js';
-import { Button } from '#/components/ui/button.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
 import { type BetLimitExpirationRule, expirationRuleToAnalyticsValue } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { cn } from '#/lib/utils.js';
 import { getAvailableSharesByConditionIdQueryOptions } from '#/queries/firefly/getAvailableSharesByConditionIdQueryOptions.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketToWinAmountQueryOptions } from '#/queries/firefly/getPolymarketToWinAmountQueryOptions.js';
@@ -109,7 +109,7 @@ export function SellMarketForm({
                                 inputProps={{
                                     placeholder: '0',
                                 }}
-                                inputClassName={cn({
+                                inputClassName={classNames({
                                     'text-danger': isOverMax,
                                 })}
                             />
@@ -148,7 +148,7 @@ export function SellMarketForm({
                     {[0.25, 0.5, 0.75, 1].map((rate) => (
                         <button
                             key={rate}
-                            className={cn(
+                            className={classNames(
                                 'h-8 min-w-[70px] rounded-full bg-lightBg px-4 text-center font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10',
                                 { 'text-highlight': rate === 1 },
                             )}
@@ -332,7 +332,7 @@ export function SellLimitForm({
                                 inputMode="decimal"
                                 {...sharesRegister}
                                 autoComplete="off"
-                                className={cn(
+                                className={classNames(
                                     'ring-none w-full appearance-none border-none bg-transparent text-center text-lg font-bold tabular-nums leading-6 outline-none focus:ring-0',
                                     {
                                         'text-danger': isOverMax,
@@ -348,7 +348,7 @@ export function SellLimitForm({
                         {[0.25, 0.5, 0.75, 1].map((rate) => (
                             <button
                                 key={rate}
-                                className={cn(
+                                className={classNames(
                                     'rounded-lg border border-line bg-transparent px-4 py-2 text-sm font-medium leading-4 active:scale-95',
                                     { 'text-highlight': rate === 1, 'text-main': rate !== 1 },
                                 )}

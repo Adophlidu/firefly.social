@@ -1,3 +1,4 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { ChevronDown } from 'lucide-react';
@@ -9,7 +10,6 @@ import {
     getVisibleStockTokens,
     hasMoreStockTokens,
 } from '#/components/SwapUI/TokenSelector/stockTokenPresentation.js';
-import { cn } from '#/lib/utils.js';
 
 const EMPTY_STOCK_TOKENS: readonly StockTokenItemData[] = [];
 
@@ -62,7 +62,7 @@ function StockTokenSection({
                         width={14}
                         height={14}
                         aria-hidden
-                        className={cn('transition-transform', expanded ? 'rotate-180' : undefined)}
+                        className={classNames('transition-transform', expanded ? 'rotate-180' : undefined)}
                     />
                 </button>
             ) : null}
@@ -96,7 +96,7 @@ export const StockTokenSections = memo(function StockTokenSections({
     const sameStockTitle = sameStockSymbol ? t`${sameStockSymbol} tokens` : t`Same-stock tokens`;
 
     return (
-        <div className={cn('flex flex-col gap-2 pb-4', className)}>
+        <div className={classNames('flex flex-col gap-2 pb-4', className)}>
             {sameStockTokens.length ? (
                 <StockTokenSection
                     title={sameStockTitle}

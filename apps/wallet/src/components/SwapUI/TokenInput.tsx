@@ -2,6 +2,8 @@ import AddCircleLinearIcon from '@dimensiondev/assets/add-circle-linear.svg';
 import FireflyRoundIcon from '@dimensiondev/assets/firefly.round.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
+import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isGreaterThan, isLessThan, minus, multipliedBy, plus, toFixed } from '@dimensiondev/web3/numbers';
@@ -16,7 +18,6 @@ import { useConnections } from 'wagmi';
 
 import { WalletFilter } from '#/components/SwapUI/WalletFilter.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import { Input } from '#/components/ui/input.js';
 import { walletConnectIcon } from '#/constants/reown.js';
 import { formatTokenAmount, parseInputAmount } from '#/helpers/swap/formatSwapAmount.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
@@ -26,7 +27,6 @@ import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
 import { useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
 import { useEmbeddedWalletAddresses, useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useWalletDomainNames } from '#/hooks/useWalletDomainNames.js';
-import { cn } from '#/lib/utils.js';
 import { getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
 import type { SwapToken } from '#/providers/swap/types.js';
 import {
@@ -291,7 +291,7 @@ export const TokenInput = memo(function TokenInput({
     ]);
 
     return (
-        <div className={cn('flex flex-col gap-2 rounded-2xl bg-lightBg px-3 pb-5 pt-3', className)}>
+        <div className={classNames('flex flex-col gap-2 rounded-2xl bg-lightBg px-3 pb-5 pt-3', className)}>
             <div className="relative flex items-center justify-between">
                 <span className="text-[14px] font-medium leading-[14px] text-secondary">
                     {type === 'pay' ? <Trans>Pay</Trans> : <Trans>Receive</Trans>}
@@ -344,9 +344,10 @@ export const TokenInput = memo(function TokenInput({
                     onChange={handleAmountChange}
                     autoFocus={autoFocus}
                     disabled={!isEditable}
-                    className={cn(
+                    className={classNames(
+                        inputFieldClassName,
                         'flex-1 border-0 bg-transparent p-0 text-[32px] font-semibold leading-[32px] shadow-none placeholder:text-third focus-visible:ring-0',
-                        isInsufficient && 'text-[#ff3545]',
+                        { 'text-[#ff3545]': isInsufficient },
                     )}
                 />
 

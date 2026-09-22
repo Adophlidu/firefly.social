@@ -1,9 +1,11 @@
 'use client';
 
-import { Switch } from '@dimensiondev/ui/Switch';
+import { Switch, type SwitchProps } from '@dimensiondev/ui/Switch';
 import { memo, useState } from 'react';
 
-export const SwitchDemo = memo(function SwitchDemo({ size, loading }: { size: 'small' | 'medium'; loading?: boolean }) {
-    const [checked, setChecked] = useState(size === 'medium');
-    return <Switch size={size} checked={checked} onChange={setChecked} loading={loading} />;
+type SwitchDemoProps = Pick<SwitchProps, 'size' | 'loading' | 'tone' | 'className' | 'thumbClassName'>;
+
+export const SwitchDemo = memo(function SwitchDemo({ size = 'medium', ...rest }: SwitchDemoProps) {
+    const [checked, setChecked] = useState(size !== 'small');
+    return <Switch size={size} checked={checked} onChange={setChecked} {...rest} />;
 });

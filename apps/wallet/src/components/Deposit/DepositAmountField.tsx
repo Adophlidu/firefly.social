@@ -1,10 +1,10 @@
 import BetSwitchIcon from '@dimensiondev/assets/bet-exchange.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { ChangeEvent, FocusEvent, RefObject } from 'react';
 
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
-import { cn } from '#/lib/utils.js';
 
 interface DepositAmountToggleToken {
     logoUrl?: string;
@@ -54,7 +54,7 @@ export function DepositAmountField({
                 autoComplete="off"
                 ref={inputRef}
                 autoFocus
-                className={cn(
+                className={classNames(
                     'h-10 w-full border-none text-center text-[40px] font-bold leading-10 outline-none focus:outline-none focus:ring-0',
                     {
                         'text-danger': isInsufficientBalance,

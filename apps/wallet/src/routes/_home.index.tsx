@@ -1,6 +1,7 @@
 import AddIcon from '@dimensiondev/assets/add-small.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
@@ -8,14 +9,13 @@ import { type ReactNode, useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { AddCustomERC20Modal } from '#/components/AddCustomERC20Modal.js';
+import { Button } from '#/components/Button.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { TokenItem } from '#/components/TokenItem.js';
-import { Button } from '#/components/ui/button.js';
 import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
 import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
 import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
-import { cn } from '#/lib/utils.js';
 
 export const Route = createFileRoute('/_home/')({
     component: HomePage,
@@ -85,7 +85,7 @@ function AddButton({ icon, className }: { icon?: ReactNode; className?: string }
             <Button
                 variant="ghost"
                 size="icon"
-                className={cn('[&_svg]:size-5', className)}
+                className={classNames('[&_svg]:size-5', className)}
                 onClick={() => setOpen(true)}
             >
                 {icon ? icon : <AddIcon width={20} height={20} />}

@@ -1,3 +1,4 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatExpirationEtDate } from '@dimensiondev/utils/formatExpirationEt';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import {
     nextMidnightEtUnixSeconds,
 } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { cn } from '#/lib/utils.js';
 
 /**
  * Keep the shown DAY_ET date honest past ET midnight. `refresh` is called when the
@@ -115,7 +115,7 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                                             </div>
                                         </div>
                                         <span
-                                            className={cn(
+                                            className={classNames(
                                                 'flex size-6 shrink-0 items-center justify-center rounded-full border',
                                                 isSelected
                                                     ? 'border-transparent bg-main text-primaryBottom'

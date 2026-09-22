@@ -1,6 +1,8 @@
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import SelectedIcon from '@dimensiondev/assets/selected.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isSameAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -8,17 +10,14 @@ import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import QRCode from 'react-qr-code';
-import { toast } from 'sonner';
 
 import { ActionButton } from '#/components/ActionButton.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
-import { Spinner } from '#/components/ui/spinner.js';
 import { splitAddressForHighlight } from '#/helpers/deposit/splitAddressForHighlight.js';
-import { toastLoading } from '#/helpers/toastLoading.js';
+import { enqueueErrorMessage, enqueueLoadingMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { useTronDepositStatusPolling } from '#/hooks/useTronDepositStatusPolling.js';
-import { cn } from '#/lib/utils.js';
 import type { DepositAllSupportedTokenItem } from '#/providers/types/Firefly.js';
 
 export interface DepositChainOption {
@@ -97,7 +96,7 @@ function SelectorCard({ icon, title, disabled, open, onToggle, children }: Selec
                 type="button"
                 disabled={disabled}
                 onClick={onToggle}
-                className={cn(
+                className={classNames(
                     'border-line2 flex w-full items-center justify-between rounded-2xl border px-3 py-2 text-left transition-colors',
                     disabled ? 'cursor-default' : 'hover:bg-lightBg',
                 )}
@@ -109,7 +108,7 @@ function SelectorCard({ icon, title, disabled, open, onToggle, children }: Selec
                 {disabled ? null : (
                     <ChevronDown
                         size={12}
-                        className={cn('shrink-0 text-secondary transition-transform', open && 'rotate-180')}
+                        className={classNames('shrink-0 text-secondary transition-transform', { 'rotate-180': open })}
                     />
                 )}
             </button>
@@ -134,7 +133,7 @@ function OptionMenu({ children }: { children: React.ReactNode }) {
 
 function ModalHeader({ onClose, className }: { onClose: () => void; className?: string }) {
     return (
-        <div className={cn('flex items-center', className)}>
+        <div className={classNames('flex items-center', className)}>
             <DialogOrDrawerTitle className="flex-1 text-left text-[18px] font-bold leading-[22px] text-main">
                 <Trans>Deposit via Crypto Address</Trans>
             </DialogOrDrawerTitle>
@@ -153,7 +152,7 @@ function ModalHeader({ onClose, className }: { onClose: () => void; className?: 
 function CreatingView() {
     return (
         <div className="flex flex-col items-center gap-4 py-16 text-center">
-            <Spinner className="size-16 text-main" />
+            <LoadingIcon className="size-16 text-main" />
             <div className="flex flex-col gap-2">
                 <span className="text-[18px] font-semibold text-main">
                     <Trans>Account Creating</Trans>
@@ -216,8 +215,8 @@ export function DepositViaCryptoModal({
         notifiedStatusesRef.current.add(notificationKey);
 
         if (status === 'completed') {
-            toast.success(t`Your deposit has been credited to your account.`, {
-                id: toastId,
+            enqueueSuccessMessage(t`Your deposit has been credited to your account.`, {
+                toastId,
                 ...(txHash
                     ? {
                           action: {
@@ -228,10 +227,10 @@ export function DepositViaCryptoModal({
                     : {}),
             });
         } else if (status === 'failed') {
-            toast.error(t`Failed to deposit.`, { id: toastId });
+            enqueueErrorMessage(t`Failed to deposit.`, { toastId });
         } else {
             // deposit_detected | processing | origin_tx_confirmed | submitted
-            toastLoading(t`Deposit detected and processing...`, { id: toastId });
+            enqueueLoadingMessage(t`Deposit detected and processing...`, { toastId, dismissible: true });
         }
     }, [latestTransaction, toastId]);
 
@@ -262,7 +261,7 @@ export function DepositViaCryptoModal({
                     <div className="flex w-full flex-col gap-6 pt-6">
                         <ModalHeader onClose={onClose} />
                         <div className="flex w-full justify-center py-16">
-                            <Spinner className="size-8 text-main" />
+                            <LoadingIcon className="size-8 text-main" />
                         </div>
                     </div>
                 ) : status === 'creating' ? (
@@ -394,7 +393,7 @@ export function DepositViaCryptoModal({
                                         <CopyButton address={address} />
                                     ) : (
                                         <div className="flex h-10 items-center justify-center rounded-lg bg-lightBg">
-                                            <Spinner className="size-4 text-second" />
+                                            <LoadingIcon className="size-4 text-second" />
                                         </div>
                                     )}
                                 </div>

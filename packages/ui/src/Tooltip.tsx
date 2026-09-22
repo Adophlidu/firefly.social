@@ -14,10 +14,30 @@ const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>
 
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
+/** The default skin: hidden below the `sm` breakpoint, dark rounded box, small wide-tracked text. */
+const DEFAULT_BOX_CLASS = 'hidden !rounded-lg !text-xs !leading-6 tracking-wide sm:block';
+
 export interface TooltipProps extends Omit<TippyProps, 'children'> {
     content: ReactNode;
     withDelay?: boolean;
     children: ReactElement;
+    /**
+     * Drop the built-in skin so the tooltip box is styled entirely by `className`.
+     *
+     * The default skin gates visibility behind `hidden … sm:block`, which never matches
+     * inside a narrow (< 640px) embed such as the wallet iframe, and its `!rounded-lg
+     * !text-xs !leading-6` rules are `!important` -- a caller cannot override them from
+     * `className`, so opting out has to take the whole skin with it.
+     *
+     * Defaults to `false`, which renders exactly as before.
+     */
+    alwaysVisible?: boolean;
+    /**
+     * Keep the tooltip on touch devices instead of rendering `children` bare.
+     *
+     * Defaults to `false`, which preserves the mobile early return.
+     */
+    enableOnMobile?: boolean;
 }
 
 export const Tooltip = memo<TooltipProps>(function Tooltip({
@@ -25,10 +45,12 @@ export const Tooltip = memo<TooltipProps>(function Tooltip({
     content,
     placement = 'right',
     withDelay = false,
+    alwaysVisible = false,
+    enableOnMobile = false,
     ...props
 }) {
     // disable tooltips on mobile devices
-    if (IS_MOBILE_DEVICE && !props.touch) return children;
+    if (IS_MOBILE_DEVICE && !props.touch && !enableOnMobile) return children;
     if (!content) return children;
 
     return (
@@ -39,7 +61,7 @@ export const Tooltip = memo<TooltipProps>(function Tooltip({
             content={<span>{content}</span>}
             trigger="mouseenter"
             {...props}
-            className={classNames('hidden !rounded-lg !text-xs !leading-6 tracking-wide sm:block', props.className)}
+            className={classNames(alwaysVisible ? undefined : DEFAULT_BOX_CLASS, props.className)}
         >
             {children}
         </Tippy>

@@ -2,13 +2,13 @@ import { delay } from '@dimensiondev/utils/delay';
 import { type ReactNode, useState } from 'react';
 import { createCallable } from 'react-call';
 
+import { Button, type ButtonProps } from '#/components/Button.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
-import { Button, type ButtonProps } from '#/components/ui/button.js';
 
 interface Props {
     // exit with animation

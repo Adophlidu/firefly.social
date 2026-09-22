@@ -4,9 +4,9 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
-import { toast } from 'sonner';
 
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { resolveCoinbaseBuyerUrl } from '#/helpers/resolveCoinbaseBuyerUrl.js';
 import { logger } from '#/lib/Logger.js';
 import { privyAuthApi } from '#/providers/privy/auth.js';
@@ -29,7 +29,7 @@ export const ExchangeEntrance = memo(function ExchangeEntrance() {
                 window.open(url, '_blank', 'noopener');
             } catch (error) {
                 logger.error('Failed to fetch exchange options', error);
-                toast.error(
+                enqueueErrorMessage(
                     error instanceof Error ? (
                         error.message
                     ) : (

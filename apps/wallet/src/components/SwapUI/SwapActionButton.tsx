@@ -5,7 +5,7 @@ import { useAtomValue } from 'jotai';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { ActionButton } from '#/components/ActionButton.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
+import { RestrictedRegionTooltip } from '#/components/Geoblock/RestrictedRegionTooltip.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
@@ -209,20 +209,15 @@ export const SwapActionButton = memo(function SwapActionButton({
 
     if (isSwapBlocked) {
         return (
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <ActionButton
-                        type="button"
-                        className="box-border h-14 w-full shrink-0 grow-0 rounded-[48px] text-base font-bold leading-[32px] transition-opacity"
-                        disabled
-                    >
-                        <Trans>Restricted Region</Trans>
-                    </ActionButton>
-                </TooltipTrigger>
-                <TooltipContent>
-                    <Trans>This feature is currently unavailable in your region.</Trans>
-                </TooltipContent>
-            </Tooltip>
+            <RestrictedRegionTooltip>
+                <ActionButton
+                    type="button"
+                    className="box-border h-14 w-full shrink-0 grow-0 rounded-[48px] text-base font-bold leading-[32px] transition-opacity"
+                    disabled
+                >
+                    <Trans>Restricted Region</Trans>
+                </ActionButton>
+            </RestrictedRegionTooltip>
         );
     }
 

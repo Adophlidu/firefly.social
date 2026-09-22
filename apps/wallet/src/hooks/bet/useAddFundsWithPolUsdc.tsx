@@ -10,9 +10,9 @@ import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagm
 
 import { queryClient } from '#/configs/queryClient.js';
 import { InsufficientGasError } from '#/constants/error.js';
+import { enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
-import { toastLoading } from '#/helpers/toastLoading.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import type { SwapToken } from '#/providers/swap/types.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
@@ -114,7 +114,7 @@ export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount
                 gas: gas ?? request.gas,
             });
         }
-        toastLoading(<Trans>Your funds are on the way...</Trans>, { id: toastId });
+        enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, { toastId, dismissible: true });
         await waitForTransactionReceipt(config, {
             hash: txHash,
             chainId: depositToken.chainId,

@@ -1,9 +1,9 @@
 import FallbackDarkImage from '@dimensiondev/assets/img-fallback-dark.png';
 import FallbackLightImage from '@dimensiondev/assets/img-fallback-light.png';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type ComponentPropsWithRef, memo, type SyntheticEvent, useCallback, useEffect, useState } from 'react';
 
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { cn } from '#/lib/utils.js';
 
 export interface ImageProps extends Omit<ComponentPropsWithRef<'img'>, 'src'> {
     src?: string | null;
@@ -79,7 +79,7 @@ export const Image = memo(function Image({
             {...props}
             onLoad={handleLoad}
             src={imageSrc as string}
-            className={cn(
+            className={classNames(
                 props.className,
                 isFailed ? fallbackClassName : undefined,
                 loading ? 'animate-pulse bg-bg' : '',

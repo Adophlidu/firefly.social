@@ -3,10 +3,10 @@ import { Md5 } from '@dimensiondev/md5';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { toast } from 'sonner';
 
 import { FireflyApiError } from '#/constants/error.js';
 import { PinCodeAction, PinCodeWorkflow, PinCodeWorkflowSteps } from '#/constants/pinCode.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { logger } from '#/lib/Logger.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 import {
@@ -180,7 +180,7 @@ export function useRunPinCodeWorkflow(onSuccess?: (code: string | null) => void)
                         [step]: error.message,
                     }));
                 } else {
-                    toast.error(getErrorMessage(workflow, error));
+                    enqueueErrorMessage(getErrorMessage(workflow, error));
                 }
                 logger.error('Error in pin code workflow', { error, workflow, step });
             } finally {

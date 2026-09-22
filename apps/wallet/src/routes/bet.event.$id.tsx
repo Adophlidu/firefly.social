@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 import { BetError } from '#/components/Bet/BetError.js';
 import { BetEventLoading } from '#/components/Bet/BetEventLoading.js';
-import { Button } from '#/components/ui/button.js';
+import { buttonVariants } from '#/components/Button.js';
 import { MarketNotFoundError } from '#/constants/error.js';
 
 // Lazy load the client component
@@ -56,11 +56,12 @@ function BetEventNotFound() {
             <div className="text-sm text-second">
                 <Trans>This market may have been removed or the link is invalid.</Trans>
             </div>
-            <Button asChild size="lg" className="w-full max-w-[360px] rounded-full font-bold">
-                <Link to="/bet">
-                    <Trans>Back to Bets</Trans>
-                </Link>
-            </Button>
+            <Link
+                to="/bet"
+                className={buttonVariants({ size: 'lg', className: 'w-full max-w-[360px] rounded-full font-bold' })}
+            >
+                <Trans>Back to Bets</Trans>
+            </Link>
         </div>
     );
 }

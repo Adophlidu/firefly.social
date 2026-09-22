@@ -3,6 +3,7 @@ import ReceiveIcon from '@dimensiondev/assets/qrcode.svg';
 import SendIcon from '@dimensiondev/assets/send2.svg';
 import SwapIcon from '@dimensiondev/assets/swap2.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { Trans } from '@lingui/react/macro';
 import type {
@@ -15,7 +16,6 @@ import type {
 } from 'react';
 
 import { CurrencyAmount } from '#/components/Bet/CurrencyAmount.js';
-import { cn } from '#/lib/utils.js';
 
 interface ActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     Icon: FunctionComponent<SVGAttributes<SVGElement>>;
@@ -27,7 +27,7 @@ function ActionButton({ Icon, loading, children, ...props }: ActionButtonProps) 
         <button
             {...props}
             disabled={props.disabled || loading}
-            className={cn(
+            className={classNames(
                 'hover:bg-button-hover flex h-16 flex-1 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl bg-lightBg px-4 py-2.5 text-main duration-100 active:scale-95 active:bg-bg md:w-[124px]',
                 'disabled:cursor-not-allowed disabled:opacity-50',
                 props.className,
@@ -70,7 +70,7 @@ export function FireflyWalletHomePageUI({
     className,
 }: FireflyWalletHomePageUIProps) {
     return (
-        <div className={cn('flex flex-col items-center px-4 pt-6', className)}>
+        <div className={classNames('flex flex-col items-center px-4 pt-6', className)}>
             {header}
             {title ? <div className="text-center text-base font-semibold leading-6">{title}</div> : null}
             <div className="mt-2 flex w-full flex-col">

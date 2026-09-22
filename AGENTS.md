@@ -66,7 +66,7 @@ Read the one your task needs, not all of them.
 
 ## Conventions ESLint does not enforce
 
-- Class names: `classNames(...)` from `@dimensiondev/utils/classNames` in apps/web and the Next.js apps, `cn(...)` from `#/lib/utils.js` in apps/wallet. No `clsx`, `cx` or template literals in either.
+- Class names: `classNames(...)` from `@dimensiondev/utils/classNames` in every app, apps/wallet included. No `clsx`, `cx`, shadcn's `cn` or template literals.
 - Client components start with `'use client'`, a blank line, then imports. Page components in `app/` stay server components unless they need client APIs.
 - Non-trivial components are wrapped with `memo()`: `export const Foo = memo(function Foo(props) { ... })`.
 - User-visible strings go through Lingui: `<Trans>` from `@lingui/react/macro` in JSX, `` t`...` `` from `@lingui/core/macro` in JS. Every new `msgid` needs a translation in every locale; a missing one renders as a hash id.

@@ -12,7 +12,6 @@ import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useLocation, useNavigate } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { formatUnits } from 'viem';
 
 import { BetError } from '#/components/Bet/BetError.js';
@@ -23,6 +22,7 @@ import { DepositReceiveRow } from '#/components/Deposit/DepositReceiveRow.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { ModalType } from '#/configs/modalRoutes.js';
+import { closeAllSnackbars } from '#/helpers/enqueueMessage.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
 import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
@@ -200,7 +200,7 @@ function DepositClient() {
         inputRef.current?.focus();
 
         return () => {
-            toast.dismiss();
+            closeAllSnackbars();
         };
     }, []);
 

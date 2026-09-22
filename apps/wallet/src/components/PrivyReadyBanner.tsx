@@ -2,7 +2,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { type PropsWithChildren, useEffect, useState } from 'react';
 
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 
 const TIMEOUT_MS = 10000;

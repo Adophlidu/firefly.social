@@ -48,6 +48,7 @@ interface SnackbarItem {
 interface SnackbarContextType {
     enqueueSnackbar: (message: SnackbarMessage, options?: OptionsObject) => string;
     closeSnackbar: (id?: string) => void;
+    closeAllSnackbars: () => void;
 }
 
 const SnackbarContext = createContext<SnackbarContextType | null>(null);
@@ -59,7 +60,11 @@ export const useSnackbar = (): SnackbarContextType => {
 };
 
 export interface SnackbarProviderProps {
-    maxSnack: number;
+    /**
+     * How many snackbars may be on screen at once. Enqueueing past the limit starts
+     * closing the oldest ones that are not already leaving. Omit for no limit.
+     */
+    maxSnack?: number;
     anchorOrigin: {
         vertical: 'top' | 'bottom';
         horizontal: 'left' | 'center' | 'right';
@@ -67,9 +72,11 @@ export interface SnackbarProviderProps {
     autoHideDuration: number;
     classes: Record<string, string | undefined>;
     children: ReactNode;
+    /** Extra classes merged into the snackbar container, for consumers that need another position or stacking order. */
+    containerClassName?: string;
 }
 
-export function SnackbarProvider({ autoHideDuration, children }: SnackbarProviderProps) {
+export function SnackbarProvider({ autoHideDuration, children, containerClassName, maxSnack }: SnackbarProviderProps) {
     const [items, setItems] = useState<SnackbarItem[]>([]);
     const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
     const pausedTimers = useRef<Record<string, { remainingTime: number; startTime: number }>>({});
@@ -87,6 +94,11 @@ export function SnackbarProvider({ autoHideDuration, children }: SnackbarProvide
 
         // Mark the snackbar as closing to trigger the fade animation
         setItems((prev) => prev.map((s) => (s.id === targetId ? { ...s, isClosing: true } : s)));
+    }, []);
+
+    const closeAllSnackbars = useCallback(() => {
+        // Mark every snackbar as closing so they all play the fade animation
+        setItems((prev) => prev.map((s) => ({ ...s, isClosing: true })));
     }, []);
 
     const handleSnackbarLeave = useCallback((id: string) => {
@@ -170,7 +182,22 @@ export function SnackbarProvider({ autoHideDuration, children }: SnackbarProvide
                 isClosing: false,
                 isMoving: false,
             };
-            setItems((prev) => [...prev, snackbar]);
+            setItems((prev) => {
+                const next = [...prev, snackbar];
+                if (maxSnack === undefined) return next;
+
+                // Over the limit, start closing from the front — `items` is oldest-first.
+                // Items already fading out do not occupy a slot and are left alone, so a
+                // burst of enqueues cannot re-close the same card twice.
+                let excess = next.filter((item) => !item.isClosing).length - maxSnack;
+                if (excess <= 0) return next;
+
+                return next.map((item) => {
+                    if (excess <= 0 || item.isClosing) return item;
+                    excess -= 1;
+                    return { ...item, isClosing: true };
+                });
+            });
 
             if (snackbar.duration !== null && snackbar.duration !== undefined && snackbar.autoHide) {
                 timers.current[id] = setTimeout(() => closeSnackbar(id), snackbar.duration);
@@ -183,20 +210,24 @@ export function SnackbarProvider({ autoHideDuration, children }: SnackbarProvide
 
             return id;
         },
-        [autoHideDuration, closeSnackbar],
+        [autoHideDuration, closeSnackbar, maxSnack],
     );
 
     const snackbarContent = useMemo(() => {
         return {
             enqueueSnackbar,
             closeSnackbar,
+            closeAllSnackbars,
         };
-    }, [enqueueSnackbar, closeSnackbar]);
+    }, [enqueueSnackbar, closeSnackbar, closeAllSnackbars]);
 
     return (
         <SnackbarContext.Provider value={snackbarContent}>
             {children}
-            <div className="fixed right-4 top-4 z-50 flex flex-col gap-2">
+            <div
+                data-snackbar-container
+                className={classNames('fixed right-4 top-4 z-50 flex flex-col gap-2', containerClassName)}
+            >
                 {items.map((snack, index) => (
                     <Transition
                         key={snack.id}

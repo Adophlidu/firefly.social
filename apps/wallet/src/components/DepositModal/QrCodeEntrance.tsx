@@ -1,11 +1,11 @@
 import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useIsMutating } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
 
-import { Button, type ButtonProps } from '#/components/ui/button.js';
-import { cn } from '#/lib/utils.js';
+import { Button, type ButtonProps } from '#/components/Button.js';
 import { evmWalletAddressAtom } from '#/store/embeddedWallets.js';
 
 export const QrCodeEntrance = memo<ButtonProps>(function QrCodeEntrance({ className, ...props }) {
@@ -15,7 +15,7 @@ export const QrCodeEntrance = memo<ButtonProps>(function QrCodeEntrance({ classN
     return (
         <Button
             variant="outline"
-            className={cn('flex h-14 w-full items-center justify-start gap-3 hover:bg-lightBg', className)}
+            className={classNames('flex h-14 w-full items-center justify-start gap-3 hover:bg-lightBg', className)}
             disabled={!evmAddress || isMutating}
             {...props}
         >

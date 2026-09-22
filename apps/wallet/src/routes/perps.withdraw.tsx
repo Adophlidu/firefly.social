@@ -2,25 +2,26 @@ import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { createPerpsClient } from '@dimensiondev/perps-core';
 import { formatPerpsDecimal } from '@dimensiondev/perps-core/utils';
 import { usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
 import { useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import { useConnectors, useWalletClient } from 'wagmi';
 
 import BackIcon from '#/assets/perps-profile/back.svg';
 import InfoIcon from '#/assets/perps-withdraw/info.svg';
 import ServiceInfoIcon from '#/assets/perps-withdraw/service-info.svg';
 import UsdcIcon from '#/assets/perps-withdraw/usdc.svg';
+import { Button } from '#/components/Button.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { Button } from '#/components/ui/button.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '#/components/ui/drawer.js';
 import { ARBITRUM_CHAIN_ID, arbUsdcTokenFallback, HYPERLIQUID_CHAIN_ID } from '#/constants/hyperliquid.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
 import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
@@ -28,7 +29,6 @@ import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
-import { cn } from '#/lib/utils.js';
 
 export const Route = createFileRoute('/perps/withdraw')({
     component: PerpsWithdrawPage,
@@ -95,11 +95,11 @@ function PerpsWithdrawPage() {
             await invalidatePerpsQueries(queryClient);
             await publishResult('success');
             const didCloseWallet = await closeFireflyWallet();
-            if (!didCloseWallet) toast.success(<Trans>Withdrawal submitted.</Trans>);
+            if (!didCloseWallet) enqueueSuccessMessage(<Trans>Withdrawal submitted.</Trans>);
         },
         onError(error) {
             publishResult('failed');
-            toast.error(<Trans>Withdrawal failed.</Trans>, {
+            enqueueErrorMessage(<Trans>Withdrawal failed.</Trans>, {
                 description: error instanceof Error ? error.message : undefined,
             });
         },
@@ -171,9 +171,9 @@ function PerpsWithdrawPage() {
                         autoComplete="off"
                         autoFocus
                         placeholder="$0"
-                        className={cn(
+                        className={classNames(
                             'h-10 w-full appearance-none border-0 bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-lightTextMain shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0 dark:text-neutral-50',
-                            isInsufficient && 'text-[#ff372b] dark:text-[#ff372b]',
+                            { 'text-[#ff372b] dark:text-[#ff372b]': isInsufficient },
                         )}
                         onChange={(event) => handleAmountChange(event.target.value)}
                         onBlur={() => {

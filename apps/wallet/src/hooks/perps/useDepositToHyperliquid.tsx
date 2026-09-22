@@ -3,7 +3,6 @@ import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 
 import { useComeback } from '#/components/useComeback.js';
 import {
@@ -13,6 +12,7 @@ import {
     hyperliquidUsdcTokenFallback,
 } from '#/constants/hyperliquid.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
@@ -60,7 +60,7 @@ export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettl
         onStepChange: () => {},
         onFromAmountChange: () => {},
         onSuccess: async ({ toastId: innerToastId, endpoint, chainId, hash, isCrossChain }) => {
-            toast.dismiss(innerToastId);
+            closeSnackbar(innerToastId);
             await uploadSwapTx(endpoint, chainId, hash, isCrossChain);
         },
     });
@@ -86,19 +86,19 @@ export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettl
         async onSuccess() {
             store.set(showEmbeddedWalletUIAtom, true);
             await invalidatePerpsQueries(queryClient, { includeTokenBalance: true });
-            toast.dismiss(toastId);
+            closeSnackbar(toastId);
             await publishPerpsMutation('deposit', 'success');
             const didCloseWallet = await closeFireflyWallet();
             if (!didCloseWallet) {
-                toast.success(<Trans>Deposit submitted. Funds will appear on Hyperliquid shortly.</Trans>);
+                enqueueSuccessMessage(<Trans>Deposit submitted. Funds will appear on Hyperliquid shortly.</Trans>);
             }
             comeback();
         },
         onError(error: unknown) {
             store.set(showEmbeddedWalletUIAtom, true);
-            toast.dismiss(toastId);
+            closeSnackbar(toastId);
             const { message: userHint, details } = getUserFacingErrorMessage(error);
-            toast.error(<Trans>Deposit failed.</Trans>, { description: userHint || details });
+            enqueueErrorMessage(<Trans>Deposit failed.</Trans>, { description: userHint || details });
             publishPerpsMutation('deposit', 'failed');
         },
         onSettled,

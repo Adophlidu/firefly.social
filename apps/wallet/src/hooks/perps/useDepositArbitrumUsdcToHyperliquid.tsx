@@ -15,10 +15,10 @@ import {
     ARBITRUM_USDC_DECIMALS,
     HYPERLIQUID_DEPOSIT_ADDRESS,
 } from '#/constants/hyperliquid.js';
+import { enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
-import { toastLoading } from '#/helpers/toastLoading.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
@@ -119,7 +119,7 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onSettled }: Opti
                     });
                 }
 
-                toastLoading(<Trans>Your funds are on the way...</Trans>, { id: toastId });
+                enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, { toastId, dismissible: true });
                 await waitForTransactionReceipt(wagmiConfig, {
                     hash: txHash,
                     chainId: ARBITRUM_CHAIN_ID,

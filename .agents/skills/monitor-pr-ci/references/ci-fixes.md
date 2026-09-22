@@ -33,7 +33,7 @@ If something remains, read the violation and fix it by hand. The recurring Firef
 - `no-relative-import-paths`: replace `../` with the `#/` alias (plus `.js` extension).
 - cross-package layer violations from `eslint-package-layer-boundaries` (error) and in-app layer edges from `import/no-restricted-paths` (error): see `docs/architecture.md` for the fix patterns.
 - direct `next/image` / `next/link` / `next/dynamic` imports: switch to `#/esm/Image.js`, `#/esm/Link.js`, `#/esm/dynamic.js`; `useRouter` comes from `@bprogress/next`.
-- `clsx` or template-literal class names: switch to `classNames` from `@dimensiondev/utils/classNames` (apps/web, apps/chat, apps/dm, apps/ui) or `cn` from `#/lib/utils.js` (apps/wallet).
+- `clsx` or template-literal class names: switch to `classNames` from `@dimensiondev/utils/classNames`, which every app uses.
 - env access outside the app's own `@dimensiondev/envs/<app>` entry (`eslint-envs-app-boundaries`).
 - apps/web importing `#/configs/wagmiClient.js` directly instead of through `configs/wagmiClientLoader.ts` (`eslint-wallet-stack-lazy-boundary`).
 

@@ -8,15 +8,15 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import type { Address, Hash } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConfig } from 'wagmi';
 
 import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
+import { Button } from '#/components/Button.js';
 import { DialogOrDrawerContent, DialogOrDrawerHeader, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
-import { Button } from '#/components/ui/button.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
 import { getPositionsQueryKeys } from '#/helpers/polymarketPositionsCache.js';
@@ -75,7 +75,7 @@ export function SettleResolvedMarketsModal({
             return data;
         },
         async onSuccess() {
-            toast.success(<Trans>Claim requested</Trans>);
+            enqueueSuccessMessage(<Trans>Claim requested</Trans>);
             onOpenChange(false);
 
             // Ask the host to play confetti full-screen; an in-iframe canvas would be clipped to the wallet box.
@@ -123,7 +123,7 @@ export function SettleResolvedMarketsModal({
         },
         onError(error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
-            toast.error(<Trans>Failed to claim winnings</Trans>, { description: message });
+            enqueueErrorMessage(<Trans>Failed to claim winnings</Trans>, { description: message });
         },
         onSettled() {
             store.set(showEmbeddedWalletUIAtom, true);

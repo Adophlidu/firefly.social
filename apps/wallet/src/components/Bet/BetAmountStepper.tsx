@@ -1,8 +1,8 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Minus, Plus } from 'lucide-react';
 import type React from 'react';
 
-import { Button } from '#/components/ui/button.js';
-import { cn } from '#/lib/utils.js';
+import { Button } from '#/components/Button.js';
 
 export function BetAmountStepper({
     className,
@@ -32,11 +32,11 @@ export function BetAmountStepper({
     increaseButtonClassName?: string;
 }) {
     return (
-        <div className={cn('grid w-full grid-cols-[32px_1fr_32px] items-center gap-4 px-8', className)}>
+        <div className={classNames('grid w-full grid-cols-[32px_1fr_32px] items-center gap-4 px-8', className)}>
             <Button
                 variant="secondary"
                 size="icon"
-                className={cn('size-8', buttonClassName, decreaseButtonClassName)}
+                className={classNames('size-8', buttonClassName, decreaseButtonClassName)}
                 onClick={onDecrease}
                 disabled={decreaseDisabled}
             >
@@ -50,7 +50,7 @@ export function BetAmountStepper({
                     autoComplete="off"
                     value={value}
                     onChange={onChange}
-                    className={cn(
+                    className={classNames(
                         'ring-none w-full appearance-none border-none bg-transparent text-center text-[40px] font-bold tabular-nums leading-10 outline-none focus:ring-0',
                         inputClassName,
                     )}
@@ -59,7 +59,7 @@ export function BetAmountStepper({
             <Button
                 variant="secondary"
                 size="icon"
-                className={cn('size-8', buttonClassName, increaseButtonClassName)}
+                className={classNames('size-8', buttonClassName, increaseButtonClassName)}
                 onClick={onIncrease}
                 disabled={increaseDisabled}
             >

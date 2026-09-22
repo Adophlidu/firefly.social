@@ -7,10 +7,10 @@ import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { toast } from 'sonner';
 import type { Address } from 'viem';
 import { polygon } from 'viem/chains';
 
+import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance } from '#/helpers/polymarketBalanceCache.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
@@ -59,7 +59,7 @@ export function useAddFunds(options: Options) {
         onStepChange: () => {},
         onFromAmountChange: () => {},
         onSuccess: async ({ toastId: innerToastId, endpoint, chainId, hash, isCrossChain }) => {
-            toast.dismiss(innerToastId);
+            closeSnackbar(innerToastId);
             await uploadSwapTx(endpoint, chainId, hash, isCrossChain);
         },
     });
@@ -132,15 +132,15 @@ export function useAddFunds(options: Options) {
                     type: 'all',
                 }),
             ]);
-            toast.dismiss(toastId);
-            toast.success(<Trans>Your funds are now in your predict wallet.</Trans>);
+            closeSnackbar(toastId);
+            enqueueSuccessMessage(<Trans>Your funds are now in your predict wallet.</Trans>);
             navigate({ to: '/bet' });
         },
         onError(error: unknown) {
             store.set(showEmbeddedWalletUIAtom, true);
-            toast.dismiss(toastId);
+            closeSnackbar(toastId);
             const { message: userHint, details } = getUserFacingErrorMessage(error);
-            toast.error(<Trans>Failed to add funds.</Trans>, { description: userHint || details });
+            enqueueErrorMessage(<Trans>Failed to add funds.</Trans>, { description: userHint || details });
         },
         onSettled,
     });

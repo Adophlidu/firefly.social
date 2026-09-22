@@ -1,10 +1,10 @@
 import ComebackIcon from '@dimensiondev/assets/comeback2.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
 import { useComeback } from '#/components/useComeback.js';
-import { cn } from '#/lib/utils.js';
 
 export function NavigationBar({
     children,
@@ -22,7 +22,7 @@ export function NavigationBar({
     const comeback = useComeback();
     return (
         <div
-            className={cn(
+            className={classNames(
                 'relative flex h-11 w-full items-center justify-center text-center text-lg font-semibold',
                 className,
             )}
@@ -43,7 +43,7 @@ export function NavigationBar({
 
 export function NavigationBarRight({ children, className }: HTMLProps<'div'>) {
     return (
-        <div className={cn('absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-4', className)}>
+        <div className={classNames('absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-4', className)}>
             {children}
         </div>
     );

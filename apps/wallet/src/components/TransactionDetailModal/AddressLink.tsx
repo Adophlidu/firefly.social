@@ -1,9 +1,9 @@
+import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { formatAddress, getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { useMemo } from 'react';
 
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { cn } from '#/lib/utils.js';
 
 export function AddressLink({ chainId, address }: { chainId: number; address: string }) {
     const addressLink = useMemo(
@@ -17,7 +17,7 @@ export function AddressLink({ chainId, address }: { chainId: number; address: st
                 href={addressLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn('text-sm font-medium text-highlight', bedStead.className)}
+                className={classNames('text-sm font-medium text-highlight', bedStead.className)}
             >
                 {formatAddress(address, 4)}
             </a>
@@ -25,7 +25,7 @@ export function AddressLink({ chainId, address }: { chainId: number; address: st
     }
 
     return (
-        <span className={cn('text-sm font-medium text-highlight', bedStead.className)}>
+        <span className={classNames('text-sm font-medium text-highlight', bedStead.className)}>
             {formatAddress(address, 4)}
         </span>
     );

@@ -1,4 +1,5 @@
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
@@ -7,7 +8,6 @@ import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { TokenIcon } from '#/components/TokenIcon.js';
-import { cn } from '#/lib/utils.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
 interface TokenItemProps extends ClickableButtonProps {
@@ -42,7 +42,7 @@ export function TokenItem({ className, token, disableChainIcon, withArrow, ...pr
     return (
         <ClickableButton
             key={token.id}
-            className={cn(
+            className={classNames(
                 'flex w-full items-center justify-between gap-2 rounded-lg py-3 font-bold text-lightMain',
                 className,
             )}

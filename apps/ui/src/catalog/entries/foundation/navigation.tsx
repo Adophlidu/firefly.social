@@ -15,6 +15,7 @@ import { SolidSourceTabsDemo } from '#/components/catalog/foundation/navigation/
 import { SolidTabsDemo } from '#/components/catalog/foundation/navigation/SolidTabsDemo.js';
 import { SourceNavDemo } from '#/components/catalog/foundation/navigation/SourceNavDemo.js';
 import { SourceTabsBarDemo } from '#/components/catalog/foundation/navigation/SourceTabsBarDemo.js';
+import { TabBarDemo } from '#/components/catalog/foundation/navigation/TabBarDemo.js';
 import { TabsDemo } from '#/components/catalog/foundation/navigation/TabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
@@ -75,6 +76,55 @@ const [value, setValue] = useState('posts');
                     usage: `<Tabs value={value} onChange={setValue} variant="main">
   <Tab value="posts">Posts</Tab>
 </Tabs>`,
+                },
+            ],
+        },
+        {
+            slug: 'tab-bar',
+            title: 'Tab Bar',
+            description:
+                'Live @dimensiondev/ui/TabBar + TabBarList + TabBarItem — the tab strip on its own, with no panels: no ids, no aria-controls, no content component, for navigation bars whose "panel" is a route. Selected state is published as data-state="active" | "inactive", the same attribute Radix Tabs writes, so data-[state=active]:* class strings port over unchanged. Ships no variants and no copy — every class comes from the call site. Arrow Left/Right, Home and End move focus and select as they go (Radix\'s automatic activation); disabled items are skipped. When value matches no item the tablist itself becomes the tab stop and hands focus to the first enabled tab, so the strip is never keyboard-unreachable. as={Link} replaces asChild, putting role="tab" on the anchor — there disabled is published as aria-disabled, since the DOM attribute is button-only. Non-tab children inside the list, such as a trailing action link, are rendered untouched and stay out of the roving order.',
+            examples: [
+                {
+                    label: 'Tabs only',
+                    description: 'Click a tab, or focus one and use Arrow keys / Home / End.',
+                    render: <TabBarDemo />,
+                    usage: `import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
+
+const [value, setValue] = useState('tokens');
+
+<TabBar value={value} onValueChange={setValue} className="w-full">
+  <TabBarList aria-label="Wallet sections" className="flex h-11 items-center gap-4 border-b">
+    <TabBarItem value="tokens" className={TAB_CLASS_NAME}>Tokens</TabBarItem>
+    <TabBarItem value="transactions" className={TAB_CLASS_NAME}>Transactions</TabBarItem>
+    <TabBarItem value="activity" disabled className={TAB_CLASS_NAME}>Activity</TabBarItem>
+  </TabBarList>
+</TabBar>`,
+                },
+                {
+                    label: 'Value matching no tab',
+                    description:
+                        'Nothing is selected, so no tab owns the tab stop. Tab into the strip: the tablist takes it and moves focus to the first enabled tab, which then selects itself.',
+                    render: <TabBarDemo initialValue="none-of-them" />,
+                    usage: `// value comes from the route, which the strip does not list
+<TabBar value="/bet/history" onValueChange={setValue}>
+  <TabBarList>{/* none of these match, so TabBarList gets tabIndex={0} */}</TabBarList>
+</TabBar>`,
+                },
+                {
+                    label: 'With a trailing non-tab child',
+                    description: 'The trailing link is not a tab: it keeps its own tab stop and Arrow keys skip it.',
+                    render: <TabBarDemo withTrailing />,
+                    usage: `<TabBarList className="flex h-11 items-center gap-4 border-b">
+  {tabs.map(({ path, label }) => (
+    <TabBarItem as={Link} to={path} key={path} value={path} className={TAB_CLASS_NAME}>
+      {label}
+    </TabBarItem>
+  ))}
+  <Link to="/bet/history" className="ml-auto">
+    <HistoryIcon />
+  </Link>
+</TabBarList>`,
                 },
             ],
         },

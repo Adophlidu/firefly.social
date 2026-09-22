@@ -2,11 +2,11 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Trans } from '@lingui/react/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { memo } from 'react';
-import { toast } from 'sonner';
 
-import { Button } from '#/components/ui/button.js';
+import { Button } from '#/components/Button.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { logger } from '#/lib/Logger.js';
 import { getSecuritySettingsQuery } from '#/queries/firefly/getSecuritySettingsQuery.js';
 import { emailAtom, errMessageAtom, stepAtom, stepErrorRecordAtom, workflowAtom } from '#/store/pinCode.js';
@@ -33,7 +33,7 @@ export const ErrorMessage = memo(function ErrorMessage() {
             setWorkflow(PinCodeWorkflow.ResetPinCode);
         } catch (error) {
             logger.error('Failed to fetch email for PIN code reset', error);
-            toast.error(error instanceof Error ? error.message : 'Failed to fetch email for PIN code reset');
+            enqueueErrorMessage(error instanceof Error ? error.message : 'Failed to fetch email for PIN code reset');
         }
     }, [setEmail, setWorkflow]);
 

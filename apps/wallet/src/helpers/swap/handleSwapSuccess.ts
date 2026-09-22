@@ -2,8 +2,8 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { solana } from '@dimensiondev/web3/chains';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
-import { toast } from 'sonner';
 
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import type { SwapAnalyticsParams } from '#/helpers/swap/buildSwapAnalyticsParams.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
@@ -35,8 +35,8 @@ export async function handleSwapSuccess(params: HandleSwapSuccessParams): Promis
     } = params;
     const txUrl = isIntent ? null : getBlockExplorersURL(isSolana ? solana.id : chainId, hash, 'tx');
 
-    toast.success(isIntent ? t`Your order has been submitted.` : t`Your transaction has been completed.`, {
-        id: toastId,
+    enqueueSuccessMessage(isIntent ? t`Your order has been submitted.` : t`Your transaction has been completed.`, {
+        toastId,
         ...(txUrl
             ? {
                   action: {

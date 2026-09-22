@@ -5,6 +5,8 @@ import WithdrawIcon from '@dimensiondev/assets/withdraw.svg';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import type { ErrorPageProps } from '@dimensiondev/types';
+import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isZero } from '@dimensiondev/web3/numbers';
@@ -12,7 +14,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { Suspense, useCallback, useEffect } from 'react';
-import { toast } from 'sonner';
 import type { Address } from 'viem';
 
 import { BetError } from '#/components/Bet/BetError.js';
@@ -21,8 +22,9 @@ import { CurrencyAmount } from '#/components/Bet/CurrencyAmount.js';
 import { HeaderLoading } from '#/components/Bet/HeaderLoading.js';
 import { Confirm } from '#/components/ConfirmModal.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary.js';
-import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.js';
+import { SECOND_TAB_ITEM_CLASS_NAME, SECOND_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { InvalidPolymarketAccountError } from '#/constants/error.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useOpenBetDeposit } from '#/hooks/bet/useOpenBetDeposit.js';
@@ -117,16 +119,16 @@ function TabNavigation() {
 
     return (
         <div className="sticky top-0 z-10 mt-4 flex w-full items-center gap-4 bg-primaryBottom px-4">
-            <Tabs
+            <TabBar
                 className="min-w-0 flex-1"
                 value={pathnameInTab}
                 onValueChange={(path) => navigate({ to: path, resetScroll: false })}
             >
-                <TabsList variant="second" className="flex w-full justify-normal">
+                <TabBarList className={classNames(SECOND_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
                     {tabs.map(({ path, label }) => (
-                        <TabsTrigger key={path} variant="second" value={path}>
+                        <TabBarItem key={path} value={path} className={SECOND_TAB_ITEM_CLASS_NAME}>
                             {label}
-                        </TabsTrigger>
+                        </TabBarItem>
                     ))}
 
                     <Link
@@ -135,8 +137,8 @@ function TabNavigation() {
                     >
                         <HistoryIcon width={24} height={24} />
                     </Link>
-                </TabsList>
-            </Tabs>
+                </TabBarList>
+            </TabBar>
         </div>
     );
 }
@@ -186,9 +188,9 @@ export function ClientLayout() {
                 queryClient.invalidateQueries({ queryKey: ['getPolymarketAccount'] }),
                 queryClient.invalidateQueries({ queryKey: ['polymarket-withdrawable-amount', proxyAddress] }),
             ]);
-            toast.success(<Trans>Done</Trans>);
+            enqueueSuccessMessage(<Trans>Done</Trans>);
         } catch {
-            toast.error(<Trans>Failed to release</Trans>);
+            enqueueErrorMessage(<Trans>Failed to release</Trans>);
         }
     }, [proxyAddress, queryClient, releaseAmountText]);
 
