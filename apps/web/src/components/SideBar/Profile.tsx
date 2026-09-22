@@ -3,7 +3,7 @@
 import ProfileSelectedIcon from '@dimensiondev/assets/profile.selected.svg';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
-import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { BaseMenuItem, type BaseMenuItemLinkProps } from '@dimensiondev/ui/BaseMenuItem';
 import { matchPath } from '@dimensiondev/utils/matchPath';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
@@ -20,6 +20,14 @@ import { useCurrentProfileFirstAvailable } from '#/hooks/useCurrentProfile.js';
 
 interface ProfileProps {
     collapsed?: boolean;
+}
+
+// The profile route is a dynamic segment (unbounded handles, no static params), and the client
+// router never reuses dynamic page segments on navigation: each click refetched the RSC payload
+// and showed profile/loading.tsx. Like ExploreEntranceMenu, prefetch the full route so the
+// cached payload renders instantly while react-query refreshes the profile and feed behind it.
+function ProfileLink(props: BaseMenuItemLinkProps) {
+    return <Link {...props} prefetch />;
 }
 
 export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
@@ -75,7 +83,7 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
             collapsed={sideBarCollapsed}
             menuName={<Trans>Profile</Trans>}
             icon={<MenuIcon name="profile" SelectedIcon={ProfileSelectedIcon} isSelected={isSelected} />}
-            LinkComponent={Link}
+            LinkComponent={ProfileLink}
         />
     );
 }

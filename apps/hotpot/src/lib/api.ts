@@ -172,9 +172,12 @@ export function register() {
 }
 
 export function getTasks() {
-    return request<{ tasks: HotpotTask[] }>(`/v1/task?activity_name=${encodeURIComponent(HOTPOT_ACTIVITY_NAME_IN_PAYLOAD)}`, {
-        auth: true,
-    });
+    return request<{ tasks: HotpotTask[] }>(
+        `/v1/task?activity_name=${encodeURIComponent(HOTPOT_ACTIVITY_NAME_IN_PAYLOAD)}`,
+        {
+            auth: true,
+        },
+    );
 }
 
 export function claimTask(taskName: TaskName) {
