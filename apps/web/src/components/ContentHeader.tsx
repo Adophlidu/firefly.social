@@ -1,0 +1,23 @@
+import type { ReactNode } from 'react';
+
+import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAccountBanner.js';
+
+interface Props {
+    children?: ReactNode;
+}
+
+/**
+ * The sticky header at the top of the three-column content column. Each
+ * route group under (normal) decides what goes in it: the navigator tabs,
+ * the search bar and subnav, or nothing for detail pages.
+ */
+export function ContentHeader({ children }: Props) {
+    return (
+        <div className="sticky top-0 z-40 bg-primaryBottom">
+            <div className="px-4 pt-4 min-[1024px]:hidden">
+                <TwitterDeveloperAccountBanner />
+            </div>
+            {children}
+        </div>
+    );
+}

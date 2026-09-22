@@ -21,7 +21,7 @@ vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/helpers/withDeadline.js', () => ({ withDeadline }));
 vi.mock('#/providers/firefly/feed/getDiscoverBetsFeed.js', () => ({ getDiscoverBetsFeed }));
 
-import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
+import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 const activity = {

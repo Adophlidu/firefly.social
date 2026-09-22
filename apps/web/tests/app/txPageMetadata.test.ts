@@ -1,8 +1,8 @@
 import { describe, expect, test, vi } from 'vitest';
 
-import { generateMetadata } from '#/app/[locale]/(normal)/tx/[chain_id]/[hash]/page.js';
+import { generateMetadata } from '#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/page.js';
 
-vi.mock('#/app/[locale]/(normal)/tx/[chain_id]/[hash]/TipsDetailWithView.js', () => ({
+vi.mock('#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/TipsDetailWithView.js', () => ({
     TipsDetailWithView: () => null,
 }));
 vi.mock('#/components/Swap/SwapDetail.js', () => ({ SwapDetail: () => null }));

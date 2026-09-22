@@ -78,11 +78,11 @@ function useIsBareChatRoute() {
 
 /**
  * Atmosphere for the bare `/chat` route only (not `/chat/[sessionId]`).
- * Mounted from LayoutBody via IfPathname on any `/chat` prefix so a Next
- * navigation to `/chat/:id` can fade the layer out instead of tearing it
- * down. ChatEmbed also `replaceState`s to `/chat/:id` without a Next
- * navigation (to keep the iframe alive); that path is hidden via the address
- * bar. `fixed` keeps the layer from being cropped at the sidebar edge.
+ * Mounted from the persistent `chat/layout.tsx` so a Next navigation to
+ * `/chat/:id` can fade the layer out instead of tearing it down. ChatEmbed
+ * also `replaceState`s to `/chat/:id` without a Next navigation (to keep the
+ * iframe alive); that path is hidden via the address bar. `fixed` keeps the layer from being cropped at the sidebar edge and
+ * `-z-1` keeps it behind the chat content inside the app's stacking context.
  * Pointer events stay off so it never intercepts clicks.
  */
 export const AmbientBackground = memo(function AmbientBackground() {
@@ -109,7 +109,7 @@ export const AmbientBackground = memo(function AmbientBackground() {
 
     return (
         <div
-            className={classNames('ambient-background pointer-events-none fixed inset-0 z-0 overflow-hidden', {
+            className={classNames('ambient-background pointer-events-none fixed inset-0 -z-1 overflow-hidden', {
                 'ambient-background-leave': !isBareChatRoute,
             })}
             aria-hidden

@@ -11,7 +11,7 @@ import { memo, type PropsWithChildren } from 'react';
 import {
     type SearchPredictionContentPagedData,
     useSearchPredictionContent,
-} from '#/app/[locale]/(normal)/search/[...slug]/pages/useSearchPredictionContent.js';
+} from '#/app/[locale]/(normal)/(search)/search/[...slug]/pages/useSearchPredictionContent.js';
 import { SEARCH_PREDICTION_EVENT_STATUS_OPTIONS } from '#/components/Search/SearchPredictionEventStatusTabs.js';
 import type { PredictionSearchTag } from '#/providers/firefly/prediction/searchPrediction.js';
 import { capturePolymarketSearchTopicClick } from '#/providers/telemetry/capturePolymarketEvent.js';

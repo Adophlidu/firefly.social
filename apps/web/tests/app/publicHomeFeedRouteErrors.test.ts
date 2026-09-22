@@ -15,9 +15,9 @@ vi.mock('@dimensiondev/exception-tracker', () => ({
 vi.mock('@dimensiondev/exception-tracker/client', () => ({ useReportErrorOnce: reportError }));
 vi.mock('#/components/ErrorHandler.js', () => ({ ErrorHandler: errorHandler }));
 
-import ActivitiesError from '#/app/[locale]/(normal)/(home)/(discover)/activities/error.js';
-import PostsError from '#/app/[locale]/(normal)/(home)/(discover)/posts/error.js';
-import PredictionError from '#/app/[locale]/(normal)/(home)/(discover)/predictions/error.js';
+import ActivitiesError from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/error.js';
+import PostsError from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/error.js';
+import PredictionError from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/error.js';
 
 interface ErrorProps {
     error: Error;

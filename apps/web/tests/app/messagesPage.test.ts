@@ -13,7 +13,7 @@ vi.mock('next/navigation.js', () => ({ notFound }));
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => null }));
 vi.mock('#/components/DmEmbed.js', () => ({ DmEmbed: () => null }));
 
-import Page from '#/app/[locale]/(normal)/messages/page.js';
+import Page from '#/app/[locale]/(wide)/messages/page.js';
 import { DmEmbed } from '#/components/DmEmbed.js';
 
 beforeEach(() => {

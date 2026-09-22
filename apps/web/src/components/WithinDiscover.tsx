@@ -1,7 +1,8 @@
 'use client';
 
-import { useSelectedLayoutSegments } from 'next/navigation.js';
 import type { PropsWithChildren, ReactNode } from 'react';
+
+import { useContentSegments } from '#/contexts/ContentSegmentsContext.js';
 
 interface Props extends PropsWithChildren {
     otherwise?: ReactNode;
@@ -12,6 +13,6 @@ export function isWithinDiscover(segments: string[]) {
 }
 
 export function WithinDiscover({ children, otherwise }: Props) {
-    const segments = useSelectedLayoutSegments();
+    const segments = useContentSegments();
     return isWithinDiscover(segments) ? children : otherwise;
 }

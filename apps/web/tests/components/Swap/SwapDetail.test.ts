@@ -55,7 +55,7 @@ vi.mock('next/navigation.js', () => ({
     useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock('#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js', () => ({
+vi.mock('#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/components/TxLink.js', () => ({
     AddressLink: ({ address }: { address: string }) =>
         createElement('span', { 'data-testid': 'contract-address' }, address),
     TxLink: ({ children }: { children?: ReactNode }) => createElement('span', null, children),

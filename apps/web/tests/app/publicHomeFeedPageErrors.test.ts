@@ -12,13 +12,13 @@ vi.mock('next/cache.js', () => ({ io: vi.fn() }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/helpers/createSiteMetadata.js', () => ({ createSiteMetadata: () => ({}) }));
 vi.mock('next/navigation.js', () => ({ unstable_rethrow: vi.fn() }));
-vi.mock('#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js', () => ({
+vi.mock('#/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/getDiscoverPostsPageData.js', () => ({
     getDiscoverPostsPageData: loaders.posts,
 }));
-vi.mock('#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js', () => ({
+vi.mock('#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js', () => ({
     getDiscoverActivitiesPageData: loaders.activities,
 }));
-vi.mock('#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js', () => ({
+vi.mock('#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js', () => ({
     getDiscoverPredictionPageData: loaders.prediction,
 }));
 vi.mock('#/components/Posts/DiscoverPostList.js', () => ({
@@ -34,9 +34,9 @@ vi.mock('#/components/Prediction/DiscoverPredictionTimeline.js', () => ({
     DiscoverPredictionTimelineFallback: () => null,
 }));
 
-import ActivitiesPage from '#/app/[locale]/(normal)/(home)/(discover)/activities/page.js';
-import PostsPage from '#/app/[locale]/(normal)/(home)/(discover)/posts/page.js';
-import PredictionPage from '#/app/[locale]/(normal)/(home)/(discover)/predictions/page.js';
+import ActivitiesPage from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/page.js';
+import PostsPage from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/page.js';
+import PredictionPage from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/page.js';
 
 function expectFeedLoadError(element: ReactNode) {
     const html = renderToStaticMarkup(element);

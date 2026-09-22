@@ -14,7 +14,7 @@ import { skipToken, useQuery } from '@tanstack/react-query';
 import { first, sortBy } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 
-import { useUpdateContractParams } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/useUpdateContractParams.js';
+import { useUpdateContractParams } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/useUpdateContractParams.js';
 import { Image } from '#/components/Image.js';
 import { ClubLink } from '#/components/TokenProfile/CommunityLink.js';
 import { ContractList } from '#/components/TokenProfile/ContractList.js';

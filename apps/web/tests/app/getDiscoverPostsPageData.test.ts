@@ -24,7 +24,7 @@ vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
     resolveSocialMediaProvider: (source: string) => ({ discoverPosts: providerCalls[source] }),
 }));
 
-import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
+import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
 import { HOME_PUBLIC_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 
 function createProviderPage(source: string) {

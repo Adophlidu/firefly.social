@@ -1,0 +1,85 @@
+'use client';
+
+import { Agent, STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
+import { useSelectedLayoutSegments } from 'next/navigation.js';
+import { memo, Suspense } from 'react';
+
+import { useAgent } from '#/components/AgentProvider.js';
+import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { IfWalletStackActive } from '#/components/IfWalletStackActive.js';
+import { dynamic } from '#/esm/dynamic.js';
+
+const IframeBridge = dynamic(() => import('#/components/IframeBridge.js').then((m) => m.IframeBridge), { ssr: false });
+
+const FireflyWallet = dynamic(() => import('#/components/FireflyWallet.js').then((m) => m.FireflyWallet), {
+    ssr: false,
+});
+
+const FireflyAccountChecker = dynamic(
+    () => import('#/components/FireflyAccountChecker.js').then((m) => m.FireflyAccountChecker),
+    {
+        ssr: false,
+    },
+);
+
+const NotificationListener = dynamic(
+    () => import('#/components/NotificationListener.js').then((m) => m.NotificationListener),
+    { ssr: false },
+);
+
+/**
+ * The browser-only singletons: iframe bridge, notification listener, Firefly
+ * wallet and the Firefly account check. They live above every route group so
+ * a navigation between groups never unmounts them (the wallet renders an
+ * iframe with a fixed DOM id, and the router keeps previous groups alive in a
+ * hidden bfcache, so a per-group instance would leave duplicates behind).
+ *
+ * The whiteboard group (signup and the frame, login, redirect and telegram
+ * callbacks) renders none of them; signup keeps the account check. The route
+ * segments come from the router tree, not from the URL.
+ */
+export const AppServices = memo(function AppServices() {
+    const agent = useAgent();
+    const segments = useSelectedLayoutSegments();
+    if (agent === Agent.FireflyApp) return null;
+
+    const isWhiteboard = segments[0] === '(whiteboard)';
+    const isInternalWhiteboard = isWhiteboard && segments[1] === '(internal)';
+
+    return (
+        <>
+            {envs.external.NEXT_PUBLIC_FORCE_SIGNUP === STATUS.Enabled && !isInternalWhiteboard ? (
+                <SilentErrorBoundary>
+                    <FireflyAccountChecker />
+                </SilentErrorBoundary>
+            ) : null}
+
+            {!isWhiteboard ? (
+                <>
+                    {envs.external.NEXT_PUBLIC_IFRAME_BRIDGE === STATUS.Enabled ? (
+                        <SilentErrorBoundary>
+                            <IframeBridge />
+                        </SilentErrorBoundary>
+                    ) : null}
+                    {/* delay render */}
+                    <SilentErrorBoundary>
+                        <Suspense>
+                            <NotificationListener />
+                        </Suspense>
+                    </SilentErrorBoundary>
+                    {/* FireflyWallet requires a Firefly login (which activates the
+                        wallet stack at boot) and pulls AppKit controllers, so keep
+                        it unmounted until the wallet stack is active. */}
+                    <IfWalletStackActive>
+                        <SilentErrorBoundary>
+                            <Suspense>
+                                <FireflyWallet />
+                            </Suspense>
+                        </SilentErrorBoundary>
+                    </IfWalletStackActive>
+                </>
+            ) : null}
+        </>
+    );
+});

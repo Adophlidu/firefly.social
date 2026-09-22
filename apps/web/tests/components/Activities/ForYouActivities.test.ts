@@ -45,7 +45,7 @@ vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({
     },
 }));
 
-import type { DiscoverActivitiesInitialData } from '#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
+import type { DiscoverActivitiesInitialData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
 import { ForYouActivities, ForYouActivitiesFallback } from '#/components/Activities/ForYouActivities.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import type { ActivitiesItem } from '#/providers/types/Firefly.js';

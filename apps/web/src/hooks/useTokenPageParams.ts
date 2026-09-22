@@ -7,7 +7,7 @@ import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@d
 import { first, sortBy } from 'lodash-es';
 import { use } from 'react';
 
-import type { TokenPageProps } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/types.js';
+import type { TokenPageProps } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/types.js';
 import { resolveCoinGeckoCoinChainId } from '#/helpers/resolveCoingeckoCoinChainId.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useTokenInfo } from '#/hooks/useTokenInfo.js';

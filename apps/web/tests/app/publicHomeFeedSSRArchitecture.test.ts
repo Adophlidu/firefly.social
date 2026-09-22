@@ -29,7 +29,7 @@ describe('public Home feed SSR architecture', () => {
     it('allows the dynamic app-scan callback to block without changing the whiteboard shell', () => {
         const whiteboardLayout = readSource('src/app/[locale]/(whiteboard)/layout.tsx');
         const scanCallbackLayout = readSource(
-            'src/app/[locale]/(whiteboard)/redirect/login/scan/[session]/[otp]/layout.tsx',
+            'src/app/[locale]/(whiteboard)/(internal)/redirect/login/scan/[session]/[otp]/layout.tsx',
         );
 
         expect(whiteboardLayout).not.toContain('export const instant = false;');
@@ -38,9 +38,9 @@ describe('public Home feed SSR architecture', () => {
 
     it('does not mark Home feed pages as request-time before the cached Seed is ready', () => {
         const homeFeedPages = [
-            'src/app/[locale]/(normal)/(home)/(discover)/posts/page.tsx',
-            'src/app/[locale]/(normal)/(home)/(discover)/activities/page.tsx',
-            'src/app/[locale]/(normal)/(home)/(discover)/predictions/page.tsx',
+            'src/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/page.tsx',
+            'src/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/page.tsx',
+            'src/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/page.tsx',
         ];
 
         for (const path of homeFeedPages) {
@@ -66,17 +66,38 @@ describe('public Home feed SSR architecture', () => {
     });
 
     it('isolates the search prediction URL state from the application shell', () => {
-        const normalLayout = readSource('src/app/[locale]/(normal)/layout.tsx');
+        const sidebarPage = readSource('src/app/[locale]/(normal)/@sidebar/(override)/search/prediction/page.tsx');
 
-        expect(normalLayout).toMatch(
-            /<Suspense fallback=\{null\}>\s*<SearchPredictionFilterSidebar \/>\s*<\/Suspense>/,
-        );
+        expect(sidebarPage).toMatch(/<Suspense fallback=\{null\}>\s*<SearchPredictionFilterSidebar \/>\s*<\/Suspense>/);
+    });
+
+    it('shares the content column segments with the sidebar slot', () => {
+        // A slot page only sees its own segments from useSelectedLayoutSegments, so the
+        // shell publishes the content column's segments and WithinDiscover reads those.
+        const normalLayout = readSource('src/app/[locale]/(normal)/layout.tsx');
+        const withinDiscover = readSource('src/components/WithinDiscover.tsx');
+
+        expect(normalLayout).toContain('<ContentSegmentsProvider>');
+        expect(withinDiscover).toContain('useContentSegments()');
+        expect(withinDiscover).not.toContain('useSelectedLayoutSegments');
+    });
+
+    it('mounts the browser-only singletons once, above every route group', () => {
+        // Route groups keep previous groups alive in a hidden bfcache, so a per-group
+        // FireflyWallet would leave duplicate iframes with the same DOM id behind.
+        const layoutBody = readSource('src/app/layout-body.tsx');
+        const appShell = readSource('src/components/AppShell.tsx');
+
+        expect(layoutBody).toContain('<AppServices />');
+        for (const service of ['FireflyWallet', 'IframeBridge', 'NotificationListener', 'FireflyAccountChecker']) {
+            expect(appShell).not.toContain(service);
+        }
     });
 
     it('keeps route-specific content fallbacks at the affected leaf segments', () => {
         const loadingBoundaries = [
-            'src/app/[locale]/(normal)/profile/loading.tsx',
-            'src/app/[locale]/(normal)/@sidebar/token/[exchange]/[[...slug]]/loading.tsx',
+            'src/app/[locale]/(normal)/(detail)/profile/loading.tsx',
+            'src/app/[locale]/(normal)/@sidebar/(override)/token/[exchange]/[[...slug]]/loading.tsx',
         ];
 
         for (const path of loadingBoundaries) {

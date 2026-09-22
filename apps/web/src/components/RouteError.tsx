@@ -1,0 +1,50 @@
+'use client';
+
+import {
+    ExceptionId,
+    isChunkErrorReloadExhausted,
+    isChunkLoadError,
+    reloadOnceForChunkError,
+} from '@dimensiondev/exception-tracker';
+import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
+import { usePathname } from 'next/navigation.js';
+import { useEffect } from 'react';
+
+import { ErrorHandler } from '#/components/ErrorHandler.js';
+
+interface Props {
+    error: Error;
+    reset: () => void;
+}
+
+/** The segment error boundary shared by the (normal), (wide) and (perps) shells. */
+export function RouteError({ error, reset }: Props) {
+    const pathname = usePathname();
+    const isChunk = isChunkLoadError(error);
+
+    useReportErrorOnce(error, {
+        exceptionId: isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH,
+        tags: { handler: 'error.tsx', pathname: pathname ?? '' },
+    });
+
+    // Transient chunk-load failures reach this boundary when a lazy chunk fails
+    // to load. Reload once per failure cycle instead of rendering a crash page
+    // that Google's renderer would index as a soft 404.
+    useEffect(() => {
+        if (isChunk) reloadOnceForChunkError(error);
+    }, [isChunk, error]);
+
+    if (isChunk && !isChunkErrorReloadExhausted(error)) {
+        // Reload is pending. Render a minimal, indexable fallback — never the crash UI.
+        return (
+            <div className="flex h-screen flex-col items-center justify-center">
+                <span className="text-lg font-bold">Firefly</span>
+            </div>
+        );
+    }
+
+    // Either a non-chunk crash, or a chunk error whose one-shot reload already
+    // ran and didn't fix it — give the user a real recovery action instead of
+    // leaving them stuck on the placeholder above forever.
+    return <ErrorHandler error={error} reset={reset} />;
+}

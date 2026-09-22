@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
-import { SearchTokenContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchTokenContent.js';
+import { SearchTokenContent } from '#/app/[locale]/(normal)/(search)/search/[...slug]/pages/SearchTokenContent.js';
 import { findRWATokensByStockCandidates, searchRWATokens } from '#/providers/firefly/endpoint/searchRWATokens.js';
 import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
 

@@ -15,7 +15,7 @@ vi.mock('#/helpers/compactArticleForPageTransfer.js', () => ({
     compactArticleForPageTransfer: (article: unknown) => article,
 }));
 
-import { getDiscoverActivitiesPageData } from '#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
+import { getDiscoverActivitiesPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
 import { HOME_PUBLIC_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import type { ActivitiesItem } from '#/providers/types/Firefly.js';
 

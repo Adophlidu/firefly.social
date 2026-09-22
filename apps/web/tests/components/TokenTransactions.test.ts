@@ -16,7 +16,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createTestIdComponent } from '@tests/fixtures/components.js';
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
-import { Transactions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Transactions.js';
+import { Transactions } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/Transactions.js';
 
 // Per-test knobs. tx drives the active subcategory (mirrors the `?tx=` search param).
 const { searchParamsMock } = vi.hoisted(() => ({
@@ -46,7 +46,7 @@ vi.mock('@dimensiondev/ui/Avatar', () => ({
     Avatar: () => createElement('div', { 'data-testid': 'avatar' }),
 }));
 
-vi.mock('#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js', () => ({
+vi.mock('#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js', () => ({
     default: () => createElement('div', { 'data-testid': 'token-loading' }),
 }));
 

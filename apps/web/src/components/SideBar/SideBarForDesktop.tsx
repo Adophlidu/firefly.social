@@ -2,12 +2,11 @@ import { PageRoute } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
-import { IfPathname } from '#/components/IfPathname.js';
 import { Link } from '#/components/Link.js';
 import { Menu } from '#/components/SideBar/Menu.js';
 import { SideBarLogo } from '#/components/SideBar/SidebarLogo.js';
 
-const DesktopSidebar = memo(function DesktopSidebar({ compact = false }: { compact?: boolean }) {
+export const SideBarForDesktop = memo(function SideBarForDesktop({ compact = false }: { compact?: boolean }) {
     // Center compact icons on the expanded menu's 46px/58px axis, including the right border.
     return (
         <aside
@@ -36,13 +35,5 @@ const DesktopSidebar = memo(function DesktopSidebar({ compact = false }: { compa
                 <Menu collapsed={compact} />
             </div>
         </aside>
-    );
-});
-
-export const SideBarForDesktop = memo(function SideBarForDesktop() {
-    return (
-        <IfPathname isOneOf={['/perpetuals']} otherwise={<DesktopSidebar />}>
-            <DesktopSidebar compact />
-        </IfPathname>
     );
 });

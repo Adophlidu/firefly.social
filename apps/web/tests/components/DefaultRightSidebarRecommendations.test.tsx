@@ -7,6 +7,7 @@ import { cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { DefaultRightSidebarRecommendations } from '#/components/DefaultRightSidebarRecommendations.js';
+import { ContentSegmentsProvider } from '#/contexts/ContentSegmentsContext.js';
 
 const { advertisement, calendar, sidebarState, suggestedChannels, suggestedFollows } = vi.hoisted(() => ({
     advertisement: vi.fn(),
@@ -24,6 +25,7 @@ const { advertisement, calendar, sidebarState, suggestedChannels, suggestedFollo
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
     useMediaQuery: (query: string) => sidebarState.viewportWidth >= Number(query.match(/min-width: (\d+)px/)?.[1]),
 }));
+// The provider reads the (mocked) content column segments the way the (normal) layout does.
 vi.mock('next/navigation.js', () => ({ useSelectedLayoutSegments: () => sidebarState.segments }));
 vi.mock('#/hooks/useIsLogin.js', () => ({ useIsLogin: () => sidebarState.isLogin }));
 vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
@@ -92,7 +94,11 @@ describe('DefaultRightSidebarRecommendations', () => {
             for (const session of unresolvedSessions) {
                 for (const viewportWidth of [820, 1024, 1280]) {
                     Object.assign(sidebarState, session, { segments, viewportWidth });
-                    const { container } = render(<DefaultRightSidebarRecommendations />);
+                    const { container } = render(
+                        <ContentSegmentsProvider>
+                            <DefaultRightSidebarRecommendations />
+                        </ContentSegmentsProvider>,
+                    );
                     markups.add(`${segments[0]}:${container.innerHTML}`);
                     cleanup();
                 }
@@ -108,7 +114,11 @@ describe('DefaultRightSidebarRecommendations', () => {
         sidebarState.viewportWidth = 1280;
         sidebarState.isLogin = true;
 
-        const { container } = render(<DefaultRightSidebarRecommendations />);
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
 
         const reserved = container.querySelector<HTMLElement>('[data-session-only]');
         expect(reserved).toBeTruthy();
@@ -122,7 +132,11 @@ describe('DefaultRightSidebarRecommendations', () => {
         sidebarState.viewportWidth = 1280;
         sidebarState.segments = ['(discover)'];
 
-        const { container } = render(<DefaultRightSidebarRecommendations />);
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
 
         const reserved = container.querySelector<HTMLElement>('[data-session-only]');
         expect(reserved).toBeTruthy();
@@ -134,7 +148,11 @@ describe('DefaultRightSidebarRecommendations', () => {
         sidebarState.viewportWidth = width;
         sidebarState.isLogin = true;
 
-        const { container } = render(<DefaultRightSidebarRecommendations />);
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
 
         expect(advertisement).toHaveBeenCalledOnce();
         expect(suggestedFollows).toHaveBeenCalledOnce();
@@ -148,7 +166,11 @@ describe('DefaultRightSidebarRecommendations', () => {
         sidebarState.isLogin = true;
         sidebarState.segments = ['(discover)'];
 
-        const { container } = render(<DefaultRightSidebarRecommendations />);
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
 
         expect(calendar).toHaveBeenCalledOnce();
         expect(suggestedFollows).not.toHaveBeenCalled();
@@ -159,7 +181,11 @@ describe('DefaultRightSidebarRecommendations', () => {
     test('keeps only the advertisement once the visitor is known to be signed out', () => {
         sidebarState.viewportWidth = 1280;
 
-        const { container } = render(<DefaultRightSidebarRecommendations />);
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
 
         expect(sectionTitles(container)).toEqual(['Advertisement']);
         expect(container.querySelector('[data-session-only]')).toBeNull();
@@ -173,7 +199,11 @@ describe('DefaultRightSidebarRecommendations', () => {
         sidebarState.viewportWidth = 1280;
         sidebarState.segments = ['(discover)'];
 
-        const { container } = render(<DefaultRightSidebarRecommendations />);
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
 
         expect(sectionTitles(container)).toEqual(['Advertisement']);
         expect(calendar).not.toHaveBeenCalled();
@@ -183,7 +213,11 @@ describe('DefaultRightSidebarRecommendations', () => {
         sidebarState.viewportWidth = width;
         sidebarState.isLogin = true;
 
-        const { container } = render(<DefaultRightSidebarRecommendations />);
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
 
         expect(advertisement).not.toHaveBeenCalled();
         expect(calendar).not.toHaveBeenCalled();

@@ -6,7 +6,7 @@ import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfin
 import { createIndicator, INITIAL_PAGEABLE_PARAM } from '@dimensiondev/utils/pageable';
 import { useCallback, useMemo } from 'react';
 
-import type { DiscoverActivitiesInitialData } from '#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
+import type { DiscoverActivitiesInitialData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
 import { getForYouActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';
 import { ListInPage } from '#/components/ListInPage.js';
