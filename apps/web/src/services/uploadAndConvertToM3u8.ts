@@ -1,11 +1,11 @@
 import { S3ConvertStatus } from '@dimensiondev/enums';
 import { delay } from '@dimensiondev/utils/delay';
 import { UnreachableError } from '@dimensiondev/utils/error';
+import { getVideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
-import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { ConvertM3u8Response, ConvertM3u8StatusResponse } from '#/providers/types/Firefly.js';

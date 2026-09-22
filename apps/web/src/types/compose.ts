@@ -1,5 +1,6 @@
 import type { BlobRef } from '@atproto/api';
 import type { MediaSource, RestrictionType, SocialSource } from '@dimensiondev/enums';
+import type { VideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { CompositePoll } from '#/providers/types/Poll.js';
@@ -27,11 +28,7 @@ export interface MediaObject {
     gifPlayerSlugs?: KlipyPlayerSlugs;
 }
 
-export interface VideoMetadata {
-    duration: number;
-    width: number;
-    height: number;
-}
+export type { VideoMetadata };
 
 export type ComposeType = 'compose' | 'quote' | 'reply';
 

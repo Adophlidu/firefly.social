@@ -1,6 +1,10 @@
-import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
+import { memoizePromise } from '#/memoizePromise.js';
 
-import type { VideoMetadata } from '#/types/compose.js';
+export interface VideoMetadata {
+    duration: number;
+    width: number;
+    height: number;
+}
 
 function resolver(file: File) {
     return new Promise<VideoMetadata>((resolve, reject) => {
@@ -23,6 +27,7 @@ function resolver(file: File) {
     });
 }
 
+/** Intrinsic dimensions of a picked video, so an attachment renders at the right aspect ratio. */
 export const getVideoMetadata = memoizePromise(
     resolver,
     (file) => `${file.name}_${file.lastModified}_${file.webkitRelativePath}`,

@@ -1,5 +1,6 @@
 import { AttachmentType, FileMimeType, FireflyPlatform, PostType, Source } from '@dimensiondev/enums';
 import { compressImage } from '@dimensiondev/utils/compressImage';
+import { getVideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { BSKY_IMAGE_LIMITATION, BSKY_SHORT_POST_LIMIT, MAX_IMAGE_SIZE_PER_POST } from '#/constants/limitation.js';
@@ -7,7 +8,6 @@ import { readChars } from '#/helpers/chars.js';
 import { downloadMediaObjects } from '#/helpers/downloadMediaObjects.js';
 import { formatFireflyPostUrl } from '#/helpers/formatFireflyPostUrl.js';
 import { getCompositePost } from '#/helpers/getCompositePost.js';
-import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
 import { resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { truncateTextForBsky } from '#/helpers/truncateTextForBsky.js';

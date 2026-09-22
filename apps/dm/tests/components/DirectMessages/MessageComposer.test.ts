@@ -50,7 +50,7 @@ vi.mock('#/components/DirectMessages/DmGifPicker.js', () => ({
         return createElement('div', { 'data-testid': 'dm-gif-picker' });
     },
 }));
-vi.mock('#/lib/getVideoMetadata.js', () => ({
+vi.mock('@dimensiondev/utils/getVideoMetadata', () => ({
     getVideoMetadata: () => Promise.resolve({ duration: 12, width: 1920, height: 1080 }),
 }));
 

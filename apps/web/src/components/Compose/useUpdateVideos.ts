@@ -1,11 +1,11 @@
 import type { SocialSource } from '@dimensiondev/enums';
+import { getVideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 import { produce } from 'immer';
 import { compact } from 'lodash-es';
 import { useCallback } from 'react';
 
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { getCurrentPostVideoLimits } from '#/helpers/getCurrentPostImageLimits.js';
-import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
 import { createVideoMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
 import { isValidPostVideo } from '#/helpers/validatePostFile.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';

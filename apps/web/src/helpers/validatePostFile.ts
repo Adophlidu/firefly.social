@@ -1,10 +1,10 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { FileMimeType } from '@dimensiondev/enums';
 import { formatFileSize } from '@dimensiondev/utils/formatFileSize';
+import { getVideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 import { t } from '@lingui/core/macro';
 
 import { getPostGifSizeLimit, getPostImageSizeLimit, getPostVideoSizeLimit } from '#/helpers/getPostLimitation.js';
-import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
 import { isMediaFileType } from '#/helpers/isMediaFileType.js';
 import { validateVideoDuration, validateVideoSize } from '#/helpers/validateVideo.js';
 

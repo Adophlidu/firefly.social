@@ -9,6 +9,7 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { getVideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -29,7 +30,6 @@ import { enqueueErrorMessage } from '#/bridge/host.js';
 import { DmGifPicker } from '#/components/DirectMessages/DmGifPicker.js';
 import type { MessageDraft } from '#/components/DirectMessages/types.js';
 import { useComposerHistory } from '#/components/DirectMessages/useComposerHistory.js';
-import { getVideoMetadata } from '#/lib/getVideoMetadata.js';
 
 // Show the character counter as the message approaches the limit.
 const MESSAGE_LENGTH_COUNTER_THRESHOLD = MAX_CHAT_MESSAGE_LENGTH - 80;
