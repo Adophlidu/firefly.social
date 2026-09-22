@@ -7,7 +7,7 @@ import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
+import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';

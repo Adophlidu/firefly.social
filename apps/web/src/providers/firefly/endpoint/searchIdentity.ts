@@ -1,7 +1,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource, SourceInURL } from '@dimensiondev/enums';
 import { createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
-import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { uniq } from 'lodash-es';
 import urlcat from 'urlcat';
 

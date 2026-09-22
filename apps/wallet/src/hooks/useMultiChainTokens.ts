@@ -1,4 +1,5 @@
-import { solana, visibleChains } from '@dimensiondev/web3/chains';
+import { visibleChains } from '@dimensiondev/web3/chains/eth';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 

@@ -1,7 +1,7 @@
 import { SUPPORTED_FRAME_SOURCES } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
 import { UnauthorizedError } from '@dimensiondev/utils/error';
-import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import dayjs from 'dayjs';

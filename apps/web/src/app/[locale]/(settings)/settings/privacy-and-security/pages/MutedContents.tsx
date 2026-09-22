@@ -2,7 +2,7 @@
 
 import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { MuteType } from '@dimensiondev/enums';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 

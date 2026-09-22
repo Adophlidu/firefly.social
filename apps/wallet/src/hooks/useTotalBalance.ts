@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { chains, solana } from '@dimensiondev/web3/chains';
+import { chains } from '@dimensiondev/web3/chains/eth';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { plus } from '@dimensiondev/web3/numbers';
 import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';

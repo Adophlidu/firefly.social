@@ -1,4 +1,4 @@
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import { isLessThan } from '@dimensiondev/web3/numbers';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';

@@ -6,7 +6,8 @@ import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/Cli
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
-import { getChainIcon, solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
+import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
+import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';

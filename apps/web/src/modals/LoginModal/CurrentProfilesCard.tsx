@@ -14,7 +14,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { usePathname } from 'next/navigation.js';

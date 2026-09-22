@@ -4,7 +4,7 @@ import { TokenEmbedCard } from '@dimensiondev/ui/post-links/TokenEmbedCard';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
-import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { memo } from 'react';
 

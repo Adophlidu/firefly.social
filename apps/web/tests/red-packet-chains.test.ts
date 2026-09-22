@@ -1,4 +1,5 @@
-import { RED_PACKETS, rpSupportedChains, visibleChains } from '@dimensiondev/web3/chains';
+import { visibleChains } from '@dimensiondev/web3/chains/eth';
+import { RED_PACKETS, rpSupportedChains } from '@dimensiondev/web3/chains/redPacket';
 import { describe, expect, it } from 'vitest';
 
 describe('red-packet supported chains (FW-7873)', () => {

@@ -3,7 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
+import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';

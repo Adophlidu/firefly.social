@@ -6,7 +6,7 @@ import {
 } from '@dimensiondev/constants/computed';
 import type { ProfileCategory, ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
-import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers';
+import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import urlcat from 'urlcat';
 

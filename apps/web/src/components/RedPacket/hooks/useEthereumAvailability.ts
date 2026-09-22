@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import { useQuery } from '@tanstack/react-query';
 import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';

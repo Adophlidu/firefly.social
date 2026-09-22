@@ -1,4 +1,4 @@
-import { normalizeSolChainId } from '@dimensiondev/web3/chains';
+import { normalizeSolChainId } from '@dimensiondev/web3/chains/normalizeSolChainId';
 import { ETH_NATIVE_TOKEN_ADDRESS, SOL_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 
 export interface DefaultSwapTokenPair {

@@ -1,5 +1,5 @@
 import { NotImplementedError } from '@dimensiondev/utils/error';
-import { EthExplorerResolver } from '@dimensiondev/web3/resolvers';
+import { EthExplorerResolver } from '@dimensiondev/web3/resolvers/eth';
 import type { Address, Hash } from 'viem';
 import { getAccount, getChainId } from 'wagmi/actions';
 

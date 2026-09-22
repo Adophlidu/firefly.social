@@ -14,7 +14,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
-import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isZeroAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';

@@ -1,7 +1,8 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
-import { getChainIcon, resolveDebankChain } from '@dimensiondev/web3/chains';
+import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
+import { resolveDebankChain } from '@dimensiondev/web3/chains/resolveDebankChain';
 import type { HTMLProps } from 'react';
 
 import { resolveCoinGeckoChainIcon } from '#/resolveCoinGeckoChainIcon.js';

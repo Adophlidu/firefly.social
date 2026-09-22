@@ -1,10 +1,10 @@
 import { FireflyPlatform, Source, SourceInURL } from '@dimensiondev/enums';
+import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
 import {
     resolveProfileSourceInURL,
     resolveSocialSourceInUrl,
-    resolveSourceFromFireflyPlatform,
     resolveSourceInUrlForApi,
-} from '@dimensiondev/web3/resolvers';
+} from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { describe, expect, it } from 'vitest';
 
 // Smoke coverage for the resolvers apps/wallet used to keep in its own copy of

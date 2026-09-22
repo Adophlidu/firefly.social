@@ -7,7 +7,7 @@ import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
-import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { ChevronUpIcon } from '@heroicons/react/24/outline';

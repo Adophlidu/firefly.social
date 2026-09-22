@@ -2,7 +2,7 @@ import { Source } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { getChainName } from '@dimensiondev/web3/chains';
+import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Select, Trans } from '@lingui/react/macro';
 import { Link, useNavigate } from '@tanstack/react-router';

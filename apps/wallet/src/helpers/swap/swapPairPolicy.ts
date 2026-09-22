@@ -1,4 +1,6 @@
-import { isSameSolanaChainId, isSolanaChain, normalizeSolChainId } from '@dimensiondev/web3/chains';
+import { isSameSolanaChainId } from '@dimensiondev/web3/chains/isSameSolanaChainId';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
+import { normalizeSolChainId } from '@dimensiondev/web3/chains/normalizeSolChainId';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 
 export interface SwapTokenIdentity {

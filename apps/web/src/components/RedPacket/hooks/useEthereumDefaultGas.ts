@@ -1,7 +1,7 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import { toFixed, ZERO } from '@dimensiondev/web3/numbers';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';

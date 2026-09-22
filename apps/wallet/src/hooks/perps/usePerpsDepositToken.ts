@@ -1,4 +1,5 @@
-import { isSolanaChain, solana } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { isGreaterThan, multipliedBy } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { useQuery } from '@tanstack/react-query';

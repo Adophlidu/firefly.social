@@ -1,6 +1,6 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils/unreachable';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { mainnet } from 'viem/chains';
 import { useAccount, useChainId } from 'wagmi';
 

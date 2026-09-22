@@ -1,6 +1,6 @@
 import { TIPS_SUPPORT_NETWORKS } from '@dimensiondev/constants/computed';
 import { NetworkType, Source } from '@dimensiondev/enums';
-import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
+import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';

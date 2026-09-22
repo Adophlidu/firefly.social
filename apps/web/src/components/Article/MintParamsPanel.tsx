@@ -1,9 +1,9 @@
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
-import { chains } from '@dimensiondev/web3/chains';
+import { chains } from '@dimensiondev/web3/chains/eth';
 import { isZero, leftShift, multipliedBy, plus } from '@dimensiondev/web3/numbers';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import type { BigNumber } from 'bignumber.js';

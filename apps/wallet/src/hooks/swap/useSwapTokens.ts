@@ -1,4 +1,4 @@
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { orderBy } from 'lodash-es';
 import { useMemo } from 'react';

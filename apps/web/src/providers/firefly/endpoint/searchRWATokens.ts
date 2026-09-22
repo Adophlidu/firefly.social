@@ -1,4 +1,4 @@
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 import urlcat from 'urlcat';
 

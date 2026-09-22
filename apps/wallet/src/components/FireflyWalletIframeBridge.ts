@@ -16,7 +16,7 @@ import { delay } from '@dimensiondev/utils/delay';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { unreachable } from '@dimensiondev/utils/unreachable';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { isVersionedTransaction } from '@solana/wallet-adapter-base';
 import { useNavigate, useRouter } from '@tanstack/react-router';
 import { getWalletClient } from '@wagmi/core';

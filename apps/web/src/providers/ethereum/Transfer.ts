@@ -1,4 +1,6 @@
-import { getAvailableBalance, switchEthereumChain, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
+import { getAvailableBalance } from '@dimensiondev/web3/actions/getAvailableBalance';
+import { switchEthereumChain } from '@dimensiondev/web3/actions/switchEthereumChain';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import { isGreaterThan, isLessThan, leftShift, multipliedBy, rightShift, ZERO } from '@dimensiondev/web3/numbers';
 import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';

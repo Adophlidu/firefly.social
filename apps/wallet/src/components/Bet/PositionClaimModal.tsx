@@ -3,7 +3,7 @@ import CloseIcon from '@dimensiondev/assets/close.svg';
 import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { type PropsWithChildren, type ReactNode, useCallback, useState } from 'react';

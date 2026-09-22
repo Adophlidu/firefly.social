@@ -1,5 +1,5 @@
 import { ClubType, SearchType, Source } from '@dimensiondev/enums';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import urlcat from 'urlcat';
 
 import type { SearchPredictionEventStatus } from '#/store/useSearchPredictionFilterStore.js';

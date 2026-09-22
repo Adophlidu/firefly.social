@@ -39,8 +39,8 @@ vi.mock('@dimensiondev/utils/formatPrice', () => ({
     renderShrankPrice: (value: string) => value,
 }));
 vi.mock('@dimensiondev/utils/formatTokenUSD', () => ({ formatTokenUSD: (value: string) => `$${value}` }));
-vi.mock('@dimensiondev/web3/chains', () => ({
-    chains: [{ id: 1, name: 'Ethereum' }],
+vi.mock('@dimensiondev/web3/chains/eth', () => ({ chains: [{ id: 1, name: 'Ethereum' }] }));
+vi.mock('@dimensiondev/web3/chains/isSolanaChain', () => ({
     isSolanaChain: (chainId: number) => chainId === 101 || chainId === 501,
 }));
 vi.mock('@dimensiondev/web3/utils/formatAddress', () => ({ formatAddress: () => '0x1111...1111' }));
@@ -81,8 +81,7 @@ vi.mock('#/helpers/getEnsNameFromDisplayInfo.js', () => ({ getEnsNameFromDisplay
 vi.mock('#/helpers/getProfileUrl.js', () => ({ getProfileUrl: () => '/profile/trader' }));
 vi.mock('#/helpers/getStampAvatarByProfileId.js', () => ({ getStampAvatarByProfileId: () => '' }));
 vi.mock('#/helpers/resolveExplorerLink.js', () => ({ resolveExplorerLink: () => '/explorer/transaction' }));
-vi.mock('@dimensiondev/web3/resolvers', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@dimensiondev/web3/resolvers')>()),
+vi.mock('@dimensiondev/web3/resolvers/resolveTokenPageUrl', () => ({
     resolveTokenPageUrl: ({ identity }: { identity: string }) => `/token/${identity}`,
 }));
 vi.mock('#/providers/firefly/endpoint/getSwapActivityByHash.js', () => ({ getSwapActivityByHash: vi.fn() }));

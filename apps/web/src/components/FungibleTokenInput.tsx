@@ -4,7 +4,7 @@ import ArrowDown from '@dimensiondev/assets/arrow-down.svg';
 import { NetworkType } from '@dimensiondev/enums';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { rpSupportedChains } from '@dimensiondev/web3/chains';
+import { rpSupportedChains } from '@dimensiondev/web3/chains/redPacket';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero, leftShift } from '@dimensiondev/web3/numbers';
 import type { FungibleToken } from '@dimensiondev/web3/types';

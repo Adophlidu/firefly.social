@@ -9,7 +9,7 @@ export async function sendSponsoredTransaction(raw: Eip712TransactionRequest): P
     // graph reaching this module.
     const [{ wagmiConfig }, { sendCustomEip712Transaction }] = await Promise.all([
         loadWagmiClient(),
-        import('@dimensiondev/web3/actions'),
+        import('@dimensiondev/web3/actions/sendCustomEip712Transaction'),
     ]);
     const walletClient = await getWalletClientForLensChain();
 

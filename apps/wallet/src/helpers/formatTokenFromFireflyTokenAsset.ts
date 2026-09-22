@@ -1,5 +1,7 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { isValidChainIdEthereum, resolveDebankChain, solana } from '@dimensiondev/web3/chains';
+import { isValidChainIdEthereum } from '@dimensiondev/web3/chains/isValidChainIdEthereum';
+import { resolveDebankChain } from '@dimensiondev/web3/chains/resolveDebankChain';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { rightShift } from '@dimensiondev/web3/numbers';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';

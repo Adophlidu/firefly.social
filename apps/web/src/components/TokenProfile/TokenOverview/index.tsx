@@ -6,7 +6,7 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
-import { getChainInfo } from '@dimensiondev/web3/chains';
+import { getChainInfo } from '@dimensiondev/web3/chains/getChainInfo';
 import { formatAddress, formatTokenAddressSui } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddress, isValidTokenAddressSui } from '@dimensiondev/web3/utils/isValidAddress';
 import { t } from '@lingui/core/macro';

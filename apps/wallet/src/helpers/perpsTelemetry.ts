@@ -1,5 +1,5 @@
 import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 
 import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';

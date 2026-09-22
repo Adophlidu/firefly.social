@@ -4,7 +4,7 @@ import { SwapFromPage } from '@dimensiondev/enums';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isLessThan, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';

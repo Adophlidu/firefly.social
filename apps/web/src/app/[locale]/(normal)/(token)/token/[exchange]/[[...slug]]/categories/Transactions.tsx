@@ -6,7 +6,7 @@ import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
+import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';

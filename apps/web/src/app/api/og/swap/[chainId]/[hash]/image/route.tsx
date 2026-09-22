@@ -5,7 +5,7 @@ import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { compose } from '@dimensiondev/utils/compose';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { getChainIcon } from '@dimensiondev/web3/chains';
+import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { first } from 'lodash-es';
 import { ImageResponse } from 'next/og.js';

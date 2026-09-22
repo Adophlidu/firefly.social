@@ -1,7 +1,7 @@
 import { LensSignType, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { createMemoryHistory, createRouter, RouterProvider } from '@tanstack/react-router';
 import { type Ref, useRef, useState } from 'react';
 import urlcat from 'urlcat';

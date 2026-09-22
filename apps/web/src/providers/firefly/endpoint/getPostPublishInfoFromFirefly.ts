@@ -1,5 +1,5 @@
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
-import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';

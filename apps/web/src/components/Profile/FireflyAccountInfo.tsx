@@ -5,7 +5,7 @@ import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
+import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';

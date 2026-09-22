@@ -1,4 +1,5 @@
-import { isSolanaChain, normalizeSolChainId } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
+import { normalizeSolChainId } from '@dimensiondev/web3/chains/normalizeSolChainId';
 import { leftShift, rightShift } from '@dimensiondev/web3/numbers';
 import BigNumber from 'bignumber.js';
 import urlcat from 'urlcat';

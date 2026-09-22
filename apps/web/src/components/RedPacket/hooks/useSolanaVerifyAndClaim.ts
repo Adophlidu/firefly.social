@@ -2,7 +2,7 @@ import { web3 } from '@coral-xyz/anchor';
 import type { SocialSource } from '@dimensiondev/enums';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 

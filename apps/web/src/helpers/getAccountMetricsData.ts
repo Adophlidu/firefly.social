@@ -1,7 +1,7 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { sha256, toHex } from 'viem';
 
 import { getPublicKeyInHexFromPrivateKey } from '#/providers/farcaster/ed25519.js';

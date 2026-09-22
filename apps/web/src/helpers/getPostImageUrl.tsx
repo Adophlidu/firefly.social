@@ -1,4 +1,4 @@
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import urlcat from 'urlcat';
 
 import type { Post } from '#/providers/types/SocialMedia.js';

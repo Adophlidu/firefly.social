@@ -1,4 +1,4 @@
-import { resolveWagmiChain } from '@dimensiondev/web3/chains';
+import { resolveWagmiChain } from '@dimensiondev/web3/chains/resolveWagmiChain';
 
 import { resolveTransferProvider } from '#/helpers/resolveTokenTransfer.js';
 import { logger } from '#/libs/Logger.js';

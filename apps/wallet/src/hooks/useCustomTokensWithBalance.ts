@@ -1,5 +1,5 @@
 import { CustomTokenType } from '@dimensiondev/enums';
-import { getBalanceOf } from '@dimensiondev/web3/actions';
+import { getBalanceOf } from '@dimensiondev/web3/actions/getBalanceOf';
 import { useQueries } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 

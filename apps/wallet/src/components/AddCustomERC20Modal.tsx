@@ -2,7 +2,7 @@ import { CustomTokenType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { visibleChains } from '@dimensiondev/web3/chains';
+import { visibleChains } from '@dimensiondev/web3/chains/eth';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { t } from '@lingui/core/macro';

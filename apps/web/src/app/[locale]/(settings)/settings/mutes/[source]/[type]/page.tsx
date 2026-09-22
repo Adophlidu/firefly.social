@@ -2,7 +2,7 @@
 
 import type { MuteType, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { use } from 'react';
 
 import { MutedListPage } from '#/app/[locale]/(settings)/settings/mutes/[source]/[type]/pages/MutedListPage.js';

@@ -23,7 +23,7 @@ The rewrites that map those paths to the deployed apps per tier are in `apps/web
 - `ProfileSource`: everything that owns a session and a profile store (the four above plus `Firefly`, `FireflyLens`, `Telegram`, `Apple`, `Google`, `Email`).
 - `Source.FireflyLens` is the **Firefly Social Account**: a Lens account the backend creates for every user, used for Orb comments and planned as Firefly's own identity. It is a `ProfileSource` but never a `SocialSource`, so it is reachable through the generic dispatchers but never shown in connect/compose pickers (ADR 0003).
 - Per-capability allow-lists (`ENABLED_SCHEDULE_POST_SOURCES`, `ENABLED_REPLY_SOURCES`, `SORTED_CHANNEL_SOURCES = [Farcaster]`, `SUPPORTED_FRAME_SOURCES`, ...) live next to the ordering constants. Check them before assuming a feature works on every network.
-- URL slugs are `SourceInURL`; `x` and `far` are accepted aliases. Resolvers: `apps/web/src/helpers/resolveSource.ts` and `@dimensiondev/web3/resolvers`.
+- URL slugs are `SourceInURL`; `x` and `far` are accepted aliases. Resolvers: `apps/web/src/helpers/resolveSource.ts` and `packages/web3/src/resolvers/`.
 - `WalletSource` is the provenance of a wallet connection as reported by the backend (user wallet vs `Particle`/`Privy` custodial), not a login method.
 
 ## 3. Accounts and sessions

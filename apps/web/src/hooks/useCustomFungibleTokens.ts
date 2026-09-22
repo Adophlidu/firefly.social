@@ -1,7 +1,7 @@
 import { CustomTokenType } from '@dimensiondev/enums';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { resolveWagmiChain } from '@dimensiondev/web3/chains';
+import { resolveWagmiChain } from '@dimensiondev/web3/chains/resolveWagmiChain';
 import { leftShift } from '@dimensiondev/web3/numbers';
 import { useQueries } from '@tanstack/react-query';
 import { compact, uniq } from 'lodash-es';

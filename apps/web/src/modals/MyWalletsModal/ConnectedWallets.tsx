@@ -5,7 +5,7 @@ import { ConnectionSource, NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
+import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

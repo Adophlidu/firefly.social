@@ -1,6 +1,6 @@
 import { SORTED_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
-import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { isZeroAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { compact, first } from 'lodash-es';

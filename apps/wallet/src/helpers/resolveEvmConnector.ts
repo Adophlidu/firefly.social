@@ -1,4 +1,4 @@
-import { chains } from '@dimensiondev/web3/chains';
+import { chains } from '@dimensiondev/web3/chains/eth';
 
 import { config } from '#/configs/wagmiClient.js';
 

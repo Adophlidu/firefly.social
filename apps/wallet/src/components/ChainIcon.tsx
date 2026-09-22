@@ -1,7 +1,8 @@
 import { CHAIN_ICON_BASE_URL } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { isSameSolanaChainId, solana } from '@dimensiondev/web3/chains';
+import { isSameSolanaChainId } from '@dimensiondev/web3/chains/isSameSolanaChainId';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { type HTMLProps, memo } from 'react';
 import {
     arbitrum,

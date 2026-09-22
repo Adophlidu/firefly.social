@@ -1,5 +1,6 @@
-import { estimateSwapGas, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
-import type { ChainId } from '@dimensiondev/web3/chains';
+import { estimateSwapGas } from '@dimensiondev/web3/actions/estimateSwapGas';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
+import type { ChainId } from '@dimensiondev/web3/chains/eth';
 import { rightShift } from '@dimensiondev/web3/numbers';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import BigNumber from 'bignumber.js';

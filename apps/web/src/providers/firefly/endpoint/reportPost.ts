@@ -1,4 +1,4 @@
-import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

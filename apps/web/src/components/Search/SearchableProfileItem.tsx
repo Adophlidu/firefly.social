@@ -3,7 +3,7 @@ import type { ProfilePageSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
+import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { first } from 'lodash-es';

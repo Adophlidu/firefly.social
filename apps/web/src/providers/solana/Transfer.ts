@@ -2,7 +2,7 @@ import { web3 } from '@coral-xyz/anchor';
 import { SOLANA_RPC_URL } from '@dimensiondev/constants/static';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import {
     isGreaterThan,
     isLessThan,

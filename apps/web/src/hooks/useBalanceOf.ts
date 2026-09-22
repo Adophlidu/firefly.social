@@ -1,4 +1,4 @@
-import { getBalanceOf } from '@dimensiondev/web3/actions';
+import { getBalanceOf } from '@dimensiondev/web3/actions/getBalanceOf';
 import { useQuery } from '@tanstack/react-query';
 
 import { wagmiConfig } from '#/configs/wagmiClient.js';

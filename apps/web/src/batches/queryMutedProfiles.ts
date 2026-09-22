@@ -1,6 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 import { createBatcher } from '@dimensiondev/utils/createBatcher';
-import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers';
+import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
 import { compact } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';

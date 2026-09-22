@@ -1,4 +1,4 @@
-import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';

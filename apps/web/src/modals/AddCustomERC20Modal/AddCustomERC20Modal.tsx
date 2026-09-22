@@ -8,7 +8,7 @@ import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { delay } from '@dimensiondev/utils/delay';
-import { privyVisibleChains, visibleChains } from '@dimensiondev/web3/chains';
+import { privyVisibleChains, visibleChains } from '@dimensiondev/web3/chains/eth';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { t } from '@lingui/core/macro';

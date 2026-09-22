@@ -1,4 +1,4 @@
-import { getBalanceOf } from '@dimensiondev/web3/actions';
+import { getBalanceOf } from '@dimensiondev/web3/actions/getBalanceOf';
 import type { Address } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

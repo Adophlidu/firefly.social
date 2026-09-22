@@ -1,5 +1,5 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { useAtomValue } from 'jotai';
 import { useMemo } from 'react';
 

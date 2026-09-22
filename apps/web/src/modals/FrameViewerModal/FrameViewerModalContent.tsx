@@ -5,7 +5,7 @@ import { useStateMachine } from '@dimensiondev/hooks/useStateMachine';
 import { type MiniAppEndpoint, useMiniAppEndpoint } from '@dimensiondev/miniapps/useMiniAppEndpoint';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
-import { switchEthereumChain } from '@dimensiondev/web3/actions';
+import { switchEthereumChain } from '@dimensiondev/web3/actions/switchEthereumChain';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useMemo, useRef } from 'react';

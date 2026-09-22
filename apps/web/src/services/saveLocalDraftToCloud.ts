@@ -1,7 +1,7 @@
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import { CharTag, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { compact, entries, first, isUndefined, values } from 'lodash-es';
 
 import { readChars } from '#/helpers/chars.js';

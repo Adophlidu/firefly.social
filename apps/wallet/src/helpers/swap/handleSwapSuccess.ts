@@ -1,5 +1,5 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { t } from '@lingui/core/macro';
 

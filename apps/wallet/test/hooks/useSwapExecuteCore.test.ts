@@ -3,7 +3,7 @@
 import { web3 } from '@coral-xyz/anchor';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapAccessPath } from '@dimensiondev/enums';
-import { estimateSwapGas } from '@dimensiondev/web3/actions';
+import { estimateSwapGas } from '@dimensiondev/web3/actions/estimateSwapGas';
 import { i18n } from '@lingui/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import bs58 from 'bs58';
@@ -43,10 +43,9 @@ const mocks = vi.hoisted(() => ({
     }>,
 }));
 
-// Keep the REAL estimateSwapGas so the pre-flight revert detection is exercised;
-// only stub what must not touch the chain.
-vi.mock('@dimensiondev/web3/actions', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@dimensiondev/web3/actions')>()),
+// estimateSwapGas above is imported directly, so mocking waitForEthereumTransaction's
+// own module leaves it real; the pre-flight revert detection stays exercised.
+vi.mock('@dimensiondev/web3/actions/waitForEthereumTransaction', () => ({
     waitForEthereumTransaction: mocks.waitForEthereumTransaction,
 }));
 // The real estimateSwapGas calls wagmi's `estimateGas` action. Since web/wallet/

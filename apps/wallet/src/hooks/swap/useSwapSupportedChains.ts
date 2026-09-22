@@ -1,6 +1,6 @@
 'use client';
 
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { useQuery } from '@tanstack/react-query';
 import { arbitrum, base, bsc, mainnet, optimism, polygon, robinhood } from 'viem/chains';
 

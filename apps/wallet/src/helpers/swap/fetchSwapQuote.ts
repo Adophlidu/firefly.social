@@ -1,4 +1,4 @@
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
 

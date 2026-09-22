@@ -18,16 +18,14 @@ vi.mock('#/helpers/withPinCodeCheck.js', () => ({
     withPinCodeCheck: <T>(callback: (pinCodeHash?: string) => Promise<T>) => callback('mock-pin'),
 }));
 
-vi.mock('@dimensiondev/web3/chains', () => ({
-    isFreeGasSupportedChain: () => true,
-}));
+vi.mock('@dimensiondev/web3/chains/isFreeGasSupportedChain', () => ({ isFreeGasSupportedChain: () => true }));
 
 vi.mock('@dimensiondev/web3/utils/isSupportedStablecoin', () => ({ isSupportedStablecoin: () => true }));
 vi.mock('@dimensiondev/web3/utils/resolvePublicRpcUrl', () => ({
     resolvePublicRpcUrl: () => 'http://localhost:8545',
 }));
 
-vi.mock('@dimensiondev/web3/actions', () => ({
+vi.mock('@dimensiondev/web3/actions/createWagmiPublicClient', () => ({
     createWagmiPublicClient: () => ({
         getTransactionCount: vi.fn().mockResolvedValue(0),
         estimateGas: vi.fn().mockResolvedValue(21000n),

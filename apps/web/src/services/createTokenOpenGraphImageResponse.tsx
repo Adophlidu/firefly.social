@@ -3,7 +3,7 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenLogoURL } from '@dimensiondev/utils/resolveTokenLogoURL';
-import { getChainIcon } from '@dimensiondev/web3/chains';
+import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import type { CoinGeckoToken } from '@dimensiondev/workers-token';
 import { ImageResponse } from 'next/og.js';
 import type { HTMLProps } from 'react';

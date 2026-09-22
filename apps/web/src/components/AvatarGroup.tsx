@@ -2,7 +2,7 @@
 
 import { Avatar, type AvatarProps } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import type { HTMLProps } from 'react';
 
 import { Link } from '#/components/Link.js';

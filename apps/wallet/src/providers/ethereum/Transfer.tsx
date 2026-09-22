@@ -1,5 +1,7 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { getBalanceOf, switchEthereumChain, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
+import { getBalanceOf } from '@dimensiondev/web3/actions/getBalanceOf';
+import { switchEthereumChain } from '@dimensiondev/web3/actions/switchEthereumChain';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import { isGreaterThan, isLessThan, leftShift, minus, multipliedBy, rightShift } from '@dimensiondev/web3/numbers';
 import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';

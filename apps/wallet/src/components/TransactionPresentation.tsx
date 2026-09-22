@@ -8,7 +8,7 @@ import { NetworkType } from '@dimensiondev/enums';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { Trans } from '@lingui/react/macro';

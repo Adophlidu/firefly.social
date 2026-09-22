@@ -3,7 +3,7 @@ import { Switch } from '@dimensiondev/ui/Switch';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
-import { getChainName } from '@dimensiondev/web3/chains';
+import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { t } from '@lingui/core/macro';

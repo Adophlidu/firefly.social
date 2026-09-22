@@ -1,4 +1,4 @@
-import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
+import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers/pickWalletProfileByAddress';
 import { describe, expect, it } from 'vitest';
 
 const ADDRESS = `0x${'ab'.repeat(20)}`;

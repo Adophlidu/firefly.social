@@ -1,5 +1,5 @@
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { SOL_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isLessThan, minus } from '@dimensiondev/web3/numbers';
 import { isSupportedStablecoin } from '@dimensiondev/web3/utils/isSupportedStablecoin';

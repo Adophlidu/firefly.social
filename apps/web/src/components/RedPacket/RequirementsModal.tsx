@@ -20,7 +20,7 @@ import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { isZero } from '@dimensiondev/web3/numbers';
-import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { Trans } from '@lingui/react/macro';
 import { sortBy } from 'lodash-es';
 import { useMemo } from 'react';

@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers';
+import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { describe, expect, test, vi } from 'vitest';
 
 import type { WalletProfile } from '#/providers/types/Firefly.js';

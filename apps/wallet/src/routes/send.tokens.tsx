@@ -1,6 +1,7 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { solana, visibleChains } from '@dimensiondev/web3/chains';
+import { visibleChains } from '@dimensiondev/web3/chains/eth';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router';

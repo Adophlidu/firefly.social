@@ -2,7 +2,7 @@ import { web3 } from '@coral-xyz/anchor';
 import { SOLANA_RPC_URL } from '@dimensiondev/constants/static';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { getSolanaRPCUrl } from '@dimensiondev/web3/utils/getSolanaRPCUrl';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { optimism } from 'viem/chains';

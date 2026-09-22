@@ -3,7 +3,7 @@ import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';

@@ -3,7 +3,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { chains, visibleChains } from '@dimensiondev/web3/chains';
+import { chains, visibleChains } from '@dimensiondev/web3/chains/eth';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';

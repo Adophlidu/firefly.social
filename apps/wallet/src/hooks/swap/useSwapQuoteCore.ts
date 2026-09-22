@@ -1,5 +1,5 @@
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';

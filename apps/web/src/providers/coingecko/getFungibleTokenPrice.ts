@@ -1,4 +1,4 @@
-import { isValidChainIdSolana } from '@dimensiondev/web3/chains';
+import { isValidChainIdSolana } from '@dimensiondev/web3/chains/isValidChainIdSolana';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { isZeroAddressEthereum, isZeroAddressSolana } from '@dimensiondev/web3/utils/isZeroAddress';
 

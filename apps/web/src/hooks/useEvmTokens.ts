@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { isValidChainIdEthereum, visibleChains } from '@dimensiondev/web3/chains';
+import { visibleChains } from '@dimensiondev/web3/chains/eth';
+import { isValidChainIdEthereum } from '@dimensiondev/web3/chains/isValidChainIdEthereum';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 

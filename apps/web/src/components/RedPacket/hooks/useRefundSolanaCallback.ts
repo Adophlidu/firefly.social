@@ -1,6 +1,6 @@
 import { web3 } from '@coral-xyz/anchor';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { type ChainContextOverrides, useChainContext } from '#/hooks/useChainContext.js';

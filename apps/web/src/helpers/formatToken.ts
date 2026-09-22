@@ -1,5 +1,5 @@
 import { NetworkType, TokenType } from '@dimensiondev/enums';
-import { isValidChainIdSolana } from '@dimensiondev/web3/chains';
+import { isValidChainIdSolana } from '@dimensiondev/web3/chains/isValidChainIdSolana';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import type { FungibleToken } from '@dimensiondev/web3/types';

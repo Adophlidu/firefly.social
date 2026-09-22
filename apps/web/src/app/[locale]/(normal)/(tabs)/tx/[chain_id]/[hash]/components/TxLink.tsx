@@ -2,7 +2,8 @@
 
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
-import { isSolanaChain, isValidChainIdSolana } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
+import { isValidChainIdSolana } from '@dimensiondev/web3/chains/isValidChainIdSolana';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { type PropsWithChildren, useMemo } from 'react';
 

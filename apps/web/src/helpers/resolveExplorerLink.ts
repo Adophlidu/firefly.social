@@ -1,4 +1,4 @@
-import { EthExplorerResolver } from '@dimensiondev/web3/resolvers';
+import { EthExplorerResolver } from '@dimensiondev/web3/resolvers/eth';
 import urlcat from 'urlcat';
 import { base } from 'viem/chains';
 

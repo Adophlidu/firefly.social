@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import { mainnet } from 'viem/chains';
 
 import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';

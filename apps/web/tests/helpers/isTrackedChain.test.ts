@@ -1,4 +1,4 @@
-import { isTrackedChain } from '@dimensiondev/web3/chains';
+import { isTrackedChain } from '@dimensiondev/web3/chains/isTrackedChain';
 import { arbitrum, base, bsc, mainnet, optimism, polygon, robinhood } from 'viem/chains';
 import { describe, expect, it } from 'vitest';
 

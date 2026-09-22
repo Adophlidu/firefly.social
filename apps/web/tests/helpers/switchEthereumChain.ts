@@ -1,4 +1,4 @@
-import { switchEthereumChain } from '@dimensiondev/web3/actions';
+import { switchEthereumChain } from '@dimensiondev/web3/actions/switchEthereumChain';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Connector } from 'wagmi';
 

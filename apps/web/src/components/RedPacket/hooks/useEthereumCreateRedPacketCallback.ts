@@ -1,10 +1,10 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import { rightShift, toFixed } from '@dimensiondev/web3/numbers';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import type { FungibleToken } from '@dimensiondev/web3/types';
 import { t } from '@lingui/core/macro';
 import { first, omit, pick } from 'lodash-es';

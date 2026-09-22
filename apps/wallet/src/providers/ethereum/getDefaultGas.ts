@@ -1,5 +1,5 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { multipliedBy, toFixed, ZERO } from '@dimensiondev/web3/numbers';
 import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';

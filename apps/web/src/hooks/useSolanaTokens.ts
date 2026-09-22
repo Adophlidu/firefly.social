@@ -1,4 +1,4 @@
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { useQuery } from '@tanstack/react-query';
 
 import { STALE_TIMES } from '#/constants/query.js';

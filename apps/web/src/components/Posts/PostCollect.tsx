@@ -4,7 +4,7 @@ import LinkIcon from '@dimensiondev/assets/link.svg';
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { EthExplorerResolver } from '@dimensiondev/web3/resolvers';
+import { EthExplorerResolver } from '@dimensiondev/web3/resolvers/eth';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';

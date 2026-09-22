@@ -1,5 +1,5 @@
 import { TokenPlatformType } from '@dimensiondev/enums';
-import { normalizeSolChainId } from '@dimensiondev/web3/chains';
+import { normalizeSolChainId } from '@dimensiondev/web3/chains/normalizeSolChainId';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 

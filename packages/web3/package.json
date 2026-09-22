@@ -17,25 +17,25 @@
             "import": "./dist/constants.js",
             "require": "./dist/constants.cjs"
         },
-        "./chains": {
-            "types": "./dist/chains.d.ts",
-            "import": "./dist/chains.js",
-            "require": "./dist/chains.cjs"
+        "./chains/*": {
+            "types": "./dist/chains/*.d.ts",
+            "import": "./dist/chains/*.js",
+            "require": "./dist/chains/*.cjs"
         },
-        "./resolvers": {
-            "types": "./dist/resolvers.d.ts",
-            "import": "./dist/resolvers.js",
-            "require": "./dist/resolvers.cjs"
+        "./resolvers/*": {
+            "types": "./dist/resolvers/*.d.ts",
+            "import": "./dist/resolvers/*.js",
+            "require": "./dist/resolvers/*.cjs"
         },
         "./numbers": {
             "types": "./dist/numbers.d.ts",
             "import": "./dist/numbers.js",
             "require": "./dist/numbers.cjs"
         },
-        "./actions": {
-            "types": "./dist/actions.d.ts",
-            "import": "./dist/actions.js",
-            "require": "./dist/actions.cjs"
+        "./actions/*": {
+            "types": "./dist/actions/*.d.ts",
+            "import": "./dist/actions/*.js",
+            "require": "./dist/actions/*.cjs"
         },
         "./abi": {
             "types": "./dist/abi.d.ts",

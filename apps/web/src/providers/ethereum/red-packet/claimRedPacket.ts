@@ -1,7 +1,7 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import type { Address, Hex } from 'viem';
 import { getChainId, switchChain, writeContract } from 'wagmi/actions';
 

@@ -1,6 +1,6 @@
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { multipliedBy, toFixed, ZERO } from '@dimensiondev/web3/numbers';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import { getTokenAbiForWagmi } from '@dimensiondev/web3/utils/getTokenAbiForWagmi';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';

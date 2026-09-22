@@ -5,7 +5,7 @@ import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { safe } from '@dimensiondev/web3/numbers';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';

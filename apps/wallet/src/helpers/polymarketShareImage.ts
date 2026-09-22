@@ -11,7 +11,7 @@ import {
     buildPolymarketEventShareUrl as buildEventShareUrl,
     buildPolymarketProfileShareUrl as buildProfileShareUrl,
 } from '@dimensiondev/utils/polymarketShareUrl';
-import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
+import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers/pickWalletProfileByAddress';
 import { BigNumber } from 'bignumber.js';
 import { first } from 'lodash-es';
 

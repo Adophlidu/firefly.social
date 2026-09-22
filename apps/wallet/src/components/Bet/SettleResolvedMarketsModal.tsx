@@ -3,7 +3,7 @@ import ClaimProceedsSuccessIcon from '@dimensiondev/assets/claim-proceeds-succes
 import SendIcon from '@dimensiondev/assets/send.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { formatPercentRateMin } from '@dimensiondev/utils/formatPercentRate';
-import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';

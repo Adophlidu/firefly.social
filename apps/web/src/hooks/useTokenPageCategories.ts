@@ -2,7 +2,7 @@ import { TOKEN_CATEGORIES } from '@dimensiondev/constants/computed';
 import { NO_TRACING_COINS } from '@dimensiondev/constants/static';
 import { TokenCategory } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { isTrackedChain } from '@dimensiondev/web3/chains';
+import { isTrackedChain } from '@dimensiondev/web3/chains/isTrackedChain';
 import { compact } from 'lodash-es';
 import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';

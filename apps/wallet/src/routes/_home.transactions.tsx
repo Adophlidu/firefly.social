@@ -1,5 +1,6 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { chains, solana } from '@dimensiondev/web3/chains';
+import { chains } from '@dimensiondev/web3/chains/eth';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { lazy, Suspense, useState } from 'react';
 import { z } from 'zod';

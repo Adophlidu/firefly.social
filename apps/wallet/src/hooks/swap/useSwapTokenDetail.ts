@@ -1,4 +1,4 @@
-import { isSameSolanaChainId } from '@dimensiondev/web3/chains';
+import { isSameSolanaChainId } from '@dimensiondev/web3/chains/isSameSolanaChainId';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { useQuery } from '@tanstack/react-query';
 

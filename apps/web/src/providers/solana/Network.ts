@@ -1,5 +1,5 @@
-import { solana } from '@dimensiondev/web3/chains';
-import { SolanaExplorerResolver } from '@dimensiondev/web3/resolvers';
+import { solana } from '@dimensiondev/web3/chains/sol';
+import { SolanaExplorerResolver } from '@dimensiondev/web3/resolvers/solana';
 
 import type { NetworkProvider } from '#/providers/types/Network.js';
 

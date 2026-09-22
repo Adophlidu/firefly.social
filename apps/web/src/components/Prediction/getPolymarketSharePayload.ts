@@ -1,6 +1,6 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { computePositionShareMetrics } from '@dimensiondev/utils/computePositionShareMetrics';
-import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
+import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers/pickWalletProfileByAddress';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { first } from 'lodash-es';
 

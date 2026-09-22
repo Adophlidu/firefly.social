@@ -13,7 +13,8 @@ import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice'
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { safeUnreachable, unreachable } from '@dimensiondev/utils/unreachable';
-import { resolveWagmiChain, solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
+import { resolveWagmiChain } from '@dimensiondev/web3/chains/resolveWagmiChain';
+import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { isGreaterThanOrEqualTo, multipliedBy, plus } from '@dimensiondev/web3/numbers';
 import { formatLamportsToSol } from '@dimensiondev/web3/utils/formatLamportsToSol';

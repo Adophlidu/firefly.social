@@ -1,4 +1,4 @@
-import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { useMemo } from 'react';
 
 import { ReceiveModal } from '#/components/ReceiveModal/index.js';

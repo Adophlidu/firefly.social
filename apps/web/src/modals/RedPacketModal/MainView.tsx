@@ -6,8 +6,9 @@ import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
-import { isSolanaChain, rpSupportedChains } from '@dimensiondev/web3/chains';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
+import { rpSupportedChains } from '@dimensiondev/web3/chains/redPacket';
 import type { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import {
     isGreaterThan,

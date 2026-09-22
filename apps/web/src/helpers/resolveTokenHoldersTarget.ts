@@ -1,4 +1,5 @@
-import { isSolanaChain, normalizeSolChainId } from '@dimensiondev/web3/chains';
+import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
+import { normalizeSolChainId } from '@dimensiondev/web3/chains/normalizeSolChainId';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { sortBy } from 'lodash-es';

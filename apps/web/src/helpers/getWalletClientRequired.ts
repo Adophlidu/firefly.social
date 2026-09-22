@@ -24,10 +24,10 @@ export async function getWalletClientRequired(
     // of whiteboard first paint.
     const { getWalletClient } = await import('wagmi/actions');
     const { ConnectorChainMismatchError, ConnectorNotConnectedError } = await import('@wagmi/core');
-    // @dimensiondev/web3/actions re-exports wagmi-core-backed helpers, so it is
-    // loaded lazily too to keep wagmi out of whiteboard first paint.
-    const { switchEthereumChain } = await import('@dimensiondev/web3/actions');
-    const { chains } = await import('@dimensiondev/web3/chains');
+    // @dimensiondev/web3/actions is wagmi-core-backed, so it is loaded lazily
+    // too to keep wagmi out of whiteboard first paint.
+    const { switchEthereumChain } = await import('@dimensiondev/web3/actions/switchEthereumChain');
+    const { chains } = await import('@dimensiondev/web3/chains/eth');
 
     try {
         await getWalletClient(config, clientParameters);

@@ -1,5 +1,5 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
-import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

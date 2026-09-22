@@ -3,7 +3,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { useTippyContext } from '@dimensiondev/ui/TippyContext';
-import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { memo, useMemo, useState } from 'react';
 
 import { Link } from '#/components/Link.js';

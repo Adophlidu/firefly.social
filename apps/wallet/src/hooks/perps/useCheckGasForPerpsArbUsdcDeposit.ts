@@ -1,4 +1,4 @@
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';

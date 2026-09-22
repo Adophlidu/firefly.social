@@ -3,11 +3,11 @@ import { defineConfig } from 'tsdown';
 export default defineConfig({
     entry: [
         'src/utils/*.ts',
-        'src/chains.ts',
-        'src/resolvers.ts',
+        'src/chains/*.ts',
+        'src/resolvers/*.ts',
         'src/constants.ts',
         'src/numbers.ts',
-        'src/actions.ts',
+        'src/actions/*.ts',
         'src/abi.ts',
         'src/enums.ts',
         'src/types.ts',

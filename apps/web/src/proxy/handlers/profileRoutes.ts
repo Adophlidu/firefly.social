@@ -1,6 +1,6 @@
 import { isFollowCategory } from '@dimensiondev/constants/computed';
 import { SocialProfileCategory, WalletProfileCategory } from '@dimensiondev/enums';
-import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers';
+import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { type NextRequest, NextResponse } from 'next/server.js';
 import urlcat from 'urlcat';
 

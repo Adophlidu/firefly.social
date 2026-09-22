@@ -1,4 +1,4 @@
-import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains';
+import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains/isFreeGasSupportedChain';
 
 import type { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';

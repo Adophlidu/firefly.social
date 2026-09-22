@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
     checkFreeGasEligibility: vi.fn(),
 }));
 
-vi.mock('@dimensiondev/web3/actions', () => ({
+vi.mock('@dimensiondev/web3/actions/createWagmiPublicClient', () => ({
     createWagmiPublicClient: () => mocks,
 }));
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({

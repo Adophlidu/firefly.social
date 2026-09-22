@@ -1,7 +1,7 @@
 import { SORTED_ENGAGEMENT_TAB_TYPE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { EngagementType, Source } from '@dimensiondev/enums';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 

@@ -5,7 +5,7 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { NotAllowedError } from '@dimensiondev/utils/error';
 import { runInSafe, runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers';
+import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { compact, first } from 'lodash-es';
 import { signOut } from 'next-auth/react';

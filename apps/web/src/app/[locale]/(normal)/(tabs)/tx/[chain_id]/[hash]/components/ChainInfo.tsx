@@ -1,7 +1,7 @@
 'use client';
 
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
-import { getChainName } from '@dimensiondev/web3/chains';
+import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 
 interface ChainInfoProps {
     chainId: number;

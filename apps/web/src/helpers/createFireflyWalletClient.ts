@@ -1,7 +1,7 @@
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { type Chain, Network, SupportedMethod, type Transaction } from '@dimensiondev/native-bridge';
 import { squashCallback } from '@dimensiondev/utils/squashCallback';
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
+import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { createInstance } from 'localforage';

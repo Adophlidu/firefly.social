@@ -6,7 +6,7 @@ import {
     SolanaMethod,
     type SolanaResponse,
 } from '@dimensiondev/iframe-bridge';
-import { solana } from '@dimensiondev/web3/chains';
+import { solana } from '@dimensiondev/web3/chains/sol';
 import { useAppKitProvider } from '@reown/appkit/react';
 import type { Provider } from '@reown/appkit-adapter-solana';
 import { useQuery } from '@tanstack/react-query';

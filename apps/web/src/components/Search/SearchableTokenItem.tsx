@@ -6,7 +6,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';

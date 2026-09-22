@@ -1,5 +1,5 @@
 import { isGreaterThan, multipliedBy, plus, ZERO } from '@dimensiondev/web3/numbers';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import { useQuery } from '@tanstack/react-query';
 import { useConnection } from 'wagmi';
 import { estimateFeesPerGas, getBalance } from 'wagmi/actions';

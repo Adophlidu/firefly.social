@@ -1,4 +1,4 @@
-import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
+import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import type { Hash } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

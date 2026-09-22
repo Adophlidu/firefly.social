@@ -1,5 +1,5 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
-import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers';
+import { pickWalletProfileByAddress } from '@dimensiondev/web3/resolvers/pickWalletProfileByAddress';
 import { useQuery } from '@tanstack/react-query';
 
 import { getWalletProfileInfoList } from '#/providers/firefly/prediction/getWalletProfileInfoList.js';

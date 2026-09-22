@@ -5,7 +5,7 @@ import {
     type FarcasterFrameHostDeps,
     type FarcasterFrameHostOptions,
 } from '@dimensiondev/miniapps/FarcasterFrameHost';
-import { ETHEREUM_CHAIN_IDS } from '@dimensiondev/web3/chains';
+import { ETHEREUM_CHAIN_IDS } from '@dimensiondev/web3/chains/eth';
 import { parseCAIP19 } from '@dimensiondev/web3/utils/parseCAIP19';
 import type { Context } from '@farcaster/miniapp-host';
 import { t } from '@lingui/core/macro';
