@@ -1,10 +1,10 @@
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Md5 } from '@dimensiondev/md5';
+import { FireflyApiError } from '@dimensiondev/utils/error';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
-import { FireflyApiError } from '#/constants/error.js';
 import { PinCodeAction, PinCodeWorkflow, PinCodeWorkflowSteps } from '#/constants/pinCode.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { logger } from '#/lib/Logger.js';

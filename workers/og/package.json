@@ -20,9 +20,11 @@
         "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json"
     },
     "dependencies": {
+        "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/md5": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
+        "@dimensiondev/web3": "workspace:^",
         "@dimensiondev/workers-bsky": "workspace:*",
         "@dimensiondev/workers-frame": "workspace:*",
         "@dimensiondev/workers-oembed": "workspace:*",

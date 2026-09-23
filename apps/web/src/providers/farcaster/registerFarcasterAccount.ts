@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { parseFarcasterBioContext } from '#/providers/farcaster/formatFarcasterProfileFromFirefly.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { Account } from '#/providers/types/Account.js';

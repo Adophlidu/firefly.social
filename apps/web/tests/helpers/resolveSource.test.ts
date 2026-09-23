@@ -1,10 +1,10 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { FireflyPlatform, SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { describe, expect, test } from 'vitest';
 
 import {
-    resolveSocialSource,
     resolveSocialSourceFromFireflyPlatform,
     resolveSocialSourceFromUrl,
     resolveSource,

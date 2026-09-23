@@ -3,13 +3,13 @@ import { envs } from '@dimensiondev/envs/wallet';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { Md5 } from '@dimensiondev/md5';
-import { UserRejectionError } from '@dimensiondev/utils/error';
+import { FireflyApiError, UserRejectionError } from '@dimensiondev/utils/error';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 
 import { queryClient } from '#/configs/queryClient.js';
-import { FIREFLY_API_ERROR_CODES, FireflyApiError } from '#/constants/error.js';
+import { FIREFLY_API_ERROR_CODES } from '#/constants/error.js';
 import { PinCodeWorkflow } from '#/constants/pinCode.js';
 import { runPinCodeWorkflow } from '#/helpers/runPinCodeWorkflow.js';
 import { getSecuritySettingsQuery } from '#/queries/firefly/getSecuritySettingsQuery.js';

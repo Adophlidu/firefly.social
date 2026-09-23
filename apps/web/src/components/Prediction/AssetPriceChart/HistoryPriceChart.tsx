@@ -1,6 +1,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -18,7 +19,6 @@ import { CryptoIcon } from '#/components/Prediction/PredictionSeries/CryptoIconB
 import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '#/constants/bets.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { resolveBinanceCrypto } from '#/providers/firefly/prediction/resolveCrypto.js';
 import { resolveCryptoPriceVariant } from '#/providers/firefly/prediction/resolveCryptoPriceVariant.js';
 import { computeCryptoPriceYTicks } from '#/providers/prediction/computeCryptoPriceYTicks.js';

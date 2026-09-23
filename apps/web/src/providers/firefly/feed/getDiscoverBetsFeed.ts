@@ -1,10 +1,10 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { Locale, PredictionPlatform } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { BetsActivity, Response as FireflyResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

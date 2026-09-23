@@ -9,7 +9,7 @@ const { fetch, urlcat } = vi.hoisted(() => ({
 vi.mock('urlcat', () => ({ default: urlcat }));
 vi.mock('#/helpers/formatArticleFromFirefly.js', () => ({ formatArticleFromFirefly: vi.fn() }));
 vi.mock('#/helpers/getCookies.js', () => ({ getLocalFromClientCookies: () => 'en' }));
-vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({
+vi.mock('@dimensiondev/utils/resolveFireflyResponseData', () => ({
     resolveFireflyResponseData: () => ({ cursor: null, result: [] }),
 }));
 vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: { fetch } }));

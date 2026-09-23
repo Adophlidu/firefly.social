@@ -1,6 +1,6 @@
+import { isYouTubeUrl } from '@dimensiondev/utils/isYouTubeUrl';
 import { convertToTwitchEmbedUrl } from '@dimensiondev/workers-shared/helpers/convertTwitchToEmbedUrl.js';
 import { convertToYouTubeEmbedUrl } from '@dimensiondev/workers-shared/helpers/convertYouTubeToEmbedUrl.js';
-import { isYouTubeUrl } from '@dimensiondev/workers-shared/helpers/isYouTubeUrl.js';
 import { parseUrl } from '@dimensiondev/workers-shared/helpers/parseUrl.js';
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 

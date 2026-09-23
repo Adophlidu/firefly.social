@@ -1,5 +1,6 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
+
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
 import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 import type { VoteResult } from '#/providers/orb/type.js';

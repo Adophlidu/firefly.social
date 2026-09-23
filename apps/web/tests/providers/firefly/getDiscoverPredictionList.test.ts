@@ -14,7 +14,7 @@ vi.mock('#/helpers/formatPolymarketFromFirefly.js', () => ({
 vi.mock('#/helpers/prediction/resolvePolymarketLocale.js', () => ({
     resolvePolymarketLocale: (locale: Locale) => `resolved-${locale}`,
 }));
-vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({
+vi.mock('@dimensiondev/utils/resolveFireflyResponseData', () => ({
     resolveFireflyResponseData: () => ({ cursor: 'next', result: [{ slug: 'prediction' }] }),
 }));
 vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: { fetch } }));

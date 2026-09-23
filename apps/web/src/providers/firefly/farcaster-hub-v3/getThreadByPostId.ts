@@ -1,6 +1,6 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import { getPostById } from '#/providers/firefly/farcaster-hub-v3/getPostById.js';

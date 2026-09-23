@@ -1,6 +1,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@dimensiondev/workers-shared/helpers/resolveFireflyResponseData.js';
 import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/resolveFireflyRootUrl.js';
 import { safeUnreachable } from '@dimensiondev/workers-shared/helpers/unreachable.js';
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';

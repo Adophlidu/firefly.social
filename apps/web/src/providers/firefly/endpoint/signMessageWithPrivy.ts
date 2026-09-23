@@ -1,6 +1,7 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { delay } from '@dimensiondev/utils/delay';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import urlcat from 'urlcat';
 import { toHex } from 'viem';
@@ -8,7 +9,6 @@ import { lens } from 'viem/chains';
 
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { PrivySignMessageResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

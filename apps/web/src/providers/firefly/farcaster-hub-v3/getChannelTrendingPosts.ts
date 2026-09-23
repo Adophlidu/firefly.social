@@ -6,10 +6,10 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import { normalizeCasts } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';

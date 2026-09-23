@@ -1,5 +1,6 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
+
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import type { SignInResponseData } from '#/providers/orb/type.js';
 import type { ResponseJson } from '#/types/utility.js';
 

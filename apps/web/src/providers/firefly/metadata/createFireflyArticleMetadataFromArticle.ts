@@ -1,13 +1,13 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import type { Article } from '#/providers/types/Article.js';
 import { getPostById } from '#/services/getPostById.js';
 

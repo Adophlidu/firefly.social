@@ -3,6 +3,7 @@ import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { UnreachableError } from '@dimensiondev/utils/error';
 import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 
@@ -63,19 +64,6 @@ export const resolveSourceFromUrlNoFallback = (source?: SourceInURL | string | n
         return null;
     }
 };
-
-export const resolveSocialSource = createLookupTableResolver<SocialSourceInURL, SocialSource>(
-    {
-        [SourceInURL.Farcaster]: Source.Farcaster,
-        [SourceInURL.Lens]: Source.Lens,
-        [SourceInURL.Twitter]: Source.Twitter,
-        [SourceInURL.Bsky]: Source.Bsky,
-        [SourceInURL.X]: Source.Twitter,
-    },
-    (sourceInUrl) => {
-        throw new UnreachableError('sourceInUrl', sourceInUrl);
-    },
-);
 
 export const resolveSourceFromSessionType = createLookupTableResolver<SessionType, ProfileSource>(
     {

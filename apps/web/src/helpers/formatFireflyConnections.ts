@@ -1,4 +1,5 @@
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
+
 import { matchesInternalLensHandle } from '#/helpers/resolveInternalLensHandle.js';
 import type { AllConnections, GetAllConnectionsResponse, LensConnection } from '#/providers/types/Firefly.js';
 

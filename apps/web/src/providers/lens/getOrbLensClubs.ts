@@ -1,7 +1,7 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
 import { createLensSession } from '#/providers/lens/createLensSession.js';
 import { formatChannelFromOrb } from '#/providers/lens/formatChannelFromOrb.js';

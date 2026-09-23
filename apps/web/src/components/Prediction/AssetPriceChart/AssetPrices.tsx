@@ -4,6 +4,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { isZero, minus } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -14,7 +15,6 @@ import { GoLiveButton } from '#/components/Prediction/AssetPriceChart/GoLiveButt
 import type { PredictionCrypto } from '#/constants/bets.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { resolveBinanceCrypto } from '#/providers/firefly/prediction/resolveCrypto.js';
 import { resolveCryptoPriceVariant } from '#/providers/firefly/prediction/resolveCryptoPriceVariant.js';
 import { formatCryptoPrice } from '#/providers/prediction/formatCryptoPrice.js';

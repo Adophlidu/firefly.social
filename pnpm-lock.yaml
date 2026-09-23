@@ -2394,6 +2394,9 @@ importers:
 
   workers/og:
     dependencies:
+      '@dimensiondev/constants':
+        specifier: workspace:^
+        version: link:../../packages/constants
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
@@ -2403,6 +2406,9 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
+      '@dimensiondev/web3':
+        specifier: workspace:^
+        version: link:../../packages/web3
       '@dimensiondev/workers-bsky':
         specifier: workspace:*
         version: link:../bsky
@@ -2502,6 +2508,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       bs58:
         specifier: ^6.0.0
         version: 6.0.0
@@ -2642,6 +2651,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared
@@ -2676,6 +2688,9 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
+      '@dimensiondev/web3':
+        specifier: workspace:^
+        version: link:../../packages/web3
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared
@@ -2701,6 +2716,9 @@ importers:
 
   workers/unifi-badge-level:
     dependencies:
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared

@@ -2,6 +2,7 @@ import { SITE_NAME } from '@dimensiondev/constants/static';
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { AttachmentType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { compact } from 'lodash-es';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
@@ -9,7 +10,6 @@ import urlcat from 'urlcat';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getPostDescriptionFromPost } from '#/helpers/getPostDescriptionFromPost.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 function formatOgSearchParams(searchParams?: { s?: string; sid?: string }) {

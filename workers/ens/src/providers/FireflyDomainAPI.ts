@@ -1,6 +1,6 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import { first } from '@dimensiondev/workers-shared/helpers/first.js';
-import { resolveFireflyResponseData } from '@dimensiondev/workers-shared/helpers/resolveFireflyResponseData.js';
 import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly.js';
 
 import type { ChainId } from '#/enums.js';

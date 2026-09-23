@@ -1,7 +1,7 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { Response } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

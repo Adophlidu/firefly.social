@@ -9,6 +9,7 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { NotFoundError } from '@dimensiondev/utils/error';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
 import { Suspense, use, useCallback } from 'react';
@@ -18,7 +19,6 @@ import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { PreviewMediaModalContent } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';
 
 interface Props extends LayoutProps<{

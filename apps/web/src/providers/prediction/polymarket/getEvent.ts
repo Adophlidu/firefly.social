@@ -1,9 +1,9 @@
 import { Locale } from '@dimensiondev/enums';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { resolvePolymarketResponse } from '#/providers/prediction/polymarket/resolvePolymarketResponse.js';
 import type { PolymarketEventResponse } from '#/providers/prediction/polymarket/type.js';
 import type { Response } from '#/providers/types/Firefly.js';

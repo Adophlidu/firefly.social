@@ -1,8 +1,8 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { Response } from '#/providers/types/Firefly.js';
 import type {

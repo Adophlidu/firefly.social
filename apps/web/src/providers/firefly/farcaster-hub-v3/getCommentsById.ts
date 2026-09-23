@@ -5,10 +5,10 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isZero } from '@dimensiondev/web3/numbers';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import {

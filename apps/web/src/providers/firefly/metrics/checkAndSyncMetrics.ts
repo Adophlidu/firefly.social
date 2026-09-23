@@ -1,5 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { compact } from 'lodash-es';
 
 import { openAndWaitForCloseConfirmSyncSessionModal } from '#/controllers/openConfirmSyncSessionModal.js';
@@ -8,7 +9,6 @@ import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { getAccountMetricsData } from '#/helpers/getAccountMetricsData.js';
 import { getAllProfiles } from '#/helpers/getAllProfiles.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { logger } from '#/libs/Logger.js';
 import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
 import { getMetricsStatus } from '#/providers/firefly/metrics/getMetricsStatus.js';

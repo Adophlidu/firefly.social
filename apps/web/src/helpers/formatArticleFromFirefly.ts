@@ -1,10 +1,10 @@
+import { MATTERS_ARTICLE_URL } from '@dimensiondev/constants/static';
 import { ArticlePlatform, ArticleType, WatchType } from '@dimensiondev/enums';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { MATTERS_ARTICLE_URL } from '#/constants/matters.js';
 import { parseParagraphHtml } from '#/helpers/parseParagraphHtml.js';
 import type { Article } from '#/providers/types/Article.js';
 import type { Article as FireflyArticle } from '#/providers/types/Firefly.js';

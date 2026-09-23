@@ -169,3 +169,5 @@ export const ROBINHOOD_RPC_URL =
  * lagging positions refetch cannot resurrect a sold row (FW-8150).
  */
 export const POLYMARKET_POSITION_DUST_THRESHOLD = 0.1;
+export const MATTERS_SITE_URL = 'https://matters.town';
+export const MATTERS_ARTICLE_URL = `${MATTERS_SITE_URL}/a/:shortHash`;

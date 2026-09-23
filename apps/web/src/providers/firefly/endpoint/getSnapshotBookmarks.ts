@@ -6,11 +6,11 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
 import { formatSnapshotActivityFromFirefly } from '#/helpers/formatSnapshotFromFirefly.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { getProposals } from '#/providers/snapshot/getProposals.js';

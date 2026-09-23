@@ -1,8 +1,8 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { retry } from '@dimensiondev/utils/retry';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import type { SignedKeyRequestResponse } from '#/providers/types/Warpcast.js';
 import type { ResponseJson } from '#/types/utility.js';
 

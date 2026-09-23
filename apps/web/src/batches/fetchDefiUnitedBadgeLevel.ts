@@ -1,9 +1,9 @@
 import { DefiUnitedTier, Source } from '@dimensiondev/enums';
 import { createBatcher } from '@dimensiondev/utils/createBatcher';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { unifiBadgeLevelWorker } from '@dimensiondev/workers-client';
 
 import { queryClient } from '#/configs/queryClient.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 export type BadgeLevelPlatform = 'eth' | 'twitter' | 'lens' | 'farcaster' | 'account' | 'bsky';

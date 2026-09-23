@@ -144,3 +144,14 @@ export class UserRejectionError extends Error {
         super(message ?? 'User rejected.');
     }
 }
+
+/** A failed Firefly API envelope; `code` is the backend error code (e.g. 2653 for "PIN code required"). */
+export class FireflyApiError extends Error {
+    override name = 'FireflyApiError';
+    public code?: number;
+
+    constructor(message: string, code?: number) {
+        super(message);
+        this.code = code;
+    }
+}

@@ -1,11 +1,11 @@
 import { ArticlePlatform, Locale } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isZero } from '@dimensiondev/web3/numbers';
 import urlcat from 'urlcat';
 
 import { formatArticleFromFirefly } from '#/helpers/formatArticleFromFirefly.js';
 import { getLocalFromClientCookies } from '#/helpers/getCookies.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { DiscoverArticlesResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

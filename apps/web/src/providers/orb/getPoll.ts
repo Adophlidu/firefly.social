@@ -1,8 +1,8 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { formatOrbPoll } from '#/helpers/formatOrbPoll.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import type { OrbPoll } from '#/providers/orb/type.js';
 import type { ResponseJson } from '#/types/utility.js';
 

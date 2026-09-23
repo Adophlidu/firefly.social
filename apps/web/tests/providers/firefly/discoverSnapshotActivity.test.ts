@@ -11,7 +11,7 @@ vi.mock('urlcat', () => ({ default: urlcat }));
 vi.mock('#/helpers/formatSnapshotFromFirefly.js', () => ({
     formatSnapshotActivityFromFirefly: () => ({ id: 'activity' }),
 }));
-vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({
+vi.mock('@dimensiondev/utils/resolveFireflyResponseData', () => ({
     resolveFireflyResponseData: () => ({
         cursor: null,
         result: [{ metadata: { proposal_id: 'proposal' } }],

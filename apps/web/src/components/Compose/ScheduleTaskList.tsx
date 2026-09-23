@@ -12,6 +12,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
@@ -28,7 +29,6 @@ import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.
 import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
 import { openSchedulePostModal } from '#/controllers/openSchedulePostModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { deleteScheduledPost } from '#/providers/firefly/post/deleteScheduledPost.js';

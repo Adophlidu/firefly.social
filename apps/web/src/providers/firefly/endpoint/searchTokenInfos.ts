@@ -1,7 +1,7 @@
 import { NODE_ENV } from '@dimensiondev/enums';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { logger } from '#/libs/Logger.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { SearchTokenInfosResponse } from '#/providers/types/Firefly.js';

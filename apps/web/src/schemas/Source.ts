@@ -1,8 +1,9 @@
 import type { SourceInURL } from '@dimensiondev/enums';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { z } from 'zod';
 
 import { narrowToSocialSourceInURL } from '#/helpers/narrowToSocialSource.js';
-import { resolveSocialSource, resolveSource } from '#/helpers/resolveSource.js';
+import { resolveSource } from '#/helpers/resolveSource.js';
 
 export const SourceSchema = z
     .string()

@@ -1,5 +1,6 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { notFound } from 'next/navigation.js';
 
@@ -9,7 +10,6 @@ import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
 import { isValidPostId } from '#/helpers/postId.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
 import { getPostDetailPageData } from '#/providers/firefly/metadata/getPostDetailPageData.js';
 

@@ -1,6 +1,6 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatFarcasterProfileFromFireflyCache } from '#/providers/farcaster/formatFarcasterProfileFromFirefly.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { GetProfilesResponse } from '#/providers/types/Firefly.js';

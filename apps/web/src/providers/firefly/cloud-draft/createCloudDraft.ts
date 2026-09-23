@@ -1,6 +1,6 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { CreateCloudDraftRequest, CreateCloudDraftResponse } from '#/providers/types/CloudDraft.js';
 import type { Response } from '#/providers/types/Firefly.js';

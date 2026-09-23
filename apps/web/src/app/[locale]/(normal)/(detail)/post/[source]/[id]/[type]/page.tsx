@@ -6,11 +6,11 @@ import { useMounted } from '@dimensiondev/hooks/useMounted';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { memo, Suspense, use } from 'react';
 
 import { QuoteList } from '#/components/Engagement/QuoteList.js';
 import { ReactorList } from '#/components/Engagement/ReactorList.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 
 interface ContentListProps {
     postId: string;

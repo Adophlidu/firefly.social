@@ -1,7 +1,7 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
 import type { FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

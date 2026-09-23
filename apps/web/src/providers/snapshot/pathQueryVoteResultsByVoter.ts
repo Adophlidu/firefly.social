@@ -1,7 +1,7 @@
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { snapshotWorker } from '@dimensiondev/workers-client';
 
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import type { SnapshotVotes } from '#/providers/snapshot/type.js';
 import type { ResponseJson } from '#/types/utility.js';
 

@@ -1,4 +1,5 @@
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
+
 import type { Response } from '#/providers/types/Firefly.js';
 import type { KooEnvelope } from '#/providers/types/Koo.js';
 

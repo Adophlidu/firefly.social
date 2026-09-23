@@ -1,8 +1,8 @@
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { formatTrendingToken } from '#/helpers/formatTrendingToken.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { TrendingTokensResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

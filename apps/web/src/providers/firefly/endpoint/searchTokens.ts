@@ -1,8 +1,8 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { SearchTokenResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

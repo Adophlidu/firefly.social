@@ -1,13 +1,13 @@
 import { VITALIK_ADDRESS } from '@dimensiondev/constants/static';
 import { ArticlePlatform } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
 import { formatArticleFromFirefly } from '#/helpers/formatArticleFromFirefly.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { DiscoverArticlesResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

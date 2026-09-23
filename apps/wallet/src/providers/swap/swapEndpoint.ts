@@ -1,10 +1,10 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { normalizeSolChainId } from '@dimensiondev/web3/chains/normalizeSolChainId';
 import { leftShift, rightShift } from '@dimensiondev/web3/numbers';
 import BigNumber from 'bignumber.js';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { getStockIntentCommissionPercent } from '#/helpers/swap/signStockIntent.js';
 import { Fetch } from '#/lib/Fetch.js';
 import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';

@@ -1,8 +1,8 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { SearchRWATokensResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

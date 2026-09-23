@@ -1,7 +1,8 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
+
 import { fetchJson } from '#/helpers/fetchJson.js';
 import type { PastResultsRequest } from '#/helpers/prediction/polymarket/eventSeriesPills/buildPastResultsParams.js';
 import type { PastResultsData } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 const MAX_GET_QUERY_LENGTH = 6000;

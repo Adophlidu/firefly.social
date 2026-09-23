@@ -11,7 +11,7 @@ vi.mock('urlcat', () => ({ default: urlcat }));
 vi.mock('#/helpers/formatPolymarketFromFirefly.js', () => ({
     formatPolymarketFromFirefly: (activity: unknown) => activity,
 }));
-vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({
+vi.mock('@dimensiondev/utils/resolveFireflyResponseData', () => ({
     resolveFireflyResponseData: () => ({ cursor: 'next', result: [{ slug: 'prediction' }] }),
 }));
 vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: { fetch } }));

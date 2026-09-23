@@ -59,6 +59,19 @@ export const resolveSocialSourceInUrl = createLookupTableResolver<SocialSource, 
     },
 );
 
+export const resolveSocialSource = createLookupTableResolver<SocialSourceInURL, SocialSource>(
+    {
+        [SourceInURL.Farcaster]: Source.Farcaster,
+        [SourceInURL.Lens]: Source.Lens,
+        [SourceInURL.Twitter]: Source.Twitter,
+        [SourceInURL.Bsky]: Source.Bsky,
+        [SourceInURL.X]: Source.Twitter,
+    },
+    (sourceInUrl) => {
+        throw new UnreachableError('sourceInUrl', sourceInUrl);
+    },
+);
+
 export const resolveExploreSourceInURL = createLookupTableResolver<string, ExploreSourceInURL>(
     {
         [Source.Farcaster]: SourceInURL.Farcaster,

@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { compact } from 'lodash-es';
 import { sha256, toHex } from 'viem';
 
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { uploadMetrics } from '#/providers/firefly/metrics/uploadMetrics.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';

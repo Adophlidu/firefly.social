@@ -12,7 +12,9 @@ vi.mock('#/helpers/formatSnapshotFromFirefly.js', () => ({
     formatSnapshotActivityFromFirefly: vi.fn((value) => value),
 }));
 vi.mock('#/helpers/formatPolymarketFromFirefly.js', () => ({ formatPolymarketFromFirefly: vi.fn((value) => value) }));
-vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({ resolveFireflyResponseData: vi.fn((value) => value) }));
+vi.mock('@dimensiondev/utils/resolveFireflyResponseData', () => ({
+    resolveFireflyResponseData: vi.fn((value) => value),
+}));
 vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: { fetchWithSession } }));
 vi.mock('#/providers/snapshot/getProposals.js', () => ({ getProposals }));
 vi.mock('#/settings/index.js', () => ({ settings: { FIREFLY_ROOT_URL: 'https://api.firefly.land' } }));

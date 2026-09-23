@@ -65,9 +65,6 @@ export const FIREFLY_DISPLAY_NAME_REGEXP = /^(?!\s*$).+/;
 // From x api error message: "The `query` query parameter value [x] does not match ^[A-Za-z0-9_' ]{1,50}$ (code: undefined)"
 export const TWITTER_PROFILE_SEARCH_REGEXP = /^[A-Za-z0-9_' ]{1,50}$/;
 
-export const YOUTUBE_URL_REGEX = /^https?:\/\/(?:www\.)?youtu(?:be\.com\/watch\?v=|\.be\/)([\w-]+)(?:\?.*)?$/;
-export const YOUTUBE_SHORT_URL_REGEX = /^https?:\/\/(?:www\.)?youtu(?:be\.com\/shorts\/|\.be\/)([\w-]+)(?:\?.*)?$/;
-
 export const TWITTER_ARTICLE_REGEX = /^https?:\/\/(x|twitter)\.com\/i\/article\/\d+$/;
 
 // Search URL detection patterns

@@ -1,5 +1,6 @@
 import type { ConnectionPlatform } from '@dimensiondev/enums';
 import { NetworkType, WatchType } from '@dimensiondev/enums';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
@@ -8,7 +9,6 @@ import { SetQueryDataForBlockWallet } from '#/decorators/SetQueryDataForBlockWal
 import { SetQueryDataForReportAndDeleteWallet } from '#/decorators/SetQueryDataForReportAndDeleteWallet.js';
 import { SetQueryDataForWatchWallet } from '#/decorators/SetQueryDataForWatchWallet.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { block } from '#/providers/firefly/endpoint/block.js';
 import { unblock } from '#/providers/firefly/endpoint/unblock.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

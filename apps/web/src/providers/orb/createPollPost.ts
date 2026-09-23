@@ -1,7 +1,7 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import dayjs from 'dayjs';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
 import { getPostByTxHashWithPolling } from '#/providers/lens/getPostByTxHashWithPolling.js';
 import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';

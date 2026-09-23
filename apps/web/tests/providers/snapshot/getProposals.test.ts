@@ -5,7 +5,7 @@ const { get } = vi.hoisted(() => ({ get: vi.fn() }));
 vi.mock('@dimensiondev/workers-client', () => ({
     snapshotWorker: { snapshot: { proposals: { $get: get } } },
 }));
-vi.mock('#/helpers/resolveResponseData.js', () => ({ resolveResponseData: () => [] }));
+vi.mock('@dimensiondev/utils/resolveResponseData', () => ({ resolveResponseData: () => [] }));
 
 import { getProposals } from '#/providers/snapshot/getProposals.js';
 

@@ -1,9 +1,9 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { sortBy } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { TokenPriceStatsOptions, TokenPriceStatsResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

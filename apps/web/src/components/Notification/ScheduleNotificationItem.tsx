@@ -4,6 +4,7 @@ import { useRouter } from '@bprogress/next';
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import ScheduleIcon from '@dimensiondev/assets/schedule.svg';
 import { SORTED_SCHEDULE_POST_SOURCES } from '@dimensiondev/constants/computed';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -13,7 +14,6 @@ import { useCallback } from 'react';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { PostMediaType, type ScheduleNotification, ScheduleTaskStatus } from '#/providers/types/Firefly.js';
 

@@ -1,10 +1,10 @@
 import type { Locale } from '@dimensiondev/enums';
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { cache } from 'react';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import {
     formatOpinionEvent,
     formatPolymarketEvent,

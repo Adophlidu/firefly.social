@@ -1,7 +1,7 @@
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
 import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
 import type { BetsEventDataForUI } from '#/types/prediction.js';

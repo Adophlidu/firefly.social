@@ -1,8 +1,8 @@
 import type { Locale } from '@dimensiondev/enums';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { PolymarketPositionV2Data, Response } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

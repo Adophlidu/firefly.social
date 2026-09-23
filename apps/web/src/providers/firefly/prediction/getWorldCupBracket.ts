@@ -1,9 +1,9 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { normalizeFifaBracketDto } from '#/helpers/prediction/category/bracket/normalizeFifaBracketDto.js';
 import type { FifaBracketData } from '#/helpers/prediction/category/bracket/types.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import type { FifaBracketDataDto, Response } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 

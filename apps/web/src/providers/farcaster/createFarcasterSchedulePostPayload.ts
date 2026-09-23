@@ -1,4 +1,5 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
+import { isYouTubeUrl } from '@dimensiondev/utils/isYouTubeUrl';
 import { sortBy, toInteger } from 'lodash-es';
 
 import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '#/constants/limitation.js';
@@ -7,7 +8,6 @@ import { readChars } from '#/helpers/chars.js';
 import { dedupeFarcasterEmbeds } from '#/helpers/dedupeFarcasterEmbeds.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
-import { isYouTubeUrl } from '#/helpers/isYouTubeUrl.js';
 import { createS3MediaObject, resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { assertLoggedIn } from '#/providers/base/assertLoggedIn.js';

@@ -1,4 +1,5 @@
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
+
 import { Fetch } from '#/lib/Fetch.js';
 import type {
     GetPrivyUserResponse,

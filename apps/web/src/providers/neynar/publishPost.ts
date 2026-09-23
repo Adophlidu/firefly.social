@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import { isYouTubeUrl } from '@dimensiondev/utils/isYouTubeUrl';
 import { fixUrlProtocol } from '@dimensiondev/utils/parseUrl';
 import { sortBy, toInteger } from 'lodash-es';
 import { toHex } from 'viem';
@@ -8,7 +9,6 @@ import { MessageType } from '#/constants/farcaster.js';
 import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '#/constants/limitation.js';
 import { URL_REGEX } from '#/constants/regexp.js';
 import { dedupeFarcasterEmbeds } from '#/helpers/dedupeFarcasterEmbeds.js';
-import { isYouTubeUrl } from '#/helpers/isYouTubeUrl.js';
 import { farcasterPostIdToHash } from '#/providers/farcaster/farcasterPostIdToHash.js';
 import { getAllMentionsForFarcaster } from '#/providers/farcaster/getAllMentionsForFarcaster.js';
 import { publishMessage } from '#/providers/firefly/farcaster-hub-v3/publishMessage.js';

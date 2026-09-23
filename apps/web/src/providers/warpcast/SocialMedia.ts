@@ -9,11 +9,11 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { formatFarcasterChannelFromWarpcast } from '#/providers/farcaster/formatFarcasterChannelFromWarpcast.js';
 import { getFarcasterAuthToken } from '#/providers/farcaster/getFarcasterAuthToken.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';

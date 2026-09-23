@@ -1,8 +1,8 @@
 import { anySignal } from '@dimensiondev/utils/anySignal';
 import { requestIdleCallbackAsync } from '@dimensiondev/utils/requestIdleCallbackAsync';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { BaseLoader } from '#/providers/base/Loader.js';
 import type { ResponseJson } from '#/types/utility.js';
 

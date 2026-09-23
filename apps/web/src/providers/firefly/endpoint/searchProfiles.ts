@@ -5,10 +5,10 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { getProfilesByIds } from '#/providers/firefly/endpoint/getProfilesByIds.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { SearchProfileResponse } from '#/providers/types/Firefly.js';

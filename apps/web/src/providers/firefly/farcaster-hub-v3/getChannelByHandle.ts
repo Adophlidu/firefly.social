@@ -1,7 +1,7 @@
 import { NotFoundError } from '@dimensiondev/utils/error';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatBriefChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
 import { normalizeChannelBrief } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

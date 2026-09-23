@@ -5,12 +5,12 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { lensWorker } from '@dimensiondev/workers-client';
 import type { TrendingClubsResponse } from '@dimensiondev/workers-lens';
 import { compact } from 'lodash-es';
 
-import { resolveResponseData } from '#/helpers/resolveResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
 import { formatChannelFromOrb } from '#/providers/lens/formatChannelFromOrb.js';

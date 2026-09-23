@@ -3,7 +3,7 @@ import type { Context } from 'hono';
 
 import { FIREFLY_SOCIAL_ROOT_URL } from '#/constants/metadata.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveResponseDataRpc } from '#/helpers/resolveResponseData.js';
+import { resolveResponseDataRpc } from '#/helpers/resolveResponseDataRpc.js';
 import { urlcat } from '#/helpers/urlcat.js';
 import type { ResponseJsonRpc } from '#/types/firefly.js';
 

@@ -1,12 +1,12 @@
 import { NOT_DEPEND_SECRET } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { NotAllowedError, UnreachableError } from '@dimensiondev/utils/error';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { FireflyAlreadyBoundError, FireflyBindTimeoutError } from '#/constants/error.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { getPdsServiceHostFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
 import type { BskySession } from '#/providers/bsky/Session.js';
 import { patchFarcasterSessionRequired } from '#/providers/farcaster/patchFarcasterSessionRequired.js';

@@ -10,7 +10,7 @@ const { fetch, holder, urlcat } = vi.hoisted(() => ({
 vi.mock('urlcat', () => ({ default: urlcat }));
 vi.mock('#/providers/farcaster/SessionHolder.js', () => ({ farcasterSessionHolder: holder }));
 vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: { fetch } }));
-vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({
+vi.mock('@dimensiondev/utils/resolveFireflyResponseData', () => ({
     resolveFireflyResponseData: () => ({ casts: [], cursor: null }),
 }));
 vi.mock('#/providers/farcaster/formatFarcasterPostFromFirefly.js', () => ({

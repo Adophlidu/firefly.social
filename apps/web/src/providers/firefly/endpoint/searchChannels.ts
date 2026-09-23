@@ -5,10 +5,10 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatBriefChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
 import { normalizeChannelBrief } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import type { SearchChannelsResponse } from '#/providers/types/Firefly.js';

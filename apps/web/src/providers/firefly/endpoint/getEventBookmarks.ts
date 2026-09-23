@@ -1,10 +1,10 @@
 import { BookmarkType, FireflyPlatform } from '@dimensiondev/enums';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { BookmarkResponse, PolymarketEventListData } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';

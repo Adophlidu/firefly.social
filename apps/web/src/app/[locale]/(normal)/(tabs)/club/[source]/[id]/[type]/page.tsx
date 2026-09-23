@@ -1,6 +1,7 @@
 import type { ChannelTabType, SocialSourceInURL } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps, SearchProps } from '@dimensiondev/types';
+import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation.js';
@@ -8,7 +9,6 @@ import { notFound } from 'next/navigation.js';
 import { ChannelContentList } from '#/components/Channel/ChannelContentList.js';
 import { ChannelProvider } from '#/components/Channel/ChannelProvider.js';
 import { NoSSR } from '#/components/NoSSR.js';
-import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { getChannelPageData } from '#/providers/firefly/metadata/getChannelPageData.js';
 import { getChannelPageMetadata } from '#/providers/firefly/metadata/getChannelPageMetadata.js';
 

@@ -1,7 +1,7 @@
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { getTopHolders } from '#/providers/prediction/polymarket/getTopHolders.js';
 import type { OpinionHolder, Response } from '#/providers/types/Firefly.js';

@@ -1,6 +1,6 @@
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatFarcasterProfileFromFirefly } from '#/providers/farcaster/formatFarcasterProfileFromFirefly.js';
 import { getFarcasterFriendship } from '#/providers/firefly/farcaster-hub-v3/getFarcasterFriendship.js';
 import { normalizeUser } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';

@@ -1,10 +1,10 @@
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
+import { resolveSocialSource, resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { resolveHandle } from '@dimensiondev/workers-bsky/identity/resolveHandle.js';
 import { fetchFireflyEndpointRpc } from '@dimensiondev/workers-shared/helpers/fetchFireflyEndpointRpc.js';
 import { fetchFireflyRpc } from '@dimensiondev/workers-shared/helpers/fetchFireflyRpc.js';
-import { resolveSocialSource, resolveSocialSourceInUrl } from '@dimensiondev/workers-shared/helpers/resolveSource.js';
 import type { FireflyPost } from '@dimensiondev/workers-shared/types/firefly.js';
 import type { Context } from 'hono';
 

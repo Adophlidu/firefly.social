@@ -1,7 +1,7 @@
 import { envs } from '@dimensiondev/envs/wallet';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import type { GeoblockResponse, GeoblockResponseWrapper } from '#/providers/types/Firefly.js';
 
 export async function getGeoblock(): Promise<GeoblockResponse> {

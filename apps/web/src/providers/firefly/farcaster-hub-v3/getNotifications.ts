@@ -5,12 +5,12 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
 import { formatFireflyNotification } from '#/helpers/formatFireflyNotification.js';
-import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import { normalizeCast, normalizeUser } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
