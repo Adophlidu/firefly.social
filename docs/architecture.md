@@ -23,6 +23,7 @@ Layer 1 (base + Layer 0):
   @dimensiondev/envs           — per-app entries: envs/web, envs/wallet, envs/dm, envs/hotpot
   @dimensiondev/exception-tracker
   @dimensiondev/hooks
+  @dimensiondev/i18n           — Lingui bootstrap (instances, activation, catalog loading)
   @dimensiondev/iframe-bridge
   @dimensiondev/markup         — content token model + parsers
   @dimensiondev/native-bridge

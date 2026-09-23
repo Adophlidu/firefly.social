@@ -45,6 +45,7 @@
         { "path": "../../packages/envs" },
         { "path": "../../packages/exception-tracker" },
         { "path": "../../packages/hooks" },
+        { "path": "../../packages/i18n" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/markup" },
         { "path": "../../packages/md5" },

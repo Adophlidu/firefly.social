@@ -26,6 +26,7 @@
         "@dimensiondev/design": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/hooks": "workspace:^",
+        "@dimensiondev/i18n": "workspace:^",
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",

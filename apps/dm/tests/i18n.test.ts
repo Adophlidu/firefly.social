@@ -1,7 +1,8 @@
 import { Locale } from '@dimensiondev/enums';
+import { resolveLanguageLocale } from '@dimensiondev/utils/resolveLanguageLocale';
 import { describe, expect, it } from 'vitest';
 
-import { resolveLanguageLocale, resolveLocale } from '#/i18n/core.js';
+import { resolveLocale } from '#/i18n/core.js';
 
 describe('resolveLanguageLocale', () => {
     it('narrows a regional browser tag to a supported catalog', () => {

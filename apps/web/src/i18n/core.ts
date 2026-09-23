@@ -6,8 +6,9 @@
  * statically should import '#/i18n/server.js' instead.
  */
 import { Locale } from '@dimensiondev/enums';
+import { activateI18n as activateCoreI18n } from '@dimensiondev/i18n/activateI18n';
 import { getDayjsLocaleName } from '@dimensiondev/utils/dayjsLocale';
-import { type I18n, i18n as i18nCore, type Messages, setupI18n } from '@lingui/core';
+import type { I18n } from '@lingui/core';
 import { setI18n } from '@lingui/react/server';
 import dayjs from 'dayjs';
 
@@ -28,25 +29,12 @@ export function resolveLocale(locale: Locale, fallback?: () => Locale): Locale {
     return fallback ? fallback() : Locale.en;
 }
 
-export function createI18nInstance(locale: Locale, messages: Messages): I18n {
-    return setupI18n({
-        // `locales` is the Intl fallback chain for this locale, not the supported-locales list.
-        locale,
-        locales: [locale],
-        messages: { [locale]: messages },
-    });
-}
-
 export function activateI18n(locale: Locale, i18n: I18n): I18n {
     // Activate the global @lingui/core singleton so that core macros
     // (t`...` / msg`...` from @lingui/core/macro, which compile to i18nCore._())
     // resolve during SSR/ISR and in the browser. The RSC layer
     // (<Trans>/msg from @lingui/react) stays request-correct via setI18n()/React.cache().
-    i18nCore.loadAndActivate({
-        locale,
-        locales: [locale],
-        messages: i18n.messages,
-    });
+    activateCoreI18n(locale, i18n);
 
     setI18n(i18n as unknown as Parameters<typeof setI18n>[0]);
     dayjs.locale(getDayjsLocaleName(locale));

@@ -23,6 +23,7 @@
         "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/envs": "workspace:^",
+        "@dimensiondev/i18n": "workspace:^",
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/native-bridge": "workspace:^",
         "@dimensiondev/utils": "workspace:^",

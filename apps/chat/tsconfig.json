@@ -26,6 +26,7 @@
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },
         { "path": "../../packages/hooks" },
+        { "path": "../../packages/i18n" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/ui" },
         { "path": "../../packages/utils" }

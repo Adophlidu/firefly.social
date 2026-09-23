@@ -6,9 +6,11 @@
  * active locale.
  */
 import { Locale } from '@dimensiondev/enums';
+import { activateI18n } from '@dimensiondev/i18n/activateI18n';
+import { createI18nInstances } from '@dimensiondev/i18n/createI18nInstances';
+import { resolveLocale } from '@dimensiondev/i18n/resolveLocale';
 import type { I18n, Messages } from '@lingui/core';
 
-import { activateI18n, createI18nInstance, resolveLocale } from '#/i18n/core.js';
 import { messages as en } from '#/locales/en/messages.js';
 import { messages as es } from '#/locales/es/messages.js';
 import { messages as ja } from '#/locales/ja/messages.js';
@@ -25,9 +27,7 @@ const messages: Record<Locale, Messages> = {
     [Locale.zhHant]: zhHant,
 };
 
-const allLocales: Record<string, I18n> = Object.fromEntries(
-    (Object.keys(messages) as Locale[]).map((locale) => [locale, createI18nInstance(locale, messages[locale])]),
-);
+const allLocales = createI18nInstances(messages);
 
 export function setupAndActiveI18n(locale_: string): I18n {
     const locale = resolveLocale(locale_);

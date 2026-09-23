@@ -39,6 +39,7 @@
         "@dimensiondev/envs": "workspace:^",
         "@dimensiondev/exception-tracker": "workspace:^",
         "@dimensiondev/hooks": "workspace:^",
+        "@dimensiondev/i18n": "workspace:^",
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/kline-core": "^1.3.3",
         "@dimensiondev/kline-hyperliquid": "^1.3.3",

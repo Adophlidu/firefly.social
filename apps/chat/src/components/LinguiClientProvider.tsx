@@ -1,35 +1,25 @@
 'use client';
 
 import { Locale } from '@dimensiondev/enums';
+import { activateI18n } from '@dimensiondev/i18n/activateI18n';
+import { createCatalogLoader } from '@dimensiondev/i18n/createCatalogLoader';
+import { resolveLocale } from '@dimensiondev/i18n/resolveLocale';
 import { normalizeLocale, readLocaleFromCookie } from '@dimensiondev/utils/readCookie';
-import type { I18n, Messages } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { type PropsWithChildren, use } from 'react';
-
-import { activateI18n, createI18nInstance, resolveLocale } from '#/i18n/core.js';
 
 type LinguiClientProviderProps = PropsWithChildren<{ locale: string }>;
 
 // Static specifiers keep each catalog in its own lazily-loaded chunk, so the
 // client bundle ships only the active locale instead of all six.
-const catalogLoaders: Record<Locale, () => Promise<{ messages: Messages }>> = {
+const loadI18nInstance = createCatalogLoader({
     [Locale.en]: () => import('#/locales/en/messages.js'),
     [Locale.es]: () => import('#/locales/es/messages.js'),
     [Locale.ja]: () => import('#/locales/ja/messages.js'),
     [Locale.ko]: () => import('#/locales/ko/messages.js'),
     [Locale.zhHans]: () => import('#/locales/zh-Hans/messages.js'),
     [Locale.zhHant]: () => import('#/locales/zh-Hant/messages.js'),
-};
-
-const i18nInstances = new Map<Locale, Promise<I18n>>();
-
-function loadI18nInstance(locale: Locale): Promise<I18n> {
-    const cached = i18nInstances.get(locale);
-    if (cached) return cached;
-    const instance = catalogLoaders[locale]().then((catalog) => createI18nInstance(locale, catalog.messages));
-    i18nInstances.set(locale, instance);
-    return instance;
-}
+});
 
 function getLocaleFromClientCookie(): Locale | null {
     return normalizeLocale(readLocaleFromCookie(document.cookie)) ?? null;

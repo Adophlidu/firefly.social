@@ -1,0 +1,31 @@
+{
+    "name": "@dimensiondev/i18n",
+    "imports": {
+        "#/*": "./src/*"
+    },
+    "version": "0.1.0",
+    "description": "Lingui bootstrap shared by Firefly's apps: instance creation, activation, catalog loading",
+    "type": "module",
+    "private": true,
+    "exports": {
+        "./*": {
+            "types": "./src/*.ts",
+            "import": "./src/*.ts"
+        }
+    },
+    "scripts": {
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@dimensiondev/enums": "workspace:^",
+        "@dimensiondev/utils": "workspace:^"
+    },
+    "devDependencies": {
+        "@lingui/core": "^5.9.5",
+        "vitest": "^4.1.11"
+    },
+    "peerDependencies": {
+        "@lingui/core": "^5.0.0"
+    }
+}

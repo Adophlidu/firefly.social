@@ -1,44 +1,31 @@
 'use client';
 
 import { Locale } from '@dimensiondev/enums';
+import { createCatalogLoader } from '@dimensiondev/i18n/createCatalogLoader';
+import { resolveLocale } from '@dimensiondev/i18n/resolveLocale';
 import { bom } from '@dimensiondev/utils/bom';
 import { normalizeLocale, readLocaleFromCookie } from '@dimensiondev/utils/readCookie';
-import type { I18n, Messages } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { isServer } from '@tanstack/react-query';
 import { type PropsWithChildren, use } from 'react';
 
-import { activateI18n, createI18nInstance } from '#/i18n/core.js';
+import { activateI18n } from '#/i18n/core.js';
 
 type LinguiClientProviderProps = PropsWithChildren<{ locale?: string }>;
 
 // Static specifiers keep each catalog in its own lazily-loaded chunk, so the
 // client bundle ships only the active locale instead of all six (~30KB gzip each).
-const catalogLoaders: Record<Locale, () => Promise<{ messages: Messages }>> = {
+const loadI18nInstance = createCatalogLoader({
     [Locale.en]: () => import('#/locales/en/messages.js'),
     [Locale.es]: () => import('#/locales/es/messages.js'),
     [Locale.ja]: () => import('#/locales/ja/messages.js'),
     [Locale.ko]: () => import('#/locales/ko/messages.js'),
     [Locale.zhHans]: () => import('#/locales/zh-Hans/messages.js'),
     [Locale.zhHant]: () => import('#/locales/zh-Hant/messages.js'),
-};
-
-const i18nInstances = new Map<Locale, Promise<I18n>>();
-
-function loadI18nInstance(locale: Locale): Promise<I18n> {
-    const cached = i18nInstances.get(locale);
-    if (cached) return cached;
-    const instance = catalogLoaders[locale]().then((catalog) => createI18nInstance(locale, catalog.messages));
-    i18nInstances.set(locale, instance);
-    return instance;
-}
+});
 
 function getLocaleFromClientCookie(): Locale | null {
     return normalizeLocale(readLocaleFromCookie(bom.document?.cookie ?? '')) ?? null;
-}
-
-function resolveLocale(locale?: string): Locale {
-    return normalizeLocale(locale) ?? Locale.en;
 }
 
 export function LinguiClientProvider({ locale, children }: LinguiClientProviderProps) {

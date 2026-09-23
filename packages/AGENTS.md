@@ -1,9 +1,9 @@
 # packages/
 
-22 `@dimensiondev/*` workspace packages in a layer hierarchy enforced by ESLint. `docs/architecture.md` has the layer map, the rule and the steps for adding a package; the root `AGENTS.md` rules apply.
+23 `@dimensiondev/*` workspace packages in a layer hierarchy enforced by ESLint. `docs/architecture.md` has the layer map, the rule and the steps for adding a package; the root `AGENTS.md` rules apply.
 
-- Build: `tsdown` per package (`pnpm --filter @dimensiondev/<name> build`), all at once with `pnpm packages:build`; `assets`, `client-tools` and `design` ship source and have no build step. Package `exports` point at `dist/`, so workers and anything outside Vite/Next need the built output.
-- Tests: `packages/<name>/test/` with a local `vitest.config.ts` (exception-tracker, markup, orb-chat, singleton-modal, ui, utils today; `auth` keeps its test next to the source); `pnpm --filter @dimensiondev/<name> test`.
+- Build: `tsdown` per package (`pnpm --filter @dimensiondev/<name> build`), all at once with `pnpm packages:build`; `assets`, `client-tools`, `design` and `i18n` ship source and have no build step. Package `exports` point at `dist/`, so workers and anything outside Vite/Next need the built output.
+- Tests: `packages/<name>/test/` with a local `vitest.config.ts` (exception-tracker, i18n, markup, orb-chat, singleton-modal, ui, utils today; `auth` keeps its test next to the source); `pnpm --filter @dimensiondev/<name> test`.
 - Imports inside a package use `#/` like the apps. A package never imports from `apps/*` or `workers/*`.
 - `enums` is the base tier everyone imports; Layer 0 packages import only `enums`; Layer 1 packages import base + Layer 0; Layer 1.5 (`ui`, `auth`, `miniapps`, `web3`) may import everything below and each other, and only apps and other Layer 1.5 packages depend on them. `ui` is the only package with React components and Tailwind, and only the Tailwind apps import it (ADR 0005, 0010).
 - `packages/ui` is the home for components shared by more than one app (ADR 0004): extract there instead of copying between apps, and keep it free of app-specific state and routing.

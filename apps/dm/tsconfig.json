@@ -26,6 +26,7 @@
         { "path": "../../packages/enums" },
         { "path": "../../packages/envs" },
         { "path": "../../packages/hooks" },
+        { "path": "../../packages/i18n" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/orb-chat" },
         { "path": "../../packages/ui" },
