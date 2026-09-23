@@ -14,6 +14,7 @@ import { HideComments } from '#/components/HideComments.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { OrbPostBodyFooter } from '#/components/Posts/OrbPostBodyFooter.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { hasNotFoundError } from '#/helpers/hasNotFoundError.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { enrichPostWithFireflyArticle } from '#/services/getPostById.js';
@@ -41,7 +42,14 @@ export const CommentList = memo<CommentListProps>(function CommentList({
             if (!postId) return createPageable<Post>(EMPTY_LIST, createIndicator());
 
             const provider = resolveSocialMediaProvider(source, resolveProviderOptions(source, pageParam));
-            const comments = await provider.getCommentsById(postId, createIndicator(undefined, pageParam));
+            const comments = await provider
+                .getCommentsById(postId, createIndicator(undefined, pageParam))
+                .catch((error: unknown) => {
+                    // A deleted parent post is an expected state, not a failure: settle
+                    // on an empty terminal page instead of crashing the boundary.
+                    if (hasNotFoundError(error)) return createPageable<Post>(EMPTY_LIST, createIndicator());
+                    throw error;
+                });
 
             if (source === Source.Bsky) {
                 const enrichedData = await Promise.all(comments.data.map(enrichPostWithFireflyArticle));
