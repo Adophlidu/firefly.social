@@ -1,4 +1,5 @@
-import type { TokenAsset } from '#/providers/types/Firefly.js';
+import type { TokenAsset } from '@dimensiondev/types/firefly';
+
 import type { ERC20Token } from '#/store/customToken.js';
 
 /**

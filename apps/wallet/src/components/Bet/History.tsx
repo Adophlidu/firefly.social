@@ -7,6 +7,7 @@ import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import type { PolymarketV2PositionSortBy } from '@dimensiondev/types/firefly';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
@@ -61,7 +62,6 @@ import {
     type PolymarketClaimV2Item,
     type PolymarketPosition,
     type PolymarketRewardType,
-    type PolymarketV2PositionSortBy,
 } from '#/providers/types/Firefly.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';

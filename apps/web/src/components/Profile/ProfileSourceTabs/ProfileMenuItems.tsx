@@ -3,6 +3,7 @@ import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMount } from '@dimensiondev/hooks/useMount';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
@@ -20,7 +21,6 @@ import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
 import { captureProfileAccountClickSimple } from '#/providers/telemetry/captureProfileAccountEvent.js';
 import { captureProfileChangeAccountClick } from '#/providers/telemetry/captureProfileActionEvent.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProfile; identity: FireflyIdentity }) {
     const pathname = usePathname();

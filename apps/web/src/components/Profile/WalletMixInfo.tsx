@@ -5,6 +5,7 @@ import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
@@ -24,7 +25,6 @@ import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfil
 import { isMPCWallet, isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
 import { getUserTotalBalance } from '#/providers/debank/getUserTotalBalance.js';
 import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
-import type { FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 interface Props {
     profiles?: FireflyProfile[];

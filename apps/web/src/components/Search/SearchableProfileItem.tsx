@@ -1,6 +1,7 @@
 import WalletIcon from '@dimensiondev/assets/wallet-circle.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
+import type { Profile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
@@ -17,7 +18,6 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
-import type { Profile } from '#/providers/types/Firefly.js';
 
 interface CrossProfileItemProps extends HTMLProps<HTMLAnchorElement> {
     profile: Profile;

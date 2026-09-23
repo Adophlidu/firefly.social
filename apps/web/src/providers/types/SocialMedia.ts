@@ -12,18 +12,17 @@ import type {
     SessionType,
     SocialSource,
 } from '@dimensiondev/enums';
+import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import type { MetadataAttribute } from '@lens-protocol/client';
 
 import type { Account } from '#/providers/types/Account.js';
 import type {
-    FireflyIdentity,
     NotificationSettings,
     PolymarketRewardNotification,
     ScheduleNotification,
     TipsNotification,
     UnifiedNotification,
-    WalletProfile,
 } from '#/providers/types/Firefly.js';
 import type { Poll } from '#/providers/types/Poll.js';
 import type { Session } from '#/providers/types/Session.js';

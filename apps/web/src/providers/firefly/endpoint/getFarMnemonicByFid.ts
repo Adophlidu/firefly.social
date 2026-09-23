@@ -1,9 +1,9 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { FireflyFidNotRegisteredError } from '#/constants/error.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { Response } from '#/providers/types/Firefly.js';
 
 export async function getFarMnemonicByFid(fid: string) {
     try {

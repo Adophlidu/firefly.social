@@ -3,6 +3,13 @@
 import SettingIcon from '@dimensiondev/assets/setting.svg';
 import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
+import type {
+    FireflyAccountProfile,
+    FireflyIdentity,
+    FireflyProfile,
+    WalletProfile,
+    WalletProfiles,
+} from '@dimensiondev/types/firefly';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
@@ -32,13 +39,6 @@ import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
-import type {
-    FireflyAccountProfile,
-    FireflyIdentity,
-    FireflyProfile,
-    WalletProfile,
-    WalletProfiles,
-} from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const PROFILE_ACTION_ID = 'profile-action';

@@ -1,5 +1,6 @@
 import type { NetworkType, ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { t } from '@lingui/core/macro';
@@ -24,7 +25,6 @@ import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.j
 import { filterAndSortWalletProfiles, isFireflyVerified } from '#/helpers/sortWalletProfiles.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/getAllPlatformProfileFromFirefly.js';
-import type { FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 export function ChooseRecipientView() {
     const { setValue, control } = useFormContext<FormValues>();

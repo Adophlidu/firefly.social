@@ -1,7 +1,7 @@
 import { AttachmentType, Source, STATUS } from '@dimensiondev/enums';
+import type { FireflyProfile } from '@dimensiondev/types/firefly';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import type { FireflyProfile } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const {

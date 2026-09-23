@@ -1,10 +1,10 @@
 import type { ProfilePageSource, SocialSource } from '@dimensiondev/enums';
 import { Source, WalletProfileDataSource } from '@dimensiondev/enums';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { useCallback } from 'react';
 
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 export function useSortFireflyProfiles() {
     const profileAll = useCurrentProfilesAll();

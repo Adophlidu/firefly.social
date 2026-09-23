@@ -1,13 +1,12 @@
 /// @vitest-environment jsdom
+import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { renderHook, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useCustomFungibleTokens } from '#/hooks/useCustomFungibleTokens.js';
 import { useEvmTokens } from '#/hooks/useEvmTokens.js';
 import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
-import type { TokenAsset } from '#/providers/types/Firefly.js';
 
 vi.mock('#/providers/firefly/endpoint/getMultiChainTokenList.js', () => ({
     getMultiChainTokenList: vi.fn(),

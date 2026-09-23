@@ -10,6 +10,7 @@ import type {
     IframeBridgeMethod,
     IframeBridgeRequestArguments,
 } from '@dimensiondev/iframe-bridge';
+import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
 import { t } from '@lingui/core/macro';
 import { compact, first, uniqBy } from 'lodash-es';
 
@@ -34,7 +35,6 @@ import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import { getAllPlatformProfileByIdentity } from '#/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
 import { refreshActiveLensSession } from '#/providers/orb/chat/client.js';
-import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 import type { Attachment, Profile, Provider } from '#/providers/types/SocialMedia.js';
 
 /**

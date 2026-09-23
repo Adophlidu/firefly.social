@@ -1,9 +1,9 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 export function resolveFireflyProfiles(
     profileIdentity: FireflyIdentity,

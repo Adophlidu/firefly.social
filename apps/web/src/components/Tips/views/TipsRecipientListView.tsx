@@ -3,6 +3,7 @@
 import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
 import WarnIcon from '@dimensiondev/assets/warning-circle.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -13,7 +14,7 @@ import { AddressLink } from '#/components/Tips/AddressLink.js';
 import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
 import { captureTipsSwitchWalletEvent } from '#/providers/telemetry/captureTipsEvent.js';
-import type { FireflyTipsProfile, WalletProfile } from '#/providers/types/Firefly.js';
+import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
 export function TipsRecipientListView() {

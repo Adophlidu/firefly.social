@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
+import type { Profile } from '@dimensiondev/types/firefly';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -18,7 +19,6 @@ import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { EditCrossAtModalRefType } from '#/modals/EditCrossAtModal/refs.js';
 import { captureComposeCrossAtEvent } from '#/providers/telemetry/captureComposeEvent.js';
-import type { Profile } from '#/providers/types/Firefly.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
 interface Props {

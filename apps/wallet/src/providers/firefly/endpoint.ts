@@ -1,4 +1,16 @@
 import { Locale, type PredictionPlatform, type SocialSource } from '@dimensiondev/enums';
+import type {
+    PlatformIdentityKey,
+    PolymarketOrderBookData,
+    PolymarketProfileBalance,
+    PolymarketV2PositionSortBy,
+    PolymarketV2PositionSortDirection,
+    Response,
+    SearchProfileResponse,
+    TokenAsset,
+    WalletProfileResponse,
+    WalletProfiles,
+} from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
@@ -24,33 +36,23 @@ import {
     type GetPolymarketHistoryResponse,
     type GetPolymarketToWinAmountResponse,
     type GetPolymarketV2PositionsResponse,
-    type PlatformIdentityKey,
     type PolymarketAccount,
     type PolymarketActivityResponse,
     type PolymarketBatchClaimV2Body,
     type PolymarketClaimV2Response,
     type PolymarketDepositAddressesResponse,
     type PolymarketEvent,
-    type PolymarketOrderBookData,
-    type PolymarketProfileBalance,
     type PolymarketProfileListResponse,
     type PolymarketProfilePnLResponse,
     type PolymarketProfileResponse,
     type PolymarketUpgradeResponse,
     type PolymarketUpgradeTaskResponse,
-    type PolymarketV2PositionSortBy,
-    type PolymarketV2PositionSortDirection,
     type PolymarketWithdrawResponse,
     type PreviewPolymarketWithdrawResponse,
-    type Response,
-    type SearchProfileResponse,
     type SearchTokenInfosResponse,
     type SearchTokenResponse,
-    type TokenAsset,
     type WalletHistoryTransactionsResponse,
     type WalletProfileInfoListResponse,
-    type WalletProfileResponse,
-    type WalletProfiles,
     type WithdrawSupportedTokensResponse,
 } from '#/providers/types/Firefly.js';
 import type { FreeGasRequestBody, FreeGasResponse } from '#/providers/types/FreeGas.js';

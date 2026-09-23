@@ -8,6 +8,7 @@ import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import ScanIcon from '@dimensiondev/assets/scan.svg';
 import { PageRoute, PasswordWorkflow, SessionType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { FireflyAccountProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -30,7 +31,7 @@ import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
 import { getMetricsStatus } from '#/providers/firefly/metrics/getMetricsStatus.js';
 import { captureEditProfileClickEvent } from '#/providers/telemetry/captureProfileActionEvent.js';
 import { captureMultiDeviceLoginClickEvent } from '#/providers/telemetry/captureSyncTokenEvent.js';
-import type { AllConnections, FireflyAccountProfile } from '#/providers/types/Firefly.js';
+import type { AllConnections } from '#/providers/types/Firefly.js';
 import { mergeMetrics } from '#/services/metrics.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 

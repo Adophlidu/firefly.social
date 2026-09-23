@@ -1,4 +1,5 @@
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { type Draft, produce } from 'immer';
 
@@ -10,7 +11,6 @@ import { patchTransactionsQuery } from '#/helpers/patchTransactionsQuery.js';
 import type { FireflyWallet } from '#/providers/firefly/Wallet.js';
 import type { SnapshotActivity } from '#/providers/snapshot/type.js';
 import type { Article } from '#/providers/types/Article.js';
-import type { WalletProfile } from '#/providers/types/Firefly.js';
 import type { ClassType } from '#/types/utility.js';
 
 interface WalletProfilePagesData {

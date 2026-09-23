@@ -1,8 +1,8 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import type { RedPacketSentInfo } from '#/providers/types/FireflyRedPacket.js';
 import { settings } from '#/settings/index.js';
 

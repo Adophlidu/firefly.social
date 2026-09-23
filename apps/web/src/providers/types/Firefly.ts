@@ -11,7 +11,6 @@ import type {
     NotificationType as SocialNotificationType,
     PolymarketBetType,
     PredictionPlatform,
-    RelatedWalletSource,
     S3ConvertStatus,
     SocialSource,
     SocialSourceInURL,
@@ -19,10 +18,21 @@ import type {
     SourceInURL,
     TipsNotificationType,
     TokenPlatformType,
-    WalletProfileDataSource,
     WalletSource,
     WatchType,
 } from '@dimensiondev/enums';
+import type {
+    FarcasterProfile,
+    FireflyIdentity,
+    FireflyProfile,
+    LensV3Profile,
+    Response,
+    TokenAsset,
+    VerifiedSource,
+    WalletProfile,
+    WalletProfileIdentity,
+    WalletProfiles,
+} from '@dimensiondev/types/firefly';
 import type { MediaToken } from '@dimensiondev/workers-s3';
 import type { ReactNode } from 'react';
 import type { Address, Hex } from 'viem';
@@ -106,29 +116,6 @@ export interface User {
     isFollowedBack?: boolean;
     isPowerUser?: boolean;
     isProUser?: boolean;
-}
-
-export interface Profile {
-    platform_id: string;
-    platform: FireflyPlatform;
-    handle: string;
-    name: string;
-    hit: boolean;
-    score: number;
-    avatar?: string;
-    owner?: string;
-    primary?: boolean;
-    // wallet profile
-    resolved_address?: string;
-    primary_address?: string;
-    registrant?: string;
-    wrapped_owner?: string;
-    owner_address?: string;
-    // related social profiles
-    related_profiles?: Profile[];
-    special?: boolean;
-    // firefly account uid
-    uid?: string;
 }
 
 interface UsersData {
@@ -324,12 +311,6 @@ export type FollowingSnapshotActivity = SnapshotActivity & {
     proposal?: SnapshotProposal;
 };
 
-export interface Response<T> {
-    code: number;
-    data?: T;
-    error?: string[];
-}
-
 interface Relationship {
     id: string;
     address: string;
@@ -381,17 +362,6 @@ export type SearchCastsResponse = Response<
           pageSize: string;
       }
 >;
-
-type SearchProfileListItem = Record<
-    SocialSourceInURL | 'eth' | 'solana' | 'ens' | 'account' | 'base.eth' | 'sns' | 'skr',
-    Profile[] | null
->;
-
-export type SearchProfileResponse = Response<{
-    list?: SearchProfileListItem[];
-    cursor: number;
-    size: number;
-}>;
 
 export type NotificationResponse = Response<{ notifications: Notification[]; cursor: string }>;
 
@@ -544,37 +514,6 @@ export type SearchChannelsResponse = Response<{
     size: number;
 }>;
 
-export interface VerifiedSource {
-    source: RelatedWalletSource;
-    provider: string;
-    verifiedText: string;
-}
-
-export interface WalletProfileIdentity {
-    handle: string;
-    id: string;
-    owner_address: string;
-    expire_time?: number;
-    is_primary?: boolean;
-}
-
-export interface WalletProfile {
-    address: Address;
-    ens?: string[];
-    blockchain: NetworkType;
-    is_connected: boolean;
-    verifiedSources: VerifiedSource[];
-    avatar?: string;
-    primary_ens?: string | null;
-    blocked?: boolean;
-    hacked?: boolean;
-    isDefault?: boolean;
-    dataSource?: WalletProfileDataSource;
-    baseEth?: WalletProfileIdentity[];
-    sns?: WalletProfileIdentity[];
-    seekerId?: WalletProfileIdentity[];
-}
-
 export interface WalletRelation {
     address: Address;
     wallet_type: 'evm' | 'solana';
@@ -592,37 +531,6 @@ export interface WalletRelation {
 
 export type WalletRelationResponse = Response<WalletRelation>;
 
-export interface LensV3Profile {
-    id: string;
-    ownedBy: string;
-    nameSpace: string;
-    localName: string;
-    fullHandle: string;
-    isDefault?: boolean;
-}
-
-export interface FarcasterProfile {
-    avatar: {
-        url: string;
-        verified: boolean;
-    };
-    bio: string;
-    followerCount: number;
-    followingCount: number;
-    fid: number;
-    username: string;
-    display_name: string;
-    isPowerUser: boolean;
-    isProUser?: boolean;
-    raw_data: string;
-    signer_address: string;
-    addresses: string[];
-    id: number;
-    isDefault?: boolean;
-    following?: boolean;
-    followedBy?: boolean;
-}
-
 export interface FireflyFarcasterProfile {
     addresses: Address[];
     followers: number;
@@ -639,61 +547,6 @@ export interface FireflyFarcasterProfile {
 }
 
 export type FireflyFarcasterProfileResponse = Response<FireflyFarcasterProfile>;
-
-interface TwitterProfile {
-    twitter_id: string;
-    handle: string;
-    source: string;
-    provider: string;
-    isDefault?: boolean;
-}
-
-interface BskyProfile {
-    did: string;
-    handle?: string;
-    isDefault?: boolean;
-}
-
-export interface FireflyAccountProfile {
-    displayName: string | null;
-    avatar: string | null;
-    uid: string;
-}
-
-export interface WalletProfiles {
-    walletProfiles: WalletProfile[];
-    solanaWalletProfiles: WalletProfile[];
-    lensProfilesV3: LensV3Profile[];
-    farcasterProfiles: FarcasterProfile[];
-    twitterProfiles: TwitterProfile[];
-    fireflyAccountId?: string;
-    bskyProfiles: BskyProfile[];
-    account?: FireflyAccountProfile;
-}
-
-export type PlatformIdentityKey =
-    | 'twitterId'
-    | 'twitterHandle'
-    | 'walletAddress'
-    | 'lensHandle'
-    | 'farcasterUsername'
-    | 'fid'
-    | 'lensProfileId'
-    | 'ens'
-    | 'solanaAddress'
-    | 'bskyDid'
-    | 'bskyHandle'
-    | 'uid';
-
-export type WalletProfileResponse = Response<WalletProfiles | null>;
-
-export interface FireflyProfile {
-    identity: FireflyIdentity;
-    displayName: string;
-    handle: string;
-    isDefault?: boolean;
-    __origin__: WalletProfile | LensV3Profile | FarcasterProfile | TwitterProfile | BskyProfile | null;
-}
 
 export interface FireflyTipsProfile extends FireflyProfile {
     address: string;
@@ -900,11 +753,6 @@ export interface WalletConnection {
     twitterId: string;
     isDefault?: boolean;
     isConnected?: boolean;
-}
-
-export interface FireflyIdentity {
-    id: string;
-    source: Source;
 }
 
 export type FireflyWalletConnection = WalletConnection & {
@@ -2237,21 +2085,6 @@ interface PrivyWallet {
 
 export type PrivyWalletResponse = Response<PrivyWallet | null>;
 
-export interface TokenAsset {
-    chainIndex: string;
-    name: string;
-    symbol: string;
-    decimals: string;
-    tokenLogoUrl: string;
-    tokenAddress: string;
-    address: string;
-    balance: string;
-    tokenPrice: string;
-    tokenType: string;
-    isRiskToken: boolean;
-    hide?: boolean;
-}
-
 export type GetMultiChainTokenListResponse = Response<Response<{ tokenAssets: TokenAsset[] }>>; // double layers from server response
 
 export type PostByAnonymousRateLimitsResponse = Response<{
@@ -2612,13 +2445,6 @@ export interface PolymarketProfileData {
     win_rate67: string;
     platform_avatar: string;
     platform_name: string;
-}
-
-export interface PolymarketProfileBalance {
-    wallet: string;
-    balance: number;
-    cash_balance: number;
-    position_balance: number;
 }
 
 export interface BetPortfolioItem {
@@ -3013,9 +2839,6 @@ export interface PolymarketTagData {
     isCarousel?: boolean;
 }
 
-export type PolymarketV2PositionSortBy = 'CURRENT' | 'TIMESTAMP' | 'REALIZEDPNL' | 'AVGPRICE' | 'TITLE';
-export type PolymarketV2PositionSortDirection = 'ASC' | 'DESC';
-
 export interface PolymarketPositionV2Data {
     proxyWallet?: string;
     asset?: string;
@@ -3194,24 +3017,6 @@ export interface OpinionPriceHistory {
     }>;
 }
 
-export interface PolymarketOrderBookData {
-    market: string;
-    asset_id: string;
-    timestamp: string;
-    hash: string;
-    bids: Array<{
-        price: string;
-        size: string;
-    }>;
-    asks: Array<{
-        price: string;
-        size: string;
-    }>;
-    min_order_size: string;
-    tick_size: string;
-    neg_risk: boolean;
-}
-
 export interface PolymarketLastPriceData {
     price: string;
     side: string;
@@ -3289,24 +3094,3 @@ export interface UpdateArticleResult {
 }
 
 export type UpdateArticleResponse = Response<UpdateArticleResult>;
-
-export interface GeoblockCountryItem {
-    country_code: string;
-    country_name: string;
-}
-
-export interface GeoblockItem {
-    blocked: boolean;
-    type: 'bets' | 'swap' | 'perps';
-    block_country_list: GeoblockCountryItem[];
-}
-
-export interface GeoblockResponse {
-    ip: string;
-    country: string;
-    city: string;
-    region: string;
-    items: GeoblockItem[];
-}
-
-export type GeoblockResponseWrapper = Response<GeoblockResponse>;

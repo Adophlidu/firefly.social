@@ -3,6 +3,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import type { Profile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -28,7 +29,6 @@ import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import type { Profile } from '#/providers/types/Firefly.js';
 import { searchProfilesByKeyword } from '#/services/searchProfilesByKeyword.js';
 
 const TRIGGERS = ['@'].join('');

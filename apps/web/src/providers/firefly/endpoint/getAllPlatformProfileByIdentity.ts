@@ -1,7 +1,8 @@
+import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
+
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
 import type { FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
-import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 
 export async function getAllPlatformProfileByIdentity(
     identity: FireflyIdentity,

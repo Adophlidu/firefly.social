@@ -1,6 +1,7 @@
 'use client';
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
@@ -24,7 +25,6 @@ import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileCardProps {

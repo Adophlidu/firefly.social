@@ -1,3 +1,9 @@
+import type {
+    PlatformIdentityKey,
+    WalletProfile,
+    WalletProfileResponse,
+    WalletProfiles,
+} from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import urlcat from 'urlcat';
@@ -5,13 +11,7 @@ import urlcat from 'urlcat';
 import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
 import type { FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type {
-    PlatformIdentityKey,
-    WalletProfile,
-    WalletProfileResponse,
-    WalletProfiles,
-    WalletsStatusResponse,
-} from '#/providers/types/Firefly.js';
+import type { WalletsStatusResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 const WALLET_PROFILES_FALLBACK: WalletProfiles = {

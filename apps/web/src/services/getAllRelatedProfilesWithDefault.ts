@@ -1,11 +1,11 @@
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import type { WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { isObject } from 'lodash-es';
 import type { Address } from 'viem';
 
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
-import type { WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 
 function isEmpty(profiles: WalletProfiles) {
     if (!profiles || !isObject(profiles)) return true;

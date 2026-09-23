@@ -1,10 +1,10 @@
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { resolveFireflyAccountId } from '#/helpers/resolveFireflyProfileId.js';
 import { getWalletEventParameters } from '#/providers/telemetry/getWalletEventParameters.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import { EventId, type Events } from '#/providers/types/Telemetry.js';
 
 const resolveFireflyAccountIdCached = memoizePromise(

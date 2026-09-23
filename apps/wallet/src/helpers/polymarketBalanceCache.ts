@@ -1,3 +1,4 @@
+import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import type { QueryClient } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
@@ -5,7 +6,6 @@ import type { Address } from 'viem';
 import { polygon } from 'viem/chains';
 
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
-import type { TokenAsset } from '#/providers/types/Firefly.js';
 
 function getPolymarketBalanceQueryKey(proxyAddress: Address) {
     return ['multi-chain-token', proxyAddress.toLowerCase(), polygon.id] as const;

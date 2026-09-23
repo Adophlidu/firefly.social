@@ -1,11 +1,11 @@
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { UnreachableError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { logger } from '#/libs/Logger.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { ProfileLike } from '#/providers/types/SocialMedia.js';
 
 export function resolveFireflyProfileId(profile: ProfileLike | null) {

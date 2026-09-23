@@ -1,12 +1,12 @@
 import { SITE_DESCRIPTION } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import type { FireflyAccountProfile } from '@dimensiondev/types/firefly';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
-import type { FireflyAccountProfile } from '#/providers/types/Firefly.js';
 
 export function createFireflyProfileMetadataFromAccount(
     account: FireflyAccountProfile,

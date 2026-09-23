@@ -3,6 +3,7 @@
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -22,7 +23,6 @@ import { useEnsName } from '#/hooks/useEnsName.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { captureMuteEvent } from '#/providers/telemetry/captureMuteEvent.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { muteProfileEverywhere } from '#/services/muteProfileEverywhere.js';

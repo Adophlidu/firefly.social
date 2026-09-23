@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NEYNAR_URL } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
 import { SessionType } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
@@ -18,7 +19,7 @@ import { publishPost } from '#/providers/neynar/publishPost.js';
 import { quotePost } from '#/providers/neynar/quotePost.js';
 import { searchProfiles } from '#/providers/neynar/searchProfiles.js';
 import type { Account } from '#/providers/types/Account.js';
-import type { Channel as FireflyChannel, NotificationSettings, WalletProfile } from '#/providers/types/Firefly.js';
+import type { Channel as FireflyChannel, NotificationSettings } from '#/providers/types/Firefly.js';
 import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,

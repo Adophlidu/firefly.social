@@ -1,4 +1,5 @@
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { createBatcher } from '@dimensiondev/utils/createBatcher';
 import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
 import { compact } from 'lodash-es';
@@ -13,7 +14,6 @@ import { getBlockRelation } from '#/providers/firefly/endpoint/getBlockRelation.
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { getProfilesByIdsFromOfficial } from '#/providers/twitter/getProfilesByIdsFromOfficial.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 interface MutedProfilePayload {
     source: Source;

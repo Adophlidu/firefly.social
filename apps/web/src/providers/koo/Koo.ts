@@ -1,3 +1,4 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
@@ -10,7 +11,6 @@ import {
     unwrapKooUser,
 } from '#/providers/koo/extractKooTimeline.js';
 import { resolveKooEnvelope } from '#/providers/koo/resolveKooEnvelope.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import type {
     KooEnvelope,
     KooTimelineResult,

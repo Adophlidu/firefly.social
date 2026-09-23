@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
+import type { Profile as FireflyProfile } from '@dimensiondev/types/firefly';
 import { createIndicator, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
@@ -8,7 +9,6 @@ import { searchBskyProfiles } from '#/providers/bsky/searchBskyProfiles.js';
 import { searchIdentity } from '#/providers/firefly/endpoint/searchIdentity.js';
 import { searchLensProfiles } from '#/providers/lens/searchLensProfiles.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
-import type { Profile as FireflyProfile } from '#/providers/types/Firefly.js';
 
 export function formatTwitterSearchKeyword(input: string) {
     if (!input?.trim()) return;

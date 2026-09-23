@@ -2,6 +2,7 @@ import LightningIcon from '@dimensiondev/assets/lightning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -44,7 +45,6 @@ import {
 } from '#/helpers/polymarketTakerFee.js';
 import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import type { TokenAsset } from '#/providers/types/Firefly.js';
 import type { Token } from '#/providers/types/Transfer.js';
 import { getBetsAvailableUSDQueryOptions } from '#/queries/firefly/getBetsAvailableUSDQueryOptions.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';

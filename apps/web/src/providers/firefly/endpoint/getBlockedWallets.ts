@@ -1,4 +1,5 @@
 import { NetworkType, SourceInURL } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -11,7 +12,7 @@ import type { Address } from 'viem';
 
 import { getWalletProfileByAddressOrEns } from '#/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { BlockedUsersResponse, WalletProfile } from '#/providers/types/Firefly.js';
+import type { BlockedUsersResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 export async function getBlockedWallets(indicator?: PageIndicator): Promise<Pageable<WalletProfile, PageIndicator>> {

@@ -2,6 +2,7 @@
 
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -21,7 +22,6 @@ import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { useFireflyProfileByIdentity } from '#/hooks/useFireflyProfileByIdentity.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import { useIsWalletMuted } from '#/hooks/useIsWalletMuted.js';
-import type { FireflyIdentity, WalletProfile } from '#/providers/types/Firefly.js';
 
 interface MoreProps extends Omit<MenuProps<'div'>, 'className'> {
     profile: WalletProfile;

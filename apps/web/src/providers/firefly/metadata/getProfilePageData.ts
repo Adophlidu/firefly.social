@@ -1,5 +1,6 @@
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity, FireflyProfile, WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import type { InfiniteData } from '@tanstack/react-query';
 import { cacheLife } from 'next/cache.js';
@@ -15,7 +16,6 @@ import {
     getSocialProfileResultByHandle,
     type SocialProfileResult,
 } from '#/providers/firefly/metadata/getSocialProfilePageData.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 

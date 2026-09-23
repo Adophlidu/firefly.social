@@ -1,5 +1,6 @@
 import { SORTED_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
+import type { Profile as FireflyProfile, SearchProfileResponse } from '@dimensiondev/types/firefly';
 import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { isZeroAddress } from '@dimensiondev/web3/utils/isZeroAddress';
@@ -10,7 +11,6 @@ import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveAddressFromProfile } from '#/helpers/resolveAddressFromProfile.js';
 import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
 import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
-import type { Profile as FireflyProfile, SearchProfileResponse } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const validPlatforms = [

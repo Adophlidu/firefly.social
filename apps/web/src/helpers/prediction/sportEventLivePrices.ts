@@ -1,4 +1,5 @@
-import type { PolymarketOrderBookData } from '#/providers/types/Firefly.js';
+import type { PolymarketOrderBookData } from '@dimensiondev/types/firefly';
+
 import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
 
 /**

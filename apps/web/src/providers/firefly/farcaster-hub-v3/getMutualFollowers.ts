@@ -1,4 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import type { Response } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -14,7 +15,6 @@ import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import { ensureFollowersIsNotEmpty } from '#/providers/firefly/farcaster-hub-v3/ensureFollowersIsNotEmpty.js';
 import { normalizeUsersPage, type UsersPageV3 } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { settings } from '#/settings/index.js';
 

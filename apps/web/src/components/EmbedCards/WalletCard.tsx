@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -34,7 +35,6 @@ import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useWalletRelatedProfiles } from '#/hooks/useWalletRelatedProfiles.js';
 import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
 import { getAddressSecurity } from '#/providers/goplus/getAddressSecurity.js';
-import type { FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 function resolveProfileUrlBySource(source: ProfilePageSource, profiles: FireflyProfile[]) {
     const currentSourceProfiles = profiles.filter((profile) => profile.identity.source === source);

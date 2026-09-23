@@ -1,4 +1,5 @@
 import type { Locale } from '@dimensiondev/enums';
+import type { Response } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -11,7 +12,7 @@ import urlcat from 'urlcat';
 
 import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { PolymarketPositionV2Data, Response } from '#/providers/types/Firefly.js';
+import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 export async function getCurrentPositions({

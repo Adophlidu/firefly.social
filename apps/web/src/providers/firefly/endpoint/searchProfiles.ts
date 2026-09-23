@@ -1,3 +1,4 @@
+import type { SearchProfileResponse } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -11,7 +12,6 @@ import urlcat from 'urlcat';
 
 import { getProfilesByIds } from '#/providers/firefly/endpoint/getProfilesByIds.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { SearchProfileResponse } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { settings } from '#/settings/index.js';
 

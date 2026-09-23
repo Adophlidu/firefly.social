@@ -8,8 +8,8 @@ import {
     ORB_TWITTER_PROFILE,
 } from '@dimensiondev/constants/mentions';
 import { CharTag, FireflyPlatform } from '@dimensiondev/enums';
+import type { Profile } from '@dimensiondev/types/firefly';
 
-import type { Profile } from '#/providers/types/Firefly.js';
 import type { MentionChars } from '#/types/chars.js';
 
 export const FIREFLY_MENTION = {

@@ -1,6 +1,6 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 
-import type { Response } from '#/providers/types/Firefly.js';
 import type { KooEnvelope } from '#/providers/types/Koo.js';
 
 export function resolveKooEnvelope<T>(response: Response<KooEnvelope<T>>): { result: T; cursor?: string } {

@@ -1,4 +1,5 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
+import type { Profile as FireflyProfile } from '@dimensiondev/types/firefly';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { trimify } from '@dimensiondev/utils/trimify';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -11,7 +12,6 @@ import { getEnsAvatar, getEnsName } from 'wagmi/actions';
 // needs no connectors for these read-only ENS lookups, so anonymous searches
 // never load the heavy wallet stack.
 import { fallbackWagmiConfig } from '#/configs/wagmiFallbackClient.js';
-import type { Profile as FireflyProfile } from '#/providers/types/Firefly.js';
 
 export async function searchWalletAddress(address: string): Promise<FireflyProfile | undefined> {
     const trimmed = trimify(address);

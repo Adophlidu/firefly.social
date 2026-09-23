@@ -1,9 +1,8 @@
 import { RelatedWalletSource, Source, WalletProfileDataSource } from '@dimensiondev/enums';
+import type { WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { compact } from 'lodash-es';
-
-import type { WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 
 type WalletProfileOrigin =
     | WalletProfiles['walletProfiles'][number]

@@ -1,7 +1,6 @@
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { isSameEthereumAddress, isSameSolanaAddress } from '@dimensiondev/web3/utils/isSameAddress';
-
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 export function isSameFireflyIdentity(identity?: FireflyIdentity, otherIdentity?: FireflyIdentity) {
     if (!identity || !otherIdentity) return false;

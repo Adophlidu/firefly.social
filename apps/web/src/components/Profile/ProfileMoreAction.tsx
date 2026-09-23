@@ -6,6 +6,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { SORTED_SEARCHABLE_POST_BY_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -33,7 +34,6 @@ import { useFireflyProfileByIdentity } from '#/hooks/useFireflyProfileByIdentity
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { useToggleMutedProfile } from '#/hooks/useToggleMutedProfile.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export interface ProfileMoreActionProps extends Omit<MenuProps<'div'>, 'className'> {

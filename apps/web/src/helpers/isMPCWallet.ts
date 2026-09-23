@@ -1,6 +1,5 @@
 import { RelatedWalletSource, WalletProfileDataSource } from '@dimensiondev/enums';
-
-import type { WalletProfile } from '#/providers/types/Firefly.js';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 
 export function isMPCWallet(profile: WalletProfile) {
     return (

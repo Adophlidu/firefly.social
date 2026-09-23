@@ -1,5 +1,6 @@
 import type { ConnectionPlatform } from '@dimensiondev/enums';
 import { NetworkType, WatchType } from '@dimensiondev/enums';
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import urlcat from 'urlcat';
@@ -19,7 +20,6 @@ import type {
     EmptyResponse,
     FireflyWalletConnection,
     HexResponse,
-    Response,
     WalletRelation,
     WalletRelationResponse,
 } from '#/providers/types/Firefly.js';

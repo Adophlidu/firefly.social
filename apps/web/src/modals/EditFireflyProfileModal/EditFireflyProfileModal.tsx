@@ -1,3 +1,4 @@
+import type { FireflyAccountProfile } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Trans } from '@lingui/react/macro';
@@ -6,7 +7,7 @@ import { useState } from 'react';
 import { dynamic } from '#/esm/dynamic.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { EditFireflyProfileModalRefType } from '#/modals/EditFireflyProfileModal/refs.js';
-import type { AllConnections, FireflyAccountProfile } from '#/providers/types/Firefly.js';
+import type { AllConnections } from '#/providers/types/Firefly.js';
 
 interface Props {
     ref: React.Ref<EditFireflyProfileModalRefType>;

@@ -1,3 +1,4 @@
+import type { PolymarketOrderBookData } from '@dimensiondev/types/firefly';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -5,7 +6,6 @@ import {
     collectSportEventMarketAssetIds,
     resolveOrderBookSeedPrices,
 } from '#/helpers/prediction/sportEventLivePrices.js';
-import type { PolymarketOrderBookData } from '#/providers/types/Firefly.js';
 import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
 
 function market(overrides: Partial<BetsMarketDataForUI> = {}): BetsMarketDataForUI {

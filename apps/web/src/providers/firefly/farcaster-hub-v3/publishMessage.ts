@@ -1,9 +1,9 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 export async function publishMessage<T>(messageJson: unknown) {

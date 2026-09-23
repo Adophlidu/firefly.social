@@ -1,5 +1,6 @@
 import type { Locale } from '@dimensiondev/enums';
 import { PredictionPlatform } from '@dimensiondev/enums';
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { cache } from 'react';
@@ -13,7 +14,7 @@ import {
 import { getSportEventDetail } from '#/providers/firefly/prediction/getSportEventDetail.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { getPolymarketEvent } from '#/providers/prediction/polymarket/getEvent.js';
-import type { OpinionMarketDetail, Response } from '#/providers/types/Firefly.js';
+import type { OpinionMarketDetail } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 import type { BetsEventDataForUI } from '#/types/prediction.js';
 

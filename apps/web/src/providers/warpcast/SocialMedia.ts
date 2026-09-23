@@ -1,6 +1,7 @@
 import { WARPCAST_ROOT_URL_V1 } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
 import { SessionType } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import {
     createIndicator,
@@ -18,7 +19,7 @@ import { formatFarcasterChannelFromWarpcast } from '#/providers/farcaster/format
 import { getFarcasterAuthToken } from '#/providers/farcaster/getFarcasterAuthToken.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import type { Account } from '#/providers/types/Account.js';
-import type { NotificationSettings, WalletProfile } from '#/providers/types/Firefly.js';
+import type { NotificationSettings } from '#/providers/types/Firefly.js';
 import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,

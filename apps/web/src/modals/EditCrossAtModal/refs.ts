@@ -1,6 +1,5 @@
 import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
-
-import type { Profile } from '#/providers/types/Firefly.js';
+import type { Profile } from '@dimensiondev/types/firefly';
 
 export interface EditCrossAtModalOpenProps {
     profiles: Profile[];

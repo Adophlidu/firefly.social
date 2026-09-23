@@ -2,6 +2,7 @@
 
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
@@ -25,7 +26,6 @@ import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { getUserTotalBalance } from '#/providers/debank/getUserTotalBalance.js';
 import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
 import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
-import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 interface WalletInfoProps {
     profile: WalletProfile;

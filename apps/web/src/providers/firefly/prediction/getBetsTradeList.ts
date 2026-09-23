@@ -1,11 +1,12 @@
 import type { Locale, PredictionPlatform } from '@dimensiondev/enums';
+import type { Response } from '@dimensiondev/types/firefly';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { BetsActivity, Response } from '#/providers/types/Firefly.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 interface Options {

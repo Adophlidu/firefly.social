@@ -1,4 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { visibleChains } from '@dimensiondev/web3/chains/eth';
 import { isValidChainIdEthereum } from '@dimensiondev/web3/chains/isValidChainIdEthereum';
 import { useQuery } from '@tanstack/react-query';
@@ -7,7 +8,6 @@ import { useMemo } from 'react';
 import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
 import { useCustomFungibleTokens } from '#/hooks/useCustomFungibleTokens.js';
 import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
-import type { TokenAsset } from '#/providers/types/Firefly.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
 function sortTokensByUsdValue(tokens: Token[]) {

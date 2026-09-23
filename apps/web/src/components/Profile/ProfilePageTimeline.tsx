@@ -3,6 +3,7 @@
 import { SORTED_PROFILE_TAB_TYPE_REQUIRE_LOGIN } from '@dimensiondev/constants/computed';
 import type { ProfileCategory, WalletProfileCategory } from '@dimensiondev/enums';
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Suspense } from 'react';
 
@@ -11,7 +12,6 @@ import { PinnedPost } from '#/components/Posts/PinnedPost.js';
 import { SocialProfileContentList } from '#/components/Profile/SocialProfileContentList.js';
 import { WalletProfileContentList } from '#/components/Profile/WalletProfileContentList.js';
 import { isSocialSource } from '#/helpers/isSource.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 export function ProfilePageTimeline({
     identity = null,

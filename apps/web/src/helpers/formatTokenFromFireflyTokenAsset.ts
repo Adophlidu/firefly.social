@@ -1,4 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
+import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { isValidChainIdEthereum } from '@dimensiondev/web3/chains/isValidChainIdEthereum';
 import { resolveDebankChain } from '@dimensiondev/web3/chains/resolveDebankChain';
 import { solana } from '@dimensiondev/web3/chains/sol';
@@ -12,7 +13,6 @@ import { rightShift } from '@dimensiondev/web3/numbers';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { toHex } from 'viem';
 
-import type { TokenAsset } from '#/providers/types/Firefly.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
 export function formatTokenFromFireflyTokenAsset(token: TokenAsset): Token {

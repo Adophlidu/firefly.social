@@ -1,6 +1,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import type { FireflyIdentity, Profile } from '@dimensiondev/types/firefly';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { dividedBy } from '@dimensiondev/web3/numbers';
 import { assign } from 'lodash-es';
@@ -8,7 +9,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { createSelectors } from '#/helpers/createSelector.js';
-import type { FireflyIdentity, FireflyTipsProfile, Profile } from '#/providers/types/Firefly.js';
+import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { Token } from '#/providers/types/Transfer.js';
 

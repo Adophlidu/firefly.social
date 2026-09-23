@@ -1,12 +1,8 @@
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { isSameConnectionAddress } from '@dimensiondev/web3/utils/isSameConnectionAddress';
 
-import type {
-    AllConnections,
-    FireflyIdentity,
-    FireflyWalletConnection,
-    WalletConnection,
-} from '#/providers/types/Firefly.js';
+import type { AllConnections, FireflyWalletConnection, WalletConnection } from '#/providers/types/Firefly.js';
 
 export function flatLenConnections(
     allConnections: AllConnections['lens']['connected'] | AllConnections['lens']['unconnected'],

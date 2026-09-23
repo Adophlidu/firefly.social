@@ -1,8 +1,8 @@
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import type { Address } from 'viem';
 
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Channel, Profile } from '#/providers/types/SocialMedia.js';
 import type { EventId } from '#/providers/types/Telemetry.js';
 

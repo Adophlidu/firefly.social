@@ -1,4 +1,5 @@
 import { NetworkType, Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { isHex } from 'viem';
@@ -6,7 +7,6 @@ import { isHex } from 'viem';
 import { isAbnormalFarHandle, resolveFidFromAbnormalFarHandle } from '#/providers/farcaster/isAbnormalFarHandle.js';
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
 import type { FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 function getQueryKey(identity: FireflyIdentity, forceHandle: boolean) {
     switch (identity.source) {

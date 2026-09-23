@@ -1,10 +1,10 @@
 import type { Locale } from '@dimensiondev/enums';
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
 import type { PolymarketSportDetail } from '#/providers/prediction/polymarket/type.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 /**

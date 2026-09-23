@@ -1,3 +1,4 @@
+import type { FireflyAccountProfile } from '@dimensiondev/types/firefly';
 import {
     createMemoryHistory,
     createRootRoute,
@@ -9,7 +10,6 @@ import { memo } from 'react';
 
 import { EditFireflyProfileForm } from '#/components/EditFireflyProfile/EditFireflyProfileForm.js';
 import { EditFireflyProfileRouteRoot } from '#/components/EditFireflyProfile/EditFireflyProfileRouteRoot.js';
-import type { FireflyAccountProfile } from '#/providers/types/Firefly.js';
 
 export enum Path {
     Root = '/',

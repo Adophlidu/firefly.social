@@ -1,9 +1,9 @@
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isServer } from '@tanstack/react-query';
 
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';
 import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Provider } from '#/providers/types/SocialMedia.js';
 import type { ClassType } from '#/types/utility.js';
 

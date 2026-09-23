@@ -1,4 +1,5 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
@@ -11,7 +12,6 @@ import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Provider } from '#/providers/types/SocialMedia.js';
 
 interface MuteTarget {

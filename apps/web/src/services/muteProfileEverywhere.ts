@@ -1,5 +1,6 @@
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
+
 import { muteProfileAll } from '#/providers/firefly/endpoint/muteProfileAll.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import { muteAllSocialProfiles } from '#/services/muteAllSocialProfiles.js';
 
 export async function muteProfileEverywhere(identity: FireflyIdentity) {

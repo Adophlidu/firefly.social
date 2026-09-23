@@ -3,6 +3,7 @@
 import MoreIcon from '@dimensiondev/assets/more.svg';
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -17,7 +18,6 @@ import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
-import type { FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props {

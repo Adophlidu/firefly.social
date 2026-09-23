@@ -6,10 +6,9 @@ import {
 } from '@dimensiondev/constants/mentions';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import type { Profile } from '@dimensiondev/types/firefly';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { UnreachableError } from '@dimensiondev/utils/error';
-
-import type { Profile } from '#/providers/types/Firefly.js';
 
 export const resolveFireflyMention = createLookupTableResolver<SocialSource, Profile>(
     {

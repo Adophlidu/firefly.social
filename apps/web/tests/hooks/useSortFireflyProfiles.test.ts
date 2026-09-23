@@ -1,14 +1,13 @@
 /// @vitest-environment jsdom
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
 import { renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useSortFireflyProfiles } from '#/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
-import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 
 vi.mock('#/hooks/useCurrentProfile.js', () => ({
     useCurrentProfilesAll: vi.fn(),

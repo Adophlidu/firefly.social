@@ -2,6 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
@@ -20,7 +21,6 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
-import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 interface WalletItemProps {
     profile: WalletProfile;

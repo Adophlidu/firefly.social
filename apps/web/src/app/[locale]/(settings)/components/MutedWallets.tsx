@@ -1,11 +1,11 @@
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { WalletItem } from '#/components/WalletItem.js';
 import { getBlockedWallets } from '#/providers/firefly/endpoint/getBlockedWallets.js';
-import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 const getMutedWalletItem = (index: number, profile: WalletProfile, listKey: string) => {
     return <WalletItem profile={profile} key={`${listKey}-${index}`} />;

@@ -1,4 +1,5 @@
 import { Source } from '@dimensiondev/enums';
+import type { FireflyAccountProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -6,7 +7,6 @@ import type { HTMLProps } from 'react';
 
 import { Image } from '#/components/Image.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import type { FireflyAccountProfile } from '#/providers/types/Firefly.js';
 
 function FireflyAccountAvatarBanner({ src }: { src: string }) {
     return (

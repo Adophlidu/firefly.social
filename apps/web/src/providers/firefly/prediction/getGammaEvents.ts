@@ -1,9 +1,10 @@
 import type { Locale } from '@dimensiondev/enums';
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import type { PolymarketEventListData, Response } from '#/providers/types/Firefly.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 import { fillEventBookmarkStatusForEvents } from '#/services/fillEventBookmarkStatusForEvents.js';
 import { settings } from '#/settings/index.js';
 

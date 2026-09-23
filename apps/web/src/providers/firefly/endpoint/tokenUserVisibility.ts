@@ -1,10 +1,10 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import type {
     HiddenTokenListResponse,
     HiddenTokenSubmitItem,

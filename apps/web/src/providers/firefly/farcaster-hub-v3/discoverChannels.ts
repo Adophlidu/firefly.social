@@ -1,3 +1,4 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -14,7 +15,7 @@ import {
     normalizeDiscoverChannels,
 } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { Channel, Response } from '#/providers/types/Firefly.js';
+import type { Channel } from '#/providers/types/Firefly.js';
 import type { Channel as SocialChannel } from '#/providers/types/SocialMedia.js';
 import { settings } from '#/settings/index.js';
 

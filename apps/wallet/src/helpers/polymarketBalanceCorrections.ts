@@ -1,4 +1,4 @@
-import type { PolymarketProfileBalance } from '#/providers/types/Firefly.js';
+import type { PolymarketProfileBalance } from '@dimensiondev/types/firefly';
 
 /**
  * FW-8145: after a market sell the on-chain cash balance (RPC) reflects the

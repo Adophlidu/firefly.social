@@ -1,3 +1,4 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -16,7 +17,6 @@ import {
     normalizeCommentsPage,
 } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { settings } from '#/settings/index.js';
 

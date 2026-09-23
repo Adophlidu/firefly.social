@@ -4,6 +4,7 @@ import { SORTED_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -22,7 +23,6 @@ import { isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 
 export function ProfileSourceTabs({

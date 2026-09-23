@@ -1,8 +1,7 @@
 import { NetworkType } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { describe, expect, test, vi } from 'vitest';
-
-import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 function createProfile(overrides: Partial<WalletProfile>): WalletProfile {
     return {

@@ -1,5 +1,6 @@
 import type { Locale } from '@dimensiondev/enums';
 import { PredictionPlatform } from '@dimensiondev/enums';
+import type { PolymarketV2PositionSortBy, PolymarketV2PositionSortDirection } from '@dimensiondev/types/firefly';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 
@@ -7,11 +8,7 @@ import { getClosedPositions } from '#/providers/firefly/prediction/getClosedPosi
 import { getCurrentPositions } from '#/providers/firefly/prediction/getCurrentPositions.js';
 import { getPredictionHistoryList } from '#/providers/firefly/prediction/getPredictionHistoryList.js';
 import { getRedeemablePositions } from '#/providers/firefly/prediction/getRedeemablePositions.js';
-import type {
-    PolymarketPositionV2Data,
-    PolymarketV2PositionSortBy,
-    PolymarketV2PositionSortDirection,
-} from '#/providers/types/Firefly.js';
+import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 interface Options {

@@ -1,4 +1,5 @@
 import { CustomTokenType } from '@dimensiondev/enums';
+import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { getBalanceOf } from '@dimensiondev/web3/actions/getBalanceOf';
 import { useQueries } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
@@ -7,7 +8,6 @@ import { config } from '#/configs/wagmiClient.js';
 import { formatCustomTokenToTokenAsset } from '#/helpers/formatCustomTokenToTokenAsset.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { logger } from '#/lib/Logger.js';
-import type { TokenAsset } from '#/providers/types/Firefly.js';
 import { customTokensUnwrappedAtom, type ERC20Token } from '#/store/customToken.js';
 
 /**

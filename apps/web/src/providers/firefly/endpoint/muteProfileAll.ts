@@ -1,9 +1,10 @@
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import urlcat from 'urlcat';
 
 import { getPlatformQueryKey } from '#/helpers/getPlatformQueryKey.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { FireflyIdentity, MuteAllResponse } from '#/providers/types/Firefly.js';
+import type { MuteAllResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 export async function muteProfileAll(identity: FireflyIdentity) {

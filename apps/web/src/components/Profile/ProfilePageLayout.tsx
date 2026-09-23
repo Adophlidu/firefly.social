@@ -1,6 +1,7 @@
 'use client';
 
 import type { LoginFallbackSource, ProfilePageSource, RequestedLoginSource, SocialSource } from '@dimensiondev/enums';
+import type { FireflyIdentity, WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { useQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
@@ -20,7 +21,6 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import type { ProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';
-import type { FireflyIdentity, WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileHeaderProps {

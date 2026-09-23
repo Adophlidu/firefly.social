@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { createContext, memo, type PropsWithChildren, useContext, useMemo } from 'react';
 
@@ -9,7 +10,6 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import type { ProfileFeedInitialData } from '#/providers/firefly/metadata/getProfilePageData.js';
-import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileContextProviderProps {

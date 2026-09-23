@@ -3,6 +3,7 @@
 import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 
@@ -11,7 +12,6 @@ import { openTipsModal } from '#/controllers/openTipsModal.js';
 import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 
 interface Props {
     identity: FireflyIdentity;

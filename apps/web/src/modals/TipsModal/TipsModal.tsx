@@ -1,5 +1,6 @@
 import { TIPS_SUPPORT_NETWORKS } from '@dimensiondev/constants/computed';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import type { FireflyProfile, Profile, WalletProfile } from '@dimensiondev/types/firefly';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -10,7 +11,7 @@ import { TipsModelRouter, TipsRoutePath } from '#/components/Tips/TipsModalRoute
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { TipsModalRefType, TipsSuccessResult } from '#/modals/TipsModal/refs.js';
-import type { FireflyProfile, FireflyTipsProfile, Profile, WalletProfile } from '#/providers/types/Firefly.js';
+import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
 function formatTipsProfiles(profiles: FireflyProfile[]) {

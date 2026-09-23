@@ -1,5 +1,6 @@
 import type { BookmarkType, FireflyPlatform, NetworkType } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 
@@ -72,7 +73,7 @@ import { updateBskyProfile } from '#/providers/bsky/updateBskyProfile.js';
 import { bookmark } from '#/providers/firefly/endpoint/bookmark.js';
 import { unbookmark } from '#/providers/firefly/endpoint/unbookmark.js';
 import type { Account } from '#/providers/types/Account.js';
-import type { NotificationSettings, WalletProfile } from '#/providers/types/Firefly.js';
+import type { NotificationSettings } from '#/providers/types/Firefly.js';
 import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,

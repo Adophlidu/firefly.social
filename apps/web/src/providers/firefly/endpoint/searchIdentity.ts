@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource, SourceInURL } from '@dimensiondev/enums';
+import type { SearchProfileResponse } from '@dimensiondev/types/firefly';
 import { createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
@@ -7,7 +8,6 @@ import { uniq } from 'lodash-es';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { SearchProfileResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 const allWeb3Platforms = [

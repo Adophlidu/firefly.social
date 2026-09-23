@@ -3,6 +3,7 @@
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { HackedButton } from '@dimensiondev/ui/HackedButton';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -16,7 +17,6 @@ import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { openWindow } from '#/helpers/openWindow.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
-import type { WalletProfile } from '#/providers/types/Firefly.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export function WalletActions({ profile }: { profile: WalletProfile }) {

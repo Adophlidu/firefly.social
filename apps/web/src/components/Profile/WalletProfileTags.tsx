@@ -6,6 +6,7 @@ import EvmIcon from '@dimensiondev/assets/evm.svg';
 import SnsIcon from '@dimensiondev/assets/sns.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { NetworkType, RelatedWalletSource } from '@dimensiondev/enums';
+import type { VerifiedSource, WalletProfile } from '@dimensiondev/types/firefly';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
@@ -20,7 +21,6 @@ import { memo, useMemo } from 'react';
 
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
-import type { VerifiedSource, WalletProfile } from '#/providers/types/Firefly.js';
 
 interface WalletProfileTagsProps {
     profile: WalletProfile;

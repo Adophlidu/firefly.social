@@ -1,9 +1,9 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { FetchError } from '#/constants/error.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 export const SHORTLINK_CODE_PATTERN = /^[0-9A-Za-z]{12}$/;

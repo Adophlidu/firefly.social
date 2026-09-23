@@ -4,6 +4,7 @@ import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -24,7 +25,6 @@ import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface TipsProps extends HTMLProps<HTMLButtonElement> {

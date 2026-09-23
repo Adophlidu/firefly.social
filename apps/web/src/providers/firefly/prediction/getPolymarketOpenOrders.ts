@@ -1,10 +1,11 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import type { Response } from '@dimensiondev/types/firefly';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type { PolymarketOpenOrderDetail, Response } from '#/providers/types/Firefly.js';
+import type { PolymarketOpenOrderDetail } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 /**

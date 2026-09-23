@@ -1,5 +1,6 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import type { Metadata } from 'next';
@@ -7,7 +8,6 @@ import urlcat from 'urlcat';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 export function createWalletProfileMetadataFromProfile(
     walletProfile: WalletProfile,

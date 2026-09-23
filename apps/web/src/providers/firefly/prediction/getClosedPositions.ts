@@ -1,4 +1,9 @@
 import type { Locale } from '@dimensiondev/enums';
+import type {
+    PolymarketV2PositionSortBy,
+    PolymarketV2PositionSortDirection,
+    Response,
+} from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -11,12 +16,7 @@ import urlcat from 'urlcat';
 
 import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import type {
-    PolymarketPositionV2Data,
-    PolymarketV2PositionSortBy,
-    PolymarketV2PositionSortDirection,
-    Response,
-} from '#/providers/types/Firefly.js';
+import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 // Polymarket API does not support these sortBy values; they are handled by client-side sorting.

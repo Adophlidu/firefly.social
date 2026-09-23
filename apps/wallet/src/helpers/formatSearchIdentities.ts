@@ -1,6 +1,7 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import type { Profile as FireflyProfile, SearchProfileListItem } from '@dimensiondev/types/firefly';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
@@ -12,7 +13,6 @@ import type { Address } from 'viem';
 
 import type { RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import type { Profile as FireflyProfile, SearchProfileListItem } from '#/providers/types/Firefly.js';
 
 function isAddressContained(item: SearchProfileListItem, networkType: NetworkType) {
     switch (networkType) {

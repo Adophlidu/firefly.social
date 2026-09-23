@@ -1,9 +1,9 @@
+import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { CreateCloudDraftRequest, CreateCloudDraftResponse } from '#/providers/types/CloudDraft.js';
-import type { Response } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
 export async function createCloudDraft(request: CreateCloudDraftRequest) {

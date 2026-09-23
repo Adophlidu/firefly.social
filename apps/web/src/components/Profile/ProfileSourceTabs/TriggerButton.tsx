@@ -1,5 +1,6 @@
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { MenuButton } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -18,7 +19,6 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { captureProfileAccountClickSimple } from '#/providers/telemetry/captureProfileAccountEvent.js';
 import { captureProfileChangeAccountClick } from '#/providers/telemetry/captureProfileActionEvent.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function TriggerButton({

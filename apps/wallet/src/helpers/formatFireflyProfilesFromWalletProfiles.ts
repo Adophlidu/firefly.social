@@ -1,8 +1,7 @@
 import { RelatedWalletSource, Source, WalletProfileDataSource } from '@dimensiondev/enums';
+import type { WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { compact } from 'lodash-es';
-
-import type { WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 
 function patchWalletProfile(profile: WalletProfile) {
     profile.verifiedSources.forEach((source) => {
@@ -68,7 +67,7 @@ export function formatFireflyProfilesFromWalletProfiles(
             })),
             ...(profiles.bskyProfiles?.map((x) => {
                 const prefix = 'bsky_';
-                const identityId = x.handle.startsWith(prefix) ? x.handle.substring(prefix.length) : x.handle;
+                const identityId = x.handle?.startsWith(prefix) ? x.handle.substring(prefix.length) : x.handle;
                 return {
                     identity: {
                         id: identityId,

@@ -1,10 +1,10 @@
 import { NetworkType, Source } from '@dimensiondev/enums';
+import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { resolveValue } from '@dimensiondev/utils/resolveValue';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { isHex } from 'viem';
 
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export async function getAllPlatformProfileFromFirefly(identity: FireflyIdentity, forceHandle = false) {

@@ -2,6 +2,7 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import type { Profile as FireflyProfile } from '@dimensiondev/types/firefly';
 import { Empty } from '@dimensiondev/ui/Empty';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -14,7 +15,6 @@ import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { logger } from '#/libs/Logger.js';
-import type { Profile as FireflyProfile } from '#/providers/types/Firefly.js';
 import { searchProfilesByKeyword } from '#/services/searchProfilesByKeyword.js';
 import { searchWalletAddress } from '#/services/searchWalletAddress.js';
 import { useSearchStateStore } from '#/store/useSearchStore.js';

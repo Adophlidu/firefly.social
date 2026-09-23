@@ -2,6 +2,7 @@ import EditProfileIcon from '@dimensiondev/assets/edit-profile.svg';
 import { SORTED_CROSS_AT_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { Profile } from '@dimensiondev/types/firefly';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import type { LexicalEditor } from 'lexical';
@@ -14,7 +15,6 @@ import { openAndWaitForCloseEditCrossAtModal } from '#/controllers/openEditCross
 import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import type { Profile } from '#/providers/types/Firefly.js';
 
 interface MentionsMenuProps {
     profiles: Profile[];

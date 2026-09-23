@@ -6,6 +6,7 @@ import type {
     PolymarketSharePositionBridgeParams,
     PolymarketShareWinningsBridgeParams,
 } from '@dimensiondev/iframe-bridge';
+import type { WalletProfiles } from '@dimensiondev/types/firefly';
 import { computePositionShareMetrics } from '@dimensiondev/utils/computePositionShareMetrics';
 import {
     buildPolymarketEventShareUrl as buildEventShareUrl,
@@ -16,7 +17,7 @@ import { BigNumber } from 'bignumber.js';
 import { first } from 'lodash-es';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import type { PolymarketPosition, WalletProfileInfoListResponse, WalletProfiles } from '#/providers/types/Firefly.js';
+import type { PolymarketPosition, WalletProfileInfoListResponse } from '#/providers/types/Firefly.js';
 
 /**
  * FW-7810 — wallet-side builders for the Polymarket share image. The image is rendered by the host
