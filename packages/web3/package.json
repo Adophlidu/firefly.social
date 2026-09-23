@@ -12,6 +12,11 @@
             "import": "./dist/utils/*.js",
             "require": "./dist/utils/*.cjs"
         },
+        "./connectors/*": {
+            "types": "./dist/connectors/*.d.ts",
+            "import": "./dist/connectors/*.js",
+            "require": "./dist/connectors/*.cjs"
+        },
         "./constants": {
             "types": "./dist/constants.d.ts",
             "import": "./dist/constants.js",
@@ -80,6 +85,7 @@
         "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
+        "@reown/appkit-adapter-solana": "1.8.23",
         "bignumber.js": "9.3.1",
         "punycode": "^2.3.1",
         "urlcat": "^3.1.0",

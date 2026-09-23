@@ -10,6 +10,7 @@ import {
     type SolanaResponse,
 } from '@dimensiondev/iframe-bridge';
 import { bom } from '@dimensiondev/utils/bom';
+import { ProviderEventEmitter } from '@dimensiondev/web3/connectors/ProviderEventEmitter';
 import type { Provider as CoreProvider, RequestArguments } from '@reown/appkit';
 import type { TransactionOrVersionedTransaction } from '@reown/appkit-adapter-solana';
 import type { AnyTransaction, Provider } from '@reown/appkit-utils/solana';
@@ -32,7 +33,6 @@ import { compact, first } from 'lodash-es';
 import { UserRejectedRequestError } from 'viem';
 
 import { queryClient } from '#/configs/queryClient.js';
-import { ProviderEventEmitter } from '#/connectors/ProviderEventEmitter.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
