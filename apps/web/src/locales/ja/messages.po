@@ -5254,9 +5254,6 @@ msgstr "最大レバレッジ"
 msgid "Hide tokens with small balances"
 msgstr "少額残高のトークンを非表示"
 
-msgid "Welcome back to Firefly!"
-msgstr "Firefly へようこそ！"
-
 msgid "Read File"
 msgstr "ファイルを読み取り"
 

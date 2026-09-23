@@ -7,27 +7,20 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
-import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 
 interface LoginButtonProps {
     source: SocialSource | 'other';
+    onClick: () => void;
 }
 
-export function LoginButton({ source }: LoginButtonProps) {
+export function LoginButton({ source, onClick }: LoginButtonProps) {
     return (
         <motion.button
             whileTap={{ scale: 0.95 }}
             className="flex items-center rounded-3xl p-3"
             style={{ backgroundColor: 'rgba(124, 127, 163, 0.06)' }}
-            onClick={() => {
-                if (source === 'other') {
-                    openLoginModal({ options: { hideSocialLogin: true, skipWaitForMetricsSyncing: false } });
-                    return;
-                }
-
-                openLoginModal({ source, options: { noBackButton: true, skipWaitForMetricsSyncing: false } });
-            }}
+            onClick={onClick}
         >
             {source === 'other' ? (
                 <span className="flex size-6 items-center justify-center rounded-full bg-[#5E69FF]">

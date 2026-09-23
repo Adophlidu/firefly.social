@@ -1,7 +1,6 @@
 import { SORTED_THIRD_PARTY_SOURCES_IN_URL } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { motion } from 'framer-motion';
 import { Fragment } from 'react';
 
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
@@ -32,15 +31,14 @@ export function LoggedInProfiles({ source }: LoggedInProfilesProps) {
     return (
         <Fragment>
             {accounts.map((account) => (
-                <motion.button
+                <div
                     key={`${account.profile.source}-${account.profile.profileId}`}
-                    whileTap={{ scale: 0.95 }}
                     className="flex items-center rounded-3xl p-3"
                     style={{ backgroundColor: bgColor[source] }}
                 >
                     <SocialSourceIcon colorful mono source={source} />
                     <span className="ml-2 mr-4 text-base font-medium text-white">@{account.profile.handle || '-'}</span>
-                </motion.button>
+                </div>
             ))}
         </Fragment>
     );
@@ -58,9 +56,8 @@ export function LoggedInProfilesThirdParty() {
                 const account = data ? formatAccountFromConnections(sourceInUrl, data.__origin__) : null;
 
                 return account ? (
-                    <motion.button
+                    <div
                         key={`${account.profile.profileSource}-${account.profile.profileId}`}
-                        whileTap={{ scale: 0.95 }}
                         style={{ backgroundColor: 'rgba(94, 105, 255, 0.50)' }}
                         className="flex items-center rounded-3xl p-3"
                     >
@@ -68,7 +65,7 @@ export function LoggedInProfilesThirdParty() {
                         <span className="ml-2 mr-4 text-base font-medium text-white">
                             {formatThirdPartyProfileName(account.profile) || '-'}
                         </span>
-                    </motion.button>
+                    </div>
                 ) : null;
             })}
         </Fragment>

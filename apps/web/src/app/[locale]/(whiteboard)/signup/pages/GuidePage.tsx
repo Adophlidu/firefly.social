@@ -2,7 +2,6 @@
 
 import AppleIcon from '@dimensiondev/assets/apple-small.svg';
 import GoogleStoreIcon from '@dimensiondev/assets/google-store.svg';
-import { SignupStep } from '@dimensiondev/enums';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { bom } from '@dimensiondev/utils/bom';
 import { Trans } from '@lingui/react/macro';
@@ -12,11 +11,12 @@ import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/Sh
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
 import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
 import { FireflyAccountSVG } from '#/modals/CreateFireflyAccountGuideModal/FireflyAccountSVG.js';
 
 interface GuidePageProps {
-    changeStep: (step: SignupStep) => void;
+    /** a signed-in visitor is being checked or sent on; hold the Sign In button meanwhile */
+    busy: boolean;
+    onSignIn: () => void;
 }
 
 function computeFontSize(windowWidth = 1920) {
@@ -26,8 +26,7 @@ function computeFontSize(windowWidth = 1920) {
     };
 }
 
-export function GuidePage({ changeStep }: GuidePageProps) {
-    const { isLoading } = useCheckFireflyAccount(false, true);
+export function GuidePage({ busy, onSignIn }: GuidePageProps) {
     // Use SSR-safe default (1920) to avoid hydration mismatch; update to actual viewport in effect.
     const [fontSizes, setFontSizes] = useState(() => computeFontSize());
 
@@ -69,14 +68,7 @@ export function GuidePage({ changeStep }: GuidePageProps) {
                     </Trans>
                 </p>
                 <div className="mt-[3.3vw] flex flex-wrap gap-[32px] font-medium">
-                    <SquareButton
-                        className="text-white"
-                        colorMode="dark"
-                        loading={isLoading}
-                        onClick={() => {
-                            changeStep(SignupStep.LoginSocialPlatform);
-                        }}
-                    >
+                    <SquareButton className="text-white" colorMode="dark" loading={busy} onClick={onSignIn}>
                         <Trans>Sign In</Trans>
                     </SquareButton>
                     <SquareButton className="text-black" colorMode="light" onClick={() => openDownloadMobileAppModal()}>

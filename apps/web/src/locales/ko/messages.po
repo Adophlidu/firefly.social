@@ -5254,9 +5254,6 @@ msgstr "최대 레버리지"
 msgid "Hide tokens with small balances"
 msgstr "소액 잔액 토큰 숨기기"
 
-msgid "Welcome back to Firefly!"
-msgstr "Firefly에 다시 오신 것을 환영합니다!"
-
 msgid "Read File"
 msgstr "파일 읽기"
 

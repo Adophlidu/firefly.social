@@ -5288,9 +5288,6 @@ msgstr "Maximum leverage"
 msgid "Hide tokens with small balances"
 msgstr "Hide tokens with small balances"
 
-msgid "Welcome back to Firefly!"
-msgstr "Welcome back to Firefly!"
-
 msgid "Read File"
 msgstr "Read File"
 

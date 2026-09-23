@@ -5289,9 +5289,6 @@ msgstr "Apalancamiento máximo"
 msgid "Hide tokens with small balances"
 msgstr "Ocultar tokens con saldos pequeños"
 
-msgid "Welcome back to Firefly!"
-msgstr "¡Bienvenido de nuevo a Firefly!"
-
 msgid "Read File"
 msgstr "Leer archivo"
 

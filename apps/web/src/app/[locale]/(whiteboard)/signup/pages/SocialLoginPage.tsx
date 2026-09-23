@@ -1,15 +1,12 @@
 'use client';
 
-import { useRouter } from '@bprogress/next';
 import FireflyLogo from '@dimensiondev/assets/firefly-small.svg';
 import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import OrbLogo from '@dimensiondev/assets/orb.svg';
 import QrScan from '@dimensiondev/assets/qr-scan.svg';
-import { AsyncStatus, LensSignType, SignupStep, Source } from '@dimensiondev/enums';
-import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { AsyncStatus, LensSignType, type SocialSource, Source } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
-import { first } from 'lodash-es';
 import { type ReactNode, useEffect } from 'react';
 
 import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
@@ -21,22 +18,20 @@ import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/Login
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
 import { activateWalletStack } from '#/controllers/activateWalletStack.js';
-import { openLoginModal } from '#/controllers/openLoginModal.js';
-import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
-import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
-import { getAllAccounts } from '#/helpers/getAllProfiles.js';
-import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
-import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
+import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
+import { openAndWaitForCloseSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { autoLoginLensAccountsInSignup } from '#/providers/lens/autoLoginLensAccountsInSignup.js';
-import { resumeFireflySession } from '#/services/account.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 interface SocialLoginPageProps {
-    changeStep: (step: SignupStep) => void;
+    /** the flow is deciding where the visitor goes, or already navigating away */
+    busy: boolean;
+    onBack: () => void;
+    onSignIn: (openModal: () => Promise<unknown>) => Promise<void>;
+    onNext: () => Promise<void>;
 }
 
 interface QrScanLoginProps {
@@ -68,7 +63,7 @@ function QrScanLogin({ logo, title, description, onLogin }: QrScanLoginProps) {
     );
 }
 
-export function SocialLoginPage({ changeStep }: SocialLoginPageProps) {
+export function SocialLoginPage({ busy, onBack, onSignIn, onNext }: SocialLoginPageProps) {
     // Reaching the login step is the first point a wallet flow (Lens / wallet
     // connect) can be triggered on /signup. Mount the deferred wallet stack now,
     // before any login modal opens, so the wagmi/AppKit context is ready without
@@ -79,42 +74,14 @@ export function SocialLoginPage({ changeStep }: SocialLoginPageProps) {
     }, []);
 
     const isLogin = useIsLogin();
-    const { currentProfileSession, status: asyncStatus } = useFireflyProfileStore();
-    const isLoginFirefly = !!currentProfileSession;
-    const isAsyncPending = asyncStatus === AsyncStatus.Pending;
+    const { status: fireflyStatus } = useFireflyProfileStore();
+    const isSyncing = useAsyncStatusAll();
     const { accounts } = useThirdPartyProfileStore();
-    const { isLoading } = useCheckFireflyAccount();
-    const { isSyncingMetrics } = useGlobalState();
-    const router = useRouter();
 
     const canGoNext = isLogin || accounts.length > 0;
-
-    const [{ loading }, handleNext] = useAsyncFn(async () => {
-        if (isLoginFirefly) {
-            changeStep(SignupStep.CreateAccountForm);
-            return;
-        }
-
-        const socialAccounts = getAllAccounts();
-        const firstAccount = first(socialAccounts);
-        if (!firstAccount) {
-            enqueueErrorMessage(<Trans>Bad login state, please try to login again.</Trans>);
-            return;
-        }
-
-        try {
-            const connections = await resumeFireflySession(firstAccount);
-            const fireflyAccount = formatFireflyAccountProfileFromFireflyConnections(connections.account, false);
-            const hasFireflyAccount = !!fireflyAccount?.displayName || !!fireflyAccount?.avatar;
-            if (hasFireflyAccount) {
-                router.replace(getSignupRedirectPath());
-            } else {
-                changeStep(SignupStep.CreateAccountForm);
-            }
-        } catch {
-            enqueueErrorMessage(<Trans>Failed to resume Firefly session. Please try again.</Trans>);
-        }
-    }, [isLoginFirefly, router, changeStep]);
+    // A login modal that is still signing in shows its own spinner; underneath it the Next
+    // button only refuses clicks, it does not spin a second one.
+    const signingIn = isSyncing || fireflyStatus === AsyncStatus.Pending;
 
     useEffect(() => {
         return useFireflyProfileStore.subscribe((state, prevState) => {
@@ -126,12 +93,15 @@ export function SocialLoginPage({ changeStep }: SocialLoginPageProps) {
         });
     }, []);
 
+    const signInWithSource = (source: SocialSource) =>
+        onSignIn(() => openAndWaitForCloseLoginModal({ source, options: { noBackButton: true } }));
+
     return (
         <ShadowInAndOut className="absolute inset-0 z-1 flex items-center justify-center overflow-hidden">
             <Card>
                 <div className="flex h-full flex-col p-3 md:p-12">
                     <div className="shrink-0 bg-white">
-                        <motion.button whileTap={{ scale: 0.8 }} onClick={() => changeStep(SignupStep.Welcome)}>
+                        <motion.button whileTap={{ scale: 0.8 }} onClick={onBack}>
                             <ShadowLeftArrow width={24} height={24} />
                         </motion.button>
                     </div>
@@ -154,22 +124,23 @@ export function SocialLoginPage({ changeStep }: SocialLoginPageProps) {
                                 }
                                 title={<Trans>Firefly Mobile</Trans>}
                                 description={<Trans>Scan QR code to access your account</Trans>}
-                                onLogin={() => openSignInWithFireflyAppModal()}
+                                onLogin={() => onSignIn(() => openAndWaitForCloseSignInWithFireflyAppModal())}
                             />
                             <QrScanLogin
                                 logo={<OrbLogo className="shrink-0" width={40} height={40} />}
                                 title={<Trans>Orb Mobile</Trans>}
                                 description={<Trans>Scan QR code to access your account</Trans>}
-                                onLogin={() => {
-                                    openLoginModal({
-                                        source: Source.Lens,
-                                        options: {
-                                            noBackButton: true,
-                                            expectedLensSignType: LensSignType.OrbScan,
-                                            skipWaitForMetricsSyncing: false,
-                                        },
-                                    });
-                                }}
+                                onLogin={() =>
+                                    onSignIn(() =>
+                                        openAndWaitForCloseLoginModal({
+                                            source: Source.Lens,
+                                            options: {
+                                                noBackButton: true,
+                                                expectedLensSignType: LensSignType.OrbScan,
+                                            },
+                                        }),
+                                    )
+                                }
                             />
                         </div>
 
@@ -179,28 +150,34 @@ export function SocialLoginPage({ changeStep }: SocialLoginPageProps) {
                             </p>
                             <div className="mt-6 flex flex-wrap justify-center gap-2 md:gap-6">
                                 <LoggedInProfiles source={Source.Twitter} />
-                                <LoginButton source={Source.Twitter} />
+                                <LoginButton source={Source.Twitter} onClick={() => signInWithSource(Source.Twitter)} />
 
                                 <LoggedInProfiles source={Source.Lens} />
-                                <LoginButton source={Source.Lens} />
+                                <LoginButton source={Source.Lens} onClick={() => signInWithSource(Source.Lens)} />
 
                                 <LoggedInProfiles source={Source.Farcaster} />
-                                <LoginButton source={Source.Farcaster} />
+                                <LoginButton
+                                    source={Source.Farcaster}
+                                    onClick={() => signInWithSource(Source.Farcaster)}
+                                />
 
                                 <LoggedInProfiles source={Source.Bsky} />
-                                <LoginButton source={Source.Bsky} />
+                                <LoginButton source={Source.Bsky} onClick={() => signInWithSource(Source.Bsky)} />
 
                                 <LoggedInProfilesThirdParty />
-                                <LoginButton source="other" />
+                                <LoginButton
+                                    source="other"
+                                    onClick={() =>
+                                        onSignIn(() =>
+                                            openAndWaitForCloseLoginModal({ options: { hideSocialLogin: true } }),
+                                        )
+                                    }
+                                />
                             </div>
                         </div>
                     </div>
                     <div className="h-14 w-full shrink-0 bg-white pt-2 text-center">
-                        <SquareButton
-                            disabled={!canGoNext}
-                            onClick={handleNext}
-                            loading={loading || isLoading || isSyncingMetrics || isAsyncPending}
-                        >
+                        <SquareButton disabled={!canGoNext || signingIn} loading={busy} onClick={() => onNext()}>
                             <span className="text-base font-medium">
                                 <Trans>Next</Trans>
                             </span>

@@ -5254,9 +5254,6 @@ msgstr "最大槓桿"
 msgid "Hide tokens with small balances"
 msgstr "隱藏小額代幣"
 
-msgid "Welcome back to Firefly!"
-msgstr "歡迎回到 Firefly！"
-
 msgid "Read File"
 msgstr "讀取檔案"
 

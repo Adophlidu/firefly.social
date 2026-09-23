@@ -1,9 +1,8 @@
 'use client';
 
 import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
-import { SignupStep, Source } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { trimify } from '@dimensiondev/utils/trimify';
@@ -19,18 +18,19 @@ import { LoadingBar } from '#/app/[locale]/(whiteboard)/components/Signup/Loadin
 import { LoggedInSources } from '#/app/[locale]/(whiteboard)/components/Signup/LoggedInSources.js';
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
+import type { CreatedProfile } from '#/app/[locale]/(whiteboard)/signup/hooks/useSignupFlow.js';
 import { FIREFLY_DISPLAY_NAME_REGEXP } from '#/constants/regexp.js';
 import { downloadUrlWithProxy } from '#/helpers/downloadMediaObjects.js';
 import { enqueueErrorMessage, enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { updateProfile } from '#/providers/firefly/endpoint/updateProfile.js';
 import { autoCreateLensAccount } from '#/services/account.js';
 import { uploadToS3 } from '#/services/uploadToS3.js';
 
 interface AccountFormProps {
-    changeStep: (step: SignupStep, params?: Record<string, string>) => void;
+    onBack: () => void;
+    onCompleted: (profile: CreatedProfile) => void;
 }
 
 function checkNickname(nickname: string) {
@@ -51,8 +51,7 @@ function checkNickname(nickname: string) {
     return null;
 }
 
-export function AccountForm({ changeStep }: AccountFormProps) {
-    const { isLoading } = useCheckFireflyAccount();
+export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
     const profilesAll = useCurrentProfilesAll();
     const availableProfiles = useMemo(
         () =>
@@ -108,15 +107,12 @@ export function AccountForm({ changeStep }: AccountFormProps) {
                     avatarUrl: s3Url,
                 }),
             );
-            changeStep(SignupStep.Success, {
-                nickname: encodeURIComponent(nickname),
-                avatar: encodeURIComponent(s3Url),
-            });
+            onCompleted({ nickname, avatar: s3Url });
         } catch (error) {
             enqueueMessageFromError(error, <Trans>Failed to create Firefly profile.</Trans>);
             throw error;
         }
-    }, [avatar, nickname, changeStep]);
+    }, [avatar, nickname, onCompleted]);
 
     const nicknameError = useMemo(() => checkNickname(nickname), [nickname]);
     const isValidNickname = !!nickname && !nicknameError;
@@ -126,18 +122,15 @@ export function AccountForm({ changeStep }: AccountFormProps) {
     return (
         <ShadowInAndOut className="absolute inset-0 z-1 flex items-center justify-center">
             <Card>
-                {loading || isLoading ? (
+                {loading ? (
                     <div className="absolute inset-0 z-10 flex items-center justify-center">
-                        {loading ? <LoadingBar /> : <LoadingIcon />}
+                        <LoadingBar />
                     </div>
                 ) : (
                     <div className="no-scrollbar flex h-full flex-col justify-between overflow-y-auto p-3 pt-0 md:p-12 md:pt-0">
                         <div className="w-full">
                             <div className="sticky top-0 z-1 flex items-center gap-4 bg-white pt-3 md:pt-12">
-                                <motion.button
-                                    whileTap={{ scale: 0.8 }}
-                                    onClick={() => changeStep(SignupStep.LoginSocialPlatform)}
-                                >
+                                <motion.button whileTap={{ scale: 0.8 }} onClick={onBack}>
                                     <ShadowLeftArrow width={24} height={24} />
                                 </motion.button>
                                 <LoggedInSources />
