@@ -8,6 +8,7 @@
     "references": [
         { "path": "../../packages/enums" },
         { "path": "../../packages/miniapps" },
+        { "path": "../../packages/utils" },
         { "path": "../shared" },
         { "path": "../sizeof" }
     ]

@@ -21,6 +21,7 @@
         }
     },
     "dependencies": {
+        "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/workers-farcaster": "workspace:*",
         "@dimensiondev/workers-shared": "workspace:*",
         "@hono/zod-validator": "^0.7.6",

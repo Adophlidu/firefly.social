@@ -1,4 +1,4 @@
-import { anySignal } from '@dimensiondev/workers-shared/helpers/anySignal.js';
+import { anySignal } from '@dimensiondev/utils/anySignal';
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import { parseUrl } from '@dimensiondev/workers-shared/helpers/parseUrl.js';
 import type { Context } from 'hono';

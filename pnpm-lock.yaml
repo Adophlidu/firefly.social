@@ -2186,6 +2186,9 @@ importers:
       '@dimensiondev/miniapps':
         specifier: workspace:^
         version: link:../../packages/miniapps
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared
@@ -2512,6 +2515,9 @@ importers:
 
   workers/snap:
     dependencies:
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-farcaster':
         specifier: workspace:*
         version: link:../farcaster
