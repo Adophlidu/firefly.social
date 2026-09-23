@@ -8,6 +8,7 @@
     "references": [
         { "path": "../../packages/enums" },
         { "path": "../../packages/md5" },
+        { "path": "../../packages/utils" },
         { "path": "../bsky" },
         { "path": "../frame" },
         { "path": "../oembed" },

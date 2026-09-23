@@ -1,7 +1,7 @@
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
 import { resolveHandle } from '@dimensiondev/workers-bsky/identity/resolveHandle.js';
-import { attemptUntil } from '@dimensiondev/workers-shared/helpers/attemptUntil.js';
 import { fetchFireflyEndpointRpc } from '@dimensiondev/workers-shared/helpers/fetchFireflyEndpointRpc.js';
 import { fetchFireflyRpc } from '@dimensiondev/workers-shared/helpers/fetchFireflyRpc.js';
 import { resolveSocialSource, resolveSocialSourceInUrl } from '@dimensiondev/workers-shared/helpers/resolveSource.js';
@@ -110,5 +110,6 @@ export async function getPostFromUrl(postUrl: string, context: Context): Promise
         ],
         null,
         (x) => !x,
+        true,
     );
 }

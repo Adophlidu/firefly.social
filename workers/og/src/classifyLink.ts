@@ -1,9 +1,9 @@
+import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
 import { digestDocumentUrl as digestFrameDocumentUrl } from '@dimensiondev/workers-frame/digestDocumentUrl.js';
 import type { Frame } from '@dimensiondev/workers-frame/types.js';
 import { digestDocumentUrl as digestOembedDocumentUrl } from '@dimensiondev/workers-oembed/digestDocumentUrl.js';
 import type { LinkDigested } from '@dimensiondev/workers-oembed/types.js';
 import { ONE_MONTH, SIX_HOURS } from '@dimensiondev/workers-shared/constants/duration.js';
-import { attemptUntil } from '@dimensiondev/workers-shared/helpers/attemptUntil.js';
 import { resolveNFTDataFromUrl } from '@dimensiondev/workers-shared/helpers/resolveNFTDataFromUrl.js';
 import { withCache } from '@dimensiondev/workers-shared/middlewares/withCache.js';
 import type { Article } from '@dimensiondev/workers-shared/types/article.js';
@@ -185,5 +185,6 @@ export async function classifyLink(
         ],
         null,
         (x) => !x,
+        true,
     );
 }

@@ -2109,6 +2109,9 @@ importers:
 
   workers/ens:
     dependencies:
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared
@@ -2363,6 +2366,9 @@ importers:
       '@dimensiondev/md5':
         specifier: workspace:^
         version: link:../../packages/md5
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-bsky':
         specifier: workspace:*
         version: link:../bsky
@@ -2686,6 +2692,9 @@ importers:
 
   workers/x:
     dependencies:
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared

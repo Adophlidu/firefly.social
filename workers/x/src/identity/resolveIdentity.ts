@@ -1,4 +1,4 @@
-import { attemptUntil } from '@dimensiondev/workers-shared/helpers/attemptUntil.js';
+import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
 import type { Context } from 'hono';
 
 import { NITTER_INSTANCES } from '#/identity/constants.js';
@@ -154,7 +154,7 @@ export async function resolveIdentity(userId: string, _: Context): Promise<strin
     });
 
     try {
-        const result = await attemptUntil(attempts, null, (result) => result === null || result === undefined);
+        const result = await attemptUntil(attempts, null, (result) => result === null || result === undefined, true);
         return result;
     } catch (error) {
         console.error(`[resolveIdentity] All attempts failed for userId: ${userId}`, error);

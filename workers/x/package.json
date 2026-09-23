@@ -20,6 +20,7 @@
         "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json"
     },
     "dependencies": {
+        "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/workers-shared": "workspace:*",
         "@hono/zod-validator": "^0.7.6",
         "hono": "^4.13.7",

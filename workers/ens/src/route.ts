@@ -1,5 +1,5 @@
+import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
 import { ONE_MONTH } from '@dimensiondev/workers-shared/constants/duration.js';
-import { attemptUntil } from '@dimensiondev/workers-shared/helpers/attemptUntil.js';
 import {
     createSuccessResponseJson,
     createZodErrorResponseJson,
@@ -35,6 +35,7 @@ async function lookup(domain: string, c: Context) {
         [FireflyDomain].map((x) => async () => [x.id, await x.lookup(ChainId.Mainnet, domain, c)] as const),
         ['', ''] as const,
         (result) => !result?.[1],
+        true,
     );
 }
 
@@ -43,6 +44,7 @@ async function reverse(address: string, c: Context) {
         [FireflyDomain].map((x) => async () => [x.id, await x.reverse(ChainId.Mainnet, address, c)] as const),
         ['', ''] as const,
         (result) => !result?.[1],
+        true,
     );
 }
 

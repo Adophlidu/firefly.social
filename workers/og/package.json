@@ -22,6 +22,7 @@
     "dependencies": {
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/md5": "workspace:^",
+        "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/workers-bsky": "workspace:*",
         "@dimensiondev/workers-frame": "workspace:*",
         "@dimensiondev/workers-oembed": "workspace:*",
