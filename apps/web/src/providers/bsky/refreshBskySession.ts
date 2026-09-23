@@ -30,10 +30,17 @@ export async function refreshBskySession(oldSession: BskySession, signal?: Abort
             didDoc: res.data.didDoc,
         });
     } catch (err) {
+        // A taken-down or deactivated account can never refresh again: treat it as
+        // an expired session so the user is signed out instead of erroring on every fetch.
         if (
             err instanceof Error &&
             'error' in err &&
-            [BskyErrorCode.ExpiredToken, BskyErrorCode.InvalidToken].some((code) => code === err.error)
+            [
+                BskyErrorCode.ExpiredToken,
+                BskyErrorCode.InvalidToken,
+                BskyErrorCode.AccountTakedown,
+                BskyErrorCode.AccountDeactivated,
+            ].some((code) => code === err.error)
         ) {
             throw new SessionExpiredError(Source.Bsky, `${err.error}-${err.message}`);
         }

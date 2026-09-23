@@ -90,6 +90,8 @@ export enum BskyMethod {
 }
 
 export enum BskyErrorCode {
+    AccountDeactivated = 'AccountDeactivated',
+    AccountTakedown = 'AccountTakedown',
     AuthFactorTokenRequired = 'AuthFactorTokenRequired',
     BlockedActor = 'BlockedActor',
     ExpiredToken = 'ExpiredToken',
