@@ -1,5 +1,5 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { AbortError, AuthenticationError } from '@dimensiondev/utils/error';
+import { AbortError } from '@dimensiondev/utils/error';
 
 import { FarcasterPatchSignerError, FireflyAlreadyBoundError, FireflyBindTimeoutError } from '#/constants/error.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
@@ -8,17 +8,19 @@ import { bindFireflySession } from '#/services/bindFireflySession.js';
 import { restoreFireflySession } from '#/services/restoreFireflySession.js';
 
 export async function bindOrRestoreFireflySession(session: Session, signal?: AbortSignal) {
-    try {
-        if (fireflySessionHolder.session) {
-            await bindFireflySession(session, signal);
+    // No Firefly session yet (a fresh signup): creating one is the normal path,
+    // not a failure — restore directly instead of throwing for control flow.
+    if (!fireflySessionHolder.session) {
+        return restoreFireflySession(session, signal);
+    }
 
-            // this will return the existing session
-            return fireflySessionHolder.assertSession(
-                '[bindOrRestoreFireflySession] Failed to bind farcaster session with firefly.',
-            );
-        } else {
-            throw new AuthenticationError('[bindOrRestoreFireflySession] Firefly session is not available.');
-        }
+    try {
+        await bindFireflySession(session, signal);
+
+        // this will return the existing session
+        return fireflySessionHolder.assertSession(
+            '[bindOrRestoreFireflySession] Failed to bind farcaster session with firefly.',
+        );
     } catch (error) {
         captureException(ExceptionId.CUSTOM_ERROR, error, {
             type: 'bind_or_restore_firefly_session',
@@ -33,7 +35,6 @@ export async function bindOrRestoreFireflySession(session: Session, signal?: Abo
 
         // enqueue error message later
         if (error instanceof FireflyAlreadyBoundError) throw error;
-        if (error instanceof FarcasterPatchSignerError) throw error;
 
         // this will create a new session
         return restoreFireflySession(session, signal);
