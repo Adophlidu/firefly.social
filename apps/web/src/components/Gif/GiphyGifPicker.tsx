@@ -2,12 +2,12 @@
 
 import { GifPicker } from '@dimensiondev/ui/GifPicker';
 import type { GifItem, GifPickerTab } from '@dimensiondev/ui/gifPickerTypes';
+import { useGifPickerQuery } from '@dimensiondev/ui/useGifPickerQuery';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useState } from 'react';
 
 import { Image } from '#/esm/Image.js';
 import { toGifPickerItem } from '#/helpers/toGifPickerItem.js';
-import { useGifPickerQuery } from '#/hooks/useGifPickerQuery.js';
 import { fetchGiphyGifs, type GiphyContentType } from '#/services/fetchGiphyGifs.js';
 import type { PickedGif } from '#/types/gif.js';
 

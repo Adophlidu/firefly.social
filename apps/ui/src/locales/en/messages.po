@@ -690,6 +690,9 @@ msgstr "OKX Request"
 msgid "Contract"
 msgstr "Contract"
 
+msgid "GIFs could not be loaded"
+msgstr "GIFs could not be loaded"
+
 msgid "Explored 1 source"
 msgstr "Explored 1 source"
 

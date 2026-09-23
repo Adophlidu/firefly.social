@@ -2,9 +2,9 @@ import type { DmAttachmentDraft } from '@dimensiondev/orb-chat';
 import { createDmGifDraft } from '@dimensiondev/orb-chat';
 import { GifPicker, type GifPickerProps } from '@dimensiondev/ui/GifPicker';
 import type { GifItem } from '@dimensiondev/ui/gifPickerTypes';
+import { useGifPickerQuery } from '@dimensiondev/ui/useGifPickerQuery';
 import { memo, useCallback } from 'react';
 
-import { useGifPickerQuery } from '#/hooks/useGifPickerQuery.js';
 import { type DmGif, fetchDmGifs } from '#/services/fetchDmGifs.js';
 
 interface DmGifPickerProps {

@@ -748,6 +748,9 @@ msgstr "Solicitud de OKX"
 msgid "Contract"
 msgstr "Contrato"
 
+msgid "GIFs could not be loaded"
+msgstr "No se pudieron cargar los GIF"
+
 msgid "Explored 1 source"
 msgstr "Exploró 1 fuente"
 

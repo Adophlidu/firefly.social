@@ -40,6 +40,14 @@
             "types": "./src/gifPickerTypes.ts",
             "import": "./src/gifPickerTypes.ts"
         },
+        "./useGifPickerQuery": {
+            "types": "./src/useGifPickerQuery.ts",
+            "import": "./src/useGifPickerQuery.ts"
+        },
+        "./useGifPickerResult": {
+            "types": "./src/useGifPickerResult.ts",
+            "import": "./src/useGifPickerResult.ts"
+        },
         "./chatToolTypes": {
             "types": "./src/chatToolTypes.ts",
             "import": "./src/chatToolTypes.ts"
@@ -200,11 +208,13 @@
         "@types/lodash-es": "^4.17.12",
         "@types/mdast": "^4.0.4",
         "@types/react": "^19.2.18",
+        "@tanstack/react-query": "5.85.9",
         "@types/react-dom": "^19.2.4",
         "react-dom": "19.2.8",
         "vitest": "^4.1.11"
     },
     "peerDependencies": {
+        "@tanstack/react-query": "^5.0.0",
         "react": ">=19.0.0"
     }
 }

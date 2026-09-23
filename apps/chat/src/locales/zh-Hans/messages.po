@@ -740,6 +740,9 @@ msgstr "OKX 请求"
 msgid "Contract"
 msgstr "合约"
 
+msgid "GIFs could not be loaded"
+msgstr "无法加载 GIF"
+
 msgid "Explored 1 source"
 msgstr "已探索 1 个来源"
 

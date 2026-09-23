@@ -4,7 +4,7 @@ import { useLingui } from '@lingui/react/macro';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 
-import { useGifPickerResult } from '#/hooks/useGifPickerResult.js';
+import { useGifPickerResult } from '#/useGifPickerResult.js';
 
 /** Long enough that typing a word is one request, short enough to feel immediate. */
 const GIF_SEARCH_DEBOUNCE_MS = 300;

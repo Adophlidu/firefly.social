@@ -740,6 +740,9 @@ msgstr "OKX リクエスト"
 msgid "Contract"
 msgstr "コントラクト"
 
+msgid "GIFs could not be loaded"
+msgstr "GIF を読み込めませんでした"
+
 msgid "Explored 1 source"
 msgstr "1 件のソースを探索しました"
 

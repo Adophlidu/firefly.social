@@ -2,6 +2,7 @@
 
 import { GifPicker } from '@dimensiondev/ui/GifPicker';
 import type { GifItem } from '@dimensiondev/ui/gifPickerTypes';
+import { useGifPickerQuery } from '@dimensiondev/ui/useGifPickerQuery';
 import { memo, useCallback, useMemo, useState } from 'react';
 
 import {
@@ -11,7 +12,6 @@ import {
     resolveGifCategorySearchTerm,
 } from '#/components/Gif/gifCategories.js';
 import { toGifPickerItem } from '#/helpers/toGifPickerItem.js';
-import { useGifPickerQuery } from '#/hooks/useGifPickerQuery.js';
 import { fetchKlipyGifs } from '#/services/fetchKlipyGifs.js';
 import { useRecentGifsStore } from '#/store/useRecentGifsStore.js';
 import type { PickedGif } from '#/types/gif.js';

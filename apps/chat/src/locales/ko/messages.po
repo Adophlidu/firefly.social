@@ -740,6 +740,9 @@ msgstr "OKX 요청"
 msgid "Contract"
 msgstr "컨트랙트"
 
+msgid "GIFs could not be loaded"
+msgstr "GIF를 불러올 수 없습니다"
+
 msgid "Explored 1 source"
 msgstr "소스 1개를 탐색함"
 
