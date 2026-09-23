@@ -1,36 +1,7 @@
 import { addBreadcrumb, captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { MutationCache, QueryCache, QueryClient, type QueryClientConfig } from '@tanstack/react-query';
 
-/**
- * Error types that should be ignored (handled elsewhere or expected)
- */
-const IGNORED_ERROR_NAMES = [
-    'AbortError', // User-cancelled requests
-    'ForbiddenError', // Handled by AuthGuard
-    'FireflyUnauthorizedError', // Handled by the signed-out screen (global-error boundary)
-    'SessionExpiredError', // Handled by session management
-    'AccountSuspendedError', // Handled by SuspendedAccountFallback
-    'TwitterAppCredentialRevokedError', // Handled by checkTwitterAppCredentialError (re-login prompt)
-];
-
-/**
- * Checks if error should be reported to exception tracker
- */
-function shouldReportQueryError(error: unknown): boolean {
-    if (!(error instanceof Error)) return true;
-
-    // Skip ignored error types
-    if (IGNORED_ERROR_NAMES.includes(error.name)) {
-        return false;
-    }
-
-    // Skip user-cancelled operations
-    if (error.message.includes('aborted') || error.message.includes('cancelled')) {
-        return false;
-    }
-
-    return true;
-}
+import { shouldReportQueryError } from '#/helpers/shouldReportQueryError.js';
 
 /**
  * A dead X app key (the pre-OAuth2-migration client key that lost its paid plan)
