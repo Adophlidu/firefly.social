@@ -1,4 +1,4 @@
-import { isChunkLoadError } from '#/helpers/classifyError.js';
+import { isChunkLoadError, isFlightStreamError } from '#/helpers/classifyError.js';
 import { isPageTearingDown } from '#/helpers/pageLifecycle.js';
 
 /**
@@ -7,6 +7,17 @@ import { isPageTearingDown } from '#/helpers/pageLifecycle.js';
  * failure cycle without looping.
  */
 const CHUNK_RELOAD_GUARD_KEY = 'firefly:chunk-reload-attempted';
+
+/**
+ * True for transient navigation-stream failures recoverable by a reload:
+ * chunk-load errors and truncated RSC (Flight) stream errors (React #412,
+ * vercel/next.js#97337 — a direct page load of the same URL renders fine).
+ * They share one guard budget so a failure cycle producing both kinds still
+ * gets exactly one reload.
+ */
+function isReloadableNavigationError(error: Error | string): boolean {
+    return isChunkLoadError(error) || isFlightStreamError(error);
+}
 
 /**
  * True when a reload was already attempted for the current failure cycle.
@@ -59,9 +70,10 @@ export function hasReloadedForChunkError(): boolean {
 }
 
 /**
- * True when a chunk error has already burned its one-shot reload this cycle,
- * so a fresh call to `reloadOnceForChunkError` would be a no-op. Pure (no
- * storage writes, no navigation) — safe to call from `render()`.
+ * True when a reloadable navigation error (chunk load / truncated Flight
+ * stream) has already burned its one-shot reload this cycle, so a fresh call
+ * to `reloadOnceForChunkError` would be a no-op. Pure (no storage writes, no
+ * navigation) — safe to call from `render()`.
  *
  * Callers use this to stop showing a "reload is coming" placeholder (null /
  * a minimal splash) once the reload has already been tried and failed to fix
@@ -70,7 +82,7 @@ export function hasReloadedForChunkError(): boolean {
  */
 export function isChunkErrorReloadExhausted(error: Error | string): boolean {
     if (typeof window === 'undefined') return false;
-    if (!isChunkLoadError(error)) return false;
+    if (!isReloadableNavigationError(error)) return false;
     // During teardown the failure is an aborted fetch, not a real outage —
     // treat it the same as "not exhausted yet" so callers keep waiting
     // rather than flashing a crash card mid-navigation.
@@ -79,10 +91,12 @@ export function isChunkErrorReloadExhausted(error: Error | string): boolean {
 }
 
 /**
- * Recovers from a transient ChunkLoadError by reloading the page exactly once
- * per failure cycle.
+ * Recovers from a transient navigation-stream failure — a ChunkLoadError or a
+ * truncated RSC (Flight) stream (React #412) — by reloading the page exactly
+ * once per failure cycle. The exported name keeps "chunk" for continuity; it
+ * covers both kinds.
  *
- * - Returns false (does nothing) off the server or for non-chunk errors.
+ * - Returns false (does nothing) off the server or for non-reloadable errors.
  * - Returns false when the page is tearing down (navigation/close/background) —
  *   the failure there is an aborted fetch, not an outage; reloading would fight
  *   the navigation and can loop. Idle crashes (page still up) still reload once.
@@ -93,7 +107,7 @@ export function isChunkErrorReloadExhausted(error: Error | string): boolean {
  */
 export function reloadOnceForChunkError(error: Error | string): boolean {
     if (typeof window === 'undefined') return false;
-    if (!isChunkLoadError(error)) return false;
+    if (!isReloadableNavigationError(error)) return false;
 
     // Skip during teardown: the chunk fetch was aborted by navigation/close,
     // not a real outage. Single chokepoint covering global handlers + every

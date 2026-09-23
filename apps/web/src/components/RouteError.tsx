@@ -4,6 +4,7 @@ import {
     ExceptionId,
     isChunkErrorReloadExhausted,
     isChunkLoadError,
+    isFlightStreamError,
     reloadOnceForChunkError,
 } from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
@@ -21,20 +22,27 @@ interface Props {
 export function RouteError({ error, reset }: Props) {
     const pathname = usePathname();
     const isChunk = isChunkLoadError(error);
+    const isFlight = isFlightStreamError(error);
 
     useReportErrorOnce(error, {
-        exceptionId: isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH,
+        exceptionId: isChunk
+            ? ExceptionId.CHUNK_LOAD_ERROR
+            : isFlight
+              ? ExceptionId.FLIGHT_STREAM_ERROR
+              : ExceptionId.UI_CRASH,
         tags: { handler: 'error.tsx', pathname: pathname ?? '' },
     });
 
     // Transient chunk-load failures reach this boundary when a lazy chunk fails
-    // to load. Reload once per failure cycle instead of rendering a crash page
-    // that Google's renderer would index as a soft 404.
+    // to load; truncated RSC streams (React #412, vercel/next.js#97337) reach it
+    // when a client navigation consumes a partial Flight payload. Reload once
+    // per failure cycle instead of rendering a crash page that Google's renderer
+    // would index as a soft 404.
     useEffect(() => {
-        if (isChunk) reloadOnceForChunkError(error);
-    }, [isChunk, error]);
+        if (isChunk || isFlight) reloadOnceForChunkError(error);
+    }, [isChunk, isFlight, error]);
 
-    if (isChunk && !isChunkErrorReloadExhausted(error)) {
+    if ((isChunk || isFlight) && !isChunkErrorReloadExhausted(error)) {
         // Reload is pending. Render a minimal, indexable fallback — never the crash UI.
         return (
             <div className="flex h-screen flex-col items-center justify-center">

@@ -60,6 +60,20 @@ export function extractChunkAsset(error: Error | string): ChunkAsset {
 }
 
 /**
+ * Detects if error is a truncated/closed RSC (Flight) stream — React error #412.
+ *
+ * Thrown by the Flight client when the server stream closes while rows are
+ * still pending (partial/truncated RSC payload during a client navigation;
+ * see vercel/next.js#97337). Prod builds report the minified code, dev builds
+ * the full sentence. NOT a hydration mismatch (#418/#425) — those don't match.
+ */
+export function isFlightStreamError(error: Error | string): boolean {
+    const message = typeof error === 'string' ? error : error.message;
+    // Negative lookahead so a hypothetical #4120 can't match #412.
+    return /Minified React error #412(?!\d)/.test(message) || message.includes('Connection closed.');
+}
+
+/**
  * Detects if error is a network connectivity issue
  */
 function isNetworkError(error: Error | string): boolean {
@@ -80,6 +94,9 @@ function isNetworkError(error: Error | string): boolean {
 export function classifyError(error: Error, defaultId: ExceptionId = ExceptionId.RUNTIME_ERROR): ExceptionId {
     if (isChunkLoadError(error)) {
         return ExceptionId.CHUNK_LOAD_ERROR;
+    }
+    if (isFlightStreamError(error)) {
+        return ExceptionId.FLIGHT_STREAM_ERROR;
     }
     if (isNetworkError(error)) {
         return ExceptionId.NETWORK_ERROR;

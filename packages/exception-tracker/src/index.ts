@@ -15,7 +15,7 @@ export { addBreadcrumb, clearBreadcrumbs, getBreadcrumbs } from '#/core/breadcru
 /**
  * Helpers
  */
-export { classifyError, isChunkLoadError } from '#/helpers/classifyError.js';
+export { classifyError, isChunkLoadError, isFlightStreamError } from '#/helpers/classifyError.js';
 export { getErrorMessage } from '#/helpers/getErrorMessage.js';
 export { normalizeError } from '#/helpers/normalizeError.js';
 export {

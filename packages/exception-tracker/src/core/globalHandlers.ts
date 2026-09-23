@@ -73,19 +73,22 @@ function handleWindowError(
     // Classify and capture
     const exceptionId = classifyError(err);
     const isChunk = exceptionId === ExceptionId.CHUNK_LOAD_ERROR;
+    const isFlight = exceptionId === ExceptionId.FLIGHT_STREAM_ERROR;
     captureException(exceptionId, err, {
         source: source ?? 'unknown',
         lineno: lineno ?? 0,
         colno: colno ?? 0,
         handler: 'window.onerror',
-        // Flat triage tags for chunk-load failures (bundler-independent).
-        ...(isChunk ? buildChunkLoadTags(err) : {}),
+        // Flat triage tags for chunk-load / truncated-flight-stream failures
+        // (bundler-independent; chunkAsset parse just comes back empty for #412).
+        ...(isChunk || isFlight ? buildChunkLoadTags(err) : {}),
     });
 
     // Transient chunk-load failures (e.g. Google's renderer flaking on a lazy
-    // JS chunk) would otherwise bubble to the crash boundary and get indexed as
-    // a soft 404. Recover by reloading once per failure cycle. Skips during
-    // teardown (aborted fetch) and after one attempt (loop-safe).
+    // JS chunk) or truncated RSC streams (React #412) would otherwise bubble to
+    // the crash boundary and get indexed as a soft 404. Recover by reloading
+    // once per failure cycle. Skips during teardown (aborted fetch) and after
+    // one attempt (loop-safe).
     reloadOnceForChunkError(err);
 
     // Don't prevent default error handling
@@ -119,14 +122,16 @@ function handleUnhandledRejection(event: PromiseRejectionEvent): void {
 
     const exceptionId = classifyError(error, ExceptionId.UNHANDLED_REJECTION);
     const isChunk = exceptionId === ExceptionId.CHUNK_LOAD_ERROR;
+    const isFlight = exceptionId === ExceptionId.FLIGHT_STREAM_ERROR;
 
     captureException(exceptionId, error, {
         handler: 'unhandledrejection',
-        ...(isChunk ? buildChunkLoadTags(error) : {}),
+        ...(isChunk || isFlight ? buildChunkLoadTags(error) : {}),
     });
 
-    // See handleWindowError: recover from a transient chunk-load failure once
-    // before it can bubble to the crash boundary and be indexed as a soft 404.
+    // See handleWindowError: recover from a transient chunk-load failure or a
+    // truncated RSC stream (React #412) once before it can bubble to the crash
+    // boundary and be indexed as a soft 404.
     reloadOnceForChunkError(error);
 }
 

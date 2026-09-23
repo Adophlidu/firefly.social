@@ -11,6 +11,8 @@ export enum ExceptionId {
     RESOURCE_LOAD_ERROR = 'resource_load_error',
     NETWORK_ERROR = 'network_error',
     CHUNK_LOAD_ERROR = 'chunk_load_error',
+    // Truncated/closed RSC (Flight) stream during client navigation — React #412
+    FLIGHT_STREAM_ERROR = 'flight_stream_error',
 
     // Server-side
     API_ROUTE_ERROR = 'api_route_error',
