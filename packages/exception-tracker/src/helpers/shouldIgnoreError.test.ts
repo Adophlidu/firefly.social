@@ -1,0 +1,24 @@
+import { describe, expect, it } from 'vitest';
+
+import { shouldIgnoreError } from '#/helpers/shouldIgnoreError.js';
+
+describe('shouldIgnoreError', () => {
+    it('ignores substring patterns anywhere in the message', () => {
+        expect(shouldIgnoreError('Uncaught AbortError: The operation was aborted.')).toBe(true);
+        expect(shouldIgnoreError('Something failed: Script error.')).toBe(true);
+    });
+
+    it('ignores a wallet permission denial regardless of the site origin', () => {
+        expect(shouldIgnoreError('Permission denied, approve firefly.social in Frame to continue')).toBe(true);
+        expect(shouldIgnoreError('Permission denied, approve staging.firefly.land in Frame to continue')).toBe(true);
+    });
+
+    it('does not swallow unrelated permission errors', () => {
+        expect(shouldIgnoreError('Permission denied')).toBe(false);
+        expect(shouldIgnoreError('approve in Frame to continue')).toBe(false);
+    });
+
+    it('reports unknown errors', () => {
+        expect(shouldIgnoreError('Minified React error #418')).toBe(false);
+    });
+});
