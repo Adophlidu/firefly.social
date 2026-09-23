@@ -32,6 +32,7 @@
         { "path": "../../packages/md5" },
         { "path": "../../packages/native-bridge" },
         { "path": "../../packages/perps" },
+        { "path": "../../packages/polymarket" },
         { "path": "../../packages/types" },
         { "path": "../../packages/ui" },
         { "path": "../../packages/utils" },

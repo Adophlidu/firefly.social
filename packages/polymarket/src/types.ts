@@ -1,4 +1,28 @@
-import type { PenaltyShootout, PredictionRecurrence } from '#/types/prediction.js';
+export enum PredictionRecurrence {
+    FiveMinutes = '5m',
+    FifteenMinutes = '15m',
+    FourHours = '4h',
+    Daily = 'daily',
+    Hour = 'hourly',
+}
+
+/**
+ * Per-kick result in a penalty shootout.
+ * - 0 = pending (not yet taken)
+ * - 1 = scored
+ * - 2 = missed
+ */
+export type PenaltyKickOutcome = 0 | 1 | 2;
+
+/**
+ * Penalty-shootout data. `home`/`away` are ordered per-kick results in kick order,
+ * one entry per kick taken (or pending slot) for that side. Presence of this object
+ * signals the match is in (or finished via) a shootout.
+ */
+export interface PenaltyShootout {
+    home: PenaltyKickOutcome[];
+    away: PenaltyKickOutcome[];
+}
 
 export type PolymarketResponse<T extends object> =
     | T
@@ -79,6 +103,15 @@ export interface PolymarketMarket {
     teams?: PolymarketTeam[];
     groupItemRange?: string;
     closedTime?: string;
+    /** Draw games: 0 home, 1 draw, 2 away (set by backend). */
+    groupTypeFF?: number;
+    feesEnabled?: boolean;
+    feeSchedule?: {
+        exponent: number;
+        rate: number;
+        rebateRate: number;
+        takerOnly: boolean;
+    };
 }
 
 export interface PolymarketSeries {

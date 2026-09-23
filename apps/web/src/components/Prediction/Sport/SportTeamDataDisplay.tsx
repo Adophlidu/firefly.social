@@ -1,6 +1,7 @@
 'use client';
 
 import { Locale } from '@dimensiondev/enums';
+import type { PenaltyKickOutcome, PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
@@ -25,13 +26,7 @@ import {
 } from '#/helpers/prediction/sportScoreUtils.js';
 import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import type {
-    BetsEventDataForUI,
-    PenaltyKickOutcome,
-    PenaltyShootout,
-    SportEventData,
-    SportTeam,
-} from '#/types/prediction.js';
+import type { BetsEventDataForUI, SportEventData, SportTeam } from '#/types/prediction.js';
 import { SportScoreType } from '#/types/prediction.js';
 
 interface SportTeamDataDisplayProps {

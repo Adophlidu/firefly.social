@@ -10,17 +10,17 @@
  * fifwc-qat-che-2026-06-13 (slug + line are identical across locales).
  */
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { describe, expect, it } from 'vitest';
-
-import { extractPlayerName, extractTeamName, playerGroupKey } from '#/helpers/prediction/sportMarketTabs.js';
-import { formatPolymarketEvent, mergeSportGroupedMarkets } from '#/providers/firefly/prediction/formatEvents.js';
 import type {
     PolymarketEvent,
     PolymarketMarket,
     PolymarketSportDetail,
     PolymarketSportGroupedMarket,
     PolymarketSportGroupedMarketItem,
-} from '#/providers/prediction/polymarket/type.js';
+} from '@dimensiondev/polymarket/types';
+import { describe, expect, it } from 'vitest';
+
+import { extractPlayerName, extractTeamName, playerGroupKey } from '#/helpers/prediction/sportMarketTabs.js';
+import { formatPolymarketEvent, mergeSportGroupedMarkets } from '#/providers/firefly/prediction/formatEvents.js';
 import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
 
 const LOCALES = ['en', 'zh', 'zh-hant', 'es', 'ja'] as const;

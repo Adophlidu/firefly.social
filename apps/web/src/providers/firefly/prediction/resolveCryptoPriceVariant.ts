@@ -1,7 +1,7 @@
+import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 
 import { CryptoPriceVariant } from '#/providers/prediction/polymarket/constants.js';
-import { PredictionRecurrence } from '#/types/prediction.js';
 
 export function resolveCryptoPriceVariant(recurrence: PredictionRecurrence) {
     switch (recurrence) {

@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import type { CryptoPriceHistory, PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { Trans } from '@lingui/react/macro';
@@ -23,9 +24,7 @@ import { resolveBinanceCrypto } from '#/providers/firefly/prediction/resolveCryp
 import { resolveCryptoPriceVariant } from '#/providers/firefly/prediction/resolveCryptoPriceVariant.js';
 import { computeCryptoPriceYTicks } from '#/providers/prediction/computeCryptoPriceYTicks.js';
 import { formatCryptoPrice } from '#/providers/prediction/formatCryptoPrice.js';
-import type { CryptoPriceHistory } from '#/providers/prediction/polymarket/type.js';
 import { resolveCryptoColor } from '#/providers/prediction/resolveCryptoColor.js';
-import type { PredictionRecurrence } from '#/types/prediction.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 interface HistoryPriceChartProps {

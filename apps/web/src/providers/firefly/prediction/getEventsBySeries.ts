@@ -1,4 +1,5 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
+import type { PolymarketEvent } from '@dimensiondev/polymarket/types';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { unreachable } from '@dimensiondev/utils/unreachable';
@@ -6,7 +7,6 @@ import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 async function getPolymarketEventsBySeries(seriesId: string, limit = 20, cursor?: string) {

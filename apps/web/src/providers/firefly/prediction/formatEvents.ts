@@ -1,4 +1,10 @@
 import { BetsMarketResolveStatus, PredictionPlatform } from '@dimensiondev/enums';
+import type {
+    PolymarketEvent,
+    PolymarketSportDetail,
+    PolymarketSportGroupedMarketItem,
+} from '@dimensiondev/polymarket/types';
+import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { first, isNil, last } from 'lodash-es';
 
@@ -6,18 +12,8 @@ import { resolveSportData } from '#/helpers/prediction/polymarket/resolveSportDa
 import { matchesTeamLabel } from '#/helpers/prediction/sportScoreUtils.js';
 import { resolveCryptoFromPolymarketEvent } from '#/providers/firefly/prediction/resolveCryptoFromPolymarketEvent.js';
 import { getPredictionRecurrenceFromPolymarketEvent } from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
-import type {
-    PolymarketEvent,
-    PolymarketSportDetail,
-    PolymarketSportGroupedMarketItem,
-} from '#/providers/prediction/polymarket/type.js';
 import type { OpinionMarketDetail } from '#/providers/types/Firefly.js';
-import {
-    type BetsEventDataForUI,
-    type BetsMarketDataForUI,
-    PredictionRecurrence,
-    type SportTeam,
-} from '#/types/prediction.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
 
 function filterAndSortPolymarketMarkets(detail: PolymarketEvent) {
     const markets = (detail.markets || []).filter((market) => market.active);

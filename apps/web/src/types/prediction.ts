@@ -1,4 +1,5 @@
 import type { BetsMarketResolveStatus, PredictionPlatform, SocialSource } from '@dimensiondev/enums';
+import type { PenaltyShootout, PredictionRecurrence } from '@dimensiondev/polymarket/types';
 
 import type { PredictionCrypto, SPREAD_SETTING_OPTIONS } from '#/constants/bets.js';
 import type { PolymarketOpenOrderDetail } from '#/providers/types/Firefly.js';
@@ -185,14 +186,6 @@ export interface BetsOrderBookItem {
 
 export type PredictionOpenOrder = PolymarketOpenOrderDetail;
 
-export enum PredictionRecurrence {
-    FiveMinutes = '5m',
-    FifteenMinutes = '15m',
-    FourHours = '4h',
-    Daily = 'daily',
-    Hour = 'hourly',
-}
-
 export interface SportTeam {
     id?: number;
     name?: string;
@@ -208,24 +201,6 @@ export interface SportScore {
     score?: number[];
     /** Tennis tie-break points for each side, rendered as score superscripts. */
     memo?: number[];
-}
-
-/**
- * Per-kick result in a penalty shootout.
- * - 0 = pending (not yet taken)
- * - 1 = scored
- * - 2 = missed
- */
-export type PenaltyKickOutcome = 0 | 1 | 2;
-
-/**
- * Penalty-shootout data. `home`/`away` are ordered per-kick results in kick order,
- * one entry per kick taken (or pending slot) for that side. Presence of this object
- * signals the match is in (or finished via) a shootout.
- */
-export interface PenaltyShootout {
-    home: PenaltyKickOutcome[];
-    away: PenaltyKickOutcome[];
 }
 
 export enum SportScoreType {

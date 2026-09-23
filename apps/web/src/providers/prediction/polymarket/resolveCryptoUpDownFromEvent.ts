@@ -1,6 +1,7 @@
+import type { PolymarketEvent } from '@dimensiondev/polymarket/types';
+import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
+
 import { CryptoPriceVariant } from '#/providers/prediction/polymarket/constants.js';
-import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
-import { PredictionRecurrence } from '#/types/prediction.js';
 
 /** Short-interval crypto Up/Down markets encoded in the slug (Polymarket frontend conventions). */
 export type CryptoUpDownInterval = '5m' | '15m' | '4h';

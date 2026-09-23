@@ -1,3 +1,4 @@
+import type { PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
@@ -11,7 +12,6 @@ import type {
     PolymarketSportsMarketData,
     PolymarketSportsMarketTeam,
 } from '#/providers/types/Firefly.js';
-import type { PenaltyShootout } from '#/types/prediction.js';
 
 export type PredictionSportsGamePhase = 'live' | 'scheduled' | 'finished';
 export type PredictionSportsLayout = 'binary' | 'threeWay';

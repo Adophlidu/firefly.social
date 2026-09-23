@@ -1,4 +1,5 @@
 import { Locale, type PredictionPlatform, type SocialSource } from '@dimensiondev/enums';
+import type { PolymarketEvent } from '@dimensiondev/polymarket/types';
 import type {
     PlatformIdentityKey,
     PolymarketOrderBookData,
@@ -41,7 +42,6 @@ import {
     type PolymarketBatchClaimV2Body,
     type PolymarketClaimV2Response,
     type PolymarketDepositAddressesResponse,
-    type PolymarketEvent,
     type PolymarketProfileListResponse,
     type PolymarketProfilePnLResponse,
     type PolymarketProfileResponse,

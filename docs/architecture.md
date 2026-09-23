@@ -28,6 +28,7 @@ Layer 1 (base + Layer 0):
   @dimensiondev/markup         — content token model + parsers
   @dimensiondev/native-bridge
   @dimensiondev/orb-chat
+  @dimensiondev/polymarket     — Polymarket API types + CLOB market WebSocket client (apps and workers)
   @dimensiondev/singleton-modal
 
 Layer 1.5 (base + Layer 0 + 1; only apps and other Layer 1.5 packages may depend on them):

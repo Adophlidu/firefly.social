@@ -1,3 +1,5 @@
+import type { PenaltyKickOutcome, PenaltyShootout } from '@dimensiondev/polymarket/types';
+
 import type {
     BetsActivity,
     FifaMatchResultData,
@@ -5,7 +7,7 @@ import type {
     PolymarketSportsEvent,
     PolymarketSportsScoreShow,
 } from '#/providers/types/Firefly.js';
-import type { PenaltyKickOutcome, PenaltyShootout, SportEventData, SportScore } from '#/types/prediction.js';
+import type { SportEventData, SportScore } from '#/types/prediction.js';
 
 const FIFA_LIVE_STATUS = 'in_progress';
 

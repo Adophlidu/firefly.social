@@ -1,13 +1,13 @@
 'use client';
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
+import type { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { useState } from 'react';
 
 import { AssetPrices } from '#/components/Prediction/AssetPriceChart/AssetPrices.js';
 import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
-import type { PredictionRecurrence } from '#/types/prediction.js';
 
 const LivePriceChart = dynamic(
     () => import('#/components/Prediction/AssetPriceChart/LivePriceChart.js').then((m) => m.LivePriceChart),

@@ -1,4 +1,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { resolvePolymarketResponse } from '@dimensiondev/polymarket/resolvePolymarketResponse';
+import type { PolymarketEventResponse } from '@dimensiondev/polymarket/types';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/resolveFireflyRootUrl.js';
@@ -8,8 +10,7 @@ import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly
 import type { Context } from 'hono';
 
 import { POLYMARKET_MARKET_API_DOMAIN } from '#/prediction/constants.js';
-import { resolvePolymarketResponse } from '#/prediction/resolvePolymarketResponse.js';
-import type { OpinionMarketDetail, PolymarketEventResponse } from '#/prediction/types.js';
+import type { OpinionMarketDetail } from '#/prediction/types.js';
 
 async function getPolymarketEventBySlug(slug: string, c: Context) {
     const url = urlcat(POLYMARKET_MARKET_API_DOMAIN, `/events/slug/${slug}`, {

@@ -51,6 +51,7 @@
         "@dimensiondev/perps": "workspace:^",
         "@dimensiondev/perps-core": "^1.3.3",
         "@dimensiondev/perps-react": "^1.3.3",
+        "@dimensiondev/polymarket": "workspace:^",
         "@dimensiondev/short-link": "workspace:^",
         "@dimensiondev/singleton-modal": "workspace:^",
         "@dimensiondev/types": "workspace:^",

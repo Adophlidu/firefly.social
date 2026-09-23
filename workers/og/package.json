@@ -23,6 +23,7 @@
         "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/md5": "workspace:^",
+        "@dimensiondev/polymarket": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/web3": "workspace:^",
         "@dimensiondev/workers-bsky": "workspace:*",

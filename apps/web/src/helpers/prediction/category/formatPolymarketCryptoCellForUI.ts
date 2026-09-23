@@ -1,3 +1,4 @@
+import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { t } from '@lingui/core/macro';
 
 import { formatPolymarketEventListData } from '#/helpers/formatPolymarketEventListData.js';
@@ -14,7 +15,7 @@ import {
     resolveCryptoUpDownFromEvent,
 } from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
 import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
-import { type BetsMarketDataForUI, PredictionRecurrence } from '#/types/prediction.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 export interface PredictionCryptoCellOutcome {
     label: string;

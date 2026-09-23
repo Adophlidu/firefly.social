@@ -1,9 +1,9 @@
+import type { PolymarketEvent, PolymarketMarket, PolymarketSeries } from '@dimensiondev/polymarket/types';
+import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { describe, expect, it } from 'vitest';
 
 import { PredictionCrypto } from '#/constants/bets.js';
 import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent, PolymarketMarket, PolymarketSeries } from '#/providers/prediction/polymarket/type.js';
-import { PredictionRecurrence } from '#/types/prediction.js';
 
 /** Minimal active binary (Yes/No) sub-market; only `id`/`description` vary between siblings. */
 function buildMarket(id: string, description: string): PolymarketMarket {

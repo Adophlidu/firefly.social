@@ -1,5 +1,7 @@
+import type { PenaltyShootout } from '@dimensiondev/polymarket/types';
+
 import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
-import type { BetsMarketDataForUI, PenaltyShootout, SportScore, SportTeam } from '#/types/prediction.js';
+import type { BetsMarketDataForUI, SportScore, SportTeam } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
 
 export function getScoreValue(score: number[] | undefined, index: number) {

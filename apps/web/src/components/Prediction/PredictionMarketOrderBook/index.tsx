@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { type MarketMessage, MarketsWebSocketProvider } from '@dimensiondev/polymarket/MarketsWebSocketProvider';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
@@ -13,11 +14,8 @@ import { buildPolymarketOrderBookPresentation } from '#/components/Prediction/Pr
 import { OrderBookUI } from '#/components/Prediction/PredictionMarketOrderBook/OrderBookUI.js';
 import { SPREAD_SETTING_OPTIONS } from '#/constants/bets.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import { logger } from '#/libs/Logger.js';
 import { formatPolymarketOrderBook, getBetsMarketOrderBook } from '#/providers/prediction/getBetsMarketOrderBook.js';
-import {
-    type MarketMessage,
-    MarketsWebSocketProvider,
-} from '#/providers/prediction/polymarket/MarketsWebSocketProvider.js';
 import type { BetsMarketDataForUI, BetsOrderBookItem, MarketOrderBookSpread } from '#/types/prediction.js';
 
 interface PredictionMarketOrderBookProps {
@@ -52,7 +50,7 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
         setLiveBook(null);
         if (platform !== PredictionPlatform.Polymarket || !outcomeId) return;
 
-        const provider = new MarketsWebSocketProvider();
+        const provider = new MarketsWebSocketProvider(logger);
         const unsubscribe = provider.subscribeToMarket([outcomeId], (message?: MarketMessage) => {
             const book = Array.isArray(message) ? message.find((entry) => entry.event_type === 'book') : undefined;
             if (!book) return;

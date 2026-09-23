@@ -1,3 +1,8 @@
+import {
+    type MarketMessage,
+    type MarketPriceChangeData,
+    MarketsWebSocketProvider,
+} from '@dimensiondev/polymarket/MarketsWebSocketProvider';
 import { isArray, isObject, throttle } from 'lodash-es';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -5,11 +10,7 @@ import {
     collectLiveSportsMarketAssetIds,
     resolveWsOutcomeDisplayPrice,
 } from '#/helpers/prediction/category/sportsMarketLivePrices.js';
-import {
-    type MarketMessage,
-    type MarketPriceChangeData,
-    MarketsWebSocketProvider,
-} from '#/providers/prediction/polymarket/MarketsWebSocketProvider.js';
+import { logger } from '#/libs/Logger.js';
 import type { PolymarketSportsEvent } from '#/providers/types/Firefly.js';
 
 /** Cap UI refresh rate while WS may push many price_change events per second. */
@@ -56,7 +57,7 @@ export function useLiveMarketPricesByAssetId(assetIds: string[]): Record<string,
         }
 
         const assetIds = assetIdsKey.split(',').filter(Boolean);
-        const provider = new MarketsWebSocketProvider();
+        const provider = new MarketsWebSocketProvider(logger);
 
         const flushPendingPrices = throttle(
             () => {

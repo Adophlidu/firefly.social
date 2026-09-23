@@ -3,6 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { PenaltyKickOutcome } from '@dimensiondev/polymarket/types';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
@@ -30,7 +31,6 @@ import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
 import { isPenaltyPeriod } from '#/helpers/prediction/sportScoreUtils.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
-import type { PenaltyKickOutcome } from '#/types/prediction.js';
 
 interface Props {
     model: PredictionSportsCellViewModel;

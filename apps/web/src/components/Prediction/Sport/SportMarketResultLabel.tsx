@@ -1,5 +1,6 @@
 'use client';
 
+import type { PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -7,7 +8,7 @@ import { memo, type ReactNode } from 'react';
 
 import { bedStead } from '#/fonts/bedStead/index.js';
 import { getResolvedSportOutcome } from '#/helpers/prediction/sportScoreUtils.js';
-import type { BetsMarketDataForUI, PenaltyShootout, SportScore, SportTeam } from '#/types/prediction.js';
+import type { BetsMarketDataForUI, SportScore, SportTeam } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
 
 interface SportMarketResultLabelProps {

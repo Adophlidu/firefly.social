@@ -1,13 +1,13 @@
-import { parseJson } from '@dimensiondev/utils/parseJson';
-
-import { normalizeRecord } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { classifySport } from '#/helpers/prediction/sportClassify.js';
 import {
     type PolymarketEvent,
     type PolymarketScore,
     PolymarketScoreType,
     type PolymarketTeam,
-} from '#/providers/prediction/polymarket/type.js';
+} from '@dimensiondev/polymarket/types';
+import { parseJson } from '@dimensiondev/utils/parseJson';
+
+import { normalizeRecord } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { classifySport } from '#/helpers/prediction/sportClassify.js';
 import {
     type SportEventData,
     type SportLiveStreamInfo,

@@ -3,6 +3,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -15,7 +16,6 @@ import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { resolvePredictionEventUrl } from '#/helpers/resolvePredictionEventUrl.js';
 import { logger } from '#/libs/Logger.js';
 import { getEventsBySeries } from '#/providers/firefly/prediction/getEventsBySeries.js';
-import { PredictionRecurrence } from '#/types/prediction.js';
 
 interface GoLiveButtonProps {
     platform: PredictionPlatform;

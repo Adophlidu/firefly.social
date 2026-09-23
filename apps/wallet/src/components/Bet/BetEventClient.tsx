@@ -8,6 +8,10 @@ import {
     IframeBridgeMethod,
     iframeBridgeProvider,
 } from '@dimensiondev/iframe-bridge';
+import {
+    type MarketPriceChangeData,
+    MarketsWebSocketProvider,
+} from '@dimensiondev/polymarket/MarketsWebSocketProvider';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { parseJson } from '@dimensiondev/utils/parseJson';
@@ -63,11 +67,8 @@ import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '#
 import { resolveBetEventPageConfig } from '#/helpers/resolveBetEventPageConfig.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useIsBetsBlocked } from '#/hooks/useGeoblock.js';
+import { logger } from '#/lib/Logger.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
-import {
-    type MarketPriceChangeData,
-    MarketsWebSocketProvider,
-} from '#/providers/polymarket/MarketsWebSocketProvider.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
@@ -616,7 +617,7 @@ export default function BetEventClient({ id }: { id: string }) {
     useEffect(() => {
         if (!firstTokenId) return;
 
-        const provider = new MarketsWebSocketProvider();
+        const provider = new MarketsWebSocketProvider(logger);
         provider.subscribeToMarket([firstTokenId], (message) => {
             if (!message) return;
 

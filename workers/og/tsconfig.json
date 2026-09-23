@@ -9,6 +9,7 @@
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },
         { "path": "../../packages/md5" },
+        { "path": "../../packages/polymarket" },
         { "path": "../../packages/utils" },
         { "path": "../../packages/web3" },
         { "path": "../bsky" },

@@ -686,6 +686,9 @@ importers:
       '@dimensiondev/perps-react':
         specifier: ^1.2.7
         version: 1.2.7(@dimensiondev/perps-core@1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.8))(react@19.2.8)
+      '@dimensiondev/polymarket':
+        specifier: workspace:^
+        version: link:../../packages/polymarket
       '@dimensiondev/types':
         specifier: workspace:^
         version: link:../../packages/types
@@ -1062,6 +1065,9 @@ importers:
       '@dimensiondev/perps-react':
         specifier: ^1.3.3
         version: 1.3.3(@dimensiondev/perps-core@1.3.3(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(@tanstack/react-query@5.85.9(react@19.2.8))(react@19.2.8)
+      '@dimensiondev/polymarket':
+        specifier: workspace:^
+        version: link:../../packages/polymarket
       '@dimensiondev/short-link':
         specifier: workspace:^
         version: link:../../packages/short-link
@@ -1759,6 +1765,19 @@ importers:
         specifier: ^0.21.10
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.24.2)
 
+  packages/polymarket:
+    dependencies:
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../utils
+    devDependencies:
+      tsdown:
+        specifier: ^0.21.10
+        version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.24.2)
+      vitest:
+        specifier: ^4.1.11
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
+
   packages/short-link:
     devDependencies:
       tsdown:
@@ -2406,6 +2425,9 @@ importers:
       '@dimensiondev/md5':
         specifier: workspace:^
         version: link:../../packages/md5
+      '@dimensiondev/polymarket':
+        specifier: workspace:^
+        version: link:../../packages/polymarket
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils

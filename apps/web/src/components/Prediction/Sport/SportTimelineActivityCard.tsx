@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import type { PenaltyKickOutcome } from '@dimensiondev/polymarket/types';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
@@ -35,7 +36,6 @@ import type {
     SportActivityScore,
     SportActivityTeam,
 } from '#/providers/types/Firefly.js';
-import type { PenaltyKickOutcome } from '#/types/prediction.js';
 
 const HOME_FALLBACK_COLOR = '#3DC233';
 const AWAY_FALLBACK_COLOR = '#FF3545';

@@ -2,6 +2,7 @@ import PriceDownIcon from '@dimensiondev/assets/price-down.svg';
 import PriceUpIcon from '@dimensiondev/assets/price-up.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import type { CryptoPrice, PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
@@ -18,8 +19,6 @@ import { fetchJson } from '#/helpers/fetchJson.js';
 import { resolveBinanceCrypto } from '#/providers/firefly/prediction/resolveCrypto.js';
 import { resolveCryptoPriceVariant } from '#/providers/firefly/prediction/resolveCryptoPriceVariant.js';
 import { formatCryptoPrice } from '#/providers/prediction/formatCryptoPrice.js';
-import type { CryptoPrice } from '#/providers/prediction/polymarket/type.js';
-import type { PredictionRecurrence } from '#/types/prediction.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 interface AssetPricesProps {

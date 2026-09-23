@@ -1,5 +1,6 @@
 'use client';
 
+import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { Liveline } from 'liveline';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
@@ -16,7 +17,6 @@ import { computeChartYRange, priceToChartY } from '#/providers/prediction/comput
 import { computeCryptoPriceYTicks } from '#/providers/prediction/computeCryptoPriceYTicks.js';
 import { formatCryptoPrice } from '#/providers/prediction/formatCryptoPrice.js';
 import { resolveCryptoColor } from '#/providers/prediction/resolveCryptoColor.js';
-import { PredictionRecurrence } from '#/types/prediction.js';
 
 interface LivePriceChartProps {
     crypto: PredictionCrypto;

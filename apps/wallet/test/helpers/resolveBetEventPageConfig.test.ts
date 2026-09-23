@@ -1,7 +1,7 @@
+import type { PolymarketEvent, PolymarketMarket } from '@dimensiondev/polymarket/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveBetEventPageConfig } from '#/helpers/resolveBetEventPageConfig.js';
-import type { PolymarketEvent, PolymarketMarket } from '#/providers/types/Firefly.js';
 
 function createMarket(overrides: Partial<PolymarketMarket> = {}): PolymarketMarket {
     return {

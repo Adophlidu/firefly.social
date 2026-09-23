@@ -5,7 +5,7 @@
  *     importable from every layer (utils and constants need it).
  *   Layer 0 – Foundation (base only): utils, types, assets, client-tools, design, md5, perps, short-link.
  *   Layer 1 – Core packages (base + Layer 0): constants, envs, exception-tracker, hooks,
- *     i18n, iframe-bridge, markup, native-bridge, orb-chat, singleton-modal.
+ *     i18n, iframe-bridge, markup, native-bridge, orb-chat, polymarket, singleton-modal.
  *   Layer 1.5 – Composite packages (base + Layer 0 + Layer 1): ui, auth, miniapps, web3.
  *     Only apps/* and other Layer 1.5 packages may depend on them. ui additionally is limited to
  *     Tailwind apps, see docs/adr/0005-ui-package-layer-tier.md, 0007, 0008, 0009; the tier itself
@@ -36,6 +36,7 @@ export const LAYER_1_PACKAGES = [
     '@dimensiondev/markup',
     '@dimensiondev/native-bridge',
     '@dimensiondev/orb-chat',
+    '@dimensiondev/polymarket',
     '@dimensiondev/singleton-modal',
 ];
 export const LAYER_1_5_PACKAGES = [

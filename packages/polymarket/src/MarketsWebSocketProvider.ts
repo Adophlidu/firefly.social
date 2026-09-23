@@ -1,6 +1,11 @@
 import { parseJson } from '@dimensiondev/utils/parseJson';
 
-import { logger } from '#/lib/Logger.js';
+/** The subset of the apps' `Logger` this client writes to. */
+export interface MarketsWebSocketLogger {
+    info(...args: unknown[]): void;
+    warn(...args: unknown[]): void;
+    error(...args: unknown[]): void;
+}
 
 const POLYMARKET_WS_URL = 'wss://ws-subscriptions-clob.polymarket.com';
 const MARKET_CHANNEL = 'market';
@@ -41,7 +46,10 @@ export class MarketsWebSocketProvider {
     private isConnected = false;
     private pingInterval: number | null = null;
     private assetsIds: string[] = [];
-    private onEventCallbacks: Array<(message?: MarketMessage) => void> = [];
+    private onEventCallbacks: Set<(message?: MarketMessage) => void> = new Set();
+    private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+
+    constructor(private readonly logger: MarketsWebSocketLogger) {}
 
     private connect() {
         const fullUrl = `${POLYMARKET_WS_URL}/ws/${MARKET_CHANNEL}`;
@@ -50,23 +58,24 @@ export class MarketsWebSocketProvider {
             this.ws = new WebSocket(fullUrl);
             this.setupEventHandlers();
         } catch (error) {
-            logger.error('Failed to create WebSocket:', error);
+            this.logger.error('Failed to create WebSocket:', error);
             this.handleReconnect();
         }
     }
 
     private handleReconnect() {
         if (this.reconnectAttempts >= MAX_RETRY_ATTEMPTS) {
-            logger.error('Max reconnect attempts reached. Giving up.');
+            this.logger.error('Max reconnect attempts reached. Giving up.');
             return;
         }
 
         this.reconnectAttempts += 1;
         const delay = this.reconnectDelay * this.reconnectAttempts;
 
-        setTimeout(() => {
+        this.reconnectTimer = setTimeout(() => {
+            this.reconnectTimer = null;
             if (!this.isConnected) {
-                logger.info(`Attempting to reconnect... (Attempt ${this.reconnectAttempts})`);
+                this.logger.info(`Attempting to reconnect... (Attempt ${this.reconnectAttempts})`);
                 this.connect();
             }
         }, delay);
@@ -87,19 +96,19 @@ export class MarketsWebSocketProvider {
             if (message === 'PONG' || message === 'ping') return;
 
             const parsedMessage = parseJson<MarketMessage>(message);
-            this.onEventCallbacks.forEach((callback) => callback(parsedMessage));
+            this.onEventCallbacks.forEach((cb) => cb(parsedMessage));
         } catch (error) {
-            logger.error('Error handling message:', error);
+            this.logger.error('Error handling message:', error);
         }
     }
 
     private handleError(event: Event) {
-        logger.error('WebSocket error:', event);
+        this.logger.error('WebSocket error:', event);
         this.handleReconnect();
     }
 
     private handleClose(event: CloseEvent) {
-        logger.info('WebSocket closed:', {
+        this.logger.info('WebSocket closed:', {
             code: event.code,
             reason: event.reason,
             wasClean: event.wasClean,
@@ -113,8 +122,8 @@ export class MarketsWebSocketProvider {
         }
     }
 
-    private handleOpen(event: Event) {
-        logger.info('WebSocket connection opened');
+    private handleOpen() {
+        this.logger.info('WebSocket connection opened');
         this.isConnected = true;
         this.reconnectAttempts = 0;
 
@@ -131,11 +140,11 @@ export class MarketsWebSocketProvider {
 
     private sendInitialSubscription() {
         if (this.ws?.readyState !== WebSocket.OPEN) {
-            logger.warn('WebSocket is not open, cannot send initial subscription');
+            this.logger.warn('WebSocket is not open, cannot send initial subscription');
             return;
         }
         if (!this.assetsIds.length) {
-            logger.warn('No asset IDs to subscribe to');
+            this.logger.warn('No asset IDs to subscribe to');
             return;
         }
 
@@ -158,7 +167,12 @@ export class MarketsWebSocketProvider {
     }
 
     public close(): void {
-        logger.info('Closing WebSocket connection');
+        this.logger.info('Closing WebSocket connection');
+
+        if (this.reconnectTimer !== null) {
+            clearTimeout(this.reconnectTimer);
+            this.reconnectTimer = null;
+        }
 
         this.cleanupPingInterval();
 
@@ -176,20 +190,22 @@ export class MarketsWebSocketProvider {
         }
 
         this.assetsIds = [];
-        this.onEventCallbacks = [];
+        this.onEventCallbacks.clear();
         this.isConnected = false;
     }
 
-    public subscribeToMarket(assetsIds: string[], callback: (message?: MarketMessage) => void) {
-        const newIds = assetsIds.filter((id) => !this.assetsIds.includes(id));
-        if (newIds.length) this.assetsIds = [...this.assetsIds, ...newIds];
-        this.onEventCallbacks.push(callback);
+    public subscribeToMarket(assetsIds: string[], callback: (message?: MarketMessage) => void): () => void {
+        this.assetsIds = assetsIds;
+        this.onEventCallbacks.add(callback);
 
         if (this.ws?.readyState === WebSocket.OPEN) {
             this.sendInitialSubscription();
-            return;
+        } else {
+            this.connect();
         }
 
-        this.connect();
+        return () => {
+            this.onEventCallbacks.delete(callback);
+        };
     }
 }

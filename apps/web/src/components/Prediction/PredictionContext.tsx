@@ -2,6 +2,11 @@
 
 import type { Locale } from '@dimensiondev/enums';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import {
+    type MarketMessage,
+    type MarketPriceChangeData,
+    MarketsWebSocketProvider,
+} from '@dimensiondev/polymarket/MarketsWebSocketProvider';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { debounce, first, isArray, isObject } from 'lodash-es';
 import { createContext, memo, type PropsWithChildren, useEffect, useMemo, useState } from 'react';
@@ -9,12 +14,8 @@ import { createContext, memo, type PropsWithChildren, useEffect, useMemo, useSta
 import { PredictionChartType } from '#/constants/bets.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useListenPredictionDeadline } from '#/hooks/prediction/useListenPredictionDeadline.js';
+import { logger } from '#/libs/Logger.js';
 import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js';
-import {
-    type MarketMessage,
-    type MarketPriceChangeData,
-    MarketsWebSocketProvider,
-} from '#/providers/prediction/polymarket/MarketsWebSocketProvider.js';
 import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
 
 interface PredictionContextProviderProps {
@@ -90,7 +91,7 @@ export const PredictionContextProvider = memo<PropsWithChildren<PredictionContex
         useEffect(() => {
             if (!subscribedAssetId) return;
 
-            const provider = new MarketsWebSocketProvider();
+            const provider = new MarketsWebSocketProvider(logger);
             const debouncedHandler = debounce((message?: MarketMessage) => {
                 if (!message) return;
 

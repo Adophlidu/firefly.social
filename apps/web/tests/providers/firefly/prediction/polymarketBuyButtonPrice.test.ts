@@ -1,7 +1,7 @@
+import type { PolymarketEvent, PolymarketMarket } from '@dimensiondev/polymarket/types';
 import { describe, expect, it } from 'vitest';
 
 import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent, PolymarketMarket } from '#/providers/prediction/polymarket/type.js';
 
 /**
  * Regression for the Buy Yes/No button prices on the event page's market list.

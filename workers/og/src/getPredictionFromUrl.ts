@@ -1,10 +1,11 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
+import type { PolymarketEvent } from '@dimensiondev/polymarket/types';
 import { parseJson } from '@dimensiondev/workers-shared/helpers/parseJson.js';
 import type { Context } from 'hono';
 
 import { getEventDetail } from '#/prediction/getEventDetail.js';
 import { getPredictionProfile } from '#/prediction/getPredictionProfile.js';
-import type { BetPortfolioItem, BetsEventDataForUI, OpinionMarketDetail, PolymarketEvent } from '#/prediction/types.js';
+import type { BetPortfolioItem, BetsEventDataForUI, OpinionMarketDetail } from '#/prediction/types.js';
 import {
     FIREFLY_OPINION_EVENT_REGEX,
     FIREFLY_POLYMARKET_EVENT_REGEX,

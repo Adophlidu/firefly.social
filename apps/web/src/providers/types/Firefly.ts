@@ -21,6 +21,7 @@ import type {
     WalletSource,
     WatchType,
 } from '@dimensiondev/enums';
+import type { PenaltyShootout } from '@dimensiondev/polymarket/types';
 import type {
     FarcasterProfile,
     FireflyIdentity,
@@ -41,7 +42,6 @@ import type { SnapshotActivity, SnapshotChoice, SnapshotProposal } from '#/provi
 import type { TwitterSession } from '#/providers/twitter/Session.js';
 import type { Article as FormattedArticle } from '#/providers/types/Article.js';
 import type { CoinGeckoAsset } from '#/providers/types/CoinGecko.js';
-import type { PenaltyShootout } from '#/types/prediction.js';
 import type { LiteralOrString, PartialWith } from '#/types/utility.js';
 
 export enum EmbedMediaType {

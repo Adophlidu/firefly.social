@@ -1,4 +1,5 @@
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
+import type { PolymarketPriceHistory } from '@dimensiondev/polymarket/types';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import dayjs from 'dayjs';
 import { first } from 'lodash-es';
@@ -6,7 +7,6 @@ import { first } from 'lodash-es';
 import { alignPriceHistories } from '#/helpers/prediction/alignPriceHistories.js';
 import { getOpinionMarketPriceHistory } from '#/providers/firefly/prediction/getOpinionMarketPriceHistory.js';
 import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
-import type { PolymarketPriceHistory } from '#/providers/prediction/polymarket/type.js';
 import type { OpinionPriceHistory } from '#/providers/types/Firefly.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 

@@ -1,4 +1,5 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
+import type { PolymarketHolder } from '@dimensiondev/polymarket/types';
 import { createIndicator, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 
@@ -6,7 +7,6 @@ import {
     getOpinionBetsTopHolders,
     getPolymarketBetsTopHolders,
 } from '#/providers/firefly/prediction/getBetsTopHolders.js';
-import type { PolymarketHolder } from '#/providers/prediction/polymarket/type.js';
 import type { OpinionHolder } from '#/providers/types/Firefly.js';
 import type { BetsMarketDataForUI, BetsMarketOutcome, BetsTopHolderForUI } from '#/types/prediction.js';
 

@@ -1,3 +1,5 @@
+import { resolvePolymarketResponse } from '@dimensiondev/polymarket/resolvePolymarketResponse';
+import type { CryptoPriceHistory, PolymarketResponse } from '@dimensiondev/polymarket/types';
 import { compose } from '@dimensiondev/utils/compose';
 import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
@@ -8,8 +10,6 @@ import { fetchJson } from '#/helpers/fetchJson.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { CryptoPriceVariant, POLYMARKET_API_DOMAIN } from '#/providers/prediction/polymarket/constants.js';
-import { resolvePolymarketResponse } from '#/providers/prediction/polymarket/resolvePolymarketResponse.js';
-import type { CryptoPriceHistory, PolymarketResponse } from '#/providers/prediction/polymarket/type.js';
 
 const ParamsSchema = z.object({
     symbol: z.string(),
