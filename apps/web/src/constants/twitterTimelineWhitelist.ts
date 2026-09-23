@@ -52,7 +52,6 @@ export const TWITTER_TIMELINE_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '2058948481', // x: @goldshellminer
     '2061884562', // x: @0xVeryBigOrange
     '2103430109', // x: @DoctorMbitcoin
-    '2103613615', // x: @LeifXu88998899
     '2171547191', // hongkongdoll
     '2225314177', // x: @OdunHerif
     '2229461391', // farcaster: @kalel04.eth
@@ -60,7 +59,6 @@ export const TWITTER_TIMELINE_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '2268731476', // x: @Airdrop_Guard
     '2270016012', // x: @hpcalls
     '2279154564', // x: @Sea_Bitcoin
-    '2283485284', // ddjking
     '2307340943', // x: @taresky
     '2317874135', // x: @vvxiaoyu8888
     '2322681967', // x: @0xJamesXXX
