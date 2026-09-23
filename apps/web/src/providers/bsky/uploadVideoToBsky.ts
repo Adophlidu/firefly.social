@@ -97,7 +97,7 @@ async function setupUploadJob(profileId: string, file: File, signal?: AbortSigna
     const uploadAuthToken = await getServiceAuthToken(
         {
             lxm: BskyMethod.RepoUploadBlob,
-            exp: Date.now() / 1000 + 60 * 30, // 30 minutes
+            exp: Math.floor(Date.now() / 1000) + 60 * 30, // 30 minutes
         },
         signal,
     );
