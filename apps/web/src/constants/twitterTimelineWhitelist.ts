@@ -70,6 +70,7 @@ export const TWITTER_TIMELINE_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '2495874052', // vitalik.eth
     '2516793631', // x: @metyacom
     '2543328463', // x: @ZF_lab
+    '2542337536', // x: @guanbinrui
     '2589094628', // x: @hotbabyrebao
     '2621795232', // x: @GMAgents_AI
     '2681544482', // x: @paji_a
