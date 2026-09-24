@@ -41,22 +41,25 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     const root = useRef(null!);
     const isHover = useHover(root);
 
+    // The backend occasionally returns a trade it has not linked to a market yet
+    // (no topicId, url or title). next/link throws on an undefined href, so such
+    // activities render without a link instead of crashing the whole list.
+    const href = activity.topicId
+        ? RouteResolver.betsEventDetail(activity.platform, activity.topicId, {
+              multiple: activity.isMutil === 1,
+          })
+        : activity.url;
+
     const wrapper = useCallback(
-        (children: React.ReactNode) => (
-            <Link
-                href={
-                    activity.topicId
-                        ? RouteResolver.betsEventDetail(activity.platform, activity.topicId, {
-                              multiple: activity.isMutil === 1,
-                          })
-                        : activity.url
-                }
-                onClick={onLinkClick}
-            >
-                {children}
-            </Link>
-        ),
-        [activity.platform, activity.topicId, activity.isMutil, activity.url, onLinkClick],
+        (children: React.ReactNode) =>
+            href ? (
+                <Link href={href} onClick={onLinkClick}>
+                    {children}
+                </Link>
+            ) : (
+                children
+            ),
+        [href, onLinkClick],
     );
 
     return (
