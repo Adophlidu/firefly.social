@@ -29,8 +29,10 @@ import { NotificationMenu } from '#/components/SideBar/NotificationMenu.js';
 import { Post } from '#/components/SideBar/Post.js';
 import { PredictionMenu } from '#/components/SideBar/PredictionMenu.js';
 import { Profile } from '#/components/SideBar/Profile.js';
+import { CHAT_WHITELIST_UID_SET } from '#/constants/chatWhitelist.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
@@ -55,6 +57,9 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
     const { updateSidebarOpen } = useNavigatorState();
 
     const sessionState = useSignedInSlotState(isLogin || isLoginFirefly);
+    const fireflyUID = useCurrentFireflyAccountUID();
+    const isChatEnabled =
+        envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled && !!fireflyUID && CHAT_WHITELIST_UID_SET.has(fireflyUID);
 
     const settingsHref = mounted && isDesktop ? '/settings/general' : PageRoute.Settings;
     // Keep the account entries in the list while the session is still unknown so the shell never
@@ -112,7 +117,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       signedInOnly: true,
                                   }
                                 : null,
-                            showAccountMenus && envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled
+                            showAccountMenus && isChatEnabled
                                 ? {
                                       href: PageRoute.Chat,
                                       name: <Trans>Chat</Trans>,
