@@ -77,15 +77,6 @@ html:not([data-session='1']) [data-session-only] {
     color: rgb(var(--color-farcaster-primary));
 }
 
-.calendar-tab-list .tabItem {
-    color: #fff;
-}
-
-.calendar-tab-list .activeTabItem {
-    background-color: #fff;
-    color: rgba(7 16 27); /* #07101b */
-}
-
 @media (prefers-color-scheme: dark) {
     .sidebar-light-logo {
         display: none;
@@ -95,21 +86,6 @@ html:not([data-session='1']) [data-session-only] {
     }
     .discover-tab {
         --tw-bg-opacity: 0.3;
-        color: #fff;
-    }
-
-    .calendar-tab-list {
-        background:
-            linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 100%),
-            linear-gradient(90deg, rgba(28, 104, 243, 0.2) 0%, rgba(69, 163, 251, 0.2) 100%), rgb(255, 255, 255);
-    }
-
-    .calendar-tab-list .tabItem {
-        color: #767f8d;
-    }
-
-    .calendar-tab-list .activeTabItem {
-        background-color: #000;
         color: #fff;
     }
 }
@@ -127,15 +103,6 @@ html:not([data-session='1']) [data-session-only] {
     color: rgb(var(--color-farcaster-primary));
 }
 
-.light .calendar-tab-list .tabItem {
-    color: #fff;
-}
-
-.light .calendar-tab-list .activeTabItem {
-    background-color: #fff;
-    color: rgba(7 16 27); /* #07101b */
-}
-
 .dark .sidebar-light-logo {
     display: none;
 }
@@ -145,21 +112,6 @@ html:not([data-session='1']) [data-session-only] {
 }
 .dark .discover-tab {
     --tw-bg-opacity: 0.3;
-    color: #fff;
-}
-
-.dark .calendar-tab-list {
-    background:
-        linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 100%),
-        linear-gradient(90deg, rgba(28, 104, 243, 0.2) 0%, rgba(69, 163, 251, 0.2) 100%), rgb(255, 255, 255);
-}
-
-.dark .calendar-tab-list .tabItem {
-    color: #767f8d;
-}
-
-.dark .calendar-tab-list .activeTabItem {
-    background-color: #000;
     color: #fff;
 }
 

@@ -13,10 +13,13 @@ export function EventSkeleton() {
 export function CalendarCardSkeleton() {
     return (
         <div className="border-line relative flex h-[605px] w-full animate-pulse flex-col rounded-xl border">
-            {/* Tab Bar Skeleton */}
-            <div className="bg-bg flex h-[46px] rounded-t-xl px-4 pt-2">
-                <div className="bg-bg mr-2 h-[38px] flex-1 rounded-t-xl px-4 py-[11px]" />
-                <div className="bg-bg ml-2 h-[38px] flex-1 rounded-t-xl px-4 py-[11px]" />
+            <div className="border-line flex h-11 border-b">
+                <div className="flex flex-1 items-center justify-center">
+                    <div className="bg-bg h-4 w-12 rounded" />
+                </div>
+                <div className="flex flex-1 items-center justify-center">
+                    <div className="bg-bg h-4 w-14 rounded" />
+                </div>
             </div>
             {/* Date Picker Skeleton */}
             <div className="flex items-center gap-2 px-4 py-3">

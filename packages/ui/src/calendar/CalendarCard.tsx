@@ -56,16 +56,15 @@ export const CalendarCard = memo(function CalendarCard({
     return (
         <div className={classNames('relative flex flex-col rounded-xl', className)}>
             <TabGroup selectedIndex={activeIndex} onChange={(index) => onTabChange(tabs[index].id)}>
-                <TabList className="calendar-tab-list flex rounded-t-xl bg-[#9250FF80] bg-none px-4 pt-2">
+                <TabList className="border-line flex rounded-t-xl border">
                     {tabs.map((tab, index) => (
                         <Tab
                             key={tab.id}
                             className={classNames(
-                                'flex-1 rounded-t-xl px-4 py-[11px] font-bold leading-none outline-none',
-                                {
-                                    tabItem: index !== activeIndex,
-                                    activeTabItem: index === activeIndex,
-                                },
+                                'hover:text-highlight flex h-11 flex-1 cursor-pointer items-center justify-center border-b-4 px-4 text-base font-bold leading-none outline-none',
+                                index === activeIndex
+                                    ? 'border-highlight text-highlight'
+                                    : 'text-third border-transparent',
                             )}
                         >
                             {tab.label}

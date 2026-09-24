@@ -3,7 +3,7 @@
  * `.snapshot-markup` (Snapshot proposal). Plain-CSS port of the same rules in
  * apps/web/src/app/globals.css (which stays authoritative for apps/web); this
  * copy lets apps/ui render the @dimensiondev/ui/MarkupRenderer catalog demos
- * faithfully. Keep the two in sync — mirrors packages/ui/src/calendar/CalendarCard.css.
+ * faithfully. Keep the two in sync.
  */
 
 /* ── .markup (post / article body) ────────────────────────────────────────── */

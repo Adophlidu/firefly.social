@@ -17,7 +17,6 @@
         "./SidebarMenuIcon.css": "./src/SidebarMenuIcon.css",
         "./Highlight.css": "./src/Highlight.css",
         "./post-links/snap/Snap.css": "./src/post-links/snap/Snap.css",
-        "./calendar/CalendarCard.css": "./src/calendar/CalendarCard.css",
         "./Tooltip.css": "./src/Tooltip.css",
         "./FootballLoading.css": "./src/FootballLoading.css",
         "./MarkupRenderer.css": "./src/MarkupRenderer.css",
