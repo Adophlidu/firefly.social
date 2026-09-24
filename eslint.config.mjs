@@ -63,6 +63,8 @@ export default defineConfig([
         '**/*.config.ts',
         '**/*.config.js',
         '**/*.config.cjs',
+        // Shared tsdown config imported by packages/*/tsdown.config.ts; no tsconfig covers it.
+        'packages/tsdown.base.ts',
         // Shared Tailwind color map — CJS data only, no package tsconfig for projectService.
         'packages/design/tailwind/**/*.cjs',
         '*.svg',
