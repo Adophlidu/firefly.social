@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { shouldIgnoreError } from '#/helpers/shouldIgnoreError.js';
+import { isFloatingBridgeTimeout, shouldIgnoreError } from '#/helpers/shouldIgnoreError.js';
 
 describe('shouldIgnoreError', () => {
     it('ignores substring patterns anywhere in the message', () => {
@@ -20,5 +20,17 @@ describe('shouldIgnoreError', () => {
 
     it('reports unknown errors', () => {
         expect(shouldIgnoreError('Minified React error #418')).toBe(false);
+    });
+});
+
+describe('isFloatingBridgeTimeout', () => {
+    it('matches any iframe-bridge method timeout', () => {
+        expect(isFloatingBridgeTimeout('[iframe-bridge] request evm_rpc timeout.')).toBe(true);
+        expect(isFloatingBridgeTimeout('[iframe-bridge] request solana_rpc timeout.')).toBe(true);
+    });
+
+    it('does not match other bridge errors', () => {
+        expect(isFloatingBridgeTimeout('[iframe-bridge] request evm_rpc failed.')).toBe(false);
+        expect(isFloatingBridgeTimeout('request evm_rpc timeout.')).toBe(false);
     });
 });

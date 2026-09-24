@@ -62,3 +62,16 @@ export function shouldIgnoreError(message: string): boolean {
         return pattern.test(message);
     });
 }
+
+/**
+ * Floating iframe-bridge request timeouts, e.g.
+ * "[iframe-bridge] request evm_rpc timeout.". As an *unhandled* rejection the
+ * promise has no consumer — any caller that cared would have attached a catch —
+ * so the timeout has no user-facing consequence. It only measures wallet-SDK
+ * background probes against a wallet iframe that cannot respond.
+ */
+const FLOATING_BRIDGE_TIMEOUT_PATTERN = /\[iframe-bridge\] request \S+ timeout\./;
+
+export function isFloatingBridgeTimeout(message: string): boolean {
+    return FLOATING_BRIDGE_TIMEOUT_PATTERN.test(message);
+}

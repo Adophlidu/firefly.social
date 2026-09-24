@@ -5,7 +5,7 @@ import { classifyError, extractChunkAsset } from '#/helpers/classifyError.js';
 import { getErrorMessage } from '#/helpers/getErrorMessage.js';
 import { installPageLifecycleListeners, isPageTearingDown } from '#/helpers/pageLifecycle.js';
 import { hasReloadedForChunkError, reloadOnceForChunkError } from '#/helpers/reloadOnChunkError.js';
-import { shouldIgnoreError } from '#/helpers/shouldIgnoreError.js';
+import { isFloatingBridgeTimeout, shouldIgnoreError } from '#/helpers/shouldIgnoreError.js';
 import type { ExceptionTags } from '#/types.js';
 
 let initialized = false;
@@ -117,6 +117,12 @@ function handleUnhandledRejection(event: PromiseRejectionEvent): void {
     }
 
     if (shouldIgnoreError(message)) {
+        return;
+    }
+
+    // Floating iframe-bridge timeouts have no consumer by definition — any
+    // caller that cared would have attached a catch — so they never affect UX.
+    if (isFloatingBridgeTimeout(message)) {
         return;
     }
 
