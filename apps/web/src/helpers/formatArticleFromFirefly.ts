@@ -5,13 +5,15 @@ import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
+import { getDisplayInfoName } from '#/helpers/getDisplayInfoName.js';
 import { parseParagraphHtml } from '#/helpers/parseParagraphHtml.js';
 import type { Article } from '#/providers/types/Article.js';
 import type { Article as FireflyArticle } from '#/providers/types/Firefly.js';
 
 function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
     const isMattersArticle = article.platform === ArticlePlatform.Matters;
-    let handle: string = article.displayInfo.handle || '';
+    const displayInfoName = getDisplayInfoName(article.displayInfo);
+    let handle: string = displayInfoName || '';
     let userName: string = handle;
     let displayName: string = handle;
     let info = { ethAddress: '' };
@@ -25,7 +27,7 @@ function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
             info = { ethAddress: article.authorship.contributor };
         } else {
             handle =
-                (isMattersArticle ? article.authorship?.displayName : article.displayInfo.handle) ||
+                (isMattersArticle ? article.authorship?.displayName : displayInfoName) ||
                 article.authorship?.displayName ||
                 article.authorship?.userName ||
                 'NaN';

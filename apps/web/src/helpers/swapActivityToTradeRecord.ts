@@ -1,5 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 
+import { getDisplayInfoName } from '#/helpers/getDisplayInfoName.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import { resolveSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
@@ -25,7 +26,7 @@ export function swapActivityToTradeRecord(
         chainId: activity.chain_id,
         hash: activity.hash,
         user: {
-            name: activity.displayInfo?.handle ?? undefined,
+            name: getDisplayInfoName(activity.displayInfo),
             avatar:
                 getWalletProfileAvatar(activity.displayInfo) ||
                 getStampAvatarByProfileId(Source.Wallet, activity.owner),

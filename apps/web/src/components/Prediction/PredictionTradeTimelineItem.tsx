@@ -9,6 +9,7 @@ import { Trans } from '@lingui/react/macro';
 
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { Link } from '#/esm/Link.js';
+import { getDisplayInfoName } from '#/helpers/getDisplayInfoName.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { resolveBetActivityTraderInfo } from '#/helpers/resolveTraderInfoForBetActivity.js';
@@ -94,7 +95,7 @@ export function PredictionTradeTimelineItem({ trade, platform, eventSlug }: Pred
                             className="text-main hover:underline"
                             onClick={handleProfileClick}
                         >
-                            {trade.displayInfo?.handle || addressName}
+                            {getDisplayInfoName(trade.displayInfo) || addressName}
                         </Link>{' '}
                         Sold{' '}
                         <span

@@ -71,4 +71,19 @@ describe('formatArticleFromFirefly', () => {
         });
         expect(formatArticleFromFirefly(article).author.isFollowing).toBe(false);
     });
+
+    // `type: firefly` authors carry the numeric account uid in `handle`; the readable name is in `name`.
+    test('author handle prefers displayInfo.name over a numeric displayInfo.handle', () => {
+        const article = createArticle({
+            platform: ArticlePlatform.Paragraph,
+            author: 'https://paragraph.com/@thehiddeni',
+            displayInfo: createFollowingSource({ handle: '1645438155', name: 'mismir' }),
+        });
+        expect(formatArticleFromFirefly(article).author.handle).toBe('mismir');
+    });
+
+    test('author handle falls back to displayInfo.handle when name is empty', () => {
+        const article = createArticle({ displayInfo: createFollowingSource({ handle: 'vitalik.eth' }) });
+        expect(formatArticleFromFirefly(article).author.handle).toBe('vitalik.eth');
+    });
 });

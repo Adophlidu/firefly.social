@@ -15,6 +15,7 @@ import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
+import { getDisplayInfoName } from '#/helpers/getDisplayInfoName.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
@@ -199,9 +200,7 @@ async function PerpsOpenGraphImage({
                 {avatar ? (
                     <Image src={avatar} alt="avatar" width={88} height={88} style={{ borderRadius: '999px' }} />
                 ) : null}
-                <span>
-                    {activity.displayInfo?.name || activity.displayInfo?.handle || formatAddress(walletAddress, 4)}
-                </span>
+                <span>{getDisplayInfoName(activity.displayInfo) || formatAddress(walletAddress, 4)}</span>
             </div>
         </div>
     );

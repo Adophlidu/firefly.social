@@ -2,6 +2,7 @@ import { Source, WatchType } from '@dimensiondev/enums';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 
+import { getDisplayInfoName } from '#/helpers/getDisplayInfoName.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { FireflyDisplayInfo } from '#/providers/types/Firefly.js';
 
@@ -33,7 +34,7 @@ export function resolveTraderIdentity(
     const walletAvatarUrl = getStampAvatarByProfileId(Source.Wallet, walletAddress);
 
     return {
-        displayName: shortAddress(displayInfo?.name || displayInfo?.handle || addressName),
+        displayName: shortAddress(getDisplayInfoName(displayInfo) || addressName),
         avatarUrl: displayInfo?.avatar || walletAvatarUrl,
         source: displayInfo?.type ? SOURCE_BY_WATCH_TYPE[displayInfo.type] : undefined,
     };
