@@ -1,8 +1,9 @@
 import { ExploreType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { first } from 'lodash-es';
 import { cacheLife } from 'next/cache.js';
-import { notFound, redirect, RedirectType } from 'next/navigation.js';
+import { redirect, RedirectType } from 'next/navigation.js';
 import urlcat from 'urlcat';
 
 import { ProjectTrendingList } from '#/components/ProjectTrendingList.js';
@@ -30,10 +31,9 @@ export default async function Page(props: Props) {
     if (explore === ExploreType.Prediction) {
         // Do NOT seed the shared queryClient singleton here: this branch redirects away, so
         // the write never reaches the destination page and only leaks state across requests.
-        const slugList = await getCachedEventSlugList();
-        const slug = first(slugList);
-        if (!slug) return notFound();
-        redirect(urlcat('/explore/:explore/:source', { explore, source: slug.slug }), RedirectType.replace);
+        // A failed slug-list fetch must not fail the prerender (and the build); fall back to trending.
+        const slug = first(await runInSafeAsync(() => getCachedEventSlugList()));
+        if (slug) redirect(urlcat('/explore/:explore/:source', { explore, source: slug.slug }), RedirectType.replace);
     }
     redirect(resolveExploreUrl(explore), RedirectType.replace);
 }
