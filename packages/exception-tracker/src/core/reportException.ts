@@ -1,6 +1,7 @@
 import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '#/config.js';
 import { getBreadcrumbsForReport } from '#/core/breadcrumbs.js';
 import { resolveTraceContextSync } from '#/core/traceContext.js';
+import { sanitizeText, scrubUrl } from '#/helpers/scrub.js';
 import type { ExceptionPayload, ExceptionTags } from '#/types.js';
 
 /**
@@ -22,12 +23,16 @@ export function reportException(payload: ExceptionPayload): boolean {
         return false;
     }
 
-    const { tags, ...rest } = payload;
+    const { tags, message, stack_trace, ...rest } = payload;
     const bom = cfg.getBom();
     const urls = cfg.getUrls();
 
     const body = {
         ...rest,
+
+        // message and stack trace (redacted: URLs in fetch errors, long hex values)
+        message: sanitizeText(message),
+        stack_trace: sanitizeText(stack_trace),
 
         // service name
         service_name: cfg.serviceName ?? 'firefly-web',
@@ -45,8 +50,8 @@ export function reportException(payload: ExceptionPayload): boolean {
         browser: bom.navigator?.userAgent,
         user_agent: bom.navigator?.userAgent,
 
-        // urls
-        request_url: bom.location?.href,
+        // urls (query string stripped: search terms, tokens)
+        request_url: scrubUrl(bom.location?.href),
         root_url: urls.rootUrl,
         site_url: urls.siteUrl,
         frame_server_url: urls.frameServerUrl,

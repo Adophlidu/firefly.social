@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { scrubHeaders, scrubUrl, truncateValue } from '#/helpers/scrub.js';
+import { sanitizeText, scrubHeaders, scrubUrl, truncateValue } from '#/helpers/scrub.js';
 
 describe('truncateValue', () => {
     it('passes strings through unchanged when under the limit', () => {
@@ -41,6 +41,50 @@ describe('scrubUrl', () => {
     it('returns "" for nullish input', () => {
         expect(scrubUrl(null)).toBe('');
         expect(scrubUrl(undefined)).toBe('');
+    });
+});
+
+describe('sanitizeText', () => {
+    it('strips query strings from URLs embedded in error text', () => {
+        const text =
+            '[fetch] failed to fetch: GET 504  https://firefly.social/api/warpcast/signed-key?token=0xe3640ac6bb0f1f5c966c68b5b955608082def4966a066e9e';
+        expect(sanitizeText(text)).toBe(
+            '[fetch] failed to fetch: GET 504  https://firefly.social/api/warpcast/signed-key',
+        );
+    });
+
+    it('redacts long hex values (wallet addresses, seeds), keeping a short prefix', () => {
+        expect(sanitizeText('Signer 0x41ec6e97cd5a1777178d25ea8fa0bddcfdc1ae24 was locked')).toBe(
+            'Signer 0x41ec6e97…[REDACTED] was locked',
+        );
+    });
+
+    it('keeps short hex values (selectors, error codes) intact', () => {
+        const text = 'error code 3: execution reverted, data: "0xd879e7a4"';
+        expect(sanitizeText(text)).toBe(text);
+    });
+
+    it('redacts whole signed raw transactions in request bodies', () => {
+        const rawTx = '0x71f9026c0184f7c3365484f7c3365483' + 'ab'.repeat(600);
+        const text = `Request body: {"method":"eth_sendRawTransaction","params":["${rawTx}"]}`;
+        const out = sanitizeText(text);
+        expect(out).not.toContain(rawTx.slice(2));
+        expect(out).toContain('[REDACTED]');
+    });
+
+    it('leaves plain messages and chunk names untouched', () => {
+        const text = 'Failed to load chunk /_next/static/immutable/chunks/0xe7f4lhlj7vx.js from module 466520';
+        expect(sanitizeText(text)).toBe(text);
+    });
+
+    it('keeps the closing paren of stack-trace frames', () => {
+        const text = 'at t (https://firefly.social/_next/static/immutable/chunks/a.js:196:21777)';
+        expect(sanitizeText(text)).toBe(text);
+    });
+
+    it('returns "" for nullish input', () => {
+        expect(sanitizeText(null)).toBe('');
+        expect(sanitizeText(undefined)).toBe('');
     });
 });
 

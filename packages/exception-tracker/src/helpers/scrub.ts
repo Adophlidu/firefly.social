@@ -49,6 +49,23 @@ export function scrubUrl(url: string | undefined | null): string {
     return idx === -1 ? url : url.slice(0, idx);
 }
 
+/** Absolute URLs embedded in error text (fetch failures quote the full request URL). */
+const ABSOLUTE_URL = /https?:\/\/[^\s"'<>)\]]+/g;
+/** Long hex values (0x + ≥40 hex chars): wallet addresses, seeds, signatures, raw transactions. */
+const LONG_HEX = /0x[0-9a-fA-F]{40,}/g;
+
+/**
+ * Redact sensitive data from free-form error text (message / stack trace):
+ * - strips query strings and fragments from embedded URLs (drops token=…, query=…)
+ * - truncates long hex values to a 10-char prefix + [REDACTED] (keeps enough for correlation)
+ */
+export function sanitizeText(text: string | undefined | null): string {
+    if (!text) return '';
+    return text
+        .replace(ABSOLUTE_URL, (url) => scrubUrl(url))
+        .replace(LONG_HEX, (hex) => `${hex.slice(0, 10)}…[REDACTED]`);
+}
+
 /** Redact sensitive headers; returns a shallow copy of the safe header values. */
 export function scrubHeaders(headers: Record<string, string> | Headers | undefined | null): Record<string, string> {
     if (!headers) return {};

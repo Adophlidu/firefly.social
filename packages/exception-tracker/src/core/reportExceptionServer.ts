@@ -2,6 +2,7 @@ import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '#/config.j
 import { getBreadcrumbsForReport } from '#/core/breadcrumbs.js';
 import { resolveTraceContextSync } from '#/core/traceContext.js';
 import { normalizeError } from '#/helpers/normalizeError.js';
+import { sanitizeText, scrubUrl } from '#/helpers/scrub.js';
 import type { ExceptionServerPayload } from '#/types.js';
 
 /**
@@ -45,9 +46,12 @@ export async function reportExceptionServer(
                 // exception type
                 exception_type: 'api_route_error',
 
-                // message and stack trace
-                message: err.message,
-                stack_trace: err.stack,
+                // message and stack trace (redacted: URLs in fetch errors, long hex values)
+                message: sanitizeText(err.message),
+                stack_trace: sanitizeText(err.stack),
+
+                // urls (query string stripped)
+                ...(payload.request_url ? { request_url: scrubUrl(payload.request_url) } : {}),
                 severity: 'error',
 
                 // service name
