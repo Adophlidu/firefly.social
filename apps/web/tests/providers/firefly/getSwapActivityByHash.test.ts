@@ -37,4 +37,29 @@ describe('getSwapActivityByHash', () => {
             is_realtime: false,
         });
     });
+
+    test('bounds each attempt with an abort signal', async () => {
+        await getSwapActivityByHash('0xhash', 1, { waitForToken: false });
+
+        const init = fetchMock.mock.calls[0]?.[1] as RequestInit;
+        expect(init.signal).toBeInstanceOf(AbortSignal);
+    });
+
+    test('falls back to the realtime read when the indexed read times out', async () => {
+        fetchMock.mockRejectedValueOnce(new DOMException('The operation timed out.', 'TimeoutError'));
+
+        const result = await getSwapActivityByHash('0xhash', 1, { waitForToken: false });
+
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+        const fallbackInit = fetchMock.mock.calls[1]?.[1] as RequestInit;
+        expect(JSON.parse(fallbackInit.body as string).is_realtime).toBe(true);
+        expect(result).toEqual({ hash: 'order-uid' });
+    });
+
+    test('surfaces non-timeout failures of the indexed read', async () => {
+        fetchMock.mockRejectedValueOnce(new Error('NetworkError'));
+
+        await expect(getSwapActivityByHash('0xhash', 1, { waitForToken: false })).rejects.toThrow('NetworkError');
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
 });

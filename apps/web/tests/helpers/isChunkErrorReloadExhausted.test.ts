@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const GUARD_KEY = 'firefly:chunk-reload-attempted';
 
+function setGuard(url = '/') {
+    sessionStorage.setItem(GUARD_KEY, JSON.stringify({ url, at: Date.now() }));
+}
+
 beforeEach(() => {
     sessionStorage.clear();
 });
@@ -16,7 +20,7 @@ describe('isChunkErrorReloadExhausted', () => {
     it('returns false for a non-chunk error, guard set or not', () => {
         expect(isChunkErrorReloadExhausted(new Error('boom'))).toBe(false);
 
-        sessionStorage.setItem(GUARD_KEY, '1');
+        setGuard();
         expect(isChunkErrorReloadExhausted(new Error('boom'))).toBe(false);
     });
 
@@ -25,9 +29,15 @@ describe('isChunkErrorReloadExhausted', () => {
     });
 
     it('returns true once the reload guard is already set', () => {
-        sessionStorage.setItem(GUARD_KEY, '1');
+        setGuard();
 
         expect(isChunkErrorReloadExhausted(new Error('ChunkLoadError: Loading chunk 42 failed'))).toBe(true);
+    });
+
+    it('returns false when the guard was set for another URL', () => {
+        setGuard('/other');
+
+        expect(isChunkErrorReloadExhausted(new Error('ChunkLoadError: Loading chunk 42 failed'))).toBe(false);
     });
 
     it('returns false for a flight-stream error (React #412) on the first failure', () => {
@@ -35,7 +45,7 @@ describe('isChunkErrorReloadExhausted', () => {
     });
 
     it('returns true for a flight-stream error once the shared reload guard is set', () => {
-        sessionStorage.setItem(GUARD_KEY, '1');
+        setGuard();
 
         expect(isChunkErrorReloadExhausted(new Error('Connection closed.'))).toBe(true);
     });
