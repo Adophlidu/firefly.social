@@ -8,7 +8,6 @@ export const TWITTER_TIMELINE_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '1359867565', // x: @choc07_
     '1366510449', // x: @Nazarick_eth
     '1426553307', // farcaster: @takanenohirose
-    '1444316598', // Jun farcaster: junzhang
     '1449711648', // x: @timigod
     '1478815551', // x: @salmon_pi
     '1507589147', // x: @cyrilxuq
@@ -71,6 +70,7 @@ export const TWITTER_TIMELINE_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '2516793631', // x: @metyacom
     '2543328463', // x: @ZF_lab
     '2542337536', // x: @guanbinrui
+    '2221607374', // x: @guanbinrui dev
     '2589094628', // x: @hotbabyrebao
     '2621795232', // x: @GMAgents_AI
     '2681544482', // x: @paji_a
@@ -102,7 +102,6 @@ export const TWITTER_TIMELINE_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '3063455235', // x: @smartek
     '3172934359', // x: @hotpot_dao
     '3182733530', // x: @0xdahua
-    '3207396612', // farcaster: @kunyang
     '3218370215', // x: @Elizabethofyou
     '3241455152',
     '3261457205', // x: @Thienthien1305

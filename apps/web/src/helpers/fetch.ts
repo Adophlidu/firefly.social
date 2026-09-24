@@ -11,6 +11,7 @@ import { EVENT_FIREFLY_SESSION_FORBIDDEN } from '#/constants/event.js';
 import { addHeaders } from '#/helpers/addHeader.js';
 import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
 import { getResponseText } from '#/helpers/getResponseText.js';
+import { isOwnDeploymentUrl } from '#/helpers/isOwnDeploymentUrl.js';
 import { logger } from '#/libs/Logger.js';
 
 const { fetch: originalFetch } = globalThis;
@@ -63,11 +64,14 @@ function patchServerHeaders(headers: HeadersInit | undefined, u: URL) {
               'User-Agent': FIREFLY_USER_AGENT,
           }
         : null;
-    const bypassHeaders = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
-        ? {
-              'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET,
-          }
-        : null;
+    // The bypass secret is only meant for our own deployment; sending it to
+    // every host handed it to every third-party API we call server-side.
+    const bypassHeaders =
+        process.env.VERCEL_AUTOMATION_BYPASS_SECRET && isOwnDeploymentUrl(u)
+            ? {
+                  'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET,
+              }
+            : null;
 
     return addHeaders(headers ?? {}, {
         ...fireflyHeaders,

@@ -26,7 +26,7 @@ export const ExchangeEntrance = memo(function ExchangeEntrance() {
 
                 const result = await privyAuthApi.getCoinbaseBuyerToken(evmAddress, NETWORK, ASSET);
                 const url = resolveCoinbaseBuyerUrl(result, NETWORK, ASSET);
-                window.open(url, '_blank', 'noopener');
+                window.open(url, '_blank', 'noopener,noreferrer');
             } catch (error) {
                 logger.error('Failed to fetch exchange options', error);
                 enqueueErrorMessage(

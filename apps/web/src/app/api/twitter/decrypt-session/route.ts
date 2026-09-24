@@ -5,19 +5,26 @@ import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
+import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { TwitterSessionPayload } from '#/providers/twitter/SessionPayload.js';
 import type { TwitterMetricsData } from '#/providers/types/Firefly.js';
 import { decryptAes256 } from '#/services/crypto.js';
 
-const SearchPageable = z.object({
-    encryptKey: z.string(),
-    ciphertext: z.string(),
+const HeadersSchema = z.object({
+    authorization: z.string().min(1, 'Unauthorized'),
 });
 
-export const GET = compose(withRequestErrorHandler(), async (request: NextRequest) => {
-    const { ciphertext, encryptKey } = getSearchParamsWithZodSchema(request, SearchPageable);
+// The key is sha256(passcode), which unlocks every metrics blob: it travels in the body, never the URL.
+const BodySchema = z.object({
+    encryptKey: z.string().min(1),
+    ciphertext: z.string().min(1),
+});
+
+export const POST = compose(withRequestErrorHandler(), async (request: NextRequest) => {
+    getHeadersWithZodSchema(request, HeadersSchema);
+    const { ciphertext, encryptKey } = await getJsonBodyWithZodSchema(request, BodySchema);
 
     const decrypted = decryptAes256(ciphertext, encryptKey, envs.external.NEXT_PUBLIC_PASSCODE_IV);
     const data = parseJson<TwitterMetricsData>(decrypted);
@@ -31,5 +38,9 @@ export const GET = compose(withRequestErrorHandler(), async (request: NextReques
         consumerSecret: data.consumer_secret,
     });
 
-    return createSuccessResponseJson(await TwitterSessionPayload.concealPayload(payload));
+    return createSuccessResponseJson(await TwitterSessionPayload.concealPayload(payload), {
+        headers: {
+            'Cache-Control': 'no-store, no-cache, must-revalidate, private',
+        },
+    });
 });

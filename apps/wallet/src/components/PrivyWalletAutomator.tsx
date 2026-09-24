@@ -4,7 +4,8 @@ import { ConnectionController as CoreConnectionController } from '@reown/appkit-
 import { useQuery } from '@tanstack/react-query';
 import { ClientOnly } from '@tanstack/react-router';
 import { useAtom, useAtomValue } from 'jotai';
-import { memo, useEffect } from 'react';
+import { memo, useEffect, useMemo } from 'react';
+import { sha256, stringToHex } from 'viem';
 import { useConnect, useConnection, useConnectors, useDisconnect } from 'wagmi';
 
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
@@ -15,6 +16,8 @@ import { getPrivyWalletApi } from '#/store/privyWalletApiAtom.js';
 
 const PrivyWalletAutomatorBase = memo(function PrivyWalletAutomator() {
     const token = useAtomValue(fireflySessionTokenAtom);
+    // Query keys end up in devtools and persisted caches; key on a digest instead of the raw JWT.
+    const tokenDigest = useMemo(() => (token ? sha256(stringToHex(token)).slice(0, 18) : null), [token]);
     const connectors = useConnectors();
     const { mutate: connect } = useConnect();
     const { isConnected, connector: activeConnector } = useConnection();
@@ -24,7 +27,7 @@ const PrivyWalletAutomatorBase = memo(function PrivyWalletAutomator() {
     const [solanaAddress, setSolanaAddress] = useAtom(solanaWalletAddressAtom);
 
     useQuery({
-        queryKey: ['privy', 'user', token],
+        queryKey: ['privy', 'user', tokenDigest],
         enabled: !!token,
         retry: 6,
         staleTime: 1000 * 60 * 60, // 1 hour

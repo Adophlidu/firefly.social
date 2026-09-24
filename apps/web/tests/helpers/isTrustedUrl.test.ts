@@ -11,8 +11,46 @@ describe('isTrustedUrl', () => {
         expect(isTrustedUrl('/profile/x/abc')).toBe(true);
     });
 
-    test('trusts protocol-relative-looking non-http strings', () => {
+    test('trusts mailto: and tel: links', () => {
         expect(isTrustedUrl('mailto:someone@example.com')).toBe(true);
+        expect(isTrustedUrl('tel:+1234567890')).toBe(true);
+        expect(isTrustedUrl('MAILTO:someone@example.com')).toBe(true);
+    });
+
+    test('trusts fragment and query-only hrefs', () => {
+        expect(isTrustedUrl('#section')).toBe(true);
+        expect(isTrustedUrl('?tab=posts')).toBe(true);
+        expect(isTrustedUrl('')).toBe(true);
+    });
+
+    test('trusts scheme-less relative references', () => {
+        expect(isTrustedUrl('profile/x/abc')).toBe(true);
+        expect(isTrustedUrl('./profile')).toBe(true);
+    });
+
+    test('does not trust data:, blob: or javascript: hrefs', () => {
+        expect(isTrustedUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
+        expect(isTrustedUrl('blob:https://firefly.social/uuid')).toBe(false);
+        expect(isTrustedUrl('javascript:alert(1)')).toBe(false);
+        expect(isTrustedUrl('JavaScript:alert(1)')).toBe(false);
+        expect(isTrustedUrl(' javascript:alert(1)')).toBe(false);
+        expect(isTrustedUrl('java\tscript:alert(1)')).toBe(false);
+        expect(isTrustedUrl('\njavascript:alert(1)')).toBe(false);
+    });
+
+    test('does not trust custom app schemes', () => {
+        expect(isTrustedUrl('ethereum:0x0000000000000000000000000000000000000000')).toBe(false);
+        expect(isTrustedUrl('firefly://open')).toBe(false);
+        expect(isTrustedUrl('intent://scan/#Intent;scheme=zxing;end')).toBe(false);
+    });
+
+    test('checks the host of protocol-relative URLs', () => {
+        expect(isTrustedUrl('//firefly.social/post/1')).toBe(true);
+        expect(isTrustedUrl('//evil.com/post/1')).toBe(false);
+    });
+
+    test('does not trust an http URL with a userinfo lookalike host', () => {
+        expect(isTrustedUrl('https://firefly.social@evil.com/')).toBe(false);
     });
 
     test('trusts an exact listed host', () => {
@@ -47,7 +85,11 @@ describe('isTrustedUrl', () => {
         expect(isTrustedUrl('https://mobile.x.com/status/1')).toBe(true);
     });
 
-    test('falls back to trusted when the URL cannot be parsed at all', () => {
+    test('does not trust an http URL that cannot be parsed', () => {
+        expect(isTrustedUrl('http://exa mple.com')).toBe(false);
+    });
+
+    test('treats a scheme-less string with spaces as a relative reference', () => {
         expect(isTrustedUrl('http bad url')).toBe(true);
     });
 });

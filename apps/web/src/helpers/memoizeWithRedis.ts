@@ -36,6 +36,16 @@ function resolveRedisFieldKey(...args: any) {
     return [...args].join('_');
 }
 
+function resolveValueLength(value: unknown) {
+    if (typeof value === 'string') return value.length;
+
+    try {
+        return JSON.stringify(value)?.length ?? 0;
+    } catch {
+        return -1;
+    }
+}
+
 export function memoizeWithRedis<T extends (...args: any) => Promise<any>>(
     func: T,
     {
@@ -56,7 +66,11 @@ export function memoizeWithRedis<T extends (...args: any) => Promise<any>>(
 
             // field value with TTL when set
             if (typeof fieldValueWithTTL?.expiresAt === 'number' && typeof fieldValueWithTTL?.ttl === 'number') {
-                if (Date.now() >= fieldValueWithTTL.expiresAt) return null;
+                if (Date.now() >= fieldValueWithTTL.expiresAt) {
+                    // Expired fields would otherwise live in the hash forever; drop them lazily on read.
+                    redisWriter.hdel(redisKey, fieldKey).catch(() => {});
+                    return null;
+                }
                 return fieldValueWithTTL.value;
             }
 
@@ -80,10 +94,15 @@ export function memoizeWithRedis<T extends (...args: any) => Promise<any>>(
                         value,
                     },
                 });
+                // Server-side field TTL as well, so the field is evicted even if it is never read again.
+                // Best effort: HEXPIRE needs Redis >= 7.4 and the in-value expiresAt remains the source of truth.
+                redisWriter.hexpire(redisKey, fieldKey, Math.ceil(ttl / 1000)).catch(() => {});
             } catch (error) {
+                // Log only the shape of the value: cached values may hold tokens or profile data.
                 logger.error(
                     `[memoizeWithRedis] Error setting value in Redis, key=${key}, fieldKey=${fieldKey}, redisKey=${redisKey}`,
-                    value,
+                    error,
+                    { valueType: typeof value, valueLength: resolveValueLength(value) },
                 );
                 throw error;
             }

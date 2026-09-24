@@ -30,10 +30,9 @@ import { executePerpsModifyOrder } from '#/components/Perps/executePerpsModifyOr
 import { queryClient } from '#/configs/queryClient.js';
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
-import { decodeFreeGasTxType } from '#/helpers/freeGas/decodeFreeGasTxType.js';
-import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { publishPerpsFavoriteState } from '#/helpers/perpsFavoriteSync.js';
 import { publishPerpsMutation, publishPerpsMutationStarted } from '#/helpers/perpsMutation.js';
+import { beginHostRequest } from '#/helpers/pinCodeSkipScope.js';
 import { resolveEvmConnector } from '#/helpers/resolveEvmConnector.js';
 import {
     signAndBroadcastSolanaTransaction,
@@ -42,7 +41,7 @@ import {
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 import { useWaitForPrivyLogin } from '#/hooks/useWaitForPrivyLogin.js';
 import { logger } from '#/lib/Logger.js';
-import { evmRpcRequestContextAtom, showEmbeddedWalletUIAtom, skipPinCodeAtom } from '#/store/embeddedWallets.js';
+import { evmRpcRequestContextAtom, showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
 import { store } from '#/store/index.js';
 
 type FireflyWalletEvmRpcRequest = IframeBridgeRequestArguments[IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC];
@@ -78,7 +77,6 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
     const connectorsRef = useRef(connectors);
     const waitForPrivyLogin = useWaitForPrivyLogin();
     const setShowEmbeddedWalletUI = useSetAtom(showEmbeddedWalletUIAtom);
-    const setSkipAuth = useSetAtom(skipPinCodeAtom);
     const navigate = useNavigate();
     const router = useRouter();
     const pathnameRef = useRef(router.state.location.pathname);
@@ -98,7 +96,6 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
         setShowEmbeddedWalletUI,
         signEthereumMessage,
         waitForPrivyLogin,
-        setSkipAuth,
     });
 
     useEffect(() => {
@@ -107,9 +104,8 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
             setShowEmbeddedWalletUI,
             signEthereumMessage,
             waitForPrivyLogin,
-            setSkipAuth,
         };
-    }, [navigate, setShowEmbeddedWalletUI, signEthereumMessage, waitForPrivyLogin, setSkipAuth]);
+    }, [navigate, setShowEmbeddedWalletUI, signEthereumMessage, waitForPrivyLogin]);
 
     useEffect(() => {
         if (!isRunningInIframe()) return;
@@ -268,8 +264,9 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
             [IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY]: async ({ visible }) => {
                 handlersRef.current.setShowEmbeddedWalletUI(Boolean(visible));
             },
-            [IframeBridgeMethod.FIREFLY_WALLET_SKIP_WALLET_AUTH]: async ({ skip }) => {
-                handlersRef.current.setSkipAuth(Boolean(skip));
+            [IframeBridgeMethod.FIREFLY_WALLET_SKIP_WALLET_AUTH]: async () => {
+                // The host page can no longer disable the PIN gate. Kept as a no-op so a
+                // host bundle that still sends it does not get a rejected request.
             },
             [IframeBridgeMethod.FIREFLY_WALLET_AUTHORIZED]: async () => {
                 throw new Error('Not implemented');
@@ -281,6 +278,7 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                 throw new Error('Not implemented');
             },
             [IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC]: async (args) => {
+                const endHostRequest = beginHostRequest();
                 ensureHomePage();
                 await handlersRef.current.waitForPrivyLogin();
                 const privyEvmWallet = evmAddressRef.current;
@@ -321,107 +319,83 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                                 currentChainId,
                             );
 
-                            // Try free-gas for known calldata types (ERC20 transfer / approve)
-                            if (args.method === 'eth_sendTransaction' && Array.isArray(args.params) && args.params[0]) {
-                                const tx = args.params[0] as Record<string, unknown>;
-                                const data = typeof tx.data === 'string' ? tx.data : undefined;
-                                const txType = decodeFreeGasTxType(data);
-
-                                if (txType !== null) {
-                                    try {
-                                        const from =
-                                            typeof tx.from === 'string' ? (tx.from as `0x${string}`) : undefined;
-                                        const to = typeof tx.to === 'string' ? (tx.to as `0x${string}`) : undefined;
-                                        const value = typeof tx.value === 'string' ? tx.value : undefined;
-                                        const chainId = currentChainId;
-
-                                        if (from && to && data && chainId) {
-                                            const result = await tryFreeGasTransaction({
-                                                chainId,
-                                                txType,
-                                                from,
-                                                to,
-                                                data: data as `0x${string}`,
-                                                value,
-                                            });
-                                            if (result.type === 'free-gas') return result.hash as never;
-                                        }
-                                    } catch {
-                                        logger.debug(
-                                            '[IframeBridge] free-gas attempt failed, falling back to walletClient',
-                                        );
-                                    }
-                                }
-                            }
-
-                            // free-gas attempt failed or not eligible — signal parent to open wallet for signing
+                            // Open the wallet first so the review (and PIN) UI is visible. Gas
+                            // sponsoring for eligible calldata now happens inside the provider,
+                            // after the same review the wagmi path gets.
                             iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_OPEN, {});
                             return walletClient.request(requestArgs as never);
                         }
                     }
                 } finally {
                     store.set(evmRpcRequestContextAtom, null);
+                    endHostRequest();
                 }
             },
             [IframeBridgeMethod.FIREFLY_WALLET_SOLANA_RPC]: async ({ method, params: p }): Promise<SolanaResponse> => {
+                const endHostRequest = beginHostRequest();
                 ensureHomePage();
                 await handlersRef.current.waitForPrivyLogin();
 
-                switch (method) {
-                    case SolanaMethod.SignMessage: {
-                        const params = p as SolanaRequestArguments[SolanaMethod.SignMessage];
-                        const signature = await privySolanaProvider.signMessage(bs58.decode(params.message));
-                        return bs58.encode(signature) as never;
-                    }
-                    case SolanaMethod.SignAndSendTransaction: {
-                        const params = p as SolanaRequestArguments[SolanaMethod.SignAndSendTransaction];
-                        const txBytes = bs58.decode(params.transaction);
-                        const transaction = web3.VersionedTransaction.deserialize(txBytes);
-                        return (await signAndBroadcastSolanaTransaction(privySolanaProvider, transaction)) as never;
-                    }
-                    case SolanaMethod.SignAndSendAllTransactions: {
-                        const params = p as SolanaRequestArguments[SolanaMethod.SignAndSendAllTransactions];
-                        return (await signAndBroadcastSolanaTransactions(
-                            privySolanaProvider,
-                            params.transactions.map((transaction) => {
-                                const txBytes = bs58.decode(transaction);
-                                return web3.VersionedTransaction.deserialize(txBytes);
-                            }),
-                        )) as never;
-                    }
-                    case SolanaMethod.SignTransaction: {
-                        const params = p as SolanaRequestArguments[SolanaMethod.SignTransaction];
-                        const txBytes = bs58.decode(params.transaction);
-                        let transaction: web3.Transaction | web3.VersionedTransaction;
-                        try {
-                            transaction = web3.VersionedTransaction.deserialize(txBytes);
-                        } catch {
-                            transaction = web3.Transaction.from(txBytes);
+                try {
+                    switch (method) {
+                        case SolanaMethod.SignMessage: {
+                            const params = p as SolanaRequestArguments[SolanaMethod.SignMessage];
+                            const signature = await privySolanaProvider.signMessage(bs58.decode(params.message));
+                            return bs58.encode(signature) as never;
                         }
+                        case SolanaMethod.SignAndSendTransaction: {
+                            const params = p as SolanaRequestArguments[SolanaMethod.SignAndSendTransaction];
+                            const txBytes = bs58.decode(params.transaction);
+                            const transaction = web3.VersionedTransaction.deserialize(txBytes);
+                            return (await signAndBroadcastSolanaTransaction(privySolanaProvider, transaction)) as never;
+                        }
+                        case SolanaMethod.SignAndSendAllTransactions: {
+                            const params = p as SolanaRequestArguments[SolanaMethod.SignAndSendAllTransactions];
+                            return (await signAndBroadcastSolanaTransactions(
+                                privySolanaProvider,
+                                params.transactions.map((transaction) => {
+                                    const txBytes = bs58.decode(transaction);
+                                    return web3.VersionedTransaction.deserialize(txBytes);
+                                }),
+                            )) as never;
+                        }
+                        case SolanaMethod.SignTransaction: {
+                            const params = p as SolanaRequestArguments[SolanaMethod.SignTransaction];
+                            const txBytes = bs58.decode(params.transaction);
+                            let transaction: web3.Transaction | web3.VersionedTransaction;
+                            try {
+                                transaction = web3.VersionedTransaction.deserialize(txBytes);
+                            } catch {
+                                transaction = web3.Transaction.from(txBytes);
+                            }
 
-                        const signedTransaction = await privySolanaProvider.signTransaction(transaction);
-                        return bs58.encode(
-                            isVersionedTransaction(signedTransaction)
-                                ? Buffer.from(signedTransaction.serialize())
-                                : (signedTransaction as web3.Transaction).serialize(),
-                        );
+                            const signedTransaction = await privySolanaProvider.signTransaction(transaction);
+                            return bs58.encode(
+                                isVersionedTransaction(signedTransaction)
+                                    ? Buffer.from(signedTransaction.serialize())
+                                    : (signedTransaction as web3.Transaction).serialize(),
+                            );
+                        }
+                        default:
+                            unreachable(method);
                     }
-                    default:
-                        unreachable(method);
+                } finally {
+                    endHostRequest();
                 }
             },
             [IframeBridgeMethod.FIREFLY_WALLET_ADD_SESSION_SIGNER]: async ({ address, signers }) => {
                 throw new NotImplementedError('Adding session signers is currently not supported in the iframe bridge');
             },
             [IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE]: async ({ chainId, address, message }) => {
+                const endHostRequest = beginHostRequest();
                 const { waitForPrivyLogin, signEthereumMessage } = handlersRef.current;
-                await waitForPrivyLogin();
-                if (parseInt(chainId, 16) === solana.id) {
-                    const signature = await privySolanaProvider.signMessage(bs58.decode(message));
-                    return bs58.encode(signature);
-                }
-
                 try {
+                    await waitForPrivyLogin();
+                    if (parseInt(chainId, 16) === solana.id) {
+                        const signature = await privySolanaProvider.signMessage(bs58.decode(message));
+                        return bs58.encode(signature);
+                    }
+
                     const promise = signEthereumMessage({
                         message,
                         account: address as Address,
@@ -434,6 +408,8 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                         await delay(1000 * 60);
                     }
                     throw error;
+                } finally {
+                    endHostRequest();
                 }
             },
         };

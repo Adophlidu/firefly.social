@@ -468,6 +468,10 @@ msgstr "取消按讚交易動態失敗。"
 msgid "No"
 msgstr "否"
 
+#. placeholder {0}: summary.calls
+msgid "Send {0} calls in one batch"
+msgstr "批次發送 {0} 個呼叫"
+
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "無法關閉多裝置登入功能，請稍後重試。"
 
@@ -730,6 +734,9 @@ msgstr "年份"
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 則 Cast"
+
+msgid "Sign a message"
+msgstr "簽署訊息"
 
 msgid "The token can be bought."
 msgstr "該代幣可購買。"
@@ -1387,6 +1394,9 @@ msgstr "編輯個人檔案"
 
 msgid "Functions with retrievable ownership"
 msgstr "具有可回收所有權的函式"
+
+msgid "Wallet request"
+msgstr "錢包請求"
 
 msgid "Scroll tabs left"
 msgstr "向左捲動標籤"
@@ -2321,6 +2331,9 @@ msgstr "{0} (UTC+8)"
 msgid "Failed to mute /{0}."
 msgstr "隱藏 /{0}失敗。"
 
+msgid "Address"
+msgstr "地址"
+
 msgid "Newest"
 msgstr "最新"
 
@@ -2436,6 +2449,9 @@ msgstr "跟隨系統"
 
 msgid "Link up to three accounts"
 msgstr "連結最多三個帳戶"
+
+msgid "Send a transaction"
+msgstr "發送交易"
 
 msgid "THREAD POST"
 msgstr "貼文串"
@@ -2709,6 +2725,9 @@ msgstr "哎呀...尚未滿足所有要求"
 msgid "Join our Telegram"
 msgstr "加入我們的 Telegram"
 
+msgid "Method"
+msgstr "方法"
+
 msgid "Volume Traded(shares)"
 msgstr "成交量 (份)"
 
@@ -2940,6 +2959,9 @@ msgstr "框架伺服器處理請求失敗。"
 msgid "Discard Post"
 msgstr "放棄發佈"
 
+msgid "This campaign page asks to follow {handles} with your signed-in accounts."
+msgstr "此活動頁面請求使用你已登入的帳號關注 {handles}。"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -2974,6 +2996,11 @@ msgstr "搜尋貼文"
 
 msgid "Verified by {provider}"
 msgstr "由 {provider} 驗證"
+
+#. placeholder {0}: miniApp.name
+#. placeholder {1}: miniApp.host
+msgid "<0>{0}</0> ({1}) wants your wallet to:"
+msgstr "<0>{0}</0>（{1}）要求你的錢包："
 
 msgid "Search Filter"
 msgstr "搜尋篩選"
@@ -3158,6 +3185,9 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "紅包創建成功"
+
+msgid "Data"
+msgstr "資料"
 
 msgid "New order size"
 msgstr "新委託數量"
@@ -3644,8 +3674,14 @@ msgstr "查看"
 msgid "No matching token"
 msgstr "無符合的代幣"
 
+msgid "Sign typed data"
+msgstr "簽署型別化資料"
+
 msgid "Collected"
 msgstr "已收集"
+
+msgid "Only continue if you trust this mini app."
+msgstr "僅在你信任此小程式時繼續。"
 
 msgid "Failed to modify order"
 msgstr "修改訂單失敗"
@@ -4285,6 +4321,9 @@ msgstr "發現暗網交易"
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "一個 Firefly 帳戶即可管理所有社交帳號"
+
+msgid "Add a network"
+msgstr "新增網路"
 
 msgid "Disconnecting…"
 msgstr "中斷連線中…"
@@ -5109,6 +5148,9 @@ msgstr "解鎖 {0}"
 
 msgid "Cover background"
 msgstr "封面背景"
+
+msgid "Handle a {method} request"
+msgstr "處理 {method} 請求"
 
 msgid "Proposal"
 msgstr "提案"
@@ -6013,6 +6055,9 @@ msgstr "無法打賞自己"
 msgid "Made 1 on-chain lookup"
 msgstr "已查詢 1 次鏈上資料"
 
+msgid "Follow accounts"
+msgstr "關注帳號"
+
 msgid "Adult content"
 msgstr "成人內容"
 
@@ -6859,6 +6904,9 @@ msgstr "無法轉發"
 
 msgid "Show more comments"
 msgstr "顯示更多留言"
+
+msgid "Add a token"
+msgstr "新增代幣"
 
 msgid "Different Account Detected"
 msgstr "檢測到帳戶衝突"

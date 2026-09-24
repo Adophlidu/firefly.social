@@ -40,8 +40,14 @@ msgstr "숏 진입"
 msgid "View orders"
 msgstr "주문 보기"
 
+msgid "Review typed data request"
+msgstr "타입 데이터 요청 검토"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid는 Arbitrum 가스 비용을 충당하기 위해 {EXECUTION_FEE} USDC의 고정 출금 수수료를 부과합니다."
+
+msgid "Programs"
+msgstr "프로그램"
 
 msgid "Open Orders"
 msgstr "미체결 주문"
@@ -58,6 +64,9 @@ msgstr "1 USD 미만 자산 표시"
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "최소 주문 금액은 {minimumOrderValue} USDC입니다."
+
+msgid "Type"
+msgstr "유형"
 
 msgid "History"
 msgstr "기록"
@@ -289,6 +298,9 @@ msgstr "최소 증거금 금액은 0.01 USDC입니다."
 msgid "Confirm"
 msgstr "확인"
 
+msgid "Domain chain ID"
+msgstr "도메인 체인 ID"
+
 msgid "Assets to Release"
 msgstr "해제할 자산"
 
@@ -325,6 +337,9 @@ msgstr "인증 활성화 실패"
 msgid "Gain"
 msgstr "수익"
 
+msgid "This transaction also sends {sentLabel}"
+msgstr "이 트랜잭션은 {sentLabel}도 전송합니다"
+
 msgid "Mid"
 msgstr "중간가"
 
@@ -358,6 +373,9 @@ msgstr "포지션 설정을 업데이트하지 못했습니다."
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 msgid "{0} shares available"
 msgstr "{0}주 사용 가능"
+
+msgid "Calldata says {declaredLabel} but the transaction sends {sentLabel}"
+msgstr "콜데이터에는 {declaredLabel}(으)로 되어 있지만 트랜잭션은 {sentLabel}을(를) 전송합니다"
 
 msgid "Withdrawal submitted."
 msgstr "출금이 제출되었습니다."
@@ -440,6 +458,9 @@ msgstr "포지션 또는 주문을 더 이상 사용할 수 없습니다. 웹페
 msgid "You won"
 msgstr "수익"
 
+msgid "Action"
+msgstr "작업"
+
 msgid "Fund via Firefly Wallet"
 msgstr "Firefly 지갑으로 입금"
 
@@ -454,6 +475,9 @@ msgstr "취소 실패"
 
 msgid "Forgot your PIN code?"
 msgstr "PIN 코드를 잊으셨나요?"
+
+msgid "Verifying contract"
+msgstr "검증 컨트랙트"
 
 msgid "Cancel All Orders"
 msgstr "모든 주문 취소"
@@ -581,6 +605,9 @@ msgstr "포지션에서 제거"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>해제 예정</1>"
 
+msgid "None"
+msgstr "없음"
+
 msgid "Your funds are now in your predict wallet."
 msgstr "자금이 예측 지갑에 입금되었습니다."
 
@@ -631,6 +658,9 @@ msgstr "숏 종료"
 
 msgid "on"
 msgstr "에서"
+
+msgid "Domain name"
+msgstr "도메인 이름"
 
 msgid "Receive at least"
 msgstr "최소 수령"
@@ -683,6 +713,9 @@ msgstr "지금 Firefly 예측 계정을 업그레이드하여 예측이 원활�
 msgid "Available to add"
 msgstr "추가 가능"
 
+msgid "Winners"
+msgstr "당첨자 수"
+
 msgid "All cross positions share the same cross margin as collateral. In the event of liquidation, your cross margin balance and any remaining open positions under assets in this mode may be forfeited."
 msgstr "모든 교차 포지션은 동일한 교차 마진을 담보로 공유합니다. 청산이 발생하면 교차 마진 잔액과 이 모드의 자산에 남아 있는 미결제 포지션이 몰수될 수 있습니다."
 
@@ -709,6 +742,9 @@ msgstr "복사"
 
 msgid "Amount"
 msgstr "금액"
+
+msgid "Data"
+msgstr "데이터"
 
 msgid "Claim"
 msgstr "수령"
@@ -775,6 +811,9 @@ msgstr "손실 {0}"
 msgid "Take Profit Market"
 msgstr "테이크 프로핏 마켓"
 
+msgid "Raw data"
+msgstr "원본 데이터"
+
 msgid "Login In Firefly"
 msgstr "Firefly 로그인"
 
@@ -828,6 +867,9 @@ msgstr "더 이상 없습니다."
 msgid "View"
 msgstr "보기"
 
+msgid "Review signature request"
+msgstr "서명 요청 검토"
+
 msgid "Same-stock tokens"
 msgstr "동일 종목 토큰"
 
@@ -872,6 +914,9 @@ msgstr "예상 수익"
 
 msgid "Try again"
 msgstr "다시 시도"
+
+msgid "Could not verify your PIN settings. Please try again."
+msgstr "PIN 설정을 확인할 수 없습니다. 다시 시도해 주세요."
 
 msgid "Something went wrong."
 msgstr "오류가 발생했습니다."
@@ -1029,6 +1074,9 @@ msgstr "제출 중…"
 msgid "Check your connection and try again."
 msgstr "연결 상태를 확인하고 다시 시도하세요."
 
+msgid "Fee payer"
+msgstr "수수료 지불자"
+
 msgid "Sort closed positions"
 msgstr "종료 포지션 정렬"
 
@@ -1111,6 +1159,9 @@ msgstr "오류가 발생했습니다"
 msgid "Enter or search for a recipient wallet"
 msgstr "수신 지갑 입력 또는 검색"
 
+msgid "Instructions"
+msgstr "명령어"
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "유효한 이메일 주소를 입력해 주세요. PIN 코드를 재설정하려면 인증 코드가 이 이메일로 전송됩니다."
 
@@ -1134,6 +1185,9 @@ msgstr "손익"
 
 msgid "Avg Price"
 msgstr "평균가"
+
+msgid "Contract deployment"
+msgstr "컨트랙트 배포"
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "현재 레버리지에서 최대 포지션: {maxPosition} USDC."
@@ -1161,6 +1215,9 @@ msgstr "모든 손실 포지션 종료"
 
 msgid "Enter a limit price."
 msgstr "지정가를 입력하세요."
+
+msgid "Create Lucky Drop"
+msgstr "럭키 드롭 만들기"
 
 msgid "Network"
 msgstr "네트워크"
@@ -1309,6 +1366,9 @@ msgstr "예측 지갑으로"
 msgid "No activities found"
 msgstr "활동 내역 없음"
 
+msgid "Hex data"
+msgstr "16진수 데이터"
+
 msgid "Cancelled."
 msgstr "취소됨."
 
@@ -1327,6 +1387,9 @@ msgstr "매도됨"
 
 msgid "Wallet"
 msgstr "지갑"
+
+msgid "Review transfer"
+msgstr "전송 검토"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "어떤 앱이나 사람에게도 공유하지 않을 것을 권장합니다."
@@ -1409,6 +1472,9 @@ msgstr "주문 취소"
 msgid "Deposit via QR code"
 msgstr "QR 코드로 입금"
 
+msgid "Review request"
+msgstr "요청 검토"
+
 msgid "into your perps account"
 msgstr "퍼페츄얼 계정으로"
 
@@ -1417,6 +1483,9 @@ msgstr "원래 수량"
 
 msgid "Take Profit"
 msgstr "테이크 프로핏"
+
+msgid "Review transaction"
+msgstr "거래 검토"
 
 msgid "No wallet address found for this user."
 msgstr "이 사용자의 지갑 주소를 찾을 수 없습니다."
@@ -1491,6 +1560,9 @@ msgstr "이 코드를 스캔하거나 지갑 주소를 복사하여 Ethereum에�
 msgid "Limit Close"
 msgstr "지정가 청산"
 
+msgid "This request does not come from Firefly. Only continue if you trust this site and understand what you are signing."
+msgstr "이 요청은 Firefly에서 보낸 것이 아닙니다. 이 사이트를 신뢰하고 서명하는 내용을 이해하는 경우에만 계속하세요."
+
 msgid "Enter a valid close size."
 msgstr "유효한 청산 수량을 입력하세요."
 
@@ -1505,6 +1577,9 @@ msgstr "손실 포지션 종료 실패"
 
 msgid "Perpetuals"
 msgstr "무기한 계약"
+
+msgid "Contract call"
+msgstr "컨트랙트 호출"
 
 msgid "New Total"
 msgstr "새 총액"
@@ -1524,6 +1599,9 @@ msgstr "브릿지됨"
 msgid "Verify Email"
 msgstr "이메일 인증"
 
+msgid "Requested by"
+msgstr "요청자"
+
 msgid "Enter the PIN code to verify identity"
 msgstr "신원 확인을 위해 PIN 코드를 입력하세요"
 
@@ -1540,6 +1618,9 @@ msgstr "{0}주"
 
 msgid "Will receive"
 msgstr "받을 금액"
+
+msgid "Value"
+msgstr "금액"
 
 msgid "Quick Buy"
 msgstr "빠른 매수"
@@ -1583,8 +1664,17 @@ msgstr "거래 활동"
 msgid "Lost"
 msgstr "손실"
 
+msgid "Message"
+msgstr "메시지"
+
+msgid "Text"
+msgstr "텍스트"
+
 msgid "Revoked"
 msgstr "취소됨"
+
+msgid "Continue"
+msgstr "계속"
 
 msgid "Chain"
 msgstr "체인"
@@ -1621,6 +1711,9 @@ msgstr "자금 추가"
 
 msgid "Post"
 msgstr "게시"
+
+msgid "Function"
+msgstr "함수"
 
 msgid "Failed to search. Please try again."
 msgstr "검색 실패. 다시 시도해 주세요."

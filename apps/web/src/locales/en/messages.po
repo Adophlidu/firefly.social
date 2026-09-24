@@ -470,6 +470,10 @@ msgstr "Failed to unlike trade."
 msgid "No"
 msgstr "No"
 
+#. placeholder {0}: summary.calls
+msgid "Send {0} calls in one batch"
+msgstr "Send {0} calls in one batch"
+
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "Failed to disable Multi-device login. Please try again later."
 
@@ -735,6 +739,9 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# cast"
 msgstr[1] "# casts"
+
+msgid "Sign a message"
+msgstr "Sign a message"
 
 msgid "The token can be bought."
 msgstr "The token can be bought."
@@ -1395,6 +1402,9 @@ msgstr "Edit profile"
 
 msgid "Functions with retrievable ownership"
 msgstr "Functions with retrievable ownership"
+
+msgid "Wallet request"
+msgstr "Wallet request"
 
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
@@ -2332,6 +2342,9 @@ msgstr "{0} (UTC+8)"
 msgid "Failed to mute /{0}."
 msgstr "Failed to mute /{0}."
 
+msgid "Address"
+msgstr "Address"
+
 msgid "Newest"
 msgstr "Newest"
 
@@ -2449,6 +2462,9 @@ msgstr "Follow System"
 
 msgid "Link up to three accounts"
 msgstr "Link up to three accounts"
+
+msgid "Send a transaction"
+msgstr "Send a transaction"
 
 msgid "THREAD POST"
 msgstr "THREAD POST"
@@ -2723,6 +2739,9 @@ msgstr "Oops... Not all the requirements have been met"
 msgid "Join our Telegram"
 msgstr "Join our Telegram"
 
+msgid "Method"
+msgstr "Method"
+
 msgid "Volume Traded(shares)"
 msgstr "Volume Traded(shares)"
 
@@ -2955,6 +2974,9 @@ msgstr "The frame server failed to process the request."
 msgid "Discard Post"
 msgstr "Discard Post"
 
+msgid "This campaign page asks to follow {handles} with your signed-in accounts."
+msgstr "This campaign page asks to follow {handles} with your signed-in accounts."
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -2990,6 +3012,11 @@ msgstr "Search Posts"
 
 msgid "Verified by {provider}"
 msgstr "Verified by {provider}"
+
+#. placeholder {0}: miniApp.name
+#. placeholder {1}: miniApp.host
+msgid "<0>{0}</0> ({1}) wants your wallet to:"
+msgstr "<0>{0}</0> ({1}) wants your wallet to:"
 
 msgid "Search Filter"
 msgstr "Search Filter"
@@ -3176,6 +3203,9 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "Lucky drop created successfully"
+
+msgid "Data"
+msgstr "Data"
 
 msgid "New order size"
 msgstr "New order size"
@@ -3667,8 +3697,14 @@ msgstr "View"
 msgid "No matching token"
 msgstr "No matching token"
 
+msgid "Sign typed data"
+msgstr "Sign typed data"
+
 msgid "Collected"
 msgstr "Collected"
+
+msgid "Only continue if you trust this mini app."
+msgstr "Only continue if you trust this mini app."
 
 msgid "Failed to modify order"
 msgstr "Failed to modify order"
@@ -4313,6 +4349,9 @@ msgstr "Darkweb transactions found."
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "One Firefly account manages all your social accounts"
+
+msgid "Add a network"
+msgstr "Add a network"
 
 msgid "Disconnecting…"
 msgstr "Disconnecting…"
@@ -5143,6 +5182,9 @@ msgstr "Unlock {0}"
 
 msgid "Cover background"
 msgstr "Cover background"
+
+msgid "Handle a {method} request"
+msgstr "Handle a {method} request"
 
 msgid "Proposal"
 msgstr "Proposal"
@@ -6049,6 +6091,9 @@ msgstr "Cannot send tip to yourself"
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"
 
+msgid "Follow accounts"
+msgstr "Follow accounts"
+
 msgid "Adult content"
 msgstr "Adult content"
 
@@ -6897,6 +6942,9 @@ msgstr "Mirror disabled"
 
 msgid "Show more comments"
 msgstr "Show more comments"
+
+msgid "Add a token"
+msgstr "Add a token"
 
 msgid "Different Account Detected"
 msgstr "Different Account Detected"

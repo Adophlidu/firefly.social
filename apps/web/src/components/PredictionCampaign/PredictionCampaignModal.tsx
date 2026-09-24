@@ -7,6 +7,7 @@ import { memo, useEffect, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 
 const IFRAME_URL = urlcat(SITE_URL, '/prophet-iframe');
@@ -14,6 +15,7 @@ const IFRAME_URL = urlcat(SITE_URL, '/prophet-iframe');
 export const PredictionCampaignModal = memo(function PredictionCampaignModal() {
     const onClose = useComeBack();
     const [showIframe, setShowIframe] = useState(false);
+    const frameRef = useBridgeFrameRef('activity');
 
     useEffect(() => {
         if (IS_MOBILE_DEVICE && nativeBridgeProvider.supported) {
@@ -34,7 +36,9 @@ export const PredictionCampaignModal = memo(function PredictionCampaignModal() {
                 />
             </div>
             <div className="relative flex-1 bg-white md:rounded-t-[32px]">
-                {showIframe ? <iframe src={IFRAME_URL} className="size-full md:rounded-t-[32px]" /> : null}
+                {showIframe ? (
+                    <iframe ref={frameRef} src={IFRAME_URL} className="size-full md:rounded-t-[32px]" />
+                ) : null}
             </div>
         </div>
     );

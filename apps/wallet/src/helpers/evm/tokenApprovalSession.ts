@@ -11,9 +11,12 @@ import {
     maxUint256,
 } from 'viem';
 
+import { parseEvmChainId } from '#/helpers/evm/parseEvmChainId.js';
+
 const MaxUint128Decimal = toFixed('0xffffffffffffffffffffffffffffffff');
 
 const ERC20_APPROVE_SELECTOR = '0x095ea7b3' as Hex;
+const ERC20_TRANSFER_SELECTOR = '0xa9059cbb' as Hex;
 
 export type TokenApprovalKind = 'erc20Approve' | 'eip2612Permit' | 'permit2Single';
 
@@ -37,6 +40,8 @@ export interface Eip2612PermitSession {
     tokenAddress: Address;
     spender: Address;
     amount: bigint;
+    /** `domain.chainId` when the payload carries one. */
+    chainId?: number;
     typedData: Eip712TypedData;
 }
 
@@ -45,6 +50,8 @@ export interface Permit2SingleSession {
     tokenAddress: Address;
     spender: Address;
     amount: bigint;
+    /** `domain.chainId` when the payload carries one. */
+    chainId?: number;
     typedData: Eip712TypedData;
 }
 
@@ -60,24 +67,43 @@ function parseBigintAmount(value: unknown): bigint | null {
     return null;
 }
 
-/**
- * If `data` is an ERC20 approve call, returns spender and amount; otherwise null.
- */
-export function tryParseErc20ApproveFromCalldata(data: Hex | undefined): { spender: Address; amount: bigint } | null {
+function tryDecodeErc20Call(
+    data: Hex | undefined,
+    selector: Hex,
+    functionName: 'approve' | 'transfer',
+): readonly [Address, bigint] | null {
     if (!data || !isHex(data) || data.length < 10) return null;
-    if (data.slice(0, 10).toLowerCase() !== ERC20_APPROVE_SELECTOR) return null;
+    if (data.slice(0, 10).toLowerCase() !== selector) return null;
 
     try {
         const decoded = decodeFunctionData({
             abi: erc20Abi,
             data,
         });
-        if (decoded.functionName !== 'approve') return null;
-        const [spender, amount] = decoded.args;
-        return { spender, amount };
+        if (decoded.functionName !== functionName) return null;
+        // approve(address,uint256) and transfer(address,uint256) share this shape.
+        return decoded.args as readonly [Address, bigint];
     } catch {
         return null;
     }
+}
+
+/**
+ * If `data` is an ERC20 approve call, returns spender and amount; otherwise null.
+ */
+export function tryParseErc20ApproveFromCalldata(data: Hex | undefined): { spender: Address; amount: bigint } | null {
+    const args = tryDecodeErc20Call(data, ERC20_APPROVE_SELECTOR, 'approve');
+    return args ? { spender: args[0], amount: args[1] } : null;
+}
+
+/**
+ * If `data` is an ERC20 transfer call, returns recipient and amount; otherwise null.
+ */
+export function tryParseErc20TransferFromCalldata(
+    data: Hex | undefined,
+): { recipient: Address; amount: bigint } | null {
+    const args = tryDecodeErc20Call(data, ERC20_TRANSFER_SELECTOR, 'transfer');
+    return args ? { recipient: args[0], amount: args[1] } : null;
 }
 
 /**
@@ -136,6 +162,7 @@ export function tryParseTokenApprovalTypedData(jsonStr: string): Eip2612PermitSe
         domain,
         message,
     };
+    const chainId = parseEvmChainId(domain.chainId);
 
     if (primaryType === 'Permit') {
         const verifyingContract = domain.verifyingContract;
@@ -150,6 +177,7 @@ export function tryParseTokenApprovalTypedData(jsonStr: string): Eip2612PermitSe
             tokenAddress: verifyingContract,
             spender,
             amount,
+            chainId,
             typedData: cloneTypedData(typedData),
         };
     }
@@ -169,6 +197,7 @@ export function tryParseTokenApprovalTypedData(jsonStr: string): Eip2612PermitSe
             tokenAddress: token,
             spender,
             amount,
+            chainId,
             typedData: cloneTypedData(typedData),
         };
     }

@@ -10,10 +10,9 @@ import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { ensureHexPrefix } from '@dimensiondev/web3/utils/ensureHexPrefix';
 import { t } from '@lingui/core/macro';
 import { compact } from 'lodash-es';
-import urlcat from 'urlcat';
 import { sha256, toHex } from 'viem';
 
-import { SessionExpiredError } from '#/constants/error.js';
+import { FetchError, SessionExpiredError } from '#/constants/error.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { deduplicateMetrics, isSameMetricsAccount } from '#/helpers/deduplicateMetrics.js';
 import { enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
@@ -28,6 +27,7 @@ import { FAKE_SIGNER_REQUEST_TOKEN, FarcasterSession } from '#/providers/farcast
 import { deleteMetrics } from '#/providers/firefly/metrics/deleteMetrics.js';
 import { downloadMetaInfo } from '#/providers/firefly/metrics/downloadMetaInfo.js';
 import { downloadMetrics } from '#/providers/firefly/metrics/downloadMetrics.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { ensureLensSessionIsValid } from '#/providers/lens/ensureLensSessionIsValid.js';
 import { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
@@ -273,13 +273,31 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
                 break;
             }
             case Source.Twitter: {
-                const payloadResponse = await fetchJson<ResponseJson<SessionPayload>>(
-                    urlcat('/api/twitter/decrypt-session', {
-                        ciphertext,
-                        encryptKey: sha256(toHex(passcode)).replace(/^0x/, ''),
-                    }),
-                );
-                const payload = resolveResponseData(payloadResponse);
+                let payload: SessionPayload;
+                try {
+                    const payloadResponse = await fireflySessionHolder.fetchWithSession<ResponseJson<SessionPayload>>(
+                        '/api/twitter/decrypt-session',
+                        {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                ciphertext,
+                                encryptKey: sha256(toHex(passcode)).replace(/^0x/, ''),
+                            }),
+                        },
+                    );
+                    payload = resolveResponseData(payloadResponse);
+                } catch (error) {
+                    // A 400 means the blob is unreadable or X rejected its credentials: the
+                    // metric is dead, drop it as the /me check below does. Anything else aborts.
+                    if (!(error instanceof FetchError && error.status === 400)) throw error;
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'metrics',
+                        op: 'decryptTwitterSession',
+                    });
+                    metricIdsToDelete.push(`${SourceInURL.X}:${profileId}`);
+                    continue;
+                }
+
                 const session = new TwitterSession(profileId, '', now, now, payload);
 
                 // Validate the token by calling Twitter API with explicit payload headers

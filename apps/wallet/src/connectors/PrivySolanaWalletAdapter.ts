@@ -22,6 +22,8 @@ import {
 import bs58 from 'bs58';
 import { compact, first } from 'lodash-es';
 
+import { reviewSignRequest } from '#/components/SignRequestReview/SignRequestReviewModal.js';
+import { summarizeSolanaMessage, summarizeSolanaTransaction } from '#/helpers/signRequestSummary.js';
 import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
 import { logger } from '#/lib/Logger.js';
 import { solanaWalletAddressAtom } from '#/store/embeddedWallets.js';
@@ -131,6 +133,8 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
         try {
             if (!this.publicKey) throw new WalletNotConnectedError();
 
+            await reviewSignRequest(summarizeSolanaTransaction(transaction));
+
             return await withPinCodeCheck(async (pinCode) => {
                 const { hash } = await getPrivyWalletApi().signAndSendSolanaTransaction({
                     transaction: bs58.encode(
@@ -159,6 +163,10 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
 
         try {
             if (!this.publicKey) throw new WalletNotConnectedError();
+
+            for (const transaction of transactions) {
+                await reviewSignRequest(summarizeSolanaTransaction(transaction));
+            }
 
             return await withPinCodeCheck(async (pinCode) => {
                 const signatures: string[] = [];
@@ -189,6 +197,8 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
     async signTransaction<T extends web3.Transaction | web3.VersionedTransaction>(transaction: T): Promise<T> {
         try {
             if (!this.publicKey) throw new WalletNotConnectedError();
+
+            await reviewSignRequest(summarizeSolanaTransaction(transaction));
 
             return await withPinCodeCheck(async (pinCode) => {
                 if (!this.publicKey) throw new WalletNotConnectedError();
@@ -224,6 +234,8 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
     async signMessage(message: Uint8Array): Promise<Uint8Array> {
         try {
             if (!this.publicKey) throw new WalletNotConnectedError();
+
+            await reviewSignRequest(summarizeSolanaMessage(message));
 
             return await withPinCodeCheck(async (pinCode) => {
                 const { signature } = await getPrivyWalletApi().signSolanaMessage({

@@ -1,7 +1,30 @@
 import pino from 'pino';
 
+const SENSITIVE_KEYS = [
+    'token',
+    'secret',
+    'authorization',
+    'Authorization',
+    'cookie',
+    'Cookie',
+    'password',
+    'privateKey',
+];
+
+// A pino wildcard matches exactly one level, so spell out the shapes this logger emits
+// (`{ args: [...] }`, `{ err }`, `{ error }`) down to three levels. pino's browser build
+// ignores `redact`, so it is only configured on the server.
+const REDACT_PATHS = [
+    ...['args[*]', 'args[*].*', 'args[*].*.*', 'err', 'err.*', 'err.*.*', 'error', 'error.*', 'error.*.*'].flatMap(
+        (prefix) => SENSITIVE_KEYS.map((key) => `${prefix}.${key}`),
+    ),
+    'req.headers.authorization',
+    'req.headers.cookie',
+];
+
 const pinoLogger = pino({
     level: process.env.LOG_LEVEL || 'info',
+    ...(typeof window === 'undefined' ? { redact: { paths: REDACT_PATHS, censor: '[Redacted]' } } : {}),
 });
 
 export class Logger {

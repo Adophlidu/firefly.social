@@ -29,6 +29,7 @@ describe.each([true, false])('fetch with isServer=%s', (isServer) => {
 
     afterEach(() => {
         vi.unstubAllGlobals();
+        vi.unstubAllEnvs();
     });
 
     test.each([
@@ -97,5 +98,19 @@ describe.each([true, false])('fetch with isServer=%s', (isServer) => {
         const init = expectedFetch.mock.calls[0]![1]!;
         expect(init.cache).toBe('no-store');
         expect(new Headers(init.headers).get('authorization')).toBe('Bearer test-token');
+    });
+
+    test('sends the Vercel bypass secret only to our own deployment', async () => {
+        vi.stubEnv('VERCEL_AUTOMATION_BYPASS_SECRET', 'bypass-secret');
+        const expectedFetch = isServer ? patchedFetch : originalFetch;
+
+        await fetchJson('https://firefly.social/api/twitter/me');
+        await fetchJson('https://api.firefly.land/v1/activity/list');
+        await fetchJson('https://cdn.jsdelivr.net/npm/foo');
+
+        const bypassHeaders = expectedFetch.mock.calls.map(([, init]) =>
+            new Headers(init?.headers).get('x-vercel-protection-bypass'),
+        );
+        expect(bypassHeaders).toEqual([isServer ? 'bypass-secret' : null, null, null]);
     });
 });

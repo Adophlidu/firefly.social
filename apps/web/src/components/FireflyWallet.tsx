@@ -35,6 +35,7 @@ import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useAppKitAccounts } from '#/hooks/useAppKitAccounts.js';
+import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
@@ -66,6 +67,7 @@ export function FireflyWallet() {
     const appKitAccounts = useAppKitAccounts();
     const isMobile = useMediaQuery(MOBILE_WALLET_QUERY);
     const walletPanelRef = useRef<HTMLDivElement>(null);
+    const walletFrameRef = useBridgeFrameRef('wallet');
     const dragStartYRef = useRef<number | null>(null);
     const dragStartedAtRef = useRef(0);
 
@@ -457,6 +459,7 @@ export function FireflyWallet() {
                         </div>
                     </div>
                     <iframe
+                        ref={walletFrameRef}
                         id={FIREFLY_WALLET_IFRAME_ID}
                         title="Firefly Wallet"
                         tabIndex={isOpen ? 0 : -1}

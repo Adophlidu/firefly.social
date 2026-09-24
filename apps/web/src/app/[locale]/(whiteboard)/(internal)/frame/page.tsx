@@ -11,7 +11,7 @@ import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import type { MiniAppHost, ReadyOptions } from '@farcaster/miniapp-host';
 import { Trans } from '@lingui/react/macro';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 import { FramePage, FramePageBody, FramePageTitle } from '#/app/[locale]/(whiteboard)/components/FramePage.js';
 import { GhostError } from '#/app/[locale]/(whiteboard)/components/GhostError.js';
@@ -23,10 +23,12 @@ import { createEIP1193Provider } from '#/helpers/createEIP1193Provider.js';
 import { createFireflyWalletClient } from '#/helpers/createFireflyWalletClient.js';
 import { eip5792Polyfill } from '#/helpers/eip5792Polyfill.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { describeMiniApp } from '#/helpers/miniAppRpc.js';
 import { waitForWebviewDidLoadEvent } from '#/helpers/waitForWebviewDidLoadEvent.js';
 import { useFrameAuthor } from '#/hooks/frame/useFrameAuthor.js';
 import { useFireflyBridgeSupported } from '#/hooks/useFireflyBridgeSupported.js';
 import { logger } from '#/libs/Logger.js';
+import { guardMiniAppRequest } from '#/modals/FrameViewerModal/guardMiniAppRequest.js';
 import {
     RelayConfirmationPopover,
     RelayConfirmationPopoverRef,
@@ -35,12 +37,13 @@ import { createFarcasterFrameHost } from '#/providers/frame/createFarcasterFrame
 import type { RequestArguments } from '#/types/ethereum.js';
 import type { FrameV2 } from '#/types/frame.js';
 
-const ethProvider = createEIP1193Provider(
-    eip5792Polyfill(async (requestArguments: RequestArguments) => {
-        const client = await createFireflyWalletClient();
-        return client.request(requestArguments as Parameters<typeof client.request>[0]);
-    }),
-);
+async function requestFireflyWallet(requestArguments: RequestArguments) {
+    const client = await createFireflyWalletClient();
+    return client.request(requestArguments as Parameters<typeof client.request>[0]);
+}
+
+/** The page's own provider (wallet switching); the mini app gets a guarded one built per frame. */
+const hostEthProvider = createEIP1193Provider(requestFireflyWallet);
 
 interface Props extends LayoutProps {}
 
@@ -138,9 +141,20 @@ export default function Page(props: Props) {
 
     const { data: author } = useFrameAuthor(frame);
 
+    const ethProvider = useMemo(
+        () =>
+            frame
+                ? createEIP1193Provider(
+                      guardMiniAppRequest(eip5792Polyfill(requestFireflyWallet), describeMiniApp(frame)),
+                  )
+                : undefined,
+        [frame],
+    );
+
     useMiniAppEndpoint({
         iframeRef: frameRef,
         endpointRef,
+        miniAppUrl: frame?.button.action.url,
         sdk: frameHost,
         ethProvider,
         enabled: supported,
@@ -148,7 +162,7 @@ export default function Page(props: Props) {
 
     const onSwitchWallet = async () => {
         try {
-            await ethProvider.request({
+            await hostEthProvider.request({
                 method: EthereumMethodType.FIREFLY_FRAME_SWITCH_WALLET,
                 params: [],
             });

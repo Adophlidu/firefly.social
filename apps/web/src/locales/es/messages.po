@@ -471,6 +471,10 @@ msgstr "No se pudo quitar el me gusta de la operación."
 msgid "No"
 msgstr "No"
 
+#. placeholder {0}: summary.calls
+msgid "Send {0} calls in one batch"
+msgstr "Enviar {0} llamadas en un solo lote"
+
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "No se pudo deshabilitar el inicio de sesión multidispositivo. Por favor, inténtelo de nuevo más tarde."
 
@@ -736,6 +740,9 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# Cast"
 msgstr[1] "# Casts"
+
+msgid "Sign a message"
+msgstr "Firmar un mensaje"
 
 msgid "The token can be bought."
 msgstr "El token se puede comprar."
@@ -1396,6 +1403,9 @@ msgstr "Editar perfil"
 
 msgid "Functions with retrievable ownership"
 msgstr "Funciones con propiedad recuperable"
+
+msgid "Wallet request"
+msgstr "Solicitud de la billetera"
 
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
@@ -2333,6 +2343,9 @@ msgstr "{0} (UTC+8)"
 msgid "Failed to mute /{0}."
 msgstr "No se pudo silenciar /{0}."
 
+msgid "Address"
+msgstr "Dirección"
+
 msgid "Newest"
 msgstr "Más recientes"
 
@@ -2450,6 +2463,9 @@ msgstr "Usar la configuración del sistema"
 
 msgid "Link up to three accounts"
 msgstr "Vincular hasta tres cuentas"
+
+msgid "Send a transaction"
+msgstr "Enviar una transacción"
 
 msgid "THREAD POST"
 msgstr "PUBLICACIÓN DE HILO"
@@ -2724,6 +2740,9 @@ msgstr "Ups... No se han cumplido todos los requisitos"
 msgid "Join our Telegram"
 msgstr "Únete a nuestro Telegram"
 
+msgid "Method"
+msgstr "Método"
+
 msgid "Volume Traded(shares)"
 msgstr "Volumen Negociado(acciones)"
 
@@ -2956,6 +2975,9 @@ msgstr "El servidor de fotogramas no pudo procesar la solicitud."
 msgid "Discard Post"
 msgstr "Descartar Publicación"
 
+msgid "This campaign page asks to follow {handles} with your signed-in accounts."
+msgstr "Esta página de campaña pide seguir a {handles} con tus cuentas conectadas."
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -2991,6 +3013,11 @@ msgstr "Buscar publicaciones"
 
 msgid "Verified by {provider}"
 msgstr "Verificado por {provider}"
+
+#. placeholder {0}: miniApp.name
+#. placeholder {1}: miniApp.host
+msgid "<0>{0}</0> ({1}) wants your wallet to:"
+msgstr "<0>{0}</0> ({1}) quiere que tu billetera:"
 
 msgid "Search Filter"
 msgstr "Filtro de búsqueda"
@@ -3177,6 +3204,9 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "Botín de la suerte creado con éxito"
+
+msgid "Data"
+msgstr "Datos"
 
 msgid "New order size"
 msgstr "Nuevo tamaño de la orden"
@@ -3668,8 +3698,14 @@ msgstr "Ver"
 msgid "No matching token"
 msgstr "No hay token coincidente"
 
+msgid "Sign typed data"
+msgstr "Firmar datos tipados"
+
 msgid "Collected"
 msgstr "Coleccionado"
+
+msgid "Only continue if you trust this mini app."
+msgstr "Continúa solo si confías en esta mini app."
 
 msgid "Failed to modify order"
 msgstr "No se pudo modificar la orden"
@@ -4314,6 +4350,9 @@ msgstr "Transacciones Darkweb encontradas."
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "Una cuenta de Firefly gestiona todas tus cuentas de redes sociales"
+
+msgid "Add a network"
+msgstr "Añadir una red"
 
 msgid "Disconnecting…"
 msgstr "Desconectando…"
@@ -5144,6 +5183,9 @@ msgstr "Desbloquear {0}"
 
 msgid "Cover background"
 msgstr "Fondo de portada"
+
+msgid "Handle a {method} request"
+msgstr "Atender una solicitud {method}"
 
 msgid "Proposal"
 msgstr "Propuesta"
@@ -6050,6 +6092,9 @@ msgstr "No puedes enviarte una propina"
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
 
+msgid "Follow accounts"
+msgstr "Seguir cuentas"
+
 msgid "Adult content"
 msgstr "Contenido para adultos"
 
@@ -6898,6 +6943,9 @@ msgstr "Espejo desactivado"
 
 msgid "Show more comments"
 msgstr "Mostrar más comentarios"
+
+msgid "Add a token"
+msgstr "Añadir un token"
 
 msgid "Different Account Detected"
 msgstr "Cuenta Diferente Detectada"

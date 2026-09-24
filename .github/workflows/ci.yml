@@ -19,6 +19,11 @@ on:
             - '!released'
     workflow_dispatch:
 
+# The job only installs (GitHub Packages) and runs checks; it never writes to the repo.
+permissions:
+    contents: read
+    packages: read
+
 concurrency:
     group: ci-${{ github.ref }}
     # On a branch a newer push supersedes the run. On main the run only exists
@@ -44,7 +49,7 @@ jobs:
                   cache: 'pnpm'
 
             - name: Authenticate NPM
-              uses: DimensionDev/github-token-action@latest
+              uses: DimensionDev/github-token-action@b995c999d0d3df9c4098d5b2fde9839e52c281b4 # latest branch, 2024-05-15
               with:
                   registry: true
 

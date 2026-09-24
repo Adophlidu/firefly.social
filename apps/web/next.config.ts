@@ -79,7 +79,6 @@ const config: NextConfig = {
     env: {
         VERSION: require('./package.json').version,
         COMMIT_HASH: execSync('git rev-parse --short HEAD').toString().trim(),
-        FIREFLY_EXCEPTION_TRACKER_API_KEY: process.env.FIREFLY_EXCEPTION_TRACKER_API_KEY,
     },
     experimental: {
         // Next 16.3 defaults to driving type-checks through the TypeScript CLI

@@ -468,6 +468,10 @@ msgstr "거래 좋아요 취소에 실패했습니다."
 msgid "No"
 msgstr "아니요"
 
+#. placeholder {0}: summary.calls
+msgid "Send {0} calls in one batch"
+msgstr "{0}개의 호출을 한 번에 전송"
+
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "다중 기기 로그인을 비활성화하는 데 실패했습니다. 나중에 다시 시도해 주세요."
 
@@ -730,6 +734,9 @@ msgstr "년"
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "Cast #개"
+
+msgid "Sign a message"
+msgstr "메시지 서명"
 
 msgid "The token can be bought."
 msgstr "이 토큰은 구매할 수 있습니다."
@@ -1387,6 +1394,9 @@ msgstr "프로필 편집"
 
 msgid "Functions with retrievable ownership"
 msgstr "소유권 회수 가능한 기능"
+
+msgid "Wallet request"
+msgstr "지갑 요청"
 
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
@@ -2321,6 +2331,9 @@ msgstr "{0} (UTC+8)"
 msgid "Failed to mute /{0}."
 msgstr "/{0} 숨기기에 실패했습니다."
 
+msgid "Address"
+msgstr "주소"
+
 msgid "Newest"
 msgstr "최신"
 
@@ -2436,6 +2449,9 @@ msgstr "시스템 설정 따르기"
 
 msgid "Link up to three accounts"
 msgstr "최대 3개 계정 연결"
+
+msgid "Send a transaction"
+msgstr "트랜잭션 전송"
 
 msgid "THREAD POST"
 msgstr "스레드 게시"
@@ -2709,6 +2725,9 @@ msgstr "앗... 모든 요구 사항을 충족하지 못했습니다"
 msgid "Join our Telegram"
 msgstr "Telegram 참여"
 
+msgid "Method"
+msgstr "메서드"
+
 msgid "Volume Traded(shares)"
 msgstr "거래량(지분)"
 
@@ -2940,6 +2959,9 @@ msgstr "frame 서버가 요청을 처리하지 못했습니다."
 msgid "Discard Post"
 msgstr "게시물 삭제"
 
+msgid "This campaign page asks to follow {handles} with your signed-in accounts."
+msgstr "이 캠페인 페이지가 로그인된 계정으로 {handles} 팔로우를 요청합니다."
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -2974,6 +2996,11 @@ msgstr "게시물 검색"
 
 msgid "Verified by {provider}"
 msgstr "{provider} 인증"
+
+#. placeholder {0}: miniApp.name
+#. placeholder {1}: miniApp.host
+msgid "<0>{0}</0> ({1}) wants your wallet to:"
+msgstr "<0>{0}</0>({1})이(가) 지갑에 다음 작업을 요청합니다:"
 
 msgid "Search Filter"
 msgstr "검색 필터"
@@ -3158,6 +3185,9 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "럭키 드롭이 생성되었습니다"
+
+msgid "Data"
+msgstr "데이터"
 
 msgid "New order size"
 msgstr "새 주문 수량"
@@ -3644,8 +3674,14 @@ msgstr "보기"
 msgid "No matching token"
 msgstr "일치하는 토큰이 없습니다"
 
+msgid "Sign typed data"
+msgstr "타입 데이터 서명"
+
 msgid "Collected"
 msgstr "수집함"
+
+msgid "Only continue if you trust this mini app."
+msgstr "이 미니 앱을 신뢰하는 경우에만 계속하세요."
 
 msgid "Failed to modify order"
 msgstr "주문 수정에 실패했습니다"
@@ -4285,6 +4321,9 @@ msgstr "다크웹 거래가 발견되었습니다."
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "하나의 Firefly 계정으로 모든 소셜 계정을 관리하세요"
+
+msgid "Add a network"
+msgstr "네트워크 추가"
 
 msgid "Disconnecting…"
 msgstr "연결 해제 중…"
@@ -5109,6 +5148,9 @@ msgstr "{0} 잠금 해제"
 
 msgid "Cover background"
 msgstr "커버 배경"
+
+msgid "Handle a {method} request"
+msgstr "{method} 요청 처리"
 
 msgid "Proposal"
 msgstr "제안"
@@ -6013,6 +6055,9 @@ msgstr "자신에게 팁을 보낼 수 없습니다"
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"
 
+msgid "Follow accounts"
+msgstr "계정 팔로우"
+
 msgid "Adult content"
 msgstr "성인 콘텐츠"
 
@@ -6859,6 +6904,9 @@ msgstr "미러 비활성화됨"
 
 msgid "Show more comments"
 msgstr "댓글 더 보기"
+
+msgid "Add a token"
+msgstr "토큰 추가"
 
 msgid "Different Account Detected"
 msgstr "다른 계정이 감지되었습니다"

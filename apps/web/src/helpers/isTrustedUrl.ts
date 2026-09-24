@@ -85,15 +85,48 @@ const trustedHosts = [
     /^([\w-]+\.)*mask\.social$/,
 ];
 
-export function isTrustedUrl(href: LinkProps['href']) {
-    if (typeof href !== 'string' || !href.startsWith('http')) return true;
+// RFC 3986 scheme: a string without one is a relative reference and resolves on our own origin.
+const SCHEME_PATTERN = /^[a-z][a-z0-9+.-]*:/i;
 
-    const parsed = parseUrl(href);
-    return parsed
-        ? trustedHosts.some((host) => {
-              return typeof host === 'string'
-                  ? parsed.host === host || parsed.host.endsWith(`.${host}`)
-                  : host.test(parsed.host);
-          })
-        : true;
+// Schemes that never leave the page or open a site: everything else (data:, blob:, javascript:,
+// custom app schemes) goes through the same leave-site confirmation as an unknown http host.
+const TRUSTED_NON_HTTP_SCHEMES = ['mailto:', 'tel:'];
+
+// The URL parser drops leading/trailing C0 controls and spaces, and tab/newline anywhere, so
+// ` javascript:` and `java\tscript:` must be recognised as schemes too.
+function stripUrlControls(href: string) {
+    let start = 0;
+    let end = href.length;
+    while (start < end && href.charCodeAt(start) <= 0x20) start += 1;
+
+    while (end > start && href.charCodeAt(end - 1) <= 0x20) end -= 1;
+
+    return href.slice(start, end).replace(/[\t\n\r]/g, '');
+}
+
+function isTrustedHost(host: string) {
+    return trustedHosts.some((trusted) =>
+        typeof trusted === 'string' ? host === trusted || host.endsWith(`.${trusted}`) : trusted.test(host),
+    );
+}
+
+export function isTrustedUrl(href: LinkProps['href']) {
+    // Next UrlObject hrefs are always in-app routes
+    if (typeof href !== 'string') return true;
+
+    const url = stripUrlControls(href);
+
+    // protocol-relative URLs (`//host/path`) inherit the page scheme but point at another host
+    if (url.startsWith('//')) {
+        const parsed = parseUrl(`https:${url}`, { autoFixProtocol: false });
+        return parsed ? isTrustedHost(parsed.host) : false;
+    }
+
+    const scheme = url.match(SCHEME_PATTERN)?.[0].toLowerCase();
+    if (!scheme) return true;
+    if (TRUSTED_NON_HTTP_SCHEMES.includes(scheme)) return true;
+    if (scheme !== 'http:' && scheme !== 'https:') return false;
+
+    const parsed = parseUrl(url, { autoFixProtocol: false });
+    return parsed ? isTrustedHost(parsed.host) : false;
 }

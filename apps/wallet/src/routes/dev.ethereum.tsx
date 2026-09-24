@@ -1,5 +1,5 @@
 import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
-import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { IframeBridgeMethod, iframeBridgeProvider, registerBridgeFrame } from '@dimensiondev/iframe-bridge';
 import { chains } from '@dimensiondev/web3/chains/eth';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
 import { useQuery } from '@tanstack/react-query';
@@ -212,6 +212,8 @@ export function EthereumDevPage() {
             </form>
 
             <iframe
+                // The harness is the host here: the bridge only answers a registered frame.
+                ref={(frame) => (frame ? registerBridgeFrame('wallet', frame) : undefined)}
                 src={`${typeof window !== 'undefined' ? window.location.origin : ''}${APP_BASE_PATH}`}
                 className="h-[600px] w-full max-w-[500px] rounded-lg border border-line shadow-sm"
             />

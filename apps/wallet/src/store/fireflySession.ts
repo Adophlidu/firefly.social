@@ -29,7 +29,7 @@ export const fireflySessionTokenAtom = atom((get) => get(accessTokenAtom));
 // consumers (auth headers, login gate) react to refresh/rotation/sign-out.
 if (typeof window !== 'undefined') {
     const sync = (token: string | null) => {
-        logger.info('[firefly-wallet] syncing firefly session token', { token });
+        logger.info('[firefly-wallet] syncing firefly session token', { hasToken: !!token });
         store.set(accessTokenAtom, token);
     };
     fireflyAuthClient.subscribe(sync);

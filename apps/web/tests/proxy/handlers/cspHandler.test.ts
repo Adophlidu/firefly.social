@@ -71,6 +71,37 @@ describe('CSP handler', () => {
         expect(policy).toContain('wss://api.hyperliquid-testnet.xyz');
     });
 
+    test('reports violations to the beacon route through report-uri and report-to', () => {
+        const response = handleCSP(new NextRequest('https://firefly.social/'), () => NextResponse.next());
+        const policy =
+            response?.headers.get('Content-Security-Policy') ??
+            response?.headers.get('Content-Security-Policy-Report-Only');
+        const directives = policy?.split('; ') ?? [];
+
+        expect(directives).toContain('report-uri /api/beacon/csp');
+        expect(directives).toContain('report-to csp-endpoint');
+        expect(response?.headers.get('Reporting-Endpoints')).toBe('csp-endpoint="/api/beacon/csp"');
+    });
+
+    test('restricts embedding, base URL, plugins and form targets', () => {
+        const response = handleCSP(new NextRequest('https://firefly.social/'), () => NextResponse.next());
+        const policy =
+            response?.headers.get('Content-Security-Policy') ??
+            response?.headers.get('Content-Security-Policy-Report-Only');
+        const directives = policy?.split('; ') ?? [];
+
+        expect(directives).toContain("frame-ancestors 'self'");
+        expect(directives).toContain("base-uri 'self'");
+        expect(directives).toContain("object-src 'none'");
+
+        const formAction = directives.find((directive) => directive.startsWith('form-action '));
+        expect(formAction).toContain("'self'");
+        expect(formAction).toContain('https://appleid.apple.com');
+        expect(formAction).toContain('https://accounts.google.com');
+        expect(formAction).toContain('https://api.twitter.com');
+        expect(formAction).toContain('https://x.com');
+    });
+
     test("allows the GIF CDN to be fetched, but not the provider's API", () => {
         const response = handleCSP(new NextRequest('https://firefly.social/gif'), () => NextResponse.next());
         const policy =

@@ -28,10 +28,11 @@ async function proxy(request: NextRequest, context: RouteContext) {
         redirect: 'follow',
     });
 
-    const headers = new Headers(upstreamResponse.headers);
-    headers.delete('content-encoding');
-    headers.delete('content-length');
-    headers.set('Cache-Control', 'no-store');
+    // Build our own header set: upstream `set-cookie` and CORS headers must not be replayed on this origin.
+    const headers = new Headers({
+        'content-type': upstreamResponse.headers.get('content-type') ?? 'application/json',
+        'cache-control': 'no-store',
+    });
 
     return new Response(await upstreamResponse.arrayBuffer(), {
         status: upstreamResponse.status,

@@ -2,6 +2,25 @@ export const FIREFLY_API_ERROR_CODES = {
     PinCodeRequired: 2653,
 };
 
+/** EIP-1193 provider error codes the embedded wallet raises itself. */
+export const EVM_PROVIDER_RPC_ERROR_CODES = {
+    /** The request targets a chain other than the one the wallet is connected to. */
+    ChainDisconnected: 4901,
+    /** The requested chain is not in the wallet's chain list. */
+    UnrecognizedChain: 4902,
+} as const;
+
+export class EvmProviderRpcError extends Error {
+    override name = 'EvmProviderRpcError';
+
+    constructor(
+        message: string,
+        public code: number,
+    ) {
+        super(message);
+    }
+}
+
 export class InvalidPolymarketAccountError extends Error {
     override name = 'InvalidPolymarketAccountError';
 }

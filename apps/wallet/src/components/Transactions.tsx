@@ -79,7 +79,7 @@ function TransactionHistoryItem({
             return;
         }
         if (presentation.explorerUrl) {
-            window.open(presentation.explorerUrl, '_blank');
+            window.open(presentation.explorerUrl, '_blank', 'noopener,noreferrer');
         }
     };
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

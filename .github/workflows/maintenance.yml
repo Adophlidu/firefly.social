@@ -92,7 +92,7 @@ jobs:
 
             - name: Authenticate NPM
               if: steps.gate.outputs.run == 'true'
-              uses: DimensionDev/github-token-action@latest
+              uses: DimensionDev/github-token-action@b995c999d0d3df9c4098d5b2fde9839e52c281b4 # latest branch, 2024-05-15
               with:
                   registry: true
 

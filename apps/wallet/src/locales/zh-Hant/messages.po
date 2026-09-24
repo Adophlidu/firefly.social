@@ -40,8 +40,14 @@ msgstr "開空"
 msgid "View orders"
 msgstr "查看訂單"
 
+msgid "Review typed data request"
+msgstr "審核型別化資料請求"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid 收取固定的 {EXECUTION_FEE} USDC 提現手續費，用於支付 Arbitrum 網路的 Gas 費用。"
+
+msgid "Programs"
+msgstr "程式"
 
 msgid "Open Orders"
 msgstr "當前委託"
@@ -58,6 +64,9 @@ msgstr "顯示小於 1 美元的資產"
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "最低訂單價值為 {minimumOrderValue} USDC。"
+
+msgid "Type"
+msgstr "類型"
 
 msgid "History"
 msgstr "歷史紀錄"
@@ -289,6 +298,9 @@ msgstr "最低保證金金額為 0.01 USDC。"
 msgid "Confirm"
 msgstr "確認"
 
+msgid "Domain chain ID"
+msgstr "網域鏈 ID"
+
 msgid "Assets to Release"
 msgstr "待釋放資產"
 
@@ -325,6 +337,9 @@ msgstr "啟用身份驗證失敗"
 msgid "Gain"
 msgstr "收益"
 
+msgid "This transaction also sends {sentLabel}"
+msgstr "此交易還會發送 {sentLabel}"
+
 msgid "Mid"
 msgstr "中間價"
 
@@ -358,6 +373,9 @@ msgstr "更新持倉設定失敗。"
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 msgid "{0} shares available"
 msgstr "{0} 份可用"
+
+msgid "Calldata says {declaredLabel} but the transaction sends {sentLabel}"
+msgstr "呼叫資料顯示為 {declaredLabel}，但交易實際發送 {sentLabel}"
 
 msgid "Withdrawal submitted."
 msgstr "提現已提交。"
@@ -440,6 +458,9 @@ msgstr "該持倉或訂單已不可用。請重新整理網頁後再試一次。
 msgid "You won"
 msgstr "獲利"
 
+msgid "Action"
+msgstr "操作"
+
 msgid "Fund via Firefly Wallet"
 msgstr "透過 Firefly 錢包入金"
 
@@ -454,6 +475,9 @@ msgstr "撤銷失敗"
 
 msgid "Forgot your PIN code?"
 msgstr "忘記 PIN 碼？"
+
+msgid "Verifying contract"
+msgstr "驗證合約"
 
 msgid "Cancel All Orders"
 msgstr "取消所有訂單"
@@ -581,6 +605,9 @@ msgstr "減倉"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>待釋放</1>"
 
+msgid "None"
+msgstr "無"
+
 msgid "Your funds are now in your predict wallet."
 msgstr "資金已到達您的預測錢包。"
 
@@ -631,6 +658,9 @@ msgstr "平空"
 
 msgid "on"
 msgstr "在"
+
+msgid "Domain name"
+msgstr "網域名稱"
 
 msgid "Receive at least"
 msgstr "至少收到"
@@ -683,6 +713,9 @@ msgstr "立即升級您的 Firefly 預測帳戶，確保您的預測活動無縫
 msgid "Available to add"
 msgstr "可追加"
 
+msgid "Winners"
+msgstr "中獎人數"
+
 msgid "All cross positions share the same cross margin as collateral. In the event of liquidation, your cross margin balance and any remaining open positions under assets in this mode may be forfeited."
 msgstr "所有全倉倉位共用同一份全倉保證金作為抵押品。一旦發生強制平倉，您的全倉保證金餘額及該模式下剩餘的持倉可能會被沒收。"
 
@@ -709,6 +742,9 @@ msgstr "複製"
 
 msgid "Amount"
 msgstr "數額"
+
+msgid "Data"
+msgstr "資料"
 
 msgid "Claim"
 msgstr "領取"
@@ -775,6 +811,9 @@ msgstr "虧損 {0}"
 msgid "Take Profit Market"
 msgstr "止盈市價"
 
+msgid "Raw data"
+msgstr "原始資料"
+
 msgid "Login In Firefly"
 msgstr "登入 Firefly"
 
@@ -828,6 +867,9 @@ msgstr "已經到底啦。"
 msgid "View"
 msgstr "查看"
 
+msgid "Review signature request"
+msgstr "審核簽名請求"
+
 msgid "Same-stock tokens"
 msgstr "同一股票的代幣"
 
@@ -872,6 +914,9 @@ msgstr "預期獲利"
 
 msgid "Try again"
 msgstr "重試"
+
+msgid "Could not verify your PIN settings. Please try again."
+msgstr "無法驗證您的 PIN 設定，請重試。"
 
 msgid "Something went wrong."
 msgstr "出錯了。"
@@ -1029,6 +1074,9 @@ msgstr "提交中…"
 msgid "Check your connection and try again."
 msgstr "請檢查網路連線後重試。"
 
+msgid "Fee payer"
+msgstr "手續費支付方"
+
 msgid "Sort closed positions"
 msgstr "排序已平倉位"
 
@@ -1111,6 +1159,9 @@ msgstr "出錯了"
 msgid "Enter or search for a recipient wallet"
 msgstr "輸入或搜尋收款錢包"
 
+msgid "Instructions"
+msgstr "指令"
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "請輸入有效的信箱地址。如果您想重設 PIN 碼，驗證碼將發送到此信箱。"
 
@@ -1134,6 +1185,9 @@ msgstr "盈虧"
 
 msgid "Avg Price"
 msgstr "均價"
+
+msgid "Contract deployment"
+msgstr "合約部署"
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "目前槓桿下的最大持倉：{maxPosition} USDC。"
@@ -1161,6 +1215,9 @@ msgstr "平掉所有虧損倉位"
 
 msgid "Enter a limit price."
 msgstr "請輸入限價。"
+
+msgid "Create Lucky Drop"
+msgstr "建立紅包"
 
 msgid "Network"
 msgstr "網路"
@@ -1309,6 +1366,9 @@ msgstr "進入您的預測錢包"
 msgid "No activities found"
 msgstr "未找到活動"
 
+msgid "Hex data"
+msgstr "十六進位資料"
+
 msgid "Cancelled."
 msgstr "已取消。"
 
@@ -1327,6 +1387,9 @@ msgstr "已賣出"
 
 msgid "Wallet"
 msgstr "錢包"
+
+msgid "Review transfer"
+msgstr "確認轉帳"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "我們建議您永遠不要將其洩露給任何應用程式或個人。"
@@ -1409,6 +1472,9 @@ msgstr "取消訂單"
 msgid "Deposit via QR code"
 msgstr "透過 QR code 入金"
 
+msgid "Review request"
+msgstr "審核請求"
+
 msgid "into your perps account"
 msgstr "到您的永續合約帳戶"
 
@@ -1417,6 +1483,9 @@ msgstr "原始數量"
 
 msgid "Take Profit"
 msgstr "止盈"
+
+msgid "Review transaction"
+msgstr "確認交易"
 
 msgid "No wallet address found for this user."
 msgstr "未找到該用戶的錢包地址。"
@@ -1491,6 +1560,9 @@ msgstr "掃描此行動條碼或複製您的錢包地址，以在以太坊網路
 msgid "Limit Close"
 msgstr "限價平倉"
 
+msgid "This request does not come from Firefly. Only continue if you trust this site and understand what you are signing."
+msgstr "此請求並非來自 Firefly。僅在您信任此網站並了解所簽署內容時才繼續。"
+
 msgid "Enter a valid close size."
 msgstr "請輸入有效的平倉數量。"
 
@@ -1505,6 +1577,9 @@ msgstr "平掉虧損失敗"
 
 msgid "Perpetuals"
 msgstr "永續合約"
+
+msgid "Contract call"
+msgstr "合約呼叫"
 
 msgid "New Total"
 msgstr "新總額"
@@ -1524,6 +1599,9 @@ msgstr "已跨鏈"
 msgid "Verify Email"
 msgstr "驗證信箱"
 
+msgid "Requested by"
+msgstr "請求方"
+
 msgid "Enter the PIN code to verify identity"
 msgstr "輸入 PIN 碼以驗證身份"
 
@@ -1540,6 +1618,9 @@ msgstr "{0} 份"
 
 msgid "Will receive"
 msgstr "預計收到"
+
+msgid "Value"
+msgstr "金額"
 
 msgid "Quick Buy"
 msgstr "快捷買入"
@@ -1583,8 +1664,17 @@ msgstr "交易活動"
 msgid "Lost"
 msgstr "虧損"
 
+msgid "Message"
+msgstr "訊息"
+
+msgid "Text"
+msgstr "純文字"
+
 msgid "Revoked"
 msgstr "已撤銷授權"
+
+msgid "Continue"
+msgstr "繼續"
 
 msgid "Chain"
 msgstr "鏈"
@@ -1621,6 +1711,9 @@ msgstr "充值"
 
 msgid "Post"
 msgstr "發佈"
+
+msgid "Function"
+msgstr "函式"
 
 msgid "Failed to search. Please try again."
 msgstr "搜尋失敗，請重試。"

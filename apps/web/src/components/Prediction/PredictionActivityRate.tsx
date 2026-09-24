@@ -1,5 +1,6 @@
 'use client';
 
+import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -28,7 +29,8 @@ interface ActivityRateProps {
 }
 
 export function PredictionActivityRate({ activity }: ActivityRateProps) {
-    const { conditionOutcomes, conditionOutcomePrices } = activity;
+    const conditionOutcomes = activity.conditionOutcomes ?? EMPTY_LIST;
+    const conditionOutcomePrices = activity.conditionOutcomePrices ?? EMPTY_LIST;
     const totalPrice = conditionOutcomePrices.reduce(
         (sum, price) => (!Number.isNaN(+price) ? sum + Number(price) : sum),
         0,

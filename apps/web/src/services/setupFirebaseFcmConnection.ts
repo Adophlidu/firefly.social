@@ -67,7 +67,7 @@ export async function setupFirebaseFcmConnection(
         const token = await getToken(firebaseClient.firebaseFcm, {
             vapidKey: envs.external.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
         });
-        logger.info('[firebase] FCM token obtained', { token });
+        logger.info('[firebase] FCM token obtained', { hasToken: !!token });
         if (!token) return;
 
         await uploadNotificationSubscription(token, '');

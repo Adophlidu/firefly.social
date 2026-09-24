@@ -2,9 +2,9 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '#/helpers/fetchJson.js';
 import { formatNotificationsFromWebhook } from '#/providers/twitter/formatNotificationsFromWebhook.js';
 import { resolveTwitterResponseData } from '#/providers/twitter/resolveTwitterResponseData.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import type { Notification } from '#/providers/types/SocialMedia.js';
 import type { MessagesResponse } from '#/providers/types/WebhookReceiver.js';
 import type { ResponseJson } from '#/types/utility.js';
@@ -18,12 +18,12 @@ interface Options {
 async function fetchTwitterNotifications({ profileId, limit, indicator }: Options) {
     const indicatorId = indicator?.id || 0;
     const page = !Number.isNaN(+indicatorId) ? Number(indicatorId) : 0;
+    // The route resolves the mailbox owner from the session headers, so no user id is sent.
     const url = urlcat('/api/twitter/messages', {
-        query: profileId,
         limit,
         cursor: page,
     });
-    const response = await fetchJson<
+    const response = await twitterSessionHolder.fetchWithSession<
         ResponseJson<{
             data: MessagesResponse['messages'];
             total: number;

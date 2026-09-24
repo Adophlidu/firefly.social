@@ -9,6 +9,9 @@ import {
     iframeBridgeProvider,
     type IframeBridgeRequestArguments,
     type IframeBridgeResponseResult,
+    isHttpUrl,
+    isSameOriginPath,
+    type RequestSender,
 } from '@dimensiondev/iframe-bridge';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -28,9 +31,11 @@ import {
 import { handleIsTwitterLoggedIn, handleRepostTwitter } from '#/components/hotpotBridgeHandlers.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { BRIDGE_FRAME_PERMISSIONS, MAX_CAMPAIGN_FOLLOW_ACCOUNTS } from '#/constants/bridgeFrames.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { confettiWithRealistic } from '#/helpers/confetti.js';
@@ -143,14 +148,29 @@ async function handleEnableSyncSession() {
  * Handle FOLLOW_ACCOUNTS notification from mystery-box iframe.
  * For each target account, if the user is logged in on that platform, follow the target.
  * Fire-and-forget — the mystery-box backend polls to verify follow status.
+ *
+ * The list is campaign-page input, so the user confirms it here before anything is followed on
+ * their behalf, and it is capped: a page that lists hundreds of accounts gets the first few.
  */
 async function handleFollowAccounts({ accounts }: FollowAccountsData) {
     if (!Array.isArray(accounts) || !accounts.length) return;
 
-    const results = await Promise.allSettled(
-        accounts.map(async (account) => {
-            if (!account.source || !account.profileId) return;
+    const targets = accounts
+        .filter((account) => account?.source && account.profileId)
+        .slice(0, MAX_CAMPAIGN_FOLLOW_ACCOUNTS);
+    if (!targets.length) return;
 
+    const handles = targets.map((account) => (account.handle ? `@${account.handle}` : account.profileId)).join(', ');
+    const confirmed = await openAndWaitForCloseConfirmModal({
+        title: t`Follow accounts`,
+        variant: 'normal',
+        content: t`This campaign page asks to follow ${handles} with your signed-in accounts.`,
+        contentClass: 'text-main',
+    });
+    if (!confirmed) return;
+
+    const results = await Promise.allSettled(
+        targets.map(async (account) => {
             const { currentProfile } = getProfileState(account.source);
             if (!currentProfile?.profileId) return;
 
@@ -218,7 +238,10 @@ function handleChatNotification(params: IframeBridgeRequestArguments[IframeBridg
 
 const createAllEvents = (router: ReturnType<typeof useRouter>) => {
     const allEvents: {
-        [K in IframeBridgeMethod]: (params: IframeBridgeRequestArguments[K]) => Promise<IframeBridgeResponseResult[K]>;
+        [K in IframeBridgeMethod]: (
+            params: IframeBridgeRequestArguments[K],
+            sender: RequestSender,
+        ) => Promise<IframeBridgeResponseResult[K]>;
     } = {
         [IframeBridgeMethod.LOGIN]: async (params: IframeBridgeRequestArguments[IframeBridgeMethod.LOGIN]) => {
             openLoginModalWithGuard(
@@ -356,7 +379,10 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.NAVIGATE]: async (params: IframeBridgeRequestArguments[IframeBridgeMethod.NAVIGATE]) => {
             if (params.external) {
+                if (!isHttpUrl(params.path)) throw new Error('NAVIGATE: an external path must be an http(s) URL');
                 window.open(params.path, '_blank', 'noopener');
+            } else if (!isSameOriginPath(params.path)) {
+                throw new Error('NAVIGATE: path must be a same-origin path');
             } else if (params.replace) {
                 router.replace(params.path);
             } else {
@@ -378,13 +404,17 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.FIREFLY_WALLET_NOTIFY]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.FIREFLY_WALLET_NOTIFY],
+            sender,
         ) => {
             // Handle mystery-box FOLLOW_ACCOUNTS request
             if (params.type === 'FOLLOW_ACCOUNTS') {
+                if (sender.kind !== 'activity') throw new Error('FOLLOW_ACCOUNTS is for campaign pages only');
                 await handleFollowAccounts(params.data as FollowAccountsData);
                 return;
             }
-            // Default: forward to wallet event pub/sub system
+            // Default: forward to wallet event pub/sub system. Subscribers treat these as the
+            // wallet's own word (perps mutation status, telemetry), so only the wallet may send them.
+            if (sender.kind !== 'wallet') throw new Error(`Wallet event ${params.type} is for the wallet frame only`);
             useGlobalState.getState().publishWalletEvent(params.type, params.data);
         },
         [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: async () => {
@@ -467,9 +497,11 @@ export const IframeBridge = memo(function IframeBridge() {
             <T extends IframeBridgeMethod>(
                 method: T,
                 params: IframeBridgeRequestArguments[T],
+                sender: RequestSender,
             ): Promise<IframeBridgeResponseResult[T]> => {
-                return allEvents[method](params);
+                return allEvents[method](params, sender);
             },
+            { permissions: BRIDGE_FRAME_PERMISSIONS },
         );
         return cleanup;
     }, [router]);

@@ -23,11 +23,16 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
                 <ClickableButton
                     className="box-border h-8 w-[128px] whitespace-nowrap rounded-lg bg-[#429F37] py-2 text-xs text-white"
                     onClick={() => {
-                        // There is no such an API endpoint for querying a single position,
-                        // so we need to pass the whole position object
+                        // Only identifiers travel in the URL; the wallet re-fetches the
+                        // position so a crafted link cannot drive the claim payload.
+                        // Values stay raw: the wallet's NAVIGATE handler hands them to its
+                        // router as strings, and the router itself quotes the all-digit
+                        // token id so it survives the JSON round trip. Quoting here too
+                        // would double-quote it and match no position.
                         openFireflyWallet({
                             path: urlcat('/bet/position', {
-                                position: JSON.stringify(position),
+                                conditionId: position.conditionId,
+                                ...(position.tokenId ? { tokenId: position.tokenId } : {}),
                                 action: 'claim-proceeds',
                             }),
                         });

@@ -8,17 +8,22 @@ import { delay } from '@dimensiondev/utils/delay';
 import { switchEthereumChain } from '@dimensiondev/web3/actions/switchEthereumChain';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { Trans } from '@lingui/react/macro';
+import { getConnection } from '@wagmi/core';
 import { useEffect, useMemo, useRef } from 'react';
-import type { Address, Hex } from 'viem';
+import { type Address, type Hex, numberToHex } from 'viem';
 import { useChainId, useConnection } from 'wagmi';
 
 import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';
 import { Image } from '#/components/Image.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { privyEvmProvider } from '#/connectors/PrivyConnector.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { createEIP1193Provider } from '#/helpers/createEIP1193Provider.js';
 import { eip5792Polyfill } from '#/helpers/eip5792Polyfill.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
+import { describeMiniApp } from '#/helpers/miniAppRpc.js';
+import { guardMiniAppRequest } from '#/modals/FrameViewerModal/guardMiniAppRequest.js';
 import {
     RelayConfirmationPopover,
     RelayConfirmationPopoverRef,
@@ -26,45 +31,70 @@ import {
 import { checkMiniAppBlocking } from '#/providers/firefly/worker/checkMiniAppBlocking.js';
 import { createFarcasterFrameHost, type FireflyFrameHost } from '#/providers/frame/createFarcasterFrameHost.js';
 import { captureFrameActionEvent } from '#/providers/telemetry/captureFrameActionEvent.js';
-import type { Frame, FrameV2 } from '#/types/frame.js';
+import type { FrameV2 } from '#/types/frame.js';
 
-function createEthProvider(frame: Frame) {
+function isFireflyWalletConnected() {
+    return getConnection(wagmiConfig).connector?.id === PRIVY_CONNECTOR_ID;
+}
+
+function createEthProvider(frame: FrameV2) {
+    const miniApp = describeMiniApp(frame);
+
     return createEIP1193Provider(
-        eip5792Polyfill(async (parameters) => {
-            const { method, params } = parameters;
+        guardMiniAppRequest(
+            eip5792Polyfill(async (parameters) => {
+                const { method, params } = parameters;
 
-            const client = await getWalletClientRequired(wagmiConfig);
+                const client = await getWalletClientRequired(wagmiConfig);
 
-            switch (method) {
-                case EthereumMethodType.ETH_REQUEST_ACCOUNTS:
-                    return [client.account.address];
-                case EthereumMethodType.WALLET_SWITCH_ETHEREUM_CHAIN:
-                    try {
-                        const chain = params[0] as { chainId: string };
-                        const chainId = Number.parseInt(chain.chainId, 16);
-                        await switchEthereumChain(wagmiConfig, chainId);
-                    } catch (error) {
-                        enqueueMessageFromError(error, <Trans>Failed to switch chain</Trans>);
-                        throw error;
+                switch (method) {
+                    case EthereumMethodType.ETH_REQUEST_ACCOUNTS:
+                        return [client.account.address];
+                    case EthereumMethodType.WALLET_SWITCH_ETHEREUM_CHAIN:
+                        try {
+                            const chain = params[0] as { chainId: string };
+                            const chainId = Number.parseInt(chain.chainId, 16);
+                            await switchEthereumChain(wagmiConfig, chainId);
+                        } catch (error) {
+                            enqueueMessageFromError(error, <Trans>Failed to switch chain</Trans>);
+                            throw error;
+                        }
+
+                        return;
+                    case EthereumMethodType.ETH_SEND_TRANSACTION: {
+                        await captureFrameActionEvent('others', frame, client.account.address, true);
+                        const txParams = parameters.params[0] as { to: Address; data?: Hex; value?: string };
+                        const value = txParams.value ? BigInt(txParams.value) : undefined;
+                        const hash = isFireflyWalletConnected()
+                            ? // Sent straight to the Firefly wallet so its approval UI names the mini app
+                              // (`requestOrigin`) instead of the site; wagmi's client cannot carry it.
+                              // Shaped like viem's eth_sendTransaction request (from + hex chainId/value).
+                              await privyEvmProvider.request<Hex>({
+                                  method,
+                                  params: [
+                                      {
+                                          from: client.account.address,
+                                          to: txParams.to,
+                                          data: txParams.data,
+                                          value: value === undefined ? undefined : numberToHex(value),
+                                          chainId: numberToHex(await client.getChainId()),
+                                      },
+                                  ],
+                                  requestOrigin: miniApp.host,
+                              })
+                            : await client.sendTransaction({ to: txParams.to, data: txParams.data, value });
+                        await captureFrameActionEvent('others', frame, client.account.address);
+                        return hash;
                     }
-
-                    return;
-                case EthereumMethodType.ETH_SEND_TRANSACTION: {
-                    await captureFrameActionEvent('others', frame, client.account.address, true);
-                    const txParams = parameters.params[0] as { to: Address; data?: Hex; value?: string };
-                    const hash = await client.sendTransaction({
-                        to: txParams.to,
-                        data: txParams.data,
-                        value: txParams.value ? BigInt(txParams.value) : undefined,
-                    });
-                    await captureFrameActionEvent('others', frame, client.account.address);
-                    return hash;
+                    default:
+                        if (isFireflyWalletConnected()) {
+                            return privyEvmProvider.request({ method, params, requestOrigin: miniApp.host });
+                        }
+                        return client.request(parameters as Parameters<typeof client.request>[0]);
                 }
-                default:
-                    const result = await client.request(parameters as Parameters<typeof client.request>[0]);
-                    return result;
-            }
-        }),
+            }),
+            miniApp,
+        ),
     );
 }
 
@@ -148,6 +178,7 @@ export default function FrameViewerModalContent({ open, props }: Props) {
     useMiniAppEndpoint({
         iframeRef: frameRef,
         endpointRef,
+        miniAppUrl: iframeUrl,
         sdk,
         ethProvider,
         onExpose: () => {

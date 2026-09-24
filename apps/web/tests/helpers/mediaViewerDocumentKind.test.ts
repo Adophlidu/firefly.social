@@ -12,6 +12,14 @@ describe('mediaViewerDocumentKind', () => {
         expect(mediaViewerDocumentKind('https://sb-1.vercel.run/page.html')).toBe('html');
         expect(mediaViewerDocumentKind('https://sb-1.vercel.run/data.json')).toBe('external');
     });
+
+    it('never frames a non-web URL or an unparsable one', () => {
+        expect(mediaViewerDocumentKind('javascript:alert(1)')).toBe('external');
+        expect(mediaViewerDocumentKind('data:text/html,<script>alert(1)</script>')).toBe('external');
+        expect(mediaViewerDocumentKind('blob:https://firefly.social/abc')).toBe('external');
+        expect(mediaViewerDocumentKind('not a url')).toBe('external');
+        expect(mediaViewerDocumentKind('')).toBe('external');
+    });
 });
 
 describe('mediaViewerProxyUrl', () => {

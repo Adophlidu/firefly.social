@@ -6,6 +6,7 @@ import {
     encodeErc20ApproveCalldata,
     tryParseErc20ApproveFromCalldata,
     tryParseErc20ApproveSession,
+    tryParseErc20TransferFromCalldata,
     tryParseTokenApprovalTypedData,
 } from '#/helpers/evm/tokenApprovalSession.js';
 
@@ -34,6 +35,19 @@ describe('tryParseErc20ApproveFromCalldata', () => {
             spender,
             amount,
         });
+    });
+});
+
+describe('tryParseErc20TransferFromCalldata', () => {
+    it('decodes transfer recipient and amount', () => {
+        const amount = parseUnits('5', 6);
+        const data = encodeFunctionData({ abi: erc20Abi, functionName: 'transfer', args: [spender, amount] });
+        expect(tryParseErc20TransferFromCalldata(data)).toEqual({ recipient: spender, amount });
+    });
+
+    it('returns null for approve data', () => {
+        expect(tryParseErc20TransferFromCalldata(encodeErc20ApproveCalldata(spender, 1n))).toBeNull();
+        expect(tryParseErc20TransferFromCalldata(undefined)).toBeNull();
     });
 });
 
@@ -94,8 +108,26 @@ describe('tryParseTokenApprovalTypedData', () => {
             expect(session.tokenAddress).toBe(token);
             expect(session.spender).toBe(spender);
             expect(session.amount).toBe(123456789n);
+            expect(session.chainId).toBe(1);
             expect(session.typedData.primaryType).toBe('Permit');
         }
+    });
+
+    it('reads a hex or missing domain.chainId', () => {
+        const base = {
+            types: { Permit: [{ name: 'value', type: 'uint256' }] },
+            primaryType: 'Permit',
+            message: { spender, value: '1', nonce: '0', deadline: '1' },
+        };
+        const hex = tryParseTokenApprovalTypedData(
+            JSON.stringify({ ...base, domain: { verifyingContract: token, chainId: '0x89' } }),
+        );
+        expect(hex?.kind === 'eip2612Permit' && hex.chainId).toBe(137);
+
+        const missing = tryParseTokenApprovalTypedData(
+            JSON.stringify({ ...base, domain: { verifyingContract: token } }),
+        );
+        expect(missing?.kind === 'eip2612Permit' && missing.chainId).toBeUndefined();
     });
 
     it('parses Permit2 PermitSingle', () => {
@@ -132,6 +164,7 @@ describe('tryParseTokenApprovalTypedData', () => {
             expect(session.tokenAddress).toBe(token);
             expect(session.spender).toBe(spender);
             expect(session.amount).toBe(420000n);
+            expect(session.chainId).toBe(1);
         }
     });
 

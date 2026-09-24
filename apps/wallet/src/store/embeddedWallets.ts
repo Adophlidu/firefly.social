@@ -7,8 +7,6 @@ export const showEmbeddedWalletUIAtom = atom(true);
 
 export const chainIdAtom = atom<number>(mainnet.id);
 
-export const skipPinCodeAtom = atom(false);
-
 /** Set while handling `FIREFLY_WALLET_EVM_RPC` so the provider can show dApp domain (hostname). */
 export interface EvmRpcRequestContext {
     requestOrigin?: string;

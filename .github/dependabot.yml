@@ -16,6 +16,55 @@ updates:
                 - version-update:semver-major
                 - version-update:semver-minor
 
+    # Apps (each owns a package.json; lockfile lives at repo root)
+    - package-ecosystem: 'npm'
+      directory: '/apps/web'
+      schedule:
+          interval: 'weekly'
+      open-pull-requests-limit: 20
+      versioning-strategy: increase
+      ignore:
+          - dependency-name: '*'
+            update-types:
+                - version-update:semver-major
+                - version-update:semver-minor
+
+    - package-ecosystem: 'npm'
+      directory: '/apps/wallet'
+      schedule:
+          interval: 'weekly'
+      open-pull-requests-limit: 20
+      versioning-strategy: increase
+      ignore:
+          - dependency-name: '*'
+            update-types:
+                - version-update:semver-major
+                - version-update:semver-minor
+
+    - package-ecosystem: 'npm'
+      directory: '/apps/dm'
+      schedule:
+          interval: 'weekly'
+      open-pull-requests-limit: 20
+      versioning-strategy: increase
+      ignore:
+          - dependency-name: '*'
+            update-types:
+                - version-update:semver-major
+                - version-update:semver-minor
+
+    - package-ecosystem: 'npm'
+      directory: '/apps/chat'
+      schedule:
+          interval: 'weekly'
+      open-pull-requests-limit: 20
+      versioning-strategy: increase
+      ignore:
+          - dependency-name: '*'
+            update-types:
+                - version-update:semver-major
+                - version-update:semver-minor
+
     # Workspace packages (each owns a package.json; lockfile lives at repo root)
     - package-ecosystem: 'npm'
       directory: '/packages/assets'

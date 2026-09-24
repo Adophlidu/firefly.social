@@ -15,6 +15,7 @@ import { memo, useCallback, useEffect, useRef } from 'react';
 
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
 import { createDmPanelVisibilityMessage, resolveDmPanelIframeSrc } from '#/helpers/dmIframe.js';
+import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 
 interface DirectMessagePanelProps {
     openRequestId: number;
@@ -44,6 +45,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
 }: DirectMessagePanelProps) {
     const router = useRouter();
     const frameRef = useRef<HTMLIFrameElement>(null);
+    const bridgeFrameRef = useBridgeFrameRef('dm', frameRef);
     const src = resolveDmPanelIframeSrc(target.targetUserId);
     const panelTitle = target.name || target.handle;
 
@@ -127,7 +129,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                 {/* Frame titles name the embedded app, matching DmEmbed's "Firefly Messages". */}
                 <iframe
                     key={src}
-                    ref={frameRef}
+                    ref={bridgeFrameRef}
                     title="Firefly Messages"
                     src={src}
                     tabIndex={isMinimized ? -1 : 0}

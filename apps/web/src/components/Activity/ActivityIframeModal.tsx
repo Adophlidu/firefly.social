@@ -7,6 +7,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useState } from 'react';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 
 interface ActivityIframeModalProps {
@@ -32,6 +33,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
 }: ActivityIframeModalProps) {
     const [isLoaded, setIsLoaded] = useState(false);
     const [showIframe, setShowIframe] = useState(false);
+    const frameRef = useBridgeFrameRef('activity');
 
     useEffect(() => {
         if (IS_MOBILE_DEVICE && nativeBridgeProvider.supported) {
@@ -69,6 +71,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
                 ) : null}
                 {showIframe ? (
                     <iframe
+                        ref={frameRef}
                         src={src}
                         className="size-full md:rounded-t-[32px]"
                         title={title ?? 'Firefly Activity'}

@@ -14,10 +14,7 @@ export async function getPublicKeyInHexFromPrivateKey(privateKey: string | Uint8
         // Report without the key material — even a fragment is secret.
         captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'getPublicKeyInHexFromPrivateKey' });
         if (process.env.NODE_ENV === NODE_ENV.Development) {
-            logger.error(
-                `[getPublicKeyInHexFromPrivateKey] Failed to get public key from private key: ${privateKey.slice(0, 10)}`,
-                error,
-            );
+            logger.error('[getPublicKeyInHexFromPrivateKey] Failed to get public key from private key', error);
         }
         return null;
     }
@@ -31,10 +28,7 @@ export async function signMessageWithPrivateKey(privateKey: string | Uint8Array,
         // Report without the key material — even a fragment is secret.
         captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'signMessageWithPrivateKey' });
         if (process.env.NODE_ENV === NODE_ENV.Development) {
-            logger.error(
-                `[signMessageWithPrivateKey] Failed to sign message with private key: ${privateKey.slice(0, 10)}`,
-                error,
-            );
+            logger.error('[signMessageWithPrivateKey] Failed to sign message with private key', error);
         }
         return null;
     }

@@ -25,16 +25,23 @@ export const headersConfig: NonNullable<NextConfig['headers']> = async () => {
                     value: 'nosniff', // Prevent MIME type sniffing
                 },
                 {
+                    // Legacy auditor; '1; mode=block' can itself be abused for leaks, so browsers
+                    // that still honour the header are told to keep it off. CSP covers XSS.
                     key: 'X-XSS-Protection',
-                    value: '1; mode=block', // Prevent rendering
+                    value: '0',
+                },
+                {
+                    // Features the site never uses; also denies them to every embedded iframe.
+                    key: 'Permissions-Policy',
+                    value: 'camera=(), microphone=(), geolocation=(), payment=()',
                 },
                 {
                     key: 'Link',
                     value: `<${siteUrl}/.well-known/payment-method-manifest.json>; rel="payment-method-manifest"`,
                 },
-                // Note: CSP is now handled by middleware (proxy.ts) with nonce support
-                // The middleware will set Content-Security-Policy-Report-Only with nonce
-                // This allows inline scripts to work with CSP
+                // CSP is set by the proxy (src/proxy/handlers/cspHandler.ts): report-only in
+                // production, enforced in development. There is no nonce; the pre-paint inline
+                // scripts in app/layout.tsx are allow-listed by sha256 hash.
 
                 // last tried Mar 2026, Chrome not sending SEC-CH-Width of <img>.
                 // {

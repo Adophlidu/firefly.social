@@ -113,7 +113,9 @@ export const PredictionActivityBody = memo<PredictionActivityBodyProps>(function
                         <Trans>×{toFixedTrimmed(+activity.size, 2)} shares</Trans>
                     </span>
                 </div>
-                {activity.umaResolutionStatus === 'resolved' ? (
+                {/* A trade the backend has not linked to a market yet carries no outcomes or
+                    prices, so there is no rate or settlement to show. */}
+                {!conditionOutcomes.length ? null : activity.umaResolutionStatus === 'resolved' ? (
                     <PredictionActivityResult activity={activity} />
                 ) : (
                     <PredictionActivityRate activity={activity} />

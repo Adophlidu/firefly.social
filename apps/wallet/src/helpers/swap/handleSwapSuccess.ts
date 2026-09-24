@@ -41,7 +41,7 @@ export async function handleSwapSuccess(params: HandleSwapSuccessParams): Promis
             ? {
                   action: {
                       label: t`View`,
-                      onClick: () => window.open(txUrl, '_blank'),
+                      onClick: () => window.open(txUrl, '_blank', 'noopener,noreferrer'),
                   },
               }
             : {}),

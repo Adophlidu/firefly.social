@@ -1,11 +1,10 @@
-import { skipPinCodeAtom } from '#/store/embeddedWallets.js';
-import { store } from '#/store/index.js';
+import { beginPinCodeSkipScope } from '#/helpers/pinCodeSkipScope.js';
 
 export async function withSkipPinCodeCheck<T>(callback: () => Promise<T>): Promise<T> {
+    const endScope = beginPinCodeSkipScope();
     try {
-        store.set(skipPinCodeAtom, true);
         return await callback();
     } finally {
-        store.set(skipPinCodeAtom, false);
+        endScope();
     }
 }

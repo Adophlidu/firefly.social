@@ -77,6 +77,9 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
 
         const kind = session.kind;
         const tokenAddress = session.tokenAddress;
+        // Permit-style requests carry the chain in the EIP-712 domain; the provider has
+        // already rejected a mismatch, so show the chain the signature is bound to.
+        const reviewChainId = session.kind === 'erc20Approve' ? chainId : (session.chainId ?? chainId);
 
         const { data: tokenMeta, isLoading: metaLoading } = useQuery({
             queryKey: ['tokenApproveMeta', chainId, tokenAddress],
@@ -322,8 +325,8 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                     ) : null}
                                     <SummaryRow label={t`Chain`}>
                                         <div className="flex items-center justify-end gap-1">
-                                            <ChainIcon chainId={chainId} size={13} className="shrink-0" />
-                                            <span>{getChainName(chainId)}</span>
+                                            <ChainIcon chainId={reviewChainId} size={13} className="shrink-0" />
+                                            <span>{getChainName(reviewChainId)}</span>
                                         </div>
                                     </SummaryRow>
                                 </div>

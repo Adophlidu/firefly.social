@@ -27,7 +27,8 @@ const getTwitterAvatarById = memoizeWithRedis(
     },
 );
 
-const ParamsSchema = z.object({ userId: z.string() });
+// The id is the Redis field key; only accept an X numeric id so arbitrary strings never reach the cache.
+const ParamsSchema = z.object({ userId: z.string().regex(/^\d{1,20}$/) });
 
 export const GET = compose(withRequestErrorHandler(), async (request: NextRequest, context?: NextRequestContext) => {
     const { userId: twitterId } = await getParamsWithZodSchema(ParamsSchema, context);

@@ -4,7 +4,7 @@
         "#/*": "./src/*"
     },
     "type": "module",
-    "version": "8.7.0",
+    "version": "8.7.2",
     "private": true,
     "scripts": {
         "dev": "vite dev --port 3001",

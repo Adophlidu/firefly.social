@@ -18,6 +18,9 @@ export function handleReferralTracking(request: NextRequest, response: NextRespo
     // Inviter sid may be a numeric ff uid OR an alphanumeric marketing sid — mirror the backend charset.
     if (!inviterSid || !/^[a-zA-Z0-9_-]+$/.test(inviterSid)) return;
 
+    // Secure on https only so local http dev keeps working.
+    const secure = request.nextUrl.protocol === 'https:';
+
     let deviceId = request.cookies.get(DEVICE_ID_COOKIE)?.value;
     if (!deviceId) {
         deviceId = crypto.randomUUID();
@@ -25,6 +28,7 @@ export function handleReferralTracking(request: NextRequest, response: NextRespo
             path: '/',
             httpOnly: false,
             sameSite: 'lax',
+            secure,
             maxAge: COOKIE_MAX_AGE,
         });
     }
@@ -34,6 +38,7 @@ export function handleReferralTracking(request: NextRequest, response: NextRespo
         path: '/',
         httpOnly: false,
         sameSite: 'lax',
+        secure,
         maxAge: COOKIE_MAX_AGE,
     });
 

@@ -468,6 +468,10 @@ msgstr "取引のいいね取り消しに失敗しました。"
 msgid "No"
 msgstr "いいえ"
 
+#. placeholder {0}: summary.calls
+msgid "Send {0} calls in one batch"
+msgstr "{0} 件の呼び出しを一括送信"
+
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "マルチデバイスログインの無効化に失敗しました。後でもう一度お試しください。"
 
@@ -730,6 +734,9 @@ msgstr "年"
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 件の Cast"
+
+msgid "Sign a message"
+msgstr "メッセージに署名"
 
 msgid "The token can be bought."
 msgstr "このトークンは購入可能です。"
@@ -1387,6 +1394,9 @@ msgstr "プロフィールを編集"
 
 msgid "Functions with retrievable ownership"
 msgstr "所有権を回復できる機能"
+
+msgid "Wallet request"
+msgstr "ウォレットリクエスト"
 
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
@@ -2321,6 +2331,9 @@ msgstr "{0} (UTC+8)"
 msgid "Failed to mute /{0}."
 msgstr "/{0} のミュートに失敗しました。"
 
+msgid "Address"
+msgstr "アドレス"
+
 msgid "Newest"
 msgstr "最新"
 
@@ -2436,6 +2449,9 @@ msgstr "システムに従う"
 
 msgid "Link up to three accounts"
 msgstr "最大 3 つのアカウントをリンク"
+
+msgid "Send a transaction"
+msgstr "トランザクションを送信"
 
 msgid "THREAD POST"
 msgstr "スレッド投稿"
@@ -2709,6 +2725,9 @@ msgstr "おっと... 全ての条件を満たしていません"
 msgid "Join our Telegram"
 msgstr "Telegram に参加"
 
+msgid "Method"
+msgstr "メソッド"
+
 msgid "Volume Traded(shares)"
 msgstr "取引量（シェア）"
 
@@ -2940,6 +2959,9 @@ msgstr "フレームサーバーがリクエストの処理に失敗しました
 msgid "Discard Post"
 msgstr "投稿を破棄"
 
+msgid "This campaign page asks to follow {handles} with your signed-in accounts."
+msgstr "このキャンペーンページは、ログイン中のアカウントで {handles} をフォローするよう求めています。"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -2974,6 +2996,11 @@ msgstr "投稿を検索"
 
 msgid "Verified by {provider}"
 msgstr "{provider} による認証済み"
+
+#. placeholder {0}: miniApp.name
+#. placeholder {1}: miniApp.host
+msgid "<0>{0}</0> ({1}) wants your wallet to:"
+msgstr "<0>{0}</0>（{1}）があなたのウォレットに次の操作を求めています："
 
 msgid "Search Filter"
 msgstr "検索フィルター"
@@ -3158,6 +3185,9 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "ラッキードロップが正常に作成されました"
+
+msgid "Data"
+msgstr "データ"
 
 msgid "New order size"
 msgstr "新しい注文数量"
@@ -3644,8 +3674,14 @@ msgstr "表示"
 msgid "No matching token"
 msgstr "一致するトークンがありません"
 
+msgid "Sign typed data"
+msgstr "型付きデータに署名"
+
 msgid "Collected"
 msgstr "コレクト済み"
+
+msgid "Only continue if you trust this mini app."
+msgstr "このミニアプリを信頼できる場合のみ続行してください。"
 
 msgid "Failed to modify order"
 msgstr "注文の変更に失敗しました"
@@ -4285,6 +4321,9 @@ msgstr "ダークウェブ取引が検出されました。"
 
 msgid "One Firefly account manages all your social accounts"
 msgstr "1 つの Firefly アカウントですべてのソーシャルアカウントを管理"
+
+msgid "Add a network"
+msgstr "ネットワークを追加"
 
 msgid "Disconnecting…"
 msgstr "切断中…"
@@ -5109,6 +5148,9 @@ msgstr "{0} をロック解除"
 
 msgid "Cover background"
 msgstr "カバー背景"
+
+msgid "Handle a {method} request"
+msgstr "{method} リクエストを処理"
 
 msgid "Proposal"
 msgstr "提案"
@@ -6013,6 +6055,9 @@ msgstr "自分自身にチップを送ることはできません"
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
 
+msgid "Follow accounts"
+msgstr "アカウントをフォロー"
+
 msgid "Adult content"
 msgstr "アダルトコンテンツ"
 
@@ -6859,6 +6904,9 @@ msgstr "ミラー無効"
 
 msgid "Show more comments"
 msgstr "コメントをもっと表示"
+
+msgid "Add a token"
+msgstr "トークンを追加"
 
 msgid "Different Account Detected"
 msgstr "別のアカウントが検出されました"

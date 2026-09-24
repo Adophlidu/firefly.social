@@ -2,23 +2,15 @@ import { EXCEPTION_TRACKER_URL } from '@dimensiondev/constants/static';
 import { envs } from '@dimensiondev/envs/web';
 import { isExceptionTrackerEnabled } from '@dimensiondev/exception-tracker';
 import { compose } from '@dimensiondev/utils/compose';
-import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
+import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 
+import { pickForwardedBeaconHeaders } from '#/helpers/pickForwardedBeaconHeaders.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
-// Headers that should not be forwarded to the upstream tracker
-const EXCLUDED_HEADERS = new Set([
-    'host',
-    'connection',
-    'content-length',
-    'transfer-encoding',
-    'keep-alive',
-    'upgrade',
-    'expect',
-    'trailer',
-]);
+// sendBeacon caps a report at 64 KB, so anything larger is not a legitimate report.
+const MAX_BODY_BYTES = 256 * 1024;
 
 export const POST = compose(withRequestErrorHandler(), async (request: NextRequest) => {
     if (!isExceptionTrackerEnabled()) {
@@ -28,28 +20,16 @@ export const POST = compose(withRequestErrorHandler(), async (request: NextReque
     const apiKey = envs.internal.FIREFLY_EXCEPTION_TRACKER_API_KEY;
     if (!apiKey) throw new Error('Exception tracker API key is not configured');
 
-    const body = await request.text();
+    const declaredLength = Number(request.headers.get('content-length'));
+    if (declaredLength > MAX_BODY_BYTES) return createErrorResponseJson('Payload too large', { status: 413 });
 
-    // Build the upstream URL with api_key as query parameter
-    const upstreamUrl = urlcat(EXCEPTION_TRACKER_URL, '/api/exceptions', {
-        api_key: apiKey,
-    });
+    const body = await request.arrayBuffer();
+    if (body.byteLength > MAX_BODY_BYTES) return createErrorResponseJson('Payload too large', { status: 413 });
 
-    // Forward client headers, excluding hop-by-hop headers
-    const headers = new Headers();
-    request.headers.forEach((value, key) => {
-        if (!EXCLUDED_HEADERS.has(key.toLowerCase())) {
-            headers.set(key, value);
-        }
-    });
+    const headers = pickForwardedBeaconHeaders(request.headers);
+    headers.set('x-api-key', apiKey);
 
-    // Ensure content-type is set for JSON
-    if (!headers.has('content-type')) {
-        headers.set('content-type', 'application/json');
-    }
-
-    // Forward the request to the upstream tracker
-    const response = await fetch(upstreamUrl, {
+    const response = await fetch(urlcat(EXCEPTION_TRACKER_URL, '/api/exceptions'), {
         method: 'POST',
         headers,
         body,

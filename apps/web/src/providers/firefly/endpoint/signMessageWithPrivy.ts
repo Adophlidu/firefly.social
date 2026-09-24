@@ -12,19 +12,23 @@ import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { PrivySignMessageResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
+import { withWalletPanelRequestScope } from '#/store/walletPanelRequestScope.js';
 
 async function signMessageWithNativePrivy(message: string) {
     const wallet = await ensureCreatedFireflyWallet();
     if (!wallet) throw new Error('Failed to ensure Firefly wallet');
 
-    return iframeBridgeProvider.request(
-        IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE,
-        {
-            chainId: toHex(lens.id),
-            address: wallet.address,
-            message,
-        },
-        { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+    // Close the panel the signing review opened once the request settles.
+    return withWalletPanelRequestScope(() =>
+        iframeBridgeProvider.request(
+            IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE,
+            {
+                chainId: toHex(lens.id),
+                address: wallet.address,
+                message,
+            },
+            { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+        ),
     );
 }
 

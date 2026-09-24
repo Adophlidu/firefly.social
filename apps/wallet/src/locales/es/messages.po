@@ -40,8 +40,14 @@ msgstr "Abrir Short"
 msgid "View orders"
 msgstr "Ver órdenes"
 
+msgid "Review typed data request"
+msgstr "Revisar solicitud de datos tipados"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid cobra una comisión fija de retiro de {EXECUTION_FEE} USDC para cubrir los costes de gas de Arbitrum."
+
+msgid "Programs"
+msgstr "Programas"
 
 msgid "Open Orders"
 msgstr "Órdenes abiertas"
@@ -58,6 +64,9 @@ msgstr "Mostrar activos menores a 1 USD"
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "El valor mínimo de la orden es de {minimumOrderValue} USDC."
+
+msgid "Type"
+msgstr "Tipo"
 
 msgid "History"
 msgstr "Historial"
@@ -289,6 +298,9 @@ msgstr "La cantidad mínima de margen es de 0,01 USDC."
 msgid "Confirm"
 msgstr "Confirmar"
 
+msgid "Domain chain ID"
+msgstr "ID de cadena del dominio"
+
 msgid "Assets to Release"
 msgstr "Activos a liberar"
 
@@ -325,6 +337,9 @@ msgstr "Error al habilitar la autenticación"
 msgid "Gain"
 msgstr "Ganancia"
 
+msgid "This transaction also sends {sentLabel}"
+msgstr "Esta transacción también envía {sentLabel}"
+
 msgid "Mid"
 msgstr "Medio"
 
@@ -358,6 +373,9 @@ msgstr "No se pudo actualizar la configuración de la posición."
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 msgid "{0} shares available"
 msgstr "{0} acciones disponibles"
+
+msgid "Calldata says {declaredLabel} but the transaction sends {sentLabel}"
+msgstr "Los datos de la llamada indican {declaredLabel}, pero la transacción envía {sentLabel}"
 
 msgid "Withdrawal submitted."
 msgstr "Retiro enviado."
@@ -440,6 +458,9 @@ msgstr "La posición o la orden ya no está disponible. Actualiza la página web
 msgid "You won"
 msgstr "Ganó"
 
+msgid "Action"
+msgstr "Acción"
+
 msgid "Fund via Firefly Wallet"
 msgstr "Fondear con Firefly Wallet"
 
@@ -454,6 +475,9 @@ msgstr "Error al revocar"
 
 msgid "Forgot your PIN code?"
 msgstr "¿Olvidó su PIN?"
+
+msgid "Verifying contract"
+msgstr "Contrato verificador"
 
 msgid "Cancel All Orders"
 msgstr "Cancelar todas las órdenes"
@@ -581,6 +605,9 @@ msgstr "Quitar de la posición"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>para liberar</1>"
 
+msgid "None"
+msgstr "Ninguno"
+
 msgid "Your funds are now in your predict wallet."
 msgstr "Sus fondos ya están en su billetera de predicciones."
 
@@ -631,6 +658,9 @@ msgstr "Cerrar Short"
 
 msgid "on"
 msgstr "en"
+
+msgid "Domain name"
+msgstr "Nombre del dominio"
 
 msgid "Receive at least"
 msgstr "Recibir al menos"
@@ -683,6 +713,9 @@ msgstr "Actualice su cuenta de predicciones de Firefly AHORA para asegurar que s
 msgid "Available to add"
 msgstr "Disponible para añadir"
 
+msgid "Winners"
+msgstr "Ganadores"
+
 msgid "All cross positions share the same cross margin as collateral. In the event of liquidation, your cross margin balance and any remaining open positions under assets in this mode may be forfeited."
 msgstr "Todas las posiciones cruzadas comparten el mismo margen cruzado como garantía. En caso de liquidación, tu saldo de margen cruzado y cualquier posición abierta restante en los activos de este modo podrían perderse."
 
@@ -709,6 +742,9 @@ msgstr "Copiar"
 
 msgid "Amount"
 msgstr "Monto"
+
+msgid "Data"
+msgstr "Datos"
 
 msgid "Claim"
 msgstr "Reclamar"
@@ -776,6 +812,9 @@ msgstr "Pérdida de {0}"
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
 
+msgid "Raw data"
+msgstr "Datos sin procesar"
+
 msgid "Login In Firefly"
 msgstr "Iniciar sesión en Firefly"
 
@@ -829,6 +868,9 @@ msgstr "Has llegado al fondo."
 msgid "View"
 msgstr "Ver"
 
+msgid "Review signature request"
+msgstr "Revisar solicitud de firma"
+
 msgid "Same-stock tokens"
 msgstr "Tokens de la misma acción"
 
@@ -873,6 +915,9 @@ msgstr "Para ganar"
 
 msgid "Try again"
 msgstr "Intentar nuevamente"
+
+msgid "Could not verify your PIN settings. Please try again."
+msgstr "No se pudo verificar la configuración de tu PIN. Inténtalo de nuevo."
 
 msgid "Something went wrong."
 msgstr "Algo salió mal."
@@ -1030,6 +1075,9 @@ msgstr "Enviando…"
 msgid "Check your connection and try again."
 msgstr "Comprueba tu conexión e inténtalo de nuevo."
 
+msgid "Fee payer"
+msgstr "Pagador de la comisión"
+
 msgid "Sort closed positions"
 msgstr "Ordenar posiciones cerradas"
 
@@ -1112,6 +1160,9 @@ msgstr "Algo salió mal"
 msgid "Enter or search for a recipient wallet"
 msgstr "Ingrese o busque una billetera destinataria"
 
+msgid "Instructions"
+msgstr "Instrucciones"
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "Ingrese una dirección de correo válida. Si desea restablecer su PIN, se enviará un código de verificación a este correo."
 
@@ -1135,6 +1186,9 @@ msgstr "P/G"
 
 msgid "Avg Price"
 msgstr "Precio prom."
+
+msgid "Contract deployment"
+msgstr "Despliegue de contrato"
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "Posición máxima con el apalancamiento actual: {maxPosition} USDC."
@@ -1162,6 +1216,9 @@ msgstr "Cerrar todas las posiciones con pérdida"
 
 msgid "Enter a limit price."
 msgstr "Introduce un precio límite."
+
+msgid "Create Lucky Drop"
+msgstr "Crear Lucky Drop"
 
 msgid "Network"
 msgstr "Red"
@@ -1310,6 +1367,9 @@ msgstr "en su billetera de predicciones"
 msgid "No activities found"
 msgstr "No se encontraron actividades"
 
+msgid "Hex data"
+msgstr "Datos hexadecimales"
+
 msgid "Cancelled."
 msgstr "Cancelado."
 
@@ -1328,6 +1388,9 @@ msgstr "Vendido"
 
 msgid "Wallet"
 msgstr "Billetera"
+
+msgid "Review transfer"
+msgstr "Revisar transferencia"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "No recomendamos compartirla con ninguna aplicación ni persona."
@@ -1410,6 +1473,9 @@ msgstr "Cancelar orden"
 msgid "Deposit via QR code"
 msgstr "Depositar mediante código QR"
 
+msgid "Review request"
+msgstr "Revisar solicitud"
+
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
 
@@ -1418,6 +1484,9 @@ msgstr "Tamaño original"
 
 msgid "Take Profit"
 msgstr "Take Profit"
+
+msgid "Review transaction"
+msgstr "Revisar transacción"
 
 msgid "No wallet address found for this user."
 msgstr "No se encontró dirección de billetera para este usuario."
@@ -1492,6 +1561,9 @@ msgstr "Escanee este código o copie su dirección de billetera para recibir fon
 msgid "Limit Close"
 msgstr "Cierre límite"
 
+msgid "This request does not come from Firefly. Only continue if you trust this site and understand what you are signing."
+msgstr "Esta solicitud no proviene de Firefly. Continúa solo si confías en este sitio y entiendes lo que vas a firmar."
+
 msgid "Enter a valid close size."
 msgstr "Introduce una cantidad de cierre válida."
 
@@ -1506,6 +1578,9 @@ msgstr "Error al cerrar posiciones con pérdida"
 
 msgid "Perpetuals"
 msgstr "Perpetuos"
+
+msgid "Contract call"
+msgstr "Llamada a contrato"
 
 msgid "New Total"
 msgstr "Nuevo total"
@@ -1525,6 +1600,9 @@ msgstr "Transferido por puente"
 msgid "Verify Email"
 msgstr "Verificar correo"
 
+msgid "Requested by"
+msgstr "Solicitado por"
+
 msgid "Enter the PIN code to verify identity"
 msgstr "Ingrese el PIN para verificar su identidad"
 
@@ -1541,6 +1619,9 @@ msgstr "{0} acciones"
 
 msgid "Will receive"
 msgstr "Recibirá"
+
+msgid "Value"
+msgstr "Valor"
 
 msgid "Quick Buy"
 msgstr "Compra rápida"
@@ -1584,8 +1665,17 @@ msgstr "Actividades de trading"
 msgid "Lost"
 msgstr "Perdido"
 
+msgid "Message"
+msgstr "Mensaje"
+
+msgid "Text"
+msgstr "Texto"
+
 msgid "Revoked"
 msgstr "Revocado"
+
+msgid "Continue"
+msgstr "Continuar"
 
 msgid "Chain"
 msgstr "Cadena"
@@ -1622,6 +1712,9 @@ msgstr "Agregar fondos"
 
 msgid "Post"
 msgstr "Publicar"
+
+msgid "Function"
+msgstr "Función"
 
 msgid "Failed to search. Please try again."
 msgstr "Error al buscar. Inténtelo nuevamente."

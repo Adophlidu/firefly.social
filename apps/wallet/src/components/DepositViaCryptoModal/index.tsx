@@ -221,7 +221,12 @@ export function DepositViaCryptoModal({
                     ? {
                           action: {
                               label: t`View`,
-                              onClick: () => window.open(`https://tronscan.org/#/transaction/${txHash}`, '_blank'),
+                              onClick: () =>
+                                  window.open(
+                                      `https://tronscan.org/#/transaction/${txHash}`,
+                                      '_blank',
+                                      'noopener,noreferrer',
+                                  ),
                           },
                       }
                     : {}),

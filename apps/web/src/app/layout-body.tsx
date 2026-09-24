@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import { AppServices } from '#/components/AppServices.js';
+import { AppServices, AppWalletService } from '#/components/AppServices.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
@@ -56,6 +56,7 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                             <AppServices />
                         </RouteProgressBar>
                     </div>
+                    <AppWalletService />
                 </HomeSessionCoordinator>
             </Providers>
             <SilentErrorBoundary>

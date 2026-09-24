@@ -6,6 +6,20 @@ import type { FrameV2 } from '#/types.js';
 
 type UnwrapPromise<T> = T extends Promise<infer U> ? U : T;
 
+/** Mini apps may only open http(s) links; any other scheme (javascript:, intent:, ...) is dropped. */
+function isHttpUrl(url: string): boolean {
+    if (typeof url !== 'string' || !URL.canParse(url)) return false;
+    const { protocol } = new URL(url);
+    return protocol === 'https:' || protocol === 'http:';
+}
+
+/** A CAIP-2 chain reference is accepted only as a positive decimal integer. */
+function parseChainId(reference: string): number | null {
+    if (!/^[1-9]\d*$/.test(reference)) return null;
+    const chainId = Number(reference);
+    return Number.isSafeInteger(chainId) ? chainId : null;
+}
+
 type SignInResult = UnwrapPromise<ReturnType<MiniAppHost['signIn']>>;
 
 /** Parsed CAIP-19 asset id, the subset `viewToken` needs. */
@@ -105,6 +119,10 @@ export class FarcasterFrameHost<TProfile = unknown> implements MiniAppHost {
 
     openUrl: MiniAppHost['openUrl'] = (url) => {
         this.debug('[frame host]: openUrl', url);
+        if (!isHttpUrl(url)) {
+            this.debug('[frame host]: openUrl rejected, only http(s) URLs may be opened', url);
+            return;
+        }
         this.deps.openWindow(url);
     };
 
@@ -147,14 +165,18 @@ export class FarcasterFrameHost<TProfile = unknown> implements MiniAppHost {
     viewToken: MiniAppHost['viewToken'] = async (options) => {
         const token = this.deps.parseToken(options.token);
 
-        const chainId = token.chainReference;
+        const chainId = parseChainId(token.chainReference);
+        if (chainId === null) throw new Error(`Invalid chain id = ${token.chainReference}`);
+
         switch (token.namespace) {
             case 'erc20':
-                this.deps.openWindow(`${this.deps.siteUrl}/token/${token.reference}?chainId=${chainId}`);
+                this.deps.openWindow(
+                    `${this.deps.siteUrl}/token/${encodeURIComponent(token.reference)}?chainId=${chainId}`,
+                );
                 break;
             case 'erc721': {
                 // The dedicated NFT page has been retired; open the contract on a block explorer instead.
-                const link = this.deps.resolveAddressExplorerUrl(Number(chainId), token.reference);
+                const link = this.deps.resolveAddressExplorerUrl(chainId, token.reference);
                 if (link) this.deps.openWindow(link);
                 break;
             }

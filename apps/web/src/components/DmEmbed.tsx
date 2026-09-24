@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation.js';
 import { memo, useEffect } from 'react';
 
 import { resolveDmIframeSrc } from '#/helpers/dmIframe.js';
+import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { invalidateDmCounters } from '#/hooks/useDmSession.js';
 
 /**
@@ -18,6 +19,7 @@ import { invalidateDmCounters } from '#/hooks/useDmSession.js';
 export const DmEmbed = memo(function DmEmbed() {
     const searchParams = useSearchParams();
     const src = resolveDmIframeSrc(searchParams);
+    const frameRef = useBridgeFrameRef('dm');
 
     // Reads happen inside the iframe's own query client, so the sidebar badge would keep showing
     // the pre-visit unread count until its 5-minute poll came round. Refresh it on the way out.
@@ -26,7 +28,7 @@ export const DmEmbed = memo(function DmEmbed() {
     return (
         <div className="flex h-dvh w-full overflow-hidden bg-primaryBottom md:border-r md:border-line">
             {/* Frame titles name the embedded app, matching ChatEmbed's "Firefly Chat". */}
-            <iframe key={src} title="Firefly Messages" src={src} className="size-full border-0" />
+            <iframe key={src} ref={frameRef} title="Firefly Messages" src={src} className="size-full border-0" />
         </div>
     );
 });

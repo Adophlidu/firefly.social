@@ -17,7 +17,6 @@ import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromSto
 import { getPrivyEvmAddress } from '#/helpers/getPrivyEvmAddress.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
 import { getPollDurationSeconds } from '#/helpers/polls.js';
-import { withSkipWalletAuth } from '#/helpers/withSkipWalletAuth.js';
 import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
 import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
 import { isLensOwnerOrManager } from '#/providers/lens/isLensOwnerOrManager.js';
@@ -71,108 +70,106 @@ class LensPoll implements Provider {
         options: PollOption[];
         allOptions?: PollOption[];
     }): Promise<VoteResponseData> {
-        return withSkipWalletAuth(async () => {
-            const currentProfile = getCurrentProfileFromStorage(Source.Lens) as Profile;
-            if (!currentProfile?.profileId) throw new AuthenticationError('No profile found, please login first.');
+        const currentProfile = getCurrentProfileFromStorage(Source.Lens) as Profile;
+        if (!currentProfile?.profileId) throw new AuthenticationError('No profile found, please login first.');
 
-            // Loaded on demand: voting on a Lens poll requires a connected wallet,
-            // so the heavy wagmi config and the Privy wallet client stay out of
-            // the feed chunks that render poll cards.
-            const [{ wagmiConfig }, { createPrivyWalletClient }] = await Promise.all([
-                loadWagmiClient(),
-                import('#/helpers/createPrivyWalletClient.js'),
-            ]);
+        // Loaded on demand: voting on a Lens poll requires a connected wallet,
+        // so the heavy wagmi config and the Privy wallet client stay out of
+        // the feed chunks that render poll cards.
+        const [{ wagmiConfig }, { createPrivyWalletClient }] = await Promise.all([
+            loadWagmiClient(),
+            import('#/helpers/createPrivyWalletClient.js'),
+        ]);
 
-            const privyEvm = await getPrivyEvmAddress();
-            const { connector } = getAccount(wagmiConfig);
-            if (!connector) throw new Error('Wallet not connected');
-            const [currentAddress] = await connector.getAccounts();
-            if (!currentAddress) throw new Error('Wallet not connected');
+        const privyEvm = await getPrivyEvmAddress();
+        const { connector } = getAccount(wagmiConfig);
+        if (!connector) throw new Error('Wallet not connected');
+        const [currentAddress] = await connector.getAccounts();
+        if (!currentAddress) throw new Error('Wallet not connected');
 
-            const user = ensureLensResultSync(lensSessionClientHolder.sessionClient.getAuthenticatedUser());
-            const walletType = await runInSafeAsync(() =>
-                getWalletTypeToVote(currentProfile, currentAddress, privyEvm, user?.signer ?? null),
-            );
-            if (!walletType) {
-                throw new WalletAddressMismatchError();
-            }
+        const user = ensureLensResultSync(lensSessionClientHolder.sessionClient.getAuthenticatedUser());
+        const walletType = await runInSafeAsync(() =>
+            getWalletTypeToVote(currentProfile, currentAddress, privyEvm, user?.signer ?? null),
+        );
+        if (!walletType) {
+            throw new WalletAddressMismatchError();
+        }
 
-            const result = await vote(
-                postId,
-                options.map((x) => +x.id),
-            );
-            const firstTransaction = first(result.transactions);
-            if (!firstTransaction) {
-                throw new Error('No transaction found.');
-            }
+        const result = await vote(
+            postId,
+            options.map((x) => +x.id),
+        );
+        const firstTransaction = first(result.transactions);
+        if (!firstTransaction) {
+            throw new Error('No transaction found.');
+        }
 
-            const isPrivy = walletType === 'privy';
-            const accountForTx = isPrivy ? privyEvm : currentAddress;
-            if (!accountForTx) throw new Error('Wallet not connected');
-            const transactionAccount = getAddress(accountForTx);
-            // Use silent Privy client whenever the signing address is the Firefly wallet
-            const useSilentPrivy = !!privyEvm && !!accountForTx && isSameEthereumAddress(accountForTx, privyEvm);
-            const txClient = useSilentPrivy
-                ? await createPrivyWalletClient({ chainId: lens.id })
-                : await getWalletClientRequired(wagmiConfig, { chainId: lens.id });
+        const isPrivy = walletType === 'privy';
+        const accountForTx = isPrivy ? privyEvm : currentAddress;
+        if (!accountForTx) throw new Error('Wallet not connected');
+        const transactionAccount = getAddress(accountForTx);
+        // Use silent Privy client whenever the signing address is the Firefly wallet
+        const useSilentPrivy = !!privyEvm && !!accountForTx && isSameEthereumAddress(accountForTx, privyEvm);
+        const txClient = useSilentPrivy
+            ? await createPrivyWalletClient({ chainId: lens.id })
+            : await getWalletClientRequired(wagmiConfig, { chainId: lens.id });
 
-            for (const transaction of result.transactions) {
-                const publicClient = createPublicClient({ chain: lens, transport: http(transaction.RPC) });
-                const nonce =
-                    transaction.nonce ??
-                    (await publicClient.getTransactionCount({ address: transactionAccount, blockTag: 'pending' }));
-                const options = {
-                    account: transactionAccount,
-                    data: transaction.data,
-                    gas: BigInt(transaction.gasLimit),
-                    gasPerPubdata: BigInt(transaction.gasPerPubdata),
-                    maxFeePerGas: BigInt(transaction.maxFeePerGas),
-                    maxPriorityFeePerGas: BigInt(transaction.maxPriorityFeePerGas),
-                    nonce,
-                    paymaster: transaction.paymaster,
-                    paymasterInput: transaction.paymasterInput,
-                    to: transaction.to,
-                    value: BigInt(transaction.amount),
-                };
+        for (const transaction of result.transactions) {
+            const publicClient = createPublicClient({ chain: lens, transport: http(transaction.RPC) });
+            const nonce =
+                transaction.nonce ??
+                (await publicClient.getTransactionCount({ address: transactionAccount, blockTag: 'pending' }));
+            const options = {
+                account: transactionAccount,
+                data: transaction.data,
+                gas: BigInt(transaction.gasLimit),
+                gasPerPubdata: BigInt(transaction.gasPerPubdata),
+                maxFeePerGas: BigInt(transaction.maxFeePerGas),
+                maxPriorityFeePerGas: BigInt(transaction.maxPriorityFeePerGas),
+                nonce,
+                paymaster: transaction.paymaster,
+                paymasterInput: transaction.paymasterInput,
+                to: transaction.to,
+                value: BigInt(transaction.amount),
+            };
 
-                const hash = await sendCustomEip712Transaction(wagmiConfig, lens.id, options, {
-                    client: txClient,
-                    rpcUrl: transaction.RPC,
-                    skipPrepare: true,
-                });
-                await waitForEthereumTransaction(wagmiConfig, transaction.chainId, hash);
-            }
+            const hash = await sendCustomEip712Transaction(wagmiConfig, lens.id, options, {
+                client: txClient,
+                rpcUrl: transaction.RPC,
+                skipPrepare: true,
+            });
+            await waitForEthereumTransaction(wagmiConfig, transaction.chainId, hash);
+        }
 
-            if (allOptions?.length) {
-                const selectedIds = options.map((option) => option.id);
-                const voteCount = sumBy(allOptions, (x) => x.votes || 0) + options.length;
-                return {
-                    is_success: true,
-                    choice_detail: allOptions.map((option) => {
-                        const isSelected = selectedIds.includes(option.id);
-                        const votes = isSelected ? (option.votes || 0) + 1 : option.votes || 0;
-                        return {
-                            id: +option.id,
-                            name: option.label,
-                            count: votes,
-                            is_select: isSelected,
-                            percent: (votes / voteCount) * 100,
-                        };
-                    }),
-                };
-            }
-
+        if (allOptions?.length) {
+            const selectedIds = options.map((option) => option.id);
+            const voteCount = sumBy(allOptions, (x) => x.votes || 0) + options.length;
             return {
                 is_success: true,
-                choice_detail: options.map((option) => ({
-                    id: +option.id,
-                    name: option.label,
-                    count: (option.votes || 0) + 1,
-                    is_select: true,
-                    percent: null,
-                })),
+                choice_detail: allOptions.map((option) => {
+                    const isSelected = selectedIds.includes(option.id);
+                    const votes = isSelected ? (option.votes || 0) + 1 : option.votes || 0;
+                    return {
+                        id: +option.id,
+                        name: option.label,
+                        count: votes,
+                        is_select: isSelected,
+                        percent: (votes / voteCount) * 100,
+                    };
+                }),
             };
-        });
+        }
+
+        return {
+            is_success: true,
+            choice_detail: options.map((option) => ({
+                id: +option.id,
+                name: option.label,
+                count: (option.votes || 0) + 1,
+                is_select: true,
+                percent: null,
+            })),
+        };
     }
 
     getPollById(pollId: string): Promise<Poll> {

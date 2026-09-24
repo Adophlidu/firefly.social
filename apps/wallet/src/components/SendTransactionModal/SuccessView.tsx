@@ -84,7 +84,7 @@ export function SuccessView() {
                         className="h-10 w-full rounded-lg border-none bg-secondaryLine text-medium"
                         onClick={() => {
                             const href = getBlockExplorersURL(token.chainId, hash, 'tx');
-                            window.open(href, '_blank');
+                            window.open(href, '_blank', 'noopener,noreferrer');
                         }}
                     >
                         <Trans>See details</Trans>

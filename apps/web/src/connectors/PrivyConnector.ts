@@ -19,6 +19,7 @@ import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { logger } from '#/libs/Logger.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
+import { subscribeToWalletPanelDismiss, withWalletPanelRequestScope } from '#/store/walletPanelRequestScope.js';
 
 // Every call below is meant for the wallet iframe specifically. Naming it matters: the page can
 // hold other same-origin frames (the floating DM window, modals), and an unaddressed request goes
@@ -70,66 +71,84 @@ function getPrivyEvmProvider({
     silent?: boolean;
 } = {}) {
     return {
-        async request<T = unknown>(params: { method: string; params?: unknown[] | object }): Promise<T> {
+        async request<T = unknown>(params: {
+            method: string;
+            params?: unknown[] | object;
+            /** Host shown in the wallet's approval UI; defaults to the site. Set for mini app requests. */
+            requestOrigin?: string;
+        }): Promise<T> {
             const freeGas = isFreeGasCandidate(params);
+            const interactive = INTERACTIVE_METHODS.has(params.method);
 
-            // Only open wallet for interactive methods that aren't free-gas candidates
-            const didOpen = !silent && INTERACTIVE_METHODS.has(params.method) && !freeGas;
-            if (didOpen) {
-                useGlobalState.getState().updateFireflyWalletIsOpen(true);
-            }
-            if (!useFireflyWalletStore.getState().isAuthorized) {
-                await waitForAuthorization();
-            }
-            if (silent) {
-                await iframeBridgeProvider.request(
-                    IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
-                    { visible: false },
-                    WALLET_IFRAME_TARGET,
-                );
-            }
-            return new Promise(async (resolve, reject) => {
-                // Only watch for user-dismissal if wallet was opened
-                let unsubscribe: (() => void) | null = null;
+            const run = async ({ wasOpen }: { wasOpen: boolean }) => {
+                // Only open wallet for interactive methods that aren't free-gas candidates
+                const didOpen = !silent && interactive && !freeGas;
                 if (didOpen) {
-                    unsubscribe = useGlobalState.subscribe((state) => {
-                        if (!state.fireflyWalletIsOpen) {
-                            unsubscribe?.();
-                            reject(new UserRejectedRequestError(new Error()));
-                        }
-                    });
+                    useGlobalState.getState().updateFireflyWalletIsOpen(true);
                 }
-                iframeBridgeProvider
-                    .request(
-                        IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC,
-                        {
-                            ...params,
-                            requestOrigin: typeof window !== 'undefined' ? window.location.hostname : undefined,
-                        },
+                if (!useFireflyWalletStore.getState().isAuthorized) {
+                    await waitForAuthorization();
+                }
+                if (silent) {
+                    await iframeBridgeProvider.request(
+                        IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
+                        { visible: false },
                         WALLET_IFRAME_TARGET,
-                    )
-                    .then((rpcResult) => {
-                        unsubscribe?.();
-                        if (didOpen) {
-                            useGlobalState.getState().updateFireflyWalletIsOpen(false);
-                        } else if (silent) {
-                            iframeBridgeProvider.request(
-                                IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
-                                { visible: true },
+                    );
+                }
+                // Collapsing the panel hides the wallet's review, so it cancels the request: when this
+                // request opened the panel, or when the panel was closed at the start and the wallet
+                // side opened it for its own review (free-gas transfers and red packets).
+                let rejectOnDismiss: ((error: Error) => void) | undefined;
+                const unsubscribe =
+                    didOpen || !wasOpen
+                        ? subscribeToWalletPanelDismiss(() =>
+                              rejectOnDismiss?.(new UserRejectedRequestError(new Error())),
+                          )
+                        : undefined;
+                try {
+                    return await new Promise<T>((resolve, reject) => {
+                        rejectOnDismiss = reject;
+                        iframeBridgeProvider
+                            .request(
+                                IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC,
+                                {
+                                    ...params,
+                                    requestOrigin:
+                                        params.requestOrigin ??
+                                        (typeof window !== 'undefined' ? window.location.hostname : undefined),
+                                },
                                 WALLET_IFRAME_TARGET,
-                            );
-                        }
-                        resolve(rpcResult as T);
-                    })
-                    .catch((error) => {
-                        unsubscribe?.();
-                        if (`${error}`.includes('user rejected')) {
-                            reject(new UserRejectedRequestError(new Error()));
-                            return;
-                        }
-                        reject(error);
+                            )
+                            .then((rpcResult) => {
+                                if (silent) {
+                                    iframeBridgeProvider.request(
+                                        IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
+                                        { visible: true },
+                                        WALLET_IFRAME_TARGET,
+                                    );
+                                }
+                                resolve(rpcResult as T);
+                            })
+                            .catch((error) => {
+                                if (`${error}`.includes('user rejected')) {
+                                    reject(new UserRejectedRequestError(new Error()));
+                                    return;
+                                }
+                                reject(error);
+                            });
                     });
-            });
+                } finally {
+                    // Unsubscribe before the scope closes the panel, so that close is not
+                    // mistaken for a user dismissal.
+                    unsubscribe?.();
+                }
+            };
+
+            // Only signing requests own the panel: they close it afterwards if they opened it,
+            // and treat collapsing it as a rejection. Reads (eth_chainId, balances) leave it alone
+            // so they never close a panel the user opened meanwhile.
+            return interactive ? withWalletPanelRequestScope(run) : run({ wasOpen: true });
         },
     };
 }

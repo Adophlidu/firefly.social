@@ -29,8 +29,8 @@ const NotificationListener = dynamic(
 );
 
 /**
- * The browser-only singletons: iframe bridge, notification listener, Firefly
- * wallet and the Firefly account check. They live above every route group so
+ * The browser-only singletons: iframe bridge, notification listener and the
+ * Firefly account check (the Firefly wallet is `AppWalletService` below). They live above every route group so
  * a navigation between groups never unmounts them (the wallet renders an
  * iframe with a fixed DOM id, and the router keeps previous groups alive in a
  * hidden bfcache, so a per-group instance would leave duplicates behind).
@@ -68,18 +68,35 @@ export const AppServices = memo(function AppServices() {
                             <NotificationListener />
                         </Suspense>
                     </SilentErrorBoundary>
-                    {/* FireflyWallet requires a Firefly login (which activates the
-                        wallet stack at boot) and pulls AppKit controllers, so keep
-                        it unmounted until the wallet stack is active. */}
-                    <IfWalletStackActive>
-                        <SilentErrorBoundary>
-                            <Suspense>
-                                <FireflyWallet />
-                            </Suspense>
-                        </SilentErrorBoundary>
-                    </IfWalletStackActive>
                 </>
             ) : null}
         </>
+    );
+});
+
+/**
+ * The Firefly wallet panel, mounted by `LayoutBody` outside the `relative z-10`
+ * page wrapper: modals portal to <body> at z-modal (40), and the open wallet
+ * panel (z-50) must sit above them, e.g. the transaction review that a lucky
+ * drop opens from inside the compose modal. Inside the wrapper its z-index
+ * would be capped at the wrapper's z-10.
+ *
+ * FireflyWallet requires a Firefly login (which activates the wallet stack at
+ * boot) and pulls AppKit controllers, so keep it unmounted until the wallet
+ * stack is active.
+ */
+export const AppWalletService = memo(function AppWalletService() {
+    const agent = useAgent();
+    const segments = useSelectedLayoutSegments();
+    if (agent === Agent.FireflyApp || segments[0] === '(whiteboard)') return null;
+
+    return (
+        <IfWalletStackActive>
+            <SilentErrorBoundary>
+                <Suspense>
+                    <FireflyWallet />
+                </Suspense>
+            </SilentErrorBoundary>
+        </IfWalletStackActive>
     );
 });

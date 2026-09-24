@@ -5,11 +5,26 @@ import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUr
 import { compact } from 'lodash-es';
 import { type Address, type Chain, createPublicClient, type Hash, type Hex, http, isHex } from 'viem';
 
+import { reviewSignRequest } from '#/components/SignRequestReview/SignRequestReviewModal.js';
+import { HostTransactionReviewModal } from '#/components/TokenApproveFlow/HostTransactionReviewModal.js';
 import { TokenApproveFlowModal } from '#/components/TokenApproveFlow/TokenApproveFlowModal.js';
+import { EVM_PROVIDER_RPC_ERROR_CODES, EvmProviderRpcError } from '#/constants/error.js';
+import { isChainIdMismatch, parseEvmChainId } from '#/helpers/evm/parseEvmChainId.js';
 import { tryParseErc20ApproveSession, tryParseTokenApprovalTypedData } from '#/helpers/evm/tokenApprovalSession.js';
+import {
+    parseSponsorableHostTransaction,
+    shouldDeferToHostTransactionReview,
+} from '#/helpers/freeGas/hostSponsoredTransaction.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import {
+    summarizeEvmTransaction,
+    summarizePersonalSignMessage,
+    summarizeTypedData,
+} from '#/helpers/signRequestSummary.js';
 import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
 import { BrowserEventEmitter } from '#/lib/EventEmitter.js';
 import { logger } from '#/lib/Logger.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import type { EvmTransaction } from '#/providers/types/Privy.js';
 import { chainIdAtom, evmRpcRequestContextAtom, evmWalletAddressAtom } from '#/store/embeddedWallets.js';
 import { store } from '#/store/index.js';
@@ -90,6 +105,47 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
         }
     }
 
+    // Gas-sponsored submission for host-relayed transactions. Runs only after the
+    // approval review; transfers and red packets get their own confirmation here, so
+    // nothing reaches the relay without the user seeing it.
+    private async trySponsoredHostTransaction(
+        rawTx: { from?: string; to?: string; value?: string; data?: string },
+        context: { walletAddress: string; chainId: number; requestOrigin?: string },
+    ): Promise<Hash | undefined> {
+        const sponsorable = parseSponsorableHostTransaction(rawTx, context.walletAddress);
+        if (!sponsorable) return undefined;
+        const { txType, data, from, to } = sponsorable;
+
+        if (txType !== FreeGasTxType.TokenApprove) {
+            const confirmed = await HostTransactionReviewModal.call({
+                txType,
+                walletAddress: context.walletAddress,
+                chainId: context.chainId,
+                requestOrigin: context.requestOrigin,
+                to,
+                data,
+                value: rawTx.value,
+            });
+            if (!confirmed) throw new UserRejectionError('User rejected transaction');
+        }
+
+        try {
+            const result = await tryFreeGasTransaction({
+                chainId: context.chainId,
+                txType,
+                from,
+                to,
+                data,
+                value: rawTx.value,
+            });
+            return result.type === 'free-gas' ? (result.hash as Hash) : undefined;
+        } catch (error) {
+            if (error instanceof UserRejectionError) throw error;
+            logger.error('free-gas attempt failed, falling back to relay send', error);
+            return undefined;
+        }
+    }
+
     async request<M extends RpcMethod>({
         method,
         params,
@@ -110,6 +166,11 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                 if (!params || !Array.isArray(params) || params.length === 0) {
                     throw new Error('Invalid parameters for personal_sign');
                 }
+
+                await reviewSignRequest(
+                    summarizePersonalSignMessage(String(params[0]), store.get(chainIdAtom)),
+                    store.get(evmRpcRequestContextAtom)?.requestOrigin,
+                );
 
                 return withPinCodeCheck(async (pinCode) => {
                     const signature = await getPrivyWalletApi().personalSign({
@@ -139,7 +200,14 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                 const approvalSession = tryParseErc20ApproveSession(rawTx.to, dataHex);
                 const walletAddress = store.get(evmWalletAddressAtom) ?? '';
                 const chainId = store.get(chainIdAtom);
-                const requestOrigin = store.get(evmRpcRequestContextAtom)?.requestOrigin;
+                if (isChainIdMismatch(rawTx.chainId, chainId)) {
+                    throw new EvmProviderRpcError(
+                        `Transaction targets chain ${parseEvmChainId(rawTx.chainId)} but the wallet is connected to chain ${chainId}`,
+                        EVM_PROVIDER_RPC_ERROR_CODES.ChainDisconnected,
+                    );
+                }
+                const hostRequest = store.get(evmRpcRequestContextAtom);
+                const requestOrigin = hostRequest?.requestOrigin;
                 if (approvalSession && walletAddress) {
                     const ui = await TokenApproveFlowModal.call({
                         session: approvalSession,
@@ -152,6 +220,21 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                     if (ui.kind === 'erc20Approve') {
                         rawTx.data = ui.calldata;
                     }
+                } else if (
+                    !(hostRequest && walletAddress && shouldDeferToHostTransactionReview(rawTx, walletAddress))
+                ) {
+                    // Host transfers and red packets are confirmed once, with decoded
+                    // content, by trySponsoredHostTransaction below.
+                    await reviewSignRequest(summarizeEvmTransaction(rawTx, chainId), requestOrigin);
+                }
+
+                if (hostRequest && walletAddress) {
+                    const sponsoredHash = await this.trySponsoredHostTransaction(rawTx, {
+                        walletAddress,
+                        chainId,
+                        requestOrigin,
+                    });
+                    if (sponsoredHash) return sponsoredHash as RpcResponse<M>;
                 }
 
                 try {
@@ -206,6 +289,14 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                 const walletAddress = store.get(evmWalletAddressAtom) ?? '';
                 const chainId = store.get(chainIdAtom);
                 const requestOrigin = store.get(evmRpcRequestContextAtom)?.requestOrigin;
+                // A permit is bound to the token's chain through `domain.chainId`; reviewing
+                // it against another chain would show the wrong network and gas.
+                if (typedSession?.chainId !== undefined && typedSession.chainId !== chainId) {
+                    throw new EvmProviderRpcError(
+                        `Typed data is bound to chain ${typedSession.chainId} but the wallet is connected to chain ${chainId}`,
+                        EVM_PROVIDER_RPC_ERROR_CODES.ChainDisconnected,
+                    );
+                }
                 if (typedSession && walletAddress) {
                     const ui = await TokenApproveFlowModal.call({
                         session: typedSession,
@@ -217,6 +308,10 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                     if (ui.kind === 'eip2612Permit' || ui.kind === 'permit2Single') {
                         typedDataJson = ui.typedDataJson;
                     }
+                } else {
+                    const typedSummary = summarizeTypedData(typedDataJson, chainId);
+                    if (!typedSummary) throw new Error('Invalid parameters for eth_signTypedData_v4');
+                    await reviewSignRequest(typedSummary, requestOrigin);
                 }
 
                 return withPinCodeCheck(async (pinCode) => {
@@ -235,6 +330,12 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
                 if (Array.isArray(params) && params[0] && 'chainId' in params[0] && isHex(params[0].chainId)) {
                     const targetChainIdHex = params[0].chainId;
                     const newChainId = parseInt(targetChainIdHex, 16);
+                    if (!this.chains?.some((chain) => chain.id === newChainId)) {
+                        throw new EvmProviderRpcError(
+                            `Unrecognized chain ID ${targetChainIdHex}`,
+                            EVM_PROVIDER_RPC_ERROR_CODES.UnrecognizedChain,
+                        );
+                    }
                     store.set(chainIdAtom, newChainId);
                 }
                 return null as RpcResponse<M>;

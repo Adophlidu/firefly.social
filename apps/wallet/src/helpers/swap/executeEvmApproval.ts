@@ -2,12 +2,14 @@ import { estimateSwapGas } from '@dimensiondev/web3/actions/estimateSwapGas';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import type { ChainId } from '@dimensiondev/web3/chains/eth';
 import { rightShift } from '@dimensiondev/web3/numbers';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import BigNumber from 'bignumber.js';
 import { type Address, encodeFunctionData, erc20Abi, type Hex, toHex } from 'viem';
 import { readContract, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
+import { tryParseErc20ApproveFromCalldata } from '#/helpers/evm/tokenApprovalSession.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { logger } from '#/lib/Logger.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
@@ -56,6 +58,25 @@ export function encodeExactStockApproval(spenderAddress: Address, amount: bigint
         functionName: 'approve',
         args: [spenderAddress, amount],
     });
+}
+
+/**
+ * The aggregator's approval calldata is never submitted verbatim: it must decode as
+ * an ERC-20 approve of at most the swap amount to the spender it declared, and the
+ * wallet then re-encodes the exact swap amount for that spender itself.
+ */
+export function buildVerifiedApprovalCalldata(input: {
+    calldata: string | undefined;
+    expectedSpender: string;
+    amount: bigint;
+}): Hex {
+    const decoded = tryParseErc20ApproveFromCalldata(input.calldata as Hex | undefined);
+    if (!decoded) throw new Error('Token approval calldata is not an ERC-20 approve');
+    if (!isSameEthereumAddress(decoded.spender, input.expectedSpender)) {
+        throw new Error('Token approval spender does not match the swap contract');
+    }
+    if (decoded.amount > input.amount) throw new Error('Token approval amount exceeds the swap amount');
+    return encodeExactStockApproval(input.expectedSpender as Address, input.amount);
 }
 
 export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Promise<void> {
@@ -125,11 +146,15 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
     if (!approveTxData) return;
 
     const approveTo = fromToken.address as Address;
-    // The stock service identifies the spender, but the wallet constructs the
-    // exact ERC-20 call locally so backend calldata cannot alter the spender or amount.
+    // The service identifies the spender, but the wallet constructs the exact ERC-20
+    // call locally so backend calldata cannot alter the spender or amount.
     const approveData = isStockSwap
         ? encodeExactStockApproval(spenderAddress as Address, amountBigInt)
-        : (approveTxData.data as Hex);
+        : buildVerifiedApprovalCalldata({
+              calldata: approveTxData.data,
+              expectedSpender: spenderAddress,
+              amount: amountBigInt,
+          });
     const approveGasPrice = isStockSwap ? undefined : approveTxData.gasPrice;
     const approveValue = BigInt(0);
     const approveGasLimit = approveTxData.gasLimit

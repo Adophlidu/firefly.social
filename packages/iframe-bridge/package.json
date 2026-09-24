@@ -25,6 +25,7 @@
         "build": "tsdown",
         "dev": "tsdown --watch",
         "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
+        "test": "vitest run",
         "clean": "rm -rf dist"
     },
     "license": "MIT",
@@ -43,6 +44,7 @@
     },
     "devDependencies": {
         "@types/lodash-es": "^4.17.12",
-        "tsdown": "^0.21.10"
+        "tsdown": "^0.21.10",
+        "vitest": "^4.1.11"
     }
 }

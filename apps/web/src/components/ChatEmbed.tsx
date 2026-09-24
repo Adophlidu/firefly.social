@@ -2,12 +2,14 @@
 
 import { useRouter } from '@bprogress/next';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { isAllowedSandboxPreviewUrl } from '@dimensiondev/ui/sandboxPreview';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
+import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
@@ -52,13 +54,15 @@ function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
     return typeof data === 'object' && data !== null && (data as { source?: unknown }).source === 'firefly-chat';
 }
 
+// The media viewer frames whatever URL the chat iframe names, and that URL comes out of the
+// agent's tool output; only the sandbox preview hosts the chat proxy itself serves are framed.
 function asMediaViewerEntries(value: unknown): Array<{ url: string; title: string }> {
     if (!Array.isArray(value)) return [];
     const entries: Array<{ url: string; title: string }> = [];
     for (const item of value) {
         if (typeof item !== 'object' || item === null) continue;
         const url = (item as { url?: unknown }).url;
-        if (typeof url !== 'string' || url.trim() === '') continue;
+        if (typeof url !== 'string' || !isAllowedSandboxPreviewUrl(url)) continue;
         const title = (item as { title?: unknown }).title;
         entries.push({ url, title: typeof title === 'string' && title.trim() !== '' ? title : url });
     }
@@ -114,6 +118,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const [streamingSessionId, setStreamingSessionId] = useState<string | null>(null);
     const lastSyncedSessionId = useRef(sessionId);
     const iframeRef = useRef<HTMLIFrameElement>(null);
+    const bridgeFrameRef = useBridgeFrameRef('chat', iframeRef);
     const pendingComposerFocus = useRef(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
@@ -194,6 +199,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 return;
             }
             if (event.data.type === 'open-media-viewer' && event.data.url) {
+                if (!isAllowedSandboxPreviewUrl(event.data.url)) return;
                 openMediaViewer({ url: event.data.url, title: event.data.title });
                 return;
             }
@@ -244,7 +250,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
             <div className="flex h-dvh w-full overflow-hidden md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0 [&:has([data-resizing])_iframe]:pointer-events-none">
                 <div className={classNames('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
                     <iframe
-                        ref={iframeRef}
+                        ref={bridgeFrameRef}
                         key={iframeKey}
                         title="Firefly Chat"
                         src={sessionId ? `/chat-iframe/${sessionId}` : '/chat-iframe'}

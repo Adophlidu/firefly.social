@@ -1,31 +1,26 @@
-import { parseJson } from '@dimensiondev/utils/parseJson';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
-import { Suspense, useEffect, useMemo, useState } from 'react';
-import { z } from 'zod';
+import { Suspense, useEffect } from 'react';
 
 import { BetError } from '#/components/Bet/BetError.js';
 import { PositionClaimModal } from '#/components/Bet/PositionClaimModal.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
-import type { PolymarketPosition } from '#/providers/types/Firefly.js';
+import { betPositionSearchSchema } from '#/helpers/betPositionSearch.js';
+import { useLocale } from '#/helpers/getCookies.js';
+import { mapPolymarketV2ToLegacy, type PolymarketPosition } from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 const PositionAction = {
     CLAIM_PROCEEDS: 'claim-proceeds',
     CLOSE_LOST_POSITION: 'close-lost-position',
 } as const;
 
-const positionSearchSchema = z
-    .object({
-        // Position can be a JSON string (from direct URL) or already parsed object (from router)
-        position: z.unknown().optional(),
-        action: z.string().optional(),
-    })
-    .passthrough();
-
 export const Route = createFileRoute('/bet/position')({
     component: PositionPage,
     pendingComponent: LoadingPanel,
     errorComponent: BetError,
-    validateSearch: positionSearchSchema,
+    validateSearch: betPositionSearchSchema,
 });
 
 function PositionPage() {
@@ -36,54 +31,46 @@ function PositionPage() {
     );
 }
 
+function isValidPositionAction(position: PolymarketPosition, action: string | undefined): boolean {
+    return (
+        (action === PositionAction.CLAIM_PROCEEDS && position.isWin) ||
+        (action === PositionAction.CLOSE_LOST_POSITION && !position.isWin)
+    );
+}
+
 function PositionContent() {
     const navigate = useNavigate();
-    const search = useSearch({ from: '/bet/position' });
-    const [hasMounted, setHasMounted] = useState(false);
+    const locale = useLocale();
+    const { conditionId, tokenId, action } = useSearch({ from: '/bet/position' });
+    const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
+    const proxyAddress = account.proxyAddress;
+
+    const { data: position, isPending } = useQuery({
+        queryKey: ['polymarket-position-by-id', proxyAddress.toLowerCase(), conditionId, tokenId],
+        enabled: Boolean(conditionId),
+        async queryFn() {
+            const positions = await getFireflyEndpoint().getPolymarketV2CurrentPositions(proxyAddress, {
+                redeemable: true,
+                offset: 0,
+                limit: 200,
+                locale,
+            });
+            return (
+                (positions ?? [])
+                    .map((p) => mapPolymarketV2ToLegacy(p, false))
+                    .find((p) => p.conditionId === conditionId && (!tokenId || p.tokenId === tokenId)) ?? null
+            );
+        },
+    });
+
+    const isReady = Boolean(position && isValidPositionAction(position, action));
 
     useEffect(() => {
-        setHasMounted(true);
-    }, []);
+        // Unknown position or an action that does not match it: back to the bet home.
+        if (!conditionId || (!isPending && !isReady)) navigate({ to: '/bet' });
+    }, [conditionId, isPending, isReady, navigate]);
 
-    // Parse position from search params
-    // Position can be a JSON string (direct URL) or already parsed object (from router navigation)
-    const position = useMemo(() => {
-        if (!search.position) return null;
-        if (typeof search.position === 'string') {
-            return parseJson<PolymarketPosition>(search.position) || null;
-        }
-        // Already an object (parsed by router/urlcat)
-        return search.position as PolymarketPosition;
-    }, [search.position]);
+    if (!position || !isReady) return <LoadingPanel />;
 
-    const action = search.action;
-
-    const isValidAction = useMemo(() => {
-        if (!position || !action) return false;
-        return (
-            (action === PositionAction.CLAIM_PROCEEDS && Boolean(position.isWin)) ||
-            (action === PositionAction.CLOSE_LOST_POSITION && !position.isWin)
-        );
-    }, [position, action]);
-
-    const handleClose = () => {
-        navigate({ to: '/bet' });
-    };
-
-    useEffect(() => {
-        // Wait for client-side mount before checking validity
-        if (!hasMounted) return;
-
-        // If no valid position/action after hydration, redirect to bet home
-        if (!position || !isValidAction) {
-            navigate({ to: '/bet' });
-        }
-    }, [hasMounted, position, isValidAction, navigate]);
-
-    // Show loading until hydrated
-    if (!hasMounted || !position || !isValidAction) {
-        return <LoadingPanel />;
-    }
-
-    return <PositionClaimModal position={position} open onClose={handleClose} />;
+    return <PositionClaimModal position={position} open onClose={() => navigate({ to: '/bet' })} />;
 }

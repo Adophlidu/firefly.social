@@ -2,7 +2,14 @@ import { bom } from '@dimensiondev/utils/bom';
 import { timeout } from '@dimensiondev/utils/timeout';
 import { uniqueId } from 'lodash-es';
 
+import { resolveRegisteredFrameKind } from '#/frameRegistry.js';
 import { getTargetWindow } from '#/getTargetWindow.js';
+import {
+    type IframeBridgePermissions,
+    isMethodAllowed,
+    type RequestSender,
+    resolveRequestSender,
+} from '#/requestPolicy.js';
 import {
     DEFAULT_REQUEST_TIMEOUT_MS,
     type IframeBridgeMessage,
@@ -36,6 +43,30 @@ interface Payload {
     error?: string;
 }
 
+export interface IframeBridgeRequestHandlerOptions {
+    /**
+     * Method policy per registered frame kind. Without it every registered frame may call every
+     * method; with it a kind that is not listed may call nothing.
+     */
+    permissions?: IframeBridgePermissions;
+}
+
+/** The window embedding this document, or null when it is the top-level page. */
+function resolveParentWindow(): Window | null {
+    const currentWindow = bom.window;
+    if (!currentWindow) return null;
+    return currentWindow.parent !== currentWindow ? currentWindow.parent : null;
+}
+
+/** A window this page exchanges bridge messages with: its parent, or a frame it registered. */
+function isBridgePeer(source: MessageEventSource | null): boolean {
+    return !!resolveRequestSender({
+        source,
+        parentWindow: resolveParentWindow(),
+        resolveFrameKind: resolveRegisteredFrameKind,
+    });
+}
+
 async function sendMessage<T extends IframeBridgeMethod>(
     method: T,
     id: string,
@@ -56,7 +87,8 @@ async function sendMessage<T extends IframeBridgeMethod>(
         id,
         params,
     };
-    targetWindow.postMessage(message, { targetOrigin: '*' });
+    // Both ends only accept same-origin messages (see the listeners below), so never broadcast to '*'.
+    targetWindow.postMessage(message, { targetOrigin: bom.window?.location.origin ?? '/' });
 }
 
 export class IframeBridgeProvider {
@@ -72,6 +104,9 @@ export class IframeBridgeProvider {
 
             const message = event.data as IframeBridgeMessage;
             if (message?.type !== 'iframe-bridge-response') return;
+            // Request ids are sequential, so a stray same-origin window could answer a pending
+            // request (a signature, say) before the real peer does.
+            if (!isBridgePeer(event.source)) return;
 
             const { id, payload } = message;
             if (this.callbacks.has(id) && payload) {
@@ -139,13 +174,20 @@ export class IframeBridgeProvider {
     /**
      * Handle incoming requests from iframe or parent window.
      * This method should be called to set up the request handler.
+     *
+     * A request is dispatched only when it comes from this page's parent window or from a frame
+     * the page registered with `registerBridgeFrame`; the handler receives the sender's kind so it
+     * can scope what it does with the request. Anything else same-origin is dropped.
      * @param handler Function to handle incoming requests
+     * @param options Per-kind method policy for registered frames
      */
     onRequest(
         handler: <T extends IframeBridgeMethod>(
             method: T,
             params: IframeBridgeRequestArguments[T],
+            sender: RequestSender,
         ) => Promise<IframeBridgeResponseResult[T]> | IframeBridgeResponseResult[T],
+        options?: IframeBridgeRequestHandlerOptions,
     ) {
         if (!bom.window) return () => {};
 
@@ -158,8 +200,24 @@ export class IframeBridgeProvider {
 
             const { method, params, id } = message;
 
+            const sender = resolveRequestSender({
+                source: event.source,
+                parentWindow: resolveParentWindow(),
+                resolveFrameKind: resolveRegisteredFrameKind,
+            });
+            if (!sender) {
+                console.debug(`[iframe-bridge] Ignored ${method} from a window that is not a registered frame.`);
+                return;
+            }
+
             // Handle the request
-            Promise.resolve(handler(method, params as IframeBridgeRequestArguments[typeof method]))
+            Promise.resolve()
+                .then(() => {
+                    if (!isMethodAllowed(sender, method, options?.permissions)) {
+                        throw new Error(`[iframe-bridge] ${method} is not permitted for ${sender.kind} frames.`);
+                    }
+                    return handler(method, params as IframeBridgeRequestArguments[typeof method], sender);
+                })
                 .then((result) => {
                     const response: IframeBridgeMessage = {
                         type: 'iframe-bridge-response',
@@ -167,7 +225,7 @@ export class IframeBridgeProvider {
                         id,
                         payload: { result },
                     };
-                    event.source?.postMessage(response, { targetOrigin: '*' });
+                    event.source?.postMessage(response, { targetOrigin: event.origin });
                 })
                 .catch((error) => {
                     const response: IframeBridgeMessage = {
@@ -176,7 +234,7 @@ export class IframeBridgeProvider {
                         id,
                         payload: { error: error instanceof Error ? error.message : String(error) },
                     };
-                    event.source?.postMessage(response, { targetOrigin: '*' });
+                    event.source?.postMessage(response, { targetOrigin: event.origin });
                 });
         };
 

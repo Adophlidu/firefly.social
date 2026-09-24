@@ -425,7 +425,8 @@ export default memo(function TransactionDetailContent({ transaction, onClose }: 
                     disabled={!presentation.explorerUrl}
                     className="fixed bottom-6 left-1/2 z-20 flex h-12 w-[calc(100%-32px)] -translate-x-1/2 items-center justify-center rounded-xl bg-lightMain text-sm font-bold text-primaryBottom shadow-lg md:static md:h-10 md:w-full md:translate-x-0 md:rounded-lg md:shadow-none"
                     onClick={() => {
-                        if (presentation.explorerUrl) window.open(presentation.explorerUrl, '_blank');
+                        if (presentation.explorerUrl)
+                            window.open(presentation.explorerUrl, '_blank', 'noopener,noreferrer');
                     }}
                 >
                     <Trans>View on Explorer</Trans>

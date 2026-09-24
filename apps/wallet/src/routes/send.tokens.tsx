@@ -9,7 +9,6 @@ import { uniq } from 'lodash-es';
 import { ChevronUp } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { z } from 'zod';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
@@ -17,15 +16,9 @@ import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
 import { TokenItem } from '#/components/TokenItem.js';
 import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { sendTokensSearchSchema } from '#/helpers/sendTokensSearch.js';
 import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
 import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
-
-const sendTokensSearchSchema = z.object({
-    chain: z.coerce.number().optional(),
-    token: z.string().optional(),
-    to: z.string().optional(),
-    amount: z.string().optional(),
-});
 
 function ChainFilterDropdown({
     chainId,

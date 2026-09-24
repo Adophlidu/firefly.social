@@ -1,7 +1,11 @@
-import { decodeFunctionData, erc20Abi } from 'viem';
+import { decodeFunctionData, encodeFunctionData, erc20Abi, maxUint256 } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { encodeExactStockApproval, executeEvmApproval } from '../../src/helpers/swap/executeEvmApproval.js';
+import {
+    buildVerifiedApprovalCalldata,
+    encodeExactStockApproval,
+    executeEvmApproval,
+} from '../../src/helpers/swap/executeEvmApproval.js';
 import type { SwapEndpoint } from '../../src/providers/swap/swapEndpoint.js';
 
 const mocks = vi.hoisted(() => ({
@@ -91,5 +95,92 @@ describe('executeEvmApproval', () => {
             }),
         ).rejects.toThrow('Untrusted stock approval spender');
         expect(mocks.readContract).not.toHaveBeenCalled();
+    });
+
+    it('rejects aggregator approval calldata whose spender differs from the declared contract', async () => {
+        const endpoint = {
+            getCrossChainApproveTransaction: vi.fn().mockResolvedValue({
+                data: encodeFunctionData({
+                    abi: erc20Abi,
+                    functionName: 'approve',
+                    args: ['0x5555555555555555555555555555555555555555', maxUint256],
+                }),
+                dexContractAddress: '0x4444444444444444444444444444444444444444',
+                gasLimit: '100000',
+            }),
+        } as unknown as SwapEndpoint;
+        mocks.readContract.mockResolvedValue(0n);
+
+        await expect(
+            executeEvmApproval({
+                endpoint,
+                fromToken: {
+                    address: '0x3333333333333333333333333333333333333333',
+                    symbol: 'USDC',
+                    name: 'USD Coin',
+                    decimals: 6,
+                    chainId: 1,
+                },
+                fromAmount: '1',
+                chainId: 1,
+                toChainId: 137,
+                toTokenAddress: '0x6666666666666666666666666666666666666666',
+                walletAddress: '0x1111111111111111111111111111111111111111',
+                routerAddress: '',
+            }),
+        ).rejects.toThrow('Token approval spender does not match the swap contract');
+    });
+});
+
+describe('buildVerifiedApprovalCalldata', () => {
+    const spender = '0x4444444444444444444444444444444444444444';
+    const amount = 1_000_000n;
+
+    function approveCalldata(to: `0x${string}`, value: bigint) {
+        return encodeFunctionData({ abi: erc20Abi, functionName: 'approve', args: [to, value] });
+    }
+
+    it('re-encodes the exact swap amount for the declared spender', () => {
+        const data = buildVerifiedApprovalCalldata({
+            calldata: approveCalldata(spender, amount),
+            expectedSpender: spender.toUpperCase().replace('0X', '0x'),
+            amount,
+        });
+
+        expect(decodeFunctionData({ abi: erc20Abi, data })).toEqual({
+            functionName: 'approve',
+            args: [spender, amount],
+        });
+    });
+
+    it('rejects calldata that is not an ERC-20 approve', () => {
+        const transfer = encodeFunctionData({ abi: erc20Abi, functionName: 'transfer', args: [spender, amount] });
+        expect(() => buildVerifiedApprovalCalldata({ calldata: transfer, expectedSpender: spender, amount })).toThrow(
+            'not an ERC-20 approve',
+        );
+        expect(() => buildVerifiedApprovalCalldata({ calldata: undefined, expectedSpender: spender, amount })).toThrow(
+            'not an ERC-20 approve',
+        );
+    });
+
+    it('rejects a spender other than the declared swap contract', () => {
+        const attacker = '0x5555555555555555555555555555555555555555';
+        expect(() =>
+            buildVerifiedApprovalCalldata({
+                calldata: approveCalldata(attacker, amount),
+                expectedSpender: spender,
+                amount,
+            }),
+        ).toThrow('spender does not match');
+    });
+
+    it('rejects an allowance above the swap amount', () => {
+        expect(() =>
+            buildVerifiedApprovalCalldata({
+                calldata: approveCalldata(spender, maxUint256),
+                expectedSpender: spender,
+                amount,
+            }),
+        ).toThrow('exceeds the swap amount');
     });
 });

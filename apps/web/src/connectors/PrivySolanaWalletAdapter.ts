@@ -42,6 +42,7 @@ import { logger } from '#/libs/Logger.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import { subscribeToWalletPanelDismiss, withWalletPanelRequestScope } from '#/store/walletPanelRequestScope.js';
 
 const PrivySolanaWalletName = 'Firefly Wallet' as WalletName<'Firefly Wallet'>;
 
@@ -136,32 +137,38 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
     }
 
     private async bridgeRequest<M extends SolanaMethod>(params: SolanaRequestArgument<M>) {
-        useGlobalState.getState().updateFireflyWalletIsOpen(true);
-        if (!useFireflyWalletStore.getState().isAuthorized) {
-            await waitForAuthorization();
-        }
-        return new Promise<SolanaResponse<M>>((resolve, reject) => {
-            const unsubscribe = useGlobalState.subscribe((state) => {
-                if (!state.fireflyWalletIsOpen) {
-                    unsubscribe();
-                    reject(new UserRejectedRequestError(new Error()));
-                }
-            });
-            iframeBridgeProvider
-                .request(IframeBridgeMethod.FIREFLY_WALLET_SOLANA_RPC, params satisfies SolanaRequestArgument<M>)
-                .then((rpcResult) => {
-                    unsubscribe();
-                    useGlobalState.getState().updateFireflyWalletIsOpen(false);
-                    resolve(rpcResult as SolanaResponse<M>);
-                })
-                .catch((error) => {
-                    unsubscribe();
-                    if (`${error}`.includes('user rejected')) {
-                        reject(new UserRejectedRequestError(new Error()));
-                        return;
-                    }
-                    reject(error);
+        // Closes the panel afterwards (resolved or rejected) unless the user had it open already.
+        return withWalletPanelRequestScope(async () => {
+            useGlobalState.getState().updateFireflyWalletIsOpen(true);
+            if (!useFireflyWalletStore.getState().isAuthorized) {
+                await waitForAuthorization();
+            }
+            let rejectOnDismiss: ((error: Error) => void) | undefined;
+            const unsubscribe = subscribeToWalletPanelDismiss(() =>
+                rejectOnDismiss?.(new UserRejectedRequestError(new Error())),
+            );
+            try {
+                return await new Promise<SolanaResponse<M>>((resolve, reject) => {
+                    rejectOnDismiss = reject;
+                    iframeBridgeProvider
+                        .request(
+                            IframeBridgeMethod.FIREFLY_WALLET_SOLANA_RPC,
+                            params satisfies SolanaRequestArgument<M>,
+                        )
+                        .then((rpcResult) => resolve(rpcResult as SolanaResponse<M>))
+                        .catch((error) => {
+                            if (`${error}`.includes('user rejected')) {
+                                reject(new UserRejectedRequestError(new Error()));
+                                return;
+                            }
+                            reject(error);
+                        });
                 });
+            } finally {
+                // Unsubscribe before the scope closes the panel, so that close is not
+                // mistaken for a user dismissal.
+                unsubscribe();
+            }
         });
     }
 
