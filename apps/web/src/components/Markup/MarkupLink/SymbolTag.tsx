@@ -68,7 +68,7 @@ export const SymbolTag = memo<Omit<MarkupLinkProps, 'post'>>(function SymbolTag(
                 content={
                     enabled ? (
                         <TokenProfileCard
-                            className="w-[415px] bg-primaryBottom p-2 text-main shadow-[0_8px_20px_0_rgba(0,0,0,0.04)]"
+                            className="w-[415px] bg-primaryBottom p-4 text-main shadow-[0_8px_20px_0_rgba(0,0,0,0.04)]"
                             symbol={symbol}
                         />
                     ) : null
