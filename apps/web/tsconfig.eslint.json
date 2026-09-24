@@ -22,6 +22,7 @@
         "../../packages/**/tests/**/*.ts",
         "../../packages/**/tests/**/*.tsx",
         "../../packages/**/tsdown.config.ts",
+        "../../packages/tsdown.base.ts",
         "../../packages/**/vite.config.ts",
         "../../packages/**/vitest.config.ts"
     ],

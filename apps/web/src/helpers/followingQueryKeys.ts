@@ -24,8 +24,11 @@ function rotateFollowingQueryScopes() {
     scopes.clear();
 }
 
+/** Prefix of every Following posts timeline, for cross-feed cache patches. */
+export const FOLLOWING_POSTS_QUERY_PREFIX = [FOLLOWING_QUERY_ROOT, 'posts'] as const;
+
 export const followingQueryKeys = {
-    posts: (scope: string, sources: readonly string[]) => [FOLLOWING_QUERY_ROOT, 'posts', scope, ...sources],
+    posts: (scope: string, sources: readonly string[]) => [...FOLLOWING_POSTS_QUERY_PREFIX, scope, ...sources],
     activities: (scope: string, activePlatforms: readonly string[], selectedPlatforms: readonly string[]) => [
         FOLLOWING_QUERY_ROOT,
         'activities',
