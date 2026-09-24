@@ -70,7 +70,7 @@ export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function Singl
             <ActivityCellHeader
                 className="w-full min-w-0"
                 address={article.author.id}
-                displayName={ens || article.author.handle}
+                displayName={article.author.handle || ens}
                 time={!isBookmark ? article.timestamp : undefined}
                 icon={Icon ? <Icon className="shrink-0 text-main" width={15} height={15} /> : null}
                 authorUrl={authorUrl}

@@ -1,6 +1,5 @@
 import { MATTERS_ARTICLE_URL } from '@dimensiondev/constants/static';
 import { ArticlePlatform, ArticleType, WatchType } from '@dimensiondev/enums';
-import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
@@ -11,31 +10,17 @@ import type { Article } from '#/providers/types/Article.js';
 import type { Article as FireflyArticle } from '#/providers/types/Firefly.js';
 
 function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
-    const isMattersArticle = article.platform === ArticlePlatform.Matters;
     const displayInfoName = getDisplayInfoName(article.displayInfo);
     let handle: string = displayInfoName || '';
     let userName: string = handle;
     let displayName: string = handle;
-    let info = { ethAddress: '' };
+    // Matters author links still need the linked wallet; the visible name does not come from authorship.
+    let info =
+        article.authorship && !('contributor' in article.authorship)
+            ? article.authorship.info || { ethAddress: '' }
+            : { ethAddress: '' };
     const authorId = article.owner;
-    if (article.authorship) {
-        if ('contributor' in article.authorship) {
-            const formattedContributor = formatAddress(article.authorship.contributor, 4);
-            handle = formattedContributor;
-            userName = formattedContributor;
-            displayName = formattedContributor;
-            info = { ethAddress: article.authorship.contributor };
-        } else {
-            handle =
-                (isMattersArticle ? article.authorship?.displayName : displayInfoName) ||
-                article.authorship?.displayName ||
-                article.authorship?.userName ||
-                'NaN';
-            userName = article.authorship.userName || '';
-            displayName = article.authorship.displayName || '';
-            info = article.authorship.info || { ethAddress: '' };
-        }
-    } else if (article.platform === ArticlePlatform.Paragraph && !handle) {
+    if (article.platform === ArticlePlatform.Paragraph && !handle) {
         const match = article.author.match(/https:\/\/paragraph.com\/@(.*)/);
         const paragraphAuthorHandle = match ? match[1] : '';
         if (paragraphAuthorHandle) {

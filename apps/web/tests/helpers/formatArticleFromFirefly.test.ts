@@ -86,4 +86,39 @@ describe('formatArticleFromFirefly', () => {
         const article = createArticle({ displayInfo: createFollowingSource({ handle: 'vitalik.eth' }) });
         expect(formatArticleFromFirefly(article).author.handle).toBe('vitalik.eth');
     });
+
+    test('author handle keeps displayInfo.name when mirror authorship has a contributor', () => {
+        const article = createArticle({
+            platform: ArticlePlatform.Mirror,
+            displayInfo: createFollowingSource({ name: 'GAL.LOVE/Tabi', handle: 'trim3488875196' }),
+            authorship: {
+                contributor: AUTHOR_ADDRESS,
+                signingKey: '',
+                signature: '',
+                signingKeySignature: '',
+                signingKeyMessage: '',
+                algorithm: { name: 'ECDSA', hash: 'SHA-256' },
+            },
+        });
+        expect(formatArticleFromFirefly(article).author.handle).toBe('GAL.LOVE/Tabi');
+        expect(formatArticleFromFirefly(article).author.displayName).toBe('GAL.LOVE/Tabi');
+    });
+
+    test('author handle keeps displayInfo.name when matters authorship has a display name', () => {
+        const article = createArticle({
+            platform: ArticlePlatform.Matters,
+            displayInfo: createFollowingSource({ name: 'matters-author', handle: '12345' }),
+            authorship: {
+                id: 'id',
+                avatar: '',
+                userName: 'matters-user',
+                displayName: 'Matters Display',
+                info: { ethAddress: AUTHOR_ADDRESS },
+            },
+        });
+        const author = formatArticleFromFirefly(article).author;
+        expect(author.handle).toBe('matters-author');
+        expect(author.displayName).toBe('matters-author');
+        expect(author.info.ethAddress).toBe(AUTHOR_ADDRESS);
+    });
 });
