@@ -2,6 +2,7 @@ import { Source } from '@dimensiondev/enums';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { followingQueryKeys } from '#/helpers/followingQueryKeys.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import { type Post, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
@@ -156,5 +157,18 @@ describe('patchPostQueryData', () => {
 
         expect(detailPost?.hasMirrored).toBe(true);
         expect(feedPages?.pages[0].data[0].hasMirrored).toBe(true);
+    });
+
+    it('patches the following posts timeline', () => {
+        const key = followingQueryKeys.posts('scope-1', [Source.Twitter, Source.Farcaster]);
+        queryClient.setQueryData(key, { pages: [{ data: [createPost('target'), createPost('other')] }] });
+
+        patchPostQueryData(Source.Twitter, 'target', (draft) => {
+            draft.hasLiked = true;
+        });
+
+        const feedPages = queryClient.getQueryData<{ pages: Array<{ data: Post[] }> }>(key);
+        expect(feedPages?.pages[0].data[0].hasLiked).toBe(true);
+        expect(feedPages?.pages[0].data[1].hasLiked).toBeUndefined();
     });
 });

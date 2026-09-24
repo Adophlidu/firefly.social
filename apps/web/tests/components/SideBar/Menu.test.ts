@@ -7,12 +7,20 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { Menu } from '#/components/SideBar/Menu.js';
+import { CHAT_WHITELIST_UID_SET } from '#/constants/chatWhitelist.js';
 
 const { menuState } = vi.hoisted(() => ({
-    menuState: { isLogin: false, isLoginFirefly: false, mounted: true, profilesReady: true },
+    menuState: {
+        isLogin: false,
+        isLoginFirefly: false,
+        mounted: true,
+        profilesReady: true,
+        fireflyUID: undefined as string | undefined,
+    },
 }));
 
-const ACCOUNT_MENUS = ['Notifications', 'Bookmarks', 'Chat', 'Profile'];
+const ACCOUNT_MENUS = ['Notifications', 'Bookmarks', 'Profile'];
+const WHITELISTED_UID = CHAT_WHITELIST_UID_SET.values().next().value as string;
 
 function accountMenuItems() {
     return ACCOUNT_MENUS.map((name) => screen.getByText(name).closest('li'));
@@ -119,6 +127,10 @@ vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
     useIsLoginFirefly: () => menuState.isLoginFirefly,
 }));
 
+vi.mock('#/hooks/useCurrentFireflyAccountUID.js', () => ({
+    useCurrentFireflyAccountUID: () => menuState.fireflyUID,
+}));
+
 vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
     usePersistedProfilesReady: () => menuState.profilesReady,
 }));
@@ -141,6 +153,7 @@ afterEach(() => {
     menuState.isLoginFirefly = false;
     menuState.mounted = true;
     menuState.profilesReady = true;
+    menuState.fireflyUID = undefined;
 });
 
 describe('Menu', () => {
@@ -155,20 +168,31 @@ describe('Menu', () => {
         expect(screen.getByText('Settings')).toBeTruthy();
     });
 
-    test('shows notifications, bookmarks, chat, and profile after a social login', () => {
+    test('shows notifications, bookmarks, and profile after a social login', () => {
         menuState.isLogin = true;
 
         render(createElement(Menu));
 
-        expect(sessionOnlyAttributes()).toEqual([null, null, null, null]);
+        expect(screen.queryByText('Chat')).toBeNull();
+        expect(sessionOnlyAttributes()).toEqual([null, null, null]);
     });
 
-    test('shows notifications, bookmarks, chat, and profile after a Firefly login', () => {
+    test('shows notifications, bookmarks, and profile after a Firefly login', () => {
         menuState.isLoginFirefly = true;
 
         render(createElement(Menu));
 
-        expect(sessionOnlyAttributes()).toEqual([null, null, null, null]);
+        expect(screen.queryByText('Chat')).toBeNull();
+        expect(sessionOnlyAttributes()).toEqual([null, null, null]);
+    });
+
+    test('shows chat only for a whitelisted Firefly account', () => {
+        menuState.isLoginFirefly = true;
+        menuState.fireflyUID = WHITELISTED_UID;
+
+        render(createElement(Menu));
+
+        expect(screen.getByText('Chat').closest('li')?.getAttribute('data-session-only')).toBeNull();
     });
 
     test('reserves the account menus until the persisted profiles are ready', () => {
@@ -176,7 +200,7 @@ describe('Menu', () => {
 
         render(createElement(Menu));
 
-        expect(sessionOnlyAttributes()).toEqual(['', '', '', '']);
+        expect(sessionOnlyAttributes()).toEqual(['', '', '']);
     });
 
     test('keeps the reserved account menus inert so a stale session hint exposes no live links', () => {

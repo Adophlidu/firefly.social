@@ -29,7 +29,36 @@ const METHODS_BE_OVERRIDDEN = [
     'getBookmarks',
     'getPostsByProfileId',
     'getPostById',
+    'discoverPostsById',
+    'getMediaPostsByProfileId',
+    'getPostsQuoteOn',
 ] as const;
+
+function addLikeStatusToResult(result: unknown): unknown {
+    const session = twitterSessionHolder.session;
+    if (!session?.profileId) return result;
+
+    // add like status to `Promise<Post>`
+    if (result && typeof result === 'object' && !('data' in result)) {
+        return addLikeStatusToTweet(session.profileId, result as Post);
+    }
+
+    // add like status to `Promise<Pageable<Post, PageIndicator>>`
+    if (
+        result &&
+        typeof result === 'object' &&
+        'data' in result &&
+        Array.isArray(result.data) &&
+        result.data.length > 0
+    ) {
+        return {
+            ...result,
+            data: result.data.map((post: Post) => addLikeStatusToTweet(session.profileId, post)),
+        };
+    }
+
+    return result;
+}
 
 export function AddLikeStatusToTwitterPosts() {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
@@ -38,33 +67,10 @@ export function AddLikeStatusToTwitterPosts() {
                 const m = method as unknown as (
                     ...args: Parameters<Provider[typeof key]>
                 ) => ReturnType<Provider[typeof key]>;
-                return async (...args: Parameters<Provider[typeof key]>) => {
-                    const result = await m.call(target.prototype, ...args);
-
-                    const session = twitterSessionHolder.session;
-                    if (!session?.profileId) return result;
-
-                    // add like status to `Promise<Post>`
-                    if (result && typeof result === 'object' && !('data' in result)) {
-                        return addLikeStatusToTweet(session.profileId, result as Post);
-                    }
-
-                    // add like status to `Promise<Pageable<Post, PageIndicator>>`
-                    if (
-                        result &&
-                        typeof result === 'object' &&
-                        'data' in result &&
-                        Array.isArray(result.data) &&
-                        result.data.length > 0
-                    ) {
-                        return {
-                            ...result,
-                            data: result.data.map((post: Post) => addLikeStatusToTweet(session.profileId, post)),
-                        };
-                    }
-
-                    return result;
-                };
+                // Not `async`: a synchronous NotImplementedError must stay synchronous so the
+                // Twitter provider proxy can fall through to the next backend.
+                return (...args: Parameters<Provider[typeof key]>) =>
+                    Promise.resolve(m.call(target.prototype, ...args)).then(addLikeStatusToResult);
             });
         }
 

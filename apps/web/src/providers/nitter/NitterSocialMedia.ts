@@ -13,6 +13,7 @@ import { isServer } from '@tanstack/react-query';
 import { compact, last } from 'lodash-es';
 
 import { TweetUnavailableError } from '#/constants/error.js';
+import { AddLikeStatusToTwitterPosts } from '#/decorators/AddLikeStatusToTwitterPosts.js';
 import { SetQueryDataForPosts } from '#/decorators/SetQueryDataForPosts.js';
 import { Throw } from '#/decorators/Throw.js';
 import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
@@ -53,6 +54,7 @@ function whenNotV11Cursor(argIndex: number): (...args: unknown[]) => boolean {
     };
 }
 
+@AddLikeStatusToTwitterPosts()
 @SetQueryDataForPosts
 class NitterSocialMedia implements Provider {
     get type() {

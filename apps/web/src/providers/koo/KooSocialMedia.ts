@@ -10,6 +10,7 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
+import { AddLikeStatusToTwitterPosts } from '#/decorators/AddLikeStatusToTwitterPosts.js';
 import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
 import { patchPostClientToFirefly, patchPostsClientToFirefly } from '#/helpers/patchPostClientToFirefly.js';
 import { formatTwitterPostFromKoo } from '#/providers/koo/formatTwitterPostFromKoo.js';
@@ -32,6 +33,7 @@ import type {
     Provider,
 } from '#/providers/types/SocialMedia.js';
 
+@AddLikeStatusToTwitterPosts()
 class KooSocialMedia implements Provider {
     get type() {
         return SessionType.Twitter;
