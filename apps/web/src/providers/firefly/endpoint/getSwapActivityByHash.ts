@@ -2,6 +2,7 @@ import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyRe
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
+import { logger } from '#/libs/Logger.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { SwapActivityDetail } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
@@ -53,6 +54,13 @@ export async function getSwapActivityByHash(hash: string, chainId: number, optio
         // A stalled indexed read (warehouse outage) falls through to the realtime
         // lookup below instead of failing the whole detail.
         if (!isTimeoutError(error)) throw error;
+
+        logger.error(`[getSwapActivityByHash] Error fetching swap activity by hash: ${error}`, {
+            hash,
+            chainId,
+            isIntent,
+            waitForToken,
+        });
     }
 
     // fallback to realtime data if not found.
