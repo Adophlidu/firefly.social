@@ -51,11 +51,6 @@ export function isPageTearingDown(): boolean {
     return tearingDown;
 }
 
-/** Test-only: reset the module latch. */
-export function resetPageTearingDown(): void {
-    tearingDown = false;
-}
-
 let listenersInstalled = false;
 
 function latch(signal: PageLifecycleSignal): void {

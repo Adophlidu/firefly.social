@@ -13,7 +13,7 @@ interface FireflyResponse<T> {
 }
 
 /** An HTTP error carrying the response status (used to detect 401s). */
-export class HttpError extends Error {
+class HttpError extends Error {
     constructor(
         message: string,
         public status: number,

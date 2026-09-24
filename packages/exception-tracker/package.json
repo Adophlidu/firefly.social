@@ -45,12 +45,10 @@
         "access": "restricted"
     },
     "dependencies": {
-        "react": "19.2.8",
-        "react-use": "^17.6.1"
+        "react": "19.2.8"
     },
     "peerDependencies": {
-        "react": ">=18.0.0",
-        "react-use": ">=17.0.0"
+        "react": ">=18.0.0"
     },
     "devDependencies": {
         "@types/react": "^19.2.18",

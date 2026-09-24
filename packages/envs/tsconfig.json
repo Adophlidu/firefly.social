@@ -27,5 +27,5 @@
     },
     "include": ["src/**/*"],
     "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.spec.ts"],
-    "references": [{ "path": "../enums" }, { "path": "../utils" }]
+    "references": [{ "path": "../enums" }]
 }

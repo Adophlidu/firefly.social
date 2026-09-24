@@ -33,7 +33,7 @@ interface ProfileStore {
  * Format: `Firefly:<b64 body>:<parent>:<signature>:<isNew>:<payload>:<b64 jwt>`.
  * Only the body (segment 1) and JWT payload (segment 6) are needed here.
  */
-export function parseSessionString(raw: string): FireflySnapshot | null {
+function parseSessionString(raw: string): FireflySnapshot | null {
     const segments = raw.split(':');
     if (segments[0] !== SESSION_TYPE || !segments[1]) return null;
 

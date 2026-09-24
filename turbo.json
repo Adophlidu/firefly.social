@@ -1,6 +1,6 @@
 {
     "$schema": "https://turbo.build/schema.json",
-    "globalDependencies": ["**/.env.*local"],
+    "globalDependencies": ["**/.env.*local", "packages/tsdown.base.ts"],
     "globalPassThroughEnv": [
         "APPLE_CLIENT_ID",
         "APPLE_CLIENT_SECRET",

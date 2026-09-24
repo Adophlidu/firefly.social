@@ -1,17 +1,11 @@
 import { defineConfig } from 'tsdown';
 
+import { tsdownBase } from '../tsdown.base.ts';
+
 export default defineConfig({
+    ...tsdownBase,
     entry: ['src/index.ts'],
-    format: ['esm', 'cjs'],
-    fixedExtension: false,
-    dts: true,
-    clean: true,
-    sourcemap: true,
     deps: {
         neverBundle: ['lodash-es'],
     },
-    treeshake: true,
-    minify: false,
-    target: 'es2020',
-    outDir: 'dist',
 });
