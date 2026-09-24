@@ -41,8 +41,9 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
 
     const unifiedAPITypes = useMemo(() => {
         const tabUnifiedTypes = NOTIFICATION_TAB_UNIFIED_TYPES[tab];
-        // The Like checkbox covers every like variant: checking it requests them all.
-        if (types.includes(NotificationType.Reaction)) return tabUnifiedTypes;
+        // No checkbox checked means "all", like tips/schedule/social below; the Like
+        // checkbox also covers every like variant, requesting them all.
+        if (types.length === 0 || types.includes(NotificationType.Reaction)) return tabUnifiedTypes;
         return tabUnifiedTypes.filter((type) => types.includes(type));
     }, [tab, types]);
 

@@ -777,6 +777,9 @@ msgstr "Programado"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "Has reclamado {amount} {symbol} a tu <0>Firefly Wallet</0>."
 
+msgid "Rewards"
+msgstr "Recompensas"
+
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 

@@ -771,6 +771,9 @@ msgstr "예약됨"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol}이(가) <0>Firefly 지갑</0>으로 수령되었습니다."
 
+msgid "Rewards"
+msgstr "보상"
+
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
 

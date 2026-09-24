@@ -771,6 +771,9 @@ msgstr "已預約"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "您領取的 {amount} {symbol} 已發送至您的 <0>Firefly 錢包</0>。"
 
+msgid "Rewards"
+msgstr "獎勵"
+
 msgid "Get Tweet"
 msgstr "取得推文"
 

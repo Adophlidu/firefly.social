@@ -64,13 +64,19 @@ const SCHEDULE: NotificationTypeOption = {
     types: [NotificationType.Schedule],
 };
 
+const REWARD: NotificationTypeOption = {
+    type: NotificationType.PredictionReward,
+    text: <Trans>Rewards</Trans>,
+    types: [NotificationType.PredictionReward],
+};
+
 const TAB_MENU_ITEMS: Record<NotificationSettingsTab, NotificationTypeOption[]> = {
-    [Tab.All]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT, TIP, SCHEDULE],
-    [Tab.SystemAlerts]: [TIP, SCHEDULE],
+    [Tab.All]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT, TIP, SCHEDULE, REWARD],
+    [Tab.SystemAlerts]: [TIP, SCHEDULE, REWARD],
     [Tab.Mentions]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE],
     [Tab.Interactions]: [LIKE, REPOST_OR_QUOTE, FOLLOW, COLLECT],
     [Tab.Lens]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT],
-    [Tab.Farcaster]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT],
+    [Tab.Farcaster]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW],
 };
 
 export function NotificationSettings({ tab }: { tab: NotificationSettingsTab }) {

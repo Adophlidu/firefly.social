@@ -776,6 +776,9 @@ msgstr "Scheduled"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 
+msgid "Rewards"
+msgstr "Rewards"
+
 msgid "Get Tweet"
 msgstr "Get Tweet"
 

@@ -771,6 +771,9 @@ msgstr "已定时"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "你领取的 {amount} {symbol} 已转入你的 <0>Firefly 钱包</0>。"
 
+msgid "Rewards"
+msgstr "奖励"
+
 msgid "Get Tweet"
 msgstr "获取推文"
 

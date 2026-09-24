@@ -771,6 +771,9 @@ msgstr "予約済み"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol} を <0>Firefly ウォレット</0> に受け取りました。"
 
+msgid "Rewards"
+msgstr "報酬"
+
 msgid "Get Tweet"
 msgstr "ツイートを取得"
 

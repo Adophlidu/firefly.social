@@ -6,6 +6,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import type { PostActionExecuted } from '@lens-protocol/client';
 import { fetchNotifications } from '@lens-protocol/client/actions';
 import { compact, first, flatMap } from 'lodash-es';
 
@@ -155,7 +156,26 @@ export async function getLensNotifications(
         }
 
         if (isPostActionExecutedNotification(item)) {
-            return null;
+            // The future-proof union member carries no fields; keep the concrete executions.
+            const executions = item.actions.filter(
+                (action): action is Exclude<PostActionExecuted, { __typename: symbol }> =>
+                    typeof action.__typename === 'string',
+            );
+            if (!executions.length) return null;
+            if (executions.some((x) => isMutedLensAccount(x.executedBy))) return null;
+
+            const time = first(executions)?.executedAt;
+            const post = formatLensQuoteOrCommentV3(item.post);
+            if (!post) return null;
+
+            return {
+                source: Source.Lens,
+                notificationId: item.id,
+                type: NotificationType.Act,
+                actions: uniqProfiles(executions.map((x) => formatLensProfileV3(x.executedBy))),
+                post,
+                timestamp: time ? new Date(time).getTime() : undefined,
+            };
         }
 
         return null;
