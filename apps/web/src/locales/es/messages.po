@@ -4641,6 +4641,9 @@ msgstr "Quitar {selectedMarketDisplayName} de favoritos"
 msgid "Failed to switch chain"
 msgstr "Error al cambiar de cadena"
 
+msgid "Browse Firefly"
+msgstr "Explorar Firefly"
+
 msgid "Muted wallets"
 msgstr "Billeteras silenciadas"
 

@@ -4,6 +4,7 @@ import MaskRoundIcon from '@dimensiondev/assets/mask.round.svg';
 import SecurityIcon from '@dimensiondev/assets/security.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { FIREFLY_TELEGRAM_URL } from '@dimensiondev/constants/static';
+import { PageRoute } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 
 import { DocumentCard } from '#/app/[locale]/(settings)/components/DocumentCard.js';
@@ -26,12 +27,12 @@ export default function More() {
             <div className="flex w-full flex-col gap-4">
                 {[
                     {
-                        href: 'https://mask.notion.site/Privacy-Policy-2e903bb2220e4dcfb7c3e8fcbd983d2a',
+                        href: PageRoute.PrivacyPolicy,
                         title: <Trans>Privacy Policy</Trans>,
                         icon: <SecurityIcon width={24} height={24} />,
                     },
                     {
-                        href: 'https://mask.notion.site/Terms-of-Service-bd035d18f7814a79b9d4d7682d9d2d30',
+                        href: PageRoute.TermsOfService,
                         title: <Trans>Terms of Service</Trans>,
                         icon: <DocumentsIcon width={24} height={24} />,
                     },

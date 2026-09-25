@@ -4612,6 +4612,9 @@ msgstr "取消收藏{selectedMarketDisplayName}"
 msgid "Failed to switch chain"
 msgstr "切換鏈失敗"
 
+msgid "Browse Firefly"
+msgstr "瀏覽 Firefly"
+
 msgid "Muted wallets"
 msgstr "已隱藏錢包"
 

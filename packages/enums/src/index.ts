@@ -301,6 +301,8 @@ export enum PageRoute {
     FireflyHotpot = '/firefly-hotpot',
     PredictionCategory = '/predictions/category',
     Perpetuals = '/perpetuals',
+    PrivacyPolicy = '/privacy-policy',
+    TermsOfService = '/terms-of-service',
 }
 
 export enum HomeTab {

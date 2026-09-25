@@ -2,6 +2,7 @@
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { PageRoute } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
@@ -23,12 +24,14 @@ export function LinkCloud() {
         },
         {
             name: <Trans>Privacy Policy</Trans>,
-            link: 'https://mask.notion.site/Privacy-Policy-2e903bb2220e4dcfb7c3e8fcbd983d2a',
+            link: PageRoute.PrivacyPolicy,
+            self: true,
             visible: true,
         },
         {
             name: <Trans>Terms of Service</Trans>,
-            link: 'https://mask.notion.site/Terms-of-Service-bd035d18f7814a79b9d4d7682d9d2d30',
+            link: PageRoute.TermsOfService,
+            self: true,
             visible: true,
         },
         {

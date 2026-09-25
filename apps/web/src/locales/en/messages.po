@@ -4640,6 +4640,9 @@ msgstr "Remove {selectedMarketDisplayName} favorite"
 msgid "Failed to switch chain"
 msgstr "Failed to switch chain"
 
+msgid "Browse Firefly"
+msgstr "Browse Firefly"
+
 msgid "Muted wallets"
 msgstr "Muted wallets"
 

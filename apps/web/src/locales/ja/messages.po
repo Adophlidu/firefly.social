@@ -4612,6 +4612,9 @@ msgstr "{selectedMarketDisplayName}をお気に入りから削除"
 msgid "Failed to switch chain"
 msgstr "チェーンの切り替えに失敗しました"
 
+msgid "Browse Firefly"
+msgstr "Fireflyを見る"
+
 msgid "Muted wallets"
 msgstr "ミュートしたウォレット"
 
