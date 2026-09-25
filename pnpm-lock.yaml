@@ -1406,8 +1406,8 @@ importers:
         specifier: ^0.2.1
         version: 0.2.1
       '@next/bundle-analyzer':
-        specifier: 16.3.1
-        version: 16.3.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)
+        specifier: 16.3.5
+        version: 16.3.5(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       '@rollup/plugin-commonjs':
         specifier: ^25.0.8
         version: 25.0.8(rollup@4.62.5)
@@ -5469,8 +5469,8 @@ packages:
       '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
       '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
 
-  '@next/bundle-analyzer@16.3.1':
-    resolution: {integrity: sha512-/6XQeYPHM6jF1gTeJ82Mu6yXOHQIFVxzAn3DkPtHDp5v6SDXoCicBMTHloN+2h4WKFCQujSLCgLZHItJ3jN1uw==}
+  '@next/bundle-analyzer@16.3.5':
+    resolution: {integrity: sha512-EbKlv1DkII5+BGl8qweNtrX+7Ot+QOCsSpUve43W8XsOQz7am0T45pCdm6W3kbBwWtEbIEKNhAknje1gjXyyLw==}
 
   '@next/env@16.3.5':
     resolution: {integrity: sha512-NWEXVDMqoEo0ktmU6u0sE2Vg0LOcsD7NnOTJNo3/fEaTfsg+F1bMIxuDmQbda4e3yTIQwVdUREF2yIuMOusKtg==}
@@ -18672,7 +18672,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.3
     optional: true
 
-  '@next/bundle-analyzer@16.3.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)':
+  '@next/bundle-analyzer@16.3.5(bufferutil@4.1.0)(utf-8-validate@6.0.6)':
     dependencies:
       webpack-bundle-analyzer: 4.10.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     transitivePeerDependencies:
@@ -31285,7 +31285,7 @@ time:
   '@masknet/config@0.2.1': '2023-11-07T04:28:24.916Z'
   '@masknet/eslint-plugin@0.5.5': '2026-08-12T08:38:36.983Z'
   '@napi-rs/image@1.7.0': '2023-09-27T03:49:48.940Z'
-  '@next/bundle-analyzer@16.3.1': '2026-08-13T22:34:26.318Z'
+  '@next/bundle-analyzer@16.3.5': '2026-09-11T17:15:39.128Z'
   '@next/eslint-plugin-next@16.2.12': '2026-07-25T20:44:15.537Z'
   '@next/third-parties@16.3.1': '2026-08-13T22:35:57.613Z'
   '@nktkas/hyperliquid@0.32.2': '2026-03-27T03:18:32.475Z'
