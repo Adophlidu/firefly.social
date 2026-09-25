@@ -180,7 +180,7 @@
         "emoji-picker-react": "^4.19.4",
         "framer-motion": "^12.38.0",
         "highlight.js": "^11.11.1",
-        "hls.js": "^1.6.16",
+        "hls.js": "^1.6.19",
         "lodash-es": "^4.17.23",
         "micromark-core-commonmark": "^2.0.3",
         "micromark-util-character": "^2.1.1",

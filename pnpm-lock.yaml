@@ -1231,8 +1231,8 @@ importers:
         specifier: ^6.2.0
         version: 6.2.0
       hls.js:
-        specifier: ^1.6.16
-        version: 1.6.16
+        specifier: ^1.6.19
+        version: 1.6.19
       hono:
         specifier: ^4.13.7
         version: 4.13.7
@@ -1885,8 +1885,8 @@ importers:
         specifier: ^11.11.1
         version: 11.12.0
       hls.js:
-        specifier: ^1.6.16
-        version: 1.6.16
+        specifier: ^1.6.19
+        version: 1.6.19
       lodash-es:
         specifier: 4.18.1
         version: 4.18.1
@@ -11594,8 +11594,8 @@ packages:
     resolution: {integrity: sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==}
     engines: {node: '>=12.0.0'}
 
-  hls.js@1.6.16:
-    resolution: {integrity: sha512-VSIRpLfRwlAAdGL4wiTucx2ScRipo0ed1FBatWkyt832jC4CReKstga6yIhYVwGu9LOBjuX9wzmRMeQdBJtzEA==}
+  hls.js@1.6.19:
+    resolution: {integrity: sha512-A//aZeaAgM5rgUCbTURD4gkfyw5Uag2/4Jky7CfDOukL/DN+P5DjbgK2BYteyP3/KnCkPfkGVkbLxQG2T0AbUQ==}
 
   hmac-drbg@1.0.1:
     resolution: {integrity: sha512-Tti3gMqLdZfhOQY1Mzf/AanLiqh1WTiJgEj26ZuYQ9fbkLomzGchCws4FyrSd4VkpBfiNhaE1On+lOz894jvXg==}
@@ -26629,7 +26629,7 @@ snapshots:
 
   highlight.js@11.12.0: {}
 
-  hls.js@1.6.16: {}
+  hls.js@1.6.19: {}
 
   hmac-drbg@1.0.1:
     dependencies:
@@ -31387,7 +31387,7 @@ time:
   framer-motion@12.40.0: '2026-05-21T12:00:04.711Z'
   franc-min@6.2.0: '2024-01-11T13:33:46.729Z'
   highlight.js@11.12.0: '2026-08-12T04:06:58.019Z'
-  hls.js@1.6.16: '2026-04-13T16:54:04.647Z'
+  hls.js@1.6.19: '2026-08-19T00:51:17.226Z'
   hono@4.13.7: '2026-09-04T19:18:07.204Z'
   image-size@2.0.2: '2025-04-02T14:22:29.940Z'
   immer@10.2.0: '2025-10-25T11:31:04.713Z'
