@@ -712,15 +712,15 @@ Packages with Single Version
  @napi-rs/magic-string-win32-ia32-msvc@0.3.4
  @napi-rs/magic-string-win32-x64-msvc@0.3.4
 *@next/bundle-analyzer@16.3.1
- @next/env@16.3.3
- @next/swc-darwin-arm64@16.3.3
- @next/swc-darwin-x64@16.3.3
- @next/swc-linux-arm64-gnu@16.3.3
- @next/swc-linux-arm64-musl@16.3.3
- @next/swc-linux-x64-gnu@16.3.3
- @next/swc-linux-x64-musl@16.3.3
- @next/swc-win32-arm64-msvc@16.3.3
- @next/swc-win32-x64-msvc@16.3.3
+ @next/env@16.3.5
+ @next/swc-darwin-arm64@16.3.5
+ @next/swc-darwin-x64@16.3.5
+ @next/swc-linux-arm64-gnu@16.3.5
+ @next/swc-linux-arm64-musl@16.3.5
+ @next/swc-linux-x64-gnu@16.3.5
+ @next/swc-linux-x64-musl@16.3.5
+ @next/swc-win32-arm64-msvc@16.3.5
+ @next/swc-win32-x64-msvc@16.3.5
 *@next/third-parties@16.3.1
 *@nktkas/hyperliquid@0.32.2
  @nktkas/rews@2.1.2
@@ -1742,7 +1742,7 @@ Packages with Single Version
  napi-postinstall@0.3.4
  natural-compare@1.4.0
  neo-async@2.6.2
-*next@16.3.3
+*next@16.3.5
 *next-auth@4.24.15
  no-case@3.0.4
  node-exports-info@1.6.0
