@@ -40,7 +40,7 @@ function BetEventPage() {
     );
 }
 
-function BetEventError({ error, reset }: { error: Error; reset?: () => void }) {
+function BetEventError({ error, reset }: { error: unknown; reset?: () => void }) {
     if (error instanceof MarketNotFoundError) {
         return <BetEventNotFound />;
     }

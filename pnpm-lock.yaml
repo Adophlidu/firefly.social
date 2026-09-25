@@ -756,8 +756,8 @@ importers:
         specifier: 5.85.9
         version: 5.85.9(react@19.2.8)
       '@tanstack/react-router':
-        specifier: ^1.170.18
-        version: 1.170.18(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^1.170.38
+        version: 1.170.38(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@tanstack/react-start':
         specifier: ^1.168.56
         version: 1.168.56(crossws@0.4.6(srvx@0.10.1))(esbuild@0.28.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(rolldown@1.2.7)(rollup@4.62.5)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28))
@@ -811,7 +811,7 @@ importers:
         version: 3.0.1-alpha.2(@emnapi/core@1.10.0)(@emnapi/runtime@2.0.0-alpha.3)(@upstash/redis@1.38.1)(@vercel/kv@1.0.1)(chokidar@5.0.0)(idb-keyval@6.2.5)(lru-cache@11.5.1)(rolldown@1.2.7)(rollup@4.62.5)(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))
       nuqs:
         specifier: ^2.8.9
-        version: 2.8.9(@tanstack/react-router@1.170.18(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(next@16.3.5(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
+        version: 2.8.9(@tanstack/react-router@1.170.38(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(next@16.3.5(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       punycode:
         specifier: ^2.3.1
         version: 2.3.1
@@ -28116,6 +28116,14 @@ snapshots:
       '@tanstack/react-router': 1.170.18(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       next: 16.3.5(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
 
+  nuqs@2.8.9(@tanstack/react-router@1.170.38(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(next@16.3.5(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8):
+    dependencies:
+      '@standard-schema/spec': 1.0.0
+      react: 19.2.8
+    optionalDependencies:
+      '@tanstack/react-router': 1.170.38(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      next: 16.3.5(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+
   oauth@0.9.15: {}
 
   object-assign@4.1.1: {}
@@ -31313,6 +31321,7 @@ time:
   '@tanstack/react-query@5.85.9': '2025-09-02T12:17:26.050Z'
   '@tanstack/react-ranger@0.0.5': '2025-12-06T12:17:28.691Z'
   '@tanstack/react-router@1.170.18': '2026-07-13T21:35:09.791Z'
+  '@tanstack/react-router@1.170.38': '2026-09-16T21:57:42.189Z'
   '@tanstack/react-start@1.168.56': '2026-09-16T21:53:27.710Z'
   '@tanstack/router-plugin@1.168.23': '2026-07-19T14:33:37.429Z'
   '@testing-library/react@16.3.3': '2026-08-27T17:41:18.735Z'
