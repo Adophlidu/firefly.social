@@ -87,7 +87,7 @@
         "@tanstack/react-ranger": "^0.0.5",
         "@tanstack/react-router": "^1.170.18",
         "@tippyjs/react": "^4.2.6",
-        "@upstash/redis": "^1.38.1",
+        "@upstash/redis": "^1.38.4",
         "@vercel/analytics": "^2",
         "@vercel/speed-insights": "^2",
         "@wagmi/core": "^3.6.5",
