@@ -61,7 +61,7 @@
         "@solana/web3.js": "1.98.4",
         "@tanstack/react-query": "5.85.9",
         "@tanstack/react-router": "^1.170.18",
-        "@tanstack/react-start": "^1.168.34",
+        "@tanstack/react-start": "^1.168.56",
         "@vercel/analytics": "^2",
         "@vercel/speed-insights": "^2",
         "@wagmi/core": "^3.6.5",

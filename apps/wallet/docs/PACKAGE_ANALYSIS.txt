@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/wallet
 
 Total packages: 2105
-Packages with multiple versions: 291
+Packages with multiple versions: 315
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -13,12 +13,11 @@ Legend:
 Packages with Multiple Versions
 --------------------------------
  @atproto/syntax@0.4.3,0.5.4
- @babel/code-frame@7.27.1,7.29.7
  @babel/generator@7.29.8,8.0.0-rc.3
  @babel/helper-string-parser@7.29.7,8.0.0
  @babel/helper-validator-identifier@7.29.7,8.0.0-rc.3,8.0.4
- @babel/parser@7.29.8,8.0.0-rc.3,8.0.4
- @babel/types@7.29.7,7.29.8,8.0.0-rc.3,8.0.4
+ @babel/parser@7.29.8,8.0.0-rc.3,8.0.5
+ @babel/types@7.29.7,7.29.8,8.0.0-rc.3,8.0.5
 *@dimensiondev/perps-react@1.2.7,1.3.3
  @emnapi/core@1.10.0,1.11.2,1.11.3
  @emnapi/runtime@1.10.0,1.11.2,1.11.3,2.0.0-alpha.3
@@ -157,7 +156,15 @@ Packages with Multiple Versions
  @solana/transaction-messages@4.0.0,5.5.1
  @solana/transactions@4.0.0,5.5.1
  @standard-schema/spec@1.0.0,1.1.0
- @tybys/wasm-util@0.10.2,0.10.3
+ @tanstack/history@1.162.0,1.162.4
+*@tanstack/react-router@1.170.18,1.170.38
+ @tanstack/react-store@0.11.1,0.9.3
+ @tanstack/router-core@1.171.15,1.171.32
+ @tanstack/router-generator@1.167.21,1.167.38
+ @tanstack/router-plugin@1.168.23,1.168.40
+ @tanstack/router-utils@1.162.2,1.162.3
+ @tanstack/store@0.11.1,0.9.3
+ @tybys/wasm-util@0.10.2,0.10.3,0.10.4
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
  @upstash/redis@1.25.1,1.38.1
@@ -171,6 +178,7 @@ Packages with Multiple Versions
  ajv@6.15.0,8.20.0
  ansi-regex@5.0.1,6.2.2
  ansi-styles@4.3.0,5.2.0,6.2.3
+ ansis@4.3.1,4.4.0
  aria-query@5.3.0,5.3.2
  babel-plugin-polyfill-corejs3@0.13.0,0.14.2
  balanced-match@1.0.2,4.0.4
@@ -218,7 +226,6 @@ Packages with Multiple Versions
  estraverse@4.3.0,5.3.0
  estree-walker@2.0.2,3.0.3
  eventemitter3@4.0.7,5.0.1,5.0.4
- exsolve@1.0.8,1.1.1
  fast-glob@3.3.1,3.3.3
  find-up@4.1.0,5.0.0
  fsevents@2.3.2,2.3.3
@@ -237,11 +244,24 @@ Packages with Multiple Versions
  is-docker@2.2.1,3.0.0
  is-wsl@2.2.0,3.1.1
  isarray@1.0.0,2.0.5
+ isbot@5.1.42,5.2.2
  jest-worker@26.6.2,27.5.1
  jiti@1.21.7,2.7.0
  jose@4.15.9,6.2.7
  json-schema-traverse@0.4.1,1.0.0
  json5@1.0.2,2.2.3
+ lightningcss@1.32.0,1.33.0
+ lightningcss-android-arm64@1.32.0,1.33.0
+ lightningcss-darwin-arm64@1.32.0,1.33.0
+ lightningcss-darwin-x64@1.32.0,1.33.0
+ lightningcss-freebsd-x64@1.32.0,1.33.0
+ lightningcss-linux-arm-gnueabihf@1.32.0,1.33.0
+ lightningcss-linux-arm64-gnu@1.32.0,1.33.0
+ lightningcss-linux-arm64-musl@1.32.0,1.33.0
+ lightningcss-linux-x64-gnu@1.32.0,1.33.0
+ lightningcss-linux-x64-musl@1.32.0,1.33.0
+ lightningcss-win32-arm64-msvc@1.32.0,1.33.0
+ lightningcss-win32-x64-msvc@1.32.0,1.33.0
  locate-path@5.0.0,6.0.0
  lru-cache@11.5.1,5.1.1,6.0.0
  mdn-data@2.0.14,2.0.28,2.27.1
@@ -260,6 +280,7 @@ Packages with Multiple Versions
  pako@0.2.9,1.0.11,2.1.0
  picomatch@4.0.4,4.0.5,4.0.7
 *postcss@8.5.26,8.5.28
+*prettier@3.8.5,3.9.7
  pretty-format@27.5.1,29.7.0,3.8.0
 *punycode@1.4.1,2.3.1
  react-is@16.13.1,17.0.2,18.3.1
@@ -272,6 +293,8 @@ Packages with Multiple Versions
  rou3@0.8.1,0.9.2
  safe-buffer@5.1.2,5.2.1
  semver@6.3.1,7.7.2,7.8.4,7.8.5
+ seroval@1.5.4,1.6.7
+ seroval-plugins@1.5.4,1.6.7
  source-map@0.5.6,0.6.1,0.7.6
  srvx@0.10.1,0.11.16,0.11.22,1.0.3
  string_decoder@1.1.1,1.3.0
@@ -288,6 +311,7 @@ Packages with Multiple Versions
 *typescript@6.0.3,7.0.2
  undici@7.29.0,7.29.1
  undici-types@6.21.0,7.29.0
+ unplugin@3.0.0,3.4.0
  unstorage@1.17.5,2.0.0-alpha.10,2.0.0-alpha.7
  uuid@11.1.1,14.0.0,8.3.2,9.0.1
 *viem@2.52.2,2.56.3
@@ -301,7 +325,7 @@ Packages with Multiple Versions
  yaml@1.10.3,2.9.0
  yargs@15.4.1,17.7.2,18.0.0
  yargs-parser@18.1.3,21.1.1,22.0.0
-*zod@3.22.4,3.25.76,4.4.3
+*zod@3.22.4,3.25.76,4.4.3,4.6.5
  zustand@5.0.0,5.0.14,5.0.15,5.0.3
 
 Packages with Single Version
@@ -363,6 +387,7 @@ Packages with Single Version
  @aws-sdk/util-user-agent-browser@3.654.0
  @aws-sdk/util-user-agent-node@3.654.0
  @aws-sdk/xml-builder@3.654.0
+ @babel/code-frame@7.29.7
  @babel/compat-data@7.29.7
  @babel/core@7.29.7
  @babel/helper-annotate-as-pure@7.29.7
@@ -992,29 +1017,21 @@ Packages with Single Version
  @tailwindcss/oxide-win32-arm64-msvc@4.3.3
  @tailwindcss/oxide-win32-x64-msvc@4.3.3
  @tailwindcss/postcss@4.3.3
- @tanstack/history@1.162.0
  @tanstack/query-core@5.85.9
  @tanstack/ranger@0.0.4
 *@tanstack/react-query@5.85.9
  @tanstack/react-query-next-experimental@5.85.9
  @tanstack/react-ranger@0.0.5
-*@tanstack/react-router@1.170.18
-*@tanstack/react-start@1.168.34
- @tanstack/react-start-client@1.168.16
- @tanstack/react-start-rsc@0.1.33
- @tanstack/react-start-server@1.167.22
- @tanstack/react-store@0.9.3
+*@tanstack/react-start@1.168.56
+ @tanstack/react-start-client@1.168.36
+ @tanstack/react-start-rsc@0.1.55
+ @tanstack/react-start-server@1.167.43
  @tanstack/react-virtual@3.14.2
- @tanstack/router-core@1.171.15
- @tanstack/router-generator@1.167.21
- @tanstack/router-plugin@1.168.23
- @tanstack/router-utils@1.162.2
- @tanstack/start-client-core@1.170.14
+ @tanstack/start-client-core@1.170.32
  @tanstack/start-fn-stubs@1.162.0
- @tanstack/start-plugin-core@1.171.25
- @tanstack/start-server-core@1.169.17
- @tanstack/start-storage-context@1.167.17
- @tanstack/store@0.9.3
+ @tanstack/start-plugin-core@1.171.46
+ @tanstack/start-server-core@1.169.37
+ @tanstack/start-storage-context@1.167.34
  @tanstack/virtual-core@3.17.0
  @tanstack/virtual-file-routes@1.162.0
  @testing-library/dom@10.4.1
@@ -1198,7 +1215,6 @@ Packages with Single Version
  ai@7.0.64
  ajv-formats@2.1.1
  ajv-keywords@5.1.0
- ansis@4.3.1
  any-promise@1.3.0
  anymatch@3.1.3
  archy@1.0.0
@@ -1425,6 +1441,7 @@ Packages with Single Version
  eventsource-parser@3.1.1
  evp_bytestokey@1.0.3
  expect-type@1.4.0
+ exsolve@1.1.1
  extend@3.0.2
  eyes@0.1.8
  fast-deep-equal@3.1.3
@@ -1575,7 +1592,6 @@ Packages with Single Version
  is-weakmap@2.0.2
  is-weakref@1.1.1
  is-weakset@2.0.4
- isbot@5.1.42
  isexe@2.0.0
  iso-datestring-validator@2.2.2
  isomorphic-timers-promises@1.0.1
@@ -1624,18 +1640,6 @@ Packages with Single Version
  lexical@0.18.0
  lib0@0.2.117
  lie@3.1.1
- lightningcss@1.32.0
- lightningcss-android-arm64@1.32.0
- lightningcss-darwin-arm64@1.32.0
- lightningcss-darwin-x64@1.32.0
- lightningcss-freebsd-x64@1.32.0
- lightningcss-linux-arm-gnueabihf@1.32.0
- lightningcss-linux-arm64-gnu@1.32.0
- lightningcss-linux-arm64-musl@1.32.0
- lightningcss-linux-x64-gnu@1.32.0
- lightningcss-linux-x64-musl@1.32.0
- lightningcss-win32-arm64-msvc@1.32.0
- lightningcss-win32-x64-msvc@1.32.0
  lilconfig@3.1.3
  linebreak@1.1.0
  lines-and-columns@1.2.4
@@ -1825,7 +1829,6 @@ Packages with Single Version
  preact@10.29.8
  preact-render-to-string@5.2.6
  prelude-ls@1.2.1
-*prettier@3.8.5
 *prettier-plugin-tailwindcss@0.8.1
  prismjs@1.30.0
  process@0.11.10
@@ -1919,8 +1922,6 @@ Packages with Single Version
  schema-utils@4.3.3
  screenfull@5.2.0
  serialize-javascript@7.0.5
- seroval@1.5.4
- seroval-plugins@1.5.4
  server-only@0.0.1
  set-blocking@2.0.0
  set-function-length@1.2.2
@@ -2055,7 +2056,6 @@ Packages with Single Version
  unist-util-stringify-position@4.0.0
  unist-util-visit@5.1.0
  unist-util-visit-parents@6.0.2
- unplugin@3.0.0
  unrs-resolver@1.12.2
  unrun@0.2.39
  unstated-next@1.1.0
