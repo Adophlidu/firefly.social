@@ -135,7 +135,7 @@
         "thread-stream": "^3.1.0",
         "tlds": "1.261.0",
         "twemoji-parser": "^14.0.0",
-        "twitter-api-v2": "^1.28.0",
+        "twitter-api-v2": "^1.29.1",
         "unstated-next": "^1.1.0",
         "urlcat": "^3.1.0",
         "vfile": "^6.0.3",

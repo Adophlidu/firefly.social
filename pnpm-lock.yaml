@@ -1318,8 +1318,8 @@ importers:
         specifier: ^14.0.0
         version: 14.0.0
       twitter-api-v2:
-        specifier: ^1.28.0
-        version: 1.29.0
+        specifier: ^1.29.1
+        version: 1.29.1
       unstated-next:
         specifier: ^1.1.0
         version: 1.1.0
@@ -14531,8 +14531,8 @@ packages:
   twemoji-parser@14.0.0:
     resolution: {integrity: sha512-9DUOTGLOWs0pFWnh1p6NF+C3CkQ96PWmEFwhOVmT3WbecRC+68AIqpsnJXygfkFcp4aXbOp8Dwbhh/HQgvoRxA==}
 
-  twitter-api-v2@1.29.0:
-    resolution: {integrity: sha512-v473q5bwme4N+DWSg6qY+JCvfg1nSJRWwui3HUALafxfqCvVkKiYmS/5x/pVeJwTmyeBxexMbzHwnzrH4h6oYQ==}
+  twitter-api-v2@1.29.1:
+    resolution: {integrity: sha512-l5U8aP6woe+gv0RViz/YA0YEG/NRtqkO1iXWqxNfrn3MSc2V85u6w44oNDBWhy8zVV9r36SJv/uXNmnfni8Uxw==}
 
   twitter-text@3.1.0:
     resolution: {integrity: sha512-nulfUi3FN6z0LUjYipJid+eiwXvOLb8Ass7Jy/6zsXmZK3URte043m8fL3FyDzrK+WLpyqhHuR/TcARTN/iuGQ==}
@@ -30177,7 +30177,7 @@ snapshots:
 
   twemoji-parser@14.0.0: {}
 
-  twitter-api-v2@1.29.0: {}
+  twitter-api-v2@1.29.1: {}
 
   twitter-text@3.1.0(patch_hash=616c409d3f80f8a448c7cf566e8b2e21a87bda3a6de84c491944754bafaf4ade):
     dependencies:
@@ -31456,7 +31456,7 @@ time:
   tsdown@0.21.10: '2026-04-22T15:56:09.847Z'
   turbo@2.9.18: '2026-06-10T23:18:18.525Z'
   twemoji-parser@14.0.0: '2022-03-11T07:32:07.545Z'
-  twitter-api-v2@1.29.0: '2026-01-13T18:52:59.599Z'
+  twitter-api-v2@1.29.1: '2026-08-04T19:55:17.988Z'
   twitter-text@3.1.0: '2020-03-31T18:30:37.518Z'
   typescript@7.0.2: '2026-07-08T15:55:18.431Z'
   unified@11.0.5: '2024-06-19T12:33:43.464Z'

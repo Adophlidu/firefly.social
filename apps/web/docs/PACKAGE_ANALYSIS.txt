@@ -2026,7 +2026,7 @@ Packages with Single Version
  tsdown@0.21.10
  tty-browserify@0.0.1
 *turbo@2.9.18
-*twitter-api-v2@1.29.0
+*twitter-api-v2@1.29.1
 *twitter-text@3.1.0
  type-check@0.4.0
  type-fest@4.41.0
