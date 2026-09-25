@@ -24,7 +24,7 @@
         "@aws-sdk/lib-storage": "3.658.1",
         "@dimensiondev/workers-shared": "workspace:*",
         "@hono/zod-validator": "^0.7.6",
-        "hono": "^4.13.7",
+        "hono": "^4.13.8",
         "zod": "^4.0.17"
     },
     "devDependencies": {
