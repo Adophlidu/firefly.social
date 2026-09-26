@@ -24,7 +24,7 @@
         "@dimensiondev/workers-shared": "workspace:*",
         "@hono/zod-validator": "^0.7.6",
         "hono": "^4.13.8",
-        "image-size": "^2.0.2",
+        "image-size": "^2.0.4",
         "zod": "^4.0.17"
     },
     "devDependencies": {

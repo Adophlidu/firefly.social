@@ -1524,7 +1524,7 @@ Packages with Single Version
  hyphenate-style-name@1.1.0
  idb@7.1.1
  ieee754@1.2.1
- image-size@2.0.2
+ image-size@2.0.4
  immediate@3.0.6
 *immer@10.2.0
  import-fresh@3.3.1

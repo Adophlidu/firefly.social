@@ -2556,8 +2556,8 @@ importers:
         specifier: ^4.13.8
         version: 4.13.8
       image-size:
-        specifier: ^2.0.2
-        version: 2.0.2
+        specifier: ^2.0.4
+        version: 2.0.4
       zod:
         specifier: ^4.0.17
         version: 4.4.3
@@ -11604,9 +11604,9 @@ packages:
     resolution: {integrity: sha512-BAg6QkE8W+TuQLrrw0Ugr7HegXduRuuj8/ti2kSOc+jz1dmx8/WNcjr6XGnq5YpDWxFwwaavqD0+jIUOKelTsw==}
     engines: {node: '>= 4'}
 
-  image-size@2.0.2:
-    resolution: {integrity: sha512-IRqXKlaXwgSMAMtpNzZa1ZAe8m+Sa1770Dhk8VkSsP9LS+iHD62Zd8FQKs8fbPiagBE7BzoFX23cxFnwshpV6w==}
-    engines: {node: '>=16.x'}
+  image-size@2.0.4:
+    resolution: {integrity: sha512-QRUkFFsRV/6fuESxb9Vkq+a0LkSrgKXuc2NEqfikiXxxN/G3tjWt5EVUlMaImRBZRZK/jRBEbYvpPYZL8t08Zw==}
+    engines: {node: '>=18'}
     hasBin: true
 
   immediate@3.0.6:
@@ -26551,7 +26551,7 @@ snapshots:
 
   ignore@7.0.6: {}
 
-  image-size@2.0.2: {}
+  image-size@2.0.4: {}
 
   immediate@3.0.6: {}
 
@@ -31205,7 +31205,7 @@ time:
   highlight.js@11.12.0: '2026-08-12T04:06:58.019Z'
   hls.js@1.6.19: '2026-08-19T00:51:17.226Z'
   hono@4.13.8: '2026-09-15T07:31:34.010Z'
-  image-size@2.0.2: '2025-04-02T14:22:29.940Z'
+  image-size@2.0.4: '2026-09-14T16:38:44.378Z'
   immer@10.2.0: '2025-10-25T11:31:04.713Z'
   jotai-effect@2.3.1: '2026-05-13T18:51:15.911Z'
   jotai-tanstack-query@0.11.0: '2025-08-01T02:55:49.826Z'
