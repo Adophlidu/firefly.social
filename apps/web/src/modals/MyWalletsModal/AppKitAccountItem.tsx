@@ -34,6 +34,7 @@ const IconMap: Record<ChainNamespace, FunctionComponent<SVGAttributes<SVGElement
     ton: WalletIcon,
     stacks: WalletIcon,
     tron: WalletIcon,
+    stellar: WalletIcon,
 };
 
 export function AppKitAccountItem({

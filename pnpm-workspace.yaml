@@ -18,7 +18,7 @@ overrides:
     '@lingui/core': 5.9.5
     '@lingui/react': 5.9.5
     '@noble/curves': 1.9.2
-    '@reown/appkit': 1.8.23
+    '@reown/appkit': 1.8.24
     '@solana/wallet-adapter-base': 0.9.27
     '@solana/web3.js': 1.98.4
     '@tanstack/react-query-next-experimental': 5.85.9
@@ -85,7 +85,7 @@ peerDependencyRules:
         react: 19.2.8
 
 packageExtensions:
-    '@reown/appkit-utils@1.8.23':
+    '@reown/appkit-utils@1.8.24':
         dependencies:
             '@solana/web3.js': 1.98.4
 

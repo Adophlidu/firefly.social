@@ -14,6 +14,7 @@ export const resolveAppKitNetworkName = createLookupTableResolver<ChainNamespace
         ton: 'Ton',
         stacks: 'Stacks',
         tron: 'Tron',
+        stellar: 'Stellar',
     },
     (namespace: ChainNamespace) => {
         safeUnreachable(namespace as never);
