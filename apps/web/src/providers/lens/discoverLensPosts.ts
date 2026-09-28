@@ -9,6 +9,7 @@ import { PostType } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 import { compact } from 'lodash-es';
 
+import { createLensQualityFilter } from '#/providers/lens/createLensQualityFilter.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
@@ -25,10 +26,9 @@ export async function discoverLensPosts(
             cursor: ensureCursor(indicator),
             pageSize: indicator?.size && indicator.size <= 10 ? PageSize.Ten : PageSize.Fifty,
             // Align with iOS discover feed: only root posts + quotes from
-            // accounts with a Lens account score of at least 9000, which
-            // filters out low-quality/spam content from the discover stream.
+            // accounts that pass the shared quality filter.
             filter: {
-                accountScore: { atLeast: 9000 },
+                ...createLensQualityFilter(),
                 postTypes: [PostType.Root, PostType.Quote],
             },
         }),

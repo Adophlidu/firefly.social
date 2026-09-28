@@ -1,6 +1,7 @@
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { LENS_MIN_ACCOUNT_SCORE } from '#/providers/lens/createLensQualityFilter.js';
 import { PageSize } from '#/providers/lens/lensEnums.js';
 
 const { fetchPosts, getLensClient } = vi.hoisted(() => ({ fetchPosts: vi.fn(), getLensClient: vi.fn(() => ({})) }));
@@ -28,6 +29,17 @@ describe('discoverLensPosts', () => {
         expect(fetchPosts).toHaveBeenCalledWith(
             {},
             expect.objectContaining({ cursor: undefined, pageSize: PageSize.Ten }),
+        );
+    });
+
+    test('applies the shared account score filter', async () => {
+        await discoverLensPosts(createIndicator(undefined, '', 10));
+
+        expect(fetchPosts).toHaveBeenCalledWith(
+            {},
+            expect.objectContaining({
+                filter: expect.objectContaining({ accountScore: { atLeast: LENS_MIN_ACCOUNT_SCORE } }),
+            }),
         );
     });
 

@@ -7,6 +7,7 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { fetchPosts } from '@lens-protocol/client/actions';
 
+import { createLensQualityFilter } from '#/providers/lens/createLensQualityFilter.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
@@ -24,6 +25,7 @@ export async function searchLensPosts(q: string, indicator?: PageIndicator): Pro
             cursor: ensureCursor(indicator),
             pageSize: resolveLensPageSize(indicator?.size),
             filter: {
+                ...createLensQualityFilter(),
                 metadata: null,
                 searchQuery: q,
             },
