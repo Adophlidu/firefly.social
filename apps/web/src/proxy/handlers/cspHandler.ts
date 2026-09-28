@@ -182,6 +182,7 @@ function buildCSP(): string {
         'https://appleid.apple.com',
         'https://accounts.google.com',
         'https://api.twitter.com',
+        'https://api.x.com',
         'https://twitter.com',
         'https://x.com',
     ];

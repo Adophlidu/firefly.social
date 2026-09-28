@@ -13,6 +13,13 @@ const providers: Provider[] = [
         id: 'twitter',
         clientId: envs.internal.TWITTER_CLIENT_ID,
         clientSecret: envs.internal.TWITTER_CLIENT_SECRET,
+        // next-auth 4.x still points its OAuth 1.0a Twitter provider at api.twitter.com,
+        // which X answers with a 301 to api.x.com on every step. Point at api.x.com
+        // directly so the sign-in redirect skips that hop.
+        authorization: 'https://api.x.com/oauth/authenticate',
+        requestTokenUrl: 'https://api.x.com/oauth/request_token',
+        accessTokenUrl: 'https://api.x.com/oauth/access_token',
+        profileUrl: 'https://api.x.com/1.1/account/verify_credentials.json?include_email=true',
     }),
     AppleProvider({
         clientId: envs.internal.APPLE_CLIENT_ID,
