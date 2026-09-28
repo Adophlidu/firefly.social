@@ -34,16 +34,18 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
             {/* Kept above <Providers> and {children} so an unauthorized throw bubbles
                 straight to app/global-error.tsx, past every segment-level error.tsx. */}
             <SessionUnauthorizedBoundaryTrigger />
-            <Providers locale={locale}>
-                <HomeSessionCoordinator>
-                    <div className="relative z-10">
-                        <RouteProgressBar
-                            height="2px"
-                            color="var(--color-firefly-brand)"
-                            options={{ showSpinner: false }}
-                            shallowRouting
-                            disableDifferentOrigin
-                        >
+            {/* Wraps <Providers> so trees portaled from providers (e.g. snackbar content from
+                SnackbarProvider) can still call the progress-aware `useRouter`. */}
+            <RouteProgressBar
+                height="2px"
+                color="var(--color-firefly-brand)"
+                options={{ showSpinner: false }}
+                shallowRouting
+                disableDifferentOrigin
+            >
+                <Providers locale={locale}>
+                    <HomeSessionCoordinator>
+                        <div className="relative z-10">
                             {children}
 
                             {/* Overlay trees loaded via next/dynamic, isolated in their own boundary:
@@ -54,11 +56,11 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                             </SilentErrorBoundary>
                             <DirectMessagePanelHost />
                             <AppServices />
-                        </RouteProgressBar>
-                    </div>
-                    <AppWalletService />
-                </HomeSessionCoordinator>
-            </Providers>
+                        </div>
+                        <AppWalletService />
+                    </HomeSessionCoordinator>
+                </Providers>
+            </RouteProgressBar>
             <SilentErrorBoundary>
                 <BeforeUnload />
             </SilentErrorBoundary>
