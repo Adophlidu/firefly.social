@@ -24,15 +24,18 @@ interface Props {
     chains: number[];
     address?: string;
     onSelectTransaction?: (item: TransactionHistoryItem) => void;
+    /** Optional client-side visibility filter (activity settings, FW-8181). */
+    filter?: (items: TransactionHistoryItem[]) => TransactionHistoryItem[];
 }
 
-export function TransactionHistory({ chains, address, onSelectTransaction }: Props) {
+export function TransactionHistory({ chains, address, onSelectTransaction, filter }: Props) {
     const locale = useLocale();
     const queryResult = useSuspenseInfiniteQuery({
         ...getTransactionHistory(chains, address),
         select(data) {
             const items = data.pages.flatMap((x) => x.list);
-            return groupAndSortByDate(items, (x) => formatDate(dayjs.unix(Number(x.timestamp)), 'date', locale));
+            const visible = filter ? filter(items) : items;
+            return groupAndSortByDate(visible, (x) => formatDate(dayjs.unix(Number(x.timestamp)), 'date', locale));
         },
     });
 
@@ -59,7 +62,9 @@ function getTransactionHistoryItem(
 ) {
     return (
         <Fragment key={index}>
-            {item.date ? <div className="pt-4 text-sm font-medium text-second">{item.date}</div> : null}
+            {item.date ? (
+                <div className="px-4 pb-1 pt-3 text-sm font-medium leading-5 text-ui-v2-text-tertiary">{item.date}</div>
+            ) : null}
             <TransactionHistoryItem item={item} onSelectTransaction={onSelectTransaction} />
         </Fragment>
     );
@@ -90,11 +95,11 @@ function TransactionHistoryItem({
 
     const content = (
         <>
-            <div className="flex items-center space-x-5">
-                <TransactionHistoryTokenItem presentation={presentation} />
-                <div>
+            <TransactionHistoryTokenItem presentation={presentation} />
+            <div className="flex min-w-0 flex-1 items-start justify-between gap-2">
+                <div className="flex min-w-0 flex-col">
                     <div
-                        className={classNames('text-sm font-medium', {
+                        className={classNames('text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary', {
                             'text-fail': item.tx_status === TransactionState.Failed,
                         })}
                     >
@@ -102,8 +107,8 @@ function TransactionHistoryItem({
                     </div>
                     <TransactionHistorySubTitle presentation={presentation} />
                 </div>
+                <ItemEnd presentation={presentation} />
             </div>
-            <ItemEnd presentation={presentation} />
         </>
     );
 
@@ -111,7 +116,7 @@ function TransactionHistoryItem({
         <div
             role="button"
             tabIndex={0}
-            className="my-1 flex cursor-pointer items-center rounded-lg p-2 outline-none hover:bg-bg focus-visible:ring-2 focus-visible:ring-lightMain"
+            className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 outline-none hover:bg-ui-v2-surface-base focus-visible:ring-2 focus-visible:ring-lightMain"
             onClick={openTransaction}
             onKeyDown={handleKeyDown}
         >
@@ -125,18 +130,34 @@ function ItemEnd({ presentation }: { presentation: TransactionPresentation }) {
     if (!assetEffect) return null;
 
     return (
-        <div className="ml-auto min-w-0 text-right text-sm font-medium">
+        <div className="flex shrink-0 flex-col items-end">
             {assetEffect.amounts.map((amount) => (
                 <div
                     key={amount.id}
-                    className={classNames('truncate', amount.className, {
-                        'text-xs font-normal': !!amount.compact,
-                    })}
+                    className={classNames(
+                        'flex items-baseline justify-end gap-1 whitespace-nowrap text-right',
+                        amount.prefix === '+' ? 'text-ui-v2-text-success' : 'text-ui-v2-text-primary',
+                        amount.compact ? 'text-xs font-normal' : null,
+                    )}
                     title={amount.title}
                 >
-                    {amount.prefix}
-                    {amount.text}
-                    {amount.symbol ? <> {amount.symbol}</> : null}
+                    {amount.compact ? (
+                        <>
+                            {amount.prefix}
+                            {amount.text}
+                            {amount.symbol ? <> {amount.symbol}</> : null}
+                        </>
+                    ) : (
+                        <>
+                            <span className="font-mono text-[15px] font-semibold leading-[22px]">
+                                {amount.prefix}
+                                {amount.text}
+                            </span>
+                            {amount.symbol ? (
+                                <span className="text-sm font-semibold leading-5">{amount.symbol}</span>
+                            ) : null}
+                        </>
+                    )}
                 </div>
             ))}
         </div>
@@ -197,6 +218,11 @@ function TransactionHistoryTokenItem({ presentation }: { presentation: Transacti
             networkType={networkType}
             chainId={chainId}
             disableBadge={icon.disableBadge}
+            size={40}
+            badgeSize={16}
+            roundedSquareBadge
+            className="shrink-0"
+            badgeClassName="ui-v2-token-badge !border-ui-v2-border-inverse"
             symbol={icon.symbol}
             name={icon.name}
         />
@@ -207,25 +233,27 @@ function formatSubtitleAddress(address: string | undefined) {
     return address ? formatAddress(address, 4) : '--';
 }
 
+const SUBTITLE_CLASS = 'text-sm font-medium leading-5 text-ui-v2-text-tertiary';
+
 function TransactionHistorySubTitle({ presentation }: { presentation: TransactionPresentation }) {
     const subtitle = presentation.listSubtitle;
     if (!subtitle) return null;
 
     if (subtitle.type === 'plain-address') {
         return (
-            <div className="text-[13px] font-medium lowercase leading-[18px] text-second">
-                <div>{formatSubtitleAddress(subtitle.address)}</div>
+            <div className={SUBTITLE_CLASS}>
+                <div className="font-mono lowercase">{formatSubtitleAddress(subtitle.address)}</div>
             </div>
         );
     }
 
     if (subtitle.type === 'on-project') {
         return (
-            <div className="text-[13px] font-medium leading-[18px] text-second">
+            <div className={SUBTITLE_CLASS}>
                 {subtitle.projectName ? (
                     <Trans>on {subtitle.projectName}</Trans>
                 ) : (
-                    formatSubtitleAddress(subtitle.fallbackAddress)
+                    <span className="font-mono lowercase">{formatSubtitleAddress(subtitle.fallbackAddress)}</span>
                 )}
             </div>
         );
@@ -233,11 +261,11 @@ function TransactionHistorySubTitle({ presentation }: { presentation: Transactio
 
     if (subtitle.type === 'via-project') {
         return (
-            <div className="text-[13px] font-medium leading-[18px] text-second">
+            <div className={SUBTITLE_CLASS}>
                 {subtitle.projectName ? (
                     <Trans>via {subtitle.projectName}</Trans>
                 ) : (
-                    formatSubtitleAddress(subtitle.fallbackAddress)
+                    <span className="font-mono lowercase">{formatSubtitleAddress(subtitle.fallbackAddress)}</span>
                 )}
             </div>
         );
@@ -245,9 +273,9 @@ function TransactionHistorySubTitle({ presentation }: { presentation: Transactio
 
     if (subtitle.type === 'with-address') {
         return (
-            <div className="text-[13px] font-medium leading-[18px] text-second">
+            <div className={SUBTITLE_CLASS}>
                 <Trans>
-                    With <span className="lowercase">{subtitle.text ?? '--'}</span>
+                    With <span className="font-mono lowercase">{subtitle.text ?? '--'}</span>
                 </Trans>
             </div>
         );
@@ -255,18 +283,18 @@ function TransactionHistorySubTitle({ presentation }: { presentation: Transactio
 
     if (subtitle.type === 'to-address') {
         return (
-            <div className="text-[13px] font-medium leading-[18px] text-second">
+            <div className={SUBTITLE_CLASS}>
                 <Trans>
-                    To <span className="lowercase">{subtitle.text ?? '--'}</span>
+                    To <span className="font-mono lowercase">{subtitle.text ?? '--'}</span>
                 </Trans>
             </div>
         );
     }
 
     return (
-        <div className="text-[13px] font-medium leading-[18px] text-second">
+        <div className={SUBTITLE_CLASS}>
             <Trans>
-                From <span className="lowercase">{subtitle.text ?? '--'}</span>
+                From <span className="font-mono lowercase">{subtitle.text ?? '--'}</span>
             </Trans>
         </div>
     );

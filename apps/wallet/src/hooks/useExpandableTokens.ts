@@ -1,10 +1,17 @@
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { useMemo, useState } from 'react';
 
-import type { Token } from '#/providers/types/Transfer.js';
+/** Fields the collapse mechanism relies on; both Token and SwapToken satisfy it. */
+export interface ExpandableToken {
+    chainId: number;
+    usdValue: number;
+    name: string;
+    symbol: string;
+    id?: string;
+}
 
-export function useExpandableTokens(
-    tokens: Token[],
+export function useExpandableTokens<T extends ExpandableToken>(
+    tokens: T[],
     options?: {
         chainId?: number;
         keyword?: string;
@@ -13,7 +20,7 @@ export function useExpandableTokens(
     const chainId = options?.chainId;
     const keyword = options?.keyword;
     const [showSmall, setShowSmall] = useState(false);
-    const filteredTokens: Token[] = useMemo(() => {
+    const filteredTokens: T[] = useMemo(() => {
         let allTokens = tokens;
         if (chainId) {
             allTokens = allTokens.filter((token) => token.chainId === chainId);
@@ -23,7 +30,7 @@ export function useExpandableTokens(
             allTokens = allTokens.filter(
                 (token) =>
                     [token.name, token.symbol].some((value) => value.toLowerCase().includes(kw)) ||
-                    token.id.toLocaleLowerCase() === kw,
+                    token.id?.toLocaleLowerCase() === kw,
             );
         }
         allTokens.sort((a, b) => b.usdValue - a.usdValue);

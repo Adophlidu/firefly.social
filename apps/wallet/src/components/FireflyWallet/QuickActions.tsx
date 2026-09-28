@@ -1,0 +1,125 @@
+import { classNames } from '@dimensiondev/utils/classNames';
+import { Trans } from '@lingui/react/macro';
+import { useNavigate } from '@tanstack/react-router';
+import { useSetAtom } from 'jotai';
+import { memo, useCallback, useState } from 'react';
+
+import { DepositModal } from '#/components/DepositModal/index.js';
+import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
+import { type AccountPickerOption, AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';
+import { QuickActionIcon, type QuickActionName } from '#/components/FireflyWallet/QuickActionIcon.js';
+import { iconPlayingHandlers } from '#/helpers/iconPlayingHandlers.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useAccountActions } from '#/hooks/useAccountActions.js';
+import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
+import { resetSwapWalletContext } from '#/store/swap/swapState.js';
+
+type QuickAction = QuickActionName;
+
+function QuickActionButton({
+    label,
+    name,
+    onClick,
+}: {
+    label: React.ReactNode;
+    name: QuickActionName;
+    onClick: () => void;
+}) {
+    // Drives the one-shot hover motion of the QuickActionIcon inside the button (see
+    // QuickActionIcon.css).
+    const iconPlaying = iconPlayingHandlers<HTMLButtonElement>('quick-action-icon');
+    return (
+        <button
+            type="button"
+            className="flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-1.5 duration-100 active:scale-95"
+            onClick={onClick}
+            {...iconPlaying}
+        >
+            <span className="flex size-12 items-center justify-center rounded-full bg-highlight text-primaryBottom md:size-14">
+                <QuickActionIcon name={name} />
+            </span>
+            <span className="whitespace-nowrap text-xs font-medium leading-4 text-main">{label}</span>
+        </button>
+    );
+}
+
+/**
+ * Quick actions row of the wallets home: Deposit/Send open the account picker,
+ * Transfer follows the Jira default pair, Swap keeps the legacy handler.
+ */
+export const QuickActions = memo(function QuickActions({ className }: { className?: string }) {
+    const navigate = useNavigate();
+    const resetSwapCtx = useSetAtom(resetSwapWalletContext);
+    const { perAccount } = useTotalPortfolioValue();
+    const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
+    const [pickerAction, setPickerAction] = useState<Extract<QuickAction, 'deposit' | 'send'> | null>(null);
+
+    const { openDeposit, openSend, openTransfer } = useAccountActions(
+        useCallback(() => setIsDepositModalOpen(true), []),
+    );
+
+    const accountOptions: AccountPickerOption[] = [
+        { account: 'tokens', label: <Trans>Tokens Account</Trans> },
+        { account: 'predictions', label: <Trans>Predictions Account</Trans> },
+        { account: 'perps', label: <Trans>Perps Account</Trans> },
+    ];
+    // Jira: the Send picker defaults to the highest-USD account — order rows by
+    // value descending. Deposit keeps the fixed Tokens/Predictions/Perps order.
+    const options =
+        pickerAction === 'send'
+            ? [...accountOptions].sort(
+                  (a, b) => Number(perAccount[b.account] ?? 0) - Number(perAccount[a.account] ?? 0),
+              )
+            : accountOptions;
+
+    const handleSelect = useCallback(
+        (account: PortfolioAccount) => {
+            if (pickerAction === 'deposit') openDeposit(account);
+            else if (pickerAction === 'send') {
+                captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_CLICK, {});
+                openSend(account);
+            }
+        },
+        [openDeposit, openSend, pickerAction],
+    );
+
+    const handleSwap = useCallback(() => {
+        captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SWAP_CLICK, {});
+        resetSwapCtx();
+        navigate({ to: '/swap' });
+    }, [navigate, resetSwapCtx]);
+
+    const actions: Array<{ id: QuickAction; label: React.ReactNode }> = [
+        { id: 'deposit', label: <Trans>Deposit</Trans> },
+        { id: 'transfer', label: <Trans>Transfer</Trans> },
+        { id: 'send', label: <Trans>Send</Trans> },
+        { id: 'swap', label: <Trans>Swap</Trans> },
+    ];
+
+    return (
+        <div className={classNames('flex w-full items-start justify-between gap-2 px-4', className)}>
+            {actions.map(({ id, label }) => (
+                <QuickActionButton
+                    key={id}
+                    label={label}
+                    name={id}
+                    onClick={() => {
+                        if (id === 'deposit' || id === 'send') setPickerAction(id);
+                        else if (id === 'transfer') openTransfer();
+                        else handleSwap();
+                    }}
+                />
+            ))}
+            <AccountPickerSheet
+                open={pickerAction !== null}
+                onClose={() => setPickerAction(null)}
+                title={
+                    pickerAction === 'deposit' ? <Trans>Select Deposit Account</Trans> : <Trans>Select Account</Trans>
+                }
+                options={options}
+                onSelect={handleSelect}
+            />
+            <DepositModal open={isDepositModalOpen} onClose={() => setIsDepositModalOpen(false)} />
+        </div>
+    );
+});

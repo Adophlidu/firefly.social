@@ -1,9 +1,9 @@
 'use client';
 
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
-import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import SecurityIcon from '@dimensiondev/assets/security-solid.svg';
-import WalletIcon from '@dimensiondev/assets/wallet.svg';
+import WalletOutlineIcon from '@dimensiondev/assets/wallet/outline.svg';
+import ReloadIcon from '@dimensiondev/assets/wallet/reload.svg';
 import { NetworkType, PageRoute, STATUS, WalletSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
@@ -53,6 +53,11 @@ const DRAWER_DISMISS_VELOCITY = 0.5;
 // Reload the wallet iframe when returning after the tab was backgrounded long enough for the
 // cross-app AppKit/Privy connection to wedge — a soft refresh can't unwedge it (see FW-7975).
 const STANDBY_THRESHOLD = 180_000;
+// A wallet-error landing this close after a manual Reload means the page it reloaded into is
+// what crashes; restart the recovery reload from the wallet home instead of the same page.
+const MANUAL_RELOAD_RECOVERY_WINDOW = 15_000;
+// Soft-refresh bridge calls shouldn't hang the caller when the iframe is wedged.
+const BRIDGE_REQUEST_TIMEOUT_MS = 4_000;
 
 export function FireflyWallet() {
     const isLogin = useIsLoginFirefly();
@@ -76,6 +81,9 @@ export function FireflyWallet() {
     // sticks. We reload the iframe to recover — but only when it actually crashed, tracked here.
     const hasWalletErrorRef = useRef(false);
     const lastReloadAtRef = useRef(0);
+    // Timestamp of the last user-triggered (menu) reload; distinguishes "the page we
+    // reloaded into crashes" from background crashes (FW-8181 reload-fallback-to-home).
+    const lastManualReloadAtRef = useRef(0);
     // Timestamp the tab was last hidden; consumed by the standby-reload branch on visibilitychange.
     const hiddenAtRef = useRef(0);
 
@@ -86,6 +94,25 @@ export function FireflyWallet() {
         }
         hasWalletErrorRef.current = false;
         lastReloadAtRef.current = Date.now();
+    }, []);
+
+    const handleManualReload = useCallback(() => {
+        lastManualReloadAtRef.current = Date.now();
+        handleRefresh();
+    }, [handleRefresh]);
+
+    // FW-8181: soft data refresh — the wallet answers by invalidating all its queries.
+    const refreshWalletData = useCallback(() => {
+        iframeBridgeProvider
+            .request(
+                IframeBridgeMethod.FIREFLY_WALLET_REFRESH,
+                {},
+                {
+                    targetIframeId: FIREFLY_WALLET_IFRAME_ID,
+                    timeoutMs: BRIDGE_REQUEST_TIMEOUT_MS,
+                },
+            )
+            .catch(() => {});
     }, []);
 
     // Reload the iframe only if it has crashed and we are outside the cooldown window.
@@ -173,6 +200,14 @@ export function FireflyWallet() {
     useEffect(() => {
         return subscribeToWalletEvents('wallet-error', () => {
             hasWalletErrorRef.current = true;
+            // FW-8181: crashing right after a manual Reload usually means the reloaded page
+            // itself is the problem — restart from the wallet home before the recovery reload.
+            if (isOpen && Date.now() - lastManualReloadAtRef.current < MANUAL_RELOAD_RECOVERY_WINDOW) {
+                lastManualReloadAtRef.current = 0;
+                iframeBridgeProvider
+                    .request(IframeBridgeMethod.NAVIGATE, { path: '/' }, { targetIframeId: FIREFLY_WALLET_IFRAME_ID })
+                    .catch(() => {});
+            }
             if (isOpen && document.visibilityState === 'visible') {
                 autoReloadCrashedIframe();
             }
@@ -213,9 +248,14 @@ export function FireflyWallet() {
     }, [isOpen, autoReloadCrashedIframe, handleRefresh]);
 
     // Case 2: wallet was collapsed while crashed — reload the iframe when it is expanded again.
+    // FW-8181: a clean re-expand triggers a soft data refresh instead (skip when the crash
+    // branch fires, which already rebuilds the whole iframe).
     useUpdateEffect(() => {
-        if (isOpen) autoReloadCrashedIframe();
-    }, [isOpen, autoReloadCrashedIframe]);
+        if (!isOpen) return;
+        const hadCrashed = hasWalletErrorRef.current;
+        autoReloadCrashedIframe();
+        if (!hadCrashed) refreshWalletData();
+    }, [isOpen, autoReloadCrashedIframe, refreshWalletData]);
 
     useEffect(() => {
         if (!isOpen || !isMobile) return;
@@ -360,7 +400,7 @@ export function FireflyWallet() {
                     )}
                 >
                     <div
-                        className="absolute left-0 top-0 flex h-14 w-full touch-none items-center justify-between whitespace-nowrap border-b border-b-line bg-lightBg px-5 max-md:h-16 max-md:pt-2"
+                        className="absolute left-0 top-0 flex h-14 w-full touch-none items-center justify-between whitespace-nowrap border-b border-b-line bg-primaryBottom px-5 max-md:h-16 max-md:pt-2"
                         onPointerDown={handleDrawerPointerDown}
                         onPointerMove={handleDrawerPointerMove}
                         onPointerUp={handleDrawerPointerUp}
@@ -374,8 +414,8 @@ export function FireflyWallet() {
                             className="absolute left-1/2 top-2 hidden h-1 w-10 -translate-x-1/2 rounded-full bg-secondaryLine max-md:block"
                         />
                         <div className="flex items-center text-medium font-medium">
-                            <WalletIcon width={24} height={24} className="mr-2" />
-                            <Trans>Firefly Wallet</Trans>
+                            <WalletOutlineIcon width={18.375} height={15.75} className="mr-2" />
+                            <Trans>Firefly Wallets</Trans>
                         </div>
                         <div className="flex items-center gap-2">
                             {isOpen ? (
@@ -401,12 +441,32 @@ export function FireflyWallet() {
                                                     className="flex cursor-pointer items-center gap-2 px-3 py-1 hover:bg-bg"
                                                     onClick={() => {
                                                         close();
-                                                        handleRefresh();
+                                                        handleManualReload();
                                                     }}
                                                 >
-                                                    <ReloadIcon width={18} height={18} className="-scale-x-100" />
+                                                    <ReloadIcon width={15.75} height={18.783} />
                                                     <span className="text-base font-bold">
-                                                        <Trans>Refresh</Trans>
+                                                        <Trans>Reload</Trans>
+                                                    </span>
+                                                </button>
+                                            )}
+                                        </MenuItem>
+                                        <MenuItem>
+                                            {({ close }) => (
+                                                <button
+                                                    className="flex cursor-pointer items-center gap-2 px-3 py-1 hover:bg-bg"
+                                                    onClick={() => {
+                                                        close();
+                                                        iframeBridgeProvider.request(
+                                                            IframeBridgeMethod.NAVIGATE,
+                                                            { path: '/connecting-wallets' },
+                                                            { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+                                                        );
+                                                    }}
+                                                >
+                                                    <WalletOutlineIcon width={18.375} height={15.75} />
+                                                    <span className="text-base font-bold">
+                                                        <Trans>Connecting Wallets</Trans>
                                                     </span>
                                                 </button>
                                             )}
@@ -479,7 +539,7 @@ export function FireflyWallet() {
                     )}
                     onClick={() => void handleOpenWallet()}
                 >
-                    <WalletIcon />
+                    <WalletOutlineIcon width={24} height={20.6} />
                 </button>
             </div>
         </>

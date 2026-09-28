@@ -8,6 +8,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import type { PolymarketV2PositionSortBy } from '@dimensiondev/types/firefly';
+import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
@@ -41,6 +42,7 @@ import {
 } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
+import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatDate } from '#/helpers/formatDate.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
@@ -84,29 +86,6 @@ const CLOSED_POSITION_SORT_OPTIONS: Array<{ value: ClosedPositionSortBy; label: 
     { value: 'TITLE', label: <Trans>Alphabetically</Trans> },
 ];
 
-function HistoryTabButton({
-    active,
-    children,
-    onClick,
-}: {
-    active: boolean;
-    children: React.ReactNode;
-    onClick: () => void;
-}) {
-    return (
-        <button
-            type="button"
-            className={classNames(
-                'flex min-w-0 items-center justify-center border-b-[2.5px] px-1 text-base font-semibold leading-6',
-                active ? 'border-main text-main' : 'border-transparent text-second',
-            )}
-            onClick={onClick}
-        >
-            <span className="truncate">{children}</span>
-        </button>
-    );
-}
-
 export function History({ initialTab }: { initialTab?: 'closed-positions' | 'trading-activities' }) {
     const [tab, setTab] = useState<HistoryTab>(
         initialTab === 'trading-activities' ? HistoryTab.TradingActivities : HistoryTab.ClosedPositions,
@@ -114,21 +93,17 @@ export function History({ initialTab }: { initialTab?: 'closed-positions' | 'tra
 
     return (
         <div className="w-full">
-            <div className="sticky top-0 z-10 bg-primaryBottom px-4">
-                <div className="grid h-9 grid-cols-2">
-                    <HistoryTabButton
-                        active={tab === HistoryTab.ClosedPositions}
-                        onClick={() => setTab(HistoryTab.ClosedPositions)}
-                    >
-                        <Trans>Closed Positions</Trans>
-                    </HistoryTabButton>
-                    <HistoryTabButton
-                        active={tab === HistoryTab.TradingActivities}
-                        onClick={() => setTab(HistoryTab.TradingActivities)}
-                    >
-                        <Trans>Trading Activities</Trans>
-                    </HistoryTabButton>
-                </div>
+            <div className="sticky top-11 z-10 mt-2 flex w-full items-center border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4">
+                <TabBar className="min-w-0 flex-1" value={tab} onValueChange={(value) => setTab(value as HistoryTab)}>
+                    <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
+                        <TabBarItem value={HistoryTab.ClosedPositions} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                            <Trans>Closed Positions</Trans>
+                        </TabBarItem>
+                        <TabBarItem value={HistoryTab.TradingActivities} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                            <Trans>Trading Activities</Trans>
+                        </TabBarItem>
+                    </TabBarList>
+                </TabBar>
             </div>
             {tab === HistoryTab.ClosedPositions ? <ClosedPositionsHistory /> : <TradingActivitiesHistory />}
         </div>
@@ -215,7 +190,7 @@ function ClosedPositionsHistory() {
                         <CloseLossesDialog proxyAddress={proxyAddress} positions={closeableLosses}>
                             <button
                                 type="button"
-                                className="flex h-9 items-center gap-1 rounded-2xl border border-line px-4 text-sm font-medium leading-[18px] text-main"
+                                className="flex h-9 items-center gap-1 rounded-full bg-ui-v2-surface-base px-4 text-sm font-medium leading-[18px] text-main"
                                 onClick={() =>
                                     captureWalletTelemetryEvent(
                                         WalletTelemetryEventId.BETS_POSITION_CLOSE_OPEN_SUCCESS,
@@ -315,7 +290,7 @@ function ClosedPositionSortDialog({
             <DialogOrDrawerTrigger asChild>
                 <button
                     type="button"
-                    className="ml-auto flex h-9 items-center gap-1.5 rounded-2xl border border-line px-3 text-sm leading-[18px] text-main"
+                    className="ml-auto flex h-9 items-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-sm leading-[18px] text-main"
                 >
                     <span>{selectedOption?.label}</span>
                     <ChevronDown className="size-3.5" />
@@ -394,22 +369,25 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
     };
 
     return (
-        <div className="group w-full rounded-xl border border-line p-4" {...(sharePayload ? longPressHandlers : null)}>
+        <div
+            className="group w-full space-y-4 rounded-2xl bg-ui-v2-surface-base p-3"
+            {...(sharePayload ? longPressHandlers : null)}
+        >
             {sharePayload ? (
                 <PositionShareSheet payload={sharePayload} open={shareSheetOpen} onOpenChange={setShareSheetOpen} />
             ) : null}
             <button type="button" className="flex w-full items-center gap-2 text-left" onClick={navigateToDetail}>
-                <div className="size-8 shrink-0 overflow-hidden rounded-md bg-lightBg">
+                <div className="size-11 shrink-0 overflow-hidden rounded-xl bg-ui-v2-surface-elevated">
                     <Image
-                        width={32}
-                        height={32}
+                        width={44}
+                        height={44}
                         src={position.image}
                         alt={position.title}
                         fallback={betImageFallback}
                         className="size-full object-cover"
                     />
                 </div>
-                <div className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-5 text-main">
+                <div className="line-clamp-2 min-w-0 flex-1 text-base font-medium leading-6 text-ui-v2-text-secondary">
                     {position.title || '-'}
                 </div>
                 {sharePayload ? (
@@ -419,36 +397,40 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                     />
                 ) : null}
             </button>
-            <div className="mt-3 flex items-center justify-between gap-6">
+            <div className="flex items-center justify-between gap-6">
                 <div className="flex min-w-0 items-center gap-1">
                     {isConfirming ? (
                         // Gray plain label (no pill/icon) until Won/Lost is known.
-                        <span className="text-xs font-medium leading-[14px] text-second">
+                        <span className="text-xs font-medium leading-4 text-ui-v2-text-secondary">
                             <Trans>Confirming...</Trans>
                         </span>
                     ) : (
                         <span
                             className={classNames(
-                                'flex shrink-0 items-center gap-0.5 rounded-[10px] py-1 pl-1 pr-1.5 text-xs font-medium leading-[14px]',
-                                isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
+                                'flex shrink-0 items-center gap-0.5 rounded-[10px] px-2 py-0.5 text-xs font-medium leading-4',
+                                isWon
+                                    ? 'bg-ui-v2-text-success/10 text-ui-v2-text-success'
+                                    : 'bg-ui-v2-text-danger/10 text-ui-v2-text-danger',
                             )}
                         >
                             {isWon ? <WonIcon className="size-3.5" /> : <LostIcon className="size-3.5" />}
                             <span>{isWon ? <Trans>Won</Trans> : <Trans>Lost</Trans>}</span>
                         </span>
                     )}
-                    <span className="truncate text-xs leading-[14px] text-main">{position.vote_status || '-'}</span>
+                    <span className="truncate text-xs leading-4 text-ui-v2-text-secondary">
+                        {position.vote_status || '-'}
+                    </span>
                 </div>
                 <div className="flex shrink-0 flex-col items-end justify-center">
-                    <div className="text-sm font-semibold leading-5 text-main">
+                    <div className="text-base font-semibold leading-6 text-ui-v2-text-secondary">
                         <Trans>{formatTokenItemAmount(totalBought, 2)} shares</Trans>
                     </div>
-                    <div className="text-xs leading-[14px] text-second">
+                    <div className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">
                         <Trans>Avg {formatPriceToCents(position.avg_price, 1)}</Trans>
                     </div>
                 </div>
             </div>
-            <div className="mt-2 flex items-center justify-between gap-6">
+            <div className="flex items-center justify-between gap-6">
                 {isConfirming ? (
                     // Empty placeholder keeps "Total traded" right-aligned.
                     <div className="flex min-w-0 flex-col" aria-hidden="true" />
@@ -457,21 +439,21 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                         <div
                             className={classNames(
                                 'truncate text-sm font-semibold leading-5',
-                                isWon ? 'text-success' : 'text-danger',
+                                isWon ? 'text-ui-v2-text-success' : 'text-ui-v2-text-danger',
                             )}
                         >
                             {formatSignedUSD(position.pnl)}({formatSignedPercent(pnlRate)})
                         </div>
-                        <div className="truncate text-xs leading-[14px] text-second">
+                        <div className="truncate text-xs font-medium leading-4 text-ui-v2-text-tertiary">
                             {formatTokenUSD(settlementValue.toString(), { minDisplay: 0.01 })}
                         </div>
                     </div>
                 )}
                 <div className="flex min-w-0 flex-col items-end">
-                    <div className="text-sm font-semibold leading-5 text-main">
+                    <div className="text-sm font-semibold leading-5 text-ui-v2-text-secondary">
                         {formatTokenUSD(totalTrade.toString())}
                     </div>
-                    <div className="text-xs leading-[14px] text-second">
+                    <div className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">
                         <Trans>Total traded</Trans>
                     </div>
                 </div>
@@ -664,7 +646,7 @@ function HistoryItem({ item }: { item: PolymarketActivityItem }) {
         return (
             <HistoryCard>
                 <div className="flex items-center gap-2">
-                    <div className="flex size-10 items-center justify-center rounded-full bg-lightBg">
+                    <div className="flex size-11 items-center justify-center rounded-xl bg-ui-v2-surface-elevated">
                         <ArrowDown width={20} height={20} />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -691,7 +673,7 @@ function HistoryItem({ item }: { item: PolymarketActivityItem }) {
         return (
             <HistoryCard>
                 <div className="flex items-center gap-2">
-                    <div className="flex size-10 items-center justify-center rounded-lg bg-lightBg">
+                    <div className="flex size-11 items-center justify-center rounded-xl bg-ui-v2-surface-elevated">
                         {isIn ? <ArrowDown width={20} height={20} /> : <ArrowUp width={20} height={20} />}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -885,11 +867,15 @@ function HistoryCard({ children, onClick }: { children: React.ReactNode; onClick
     return (
         <div className="w-full px-4 pt-4">
             {onClick ? (
-                <button type="button" className="w-full rounded-xl border border-line p-3 text-left" onClick={onClick}>
+                <button
+                    type="button"
+                    className="w-full rounded-2xl bg-ui-v2-surface-base p-3 text-left"
+                    onClick={onClick}
+                >
                     {children}
                 </button>
             ) : (
-                <div className="w-full rounded-xl border border-line p-3">{children}</div>
+                <div className="w-full rounded-2xl bg-ui-v2-surface-base p-3">{children}</div>
             )}
         </div>
     );
@@ -897,11 +883,11 @@ function HistoryCard({ children, onClick }: { children: React.ReactNode; onClick
 
 function MarketHeader({ image, title }: { image?: string; title?: string }) {
     return (
-        <div className="grid grid-cols-[40px_1fr] gap-2">
-            <div className="size-10 overflow-hidden rounded-lg bg-lightBg">
+        <div className="grid grid-cols-[44px_1fr] gap-2">
+            <div className="size-11 overflow-hidden rounded-xl bg-ui-v2-surface-elevated">
                 <Image
-                    width={40}
-                    height={40}
+                    width={44}
+                    height={44}
                     src={image}
                     alt={title ?? ''}
                     fallback={betImageFallback}
@@ -909,7 +895,9 @@ function MarketHeader({ image, title }: { image?: string; title?: string }) {
                 />
             </div>
             <div className="min-w-0">
-                <div className="line-clamp-2 text-sm font-semibold leading-5 text-main">{title || '-'}</div>
+                <div className="line-clamp-2 text-base font-medium leading-6 text-ui-v2-text-secondary">
+                    {title || '-'}
+                </div>
             </div>
         </div>
     );

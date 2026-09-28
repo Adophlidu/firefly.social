@@ -31,6 +31,7 @@ import { PrivyReadyRequired } from '#/components/PrivyReadyRequired.js';
 import { RouteChangedHandler } from '#/components/RouteChangedHandler.js';
 import { SnackbarBridge } from '#/components/SnackbarBridge.js';
 import { ModalType } from '#/configs/modalRoutes.js';
+import { useHideW3mModalScrollbars } from '#/hooks/useHideW3mModalScrollbars.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { Modals } from '#/modals/index.js';
 
@@ -68,13 +69,23 @@ function RootDocument({ children }: { children: ReactNode }) {
         select: (state) => state.matches.some((match) => match.routeId === '/perps'),
     });
     const isDarkMode = useIsDarkMode();
+    // The w3m modal's shadow roots are unreachable from page CSS; hide its
+    // scrollbars (including transient ones while it opens) from inside.
+    useHideW3mModalScrollbars();
 
     return (
         <html
             lang="en"
-            className={classNames('overscroll-contain', isDarkMode ? 'dark' : 'light', {
-                'h-full overflow-hidden': isPerpsRoute,
-            })}
+            className={classNames(
+                // no-scrollbar: the w3m modal toggles body overflow on open/close;
+                // a visible document scrollbar would then flash and shift the layout
+                // width, so hide it app-wide like the native apps.
+                'no-scrollbar overscroll-contain',
+                isDarkMode ? 'dark' : 'light',
+                {
+                    'h-full overflow-hidden': isPerpsRoute,
+                },
+            )}
             suppressHydrationWarning
         >
             <head>
@@ -82,7 +93,8 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <ScriptOnce>{THEME_INIT_SCRIPT}</ScriptOnce>
             </head>
             <body
-                className={classNames('mx-auto flex min-h-screen flex-col items-center bg-primaryBottom text-main', {
+                // Unified page background across the wallet (bg-pageBg, Figma #F6F8FA).
+                className={classNames('mx-auto flex min-h-screen flex-col items-center bg-pageBg text-main', {
                     'h-full min-h-0 overflow-hidden': isPerpsRoute,
                 })}
             >

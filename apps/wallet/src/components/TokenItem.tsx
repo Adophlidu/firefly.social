@@ -28,9 +28,19 @@ interface TokenItemProps extends ClickableButtonProps {
     disableChainIcon?: boolean;
     secondaryText?: ReactNode;
     withArrow?: boolean;
+    /** `portfolio`: Figma 2344:3159 token row — 40px icon, 15px texts. */
+    variant?: 'default' | 'portfolio';
 }
 
-export function TokenItem({ className, token, disableChainIcon, withArrow, ...props }: TokenItemProps) {
+export function TokenItem({
+    className,
+    token,
+    disableChainIcon,
+    withArrow,
+    variant = 'default',
+    ...props
+}: TokenItemProps) {
+    const isPortfolio = variant === 'portfolio';
     const usd = formatPrice(multipliedBy(token.price, token.amount).toString());
     const balance = formatTokenItemAmount(token.amount);
     const secondaryText = props.secondaryText ?? (
@@ -49,9 +59,9 @@ export function TokenItem({ className, token, disableChainIcon, withArrow, ...pr
             enablePropagate
             {...props}
         >
-            <div className="flex min-w-0 flex-1 items-center gap-x-4">
+            <div className={classNames('flex min-w-0 flex-1 items-center', isPortfolio ? 'gap-x-3' : 'gap-x-4')}>
                 <TokenIcon
-                    size={36}
+                    size={isPortfolio ? 40 : 36}
                     badgeSize={16}
                     className="shrink-0"
                     badgeClassName="bg-white"
@@ -62,8 +72,20 @@ export function TokenItem({ className, token, disableChainIcon, withArrow, ...pr
                     name={token.name}
                 />
                 <div className="w-full min-w-0 text-left">
-                    <div className="flex h-5 w-full items-center justify-start truncate leading-5">
-                        <span className="h-5 min-w-0 truncate text-sm font-semibold">{token.name}</span>
+                    <div
+                        className={classNames(
+                            'flex w-full items-center justify-start truncate',
+                            isPortfolio ? 'h-[22px] leading-[22px]' : 'h-5 leading-5',
+                        )}
+                    >
+                        <span
+                            className={classNames(
+                                'min-w-0 truncate font-semibold',
+                                isPortfolio ? 'h-[22px] text-[15px]' : 'h-5 text-sm',
+                            )}
+                        >
+                            {token.name}
+                        </span>
                         {token.custom ? (
                             <span className="ml-2.5 inline-block h-5 shrink-0 rounded bg-lightBg px-2 text-xs font-medium leading-5 text-second">
                                 <Trans>Added</Trans>
@@ -71,11 +93,20 @@ export function TokenItem({ className, token, disableChainIcon, withArrow, ...pr
                         ) : null}
                         {withArrow ? <ChevronDown className="ml-1 shrink-0" width={16} height={16} /> : null}
                     </div>
-                    <div className="w-full text-xs font-medium leading-3 text-second">{secondaryText}</div>
+                    <div
+                        className={classNames(
+                            'w-full font-medium text-second',
+                            isPortfolio ? 'text-sm leading-5' : 'text-xs leading-3',
+                        )}
+                    >
+                        {secondaryText}
+                    </div>
                 </div>
             </div>
             <div className="flex flex-col items-end justify-center font-medium">
-                <span>{usd ? <>${renderShrankPrice(usd)}</> : '-'}</span>
+                <span className={isPortfolio ? 'text-[15px] font-semibold leading-[22px] text-main' : undefined}>
+                    {usd ? <>${renderShrankPrice(usd)}</> : '-'}
+                </span>
             </div>
         </ClickableButton>
     );

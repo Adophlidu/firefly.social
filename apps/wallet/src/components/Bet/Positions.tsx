@@ -62,7 +62,7 @@ export function Positions() {
     const activePositions = filterSoldPositions(activeQueryResult.data || EMPTY_LIST, soldPositions);
 
     return (
-        <div className="w-full">
+        <div className="w-full pt-4">
             <ListInPage<PolymarketPosition>
                 queryResult={{ ...activeQueryResult, data: activePositions }}
                 VirtualListProps={{
@@ -94,7 +94,7 @@ function getPositionKey(index: number, item: PolymarketPosition) {
 
 function getItemContent(index: number, item: PolymarketPosition) {
     return (
-        <div key={getPositionKey(index, item)} className="px-4 pb-3 pt-4">
+        <div key={getPositionKey(index, item)} className="px-4 pb-4">
             <PositionCard position={item} />
         </div>
     );

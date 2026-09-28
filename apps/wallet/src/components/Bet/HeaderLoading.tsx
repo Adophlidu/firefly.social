@@ -1,24 +1,27 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps } from 'react';
 
+function SkeletonLine({ className }: { className: string }) {
+    return <div className={classNames('animate-pulse rounded bg-lightBg', className)} />;
+}
+
+/**
+ * Mirrors the predictions page header (PortfolioCard) while it loads: label row
+ * with the Available balance, the big value, the PnL row and the Transfer /
+ * Explore pill pair in the card footer.
+ */
 export function HeaderLoading({ className }: HTMLProps<'div'>) {
     return (
-        <div
-            className={classNames(
-                'inline-flex w-full flex-col items-center justify-start gap-8 rounded-3xl pb-4 pt-8',
-                className,
-            )}
-        >
-            <div className="flex flex-col items-center justify-start gap-2">
-                <div className="h-10 w-60 rounded-lg bg-lightBg" />
-                <div className="h-4 w-28 rounded bg-lightBg" />
+        <div className={classNames('mx-4 mt-2 space-y-4 rounded-2xl bg-primaryBottom p-3', className)}>
+            <div className="flex items-center justify-between gap-2">
+                <SkeletonLine className="h-5 w-20" />
+                <SkeletonLine className="h-5 w-28" />
             </div>
-            <div className="flex flex-col items-start justify-start gap-3 self-stretch">
-                <div className="inline-flex items-center justify-center gap-3 self-stretch">
-                    <div className="h-16 flex-1 rounded-2xl bg-lightBg" />
-                    <div className="h-16 flex-1 rounded-2xl bg-lightBg" />
-                </div>
-                <div className="h-16 self-stretch rounded-2xl bg-lightBg" />
+            <SkeletonLine className="h-10 w-36 rounded-lg" />
+            <SkeletonLine className="h-5 w-40" />
+            <div className="flex gap-3">
+                <SkeletonLine className="h-10 flex-1 rounded-full" />
+                <SkeletonLine className="h-10 flex-1 rounded-full" />
             </div>
         </div>
     );

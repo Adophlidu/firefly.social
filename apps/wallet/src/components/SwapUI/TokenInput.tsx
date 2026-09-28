@@ -292,7 +292,12 @@ export const TokenInput = memo(function TokenInput({
     ]);
 
     return (
-        <div className={classNames('flex flex-col gap-2 rounded-2xl bg-lightBg px-3 pb-5 pt-3', className)}>
+        <div
+            className={classNames(
+                'flex flex-col gap-2 rounded-2xl bg-primaryBottom px-3 pb-5 pt-3 dark:bg-lightBg',
+                className,
+            )}
+        >
             <div className="relative flex items-center justify-between">
                 <span className="text-[14px] font-medium leading-[14px] text-secondary">
                     {type === 'pay' ? <Trans>Pay</Trans> : <Trans>Receive</Trans>}

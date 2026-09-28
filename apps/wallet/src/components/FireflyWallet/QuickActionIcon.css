@@ -1,0 +1,183 @@
+/**
+ * QuickActionIcon — one-shot hover motion for the wallets-home quick actions.
+ *
+ * Every glyph has its own move (the bill drops into its tray, the two transfer arrows slide
+ * apart, the send arrow launches along its diagonal, the swap arrows pull apart), but they all
+ * run on the same clock: one duration, one spring, one ease-out. The button (see QuickActions)
+ * gets `data-icon-playing` on pointer enter and drops it when the animation-end event bubbles
+ * up, so the motion always finishes even when the pointer leaves early. All parts of a glyph
+ * share the full duration and stagger through keyframe percentages, so the first animation-end
+ * event means the whole glyph is at rest.
+ */
+
+.quick-action-icon {
+    --qai-duration: 600ms;
+    --qai-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --qai-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    display: block;
+    overflow: visible;
+}
+
+/* Inner groups pivot around a point in viewBox units. */
+.quick-action-icon > g {
+    transform-box: view-box;
+}
+
+/* deposit: the tray swells around its centre when the bill lands in it. */
+.qai-deposit .qai-tray {
+    transform-origin: 12px 16.44px;
+}
+
+@media (hover: hover) {
+    [data-icon-playing] .qai-deposit .qai-in {
+        animation: qai-drop var(--qai-duration) var(--qai-spring) both;
+    }
+
+    [data-icon-playing] .qai-deposit .qai-tray {
+        animation: qai-impact var(--qai-duration) var(--qai-spring) both;
+    }
+
+    [data-icon-playing] .qai-transfer .qai-left {
+        animation: qai-nudge-left var(--qai-duration) var(--qai-ease-out) both;
+    }
+
+    [data-icon-playing] .qai-transfer .qai-right {
+        animation: qai-nudge-right var(--qai-duration) var(--qai-ease-out) both;
+    }
+
+    [data-icon-playing] .qai-send .qai-corner {
+        animation: qai-launch var(--qai-duration) var(--qai-spring) both;
+    }
+
+    [data-icon-playing] .qai-send .qai-tail {
+        animation: qai-launch-late var(--qai-duration) var(--qai-spring) both;
+    }
+
+    [data-icon-playing] .qai-swap .qai-down {
+        animation: qai-nudge-down var(--qai-duration) var(--qai-ease-out) both;
+    }
+
+    [data-icon-playing] .qai-swap .qai-up {
+        animation: qai-nudge-up var(--qai-duration) var(--qai-ease-out) both;
+    }
+}
+
+/* deposit: the bill drops into the tray and settles. */
+@keyframes qai-drop {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(2.2px);
+    }
+    60% {
+        transform: translateY(-0.4px);
+    }
+    80% {
+        transform: translateY(0.5px);
+    }
+}
+
+/* deposit: the tray takes the impact a beat after the bill lands. */
+@keyframes qai-impact {
+    0%,
+    20%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+    75% {
+        transform: scale(0.98);
+    }
+}
+
+/* transfer: the top arrow slides left first, the bottom one follows it right. */
+@keyframes qai-nudge-left {
+    0%,
+    45%,
+    100% {
+        transform: translateX(0);
+    }
+    22% {
+        transform: translateX(-1.2px);
+    }
+}
+
+@keyframes qai-nudge-right {
+    0%,
+    60%,
+    100% {
+        transform: translateX(0);
+    }
+    36% {
+        transform: translateX(1.2px);
+    }
+}
+
+/* send: the arrow launches along its diagonal, the corner leading the tail. */
+@keyframes qai-launch {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    30% {
+        transform: translate(2px, -2px);
+    }
+    60% {
+        transform: translate(-0.4px, 0.4px);
+    }
+    80% {
+        transform: translate(0.5px, -0.5px);
+    }
+}
+
+@keyframes qai-launch-late {
+    0%,
+    10%,
+    100% {
+        transform: translate(0, 0);
+    }
+    40% {
+        transform: translate(2px, -2px);
+    }
+    68% {
+        transform: translate(-0.4px, 0.4px);
+    }
+    86% {
+        transform: translate(0.5px, -0.5px);
+    }
+}
+
+/* swap: the down arrow pulls down first, the up arrow follows it up. */
+@keyframes qai-nudge-down {
+    0%,
+    45%,
+    100% {
+        transform: translateY(0);
+    }
+    22% {
+        transform: translateY(1.8px);
+    }
+}
+
+@keyframes qai-nudge-up {
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+    }
+    36% {
+        transform: translateY(-1.8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quick-action-icon,
+    .quick-action-icon * {
+        animation: none !important;
+    }
+}

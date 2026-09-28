@@ -148,7 +148,7 @@ function PerpsWithdrawPage() {
     };
 
     return (
-        <div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-hidden bg-white px-4 text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-hidden bg-pageBg px-4 text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
             <NavigationBar className="shrink-0 leading-6" backIcon={<BackIcon className="size-6" />}>
                 <Trans>Withdraw</Trans>
             </NavigationBar>
@@ -217,7 +217,7 @@ function PerpsWithdrawPage() {
                             <button
                                 key={percentage}
                                 type="button"
-                                className="h-8 flex-1 rounded-full bg-lightBg text-base font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10"
+                                className="h-8 flex-1 rounded-full bg-primaryBottom text-base font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10 dark:bg-lightBg"
                                 onClick={() => selectPercentage(percentage)}
                             >
                                 {percentage}%
@@ -225,7 +225,7 @@ function PerpsWithdrawPage() {
                         ))}
                         <button
                             type="button"
-                            className="h-8 flex-1 rounded-full bg-lightBg text-base font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10"
+                            className="h-8 flex-1 rounded-full bg-primaryBottom text-base font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10 dark:bg-lightBg"
                             onClick={() =>
                                 setAmount(
                                     new BigNumber(withdrawable || '0').decimalPlaces(6, BigNumber.ROUND_DOWN).toFixed(),

@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as HomeRouteImport } from './routes/_home'
 import { Route as BetRouteImport } from './routes/bet'
+import { Route as ChooseWalletRouteImport } from './routes/choose-wallet'
+import { Route as ConnectingWalletsRouteImport } from './routes/connecting-wallets'
 import { Route as DevRouteImport } from './routes/dev'
 import { Route as PerpsRouteImport } from './routes/perps'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SendRouteImport } from './routes/send'
 import { Route as SwapRouteImport } from './routes/swap'
+import { Route as TokensRouteImport } from './routes/tokens'
 import { Route as HomeIndexRouteImport } from './routes/_home.index'
 import { Route as HomeReceiveRouteImport } from './routes/_home.receive'
 import { Route as HomeTransactionsRouteImport } from './routes/_home.transactions'
@@ -40,6 +43,9 @@ import { Route as SendSuccessRouteImport } from './routes/send.success'
 import { Route as SendTokensRouteImport } from './routes/send.tokens'
 import { Route as SwapIndexRouteImport } from './routes/swap.index'
 import { Route as SwapSelectTokenRouteImport } from './routes/swap.select-token'
+import { Route as TokensIndexRouteImport } from './routes/tokens.index'
+import { Route as TokensActivitiesRouteImport } from './routes/tokens.activities'
+import { Route as TokensStocksRouteImport } from './routes/tokens.stocks'
 import { Route as ApiPolymarketClobSplatRouteImport } from './routes/api/polymarket-clob.$'
 import { Route as ApiPolymarketDataSplatRouteImport } from './routes/api/polymarket-data.$'
 import { Route as ApiPolymarketSplatRouteImport } from './routes/api/polymarket.$'
@@ -57,6 +63,16 @@ const HomeRoute = HomeRouteImport.update({
 const BetRoute = BetRouteImport.update({
   id: '/bet',
   path: '/bet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChooseWalletRoute = ChooseWalletRouteImport.update({
+  id: '/choose-wallet',
+  path: '/choose-wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectingWalletsRoute = ConnectingWalletsRouteImport.update({
+  id: '/connecting-wallets',
+  path: '/connecting-wallets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevRoute = DevRouteImport.update({
@@ -82,6 +98,11 @@ const SendRoute = SendRouteImport.update({
 const SwapRoute = SwapRouteImport.update({
   id: '/swap',
   path: '/swap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TokensRoute = TokensRouteImport.update({
+  id: '/tokens',
+  path: '/tokens',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeIndexRoute = HomeIndexRouteImport.update({
@@ -203,6 +224,21 @@ const SwapSelectTokenRoute = SwapSelectTokenRouteImport.update({
   path: '/select-token',
   getParentRoute: () => SwapRoute,
 } as any)
+const TokensIndexRoute = TokensIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TokensRoute,
+} as any)
+const TokensActivitiesRoute = TokensActivitiesRouteImport.update({
+  id: '/activities',
+  path: '/activities',
+  getParentRoute: () => TokensRoute,
+} as any)
+const TokensStocksRoute = TokensStocksRouteImport.update({
+  id: '/stocks',
+  path: '/stocks',
+  getParentRoute: () => TokensRoute,
+} as any)
 const ApiPolymarketClobSplatRoute = ApiPolymarketClobSplatRouteImport.update({
   id: '/api/polymarket-clob/$',
   path: '/api/polymarket-clob/$',
@@ -252,11 +288,14 @@ const BetHomeOrderOpenRoute = BetHomeOrderOpenRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
   '/bet': typeof BetRouteWithChildren
+  '/choose-wallet': typeof ChooseWalletRoute
+  '/connecting-wallets': typeof ConnectingWalletsRoute
   '/dev': typeof DevRouteWithChildren
   '/perps': typeof PerpsRouteWithChildren
   '/security': typeof SecurityRouteWithChildren
   '/send': typeof SendRouteWithChildren
   '/swap': typeof SwapRouteWithChildren
+  '/tokens': typeof TokensRouteWithChildren
   '/receive': typeof HomeReceiveRoute
   '/transactions': typeof HomeTransactionsRoute
   '/bet/deposit': typeof BetDepositRoute
@@ -275,10 +314,13 @@ export interface FileRoutesByFullPath {
   '/send/success': typeof SendSuccessRoute
   '/send/tokens': typeof SendTokensRoute
   '/swap/select-token': typeof SwapSelectTokenRoute
+  '/tokens/activities': typeof TokensActivitiesRoute
+  '/tokens/stocks': typeof TokensStocksRoute
   '/perps/': typeof PerpsIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/send/': typeof SendIndexRoute
   '/swap/': typeof SwapIndexRoute
+  '/tokens/': typeof TokensIndexRoute
   '/api/polymarket-clob/$': typeof ApiPolymarketClobSplatRoute
   '/api/polymarket-data/$': typeof ApiPolymarketDataSplatRoute
   '/api/polymarket/$': typeof ApiPolymarketSplatRoute
@@ -291,6 +333,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/bet': typeof BetHomeIndexRoute
+  '/choose-wallet': typeof ChooseWalletRoute
+  '/connecting-wallets': typeof ConnectingWalletsRoute
   '/dev': typeof DevRouteWithChildren
   '/receive': typeof HomeReceiveRoute
   '/transactions': typeof HomeTransactionsRoute
@@ -310,11 +354,14 @@ export interface FileRoutesByTo {
   '/send/success': typeof SendSuccessRoute
   '/send/tokens': typeof SendTokensRoute
   '/swap/select-token': typeof SwapSelectTokenRoute
+  '/tokens/activities': typeof TokensActivitiesRoute
+  '/tokens/stocks': typeof TokensStocksRoute
   '/': typeof HomeIndexRoute
   '/perps': typeof PerpsIndexRoute
   '/security': typeof SecurityIndexRoute
   '/send': typeof SendIndexRoute
   '/swap': typeof SwapIndexRoute
+  '/tokens': typeof TokensIndexRoute
   '/api/polymarket-clob/$': typeof ApiPolymarketClobSplatRoute
   '/api/polymarket-data/$': typeof ApiPolymarketDataSplatRoute
   '/api/polymarket/$': typeof ApiPolymarketSplatRoute
@@ -328,11 +375,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_home': typeof HomeRouteWithChildren
   '/bet': typeof BetRouteWithChildren
+  '/choose-wallet': typeof ChooseWalletRoute
+  '/connecting-wallets': typeof ConnectingWalletsRoute
   '/dev': typeof DevRouteWithChildren
   '/perps': typeof PerpsRouteWithChildren
   '/security': typeof SecurityRouteWithChildren
   '/send': typeof SendRouteWithChildren
   '/swap': typeof SwapRouteWithChildren
+  '/tokens': typeof TokensRouteWithChildren
   '/_home/receive': typeof HomeReceiveRoute
   '/_home/transactions': typeof HomeTransactionsRoute
   '/bet/_home': typeof BetHomeRouteWithChildren
@@ -352,11 +402,14 @@ export interface FileRoutesById {
   '/send/success': typeof SendSuccessRoute
   '/send/tokens': typeof SendTokensRoute
   '/swap/select-token': typeof SwapSelectTokenRoute
+  '/tokens/activities': typeof TokensActivitiesRoute
+  '/tokens/stocks': typeof TokensStocksRoute
   '/_home/': typeof HomeIndexRoute
   '/perps/': typeof PerpsIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/send/': typeof SendIndexRoute
   '/swap/': typeof SwapIndexRoute
+  '/tokens/': typeof TokensIndexRoute
   '/api/polymarket-clob/$': typeof ApiPolymarketClobSplatRoute
   '/api/polymarket-data/$': typeof ApiPolymarketDataSplatRoute
   '/api/polymarket/$': typeof ApiPolymarketSplatRoute
@@ -372,11 +425,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bet'
+    | '/choose-wallet'
+    | '/connecting-wallets'
     | '/dev'
     | '/perps'
     | '/security'
     | '/send'
     | '/swap'
+    | '/tokens'
     | '/receive'
     | '/transactions'
     | '/bet/deposit'
@@ -395,10 +451,13 @@ export interface FileRouteTypes {
     | '/send/success'
     | '/send/tokens'
     | '/swap/select-token'
+    | '/tokens/activities'
+    | '/tokens/stocks'
     | '/perps/'
     | '/security/'
     | '/send/'
     | '/swap/'
+    | '/tokens/'
     | '/api/polymarket-clob/$'
     | '/api/polymarket-data/$'
     | '/api/polymarket/$'
@@ -411,6 +470,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/bet'
+    | '/choose-wallet'
+    | '/connecting-wallets'
     | '/dev'
     | '/receive'
     | '/transactions'
@@ -430,11 +491,14 @@ export interface FileRouteTypes {
     | '/send/success'
     | '/send/tokens'
     | '/swap/select-token'
+    | '/tokens/activities'
+    | '/tokens/stocks'
     | '/'
     | '/perps'
     | '/security'
     | '/send'
     | '/swap'
+    | '/tokens'
     | '/api/polymarket-clob/$'
     | '/api/polymarket-data/$'
     | '/api/polymarket/$'
@@ -447,11 +511,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_home'
     | '/bet'
+    | '/choose-wallet'
+    | '/connecting-wallets'
     | '/dev'
     | '/perps'
     | '/security'
     | '/send'
     | '/swap'
+    | '/tokens'
     | '/_home/receive'
     | '/_home/transactions'
     | '/bet/_home'
@@ -471,11 +538,14 @@ export interface FileRouteTypes {
     | '/send/success'
     | '/send/tokens'
     | '/swap/select-token'
+    | '/tokens/activities'
+    | '/tokens/stocks'
     | '/_home/'
     | '/perps/'
     | '/security/'
     | '/send/'
     | '/swap/'
+    | '/tokens/'
     | '/api/polymarket-clob/$'
     | '/api/polymarket-data/$'
     | '/api/polymarket/$'
@@ -490,11 +560,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   HomeRoute: typeof HomeRouteWithChildren
   BetRoute: typeof BetRouteWithChildren
+  ChooseWalletRoute: typeof ChooseWalletRoute
+  ConnectingWalletsRoute: typeof ConnectingWalletsRoute
   DevRoute: typeof DevRouteWithChildren
   PerpsRoute: typeof PerpsRouteWithChildren
   SecurityRoute: typeof SecurityRouteWithChildren
   SendRoute: typeof SendRouteWithChildren
   SwapRoute: typeof SwapRouteWithChildren
+  TokensRoute: typeof TokensRouteWithChildren
   ApiPolymarketClobSplatRoute: typeof ApiPolymarketClobSplatRoute
   ApiPolymarketDataSplatRoute: typeof ApiPolymarketDataSplatRoute
   ApiPolymarketSplatRoute: typeof ApiPolymarketSplatRoute
@@ -514,6 +587,20 @@ declare module '@tanstack/react-router' {
       path: '/bet'
       fullPath: '/bet'
       preLoaderRoute: typeof BetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/choose-wallet': {
+      id: '/choose-wallet'
+      path: '/choose-wallet'
+      fullPath: '/choose-wallet'
+      preLoaderRoute: typeof ChooseWalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connecting-wallets': {
+      id: '/connecting-wallets'
+      path: '/connecting-wallets'
+      fullPath: '/connecting-wallets'
+      preLoaderRoute: typeof ConnectingWalletsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev': {
@@ -549,6 +636,13 @@ declare module '@tanstack/react-router' {
       path: '/swap'
       fullPath: '/swap'
       preLoaderRoute: typeof SwapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tokens': {
+      id: '/tokens'
+      path: '/tokens'
+      fullPath: '/tokens'
+      preLoaderRoute: typeof TokensRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_home/': {
@@ -718,6 +812,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/swap/select-token'
       preLoaderRoute: typeof SwapSelectTokenRouteImport
       parentRoute: typeof SwapRoute
+    }
+    '/tokens/': {
+      id: '/tokens/'
+      path: '/'
+      fullPath: '/tokens/'
+      preLoaderRoute: typeof TokensIndexRouteImport
+      parentRoute: typeof TokensRoute
+    }
+    '/tokens/activities': {
+      id: '/tokens/activities'
+      path: '/activities'
+      fullPath: '/tokens/activities'
+      preLoaderRoute: typeof TokensActivitiesRouteImport
+      parentRoute: typeof TokensRoute
+    }
+    '/tokens/stocks': {
+      id: '/tokens/stocks'
+      path: '/stocks'
+      fullPath: '/tokens/stocks'
+      preLoaderRoute: typeof TokensStocksRouteImport
+      parentRoute: typeof TokensRoute
     }
     '/api/polymarket-clob/$': {
       id: '/api/polymarket-clob/$'
@@ -912,14 +1027,32 @@ const SwapRouteChildren: SwapRouteChildren = {
 
 const SwapRouteWithChildren = SwapRoute._addFileChildren(SwapRouteChildren)
 
+interface TokensRouteChildren {
+  TokensActivitiesRoute: typeof TokensActivitiesRoute
+  TokensStocksRoute: typeof TokensStocksRoute
+  TokensIndexRoute: typeof TokensIndexRoute
+}
+
+const TokensRouteChildren: TokensRouteChildren = {
+  TokensActivitiesRoute: TokensActivitiesRoute,
+  TokensStocksRoute: TokensStocksRoute,
+  TokensIndexRoute: TokensIndexRoute,
+}
+
+const TokensRouteWithChildren =
+  TokensRoute._addFileChildren(TokensRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRouteWithChildren,
   BetRoute: BetRouteWithChildren,
+  ChooseWalletRoute: ChooseWalletRoute,
+  ConnectingWalletsRoute: ConnectingWalletsRoute,
   DevRoute: DevRouteWithChildren,
   PerpsRoute: PerpsRouteWithChildren,
   SecurityRoute: SecurityRouteWithChildren,
   SendRoute: SendRouteWithChildren,
   SwapRoute: SwapRouteWithChildren,
+  TokensRoute: TokensRouteWithChildren,
   ApiPolymarketClobSplatRoute: ApiPolymarketClobSplatRoute,
   ApiPolymarketDataSplatRoute: ApiPolymarketDataSplatRoute,
   ApiPolymarketSplatRoute: ApiPolymarketSplatRoute,

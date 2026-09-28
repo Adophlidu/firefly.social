@@ -216,7 +216,7 @@ function PerpsHistory() {
     const isEmpty = tab === 'trading' ? !fills.data?.length : !ledgerData.length;
 
     return (
-        <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-white text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
+        <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-pageBg text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
             <NavigationBar className="shrink-0 leading-6" backIcon={<BackIcon className="size-6" />}>
                 <Trans>History</Trans>
             </NavigationBar>

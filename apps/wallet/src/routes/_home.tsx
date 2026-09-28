@@ -2,11 +2,13 @@ import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { z } from 'zod';
 
 import { FireflyWalletHomePage } from '#/components/FireflyWallet/FireflyWalletHomePage.js';
+import { WALLET_HOME_TABS } from '#/components/FireflyWallet/walletHomeTab.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 
 const homeSearchSchema = z
     .object({
         modal: z.nativeEnum(ModalType).optional(),
+        tab: z.enum(WALLET_HOME_TABS).optional(),
     })
     .passthrough();
 
@@ -17,8 +19,7 @@ export const Route = createFileRoute('/_home')({
 
 function RootLayout() {
     return (
-        // min-height prevents scroll position from jumping when switching tabs
-        <div className="flex min-h-[calc(100vh+324px)] w-full flex-1 flex-col items-center">
+        <div className="flex w-full flex-1 flex-col items-center bg-pageBg dark:bg-lightBg">
             <FireflyWalletHomePage>
                 <Outlet />
             </FireflyWalletHomePage>

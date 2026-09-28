@@ -1,0 +1,27 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Trans } from '@lingui/react/macro';
+import { ChevronDown } from 'lucide-react';
+import { memo } from 'react';
+
+/** "Show all / Show less" pill footer shared by the Crypto and Stocks lists (Figma 2290:3131). */
+export const SmallAssetsToggle = memo(function SmallAssetsToggle({
+    showSmall,
+    onToggle,
+}: {
+    showSmall: boolean;
+    onToggle: () => void;
+}) {
+    return (
+        <ClickableButton
+            className="mx-4 mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-primaryBottom px-3 text-[15px] font-medium text-main duration-100 hover:opacity-80"
+            onClick={onToggle}
+        >
+            <span>{showSmall ? <Trans>Show less</Trans> : <Trans>Show all</Trans>}</span>
+            <ChevronDown
+                width={14}
+                height={14}
+                className={showSmall ? 'rotate-180 transition-transform' : 'transition-transform'}
+            />
+        </ClickableButton>
+    );
+});

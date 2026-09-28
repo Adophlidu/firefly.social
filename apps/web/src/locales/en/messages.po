@@ -4183,6 +4183,9 @@ msgstr "Created {name}"
 msgid "Collect Article"
 msgstr "Collect Article"
 
+msgid "Firefly Wallets"
+msgstr "Firefly Wallets"
+
 msgid "Forbidden. Please check your permissions."
 msgstr "Forbidden. Please check your permissions."
 
@@ -6426,6 +6429,9 @@ msgstr "Contract Address"
 
 msgid "Get Feed"
 msgstr "Get Feed"
+
+msgid "Connecting Wallets"
+msgstr "Connecting Wallets"
 
 msgid "Bridged"
 msgstr "Bridged"

@@ -22,9 +22,6 @@ msgstr "Copiar al portapapeles"
 msgid "Close all positions"
 msgstr "Cerrar todas las posiciones"
 
-msgid "Cross Margin Ratio:"
-msgstr "Ratio de margen cruzado:"
-
 msgid "To"
 msgstr "Para"
 
@@ -34,11 +31,17 @@ msgstr "Monto ilimitado"
 msgid "Market order prices cannot be modified."
 msgstr "No se pueden modificar los precios de las órdenes de mercado."
 
+msgid "Failed to connect wallet."
+msgstr "Error al conectar la billetera."
+
 msgid "Open Short"
 msgstr "Abrir Short"
 
 msgid "View orders"
 msgstr "Ver órdenes"
+
+msgid "Trading crypto and stock assets"
+msgstr "Opera con cripto y acciones"
 
 msgid "Review typed data request"
 msgstr "Revisar solicitud de datos tipados"
@@ -86,6 +89,9 @@ msgstr "Error al deshabilitar la autenticación"
 msgid "Crypto"
 msgstr "Cripto"
 
+msgid "Activities Settings"
+msgstr "Ajustes de actividades"
+
 msgid "Failed to remove favorite."
 msgstr "No se pudo quitar de favoritos."
 
@@ -122,6 +128,9 @@ msgstr "Su frase de recuperación es como una contraseña, manténgala en secret
 msgid "Enter a valid limit price."
 msgstr "Introduce un precio límite válido."
 
+msgid "EVM & Solana"
+msgstr "EVM y Solana"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "Mínimo {MINIMUM_WITHDRAWAL} USDC"
 
@@ -153,6 +162,12 @@ msgstr "¡Se perdió esta ronda, pero la próxima predicción lo está esperando
 msgid "Upgrade Now"
 msgstr "Actualizar ahora"
 
+msgid "Firefly wallets"
+msgstr "Billeteras Firefly"
+
+msgid "Activities"
+msgstr "Actividades"
+
 msgid "SL Price"
 msgstr "Precio de SL"
 
@@ -174,6 +189,9 @@ msgstr "Reclamar ganancias"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "Error de nonce en la transacción. Inténtelo nuevamente."
+
+msgid "Trading perpetuals on Hyperliquid"
+msgstr "Opera perpetuos en Hyperliquid"
 
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
@@ -197,9 +215,6 @@ msgstr "Recibir fondos"
 
 msgid "Failed to claim winnings"
 msgstr "Error al reclamar las ganancias"
-
-msgid "Transactions"
-msgstr "Transacciones"
 
 msgid "Enter a valid TP/SL price."
 msgstr "Introduce un precio de TP/SL válido."
@@ -242,6 +257,9 @@ msgstr "Entiendo"
 
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "Depósito enviado. Los fondos aparecerán en Hyperliquid en breve."
+
+msgid "Stocks"
+msgstr "Acciones"
 
 msgid "Your Private Key"
 msgstr "Su clave privada"
@@ -295,6 +313,9 @@ msgstr "Todas tus posiciones se cerrarán a precio de mercado. Las órdenes abie
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "La cantidad mínima de margen es de 0,01 USDC."
 
+msgid "Claim proceeds"
+msgstr "Reclamar ganancias"
+
 msgid "Confirm"
 msgstr "Confirmar"
 
@@ -334,6 +355,9 @@ msgstr "Símbolo"
 msgid "Failed to enable authentication"
 msgstr "Error al habilitar la autenticación"
 
+msgid "Explore"
+msgstr "Explorar"
+
 msgid "Gain"
 msgstr "Ganancia"
 
@@ -351,6 +375,9 @@ msgstr "Establecer correo de recuperación"
 
 msgid "Close lost position"
 msgstr "Cerrar posición con pérdida"
+
+msgid "More wallets"
+msgstr "Más billeteras"
 
 msgid "Market not found"
 msgstr "Mercado no encontrado"
@@ -379,6 +406,9 @@ msgstr "Los datos de la llamada indican {declaredLabel}, pero la transacción en
 
 msgid "Withdrawal submitted."
 msgstr "Retiro enviado."
+
+msgid "Predicting markets on Polymarket"
+msgstr "Predice mercados en Polymarket"
 
 msgid "Price"
 msgstr "Precio"
@@ -416,6 +446,9 @@ msgstr "Margen insuficiente"
 msgid "with"
 msgstr "con"
 
+msgid "shares"
+msgstr "acciones"
+
 msgid "Position Size"
 msgstr "Tamaño de la posición"
 
@@ -433,6 +466,9 @@ msgstr "La cantidad supera el margen disponible."
 
 msgid "Change Recovery Email"
 msgstr "Cambiar correo de recuperación"
+
+msgid "Select Account"
+msgstr "Selecciona la cuenta"
 
 msgid "Transaction Hash"
 msgstr "Hash de transacción"
@@ -520,6 +556,9 @@ msgstr "Disponible"
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
+
+msgid "Portfolio value history"
+msgstr "Historial de valor de la cartera"
 
 msgid "Open Long"
 msgstr "Abrir Long"
@@ -611,6 +650,9 @@ msgstr "Ninguno"
 msgid "Your funds are now in your predict wallet."
 msgstr "Sus fondos ya están en su billetera de predicciones."
 
+msgid "Filter out transactions less than $0.1"
+msgstr "Filtrar transacciones inferiores a $0.1"
+
 msgid "No positions found"
 msgstr "No se encontraron posiciones"
 
@@ -625,6 +667,9 @@ msgstr "Dominio"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "El PIN es aceptable, pero considere agregar más dígitos únicos."
+
+msgid "Installed"
+msgstr "Instalado"
 
 msgid "Firefly Wallet Pay"
 msgstr "Pago con Firefly Wallet"
@@ -728,6 +773,9 @@ msgstr "Establecer PIN"
 msgid "Failed to copy image. Please try again later."
 msgstr "No se pudo copiar la imagen. Inténtalo de nuevo más tarde."
 
+msgid "Show balances"
+msgstr "Mostrar saldos"
+
 msgid "Order cancelled"
 msgstr "Orden cancelada"
 
@@ -787,6 +835,9 @@ msgstr "La orden caduca el {dayEtDateText} ET."
 msgid "Next"
 msgstr "Siguiente"
 
+msgid "Tokens Account"
+msgstr "Cuenta de tokens"
+
 msgid "Recipient"
 msgstr "Destinatario"
 
@@ -829,6 +880,9 @@ msgstr "Puente"
 
 msgid "Enter amount"
 msgstr "Ingresar monto"
+
+msgid "Failed to switch wallet."
+msgstr "No se pudo cambiar de billetera."
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "Se requiere un código PIN para realizar esta acción. Actívalo en tu configuración de seguridad."
@@ -885,6 +939,9 @@ msgstr "Orden fallida: {message}"
 
 msgid "Migrate to Polymarket V2"
 msgstr "Migrar a Polymarket V2"
+
+msgid "Hide balances"
+msgstr "Ocultar saldos"
 
 msgid "Network error. Please try again."
 msgstr "Error de red. Inténtelo nuevamente."
@@ -945,6 +1002,9 @@ msgstr "La orden caduca a la próxima medianoche ET."
 msgid "Wallet is unavailable."
 msgstr "La cartera no está disponible."
 
+msgid "Hide microtransactions"
+msgstr "Ocultar microtransacciones"
+
 msgid "Contract"
 msgstr "Contrato"
 
@@ -997,6 +1057,9 @@ msgstr "No se pudo cancelar el TP/SL."
 msgid "Refresh"
 msgstr "Actualizar"
 
+msgid "Perps Account"
+msgstr "Cuenta de perpetuos"
+
 msgid "Receive"
 msgstr "Recibir"
 
@@ -1009,11 +1072,6 @@ msgstr "Hora"
 msgid "Explore markets"
 msgstr "Explorar mercados"
 
-#. placeholder {0}: formatPnlUSD(pnlValue)
-#. placeholder {1}: formatPercentRate(pnlRate)
-msgid "Total PnL: <0>{0}({1})</0>"
-msgstr "PnL total: <0>{0}({1})</0>"
-
 msgid "Margin"
 msgstr "Margen"
 
@@ -1022,6 +1080,9 @@ msgstr "Interactuado"
 
 msgid "Mark price is unavailable."
 msgstr "El precio de marca no está disponible."
+
+msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
+msgstr "Selecciona una billetera EVM y una billetera Solana para las funciones on-chain de Firefly."
 
 msgid "TP Price"
 msgstr "Precio de TP"
@@ -1084,6 +1145,9 @@ msgstr "Ordenar posiciones cerradas"
 msgid "Share image"
 msgstr "Compartir imagen"
 
+msgid "Portfolio"
+msgstr "Portafolio"
+
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • Ganó <0>{wonText}({pctText})</0>"
 
@@ -1134,7 +1198,7 @@ msgid "Deposit failed."
 msgstr "Error al depositar."
 
 msgid "Perps"
-msgstr "Perps"
+msgstr "Perpetuos"
 
 msgid "Swapped Failed"
 msgstr "Error al intercambiar"
@@ -1270,20 +1334,23 @@ msgstr "No se pudo cambiar el modo de cuenta. Inténtalo de nuevo."
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "Ingrese su nueva dirección de correo. Le enviaremos un código de verificación para confirmar el cambio. Una vez actualizado, los códigos de restablecimiento de PIN y las verificaciones de seguridad se enviarán a este nuevo correo."
 
+msgid "No data"
+msgstr "Sin datos"
+
 msgid "The order is no longer available."
 msgstr "La orden ya no está disponible."
 
 msgid "Received Failed"
 msgstr "Error al recibir"
 
-msgid "Available: {availableText}"
-msgstr "Disponible: {availableText}"
-
 msgid "Loading…"
 msgstr "Cargando…"
 
 msgid "Confirming..."
 msgstr "Confirmando..."
+
+msgid "Margin Ratio"
+msgstr "Ratio de margen"
 
 msgid "Limit price"
 msgstr "Precio límite"
@@ -1415,6 +1482,9 @@ msgstr "Para proteger sus activos, ingrese el código de verificación enviado a
 msgid "Close losses"
 msgstr "Cerrar posiciones con pérdida"
 
+msgid "Filter out unusual transfers to wallet"
+msgstr "Filtrar transferencias inusuales a la billetera"
+
 msgid "Tokenized stock"
 msgstr "Acción tokenizada"
 
@@ -1436,9 +1506,6 @@ msgstr "Mercado cerrado"
 msgid "Save"
 msgstr "Guardar"
 
-msgid "Unrealized PnL:"
-msgstr "PnL no realizado:"
-
 msgid "TP/SL canceled."
 msgstr "TP/SL cancelado."
 
@@ -1447,9 +1514,6 @@ msgstr "Predice. Opera. Solo cargue fondos en su billetera de predicciones de Fi
 
 msgid "Failed to withdraw."
 msgstr "Error al retirar."
-
-msgid "Withdrawable Value:"
-msgstr "Valor retirable:"
 
 msgid "Est. fee"
 msgstr "Comisión est."
@@ -1475,6 +1539,9 @@ msgstr "Depositar mediante código QR"
 
 msgid "Review request"
 msgstr "Revisar solicitud"
+
+msgid "Choose Wallet"
+msgstr "Elegir billetera"
 
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
@@ -1522,6 +1589,9 @@ msgstr "No hay órdenes abiertas"
 msgid "Your transaction has been completed."
 msgstr "Su transacción ha sido completada."
 
+msgid "Unified Account Ratio"
+msgstr "Ratio de cuenta unificada"
+
 msgid "Must be a 6-digit number."
 msgstr "Debe ser un número de 6 dígitos."
 
@@ -1546,11 +1616,17 @@ msgstr "Comprar {outcome}"
 msgid "All networks"
 msgstr "Todas las redes"
 
+msgid "Select Deposit Account"
+msgstr "Selecciona la cuenta de depósito"
+
 msgid "Withdrawal fee:"
 msgstr "Comisión de retiro:"
 
 msgid "Swap"
 msgstr "Intercambiar"
+
+msgid "Connect wallet"
+msgstr "Conectar billetera"
 
 msgid "Keep it safe and do not share"
 msgstr "Guárdelo en un lugar seguro y no lo comparta"
@@ -1594,6 +1670,9 @@ msgstr "Válido hasta cancelar"
 msgid "Order remains open until filled or canceled."
 msgstr "La orden permanece abierta hasta ejecutarse o cancelarse."
 
+msgid "Connecting Wallets"
+msgstr "Conexión de billeteras"
+
 msgid "Bridged"
 msgstr "Transferido por puente"
 
@@ -1612,7 +1691,6 @@ msgstr "Precio de Marca"
 msgid "Select Token"
 msgstr "Seleccionar token"
 
-#. placeholder {0}: formatTokenItemAmount(position.shares, 2)
 #. placeholder {0}: formatTokenItemAmount(totalBought, 2)
 msgid "{0} shares"
 msgstr "{0} acciones"
@@ -1644,8 +1722,14 @@ msgstr "Añadir a la posición"
 msgid "Unable to verify account mode"
 msgstr "No se pudo verificar el modo de cuenta"
 
+msgid "Predictions Account"
+msgstr "Cuenta de predicciones"
+
 msgid "Reset PIN Code"
 msgstr "Restablecer PIN"
+
+msgid "Hide unusual activities"
+msgstr "Ocultar actividades inusuales"
 
 msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
 msgstr "Firefly Perpetuals solo admite la Cuenta unificada. Después del cambio, tus saldos spot podrán utilizarse como garantía para operar con perpetuos."
@@ -1710,8 +1794,14 @@ msgstr "El PIN es extremadamente seguro."
 msgid "Add Funds"
 msgstr "Agregar fondos"
 
+msgid "Expand chart"
+msgstr "Expandir gráfico"
+
 msgid "Post"
 msgstr "Publicar"
+
+msgid "Available:"
+msgstr "Disponible:"
 
 msgid "Function"
 msgstr "Función"
@@ -1736,6 +1826,9 @@ msgstr "Intercambie más rápido omitiendo el paso de revisión"
 
 msgid "Hide assets < 1 USD"
 msgstr "Ocultar activos menores a 1 USD"
+
+msgid "Collapse chart"
+msgstr "Contraer gráfico"
 
 msgid "Perpetuals on Hyperliquid"
 msgstr "Perpetuos en Hyperliquid"
@@ -1763,9 +1856,6 @@ msgstr "Comprobando el modo de cuenta…"
 msgid "Approve"
 msgstr "Aprobar"
 
-msgid "PnL(USDC)"
-msgstr "PnL(USDC)"
-
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
 msgstr "Prom. {0}"
@@ -1773,14 +1863,14 @@ msgstr "Prom. {0}"
 msgid "Current settings"
 msgstr "Configuración actual"
 
-msgid "Maintenance Margin:"
-msgstr "Margen de mantenimiento:"
+msgid "Maint. Margin"
+msgstr "Margen de mantenimiento"
 
 msgid "Failed to add favorite."
 msgstr "No se pudo añadir a favoritos."
 
-msgid "Unified Account Ratio:"
-msgstr "Ratio de cuenta unificada:"
+msgid "Transfer"
+msgstr "Transferir"
 
 msgid "Failed to cancel order"
 msgstr "Error al cancelar la orden"

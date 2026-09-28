@@ -12,38 +12,32 @@ function SkeletonLine({ className }: { className: string }) {
 
 function PositionsSkeleton() {
     return (
-        <div className="w-full">
-            <div className="px-4 pb-3 pt-4">
-                <div className="w-full space-y-3 rounded-xl p-3">
-                    <div className="grid h-10 grid-cols-[40px_1fr] grid-rows-[40px] gap-2">
-                        <SkeletonLine className="size-10 rounded-lg" />
-                        <div className="space-y-2 pt-1">
-                            <SkeletonLine className="h-4 w-4/5" />
-                            <SkeletonLine className="h-4 w-2/3" />
-                        </div>
+        <div className="w-full p-4">
+            <div className="w-full space-y-4 rounded-2xl bg-ui-v2-surface-base p-3">
+                <div className="flex items-center gap-2">
+                    <SkeletonLine className="size-11 rounded-xl" />
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <SkeletonLine className="h-6 w-4/5" />
+                        <SkeletonLine className="h-5 w-2/3" />
                     </div>
-
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                        <div className="space-y-2">
-                            <SkeletonLine className="h-5 w-24" />
-                            <SkeletonLine className="h-3.5 w-16" />
-                        </div>
-                        <div className="space-y-2">
-                            <SkeletonLine className="h-5 w-24" />
-                            <SkeletonLine className="h-3.5 w-20" />
-                        </div>
-                        <div className="space-y-2">
-                            <SkeletonLine className="h-5 w-16" />
-                            <SkeletonLine className="h-3.5 w-14" />
-                        </div>
-                        <div className="space-y-2">
-                            <SkeletonLine className="h-5 w-16" />
-                            <SkeletonLine className="h-3.5 w-16" />
-                        </div>
-                    </div>
-
-                    <SkeletonLine className="h-12 w-full rounded-full" />
                 </div>
+
+                <div className="flex items-center gap-2">
+                    <div className="flex w-[88px] flex-col gap-1">
+                        <SkeletonLine className="h-5 w-14" />
+                        <SkeletonLine className="h-5 w-10" />
+                    </div>
+                    <div className="flex w-[88px] flex-col gap-1">
+                        <SkeletonLine className="h-5 w-14" />
+                        <SkeletonLine className="h-5 w-12" />
+                    </div>
+                    <div className="flex flex-1 flex-col items-end gap-1">
+                        <SkeletonLine className="h-5 w-24" />
+                        <SkeletonLine className="h-5 w-16" />
+                    </div>
+                </div>
+
+                <SkeletonLine className="h-11 w-full rounded-full" />
             </div>
         </div>
     );
@@ -62,7 +56,7 @@ function SettleSection() {
     const address = account?.proxyAddress;
     if (!address) return null;
     return (
-        <div className="px-4 pb-3 pt-4 empty:hidden">
+        <div className="px-4 pt-4 empty:hidden">
             <SettleResolvedMarketsSection proxyAddress={address} key={address} />
         </div>
     );

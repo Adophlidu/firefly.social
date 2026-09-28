@@ -1,0 +1,108 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
+import { useAtom } from 'jotai';
+import { memo, type ReactNode, useState } from 'react';
+import type { Address } from 'viem';
+
+import { CurrencyAmount } from '#/components/Bet/CurrencyAmount.js';
+import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
+import { PortfolioChart } from '#/components/FireflyWallet/PortfolioChart.js';
+import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
+import { useShrinkToFit } from '#/hooks/useShrinkToFit.js';
+import { walletPrivacyMaskedAtom } from '#/store/walletPrivacy.js';
+
+interface Props {
+    /** Sub-account USD value as a decimal string. */
+    value: string;
+    isLoading?: boolean;
+    /** Overrides the default "Portfolio" label. */
+    label?: ReactNode;
+    /** Right side of the label row (e.g. the Available balance). */
+    labelExtra?: ReactNode;
+    /** Extra rows under the value (PnL, Available, margin boxes, …). */
+    children?: ReactNode;
+    /** Full-width card footer (Transfer/Explore buttons). */
+    actions?: ReactNode;
+    /** Account whose value history feeds the sparkline / expanded chart. */
+    historyUser?: Address;
+    /** Sign picks the chart line color (green up / pink down). */
+    pnl?: number;
+    className?: string;
+}
+
+/**
+ * Portfolio hero card of the sub-account pages (Figma 2344:3122): white card
+ * with label, value with privacy mask and PnL; a sparkline beside the value
+ * that expands into the full-width area chart, and the Transfer/Explore pair
+ * in the card footer.
+ */
+export const PortfolioCard = memo(function PortfolioCard({
+    value,
+    isLoading,
+    label,
+    labelExtra,
+    children,
+    actions,
+    historyUser,
+    pnl,
+    className,
+}: Props) {
+    const [masked, setMasked] = useAtom(walletPrivacyMaskedAtom);
+    const [chartExpanded, setChartExpanded] = useState(false);
+    const { ref, scale } = useShrinkToFit<HTMLDivElement>();
+
+    return (
+        <section className={classNames('mx-4 mt-2 rounded-2xl bg-primaryBottom p-3', className)}>
+            <div className="flex items-start justify-between gap-4">
+                <div className="flex min-w-0 flex-1 flex-col items-start">
+                    <div className="flex w-full items-center justify-between gap-2">
+                        <div className="text-sm font-medium leading-5 text-second">
+                            {label ?? <Trans>Portfolio</Trans>}
+                        </div>
+                        {labelExtra}
+                    </div>
+                    <ClickableButton
+                        className="mt-4 cursor-pointer text-left"
+                        aria-label={masked ? t`Show balances` : t`Hide balances`}
+                        onClick={() => setMasked((prev) => !prev)}
+                    >
+                        {isLoading ? (
+                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-lightBg" />
+                        ) : (
+                            <MaskedValue className="text-5xl font-semibold leading-none text-main">
+                                <div
+                                    ref={ref}
+                                    className="origin-left"
+                                    style={scale < 1 ? { transform: `scale(${scale})` } : undefined}
+                                >
+                                    <CurrencyAmount amount={value} formatted={formatPortfolioUSD(value)} />
+                                </div>
+                            </MaskedValue>
+                        )}
+                    </ClickableButton>
+                    {children}
+                </div>
+                {masked || chartExpanded ? null : (
+                    <PortfolioChart
+                        historyUser={historyUser}
+                        pnl={pnl}
+                        className="mt-1.5"
+                        onExpand={() => setChartExpanded(true)}
+                    />
+                )}
+            </div>
+            {masked || !chartExpanded ? null : (
+                <PortfolioChart
+                    variant="expanded"
+                    historyUser={historyUser}
+                    pnl={pnl}
+                    className="mt-4"
+                    onCollapse={() => setChartExpanded(false)}
+                />
+            )}
+            {actions ? <div className="mt-4">{actions}</div> : null}
+        </section>
+    );
+});

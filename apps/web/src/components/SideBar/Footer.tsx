@@ -10,7 +10,6 @@ import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 
 import { AccountConnectButton } from '#/components/AccountConnectButton.js';
-import { WalletConnectButton } from '#/components/WalletConnectButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
@@ -37,7 +36,6 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
             {collapsed ? <span aria-hidden className="mb-3 block w-8 border-t border-line" /> : null}
             {isLoginFirefly || isLogin ? (
                 <div className="flex flex-col items-start gap-6">
-                    <WalletConnectButton iconOnly={collapsed} />
                     <AccountConnectButton
                         iconOnly={collapsed}
                         onClick={async () => {

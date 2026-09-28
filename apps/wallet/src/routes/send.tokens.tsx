@@ -168,7 +168,7 @@ function SelectTokenPage() {
             <NavigationBar onBack={() => navigate({ to: '/', replace: true })}>
                 <Trans>Select Token</Trans>
             </NavigationBar>
-            <div className="sticky top-0 z-10 bg-primaryBottom px-4">
+            <div className="sticky top-0 z-10 bg-pageBg px-4">
                 <div className="flex items-center space-x-2.5 pb-2">
                     <ChainFilterDropdown
                         chainId={chainId}
@@ -178,7 +178,7 @@ function SelectTokenPage() {
                     <input
                         autoComplete="off"
                         spellCheck="false"
-                        className="h-10 w-full rounded-lg border-0 bg-lightBg px-3 py-1.5 text-main placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:bg-[rgba(255,255,255,0.12)] sm:text-sm sm:leading-6"
+                        className="h-10 w-full rounded-lg border-0 bg-primaryBottom px-3 py-1.5 text-main placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:bg-[rgba(255,255,255,0.12)] sm:text-sm sm:leading-6"
                         type="search"
                         value={keyword}
                         name="searchText"

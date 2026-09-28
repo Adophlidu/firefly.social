@@ -22,9 +22,6 @@ msgstr "클립보드에 복사"
 msgid "Close all positions"
 msgstr "모든 포지션 종료"
 
-msgid "Cross Margin Ratio:"
-msgstr "교차 마진 비율:"
-
 msgid "To"
 msgstr "받는 주소"
 
@@ -34,11 +31,17 @@ msgstr "무제한 금액"
 msgid "Market order prices cannot be modified."
 msgstr "시장가 주문 가격은 수정할 수 없습니다."
 
+msgid "Failed to connect wallet."
+msgstr "지갑 연결에 실패했습니다."
+
 msgid "Open Short"
 msgstr "숏 진입"
 
 msgid "View orders"
 msgstr "주문 보기"
+
+msgid "Trading crypto and stock assets"
+msgstr "암호화폐와 주식 자산 거래"
 
 msgid "Review typed data request"
 msgstr "타입 데이터 요청 검토"
@@ -86,6 +89,9 @@ msgstr "인증 비활성화 실패"
 msgid "Crypto"
 msgstr "암호화폐"
 
+msgid "Activities Settings"
+msgstr "활동 설정"
+
 msgid "Failed to remove favorite."
 msgstr "즐겨찾기 삭제에 실패했습니다."
 
@@ -122,6 +128,9 @@ msgstr "복구 구문은 비밀번호와 같으니 절대 공유하지 마세요
 msgid "Enter a valid limit price."
 msgstr "유효한 지정가를 입력하세요."
 
+msgid "EVM & Solana"
+msgstr "EVM 및 Solana"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "최소 {MINIMUM_WITHDRAWAL} USDC"
 
@@ -153,6 +162,12 @@ msgstr "이번 라운드를 놓쳤지만, 다음 예측이 기다리고 있어�
 msgid "Upgrade Now"
 msgstr "지금 업그레이드"
 
+msgid "Firefly wallets"
+msgstr "Firefly 지갑"
+
+msgid "Activities"
+msgstr "활동"
+
 msgid "SL Price"
 msgstr "손절 가격"
 
@@ -174,6 +189,9 @@ msgstr "상금 수령"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "트랜잭션 Nonce 오류입니다. 다시 시도해 주세요."
+
+msgid "Trading perpetuals on Hyperliquid"
+msgstr "Hyperliquid에서 무기한 계약 거래"
 
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
@@ -197,9 +215,6 @@ msgstr "자금 받기"
 
 msgid "Failed to claim winnings"
 msgstr "상금 수령 실패"
-
-msgid "Transactions"
-msgstr "트랜잭션"
 
 msgid "Enter a valid TP/SL price."
 msgstr "유효한 TP/SL 가격을 입력하세요."
@@ -242,6 +257,9 @@ msgstr "이해했습니다"
 
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "입금이 제출되었습니다. 곧 Hyperliquid에 자금이 표시됩니다."
+
+msgid "Stocks"
+msgstr "주식"
 
 msgid "Your Private Key"
 msgstr "개인 키"
@@ -295,6 +313,9 @@ msgstr "모든 포지션이 시장가로 청산됩니다. 독립적인 미체결
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "최소 증거금 금액은 0.01 USDC입니다."
 
+msgid "Claim proceeds"
+msgstr "수익 정산"
+
 msgid "Confirm"
 msgstr "확인"
 
@@ -334,6 +355,9 @@ msgstr "심볼"
 msgid "Failed to enable authentication"
 msgstr "인증 활성화 실패"
 
+msgid "Explore"
+msgstr "탐색"
+
 msgid "Gain"
 msgstr "수익"
 
@@ -351,6 +375,9 @@ msgstr "복구 이메일 설정"
 
 msgid "Close lost position"
 msgstr "손실 포지션 종료"
+
+msgid "More wallets"
+msgstr "더 많은 지갑"
 
 msgid "Market not found"
 msgstr "마켓을 찾을 수 없음"
@@ -379,6 +406,9 @@ msgstr "콜데이터에는 {declaredLabel}(으)로 되어 있지만 트랜잭션
 
 msgid "Withdrawal submitted."
 msgstr "출금이 제출되었습니다."
+
+msgid "Predicting markets on Polymarket"
+msgstr "Polymarket에서 시장 예측"
 
 msgid "Price"
 msgstr "가격"
@@ -416,6 +446,9 @@ msgstr "마진 부족"
 msgid "with"
 msgstr "사용"
 
+msgid "shares"
+msgstr "주"
+
 msgid "Position Size"
 msgstr "포지션 수량"
 
@@ -433,6 +466,9 @@ msgstr "금액이 사용 가능한 증거금을 초과합니다."
 
 msgid "Change Recovery Email"
 msgstr "복구 이메일 변경"
+
+msgid "Select Account"
+msgstr "계정 선택"
 
 msgid "Transaction Hash"
 msgstr "트랜잭션 해시"
@@ -520,6 +556,9 @@ msgstr "사용 가능"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
+
+msgid "Portfolio value history"
+msgstr "포트폴리오 가치 기록"
 
 msgid "Open Long"
 msgstr "롱 진입"
@@ -611,6 +650,9 @@ msgstr "없음"
 msgid "Your funds are now in your predict wallet."
 msgstr "자금이 예측 지갑에 입금되었습니다."
 
+msgid "Filter out transactions less than $0.1"
+msgstr "$0.1 미만 거래 필터링"
+
 msgid "No positions found"
 msgstr "포지션을 찾을 수 없습니다"
 
@@ -625,6 +667,9 @@ msgstr "도메인"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "PIN은 사용 가능하지만, 더 다양한 숫자를 추가하는 것이 좋습니다."
+
+msgid "Installed"
+msgstr "설치됨"
 
 msgid "Firefly Wallet Pay"
 msgstr "Firefly 지갑 결제"
@@ -728,6 +773,9 @@ msgstr "PIN 코드 설정"
 msgid "Failed to copy image. Please try again later."
 msgstr "이미지를 복사하지 못했습니다. 나중에 다시 시도해 주세요."
 
+msgid "Show balances"
+msgstr "잔액 표시"
+
 msgid "Order cancelled"
 msgstr "주문 취소됨"
 
@@ -786,6 +834,9 @@ msgstr "주문은 동부시간 {dayEtDateText}에 만료됩니다."
 msgid "Next"
 msgstr "다음"
 
+msgid "Tokens Account"
+msgstr "토큰 계정"
+
 msgid "Recipient"
 msgstr "수신자"
 
@@ -828,6 +879,9 @@ msgstr "브릿지"
 
 msgid "Enter amount"
 msgstr "금액 입력"
+
+msgid "Failed to switch wallet."
+msgstr "지갑 전환에 실패했습니다."
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "이 작업을 수행하려면 PIN 코드가 필요합니다. 보안 설정에서 활성화해 주세요."
@@ -884,6 +938,9 @@ msgstr "주문 실패: {message}"
 
 msgid "Migrate to Polymarket V2"
 msgstr "Polymarket V2로 이전"
+
+msgid "Hide balances"
+msgstr "잔액 숨기기"
 
 msgid "Network error. Please try again."
 msgstr "네트워크 오류입니다. 다시 시도해 주세요."
@@ -944,6 +1001,9 @@ msgstr "다음 동부시간 오전 12시에 만료됩니다."
 msgid "Wallet is unavailable."
 msgstr "지갑을 사용할 수 없습니다."
 
+msgid "Hide microtransactions"
+msgstr "소액 거래 숨기기"
+
 msgid "Contract"
 msgstr "컨트랙트"
 
@@ -996,6 +1056,9 @@ msgstr "TP/SL 취소에 실패했습니다."
 msgid "Refresh"
 msgstr "새로고침"
 
+msgid "Perps Account"
+msgstr "무기한 계약 계정"
+
 msgid "Receive"
 msgstr "수신"
 
@@ -1008,11 +1071,6 @@ msgstr "시간"
 msgid "Explore markets"
 msgstr "마켓 탐색"
 
-#. placeholder {0}: formatPnlUSD(pnlValue)
-#. placeholder {1}: formatPercentRate(pnlRate)
-msgid "Total PnL: <0>{0}({1})</0>"
-msgstr "총 PnL: <0>{0}({1})</0>"
-
 msgid "Margin"
 msgstr "마진"
 
@@ -1021,6 +1079,9 @@ msgstr "상호작용됨"
 
 msgid "Mark price is unavailable."
 msgstr "표시 가격을 사용할 수 없습니다."
+
+msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
+msgstr "Firefly의 온체인 기능을 사용하려면 EVM 지갑 1개와 Solana 지갑 1개를 선택하세요."
 
 msgid "TP Price"
 msgstr "익절 가격"
@@ -1083,6 +1144,9 @@ msgstr "종료 포지션 정렬"
 msgid "Share image"
 msgstr "이미지 공유"
 
+msgid "Portfolio"
+msgstr "포트폴리오"
+
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • 수익 <0>{wonText}({pctText})</0>"
 
@@ -1133,7 +1197,7 @@ msgid "Deposit failed."
 msgstr "입금 실패."
 
 msgid "Perps"
-msgstr "퍼프"
+msgstr "무기한 계약"
 
 msgid "Swapped Failed"
 msgstr "스왑 실패"
@@ -1269,20 +1333,23 @@ msgstr "계정 모드를 전환할 수 없습니다. 다시 시도하세요."
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "새 이메일 주소를 입력해 주세요. 변경 확인을 위해 인증 코드가 전송됩니다. 업데이트 후 PIN 재설정 코드와 보안 인증은 새 이메일로 발송됩니다."
 
+msgid "No data"
+msgstr "데이터 없음"
+
 msgid "The order is no longer available."
 msgstr "주문을 더 이상 사용할 수 없습니다."
 
 msgid "Received Failed"
 msgstr "수신 실패"
 
-msgid "Available: {availableText}"
-msgstr "사용 가능: {availableText}"
-
 msgid "Loading…"
 msgstr "불러오는 중…"
 
 msgid "Confirming..."
 msgstr "확인 중..."
+
+msgid "Margin Ratio"
+msgstr "마진 비율"
 
 msgid "Limit price"
 msgstr "지정가"
@@ -1414,6 +1481,9 @@ msgstr "자산 보호를 위해 복구 이메일 {0}로 전송된 인증 코드�
 msgid "Close losses"
 msgstr "손실 포지션 종료"
 
+msgid "Filter out unusual transfers to wallet"
+msgstr "지갑으로의 비정상 전송 필터링"
+
 msgid "Tokenized stock"
 msgstr "토큰화 주식"
 
@@ -1435,9 +1505,6 @@ msgstr "시장 마감"
 msgid "Save"
 msgstr "저장"
 
-msgid "Unrealized PnL:"
-msgstr "미실현 손익:"
-
 msgid "TP/SL canceled."
 msgstr "TP/SL이 취소되었습니다."
 
@@ -1446,9 +1513,6 @@ msgstr "예측하고 거래하세요. Firefly 예측 지갑에 자금을 추가�
 
 msgid "Failed to withdraw."
 msgstr "출금 실패."
-
-msgid "Withdrawable Value:"
-msgstr "출금 가능 금액:"
 
 msgid "Est. fee"
 msgstr "예상 수수료"
@@ -1474,6 +1538,9 @@ msgstr "QR 코드로 입금"
 
 msgid "Review request"
 msgstr "요청 검토"
+
+msgid "Choose Wallet"
+msgstr "지갑 선택"
 
 msgid "into your perps account"
 msgstr "퍼페츄얼 계정으로"
@@ -1521,6 +1588,9 @@ msgstr "미체결 주문 없음"
 msgid "Your transaction has been completed."
 msgstr "트랜잭션이 완료되었습니다."
 
+msgid "Unified Account Ratio"
+msgstr "통합 계정 비율"
+
 msgid "Must be a 6-digit number."
 msgstr "6자리 숫자여야 합니다."
 
@@ -1545,11 +1615,17 @@ msgstr "{outcome} 매수"
 msgid "All networks"
 msgstr "모든 네트워크"
 
+msgid "Select Deposit Account"
+msgstr "입금 계정 선택"
+
 msgid "Withdrawal fee:"
 msgstr "출금 수수료:"
 
 msgid "Swap"
 msgstr "스왑"
+
+msgid "Connect wallet"
+msgstr "지갑 연결"
 
 msgid "Keep it safe and do not share"
 msgstr "안전하게 보관하고 공유하지 마세요"
@@ -1593,6 +1669,9 @@ msgstr "취소 시까지 유효"
 msgid "Order remains open until filled or canceled."
 msgstr "체결되거나 취소될 때까지 주문이 유지됩니다."
 
+msgid "Connecting Wallets"
+msgstr "지갑 연결하기"
+
 msgid "Bridged"
 msgstr "브릿지됨"
 
@@ -1611,7 +1690,6 @@ msgstr "마크 가격"
 msgid "Select Token"
 msgstr "토큰 선택"
 
-#. placeholder {0}: formatTokenItemAmount(position.shares, 2)
 #. placeholder {0}: formatTokenItemAmount(totalBought, 2)
 msgid "{0} shares"
 msgstr "{0}주"
@@ -1643,8 +1721,14 @@ msgstr "포지션에 추가"
 msgid "Unable to verify account mode"
 msgstr "계정 모드를 확인할 수 없습니다"
 
+msgid "Predictions Account"
+msgstr "예측 마켓 계정"
+
 msgid "Reset PIN Code"
 msgstr "PIN 코드 재설정"
+
+msgid "Hide unusual activities"
+msgstr "비정상 활동 숨기기"
 
 msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
 msgstr "Firefly Perpetuals는 통합 계정만 지원합니다. 전환 후 현물 잔액이 무기한 선물 거래의 담보로 사용될 수 있습니다."
@@ -1709,8 +1793,14 @@ msgstr "PIN이 매우 강력합니다."
 msgid "Add Funds"
 msgstr "자금 추가"
 
+msgid "Expand chart"
+msgstr "차트 펼치기"
+
 msgid "Post"
 msgstr "게시"
+
+msgid "Available:"
+msgstr "사용 가능:"
 
 msgid "Function"
 msgstr "함수"
@@ -1735,6 +1825,9 @@ msgstr "검토 단계를 건너뛰어 더 빠르게 스왑"
 
 msgid "Hide assets < 1 USD"
 msgstr "1 USD 미만 자산 숨기기"
+
+msgid "Collapse chart"
+msgstr "차트 접기"
 
 msgid "Perpetuals on Hyperliquid"
 msgstr "Hyperliquid의 무기한 계약"
@@ -1762,9 +1855,6 @@ msgstr "계정 모드 확인 중…"
 msgid "Approve"
 msgstr "승인"
 
-msgid "PnL(USDC)"
-msgstr "손익(USDC)"
-
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
 msgstr "평균 {0}"
@@ -1772,14 +1862,14 @@ msgstr "평균 {0}"
 msgid "Current settings"
 msgstr "현재 설정"
 
-msgid "Maintenance Margin:"
-msgstr "유지 마진:"
+msgid "Maint. Margin"
+msgstr "유지 마진"
 
 msgid "Failed to add favorite."
 msgstr "즐겨찾기 추가에 실패했습니다."
 
-msgid "Unified Account Ratio:"
-msgstr "통합 계좌 비율:"
+msgid "Transfer"
+msgstr "이체"
 
 msgid "Failed to cancel order"
 msgstr "주문 취소 실패"

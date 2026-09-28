@@ -1,4 +1,5 @@
 @import '@dimensiondev/design/styles/tokens.css';
+@import './styles/ui-v2.css';
 
 @tailwind base;
 @tailwind components;

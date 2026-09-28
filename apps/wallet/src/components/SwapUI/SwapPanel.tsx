@@ -218,7 +218,7 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
                     <button
                         key={value}
                         type="button"
-                        className="w-[70px] rounded-2xl bg-lightBg px-4 py-1 text-center text-[16px] font-semibold leading-6"
+                        className="w-[70px] rounded-2xl bg-primaryBottom px-4 py-1 text-center text-[16px] font-semibold leading-6 dark:bg-lightBg"
                         onClick={() => handlePercentageClick(value)}
                         disabled={isGasReserveLoading || executionLoading}
                     >

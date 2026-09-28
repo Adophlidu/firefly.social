@@ -4157,6 +4157,9 @@ msgstr "已建立 {name}"
 msgid "Collect Article"
 msgstr "鑄造收集文章"
 
+msgid "Firefly Wallets"
+msgstr "Firefly 錢包"
+
 msgid "Forbidden. Please check your permissions."
 msgstr "禁止訪問，請檢查權限。"
 
@@ -6389,6 +6392,9 @@ msgstr "合約地址"
 
 msgid "Get Feed"
 msgstr "取得動態"
+
+msgid "Connecting Wallets"
+msgstr "錢包連接"
 
 msgid "Bridged"
 msgstr "已跨鏈"

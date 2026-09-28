@@ -1,5 +1,3 @@
-import '#/styles/ui-v2.css';
-
 import GlobeIcon from '@dimensiondev/assets/global.svg';
 import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';

@@ -19,7 +19,7 @@ export function AddFundGuide() {
     };
 
     return (
-        <div className="fixed inset-0 z-10 flex w-full flex-col bg-primaryBottom">
+        <div className="fixed inset-0 z-10 flex w-full flex-col bg-pageBg dark:bg-lightBg">
             <BetNavigationBar hideExportKey />
             <div className="flex w-full flex-1 flex-col items-center justify-center space-y-6 px-6 pb-10">
                 <PolymarketEntryIcon width={88} height={88} />

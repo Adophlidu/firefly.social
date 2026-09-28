@@ -1,0 +1,102 @@
+/**
+ * AccountIcon — one-shot hover motion for the sub-account badges in the picker sheet.
+ *
+ * Same contract as QuickActionIcon.css: the picker row gets `data-icon-playing` on pointer
+ * enter and drops it when the animation-end event bubbles up, so the motion always finishes
+ * even when the pointer leaves early. Every glyph has its own move but they all run on the
+ * same clock: one duration, one spring.
+ */
+
+.account-icon {
+    --aci-duration: 600ms;
+    --aci-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    display: block;
+    overflow: visible;
+}
+
+/* Every glyph pivots around the badge centre, in viewBox units. */
+.account-icon > g {
+    transform-box: view-box;
+    transform-origin: 20px 20px;
+}
+
+/* perps: a pulse runs one lap of the infinity outline while the loop itself dims. */
+.aci-perps .aci-runner {
+    stroke-dasharray: 0.16 0.84;
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+@media (hover: hover) {
+    [data-icon-playing] .aci-tokens .aci-coin {
+        animation: aci-spin var(--aci-duration) var(--aci-spring) both;
+    }
+
+    [data-icon-playing] .aci-predictions .aci-dial {
+        animation: aci-turn var(--aci-duration) var(--aci-spring) both;
+    }
+
+    [data-icon-playing] .aci-perps .aci-ribbon {
+        animation: aci-dim var(--aci-duration) ease-in-out both;
+    }
+
+    [data-icon-playing] .aci-perps .aci-runner {
+        animation: aci-lap var(--aci-duration) ease-in-out both;
+    }
+}
+
+/* tokens: the dollar coin makes one full flip. */
+@keyframes aci-spin {
+    0% {
+        transform: perspective(80px) rotateY(0deg);
+    }
+    100% {
+        transform: perspective(80px) rotateY(360deg);
+    }
+}
+
+/* predictions: the crosshair ticks calibrate a quarter turn; the glyph has four-fold
+   symmetry, so the turn lands back on itself. */
+@keyframes aci-turn {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(90deg);
+    }
+}
+
+/* perps: the infinity dims while the pulse makes its lap. */
+@keyframes aci-dim {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    15%,
+    85% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes aci-lap {
+    0% {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    12%,
+    88% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .account-icon,
+    .account-icon * {
+        animation: none !important;
+    }
+}

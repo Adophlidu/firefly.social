@@ -22,9 +22,6 @@ msgstr "複製到剪貼簿"
 msgid "Close all positions"
 msgstr "平掉所有倉位"
 
-msgid "Cross Margin Ratio:"
-msgstr "全倉保證金率："
-
 msgid "To"
 msgstr "至"
 
@@ -34,11 +31,17 @@ msgstr "無限額度"
 msgid "Market order prices cannot be modified."
 msgstr "市價單價格無法修改。"
 
+msgid "Failed to connect wallet."
+msgstr "連接錢包失敗。"
+
 msgid "Open Short"
 msgstr "開空"
 
 msgid "View orders"
 msgstr "查看訂單"
+
+msgid "Trading crypto and stock assets"
+msgstr "交易加密與股票資產"
 
 msgid "Review typed data request"
 msgstr "審核型別化資料請求"
@@ -86,6 +89,9 @@ msgstr "停用身份驗證失敗"
 msgid "Crypto"
 msgstr "加密貨幣"
 
+msgid "Activities Settings"
+msgstr "活動設定"
+
 msgid "Failed to remove favorite."
 msgstr "移除收藏失敗。"
 
@@ -122,6 +128,9 @@ msgstr "助記詞等同於最高控制權限，請嚴格保密。"
 msgid "Enter a valid limit price."
 msgstr "請輸入有效的限價。"
 
+msgid "EVM & Solana"
+msgstr "EVM 和 Solana"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低 {MINIMUM_WITHDRAWAL} USDC"
 
@@ -153,6 +162,12 @@ msgstr "錯過了這一輪？下一個預測等著你！"
 msgid "Upgrade Now"
 msgstr "立即升級"
 
+msgid "Firefly wallets"
+msgstr "Firefly 錢包"
+
+msgid "Activities"
+msgstr "活動"
+
 msgid "SL Price"
 msgstr "止損價格"
 
@@ -174,6 +189,9 @@ msgstr "領取獎金"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "交易隨機數 (Nonce) 錯誤，請重試。"
+
+msgid "Trading perpetuals on Hyperliquid"
+msgstr "在 Hyperliquid 交易永續合約"
 
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
@@ -197,9 +215,6 @@ msgstr "接收資金"
 
 msgid "Failed to claim winnings"
 msgstr "領取獎金失敗"
-
-msgid "Transactions"
-msgstr "交易紀錄"
 
 msgid "Enter a valid TP/SL price."
 msgstr "請輸入有效的止盈/止損價格。"
@@ -242,6 +257,9 @@ msgstr "我已知曉並理解"
 
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "入金已提交。資金將很快顯示在 Hyperliquid 帳戶上。"
+
+msgid "Stocks"
+msgstr "股票"
 
 msgid "Your Private Key"
 msgstr "您的私鑰"
@@ -295,6 +313,9 @@ msgstr "您的所有倉位將按市價平倉。獨立的未成交訂單不受影
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低保證金金額為 0.01 USDC。"
 
+msgid "Claim proceeds"
+msgstr "領取收益"
+
 msgid "Confirm"
 msgstr "確認"
 
@@ -334,6 +355,9 @@ msgstr "幣種"
 msgid "Failed to enable authentication"
 msgstr "啟用身份驗證失敗"
 
+msgid "Explore"
+msgstr "探索"
+
 msgid "Gain"
 msgstr "收益"
 
@@ -351,6 +375,9 @@ msgstr "設定備援信箱"
 
 msgid "Close lost position"
 msgstr "關閉虧損部位"
+
+msgid "More wallets"
+msgstr "更多錢包"
 
 msgid "Market not found"
 msgstr "未找到相關市場"
@@ -379,6 +406,9 @@ msgstr "呼叫資料顯示為 {declaredLabel}，但交易實際發送 {sentLabel
 
 msgid "Withdrawal submitted."
 msgstr "提現已提交。"
+
+msgid "Predicting markets on Polymarket"
+msgstr "在 Polymarket 預測市場"
 
 msgid "Price"
 msgstr "價格"
@@ -416,6 +446,9 @@ msgstr "保證金不足"
 msgid "with"
 msgstr "與"
 
+msgid "shares"
+msgstr "份"
+
 msgid "Position Size"
 msgstr "持倉數量"
 
@@ -433,6 +466,9 @@ msgstr "該金額超過可用保證金。"
 
 msgid "Change Recovery Email"
 msgstr "更改備援信箱"
+
+msgid "Select Account"
+msgstr "選擇帳戶"
 
 msgid "Transaction Hash"
 msgstr "交易雜湊 (TxHash)"
@@ -520,6 +556,9 @@ msgstr "可用"
 
 msgid "Connect Wallet"
 msgstr "連接錢包"
+
+msgid "Portfolio value history"
+msgstr "投資組合價值歷史"
 
 msgid "Open Long"
 msgstr "開多"
@@ -611,6 +650,9 @@ msgstr "無"
 msgid "Your funds are now in your predict wallet."
 msgstr "資金已到達您的預測錢包。"
 
+msgid "Filter out transactions less than $0.1"
+msgstr "過濾小於 $0.1 的交易"
+
 msgid "No positions found"
 msgstr "未找到倉位"
 
@@ -625,6 +667,9 @@ msgstr "網域"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "PIN 碼可用，但建議增加更多不重複的數字以提高安全性。"
+
+msgid "Installed"
+msgstr "已安裝"
 
 msgid "Firefly Wallet Pay"
 msgstr "Firefly 錢包支付"
@@ -728,6 +773,9 @@ msgstr "設定 PIN 碼"
 msgid "Failed to copy image. Please try again later."
 msgstr "複製圖片失敗。請稍後重試。"
 
+msgid "Show balances"
+msgstr "顯示餘額"
+
 msgid "Order cancelled"
 msgstr "訂單已取消"
 
@@ -786,6 +834,9 @@ msgstr "訂單將於美東時間 {dayEtDateText} 到期。"
 msgid "Next"
 msgstr "下一步"
 
+msgid "Tokens Account"
+msgstr "代幣帳戶"
+
 msgid "Recipient"
 msgstr "收款方"
 
@@ -828,6 +879,9 @@ msgstr "跨鏈橋"
 
 msgid "Enter amount"
 msgstr "輸入金額"
+
+msgid "Failed to switch wallet."
+msgstr "切換錢包失敗。"
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "執行此操作需要 PIN 碼。請在安全性設定中將其啟用。"
@@ -884,6 +938,9 @@ msgstr "下單失敗：{message}"
 
 msgid "Migrate to Polymarket V2"
 msgstr "遷移至 Polymarket V2"
+
+msgid "Hide balances"
+msgstr "隱藏餘額"
 
 msgid "Network error. Please try again."
 msgstr "網路錯誤，請重試。"
@@ -944,6 +1001,9 @@ msgstr "訂單將在下一個美東時間午夜 12 點到期。"
 msgid "Wallet is unavailable."
 msgstr "錢包無法使用。"
 
+msgid "Hide microtransactions"
+msgstr "隱藏微額交易"
+
 msgid "Contract"
 msgstr "合約"
 
@@ -996,6 +1056,9 @@ msgstr "取消止盈/止損失敗。"
 msgid "Refresh"
 msgstr "重新整理"
 
+msgid "Perps Account"
+msgstr "永續帳戶"
+
 msgid "Receive"
 msgstr "接收"
 
@@ -1008,11 +1071,6 @@ msgstr "時間"
 msgid "Explore markets"
 msgstr "探索市場"
 
-#. placeholder {0}: formatPnlUSD(pnlValue)
-#. placeholder {1}: formatPercentRate(pnlRate)
-msgid "Total PnL: <0>{0}({1})</0>"
-msgstr "總損益: <0>{0}({1})</0>"
-
 msgid "Margin"
 msgstr "保證金"
 
@@ -1021,6 +1079,9 @@ msgstr "已互動"
 
 msgid "Mark price is unavailable."
 msgstr "標記價格無法使用。"
+
+msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
+msgstr "請選擇一個 EVM 錢包和一個 Solana 錢包，以使用 Firefly 的鏈上功能。"
 
 msgid "TP Price"
 msgstr "止盈價格"
@@ -1083,6 +1144,9 @@ msgstr "排序已平倉位"
 msgid "Share image"
 msgstr "分享圖片"
 
+msgid "Portfolio"
+msgstr "投資組合"
+
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • 獲利 <0>{wonText}({pctText})</0>"
 
@@ -1133,7 +1197,7 @@ msgid "Deposit failed."
 msgstr "入金失敗。"
 
 msgid "Perps"
-msgstr "永續合約"
+msgstr "永續"
 
 msgid "Swapped Failed"
 msgstr "兌換失敗"
@@ -1269,20 +1333,23 @@ msgstr "無法切換帳戶模式，請重試。"
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "請輸入您的新信箱地址。我們將發送驗證碼以確認更改。更新後，PIN 碼重設代碼和安全驗證將發送到這個新信箱。"
 
+msgid "No data"
+msgstr "暫無資料"
+
 msgid "The order is no longer available."
 msgstr "該訂單已不存在。"
 
 msgid "Received Failed"
 msgstr "接收失敗"
 
-msgid "Available: {availableText}"
-msgstr "可用：{availableText}"
-
 msgid "Loading…"
 msgstr "載入中…"
 
 msgid "Confirming..."
 msgstr "確認中..."
+
+msgid "Margin Ratio"
+msgstr "保證金比率"
 
 msgid "Limit price"
 msgstr "限價"
@@ -1414,6 +1481,9 @@ msgstr "為了保護您的資產安全，請輸入發送到您的備援信箱 {0
 msgid "Close losses"
 msgstr "平掉虧損"
 
+msgid "Filter out unusual transfers to wallet"
+msgstr "過濾向錢包的異常轉帳"
+
 msgid "Tokenized stock"
 msgstr "代幣化股票"
 
@@ -1435,9 +1505,6 @@ msgstr "市場已休市"
 msgid "Save"
 msgstr "儲存"
 
-msgid "Unrealized PnL:"
-msgstr "未實現盈虧："
-
 msgid "TP/SL canceled."
 msgstr "TP/SL 已取消。"
 
@@ -1446,9 +1513,6 @@ msgstr "預測、交易。只需為 Firefly 預測錢包充值即可開始。"
 
 msgid "Failed to withdraw."
 msgstr "提現失敗。"
-
-msgid "Withdrawable Value:"
-msgstr "可提現價值："
 
 msgid "Est. fee"
 msgstr "預估費用"
@@ -1474,6 +1538,9 @@ msgstr "透過 QR code 入金"
 
 msgid "Review request"
 msgstr "審核請求"
+
+msgid "Choose Wallet"
+msgstr "選擇錢包"
 
 msgid "into your perps account"
 msgstr "到您的永續合約帳戶"
@@ -1521,6 +1588,9 @@ msgstr "暫無未成交訂單"
 msgid "Your transaction has been completed."
 msgstr "您的交易已完成。"
 
+msgid "Unified Account Ratio"
+msgstr "統一帳戶比率"
+
 msgid "Must be a 6-digit number."
 msgstr "必須是 6 位數字。"
 
@@ -1545,11 +1615,17 @@ msgstr "買入 {outcome}"
 msgid "All networks"
 msgstr "所有網路"
 
+msgid "Select Deposit Account"
+msgstr "選擇入金帳戶"
+
 msgid "Withdrawal fee:"
 msgstr "提現手續費："
 
 msgid "Swap"
 msgstr "兌換"
+
+msgid "Connect wallet"
+msgstr "連接錢包"
 
 msgid "Keep it safe and do not share"
 msgstr "請妥善保管，切勿洩露"
@@ -1593,6 +1669,9 @@ msgstr "取消前有效"
 msgid "Order remains open until filled or canceled."
 msgstr "訂單將持續有效，直至完全成交或取消。"
 
+msgid "Connecting Wallets"
+msgstr "錢包連接"
+
 msgid "Bridged"
 msgstr "已跨鏈"
 
@@ -1611,7 +1690,6 @@ msgstr "標記價格"
 msgid "Select Token"
 msgstr "選擇代幣"
 
-#. placeholder {0}: formatTokenItemAmount(position.shares, 2)
 #. placeholder {0}: formatTokenItemAmount(totalBought, 2)
 msgid "{0} shares"
 msgstr "{0} 份"
@@ -1643,8 +1721,14 @@ msgstr "加倉"
 msgid "Unable to verify account mode"
 msgstr "無法驗證帳戶模式"
 
+msgid "Predictions Account"
+msgstr "預測市場帳戶"
+
 msgid "Reset PIN Code"
 msgstr "重設 PIN 碼"
+
+msgid "Hide unusual activities"
+msgstr "隱藏異常活動"
 
 msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
 msgstr "Firefly 合約僅支援統一帳戶。切換後，你的現貨餘額可能會用作合約交易的抵押品。"
@@ -1709,8 +1793,14 @@ msgstr "PIN 碼非常強。"
 msgid "Add Funds"
 msgstr "充值"
 
+msgid "Expand chart"
+msgstr "展開圖表"
+
 msgid "Post"
 msgstr "發佈"
+
+msgid "Available:"
+msgstr "可用："
 
 msgid "Function"
 msgstr "函式"
@@ -1735,6 +1825,9 @@ msgstr "跳過預覽步驟以實現極速兌換"
 
 msgid "Hide assets < 1 USD"
 msgstr "隱藏小於 1 美元的資產"
+
+msgid "Collapse chart"
+msgstr "收起圖表"
 
 msgid "Perpetuals on Hyperliquid"
 msgstr "Hyperliquid 上的永續合約"
@@ -1762,9 +1855,6 @@ msgstr "正在檢查帳戶模式…"
 msgid "Approve"
 msgstr "授權"
 
-msgid "PnL(USDC)"
-msgstr "盈虧(USDC)"
-
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
 msgstr "平均 {0}"
@@ -1772,14 +1862,14 @@ msgstr "平均 {0}"
 msgid "Current settings"
 msgstr "當前設置"
 
-msgid "Maintenance Margin:"
-msgstr "維持保證金："
+msgid "Maint. Margin"
+msgstr "維持保證金"
 
 msgid "Failed to add favorite."
 msgstr "新增收藏失敗。"
 
-msgid "Unified Account Ratio:"
-msgstr "統一帳戶保證金率："
+msgid "Transfer"
+msgstr "轉帳"
 
 msgid "Failed to cancel order"
 msgstr "取消訂單失敗"

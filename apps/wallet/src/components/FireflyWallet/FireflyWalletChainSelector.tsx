@@ -23,15 +23,15 @@ export function FireflyWalletChainSelector<C extends string = string>({
 
     return (
         <Select value={selectedChain as string} onValueChange={(v) => onSelectChain(v as C)}>
-            <SelectTrigger className="inline-flex h-8 w-auto items-center rounded-full bg-bg px-2 text-[13px] font-medium">
+            <SelectTrigger className="inline-flex h-9 w-auto items-center gap-1.5 rounded-full border-none bg-ui-v2-surface-base px-3 text-[15px] font-medium leading-[22px] text-ui-v2-text-secondary shadow-none [&>svg:last-of-type]:size-3.5 [&>svg:last-of-type]:text-ui-v2-text-secondary [&>svg:last-of-type]:opacity-100">
                 {chain?.icon
                     ? cloneElement(chain.icon, {
-                          width: 15,
-                          height: 15,
-                          className: 'shrink-0 mr-2',
+                          width: 18,
+                          height: 18,
+                          className: 'shrink-0',
                       })
                     : null}
-                {chain?.label && !noLabel ? <span className="mr-1">{chain.label}</span> : null}
+                {chain?.label && !noLabel ? <span>{chain.label}</span> : null}
             </SelectTrigger>
             <SelectContent
                 position="popper"

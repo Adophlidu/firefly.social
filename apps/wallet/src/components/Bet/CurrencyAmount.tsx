@@ -42,11 +42,11 @@ export const CurrencyAmount = memo(function CurrencyAmount({ amount, formatted, 
     const { prefix, currency, integer, decimal } = parseValue(formatted ?? formatPortfolioUSDCe(amount) ?? '');
 
     return (
-        <div className={classNames('flex items-end', className)}>
+        <div className={classNames('flex items-end font-mono', className)}>
             {prefix ? <span className="text-5xl font-normal text-third">{prefix}</span> : null}
             {currency ? <span className="text-5xl font-normal text-third">{currency}</span> : null}
             <span className="ml-1 text-5xl font-semibold leading-none text-main">{integer}</span>
-            {decimal ? <span className="mb-0.5 ml-0.5 self-end text-xl text-main">.{decimal}</span> : null}
+            {decimal ? <span className="mb-0.5 ml-0.5 self-end text-2xl text-main">.{decimal}</span> : null}
         </div>
     );
 });

@@ -4184,6 +4184,9 @@ msgstr "Se creó {name}"
 msgid "Collect Article"
 msgstr "Coleccionar artículo"
 
+msgid "Firefly Wallets"
+msgstr "Billeteras Firefly"
+
 msgid "Forbidden. Please check your permissions."
 msgstr "Prohibido. Por favor comprueba tus permisos."
 
@@ -6427,6 +6430,9 @@ msgstr "Dirección del contrato"
 
 msgid "Get Feed"
 msgstr "Obtener feed"
+
+msgid "Connecting Wallets"
+msgstr "Conexión de billeteras"
 
 msgid "Bridged"
 msgstr "En modo puente"

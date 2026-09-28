@@ -89,7 +89,7 @@ export function SecuritySettings() {
 
     return (
         <div className="space-y-4">
-            <div className="flex h-12 items-center justify-between rounded-2xl bg-lightBg px-3">
+            <div className="flex h-12 items-center justify-between rounded-2xl bg-primaryBottom px-3 dark:bg-lightBg">
                 <span className="text-sm font-medium text-main">
                     <Trans>Enable authentication</Trans>
                 </span>
@@ -108,12 +108,12 @@ export function SecuritySettings() {
             </div>
             <ClickableButton
                 disabled={disabled || resetLoading}
-                className="h-12 w-full rounded-2xl bg-lightBg px-3 text-left text-sm font-medium text-highlight"
+                className="h-12 w-full rounded-2xl bg-primaryBottom px-3 text-left text-sm font-medium text-highlight dark:bg-lightBg"
                 onClick={disabled ? undefined : resetPinCode}
             >
                 <Trans>Reset PIN Code</Trans>
             </ClickableButton>
-            <div className="w-full overflow-hidden rounded-2xl bg-lightBg">
+            <div className="w-full overflow-hidden rounded-2xl bg-primaryBottom dark:bg-lightBg">
                 <div className="flex h-12 items-center justify-between px-3">
                     <span className="text-sm font-medium text-main">
                         <Trans>Recovery Email</Trans>
@@ -122,7 +122,7 @@ export function SecuritySettings() {
                 </div>
                 <ClickableButton
                     disabled={disabled || resetEmailLoading}
-                    className="h-12 w-full border-t border-[#CFCFCF] bg-lightBg px-3 text-left text-sm font-medium text-highlight"
+                    className="h-12 w-full border-t border-[#CFCFCF] bg-primaryBottom px-3 text-left text-sm font-medium text-highlight dark:bg-lightBg"
                     onClick={resetEmail}
                 >
                     <Trans>Change Email</Trans>

@@ -1,15 +1,13 @@
-import { encodePerpsIntent, type PerpsIntent } from '@dimensiondev/iframe-bridge';
+import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
 import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
-import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-core';
 import {
     formatPerpsBalance,
     formatPerpsPercent,
     formatPerpsPnl,
     formatPerpsPrice,
-    formatPerpsReturnOnEquity,
     formatPerpsSize,
     formatPerpsUsd,
     resolvePerpsMarketIconBackground,
@@ -25,66 +23,44 @@ import {
     usePerpsComputedAccountValue,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
+import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { X } from 'lucide-react';
+import { memo, useEffect, useMemo, useState } from 'react';
 
+import SettingIcon from '#/assets/firefly-wallet/settings.svg';
 import BackIcon from '#/assets/perps-profile/back.svg';
-import BatchActionIcon from '#/assets/perps-profile/batch-action.svg';
 import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
-import DepositIcon from '#/assets/perps-profile/deposit.svg';
-import EditIcon from '#/assets/perps-profile/edit.svg';
 import HistoryIcon from '#/assets/perps-profile/history-clock.svg';
-import SwapIcon from '#/assets/perps-profile/swap.svg';
 import TrashIcon from '#/assets/perps-profile/trash.svg';
-import WithdrawIcon from '#/assets/perps-profile/withdraw.svg';
-import { NavigationBar } from '#/components/NavigationBar.js';
+import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
+import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
+import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
+import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExploreButtons.js';
+import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { computeUnifiedAccountRisk } from '#/components/Perps/computeUnifiedAccountRisk.js';
-import {
-    formatPerpsFundingPaymentUsd,
-    formatPerpsMarginUsd,
-    formatPerpsPnlUsd,
-    getPerpsFundingPaymentPresentation,
-} from '#/components/Perps/formatPerpsPresentation.js';
 import { isClosePositionOpenOrder } from '#/components/Perps/openOrderPresentation.js';
 import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '#/components/Perps/PerpsActionSheet.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
+import { PerpsIntentButton } from '#/components/Perps/PerpsIntentButton.js';
+import { PositionCard, PositionMetric } from '#/components/Perps/PositionCard.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
+import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import {
-    capturePerpsActionClickAndWait,
-    capturePerpsWalletEvent,
-    capturePerpsWalletEventAndWait,
-    isPerpsActionIntent,
-} from '#/helpers/perpsTelemetry.js';
+import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 
 type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdraw' | 'place-order' }>;
-type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
 type OpenOrder = FrontendOpenOrdersResponse[number];
-
-function accountValueParts(value?: string) {
-    const formatted = formatPerpsBalance(value);
-    if (!formatted.startsWith('$')) return null;
-    const [integer, decimal = '00'] = formatted.slice(1).split('.');
-    return { integer, decimal };
-}
-
-function positionMarkPrice(liveMarkPrice: string | undefined, position: Position) {
-    const markPrice = new BigNumber(liveMarkPrice ?? '');
-    if (markPrice.isFinite() && markPrice.gt(0)) return markPrice.toFixed();
-    const size = new BigNumber(position.szi).abs();
-    if (!size.gt(0)) return undefined;
-    return new BigNumber(position.positionValue).dividedBy(size).toFixed();
-}
 
 function orderDirection(order: OpenOrder) {
     if (!order.reduceOnly) return order.side === 'B' ? 'long' : 'short';
@@ -128,239 +104,6 @@ function TriggerConditionLabel({ condition }: { condition: string }) {
     return condition;
 }
 
-function PerpsIntentButton({
-    intent,
-    children,
-    className,
-}: {
-    intent: PerpsIntent;
-    children: React.ReactNode;
-    className?: string;
-}) {
-    const navigate = useNavigate();
-    const address = useCachedEvmAddress();
-    const handleClick = async () => {
-        try {
-            if (address && isPerpsActionIntent(intent)) await capturePerpsActionClickAndWait(intent, address);
-        } finally {
-            await navigate({ to: `/perps/?${encodePerpsIntent(intent)}` });
-        }
-    };
-
-    return (
-        <button type="button" className={className} onClick={() => void handleClick()}>
-            {children}
-        </button>
-    );
-}
-
-const PositionCard = memo(function PositionCard({
-    position,
-    orders,
-    szDecimals,
-    markPrice,
-    onViewOrders,
-}: {
-    position: Position;
-    orders: FrontendOpenOrdersResponse;
-    szDecimals: number;
-    markPrice?: string;
-    onViewOrders: () => void;
-}) {
-    const isLong = new BigNumber(position.szi).gte(0);
-    const pnl = new BigNumber(position.unrealizedPnl);
-    const fundingPayment = getPerpsFundingPaymentPresentation(position.cumFunding.sinceOpen);
-    const formattedFundingPayment = formatPerpsFundingPaymentUsd(position.cumFunding.sinceOpen);
-    const formattedMargin = formatPerpsMarginUsd(position.marginUsed);
-    const formattedPnl = formatPerpsPnlUsd(position.unrealizedPnl);
-    const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({ coin: position.coin, orders });
-    const showAttachedOrders = hasAttachedTpslOrders && !tp && !sl;
-    const coin = `${position.coin}-USDC`;
-    const coinDisplayName = toPerpsCoinDisplayName(position.coin);
-    const positionId = position.coin;
-    const [sizeInUsd, setSizeInUsd] = useState(false);
-
-    return (
-        <article className="rounded-xl border border-line bg-primaryBottom p-3 text-main">
-            <div className="flex h-9 flex-col justify-between">
-                <div className="flex items-center justify-between">
-                    <button
-                        type="button"
-                        className="flex items-center gap-1 text-sm font-semibold"
-                        onClick={() => void openPerpsMarketOnWeb(coin)}
-                    >
-                        {coinDisplayName}
-                        <CoinArrowIcon className="size-3" />
-                    </button>
-                    <span className="text-xs leading-[14px] text-second">
-                        <Trans>PnL(USDC)</Trans>
-                    </span>
-                </div>
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                        <span
-                            className={classNames(
-                                'rounded-full px-1.5 py-0.5 text-xs font-medium leading-[14px]',
-                                isLong ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
-                            )}
-                        >
-                            {isLong ? <Trans>Buy</Trans> : <Trans>Sell</Trans>}
-                        </span>
-                        <span className="rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
-                            {position.leverage.type === 'isolated' ? <Trans>Isolated</Trans> : <Trans>Cross</Trans>}
-                        </span>
-                        <span className="rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
-                            {position.leverage.value}x
-                        </span>
-                    </div>
-                    <strong
-                        className={classNames(
-                            'text-sm font-semibold leading-[14px]',
-                            pnl.gte(0) ? 'text-success' : 'text-danger',
-                        )}
-                    >
-                        <span aria-label={formattedPnl.exact} title={formattedPnl.exact}>
-                            {formattedPnl.display}
-                        </span>{' '}
-                        ({formatPerpsReturnOnEquity(position.returnOnEquity)})
-                    </strong>
-                </div>
-            </div>
-
-            <div className="mt-3 grid grid-cols-3 gap-x-2 gap-y-3">
-                <PositionMetric
-                    label={
-                        <button
-                            type="button"
-                            aria-label={sizeInUsd ? `Show size in ${coinDisplayName}` : 'Show size in USDC'}
-                            className="flex items-center gap-0.5"
-                            onClick={() => setSizeInUsd((value) => !value)}
-                        >
-                            <Trans>Size</Trans>({sizeInUsd ? 'USDC' : coinDisplayName})
-                            <SwapIcon className="size-4" />
-                        </button>
-                    }
-                    value={
-                        sizeInUsd
-                            ? formatPerpsUsd(position.positionValue)
-                            : formatPerpsSize(new BigNumber(position.szi).abs(), szDecimals)
-                    }
-                />
-                <PositionMetric
-                    label={<Trans>Margin</Trans>}
-                    value={
-                        position.leverage.type === 'isolated' ? (
-                            <PerpsIntentButton
-                                className="flex items-center gap-1"
-                                intent={{ kind: 'add-margin', coin, positionId }}
-                            >
-                                <span aria-label={formattedMargin.exact} title={formattedMargin.exact}>
-                                    {formattedMargin.display}
-                                </span>{' '}
-                                <EditIcon className="size-4" />
-                            </PerpsIntentButton>
-                        ) : (
-                            <span aria-label={formattedMargin.exact} title={formattedMargin.exact}>
-                                {formattedMargin.display}
-                            </span>
-                        )
-                    }
-                />
-                <PositionMetric
-                    align="right"
-                    label={<Trans>Funding</Trans>}
-                    value={
-                        <span
-                            className={classNames(
-                                { 'text-success': fundingPayment.direction === 'positive' },
-                                { 'text-danger': fundingPayment.direction === 'negative' },
-                            )}
-                        >
-                            <span aria-label={formattedFundingPayment.exact} title={formattedFundingPayment.exact}>
-                                {formattedFundingPayment.display}
-                            </span>
-                        </span>
-                    }
-                />
-                <PositionMetric
-                    label={<Trans>Entry Price</Trans>}
-                    value={formatPerpsPrice(position.entryPx, szDecimals)}
-                />
-                <PositionMetric
-                    label={<Trans>Mark Price</Trans>}
-                    value={formatPerpsPrice(positionMarkPrice(markPrice, position), szDecimals)}
-                />
-                <PositionMetric
-                    align="right"
-                    label={<Trans>Liq. Price</Trans>}
-                    value={position.liquidationPx ? formatPerpsPrice(position.liquidationPx, szDecimals) : 'N/A'}
-                />
-            </div>
-
-            <div className="mt-3 flex items-center gap-1 text-xs text-second">
-                <Trans>TP/SL</Trans>
-                {showAttachedOrders ? (
-                    <button type="button" className="text-sm font-semibold text-highlight" onClick={onViewOrders}>
-                        <Trans>View orders</Trans>
-                    </button>
-                ) : tp || sl ? (
-                    <strong className="text-sm font-semibold text-main">
-                        <span className="text-success">{tp ? formatPerpsPrice(tp.triggerPx, szDecimals) : '--'}</span>
-                        {' / '}
-                        <span className="text-danger">{sl ? formatPerpsPrice(sl.triggerPx, szDecimals) : '--'}</span>
-                    </strong>
-                ) : (
-                    <strong className="text-sm font-semibold text-main">--/--</strong>
-                )}
-            </div>
-
-            <div className="mt-3 grid grid-cols-3 gap-3">
-                <PerpsIntentButton
-                    className="h-8 rounded-[22px] bg-lightBg text-xs font-medium"
-                    intent={{ kind: 'edit-tpsl', coin, positionId }}
-                >
-                    <Trans>TP/SL</Trans>
-                </PerpsIntentButton>
-                <PerpsIntentButton
-                    className="h-8 rounded-[22px] bg-lightBg text-xs font-medium"
-                    intent={{ kind: 'limit-close', coin, positionId }}
-                >
-                    <Trans>Limit Close</Trans>
-                </PerpsIntentButton>
-                <PerpsIntentButton
-                    className="h-8 rounded-[22px] bg-lightBg text-xs font-medium"
-                    intent={{ kind: 'market-close', coin, positionId }}
-                >
-                    <Trans>Market Close</Trans>
-                </PerpsIntentButton>
-            </div>
-        </article>
-    );
-});
-
-function PositionMetric({
-    label,
-    value,
-    align = 'left',
-}: {
-    label: React.ReactNode;
-    value: React.ReactNode;
-    align?: 'left' | 'right';
-}) {
-    return (
-        <div className={classNames('min-w-0', { 'text-right': align === 'right' })}>
-            <div className="text-xs leading-[14px] text-second">{label}</div>
-            <div
-                className={classNames('mt-0.5 text-sm font-semibold leading-5', {
-                    'flex justify-end': align === 'right',
-                })}
-            >
-                {value}
-            </div>
-        </div>
-    );
-}
-
 const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order: OpenOrder; szDecimals: number }) {
     const direction = orderDirection(order);
     const isLong = direction === 'long' || direction === 'close-short';
@@ -374,7 +117,7 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
     const coinDisplayName = toPerpsCoinDisplayName(order.coin);
 
     return (
-        <article className="rounded-xl border border-line bg-primaryBottom p-3 text-main">
+        <article className="rounded-2xl bg-primaryBottom p-3 text-main">
             <div className="flex gap-3">
                 <TokenIcon
                     size={36}
@@ -410,8 +153,10 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                     <div className="mt-0.5 flex items-center">
                         <span
                             className={classNames(
-                                'rounded-full px-1.5 py-0.5 text-xs font-medium leading-[14px]',
-                                isLong ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
+                                'rounded-full px-1.5 py-0.5 text-xs font-medium leading-4',
+                                isLong
+                                    ? 'bg-ui-v2-text-success/10 text-ui-v2-text-success'
+                                    : 'bg-ui-v2-text-danger/10 text-ui-v2-text-danger',
                             )}
                         >
                             <OrderTypeLabel orderType={order.orderType} /> / <OrderDirectionLabel order={order} />
@@ -513,28 +258,6 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
         staleTime: Number.POSITIVE_INFINITY,
     });
     const [tab, setTab] = useState<PerpsAccountTab>(() => getPerpsAccountTab(intent));
-    const handleOpenWithdraw = useCallback(async () => {
-        try {
-            if (address) {
-                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS, {
-                    firefly_wallet_address: address,
-                });
-            }
-        } finally {
-            await navigate({ to: '/perps/withdraw' });
-        }
-    }, [address, navigate]);
-    const handleOpenDeposit = useCallback(async () => {
-        try {
-            if (address) {
-                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
-                    firefly_wallet_address: address,
-                });
-            }
-        } finally {
-            await navigate({ to: '/perps/deposit' });
-        }
-    }, [address, navigate]);
     const accountQueries = useQueries({
         queries: dexes.map((dex) => ({
             ...perpsAccountQueryOptions(client, queryAddress, dex),
@@ -599,7 +322,12 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
         : new BigNumber(data?.crossMarginSummary.totalMarginUsed || 0).dividedBy(
               data?.crossMarginSummary.accountValue || 1,
           );
-    const balance = accountValueParts(computedAccount.accountValue ?? data?.marginSummary.accountValue);
+    // Header PnL percent is the account ROE: unrealized PnL over total margin used (Figma 2687:22003).
+    const totalMarginUsed = data?.marginSummary.totalMarginUsed;
+    const pnlPercent =
+        totalMarginUsed && new BigNumber(totalMarginUsed).gt(0)
+            ? unrealizedPnl.dividedBy(totalMarginUsed).multipliedBy(100)
+            : undefined;
     const withdrawable = computedAccount.withdrawable ?? data?.withdrawable;
     const isBalanceLoading = isAccountLoading || computedAccount.isQueryPending;
     const visiblePositions = fills.isLoading ? [] : positions;
@@ -625,135 +353,124 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
     }, [intent]);
 
     return (
-        <div className="no-scrollbar flex min-h-0 w-full flex-1 flex-col overflow-y-auto overflow-x-hidden bg-primaryBottom text-main">
+        <div className="ui-v2 no-scrollbar flex min-h-0 w-full flex-1 flex-col overflow-y-auto overflow-x-hidden bg-ui-v2-surface-background text-main">
             <NavigationBar
-                className="shrink-0"
+                className="sticky top-0 z-10 shrink-0 bg-ui-v2-surface-background"
                 backIcon={<BackIcon className="size-6" />}
                 onBack={() => navigate({ to: '/', replace: true })}
             >
                 <h1 className="text-lg font-semibold">
                     <Trans>Perpetuals</Trans>
                 </h1>
+                <NavigationBarRight>
+                    <span aria-hidden className="flex size-6 items-center justify-center">
+                        <SettingIcon className="size-6" />
+                    </span>
+                </NavigationBarRight>
             </NavigationBar>
 
             <main className="flex shrink-0 flex-col px-4 pb-6">
-                <section className="py-4">
-                    <div className="flex items-end gap-1 leading-none">
-                        <span className="text-5xl font-normal leading-[56px] text-third">$</span>
-                        <strong className="text-5xl font-bold leading-[56px]">
-                            {isBalanceLoading || !balance ? '--' : balance.integer}
-                            {!isBalanceLoading && balance ? (
-                                <span className="text-2xl font-semibold leading-8">.{balance.decimal}</span>
-                            ) : null}
-                        </strong>
-                    </div>
-                    <dl className="space-y-1 text-[13px] leading-[17px] text-second">
-                        <div className="flex gap-1">
-                            <dt>
-                                <Trans>Unrealized PnL:</Trans>
-                            </dt>
-                            <dd
-                                className={classNames(
-                                    'font-bold',
-                                    unrealizedPnl.gte(0) ? 'text-success' : 'text-danger',
-                                )}
-                            >
-                                {formatPerpsPnl(unrealizedPnl)}
-                            </dd>
-                        </div>
-                        <div className="flex gap-1">
-                            <dt>
-                                <Trans>Withdrawable Value:</Trans>
-                            </dt>
-                            <dd>{isBalanceLoading ? '--' : formatPerpsBalance(withdrawable)}</dd>
-                        </div>
-                        <div className="flex gap-1">
-                            <dt>
-                                <Trans>Maintenance Margin:</Trans>
-                            </dt>
-                            <dd>{formatPerpsUsd(maintenanceMargin)}</dd>
-                        </div>
-                        <div className="flex gap-1">
-                            <dt>
-                                {isUnifiedAccount ? (
-                                    <Trans>Unified Account Ratio:</Trans>
-                                ) : (
-                                    <Trans>Cross Margin Ratio:</Trans>
-                                )}
-                            </dt>
-                            <dd
-                                className={classNames(
-                                    crossRatio.isFinite() && crossRatio.lt(0.8) ? 'text-success' : 'text-danger',
-                                )}
-                            >
-                                {crossRatio.isFinite() ? formatPerpsPercent(crossRatio.multipliedBy(100)) : '--'}
-                            </dd>
-                        </div>
-                    </dl>
-
-                    <div className="mt-6 grid grid-cols-2 gap-3">
-                        <button
-                            type="button"
-                            className="flex h-10 items-center justify-center gap-1.5 rounded-[20px] bg-lightBg text-sm font-medium"
-                            onClick={() => void handleOpenWithdraw()}
+                <section className="py-2">
+                    <PortfolioCard
+                        value={computedAccount.accountValue ?? data?.marginSummary.accountValue ?? '0'}
+                        isLoading={isBalanceLoading}
+                        pnl={unrealizedPnl.toNumber()}
+                        labelExtra={
+                            <div className="flex items-center gap-1 whitespace-nowrap text-sm leading-5">
+                                <span className="font-medium text-ui-v2-text-tertiary">
+                                    <Trans>Available:</Trans>
+                                </span>
+                                <MaskedValue className="font-mono font-semibold text-ui-v2-text-primary">
+                                    {isBalanceLoading ? '--' : formatPerpsBalance(withdrawable)}
+                                </MaskedValue>
+                            </div>
+                        }
+                        actions={<TransferExploreButtons account="perps" explorePath="/perpetuals/BTC-USDC" />}
+                        className="mx-0 mt-0"
+                    >
+                        <div
+                            className={classNames(
+                                'mt-1 w-full whitespace-nowrap font-mono text-sm font-medium leading-5',
+                                unrealizedPnl.gte(0) ? 'text-ui-v2-text-success' : 'text-ui-v2-text-danger',
+                            )}
                         >
-                            <WithdrawIcon className="size-5" /> <Trans>Withdraw</Trans>
-                        </button>
-                        <button
-                            type="button"
-                            className="flex h-10 items-center justify-center gap-1.5 rounded-[20px] bg-lightBg text-sm font-medium"
-                            onClick={() => void handleOpenDeposit()}
-                        >
-                            <DepositIcon className="size-5" /> <Trans>Add Funds</Trans>
-                        </button>
-                    </div>
+                            {formatPerpsPnl(unrealizedPnl)}
+                            {pnlPercent ? `(${formatPerpsPercent(pnlPercent)})` : null}
+                        </div>
+                        <dl className="mt-3 grid w-full grid-cols-2 gap-2">
+                            <div className="rounded-lg bg-ui-v2-surface-background px-2 py-1.5">
+                                <dt className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">
+                                    <Trans>Maint. Margin</Trans>
+                                </dt>
+                                <dd className="mt-1 font-mono text-sm font-semibold leading-5 text-ui-v2-text-primary">
+                                    {formatPerpsUsd(maintenanceMargin)}
+                                </dd>
+                            </div>
+                            <div className="rounded-lg bg-ui-v2-surface-background px-2 py-1.5">
+                                <dt className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">
+                                    {isUnifiedAccount ? (
+                                        <Trans>Unified Account Ratio</Trans>
+                                    ) : (
+                                        <Trans>Margin Ratio</Trans>
+                                    )}
+                                </dt>
+                                <dd
+                                    className={classNames(
+                                        'mt-1 font-mono text-sm font-semibold leading-5',
+                                        crossRatio.isFinite() && crossRatio.lt(0.8)
+                                            ? 'text-ui-v2-text-success'
+                                            : 'text-ui-v2-text-danger',
+                                    )}
+                                >
+                                    {crossRatio.isFinite() ? formatPerpsPercent(crossRatio.multipliedBy(100)) : '--'}
+                                </dd>
+                            </div>
+                        </dl>
+                    </PortfolioCard>
                 </section>
 
                 <section>
-                    <div className="flex h-9 items-start justify-between">
-                        <div role="tablist" aria-label={t`Perpetuals account`} className="flex h-9 items-start gap-3">
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={tab === 'positions'}
-                                className="h-9 border-b-[2.5px] border-transparent text-base font-semibold text-second aria-selected:border-main aria-selected:text-main"
-                                onClick={() => setTab('positions')}
-                            >
-                                <Trans>Positions</Trans>
-                            </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={tab === 'orders'}
-                                className="h-9 border-b-[2.5px] border-transparent text-base font-semibold text-second aria-selected:border-main aria-selected:text-main"
-                                onClick={() => setTab('orders')}
-                            >
-                                <Trans>Open Orders</Trans>
-                            </button>
-                        </div>
-                        <button
-                            type="button"
-                            aria-label={t`Trading history`}
-                            className="flex size-7 items-center justify-center"
-                            onClick={() => navigate({ to: '/perps/history' })}
+                    <div className="sticky top-11 z-10 -mx-4 border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4">
+                        <TabBar
+                            value={tab}
+                            onValueChange={(value) => setTab(value as PerpsAccountTab)}
+                            className="w-full"
                         >
-                            <HistoryIcon className="size-6" />
-                        </button>
+                            <TabBarList
+                                aria-label={t`Perpetuals account`}
+                                className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}
+                            >
+                                <TabBarItem value="positions" className={WALLET_TAB_ITEM_CLASS_NAME}>
+                                    <Trans>Positions</Trans>
+                                </TabBarItem>
+                                <TabBarItem value="orders" className={WALLET_TAB_ITEM_CLASS_NAME}>
+                                    <Trans>Open Orders</Trans>
+                                </TabBarItem>
+                                <button
+                                    type="button"
+                                    aria-label={t`Trading history`}
+                                    className="!ml-auto flex size-6 shrink-0 items-center justify-center text-second"
+                                    onClick={() => navigate({ to: '/perps/history' })}
+                                >
+                                    <HistoryIcon className="size-6" />
+                                </button>
+                            </TabBarList>
+                        </TabBar>
                     </div>
 
                     {hasBatchAction ? (
-                        <div className="mt-4 flex justify-end">
+                        <div className="mt-4">
                             <PerpsIntentButton
                                 intent={{ kind: tab === 'positions' ? 'close-all' : 'cancel-all' }}
-                                className="flex h-[34px] items-center justify-center gap-1 rounded-2xl border border-secondaryLine px-4 text-sm font-medium"
+                                className="flex h-9 items-center justify-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-[15px] font-medium text-ui-v2-text-secondary"
                             >
-                                <BatchActionIcon className="size-3.5" />
                                 {tab === 'positions' ? <Trans>Close all</Trans> : <Trans>Cancel all</Trans>}
+                                <X className="size-3.5" />
                             </PerpsIntentButton>
                         </div>
                     ) : null}
 
-                    <div className="mt-4 space-y-3">
+                    <div className="mt-4 space-y-4">
                         {tab === 'positions'
                             ? visiblePositions.map(({ position }) => {
                                   const szDecimals = szDecimalsByCoin.get(position.coin);
@@ -776,14 +493,10 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                               })}
 
                         {tab === 'positions' && !isAccountLoading && !fills.isLoading && !positions.length ? (
-                            <p className="py-10 text-center text-sm text-second">
-                                <Trans>No open positions</Trans>
-                            </p>
+                            <TabEmptyState message={<Trans>No open positions</Trans>} />
                         ) : null}
                         {tab === 'orders' && !isOrdersLoading && !openOrders.length ? (
-                            <p className="py-10 text-center text-sm text-second">
-                                <Trans>No open orders</Trans>
-                            </p>
+                            <TabEmptyState message={<Trans>No open orders</Trans>} />
                         ) : null}
                     </div>
                 </section>

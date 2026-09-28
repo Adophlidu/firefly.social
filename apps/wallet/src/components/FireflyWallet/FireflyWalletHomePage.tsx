@@ -3,103 +3,62 @@ import { envs } from '@dimensiondev/envs/wallet';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { Link, useLocation, useNavigate } from '@tanstack/react-router';
-import { useSetAtom } from 'jotai';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
-import { type PropsWithChildren, useCallback, useState } from 'react';
+import type { PropsWithChildren } from 'react';
 
-import { BetEntry } from '#/components/Bet/BetEntry.js';
-import { DepositModal } from '#/components/DepositModal/index.js';
-import { FireflyWalletHomePageUI } from '#/components/FireflyWallet/FireflyWalletHomePageUI.js';
-import { PerpsEntry } from '#/components/Perps/PerpsEntry.js';
-import { SECOND_TAB_ITEM_CLASS_NAME, SECOND_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
-import { ModalType } from '#/configs/modalRoutes.js';
+import { QuickActions } from '#/components/FireflyWallet/QuickActions.js';
+import { SubAccountCardsRow } from '#/components/FireflyWallet/SubAccountCardsRow.js';
+import { TotalAssetsCard } from '#/components/FireflyWallet/TotalAssetsCard.js';
+import { normalizeWalletHomeTab, type WalletHomeTab } from '#/components/FireflyWallet/walletHomeTab.js';
+import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { useTotalBalance } from '#/hooks/useTotalBalance.js';
-import { resetSwapWalletContext } from '#/store/swap/swapState.js';
 
+/**
+ * Firefly Wallets home (FW-8181): aggregated total-assets card, quick actions,
+ * sub-account cards and the Crypto/Stocks/Predictions/Perps tabs.
+ */
 export function FireflyWalletHomePage({ children }: PropsWithChildren) {
-    const { data: balance = '0', isFetching: isLoadingBalance } = useTotalBalance();
-    const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
-
     const navigate = useNavigate();
-    const resetSwapCtx = useSetAtom(resetSwapWalletContext);
-    const location = useLocation();
-    const currentPathname = location.pathname;
+    const { tab } = useSearch({ from: '/_home' });
+    const currentTab = normalizeWalletHomeTab(tab);
+    const perpsEnabled = envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled;
 
-    const openReceiveModal = useCallback(() => {
-        captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_RECEIVE_CLICK, {});
-        navigate({
-            to: location.pathname,
-            search: { modal: ModalType.Receive },
-            replace: true,
-        });
-    }, [location.pathname, navigate]);
-
-    const onDepositModalClose = useCallback(() => {
-        setIsDepositModalOpen(false);
-    }, []);
-    const openDepositModal = useCallback(() => {
-        setIsDepositModalOpen(true);
-    }, []);
-
-    const openSwap = useCallback(() => {
-        captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SWAP_CLICK, {});
-        resetSwapCtx();
-        navigate({ to: '/swap' });
-    }, [navigate, resetSwapCtx]);
+    const tabs = compact([
+        { id: 'crypto', label: <Trans>Crypto</Trans> },
+        { id: 'stocks', label: <Trans>Stocks</Trans> },
+        { id: 'predictions', label: <Trans>Predictions</Trans> },
+        perpsEnabled ? { id: 'perps', label: <Trans>Perps</Trans> } : null,
+    ]);
 
     return (
-        <>
-            <FireflyWalletHomePageUI
-                balance={balance}
-                loadingBalance={isLoadingBalance}
-                className="w-full max-w-[800px]"
-                onReceive={openReceiveModal}
-                onSend={() => {
-                    captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_CLICK, {});
-                    navigate({ to: '/send/tokens' });
-                }}
-                onSwap={openSwap}
-                onFund={openDepositModal}
-            >
-                <BetEntry className="mt-3" />
-                {envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled ? <PerpsEntry className="mt-3" /> : null}
-            </FireflyWalletHomePageUI>
+        <div className="flex w-full max-w-[800px] flex-col">
+            <TotalAssetsCard />
+            <QuickActions />
+            <SubAccountCardsRow />
             <TabBar
-                value={currentPathname}
+                value={currentTab}
                 onValueChange={(value) => {
-                    if (value === '/transactions') {
-                        captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_TRANSACTIONS_TAB_CLICK, {});
-                    } else if (value === '/') {
+                    if (value === 'crypto') {
                         captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_TOKENS_TAB_CLICK, {});
                     }
-                    navigate({ to: value, resetScroll: false });
+                    navigate({
+                        to: '/',
+                        search: (prev) => ({ ...prev, tab: value as WalletHomeTab }),
+                        resetScroll: false,
+                    });
                 }}
-                className="sticky top-0 z-10 mb-2 mt-4 w-full max-w-[800px] bg-primaryBottom px-4"
+                className="sticky top-0 z-10 mb-2 w-full bg-pageBg px-4 dark:bg-lightBg"
             >
-                <TabBarList className={classNames(SECOND_TAB_LIST_CLASS_NAME, 'w-full')}>
-                    {compact([
-                        { pathname: '/', label: <Trans>Tokens</Trans> },
-                        { pathname: '/transactions', label: <Trans>Transactions</Trans> },
-                    ]).map(({ pathname, label }) => {
-                        return (
-                            <TabBarItem
-                                as={Link}
-                                to={pathname}
-                                value={pathname}
-                                key={pathname}
-                                className={SECOND_TAB_ITEM_CLASS_NAME}
-                                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.preventDefault()}
-                            >
-                                {label}
-                            </TabBarItem>
-                        );
-                    })}
+                <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}>
+                    {tabs.map(({ id, label }) => (
+                        <TabBarItem value={id} key={id} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                            {label}
+                        </TabBarItem>
+                    ))}
                 </TabBarList>
             </TabBar>
-            <DepositModal open={isDepositModalOpen} onClose={onDepositModalClose} />
-            {children}
-        </>
+            <div className="w-full pb-4">{children}</div>
+        </div>
     );
 }

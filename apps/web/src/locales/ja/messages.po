@@ -4157,6 +4157,9 @@ msgstr "{name} を作成しました"
 msgid "Collect Article"
 msgstr "記事をコレクト"
 
+msgid "Firefly Wallets"
+msgstr "Firefly ウォレット"
+
 msgid "Forbidden. Please check your permissions."
 msgstr "禁止されています。権限を確認してください。"
 
@@ -6389,6 +6392,9 @@ msgstr "コントラクトアドレス"
 
 msgid "Get Feed"
 msgstr "フィードを取得"
+
+msgid "Connecting Wallets"
+msgstr "ウォレット連携"
 
 msgid "Bridged"
 msgstr "ブリッジ済み"

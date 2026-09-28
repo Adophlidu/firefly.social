@@ -1,4 +1,16 @@
-/* Scoped tokens for surfaces migrated to the current Firefly UI system. */
+/* Scoped tokens for surfaces migrated to the current Firefly UI system, plus the
+   global page background. Imported once from globals.css so every route gets it. */
+
+/* Unified page background (Figma #F6F8FA). Global so any route can use `bg-pageBg`
+   without the .ui-v2 scope; dark mirrors the legacy bottom token (#030303). */
+:root {
+    --page-bg: 246 248 250;
+}
+
+.dark {
+    --page-bg: 3 3 3;
+}
+
 .ui-v2 {
     --ui-v2-surface-background: 246 248 250;
     --ui-v2-surface-base: 255 255 255;
@@ -15,6 +27,10 @@
     --ui-v2-text-danger: 214 31 50;
     --ui-v2-border-subtle: 234 237 240;
     --ui-v2-border-inverse: 234 237 240;
+    --ui-v2-action-primary: 107 86 214; /* #6b56d6 */
+    --ui-v2-action-neutral: 20 23 26; /* #14171a */
+    --ui-v2-text-on-primary: 234 237 240; /* #eaedf0 */
+    --ui-v2-text-on-brand: 233 231 255; /* #e9e7ff */
 }
 
 .dark .ui-v2 {
@@ -33,6 +49,10 @@
     --ui-v2-text-danger: 255 105 118;
     --ui-v2-border-subtle: 34 38 42;
     --ui-v2-border-inverse: 8 9 10;
+    --ui-v2-action-primary: 172 157 246; /* #ac9df6 */
+    --ui-v2-action-neutral: 234 237 240; /* #eaedf0 */
+    --ui-v2-text-on-primary: 8 9 10;
+    --ui-v2-text-on-brand: 8 9 10;
 }
 
 .ui-v2 .ui-v2-token-badge {

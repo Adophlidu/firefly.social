@@ -22,9 +22,6 @@ msgstr "クリップボードにコピー"
 msgid "Close all positions"
 msgstr "すべてのポジションを決済"
 
-msgid "Cross Margin Ratio:"
-msgstr "クロス証拠金率:"
-
 msgid "To"
 msgstr "宛先"
 
@@ -34,11 +31,17 @@ msgstr "無制限"
 msgid "Market order prices cannot be modified."
 msgstr "成行注文の価格は変更できません。"
 
+msgid "Failed to connect wallet."
+msgstr "ウォレットの接続に失敗しました。"
+
 msgid "Open Short"
 msgstr "ショートを建てる"
 
 msgid "View orders"
 msgstr "注文を表示"
+
+msgid "Trading crypto and stock assets"
+msgstr "暗号資産と株式を取引"
 
 msgid "Review typed data request"
 msgstr "型付きデータのリクエストを確認"
@@ -86,6 +89,9 @@ msgstr "認証の無効化に失敗しました"
 msgid "Crypto"
 msgstr "暗号資産"
 
+msgid "Activities Settings"
+msgstr "アクティビティ設定"
+
 msgid "Failed to remove favorite."
 msgstr "お気に入りの削除に失敗しました。"
 
@@ -122,6 +128,9 @@ msgstr "リカバリーフレーズはパスワードと同じです。絶対に
 msgid "Enter a valid limit price."
 msgstr "有効な指値価格を入力してください。"
 
+msgid "EVM & Solana"
+msgstr "EVM と Solana"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低{MINIMUM_WITHDRAWAL} USDC"
 
@@ -153,6 +162,12 @@ msgstr "今回は逃しましたが、次の予測があなたを待っていま
 msgid "Upgrade Now"
 msgstr "今すぐアップグレード"
 
+msgid "Firefly wallets"
+msgstr "Firefly ウォレット"
+
+msgid "Activities"
+msgstr "アクティビティ"
+
 msgid "SL Price"
 msgstr "SL 価格"
 
@@ -174,6 +189,9 @@ msgstr "賞金を受け取る"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "トランザクション Nonce エラーです。再試行してください。"
+
+msgid "Trading perpetuals on Hyperliquid"
+msgstr "Hyperliquidで無期限契約を取引"
 
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
@@ -197,9 +215,6 @@ msgstr "資金を受け取る"
 
 msgid "Failed to claim winnings"
 msgstr "賞金の受け取りに失敗しました"
-
-msgid "Transactions"
-msgstr "トランザクション"
 
 msgid "Enter a valid TP/SL price."
 msgstr "有効な TP/SL 価格を入力してください。"
@@ -242,6 +257,9 @@ msgstr "理解しました"
 
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "入金が送信されました。まもなく Hyperliquid に反映されます。"
+
+msgid "Stocks"
+msgstr "株式"
 
 msgid "Your Private Key"
 msgstr "秘密鍵"
@@ -295,6 +313,9 @@ msgstr "すべてのポジションが成行価格で決済されます。独立
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低証拠金額は 0.01 USDC です。"
 
+msgid "Claim proceeds"
+msgstr "配当を受け取る"
+
 msgid "Confirm"
 msgstr "確認"
 
@@ -334,6 +355,9 @@ msgstr "銘柄"
 msgid "Failed to enable authentication"
 msgstr "認証の有効化に失敗しました"
 
+msgid "Explore"
+msgstr "探索"
+
 msgid "Gain"
 msgstr "利益"
 
@@ -351,6 +375,9 @@ msgstr "リカバリーメールを設定"
 
 msgid "Close lost position"
 msgstr "損失ポジションをクローズ"
+
+msgid "More wallets"
+msgstr "その他のウォレット"
 
 msgid "Market not found"
 msgstr "マーケットが見つかりません"
@@ -379,6 +406,9 @@ msgstr "コールデータでは {declaredLabel} ですが、トランザクシ�
 
 msgid "Withdrawal submitted."
 msgstr "出金を送信しました。"
+
+msgid "Predicting markets on Polymarket"
+msgstr "Polymarketでマーケットを予測"
 
 msgid "Price"
 msgstr "価格"
@@ -416,6 +446,9 @@ msgstr "証拠金不足"
 msgid "with"
 msgstr "で"
 
+msgid "shares"
+msgstr "口"
+
 msgid "Position Size"
 msgstr "ポジション数量"
 
@@ -433,6 +466,9 @@ msgstr "金額が利用可能な証拠金を超えています。"
 
 msgid "Change Recovery Email"
 msgstr "リカバリーメールを変更"
+
+msgid "Select Account"
+msgstr "アカウントを選択"
 
 msgid "Transaction Hash"
 msgstr "トランザクションハッシュ"
@@ -520,6 +556,9 @@ msgstr "利用可能"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
+
+msgid "Portfolio value history"
+msgstr "ポートフォリオ価値の履歴"
 
 msgid "Open Long"
 msgstr "ロングを建てる"
@@ -611,6 +650,9 @@ msgstr "なし"
 msgid "Your funds are now in your predict wallet."
 msgstr "資金が予測ウォレットに入金されました。"
 
+msgid "Filter out transactions less than $0.1"
+msgstr "$0.1 未満の取引を除外"
+
 msgid "No positions found"
 msgstr "ポジションが見つかりません"
 
@@ -625,6 +667,9 @@ msgstr "ドメイン"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "PIN は使用可能ですが、より多くの異なる数字を使用することをお勧めします。"
+
+msgid "Installed"
+msgstr "インストール済み"
 
 msgid "Firefly Wallet Pay"
 msgstr "Firefly ウォレット支払い"
@@ -728,6 +773,9 @@ msgstr "PIN コードを設定"
 msgid "Failed to copy image. Please try again later."
 msgstr "画像をコピーできませんでした。後でもう一度お試しください。"
 
+msgid "Show balances"
+msgstr "残高を表示"
+
 msgid "Order cancelled"
 msgstr "注文をキャンセルしました"
 
@@ -786,6 +834,9 @@ msgstr "注文は東部時間 {dayEtDateText} に期限切れになります。"
 msgid "Next"
 msgstr "次へ"
 
+msgid "Tokens Account"
+msgstr "トークンアカウント"
+
 msgid "Recipient"
 msgstr "受取人"
 
@@ -828,6 +879,9 @@ msgstr "ブリッジ"
 
 msgid "Enter amount"
 msgstr "金額を入力"
+
+msgid "Failed to switch wallet."
+msgstr "ウォレットの切り替えに失敗しました。"
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "この操作を行うにはPINコードが必要です。セキュリティ設定で有効にしてください。"
@@ -884,6 +938,9 @@ msgstr "注文失敗：{message}"
 
 msgid "Migrate to Polymarket V2"
 msgstr "Polymarket V2 に移行"
+
+msgid "Hide balances"
+msgstr "残高を非表示"
 
 msgid "Network error. Please try again."
 msgstr "ネットワークエラーです。再試行してください。"
@@ -944,6 +1001,9 @@ msgstr "次の東部時間午前 0 時に期限切れになります。"
 msgid "Wallet is unavailable."
 msgstr "ウォレットを利用できません。"
 
+msgid "Hide microtransactions"
+msgstr "少額取引を非表示"
+
 msgid "Contract"
 msgstr "コントラクト"
 
@@ -996,6 +1056,9 @@ msgstr "TP/SL のキャンセルに失敗しました。"
 msgid "Refresh"
 msgstr "更新"
 
+msgid "Perps Account"
+msgstr "無期限契約アカウント"
+
 msgid "Receive"
 msgstr "受け取る"
 
@@ -1008,11 +1071,6 @@ msgstr "時間"
 msgid "Explore markets"
 msgstr "マーケットを探す"
 
-#. placeholder {0}: formatPnlUSD(pnlValue)
-#. placeholder {1}: formatPercentRate(pnlRate)
-msgid "Total PnL: <0>{0}({1})</0>"
-msgstr "合計 PnL: <0>{0}({1})</0>"
-
 msgid "Margin"
 msgstr "証拠金"
 
@@ -1021,6 +1079,9 @@ msgstr "操作済み"
 
 msgid "Mark price is unavailable."
 msgstr "マーク価格を利用できません。"
+
+msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
+msgstr "Firefly のオンチェーン機能を使用するには、EVM ウォレットを 1 つと Solana ウォレットを 1 つ選択してください。"
 
 msgid "TP Price"
 msgstr "TP 価格"
@@ -1083,6 +1144,9 @@ msgstr "クローズドポジションを並び替え"
 msgid "Share image"
 msgstr "画像をシェア"
 
+msgid "Portfolio"
+msgstr "ポートフォリオ"
+
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • 勝利 <0>{wonText}({pctText})</0>"
 
@@ -1133,7 +1197,7 @@ msgid "Deposit failed."
 msgstr "入金に失敗しました。"
 
 msgid "Perps"
-msgstr "パープス"
+msgstr "無期限契約"
 
 msgid "Swapped Failed"
 msgstr "スワップに失敗しました"
@@ -1269,20 +1333,23 @@ msgstr "アカウントモードを切り替えられませんでした。もう
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "新しいメールアドレスを入力してください。変更確認のために確認コードを送信します。更新後は、PIN リセットコードとセキュリティ確認がこの新しいメールに送信されます。"
 
+msgid "No data"
+msgstr "データがありません"
+
 msgid "The order is no longer available."
 msgstr "注文は利用できなくなりました。"
 
 msgid "Received Failed"
 msgstr "受取に失敗しました"
 
-msgid "Available: {availableText}"
-msgstr "利用可能：{availableText}"
-
 msgid "Loading…"
 msgstr "読み込み中…"
 
 msgid "Confirming..."
 msgstr "確認中..."
+
+msgid "Margin Ratio"
+msgstr "証拠金比率"
 
 msgid "Limit price"
 msgstr "指値価格"
@@ -1414,6 +1481,9 @@ msgstr "資産を保護するため、リカバリーメール {0} に送信さ�
 msgid "Close losses"
 msgstr "損失をクローズ"
 
+msgid "Filter out unusual transfers to wallet"
+msgstr "ウォレットへの不正な送金を除外"
+
 msgid "Tokenized stock"
 msgstr "トークン化株式"
 
@@ -1435,9 +1505,6 @@ msgstr "市場は閉場しています"
 msgid "Save"
 msgstr "保存"
 
-msgid "Unrealized PnL:"
-msgstr "未実現損益:"
-
 msgid "TP/SL canceled."
 msgstr "TP/SLがキャンセルされました。"
 
@@ -1446,9 +1513,6 @@ msgstr "予測して取引しましょう。Firefly 予測ウォレットに入�
 
 msgid "Failed to withdraw."
 msgstr "出金に失敗しました。"
-
-msgid "Withdrawable Value:"
-msgstr "出金可能額:"
 
 msgid "Est. fee"
 msgstr "推定手数料"
@@ -1474,6 +1538,9 @@ msgstr "QR コードで入金"
 
 msgid "Review request"
 msgstr "リクエストを確認"
+
+msgid "Choose Wallet"
+msgstr "ウォレットを選択"
 
 msgid "into your perps account"
 msgstr "無期限契約アカウントへ"
@@ -1521,6 +1588,9 @@ msgstr "未約定の注文はありません"
 msgid "Your transaction has been completed."
 msgstr "トランザクションが完了しました。"
 
+msgid "Unified Account Ratio"
+msgstr "統合アカウント比率"
+
 msgid "Must be a 6-digit number."
 msgstr "6桁の数字である必要があります。"
 
@@ -1545,11 +1615,17 @@ msgstr "{outcome} を購入"
 msgid "All networks"
 msgstr "すべてのネットワーク"
 
+msgid "Select Deposit Account"
+msgstr "入金アカウントを選択"
+
 msgid "Withdrawal fee:"
 msgstr "出金手数料:"
 
 msgid "Swap"
 msgstr "スワップ"
+
+msgid "Connect wallet"
+msgstr "ウォレット接続"
 
 msgid "Keep it safe and do not share"
 msgstr "安全に保管し、共有しないでください"
@@ -1593,6 +1669,9 @@ msgstr "キャンセルまで有効"
 msgid "Order remains open until filled or canceled."
 msgstr "約定またはキャンセルまで注文は有効です。"
 
+msgid "Connecting Wallets"
+msgstr "ウォレット連携"
+
 msgid "Bridged"
 msgstr "ブリッジ済み"
 
@@ -1611,7 +1690,6 @@ msgstr "マーク価格"
 msgid "Select Token"
 msgstr "トークンを選択"
 
-#. placeholder {0}: formatTokenItemAmount(position.shares, 2)
 #. placeholder {0}: formatTokenItemAmount(totalBought, 2)
 msgid "{0} shares"
 msgstr "{0} 口"
@@ -1643,8 +1721,14 @@ msgstr "ポジションに追加"
 msgid "Unable to verify account mode"
 msgstr "アカウントモードを確認できませんでした"
 
+msgid "Predictions Account"
+msgstr "予測市場アカウント"
+
 msgid "Reset PIN Code"
 msgstr "PIN コードをリセット"
+
+msgid "Hide unusual activities"
+msgstr "不審なアクティビティを非表示"
 
 msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
 msgstr "Firefly Perpetualsは統合アカウントのみをサポートしています。切り替え後、現物残高が無期限取引の担保として使用される場合があります。"
@@ -1709,8 +1793,14 @@ msgstr "PIN は非常に強固です。"
 msgid "Add Funds"
 msgstr "入金"
 
+msgid "Expand chart"
+msgstr "チャートを展開"
+
 msgid "Post"
 msgstr "投稿"
+
+msgid "Available:"
+msgstr "利用可能："
 
 msgid "Function"
 msgstr "関数"
@@ -1735,6 +1825,9 @@ msgstr "確認ステップをスキップしてスワップを高速化"
 
 msgid "Hide assets < 1 USD"
 msgstr "1ドル未満の資産を非表示"
+
+msgid "Collapse chart"
+msgstr "チャートを折りたたむ"
 
 msgid "Perpetuals on Hyperliquid"
 msgstr "Hyperliquidの無期限契約"
@@ -1762,9 +1855,6 @@ msgstr "アカウントモードを確認しています…"
 msgid "Approve"
 msgstr "承認"
 
-msgid "PnL(USDC)"
-msgstr "損益(USDC)"
-
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
 msgstr "平均 {0}"
@@ -1772,14 +1862,14 @@ msgstr "平均 {0}"
 msgid "Current settings"
 msgstr "現在の設定"
 
-msgid "Maintenance Margin:"
-msgstr "維持証拠金:"
+msgid "Maint. Margin"
+msgstr "維持証拠金"
 
 msgid "Failed to add favorite."
 msgstr "お気に入りの追加に失敗しました。"
 
-msgid "Unified Account Ratio:"
-msgstr "統合口座証拠金率:"
+msgid "Transfer"
+msgstr "移動"
 
 msgid "Failed to cancel order"
 msgstr "注文のキャンセルに失敗しました"

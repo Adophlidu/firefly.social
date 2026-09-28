@@ -34,25 +34,19 @@ export function SettleResolvedMarketsSection({ proxyAddress }: { proxyAddress: A
             <DialogOrDrawerTrigger asChild>
                 <button
                     type="button"
-                    className="box-border flex w-full items-center justify-between gap-3 rounded-xl border border-success/20 bg-[radial-gradient(circle_at_0%_100%,#e9ffe6_0%,#ffffff_58%)] p-4 font-inter shadow-[0_8px_8px_rgba(0,0,0,0.08)] dark:bg-lightBg dark:bg-none"
+                    className="ui-v2 box-border flex w-full items-center justify-between gap-4 rounded-2xl bg-ui-v2-surface-base p-4 text-left"
                     onClick={() =>
                         captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_CLAIM_PROCEEDS_OPEN_SUCCESS, {
                             proxy_wallet_address: proxyAddress,
                         })
                     }
                 >
-                    <span className="flex flex-col items-start justify-center text-left">
-                        <span className="text-sm font-semibold leading-5 text-success">{totalWonText}</span>
-                        <span className="text-xs leading-[14px] text-second">
-                            <Trans>Claim all the winnings</Trans>
-                        </span>
-                    </span>
-                    <span className="flex items-center gap-3">
-                        <span className="inline-flex -space-x-4">
+                    <span className="flex min-w-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center">
                             {previewItems.map((x, idx) => (
                                 <span
                                     key={`${x.conditionId}-${idx}`}
-                                    className="inline-block size-10 overflow-hidden rounded-lg border-2 border-lightBottom bg-lightBg shadow-sm"
+                                    className="mr-[-16px] size-10 overflow-hidden rounded-[10px] border border-ui-v2-border-subtle bg-ui-v2-surface-elevated last:mr-0"
                                 >
                                     <Image
                                         src={x.image}
@@ -65,6 +59,17 @@ export function SettleResolvedMarketsSection({ proxyAddress }: { proxyAddress: A
                                 </span>
                             ))}
                         </span>
+                        <span className="flex flex-col items-start justify-center">
+                            <span className="text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                                {totalWonText}
+                            </span>
+                            <span className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">
+                                <Trans>Claim proceeds</Trans>
+                            </span>
+                        </span>
+                    </span>
+                    <span className="flex h-9 shrink-0 items-center rounded-full bg-ui-v2-action-neutral px-3 text-[13px] font-medium leading-4 text-ui-v2-text-on-primary">
+                        <Trans>Claim</Trans>
                     </span>
                 </button>
             </DialogOrDrawerTrigger>
