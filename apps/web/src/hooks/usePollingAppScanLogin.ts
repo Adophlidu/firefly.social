@@ -42,7 +42,10 @@ export function usePollingAppScanLogin(
             if (query.state.data?.status === DesktopLinkInfoStatus.Expired) return false;
             return 1000 * 5;
         },
-        enabled: !!session,
+        // the interval pauses while the tab is hidden; check right away when the visitor
+        // comes back from the app instead of waiting for the next tick
+        refetchOnWindowFocus: true,
+        enabled: enabled && !!session,
     });
 
     const [{ loading }, login] = useAsyncFn(

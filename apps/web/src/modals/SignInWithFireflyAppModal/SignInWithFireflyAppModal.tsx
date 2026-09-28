@@ -3,11 +3,9 @@
 import { useRouter } from '@bprogress/next';
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { SITE_URL } from '@dimensiondev/envs/web';
 import { useMount } from '@dimensiondev/hooks/useMount';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { bom } from '@dimensiondev/utils/bom';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
@@ -20,6 +18,7 @@ import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { Link } from '#/esm/Link.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { openAppSchemes } from '#/helpers/openAppSchemes.js';
+import { resolveScanCallbackURL } from '#/helpers/resolveScanCallbackURL.js';
 import { usePollingAppScanLogin } from '#/hooks/usePollingAppScanLogin.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { SignInWithFireflyAppModalRefType } from '#/modals/SignInWithFireflyAppModal/refs.js';
@@ -91,8 +90,10 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
         if (linkInfoData?.session) setIsInvalid(false);
     }, [linkInfoData?.session]);
 
+    // On a phone the scan callback page owns the session: it is the only poller, so the
+    // modal must not race it with a second login (see SchemaLink).
     const { loading: isSigning } = usePollingAppScanLogin(otp, linkInfoData?.session, {
-        enabled,
+        enabled: enabled && !IS_MOBILE_DEVICE,
         onSuccess() {
             enqueueSuccessMessage(<Trans>Your Firefly Account is now connected</Trans>);
             onClose?.();
@@ -103,10 +104,14 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
         },
     });
 
+    const callbackURL =
+        IS_MOBILE_DEVICE && linkInfoData && otp ? resolveScanCallbackURL(linkInfoData.session, otp) : null;
     const schemaURL = linkInfoData
         ? urlcat('firefly://account/scan/desktop-login', {
               session: linkInfoData.session,
               otp,
+              // the app opens this once the user confirms or cancels (Android reads it today)
+              callback_url: callbackURL ?? undefined,
           })
         : null;
 
@@ -115,8 +120,8 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
     return (
         <>
             {IS_MOBILE_DEVICE ? (
-                schemaURL && linkInfoData && otp ? (
-                    <SchemaLink url={schemaURL} session={linkInfoData.session} otp={otp} />
+                schemaURL && callbackURL ? (
+                    <SchemaLink url={schemaURL} callbackURL={callbackURL} onClose={onClose} />
                 ) : (
                     <div className="align-center flex h-[270px] flex-col items-center justify-center">
                         <LoadingIcon />
@@ -180,7 +185,7 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
     );
 }
 
-function SchemaLink({ url, session, otp }: { url: string; otp: string; session: string }) {
+function SchemaLink({ url, callbackURL, onClose }: { url: string; callbackURL: string; onClose?: () => void }) {
     const router = useRouter();
     useMount(() => {
         void (async () => {
@@ -188,12 +193,10 @@ function SchemaLink({ url, session, otp }: { url: string; otp: string; session: 
                 [DeviceType.IOS]: url,
                 [DeviceType.Android]: url,
             });
-            router.replace(
-                urlcat(bom.location?.origin ?? SITE_URL, '/redirect/login/scan/:session/:otp', {
-                    session,
-                    otp,
-                }),
-            );
+            // Hand the session over to the callback page and close the modal first, so the
+            // page is the only poller and the signup flow sees a plain dismiss, not a login.
+            onClose?.();
+            router.replace(callbackURL);
         })();
     });
     return (
