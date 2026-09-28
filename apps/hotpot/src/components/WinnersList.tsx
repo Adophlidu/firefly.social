@@ -1,5 +1,8 @@
 'use client';
 
+import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { SourceInURL } from '@dimensiondev/enums';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import NextImage from 'next/image.js';
 import { memo, useMemo, useState } from 'react';
@@ -33,12 +36,20 @@ function winnerHandle(winner: HotpotWinner) {
     return `#${winner.account_id}`;
 }
 
+/** `account_id` is not the profile path id. The handle is their X handle. */
+function winnerProfileUrl(winner: HotpotWinner) {
+    const handle = winner.handle?.trim().replace(/^@/, '');
+    if (!handle) return null;
+    return `${SITE_URL_OFFICIAL}/profile/${SourceInURL.X}/${encodeURIComponent(handle)}`;
+}
+
 function WinnerRow({ winner, index }: { winner: HotpotWinner; index: number }) {
     const style = AVATAR_STYLES[index % AVATAR_STYLES.length];
     const [avatarFailed, setAvatarFailed] = useState(false);
     const avatar = avatarFailed ? null : winner.avatar?.trim();
-    return (
-        <div className="bg-brand-parchment comic-border-thick flex items-center justify-between rounded-[10px] p-[9px] font-mono text-[10px] font-bold sm:rounded-xl sm:p-2 sm:text-xs">
+    const profileUrl = winnerProfileUrl(winner);
+    const row = (
+        <>
             <div className="flex items-center gap-2">
                 {avatar ? (
                     // The avatar host is not in next/image's remote patterns, so skip the optimizer.
@@ -69,7 +80,20 @@ function WinnerRow({ winner, index }: { winner: HotpotWinner; index: number }) {
                     </Trans>
                 )}
             </span>
-        </div>
+        </>
+    );
+    const rowClassName =
+        'bg-brand-parchment comic-border-thick flex items-center justify-between rounded-[10px] p-[9px] font-mono text-[10px] font-bold sm:rounded-xl sm:p-2 sm:text-xs';
+    if (!profileUrl) return <div className={rowClassName}>{row}</div>;
+    return (
+        <a
+            className={classNames(rowClassName, 'transition hover:brightness-105')}
+            href={profileUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+        >
+            {row}
+        </a>
     );
 }
 
