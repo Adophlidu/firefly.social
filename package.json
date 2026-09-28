@@ -1,7 +1,7 @@
 {
     "name": "firefly.social",
     "private": true,
-    "packageManager": "pnpm@11.6.0",
+    "packageManager": "pnpm@12.6.0",
     "workspaces": [
         "apps/*",
         "packages/*"

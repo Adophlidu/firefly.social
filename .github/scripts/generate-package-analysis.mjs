@@ -57,7 +57,13 @@ function collectRootPackageVersions(lockData, importerKeys) {
 
 // Read and parse pnpm-lock.yaml
 const lockFileContent = readFileSync(path.join(repoRoot, 'pnpm-lock.yaml'), 'utf-8');
-const lockData = yaml.load(lockFileContent);
+// pnpm >= 12 prefixes the lockfile with a separate YAML document pinning the package
+// manager itself (its only importer entry is `packageManagerDependencies`); the
+// dependency graph lives in the document without one. `yaml.load` rejects
+// multi-document streams.
+const lockData = yaml
+    .loadAll(lockFileContent)
+    .find((doc) => doc?.importers?.['.']?.packageManagerDependencies === undefined);
 
 // Extract package name and version from a pnpm lockfile key.
 // Handles lockfileVersion 6.0 (`/name@version(peers)`) and 9.0

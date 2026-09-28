@@ -63,7 +63,8 @@ export default defineConfig([
         '**/*.config.ts',
         '**/*.config.js',
         '**/*.config.cjs',
-        // Shared tsdown config imported by packages/*/tsdown.config.ts; no tsconfig covers it.
+        // Shared tsdown build options — data only, spread by every package's tsdown.config.ts
+        // (itself ignored as *.config.ts); no tsconfig covers the packages/ root.
         'packages/tsdown.base.ts',
         // Shared Tailwind color map — CJS data only, no package tsconfig for projectService.
         'packages/design/tailwind/**/*.cjs',
