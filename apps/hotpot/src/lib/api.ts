@@ -52,6 +52,7 @@ export interface HotpotMe {
 export interface HotpotWinner {
     account_id: number;
     display_name: string | null;
+    handle?: string | null;
     avatar?: string | null;
     prize_amount: number;
     currency: string;

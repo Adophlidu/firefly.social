@@ -2,4 +2,5 @@ export const CHAT_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '2296550846', // suji
     '1544180057', // lowenwen
     '1612040233', // loxia.eth
+    '2542337536', // @guanbinrui
 ]);

@@ -119,7 +119,7 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                     </HeadlessMenuButton>
                 }
             >
-                <MenuGroup className="w-[186px]">
+                <MenuGroup>
                     <MenuItem>
                         {({ close }) => (
                             <MenuButton
@@ -181,7 +181,7 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                                 ) : (
                                     <CloudIcon width={18} height={18} />
                                 )}
-                                <span className="min-w-0 flex-1 text-left font-bold leading-[22px] text-main">
+                                <span className="font-bold leading-[22px] text-main">
                                     <Trans>Multi-device login</Trans>
                                 </span>
                             </MenuButton>

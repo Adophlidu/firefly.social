@@ -26,7 +26,10 @@ const AVATAR_STYLES = [
 ] as const;
 
 function winnerHandle(winner: HotpotWinner) {
-    if (winner.display_name?.trim()) return winner.display_name.trim();
+    const displayName = winner.display_name?.trim();
+    if (displayName) return displayName;
+    const handle = winner.handle?.trim();
+    if (handle) return handle;
     return `#${winner.account_id}`;
 }
 
