@@ -1,5 +1,6 @@
 import type { Context } from 'hono';
 
+import { fitKvCacheKey } from '#/helpers/fitKvCacheKey.js';
 import { parseUrl } from '#/helpers/parseUrl.js';
 
 interface Options<T> {
@@ -23,9 +24,19 @@ export async function withCache<T>({ context, getKey, getCache, setCache, isVali
     );
 
     const cache = getCache();
-    const cacheKey = getKey();
+    const cacheKey = await fitKvCacheKey(getKey());
 
-    const cached = isCacheDisabled ? null : await cache.get<T>(cacheKey, 'json');
+    // A failed read must not skip compute. An oversized key used to throw here,
+    // the classifier returned nothing, and the post rendered an empty link card
+    // that popped in after the request.
+    let cached: T | null = null;
+    if (!isCacheDisabled) {
+        try {
+            cached = await cache.get<T>(cacheKey, 'json');
+        } catch (error) {
+            console.error(`[withCache] Error reading cache for ${cacheKey}: ${error}`);
+        }
+    }
     if (cached) return cached;
 
     // Compute the value and cache it
