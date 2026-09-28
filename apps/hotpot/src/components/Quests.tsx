@@ -20,9 +20,9 @@ const ORB_X_MENTION = '@orb_club';
 
 /**
  * Giveaway post used until the backend supplies a real `tweet_id` (missing or `REPLACE_...`).
- * https://firefly.social/post/x/2101988268061692309
+ * https://firefly.social/post/x/2104419857697739157
  */
-const FALLBACK_GIVEAWAY_TWEET_ID = '2101988268061692309';
+const FALLBACK_GIVEAWAY_TWEET_ID = '2104419857697739157';
 
 /** Landing-page follow targets (used when task config has no pending handle yet). */
 const LANDING_FOLLOW_HANDLES = ['masknetwork', 'thefireflyapp', 'LC', 'orb_club'] as const;
