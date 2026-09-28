@@ -341,10 +341,7 @@ export const ChatInput = memo(function ChatInput({
                                     ref={modelMenuRef}
                                     options={modelOptions}
                                     selectedId={selectedModelId}
-                                    onSelect={(id) => {
-                                        setIsModelMenuOpen(false);
-                                        onSelectModel(id);
-                                    }}
+                                    onSelect={onSelectModel}
                                 />
                             ) : null}
                         </div>
