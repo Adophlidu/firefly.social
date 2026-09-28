@@ -1,7 +1,7 @@
 import type { HotpotShop } from '#/lib/api.js';
 
 export const SHOP_DETAILS: Record<HotpotShop, { name: string; detail: string }> = {
-    Sands: { name: 'Marina Bay Sands', detail: 'The Shoppes, L1-01' },
+    Sands: { name: 'Marina Bay Sands', detail: 'The Shoppes, B2-01' },
     Bugis: { name: 'Bugis+', detail: 'Bugis+, Level 4 (#04-01)' },
     Square: { name: 'Marina Square', detail: 'Marina Square, #01-19' },
 };
