@@ -837,8 +837,8 @@ importers:
         specifier: 17.6.1
         version: 17.6.1(patch_hash=ea14a6cdc220517df807df982386ad9b455f0302c4513a5c93aff7ce8f3eb36b)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-virtuoso:
-        specifier: ^4.18.13
-        version: 4.18.13(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^4.18.14
+        version: 4.18.14(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       urlcat:
         specifier: ^3.1.0
         version: 3.1.0(patch_hash=330fe3e093f39cbf128f5ba9aad61b6c52761740a8bbaf0b2d7ae92d773fc8a7)
@@ -1297,8 +1297,8 @@ importers:
         specifier: 17.6.1
         version: 17.6.1(patch_hash=ea14a6cdc220517df807df982386ad9b455f0302c4513a5c93aff7ce8f3eb36b)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-virtuoso:
-        specifier: ^4.18.13
-        version: 4.18.13(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^4.18.14
+        version: 4.18.14(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       recharts:
         specifier: ^2.15.4
         version: 2.15.4(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1921,8 +1921,8 @@ importers:
         specifier: ^2.0.21
         version: 2.2.0(react@19.2.8)
       react-virtuoso:
-        specifier: ^4.18.13
-        version: 4.18.13(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^4.18.14
+        version: 4.18.14(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       recharts:
         specifier: ^2.15.4
         version: 2.15.4(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -13550,8 +13550,8 @@ packages:
       react: 19.2.8
       react-dom: 19.2.8
 
-  react-virtuoso@4.18.13:
-    resolution: {integrity: sha512-M4kP7zbV7JmLrnJYs0X2FBA8gnNlHisSYuKMyeJVYtWz31CAJeP57dgPJzfneUdKDKmL9SiqvcBQ32si8CfQSQ==}
+  react-virtuoso@4.18.14:
+    resolution: {integrity: sha512-rwkivTuIeKyaDvMEZjanntcR8CUCE5lRVppgvXhQ9sTBbz3u/pSoN0d9S8sOBaiQyAlBAzjRv7HhirLAz85fqg==}
     peerDependencies:
       react: 19.2.8
       react-dom: 19.2.8
@@ -28853,7 +28853,7 @@ snapshots:
       ts-easing: 0.2.0
       tslib: 2.8.1
 
-  react-virtuoso@4.18.13(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
+  react-virtuoso@4.18.14(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
     dependencies:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
@@ -31247,7 +31247,7 @@ time:
   react-markdown@9.1.0: '2025-02-20T11:57:00.191Z'
   react-qr-code@2.2.0: '2026-06-09T12:09:13.049Z'
   react-use@17.6.1: '2026-06-10T18:51:30.572Z'
-  react-virtuoso@4.18.13: '2026-09-05T14:29:31.458Z'
+  react-virtuoso@4.18.14: '2026-09-20T07:03:59.261Z'
   react@19.2.8: '2026-07-21T15:41:28.716Z'
   recharts@2.15.4: '2025-06-20T21:43:56.808Z'
   rehype-highlight@7.0.2: '2025-02-03T14:14:24.606Z'

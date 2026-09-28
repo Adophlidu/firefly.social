@@ -1870,7 +1870,7 @@ Packages with Single Version
  react-transition-group@4.4.5
  react-universal-interface@0.6.2
 *react-use@17.6.1
-*react-virtuoso@4.18.13
+*react-virtuoso@4.18.14
  read-cache@1.0.0
 *recharts@2.15.4
  recharts-scale@0.4.5
