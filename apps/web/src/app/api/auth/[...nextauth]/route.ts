@@ -5,6 +5,7 @@ import urlcat from 'urlcat';
 import { authOptions } from '#/app/api/auth/[...nextauth]/options.js';
 import { DeleteCookieScript, MaskDelegateCookieName } from '#/app/api/mask/delegate-x-token/shared.js';
 import { Auth } from '#/esm/Auth.js';
+import { isMobileUserAgent } from '#/helpers/isMobileUserAgent.js';
 import { redirectAsDocument } from '#/helpers/redirectAsDocument.js';
 
 const handler = Auth(authOptions);
@@ -14,7 +15,8 @@ const handler = Auth(authOptions);
 // Firefly app should open (the app claims every firefly.social URL), asks the user,
 // and on "Deny" drops the navigation together with the session cookie the callback
 // just set. Committing the callback as a page keeps the cookie; the follow-up hop is a
-// same-origin script navigation that Chrome leaves in the browser.
+// same-origin script navigation that Chrome leaves in the browser. Only mobile
+// browsers can hand a navigation to the app, so desktop keeps the plain 302.
 const DOCUMENT_CALLBACK_PATHS = new Set(['/api/auth/callback/twitter']);
 
 export { handler as POST };
@@ -52,5 +54,7 @@ export async function GET(request: NextRequest, context?: NextRequestContext<{}>
     }
 
     const response = await handler(request, context);
-    return DOCUMENT_CALLBACK_PATHS.has(request.nextUrl.pathname) ? redirectAsDocument(response) : response;
+    const asDocument =
+        DOCUMENT_CALLBACK_PATHS.has(request.nextUrl.pathname) && isMobileUserAgent(request.headers.get('user-agent'));
+    return asDocument ? redirectAsDocument(response) : response;
 }

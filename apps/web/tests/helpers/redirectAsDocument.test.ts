@@ -22,6 +22,15 @@ describe('redirectAsDocument', () => {
         expect(html).toContain('location.replace(');
     });
 
+    it('shows a signing-in notice and keeps a manual Continue link as fallback', async () => {
+        const response = redirectAsDocument(createRedirect('https://firefly.social/'));
+
+        const html = await response.text();
+        expect(html).toContain('<p>Signing in…</p>');
+        expect(html).toContain('>Continue</a>');
+        expect(html).toContain('color-scheme:light dark');
+    });
+
     it('keeps every Set-Cookie header of the redirect', () => {
         const response = redirectAsDocument(
             createRedirect('https://firefly.social/', {
