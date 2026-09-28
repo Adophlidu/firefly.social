@@ -89,6 +89,8 @@ export const AppWalletService = memo(function AppWalletService() {
     const agent = useAgent();
     const segments = useSelectedLayoutSegments();
     if (agent === Agent.FireflyApp || segments[0] === '(whiteboard)') return null;
+    // Event campaign pages (/event/*) have no wallet entrance.
+    if (segments[0] === '(event)' && segments[1] === 'event') return null;
 
     return (
         <IfWalletStackActive>
