@@ -224,11 +224,13 @@ const PreviewChatInput = memo(function PreviewChatInput({
                             setValue('');
                             setLog(`Command: /${name}`);
                         }}
-                        modelOptions={MODEL_OPTIONS}
-                        selectedModelId={selectedModelId}
-                        selectedModelLabel={selectedModel.label}
-                        selectedModelIcon={selectedModel.icon}
-                        onSelectModel={setSelectedModelId}
+                        modelSelector={{
+                            options: MODEL_OPTIONS,
+                            selectedId: selectedModelId,
+                            selectedLabel: selectedModel.label,
+                            selectedIcon: selectedModel.icon,
+                            onSelect: setSelectedModelId,
+                        }}
                         toast={toast}
                         onDismissToast={() => setToast(null)}
                     />

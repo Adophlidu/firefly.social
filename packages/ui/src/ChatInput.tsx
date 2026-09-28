@@ -31,6 +31,14 @@ function filesFromDataTransfer(data: DataTransfer | null): File[] {
 
 export type ChatInputAttachment = ComposerImageStripItem;
 
+export interface ChatInputModelSelector {
+    options: readonly ChatModelMenuOption[];
+    selectedId: string;
+    selectedLabel: string;
+    selectedIcon: ReactNode;
+    onSelect: (id: string) => void;
+}
+
 export interface ChatInputProps {
     value: string;
     onChange: (value: string) => void;
@@ -53,11 +61,8 @@ export interface ChatInputProps {
     commands?: readonly ChatCommand[];
     onSelectCommand?: (name: string) => void;
 
-    modelOptions: readonly ChatModelMenuOption[];
-    selectedModelId: string;
-    selectedModelLabel: string;
-    selectedModelIcon: ReactNode;
-    onSelectModel: (id: string) => void;
+    /** Omit to hide the model selector. */
+    modelSelector?: ChatInputModelSelector;
 
     toast?: ChatToastState | null;
     onDismissToast?: () => void;
@@ -88,11 +93,7 @@ export const ChatInput = memo(function ChatInput({
     onStop,
     commands = [],
     onSelectCommand,
-    modelOptions,
-    selectedModelId,
-    selectedModelLabel,
-    selectedModelIcon,
-    onSelectModel,
+    modelSelector,
     toast = null,
     onDismissToast,
     filled = true,
@@ -317,34 +318,39 @@ export const ChatInput = memo(function ChatInput({
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <div ref={modelButtonRef} className="relative">
-                            <button
-                                type="button"
-                                aria-label={t`Select model`}
-                                aria-expanded={isModelMenuOpen}
-                                className="text-main hover:bg-line flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs"
-                                onClick={() => setIsModelMenuOpen((current) => !current)}
-                            >
-                                {selectedModelIcon}
-                                {selectedModelLabel}
-                                <ChevronDownIcon
-                                    width={12}
-                                    height={12}
-                                    strokeWidth={2.5}
-                                    className={classNames('text-second transition-transform', {
-                                        'rotate-180': isModelMenuOpen,
-                                    })}
-                                />
-                            </button>
-                            {isModelMenuOpen ? (
-                                <ChatModelMenu
-                                    ref={modelMenuRef}
-                                    options={modelOptions}
-                                    selectedId={selectedModelId}
-                                    onSelect={onSelectModel}
-                                />
-                            ) : null}
-                        </div>
+                        {modelSelector ? (
+                            <div ref={modelButtonRef} className="relative">
+                                <button
+                                    type="button"
+                                    aria-label={t`Select model`}
+                                    aria-expanded={isModelMenuOpen}
+                                    className="text-main hover:bg-line flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs"
+                                    onClick={() => setIsModelMenuOpen((current) => !current)}
+                                >
+                                    {modelSelector.selectedIcon}
+                                    {modelSelector.selectedLabel}
+                                    <ChevronDownIcon
+                                        width={12}
+                                        height={12}
+                                        strokeWidth={2.5}
+                                        className={classNames('text-second transition-transform', {
+                                            'rotate-180': isModelMenuOpen,
+                                        })}
+                                    />
+                                </button>
+                                {isModelMenuOpen ? (
+                                    <ChatModelMenu
+                                        ref={modelMenuRef}
+                                        options={modelSelector.options}
+                                        selectedId={modelSelector.selectedId}
+                                        onSelect={(id) => {
+                                            setIsModelMenuOpen(false);
+                                            modelSelector.onSelect(id);
+                                        }}
+                                    />
+                                ) : null}
+                            </div>
+                        ) : null}
 
                         {isBusy && !canSend ? (
                             <Tooltip content={t`Stop`} placement="top">

@@ -1,5 +1,6 @@
 'use client';
 
+import { IS_PRODUCTION } from '@dimensiondev/constants';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
@@ -105,7 +106,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const [clearedMessageIds, setClearedMessageIds] = useState<ReadonlySet<string> | null>(null);
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
-        sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
+        !IS_PRODUCTION && sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
     );
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const messageListRef = useRef<MessageListHandle>(null);
@@ -594,14 +595,22 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             onStop={handleStop}
             commands={availableCommands}
             onSelectCommand={handleSelectCommand}
-            modelOptions={modelMenuOptions}
-            selectedModelId={selectedModelId}
-            selectedModelLabel={selectedModelOption.label}
-            selectedModelIcon={<ChatModelIcon modelId={selectedModelId} width={14} height={14} className="shrink-0" />}
-            onSelectModel={(id) => {
-                const parsed = parseChatModelId(id);
-                if (parsed) handleSelectModel(parsed);
-            }}
+            modelSelector={
+                !IS_PRODUCTION
+                    ? {
+                          options: modelMenuOptions,
+                          selectedId: selectedModelId,
+                          selectedLabel: selectedModelOption.label,
+                          selectedIcon: (
+                              <ChatModelIcon modelId={selectedModelId} width={14} height={14} className="shrink-0" />
+                          ),
+                          onSelect: (id) => {
+                              const parsed = parseChatModelId(id);
+                              if (parsed) handleSelectModel(parsed);
+                          },
+                      }
+                    : undefined
+            }
             toast={toast}
             onDismissToast={() => setToast(null)}
         />

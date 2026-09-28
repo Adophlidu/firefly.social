@@ -1196,11 +1196,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
   onStop={onStop}
   commands={commands}
   onSelectCommand={onSelectCommand}
-  modelOptions={modelOptions}
-  selectedModelId={selectedModelId}
-  selectedModelLabel={selectedModelLabel}
-  selectedModelIcon={selectedModelIcon}
-  onSelectModel={onSelectModel}
+  modelSelector={modelSelector} // omit to hide the model selector
 />`,
                 },
                 {
@@ -1208,7 +1204,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                     description:
                         'New chat — transparent fill, no commands, send stays disabled until there is content.',
                     render: <ChatInputEmptyDemo />,
-                    usage: `<ChatInput filled={false} value="" onChange={onChange} isBusy={false} onSend={onSend} modelOptions={modelOptions} selectedModelId={selectedId} selectedModelLabel={label} selectedModelIcon={icon} onSelectModel={onSelectModel} />`,
+                    usage: `<ChatInput filled={false} value="" onChange={onChange} isBusy={false} onSend={onSend} modelSelector={modelSelector} />`,
                 },
             ],
         },
