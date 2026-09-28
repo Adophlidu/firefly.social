@@ -6,8 +6,8 @@ import { t } from '@lingui/core/macro';
  * exact allowlist key the backend expects on the header.
  */
 export const CHAT_MODEL_IDS = {
-    terra: 'openrouter-openai/gpt-5.6-terra',
-    luna: 'openrouter-openai/gpt-5.6-luna',
+    sol: 'openrouter-openai/gpt-6-sol',
+    luna: 'openrouter-openai/gpt-6-luna',
     deepseekFlash: 'openrouter-deepseek/deepseek-v4-flash-0731',
 } as const;
 
@@ -19,19 +19,24 @@ export interface ChatModelOption {
     readonly description: string;
 }
 
-export const DEFAULT_CHAT_MODEL_ID: ChatModelId = CHAT_MODEL_IDS.terra;
+export const DEFAULT_CHAT_MODEL_ID: ChatModelId = CHAT_MODEL_IDS.sol;
 
 const CHAT_MODEL_ID_LIST: readonly ChatModelId[] = [
-    CHAT_MODEL_IDS.terra,
+    CHAT_MODEL_IDS.sol,
     CHAT_MODEL_IDS.luna,
     CHAT_MODEL_IDS.deepseekFlash,
 ];
 
-/** Display names that used to be stored / sent before the header was aligned. */
+/**
+ * Values that used to be stored / sent: the UI labels from before the header was
+ * aligned, and the GPT-5.6 keys the backend accepted before it moved to GPT-6.
+ */
 const LEGACY_CHAT_MODEL_IDS: Readonly<Record<string, ChatModelId>> = {
-    Terra: CHAT_MODEL_IDS.terra,
+    Terra: CHAT_MODEL_IDS.sol,
     Luna: CHAT_MODEL_IDS.luna,
     'DeepSeek V4 Flash': CHAT_MODEL_IDS.deepseekFlash,
+    'openrouter-openai/gpt-5.6-terra': CHAT_MODEL_IDS.sol,
+    'openrouter-openai/gpt-5.6-luna': CHAT_MODEL_IDS.luna,
 };
 
 /**
@@ -42,7 +47,7 @@ const LEGACY_CHAT_MODEL_IDS: Readonly<Record<string, ChatModelId>> = {
  */
 export function getChatModelOptions(): readonly ChatModelOption[] {
     return [
-        { id: CHAT_MODEL_IDS.terra, label: t`Smart`, description: t`Most capable` },
+        { id: CHAT_MODEL_IDS.sol, label: t`Smart`, description: t`Most capable` },
         { id: CHAT_MODEL_IDS.luna, label: t`Balanced`, description: t`Speed and quality` },
         { id: CHAT_MODEL_IDS.deepseekFlash, label: t`Flash`, description: t`Fastest responses` },
     ];
@@ -52,7 +57,7 @@ export function isChatModelId(value: string): value is ChatModelId {
     return CHAT_MODEL_ID_LIST.includes(value as ChatModelId);
 }
 
-/** Accepts current allowlist keys and the old UI labels that used to be stored. */
+/** Accepts current allowlist keys and the older values that used to be stored. */
 export function parseChatModelId(value: string): ChatModelId | null {
     if (isChatModelId(value)) return value;
     return LEGACY_CHAT_MODEL_IDS[value] ?? null;

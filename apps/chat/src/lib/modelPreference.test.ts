@@ -32,8 +32,8 @@ class FakeStorage implements Storage {
 }
 
 describe('modelPreference', () => {
-    it('defaults to Terra when nothing was stored for the session', () => {
-        expect(getStoredModelId('session-a', new FakeStorage())).toBe(CHAT_MODEL_IDS.terra);
+    it('defaults to Sol when nothing was stored for the session', () => {
+        expect(getStoredModelId('session-a', new FakeStorage())).toBe(CHAT_MODEL_IDS.sol);
     });
 
     it('restores the model previously picked for that session', () => {
@@ -53,7 +53,7 @@ describe('modelPreference', () => {
     it('falls back to the default for unrecognized stored values', () => {
         const storage = new FakeStorage();
         storage.setItem('firefly-chat:model:session-a', 'not-a-real-model');
-        expect(getStoredModelId('session-a', storage)).toBe(CHAT_MODEL_IDS.terra);
+        expect(getStoredModelId('session-a', storage)).toBe(CHAT_MODEL_IDS.sol);
     });
 
     it('migrates legacy display names to backend allowlist keys', () => {
@@ -64,9 +64,9 @@ describe('modelPreference', () => {
 
         expect(getStoredModelId('session-a', storage)).toBe(CHAT_MODEL_IDS.luna);
         expect(getStoredModelId('session-b', storage)).toBe(CHAT_MODEL_IDS.deepseekFlash);
-        expect(getStoredModelId('session-c', storage)).toBe(CHAT_MODEL_IDS.terra);
+        expect(getStoredModelId('session-c', storage)).toBe(CHAT_MODEL_IDS.sol);
         expect(storage.getItem('firefly-chat:model:session-a')).toBe(CHAT_MODEL_IDS.luna);
         expect(storage.getItem('firefly-chat:model:session-b')).toBe(CHAT_MODEL_IDS.deepseekFlash);
-        expect(storage.getItem('firefly-chat:model:session-c')).toBe(CHAT_MODEL_IDS.terra);
+        expect(storage.getItem('firefly-chat:model:session-c')).toBe(CHAT_MODEL_IDS.sol);
     });
 });

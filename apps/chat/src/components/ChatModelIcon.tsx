@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { CHAT_MODEL_IDS, type ChatModelId } from '#/lib/models.js';
 
 const MODEL_ICONS = {
-    [CHAT_MODEL_IDS.terra]: LightBulbIcon,
+    [CHAT_MODEL_IDS.sol]: LightBulbIcon,
     [CHAT_MODEL_IDS.luna]: ScaleIcon,
     [CHAT_MODEL_IDS.deepseekFlash]: BoltIcon,
 } as const satisfies Record<ChatModelId, typeof LightBulbIcon>;
