@@ -1,4 +1,5 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCallbackRef } from '@dimensiondev/hooks/useCallbackRef';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -59,6 +60,12 @@ export function usePollingAppScanLogin(
                 if (isSigned) onSuccessRef.current?.();
                 else onCancelRef.current?.();
             } catch (error) {
+                // The toast only shows a generic message for most of these errors; keep the
+                // real one (superseded transition, unauthorized session, ...) in the tracker.
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'usePollingAppScanLogin',
+                    op: 'loginWithAppScan',
+                });
                 enqueueErrorMessage(getErrorMessageFromError(error, t`Failed to login.`));
                 onFailureRef.current?.(error);
                 throw error;
