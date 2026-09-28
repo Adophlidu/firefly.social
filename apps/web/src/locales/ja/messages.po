@@ -5436,6 +5436,9 @@ msgstr "不明"
 msgid "Line wrap"
 msgstr "折り返し"
 
+msgid "Chat is currently available to invited users only."
+msgstr "チャットは現在、招待されたユーザーのみご利用いただけます。"
+
 msgid "Display Name should not be blank"
 msgstr "表示名を空にすることはできません"
 

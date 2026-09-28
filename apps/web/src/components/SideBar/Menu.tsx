@@ -3,8 +3,7 @@
 import CircleShareIcon from '@dimensiondev/assets/circle-share.svg';
 import PerpetualsSelectedIcon from '@dimensiondev/assets/perpetuals.selected.svg';
 import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
-import { PageRoute, STATUS } from '@dimensiondev/enums';
-import { envs } from '@dimensiondev/envs/web';
+import { PageRoute } from '@dimensiondev/enums';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -29,10 +28,9 @@ import { NotificationMenu } from '#/components/SideBar/NotificationMenu.js';
 import { Post } from '#/components/SideBar/Post.js';
 import { PredictionMenu } from '#/components/SideBar/PredictionMenu.js';
 import { Profile } from '#/components/SideBar/Profile.js';
-import { CHAT_WHITELIST_UID_SET } from '#/constants/chatWhitelist.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
+import { useIsChatWhitelisted } from '#/hooks/useIsChatWhitelisted.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
@@ -57,9 +55,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
     const { updateSidebarOpen } = useNavigatorState();
 
     const sessionState = useSignedInSlotState(isLogin || isLoginFirefly);
-    const fireflyUID = useCurrentFireflyAccountUID();
-    const isChatEnabled =
-        envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled && !!fireflyUID && CHAT_WHITELIST_UID_SET.has(fireflyUID);
+    const isChatEnabled = useIsChatWhitelisted();
 
     const settingsHref = mounted && isDesktop ? '/settings/general' : PageRoute.Settings;
     // Keep the account entries in the list while the session is still unknown so the shell never

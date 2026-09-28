@@ -5436,6 +5436,9 @@ msgstr "알 수 없음"
 msgid "Line wrap"
 msgstr "줄 바꿈"
 
+msgid "Chat is currently available to invited users only."
+msgstr "채팅은 현재 초대된 사용자만 이용할 수 있습니다."
+
 msgid "Display Name should not be blank"
 msgstr "표시 이름은 비워 둘 수 없습니다"
 

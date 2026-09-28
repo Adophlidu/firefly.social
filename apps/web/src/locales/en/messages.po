@@ -5471,6 +5471,9 @@ msgstr "unknown"
 msgid "Line wrap"
 msgstr "Line wrap"
 
+msgid "Chat is currently available to invited users only."
+msgstr "Chat is currently available to invited users only."
+
 msgid "Display Name should not be blank"
 msgstr "Display Name should not be blank"
 

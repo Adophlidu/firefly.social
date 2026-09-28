@@ -47,10 +47,7 @@ const ExternalEnvSchema = z.object({
 
     // features
     NEXT_PUBLIC_ACTIVITY_PARTICLE: z.nativeEnum(STATUS).default(STATUS.Disabled),
-    /** Hidden on firefly.social production unless explicitly enabled. */
-    NEXT_PUBLIC_CHAT: z
-        .nativeEnum(STATUS)
-        .default(process.env.NEXT_PUBLIC_VERCEL_ENV === VERCEL_ENV.Production ? STATUS.Disabled : STATUS.Enabled),
+    NEXT_PUBLIC_CHAT: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_COMPOSE_GIF: z.nativeEnum(STATUS).default(STATUS.Enabled),
     /** Hidden on firefly.social production unless explicitly enabled. */
     NEXT_PUBLIC_DM: z

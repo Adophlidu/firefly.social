@@ -5436,6 +5436,9 @@ msgstr "未知"
 msgid "Line wrap"
 msgstr "自動換行"
 
+msgid "Chat is currently available to invited users only."
+msgstr "聊天目前僅對受邀用戶開放。"
+
 msgid "Display Name should not be blank"
 msgstr "名稱不得為空"
 
