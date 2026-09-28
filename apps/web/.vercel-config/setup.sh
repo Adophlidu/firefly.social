@@ -1,6 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 
+# npm 11 warns on pnpm's resolution-mode key. This repo sets resolutionMode in
+# pnpm-workspace.yaml; a build-image or NPM_RC user npmrc still trips every npm call.
+if [ -n "${VERCEL:-}" ] && [ -f "${HOME}/.npmrc" ] && grep -q -E '^[[:space:]]*resolution-mode[[:space:]]*=' "${HOME}/.npmrc"; then
+    npmrc_filtered="$(mktemp)"
+    grep -v -E '^[[:space:]]*resolution-mode[[:space:]]*=' "${HOME}/.npmrc" > "${npmrc_filtered}" || true
+    mv "${npmrc_filtered}" "${HOME}/.npmrc"
+fi
+
 # Build packages (workers depend on @dimensiondev/enums and @dimensiondev/web3,
 # so these must be built before the workers are bundled)
 pnpm --filter @dimensiondev/enums build

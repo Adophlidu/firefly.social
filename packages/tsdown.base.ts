@@ -10,4 +10,9 @@ export const tsdownBase = {
     minify: false,
     target: 'es2020',
     outDir: 'dist',
+    // Declaration emit and dependency tracing are most of these builds. Rolldown's
+    // plugin-timing report only restates that; it is not a failed check.
+    checks: {
+        pluginTimings: false,
+    },
 };
