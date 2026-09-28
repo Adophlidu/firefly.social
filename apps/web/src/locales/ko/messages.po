@@ -505,6 +505,9 @@ msgstr "Firefly에서 {handleOrEnsOrAddress}을(를) 팔로우하는 데 실패�
 msgid "Failed to follow @{handle} on X."
 msgstr "X에서 @{handle} 팔로우에 실패했습니다."
 
+msgid "The sign-in with X did not complete."
+msgstr "X 로그인이 완료되지 않았습니다."
+
 msgid "Comment on X always"
 msgstr "X에 항상 댓글 달기"
 

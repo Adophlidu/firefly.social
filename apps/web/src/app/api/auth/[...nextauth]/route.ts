@@ -5,8 +5,17 @@ import urlcat from 'urlcat';
 import { authOptions } from '#/app/api/auth/[...nextauth]/options.js';
 import { DeleteCookieScript, MaskDelegateCookieName } from '#/app/api/mask/delegate-x-token/shared.js';
 import { Auth } from '#/esm/Auth.js';
+import { redirectAsDocument } from '#/helpers/redirectAsDocument.js';
 
 const handler = Auth(authOptions);
+
+// OAuth callbacks that answer with a document instead of the 302 next-auth produces.
+// Android Chrome treats the provider -> callback -> app redirect chain as a link the
+// Firefly app should open (the app claims every firefly.social URL), asks the user,
+// and on "Deny" drops the navigation together with the session cookie the callback
+// just set. Committing the callback as a page keeps the cookie; the follow-up hop is a
+// same-origin script navigation that Chrome leaves in the browser.
+const DOCUMENT_CALLBACK_PATHS = new Set(['/api/auth/callback/twitter']);
 
 export { handler as POST };
 
@@ -42,5 +51,6 @@ export async function GET(request: NextRequest, context?: NextRequestContext<{}>
         return response;
     }
 
-    return handler(request, context);
+    const response = await handler(request, context);
+    return DOCUMENT_CALLBACK_PATHS.has(request.nextUrl.pathname) ? redirectAsDocument(response) : response;
 }

@@ -509,6 +509,9 @@ msgstr "No se pudo seguir a {handleOrEnsOrAddress} en Firefly."
 msgid "Failed to follow @{handle} on X."
 msgstr "No se pudo seguir a @{handle} en X."
 
+msgid "The sign-in with X did not complete."
+msgstr "El inicio de sesión con X no se completó."
+
 msgid "Comment on X always"
 msgstr "Comentar siempre en X"
 
