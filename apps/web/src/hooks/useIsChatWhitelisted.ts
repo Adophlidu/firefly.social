@@ -1,3 +1,4 @@
+import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 
@@ -6,5 +7,8 @@ import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID
 
 export function useIsChatWhitelisted() {
     const fireflyUID = useCurrentFireflyAccountUID();
-    return envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled && !!fireflyUID && CHAT_WHITELIST_UID_SET.has(fireflyUID);
+    if (envs.external.NEXT_PUBLIC_CHAT !== STATUS.Enabled) return false;
+    // The whitelist only applies on production; every other environment is open to everyone.
+    if (!IS_PRODUCTION) return true;
+    return !!fireflyUID && CHAT_WHITELIST_UID_SET.has(fireflyUID);
 }

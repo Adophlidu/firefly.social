@@ -16,6 +16,7 @@ const { menuState } = vi.hoisted(() => ({
         mounted: true,
         profilesReady: true,
         fireflyUID: undefined as string | undefined,
+        isProduction: true,
     },
 }));
 
@@ -143,6 +144,13 @@ vi.mock('#/store/useNavigatorStore.js', () => ({
     useNavigatorState: () => ({ updateSidebarOpen: vi.fn() }),
 }));
 
+vi.mock('@dimensiondev/constants', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@dimensiondev/constants')>()),
+    get IS_PRODUCTION() {
+        return menuState.isProduction;
+    },
+}));
+
 vi.mock('@dimensiondev/envs/web', () => ({
     envs: { external: { NEXT_PUBLIC_CHAT: 'enabled' } },
 }));
@@ -154,6 +162,7 @@ afterEach(() => {
     menuState.mounted = true;
     menuState.profilesReady = true;
     menuState.fireflyUID = undefined;
+    menuState.isProduction = true;
 });
 
 describe('Menu', () => {
@@ -193,6 +202,15 @@ describe('Menu', () => {
         render(createElement(Menu));
 
         expect(screen.getByText('Chat').closest('li')?.getAttribute('data-session-only')).toBeNull();
+    });
+
+    test('shows chat for any logged-in account outside production', () => {
+        menuState.isLoginFirefly = true;
+        menuState.isProduction = false;
+
+        render(createElement(Menu));
+
+        expect(screen.getByText('Chat')).toBeTruthy();
     });
 
     test('reserves the account menus until the persisted profiles are ready', () => {
