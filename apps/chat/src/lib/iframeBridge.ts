@@ -188,3 +188,35 @@ export function requestHostChatNotification(sessionId: string, summary: string) 
         { awaitResponse: false },
     );
 }
+
+/**
+ * Tell the host this blank chat is mounted and listening, so it can hand over
+ * an entity the user picked on a Firefly detail page (the "Ask Firefly AI"
+ * entry). A handshake rather than a push on iframe `load`: the child hydrates
+ * after `load`, so a message sent then could land before anyone listens.
+ */
+export function requestHostComposeReady() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'compose-ready' }, window.location.origin);
+}
+
+export interface HostComposeMessage {
+    source: 'firefly-web';
+    type: 'compose';
+    /** The card, validated with `toUserClientToolInvocation` before use. */
+    tool: unknown;
+    prompt?: string;
+    autoSend?: boolean;
+}
+
+/** Host → iframe: attach an entity card to the composer, optionally sending a preset prompt with it. */
+export function isHostComposeMessage(data: unknown): data is HostComposeMessage {
+    if (typeof data !== 'object' || data === null) return false;
+    const message = data as { source?: unknown; type?: unknown; prompt?: unknown; autoSend?: unknown };
+    return (
+        message.source === 'firefly-web' &&
+        message.type === 'compose' &&
+        (message.prompt === undefined || typeof message.prompt === 'string') &&
+        (message.autoSend === undefined || typeof message.autoSend === 'boolean')
+    );
+}

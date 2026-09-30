@@ -955,6 +955,9 @@ msgstr "Comprueba tu conexión e inténtalo de nuevo."
 msgid "Follow"
 msgstr "Seguir"
 
+msgid "Remove attached card"
+msgstr "Quitar la tarjeta adjunta"
+
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
 

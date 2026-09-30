@@ -1,3 +1,4 @@
+import { composeUserMessageText } from '@dimensiondev/ui/userClientTools';
 import type { EveMessage } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
@@ -28,6 +29,21 @@ describe('getUserTurns', () => {
     it('collapses whitespace for the nav label and drops empty user messages', () => {
         const turns = getUserTurns([message('blank', 'user', '   \n  '), message('q1', 'user', '  Hello\n\nworld  ')]);
         expect(turns).toEqual([{ id: 'q1', text: 'Hello world' }]);
+    });
+
+    it('labels a turn by its text, or by its attached card when there is no text', () => {
+        const card = {
+            name: '@firefly/channel-card',
+            payload: { source: 'farcaster', id: 'base', name: 'Base' },
+        };
+        const turns = getUserTurns([
+            message('q1', 'user', composeUserMessageText(card, 'What is this channel about?')),
+            message('q2', 'user', composeUserMessageText(card, '')),
+        ]);
+        expect(turns).toEqual([
+            { id: 'q1', text: 'What is this channel about?' },
+            { id: 'q2', text: 'Base' },
+        ]);
     });
 
     it('keeps image-only user turns using the filename', () => {

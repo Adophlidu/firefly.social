@@ -4354,6 +4354,9 @@ msgstr "Address verified on Farcaster"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "Collect for {0} {nativeSymbol}"
 
+msgid "Remove attached card"
+msgstr "Remove attached card"
+
 msgid "Proxy contract"
 msgstr "Proxy contract"
 

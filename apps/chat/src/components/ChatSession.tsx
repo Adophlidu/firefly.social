@@ -4,9 +4,16 @@ import { IS_PRODUCTION } from '@dimensiondev/constants';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
+import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
+import {
+    type ClientToolInvocation,
+    composeUserMessageText,
+    splitUserMessageText,
+    toUserClientToolInvocation,
+} from '@dimensiondev/ui/userClientTools';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArchiveBoxIcon,
@@ -33,9 +40,11 @@ import { getAuthHeaders } from '#/lib/auth.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import {
     isEmbedded,
+    isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostSessionArchivedMessage,
     requestHostCloseMediaViewer,
+    requestHostComposeReady,
     requestHostLogin,
     requestHostNewChat,
     requestHostOpenCredentials,
@@ -92,6 +101,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ImageAttachmentDraft[]>([]);
+    // The entity card attached from a Firefly detail page, sent as a
+    // firefly-ui comment ahead of the typed text.
+    const [contextCard, setContextCard] = useState<ClientToolInvocation | null>(null);
     const [toast, setToast] = useState<ChatToastState | null>(null);
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
@@ -388,7 +400,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 outgoingRef.current = false;
                 isBusyRef.current = false;
                 setPendingOptimisticUserTurn(null);
-                setValue(text);
+                const restored = splitUserMessageText(text);
+                setValue(restored.text);
+                setContextCard(restored.invocation);
                 attachmentsRef.current = [...images];
                 setAttachments([...images]);
             });
@@ -415,12 +429,13 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const clearComposerDraft = () => {
         setValue('');
+        setContextCard(null);
         setAttachments([]);
         attachmentsRef.current = [];
     };
 
     const handleSend = () => {
-        const message = value.trim();
+        const message = composeUserMessageText(contextCard, value.trim());
         const images = attachmentsRef.current;
         if (!hasDraftContent(message, images)) return;
         clearComposerDraft();
@@ -430,6 +445,40 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         }
         dispatchSend(message, images);
     };
+
+    // A card handed over by the host ("Ask Firefly AI" on a detail page): a
+    // preset prompt goes out right away, "ask anything" just attaches it.
+    const handleHostCompose = useCallback(
+        (card: ClientToolInvocation, prompt: string, autoSend: boolean) => {
+            if (autoSend && prompt && !isBusyRef.current) {
+                dispatchSend(composeUserMessageText(card, prompt), []);
+                return;
+            }
+            setContextCard(card);
+            if (prompt) setValue(prompt);
+            textareaRef.current?.focus();
+        },
+        [dispatchSend],
+    );
+    const handleHostComposeRef = useRef(handleHostCompose);
+    handleHostComposeRef.current = handleHostCompose;
+
+    // Only a blank chat takes a handoff; announce readiness once listening.
+    useEffect(() => {
+        if (sessionId !== null || initialData !== null) return;
+        let consumed = false;
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (consumed || !isHostComposeMessage(event.data)) return;
+            const card = toUserClientToolInvocation(event.data.tool);
+            if (!card) return;
+            consumed = true;
+            handleHostComposeRef.current(card, event.data.prompt?.trim() ?? '', event.data.autoSend === true);
+        };
+        window.addEventListener('message', listener);
+        requestHostComposeReady();
+        return () => window.removeEventListener('message', listener);
+    }, [sessionId, initialData]);
 
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
@@ -609,6 +658,12 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             }
             toast={toast}
             onDismissToast={() => setToast(null)}
+            contextCard={
+                contextCard ? (
+                    <ClientToolCard name={contextCard.name} payload={contextCard.payload} compact />
+                ) : undefined
+            }
+            onRemoveContextCard={() => setContextCard(null)}
         />
     );
 

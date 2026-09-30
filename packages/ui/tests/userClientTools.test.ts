@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { parseFireflyUiComment } from '#/fireflyUi.js';
 import {
+    clientToolLabel,
     composeUserMessageText,
     isUserClientTool,
     serializeClientToolInvocation,
     splitUserMessageText,
+    toUserClientToolInvocation,
 } from '#/userClientTools.js';
 
 const POST = {
@@ -70,5 +72,36 @@ describe('isUserClientTool', () => {
         expect(isUserClientTool('@firefly/token-card')).toBe(true);
         expect(isUserClientTool('@firefly/sandbox-preview')).toBe(false);
         expect(isUserClientTool('@firefly/price-chart')).toBe(false);
+    });
+});
+
+describe('toUserClientToolInvocation', () => {
+    it('accepts a valid entity card', () => {
+        expect(toUserClientToolInvocation(POST)).toEqual(POST);
+    });
+
+    it('rejects non-user tools, invalid payloads and junk', () => {
+        expect(
+            toUserClientToolInvocation({ name: '@firefly/price-chart', payload: { ticker: 'ETH', id: 'ethereum' } }),
+        ).toBeNull();
+        expect(
+            toUserClientToolInvocation({ name: '@firefly/social-post', payload: { source: 'farcaster' } }),
+        ).toBeNull();
+        expect(
+            toUserClientToolInvocation({ name: '@firefly/social-post', payload: { ...POST.payload, extra: 1 } }),
+        ).toBeNull();
+        expect(toUserClientToolInvocation({ name: '@firefly/social-post', payload: [] })).toBeNull();
+        expect(toUserClientToolInvocation(null)).toBeNull();
+        expect(toUserClientToolInvocation('x')).toBeNull();
+    });
+});
+
+describe('clientToolLabel', () => {
+    it('labels social cards by their content', () => {
+        expect(clientToolLabel(POST)).toBe('A: wait -- what? <!-- nope --> ```\n```');
+        expect(clientToolLabel({ name: '@firefly/channel-card', payload: { name: 'Base' } })).toBe('Base');
+        expect(clientToolLabel({ name: '@firefly/token-card', payload: { coingecko_id: 'ethereum' } })).toBe(
+            'ethereum',
+        );
     });
 });

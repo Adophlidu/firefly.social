@@ -4326,6 +4326,9 @@ msgstr "Farcaster 上已验证地址"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "花费 {0} {nativeSymbol} 铸造收集"
 
+msgid "Remove attached card"
+msgstr "移除附加的卡片"
+
 msgid "Proxy contract"
 msgstr "代理合约"
 

@@ -4326,6 +4326,9 @@ msgstr "Farcaster で認証済みアドレス"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "{0} {nativeSymbol} でコレクト"
 
+msgid "Remove attached card"
+msgstr "添付カードを削除"
+
 msgid "Proxy contract"
 msgstr "プロキシコントラクト"
 

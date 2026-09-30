@@ -836,6 +836,9 @@ msgstr "正在探索 {count} 个来源"
 msgid "Follow"
 msgstr "关注"
 
+msgid "Remove attached card"
+msgstr "移除附加的卡片"
+
 msgid "The reply was interrupted."
 msgstr "回复已中断。"
 

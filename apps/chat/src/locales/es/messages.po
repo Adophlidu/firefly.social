@@ -845,6 +845,9 @@ msgstr "Explorando {count} fuentes"
 msgid "Follow"
 msgstr "Seguir"
 
+msgid "Remove attached card"
+msgstr "Quitar la tarjeta adjunta"
+
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
 

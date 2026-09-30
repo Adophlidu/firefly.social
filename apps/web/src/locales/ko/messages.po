@@ -4326,6 +4326,9 @@ msgstr "Farcaster에서 인증된 주소"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "{0} {nativeSymbol}로 수집"
 
+msgid "Remove attached card"
+msgstr "첨부된 카드 삭제"
+
 msgid "Proxy contract"
 msgstr "프록시 컨트랙트"
 

@@ -836,6 +836,9 @@ msgstr "소스 {count}개 탐색 중"
 msgid "Follow"
 msgstr "팔로우"
 
+msgid "Remove attached card"
+msgstr "첨부된 카드 삭제"
+
 msgid "The reply was interrupted."
 msgstr "답변이 중단되었습니다."
 

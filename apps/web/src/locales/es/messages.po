@@ -4355,6 +4355,9 @@ msgstr "Dirección verificada en Farcaster"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "Comprar por {0} {nativeSymbol}"
 
+msgid "Remove attached card"
+msgstr "Quitar la tarjeta adjunta"
+
 msgid "Proxy contract"
 msgstr "Contrato proxy"
 

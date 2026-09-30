@@ -1,7 +1,8 @@
-import { getMessageText, userMessageElementId } from '@dimensiondev/ui/userMessageText';
+import { clientToolLabel } from '@dimensiondev/ui/userClientTools';
+import { getUserMessageContent, userMessageElementId } from '@dimensiondev/ui/userMessageText';
 import type { EveMessage } from 'eve/client';
 
-export { getMessageText, userMessageElementId };
+export { userMessageElementId };
 
 /** Jump nav needs several questions — a handful of short turns can still fit on one screen. */
 export const MIN_USER_TURNS_FOR_QUICK_NAV = 5;
@@ -19,9 +20,14 @@ export function getUserTurns(messages: readonly EveMessage[]): UserTurn[] {
     const turns: UserTurn[] = [];
     for (const message of messages) {
         if (message.role !== 'user') continue;
-        const text = getMessageText(message).replace(/\s+/g, ' ').trim();
+        const content = getUserMessageContent(message);
+        const text = content.text.replace(/\s+/g, ' ').trim();
         if (text) {
             turns.push({ id: message.id, text });
+            continue;
+        }
+        if (content.invocation) {
+            turns.push({ id: message.id, text: clientToolLabel(content.invocation).replace(/\s+/g, ' ').trim() });
             continue;
         }
         const imageLabel = imageTurnLabel(message);

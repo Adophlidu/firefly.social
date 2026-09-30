@@ -7,10 +7,10 @@ import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ComposerImageStrip, type ComposerImageStripItem } from '@dimensiondev/ui/ComposerImageStrip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ArrowUpIcon, ChevronDownIcon, PaperClipIcon, PlusIcon } from '@heroicons/react/24/outline';
+import { ArrowUpIcon, ChevronDownIcon, PaperClipIcon, PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
-import { memo, type Ref, useLayoutEffect, useRef, useState } from 'react';
+import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } from 'react';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -68,6 +68,10 @@ export interface ChatInputProps {
 
     /** Fade in the light fill. Off keeps the empty-state composer transparent. */
     filled?: boolean;
+
+    /** An entity card attached to the next message (rendered above the text). */
+    contextCard?: ReactNode;
+    onRemoveContextCard?: () => void;
 }
 
 function noop() {
@@ -96,6 +100,8 @@ export const ChatInput = memo(function ChatInput({
     toast = null,
     onDismissToast,
     filled = true,
+    contextCard,
+    onRemoveContextCard,
 }: ChatInputProps) {
     const { t } = useLingui();
     const innerTextareaRef = useRef<HTMLTextAreaElement>(null);
@@ -134,7 +140,7 @@ export const ChatInput = memo(function ChatInput({
         textarea.style.overflowY = textarea.scrollHeight > MAX_INPUT_HEIGHT_PX ? 'auto' : 'hidden';
     }, [value, isExpanded]);
 
-    const canSend = Boolean(value.trim() || attachments.length);
+    const canSend = Boolean(value.trim() || attachments.length || contextCard);
     const showCommandEntry = commands.length > 0;
     const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
     const visibleCommands = isCommandMenuOpen
@@ -230,6 +236,22 @@ export const ChatInput = memo(function ChatInput({
                         onHover={setHighlightedCommandIndex}
                         onSelect={handleSelectCommand}
                     />
+                ) : null}
+
+                {contextCard ? (
+                    <div className="relative w-full max-w-[360px] [&>*]:!my-0">
+                        {contextCard}
+                        {onRemoveContextCard ? (
+                            <button
+                                type="button"
+                                aria-label={t`Remove attached card`}
+                                className="bg-main text-primaryBottom absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full"
+                                onClick={onRemoveContextCard}
+                            >
+                                <XMarkIcon width={12} height={12} strokeWidth={2.5} />
+                            </button>
+                        ) : null}
+                    </div>
                 ) : null}
 
                 <ComposerImageStrip attachments={attachments} onRemove={onRemoveAttachment} />

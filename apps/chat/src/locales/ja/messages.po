@@ -836,6 +836,9 @@ msgstr "{count} 件のソースを探索中"
 msgid "Follow"
 msgstr "フォロー"
 
+msgid "Remove attached card"
+msgstr "添付カードを削除"
+
 msgid "The reply was interrupted."
 msgstr "返信が中断されました。"
 

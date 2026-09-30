@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isHostFocusComposerMessage, isHostSessionArchivedMessage } from '#/lib/iframeBridge.js';
+import { isHostComposeMessage, isHostFocusComposerMessage, isHostSessionArchivedMessage } from '#/lib/iframeBridge.js';
 
 describe('isHostFocusComposerMessage', () => {
     it('accepts the host focus-composer payload', () => {
@@ -28,5 +28,21 @@ describe('isHostSessionArchivedMessage', () => {
         expect(
             isHostSessionArchivedMessage({ source: 'firefly-chat', type: 'session-archived', sessionId: 's1' }),
         ).toBe(false);
+    });
+});
+
+describe('isHostComposeMessage', () => {
+    it('accepts the host compose payload', () => {
+        expect(isHostComposeMessage({ source: 'firefly-web', type: 'compose', tool: {} })).toBe(true);
+        expect(
+            isHostComposeMessage({ source: 'firefly-web', type: 'compose', tool: {}, prompt: 'hi', autoSend: true }),
+        ).toBe(true);
+    });
+
+    it('rejects unrelated or malformed messages', () => {
+        expect(isHostComposeMessage(null)).toBe(false);
+        expect(isHostComposeMessage({ source: 'firefly-chat', type: 'compose', tool: {} })).toBe(false);
+        expect(isHostComposeMessage({ source: 'firefly-web', type: 'compose', prompt: 1 })).toBe(false);
+        expect(isHostComposeMessage({ source: 'firefly-web', type: 'compose', autoSend: 'yes' })).toBe(false);
     });
 });
