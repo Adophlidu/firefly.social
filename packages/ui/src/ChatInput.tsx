@@ -109,6 +109,8 @@ export const ChatInput = memo(function ChatInput({
     const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
     const [highlightedCommandIndex, setHighlightedCommandIndex] = useState(0);
     const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
+    // Single row until the text wraps or has a newline; collapses again once cleared.
+    const [isExpanded, setIsExpanded] = useState(false);
 
     const setTextareaNode = (node: HTMLTextAreaElement | null) => {
         innerTextareaRef.current = node;
@@ -123,10 +125,14 @@ export const ChatInput = memo(function ChatInput({
         const textarea = innerTextareaRef.current;
         if (!textarea) return;
         textarea.style.height = 'auto';
+        if (!value) setIsExpanded(false);
+        else if (!isExpanded && (value.includes('\n') || textarea.scrollHeight > MIN_INPUT_HEIGHT_PX)) {
+            setIsExpanded(true);
+        }
         const nextHeight = Math.max(MIN_INPUT_HEIGHT_PX, Math.min(textarea.scrollHeight, MAX_INPUT_HEIGHT_PX));
         textarea.style.height = `${nextHeight}px`;
         textarea.style.overflowY = textarea.scrollHeight > MAX_INPUT_HEIGHT_PX ? 'auto' : 'hidden';
-    }, [value]);
+    }, [value, isExpanded]);
 
     const canSend = Boolean(value.trim() || attachments.length);
     const showCommandEntry = commands.length > 0;
@@ -159,7 +165,8 @@ export const ChatInput = memo(function ChatInput({
         <div className={classNames('w-full', className)}>
             <div
                 className={classNames(
-                    'relative isolate flex w-full flex-col gap-3 rounded-3xl border px-3 py-4',
+                    'relative isolate flex w-full flex-col gap-3 rounded-3xl border px-3',
+                    isExpanded ? 'py-4' : 'py-3',
                     isDraggingOver ? 'border-main' : 'border-line',
                 )}
                 onDragEnter={(event) => {
@@ -227,65 +234,68 @@ export const ChatInput = memo(function ChatInput({
 
                 <ComposerImageStrip attachments={attachments} onRemove={onRemoveAttachment} />
 
-                <textarea
-                    ref={setTextareaNode}
-                    autoFocus={autoFocus}
-                    rows={1}
-                    className="text-main placeholder:text-second max-h-[200px] min-h-6 w-full resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:outline-none focus:ring-0"
-                    placeholder={resolvedPlaceholder}
-                    value={value}
-                    onChange={(event) => onChange(event.target.value)}
-                    onPaste={(event) => {
-                        if (!onAddFiles) return;
-                        const files = filesFromDataTransfer(event.clipboardData).filter((file) =>
-                            acceptFile ? acceptFile(file) : file.type.startsWith('image/'),
-                        );
-                        if (!files.length) return;
-                        event.preventDefault();
-                        handleAddDroppedFiles(files);
-                    }}
-                    onCompositionStart={() => {
-                        isComposingRef.current = true;
-                    }}
-                    onCompositionEnd={() => {
-                        isComposingRef.current = false;
-                    }}
-                    onKeyDown={(event) => {
-                        if (showCommandMenu) {
-                            if (event.key === 'ArrowDown') {
-                                event.preventDefault();
-                                setHighlightedCommandIndex((current) => (current + 1) % visibleCommands.length);
-                                return;
+                <div className={classNames('flex flex-wrap items-center gap-x-2', { 'gap-y-3': isExpanded })}>
+                    <textarea
+                        ref={setTextareaNode}
+                        autoFocus={autoFocus}
+                        rows={1}
+                        className={classNames(
+                            'text-main placeholder:text-second max-h-[200px] min-h-6 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:outline-none focus:ring-0',
+                            isExpanded ? 'order-first basis-full' : 'order-2',
+                        )}
+                        placeholder={resolvedPlaceholder}
+                        value={value}
+                        onChange={(event) => onChange(event.target.value)}
+                        onPaste={(event) => {
+                            if (!onAddFiles) return;
+                            const files = filesFromDataTransfer(event.clipboardData).filter((file) =>
+                                acceptFile ? acceptFile(file) : file.type.startsWith('image/'),
+                            );
+                            if (!files.length) return;
+                            event.preventDefault();
+                            handleAddDroppedFiles(files);
+                        }}
+                        onCompositionStart={() => {
+                            isComposingRef.current = true;
+                        }}
+                        onCompositionEnd={() => {
+                            isComposingRef.current = false;
+                        }}
+                        onKeyDown={(event) => {
+                            if (showCommandMenu) {
+                                if (event.key === 'ArrowDown') {
+                                    event.preventDefault();
+                                    setHighlightedCommandIndex((current) => (current + 1) % visibleCommands.length);
+                                    return;
+                                }
+                                if (event.key === 'ArrowUp') {
+                                    event.preventDefault();
+                                    setHighlightedCommandIndex(
+                                        (current) => (current - 1 + visibleCommands.length) % visibleCommands.length,
+                                    );
+                                    return;
+                                }
+                                if (event.key === 'Enter' && !event.shiftKey) {
+                                    event.preventDefault();
+                                    handleSelectCommand(visibleCommands[highlightedCommandIndex].name);
+                                    return;
+                                }
+                                if (event.key === 'Escape') {
+                                    event.preventDefault();
+                                    setIsCommandMenuOpen(false);
+                                    if (commandQuery !== null) onChange('');
+                                    return;
+                                }
                             }
-                            if (event.key === 'ArrowUp') {
-                                event.preventDefault();
-                                setHighlightedCommandIndex(
-                                    (current) => (current - 1 + visibleCommands.length) % visibleCommands.length,
-                                );
-                                return;
-                            }
-                            if (event.key === 'Enter' && !event.shiftKey) {
-                                event.preventDefault();
-                                handleSelectCommand(visibleCommands[highlightedCommandIndex].name);
-                                return;
-                            }
-                            if (event.key === 'Escape') {
-                                event.preventDefault();
-                                setIsCommandMenuOpen(false);
-                                if (commandQuery !== null) onChange('');
-                                return;
-                            }
-                        }
 
-                        if (event.key !== 'Enter' || event.shiftKey) return;
-                        if (isComposingRef.current || event.nativeEvent.isComposing) return;
-                        event.preventDefault();
-                        handleSend();
-                    }}
-                />
+                            if (event.key !== 'Enter' || event.shiftKey) return;
+                            if (isComposingRef.current || event.nativeEvent.isComposing) return;
+                            event.preventDefault();
+                            handleSend();
+                        }}
+                    />
 
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                    <div className="order-1 flex items-center gap-2 empty:hidden">
                         {onAddFiles ? (
                             <Tooltip content={t`Attach`} placement="top">
                                 <button
@@ -316,7 +326,7 @@ export const ChatInput = memo(function ChatInput({
                         ) : null}
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="order-3 ml-auto flex items-center gap-2">
                         {modelSelector ? (
                             <div ref={modelButtonRef} className="relative">
                                 <button
