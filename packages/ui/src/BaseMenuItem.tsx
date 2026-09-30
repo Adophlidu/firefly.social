@@ -1,3 +1,5 @@
+import '#/SidebarMode.css';
+
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { AnimationEvent, ComponentType, HTMLProps, PointerEvent, ReactElement, ReactNode } from 'react';
@@ -10,6 +12,11 @@ export interface BaseMenuItemLinkProps extends Omit<HTMLProps<HTMLAnchorElement>
 
 export interface BaseMenuItemProps extends HTMLProps<HTMLAnchorElement> {
     isSelected: boolean;
+    /**
+     * Icon-only mode: the label leaves the row and `menuName` becomes its tooltip. The row keeps
+     * the same box in both modes so its icon stays on one axis while a sidebar animates between
+     * them; SidebarMode.css times the label's exit and entrance against that motion.
+     */
     collapsed: boolean;
     menuName: ReactNode;
     icon: ReactElement;
@@ -49,28 +56,20 @@ export function BaseMenuItem({
             prefetch={prefetch}
             href={href}
             aria-current={isSelected ? 'page' : undefined}
+            data-sidebar-mode={collapsed ? 'compact' : 'expanded'}
             onPointerEnter={onPointerEnter}
             onAnimationEnd={onAnimationEnd}
-            className={classNames('sidebar-nav-link group flex w-full text-lg leading-6 outline-none', {
+            className={classNames('sidebar-nav-link group flex w-full text-lg leading-6 outline-none md:pl-2', {
                 'font-bold': isSelected,
-                'justify-center': collapsed,
-                'md:pl-2': !collapsed,
             })}
         >
-            <span
-                className={classNames('flex items-center gap-x-3 rounded-lg', {
-                    'size-10 justify-center': collapsed,
-                    'p-2 md:px-4': !collapsed,
-                })}
-            >
-                {collapsed && icon ? (
-                    <Tooltip content={menuName} placement="right">
-                        {icon}
-                    </Tooltip>
-                ) : (
-                    icon
-                )}
-                <span style={{ display: collapsed ? 'none' : 'inline' }}>{menuName}</span>
+            {/* min-h keeps the row at the label's 40px once the label has left the layout, so the menu
+                does not shift while the sidebar collapses; the box is then the compact rail's 52x40 hover target. */}
+            <span className="flex min-h-10 items-center gap-x-3 rounded-lg p-2 md:px-4">
+                <Tooltip content={menuName} placement="right" disabled={!collapsed}>
+                    {icon}
+                </Tooltip>
+                <span className="sidebar-expanded-only">{menuName}</span>
             </span>
         </LinkComponent>
     ) : null;

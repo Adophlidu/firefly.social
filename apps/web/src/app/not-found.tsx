@@ -3,7 +3,6 @@ import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 import { LayoutBody } from '#/app/layout-body.js';
 import { AgentProvider } from '#/components/AgentProvider.js';
-import { AppShell } from '#/components/AppShell.js';
 import { NotFoundView } from '#/components/NotFoundView.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
 
@@ -21,10 +20,7 @@ export default function NotFound() {
         <AgentProvider>
             <LayoutBody locale={locale}>
                 <NuqsAdapter>
-                    {/* Not-found pages sit outside every route group, so they render the shell themselves. */}
-                    <AppShell>
-                        <NotFoundView />
-                    </AppShell>
+                    <NotFoundView />
                 </NuqsAdapter>
             </LayoutBody>
         </AgentProvider>

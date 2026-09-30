@@ -1,7 +1,6 @@
 import { Locale } from '@dimensiondev/enums';
 import { msg } from '@lingui/core/macro';
 
-import { AppShell } from '#/components/AppShell.js';
 import { NotFoundView } from '#/components/NotFoundView.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
@@ -17,10 +16,6 @@ export async function generateMetadata() {
 export default function NotFound() {
     setupLocaleFromParams(Locale.en);
 
-    // Not-found pages sit outside every route group, so they render the shell themselves.
-    return (
-        <AppShell>
-            <NotFoundView />
-        </AppShell>
-    );
+    // The app shell above every route group falls back to its default mode here.
+    return <NotFoundView />;
 }

@@ -1,17 +1,16 @@
 import { type ReactNode, Suspense } from 'react';
 
-import { AppShell } from '#/components/AppShell.js';
 import { ComposeWatcher } from '#/components/Compose/ComposeWatcher.js';
 import { LinkCloud } from '#/components/LinkCloud.js';
 import { AsideSearchBar } from '#/components/Search/SearchBar.js';
 import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAccountBanner.js';
 import { ContentSegmentsProvider } from '#/contexts/ContentSegmentsContext.js';
 
-// The three-column shell: navigation sidebar, content column, right aside.
-// The route groups inside decide the content header: (tabs) renders the
-// navigator, (search) and (explore) add the search bar and a subnav,
-// (detail) and (token) render none. Messages, chat and perpetuals use the
-// (wide) and (perps) shells instead.
+// The three-column layout: content column and right aside next to the app
+// shell's navigation sidebar. The route groups inside decide the content
+// header: (tabs) renders the navigator, (search) and (explore) add the search
+// bar and a subnav, (detail) and (token) render none. Messages, chat and
+// perpetuals use the (wide) and (perps) columns instead.
 //
 // Unknown dynamic params need to block instead of falling back to a Suspense
 // boundary around the whole application, which would hide RSC feed content.
@@ -26,10 +25,10 @@ interface Props {
 
 export default async function Layout({ children, modal, sidebar }: Props) {
     return (
-        <AppShell>
+        <>
             {/* The aside's slot pages cannot see the content column's segments on their own. */}
             <ContentSegmentsProvider>
-                <main className="flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line md:pl-[235px] min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[888px] lg:max-w-[calc(100%-384px)] lg:pl-[289px]">
+                <main className="flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[599px] lg:max-w-[calc(100%-384px)]">
                     {children}
                     {modal}
                 </main>
@@ -48,6 +47,6 @@ export default async function Layout({ children, modal, sidebar }: Props) {
             <Suspense fallback={null}>
                 <ComposeWatcher />
             </Suspense>
-        </AppShell>
+        </>
     );
 }

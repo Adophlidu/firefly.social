@@ -18,70 +18,76 @@ interface Props {
     onClick: () => void;
 }
 
+/**
+ * One button in both sidebar modes, so the sidebar can animate between them: the label and the
+ * connected sources sit in a collapsible track that closes in the icon-only mode while the
+ * profile glyph fades in on the left, and the box shrinks around it (SidebarMode.css).
+ */
 export const AccountConnectButton = memo<Props>(function AccountConnectButton({ iconOnly = false, onClick }) {
     const profiles = useCurrentProfiles();
     const isLoading = useAsyncStatusAll();
+    const hasProfiles = profiles.length > 0;
 
-    const button = (
-        <ClickableButton
-            disabled={isLoading}
-            onClick={onClick}
-            className={classNames(
-                'flex items-center text-main',
-                iconOnly
-                    ? 'size-10 justify-center rounded-xl border border-line bg-lightBg shadow-sm hover:bg-bg focus-visible:bg-bg'
-                    : 'h-10 min-w-[120px] gap-3 whitespace-nowrap rounded-lg bg-lightBg px-4 text-lg leading-6',
-            )}
-            aria-label={iconOnly ? 'My Accounts' : undefined}
-        >
-            {iconOnly ? (
-                isLoading ? (
-                    <LoadingIcon size={20} />
-                ) : (
-                    <span className="relative flex size-5 items-center justify-center">
-                        <ProfileIcon width={20} height={20} />
-                        {profiles.length ? (
-                            <span
-                                aria-hidden
-                                className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full border border-lightBg bg-highlight"
-                            />
-                        ) : null}
-                    </span>
-                )
-            ) : !profiles.length ? (
-                <>
-                    {isLoading ? <LoadingIcon size={20} /> : <DoubleUser />}
-                    <Trans>My Accounts</Trans>
-                </>
-            ) : (
-                <>
-                    <Trans>My Accounts</Trans>
+    return (
+        <Tooltip content={<Trans>My Accounts</Trans>} placement="right" disabled={!iconOnly}>
+            <ClickableButton
+                disabled={isLoading}
+                onClick={onClick}
+                data-sidebar-mode={iconOnly ? 'compact' : 'expanded'}
+                className={classNames(
+                    'flex h-10 items-center whitespace-nowrap border bg-lightBg text-lg leading-6 text-main transition-[min-width,padding,border-radius,border-color,box-shadow,gap] duration-300 ease-in-out motion-reduce:transition-none',
+                    iconOnly
+                        ? 'min-w-10 gap-0 rounded-xl border-line px-[9px] shadow-sm hover:bg-bg focus-visible:bg-bg'
+                        : 'min-w-[120px] gap-3 rounded-lg border-transparent px-4',
+                )}
+                aria-label={iconOnly ? 'My Accounts' : undefined}
+            >
+                {/* With connected sources the expanded label leads, so the glyph slot is compact-only. */}
+                <span
+                    className={classNames('relative flex size-5 shrink-0 items-center justify-center', {
+                        'sidebar-compact-only': hasProfiles,
+                    })}
+                >
                     {isLoading ? (
                         <LoadingIcon size={20} />
                     ) : (
-                        <div className="flex items-center">
-                            {profiles.map((profile, index, self) => {
-                                return (
-                                    <ProfileSourceIcon
-                                        key={index}
-                                        source={profile.source}
-                                        className={index > 0 && self.length > 1 ? '-ml-2' : undefined}
-                                        style={{ zIndex: self.length - index }}
-                                    />
-                                );
-                            })}
-                        </div>
+                        <>
+                            <ProfileIcon className="sidebar-compact-only absolute inset-0" width={20} height={20} />
+                            {hasProfiles ? (
+                                <span
+                                    aria-hidden
+                                    className="sidebar-compact-only absolute -bottom-0.5 -right-0.5 size-2 rounded-full border border-lightBg bg-highlight"
+                                />
+                            ) : (
+                                <DoubleUser className="sidebar-expanded-only absolute inset-0 size-5" />
+                            )}
+                        </>
                     )}
-                </>
-            )}
-        </ClickableButton>
-    );
-
-    return iconOnly ? (
-        <Tooltip content={<Trans>My Accounts</Trans>} placement="right">
-            {button}
+                </span>
+                <span className="sidebar-collapsible">
+                    <span className="sidebar-expanded-only flex items-center gap-3">
+                        <Trans>My Accounts</Trans>
+                        {hasProfiles ? (
+                            isLoading ? (
+                                <LoadingIcon size={20} />
+                            ) : (
+                                <span className="flex items-center">
+                                    {profiles.map((profile, index, self) => {
+                                        return (
+                                            <ProfileSourceIcon
+                                                key={index}
+                                                source={profile.source}
+                                                className={index > 0 && self.length > 1 ? '-ml-2' : undefined}
+                                                style={{ zIndex: self.length - index }}
+                                            />
+                                        );
+                                    })}
+                                </span>
+                            )
+                        ) : null}
+                    </span>
+                </span>
+            </ClickableButton>
         </Tooltip>
-    ) : (
-        button
     );
 });

@@ -26,14 +26,18 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
     const farcasterAccounts = useFarcasterProfileStore.use.accounts();
     const { updateSidebarOpen } = useNavigatorState();
 
+    // The footer's left inset slides from the row inset (its button under the labels) to 14px
+    // (its 40px button on the icon axis) while the sidebar animates between its modes; the
+    // buttons themselves shrink around their icon (SidebarMode.css).
     return (
         <footer
-            className={classNames('absolute inset-x-0 bottom-20 pb-safe-or-10', {
-                'flex flex-col items-center': collapsed,
-                'pl-2 md:pl-6': !collapsed,
-            })}
+            data-sidebar-mode={collapsed ? 'compact' : 'expanded'}
+            className={classNames(
+                'absolute inset-x-0 bottom-20 transition-[padding-left] duration-300 ease-in-out pb-safe-or-10 motion-reduce:transition-none',
+                collapsed ? 'pl-2 md:pl-[14px]' : 'pl-2 md:pl-6',
+            )}
         >
-            {collapsed ? <span aria-hidden className="mb-3 block w-8 border-t border-line" /> : null}
+            <span aria-hidden className="sidebar-compact-only mb-3 ml-1 block w-8 border-t border-line" />
             {isLoginFirefly || isLogin ? (
                 <div className="flex flex-col items-start gap-6">
                     <AccountConnectButton
@@ -46,12 +50,17 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                         }}
                     />
                 </div>
-            ) : collapsed ? (
-                <div className="mb-4 flex justify-center">
-                    <Tooltip content={<Trans>Sign In</Trans>} placement="right">
+            ) : (
+                <div className="mb-4 flex justify-start">
+                    <Tooltip content={<Trans>Sign In</Trans>} placement="right" disabled={!collapsed}>
                         <ClickableButton
                             disabled={isLoading}
-                            className="flex size-10 items-center justify-center rounded-xl border border-line bg-lightBg text-main shadow-sm hover:bg-bg focus-visible:bg-bg"
+                            className={classNames(
+                                'flex h-10 items-center justify-center whitespace-nowrap border text-lg leading-6 transition-[min-width,padding,border-radius,border-color,background-color,color,box-shadow] duration-300 ease-in-out motion-reduce:transition-none',
+                                collapsed
+                                    ? 'min-w-10 rounded-xl border-line bg-lightBg px-[9px] text-main shadow-sm hover:bg-bg focus-visible:bg-bg'
+                                    : 'min-w-[120px] rounded-lg border-transparent bg-lightMain px-4 text-primaryBottom',
+                            )}
                             onClick={async () => {
                                 updateSidebarOpen(false);
                                 await delay(300);
@@ -59,31 +68,14 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                             }}
                             aria-label="Sign In"
                         >
-                            {isLoading ? <LoadingIcon size={20} /> : <DoubleUser className="size-5" />}
+                            {isLoading ? <LoadingIcon size={20} /> : <DoubleUser className="size-5 shrink-0" />}
+                            <span className="sidebar-collapsible">
+                                <span className="sidebar-expanded-only">
+                                    <Trans>Sign In</Trans>
+                                </span>
+                            </span>
                         </ClickableButton>
                     </Tooltip>
-                </div>
-            ) : (
-                <div className="mb-4 flex justify-start">
-                    <ClickableButton
-                        disabled={isLoading}
-                        className="mr-2 flex min-w-[120px] items-center justify-center rounded-lg bg-lightMain px-4 py-2 text-lg leading-6 text-primaryBottom"
-                        onClick={async () => {
-                            updateSidebarOpen(false);
-                            await delay(300);
-                            location.href = RouteResolver.signup(SignupStep.LoginSocialPlatform);
-                        }}
-                        aria-label="Sign In"
-                    >
-                        {isLoading ? (
-                            <LoadingIcon />
-                        ) : (
-                            <>
-                                <DoubleUser className="size-5" />
-                                <Trans>Sign In</Trans>
-                            </>
-                        )}
-                    </ClickableButton>
                 </div>
             )}
         </footer>

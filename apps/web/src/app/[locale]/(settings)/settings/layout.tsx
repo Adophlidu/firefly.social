@@ -6,7 +6,7 @@ import { SettingsList } from '#/app/[locale]/(settings)/components/SettingsList.
 export default async function Layout({ children }: { children: ReactNode }) {
     return (
         <>
-            <main className="flex h-screen w-full flex-1 flex-col pl-0 md:pl-[235px] lg:flex-row lg:pl-[289px]">
+            <main className="flex h-screen w-full flex-1 flex-col lg:flex-row">
                 <SettingsHeader />
                 {/* desktop */}
                 <div className="no-scrollbar hidden shrink-0 overflow-y-auto lg:flex">

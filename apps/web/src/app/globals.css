@@ -24,6 +24,25 @@ html:not([data-session='1']) [data-session-only] {
     display: none;
 }
 
+/* The navigation sidebar's rail and the content column's left padding animate together, and only
+   while the app shell switches sidebar modes (AppShell sets data-sidebar-motion for the duration):
+   a resize across a breakpoint snaps like the rest of the layout. The choreography inside the
+   sidebar lives in @dimensiondev/ui/SidebarMode.css. */
+[data-sidebar-motion] [data-sidebar] {
+    transition: width 300ms ease-in-out;
+}
+
+[data-sidebar-motion] [data-app-shell-column] {
+    transition: padding-left 300ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-sidebar-motion] [data-sidebar],
+    [data-sidebar-motion] [data-app-shell-column] {
+        transition: none;
+    }
+}
+
 @layer utilities {
     /* Hide scrollbar for Chrome, Safari and Opera */
     .no-scrollbar::-webkit-scrollbar {
@@ -68,34 +87,16 @@ html:not([data-session='1']) [data-session-only] {
     }
 }
 
-.sidebar-dark-logo {
-    display: none;
-}
-
 .discover-tab {
     --tw-bg-opacity: 0.1;
     color: rgb(var(--color-farcaster-primary));
 }
 
 @media (prefers-color-scheme: dark) {
-    .sidebar-light-logo {
-        display: none;
-    }
-    .sidebar-dark-logo {
-        display: block;
-    }
     .discover-tab {
         --tw-bg-opacity: 0.3;
         color: #fff;
     }
-}
-
-.light .sidebar-light-logo {
-    display: block;
-}
-
-.light .sidebar-dark-logo {
-    display: none;
 }
 
 .light .discover-tab {
@@ -103,13 +104,6 @@ html:not([data-session='1']) [data-session-only] {
     color: rgb(var(--color-farcaster-primary));
 }
 
-.dark .sidebar-light-logo {
-    display: none;
-}
-
-.dark .sidebar-dark-logo {
-    display: block;
-}
 .dark .discover-tab {
     --tw-bg-opacity: 0.3;
     color: #fff;

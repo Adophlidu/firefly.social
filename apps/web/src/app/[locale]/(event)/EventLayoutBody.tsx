@@ -8,7 +8,6 @@ import { IfPathname } from '#/components/IfPathname.js';
 import { LinkCloud } from '#/components/LinkCloud.js';
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
 import { AsideSearchBar, HeaderSearchBar } from '#/components/Search/SearchBar.js';
-import { SideBar } from '#/components/SideBar/index.js';
 import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
 import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -21,14 +20,14 @@ export function EventLayoutBody({ children }: { children: ReactNode }) {
         return <>{children}</>;
     }
 
+    // The app shell drops its navigation sidebar for this agent too (resolveAppShellMode).
     if (agent === Agent.FarcasterFrame) {
         return null;
     }
 
     return (
         <>
-            <SideBar />
-            <main className="flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line md:pl-[235px] min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[888px] lg:max-w-[calc(100%-384px)] lg:pl-[289px]">
+            <main className="flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[599px] lg:max-w-[calc(100%-384px)]">
                 <div className="sticky top-0 z-40 bg-primaryBottom">
                     <HeaderSearchBar />
                     <IfPathname isOneOf={[PageRoute.Events]}>

@@ -34,7 +34,7 @@ const UnreadBadge = memo(function UnreadBadge({ count, collapsed }: UnreadBadgeP
             className={classNames(
                 'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-fireflyBrand px-1 text-[11px] font-bold leading-none text-white',
                 {
-                    'absolute -right-2 -top-2 ring-2 ring-primaryBottom': collapsed,
+                    'sidebar-compact-only absolute -right-2 -top-2 ring-2 ring-primaryBottom': collapsed,
                     'ml-2 align-middle': !collapsed,
                 },
             )}
@@ -57,9 +57,10 @@ export const MessagesMenu = memo<MessagesMenuProps>(function MessagesMenu({ isSe
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={
+                // Inside the label, so it fades with the label instead of vanishing on the mode switch.
                 <>
                     <Trans>Messages</Trans>
-                    {!collapsed ? <UnreadBadge count={unreadCount} collapsed={false} /> : null}
+                    <UnreadBadge count={unreadCount} collapsed={false} />
                 </>
             }
             icon={

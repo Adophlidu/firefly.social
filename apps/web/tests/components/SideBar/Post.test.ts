@@ -16,6 +16,9 @@ const { postState, openComposeModal, activateComposeModalOnIdle, cancelIdleActiv
     activateComposeModalOnIdle: vi.fn(() => cancelIdleActivation),
 }));
 
+vi.mock('@lingui/core/macro', () => ({
+    t: (strings: TemplateStringsArray) => strings[0],
+}));
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
@@ -124,7 +127,8 @@ describe('Post', () => {
         const { container } = render(createElement(Post, { collapsed: true }));
 
         const item = container.querySelector('li');
-        expect(item?.getAttribute('class')).toBe('mt-6 flex justify-center');
+        expect(item?.getAttribute('data-sidebar-mode')).toBe('compact');
         expect(item?.getAttribute('data-session-only')).toBe('');
+        expect(screen.getByRole('button').getAttribute('aria-label')).toBe('Post');
     });
 });

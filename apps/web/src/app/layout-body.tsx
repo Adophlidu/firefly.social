@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 
 import { AppServices, AppWalletService } from '#/components/AppServices.js';
+import { AppShell } from '#/components/AppShell.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
@@ -23,10 +24,12 @@ interface LayoutBodyProps {
 }
 
 /**
- * Route-agnostic providers, overlays and the browser-only singletons
- * (`AppServices`). The visual chrome that differs per route group (the
- * navigation sidebar, the centered frame) lives in that group's layout, see
- * `AppShell`.
+ * Route-agnostic providers, overlays, the browser-only singletons
+ * (`AppServices`) and the app shell. The shell (centered frame, navigation
+ * sidebar, content column) mounts here, above every route group, and picks
+ * its mode from the group segment, so a navigation between groups changes
+ * the sidebar in place instead of remounting it; see `AppShell`. The group
+ * layouts render only their content column.
  */
 export function LayoutBody({ locale, children }: LayoutBodyProps) {
     return (
@@ -46,7 +49,7 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                 <Providers locale={locale}>
                     <HomeSessionCoordinator>
                         <div className="relative z-10">
-                            {children}
+                            <AppShell>{children}</AppShell>
 
                             {/* Overlay trees loaded via next/dynamic, isolated in their own boundary:
                                 a chunk-load failure here must fail closed (overlay just doesn't

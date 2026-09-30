@@ -15,6 +15,7 @@
         "./CodeBlock.css": "./src/CodeBlock.css",
         "./EventGiftIcon.css": "./src/EventGiftIcon.css",
         "./SidebarMenuIcon.css": "./src/SidebarMenuIcon.css",
+        "./SidebarMode.css": "./src/SidebarMode.css",
         "./Highlight.css": "./src/Highlight.css",
         "./post-links/snap/Snap.css": "./src/post-links/snap/Snap.css",
         "./Tooltip.css": "./src/Tooltip.css",

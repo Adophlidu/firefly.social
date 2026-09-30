@@ -1,10 +1,18 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 function readSource(path: string) {
     return readFileSync(resolve(process.cwd(), path), 'utf8');
+}
+
+function listLayouts(dir: string): string[] {
+    return readdirSync(resolve(process.cwd(), dir), { withFileTypes: true }).flatMap((entry) => {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) return listLayouts(path);
+        return entry.name === 'layout.tsx' ? [path] : [];
+    });
 }
 
 describe('public Home feed SSR architecture', () => {
@@ -80,6 +88,28 @@ describe('public Home feed SSR architecture', () => {
         expect(normalLayout).toContain('<ContentSegmentsProvider>');
         expect(withinDiscover).toContain('useContentSegments()');
         expect(withinDiscover).not.toContain('useSelectedLayoutSegments');
+    });
+
+    it('mounts the app shell once, above every route group, in the mode its segment resolves to', () => {
+        // The shell (frame, navigation sidebar, content column) lives in LayoutBody so a
+        // navigation between groups changes its mode in place instead of remounting it. Its
+        // mode comes from the router's segment tree, never from the pathname, and the group
+        // layouts render only their content column.
+        const layoutBody = readSource('src/app/layout-body.tsx');
+        const appShell = readSource('src/components/AppShell.tsx');
+
+        expect(layoutBody).toContain('<AppShell>{children}</AppShell>');
+        expect(appShell).toContain('resolveAppShellMode(useSelectedLayoutSegments(), agent)');
+        expect(appShell).not.toContain('usePathname');
+
+        const layouts = listLayouts('src/app/[locale]');
+        expect(layouts.length).toBeGreaterThan(10);
+        for (const path of [...layouts, 'src/app/[locale]/not-found.tsx', 'src/app/not-found.tsx']) {
+            const source = readSource(path);
+            expect(source, path).not.toContain('components/AppShell.js');
+            expect(source, path).not.toContain('components/SideBar/index.js');
+            expect(source, path).not.toMatch(/pl-\[(93|101|117|235|289)px\]/);
+        }
     });
 
     it('mounts the browser-only singletons once, above every route group', () => {

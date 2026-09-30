@@ -1,0 +1,73 @@
+/*
+ * Sidebar mode choreography.
+ *
+ * The navigation sidebar switches between its expanded and compact modes in place: the app
+ * shell animates its width over 300ms and the elements inside declare which mode they belong
+ * to, keyed on the closest [data-sidebar-mode] ancestor (the sidebar itself, or a menu row,
+ * which carries its own mode so the package works without an app-level wrapper).
+ *
+ * - .sidebar-expanded-only (menu labels, the wordmark, the Post label) fades out as soon as the
+ *   rail starts closing and comes back once the rail has opened past the halfway point.
+ * - .sidebar-compact-only (the Post plus, icon badges, the footer divider) appears once the
+ *   rail has closed and fades out as soon as it starts opening.
+ * - .sidebar-collapsible is a wrapper whose width follows the rail: a grid track that goes to
+ *   0fr in the compact mode, so a content-sized button (the footer's) shrinks smoothly
+ *   instead of snapping when its label leaves the layout.
+ *
+ * `display` is part of the transition (allow-discrete), so a hidden element leaves the layout
+ * only when its fade has ended and rejoins it the moment its entrance begins; browsers without
+ * discrete transitions toggle it at once and keep the fades. @starting-style gives entrances
+ * their fade-in; it is gated on [data-sidebar-animate], which the sidebar sets after mount, so
+ * the first paint never fades.
+ */
+.sidebar-expanded-only,
+.sidebar-compact-only {
+    transition-property: opacity, display;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+}
+
+[data-sidebar-mode='compact'] .sidebar-expanded-only,
+.sidebar-compact-only:not([data-sidebar-mode='compact'] *) {
+    display: none;
+    opacity: 0;
+}
+
+/* Entrances wait for the rail: labels for its halfway point, compact elements for its end. */
+[data-sidebar-mode='expanded'] .sidebar-expanded-only {
+    transition-delay: 150ms;
+}
+
+[data-sidebar-mode='compact'] .sidebar-compact-only {
+    transition-delay: 300ms;
+}
+
+@starting-style {
+    [data-sidebar-animate] :is(.sidebar-expanded-only, .sidebar-compact-only) {
+        opacity: 0;
+    }
+}
+
+.sidebar-collapsible {
+    display: grid;
+    grid-template-columns: 1fr;
+    transition: grid-template-columns 300ms ease-in-out;
+}
+
+.sidebar-collapsible > * {
+    min-width: 0;
+    overflow: hidden;
+}
+
+[data-sidebar-mode='compact'] .sidebar-collapsible {
+    grid-template-columns: 0fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-expanded-only,
+    .sidebar-compact-only,
+    .sidebar-collapsible {
+        transition: none;
+    }
+}

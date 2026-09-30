@@ -1,15 +1,17 @@
-import DarkLogo from '@dimensiondev/assets/logo.dark.svg';
-import LightLogo from '@dimensiondev/assets/logo.light.svg';
+import Wordmark from '@dimensiondev/assets/firefly.svg';
 import MiniLogo from '@dimensiondev/assets/miniLogo.svg';
 import { memo } from 'react';
 
-export const SideBarLogo = memo(function SideBarLogo({ compact = false }: { compact?: boolean }) {
-    if (compact) return <MiniLogo width={33} height={43} />;
+/**
+ * The flame at its natural 31x40 with the wordmark beside it. Both sidebar modes render the
+ * same flame, so collapsing the sidebar only fades the wordmark out: the flame never moves or
+ * changes size.
+ */
+export const SideBarLogo = memo(function SideBarLogo() {
     return (
-        <>
-            <LightLogo width={169} height={80} className="sidebar-light-logo max-md:hidden" />
-            <DarkLogo width={169} height={80} className="sidebar-dark-logo max-md:hidden" />
-            <MiniLogo className="ml-5 md:hidden" width={33} height={43} />
-        </>
+        <span className="flex items-center text-main">
+            <MiniLogo width={31} height={40} />
+            <Wordmark width={93} height={16} className="sidebar-expanded-only ml-5 translate-y-[3px]" />
+        </span>
     );
 });

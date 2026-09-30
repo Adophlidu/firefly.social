@@ -2,7 +2,9 @@
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { PlusIcon } from '@heroicons/react/24/outline';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useEffect } from 'react';
 
@@ -44,27 +46,30 @@ export function Post({ collapsed = false }: PostProps) {
         });
     };
 
-    return collapsed ? (
-        <li className="mt-6 flex justify-center" data-session-only={reserved ? '' : undefined}>
-            <Tooltip content={<Trans>Post</Trans>} placement="right">
+    // One button in both sidebar modes: the full-width pill shrinks into the 40px circle on the
+    // icon axis (6px in from the row) while its label and plus cross-fade (SidebarMode.css).
+    return (
+        <li
+            className="mt-6 px-2"
+            data-session-only={reserved ? '' : undefined}
+            data-sidebar-mode={collapsed ? 'compact' : 'expanded'}
+        >
+            <Tooltip content={<Trans>Post</Trans>} placement="right" disabled={!collapsed}>
                 <ClickableButton
-                    className="flex size-10 items-center justify-center rounded-full bg-main p-0 text-primaryBottom"
+                    className={classNames(
+                        'flex h-10 items-center justify-center bg-main p-0 text-xl font-bold leading-6 text-primaryBottom transition-[width,margin-left,border-radius] duration-300 ease-in-out motion-reduce:transition-none max-md:hidden',
+                        collapsed ? 'ml-1.5 w-10 rounded-full' : 'w-full rounded-2xl',
+                    )}
                     aria-disabled={reserved}
+                    aria-label={collapsed ? t`Post` : undefined}
                     onClick={onClick}
                 >
-                    <PlusIcon className="size-5" aria-hidden="true" />
+                    <span className="sidebar-expanded-only">
+                        <Trans>Post</Trans>
+                    </span>
+                    <PlusIcon className="sidebar-compact-only size-5" aria-hidden="true" />
                 </ClickableButton>
             </Tooltip>
-        </li>
-    ) : (
-        <li className="px-2" data-session-only={reserved ? '' : undefined}>
-            <ClickableButton
-                className="mt-6 hidden w-full rounded-2xl bg-main p-2 text-xl font-bold leading-6 text-primaryBottom md:block"
-                aria-disabled={reserved}
-                onClick={onClick}
-            >
-                <Trans>Post</Trans>
-            </ClickableButton>
         </li>
     );
 }
