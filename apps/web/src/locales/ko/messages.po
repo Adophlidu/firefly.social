@@ -338,6 +338,10 @@ msgstr "표시 이름"
 msgid "Your Lens login token has expired. Please sign in again."
 msgstr "Lens 로그인 토큰이 만료되었습니다. 다시 로그인해 주세요."
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "멤버 {0}명"
+
 msgid "Blackmail activities found."
 msgstr "갈취 행위가 발견되었습니다."
 
@@ -1350,6 +1354,10 @@ msgstr "호가창을 사용할 수 없습니다."
 
 msgid "Sending"
 msgstr "전송 중"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "리포스트 {0}"
 
 msgid "The author has disabled comments on this post."
 msgstr "작성자가 이 게시물의 댓글을 비활성화했습니다."
@@ -3548,6 +3556,9 @@ msgstr "/{0}을(를) 숨기시겠습니까?"
 msgid "Failed to open the X post. Please try again."
 msgstr "X 게시물을 열지 못했습니다. 다시 시도해 주세요."
 
+msgid "Media post"
+msgstr "미디어 게시물"
+
 msgid "No profile found"
 msgstr "프로필을 찾을 수 없습니다"
 
@@ -4208,6 +4219,10 @@ msgstr "만료됨"
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "업로드에 실패했습니다. GIF 크기가 {0}을(를) 초과합니다"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "팔로워 {0}"
+
 #. placeholder {0}: m[1]
 msgid "Q{0}"
 msgstr "{0}쿼터"
@@ -4270,6 +4285,10 @@ msgstr "비밀번호 확인에 실패했습니다."
 
 msgid "Any Player Rampage"
 msgstr "임의 선수 램페이지"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "좋아요 {0}"
 
 msgid "Club"
 msgstr "클럽"
@@ -5138,6 +5157,10 @@ msgstr "마켓이 북마크에 추가되었습니다"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "팔로잉 {0}"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
@@ -7087,6 +7110,10 @@ msgstr "확인"
 
 msgid "Final price"
 msgstr "최종 가격"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "답글 {0}"
 
 msgid "Groups"
 msgstr "그룹"

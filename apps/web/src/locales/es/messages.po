@@ -341,6 +341,10 @@ msgstr "Nombre para mostrar"
 msgid "Your Lens login token has expired. Please sign in again."
 msgstr "Su token de inicio de sesión de Lens ha caducado. Por favor, vuelva a iniciar sesión."
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} miembros"
+
 msgid "Blackmail activities found."
 msgstr "Se encontraron actividades de chantaje."
 
@@ -1359,6 +1363,10 @@ msgstr "El libro de órdenes no está disponible."
 
 msgid "Sending"
 msgstr "Enviando"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} reposts"
 
 msgid "The author has disabled comments on this post."
 msgstr "El autor ha desactivado los comentarios en esta publicación."
@@ -3571,6 +3579,9 @@ msgstr "¿Confirmas que quieres silenciar /{0}?"
 msgid "Failed to open the X post. Please try again."
 msgstr "No se pudo abrir la publicación de X. Inténtalo de nuevo."
 
+msgid "Media post"
+msgstr "Publicación multimedia"
+
 msgid "No profile found"
 msgstr "No se encontró perfil"
 
@@ -4235,6 +4246,10 @@ msgstr "Caducado"
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "No se pudo subir. El tamaño del Gif supera {0}"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} seguidores"
+
 #. placeholder {0}: m[1]
 msgid "Q{0}"
 msgstr "C{0}"
@@ -4299,6 +4314,10 @@ msgstr "No se pudo verificar la contraseña."
 
 msgid "Any Player Rampage"
 msgstr "Cualquier jugador hace Rampage"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} me gusta"
 
 msgid "Club"
 msgstr "Club"
@@ -5173,6 +5192,10 @@ msgstr "Mercado añadido a tus marcadores"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Enviar una transacción de valor cero a {0}"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} siguiendo"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -7127,6 +7150,10 @@ msgstr "Aceptar"
 
 msgid "Final price"
 msgstr "Precio final"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} respuestas"
 
 msgid "Groups"
 msgstr "Grupos"

@@ -30,6 +30,13 @@ import {
 } from '#/components/catalog/product/client-tools/PriceChartCardDemo.js';
 import { CLIENT_TOOL_SAMPLES } from '#/components/catalog/product/client-tools/samples.js';
 import {
+    ChannelClientCardDemo,
+    SocialPostCardDemo,
+    SocialPostCardTextOnlyDemo,
+    SocialProfileCardDemo,
+    UserMessageWithCardDemo,
+} from '#/components/catalog/product/client-tools/SocialEntityCardDemo.js';
+import {
     TokenCardDemo,
     TokenCardDexDemo,
     TokenCardErrorDemo,
@@ -292,6 +299,62 @@ export const clientToolsCategory: CatalogCategory = {
                     description: 'Unknown id — the request resolves empty and the card shows an error with a retry.',
                     render: <ArticleCardErrorDemo />,
                     usage: `<ArticleClientCard target={{ id: 'unsupported-demo-article' }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'social-entity-cards',
+            title: 'Social Entity Cards',
+            description:
+                'Live @dimensiondev/ui/SocialPostCard, SocialProfileCard and ChannelClientCard — @firefly/social-post, @firefly/social-profile and @firefly/channel-card. X / Farcaster / Lens / Bluesky need a signed-in SDK, so these payloads carry the rendered fields and the cards are pure presentation; the link is derived from source + id / handle. The same cards ride in a user message when someone asks the agent about a post, profile or channel from Firefly.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment in an assistant reply.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.socialPost} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/social-post
+{"source":"farcaster","id":"0x…","author":{"displayName":"…","handle":"…"},"text":"…"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'post',
+                    description: 'Author, source icon, three-line excerpt, first image, date and engagement.',
+                    render: <SocialPostCardDemo />,
+                    usage: `import { SocialPostCard } from '@dimensiondev/ui/SocialPostCard';
+
+<SocialPostCard data={parseSocialPostPayload(payload)} />`,
+                },
+                {
+                    label: 'post, text only',
+                    description: 'X post without media or stats.',
+                    render: <SocialPostCardTextOnlyDemo />,
+                    usage: `<SocialPostCard data={data} />`,
+                },
+                {
+                    label: 'profile',
+                    description: 'Avatar, name, handle, bio and follower counts.',
+                    render: <SocialProfileCardDemo />,
+                    usage: `import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
+
+<SocialProfileCard data={data} />`,
+                },
+                {
+                    label: 'channel',
+                    description: 'Channel image, name, member count and description.',
+                    render: <ChannelClientCardDemo />,
+                    usage: `import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
+
+<ChannelClientCard data={data} />`,
+                },
+                {
+                    label: 'in a user message',
+                    description: 'The card attached to a user turn (compact), above what the user typed.',
+                    render: <UserMessageWithCardDemo />,
+                    usage: `import { composeUserMessageText } from '@dimensiondev/ui/userClientTools';
+
+send(composeUserMessageText({ name: '@firefly/social-post', payload }, 'Summarize this post'));`,
                 },
             ],
         },

@@ -1,4 +1,4 @@
-import { getMessageText, userMessageElementId } from '@dimensiondev/ui/UserMessage';
+import { getMessageText, userMessageElementId } from '@dimensiondev/ui/userMessageText';
 import type { EveMessage } from 'eve/client';
 
 export { getMessageText, userMessageElementId };

@@ -142,6 +142,18 @@
         "./walletCardFetch": {
             "types": "./src/walletCardFetch.ts",
             "import": "./src/walletCardFetch.ts"
+        },
+        "./socialEntityCardData": {
+            "types": "./src/socialEntityCardData.ts",
+            "import": "./src/socialEntityCardData.ts"
+        },
+        "./userClientTools": {
+            "types": "./src/userClientTools.ts",
+            "import": "./src/userClientTools.ts"
+        },
+        "./userMessageText": {
+            "types": "./src/userMessageText.ts",
+            "import": "./src/userMessageText.ts"
         }
     },
     "files": [

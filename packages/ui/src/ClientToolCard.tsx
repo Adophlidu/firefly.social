@@ -1,10 +1,13 @@
 'use client';
 
 import { ArticleClientCard } from '@dimensiondev/ui/ArticleClientCard';
+import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
 import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
 import { SandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
+import { SocialPostCard } from '@dimensiondev/ui/SocialPostCard';
+import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
 import { TokenCard } from '@dimensiondev/ui/TokenCard';
 import { TransactionCard } from '@dimensiondev/ui/TransactionCard';
 import { WalletCard } from '@dimensiondev/ui/WalletCard';
@@ -16,6 +19,7 @@ import { parsePredictionEventPayload } from '#/predictionEventData.js';
 import { parsePredictionTraderPayload } from '#/predictionTraderData.js';
 import { parsePriceChartPayload } from '#/priceChartSeries.js';
 import { parseSandboxPreviewPayload, sandboxPreviewPageName } from '#/sandboxPreview.js';
+import { parseChannelCardPayload, parseSocialPostPayload, parseSocialProfilePayload } from '#/socialEntityCardData.js';
 import { parseTokenCardPayload } from '#/tokenCardData.js';
 import { parseTransactionCardPayload } from '#/transactionCardData.js';
 import { parseWalletCardPayload } from '#/walletCardData.js';
@@ -23,6 +27,8 @@ import { parseWalletCardPayload } from '#/walletCardData.js';
 export interface ClientToolCardProps {
     name: string;
     payload: Record<string, unknown>;
+    /** Tighter layout for cards attached to a user message or the composer. */
+    compact?: boolean;
 }
 
 /** Return a node to replace the default card, `null` to hide, or `undefined` to fall through. */
@@ -51,7 +57,7 @@ const SandboxPreviewClientCard = memo(function SandboxPreviewClientCard({
     );
 });
 
-export const ClientToolCard = memo(function ClientToolCard({ name, payload }: ClientToolCardProps) {
+export const ClientToolCard = memo(function ClientToolCard({ name, payload, compact }: ClientToolCardProps) {
     const renderClientTool = useContext(RenderClientToolContext);
     const custom = renderClientTool?.(name, payload);
     if (custom !== undefined) return custom;
@@ -100,6 +106,24 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload }: Cl
 
     if (name === '@firefly/sandbox-preview') {
         return <SandboxPreviewClientCard payload={payload} />;
+    }
+
+    if (name === '@firefly/social-post') {
+        const data = parseSocialPostPayload(payload);
+        if (!data) return null;
+        return <SocialPostCard data={data} compact={compact} />;
+    }
+
+    if (name === '@firefly/social-profile') {
+        const data = parseSocialProfilePayload(payload);
+        if (!data) return null;
+        return <SocialProfileCard data={data} compact={compact} />;
+    }
+
+    if (name === '@firefly/channel-card') {
+        const data = parseChannelCardPayload(payload);
+        if (!data) return null;
+        return <ChannelClientCard data={data} compact={compact} />;
     }
 
     return (

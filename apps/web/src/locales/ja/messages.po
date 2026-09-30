@@ -338,6 +338,10 @@ msgstr "表示名"
 msgid "Your Lens login token has expired. Please sign in again."
 msgstr "Lens のログイントークンが期限切れです。再度ログインしてください。"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} メンバー"
+
 msgid "Blackmail activities found."
 msgstr "脅迫行為が検出されました。"
 
@@ -1350,6 +1354,10 @@ msgstr "板情報を利用できません。"
 
 msgid "Sending"
 msgstr "送信中"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} リポスト"
 
 msgid "The author has disabled comments on this post."
 msgstr "投稿者がこの投稿のコメントを無効にしています。"
@@ -3548,6 +3556,9 @@ msgstr "/{0} をミュートしてもよろしいですか？"
 msgid "Failed to open the X post. Please try again."
 msgstr "X の投稿を開けませんでした。もう一度お試しください。"
 
+msgid "Media post"
+msgstr "メディア投稿"
+
 msgid "No profile found"
 msgstr "プロフィールが見つかりません"
 
@@ -4208,6 +4219,10 @@ msgstr "期限切れ"
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "アップロードに失敗しました。GIF のサイズが {0} を超えています"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} フォロワー"
+
 #. placeholder {0}: m[1]
 msgid "Q{0}"
 msgstr "第{0}クォーター"
@@ -4270,6 +4285,10 @@ msgstr "パスワードの検証に失敗しました。"
 
 msgid "Any Player Rampage"
 msgstr "いずれかの選手がランページ"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} いいね"
 
 msgid "Club"
 msgstr "クラブ"
@@ -5138,6 +5157,10 @@ msgstr "マーケットをブックマークに追加しました"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "{0} に金額 0 のトランザクションを送信"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} フォロー中"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -7087,6 +7110,10 @@ msgstr "OK"
 
 msgid "Final price"
 msgstr "最終価格"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} 返信"
 
 msgid "Groups"
 msgstr "グループ"

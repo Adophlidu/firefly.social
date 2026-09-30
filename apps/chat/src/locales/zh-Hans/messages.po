@@ -70,6 +70,10 @@ msgstr "历史记录"
 msgid "Wed"
 msgstr "三"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} 位成员"
+
 msgid "Join"
 msgstr "加入"
 
@@ -264,6 +268,10 @@ msgstr "正在查询 {count} 次链上数据"
 
 msgid "Made 1 wallet lookup"
 msgstr "已查询 1 个钱包"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} 转发"
 
 msgid "Retry Stream"
 msgstr "重试"
@@ -655,6 +663,9 @@ msgstr "无法加载此文章"
 msgid "Select model"
 msgstr "选择模型"
 
+msgid "Media post"
+msgstr "媒体帖子"
+
 msgid "Connecting..."
 msgstr "正在连接…"
 
@@ -803,6 +814,10 @@ msgstr "无法加载该代币的价格数据"
 msgid "Add"
 msgstr "添加"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} 粉丝"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -810,6 +825,10 @@ msgstr[0] "# 篇帖子：{label}"
 
 msgid "Sign Message"
 msgstr "签名消息"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} 点赞"
 
 msgid "Exploring {count} sources"
 msgstr "正在探索 {count} 个来源"
@@ -942,6 +961,10 @@ msgstr "{formattedVol} 交易量"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "向 {0} 发送一笔金额为零的交易"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} 关注"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
@@ -1271,6 +1294,10 @@ msgstr "向 DeFiUnited 捐赠了 {formattedAmount} {symbol}"
 
 msgid "Share"
 msgstr "分享"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} 回复"
 
 msgid "Smart"
 msgstr "智能"

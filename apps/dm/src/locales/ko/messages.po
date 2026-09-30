@@ -73,6 +73,10 @@ msgstr "기록"
 msgid "Wed"
 msgstr "수"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "멤버 {0}명"
+
 msgid "Join"
 msgstr "참여"
 
@@ -297,6 +301,10 @@ msgstr "{displayHandle} 팔로우"
 
 msgid "Sending"
 msgstr "전송 중"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "리포스트 {0}"
 
 msgid "Retry Stream"
 msgstr "스트림 재시도"
@@ -751,6 +759,9 @@ msgstr "이 글을 불러올 수 없습니다"
 msgid "Select model"
 msgstr "모델 선택"
 
+msgid "Media post"
+msgstr "미디어 게시물"
+
 msgid "Connecting..."
 msgstr "연결 중..."
 
@@ -902,6 +913,10 @@ msgstr "추가"
 msgid "Expired"
 msgstr "만료됨"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "팔로워 {0}"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -915,6 +930,10 @@ msgstr "메시지 서명"
 
 msgid "No conversations yet"
 msgstr "아직 대화가 없습니다"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "좋아요 {0}"
 
 msgid "Exploring {count} sources"
 msgstr "소스 {count}개 탐색 중"
@@ -1077,6 +1096,10 @@ msgstr "{formattedVol} 거래량"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "팔로잉 {0}"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
@@ -1462,6 +1485,10 @@ msgstr "공유"
 
 msgid "Unmute {displayHandle}"
 msgstr "{displayHandle} 음소거 해제"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "답글 {0}"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회를 완료함"

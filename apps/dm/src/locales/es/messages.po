@@ -73,6 +73,10 @@ msgstr "Historial"
 msgid "Wed"
 msgstr "Mié"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} miembros"
+
 msgid "Join"
 msgstr "Unirse"
 
@@ -298,6 +302,10 @@ msgstr "Seguir a {displayHandle}"
 
 msgid "Sending"
 msgstr "Enviando"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} reposts"
 
 msgid "Retry Stream"
 msgstr "Reintentar Transmisión"
@@ -758,6 +766,9 @@ msgstr "No se pudo cargar este artículo"
 msgid "Select model"
 msgstr "Seleccionar modelo"
 
+msgid "Media post"
+msgstr "Publicación multimedia"
+
 msgid "Connecting..."
 msgstr "Conectando..."
 
@@ -909,6 +920,10 @@ msgstr "Añadir"
 msgid "Expired"
 msgstr "Caducado"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} seguidores"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -923,6 +938,10 @@ msgstr "Firmar mensaje"
 
 msgid "No conversations yet"
 msgstr "Aún no hay conversaciones"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} me gusta"
 
 msgid "Exploring {count} sources"
 msgstr "Explorando {count} fuentes"
@@ -1087,6 +1106,10 @@ msgstr "{formattedVol} vol."
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Enviar una transacción de valor cero a {0}"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} siguiendo"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -1474,6 +1497,10 @@ msgstr "Compartir"
 
 msgid "Unmute {displayHandle}"
 msgstr "Dejar de silenciar a {displayHandle}"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} respuestas"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Hizo {etherscanCount} solicitudes a Etherscan"

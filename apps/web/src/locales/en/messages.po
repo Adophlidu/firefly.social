@@ -340,6 +340,10 @@ msgstr "Display Name"
 msgid "Your Lens login token has expired. Please sign in again."
 msgstr "Your Lens login token has expired. Please sign in again."
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} members"
+
 msgid "Blackmail activities found."
 msgstr "Blackmail activities found."
 
@@ -1358,6 +1362,10 @@ msgstr "Order book is unavailable."
 
 msgid "Sending"
 msgstr "Sending"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} reposts"
 
 msgid "The author has disabled comments on this post."
 msgstr "The author has disabled comments on this post."
@@ -3570,6 +3578,9 @@ msgstr "Confirm you want to mute /{0}?"
 msgid "Failed to open the X post. Please try again."
 msgstr "Failed to open the X post. Please try again."
 
+msgid "Media post"
+msgstr "Media post"
+
 msgid "No profile found"
 msgstr "No profile found"
 
@@ -4234,6 +4245,10 @@ msgstr "Expired"
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "Failed to upload. Gif size exceeds {0}"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} followers"
+
 #. placeholder {0}: m[1]
 msgid "Q{0}"
 msgstr "Q{0}"
@@ -4298,6 +4313,10 @@ msgstr "Failed to verify password."
 
 msgid "Any Player Rampage"
 msgstr "Any Player Rampage"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} likes"
 
 msgid "Club"
 msgstr "Club"
@@ -5172,6 +5191,10 @@ msgstr "Market added to your favorites"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Send a zero-value transaction to {0}"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} following"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
@@ -7126,6 +7149,10 @@ msgstr "OK"
 
 msgid "Final price"
 msgstr "Final price"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} replies"
 
 msgid "Groups"
 msgstr "Groups"

@@ -1,37 +1,21 @@
 'use client';
 
+import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, type Ref } from 'react';
 
 import pulseCss from '#/ToolCallCard.module.css';
 import { isUserMessagePending, type UserMessageMetadata } from '#/userMessagePending.js';
+import {
+    getMessageText,
+    getUserImageParts,
+    getUserMessageContent,
+    userMessageElementId,
+    type UserMessageFilePart,
+} from '#/userMessageText.js';
 
 export { isUserMessagePending, type UserMessageMetadata };
-
-export function userMessageElementId(messageId: string): string {
-    return `user-message-${messageId}`;
-}
-
-export interface UserMessageFilePart {
-    readonly type: string;
-    readonly text?: string;
-    readonly mediaType?: string;
-    readonly url?: string;
-    readonly filename?: string;
-}
-
-export function getMessageText(message: { parts: readonly UserMessageFilePart[] }): string {
-    return message.parts
-        .filter((part) => part.type === 'text')
-        .map((part) => part.text ?? '')
-        .join('\n');
-}
-
-export function getUserImageParts(message: { parts: readonly UserMessageFilePart[] }): UserMessageFilePart[] {
-    return message.parts.filter(
-        (part) => part.type === 'file' && Boolean(part.url) && (part.mediaType ?? '').startsWith('image/'),
-    );
-}
+export { getMessageText, getUserImageParts, userMessageElementId, type UserMessageFilePart };
 
 interface UserMessageProps {
     message: { id: string; parts: readonly UserMessageFilePart[]; metadata?: UserMessageMetadata };
@@ -39,9 +23,9 @@ interface UserMessageProps {
 }
 
 export const UserMessage = memo(function UserMessage({ message, ref }: UserMessageProps) {
-    const text = getMessageText(message);
+    const { text, invocation } = getUserMessageContent(message);
     const images = getUserImageParts(message);
-    if (!text && images.length === 0) return null;
+    if (!text && !invocation && images.length === 0) return null;
     const pending = isUserMessagePending(message);
 
     return (
@@ -51,6 +35,11 @@ export const UserMessage = memo(function UserMessage({ message, ref }: UserMessa
             aria-busy={pending || undefined}
             className="flex w-full flex-col items-end gap-1.5"
         >
+            {invocation ? (
+                <div className={classNames('w-[min(360px,82%)] [&>*]:!my-0', pending ? pulseCss.pulse : undefined)}>
+                    <ClientToolCard name={invocation.name} payload={invocation.payload} compact />
+                </div>
+            ) : null}
             {images.length > 0 ? (
                 <div
                     className={classNames(

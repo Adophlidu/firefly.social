@@ -12,7 +12,10 @@
         "./schemas/prediction-trader.json": "./schemas/prediction-trader.json",
         "./schemas/article-card.json": "./schemas/article-card.json",
         "./schemas/wallet-card.json": "./schemas/wallet-card.json",
-        "./schemas/transaction-card.json": "./schemas/transaction-card.json"
+        "./schemas/transaction-card.json": "./schemas/transaction-card.json",
+        "./schemas/social-post.json": "./schemas/social-post.json",
+        "./schemas/social-profile.json": "./schemas/social-profile.json",
+        "./schemas/channel-card.json": "./schemas/channel-card.json"
     },
     "files": [
         "schemas/*.json",

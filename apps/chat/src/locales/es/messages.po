@@ -71,6 +71,10 @@ msgstr "Historial"
 msgid "Wed"
 msgstr "Mié"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} miembros"
+
 msgid "Join"
 msgstr "Unirse"
 
@@ -266,6 +270,10 @@ msgstr "Consultando {count} datos on-chain"
 
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} reposts"
 
 msgid "Retry Stream"
 msgstr "Reintentar Transmisión"
@@ -663,6 +671,9 @@ msgstr "No se pudo cargar este artículo"
 msgid "Select model"
 msgstr "Seleccionar modelo"
 
+msgid "Media post"
+msgstr "Publicación multimedia"
+
 msgid "Connecting..."
 msgstr "Conectando..."
 
@@ -811,6 +822,10 @@ msgstr "No se pudieron cargar los datos de precio de este token"
 msgid "Add"
 msgstr "Añadir"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} seguidores"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -819,6 +834,10 @@ msgstr[1] "# publicaciones de {label}"
 
 msgid "Sign Message"
 msgstr "Firmar mensaje"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} me gusta"
 
 msgid "Exploring {count} sources"
 msgstr "Explorando {count} fuentes"
@@ -953,6 +972,10 @@ msgstr "{formattedVol} vol."
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Enviar una transacción de valor cero a {0}"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} siguiendo"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -1283,6 +1306,10 @@ msgstr "Donaste {formattedAmount} {symbol} a DeFiUnited"
 
 msgid "Share"
 msgstr "Compartir"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} respuestas"
 
 msgid "Smart"
 msgstr "Inteligente"

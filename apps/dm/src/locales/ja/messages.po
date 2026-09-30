@@ -73,6 +73,10 @@ msgstr "履歴"
 msgid "Wed"
 msgstr "水"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} メンバー"
+
 msgid "Join"
 msgstr "参加"
 
@@ -297,6 +301,10 @@ msgstr "{displayHandle} をフォロー"
 
 msgid "Sending"
 msgstr "送信中"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} リポスト"
 
 msgid "Retry Stream"
 msgstr "ストリームを再試行"
@@ -751,6 +759,9 @@ msgstr "この記事を読み込めませんでした"
 msgid "Select model"
 msgstr "モデルを選択"
 
+msgid "Media post"
+msgstr "メディア投稿"
+
 msgid "Connecting..."
 msgstr "接続中..."
 
@@ -902,6 +913,10 @@ msgstr "追加"
 msgid "Expired"
 msgstr "期限切れ"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} フォロワー"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -915,6 +930,10 @@ msgstr "メッセージに署名"
 
 msgid "No conversations yet"
 msgstr "まだ会話がありません"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} いいね"
 
 msgid "Exploring {count} sources"
 msgstr "{count} 件のソースを探索中"
@@ -1077,6 +1096,10 @@ msgstr "{formattedVol} 取引量"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "{0} に金額 0 のトランザクションを送信"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} フォロー中"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -1462,6 +1485,10 @@ msgstr "共有"
 
 msgid "Unmute {displayHandle}"
 msgstr "{displayHandle} のミュートを解除"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} 返信"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"

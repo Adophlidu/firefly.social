@@ -338,6 +338,10 @@ msgstr "名稱"
 msgid "Your Lens login token has expired. Please sign in again."
 msgstr "您的 Lens 登入權杖已過期，請重新登入。"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} 位成員"
+
 msgid "Blackmail activities found."
 msgstr "發現勒索活動。"
 
@@ -1350,6 +1354,10 @@ msgstr "訂單簿暫不可用。"
 
 msgid "Sending"
 msgstr "發布中"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} 轉發"
 
 msgid "The author has disabled comments on this post."
 msgstr "作者已停用此貼文的留言功能。"
@@ -3548,6 +3556,9 @@ msgstr "你確認要隱藏 /{0} 嗎？"
 msgid "Failed to open the X post. Please try again."
 msgstr "無法開啟該 X 貼文，請再試一次。"
 
+msgid "Media post"
+msgstr "媒體貼文"
+
 msgid "No profile found"
 msgstr "找不到個人檔案"
 
@@ -4208,6 +4219,10 @@ msgstr "已過期"
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "GIF 大小超過 {0} 上傳失敗"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} 粉絲"
+
 #. placeholder {0}: m[1]
 msgid "Q{0}"
 msgstr "第{0}節"
@@ -4270,6 +4285,10 @@ msgstr "密碼驗證失敗。"
 
 msgid "Any Player Rampage"
 msgstr "任意選手暴走"
+
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} 按讚"
 
 msgid "Club"
 msgstr "群組"
@@ -5138,6 +5157,10 @@ msgstr "已將市場加入書籤"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "向 {0} 傳送一筆金額為零的交易"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} 追蹤中"
 
 msgid "Previous 30 Days"
 msgstr "過去 30 天"
@@ -7087,6 +7110,10 @@ msgstr "確認"
 
 msgid "Final price"
 msgstr "最終價格"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} 回覆"
 
 msgid "Groups"
 msgstr "小組賽"

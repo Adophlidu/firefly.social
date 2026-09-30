@@ -19,6 +19,14 @@ export const CLIENT_TOOL_SAMPLES = {
 -->
 `,
 
+    socialPost: `This cast is what kicked off the thread.
+
+<!-- firefly-ui
+\`\`\`@firefly/social-post
+{"source":"farcaster","id":"0x6a1b2c3d","author":{"displayName":"Vitalik Buterin","handle":"vitalik.eth"},"text":"Rollups are the scaling path.","stats":{"replies":128,"likes":2450}}
+\`\`\`
+-->
+`,
     articleCard: `Here’s the piece it’s based on.
 
 <!-- firefly-ui
