@@ -601,9 +601,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                           options: modelMenuOptions,
                           selectedId: selectedModelId,
                           selectedLabel: selectedModelOption.label,
-                          selectedIcon: (
-                              <ChatModelIcon modelId={selectedModelId} width={14} height={14} className="shrink-0" />
-                          ),
                           onSelect: (id) => {
                               const parsed = parseChatModelId(id);
                               if (parsed) handleSelectModel(parsed);

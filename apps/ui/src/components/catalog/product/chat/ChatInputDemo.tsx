@@ -228,7 +228,6 @@ const PreviewChatInput = memo(function PreviewChatInput({
                             options: MODEL_OPTIONS,
                             selectedId: selectedModelId,
                             selectedLabel: selectedModel.label,
-                            selectedIcon: selectedModel.icon,
                             onSelect: setSelectedModelId,
                         }}
                         toast={toast}

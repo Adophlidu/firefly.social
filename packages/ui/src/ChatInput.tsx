@@ -10,7 +10,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { ArrowUpIcon, ChevronDownIcon, PaperClipIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
-import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } from 'react';
+import { memo, type Ref, useLayoutEffect, useRef, useState } from 'react';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -35,7 +35,6 @@ export interface ChatInputModelSelector {
     options: readonly ChatModelMenuOption[];
     selectedId: string;
     selectedLabel: string;
-    selectedIcon: ReactNode;
     onSelect: (id: string) => void;
 }
 
@@ -327,7 +326,6 @@ export const ChatInput = memo(function ChatInput({
                                     className="text-main hover:bg-line flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs"
                                     onClick={() => setIsModelMenuOpen((current) => !current)}
                                 >
-                                    {modelSelector.selectedIcon}
                                     {modelSelector.selectedLabel}
                                     <ChevronDownIcon
                                         width={12}
