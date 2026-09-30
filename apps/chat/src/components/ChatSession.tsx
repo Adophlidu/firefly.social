@@ -14,7 +14,6 @@ import {
     ArrowUpTrayIcon,
     ClockIcon,
     PencilSquareIcon,
-    SparklesIcon,
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, parseInputResponses } from 'eve/client';
@@ -706,7 +705,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         ) : null
                     ) : (
                         <div className="mb-2 flex items-center gap-2 text-main">
-                            <SparklesIcon width={32} height={32} strokeWidth={1} />
                             <span className="text-2xl">
                                 <Trans>Web3, answered.</Trans>
                             </span>
