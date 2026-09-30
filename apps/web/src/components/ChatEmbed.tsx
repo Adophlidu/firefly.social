@@ -11,6 +11,7 @@ import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
+import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
 function replaceChatUrl(path: string) {
@@ -23,8 +24,9 @@ function replaceChatUrl(path: string) {
 // requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
-// requestHostCloseMediaViewer / requestHostOpenCredentials / inbound
-// focus-composer / inbound session-archived). Not part of
+// requestHostCloseMediaViewer / requestHostOpenCredentials /
+// requestHostComposeReady / inbound focus-composer / inbound session-archived
+// / inbound compose). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
 // these are fire-and-forget signals specific to this one wrapper.
@@ -35,6 +37,7 @@ interface ChatBridgeMessage {
         | 'new-chat'
         | 'open-history'
         | 'open-credentials'
+        | 'compose-ready'
         | 'streaming'
         | 'open-media-viewer'
         | 'close-media-viewer'
@@ -180,6 +183,17 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
             if (event.source !== iframeRef.current?.contentWindow) return;
             if (!isChatBridgeMessage(event.data)) return;
 
+            if (event.data.type === 'compose-ready') {
+                // A blank chat is listening: hand over the entity an "Ask
+                // Firefly AI" entry picked, once.
+                const handoff = useChatHandoffStore.getState().take();
+                if (!handoff) return;
+                iframeRef.current?.contentWindow?.postMessage(
+                    { source: 'firefly-web', type: 'compose', ...handoff },
+                    window.location.origin,
+                );
+                return;
+            }
             if (event.data.type === 'open-history') {
                 setIsHistoryOpen(true);
                 return;

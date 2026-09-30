@@ -1807,6 +1807,9 @@ msgstr "Global"
 msgid "Add another post..."
 msgstr "Añadir otra publicación..."
 
+msgid "Who are the notable members?"
+msgstr "¿Quiénes son los miembros destacados?"
+
 #. placeholder {0}: resolveSourcesName( remainingFailures.map((x) => x.source), '/', )
 msgid "Your post failed to send to {0}. Click 'Retry' to attempt posting again."
 msgstr "No se pudo enviar tu publicación a {0}. Haz clic en 'Reintentar' para intentar publicarla de nuevo."
@@ -3757,6 +3760,9 @@ msgstr "Actualizó las tareas {count} veces"
 msgid "Crypto Metadata"
 msgstr "Metadatos cripto"
 
+msgid "Summarize this post"
+msgstr "Resume esta publicación"
+
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "cadena {0}"
@@ -4218,6 +4224,12 @@ msgstr "Ingrese el número de ganadores"
 msgid "Please enter your 2FA confirmation code"
 msgstr "Por favor, introduzca su código de confirmación 2FA"
 
+msgid "What is this channel about?"
+msgstr "¿De qué trata este canal?"
+
+msgid "Ask Firefly AI"
+msgstr "Preguntar a Firefly AI"
+
 msgid "Select order book unit"
 msgstr "Seleccionar unidad del libro de órdenes"
 
@@ -4516,6 +4528,9 @@ msgstr "Dieciseisavos de final"
 
 msgid "Replies"
 msgstr "Respuestas"
+
+msgid "What are the recent hot topics here?"
+msgstr "¿Cuáles son los temas más populares recientes?"
 
 msgid "Comment"
 msgstr "Comentario"
@@ -5586,6 +5601,9 @@ msgstr "Campeón"
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "No recomendamos compartirlo nunca con ninguna aplicación o persona."
 
+msgid "Assess the claims and risks"
+msgstr "Evalúa las afirmaciones y los riesgos"
+
 msgid "Bookmarked Token"
 msgstr "Token Marcado Como Favorito"
 
@@ -5794,6 +5812,9 @@ msgstr "Cargar habilidad"
 msgid "Odd/Even Total Rounds"
 msgstr "Total de rondas par/impar"
 
+msgid "Show their on-chain activity"
+msgstr "Muestra su actividad on-chain"
+
 msgid "Failed to unhide token. {message}"
 msgstr "No se pudo mostrar el token. {message}"
 
@@ -5848,6 +5869,9 @@ msgstr[1] "Ver # respuestas"
 
 msgid "Emoji"
 msgstr "Emoji"
+
+msgid "What have they been focused on lately?"
+msgstr "¿En qué se ha centrado últimamente?"
 
 msgid "Token ${symbol} could not be found."
 msgstr "Token ${symbol} no encontrado."
@@ -6098,6 +6122,9 @@ msgstr "No se pudo obtener la frase de recuperación. Vuelva a intentarlo."
 
 msgid "Orders canceled."
 msgstr "Órdenes canceladas."
+
+msgid "Ask anything…"
+msgstr "Pregunta lo que quieras…"
 
 msgid "Details"
 msgstr "Detalles"
@@ -6454,6 +6481,9 @@ msgstr "Ambos equipos destruyen inhibidores"
 msgid "Contract Address"
 msgstr "Dirección del contrato"
 
+msgid "Explain the context behind this post"
+msgstr "Explica el contexto de esta publicación"
+
 msgid "Get Feed"
 msgstr "Obtener feed"
 
@@ -6617,6 +6647,9 @@ msgstr "Su cuenta no está registrada en Firefly"
 
 msgid "Removed from bookmarks"
 msgstr "Eliminado de Marcadores"
+
+msgid "Who is this?"
+msgstr "¿Quién es?"
 
 msgid "Close all"
 msgstr "Cerrar todo"

@@ -1797,6 +1797,9 @@ msgstr "グローバル"
 msgid "Add another post..."
 msgstr "別の投稿を追加..."
 
+msgid "Who are the notable members?"
+msgstr "注目のメンバーは誰ですか？"
+
 #. placeholder {0}: resolveSourcesName( remainingFailures.map((x) => x.source), '/', )
 msgid "Your post failed to send to {0}. Click 'Retry' to attempt posting again."
 msgstr "{0} への投稿の送信に失敗しました。「再試行」をクリックして再度投稿してください。"
@@ -3733,6 +3736,9 @@ msgstr "To-do を {count} 回更新しました"
 msgid "Crypto Metadata"
 msgstr "暗号資産メタデータ"
 
+msgid "Summarize this post"
+msgstr "この投稿を要約して"
+
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "チェーン {0}"
@@ -4191,6 +4197,12 @@ msgstr "当選者数を入力"
 msgid "Please enter your 2FA confirmation code"
 msgstr "2FA 確認コードを入力してください"
 
+msgid "What is this channel about?"
+msgstr "このチャンネルは何について話していますか？"
+
+msgid "Ask Firefly AI"
+msgstr "Firefly AI に聞く"
+
 msgid "Select order book unit"
 msgstr "板情報の単位を選択"
 
@@ -4487,6 +4499,9 @@ msgstr "ベスト32"
 
 msgid "Replies"
 msgstr "返信"
+
+msgid "What are the recent hot topics here?"
+msgstr "最近の話題は何ですか？"
 
 msgid "Comment"
 msgstr "コメント"
@@ -5550,6 +5565,9 @@ msgstr "優勝"
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "いかなるアプリや人とも共有しないことをお勧めします。"
 
+msgid "Assess the claims and risks"
+msgstr "主張とリスクを評価して"
+
 msgid "Bookmarked Token"
 msgstr "ブックマークしたトークン"
 
@@ -5758,6 +5776,9 @@ msgstr "スキルを読み込み"
 msgid "Odd/Even Total Rounds"
 msgstr "合計ラウンド 奇数/偶数"
 
+msgid "Show their on-chain activity"
+msgstr "オンチェーンでの活動を見せて"
+
 msgid "Failed to unhide token. {message}"
 msgstr "トークンの非表示を解除できませんでした。{message}"
 
@@ -5811,6 +5832,9 @@ msgstr[0] "#件の返信を表示"
 
 msgid "Emoji"
 msgstr "絵文字"
+
+msgid "What have they been focused on lately?"
+msgstr "最近は何に注目していますか？"
 
 msgid "Token ${symbol} could not be found."
 msgstr "トークン ${symbol} が見つかりませんでした。"
@@ -6061,6 +6085,9 @@ msgstr "リカバリーフレーズの取得に失敗しました。もう一度
 
 msgid "Orders canceled."
 msgstr "注文をキャンセルしました。"
+
+msgid "Ask anything…"
+msgstr "なんでも聞く…"
 
 msgid "Details"
 msgstr "詳細"
@@ -6416,6 +6443,9 @@ msgstr "両チームがインヒビターを破壊"
 msgid "Contract Address"
 msgstr "コントラクトアドレス"
 
+msgid "Explain the context behind this post"
+msgstr "この投稿の背景を説明して"
+
 msgid "Get Feed"
 msgstr "フィードを取得"
 
@@ -6578,6 +6608,9 @@ msgstr "アカウントは Firefly に登録されていません"
 
 msgid "Removed from bookmarks"
 msgstr "ブックマークから削除しました"
+
+msgid "Who is this?"
+msgstr "この人は誰ですか？"
 
 msgid "Close all"
 msgstr "すべて決済"

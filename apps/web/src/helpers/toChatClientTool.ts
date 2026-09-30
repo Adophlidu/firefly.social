@@ -1,0 +1,116 @@
+import { AttachmentType, Source } from '@dimensiondev/enums';
+import type { ClientToolInvocation } from '@dimensiondev/ui/userClientTools';
+
+import type { Channel, Post, Profile } from '#/providers/types/SocialMedia.js';
+
+const MAX_TEXT = 4000;
+const MAX_BIO = 1000;
+const MAX_NAME = 100;
+const MAX_MEDIA = 4;
+
+const SOURCE_IN_PAYLOAD = {
+    [Source.Farcaster]: 'farcaster',
+    [Source.Lens]: 'lens',
+    [Source.Twitter]: 'twitter',
+    [Source.Bsky]: 'bsky',
+} as const;
+
+function clip(value: string | undefined, max: number): string | undefined {
+    const text = value?.trim();
+    if (!text) return undefined;
+    return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+}
+
+function httpsUrl(value: string | undefined): string | undefined {
+    return value?.startsWith('https://') ? value : undefined;
+}
+
+function count(value: number | undefined): number | undefined {
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : undefined;
+}
+
+/** Drop `undefined` so the payload only carries keys the schema knows about. */
+function compactPayload<T extends Record<string, unknown>>(payload: T): Record<string, unknown> {
+    return Object.fromEntries(Object.entries(payload).filter(([, value]) => value !== undefined));
+}
+
+/**
+ * Whether a post may be handed to the chat agent: the viewer must be able to
+ * see all of it, so nothing restricted (protected X, encrypted, hidden or
+ * club-gated Lens posts) ever reaches the model.
+ */
+export function canAskChatAboutPost(post: Post): boolean {
+    return !post.isEncrypted && !post.isHidden && !post.author.protected && !post.restrictions?.length;
+}
+
+export function canAskChatAboutProfile(profile: Profile): boolean {
+    return !profile.protected;
+}
+
+export function postToChatClientTool(post: Post): ClientToolInvocation {
+    const id = post.source === Source.Lens && post.slug ? post.slug : post.postId;
+    const content = post.metadata.content;
+    const media = (content?.attachments ?? [])
+        .filter((attachment) => attachment.type === AttachmentType.Image || attachment.type === AttachmentType.Video)
+        .map((attachment) => ({
+            url: httpsUrl(attachment.uri),
+            kind: attachment.type === AttachmentType.Video ? ('video' as const) : ('image' as const),
+        }))
+        .filter((attachment): attachment is { url: string; kind: 'image' | 'video' } => !!attachment.url)
+        .slice(0, MAX_MEDIA);
+    const stats = post.stats
+        ? compactPayload({
+              replies: count(post.stats.comments),
+              reposts: count(post.stats.mirrors),
+              likes: count(post.stats.reactions),
+          })
+        : undefined;
+
+    return {
+        name: '@firefly/social-post',
+        payload: compactPayload({
+            source: SOURCE_IN_PAYLOAD[post.source],
+            id,
+            author: compactPayload({
+                displayName: clip(post.author.displayName, MAX_NAME) || post.author.handle || post.author.profileId,
+                handle: post.author.handle || post.author.profileId,
+                avatar: httpsUrl(post.author.pfp),
+            }),
+            text: clip(content?.content ?? post.metadata.article?.title, MAX_TEXT),
+            media: media.length ? media : undefined,
+            createdAt: count(post.timestamp),
+            stats: stats && Object.keys(stats).length ? stats : undefined,
+        }),
+    };
+}
+
+export function profileToChatClientTool(profile: Profile): ClientToolInvocation {
+    return {
+        name: '@firefly/social-profile',
+        payload: compactPayload({
+            source: SOURCE_IN_PAYLOAD[profile.source],
+            id: profile.profileId || undefined,
+            handle: profile.handle || profile.profileId,
+            displayName: clip(profile.displayName, MAX_NAME) || profile.handle || profile.profileId,
+            avatar: httpsUrl(profile.pfp),
+            bio: clip(profile.bio, MAX_BIO),
+            followerCount: count(profile.followerCount),
+            followingCount: count(profile.followingCount),
+            verified: profile.verified || undefined,
+        }),
+    };
+}
+
+export function channelToChatClientTool(channel: Channel): ClientToolInvocation {
+    return {
+        name: '@firefly/channel-card',
+        payload: compactPayload({
+            source: SOURCE_IN_PAYLOAD[channel.source],
+            id: channel.id,
+            name: clip(channel.name, MAX_NAME) || channel.id,
+            image: httpsUrl(channel.imageUrl),
+            description: clip(channel.description, MAX_BIO),
+            followerCount: count(channel.followerCount),
+        }),
+    };
+}

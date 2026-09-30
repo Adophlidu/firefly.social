@@ -1806,6 +1806,9 @@ msgstr "Global"
 msgid "Add another post..."
 msgstr "Add another post..."
 
+msgid "Who are the notable members?"
+msgstr "Who are the notable members?"
+
 #. placeholder {0}: resolveSourcesName( remainingFailures.map((x) => x.source), '/', )
 msgid "Your post failed to send to {0}. Click 'Retry' to attempt posting again."
 msgstr "Your post failed to send to {0}. Click 'Retry' to attempt posting again."
@@ -3756,6 +3759,9 @@ msgstr "Updated todos {count} times"
 msgid "Crypto Metadata"
 msgstr "Crypto Metadata"
 
+msgid "Summarize this post"
+msgstr "Summarize this post"
+
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "chain {0}"
@@ -4217,6 +4223,12 @@ msgstr "Enter Number of Winners"
 msgid "Please enter your 2FA confirmation code"
 msgstr "Please enter your 2FA confirmation code"
 
+msgid "What is this channel about?"
+msgstr "What is this channel about?"
+
+msgid "Ask Firefly AI"
+msgstr "Ask Firefly AI"
+
 msgid "Select order book unit"
 msgstr "Select order book unit"
 
@@ -4515,6 +4527,9 @@ msgstr "Round of 32"
 
 msgid "Replies"
 msgstr "Replies"
+
+msgid "What are the recent hot topics here?"
+msgstr "What are the recent hot topics here?"
 
 msgid "Comment"
 msgstr "Comment"
@@ -5585,6 +5600,9 @@ msgstr "Champion"
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "We do not recommend ever sharing it with any app or person."
 
+msgid "Assess the claims and risks"
+msgstr "Assess the claims and risks"
+
 msgid "Bookmarked Token"
 msgstr "Bookmarked Token"
 
@@ -5793,6 +5811,9 @@ msgstr "Load Skill"
 msgid "Odd/Even Total Rounds"
 msgstr "Odd/Even Total Rounds"
 
+msgid "Show their on-chain activity"
+msgstr "Show their on-chain activity"
+
 msgid "Failed to unhide token. {message}"
 msgstr "Failed to unhide token. {message}"
 
@@ -5847,6 +5868,9 @@ msgstr[1] "View # replies"
 
 msgid "Emoji"
 msgstr "Emoji"
+
+msgid "What have they been focused on lately?"
+msgstr "What have they been focused on lately?"
 
 msgid "Token ${symbol} could not be found."
 msgstr "Token ${symbol} could not be found."
@@ -6097,6 +6121,9 @@ msgstr "Failed to get recovery phrase. Please try again."
 
 msgid "Orders canceled."
 msgstr "Orders canceled."
+
+msgid "Ask anything…"
+msgstr "Ask anything…"
 
 msgid "Details"
 msgstr "Details"
@@ -6453,6 +6480,9 @@ msgstr "Both Teams Destroy Inhibitors"
 msgid "Contract Address"
 msgstr "Contract Address"
 
+msgid "Explain the context behind this post"
+msgstr "Explain the context behind this post"
+
 msgid "Get Feed"
 msgstr "Get Feed"
 
@@ -6616,6 +6646,9 @@ msgstr "Your account has not registered on Firefly"
 
 msgid "Removed from bookmarks"
 msgstr "Removed from bookmarks"
+
+msgid "Who is this?"
+msgstr "Who is this?"
 
 msgid "Close all"
 msgstr "Close all"

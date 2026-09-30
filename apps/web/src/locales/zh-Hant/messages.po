@@ -1797,6 +1797,9 @@ msgstr "全球"
 msgid "Add another post..."
 msgstr "新增其他貼文..."
 
+msgid "Who are the notable members?"
+msgstr "有哪些值得關注的成員？"
+
 #. placeholder {0}: resolveSourcesName( remainingFailures.map((x) => x.source), '/', )
 msgid "Your post failed to send to {0}. Click 'Retry' to attempt posting again."
 msgstr "貼文發布至 {0} 失敗，點擊「重試」再次發布。"
@@ -3733,6 +3736,9 @@ msgstr "已更新待辦 {count} 次"
 msgid "Crypto Metadata"
 msgstr "加密元資料"
 
+msgid "Summarize this post"
+msgstr "總結這則貼文"
+
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "鏈 {0}"
@@ -4191,6 +4197,12 @@ msgstr "輸入獲獎人數"
 msgid "Please enter your 2FA confirmation code"
 msgstr "請輸入您的 2FA 確認碼"
 
+msgid "What is this channel about?"
+msgstr "這個頻道在聊什麼？"
+
+msgid "Ask Firefly AI"
+msgstr "問問 Firefly AI"
+
 msgid "Select order book unit"
 msgstr "選擇訂單簿單位"
 
@@ -4487,6 +4499,9 @@ msgstr "32強"
 
 msgid "Replies"
 msgstr "留言"
+
+msgid "What are the recent hot topics here?"
+msgstr "最近有哪些熱門話題？"
 
 msgid "Comment"
 msgstr "留言"
@@ -5550,6 +5565,9 @@ msgstr "冠軍"
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "我們強烈建議不要與任何應用程式或個人分享助記詞。"
 
+msgid "Assess the claims and risks"
+msgstr "評估其中的觀點與風險"
+
 msgid "Bookmarked Token"
 msgstr "已收藏代幣"
 
@@ -5758,6 +5776,9 @@ msgstr "載入技能"
 msgid "Odd/Even Total Rounds"
 msgstr "總回合單雙"
 
+msgid "Show their on-chain activity"
+msgstr "看看 TA 的鏈上活動"
+
 msgid "Failed to unhide token. {message}"
 msgstr "取消隱藏代幣失敗。{message}"
 
@@ -5811,6 +5832,9 @@ msgstr[0] "查看#則留言"
 
 msgid "Emoji"
 msgstr "表情"
+
+msgid "What have they been focused on lately?"
+msgstr "TA 最近在關注什麼？"
 
 msgid "Token ${symbol} could not be found."
 msgstr "未找到代幣 ${symbol}。"
@@ -6061,6 +6085,9 @@ msgstr "無法取得助記詞。請重試。"
 
 msgid "Orders canceled."
 msgstr "訂單已取消。"
+
+msgid "Ask anything…"
+msgstr "隨便問問…"
 
 msgid "Details"
 msgstr "詳細資訊"
@@ -6416,6 +6443,9 @@ msgstr "雙方均摧毀抑制器"
 msgid "Contract Address"
 msgstr "合約地址"
 
+msgid "Explain the context behind this post"
+msgstr "解釋這則貼文的背景"
+
 msgid "Get Feed"
 msgstr "取得動態"
 
@@ -6578,6 +6608,9 @@ msgstr "您的帳戶尚未在 Firefly 上註冊"
 
 msgid "Removed from bookmarks"
 msgstr "已從書籤移除"
+
+msgid "Who is this?"
+msgstr "這是誰？"
 
 msgid "Close all"
 msgstr "全部平倉"

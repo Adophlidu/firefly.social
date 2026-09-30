@@ -9,6 +9,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { memo, useMemo } from 'react';
 
+import { AskChatButton } from '#/components/AskChatButton.js';
 import { EditProfileButton } from '#/components/EditProfile/EditProfileButton.js';
 import { Link } from '#/components/Link.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
@@ -19,6 +20,7 @@ import { openDirectMessagePanel } from '#/controllers/openDirectMessagePanel.js'
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
+import { canAskChatAboutProfile, profileToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useAuthenticatedDmAccount } from '#/hooks/useDmSession.js';
@@ -78,6 +80,13 @@ export const ProfileAction = memo(function ProfileAction({
     return (
         <>
             {button}
+            {!isEditableProfile && canAskChatAboutProfile(profile) ? (
+                <AskChatButton
+                    kind="profile"
+                    getTool={() => profileToChatClientTool(profile)}
+                    buttonClassName="bg-primaryBottom dark:bg-white dark:bg-opacity-[0.08]"
+                />
+            ) : null}
             {FEATURE_FLAGS.messages &&
             profile.source === Source.Lens &&
             profile.address &&

@@ -1,0 +1,109 @@
+'use client';
+
+import { useRouter } from '@bprogress/next';
+import { PageRoute } from '@dimensiondev/enums';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import type { ClientToolInvocation } from '@dimensiondev/ui/userClientTools';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { MenuItem } from '@headlessui/react';
+import { SparklesIcon } from '@heroicons/react/24/outline';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { memo } from 'react';
+
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { useIsChatWhitelisted } from '#/hooks/useIsChatWhitelisted.js';
+import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
+
+export type AskChatKind = 'post' | 'profile' | 'channel';
+
+interface AskChatButtonProps {
+    kind: AskChatKind;
+    /** Built on click, so the snapshot reflects the latest page data. */
+    getTool: () => ClientToolInvocation;
+    className?: string;
+    buttonClassName?: string;
+}
+
+/**
+ * "Ask Firefly AI" on a detail page: a sparkle button with preset questions.
+ * Picking one opens a new chat with the entity attached as a card — a preset
+ * is sent right away, "Ask anything" only attaches the card (see ChatEmbed's
+ * `compose-ready` handoff).
+ */
+export const AskChatButton = memo(function AskChatButton({
+    kind,
+    getTool,
+    className,
+    buttonClassName,
+}: AskChatButtonProps) {
+    const { t } = useLingui();
+    const router = useRouter();
+    const isChatEnabled = useIsChatWhitelisted();
+    const setHandoff = useChatHandoffStore.use.set();
+
+    if (!isChatEnabled) return null;
+
+    const presets: Record<AskChatKind, string[]> = {
+        post: [t`Summarize this post`, t`Explain the context behind this post`, t`Assess the claims and risks`],
+        profile: [t`Who is this?`, t`What have they been focused on lately?`, t`Show their on-chain activity`],
+        channel: [
+            t`What is this channel about?`,
+            t`What are the recent hot topics here?`,
+            t`Who are the notable members?`,
+        ],
+    };
+
+    const ask = (prompt: string | undefined, preset: string) => {
+        const tool = getTool();
+        captureChatEntryClickEvent(tool.name, preset);
+        setHandoff({ tool, prompt, autoSend: !!prompt });
+        router.push(PageRoute.Chat);
+    };
+
+    return (
+        <MoreActionMenu
+            loginRequired={false}
+            className={className}
+            button={
+                <Tooltip content={t`Ask Firefly AI`} placement="top">
+                    <SparklesIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />
+                </Tooltip>
+            }
+            buttonClassName={classNames('size-8 justify-center rounded-lg text-main', buttonClassName)}
+        >
+            <MenuGroup>
+                {presets[kind].map((prompt, index) => (
+                    <MenuItem key={prompt}>
+                        {({ close }) => (
+                            <MenuButton
+                                onClick={() => {
+                                    close();
+                                    ask(prompt, String(index));
+                                }}
+                            >
+                                <span className="text-left text-sm font-bold leading-5 text-main">{prompt}</span>
+                            </MenuButton>
+                        )}
+                    </MenuItem>
+                ))}
+                <MenuItem>
+                    {({ close }) => (
+                        <MenuButton
+                            onClick={() => {
+                                close();
+                                ask(undefined, 'custom');
+                            }}
+                        >
+                            <span className="text-left text-sm font-bold leading-5 text-second">
+                                <Trans>Ask anything…</Trans>
+                            </span>
+                        </MenuButton>
+                    )}
+                </MenuItem>
+            </MenuGroup>
+        </MoreActionMenu>
+    );
+});

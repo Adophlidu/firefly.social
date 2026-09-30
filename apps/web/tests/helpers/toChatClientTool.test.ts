@@ -1,0 +1,132 @@
+import { AttachmentType, Source } from '@dimensiondev/enums';
+import { toUserClientToolInvocation } from '@dimensiondev/ui/userClientTools';
+import { describe, expect, it } from 'vitest';
+
+import { createDummyPost } from '#/helpers/createDummyPost.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import {
+    canAskChatAboutPost,
+    canAskChatAboutProfile,
+    channelToChatClientTool,
+    postToChatClientTool,
+    profileToChatClientTool,
+} from '#/helpers/toChatClientTool.js';
+import type { Channel, Post, Profile } from '#/providers/types/SocialMedia.js';
+
+function profile(source: Profile['source'], overrides: Partial<Profile> = {}): Profile {
+    return {
+        ...createDummyProfile(source),
+        profileId: '3',
+        handle: 'dwr.eth',
+        displayName: 'Dan Romero',
+        pfp: 'https://example.com/dwr.png',
+        bio: 'Working on Farcaster',
+        followerCount: 500_000,
+        followingCount: 3_000,
+        verified: false,
+        ...overrides,
+    };
+}
+
+function post(overrides: Partial<Post> = {}): Post {
+    const base = createDummyPost(Source.Farcaster, 'gm -- world');
+    return {
+        ...base,
+        postId: '0xabc123',
+        author: profile(Source.Farcaster),
+        timestamp: 1_700_000_000_000,
+        stats: { comments: 3, mirrors: 4, reactions: 5 },
+        metadata: {
+            ...base.metadata,
+            content: {
+                content: 'gm -- world',
+                attachments: [
+                    { type: AttachmentType.Image, uri: 'https://example.com/1.png' },
+                    { type: AttachmentType.Image, uri: 'http://example.com/insecure.png' },
+                    { type: AttachmentType.Audio, uri: 'https://example.com/a.mp3' },
+                ],
+            },
+        },
+        ...overrides,
+    };
+}
+
+const CHANNEL: Channel = {
+    source: Source.Farcaster,
+    id: 'base',
+    name: 'Base',
+    description: 'Onchain summer',
+    imageUrl: 'https://example.com/base.png',
+    url: '',
+    parentUrl: '',
+    followerCount: 100,
+    timestamp: 0,
+};
+
+describe('postToChatClientTool', () => {
+    it('builds a social-post payload the chat accepts', () => {
+        const tool = postToChatClientTool(post());
+        expect(tool).toEqual({
+            name: '@firefly/social-post',
+            payload: {
+                source: 'farcaster',
+                id: '0xabc123',
+                author: { displayName: 'Dan Romero', handle: 'dwr.eth', avatar: 'https://example.com/dwr.png' },
+                text: 'gm -- world',
+                media: [{ url: 'https://example.com/1.png', kind: 'image' }],
+                createdAt: 1_700_000_000_000,
+                stats: { replies: 3, reposts: 4, likes: 5 },
+            },
+        });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+
+    it('uses the Lens slug and truncates long text', () => {
+        const tool = postToChatClientTool(
+            post({ source: Source.Lens, postId: '0x01-0x02', slug: 'abc', author: profile(Source.Lens) }),
+        );
+        expect(tool.payload.id).toBe('abc');
+        const long = postToChatClientTool(post({ metadata: { locale: 'en', content: { content: 'x'.repeat(6000) } } }));
+        expect((long.payload.text as string).length).toBe(4001);
+        expect(toUserClientToolInvocation(long)).not.toBeNull();
+    });
+});
+
+describe('profileToChatClientTool', () => {
+    it('builds a social-profile payload the chat accepts', () => {
+        const tool = profileToChatClientTool(profile(Source.Twitter, { handle: '_foo', verified: true }));
+        expect(tool.payload).toMatchObject({ source: 'twitter', handle: '_foo', verified: true });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+
+    it('falls back to the profile id when there is no handle', () => {
+        const tool = profileToChatClientTool(profile(Source.Farcaster, { handle: '', displayName: '' }));
+        expect(tool.payload).toMatchObject({ handle: '3', displayName: '3' });
+        expect(toUserClientToolInvocation(tool)).not.toBeNull();
+    });
+});
+
+describe('channelToChatClientTool', () => {
+    it('builds a channel-card payload the chat accepts', () => {
+        const tool = channelToChatClientTool(CHANNEL);
+        expect(tool.payload).toEqual({
+            source: 'farcaster',
+            id: 'base',
+            name: 'Base',
+            image: 'https://example.com/base.png',
+            description: 'Onchain summer',
+            followerCount: 100,
+        });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+});
+
+describe('canAskChatAbout*', () => {
+    it('hides restricted content', () => {
+        expect(canAskChatAboutPost(post())).toBe(true);
+        expect(canAskChatAboutPost(post({ isEncrypted: true }))).toBe(false);
+        expect(canAskChatAboutPost(post({ author: profile(Source.Twitter, { protected: true }) }))).toBe(false);
+        expect(canAskChatAboutProfile(profile(Source.Twitter, { protected: true }))).toBe(false);
+        expect(canAskChatAboutProfile(profile(Source.Lens))).toBe(true);
+    });
+});

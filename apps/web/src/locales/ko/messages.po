@@ -1797,6 +1797,9 @@ msgstr "전체"
 msgid "Add another post..."
 msgstr "게시물 추가..."
 
+msgid "Who are the notable members?"
+msgstr "주목할 만한 멤버는 누구인가요?"
+
 #. placeholder {0}: resolveSourcesName( remainingFailures.map((x) => x.source), '/', )
 msgid "Your post failed to send to {0}. Click 'Retry' to attempt posting again."
 msgstr "{0}에 게시하지 못했습니다. '다시 시도'를 클릭하여 다시 게시해 보세요."
@@ -3733,6 +3736,9 @@ msgstr "할 일을 {count}회 업데이트함"
 msgid "Crypto Metadata"
 msgstr "암호화폐 메타데이터"
 
+msgid "Summarize this post"
+msgstr "이 게시물을 요약해 줘"
+
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "체인 {0}"
@@ -4191,6 +4197,12 @@ msgstr "수령자 수 입력"
 msgid "Please enter your 2FA confirmation code"
 msgstr "2FA 확인 코드를 입력하세요"
 
+msgid "What is this channel about?"
+msgstr "이 채널은 어떤 곳인가요?"
+
+msgid "Ask Firefly AI"
+msgstr "Firefly AI에게 묻기"
+
 msgid "Select order book unit"
 msgstr "호가창 단위 선택"
 
@@ -4487,6 +4499,9 @@ msgstr "32강"
 
 msgid "Replies"
 msgstr "답글"
+
+msgid "What are the recent hot topics here?"
+msgstr "최근 인기 주제는 무엇인가요?"
 
 msgid "Comment"
 msgstr "댓글"
@@ -5550,6 +5565,9 @@ msgstr "우승자"
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "어떤 앱이나 사람과도 공유하지 않는 것을 권장합니다."
 
+msgid "Assess the claims and risks"
+msgstr "주장과 위험을 평가해 줘"
+
 msgid "Bookmarked Token"
 msgstr "북마크한 토큰"
 
@@ -5758,6 +5776,9 @@ msgstr "스킬 불러오기"
 msgid "Odd/Even Total Rounds"
 msgstr "총 라운드 홀짝"
 
+msgid "Show their on-chain activity"
+msgstr "온체인 활동을 보여 줘"
+
 msgid "Failed to unhide token. {message}"
 msgstr "토큰 숨김을 해제하지 못했습니다. {message}"
 
@@ -5811,6 +5832,9 @@ msgstr[0] "답글 #개 보기"
 
 msgid "Emoji"
 msgstr "이모지"
+
+msgid "What have they been focused on lately?"
+msgstr "최근에 무엇에 집중하고 있나요?"
 
 msgid "Token ${symbol} could not be found."
 msgstr "토큰 ${symbol}을(를) 찾을 수 없습니다."
@@ -6061,6 +6085,9 @@ msgstr "복구 구문을 가져오지 못했습니다. 다시 시도해 주세�
 
 msgid "Orders canceled."
 msgstr "주문이 취소되었습니다."
+
+msgid "Ask anything…"
+msgstr "무엇이든 물어보세요…"
 
 msgid "Details"
 msgstr "상세"
@@ -6416,6 +6443,9 @@ msgstr "양 팀 억제기 파괴"
 msgid "Contract Address"
 msgstr "컨트랙트 주소"
 
+msgid "Explain the context behind this post"
+msgstr "이 게시물의 배경을 설명해 줘"
+
 msgid "Get Feed"
 msgstr "피드 가져오기"
 
@@ -6578,6 +6608,9 @@ msgstr "계정이 Firefly에 등록되지 않았습니다"
 
 msgid "Removed from bookmarks"
 msgstr "북마크에서 제거됨"
+
+msgid "Who is this?"
+msgstr "이 사람은 누구인가요?"
 
 msgid "Close all"
 msgstr "전체 종료"

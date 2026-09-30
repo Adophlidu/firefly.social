@@ -13,6 +13,10 @@ export function captureShareIconClickEvent(cellType: ShareIconCellType) {
     });
 }
 
+export function captureChatEntryClickEvent(tool: string, preset: string) {
+    return TelemetryProvider.captureEventInSafe(EventId.CHAT_ENTRY_CLICK, { tool, preset });
+}
+
 export function captureDraftClickEvent() {
     return runInSafeAsync(async () => {
         return TelemetryProvider.captureEvent(EventId.COMPOSE_DRAFT_BUTTON_CLICK, {});

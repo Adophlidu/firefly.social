@@ -37,7 +37,9 @@ export function Title({ channel }: TitleProps) {
                 </span>
             </h1>
 
-            <NoSSR>{(channel && reached) || !isMedium ? <ChannelInfoAction channel={channel} /> : null}</NoSSR>
+            <NoSSR>
+                {(channel && reached) || !isMedium ? <ChannelInfoAction channel={channel} showAskChat /> : null}
+            </NoSSR>
         </header>
     );
 }

@@ -80,6 +80,7 @@ export enum EventId {
     // share id
     PAGE_LOAD_SHARE_ID_DETECTED = 'page_load_share_id_detected',
     SHARE_ICON_CLICK = 'share_icon_click',
+    CHAT_ENTRY_CLICK = 'chat_entry_click',
 
     // poll
     CREATE_ORB_POLL_SUCCESS = 'orb_poll_create_success',
@@ -662,6 +663,16 @@ export interface Events extends Record<EventId, Event> {
     [EventId.PAGE_LOAD_SHARE_ID_DETECTED]: {
         type: EventType.Interact;
         parameters: {};
+    };
+    [EventId.CHAT_ENTRY_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+            /** The client tool attached, e.g. `@firefly/social-post`. */
+            tool: string;
+            /** Preset index, or `custom` for "Ask anything". */
+            preset: string;
+        };
     };
     [EventId.SHARE_ICON_CLICK]: {
         type: EventType.Interact;
