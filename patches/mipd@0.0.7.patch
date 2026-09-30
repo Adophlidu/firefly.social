@@ -1,0 +1,30 @@
+diff --git a/dist/cjs/store.js b/dist/cjs/store.js
+index dbdac69cd3445501c1a18041cb07ee7aed325021..a857069dd4ccf128ee0ff2bf936392d832ecc51c 100644
+--- a/dist/cjs/store.js
++++ b/dist/cjs/store.js
+@@ -6,6 +6,10 @@ function createStore() {
+     const listeners = new Set();
+     let providerDetails = [];
+     const request = () => (0, utils_js_1.requestProviders)((providerDetail) => {
++        // Extensions dispatching 'eip6963:announceProvider' without { detail }
++        // produce detail === null (CustomEvent default); ignore them.
++        if (!providerDetail?.info)
++            return;
+         if (providerDetails.some(({ info }) => info.uuid === providerDetail.info.uuid))
+             return;
+         providerDetails = [...providerDetails, providerDetail];
+diff --git a/dist/esm/store.js b/dist/esm/store.js
+index 84807523c13d8fbff44dd60d3e5d1d2ae87d1ae1..5f57699881ecce9258bc1bfcb61340809bc10b2b 100644
+--- a/dist/esm/store.js
++++ b/dist/esm/store.js
+@@ -3,6 +3,10 @@ export function createStore() {
+     const listeners = new Set();
+     let providerDetails = [];
+     const request = () => requestProviders((providerDetail) => {
++        // Extensions dispatching 'eip6963:announceProvider' without { detail }
++        // produce detail === null (CustomEvent default); ignore them.
++        if (!providerDetail?.info)
++            return;
+         if (providerDetails.some(({ info }) => info.uuid === providerDetail.info.uuid))
+             return;
+         providerDetails = [...providerDetails, providerDetail];

@@ -99,6 +99,7 @@ patchedDependencies:
     urlcat@3.1.0: patches/urlcat@3.1.0.patch
     '@bprogress/react@1.2.7': patches/@bprogress__react@1.2.7.patch
     '@safe-global/safe-apps-sdk@9.1.0': patches/@safe-global__safe-apps-sdk@9.1.0.patch
+    mipd@0.0.7: patches/mipd@0.0.7.patch
 
 # Supply-chain hardening: refuse to resolve a package version until it has been
 # published for at least this long (minutes; 10080 = 7 days), so a just-published
