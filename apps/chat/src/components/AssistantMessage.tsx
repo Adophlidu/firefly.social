@@ -19,7 +19,7 @@ interface AssistantMessageProps {
     /** True when this is the latest message, so unanswered HITL cards can still collect a reply. */
     interactive: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
-    onShare: () => void;
+    onShare?: () => void;
     /** Reload is only wired on the latest thread message. */
     onReload?: () => void;
     /** eve's session id, for fetching follow-up suggestions. Null before the first reply names it. */

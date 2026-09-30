@@ -673,7 +673,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         status={status}
                         error={displayError}
                         onRespond={handleRespond}
-                        onShare={handleShareMessage}
+                        onShare={IS_PRODUCTION ? undefined : handleShareMessage}
                         onReload={handleReloadMessage}
                         sessionId={effectiveSessionId}
                         onSendFollowup={isArchived ? undefined : handleSendFollowup}

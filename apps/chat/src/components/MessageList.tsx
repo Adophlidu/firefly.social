@@ -47,7 +47,7 @@ interface MessageListProps {
     /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
     error?: Error;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
-    onShare: () => void;
+    onShare?: () => void;
     onReload: () => void;
     /** eve's session id, threaded down for follow-up suggestions. Null before the first reply names it. */
     sessionId?: string | null;
