@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/web
 
 Total packages: 2107
-Packages with multiple versions: 277
+Packages with multiple versions: 274
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -132,9 +132,6 @@ Packages with Multiple Versions
  @solana/transaction-messages@4.0.0,5.5.1
  @solana/transactions@4.0.0,5.5.1
  @standard-schema/spec@1.0.0,1.1.0
- @tanstack/router-core@1.171.32,1.171.34
- @tanstack/router-generator@1.167.38,1.167.40
- @tanstack/router-plugin@1.168.40,1.168.42
  @tybys/wasm-util@0.10.2,0.10.4
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
@@ -1017,6 +1014,9 @@ Packages with Single Version
  @tanstack/react-start-server@1.167.46
  @tanstack/react-store@0.11.2
  @tanstack/react-virtual@3.14.2
+ @tanstack/router-core@1.171.34
+ @tanstack/router-generator@1.167.40
+ @tanstack/router-plugin@1.168.42
  @tanstack/router-utils@1.162.3
  @tanstack/start-client-core@1.170.34
  @tanstack/start-fn-stubs@1.162.0
