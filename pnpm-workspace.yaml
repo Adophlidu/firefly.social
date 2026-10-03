@@ -131,6 +131,20 @@ minimumReleaseAgeExclude:
     - '@next/third-parties@16.3.0'
     - eslint-config-next@16.3.0
     - next@16.3.0
+    - '@next/bundle-analyzer@16.3.7'
+    - '@next/env@16.3.7'
+    - '@next/eslint-plugin-next@16.3.7'
+    - '@next/swc-darwin-arm64@16.3.7'
+    - '@next/swc-darwin-x64@16.3.7'
+    - '@next/swc-linux-arm64-gnu@16.3.7'
+    - '@next/swc-linux-arm64-musl@16.3.7'
+    - '@next/swc-linux-x64-gnu@16.3.7'
+    - '@next/swc-linux-x64-musl@16.3.7'
+    - '@next/swc-win32-arm64-msvc@16.3.7'
+    - '@next/swc-win32-x64-msvc@16.3.7'
+    - '@next/third-parties@16.3.7'
+    - eslint-config-next@16.3.7
+    - next@16.3.7
     - '@masknet/eslint-plugin@0.5.5'
     - eve@0.52.2
     - '@tanstack/react-router@1.170.41'
