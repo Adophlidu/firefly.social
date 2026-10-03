@@ -1381,7 +1381,7 @@ Packages with Single Version
  dom-accessibility-api@0.5.16
  dom-helpers@5.2.1
  domain-browser@4.22.0
- dompurify@3.4.15
+ dompurify@3.4.16
  dot-case@3.0.4
  dotenv@16.6.1
  dts-resolver@2.1.3
