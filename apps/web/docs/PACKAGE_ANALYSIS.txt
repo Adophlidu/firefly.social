@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/web
 
 Total packages: 2107
-Packages with multiple versions: 300
+Packages with multiple versions: 306
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -20,7 +20,7 @@ Packages with Multiple Versions
  @babel/types@7.29.7,7.29.8,8.0.0-rc.3,8.0.5
 *@dimensiondev/perps-react@1.2.7,1.3.3
  @emnapi/core@1.10.0,1.11.2,1.11.3
- @emnapi/runtime@1.10.0,1.11.2,1.11.3,2.0.0-alpha.3
+ @emnapi/runtime@1.10.0,1.11.2,1.11.3
  @emnapi/wasi-threads@1.2.1,1.2.2,1.2.3
  @esbuild/aix-ppc64@0.25.12,0.27.3,0.28.1,0.28.2
  @esbuild/android-arm@0.25.12,0.27.3,0.28.1,0.28.2
@@ -156,6 +156,12 @@ Packages with Multiple Versions
  @solana/transaction-messages@4.0.0,5.5.1
  @solana/transactions@4.0.0,5.5.1
  @standard-schema/spec@1.0.0,1.1.0
+*@tanstack/react-router@1.170.38,1.170.41
+ @tanstack/react-store@0.11.1,0.11.2
+ @tanstack/router-core@1.171.32,1.171.34
+ @tanstack/router-generator@1.167.38,1.167.40
+ @tanstack/router-plugin@1.168.40,1.168.42
+ @tanstack/store@0.11.1,0.11.2
  @tybys/wasm-util@0.10.2,0.10.3,0.10.4
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
@@ -319,9 +325,9 @@ Packages with Single Version
  @0no-co/graphqlsp@1.16.0
  @acemir/cssom@0.9.31
  @adraffy/ens-normalize@1.11.1
- @ai-sdk/gateway@4.0.51
- @ai-sdk/provider@4.0.7
- @ai-sdk/provider-utils@5.0.27
+ @ai-sdk/gateway@4.0.94
+ @ai-sdk/provider@4.0.18
+ @ai-sdk/provider-utils@5.0.49
  @alloc/quick-lru@5.2.0
  @asamuzakjp/css-color@4.1.2
  @asamuzakjp/dom-selector@6.8.1
@@ -1009,23 +1015,17 @@ Packages with Single Version
 *@tanstack/react-query@5.85.9
 *@tanstack/react-query-next-experimental@5.85.9
 *@tanstack/react-ranger@0.0.5
-*@tanstack/react-router@1.170.38
- @tanstack/react-start@1.168.56
- @tanstack/react-start-client@1.168.36
- @tanstack/react-start-rsc@0.1.55
- @tanstack/react-start-server@1.167.43
- @tanstack/react-store@0.11.1
+ @tanstack/react-start@1.168.60
+ @tanstack/react-start-client@1.168.39
+ @tanstack/react-start-rsc@0.1.59
+ @tanstack/react-start-server@1.167.46
  @tanstack/react-virtual@3.14.2
- @tanstack/router-core@1.171.32
- @tanstack/router-generator@1.167.38
- @tanstack/router-plugin@1.168.40
  @tanstack/router-utils@1.162.3
- @tanstack/start-client-core@1.170.32
+ @tanstack/start-client-core@1.170.34
  @tanstack/start-fn-stubs@1.162.0
- @tanstack/start-plugin-core@1.171.46
- @tanstack/start-server-core@1.169.37
- @tanstack/start-storage-context@1.167.34
- @tanstack/store@0.11.1
+ @tanstack/start-plugin-core@1.171.49
+ @tanstack/start-server-core@1.169.39
+ @tanstack/start-storage-context@1.167.36
  @tanstack/virtual-core@3.17.0
  @tanstack/virtual-file-routes@1.162.0
  @testing-library/dom@10.4.1
@@ -1207,7 +1207,7 @@ Packages with Single Version
  acorn-jsx@5.3.2
  acorn-walk@8.3.5
  agentkeepalive@4.6.0
- ai@7.0.64
+ ai@7.0.116
  ajv-formats@2.1.1
  ajv-keywords@5.1.0
  any-promise@1.3.0
