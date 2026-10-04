@@ -248,6 +248,26 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
         return () => window.removeEventListener('message', listener);
     }, [openMediaViewer, closeMediaViewer, resetMediaViewer, refreshMediaViewer, setMediaViewerEntries]);
 
+    // With cacheComponents, Next keeps a visited /chat alive (React Activity), so
+    // coming back re-shows an iframe that already sent its one-time
+    // `compose-ready` and the handoff is never delivered. Start a fresh blank
+    // chat instead; its own `compose-ready` takes the handoff.
+    const hasShownFrame = useRef(false);
+    useEffect(() => {
+        const startHandoffChat = () => {
+            if (sessionId) return;
+            lastSyncedSessionId.current = undefined;
+            setStreamingSessionId(null);
+            setBlankChatNonce((n) => n + 1);
+            replaceChatUrl('/chat');
+        };
+        if (hasShownFrame.current && useChatHandoffStore.getState().handoff) startHandoffChat();
+        hasShownFrame.current = true;
+        return useChatHandoffStore.subscribe((state, prevState) => {
+            if (state.handoff && state.handoff !== prevState.handoff) startHandoffChat();
+        });
+    }, [sessionId]);
+
     useEffect(() => {
         setStreamingSessionId(null);
     }, [sessionId, blankChatNonce]);
