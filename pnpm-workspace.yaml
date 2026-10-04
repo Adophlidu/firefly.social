@@ -117,6 +117,7 @@ minimumReleaseAgeExclude:
     - '@dimensiondev/*'
     - dompurify@3.4.13
     - hono@4.12.34
+    - hono@4.13.12
     - eve@0.71.0
     - '@next/bundle-analyzer@16.3.0'
     - '@next/env@16.3.0'
