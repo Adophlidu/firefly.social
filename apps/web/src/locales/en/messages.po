@@ -1033,6 +1033,9 @@ msgid_plural "Traded by # people you follow"
 msgstr[0] "Traded by # person you follow"
 msgstr[1] "Traded by # people you follow"
 
+msgid "Failed to accept the invitation."
+msgstr "Failed to accept the invitation."
+
 msgid "Show less"
 msgstr "Show less"
 
@@ -1639,6 +1642,9 @@ msgstr "Honeypot related address found."
 
 msgid "Suspected malicious address."
 msgstr "Suspected malicious address."
+
+msgid "This invitation link is invalid."
+msgstr "This invitation link is invalid."
 
 msgid "Muted {walletHandle}."
 msgstr "Muted {walletHandle}."
@@ -3655,6 +3661,9 @@ msgstr "The contract owner has restrictions on anti whale."
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "Forgot your password? <0>Reset password</0>"
 
+msgid "Accept the invitation to start chatting with Firefly AI."
+msgstr "Accept the invitation to start chatting with Firefly AI."
+
 msgid "Everyone can reply"
 msgstr "Everyone can reply"
 
@@ -3828,6 +3837,9 @@ msgstr "No tokens found"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "Sorry, we are not able to find this token"
+
+msgid "Accept invitation"
+msgstr "Accept invitation"
 
 msgid "Add API key"
 msgstr "Add API key"
@@ -4361,6 +4373,9 @@ msgstr "Repost"
 
 msgid "Address verified on Farcaster"
 msgstr "Address verified on Farcaster"
+
+msgid "Log in to accept"
+msgstr "Log in to accept"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"
@@ -5693,6 +5708,9 @@ msgstr "Contract Overview"
 
 msgid "Halftime"
 msgstr "Halftime"
+
+msgid "You're invited to Firefly Chat"
+msgstr "You're invited to Firefly Chat"
 
 msgid "Your Telegram account is now connected"
 msgstr "Your Telegram account is now connected"

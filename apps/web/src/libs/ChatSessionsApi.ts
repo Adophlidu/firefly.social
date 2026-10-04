@@ -11,7 +11,7 @@ import { FireflyAuthClient } from '@dimensiondev/auth';
 // localStorage session used across every firefly.social/* sub-site on this origin.
 const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
 
-async function getAuthHeaders(): Promise<Record<string, string>> {
+export async function getChatAuthHeaders(): Promise<Record<string, string>> {
     const token = await fireflyAuthClient.getAccessToken();
     return token ? { Authorization: `Bearer ${token}` } : {};
 }
@@ -33,7 +33,7 @@ export interface ChatSessionRow {
 type ApiResult<T> = { ok: true } & T;
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-    const headers = await getAuthHeaders();
+    const headers = await getChatAuthHeaders();
     const response = await fetch(`/api/chat${path}`, {
         ...init,
         headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },

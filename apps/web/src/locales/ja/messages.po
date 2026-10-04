@@ -1027,6 +1027,9 @@ msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
 msgstr[0] "フォロー中のユーザーのうち # 人が取引"
 
+msgid "Failed to accept the invitation."
+msgstr "招待を受け入れられませんでした。"
+
 msgid "Show less"
 msgstr "表示を減らす"
 
@@ -1630,6 +1633,9 @@ msgstr "ハニーポット関連のアドレスが検出されました。"
 
 msgid "Suspected malicious address."
 msgstr "疑わしい悪意のあるアドレスです。"
+
+msgid "This invitation link is invalid."
+msgstr "この招待リンクは無効です。"
 
 msgid "Muted {walletHandle}."
 msgstr "{walletHandle} をミュートしました。"
@@ -3633,6 +3639,9 @@ msgstr "コントラクトオーナーは反クジラに制限を設けていま
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "パスワードをお忘れですか？ <0>パスワードをリセット</0>"
 
+msgid "Accept the invitation to start chatting with Firefly AI."
+msgstr "招待を受け入れて Firefly AI とのチャットを始めましょう。"
+
 msgid "Everyone can reply"
 msgstr "全員が返信可能"
 
@@ -3805,6 +3814,9 @@ msgstr "トークンが見つかりません"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
+
+msgid "Accept invitation"
+msgstr "招待を受け入れる"
 
 msgid "Add API key"
 msgstr "API キーを追加"
@@ -4333,6 +4345,9 @@ msgstr "リポスト"
 
 msgid "Address verified on Farcaster"
 msgstr "Farcaster で認証済みアドレス"
+
+msgid "Log in to accept"
+msgstr "ログインして受け入れる"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"
@@ -5658,6 +5673,9 @@ msgstr "コントラクト概要"
 
 msgid "Halftime"
 msgstr "ハーフタイム"
+
+msgid "You're invited to Firefly Chat"
+msgstr "Firefly Chat に招待されました"
 
 msgid "Your Telegram account is now connected"
 msgstr "あなたの Telegram アカウントが接続されました"

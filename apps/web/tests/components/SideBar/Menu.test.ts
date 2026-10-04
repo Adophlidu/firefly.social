@@ -5,6 +5,7 @@ import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { Menu } from '#/components/SideBar/Menu.js';
 import { CHAT_WHITELIST_UID_SET } from '#/constants/chatWhitelist.js';
@@ -23,6 +24,10 @@ const { menuState } = vi.hoisted(() => ({
 const ACCOUNT_MENUS = ['Notifications', 'Bookmarks', 'Profile'];
 const WHITELISTED_UID = CHAT_WHITELIST_UID_SET.values().next().value as string;
 
+function renderMenu() {
+    return render(createElement(Menu), { wrapper: createQueryClientWrapper() });
+}
+
 function accountMenuItems() {
     return ACCOUNT_MENUS.map((name) => screen.getByText(name).closest('li'));
 }
@@ -38,6 +43,10 @@ vi.mock('@dimensiondev/assets/setting.selected.svg', () => ({ default: () => nul
 vi.mock('@dimensiondev/assets/setting.svg', () => ({ default: () => null }));
 
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
+
+vi.mock('#/libs/ChatAccessApi.js', () => ({
+    getChatAccess: vi.fn(async () => ({ whitelisted: false, invitePath: null })),
+}));
 
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
     useIsLarge: () => true,
@@ -167,7 +176,7 @@ afterEach(() => {
 
 describe('Menu', () => {
     test('drops notifications, bookmarks, chat, and profile once the user is known to be logged out', () => {
-        render(createElement(Menu));
+        renderMenu();
 
         expect(screen.queryByText('Notifications')).toBeNull();
         expect(screen.queryByText('Bookmarks')).toBeNull();
@@ -180,7 +189,7 @@ describe('Menu', () => {
     test('shows notifications, bookmarks, and profile after a social login', () => {
         menuState.isLogin = true;
 
-        render(createElement(Menu));
+        renderMenu();
 
         expect(screen.queryByText('Chat')).toBeNull();
         expect(sessionOnlyAttributes()).toEqual([null, null, null]);
@@ -189,7 +198,7 @@ describe('Menu', () => {
     test('shows notifications, bookmarks, and profile after a Firefly login', () => {
         menuState.isLoginFirefly = true;
 
-        render(createElement(Menu));
+        renderMenu();
 
         expect(screen.queryByText('Chat')).toBeNull();
         expect(sessionOnlyAttributes()).toEqual([null, null, null]);
@@ -199,7 +208,7 @@ describe('Menu', () => {
         menuState.isLoginFirefly = true;
         menuState.fireflyUID = WHITELISTED_UID;
 
-        render(createElement(Menu));
+        renderMenu();
 
         expect(screen.getByText('Chat').closest('li')?.getAttribute('data-session-only')).toBeNull();
     });
@@ -208,7 +217,7 @@ describe('Menu', () => {
         menuState.isLoginFirefly = true;
         menuState.isProduction = false;
 
-        render(createElement(Menu));
+        renderMenu();
 
         expect(screen.getByText('Chat')).toBeTruthy();
     });
@@ -216,7 +225,7 @@ describe('Menu', () => {
     test('reserves the account menus until the persisted profiles are ready', () => {
         menuState.profilesReady = false;
 
-        render(createElement(Menu));
+        renderMenu();
 
         expect(sessionOnlyAttributes()).toEqual(['', '', '']);
     });
@@ -224,7 +233,7 @@ describe('Menu', () => {
     test('keeps the reserved account menus inert so a stale session hint exposes no live links', () => {
         menuState.profilesReady = false;
 
-        render(createElement(Menu));
+        renderMenu();
 
         for (const item of accountMenuItems()) {
             expect(item?.className.split(' ')).toContain('pointer-events-none');
@@ -235,7 +244,7 @@ describe('Menu', () => {
     test('makes the account menus interactive once the session has resolved', () => {
         menuState.isLogin = true;
 
-        render(createElement(Menu));
+        renderMenu();
 
         for (const item of accountMenuItems()) {
             expect(item?.className.split(' ')).not.toContain('pointer-events-none');

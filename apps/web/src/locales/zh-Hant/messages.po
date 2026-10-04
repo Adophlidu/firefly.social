@@ -1027,6 +1027,9 @@ msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
 msgstr[0] "你關注的人中有 # 人交易過"
 
+msgid "Failed to accept the invitation."
+msgstr "接受邀請失敗。"
+
 msgid "Show less"
 msgstr "折疊"
 
@@ -1630,6 +1633,9 @@ msgstr "發現詐騙相關地址。"
 
 msgid "Suspected malicious address."
 msgstr "疑似惡意地址"
+
+msgid "This invitation link is invalid."
+msgstr "此邀請連結無效。"
 
 msgid "Muted {walletHandle}."
 msgstr "已隱藏 {walletHandle}。"
@@ -3633,6 +3639,9 @@ msgstr "合約持有者設有反巨鯨機制。"
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "忘記密碼？<0>重設密碼</0>"
 
+msgid "Accept the invitation to start chatting with Firefly AI."
+msgstr "接受邀請，開始與 Firefly AI 聊天。"
+
 msgid "Everyone can reply"
 msgstr "所有人皆可留言"
 
@@ -3805,6 +3814,9 @@ msgstr "未發現代幣"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "抱歉，找不到此代幣"
+
+msgid "Accept invitation"
+msgstr "接受邀請"
 
 msgid "Add API key"
 msgstr "新增 API 金鑰"
@@ -4333,6 +4345,9 @@ msgstr "轉發"
 
 msgid "Address verified on Farcaster"
 msgstr "地址已在 Farcaster 驗證"
+
+msgid "Log in to accept"
+msgstr "登入後接受"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"
@@ -5658,6 +5673,9 @@ msgstr "合約介紹"
 
 msgid "Halftime"
 msgstr "中場"
+
+msgid "You're invited to Firefly Chat"
+msgstr "你受邀使用 Firefly Chat"
 
 msgid "Your Telegram account is now connected"
 msgstr "您的 Telegram 帳戶已綁定"

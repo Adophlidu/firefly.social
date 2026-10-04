@@ -5,6 +5,7 @@ import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
+import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
 import { CHAT_WHITELIST_UID_SET } from '#/constants/chatWhitelist.js';
@@ -54,12 +55,17 @@ vi.mock('#/components/MoreActionMenu.js', () => ({
 
 vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureChatEntryClickEvent: vi.fn() }));
 
+vi.mock('#/libs/ChatAccessApi.js', () => ({
+    getChatAccess: vi.fn(async () => ({ whitelisted: false, invitePath: null })),
+}));
+
 function renderButton() {
     return render(
         createElement(AskChatButton, {
             kind: 'post',
             getTool: () => ({ name: '@firefly/social-post', payload: {} }),
         }),
+        { wrapper: createQueryClientWrapper() },
     );
 }
 

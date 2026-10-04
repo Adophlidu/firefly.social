@@ -1034,6 +1034,9 @@ msgid_plural "Traded by # people you follow"
 msgstr[0] "Operado por # persona que sigues"
 msgstr[1] "Operado por # personas que sigues"
 
+msgid "Failed to accept the invitation."
+msgstr "No se pudo aceptar la invitación."
+
 msgid "Show less"
 msgstr "Mostrar menos"
 
@@ -1640,6 +1643,9 @@ msgstr "Dirección relacionada con honeypot encontrada."
 
 msgid "Suspected malicious address."
 msgstr "Dirección posiblemente maliciosa."
+
+msgid "This invitation link is invalid."
+msgstr "Este enlace de invitación no es válido."
 
 msgid "Muted {walletHandle}."
 msgstr "Silenciado {walletHandle}."
@@ -3656,6 +3662,9 @@ msgstr "El propietario del contrato tiene restricciones sobre medidas anti-balle
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "¿Olvidaste tu contraseña? <0>Restablecer contraseña</0>"
 
+msgid "Accept the invitation to start chatting with Firefly AI."
+msgstr "Acepta la invitación para empezar a chatear con Firefly AI."
+
 msgid "Everyone can reply"
 msgstr "Todos pueden responder"
 
@@ -3829,6 +3838,9 @@ msgstr "No se encontraron tokens"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "Lo sentimos, no podemos encontrar este token"
+
+msgid "Accept invitation"
+msgstr "Aceptar invitación"
 
 msgid "Add API key"
 msgstr "Añadir clave de API"
@@ -4362,6 +4374,9 @@ msgstr "Republicar"
 
 msgid "Address verified on Farcaster"
 msgstr "Dirección verificada en Farcaster"
+
+msgid "Log in to accept"
+msgstr "Inicia sesión para aceptar"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"
@@ -5694,6 +5709,9 @@ msgstr "Descripción del contrato"
 
 msgid "Halftime"
 msgstr "Descanso"
+
+msgid "You're invited to Firefly Chat"
+msgstr "Te han invitado a Firefly Chat"
 
 msgid "Your Telegram account is now connected"
 msgstr "Tu cuenta de Telegram ahora está conectada"

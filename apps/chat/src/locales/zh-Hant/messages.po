@@ -196,6 +196,9 @@ msgstr "移除圖片"
 msgid "Made with AI"
 msgstr "AI 創作"
 
+msgid "Invite link copied."
+msgstr "邀請連結已複製。"
+
 msgid "Retry"
 msgstr "重試"
 
@@ -1181,6 +1184,9 @@ msgstr "授權對象"
 
 msgid "Followers"
 msgstr "追蹤者"
+
+msgid "Copy invite link"
+msgstr "複製邀請連結"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."

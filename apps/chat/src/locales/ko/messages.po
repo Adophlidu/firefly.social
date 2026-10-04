@@ -196,6 +196,9 @@ msgstr "이미지 제거"
 msgid "Made with AI"
 msgstr "AI로 제작됨"
 
+msgid "Invite link copied."
+msgstr "초대 링크가 복사되었습니다."
+
 msgid "Retry"
 msgstr "다시 시도"
 
@@ -1181,6 +1184,9 @@ msgstr "지출자"
 
 msgid "Followers"
 msgstr "팔로워"
+
+msgid "Copy invite link"
+msgstr "초대 링크 복사"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."

@@ -197,6 +197,9 @@ msgstr "Remove image"
 msgid "Made with AI"
 msgstr "Made with AI"
 
+msgid "Invite link copied."
+msgstr "Invite link copied."
+
 msgid "Retry"
 msgstr "Retry"
 
@@ -1191,6 +1194,9 @@ msgstr "Spender"
 
 msgid "Followers"
 msgstr "Followers"
+
+msgid "Copy invite link"
+msgstr "Copy invite link"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
