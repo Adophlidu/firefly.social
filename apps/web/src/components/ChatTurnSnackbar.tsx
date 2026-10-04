@@ -1,12 +1,11 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import FireflyLogo from '@dimensiondev/assets/firefly.logo.svg';
 import { ChatNotificationCard } from '@dimensiondev/ui/ChatNotificationCard';
 import { useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
-
-import { Image } from '#/components/Image.js';
 
 interface ChatTurnSnackbarProps {
     id: string;
@@ -31,16 +30,7 @@ export const ChatTurnSnackbar = memo(function ChatTurnSnackbar({ id, sessionId, 
             title={title}
             body={body}
             dismissLabel={t`Close`}
-            icon={
-                <Image
-                    src="/image/simple-firefly-logo.png"
-                    alt=""
-                    width={28}
-                    height={28}
-                    fallback="avatar"
-                    className="size-7 rounded-lg"
-                />
-            }
+            icon={<FireflyLogo width={28} height={28} />}
             onOpen={() => {
                 router.push(`/chat/${sessionId}`);
                 closeSnackbar(id);
