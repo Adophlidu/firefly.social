@@ -33,7 +33,7 @@
         "@headlessui/react": "^2.2.10",
         "@heroicons/react": "^2.2.0",
         "@tippyjs/react": "^4.2.6",
-        "eve": "^0.52.5",
+        "eve": "^0.71.0",
         "highlight.js": "^11.11.1",
         "micromark-core-commonmark": "^2.0.4",
         "micromark-util-character": "^2.1.1",

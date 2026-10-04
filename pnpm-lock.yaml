@@ -390,8 +390,8 @@ importers:
         specifier: ^4.2.6
         version: 4.2.6(patch_hash=a81f16c8d33cafa3f16deff3a84c0e4a34992a29f83223c18149cd65f2d4270a)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       eve:
-        specifier: ^0.52.5
-        version: 0.52.5(@opentelemetry/api@1.9.1)(ai@7.0.116(zod@4.6.5))
+        specifier: ^0.71.0
+        version: 0.71.0(@opentelemetry/api@1.9.1)(ai@7.0.116(zod@4.6.5))
       highlight.js:
         specifier: ^11.11.1
         version: 11.12.0
@@ -11006,14 +11006,15 @@ packages:
     resolution: {integrity: sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==}
     engines: {node: '>=0.10.0'}
 
-  eve@0.52.5:
-    resolution: {integrity: sha512-MuzBnkI0c6Xbi4gIELCLr7wRSlgEQ1y8r1boSmt8NOZXOmFR8egNs0PIqaO8wwomiRoL9iLpUV/3P6ywg5MEXg==}
+  eve@0.71.0:
+    resolution: {integrity: sha512-BQn1TBB8booio8tAnKRqxLEJPorHqWwD8DMXFUV4Cbk2TF9XCqqlFpasjxURHoW58G/rq5S6sx2LafpfAmAGVQ==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
       '@opentelemetry/api': ^1.0.0
-      ai: ^7.0.82
+      ai: ^7.0.105
       braintrust: ^3.0.0
+      chat: ^4.41.0
       dd-trace: ^6.13.0
       just-bash: ^3.1.0
       microsandbox: ^0.5.0
@@ -11021,6 +11022,8 @@ packages:
       '@opentelemetry/api':
         optional: true
       braintrust:
+        optional: true
+      chat:
         optional: true
       dd-trace:
         optional: true
@@ -25760,7 +25763,7 @@ snapshots:
 
   esutils@2.0.3: {}
 
-  eve@0.52.5(@opentelemetry/api@1.9.1)(ai@7.0.116(zod@4.6.5)):
+  eve@0.71.0(@opentelemetry/api@1.9.1)(ai@7.0.116(zod@4.6.5)):
     dependencies:
       ai: 7.0.116(zod@4.6.5)
       nitro: 3.0.260903-beta
@@ -30858,7 +30861,7 @@ time:
   eslint-plugin-unicorn@62.0.0: '2025-10-26T06:56:45.475Z'
   eslint-plugin-unused-imports@4.4.1: '2026-02-09T09:00:08.682Z'
   eslint@9.39.5: '2026-07-10T20:41:47.507Z'
-  eve@0.52.5: '2026-09-10T02:14:57.967Z'
+  eve@0.71.0: '2026-10-03T17:59:20.793Z'
   fflate@0.7.5: '2026-07-20T16:20:32.994Z'
   firebase@11.10.0: '2025-06-30T16:49:30.491Z'
   foxact@0.2.55: '2026-03-13T09:08:42.556Z'

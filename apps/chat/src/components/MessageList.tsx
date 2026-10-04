@@ -321,10 +321,10 @@ export const MessageList = memo(function MessageList({
                                     message={message}
                                     events={events}
                                     thread={messages}
-                                    // HITL parks by emitting `turn.completed` (message status
-                                    // becomes `complete`) while the tool stays
-                                    // `approval-requested`. Gating on status would hide the
-                                    // options of a question that is still waiting for a reply.
+                                    // HITL keeps the turn open (`turn.waiting`) while the tool
+                                    // stays `approval-requested`, and a reload can show it either
+                                    // way. Gating on status would hide the options of a question
+                                    // that is still waiting for a reply.
                                     interactive={isLatest}
                                     onRespond={onRespond}
                                     onShare={onShare}

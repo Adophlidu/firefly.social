@@ -1432,7 +1432,7 @@ Packages with Single Version
  esrecurse@4.3.0
  estree-util-is-identifier-name@3.0.0
  esutils@2.0.3
- eve@0.52.5
+ eve@0.71.0
  event-target-bus@1.0.0
  events@3.3.0
  eventsource-parser@3.1.1

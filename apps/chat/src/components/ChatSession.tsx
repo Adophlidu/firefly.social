@@ -24,7 +24,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, parseInputResponses } from 'eve/client';
-import { useEveAgent } from 'eve/react';
+import { openConversationInputs, useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -70,6 +70,7 @@ import {
     getChatModelOptions,
     parseChatModelId,
 } from '#/lib/models.js';
+import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 
@@ -242,11 +243,36 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const messages = agent.data.messages;
     const streamEvents = agent.events;
     const lastMessage = messages.at(-1);
-    const isBusy = isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
+    // An approval, a question or a sign-in keeps its turn open (`turn.waiting`)
+    // rather than ending it, so the store reads as streaming until the person
+    // acts. The composer stays usable then: typing is how a question is
+    // answered, and a message that matches no option cancels a pending approval
+    // and reaches the model instead — the server routes it either way.
+    const conversation = agent.conversation;
+    const activeTurnId = conversation.activeTurnId;
+    const waitingInputs =
+        activeTurnId !== undefined && conversation.turns[activeTurnId]?.waiting === true
+            ? openConversationInputs(conversation).filter((input) => input.turnId === activeTurnId)
+            : [];
+    const isWaitingOnInput = waitingInputs.length > 0;
+    // The one question the turn is holding on, if that is what it holds on.
+    // Text typed into the composer then is that question's answer, and has to
+    // go out as one: sent as a message, the server consumes it as the answer
+    // and never echoes it back, so the optimistic bubble would wait forever.
+    const pendingQuestion =
+        waitingInputs.length === 1 && waitingInputs[0]?.request.kind === 'question'
+            ? waitingInputs[0].request
+            : undefined;
+    const isBusy =
+        !isWaitingOnInput && isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
     const status = isResuming ? 'streaming' : agent.status;
     const streamingSessionId = isBusy ? effectiveSessionId : null;
     const isBusyRef = useRef(isBusy);
     isBusyRef.current = isBusy;
+    const isWaitingOnInputRef = useRef(isWaitingOnInput);
+    isWaitingOnInputRef.current = isWaitingOnInput;
+    const pendingQuestionRef = useRef(pendingQuestion);
+    pendingQuestionRef.current = pendingQuestion;
 
     const lastAssistantMessage = useMemo(
         () => [...messages].reverse().find((message) => message.role === 'assistant'),
@@ -396,7 +422,13 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     : null,
             );
             const payload = images.length ? buildImageUserContent(text, images) : text;
-            void send(payload).catch(() => {
+            // Queue, not steer: a follow-up waits for the running turn instead
+            // of being folded into it. The local send queue already holds
+            // messages until the turn settles; this keeps a send that races the
+            // end of a turn from steering it. A turn waiting on the person is
+            // the exception — the hook accepts only steer while a turn is open,
+            // and the server answers the question or drops the approval with it.
+            void send(payload, { turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue' }).catch(() => {
                 outgoingRef.current = false;
                 isBusyRef.current = false;
                 setPendingOptimisticUserTurn(null);
@@ -435,6 +467,12 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     };
 
     const handleSend = () => {
+        const answer = pendingQuestionRef.current && answerFromComposer(pendingQuestionRef.current, value.trim());
+        if (answer && attachmentsRef.current.length === 0) {
+            clearComposerDraft();
+            handleRespond(answer);
+            return;
+        }
         const message = composeUserMessageText(contextCard, value.trim());
         const images = attachmentsRef.current;
         if (!hasDraftContent(message, images)) return;
