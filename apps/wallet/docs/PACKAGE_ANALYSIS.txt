@@ -3,8 +3,8 @@ Package Analysis
 
 Application: apps/wallet
 
-Total packages: 2107
-Packages with multiple versions: 284
+Total packages: 2108
+Packages with multiple versions: 285
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -238,6 +238,7 @@ Packages with Multiple Versions
  locate-path@5.0.0,6.0.0
  lru-cache@11.5.1,5.1.1,6.0.0
  mdn-data@2.0.14,2.0.28,2.27.1
+ micromark-factory-space@2.0.1,2.1.0
  mime-db@1.52.0,1.54.0
  minimatch@10.2.6,3.1.5,5.1.9
  neverthrow@6.2.2,8.2.0
@@ -1686,7 +1687,7 @@ Packages with Single Version
  merge-stream@2.0.0
  merge2@1.4.1
  micromark@4.0.2
- micromark-core-commonmark@2.0.3
+ micromark-core-commonmark@2.0.4
  micromark-extension-gfm@3.0.0
  micromark-extension-gfm-autolink-literal@2.1.0
  micromark-extension-gfm-footnote@2.1.0
@@ -1696,7 +1697,6 @@ Packages with Single Version
  micromark-extension-gfm-task-list-item@2.1.0
  micromark-factory-destination@2.0.1
  micromark-factory-label@2.0.1
- micromark-factory-space@2.0.1
  micromark-factory-title@2.0.1
  micromark-factory-whitespace@2.0.1
  micromark-util-character@2.1.1
@@ -1705,6 +1705,7 @@ Packages with Single Version
  micromark-util-combine-extensions@2.0.1
  micromark-util-decode-numeric-character-reference@2.0.2
  micromark-util-decode-string@2.0.1
+ micromark-util-edit-map@1.0.0
  micromark-util-encode@2.0.1
  micromark-util-html-tag-name@2.0.1
  micromark-util-normalize-identifier@2.0.1

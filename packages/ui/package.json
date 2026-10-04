@@ -195,7 +195,7 @@
         "highlight.js": "^11.11.1",
         "hls.js": "^1.6.19",
         "lodash-es": "^4.17.23",
-        "micromark-core-commonmark": "^2.0.3",
+        "micromark-core-commonmark": "^2.0.4",
         "micromark-util-character": "^2.1.1",
         "micromark-util-classify-character": "^2.0.1",
         "micromark-util-symbol": "^2.0.1",
