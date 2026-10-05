@@ -382,9 +382,6 @@ msgstr "추천 답변"
 msgid "Connect to {sourceName}"
 msgstr "{sourceName}에 연결"
 
-msgid "Conversation cleared."
-msgstr "대화가 지워졌습니다."
-
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 

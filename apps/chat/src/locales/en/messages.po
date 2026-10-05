@@ -383,9 +383,6 @@ msgstr "Suggested answers"
 msgid "Connect to {sourceName}"
 msgstr "Connect to {sourceName}"
 
-msgid "Conversation cleared."
-msgstr "Conversation cleared."
-
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 

@@ -382,9 +382,6 @@ msgstr "建議回答"
 msgid "Connect to {sourceName}"
 msgstr "連接到 {sourceName}"
 
-msgid "Conversation cleared."
-msgstr "對話已清除。"
-
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 

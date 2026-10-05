@@ -720,7 +720,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             }
 
             clearSendQueue();
-            setToast({ type: 'success', message: t`Conversation cleared.` });
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Clear failed.` });
         }

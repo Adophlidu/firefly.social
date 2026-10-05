@@ -382,9 +382,6 @@ msgstr "おすすめの回答"
 msgid "Connect to {sourceName}"
 msgstr "{sourceName} に接続"
 
-msgid "Conversation cleared."
-msgstr "会話を消去しました。"
-
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
