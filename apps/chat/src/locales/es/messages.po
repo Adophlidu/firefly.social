@@ -198,9 +198,6 @@ msgstr "Eliminar imagen"
 msgid "Made with AI"
 msgstr "Hecho con IA"
 
-msgid "Invite link copied."
-msgstr "Enlace de invitación copiado."
-
 msgid "Retry"
 msgstr "Reintentar"
 

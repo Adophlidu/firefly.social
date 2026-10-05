@@ -19,6 +19,7 @@ import {
     ArchiveBoxIcon,
     ArrowDownIcon,
     ArrowUpTrayIcon,
+    CheckIcon,
     ClockIcon,
     PencilSquareIcon,
     UserPlusIcon,
@@ -102,6 +103,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     ];
     const [embedded, setEmbedded] = useState(false);
     const [inviteUrl, setInviteUrl] = useState<string | null>(null);
+    const [inviteCopied, setInviteCopied] = useState(false);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ImageAttachmentDraft[]>([]);
@@ -148,6 +150,12 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         const timer = setTimeout(() => setToast(null), TOAST_DURATION_MS);
         return () => clearTimeout(timer);
     }, [toast]);
+
+    useEffect(() => {
+        if (!inviteCopied) return;
+        const timer = setTimeout(() => setInviteCopied(false), 1000);
+        return () => clearTimeout(timer);
+    }, [inviteCopied]);
 
     useEffect(
         () => () => {
@@ -608,7 +616,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         if (!inviteUrl) return;
         try {
             await navigator.clipboard.writeText(inviteUrl);
-            setToast({ type: 'success', message: t`Invite link copied.` });
+            setInviteCopied(true);
         } catch {
             setToast({ type: 'error', message: t`Could not copy the link.` });
         }
@@ -762,7 +770,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                 className="rounded p-1 text-main hover:bg-lightBg"
                                 onClick={() => void handleCopyInviteLink()}
                             >
-                                <UserPlusIcon width={20} height={20} />
+                                {inviteCopied ? (
+                                    <CheckIcon width={20} height={20} />
+                                ) : (
+                                    <UserPlusIcon width={20} height={20} />
+                                )}
                             </button>
                         </Tooltip>
                     ) : null}

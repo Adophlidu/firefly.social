@@ -196,9 +196,6 @@ msgstr "이미지 제거"
 msgid "Made with AI"
 msgstr "AI로 제작됨"
 
-msgid "Invite link copied."
-msgstr "초대 링크가 복사되었습니다."
-
 msgid "Retry"
 msgstr "다시 시도"
 

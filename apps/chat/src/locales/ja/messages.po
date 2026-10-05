@@ -196,9 +196,6 @@ msgstr "画像を削除"
 msgid "Made with AI"
 msgstr "AIで作成"
 
-msgid "Invite link copied."
-msgstr "招待リンクをコピーしました。"
-
 msgid "Retry"
 msgstr "再試行"
 

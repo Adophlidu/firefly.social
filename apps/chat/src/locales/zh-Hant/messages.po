@@ -196,9 +196,6 @@ msgstr "移除圖片"
 msgid "Made with AI"
 msgstr "AI 創作"
 
-msgid "Invite link copied."
-msgstr "邀請連結已複製。"
-
 msgid "Retry"
 msgstr "重試"
 

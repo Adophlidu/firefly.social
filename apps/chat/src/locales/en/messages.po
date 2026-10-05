@@ -197,9 +197,6 @@ msgstr "Remove image"
 msgid "Made with AI"
 msgstr "Made with AI"
 
-msgid "Invite link copied."
-msgstr "Invite link copied."
-
 msgid "Retry"
 msgstr "Retry"
 
