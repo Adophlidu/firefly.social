@@ -156,7 +156,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                             <button
                                 type="button"
                                 aria-label={session.isPinned ? t`Unpin` : t`Pin`}
-                                className="hover:bg-line shrink-0 rounded-full p-1"
+                                className="hover:bg-line flex size-7 shrink-0 items-center justify-center rounded-full"
                                 onClick={(event) => {
                                     event.stopPropagation();
                                     setMenuOpen(false);
@@ -171,9 +171,12 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                             type="button"
                             aria-label={t`Session options`}
                             aria-expanded={menuOpen}
-                            className={classNames('hover:bg-line shrink-0 rounded-full p-1', {
-                                'bg-line': menuOpen,
-                            })}
+                            className={classNames(
+                                'hover:bg-line flex size-7 shrink-0 items-center justify-center rounded-full',
+                                {
+                                    'bg-line': menuOpen,
+                                },
+                            )}
                             onClick={(event) => {
                                 event.stopPropagation();
                                 setMenuOpen((current) => !current);

@@ -38,7 +38,8 @@ export function locateQuote(texts: readonly string[], quote: string): QuoteSpan 
 /** The quoted text in the nearest assistant reply above `userMessage`. */
 export function findQuoteSourceRange(userMessage: Element, container: Element, quote: string): Range | null {
     const replies = Array.from(container.querySelectorAll(`[${ASSISTANT_MESSAGE_ATTRIBUTE}]`))
-        .filter((reply) => reply.compareDocumentPosition(userMessage) & Node.DOCUMENT_POSITION_FOLLOWING)
+        // Messages never nest, so the position is exactly FOLLOWING or PRECEDING.
+        .filter((reply) => reply.compareDocumentPosition(userMessage) === Node.DOCUMENT_POSITION_FOLLOWING)
         .reverse();
 
     for (const reply of replies) {
