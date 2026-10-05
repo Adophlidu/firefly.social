@@ -95,6 +95,9 @@ msgstr "Couldn’t load this trader"
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
 
+msgid "This conversation is from Telegram. Continue it in Telegram."
+msgstr "This conversation is from Telegram. Continue it in Telegram."
+
 msgid "Dismiss"
 msgstr "Dismiss"
 

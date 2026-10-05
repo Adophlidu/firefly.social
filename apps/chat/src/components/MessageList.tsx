@@ -64,6 +64,8 @@ interface MessageListProps {
     onFollowingChange?: (following: boolean) => void;
     /** Quotes text selected in an assistant reply into the composer; omit to turn it off (e.g. an archived thread). */
     onAskSelection?: (text: string) => void;
+    /** Hides regenerate and pending question/approval controls (e.g. a Telegram thread). */
+    readOnly?: boolean;
     className?: string;
     ref?: Ref<MessageListHandle>;
 }
@@ -81,6 +83,7 @@ export const MessageList = memo(function MessageList({
     onBindCredential,
     onFollowingChange,
     onAskSelection,
+    readOnly = false,
     className,
     ref,
 }: MessageListProps) {
@@ -375,10 +378,10 @@ export const MessageList = memo(function MessageList({
                                         // stays `approval-requested`, and a reload can show it either
                                         // way. Gating on status would hide the options of a question
                                         // that is still waiting for a reply.
-                                        interactive={isLatest}
+                                        interactive={isLatest && !readOnly}
                                         onRespond={onRespond}
                                         onShare={onShare}
-                                        onReload={isLatest ? onReload : undefined}
+                                        onReload={isLatest && !readOnly ? onReload : undefined}
                                         sessionId={sessionId}
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}

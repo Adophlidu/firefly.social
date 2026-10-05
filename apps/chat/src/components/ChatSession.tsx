@@ -21,6 +21,7 @@ import {
     ArrowUpTrayIcon,
     CheckIcon,
     ClockIcon,
+    PaperAirplaneIcon,
     PencilSquareIcon,
     UserPlusIcon,
 } from '@heroicons/react/24/outline';
@@ -84,6 +85,7 @@ import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { getRegenerateTurn } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
+import { isTelegramSession } from '#/lib/sessionChannel.js';
 
 const TOAST_DURATION_MS = 4000;
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
@@ -130,6 +132,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // never gets.
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
     const [isArchived, setIsArchived] = useState(initialData?.session.isArchived ?? false);
+    const isTelegram = isTelegramSession(initialData?.session);
+    const isReadOnly = isArchived || isTelegram;
     // A `/clear` whose `context.cleared` has not reached the store yet: hide
     // the turns it dropped and show the command in their place.
     const [localClear, setLocalClear] = useState<{ hiddenIds: ReadonlySet<string>; message: EveMessage } | null>(null);
@@ -870,10 +874,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         onShare={IS_PRODUCTION ? undefined : handleShareMessage}
                         onReload={handleReloadMessage}
                         sessionId={effectiveSessionId}
-                        onSendFollowup={isArchived ? undefined : handleSendFollowup}
+                        onSendFollowup={isReadOnly ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
                         onFollowingChange={setIsFollowingBottom}
-                        onAskSelection={isArchived ? undefined : handleAskSelection}
+                        onAskSelection={isReadOnly ? undefined : handleAskSelection}
+                        readOnly={isTelegram}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}
@@ -886,7 +891,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     })}
                 >
                     {hasMessages ? (
-                        !isArchived && !isFollowingBottom ? (
+                        !isReadOnly && !isFollowingBottom ? (
                             <Tooltip content={t`Scroll to bottom`} placement="top">
                                 <button
                                     type="button"
@@ -910,12 +915,23 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
                         </p>
                     ) : null}
-                    {hasMessages && isArchived ? (
+                    {hasMessages && isReadOnly ? (
                         <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-secondaryLine bg-lightBg px-5 py-6 text-center">
-                            <ArchiveBoxIcon width={20} height={20} className="text-second" />
-                            <p className="text-sm text-second">
-                                <Trans>This conversation is archived.</Trans>
-                            </p>
+                            {isArchived ? (
+                                <>
+                                    <ArchiveBoxIcon width={20} height={20} className="text-second" />
+                                    <p className="text-sm text-second">
+                                        <Trans>This conversation is archived.</Trans>
+                                    </p>
+                                </>
+                            ) : (
+                                <>
+                                    <PaperAirplaneIcon width={20} height={20} className="text-second" />
+                                    <p className="text-sm text-second">
+                                        <Trans>This conversation is from Telegram. Continue it in Telegram.</Trans>
+                                    </p>
+                                </>
+                            )}
                         </div>
                     ) : (
                         composer

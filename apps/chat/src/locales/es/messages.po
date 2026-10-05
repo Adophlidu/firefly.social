@@ -96,6 +96,9 @@ msgstr "No se pudo cargar este trader"
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
+msgid "This conversation is from Telegram. Continue it in Telegram."
+msgstr "Esta conversación viene de Telegram. Continúala en Telegram."
+
 msgid "Dismiss"
 msgstr "Descartar"
 

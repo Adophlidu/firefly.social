@@ -95,6 +95,9 @@ msgstr "无法加载此交易者"
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
 
+msgid "This conversation is from Telegram. Continue it in Telegram."
+msgstr "此对话来自 Telegram，请在 Telegram 中继续。"
+
 msgid "Dismiss"
 msgstr "关闭"
 

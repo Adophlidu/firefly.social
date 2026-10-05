@@ -1,6 +1,7 @@
 'use client';
 
 import PinnedIcon from '@dimensiondev/assets/pinned.svg';
+import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -13,6 +14,8 @@ import { memo, useEffect, useRef, useState } from 'react';
 
 export interface ChatHistorySession {
     sessionId: string;
+    /** Where the thread came from; `"telegram"` gets a badge, anything else is this app. */
+    channel?: string | null;
     title: string | null;
     isPinned: boolean;
     pinnedAt: string | null;
@@ -122,6 +125,9 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                     onSelect(session.sessionId);
                 }}
             >
+                {session.channel === 'telegram' ? (
+                    <TelegramIcon width={16} height={16} className="shrink-0" role="img" aria-label="Telegram" />
+                ) : null}
                 <span className="text-main h-5 min-w-0 flex-1 truncate text-sm leading-5">{displayTitle}</span>
                 <div className="grid shrink-0 grid-cols-1 grid-rows-1 items-center justify-items-end">
                     <span

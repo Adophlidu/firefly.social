@@ -19,6 +19,14 @@ const INITIAL_SESSIONS: ChatHistorySession[] = [
         updatedAt: new Date(Date.now() - 2 * 60 * 60_000).toISOString(),
     },
     {
+        sessionId: '4',
+        channel: 'telegram',
+        title: 'BTC price from Telegram',
+        isPinned: false,
+        pinnedAt: null,
+        updatedAt: new Date(Date.now() - 6 * 60 * 60_000).toISOString(),
+    },
+    {
         sessionId: '3',
         title: null,
         isPinned: false,

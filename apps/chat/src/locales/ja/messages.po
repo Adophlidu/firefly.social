@@ -95,6 +95,9 @@ msgstr "このトレーダーを読み込めませんでした"
 msgid "Previous 7 Days"
 msgstr "過去7日間"
 
+msgid "This conversation is from Telegram. Continue it in Telegram."
+msgstr "この会話は Telegram からのものです。Telegram で続けてください。"
+
 msgid "Dismiss"
 msgstr "閉じる"
 
