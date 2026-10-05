@@ -869,6 +869,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             </span>
                         </div>
                     )}
+                    {hasMessages ? (
+                        <p className="mb-2 max-w-2xl text-center text-[11px] text-second">
+                            <Trans>Firefly can make mistakes. Always do your own research.</Trans>
+                        </p>
+                    ) : null}
                     {hasMessages && isArchived ? (
                         <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-secondaryLine bg-lightBg px-5 py-6 text-center">
                             <ArchiveBoxIcon width={20} height={20} className="text-second" />
@@ -879,11 +884,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : (
                         composer
                     )}
-                    {hasMessages ? (
-                        <p className="mt-2 max-w-2xl text-center text-xs text-second">
-                            <Trans>Firefly can make mistakes. Always do your own research.</Trans>
-                        </p>
-                    ) : null}
                 </div>
             </div>
 
