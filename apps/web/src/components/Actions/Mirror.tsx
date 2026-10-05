@@ -76,7 +76,7 @@ interface MirrorUIProps {
     onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-export const MirrorUI = memo<MirrorUIProps>(function Mirror({
+const MirrorUI = memo<MirrorUIProps>(function Mirror({
     canUndoMirror,
     disabled,
     handleMirror,

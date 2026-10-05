@@ -6,7 +6,7 @@
  * page and the client Sidebar, which would otherwise duplicate the list.
  */
 
-export interface DesignNavEntry {
+interface DesignNavEntry {
     /** Unique within its group — used for React keys and filter matching. */
     slug: string;
     title: string;

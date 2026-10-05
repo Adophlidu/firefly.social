@@ -10,7 +10,7 @@ interface FireflyResponse<T> {
     error?: string[];
 }
 
-export type FreeGasTxType = 'token_approve' | 'polymarket_deposit' | 'redpacket_send' | 'token_transfer';
+type FreeGasTxType = 'token_approve' | 'polymarket_deposit' | 'redpacket_send' | 'token_transfer';
 
 interface CheckFreeGasEligibilityParams {
     chainId: number;

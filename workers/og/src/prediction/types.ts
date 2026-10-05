@@ -70,7 +70,7 @@ export interface BetPortfolioItem {
     volume?: number;
 }
 
-export interface BetsMarketOutcome {
+interface BetsMarketOutcome {
     id: string;
     label: string;
     price: string;
@@ -79,12 +79,12 @@ export interface BetsMarketOutcome {
     bestBid?: string;
 }
 
-export interface BetsMarketResolveStatus {
+interface BetsMarketResolveStatus {
     outcomeId: string;
     status: string;
 }
 
-export interface BetsMarketDataForUI {
+interface BetsMarketDataForUI {
     id: string;
     conditionId: string;
     questionId: string;
@@ -107,7 +107,7 @@ export interface BetsMarketDataForUI {
     groupItemThreshold?: string;
 }
 
-export interface BetsEventTagForUI {
+interface BetsEventTagForUI {
     id: string;
     label: string;
     slug?: string;

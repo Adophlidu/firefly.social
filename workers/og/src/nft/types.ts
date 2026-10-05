@@ -1,7 +1,7 @@
 import type { ErcType } from '@dimensiondev/enums';
 import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly.js';
 
-export interface Attribute {
+interface Attribute {
     attribute_name: string;
     attribute_value: string;
     percentage: string;
@@ -49,7 +49,7 @@ export interface Asset {
     video_uri?: string;
 }
 
-export interface Collection {
+interface Collection {
     contract_address: string;
     name: string;
     symbol: string;

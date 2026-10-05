@@ -8,7 +8,7 @@ import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
  * Events sharing a coin keep their original (volume) order — `Array#sort` is stable, so the gamma
  * volume ordering is preserved within each coin bucket.
  */
-export const CRYPTO_QUICK_BUY_COIN_PRIORITY: readonly PredictionCrypto[] = [
+const CRYPTO_QUICK_BUY_COIN_PRIORITY: readonly PredictionCrypto[] = [
     PredictionCrypto.Bitcoin,
     PredictionCrypto.Ethereum,
     PredictionCrypto.Solana,

@@ -24,23 +24,9 @@ export function captureTokenDetailHoldersClickEvent() {
     });
 }
 
-/** Clicked the Transactions tab on the token detail page. */
-export function captureTokenDetailTransactionsClickEvent() {
-    return runInSafeAsync(() => {
-        return TelemetryProvider.captureEvent(EventId.TOKEN_DETAIL_TRANSACTIONS_CLICK, {});
-    });
-}
-
 /** Clicked a profile link anywhere on the token detail page. */
 export function captureTokenDetailProfileClickEvent() {
     return runInSafeAsync(() => {
         return TelemetryProvider.captureEvent(EventId.TOKEN_DETAIL_PROFILE_CLICK, {});
-    });
-}
-
-/** Clicked the Posts tab on the token detail page. */
-export function captureTokenDetailPostsClickEvent() {
-    return runInSafeAsync(() => {
-        return TelemetryProvider.captureEvent(EventId.TOKEN_DETAIL_POSTS_CLICK, {});
     });
 }

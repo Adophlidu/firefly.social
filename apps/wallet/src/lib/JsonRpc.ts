@@ -7,7 +7,7 @@ export interface Payload {
     id?: number;
 }
 
-export interface Response<T> {
+interface Response<T> {
     result: T;
     id: number;
     jsonrpc: string;

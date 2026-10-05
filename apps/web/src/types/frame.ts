@@ -3,7 +3,6 @@
 export type {
     Frame,
     FrameButton,
-    FrameInput,
     FrameV1,
     FrameV2,
     Index,

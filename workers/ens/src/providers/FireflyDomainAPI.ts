@@ -6,7 +6,7 @@ import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly
 import type { ChainId } from '#/enums.js';
 import type { Context, Provider } from '#/types.js';
 
-export const FIREFLY_API_URL = 'https://api-dev.firefly.land';
+const FIREFLY_API_URL = 'https://api-dev.firefly.land';
 
 interface AddressByNameResponse {
     registrant: string;

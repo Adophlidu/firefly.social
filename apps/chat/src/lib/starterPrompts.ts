@@ -22,7 +22,7 @@ export interface StarterPromptDescriptor {
     readonly prompt: MessageDescriptor;
 }
 
-export const STARTER_PROMPTS_ENDPOINT = '/chat-iframe/api/starter-prompts';
+const STARTER_PROMPTS_ENDPOINT = '/chat-iframe/api/starter-prompts';
 
 export function localizeStarterPrompts(
     descriptors: readonly StarterPromptDescriptor[],

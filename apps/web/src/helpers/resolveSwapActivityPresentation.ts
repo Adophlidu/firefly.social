@@ -1,6 +1,6 @@
 import type { SwapActivity, SwapToken, SwapTradeType } from '#/providers/types/Firefly.js';
 
-export type SwapActivityPresentationKind = SwapTradeType | 'bridge';
+type SwapActivityPresentationKind = SwapTradeType | 'bridge';
 export type SwapActivitySurface = 'feed' | 'detail' | 'token';
 
 export interface ResolveSwapActivityPresentationOptions {

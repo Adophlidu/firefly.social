@@ -21,7 +21,7 @@ export interface SeriesSettings {
 
 export type PastOutcome = 'up' | 'down';
 
-export interface PastResultRow {
+interface PastResultRow {
     startTime: string;
     endTime: string;
     outcome: PastOutcome;

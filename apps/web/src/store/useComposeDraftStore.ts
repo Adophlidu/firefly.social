@@ -91,7 +91,7 @@ const useComposeStateBase = create<ComposeDraftState, [['zustand/persist', unkno
     ),
 );
 
-export const useComposeDraftStateStore = createSelectors(useComposeStateBase);
+const useComposeDraftStateStore = createSelectors(useComposeStateBase);
 
 export function useComposeDraftState() {
     const { drafts, removeDraft, getDrafts, removeTempDrafts, addDraft } = useComposeDraftStateStore();

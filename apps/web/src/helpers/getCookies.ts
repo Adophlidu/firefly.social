@@ -10,7 +10,7 @@ export function getClientCookies(name: SiteCookies) {
     return readCookieValue(bom.document?.cookie ?? '', name);
 }
 
-export async function getCookie(name: SiteCookies) {
+async function getCookie(name: SiteCookies) {
     if (bom.document) return getClientCookies(name);
     return (await cookies()).get(name)?.value;
 }

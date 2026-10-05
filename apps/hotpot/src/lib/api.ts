@@ -6,15 +6,13 @@ import { getAuthHeaders } from '#/lib/auth.js';
 
 const IS_DEV_API = envs.external.NEXT_PUBLIC_FIREFLY_DEV_API === STATUS.Enabled;
 
-/** Hardcoded in the backend (`T2049_HOTPOT_ACTIVITY_NAME`), so it is the same on prod and dev. */
-export const HOTPOT_ACTIVITY_NAME = 't2049_hotpot_2026';
-export const HOTPOT_ACTIVITY_NAME_IN_PAYLOAD = 'token2049';
+const HOTPOT_ACTIVITY_NAME_IN_PAYLOAD = 'token2049';
 
 const HOTPOT_API_ROOT = IS_DEV_API ? FIREFLY_ROOT_URL_DEV : FIREFLY_ROOT_URL;
 
-export type ActivityStatus = 'upcoming' | 'ongoing' | 'ended';
+type ActivityStatus = 'upcoming' | 'ongoing' | 'ended';
 export type MeStatus = 'not_registered' | 'registered' | 'eligible' | 'won' | 'ended';
-export type TaskStatus = 'in_progress' | 'completed' | 'claimed' | null;
+type TaskStatus = 'in_progress' | 'completed' | 'claimed' | null;
 export type HotpotShop = 'Sands' | 'Square' | 'Bugis';
 export type TaskName = 'share_event' | 'follow_users';
 
@@ -31,7 +29,7 @@ export interface HotpotActivity {
     status: ActivityStatus;
 }
 
-export interface HotpotVoucher {
+interface HotpotVoucher {
     code: string;
     prize_amount: number;
     currency: string;
@@ -192,7 +190,7 @@ export function claimTask(taskName: TaskName) {
     });
 }
 
-export type RedeemLookupStatus = 'valid' | 'redeemed' | 'invalid';
+type RedeemLookupStatus = 'valid' | 'redeemed' | 'invalid';
 
 export interface RedeemLookup {
     status: RedeemLookupStatus;

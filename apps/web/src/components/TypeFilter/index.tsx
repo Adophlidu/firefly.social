@@ -5,8 +5,6 @@ import { type HTMLProps, memo, type ReactNode } from 'react';
 
 import { captureTypeFilterClickEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
 
-export type { TypeFilterOption };
-
 interface BaseProps<T extends string> extends Omit<HTMLProps<HTMLDivElement>, 'title'> {
     multiple?: boolean;
     /** Section title above the list (defaults to “Type filter”). */

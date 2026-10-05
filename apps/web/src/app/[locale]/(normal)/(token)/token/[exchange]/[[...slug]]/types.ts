@@ -8,7 +8,7 @@ export interface TokenPageProps extends LayoutProps<{
     searchParams: Promise<TokenPageSearch>;
 }
 
-export interface TokenPageSearch {
+interface TokenPageSearch {
     wallet: string;
     chainId?: string;
     /** if is coingecko coin id, which is more specific */

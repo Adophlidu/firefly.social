@@ -3,7 +3,7 @@ import { create } from 'zustand';
 
 import { createSelectors } from '#/helpers/createSelector.js';
 
-export interface ChatHandoff {
+interface ChatHandoff {
     tool: ClientToolInvocation;
     prompt?: string;
     autoSend: boolean;

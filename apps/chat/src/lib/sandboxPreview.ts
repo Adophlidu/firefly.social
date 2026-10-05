@@ -6,13 +6,7 @@ import {
     sandboxPreviewPageName,
 } from '@dimensiondev/ui/sandboxPreview';
 
-export {
-    isAllowedSandboxPreviewUrl,
-    type SandboxPreviewKind,
-    sandboxPreviewKind,
-    sandboxPreviewOpensInPane,
-    sandboxPreviewPageName,
-};
+export { isAllowedSandboxPreviewUrl, sandboxPreviewKind, sandboxPreviewOpensInPane, sandboxPreviewPageName };
 
 interface PreviewPart {
     readonly type: string;

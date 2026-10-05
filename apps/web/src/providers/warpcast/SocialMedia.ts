@@ -442,5 +442,4 @@ class WarpcastSocialMedia implements Provider {
     }
 }
 
-export { WarpcastSocialMedia };
 export const warpcastSocialMediaProvider = new WarpcastSocialMedia();

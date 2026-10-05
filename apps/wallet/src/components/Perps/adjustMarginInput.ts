@@ -3,7 +3,7 @@ import BigNumber from 'bignumber.js';
 export const MIN_ISOLATED_MARGIN_ADJUST_USD = new BigNumber('0.01');
 
 export type AdjustMarginMode = 'add' | 'remove';
-export type AdjustMarginInputError =
+type AdjustMarginInputError =
     | 'empty'
     | 'invalid'
     | 'too-precise'

@@ -13,7 +13,7 @@ import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
  *
  * Match order is preserved across consumers: BTC → ETH → SOL → XRP → DOGE → HYPE → BNB.
  */
-export const CRYPTO_SLUG_PATTERNS: Record<PredictionCrypto, RegExp[]> = {
+const CRYPTO_SLUG_PATTERNS: Record<PredictionCrypto, RegExp[]> = {
     [PredictionCrypto.Bitcoin]: [/^bitcoin-/, /-bitcoin-/, /^btc-/, /-btc-/],
     [PredictionCrypto.Ethereum]: [/^ethereum-/, /-ethereum-/, /^eth-/, /-eth-/],
     [PredictionCrypto.Solana]: [/^solana-/, /-solana-/, /^sol-/, /-sol-/],
@@ -40,7 +40,7 @@ export const CRYPTO_DISPLAY_NAME: Record<PredictionCrypto, string> = {
  * Ticker symbols for the collapsed periodic-card title (`BTC Up or Down 15m`, FW-8060). The subtitle
  * keeps using {@link CRYPTO_DISPLAY_NAME} full names — the ticker is only for the collapsed title.
  */
-export const CRYPTO_TICKER: Record<PredictionCrypto, string> = {
+const CRYPTO_TICKER: Record<PredictionCrypto, string> = {
     [PredictionCrypto.Bitcoin]: 'BTC',
     [PredictionCrypto.Ethereum]: 'ETH',
     [PredictionCrypto.Solana]: 'SOL',

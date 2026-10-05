@@ -78,7 +78,7 @@ export function normalizeUser(user: Omit<User, 'fid'> & { fid: string | number }
     };
 }
 
-export function normalizeChannel<T extends { parent_url?: string; url?: string }>(channel: T): T {
+function normalizeChannel<T extends { parent_url?: string; url?: string }>(channel: T): T {
     return {
         ...channel,
         parent_url: channel.parent_url || channel.url || '',

@@ -11,7 +11,7 @@ import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.j
 import type { Notification, Profile, Provider } from '#/providers/types/SocialMedia.js';
 import type { ClassType } from '#/types/utility.js';
 
-export function setFollowStatus(source: SocialSource, profileId: string, status: boolean) {
+function setFollowStatus(source: SocialSource, profileId: string, status: boolean) {
     const matcher: Matcher = (post) => post?.author.profileId === profileId;
     const resolveViewerContextField = (
         profile: Profile,

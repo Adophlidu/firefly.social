@@ -1,7 +1,7 @@
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 
 export const SEARCH_PREDICTION_EVENT_STATUS_PARAM = 'events_status';
-export const SEARCH_PREDICTION_EVENT_STATUS_VALUES = ['active', 'resolved'] as const;
+const SEARCH_PREDICTION_EVENT_STATUS_VALUES = ['active', 'resolved'] as const;
 
 export type SearchPredictionEventStatus = (typeof SEARCH_PREDICTION_EVENT_STATUS_VALUES)[number];
 

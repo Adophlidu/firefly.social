@@ -12,8 +12,3 @@ export function supportsMuteProfile(source: SocialSource) {
             typeof provider.unblockProfile === 'function')
     );
 }
-
-export function supportsBlockProfile(source: SocialSource) {
-    const provider = resolveSocialMediaProvider(source) as Provider;
-    return typeof provider.blockProfile === 'function' && typeof provider.unblockProfile === 'function';
-}

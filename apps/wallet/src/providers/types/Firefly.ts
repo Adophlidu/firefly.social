@@ -297,7 +297,7 @@ export interface PolymarketClaimResult {
     hash: string;
 }
 
-export type PolymarketClaimAmount = [string, string];
+type PolymarketClaimAmount = [string, string];
 
 export interface PolymarketClaimV2Item {
     condition_id: string;
@@ -442,12 +442,12 @@ export function mapPolymarketV2ToLegacy(pos: PolymarketPositionV2, isClosed: boo
 
 export type GetPolymarketV2PositionsResponse = Response<PolymarketPositionV2[]>;
 
-export enum PolymarketOrderSide {
+enum PolymarketOrderSide {
     BUY = 'BUY',
     SELL = 'SELL',
 }
 
-export enum PolymarketOpenOrderStatus {
+enum PolymarketOpenOrderStatus {
     LIVE = 'LIVE',
     MATCHED = 'MATCHED',
     DELAYED = 'DELAYED',
@@ -455,7 +455,7 @@ export enum PolymarketOpenOrderStatus {
     CANCELED = 'CANCELED',
 }
 
-export enum PolymarketOrderType {
+enum PolymarketOrderType {
     GTC = 'GTC',
     FOK = 'FOK',
 }
@@ -647,7 +647,7 @@ export interface PolymarketTransaction {
     is_like: boolean;
 }
 
-export interface MarketRawData {
+interface MarketRawData {
     acceptingOrders: boolean;
     acceptingOrdersTimestamp: string;
     active: boolean;
@@ -727,7 +727,7 @@ export interface MarketRawData {
     volume24hr?: number;
 }
 
-export interface MarketEvent {
+interface MarketEvent {
     id: string;
     title: string;
     ticker: string;
@@ -743,7 +743,7 @@ export interface MarketEvent {
     restricted: boolean;
 }
 
-export interface MarketTag {
+interface MarketTag {
     id: string;
     label: string;
     slug: string;
@@ -752,7 +752,7 @@ export interface MarketTag {
     updatedAt?: string;
 }
 
-export interface UserDisplayInfo {
+interface UserDisplayInfo {
     ensHandle: string | null;
     avatarUrl: string;
     fireflyName: string;

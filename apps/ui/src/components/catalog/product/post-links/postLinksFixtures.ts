@@ -5,7 +5,7 @@ import type { FrameV1, FrameV2 } from '@dimensiondev/workers-frame';
 import type { OpenGraph } from '@dimensiondev/workers-oembed';
 
 /** Inline SVG placeholder so the catalog renders identically offline. */
-export function placeholderImage(label: string, width: number, height: number, bg = '#6366f1', fg = '#ffffff') {
+function placeholderImage(label: string, width: number, height: number, bg = '#6366f1', fg = '#ffffff') {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
         <rect width="100%" height="100%" fill="${bg}"/>
         <text x="50%" y="50%" fill="${fg}" font-family="system-ui, sans-serif" font-size="${Math.round(

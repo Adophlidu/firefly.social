@@ -1,7 +1,7 @@
 import type { ArticlePlatform, ArticleType, WatchType } from '@dimensiondev/enums';
 import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly.js';
 
-export interface FollowingSource {
+interface FollowingSource {
     id?: string;
     handle?: string;
     name?: string;
@@ -10,7 +10,7 @@ export interface FollowingSource {
     walletAddress?: `0x${string}`;
 }
 
-export interface FireflyDisplayInfo {
+interface FireflyDisplayInfo {
     ensHandle: string;
     avatarUrl: string;
     fireflyName: string;

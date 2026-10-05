@@ -18,7 +18,7 @@ interface RtdsPricePayload {
     data?: RtdsPricePoint[];
 }
 
-export interface RtdsPriceMessage {
+interface RtdsPriceMessage {
     topic: string;
     type: string;
     timestamp: string;

@@ -37,7 +37,7 @@ function updateChannelMembershipStatus(channel: Channel, membershipStatus: Chann
     );
 }
 
-export async function requestLensChannelMembership(channel: Channel): Promise<void> {
+async function requestLensChannelMembership(channel: Channel): Promise<void> {
     const result = await ensureLensResult(
         requestGroupMembership(lensSessionClientHolder.sessionClient, {
             group: safeEvmAddress(channel.id),

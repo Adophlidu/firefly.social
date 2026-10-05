@@ -34,7 +34,7 @@ const ProfileRequiredSchema = z.object({
     handle: z.string().nullable(),
 });
 
-export const AccountSchema = z.object({
+const AccountSchema = z.object({
     profile: ProfileSchema,
     session: z.string(),
 });

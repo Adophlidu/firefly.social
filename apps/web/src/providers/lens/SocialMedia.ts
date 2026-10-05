@@ -473,5 +473,4 @@ class LensSocialMedia implements Provider {
     }
 }
 
-export { LensSocialMedia };
 export const lensSocialMediaProvider = new LensSocialMedia();

@@ -17,7 +17,7 @@ import {
 import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
-export interface PredictionCryptoCellOutcome {
+interface PredictionCryptoCellOutcome {
     label: string;
     priceCents: string;
     /** price × 100 clamped to 0–100 — drives the 4px progress-bar segment width. */
@@ -31,7 +31,7 @@ export interface PredictionCryptoCellSingleBody {
     outcomes: [PredictionCryptoCellOutcome, PredictionCryptoCellOutcome];
 }
 
-export interface PredictionCryptoCellMultiRow {
+interface PredictionCryptoCellMultiRow {
     marketSlug: string;
     /** `groupItemTitle || question || title`, e.g. "62,200". */
     thresholdLabel: string;

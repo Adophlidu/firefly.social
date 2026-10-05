@@ -31,7 +31,7 @@ interface ScoreLike {
     memo?: number[];
 }
 
-export function formatTennisSetKey<T extends ScoreLike>(score: T) {
+function formatTennisSetKey<T extends ScoreLike>(score: T) {
     return `${score.score?.join('-') || 'score'}:${score.memo?.join('-') || 'tie-break'}`;
 }
 
@@ -129,7 +129,7 @@ export function getMarketLine(market: BetsMarketDataForUI): number {
  * has no side segment, in which case the handicap direction — and therefore the spread winner — is
  * not derivable.
  */
-export function getSpreadSide(market: BetsMarketDataForUI): 'home' | 'away' | undefined {
+function getSpreadSide(market: BetsMarketDataForUI): 'home' | 'away' | undefined {
     const match = market.slug?.toLowerCase().match(/-(home|away)-/)?.[1];
     return match === 'home' ? 'home' : match === 'away' ? 'away' : undefined;
 }

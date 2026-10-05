@@ -38,7 +38,7 @@ export async function getCachedPredictionSlugList() {
     return enrichSlugListWithCryptoTree((slugListRaw ?? []).filter((item) => item.slug !== FIFA_SLUG));
 }
 
-export const getPredictionCategoryPageData = cache(
+const getPredictionCategoryPageData = cache(
     async (slugs: string[], locale: string): Promise<PredictionCategoryPageData> => {
         const resolvedLocale = resolveLocale(locale);
         const primarySlug = slugs[0];

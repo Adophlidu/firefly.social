@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
 /** Matches the class the pre-hydration script in layout.tsx may add from the cookie. */
-export const PREVIEW_MOBILE_CLASS = 'preview-mobile';
-export const PREVIEW_VIEWPORT_COOKIE = 'firefly_catalog_viewport';
+const PREVIEW_MOBILE_CLASS = 'preview-mobile';
+const PREVIEW_VIEWPORT_COOKIE = 'firefly_catalog_viewport';
 
 export function readPreviewMobile(): boolean {
     if (typeof document === 'undefined') return false;

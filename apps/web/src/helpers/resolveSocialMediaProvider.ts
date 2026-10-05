@@ -50,7 +50,7 @@ function createTwitterSocialMediaResolverProxy(preferred: 'nitter' | 'twitter'):
 }
 
 /** Check if a cursor looks like a Nitter (v1.1) cursor (has uppercase/base64 chars). */
-export function isNitterCursor(cursor: string): boolean {
+function isNitterCursor(cursor: string): boolean {
     return /[A-Z]/.test(cursor);
 }
 

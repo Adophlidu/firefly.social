@@ -94,7 +94,7 @@ type ToastType = 'success' | 'error' | 'info' | 'warning';
  * `detail` carries the technical text (a stack, an upstream body) the host's error snackbar can
  * expand and report; the localized `message` is what the user reads.
  */
-export function enqueueMessage(type: ToastType, message: string, detail?: string) {
+function enqueueMessage(type: ToastType, message: string, detail?: string) {
     if (!isEmbedded()) {
         logger.warn(`Toast (${type}) with no host to show it: ${message}`, detail);
         return;

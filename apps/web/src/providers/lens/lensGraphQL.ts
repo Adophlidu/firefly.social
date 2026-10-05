@@ -17,7 +17,7 @@ interface LensGraphQLResponse<T> {
     errors?: LensGraphQLErrorPayload[];
 }
 
-export class LensGraphQLError extends Error {
+class LensGraphQLError extends Error {
     constructor(public readonly errors: LensGraphQLErrorPayload[]) {
         super(errors.map((error) => error.message).join(', '));
         this.name = 'LensGraphQLError';

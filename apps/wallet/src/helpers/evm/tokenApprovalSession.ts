@@ -21,7 +21,7 @@ const ERC20_TRANSFER_SELECTOR = '0xa9059cbb' as Hex;
 export type TokenApprovalKind = 'erc20Approve' | 'eip2612Permit' | 'permit2Single';
 
 /** Parsed EIP-712 object for permit-style signing */
-export interface Eip712TypedData {
+interface Eip712TypedData {
     types: Record<string, Array<{ name: string; type: string }>>;
     primaryType: string;
     domain: Record<string, unknown>;

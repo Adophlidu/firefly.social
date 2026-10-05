@@ -15,7 +15,7 @@ export interface TokenHolderFollowingSource {
 export type TokenHolderPlatform = 'firefly' | 'twitter' | 'farcaster' | 'lens' | 'evm' | 'solana';
 
 /** Display info attached to a holder row (note the backend's `owerDisplayInfo` spelling). */
-export interface TokenHolderDisplayInfo {
+interface TokenHolderDisplayInfo {
     handle: string;
     name: string;
     platformId: string;

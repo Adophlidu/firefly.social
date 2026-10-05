@@ -44,7 +44,7 @@ function useDialogOrDrawerContext(component: string) {
     return context;
 }
 
-export type DialogOrDrawerProps = DialogRootProps &
+type DialogOrDrawerProps = DialogRootProps &
     DrawerRootProps & {
         /**
          * CSS media query string used to determine when to render the desktop dialog variant.

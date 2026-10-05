@@ -449,5 +449,4 @@ class NeynarSocialMedia implements Provider {
     }
 }
 
-export { NeynarSocialMedia };
 export const neynarSocialMediaProvider = new NeynarSocialMedia();

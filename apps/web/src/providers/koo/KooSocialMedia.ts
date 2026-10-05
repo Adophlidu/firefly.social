@@ -404,5 +404,4 @@ class KooSocialMedia implements Provider {
     }
 }
 
-export { KooSocialMedia };
 export const kooSocialMediaProvider = new KooSocialMedia();

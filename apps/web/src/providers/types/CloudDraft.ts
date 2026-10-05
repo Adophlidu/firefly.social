@@ -13,7 +13,7 @@ export enum CloudDraftType {
     BskyQuote = 'bsky_quote',
 }
 
-export type CloudDraftSource = 'android' | 'ios' | 'web';
+type CloudDraftSource = 'android' | 'ios' | 'web';
 
 export interface CloudDraftContent {
     text: string;

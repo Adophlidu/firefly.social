@@ -12,7 +12,7 @@ import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
 
 // Props a message content renderer receives. `item` is narrowed to the matching kind so each
 // renderer works with a concrete shape; `account` is the shared context the tip renderer needs.
-export interface MessageContentProps<K extends DirectMessageItem['kind'] = DirectMessageItem['kind']> {
+interface MessageContentProps<K extends DirectMessageItem['kind'] = DirectMessageItem['kind']> {
     item: Extract<DirectMessageItem, { kind: K }>;
     account: string;
 }

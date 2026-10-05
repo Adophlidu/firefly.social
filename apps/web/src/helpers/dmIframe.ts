@@ -5,7 +5,7 @@
  * Slash-less path, matching the rewrite key in `.next-config/rewrite.config.json`: a trailing
  * slash costs the iframe a 308 redirect on every (re)mount before the rewrite even applies.
  */
-export const DM_IFRAME_PATH = '/dm-iframe';
+const DM_IFRAME_PATH = '/dm-iframe';
 
 /**
  * Deep links the DM app opens with, forwarded from `/messages` (see apps/dm's
@@ -53,7 +53,7 @@ export function resolveDmPanelIframeSrc(targetUserId: string): string {
  * reference instead. apps/dm parses the same envelope in `hooks/useDmPanelVisibility.ts`; keep
  * the two in sync.
  */
-export const DM_HOST_MESSAGE_SOURCE = 'firefly-host';
+const DM_HOST_MESSAGE_SOURCE = 'firefly-host';
 
 export interface DmPanelVisibilityMessage {
     source: typeof DM_HOST_MESSAGE_SOURCE;

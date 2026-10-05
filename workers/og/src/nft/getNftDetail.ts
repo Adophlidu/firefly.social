@@ -8,7 +8,7 @@ import type { Context } from 'hono';
 import { adjustAssetUris } from '#/nft/adjustAssetUris.js';
 import type { NFTDetailResponse } from '#/nft/types.js';
 
-export const NFTSCAN_CHAIN_IDS = [
+const NFTSCAN_CHAIN_IDS = [
     EthereumChainId.Mainnet,
     EthereumChainId.BSC,
     EthereumChainId.Polygon,

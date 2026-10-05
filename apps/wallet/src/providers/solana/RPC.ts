@@ -23,7 +23,7 @@ export interface SolanaRPCInterface {
     ) => Promise<ProgramAccount[]>;
 }
 
-export interface TokenAccount {
+interface TokenAccount {
     isNative: false;
     mint: string;
     owner: string;

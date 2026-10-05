@@ -53,7 +53,7 @@ function hasActorCause(actor: Actor, prefs: ModerationPrefs, userDid?: string) {
 
 // Word-boundary and punctuation matching follow @atproto/api's moderation rules:
 // https://github.com/bluesky-social/atproto/blob/main/packages/api/src/moderation/mutewords.ts
-export function matchesBskyMutedWords(
+function matchesBskyMutedWords(
     text: string,
     prefs: ModerationPrefs,
     actor: Actor,

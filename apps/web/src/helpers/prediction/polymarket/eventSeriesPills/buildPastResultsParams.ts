@@ -18,7 +18,7 @@ const ASSET_ABBREVIATIONS: Record<string, string> = {
     hype: 'hype',
 };
 
-export interface PastResultsSymbolParams {
+interface PastResultsSymbolParams {
     symbol: string;
     variant: string;
     assetType: 'crypto' | 'equity';
@@ -52,7 +52,7 @@ function isEquitySlug(slug: string): boolean {
 }
 
 /** Build symbol/variant params for Polymarket `/api/past-results` (eO inner helper). */
-export function buildPastResultsSymbolParams(
+function buildPastResultsSymbolParams(
     event: SeriesEventForPills & { markets?: Array<{ eventStartTime?: string; slug?: string }> },
     count = 4,
 ): PastResultsSymbolParams | null {
@@ -84,7 +84,7 @@ export function buildPastResultsSymbolParams(
  * Derive `currentEventStartTime` for past-results when not in outcomes-only mode.
  * Mirrors Polymarket `eO` memo for aligning historical windows.
  */
-export function derivePastResultsCurrentEventStartTime(
+function derivePastResultsCurrentEventStartTime(
     currentEvent: SeriesEventForPills & { markets?: Array<{ eventStartTime?: string }> },
     seriesEvents: SeriesEventForPills[],
     symbolParams: PastResultsSymbolParams | null,

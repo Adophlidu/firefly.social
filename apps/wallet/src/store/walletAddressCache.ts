@@ -7,7 +7,7 @@ export interface WalletAddressCache {
     expiresAt: number;
 }
 
-export interface WalletAddressCacheStorage {
+interface WalletAddressCacheStorage {
     [jwtHash: string]: WalletAddressCache;
 }
 

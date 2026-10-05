@@ -421,5 +421,4 @@ class BskySocialMedia implements Provider {
     }
 }
 
-export { BskySocialMedia };
 export const bskySocialMediaProvider = new BskySocialMedia();

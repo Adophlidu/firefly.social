@@ -589,11 +589,11 @@ interface BasePredictionProfileClickParams {
     target_firefly_account_id?: string;
 }
 
-export interface PolymarketProfileClickParams extends BasePredictionProfileClickParams {
+interface PolymarketProfileClickParams extends BasePredictionProfileClickParams {
     target_polymarket_name?: string;
 }
 
-export interface OpinionProfileClickParams extends BasePredictionProfileClickParams {
+interface OpinionProfileClickParams extends BasePredictionProfileClickParams {
     target_opinion_name?: string;
 }
 

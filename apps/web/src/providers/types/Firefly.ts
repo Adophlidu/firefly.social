@@ -318,13 +318,6 @@ interface Relationship {
     snsPlatform: string;
 }
 
-export type UsersResponse = Response<UsersData | null>;
-
-export type MutualFollowersResponse = Response<{
-    list: User[];
-    total: number;
-} | null>;
-
 export type BlockedUsersResponse = Response<{
     page: number;
     nextPage: number;
@@ -365,12 +358,7 @@ export type SearchCastsResponse = Response<
 
 export type NotificationResponse = Response<{ notifications: Notification[]; cursor: string }>;
 
-export type CommentsResponse = Response<{
-    comments: Cast[];
-    cursor: string;
-}>;
-
-export type S3ConnectionConfig = MediaToken;
+type S3ConnectionConfig = MediaToken;
 export type UploadMediaTokenResponse = Response<S3ConnectionConfig>;
 
 export type FriendshipResponse = Response<{
@@ -407,13 +395,13 @@ export type TelegramLoginBotResponse = Response<{
     tgUrl: string;
 }>;
 
-export type LensAccountV2Status = 'pending' | 'creating' | 'created' | 'success' | 'failed';
+type LensAccountV2Status = 'pending' | 'creating' | 'created' | 'success' | 'failed';
 
 /**
  * Public shape shared by the `lens_account_v2` NestJS endpoints (create/account/updateName).
  * NOT wrapped in the standard Firefly `{ code, data }` envelope.
  */
-export interface PublicLensAccountV2Response {
+interface PublicLensAccountV2Response {
     id: string;
     account_id: string;
     wallet: string | null;
@@ -476,14 +464,6 @@ export type ChannelResponse = Response<{
     channel: ChannelBrief | null;
     blocked: boolean;
 }>;
-
-export type ChannelsResponse = Response<Channel[]>;
-
-export type DiscoverChannelsResponse = Response<
-    Array<{
-        channel: Channel;
-    }>
->;
 
 export type DiscoverArticlesResponse = Response<{
     cursor: number;
@@ -680,11 +660,6 @@ export interface FarcasterSuggestedFollowUser {
     isFollowedBack: boolean;
     solanaAddresses: string[];
 }
-
-export type GetFarcasterSuggestedFollowUserResponse = Response<{
-    suggestedFollowList: FarcasterSuggestedFollowUser[];
-    cursor: number;
-}>;
 
 export interface LensConnection extends LensV3Profile {
     connectedAt?: string;
@@ -1170,7 +1145,7 @@ export interface SportActivityData {
 }
 
 /** A single moneyline market within a game (from gameData.markets). */
-export interface SportActivityGameMarket {
+interface SportActivityGameMarket {
     id?: string;
     slug?: string;
     conditionId?: string;
@@ -1694,7 +1669,7 @@ export type SwapActivityTimeline = Response<{
     cursor?: string;
 }>;
 
-export interface PerpsCoinInfo {
+interface PerpsCoinInfo {
     name: string;
     logo?: string;
     dex?: string;
@@ -2183,7 +2158,7 @@ export interface ScheduleNotification {
     status: ScheduleTaskStatus;
 }
 
-export interface UnifiedNotificationData {
+interface UnifiedNotificationData {
     type: string;
     data: {
         [key: string]: any;
@@ -2200,7 +2175,7 @@ export interface UnifiedNotification {
 }
 
 /** Firefly account shown in a unified notification (backend NotificationUserDto). */
-export interface FireflyNotificationUser {
+interface FireflyNotificationUser {
     _id: number;
     account_id: string;
     display_name: string;
@@ -2212,7 +2187,7 @@ export interface FireflyNotificationUser {
  * (backend `like` notification). `reaction_id` is the swap tx hash; token
  * details are hydrated client-side via getSwapActivityByHash.
  */
-export interface LikeSwapNotificationData {
+interface LikeSwapNotificationData {
     reaction_id: string;
     chain_id: number;
     reaction_owner_id: string;
@@ -2226,7 +2201,7 @@ export interface LikeSwapNotificationData {
  * (backend `quote` notification, post_type `swap_quote`). No `chain_id` yet —
  * parsed from the `/tx/:chainId/:hash` embed URL when possible.
  */
-export interface SwapQuoteNotificationData {
+interface SwapQuoteNotificationData {
     target_id: string;
     platform_post_id: string;
     text: string;
@@ -2332,13 +2307,13 @@ export interface FifaGroupScoreListData {
     groups: FifaGroupScoreGroup[];
 }
 
-export interface FifaBracketTeamDto {
+interface FifaBracketTeamDto {
     country_code: string;
     name: string;
     flag_url: string;
     team_color: string;
 }
-export interface FifaBracketMatchDto {
+interface FifaBracketMatchDto {
     id: string;
     round_id: 'r32' | 'r16' | 'qf' | 'sf' | 'final' | 'third';
     start_time: string | null;
@@ -2351,7 +2326,7 @@ export interface FifaBracketMatchDto {
     event_slug: string | null;
     feeds_into_match_id: string | null;
 }
-export interface FifaBracketRoundDto {
+interface FifaBracketRoundDto {
     id: 'r32' | 'r16' | 'qf' | 'sf' | 'final' | 'third';
     matches: FifaBracketMatchDto[];
 }
@@ -2363,14 +2338,14 @@ export interface FifaBracketDataDto {
 /** Backend `FifaPenaltyKickStatus` — string enum from Sportmonks per-kick data. */
 export type FifaPenaltyKickStatus = 'scored' | 'missed' | 'pending';
 
-export interface FifaPenaltyKicksData {
+interface FifaPenaltyKicksData {
     /** Home-side per-kick results, left→right (scored/missed/pending). */
     home: FifaPenaltyKickStatus[];
     /** Away-side per-kick results, same encoding as `home`. */
     away: FifaPenaltyKickStatus[];
 }
 
-export interface FifaMatchResultTeamData {
+interface FifaMatchResultTeamData {
     country_code: string;
     name: string;
     flag_url: string;
@@ -2568,7 +2543,7 @@ export interface PolymarketSportsScoreShow {
     memo?: number[];
 }
 
-export interface PolymarketSportsPenaltyShootout {
+interface PolymarketSportsPenaltyShootout {
     /** Per-kick results in kick order. 0 = pending, 1 = scored, 2 = missed. */
     home: number[];
     away: number[];
@@ -2815,7 +2790,7 @@ export interface PolymarketMarketData {
     events?: PolymarketMarketData[];
 }
 
-export interface PolymarketClobRewardData {
+interface PolymarketClobRewardData {
     id: string;
     conditionId: string;
     assetAddress: string;
@@ -2913,7 +2888,7 @@ export interface FarcasterAccountInfo {
 export type FarcasterAccountInfoResponse = Response<FarcasterAccountInfo[]>;
 export type EncryptedAccountInfoResponse = Response<{ data: string }>;
 
-export interface FarcasterBufferData {
+interface FarcasterBufferData {
     type: 'Buffer';
     data: number[];
 }

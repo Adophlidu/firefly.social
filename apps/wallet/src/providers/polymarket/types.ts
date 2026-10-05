@@ -1,4 +1,4 @@
-export interface PolymarketGammaImageOptimized {
+interface PolymarketGammaImageOptimized {
     id?: string;
     imageUrlSource?: string;
     imageUrlOptimized?: string;
@@ -134,7 +134,7 @@ export interface PolymarketGammaEvent {
     gameStatus?: string | null;
 }
 
-export interface PolymarketGammaTag {
+interface PolymarketGammaTag {
     id?: string;
     label?: string;
     slug?: string;

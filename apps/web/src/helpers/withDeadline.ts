@@ -6,12 +6,12 @@ import { isServer } from '@tanstack/react-query';
  * background can still warm an inner cache, while the caller proceeds with
  * a fallback.
  */
-export interface DeadlineMet<T> {
+interface DeadlineMet<T> {
     done: true;
     value: T;
 }
 
-export interface DeadlineMissed {
+interface DeadlineMissed {
     done: false;
 }
 

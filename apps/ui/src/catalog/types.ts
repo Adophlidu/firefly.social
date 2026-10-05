@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export interface CatalogExample {
+interface CatalogExample {
     /** Card header. Omit for a single-example entry — no header is shown. */
     label?: string;
     description?: string;
@@ -54,7 +54,7 @@ export interface CatalogCategory {
 }
 
 /** Serializable nav slice — safe to pass from the server layout into client Sidebar. */
-export interface CatalogNavEntry {
+interface CatalogNavEntry {
     slug: string;
     title: string;
 }

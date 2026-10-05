@@ -36,7 +36,7 @@ import {
     TransactionState,
 } from '#/providers/types/Firefly.js';
 
-export interface TransactionDetailContentProps {
+interface TransactionDetailContentProps {
     transaction: TransactionHistoryItem;
     onClose?: () => void;
 }

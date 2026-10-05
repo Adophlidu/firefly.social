@@ -13,8 +13,8 @@ import type {
     PolymarketSportsMarketTeam,
 } from '#/providers/types/Firefly.js';
 
-export type PredictionSportsGamePhase = 'live' | 'scheduled' | 'finished';
-export type PredictionSportsLayout = 'binary' | 'threeWay';
+type PredictionSportsGamePhase = 'live' | 'scheduled' | 'finished';
+type PredictionSportsLayout = 'binary' | 'threeWay';
 
 export interface PredictionSportsDrawOutcomeForUI {
     /** CLOB asset id for the YES outcome (Polymarket websocket). */

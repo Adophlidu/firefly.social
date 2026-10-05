@@ -19,7 +19,7 @@ export interface ERC20Token {
 
 export type CustomToken = ERC20Token;
 
-export type TokenIndex = Pick<CustomToken, 'chainId' | 'address' | 'type'>;
+type TokenIndex = Pick<CustomToken, 'chainId' | 'address' | 'type'>;
 
 interface CustomTokensStorableStore {
     state: {

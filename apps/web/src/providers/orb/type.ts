@@ -115,7 +115,7 @@ export interface OrbClub {
     config?: OrbClubConfig;
 }
 
-export interface ExploreClubsData {
+interface ExploreClubsData {
     clubs: OrbClub[];
     pageInfo?: {
         total?: number;
@@ -127,7 +127,7 @@ export interface ExploreClubsData {
 
 export type ExploreClubsResponse = OrbResponse<ExploreClubsData>;
 
-export interface OrbClubSection {
+interface OrbClubSection {
     items: ExploreClubsData['clubs'];
     key: string;
     label: string;

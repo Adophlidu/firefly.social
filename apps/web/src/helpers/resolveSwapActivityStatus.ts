@@ -48,7 +48,7 @@ export const SWAP_DETAIL_POLL_INTERVAL = 2000;
  * wall-clock since the page mounted rather than as a fetch count, so revisiting a cached query
  * starts a fresh window instead of inheriting a spent one.
  */
-export const SWAP_DETAIL_POLL_TIMEOUT = 120_000;
+const SWAP_DETAIL_POLL_TIMEOUT = 120_000;
 
 interface SwapDetailPollingOptions {
     activity: SwapActivityStatusInput | null | undefined;
@@ -82,7 +82,7 @@ export function shouldKeepSwapDetailPending({
  * renders: the owner and both token legs, which the backend attaches only after it finishes
  * indexing. An intent order settles on its status alone, since it carries no on-chain legs.
  */
-export function isSwapDetailSettled(activity: SwapActivityStatusInput, isIntentActivity: boolean): boolean {
+function isSwapDetailSettled(activity: SwapActivityStatusInput, isIntentActivity: boolean): boolean {
     const status = resolveSwapActivityStatus(activity);
     if (status === 'pending') return false;
     if (isIntentActivity || status === 'fail') return true;

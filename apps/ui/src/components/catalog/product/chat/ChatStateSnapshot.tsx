@@ -21,8 +21,6 @@ import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
 import { Fragment, memo, useState } from 'react';
 
-export type HookStatus = AgentTurnStatus;
-
 export interface ChatSnapshot {
     readonly id: string;
     readonly label: string;
@@ -34,7 +32,7 @@ export interface ChatSnapshot {
     readonly showFollowups?: boolean;
 }
 
-export const SNAPSHOT_USER_TEXT = "What's ETH doing today?";
+const SNAPSHOT_USER_TEXT = "What's ETH doing today?";
 export const SNAPSHOT_USER_MESSAGE: ChatMessage = {
     id: 'user-1',
     role: 'user',

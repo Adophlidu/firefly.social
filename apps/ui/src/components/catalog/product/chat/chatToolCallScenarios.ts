@@ -1,6 +1,6 @@
 import type { ChatInputOption, ChatToolPart } from '@dimensiondev/ui/chatToolTypes';
 
-export type DemoCallOutcome = 'success' | 'error' | 'denied' | 'approval' | 'question';
+type DemoCallOutcome = 'success' | 'error' | 'denied' | 'approval' | 'question';
 
 export interface ChatToolCallScenario {
     readonly toolName: string;
@@ -465,7 +465,7 @@ export function createChatToolCallDeck(): ChatToolCallScenario[] {
     ];
 }
 
-export function isConfirmScenario(scenario: ChatToolCallScenario): boolean {
+function isConfirmScenario(scenario: ChatToolCallScenario): boolean {
     return scenario.outcome === 'approval' || scenario.outcome === 'question';
 }
 

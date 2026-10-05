@@ -17,7 +17,7 @@ const GIPHY_MAX_OFFSET = 4999;
 /** Mirrors the worker's GIPHY_MAX_TERM_LENGTH; a longer term is rejected by its schema. */
 const GIPHY_MAX_TERM_LENGTH = 100;
 
-export interface GiphyImage {
+interface GiphyImage {
     url?: string;
     webp?: string;
     width?: string;
@@ -49,7 +49,7 @@ interface FetchGiphyPageOptions {
     signal?: AbortSignal;
 }
 
-export function toPositiveNumber(value: string | undefined, fallback: number) {
+function toPositiveNumber(value: string | undefined, fallback: number) {
     const number = Number(value);
     return Number.isFinite(number) && number > 0 ? number : fallback;
 }

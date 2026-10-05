@@ -1,6 +1,6 @@
 import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
-export type CategorySlugDepth = 1 | 2 | 3;
+type CategorySlugDepth = 1 | 2 | 3;
 
 export interface CategorySlugContext {
     primaryItem: PolymarketEventSlugListData;

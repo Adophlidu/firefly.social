@@ -23,7 +23,7 @@ interface ParseNode {
     };
 }
 
-export interface MarkdownRoot {
+interface MarkdownRoot {
     readonly children: readonly ParseNode[];
 }
 

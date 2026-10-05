@@ -59,7 +59,7 @@ function subscribeToIdentity(onStoreChange: () => void) {
 }
 
 /** The signed-in Lens identity, or null when signed out. Re-renders when the host signs in or out. */
-export function useActiveDmIdentity(): DmLensIdentity | null {
+function useActiveDmIdentity(): DmLensIdentity | null {
     return useSyncExternalStore(subscribeToIdentity, getIdentitySnapshot, getServerIdentitySnapshot);
 }
 

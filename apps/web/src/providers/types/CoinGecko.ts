@@ -22,7 +22,7 @@ export interface CoinGeckoPlatform {
 
 export type Price = Partial<Record<CurrencyType, string>>;
 
-export interface TreasuryHoldingItem {
+interface TreasuryHoldingItem {
     name: string;
     symbol: string;
     country: string;

@@ -173,8 +173,6 @@ export function resolvePredictedSide(params: {
  * The card's verdict. Owned by `computePositionShareMetrics`, which produces it — re-exported here
  * so the render params keep their single import site.
  */
-export type { PolymarketSharePositionStatus };
-
 /** One side of a sports matchup rendered on the share image. */
 export interface PolymarketShareSportTeam {
     name: string;
@@ -214,7 +212,7 @@ export interface PolymarketSharePositionParams {
     variant?: 'timeline';
 }
 
-export interface PolymarketShareWinningsItem {
+interface PolymarketShareWinningsItem {
     title: string;
     cost: number;
     /** Payout in USD (resolved winning shares pay $1 each). */

@@ -69,7 +69,7 @@ export function fetchFollowupSuggestions(sessionId: string): Promise<FollowupSug
 }
 
 /** One row of the credential provider registry — what a settings form renders from. */
-export interface CredentialProviderInfo {
+interface CredentialProviderInfo {
     readonly provider: string;
     readonly label: string;
     readonly requiredFields: readonly string[];

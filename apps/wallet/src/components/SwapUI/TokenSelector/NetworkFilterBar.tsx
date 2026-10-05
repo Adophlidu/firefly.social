@@ -4,9 +4,9 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useRef } from 'react';
 
-export type StockNetworkId = string | number;
+type StockNetworkId = string | number;
 
-export interface StockNetworkFilterOption {
+interface StockNetworkFilterOption {
     id: StockNetworkId;
     name: string;
 }

@@ -35,7 +35,7 @@ export interface SocialAccountBsky {
     refreshJwt: string; // refreshJwt
 }
 
-export type SocialAccount = SocialAccountTwitter | SocialAccountFarcaster | SocialAccountLens | SocialAccountBsky;
+type SocialAccount = SocialAccountTwitter | SocialAccountFarcaster | SocialAccountLens | SocialAccountBsky;
 
 export interface AuthDataFromApp {
     // @deprecated - for legacy session

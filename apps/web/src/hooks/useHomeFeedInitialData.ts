@@ -25,7 +25,7 @@ function getInitialDataTimestamp(initialData: object) {
     return timestamp;
 }
 
-export function getFirstHomeFeedPage<TPage, TPageParam>(
+function getFirstHomeFeedPage<TPage, TPageParam>(
     data: InfiniteData<TPage, TPageParam> | undefined,
 ): InfiniteData<TPage, TPageParam> | undefined {
     if (!data?.pages.length) return;

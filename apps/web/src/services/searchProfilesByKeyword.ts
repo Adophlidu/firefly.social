@@ -10,7 +10,7 @@ import { searchIdentity } from '#/providers/firefly/endpoint/searchIdentity.js';
 import { searchLensProfiles } from '#/providers/lens/searchLensProfiles.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 
-export function formatTwitterSearchKeyword(input: string) {
+function formatTwitterSearchKeyword(input: string) {
     if (!input?.trim()) return;
 
     return input

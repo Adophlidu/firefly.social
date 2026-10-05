@@ -4,15 +4,12 @@ import type { SocialSource } from '@dimensiondev/enums';
 import {
     MoreActionMenu as GenericMoreActionMenu,
     type MoreActionMenuProps as GenericMoreActionMenuProps,
-    type MoreActionMenuRenderContext,
 } from '@dimensiondev/ui/MoreActionMenu';
 import type { MouseEvent } from 'react';
 
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useFireflyIdentityState } from '#/store/useFireflyIdentityStore.js';
-
-export type { MoreActionMenuRenderContext };
 
 export interface MoreActionMenuProps extends Omit<GenericMoreActionMenuProps, 'hidden' | 'onTriggerClick'> {
     source?: SocialSource;

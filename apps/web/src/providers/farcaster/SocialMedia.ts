@@ -469,5 +469,4 @@ class FarcasterSocialMedia implements Provider {
     }
 }
 
-export { FarcasterSocialMedia };
 export const farcasterSocialMediaProvider = new FarcasterSocialMedia();

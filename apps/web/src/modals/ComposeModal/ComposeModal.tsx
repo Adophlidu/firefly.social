@@ -46,8 +46,6 @@ import { useComposeStateStore } from '#/store/useComposeStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import type { Chars } from '#/types/chars.js';
 
-export { CloseAction, ComposeModalRef } from '#/modals/ComposeModal/refs.js';
-
 const initialConfig = {
     namespace: 'composer',
     theme: {

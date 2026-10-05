@@ -45,7 +45,7 @@ export function useAccountByNetwork(networkType = NetworkType.Ethereum) {
     }
 }
 
-export function useSolanaAccount() {
+function useSolanaAccount() {
     const solanaAddress = useAppKitSolanaStore((state) => state.address);
     const connection = useAppKitSolanaStore((state) => state.connection);
     const solanaWallets = useFireflyWalletStore((state) => state.wallets[NetworkType.Solana]);

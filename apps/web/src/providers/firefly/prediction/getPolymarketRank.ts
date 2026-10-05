@@ -26,7 +26,7 @@ export interface PolymarketRankItem {
     rank?: number;
 }
 
-export interface PolymarketRankResponse {
+interface PolymarketRankResponse {
     result: PolymarketRankItem[];
     cursor?: string;
 }

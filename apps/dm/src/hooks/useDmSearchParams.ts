@@ -11,7 +11,7 @@ export interface DmSearchParams {
     isPanel: boolean;
 }
 
-export function parseDmSearchParams(search: string): DmSearchParams {
+function parseDmSearchParams(search: string): DmSearchParams {
     const params = new URLSearchParams(search);
     const tab = params.get('tab');
 

@@ -11,7 +11,7 @@ import type { Context } from 'hono';
 
 import type { BetPortfolioItem, PolymarketProfileData } from '#/prediction/types.js';
 
-export async function getPolyMarketProfile(address: string, c: Context) {
+async function getPolyMarketProfile(address: string, c: Context) {
     const url = urlcat(resolveFireflyRootUrl(c), '/v1/polymarket/profile/info');
     const response = await fetchJson<FireflyResponse<PolymarketProfileData>>(url, {
         method: 'POST',
@@ -42,7 +42,7 @@ export async function getPolyMarketProfile(address: string, c: Context) {
     return portfolio;
 }
 
-export async function getOpinionMarketProfile(address: string, c: Context) {
+async function getOpinionMarketProfile(address: string, c: Context) {
     const url = urlcat(resolveFireflyRootUrl(c), '/v1/bets/portfolio');
     const response = await fetchJson<FireflyResponse<{ result: BetPortfolioItem[] }>>(url, {
         method: 'POST',

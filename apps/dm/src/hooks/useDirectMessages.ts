@@ -83,7 +83,7 @@ function dedupeByIdAndSort<T extends { id: string }>(items: T[], compare: (a: T,
     return [...byId.values()].sort(compare);
 }
 
-export function flattenChannels(pages: ChatChannel[][] | undefined): ChatChannel[] {
+function flattenChannels(pages: ChatChannel[][] | undefined): ChatChannel[] {
     return dedupeByIdAndSort((pages ?? []).flat(), (a, b) =>
         (b.last_message_at ?? '').localeCompare(a.last_message_at ?? ''),
     );

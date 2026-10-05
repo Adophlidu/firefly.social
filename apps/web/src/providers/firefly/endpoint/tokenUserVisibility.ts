@@ -44,7 +44,7 @@ export async function unhideTokens(items: UnhideTokenSubmitItem[]) {
  * One page of `GET /v1/token/user/hide/list`. `cursor` is the next page number
  * (string) or `null` on the last page.
  */
-export async function getHiddenTokenPage(size: number, cursor?: string) {
+async function getHiddenTokenPage(size: number, cursor?: string) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/token/user/hide/list', {
         size,
         cursor: cursor && cursor !== '0' ? cursor : undefined,

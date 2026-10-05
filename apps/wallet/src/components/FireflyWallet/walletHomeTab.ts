@@ -7,7 +7,7 @@ export const WALLET_HOME_TABS = ['crypto', 'stocks', 'predictions', 'perps'] as 
 
 export type WalletHomeTab = (typeof WALLET_HOME_TABS)[number];
 
-export const DEFAULT_WALLET_HOME_TAB: WalletHomeTab = 'crypto';
+const DEFAULT_WALLET_HOME_TAB: WalletHomeTab = 'crypto';
 
 export function normalizeWalletHomeTab(tab: string | undefined): WalletHomeTab {
     return WALLET_HOME_TABS.find((candidate) => candidate === tab) ?? DEFAULT_WALLET_HOME_TAB;

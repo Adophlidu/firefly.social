@@ -38,7 +38,7 @@ import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 const TOGGLE_MORE_TAG = '#SYSTOGGLEMORE';
 
 /** apps/web's confirm-leaving Link, styled like the old MarkupLink external links. */
-export function FireflyMarkupLink({ href, title, className, children }: MarkupLinkComponentProps): ReactNode {
+function FireflyMarkupLink({ href, title, className, children }: MarkupLinkComponentProps): ReactNode {
     return (
         <Link
             href={href}

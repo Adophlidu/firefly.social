@@ -109,7 +109,7 @@ export type ClaimStrategy =
           payload: ChannelStrategyPayload;
       };
 
-export interface ProfileFollowStrategyPayload {
+interface ProfileFollowStrategyPayload {
     platform: PlatformType;
     profileId: string;
     /**
@@ -119,7 +119,7 @@ export interface ProfileFollowStrategyPayload {
     handle?: string;
 }
 
-export interface PostReactionStrategyPayload {
+interface PostReactionStrategyPayload {
     params?: Array<{
         platform: PlatformType;
         postId: string;
@@ -128,7 +128,7 @@ export interface PostReactionStrategyPayload {
     reactions: string[];
 }
 
-export interface TokensStrategyPayload {
+interface TokensStrategyPayload {
     /** instead of number, it's string */
     chainId: string;
     contractAddress: string;
@@ -139,7 +139,7 @@ export interface TokensStrategyPayload {
     icon?: string;
 }
 
-export interface ChannelStrategyPayload {
+interface ChannelStrategyPayload {
     farcasterChannelId?: string;
     lensOrbClubHandle?: string;
 }
@@ -160,7 +160,7 @@ export interface ClaimPlatform {
     platformId: string;
 }
 
-export interface RedPacketSentInfoItem {
+interface RedPacketSentInfoItem {
     create_time: number;
     total_numbers: string;
     total_amounts: string;
@@ -182,7 +182,7 @@ export interface RedPacketSentInfoItem {
     duration?: number;
 }
 
-export interface RedPacketClaimedInfoItem {
+interface RedPacketClaimedInfoItem {
     redpacket_id: Hex;
     received_time: string;
     rp_msg: string;
@@ -211,7 +211,7 @@ export interface ClaimList {
     token_decimal: number;
 }
 
-export interface Platform {
+interface Platform {
     platformName: PlatformType;
     platformId: string;
     platform_handle: string;
@@ -219,7 +219,7 @@ export interface Platform {
     platform_id: string;
 }
 
-export interface RedPacketClaimListInfoItem {
+interface RedPacketClaimListInfoItem {
     list: ClaimList[];
     creator: string;
     create_time: number;

@@ -72,7 +72,7 @@ export function getSessionFromStorage<T extends SessionType>(sessionType: T) {
     }
 }
 
-export function getSessionsFromStorage<T extends SessionType>(sessionType: T) {
+function getSessionsFromStorage<T extends SessionType>(sessionType: T) {
     if (!bom.localStorage) return [];
 
     const state = bom.localStorage.getItem(resolveProfileStorageKeyBySessionType(sessionType));

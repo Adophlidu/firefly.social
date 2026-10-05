@@ -12,7 +12,7 @@ import { settings } from '#/settings/index.js';
 
 const defaultPlatforms = [ArticlePlatform.Paragraph, ArticlePlatform.Mirror, ArticlePlatform.Matters];
 
-export type DiscoverArticleLanguage = 'cn' | 'en';
+type DiscoverArticleLanguage = 'cn' | 'en';
 
 interface DiscoverArticlesOptions {
     language?: DiscoverArticleLanguage;

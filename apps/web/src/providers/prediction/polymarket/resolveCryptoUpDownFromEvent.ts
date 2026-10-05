@@ -26,7 +26,7 @@ const INTERVAL_TO_VARIANT: Record<CryptoUpDownInterval, CryptoPriceVariant> = {
     '4h': CryptoPriceVariant.FourHour,
 };
 
-export interface CryptoUpDownShortMarket {
+interface CryptoUpDownShortMarket {
     kind: 'crypto-up-down-short';
     interval: CryptoUpDownInterval;
     recurrence: PredictionRecurrence;
@@ -36,22 +36,22 @@ export interface CryptoUpDownShortMarket {
     slug: string;
 }
 
-export interface PolymarketMultistrike4hMarket {
+interface PolymarketMultistrike4hMarket {
     kind: 'multistrike-4h';
     slug: string;
 }
 
-export interface PolymarketHourlyUpDownMarket {
+interface PolymarketHourlyUpDownMarket {
     kind: 'hourly-up-down';
     slug: string;
 }
 
-export interface PolymarketDailyUpDownMarket {
+interface PolymarketDailyUpDownMarket {
     kind: 'daily-up-down';
     slug: string;
 }
 
-export interface PolymarketOtherCryptoMarket {
+interface PolymarketOtherCryptoMarket {
     kind: 'other';
     slug: string | null;
     isUpDownFamily: boolean;

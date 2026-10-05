@@ -29,7 +29,7 @@ export const CRYPTO_DEFAULT_PERIOD_SLUG = '1h';
  * endpoint only ANDs repeated `tag_id` when `tag_match=all` is set (repeated `tag_slug` is OR, and
  * drops the period filter entirely — verified live). See {@link CryptoCategorySecondaryConfig.tagId}.
  */
-export const CRYPTO_TAG_ID = 21;
+const CRYPTO_TAG_ID = 21;
 
 /**
  * Polymarket tag ID for ETF-flow markets (`etf`). Quick Buy excludes it server-side via

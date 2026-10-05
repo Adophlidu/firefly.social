@@ -3,10 +3,9 @@ import type { Context } from 'hono';
 
 import { getParagraphArticleIdWithLink } from '#/getParagraphArticleIdWithLink.js';
 
-export const PARAGRAPH_ARTICLE_REGEXP = /https?:\/\/paragraph\.xyz(\/view)?\/@([^/]+)\/(.+)/;
-export const MIRROR_SUBDOMAIN_ARTICLE_REGEXP = /^https:\/\/.*\.mirror\.xyz\/(.*)$/;
-export const MIRROR_ARTICLE_REGEXP = /https?:\/\/mirror\.xyz\/[^/]+\/([^/]+)/;
-export const LIMO_REGEXP = /^https:\/\/vitalik\.eth\.limo\/general\//;
+const PARAGRAPH_ARTICLE_REGEXP = /https?:\/\/paragraph\.xyz(\/view)?\/@([^/]+)\/(.+)/;
+const MIRROR_SUBDOMAIN_ARTICLE_REGEXP = /^https:\/\/.*\.mirror\.xyz\/(.*)$/;
+const MIRROR_ARTICLE_REGEXP = /https?:\/\/mirror\.xyz\/[^/]+\/([^/]+)/;
 
 export async function getArticleIdFromUrl(url: string, c: Context) {
     if (url.startsWith('https://vitalik.eth.limo/general/')) {

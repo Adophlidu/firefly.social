@@ -14,7 +14,7 @@ function isSkippableDirectory(name) {
 }
 
 /** Turn an App Router pattern like `/[locale]/post/[source]/[id]` into a path-matching RegExp. */
-export function patternToRegExp(pattern) {
+function patternToRegExp(pattern) {
     const escaped = pattern
         .split('/')
         .filter(Boolean)
@@ -80,7 +80,7 @@ function replaceDynamicSegment(segment, samples) {
 /**
  * Expand a discovered pattern into a concrete path using sample param values.
  */
-export function expandRoutePattern(pattern, samples) {
+function expandRoutePattern(pattern, samples) {
     const segments = pattern.split('/').filter(Boolean);
     const resolved = [];
 
@@ -93,13 +93,13 @@ export function expandRoutePattern(pattern, samples) {
     return `/${resolved.join('/')}`;
 }
 
-export function flattenConfiguredPaths(config) {
+function flattenConfiguredPaths(config) {
     const grouped = Object.values(config.pathGroups ?? {}).flat();
     return [...new Set([...(config.paths ?? []), ...grouped])].sort();
 }
 
 /** Build concrete explore tab URLs from `[explore]` or `[explore, source]` tuples. */
-export function buildExplorePaths(locale, explorePaths = []) {
+function buildExplorePaths(locale, explorePaths = []) {
     return explorePaths.map((segments) => {
         const suffix = segments.filter(Boolean).join('/');
         return `/${locale}/explore/${suffix}`;

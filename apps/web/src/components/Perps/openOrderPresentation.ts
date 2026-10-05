@@ -54,7 +54,7 @@ export function getOpenOrderTpslChildren(order: OpenOrderPresentationInput) {
 
 export type OpenOrderDirection = 'long' | 'short' | 'close-long' | 'close-short';
 
-export function getOpenOrderDirection(order: OpenOrderPresentationInput): OpenOrderDirection {
+function getOpenOrderDirection(order: OpenOrderPresentationInput): OpenOrderDirection {
     if (!order.reduceOnly) return order.side === 'B' ? 'long' : 'short';
     return order.side === 'B' ? 'close-short' : 'close-long';
 }

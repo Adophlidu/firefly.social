@@ -18,7 +18,7 @@ import type { OpinionMarketDetail } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 import type { BetsEventDataForUI } from '#/types/prediction.js';
 
-export async function getOpinionMarketDetail(topicId: string, isMutil: boolean) {
+async function getOpinionMarketDetail(topicId: string, isMutil: boolean) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/opinion/market/detail', {
         topicId,
         isMutil: isMutil ? 1 : 0,

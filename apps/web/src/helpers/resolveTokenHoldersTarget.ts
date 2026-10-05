@@ -9,7 +9,7 @@ import type { HiddenTokenSubmitItem } from '#/providers/types/TokenHolder.js';
 import type { Contract } from '#/providers/types/Trending.js';
 
 /** Chains the `/v1/token/holder` endpoint supports (mirrors the backend allow-list). */
-export const TOKEN_HOLDER_SUPPORTED_CHAINS = [1, 137, 56, 42161, 10, 8453, 101] as const;
+const TOKEN_HOLDER_SUPPORTED_CHAINS = [1, 137, 56, 42161, 10, 8453, 101] as const;
 
 export function isTokenHolderSupportedChain(chainId: number): boolean {
     return (TOKEN_HOLDER_SUPPORTED_CHAINS as readonly number[]).includes(chainId);

@@ -10,7 +10,7 @@ export interface KlipyPlayerSlugs {
     webm?: string;
 }
 
-export interface PickedGifImage {
+interface PickedGifImage {
     url: string;
     width: number;
     height: number;

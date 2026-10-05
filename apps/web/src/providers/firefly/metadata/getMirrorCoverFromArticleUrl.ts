@@ -36,7 +36,7 @@ async function extractNextData(html: string): Promise<string | null> {
     return found && scriptContent ? scriptContent : null;
 }
 
-export async function getMirrorCoverFromHtml(html: string) {
+async function getMirrorCoverFromHtml(html: string) {
     const nextDataJson = await extractNextData(html);
     if (!nextDataJson) return null;
 

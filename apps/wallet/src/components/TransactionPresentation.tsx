@@ -25,7 +25,7 @@ import {
 
 export type TransactionAssetLabel = 'received' | 'sent' | 'approved' | 'revoked';
 
-export interface TransactionAssetRowPresentation {
+interface TransactionAssetRowPresentation {
     id: string;
     label: TransactionAssetLabel;
     tokenLogo?: string | null;
@@ -41,7 +41,7 @@ export interface TransactionAssetRowPresentation {
     price?: string;
 }
 
-export interface TransactionAmountPresentation {
+interface TransactionAmountPresentation {
     id: string;
     text: ReactNode;
     symbol?: string;
@@ -51,12 +51,12 @@ export interface TransactionAmountPresentation {
     compact?: boolean;
 }
 
-export type TransactionAssetEffectPresentation = {
+type TransactionAssetEffectPresentation = {
     type: 'amounts';
     amounts: TransactionAmountPresentation[];
 } | null;
 
-export type TransactionListSubtitlePresentation =
+type TransactionListSubtitlePresentation =
     | {
           type: 'plain-address';
           address?: string;
@@ -85,7 +85,7 @@ export type TransactionListSubtitlePresentation =
       }
     | null;
 
-export type TransactionIconPresentation =
+type TransactionIconPresentation =
     | {
           type: 'pair';
           sentToken: TransactionHistoryTokenAction;
@@ -102,7 +102,7 @@ export type TransactionIconPresentation =
           type: 'document';
       };
 
-export type TransactionSubtitleTargetPresentation =
+type TransactionSubtitleTargetPresentation =
     | {
           type: 'from-wallet';
           address?: string;

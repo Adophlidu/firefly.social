@@ -18,7 +18,7 @@ export interface FifaLiveStreamItem {
  * The payload also carries legacy flat `key -> url` pairs alongside `items`;
  * `items` is the source of truth and provides display titles.
  */
-export interface FifaLiveStreams {
+interface FifaLiveStreams {
     items?: FifaLiveStreamItem[];
 }
 

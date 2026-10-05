@@ -21,7 +21,7 @@ const loadI18nInstance = createCatalogLoader({
  * (SiteCookies.Locale) is readable here through the `/dm-iframe` reverse proxy.
  * The browser's own language is only the fallback for the non-embedded case.
  */
-export function resolveActiveLocale(): Locale {
+function resolveActiveLocale(): Locale {
     const fromCookie = typeof document === 'undefined' ? undefined : readLocaleFromCookie(document.cookie);
     return normalizeLocale(fromCookie) ?? resolveLanguageLocale(navigator.language);
 }

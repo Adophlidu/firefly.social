@@ -6,7 +6,7 @@ import type { PolymarketOpenOrderDetail } from '#/providers/types/Firefly.js';
 
 export type MarketOrderBookSpread = (typeof SPREAD_SETTING_OPTIONS)[number];
 
-export interface PredictionPnlHistoryItem {
+interface PredictionPnlHistoryItem {
     timestamp: number;
     pnl: number;
 }

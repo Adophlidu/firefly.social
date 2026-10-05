@@ -1,12 +1,12 @@
 import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 /** Polymarket `eG` — open events only. */
-export function isOpenSeriesEvent(event: SeriesEventForPills): boolean {
+function isOpenSeriesEvent(event: SeriesEventForPills): boolean {
     return !event.closed;
 }
 
 /** Polymarket `eK` — closed events only. */
-export function isClosedSeriesEvent(event: SeriesEventForPills): boolean {
+function isClosedSeriesEvent(event: SeriesEventForPills): boolean {
     return !!event.closed;
 }
 
@@ -25,7 +25,7 @@ export function sortSeriesEventsByEndDateAsc(a: SeriesEventForPills, b: SeriesEv
 }
 
 /** Polymarket `eY` — sort by endDate descending, slug tie-break. */
-export function sortSeriesEventsByEndDateDesc(a: SeriesEventForPills, b: SeriesEventForPills): number {
+function sortSeriesEventsByEndDateDesc(a: SeriesEventForPills, b: SeriesEventForPills): number {
     const aMs = parseEndMs(a);
     const bMs = parseEndMs(b);
     const aValid = isValidDate(aMs);

@@ -32,8 +32,8 @@ export interface PositionQueryTarget {
 type PositionsPageable = Pageable<PredictionPositionDataForUI>;
 type PositionsInfiniteData = InfiniteData<PositionsPageable>;
 
-export const SOLD_POSITION_POLL_INTERVAL_MS = 3_000;
-export const SOLD_POSITION_POLL_MAX_RETRIES = 5;
+const SOLD_POSITION_POLL_INTERVAL_MS = 3_000;
+const SOLD_POSITION_POLL_MAX_RETRIES = 5;
 
 /** Float noise tolerance when comparing cached shares against the expected remainder. */
 const CONVERGENCE_EPSILON = 1e-6;

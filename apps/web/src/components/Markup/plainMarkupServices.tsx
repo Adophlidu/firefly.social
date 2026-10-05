@@ -11,7 +11,7 @@ import { isValidUrl } from '#/helpers/isValidUrl.js';
  * Kept apart from {@link file://./fireflyMarkupServices.tsx} so the plain-links
  * path stays free of the provider / singleton-modal import graph.
  */
-export function PlainMarkupLink({ children }: MarkupLinkComponentProps): ReactNode {
+function PlainMarkupLink({ children }: MarkupLinkComponentProps): ReactNode {
     const text = typeof children === 'string' ? children : null;
     return <span>{text && isValidUrl(text) ? formatUrl(text, 30) : children}</span>;
 }

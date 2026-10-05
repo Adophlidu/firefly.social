@@ -2,9 +2,9 @@ import { compressImage } from '@dimensiondev/utils/compressImage';
 import { createDataUrlFilePart, type SendTurnInput } from 'eve/client';
 
 export const MAX_CHAT_IMAGES = 4;
-export const MAX_CHAT_IMAGE_BYTES = 10 * 1024 * 1024;
-export const MAX_CHAT_IMAGE_ENCODED_BYTES = 4 * 1024 * 1024;
-export const MAX_CHAT_IMAGE_EDGE = 2048;
+const MAX_CHAT_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_CHAT_IMAGE_ENCODED_BYTES = 4 * 1024 * 1024;
+const MAX_CHAT_IMAGE_EDGE = 2048;
 
 export const CHAT_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif';
 
@@ -20,7 +20,7 @@ export interface ImageAttachmentDraft {
     readonly size: number;
 }
 
-export type ImageAttachmentError =
+type ImageAttachmentError =
     | { readonly kind: 'too-many' }
     | { readonly kind: 'unsupported-type'; readonly filename: string }
     | { readonly kind: 'too-large'; readonly filename: string }

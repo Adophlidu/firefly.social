@@ -54,7 +54,7 @@ interface FetchDmGifsOptions {
     signal?: AbortSignal;
 }
 
-export function toPositiveNumber(value: string | undefined, fallback: number) {
+function toPositiveNumber(value: string | undefined, fallback: number) {
     const number = Number(value);
     return Number.isFinite(number) && number > 0 ? number : fallback;
 }
@@ -66,7 +66,7 @@ export function toPositiveNumber(value: string | undefined, fallback: number) {
  * empty responses forever, and it stops at the deepest offset the worker accepts rather than
  * looping on the clamped last page.
  */
-export function resolveGiphyNextOffset(offset: number, count: number, totalCount: number | undefined) {
+function resolveGiphyNextOffset(offset: number, count: number, totalCount: number | undefined) {
     if (!count) return null;
     const nextOffset = offset + count;
     if (nextOffset > GIPHY_MAX_OFFSET) return null;

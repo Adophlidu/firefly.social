@@ -17,7 +17,7 @@ import { useIsChatWhitelisted } from '#/hooks/useIsChatWhitelisted.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
-export type AskChatKind = 'post' | 'profile' | 'channel';
+type AskChatKind = 'post' | 'profile' | 'channel';
 
 interface AskChatButtonProps {
     kind: AskChatKind;

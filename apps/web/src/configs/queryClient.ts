@@ -143,7 +143,7 @@ const defaultQueryClientOptions: QueryClientConfig['defaultOptions'] = {
 const queryCache = createQueryCache();
 const mutationCache = createMutationCache();
 
-export const queryClientConfig: QueryClientConfig = {
+const queryClientConfig: QueryClientConfig = {
     queryCache,
     mutationCache,
     defaultOptions: defaultQueryClientOptions,

@@ -35,7 +35,7 @@ function b64(json: string): string {
  * The remaining fragments (parent / signature / isNew / payload / jwt) are all optional, so the
  * minimal form is type + the base64 core.
  */
-export function serializeFireflySession(opts: SeedOptions = {}): string {
+function serializeFireflySession(opts: SeedOptions = {}): string {
     const now = opts.nowMs ?? Date.now();
     const core = {
         type: 'Firefly', // SessionType.Firefly

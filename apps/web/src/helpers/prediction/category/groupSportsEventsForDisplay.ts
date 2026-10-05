@@ -27,7 +27,7 @@ export interface SportsGamesListDisplay {
     closedEvents: PolymarketSportsEvent[];
 }
 
-export interface LiveSportsTimeSection {
+interface LiveSportsTimeSection {
     id: string;
     title: string;
     sportSections: SportsEventDisplaySection[];

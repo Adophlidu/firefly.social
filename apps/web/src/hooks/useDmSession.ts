@@ -32,7 +32,7 @@ export function invalidateDmCounters() {
     void queryClient.invalidateQueries({ queryKey: [DM_QUERY_ROOT] });
 }
 
-export function useActiveDmIdentity() {
+function useActiveDmIdentity() {
     const profile = useLensProfileStore.use.currentProfile();
     const session = useLensProfileStore.use.currentProfileSession();
 

@@ -19,7 +19,7 @@ export interface PerpsOrderNotification {
     averagePrice?: string;
 }
 
-export function isPerpsNotificationCoin(coin: string) {
+function isPerpsNotificationCoin(coin: string) {
     return !coin.startsWith('@') && !coin.includes('/');
 }
 

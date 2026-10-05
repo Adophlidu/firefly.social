@@ -14,7 +14,7 @@ async function getTitleLocation(response: Response) {
     return /^https?:\/\//i.test(title.trim()) ? title : null;
 }
 
-export function isTcoLink(u: string) {
+function isTcoLink(u: string) {
     return u.startsWith('https://t.co/') && u !== 'https://t.co/';
 }
 

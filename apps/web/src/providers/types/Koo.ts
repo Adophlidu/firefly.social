@@ -6,7 +6,7 @@
  * with `cursor.bottom` and return X GraphQL timelines, not `{ users, tweets }`.
  */
 
-export interface KooCursor {
+interface KooCursor {
     top?: string;
     bottom?: string;
 }
@@ -23,7 +23,7 @@ export interface KooUrlEntity {
     url?: string;
 }
 
-export interface KooUserLegacy {
+interface KooUserLegacy {
     name?: string;
     screen_name?: string;
     description?: string;
@@ -72,13 +72,13 @@ export interface KooUser {
     legacy?: KooUserLegacy;
 }
 
-export interface KooMediaVariant {
+interface KooMediaVariant {
     content_type: string;
     url: string;
     bitrate?: number;
 }
 
-export interface KooUserMention {
+interface KooUserMention {
     id_str?: string;
     screen_name?: string;
     name?: string;
@@ -93,7 +93,7 @@ export interface KooMediaEntity {
     };
 }
 
-export interface KooLegacyTweet {
+interface KooLegacyTweet {
     full_text: string;
     created_at: string;
     favorite_count: number;
@@ -181,7 +181,7 @@ export interface KooTimelineItemContent {
     };
 }
 
-export interface KooTimelineEntryContent {
+interface KooTimelineEntryContent {
     entryType?: string;
     cursorType?: string;
     value?: string;

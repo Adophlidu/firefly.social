@@ -13,7 +13,7 @@ export type LiteralOrString<T extends string> = T | Omit<string, T>;
 
 export type NonUndefined<T> = T extends undefined ? never : T;
 
-export type ConnectorWithProvider = ConnectorControllerState['connectors'][0];
+type ConnectorWithProvider = ConnectorControllerState['connectors'][0];
 
 export type ChainNamespace = Required<ConnectorWithProvider>['connectors'][0]['chain'];
 

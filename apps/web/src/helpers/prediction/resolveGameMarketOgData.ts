@@ -8,7 +8,7 @@ import { SportScoreType } from '#/types/prediction.js';
  * Which center block the game OG image renders, mirroring SportTeamDataDisplay:
  * `upcoming` → win-probability bar; `live`/`ended` → score.
  */
-export type GameMarketState = 'upcoming' | 'live' | 'ended';
+type GameMarketState = 'upcoming' | 'live' | 'ended';
 
 export interface GameMarketOgData {
     /** Left-hand team (home). */

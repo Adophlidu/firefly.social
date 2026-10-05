@@ -4,7 +4,7 @@ import { compact } from 'lodash-es';
 import type { BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
 
-export interface SportMarketResolvedSection {
+interface SportMarketResolvedSection {
     /** The sportsMarketType value this section groups. */
     sportsMarketType: string;
     /** Section title (i18n). */

@@ -14,7 +14,7 @@ export interface EvmTransaction {
     max_priority_fee_per_gas?: string;
 }
 
-export type SignEncoding = 'utf-8' | 'hex';
+type SignEncoding = 'utf-8' | 'hex';
 
 export interface LinkedAccount {
     address: string;

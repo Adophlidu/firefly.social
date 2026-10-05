@@ -27,7 +27,7 @@ function escapeRegExp(value: string) {
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export function looksLikeHtml(content: string) {
+function looksLikeHtml(content: string) {
     return HTML_TAG_REGEX.test(content);
 }
 
@@ -77,7 +77,7 @@ function markdownSource(raw: string) {
 }
 
 /** Flatten leftover block markdown so an inline preview can still parse emphasis. */
-export function normalizeInlineMarkdown(text: string) {
+function normalizeInlineMarkdown(text: string) {
     return collapseWhitespace(
         text
             .replace(LEFTOVER_HEADING_MARKER_REGEX, '$1')

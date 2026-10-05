@@ -39,9 +39,3 @@ export function useHiddenTokens() {
         hiddenKeys: result.data ?? EMPTY_SET,
     };
 }
-
-/** Whether a specific contract is in the hidden set (`false` when unknown/logged out). */
-export function useIsHiddenToken(chainId?: number, address?: string) {
-    const { hiddenKeys } = useHiddenTokens();
-    return !!(chainId && address && hiddenKeys.has(getHiddenTokenKey(chainId, address)));
-}

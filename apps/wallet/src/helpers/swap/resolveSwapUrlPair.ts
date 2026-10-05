@@ -10,7 +10,7 @@ export interface SwapPairSearch {
     to?: string;
 }
 
-export interface HydratedSwapToken {
+interface HydratedSwapToken {
     address: string;
     chainId: number;
     token?: SwapToken;

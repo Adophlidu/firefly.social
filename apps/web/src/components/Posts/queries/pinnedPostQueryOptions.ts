@@ -3,8 +3,7 @@ import { queryOptions } from '@tanstack/react-query';
 
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 
-export const pinnedPostQueryKey = (source: SocialSource, profileId: string) =>
-    ['pinned-post', source, profileId] as const;
+const pinnedPostQueryKey = (source: SocialSource, profileId: string) => ['pinned-post', source, profileId] as const;
 
 export function pinnedPostQueryOptions(source: SocialSource, profileId: string) {
     return queryOptions({

@@ -3,7 +3,7 @@ import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress'
 import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
 import { bskyWorker, ensWorker } from '@dimensiondev/workers-client';
 
-export type ResponseJson<T> =
+type ResponseJson<T> =
     | {
           success: true;
           data: T;

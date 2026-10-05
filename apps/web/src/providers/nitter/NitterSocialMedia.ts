@@ -486,5 +486,4 @@ class NitterSocialMedia implements Provider {
     }
 }
 
-export { NitterSocialMedia };
 export const nitterSocialMediaProvider = new NitterSocialMedia();

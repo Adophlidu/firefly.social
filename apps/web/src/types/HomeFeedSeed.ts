@@ -1,4 +1,4 @@
-export type HomeFeedSeedStatus = 'complete' | 'partial';
+type HomeFeedSeedStatus = 'complete' | 'partial';
 
 export interface HomeFeedSeed<T> {
     data: T;

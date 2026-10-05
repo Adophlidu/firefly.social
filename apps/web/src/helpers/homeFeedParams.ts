@@ -1,4 +1,3 @@
-import { SOCIAL_DISCOVER_SOURCE } from '@dimensiondev/constants/computed';
 import { ActivitiesPlatform, type SocialDiscoverSource, Source, SourceInURL } from '@dimensiondev/enums';
 
 export interface HomeFeedParamOption<T extends string> {
@@ -29,7 +28,7 @@ function toParamList(value: string | string[] | undefined): string[] {
     return value === undefined ? [] : [value];
 }
 
-export function parseHomeFeedParam<T extends string>(
+function parseHomeFeedParam<T extends string>(
     value: string | string[] | undefined,
     options: ReadonlyArray<HomeFeedParamOption<T>>,
     { collapseFullSelection = true }: { collapseFullSelection?: boolean } = {},
@@ -54,7 +53,7 @@ export function parseHomeFeedParam<T extends string>(
     };
 }
 
-export function setHomeFeedParam<T extends string>(
+function setHomeFeedParam<T extends string>(
     searchParams: URLSearchParams,
     key: string,
     values: readonly T[],
@@ -91,7 +90,7 @@ export function normalizeHomePostSourceSearchParams(searchParams: URLSearchParam
     };
 }
 
-export function parseHomeFollowingPostSources(value: string | string[] | undefined) {
+function parseHomeFollowingPostSources(value: string | string[] | undefined) {
     return parseHomeFeedParam(value, HOME_FOLLOWING_POST_SOURCE_OPTIONS);
 }
 
@@ -119,8 +118,7 @@ export function normalizeHomeFollowingPostSourceSearchParams(
     };
 }
 
-export const HOME_FOLLOWING_POST_SOURCES = HOME_FOLLOWING_POST_SOURCE_OPTIONS.map(({ value }) => value);
-export const HOME_POST_SOURCES = SOCIAL_DISCOVER_SOURCE;
+const HOME_FOLLOWING_POST_SOURCES = HOME_FOLLOWING_POST_SOURCE_OPTIONS.map(({ value }) => value);
 
 const HOME_ACTIVITY_PLATFORM_OPTIONS: ReadonlyArray<HomeFeedParamOption<ActivitiesPlatform>> = [
     { param: ActivitiesPlatform.Snapshot, value: ActivitiesPlatform.Snapshot },

@@ -23,9 +23,9 @@ import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 /** Max characters in a complete tag (spec §5, §11). */
 export const LPT1_MAX_TAG_LENGTH = 50;
 /** Max unique tags in one post's metadata (spec §5). */
-export const LPT1_MAX_TAGS = 20;
+const LPT1_MAX_TAGS = 20;
 /** Max length of a direct item key (spec §9 — prefix `lpt1/item/` is 10 chars). */
-export const LPT1_DIRECT_ITEM_KEY_MAX_LENGTH = 40;
+const LPT1_DIRECT_ITEM_KEY_MAX_LENGTH = 40;
 /** Max length of an app slug (spec §9 — prefix `lpt1/app/` is 9 chars: 50−9). */
 export const LPT1_APP_SLUG_MAX_LENGTH = 41;
 /** Max length of a source slug (spec §9 — prefix `lpt1/source/` is 12 chars: 50−12). */
@@ -45,17 +45,17 @@ const BASE32_ALPHABET = 'abcdefghijklmnopqrstuvwxyz234567';
 // ---- Protocol tag constants -------------------------------------------------------
 
 /** Bare protocol version marker. */
-export const LPT1_ROOT_TAG = 'lpt1';
-export const LPT1_PREFIX = 'lpt1/';
+const LPT1_ROOT_TAG = 'lpt1';
+const LPT1_PREFIX = 'lpt1/';
 export const LPT1_APP_TAG = 'lpt1/app/firefly';
 /** FIFA World Cup topic. Matches iOS/Orb (`lpt1/topic/worldcup`); the Home World Cup feed queries the bare `worldcup` tag, not this namespaced topic. */
 export const LPT1_TOPIC_WORLDCUP = 'lpt1/topic/worldcup';
 export const LPT1_TOPIC_POLYMARKET = 'lpt1/topic/polymarket';
 /** Topic path used by the event-scoped Comments query (`lpt1/topic/` prefix omitted). */
-export const LPT1_EVENT_TOPIC = 'polymarket/event';
+const LPT1_EVENT_TOPIC = 'polymarket/event';
 export const LPT1_TOPIC_POLYMARKET_EVENT = `lpt1/topic/${LPT1_EVENT_TOPIC}`;
 /** Signal flag: the author holds a position in the event. */
-export const LPT1_POSITION_TOPIC = 'polymarket/position';
+const LPT1_POSITION_TOPIC = 'polymarket/position';
 export const LPT1_TOPIC_POLYMARKET_POSITION = `lpt1/topic/${LPT1_POSITION_TOPIC}`;
 export const LPT1_SOURCE_POLYMARKET = 'lpt1/source/polymarket';
 /**

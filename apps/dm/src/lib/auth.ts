@@ -5,7 +5,7 @@ import { FireflyAuthClient } from '@dimensiondev/auth';
  * on the same origin — the same session apps/web signs media-upload tokens with. No config needed:
  * defaults to production Firefly and web-mode token maintenance.
  */
-export const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
+const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
 
 /**
  * The current bearer header, or `{}` when signed out. Never gates the caller — an unauthenticated
