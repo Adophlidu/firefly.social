@@ -26,8 +26,9 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { SelectionAskButton } from '#/components/SelectionAskButton.js';
+import { SessionCommandMessage } from '#/components/SessionCommandMessage.js';
 import { TimeSeparator } from '#/components/TimeSeparator.js';
-import { resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
+import { isSessionCommandMessage, resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
 import { collectUserMessageTimes, resolveTimeSeparators } from '#/lib/timeSeparators.js';
 import {
@@ -336,16 +337,21 @@ export const MessageList = memo(function MessageList({
                         const showThinkingAfter = thinkingPlacement !== null && index === thinkingPlacement.afterIndex;
                         if (message.role === 'user') {
                             const separatorTime = separators.get(message.id);
+                            const messageRef = index === lastUserIndex ? lastUserMessageRef : undefined;
                             return (
                                 <Fragment key={message.id}>
                                     {separatorTime !== undefined ? (
                                         <TimeSeparator time={separatorTime} now={now} />
                                     ) : null}
-                                    <UserMessage
-                                        message={message}
-                                        ref={index === lastUserIndex ? lastUserMessageRef : undefined}
-                                        onQuoteClick={handleQuoteClick}
-                                    />
+                                    {isSessionCommandMessage(message) ? (
+                                        <SessionCommandMessage message={message} ref={messageRef} />
+                                    ) : (
+                                        <UserMessage
+                                            message={message}
+                                            ref={messageRef}
+                                            onQuoteClick={handleQuoteClick}
+                                        />
+                                    )}
                                     {showThinkingAfter ? <ThinkingIndicator /> : null}
                                 </Fragment>
                             );

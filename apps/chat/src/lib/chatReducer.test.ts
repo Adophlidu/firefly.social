@@ -50,6 +50,66 @@ describe('createChatReducer', () => {
         expect(next.messages[1]?.parts).toEqual([{ state: 'done', text: 'again', type: 'text' }]);
     });
 
+    it('appends the /compact command and keeps the thread above it', () => {
+        const reducer = createChatReducer();
+        const withUser = reducer.reduce(reducer.initial(), {
+            type: 'message.received',
+            data: { message: 'hello', sequence: 0, turnId: 'turn-1' },
+            meta,
+        });
+
+        const compacted = reducer.reduce(withUser, {
+            type: 'compaction.completed',
+            data: { modelId: 'm', sequence: 1, sessionId: 'ses-1', stepIndex: 0, turnId: 'turn-2' },
+            meta: { ...meta, id: 'evt-2' },
+        });
+
+        expect(compacted.messages.map((message) => message.id)).toEqual([
+            withUser.messages[0]?.id,
+            'command:compact:evt-2',
+        ]);
+        expect(compacted.messages[1]).toMatchObject({
+            role: 'user',
+            parts: [{ type: 'text', text: '/compact' }],
+            metadata: { status: 'complete' },
+        });
+    });
+
+    it('leaves an in-turn compaction out of the thread', () => {
+        const reducer = createChatReducer();
+        const withUser = reducer.reduce(reducer.initial(), {
+            type: 'message.received',
+            data: { message: 'hello', sequence: 0, turnId: 'turn-1' },
+            meta,
+        });
+
+        const compacted = reducer.reduce(withUser, {
+            type: 'compaction.completed',
+            data: { modelId: 'm', sequence: 1, sessionId: 'ses-1', stepIndex: 0, turnId: 'turn-1' },
+            meta: { ...meta, id: 'evt-2' },
+        });
+
+        expect(compacted.messages).toBe(withUser.messages);
+    });
+
+    it('projects messages that arrive after a compact', () => {
+        const reducer = createChatReducer();
+        const afterCompact = reducer.reduce(reducer.initial(), {
+            type: 'compaction.completed',
+            data: { modelId: 'm', sequence: 1, sessionId: 'ses-1', stepIndex: 0, turnId: 'turn-1' },
+            meta,
+        });
+        const next = reducer.reduce(afterCompact, {
+            type: 'message.received',
+            data: { message: 'again', sequence: 2, turnId: 'turn-2' },
+            meta: { ...meta, id: 'evt-2' },
+        });
+
+        expect(next.messages).toHaveLength(2);
+        expect(next.messages[0]?.id).toBe('command:compact:evt-1');
+        expect(next.messages[1]?.parts).toEqual([{ state: 'done', text: 'again', type: 'text' }]);
+    });
+
     it('keeps file parts on the optimistic user row instead of the [file] summary', () => {
         setPendingOptimisticUserTurn({
             text: 'what is this?',

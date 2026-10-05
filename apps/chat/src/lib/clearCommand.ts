@@ -1,6 +1,8 @@
 import { type AgentTurnStatus, resolveThinkingPlacement, type ThinkingPlacement } from '@dimensiondev/ui/turnActivity';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 
+import { isCompactCommandMessage } from '#/lib/compactCommand.js';
+
 const CLEAR_COMMAND_ID_PREFIX = 'command:clear:';
 
 type ContextClearedEvent = Extract<MessageStreamEvent, { type: 'context.cleared' }>;
@@ -30,16 +32,34 @@ export function isClearCommandMessage(message: EveMessage): boolean {
     return message.id.startsWith(CLEAR_COMMAND_ID_PREFIX);
 }
 
+export function isSessionCommandMessage(message: EveMessage): boolean {
+    return isClearCommandMessage(message) || isCompactCommandMessage(message);
+}
+
 /**
- * The `/clear` row opening the thread never gets a reply, so it must not
- * anchor the thinking indicator: place it within the turns that follow.
+ * `/clear` and `/compact` never get a reply, so they must not anchor the
+ * thinking indicator. While the next send has no row yet, pin it under the
+ * trailing command instead of the turn above it.
  */
 export function resolveThinkingPlacementAfterClear(
     status: AgentTurnStatus,
     messages: readonly EveMessage[],
 ): ThinkingPlacement | null {
-    const first = messages[0];
-    if (!first || !isClearCommandMessage(first)) return resolveThinkingPlacement(status, messages);
-    const placement = resolveThinkingPlacement(status, messages.slice(1));
-    return placement && { ...placement, afterIndex: placement.afterIndex + 1 };
+    if (!messages.some(isSessionCommandMessage)) return resolveThinkingPlacement(status, messages);
+
+    const turns: EveMessage[] = [];
+    const indexes: number[] = [];
+    messages.forEach((message, index) => {
+        if (isSessionCommandMessage(message)) return;
+        turns.push(message);
+        indexes.push(index);
+    });
+
+    const placement = resolveThinkingPlacement(status, turns);
+    if (!placement) return null;
+
+    const mapped = indexes[placement.afterIndex];
+    if (mapped === undefined) return { ...placement, afterIndex: messages.length - 1 };
+    const followedOnlyByCommands = messages.slice(mapped + 1).every(isSessionCommandMessage);
+    return { ...placement, afterIndex: followedOnlyByCommands ? messages.length - 1 : mapped };
 }

@@ -43,6 +43,11 @@ import { fetchChatInviteUrl } from '#/lib/chatInvite.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import { createClearCommandMessage, isClearCommandMessage, localClearCommandMessageId } from '#/lib/clearCommand.js';
 import {
+    createCompactCommandMessage,
+    isCompactCommandMessage,
+    localCompactCommandMessageId,
+} from '#/lib/compactCommand.js';
+import {
     isEmbedded,
     isHostComposeMessage,
     isHostFocusComposerMessage,
@@ -127,6 +132,10 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // A `/clear` whose `context.cleared` has not reached the store yet: hide
     // the turns it dropped and show the command in their place.
     const [localClear, setLocalClear] = useState<{ hiddenIds: ReadonlySet<string>; message: EveMessage } | null>(null);
+    // A `/compact` whose `compaction.completed` has not reached the store yet.
+    const [localCompact, setLocalCompact] = useState<{ knownIds: ReadonlySet<string>; message: EveMessage } | null>(
+        null,
+    );
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
         !IS_PRODUCTION && sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
@@ -312,11 +321,20 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? undefined;
     const visibleMessages = useMemo(() => {
-        if (!localClear) return messages;
-        const kept = messages.filter((message) => !localClear.hiddenIds.has(message.id));
-        // Once the reducer has projected the clear itself, drop the stand-in.
-        return kept.some(isClearCommandMessage) ? kept : [localClear.message, ...kept];
-    }, [localClear, messages]);
+        let next = messages;
+        if (localClear) {
+            const kept = messages.filter((message) => !localClear.hiddenIds.has(message.id));
+            // Once the reducer has projected the clear itself, drop the stand-in.
+            next = kept.some(isClearCommandMessage) ? kept : [localClear.message, ...kept];
+        }
+        if (!localCompact) return next;
+        // Once this compaction is projected, drop the stand-in. An older
+        // `/compact` already in the thread does not count.
+        const projected = next.some(
+            (message) => isCompactCommandMessage(message) && !localCompact.knownIds.has(message.id),
+        );
+        return projected ? next : [...next, localCompact.message];
+    }, [localClear, localCompact, messages]);
     const visibleMessagesRef = useRef(visibleMessages);
     visibleMessagesRef.current = visibleMessages;
     const pendingOutgoing = useMemo(() => pending.map(draftToPendingUserMessage), [pending]);
@@ -672,6 +690,10 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
         try {
             await compactSession(id);
+            setLocalCompact({
+                knownIds: new Set(messages.filter(isCompactCommandMessage).map((message) => message.id)),
+                message: createCompactCommandMessage(localCompactCommandMessageId()),
+            });
             setToast({ type: 'success', message: t`Conversation compacted.` });
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Compact failed.` });
@@ -684,6 +706,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
         try {
             await clearSession(id);
+            setLocalCompact(null);
             setLocalClear({
                 hiddenIds: new Set(messages.map((message) => message.id)),
                 message: createClearCommandMessage(localClearCommandMessageId()),

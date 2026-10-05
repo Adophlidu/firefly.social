@@ -7,6 +7,7 @@ import {
 } from 'eve/client';
 
 import { clearCommandMessageId, createClearCommandMessage } from '#/lib/clearCommand.js';
+import { compactCommandMessageId, createCompactCommandMessage } from '#/lib/compactCommand.js';
 
 export interface OptimisticUserFilePart {
     readonly mediaType: string;
@@ -62,9 +63,18 @@ function withOptimisticFileParts(data: EveMessageData, submissionId: string): Ev
 }
 
 /**
- * eve's default reducer ignores `context.cleared`, so a replayed history
- * after `/clear` would still render the forgotten turns. Restart the
- * projection at that boundary with the `/clear` command as its first row.
+ * A manual `/compact` runs as its own turn and never receives a message.
+ * Automatic compaction emits the same event inside a turn that already has
+ * one; that turn must not grow a command row.
+ */
+function isManualCompactionTurn(messages: EveMessageData['messages'], turnId: string): boolean {
+    return !messages.some((message) => message.metadata?.turnId === turnId);
+}
+
+/**
+ * eve's default reducer ignores `context.cleared` and `compaction.completed`.
+ * `/clear` restarts the projection at that boundary. `/compact` keeps the
+ * thread and appends the command where the manual compaction happened.
  */
 export function createChatReducer(): EveAgentReducer<EveMessageData> {
     const inner = defaultMessageReducer();
@@ -74,6 +84,15 @@ export function createChatReducer(): EveAgentReducer<EveMessageData> {
             if (event.type === 'context.cleared') {
                 pendingOptimisticUserTurn = null;
                 return { messages: [createClearCommandMessage(clearCommandMessageId(event), 'complete')] };
+            }
+
+            if (event.type === 'compaction.completed' && isManualCompactionTurn(data.messages, event.data.turnId)) {
+                return {
+                    messages: [
+                        ...data.messages,
+                        createCompactCommandMessage(compactCommandMessageId(event), 'complete'),
+                    ],
+                };
             }
 
             const next = inner.reduce(data, event);

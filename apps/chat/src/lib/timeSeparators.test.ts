@@ -51,6 +51,19 @@ describe('collectUserMessageTimes', () => {
         });
     });
 
+    it('keys compaction.completed times by the /compact command row', () => {
+        const times = collectUserMessageTimes([
+            {
+                type: 'compaction.completed',
+                data: { modelId: 'm', sequence: 4, sessionId: 's1', stepIndex: 0, turnId: 't3' },
+                meta: { at: '2026-10-05T03:41:00.000Z', id: 'evt-9' },
+            },
+        ] as MessageStreamEvent[]);
+        expect(Object.fromEntries(times)).toEqual({
+            'command:compact:evt-9': Date.parse('2026-10-05T03:41:00.000Z'),
+        });
+    });
+
     it('skips events with an unparseable time', () => {
         expect(collectUserMessageTimes([received('evt-1', 'not a date')]).size).toBe(0);
     });

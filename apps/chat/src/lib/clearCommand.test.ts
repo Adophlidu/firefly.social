@@ -8,6 +8,7 @@ import {
     localClearCommandMessageId,
     resolveThinkingPlacementAfterClear,
 } from '#/lib/clearCommand.js';
+import { createCompactCommandMessage } from '#/lib/compactCommand.js';
 
 type ContextClearedEvent = Extract<MessageStreamEvent, { type: 'context.cleared' }>;
 
@@ -56,6 +57,22 @@ describe('clearCommand', () => {
         it('shows the indicator under /clear only while the first send has no row yet', () => {
             expect(resolveThinkingPlacementAfterClear('submitted', [clear])?.afterIndex).toBe(0);
             expect(resolveThinkingPlacementAfterClear('ready', [clear])).toBeNull();
+        });
+
+        it('pins the indicator under a trailing /compact until the next send has a row', () => {
+            const compact = createCompactCommandMessage('command:compact:evt-9', 'complete');
+            const settled: EveMessage = {
+                id: 't1:assistant',
+                role: 'assistant',
+                metadata: { status: 'complete' },
+                parts: [{ type: 'text', text: 'Hello', state: 'done' }],
+            };
+            const followup: EveMessage = { id: 'evt-3:user', role: 'user', parts: [{ type: 'text', text: 'next' }] };
+
+            expect(resolveThinkingPlacementAfterClear('submitted', [user, settled, compact])?.afterIndex).toBe(2);
+            expect(
+                resolveThinkingPlacementAfterClear('submitted', [user, settled, compact, followup])?.afterIndex,
+            ).toBe(3);
         });
     });
 });

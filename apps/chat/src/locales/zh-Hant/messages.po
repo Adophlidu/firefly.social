@@ -923,9 +923,6 @@ msgstr[0] "# 則結果"
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
 
-msgid "Firefly AI can make mistakes. Always do your own research."
-msgstr "Firefly AI 可能會出錯，請務必自行研究。"
-
 msgid "Unfollow"
 msgstr "取消追蹤"
 
@@ -1019,6 +1016,9 @@ msgstr "預覽"
 
 msgid "Edit 1 file"
 msgstr "編輯了 1 個檔案"
+
+msgid "Firefly AI can make mistakes. Always do your own research."
+msgstr "Firefly AI 可能會出錯，請務必自行研究。"
 
 msgid "Unmute"
 msgstr "取消隱藏"

@@ -923,9 +923,6 @@ msgstr[0] "결과 #개"
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
-msgid "Firefly AI can make mistakes. Always do your own research."
-msgstr "Firefly AI는 실수할 수 있습니다. 항상 직접 조사하세요."
-
 msgid "Unfollow"
 msgstr "팔로우 취소"
 
@@ -1019,6 +1016,9 @@ msgstr "미리보기"
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"
+
+msgid "Firefly AI can make mistakes. Always do your own research."
+msgstr "Firefly AI는 실수할 수 있습니다. 항상 직접 조사하세요."
 
 msgid "Unmute"
 msgstr "숨김 해제"
