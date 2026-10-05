@@ -26,6 +26,7 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { SelectionAskButton } from '#/components/SelectionAskButton.js';
+import { findQuoteSourceRange, flashQuoteHighlight } from '#/lib/quoteSource.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,
@@ -180,6 +181,25 @@ export const MessageList = memo(function MessageList({
         [syncFollowing, userTurns],
     );
 
+    // Scrolls the quoted passage to the middle of the thread and highlights it once.
+    const handleQuoteClick = useCallback(
+        (messageId: string, quote: string) => {
+            const container = containerRef.current;
+            const userMessage = document.getElementById(userMessageElementId(messageId));
+            const range = container && userMessage ? findQuoteSourceRange(userMessage, container, quote) : null;
+            if (!container || !range) return;
+
+            syncFollowing(false);
+            const rect = range.getBoundingClientRect();
+            const offset = Math.max(0, (container.clientHeight - rect.height) / 2);
+            const nextTop = container.scrollTop + (rect.top - container.getBoundingClientRect().top) - offset;
+            programmaticScrollRef.current = true;
+            container.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+            flashQuoteHighlight(range);
+        },
+        [syncFollowing],
+    );
+
     useEffect(() => {
         onFollowingChangeRef.current?.(followingRef.current);
     }, []);
@@ -306,6 +326,7 @@ export const MessageList = memo(function MessageList({
                                     <UserMessage
                                         message={message}
                                         ref={index === lastUserIndex ? lastUserMessageRef : undefined}
+                                        onQuoteClick={handleQuoteClick}
                                     />
                                     {showThinkingAfter ? <ThinkingIndicator /> : null}
                                 </Fragment>

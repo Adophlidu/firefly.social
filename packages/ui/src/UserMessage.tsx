@@ -21,9 +21,11 @@ export { getMessageText, getUserImageParts, userMessageElementId, type UserMessa
 interface UserMessageProps {
     message: { id: string; parts: readonly UserMessageFilePart[]; metadata?: UserMessageMetadata };
     ref?: Ref<HTMLDivElement>;
+    /** Called with the message id when its quote is clicked. */
+    onQuoteClick?: (messageId: string, quote: string) => void;
 }
 
-export const UserMessage = memo(function UserMessage({ message, ref }: UserMessageProps) {
+export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClick }: UserMessageProps) {
     const { text, invocation, quote } = getUserMessageContent(message);
     const images = getUserImageParts(message);
     if (!text && !invocation && images.length === 0) return null;
@@ -63,6 +65,7 @@ export const UserMessage = memo(function UserMessage({ message, ref }: UserMessa
             {quote ? (
                 <ChatQuote
                     text={quote}
+                    onClick={onQuoteClick ? () => onQuoteClick(message.id, quote) : undefined}
                     className={classNames('max-w-[min(525px,82%)] px-1', pending ? pulseCss.pulse : undefined)}
                 />
             ) : null}

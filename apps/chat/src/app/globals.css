@@ -166,3 +166,8 @@ input:focus {
     padding: 5px 9px;
     z-index: 1;
 }
+
+/* The source of a quote the user clicked; painted by flashQuoteHighlight. */
+::highlight(chat-quote-source) {
+    background-color: rgb(var(--color-highlight) / 0.3);
+}
