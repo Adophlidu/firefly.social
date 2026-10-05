@@ -14,6 +14,9 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
+msgid "Try"
+msgstr "Probar"
+
 msgid "Checking 1 market"
 msgstr "Consultando 1 mercado"
 
@@ -37,6 +40,12 @@ msgstr "En curso"
 
 msgid "Explored {count} sources"
 msgstr "Exploró {count} fuentes"
+
+msgid "BTC, ETH and the biggest movers of the last 24 hours."
+msgstr "BTC, ETH y los mayores movimientos de las últimas 24 horas."
+
+msgid "The hottest Polymarket events right now and their odds."
+msgstr "Los eventos más populares de Polymarket ahora mismo y sus probabilidades."
 
 msgid "{displayName} authorization failed."
 msgstr "La autorización de {displayName} falló."
@@ -92,6 +101,9 @@ msgstr "Últimos 7 días"
 
 msgid "Dismiss"
 msgstr "Descartar"
+
+msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
+msgstr "¿Cuáles son las noticias más importantes de hoy sobre Web3 y cripto, y por qué importan?"
 
 msgid "FDV"
 msgstr "FDV"
@@ -162,6 +174,9 @@ msgid_plural "# casts"
 msgstr[0] "# Cast"
 msgstr[1] "# Casts"
 
+msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
+msgstr "Investiga SOL por mí: precio actual, un gráfico de precios de 7 días, fundamentales y las últimas noticias."
+
 msgid "Commands"
 msgstr "Comandos"
 
@@ -206,6 +221,9 @@ msgstr "Obtener publicación"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
+
+msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
+msgstr "Analiza la wallet vitalik.eth: ¿qué tiene y qué ha hecho onchain recientemente?"
 
 msgid "Remove quote"
 msgstr "Quitar cita"
@@ -294,6 +312,9 @@ msgstr "Aprobar que {who} gaste {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
 
+msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
+msgstr "Ponme al día con Farcaster: ¿qué publicaciones, personas y canales son tendencia ahora mismo?"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -315,14 +336,23 @@ msgstr "Recientes"
 msgid "Used {count} tools"
 msgstr "Usó {count} herramientas"
 
+msgid "Analyze a wallet"
+msgstr "Analizar una wallet"
+
 msgid "User Name is not available"
 msgstr "Nombre de Usuario no está disponible"
 
 msgid "Ask anything"
 msgstr "Pregunta lo que quieras"
 
+msgid "Who is winning on Polymarket and what they are betting on."
+msgstr "Quién está ganando en Polymarket y a qué está apostando."
+
 msgid "Speed and quality"
 msgstr "Velocidad y calidad"
+
+msgid "See what vitalik.eth holds and has been doing onchain."
+msgstr "Mira qué tiene vitalik.eth y qué ha hecho onchain."
 
 msgid "JSON"
 msgstr "JSON"
@@ -437,6 +467,9 @@ msgstr "No hay datos disponibles para mostrar."
 
 msgid "Feed"
 msgstr "Noticias"
+
+msgid "Research a token"
+msgstr "Investigar un token"
 
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
@@ -574,6 +607,12 @@ msgstr "Buscar publicaciones"
 msgid "Checked 1 market"
 msgstr "Consultó 1 mercado"
 
+msgid "Trending posts, people and channels in the community."
+msgstr "Publicaciones, personas y canales en tendencia en la comunidad."
+
+msgid "Read the latest Web3 news"
+msgstr "Leer las últimas noticias de Web3"
+
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
 
@@ -618,6 +657,9 @@ msgstr "Alto esfuerzo"
 
 msgid "Added"
 msgstr "Añadido"
+
+msgid "See what Firefly AI can do"
+msgstr "Descubre lo que puede hacer Firefly AI"
 
 msgid "Reload"
 msgstr "Regenerar"
@@ -680,6 +722,9 @@ msgstr "Publicación multimedia"
 msgid "Connecting..."
 msgstr "Conectando..."
 
+msgid "Explore prediction markets"
+msgstr "Explorar mercados de predicción"
+
 msgid "Etherscan Request"
 msgstr "Solicitud de Etherscan"
 
@@ -740,6 +785,9 @@ msgstr "Escribir archivo"
 
 msgid "Something went wrong."
 msgstr "Algo salió mal."
+
+msgid "Price, chart, fundamentals and the latest news on SOL."
+msgstr "Precio, gráfico, fundamentales y últimas noticias de SOL."
 
 msgid "Get Followers"
 msgstr "Obtener seguidores"
@@ -857,11 +905,17 @@ msgstr "Quitar la tarjeta adjunta"
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
 
+msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
+msgstr "Crea una mini app en vivo que siga los precios de BTC, ETH y SOL, con el cambio de 24 horas de cada uno."
+
 msgid "Portfolio"
 msgstr "Portafolio"
 
 msgid "Opening 1 site preview"
 msgstr "Abriendo 1 vista previa"
+
+msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
+msgstr "Dame un resumen del mercado cripto de hoy: cómo se mueven BTC y ETH, y los mayores ganadores y perdedores de las últimas 24 horas."
 
 msgid "Leave"
 msgstr "Abandonar"
@@ -969,6 +1023,9 @@ msgstr "{head} entre {total} wallets"
 msgid "Post has been deleted"
 msgstr "La publicación ha sido eliminada"
 
+msgid "Dismiss suggestions"
+msgstr "Descartar sugerencias"
+
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"
 
@@ -1019,6 +1076,9 @@ msgstr "No ajustar"
 msgid "Mute"
 msgstr "Silenciar"
 
+msgid "Get today's crypto market brief"
+msgstr "Resumen del mercado cripto de hoy"
+
 msgid "Checking {count} markets"
 msgstr "Consultando {count} mercados"
 
@@ -1042,6 +1102,9 @@ msgstr "{bytecodeBytes} bytes"
 
 msgid "Todo"
 msgstr "Tareas"
+
+msgid "Next suggestions"
+msgstr "Sugerencias siguientes"
 
 msgid "Final review"
 msgstr "Revisión final"
@@ -1101,6 +1164,9 @@ msgstr "Actualizando tareas"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "Esto implementa un contrato en lugar de llamar a uno. Nada aquí indica qué hace el contrato."
 
+msgid "Previous suggestions"
+msgstr "Sugerencias anteriores"
+
 msgid "Search Markets"
 msgstr "Buscar mercados"
 
@@ -1113,11 +1179,20 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "Conexión de cuenta"
 
+msgid "Find top prediction traders"
+msgstr "Encontrar a los mejores traders de predicción"
+
+msgid "Who are the top traders on Polymarket right now, and what are they betting on?"
+msgstr "¿Quiénes son los mejores traders de Polymarket ahora mismo y a qué están apostando?"
+
 msgid "Token"
 msgstr "Token"
 
 msgid "Could not attach that image."
 msgstr "No se pudo adjuntar esa imagen."
+
+msgid "Build a token watchlist app"
+msgstr "Crear una app de seguimiento de tokens"
 
 msgid "Flash"
 msgstr "Rápido"
@@ -1202,6 +1277,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
 
+msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
+msgstr "¿Cuáles son los eventos de mercados de predicción más populares en Polymarket ahora mismo y cuáles son sus probabilidades actuales?"
+
 msgid "Spender"
 msgstr "Gastador"
 
@@ -1277,11 +1355,20 @@ msgstr "Abriendo {count} vistas previas"
 msgid "Couldn’t load this wallet"
 msgstr "No se pudo cargar esta billetera"
 
+msgid "Generate a live mini app tracking prices of your favorite tokens."
+msgstr "Genera una mini app en vivo que siga los precios de tus tokens favoritos."
+
 msgid "Following"
 msgstr "Siguiendo"
 
+msgid "Catch up on Farcaster"
+msgstr "Ponerte al día con Farcaster"
+
 msgid "{displayName} connected."
 msgstr "{displayName} conectado."
+
+msgid "Today's top stories and why they matter."
+msgstr "Las noticias más importantes de hoy y por qué importan."
 
 msgid "Loaded {count} skills"
 msgstr "Cargó {count} habilidades"

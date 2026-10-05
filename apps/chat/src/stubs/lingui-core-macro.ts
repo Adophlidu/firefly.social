@@ -8,3 +8,8 @@ export function plural(value: number, options: { one: string; other: string; zer
     const template = value === 0 && options.zero ? options.zero : value === 1 ? options.one : options.other;
     return template.replaceAll('#', String(value));
 }
+
+export function msg(strings: TemplateStringsArray, ...values: unknown[]): { id: string; message: string } {
+    const message = t(strings, ...values);
+    return { id: message, message };
+}

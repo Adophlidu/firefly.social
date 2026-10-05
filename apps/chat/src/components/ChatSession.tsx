@@ -33,6 +33,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
+import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
@@ -921,6 +922,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : (
                         composer
                     )}
+                    {hasMessages ? null : <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />}
                 </div>
             </div>
 

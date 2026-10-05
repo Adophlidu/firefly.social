@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Try"
+msgstr "Try"
+
 msgid "Checking 1 market"
 msgstr "Checking 1 market"
 
@@ -36,6 +39,12 @@ msgstr "In progress"
 
 msgid "Explored {count} sources"
 msgstr "Explored {count} sources"
+
+msgid "BTC, ETH and the biggest movers of the last 24 hours."
+msgstr "BTC, ETH and the biggest movers of the last 24 hours."
+
+msgid "The hottest Polymarket events right now and their odds."
+msgstr "The hottest Polymarket events right now and their odds."
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} authorization failed."
@@ -91,6 +100,9 @@ msgstr "Previous 7 Days"
 
 msgid "Dismiss"
 msgstr "Dismiss"
+
+msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
+msgstr "What are today's top Web3 and crypto news stories, and why do they matter?"
 
 msgid "FDV"
 msgstr "FDV"
@@ -161,6 +173,9 @@ msgid_plural "# casts"
 msgstr[0] "# cast"
 msgstr[1] "# casts"
 
+msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
+msgstr "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
+
 msgid "Commands"
 msgstr "Commands"
 
@@ -205,6 +220,9 @@ msgstr "Get Post"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
+
+msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
+msgstr "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
 
 msgid "Remove quote"
 msgstr "Remove quote"
@@ -293,6 +311,9 @@ msgstr "Approve {who} to spend {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
 
+msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
+msgstr "Catch me up on Farcaster: what posts, people and channels are trending right now?"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -314,14 +335,23 @@ msgstr "Recents"
 msgid "Used {count} tools"
 msgstr "Used {count} tools"
 
+msgid "Analyze a wallet"
+msgstr "Analyze a wallet"
+
 msgid "User Name is not available"
 msgstr "User Name is not available"
 
 msgid "Ask anything"
 msgstr "Ask anything"
 
+msgid "Who is winning on Polymarket and what they are betting on."
+msgstr "Who is winning on Polymarket and what they are betting on."
+
 msgid "Speed and quality"
 msgstr "Speed and quality"
+
+msgid "See what vitalik.eth holds and has been doing onchain."
+msgstr "See what vitalik.eth holds and has been doing onchain."
 
 msgid "JSON"
 msgstr "JSON"
@@ -436,6 +466,9 @@ msgstr "There is no data available for display."
 
 msgid "Feed"
 msgstr "Feed"
+
+msgid "Research a token"
+msgstr "Research a token"
 
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
@@ -573,6 +606,12 @@ msgstr "Search Posts"
 msgid "Checked 1 market"
 msgstr "Checked 1 market"
 
+msgid "Trending posts, people and channels in the community."
+msgstr "Trending posts, people and channels in the community."
+
+msgid "Read the latest Web3 news"
+msgstr "Read the latest Web3 news"
+
 msgid "Ends {endLabel}"
 msgstr "Ends {endLabel}"
 
@@ -617,6 +656,9 @@ msgstr "High effort"
 
 msgid "Added"
 msgstr "Added"
+
+msgid "See what Firefly AI can do"
+msgstr "See what Firefly AI can do"
 
 msgid "Reload"
 msgstr "Reload"
@@ -679,6 +721,9 @@ msgstr "Media post"
 msgid "Connecting..."
 msgstr "Connecting..."
 
+msgid "Explore prediction markets"
+msgstr "Explore prediction markets"
+
 msgid "Etherscan Request"
 msgstr "Etherscan Request"
 
@@ -739,6 +784,9 @@ msgstr "Write File"
 
 msgid "Something went wrong."
 msgstr "Something went wrong."
+
+msgid "Price, chart, fundamentals and the latest news on SOL."
+msgstr "Price, chart, fundamentals and the latest news on SOL."
 
 msgid "Get Followers"
 msgstr "Get Followers"
@@ -856,11 +904,17 @@ msgstr "Remove attached card"
 msgid "The reply was interrupted."
 msgstr "The reply was interrupted."
 
+msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
+msgstr "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
+
 msgid "Portfolio"
 msgstr "Portfolio"
 
 msgid "Opening 1 site preview"
 msgstr "Opening 1 site preview"
+
+msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
+msgstr "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 
 msgid "Leave"
 msgstr "Leave"
@@ -968,6 +1022,9 @@ msgstr "{head} among {total} wallets"
 msgid "Post has been deleted"
 msgstr "Post has been deleted"
 
+msgid "Dismiss suggestions"
+msgstr "Dismiss suggestions"
+
 msgid "Making 1 trade lookup"
 msgstr "Making 1 trade lookup"
 
@@ -1018,6 +1075,9 @@ msgstr "Unwrap"
 msgid "Mute"
 msgstr "Mute"
 
+msgid "Get today's crypto market brief"
+msgstr "Get today's crypto market brief"
+
 msgid "Checking {count} markets"
 msgstr "Checking {count} markets"
 
@@ -1041,6 +1101,9 @@ msgstr "{bytecodeBytes} bytes"
 
 msgid "Todo"
 msgstr "Todo"
+
+msgid "Next suggestions"
+msgstr "Next suggestions"
 
 msgid "Final review"
 msgstr "Final review"
@@ -1100,6 +1163,9 @@ msgstr "Updating todos"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "This deploys a contract rather than calling one. Nothing here says what the contract does."
 
+msgid "Previous suggestions"
+msgstr "Previous suggestions"
+
 msgid "Search Markets"
 msgstr "Search Markets"
 
@@ -1112,11 +1178,20 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "Account Connection"
 
+msgid "Find top prediction traders"
+msgstr "Find top prediction traders"
+
+msgid "Who are the top traders on Polymarket right now, and what are they betting on?"
+msgstr "Who are the top traders on Polymarket right now, and what are they betting on?"
+
 msgid "Token"
 msgstr "Token"
 
 msgid "Could not attach that image."
 msgstr "Could not attach that image."
+
+msgid "Build a token watchlist app"
+msgstr "Build a token watchlist app"
 
 msgid "Flash"
 msgstr "Flash"
@@ -1201,6 +1276,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
 
+msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
+msgstr "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
+
 msgid "Spender"
 msgstr "Spender"
 
@@ -1276,11 +1354,20 @@ msgstr "Opening {count} site previews"
 msgid "Couldn’t load this wallet"
 msgstr "Couldn’t load this wallet"
 
+msgid "Generate a live mini app tracking prices of your favorite tokens."
+msgstr "Generate a live mini app tracking prices of your favorite tokens."
+
 msgid "Following"
 msgstr "Following"
 
+msgid "Catch up on Farcaster"
+msgstr "Catch up on Farcaster"
+
 msgid "{displayName} connected."
 msgstr "{displayName} connected."
+
+msgid "Today's top stories and why they matter."
+msgstr "Today's top stories and why they matter."
 
 msgid "Loaded {count} skills"
 msgstr "Loaded {count} skills"

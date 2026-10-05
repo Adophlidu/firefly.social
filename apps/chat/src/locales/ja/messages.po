@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Try"
+msgstr "試す"
+
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
@@ -36,6 +39,12 @@ msgstr "進行中"
 
 msgid "Explored {count} sources"
 msgstr "{count} 件のソースを探索しました"
+
+msgid "BTC, ETH and the biggest movers of the last 24 hours."
+msgstr "BTC、ETH と過去 24 時間で最も動いた銘柄。"
+
+msgid "The hottest Polymarket events right now and their odds."
+msgstr "今 Polymarket で最も注目のイベントとそのオッズ。"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} の認証に失敗しました。"
@@ -91,6 +100,9 @@ msgstr "過去7日間"
 
 msgid "Dismiss"
 msgstr "閉じる"
+
+msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
+msgstr "今日の Web3 と暗号資産のトップニュースは何ですか？なぜ重要なのですか？"
 
 msgid "FDV"
 msgstr "FDV"
@@ -160,6 +172,9 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 件の Cast"
 
+msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
+msgstr "SOL についてリサーチしてください：現在の価格、7 日間の価格チャート、ファンダメンタルズ、最新ニュース。"
+
 msgid "Commands"
 msgstr "コマンド"
 
@@ -204,6 +219,9 @@ msgstr "投稿を取得"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
+
+msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
+msgstr "ウォレット vitalik.eth を分析してください：何を保有していて、最近オンチェーンで何をしましたか？"
 
 msgid "Remove quote"
 msgstr "引用を削除"
@@ -292,6 +310,9 @@ msgstr "{who} が {formatted} {0} を使用することを承認"
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
 
+msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
+msgstr "Farcaster の最新動向を教えてください：今話題の投稿、ユーザー、チャンネルは？"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -313,14 +334,23 @@ msgstr "最近使用"
 msgid "Used {count} tools"
 msgstr "ツールを {count} 件使用しました"
 
+msgid "Analyze a wallet"
+msgstr "ウォレットを分析"
+
 msgid "User Name is not available"
 msgstr "ユーザー名は使用できません"
 
 msgid "Ask anything"
 msgstr "何でも聞いてください"
 
+msgid "Who is winning on Polymarket and what they are betting on."
+msgstr "Polymarket で勝っているのは誰で、何に賭けているのか。"
+
 msgid "Speed and quality"
 msgstr "速度と品質のバランス"
+
+msgid "See what vitalik.eth holds and has been doing onchain."
+msgstr "vitalik.eth の保有資産と最近のオンチェーン活動。"
 
 msgid "JSON"
 msgstr "JSON"
@@ -435,6 +465,9 @@ msgstr "表示できるデータがありません。"
 
 msgid "Feed"
 msgstr "フィード"
+
+msgid "Research a token"
+msgstr "トークンをリサーチ"
 
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
@@ -570,6 +603,12 @@ msgstr "投稿を検索"
 msgid "Checked 1 market"
 msgstr "1 件のマーケットを確認しました"
 
+msgid "Trending posts, people and channels in the community."
+msgstr "コミュニティで話題の投稿、ユーザー、チャンネル。"
+
+msgid "Read the latest Web3 news"
+msgstr "最新の Web3 ニュースを読む"
+
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
 
@@ -612,6 +651,9 @@ msgstr "じっくり思考"
 
 msgid "Added"
 msgstr "追加済み"
+
+msgid "See what Firefly AI can do"
+msgstr "Firefly AI でできること"
 
 msgid "Reload"
 msgstr "再生成"
@@ -671,6 +713,9 @@ msgstr "メディア投稿"
 
 msgid "Connecting..."
 msgstr "接続中..."
+
+msgid "Explore prediction markets"
+msgstr "予測市場を探索"
 
 msgid "Etherscan Request"
 msgstr "Etherscan リクエスト"
@@ -732,6 +777,9 @@ msgstr "ファイルを書き込み"
 
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
+
+msgid "Price, chart, fundamentals and the latest news on SOL."
+msgstr "SOL の価格、チャート、ファンダメンタルズ、最新ニュース。"
 
 msgid "Get Followers"
 msgstr "フォロワーを取得"
@@ -848,11 +896,17 @@ msgstr "添付カードを削除"
 msgid "The reply was interrupted."
 msgstr "返信が中断されました。"
 
+msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
+msgstr "BTC、ETH、SOL の価格をリアルタイムで追跡し、それぞれの 24 時間の変動率を表示するミニアプリを作ってください。"
+
 msgid "Portfolio"
 msgstr "ポートフォリオ"
 
 msgid "Opening 1 site preview"
 msgstr "サイトプレビューを 1 件開いています"
+
+msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
+msgstr "今日の暗号資産マーケットの概況を教えてください：BTC と ETH の値動き、そして過去 24 時間で最も上昇・下落した銘柄。"
 
 msgid "Leave"
 msgstr "退出"
@@ -958,6 +1012,9 @@ msgstr "{head} ほか全 {total} 件のウォレット"
 msgid "Post has been deleted"
 msgstr "投稿は削除されました"
 
+msgid "Dismiss suggestions"
+msgstr "提案を閉じる"
+
 msgid "Making 1 trade lookup"
 msgstr "取引照会を 1 件実行中"
 
@@ -1008,6 +1065,9 @@ msgstr "折り返さない"
 msgid "Mute"
 msgstr "ミュート"
 
+msgid "Get today's crypto market brief"
+msgstr "今日の暗号資産マーケット概況"
+
 msgid "Checking {count} markets"
 msgstr "{count} 件のマーケットを確認中"
 
@@ -1031,6 +1091,9 @@ msgstr "{bytecodeBytes} バイト"
 
 msgid "Todo"
 msgstr "To-do"
+
+msgid "Next suggestions"
+msgstr "次の提案"
 
 msgid "Final review"
 msgstr "最終レビュー"
@@ -1090,6 +1153,9 @@ msgstr "To-do を更新中"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "これは既存のコントラクトを呼び出すのではなく、新しいコントラクトをデプロイします。コントラクトの機能はここに示されていません。"
 
+msgid "Previous suggestions"
+msgstr "前の提案"
+
 msgid "Search Markets"
 msgstr "マーケットを検索"
 
@@ -1102,11 +1168,20 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "アカウント接続"
 
+msgid "Find top prediction traders"
+msgstr "トップ予測トレーダーを探す"
+
+msgid "Who are the top traders on Polymarket right now, and what are they betting on?"
+msgstr "今 Polymarket のトップトレーダーは誰で、何に賭けていますか？"
+
 msgid "Token"
 msgstr "トークン"
 
 msgid "Could not attach that image."
 msgstr "画像を添付できませんでした。"
+
+msgid "Build a token watchlist app"
+msgstr "トークンウォッチリストアプリを作る"
 
 msgid "Flash"
 msgstr "高速"
@@ -1191,6 +1266,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
 
+msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
+msgstr "今 Polymarket で最も注目されている予測市場のイベントは何ですか？現在のオッズも教えてください。"
+
 msgid "Spender"
 msgstr "支出者"
 
@@ -1266,11 +1344,20 @@ msgstr "サイトプレビューを {count} 件開いています"
 msgid "Couldn’t load this wallet"
 msgstr "このウォレットを読み込めませんでした"
 
+msgid "Generate a live mini app tracking prices of your favorite tokens."
+msgstr "お気に入りのトークン価格をリアルタイムで追うミニアプリを生成。"
+
 msgid "Following"
 msgstr "フォロー中"
 
+msgid "Catch up on Farcaster"
+msgstr "Farcaster の最新動向"
+
 msgid "{displayName} connected."
 msgstr "{displayName} を接続しました。"
+
+msgid "Today's top stories and why they matter."
+msgstr "今日のトップニュースとその重要性。"
 
 msgid "Loaded {count} skills"
 msgstr "スキルを {count} 件読み込みました"

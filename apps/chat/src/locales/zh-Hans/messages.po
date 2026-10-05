@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Try"
+msgstr "试试"
+
 msgid "Checking 1 market"
 msgstr "正在查看 1 个市场"
 
@@ -36,6 +39,12 @@ msgstr "进行中"
 
 msgid "Explored {count} sources"
 msgstr "已探索 {count} 个来源"
+
+msgid "BTC, ETH and the biggest movers of the last 24 hours."
+msgstr "BTC、ETH 以及过去 24 小时涨跌幅最大的币种。"
+
+msgid "The hottest Polymarket events right now and their odds."
+msgstr "当下 Polymarket 上最热门的事件及其赔率。"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 授权失败。"
@@ -91,6 +100,9 @@ msgstr "过去 7 天"
 
 msgid "Dismiss"
 msgstr "关闭"
+
+msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
+msgstr "今天有哪些重要的 Web3 和加密新闻？它们为什么重要？"
 
 msgid "FDV"
 msgstr "FDV"
@@ -160,6 +172,9 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 条 Cast"
 
+msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
+msgstr "帮我研究一下 SOL：当前价格、7 日价格走势图、基本面以及最新新闻。"
+
 msgid "Commands"
 msgstr "命令"
 
@@ -204,6 +219,9 @@ msgstr "获取帖子"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
+
+msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
+msgstr "分析钱包 vitalik.eth：它持有哪些资产，最近在链上做了什么？"
 
 msgid "Remove quote"
 msgstr "移除引用"
@@ -292,6 +310,9 @@ msgstr "授权 {who} 支出 {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "向左滚动标签"
 
+msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
+msgstr "带我了解一下 Farcaster：现在有哪些热门帖子、用户和频道？"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -313,14 +334,23 @@ msgstr "最近使用"
 msgid "Used {count} tools"
 msgstr "已使用 {count} 个工具"
 
+msgid "Analyze a wallet"
+msgstr "分析一个钱包"
+
 msgid "User Name is not available"
 msgstr "用户名不可用"
 
 msgid "Ask anything"
 msgstr "问点什么"
 
+msgid "Who is winning on Polymarket and what they are betting on."
+msgstr "谁在 Polymarket 上赢钱，他们在押注什么。"
+
 msgid "Speed and quality"
 msgstr "速度与质量兼顾"
+
+msgid "See what vitalik.eth holds and has been doing onchain."
+msgstr "看看 vitalik.eth 持有什么、最近在链上做了什么。"
 
 msgid "JSON"
 msgstr "JSON"
@@ -435,6 +465,9 @@ msgstr "暂无可显示的数据。"
 
 msgid "Feed"
 msgstr "帖子"
+
+msgid "Research a token"
+msgstr "研究一个代币"
 
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
@@ -570,6 +603,12 @@ msgstr "搜索帖子"
 msgid "Checked 1 market"
 msgstr "已查看 1 个市场"
 
+msgid "Trending posts, people and channels in the community."
+msgstr "社区中的热门帖子、用户和频道。"
+
+msgid "Read the latest Web3 news"
+msgstr "阅读最新 Web3 新闻"
+
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
 
@@ -612,6 +651,9 @@ msgstr "深度思考"
 
 msgid "Added"
 msgstr "已添加"
+
+msgid "See what Firefly AI can do"
+msgstr "看看 Firefly AI 能做什么"
 
 msgid "Reload"
 msgstr "重新生成"
@@ -671,6 +713,9 @@ msgstr "媒体帖子"
 
 msgid "Connecting..."
 msgstr "正在连接…"
+
+msgid "Explore prediction markets"
+msgstr "探索预测市场"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 请求"
@@ -732,6 +777,9 @@ msgstr "写入文件"
 
 msgid "Something went wrong."
 msgstr "出了点问题。"
+
+msgid "Price, chart, fundamentals and the latest news on SOL."
+msgstr "SOL 的价格、走势图、基本面和最新动态。"
 
 msgid "Get Followers"
 msgstr "获取关注者"
@@ -848,11 +896,17 @@ msgstr "移除附加的卡片"
 msgid "The reply was interrupted."
 msgstr "回复已中断。"
 
+msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
+msgstr "帮我构建一个实时迷你应用，追踪 BTC、ETH 和 SOL 的价格，并显示各自的 24 小时涨跌幅。"
+
 msgid "Portfolio"
 msgstr "资产组合"
 
 msgid "Opening 1 site preview"
 msgstr "正在打开 1 个站点预览"
+
+msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
+msgstr "给我一份今日加密市场简报：BTC 和 ETH 的走势如何，以及过去 24 小时涨幅和跌幅最大的币种。"
 
 msgid "Leave"
 msgstr "退出"
@@ -958,6 +1012,9 @@ msgstr "{head} 等 {total} 个钱包"
 msgid "Post has been deleted"
 msgstr "帖子已被删除"
 
+msgid "Dismiss suggestions"
+msgstr "关闭建议"
+
 msgid "Making 1 trade lookup"
 msgstr "正在查询 1 次交易数据"
 
@@ -1008,6 +1065,9 @@ msgstr "不换行"
 msgid "Mute"
 msgstr "隐藏"
 
+msgid "Get today's crypto market brief"
+msgstr "获取今日加密市场简报"
+
 msgid "Checking {count} markets"
 msgstr "正在查看 {count} 个市场"
 
@@ -1031,6 +1091,9 @@ msgstr "{bytecodeBytes} 字节"
 
 msgid "Todo"
 msgstr "待办"
+
+msgid "Next suggestions"
+msgstr "下一组建议"
 
 msgid "Final review"
 msgstr "最终审核"
@@ -1090,6 +1153,9 @@ msgstr "正在更新待办"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "这会部署一个合约，而不是调用现有合约。此处无法看出该合约的功能。"
 
+msgid "Previous suggestions"
+msgstr "上一组建议"
+
 msgid "Search Markets"
 msgstr "搜索市场"
 
@@ -1102,11 +1168,20 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "账户连接"
 
+msgid "Find top prediction traders"
+msgstr "寻找顶尖预测交易者"
+
+msgid "Who are the top traders on Polymarket right now, and what are they betting on?"
+msgstr "Polymarket 上目前排名靠前的交易者是谁？他们在押注什么？"
+
 msgid "Token"
 msgstr "代币"
 
 msgid "Could not attach that image."
 msgstr "无法添加该图片。"
+
+msgid "Build a token watchlist app"
+msgstr "构建代币自选应用"
 
 msgid "Flash"
 msgstr "极速"
@@ -1191,6 +1266,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "无法加载视频源。可能不支持该格式。"
 
+msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
+msgstr "Polymarket 上当下最热门的预测市场事件有哪些？它们目前的赔率是多少？"
+
 msgid "Spender"
 msgstr "授权对象"
 
@@ -1266,11 +1344,20 @@ msgstr "正在打开 {count} 个站点预览"
 msgid "Couldn’t load this wallet"
 msgstr "无法加载此钱包"
 
+msgid "Generate a live mini app tracking prices of your favorite tokens."
+msgstr "生成一个实时追踪你喜爱代币价格的迷你应用。"
+
 msgid "Following"
 msgstr "正在关注"
 
+msgid "Catch up on Farcaster"
+msgstr "了解 Farcaster 动态"
+
 msgid "{displayName} connected."
 msgstr "{displayName} 已连接。"
+
+msgid "Today's top stories and why they matter."
+msgstr "今日头条新闻及其重要性。"
 
 msgid "Loaded {count} skills"
 msgstr "已加载 {count} 个技能"

@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Try"
+msgstr "사용해 보기"
+
 msgid "Checking 1 market"
 msgstr "마켓 1개 확인 중"
 
@@ -36,6 +39,12 @@ msgstr "진행 중"
 
 msgid "Explored {count} sources"
 msgstr "소스 {count}개를 탐색함"
+
+msgid "BTC, ETH and the biggest movers of the last 24 hours."
+msgstr "BTC, ETH 그리고 지난 24시간 동안 가장 크게 움직인 코인."
+
+msgid "The hottest Polymarket events right now and their odds."
+msgstr "지금 Polymarket에서 가장 인기 있는 이벤트와 배당률."
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 인증에 실패했습니다."
@@ -91,6 +100,9 @@ msgstr "지난 7일"
 
 msgid "Dismiss"
 msgstr "닫기"
+
+msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
+msgstr "오늘의 주요 Web3 및 암호화폐 뉴스는 무엇이며, 왜 중요한가요?"
 
 msgid "FDV"
 msgstr "FDV"
@@ -160,6 +172,9 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "Cast #개"
 
+msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
+msgstr "SOL을 리서치해 주세요: 현재 가격, 7일 가격 차트, 펀더멘털, 최신 뉴스."
+
 msgid "Commands"
 msgstr "명령어"
 
@@ -204,6 +219,9 @@ msgstr "게시물 가져오기"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다.<0/>접근을 요청하려면 팔로우를 클릭하세요."
+
+msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
+msgstr "지갑 vitalik.eth를 분석해 주세요: 무엇을 보유하고 있고, 최근 온체인에서 무엇을 했나요?"
 
 msgid "Remove quote"
 msgstr "인용 삭제"
@@ -292,6 +310,9 @@ msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
 
+msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
+msgstr "Farcaster 소식을 알려 주세요: 지금 인기 있는 게시물, 사람, 채널은 무엇인가요?"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -313,14 +334,23 @@ msgstr "최근 사용"
 msgid "Used {count} tools"
 msgstr "도구 {count}개를 사용함"
 
+msgid "Analyze a wallet"
+msgstr "지갑 분석"
+
 msgid "User Name is not available"
 msgstr "사용자 이름을 사용할 수 없습니다"
 
 msgid "Ask anything"
 msgstr "무엇이든 물어보세요"
 
+msgid "Who is winning on Polymarket and what they are betting on."
+msgstr "Polymarket에서 누가 이기고 있고 무엇에 베팅하는지."
+
 msgid "Speed and quality"
 msgstr "속도와 품질의 균형"
+
+msgid "See what vitalik.eth holds and has been doing onchain."
+msgstr "vitalik.eth가 무엇을 보유하고 온체인에서 무엇을 했는지 확인하세요."
 
 msgid "JSON"
 msgstr "JSON"
@@ -435,6 +465,9 @@ msgstr "표시할 데이터가 없습니다."
 
 msgid "Feed"
 msgstr "피드"
+
+msgid "Research a token"
+msgstr "토큰 리서치"
 
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
@@ -570,6 +603,12 @@ msgstr "게시물 검색"
 msgid "Checked 1 market"
 msgstr "마켓 1개를 확인함"
 
+msgid "Trending posts, people and channels in the community."
+msgstr "커뮤니티에서 인기 있는 게시물, 사람, 채널."
+
+msgid "Read the latest Web3 news"
+msgstr "최신 Web3 뉴스 읽기"
+
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 종료"
 
@@ -612,6 +651,9 @@ msgstr "깊이 생각함"
 
 msgid "Added"
 msgstr "추가됨"
+
+msgid "See what Firefly AI can do"
+msgstr "Firefly AI로 할 수 있는 일"
 
 msgid "Reload"
 msgstr "다시 생성"
@@ -671,6 +713,9 @@ msgstr "미디어 게시물"
 
 msgid "Connecting..."
 msgstr "연결 중..."
+
+msgid "Explore prediction markets"
+msgstr "예측 시장 탐색"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 요청"
@@ -732,6 +777,9 @@ msgstr "파일 쓰기"
 
 msgid "Something went wrong."
 msgstr "문제가 발생했습니다."
+
+msgid "Price, chart, fundamentals and the latest news on SOL."
+msgstr "SOL의 가격, 차트, 펀더멘털, 최신 뉴스."
 
 msgid "Get Followers"
 msgstr "팔로워 가져오기"
@@ -848,11 +896,17 @@ msgstr "첨부된 카드 삭제"
 msgid "The reply was interrupted."
 msgstr "답변이 중단되었습니다."
 
+msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
+msgstr "BTC, ETH, SOL의 가격을 실시간으로 추적하고 각각의 24시간 변동률을 보여 주는 미니 앱을 만들어 주세요."
+
 msgid "Portfolio"
 msgstr "포트폴리오"
 
 msgid "Opening 1 site preview"
 msgstr "사이트 미리보기 1개 여는 중"
+
+msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
+msgstr "오늘의 암호화폐 시장을 브리핑해 주세요: BTC와 ETH의 움직임, 그리고 지난 24시간 동안 가장 많이 오르고 내린 코인."
 
 msgid "Leave"
 msgstr "나가기"
@@ -958,6 +1012,9 @@ msgstr "{head} 외 지갑 {total}개"
 msgid "Post has been deleted"
 msgstr "게시물이 삭제되었습니다"
 
+msgid "Dismiss suggestions"
+msgstr "제안 닫기"
+
 msgid "Making 1 trade lookup"
 msgstr "거래 조회 1회 진행 중"
 
@@ -1008,6 +1065,9 @@ msgstr "줄 바꿈 해제"
 msgid "Mute"
 msgstr "숨기기"
 
+msgid "Get today's crypto market brief"
+msgstr "오늘의 암호화폐 시장 브리핑"
+
 msgid "Checking {count} markets"
 msgstr "마켓 {count}개 확인 중"
 
@@ -1031,6 +1091,9 @@ msgstr "{bytecodeBytes}바이트"
 
 msgid "Todo"
 msgstr "할 일"
+
+msgid "Next suggestions"
+msgstr "다음 제안"
 
 msgid "Final review"
 msgstr "최종 검토"
@@ -1090,6 +1153,9 @@ msgstr "할 일 업데이트 중"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "기존 컨트랙트를 호출하는 것이 아니라 새 컨트랙트를 배포합니다. 컨트랙트가 무엇을 하는지는 여기에 나와 있지 않습니다."
 
+msgid "Previous suggestions"
+msgstr "이전 제안"
+
 msgid "Search Markets"
 msgstr "마켓 검색"
 
@@ -1102,11 +1168,20 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "계정 연결"
 
+msgid "Find top prediction traders"
+msgstr "최고의 예측 트레이더 찾기"
+
+msgid "Who are the top traders on Polymarket right now, and what are they betting on?"
+msgstr "지금 Polymarket 상위 트레이더는 누구이며, 무엇에 베팅하고 있나요?"
+
 msgid "Token"
 msgstr "토큰"
 
 msgid "Could not attach that image."
 msgstr "이미지를 첨부할 수 없습니다."
+
+msgid "Build a token watchlist app"
+msgstr "토큰 관심 목록 앱 만들기"
 
 msgid "Flash"
 msgstr "고속"
@@ -1191,6 +1266,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "동영상 소스를 불러오지 못했습니다. 지원되지 않는 형식일 수 있습니다."
 
+msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
+msgstr "지금 Polymarket에서 가장 인기 있는 예측 시장 이벤트는 무엇이며, 현재 배당률은 어떻게 되나요?"
+
 msgid "Spender"
 msgstr "지출자"
 
@@ -1266,11 +1344,20 @@ msgstr "사이트 미리보기 {count}개 여는 중"
 msgid "Couldn’t load this wallet"
 msgstr "이 지갑을 불러올 수 없습니다"
 
+msgid "Generate a live mini app tracking prices of your favorite tokens."
+msgstr "좋아하는 토큰의 가격을 실시간으로 추적하는 미니 앱을 생성하세요."
+
 msgid "Following"
 msgstr "팔로잉"
 
+msgid "Catch up on Farcaster"
+msgstr "Farcaster 소식 따라잡기"
+
 msgid "{displayName} connected."
 msgstr "{displayName}이(가) 연결되었습니다."
+
+msgid "Today's top stories and why they matter."
+msgstr "오늘의 주요 뉴스와 그 의미."
 
 msgid "Loaded {count} skills"
 msgstr "스킬 {count}개를 불러옴"
