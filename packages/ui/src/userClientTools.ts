@@ -33,25 +33,55 @@ export function serializeClientToolInvocation({ name, payload }: ClientToolInvoc
     return `<!-- firefly-ui\n\`\`\`${name}\n${json}\n\`\`\`\n-->`;
 }
 
-/** Compose the text a user turn sends: the attached card first, then what the user typed. */
-export function composeUserMessageText(invocation: ClientToolInvocation | null, text: string): string {
-    if (!invocation) return text;
-    const comment = serializeClientToolInvocation(invocation);
-    return text ? `${comment}\n\n${text}` : comment;
+const QUOTE_OPEN = '<!-- firefly-quote -->';
+const QUOTE_CLOSE = '<!-- /firefly-quote -->';
+const QUOTE_PATTERN = /(?:^|\n)<!-- firefly-quote -->\n([\s\S]*?)\n<!-- \/firefly-quote -->(?=\n|$)/;
+
+/**
+ * A quoted excerpt as a markdown blockquote between marker comments, so the
+ * model reads a plain quote and the UI can lift it back out. Every line gets
+ * a `>` prefix, so the quoted text can never close the block early.
+ */
+export function serializeQuote(quote: string): string {
+    const lines = quote.split('\n').map((line) => (line ? `> ${line}` : '>'));
+    return `${QUOTE_OPEN}\n${lines.join('\n')}\n${QUOTE_CLOSE}`;
+}
+
+/** Compose the text a user turn sends: the attached card first, then the quote, then what the user typed. */
+export function composeUserMessageText(
+    invocation: ClientToolInvocation | null,
+    text: string,
+    quote: string | null = null,
+): string {
+    return [invocation ? serializeClientToolInvocation(invocation) : '', quote ? serializeQuote(quote) : '', text]
+        .filter(Boolean)
+        .join('\n\n');
 }
 
 export interface UserMessageContent {
     /** The first allowlisted card in the message, if any. */
     invocation: ClientToolInvocation | null;
-    /** The message text with every `firefly-ui` comment removed. */
+    /** The excerpt the user is asking about, if any. */
+    quote: string | null;
+    /** The message text with every `firefly-ui` comment and the quote removed. */
     text: string;
 }
 
 export function splitUserMessageText(source: string): UserMessageContent {
-    if (!source.includes('<!--')) return { invocation: null, text: source };
+    if (!source.includes('<!--')) return { invocation: null, quote: null, text: source };
+    let quote: string | null = null;
+    let rest = source;
+    const match = QUOTE_PATTERN.exec(source);
+    if (match) {
+        quote = match[1]
+            .split('\n')
+            .map((line) => line.replace(/^> ?/, ''))
+            .join('\n');
+        rest = source.slice(0, match.index) + source.slice(match.index + match[0].length);
+    }
     let invocation: ClientToolInvocation | null = null;
     const text: string[] = [];
-    for (const segment of splitMarkdownWithClientTools(source)) {
+    for (const segment of splitMarkdownWithClientTools(rest)) {
         if (segment.type === 'markdown') {
             text.push(segment.text);
             continue;
@@ -60,7 +90,7 @@ export function splitUserMessageText(source: string): UserMessageContent {
             invocation = { name: segment.name, payload: segment.payload };
         }
     }
-    return { invocation, text: text.join('').trim() };
+    return { invocation, quote, text: text.join('').trim() };
 }
 
 /**

@@ -1039,6 +1039,9 @@ msgstr "Failed to accept the invitation."
 msgid "Show less"
 msgstr "Show less"
 
+msgid "Remove quote"
+msgstr "Remove quote"
+
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
@@ -4545,6 +4548,9 @@ msgstr "Replies"
 
 msgid "What are the recent hot topics here?"
 msgstr "What are the recent hot topics here?"
+
+msgid "Ask about this excerpt"
+msgstr "Ask about this excerpt"
 
 msgid "Comment"
 msgstr "Comment"

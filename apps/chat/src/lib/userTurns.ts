@@ -30,6 +30,10 @@ export function getUserTurns(messages: readonly EveMessage[]): UserTurn[] {
             turns.push({ id: message.id, text: clientToolLabel(content.invocation).replace(/\s+/g, ' ').trim() });
             continue;
         }
+        if (content.quote) {
+            turns.push({ id: message.id, text: content.quote.replace(/\s+/g, ' ').trim() });
+            continue;
+        }
         const imageLabel = imageTurnLabel(message);
         if (imageLabel) turns.push({ id: message.id, text: imageLabel });
     }

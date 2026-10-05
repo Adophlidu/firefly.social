@@ -25,6 +25,7 @@ import {
 } from 'react';
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
+import { SelectionAskButton } from '#/components/SelectionAskButton.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,
@@ -56,6 +57,8 @@ interface MessageListProps {
     /** Opens the credential form from a bind card. */
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
     onFollowingChange?: (following: boolean) => void;
+    /** Quotes text selected in an assistant reply into the composer; omit to turn it off (e.g. an archived thread). */
+    onAskSelection?: (text: string) => void;
     className?: string;
     ref?: Ref<MessageListHandle>;
 }
@@ -72,6 +75,7 @@ export const MessageList = memo(function MessageList({
     onSendFollowup,
     onBindCredential,
     onFollowingChange,
+    onAskSelection,
     className,
     ref,
 }: MessageListProps) {
@@ -317,22 +321,24 @@ export const MessageList = memo(function MessageList({
                         const isLatest = index === messages.length - 1;
                         return (
                             <Fragment key={message.id}>
-                                <AssistantMessage
-                                    message={message}
-                                    events={events}
-                                    thread={messages}
-                                    // HITL keeps the turn open (`turn.waiting`) while the tool
-                                    // stays `approval-requested`, and a reload can show it either
-                                    // way. Gating on status would hide the options of a question
-                                    // that is still waiting for a reply.
-                                    interactive={isLatest}
-                                    onRespond={onRespond}
-                                    onShare={onShare}
-                                    onReload={isLatest ? onReload : undefined}
-                                    sessionId={sessionId}
-                                    onSendFollowup={isLatest ? onSendFollowup : undefined}
-                                    onBindCredential={onBindCredential}
-                                />
+                                <div data-assistant-message="" className="min-w-0">
+                                    <AssistantMessage
+                                        message={message}
+                                        events={events}
+                                        thread={messages}
+                                        // HITL keeps the turn open (`turn.waiting`) while the tool
+                                        // stays `approval-requested`, and a reload can show it either
+                                        // way. Gating on status would hide the options of a question
+                                        // that is still waiting for a reply.
+                                        interactive={isLatest}
+                                        onRespond={onRespond}
+                                        onShare={onShare}
+                                        onReload={isLatest ? onReload : undefined}
+                                        sessionId={sessionId}
+                                        onSendFollowup={isLatest ? onSendFollowup : undefined}
+                                        onBindCredential={onBindCredential}
+                                    />
+                                </div>
                                 {showThinkingAfter ? <ThinkingIndicator /> : null}
                             </Fragment>
                         );
@@ -341,6 +347,7 @@ export const MessageList = memo(function MessageList({
                     {streamFailure ? <TurnFailureNotice failure={streamFailure} /> : null}
                 </div>
             </div>
+            {onAskSelection ? <SelectionAskButton containerRef={containerRef} onAsk={onAskSelection} /> : null}
             {showQuickNav ? (
                 <MessageQuickNav turns={userTurns} activeIndex={clampedActiveIndex} onJump={handleJumpToTurn} />
             ) : null}

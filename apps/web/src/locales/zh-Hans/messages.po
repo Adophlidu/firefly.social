@@ -1033,6 +1033,9 @@ msgstr "接受邀请失败。"
 msgid "Show less"
 msgstr "收起"
 
+msgid "Remove quote"
+msgstr "移除引用"
+
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
@@ -4517,6 +4520,9 @@ msgstr "评论"
 
 msgid "What are the recent hot topics here?"
 msgstr "最近有哪些热门话题？"
+
+msgid "Ask about this excerpt"
+msgstr "就这段内容提问"
 
 msgid "Comment"
 msgstr "评论"

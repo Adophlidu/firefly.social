@@ -108,6 +108,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // The entity card attached from a Firefly detail page, sent as a
     // firefly-ui comment ahead of the typed text.
     const [contextCard, setContextCard] = useState<ClientToolInvocation | null>(null);
+    // Text selected in an assistant reply ("Ask Firefly AI"), sent as a quote
+    // ahead of the typed question.
+    const [quote, setQuote] = useState<string | null>(null);
     const [toast, setToast] = useState<ChatToastState | null>(null);
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
@@ -438,6 +441,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 const restored = splitUserMessageText(text);
                 setValue(restored.text);
                 setContextCard(restored.invocation);
+                setQuote(restored.quote);
                 attachmentsRef.current = [...images];
                 setAttachments([...images]);
             });
@@ -465,6 +469,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const clearComposerDraft = () => {
         setValue('');
         setContextCard(null);
+        setQuote(null);
         setAttachments([]);
         attachmentsRef.current = [];
     };
@@ -476,7 +481,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             handleRespond(answer);
             return;
         }
-        const message = composeUserMessageText(contextCard, value.trim());
+        // A quote only frames a question; it never goes out on its own.
+        if (quote && !value.trim()) return;
+        const message = composeUserMessageText(contextCard, value.trim(), quote);
         const images = attachmentsRef.current;
         if (!hasDraftContent(message, images)) return;
         clearComposerDraft();
@@ -551,6 +558,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const handleReloadMessage = useCallback(() => {
         setToast({ type: 'info', message: t`Reload is coming soon.` });
     }, [t]);
+
+    const handleAskSelection = useCallback((text: string) => {
+        setQuote(text);
+        textareaRef.current?.focus();
+    }, []);
 
     const handleSendFollowup = useCallback(
         (text: string) => {
@@ -729,6 +741,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 ) : undefined
             }
             onRemoveContextCard={() => setContextCard(null)}
+            quote={quote}
+            onRemoveQuote={() => setQuote(null)}
         />
     );
 
@@ -811,6 +825,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         onSendFollowup={isArchived ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
                         onFollowingChange={setIsFollowingBottom}
+                        onAskSelection={isArchived ? undefined : handleAskSelection}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}

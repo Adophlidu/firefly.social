@@ -208,6 +208,9 @@ msgstr "게시물 가져오기"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다.<0/>접근을 요청하려면 팔로우를 클릭하세요."
 
+msgid "Remove quote"
+msgstr "인용 삭제"
+
 msgid "The connection closed before the agent finished."
 msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
 
@@ -811,6 +814,9 @@ msgstr "{name}을(를) 생성함"
 msgid "Couldn’t load this transaction"
 msgstr "이 트랜잭션을 불러올 수 없습니다"
 
+msgid "Ask Firefly AI"
+msgstr "Firefly AI에게 묻기"
+
 msgid "Couldn’t load price data for this token"
 msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
 
@@ -865,6 +871,9 @@ msgstr "로그인"
 
 msgid "Open {title}"
 msgstr "{title} 열기"
+
+msgid "Ask about this excerpt"
+msgstr "이 발췌문에 대해 질문하기"
 
 msgid "Current Results"
 msgstr "현재 결과"

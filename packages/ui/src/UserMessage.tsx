@@ -1,5 +1,6 @@
 'use client';
 
+import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, type Ref } from 'react';
@@ -23,7 +24,7 @@ interface UserMessageProps {
 }
 
 export const UserMessage = memo(function UserMessage({ message, ref }: UserMessageProps) {
-    const { text, invocation } = getUserMessageContent(message);
+    const { text, invocation, quote } = getUserMessageContent(message);
     const images = getUserImageParts(message);
     if (!text && !invocation && images.length === 0) return null;
     const pending = isUserMessagePending(message);
@@ -58,6 +59,12 @@ export const UserMessage = memo(function UserMessage({ message, ref }: UserMessa
                         />
                     ))}
                 </div>
+            ) : null}
+            {quote ? (
+                <ChatQuote
+                    text={quote}
+                    className={classNames('max-w-[min(525px,82%)] px-1', pending ? pulseCss.pulse : undefined)}
+                />
             ) : null}
             {text ? (
                 <div

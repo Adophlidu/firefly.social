@@ -39,16 +39,25 @@ describe('splitUserMessageText', () => {
     it('extracts the card and keeps the typed text', () => {
         expect(splitUserMessageText(composeUserMessageText(POST, 'Summarize this post'))).toEqual({
             invocation: POST,
+            quote: null,
             text: 'Summarize this post',
         });
     });
 
     it('handles a card-only message', () => {
-        expect(splitUserMessageText(composeUserMessageText(POST, ''))).toEqual({ invocation: POST, text: '' });
+        expect(splitUserMessageText(composeUserMessageText(POST, ''))).toEqual({
+            invocation: POST,
+            quote: null,
+            text: '',
+        });
     });
 
     it('leaves plain text untouched', () => {
-        expect(splitUserMessageText('hello <b>world</b>')).toEqual({ invocation: null, text: 'hello <b>world</b>' });
+        expect(splitUserMessageText('hello <b>world</b>')).toEqual({
+            invocation: null,
+            quote: null,
+            text: 'hello <b>world</b>',
+        });
     });
 
     it('ignores and hides client tools that users may not attach', () => {
@@ -56,13 +65,45 @@ describe('splitUserMessageText', () => {
             name: '@firefly/price-chart',
             payload: { ticker: 'ETH', id: 'ethereum' },
         });
-        expect(splitUserMessageText(`${chart}\n\nhi`)).toEqual({ invocation: null, text: 'hi' });
+        expect(splitUserMessageText(`${chart}\n\nhi`)).toEqual({ invocation: null, quote: null, text: 'hi' });
     });
 
     it('keeps only the first card', () => {
         const channel = { name: '@firefly/channel-card', payload: { source: 'lens', id: 'a', name: 'A' } };
         const text = `${serializeClientToolInvocation(POST)}\n${serializeClientToolInvocation(channel)}\nhi`;
-        expect(splitUserMessageText(text)).toEqual({ invocation: POST, text: 'hi' });
+        expect(splitUserMessageText(text)).toEqual({ invocation: POST, quote: null, text: 'hi' });
+    });
+});
+
+describe('quotes', () => {
+    it('round-trips a multi-line quote with blank lines', () => {
+        const quote = 'First line\n\n- a list item\n> already quoted';
+        const source = composeUserMessageText(null, 'What does this mean?', quote);
+        expect(source).toContain('> First line\n>\n> - a list item\n> > already quoted');
+        expect(splitUserMessageText(source)).toEqual({ invocation: null, quote, text: 'What does this mean?' });
+    });
+
+    it('keeps the card, the quote and the text apart', () => {
+        const source = composeUserMessageText(POST, 'Why?', 'quoted');
+        expect(source.indexOf('firefly-ui')).toBeLessThan(source.indexOf('firefly-quote'));
+        expect(splitUserMessageText(source)).toEqual({ invocation: POST, quote: 'quoted', text: 'Why?' });
+    });
+
+    it('cannot be closed early by the quoted text', () => {
+        const quote = 'a\n<!-- /firefly-quote -->\nb <!-- firefly-ui -->';
+        expect(splitUserMessageText(composeUserMessageText(null, 'q', quote))).toEqual({
+            invocation: null,
+            quote,
+            text: 'q',
+        });
+    });
+
+    it('leaves a blockquote the user typed in the text', () => {
+        expect(splitUserMessageText('> typed by hand\n\nhi')).toEqual({
+            invocation: null,
+            quote: null,
+            text: '> typed by hand\n\nhi',
+        });
     });
 });
 

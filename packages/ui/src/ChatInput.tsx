@@ -3,6 +3,7 @@
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatModelMenu, type ChatModelMenuOption } from '@dimensiondev/ui/ChatModelMenu';
+import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ComposerImageStrip, type ComposerImageStripItem } from '@dimensiondev/ui/ComposerImageStrip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -72,6 +73,10 @@ export interface ChatInputProps {
     /** An entity card attached to the next message (rendered above the text). */
     contextCard?: ReactNode;
     onRemoveContextCard?: () => void;
+
+    /** An excerpt of an assistant reply the next message asks about. Needs typed text to send. */
+    quote?: string | null;
+    onRemoveQuote?: () => void;
 }
 
 function noop() {
@@ -102,6 +107,8 @@ export const ChatInput = memo(function ChatInput({
     filled = true,
     contextCard,
     onRemoveContextCard,
+    quote = null,
+    onRemoveQuote,
 }: ChatInputProps) {
     const { t } = useLingui();
     const innerTextareaRef = useRef<HTMLTextAreaElement>(null);
@@ -140,7 +147,7 @@ export const ChatInput = memo(function ChatInput({
         textarea.style.overflowY = textarea.scrollHeight > MAX_INPUT_HEIGHT_PX ? 'auto' : 'hidden';
     }, [value, isExpanded]);
 
-    const canSend = Boolean(value.trim() || attachments.length || contextCard);
+    const canSend = quote ? Boolean(value.trim()) : Boolean(value.trim() || attachments.length || contextCard);
     const showCommandEntry = commands.length > 0;
     const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
     const visibleCommands = isCommandMenuOpen
@@ -149,7 +156,7 @@ export const ChatInput = memo(function ChatInput({
             : commands
         : [];
     const showCommandMenu = visibleCommands.length > 0;
-    const resolvedPlaceholder = placeholder ?? t`Ask anything`;
+    const resolvedPlaceholder = placeholder ?? (quote ? t`Ask about this excerpt` : t`Ask anything`);
 
     const handleAddDroppedFiles = (files: readonly File[]) => {
         if (!onAddFiles || files.length === 0) return;
@@ -253,6 +260,8 @@ export const ChatInput = memo(function ChatInput({
                         ) : null}
                     </div>
                 ) : null}
+
+                {quote ? <ChatQuote text={quote} onRemove={onRemoveQuote} className="px-1" /> : null}
 
                 <ComposerImageStrip attachments={attachments} onRemove={onRemoveAttachment} />
 

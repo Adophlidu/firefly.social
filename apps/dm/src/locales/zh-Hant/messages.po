@@ -220,6 +220,9 @@ msgstr "取得貼文"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "只有獲得批准的追蹤者才能查看這些貼文。<0/>如需申請存取權限，請點擊「追蹤」。"
 
+msgid "Remove quote"
+msgstr "移除引用"
+
 msgid "Hide conversations"
 msgstr "隱藏對話列表"
 
@@ -982,6 +985,9 @@ msgstr "全部"
 
 msgid "Open {title}"
 msgstr "開啟 {title}"
+
+msgid "Ask about this excerpt"
+msgstr "就這段內容提問"
 
 msgid "Current Results"
 msgstr "目前結果"

@@ -208,6 +208,9 @@ msgstr "投稿を取得"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
 
+msgid "Remove quote"
+msgstr "引用を削除"
+
 msgid "The connection closed before the agent finished."
 msgstr "エージェントが完了する前に接続が切断されました。"
 
@@ -811,6 +814,9 @@ msgstr "{name} を作成しました"
 msgid "Couldn’t load this transaction"
 msgstr "このトランザクションを読み込めませんでした"
 
+msgid "Ask Firefly AI"
+msgstr "Firefly AI に聞く"
+
 msgid "Couldn’t load price data for this token"
 msgstr "このトークンの価格データを読み込めませんでした"
 
@@ -865,6 +871,9 @@ msgstr "ログイン"
 
 msgid "Open {title}"
 msgstr "{title} を開く"
+
+msgid "Ask about this excerpt"
+msgstr "この抜粋について質問"
 
 msgid "Current Results"
 msgstr "現在の結果"

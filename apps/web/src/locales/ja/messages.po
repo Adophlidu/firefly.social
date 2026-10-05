@@ -1033,6 +1033,9 @@ msgstr "招待を受け入れられませんでした。"
 msgid "Show less"
 msgstr "表示を減らす"
 
+msgid "Remove quote"
+msgstr "引用を削除"
+
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
@@ -4517,6 +4520,9 @@ msgstr "返信"
 
 msgid "What are the recent hot topics here?"
 msgstr "最近の話題は何ですか？"
+
+msgid "Ask about this excerpt"
+msgstr "この抜粋について質問"
 
 msgid "Comment"
 msgstr "コメント"

@@ -221,6 +221,9 @@ msgstr "Get Post"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
 
+msgid "Remove quote"
+msgstr "Remove quote"
+
 msgid "Hide conversations"
 msgstr "Hide conversations"
 
@@ -990,6 +993,9 @@ msgstr "All"
 
 msgid "Open {title}"
 msgstr "Open {title}"
+
+msgid "Ask about this excerpt"
+msgstr "Ask about this excerpt"
 
 msgid "Current Results"
 msgstr "Current Results"

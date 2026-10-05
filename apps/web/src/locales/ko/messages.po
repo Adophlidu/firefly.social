@@ -1033,6 +1033,9 @@ msgstr "초대를 수락하지 못했습니다."
 msgid "Show less"
 msgstr "접기"
 
+msgid "Remove quote"
+msgstr "인용 삭제"
+
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
@@ -4517,6 +4520,9 @@ msgstr "답글"
 
 msgid "What are the recent hot topics here?"
 msgstr "최근 인기 주제는 무엇인가요?"
+
+msgid "Ask about this excerpt"
+msgstr "이 발췌문에 대해 질문하기"
 
 msgid "Comment"
 msgstr "댓글"

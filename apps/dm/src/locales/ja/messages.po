@@ -220,6 +220,9 @@ msgstr "投稿を取得"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
 
+msgid "Remove quote"
+msgstr "引用を削除"
+
 msgid "Hide conversations"
 msgstr "会話を非表示"
 
@@ -982,6 +985,9 @@ msgstr "すべて"
 
 msgid "Open {title}"
 msgstr "{title} を開く"
+
+msgid "Ask about this excerpt"
+msgstr "この抜粋について質問"
 
 msgid "Current Results"
 msgstr "現在の結果"

@@ -221,6 +221,9 @@ msgstr "Obtener publicación"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
 
+msgid "Remove quote"
+msgstr "Quitar cita"
+
 msgid "Hide conversations"
 msgstr "Ocultar conversaciones"
 
@@ -990,6 +993,9 @@ msgstr "Todos"
 
 msgid "Open {title}"
 msgstr "Abrir {title}"
+
+msgid "Ask about this excerpt"
+msgstr "Pregunta sobre este fragmento"
 
 msgid "Current Results"
 msgstr "Resultados Actuales"

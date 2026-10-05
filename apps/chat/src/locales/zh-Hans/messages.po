@@ -208,6 +208,9 @@ msgstr "获取帖子"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
 
+msgid "Remove quote"
+msgstr "移除引用"
+
 msgid "The connection closed before the agent finished."
 msgstr "连接在助手完成之前已断开。"
 
@@ -811,6 +814,9 @@ msgstr "已创建 {name}"
 msgid "Couldn’t load this transaction"
 msgstr "无法加载此交易"
 
+msgid "Ask Firefly AI"
+msgstr "问问 Firefly AI"
+
 msgid "Couldn’t load price data for this token"
 msgstr "无法加载该代币的价格数据"
 
@@ -865,6 +871,9 @@ msgstr "登录"
 
 msgid "Open {title}"
 msgstr "打开 {title}"
+
+msgid "Ask about this excerpt"
+msgstr "就这段内容提问"
 
 msgid "Current Results"
 msgstr "当前结果"

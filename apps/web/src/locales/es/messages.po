@@ -1040,6 +1040,9 @@ msgstr "No se pudo aceptar la invitación."
 msgid "Show less"
 msgstr "Mostrar menos"
 
+msgid "Remove quote"
+msgstr "Quitar cita"
+
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
@@ -4546,6 +4549,9 @@ msgstr "Respuestas"
 
 msgid "What are the recent hot topics here?"
 msgstr "¿Cuáles son los temas más populares recientes?"
+
+msgid "Ask about this excerpt"
+msgstr "Pregunta sobre este fragmento"
 
 msgid "Comment"
 msgstr "Comentario"

@@ -31,6 +31,11 @@ describe('getUserTurns', () => {
         expect(turns).toEqual([{ id: 'q1', text: 'Hello world' }]);
     });
 
+    it('labels a quoted question by its text, not the quote', () => {
+        const turns = getUserTurns([message('q1', 'user', composeUserMessageText(null, 'Why?', 'Gas fees\nspiked'))]);
+        expect(turns).toEqual([{ id: 'q1', text: 'Why?' }]);
+    });
+
     it('labels a turn by its text, or by its attached card when there is no text', () => {
         const card = {
             name: '@firefly/channel-card',
