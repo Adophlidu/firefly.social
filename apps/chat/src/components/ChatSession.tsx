@@ -695,7 +695,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 knownIds: new Set(messages.filter(isCompactCommandMessage).map((message) => message.id)),
                 message: createCompactCommandMessage(localCompactCommandMessageId()),
             });
-            setToast({ type: 'success', message: t`Conversation compacted.` });
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Compact failed.` });
         }

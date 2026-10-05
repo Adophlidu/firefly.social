@@ -137,9 +137,6 @@ msgstr "ソーシャルネットワークを 1 件照会中"
 msgid "{head} among {total} identities"
 msgstr "{head} ほか全 {total} 件のアイデンティティ"
 
-msgid "Conversation compacted."
-msgstr "会話を圧縮しました。"
-
 msgid "Blocked"
 msgstr "ブロック済み"
 
@@ -414,6 +411,9 @@ msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
 
 msgid "Link copied."
 msgstr "リンクをコピーしました。"
+
+msgid "Context cleared"
+msgstr "コンテキストをクリアしました"
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited サポーター"
@@ -731,6 +731,9 @@ msgstr "最も高性能"
 
 msgid "You've hit rock bottom."
 msgstr "最下部に到達しました。"
+
+msgid "Context compacted"
+msgstr "コンテキストを圧縮しました"
 
 msgid "No GIFs found"
 msgstr "GIF が見つかりません"

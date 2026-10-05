@@ -137,9 +137,6 @@ msgstr "Querying 1 social network"
 msgid "{head} among {total} identities"
 msgstr "{head} among {total} identities"
 
-msgid "Conversation compacted."
-msgstr "Conversation compacted."
-
 msgid "Blocked"
 msgstr "Blocked"
 
@@ -415,6 +412,9 @@ msgstr "Making {etherscanCount} Etherscan requests"
 
 msgid "Link copied."
 msgstr "Link copied."
+
+msgid "Context cleared"
+msgstr "Context cleared"
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Supporter"
@@ -738,6 +738,9 @@ msgstr "Most capable"
 
 msgid "You've hit rock bottom."
 msgstr "You've hit rock bottom."
+
+msgid "Context compacted"
+msgstr "Context compacted"
 
 msgid "No GIFs found"
 msgstr "No GIFs found"

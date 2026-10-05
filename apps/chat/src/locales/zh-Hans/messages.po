@@ -137,9 +137,6 @@ msgstr "正在查询 1 个社交网络"
 msgid "{head} among {total} identities"
 msgstr "{head} 等 {total} 个身份"
 
-msgid "Conversation compacted."
-msgstr "对话已压缩。"
-
 msgid "Blocked"
 msgstr "被屏蔽"
 
@@ -414,6 +411,9 @@ msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
 
 msgid "Link copied."
 msgstr "链接已复制。"
+
+msgid "Context cleared"
+msgstr "上下文已清除"
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 支持者"
@@ -731,6 +731,9 @@ msgstr "能力最强"
 
 msgid "You've hit rock bottom."
 msgstr "你已经滑到底部啦～"
+
+msgid "Context compacted"
+msgstr "上下文已压缩"
 
 msgid "No GIFs found"
 msgstr "未找到 GIF"
