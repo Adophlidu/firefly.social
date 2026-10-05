@@ -1,3 +1,4 @@
+import { type AgentTurnStatus, resolveThinkingPlacement, type ThinkingPlacement } from '@dimensiondev/ui/turnActivity';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 
 const CLEAR_COMMAND_ID_PREFIX = 'command:clear:';
@@ -27,4 +28,18 @@ export function createClearCommandMessage(id: string, status?: 'complete'): EveM
 
 export function isClearCommandMessage(message: EveMessage): boolean {
     return message.id.startsWith(CLEAR_COMMAND_ID_PREFIX);
+}
+
+/**
+ * The `/clear` row opening the thread never gets a reply, so it must not
+ * anchor the thinking indicator: place it within the turns that follow.
+ */
+export function resolveThinkingPlacementAfterClear(
+    status: AgentTurnStatus,
+    messages: readonly EveMessage[],
+): ThinkingPlacement | null {
+    const first = messages[0];
+    if (!first || !isClearCommandMessage(first)) return resolveThinkingPlacement(status, messages);
+    const placement = resolveThinkingPlacement(status, messages.slice(1));
+    return placement && { ...placement, afterIndex: placement.afterIndex + 1 };
 }

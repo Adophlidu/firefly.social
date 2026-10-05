@@ -5,7 +5,7 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
-import { hasVisibleContent, resolveStreamFailure, resolveThinkingPlacement } from '@dimensiondev/ui/turnActivity';
+import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -27,6 +27,7 @@ import {
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { SelectionAskButton } from '#/components/SelectionAskButton.js';
 import { TimeSeparator } from '#/components/TimeSeparator.js';
+import { resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
 import { collectUserMessageTimes, resolveTimeSeparators } from '#/lib/timeSeparators.js';
 import {
@@ -115,7 +116,7 @@ export const MessageList = memo(function MessageList({
 
     const lastMessage = messages.at(-1);
     const streamFailure = resolveStreamFailure(status, error, lastMessage);
-    const thinkingPlacement = streamFailure ? null : resolveThinkingPlacement(status, messages);
+    const thinkingPlacement = streamFailure ? null : resolveThinkingPlacementAfterClear(status, messages);
     const showThinking = thinkingPlacement !== null;
 
     const pinToBottom = useCallback(() => {

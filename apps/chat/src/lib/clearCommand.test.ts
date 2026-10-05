@@ -1,4 +1,4 @@
-import type { MessageStreamEvent } from 'eve/client';
+import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -6,6 +6,7 @@ import {
     createClearCommandMessage,
     isClearCommandMessage,
     localClearCommandMessageId,
+    resolveThinkingPlacementAfterClear,
 } from '#/lib/clearCommand.js';
 
 type ContextClearedEvent = Extract<MessageStreamEvent, { type: 'context.cleared' }>;
@@ -31,5 +32,30 @@ describe('clearCommand', () => {
         expect(message.metadata).toBeUndefined();
         expect(isClearCommandMessage(message)).toBe(true);
         expect(isClearCommandMessage({ id: 'evt-1:user', role: 'user', parts: [] })).toBe(false);
+    });
+
+    describe('resolveThinkingPlacementAfterClear', () => {
+        const clear = createClearCommandMessage('command:clear:evt-1', 'complete');
+        const user: EveMessage = { id: 'evt-2:user', role: 'user', parts: [{ type: 'text', text: 'hi' }] };
+        const streaming: EveMessage = {
+            id: 't4:assistant',
+            role: 'assistant',
+            metadata: { status: 'streaming' },
+            parts: [{ type: 'text', text: 'Hel', state: 'streaming' }],
+        };
+
+        it('pins the indicator under the turn after /clear, not under /clear', () => {
+            expect(resolveThinkingPlacementAfterClear('streaming', [clear, user])?.afterIndex).toBe(1);
+            expect(resolveThinkingPlacementAfterClear('submitted', [clear, user, streaming])?.afterIndex).toBe(2);
+        });
+
+        it('hides the indicator once the reply is streaming visible text', () => {
+            expect(resolveThinkingPlacementAfterClear('streaming', [clear, user, streaming])).toBeNull();
+        });
+
+        it('shows the indicator under /clear only while the first send has no row yet', () => {
+            expect(resolveThinkingPlacementAfterClear('submitted', [clear])?.afterIndex).toBe(0);
+            expect(resolveThinkingPlacementAfterClear('ready', [clear])).toBeNull();
+        });
     });
 });
