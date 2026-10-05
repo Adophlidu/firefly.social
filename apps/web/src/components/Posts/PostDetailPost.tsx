@@ -15,6 +15,7 @@ export const PostDetailPost = memo<PostDetailPostProps>(function PostDetailPost(
             className="border-b-0"
             disableAnimate
             isDetail
+            showAskChat
             showTranslate
             bodyFooter={<OrbPostBodyFooter post={post} fullWidth />}
         />

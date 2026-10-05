@@ -3,7 +3,6 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { Trans } from '@lingui/react/macro';
 import type { Metadata } from 'next';
 
-import { PostDetailAskChat } from '#/app/[locale]/(normal)/(detail)/post/[source]/[id]/(detail)/PostDetailAskChat.js';
 import { Comeback } from '#/components/Comeback.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
@@ -31,7 +30,6 @@ export default function Layout(props: Props) {
                 <h2 className="text-xl font-black leading-6">
                     <Trans>Details</Trans>
                 </h2>
-                <PostDetailAskChat />
             </header>
             {props.children}
         </>

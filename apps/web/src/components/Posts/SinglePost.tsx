@@ -51,6 +51,8 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     hideHeaderHandle?: boolean;
     hideMoreMenu?: boolean;
     hideNonFireflySourceIcon?: boolean;
+    /** Show the "Ask Firefly AI" entry in the header (the post detail page only). */
+    showAskChat?: boolean;
     actionsMask?: PostActionsMask;
     showLikeCount?: boolean;
     /** Reply-compose overrides forwarded to the Comment action (e.g. Orb reply position). */
@@ -75,6 +77,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     hideHeaderHandle,
     hideMoreMenu,
     hideNonFireflySourceIcon,
+    showAskChat = false,
     actionsMask,
     showLikeCount,
     commentComposeOptions,
@@ -183,6 +186,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     hideHeaderHandle={hideHeaderHandle}
                     hideMoreMenu={hideMoreMenu}
                     hideNonFireflySourceIcon={hideNonFireflySourceIcon}
+                    showAskChat={showAskChat}
                     onClickProfileLink={() => {
                         if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                     }}

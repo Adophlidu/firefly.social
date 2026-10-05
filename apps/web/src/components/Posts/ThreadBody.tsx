@@ -100,6 +100,7 @@ export const ThreadBody = memo(
                     </NoSSR>
                     <PostHeader
                         showDate={!!isDetail && !isLast}
+                        showAskChat={!!isDetail && isSamePost}
                         post={post}
                         onClickProfileLink={() => {
                             if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);

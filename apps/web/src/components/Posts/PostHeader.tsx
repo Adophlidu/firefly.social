@@ -8,6 +8,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 import { MoreAction } from '#/components/Actions/More.js';
+import { AskChatButton } from '#/components/AskChatButton.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
@@ -16,11 +17,13 @@ import { SignedIn } from '#/components/SignedIn.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { PostMoreAction } from '#/components/TrumpTruthSocial/PostMoreAction.js';
+import { TweetUnavailableError } from '#/constants/error.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSendFromFirefly } from '#/helpers/isSendFromFirefly.js';
 import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { canAskChatAboutPost, postToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useIsPostDetailPage } from '#/hooks/post/useIsPostDetailPage.js';
 import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -37,6 +40,8 @@ interface PostHeaderProps {
     hideMoreMenu?: boolean;
     /** Hide the non-Firefly source icon (the Firefly icon stays). */
     hideNonFireflySourceIcon?: boolean;
+    /** Show the "Ask Firefly AI" entry left of the more menu (the post detail page only). */
+    showAskChat?: boolean;
 }
 
 export const PostHeader = memo<PostHeaderProps>(function PostHeader({
@@ -48,6 +53,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     hideHeaderHandle = false,
     hideMoreMenu = false,
     hideNonFireflySourceIcon = false,
+    showAskChat = false,
 }) {
     const author = post.author;
     const profileLink = getProfileUrl(author);
@@ -163,6 +169,16 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
             </address>
             <div className="ml-auto flex items-center space-x-2 self-baseline">
                 <NoSSR mode="mounted">
+                    {showAskChat &&
+                    !isQuote &&
+                    canAskChatAboutPost(post) &&
+                    post.metadata.content?.content !== TweetUnavailableError.message ? (
+                        <AskChatButton
+                            kind="post"
+                            getTool={() => postToChatClientTool(post)}
+                            buttonClassName="size-auto text-secondary"
+                        />
+                    ) : null}
                     {!post.isHidden && !isQuote && !hideMoreMenu ? (
                         <SignedIn>
                             {post.isTruthSocial ? (
