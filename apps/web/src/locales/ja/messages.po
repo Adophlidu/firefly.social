@@ -2921,6 +2921,9 @@ msgstr "無期限契約アカウント"
 msgid "Worked"
 msgstr "作業済み"
 
+msgid "Sign in to accept"
+msgstr "サインインして受け入れる"
+
 msgid "1st Set Winner"
 msgstr "第1セットの勝者"
 
@@ -4345,9 +4348,6 @@ msgstr "リポスト"
 
 msgid "Address verified on Farcaster"
 msgstr "Farcaster で認証済みアドレス"
-
-msgid "Log in to accept"
-msgstr "ログインして受け入れる"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"

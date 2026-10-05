@@ -2936,6 +2936,9 @@ msgstr "Perpetuals account"
 msgid "Worked"
 msgstr "Worked"
 
+msgid "Sign in to accept"
+msgstr "Sign in to accept"
+
 msgid "1st Set Winner"
 msgstr "1st Set Winner"
 
@@ -4373,9 +4376,6 @@ msgstr "Repost"
 
 msgid "Address verified on Farcaster"
 msgstr "Address verified on Farcaster"
-
-msgid "Log in to accept"
-msgstr "Log in to accept"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"

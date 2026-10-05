@@ -2921,6 +2921,9 @@ msgstr "무기한 계약 계정"
 msgid "Worked"
 msgstr "작업함"
 
+msgid "Sign in to accept"
+msgstr "로그인하여 수락"
+
 msgid "1st Set Winner"
 msgstr "1세트 승자"
 
@@ -4345,9 +4348,6 @@ msgstr "리포스트"
 
 msgid "Address verified on Farcaster"
 msgstr "Farcaster에서 인증된 주소"
-
-msgid "Log in to accept"
-msgstr "로그인하여 수락"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"

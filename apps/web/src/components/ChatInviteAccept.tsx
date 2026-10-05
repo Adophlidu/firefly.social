@@ -58,7 +58,7 @@ export const ChatInviteAccept = memo(function ChatInviteAccept({ inviterUid }: C
                 </ActionButton>
             ) : (
                 <ActionButton className="w-full flex-none" onClick={() => openLoginModalWithGuard()}>
-                    <Trans>Log in to accept</Trans>
+                    <Trans>Sign in to accept</Trans>
                 </ActionButton>
             )}
         </div>

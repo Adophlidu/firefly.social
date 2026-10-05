@@ -2921,6 +2921,9 @@ msgstr "永續合約帳戶"
 msgid "Worked"
 msgstr "已完成工作"
 
+msgid "Sign in to accept"
+msgstr "登入後接受"
+
 msgid "1st Set Winner"
 msgstr "第一盤勝者"
 
@@ -4345,9 +4348,6 @@ msgstr "轉發"
 
 msgid "Address verified on Farcaster"
 msgstr "地址已在 Farcaster 驗證"
-
-msgid "Log in to accept"
-msgstr "登入後接受"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"

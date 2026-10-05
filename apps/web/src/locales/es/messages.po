@@ -2937,6 +2937,9 @@ msgstr "Cuenta de perpetuos"
 msgid "Worked"
 msgstr "Trabajó"
 
+msgid "Sign in to accept"
+msgstr "Inicia sesión para aceptar"
+
 msgid "1st Set Winner"
 msgstr "Ganador del 1.er set"
 
@@ -4374,9 +4377,6 @@ msgstr "Republicar"
 
 msgid "Address verified on Farcaster"
 msgstr "Dirección verificada en Farcaster"
-
-msgid "Log in to accept"
-msgstr "Inicia sesión para aceptar"
 
 #. placeholder {0}: collectParams.mintPrice
 msgid "Collect for {0} {nativeSymbol}"
