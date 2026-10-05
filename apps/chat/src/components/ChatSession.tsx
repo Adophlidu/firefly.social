@@ -832,7 +832,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
                 <div
                     className={classNames({
-                        'relative flex w-full justify-center px-4 pb-4 md:px-6': hasMessages,
+                        'relative flex w-full flex-col items-center px-4 pb-4 md:px-6': hasMessages,
                         // Sit slightly above geometric center — true centering reads as too low.
                         'flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24': !hasMessages,
                     })}
@@ -867,6 +867,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : (
                         composer
                     )}
+                    {hasMessages ? (
+                        <p className="mt-2 max-w-2xl text-center text-xs text-second">
+                            <Trans>Firefly can make mistakes. Always do your own research.</Trans>
+                        </p>
+                    ) : null}
                 </div>
             </div>
 
