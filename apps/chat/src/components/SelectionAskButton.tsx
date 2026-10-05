@@ -71,7 +71,7 @@ export const SelectionAskButton = memo(function SelectionAskButton({ containerRe
     return (
         <button
             type="button"
-            className="fixed z-30 flex -translate-x-1/2 -translate-y-full items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-primaryBottom px-3 py-1.5 text-sm font-bold text-main shadow-popover hover:bg-lightBg"
+            className="fixed z-30 flex -translate-x-1/2 -translate-y-full items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-primaryBottom px-3 py-1.5 text-sm font-bold text-main shadow-popover hover:bg-[linear-gradient(var(--color-light-bg),var(--color-light-bg))]"
             style={{ top: anchor.top, left: anchor.left }}
             // Keep the selection alive until the click lands.
             onPointerDown={(event) => event.preventDefault()}
