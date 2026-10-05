@@ -1341,9 +1341,6 @@ msgstr "Inteligente"
 msgid "Retire this conversation and start fresh"
 msgstr "Retirar esta conversación y empezar de nuevo"
 
-msgid "Reload is coming soon."
-msgstr "Regenerar estará disponible próximamente."
-
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
 

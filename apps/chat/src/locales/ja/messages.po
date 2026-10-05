@@ -1329,9 +1329,6 @@ msgstr "スマート"
 msgid "Retire this conversation and start fresh"
 msgstr "この会話を終了して新しく始める"
 
-msgid "Reload is coming soon."
-msgstr "再生成機能は近日公開予定です。"
-
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
 

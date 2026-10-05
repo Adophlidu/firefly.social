@@ -74,6 +74,7 @@ import {
     parseChatModelId,
 } from '#/lib/models.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
+import { getRegenerateTurn } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 
@@ -312,6 +313,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
         [clearedMessageIds, messages],
     );
+    const visibleMessagesRef = useRef(visibleMessages);
+    visibleMessagesRef.current = visibleMessages;
     const pendingOutgoing = useMemo(() => pending.map(draftToPendingUserMessage), [pending]);
     const liveThread = useMemo(
         () => ({ events: streamEvents, messages: visibleMessages }),
@@ -563,9 +566,23 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         setToast({ type: 'info', message: t`Share is coming soon.` });
     }, [t]);
 
+    // Only the latest reply offers this, so it resends the user turn behind it
+    // as a new turn; the earlier answer stays in the thread.
     const handleReloadMessage = useCallback(() => {
-        setToast({ type: 'info', message: t`Reload is coming soon.` });
-    }, [t]);
+        if (isBusyRef.current || outgoingRef.current || isWaitingOnInputRef.current) return;
+        const turn = getRegenerateTurn(visibleMessagesRef.current);
+        if (!turn) return;
+        outgoingRef.current = true;
+        isBusyRef.current = true;
+        setToast(null);
+        setStreamError(null);
+        setPendingOptimisticUserTurn(turn.files.length ? { text: turn.text, files: turn.files } : null);
+        void send(turn.message, { turnPolicy: 'queue' }).catch(() => {
+            outgoingRef.current = false;
+            isBusyRef.current = false;
+            setPendingOptimisticUserTurn(null);
+        });
+    }, [send]);
 
     const handleAskSelection = useCallback((text: string) => {
         setQuote(text);

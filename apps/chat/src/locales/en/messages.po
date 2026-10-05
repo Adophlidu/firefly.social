@@ -1340,9 +1340,6 @@ msgstr "Smart"
 msgid "Retire this conversation and start fresh"
 msgstr "Retire this conversation and start fresh"
 
-msgid "Reload is coming soon."
-msgstr "Reload is coming soon."
-
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Made {etherscanCount} Etherscan requests"
 

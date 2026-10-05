@@ -1329,9 +1329,6 @@ msgstr "智能"
 msgid "Retire this conversation and start fresh"
 msgstr "结束此对话并重新开始"
 
-msgid "Reload is coming soon."
-msgstr "重新生成功能即将推出。"
-
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
 

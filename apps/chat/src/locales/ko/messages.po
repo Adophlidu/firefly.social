@@ -1329,9 +1329,6 @@ msgstr "스마트"
 msgid "Retire this conversation and start fresh"
 msgstr "이 대화를 종료하고 새로 시작"
 
-msgid "Reload is coming soon."
-msgstr "다시 생성 기능은 곧 제공됩니다."
-
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회를 완료함"
 
