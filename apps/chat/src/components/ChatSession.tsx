@@ -740,7 +740,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 })}
             >
                 <div className="flex items-center justify-end gap-3 p-4 md:px-6">
-                    {inviteUrl ? (
+                    {inviteUrl && !hasMessages ? (
                         <Tooltip content={t`Copy invite link`} placement="top">
                             <button
                                 type="button"
