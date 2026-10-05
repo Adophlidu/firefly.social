@@ -636,6 +636,9 @@ msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "{pattern}에 일치 #개"
 
+msgid "Bad response"
+msgstr "나쁜 응답"
+
 msgid "Thought briefly"
 msgstr "짧게 생각함"
 
@@ -1138,6 +1141,9 @@ msgstr "공포와 탐욕 지수"
 
 msgid "Swap"
 msgstr "스왑"
+
+msgid "Good response"
+msgstr "좋은 응답"
 
 msgid "Start a new chat"
 msgstr "새 채팅 시작"

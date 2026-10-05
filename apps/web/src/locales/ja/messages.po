@@ -3426,6 +3426,9 @@ msgstr "共有画像の準備に失敗しました。"
 msgid "Voted"
 msgstr "投票済み"
 
+msgid "Bad response"
+msgstr ""
+
 msgid "Lucky Drop"
 msgstr "ラッキードロップ"
 
@@ -6279,6 +6282,9 @@ msgstr "パスワードを変更"
 
 msgid "at"
 msgstr "価格"
+
+msgid "Good response"
+msgstr ""
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"

@@ -3448,6 +3448,9 @@ msgstr "No se pudo preparar la imagen para compartir."
 msgid "Voted"
 msgstr "Votado"
 
+msgid "Bad response"
+msgstr ""
+
 msgid "Lucky Drop"
 msgstr "Lucky Drop"
 
@@ -6316,6 +6319,9 @@ msgstr "Cambiar contraseña"
 
 msgid "at"
 msgstr "a"
+
+msgid "Good response"
+msgstr ""
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."

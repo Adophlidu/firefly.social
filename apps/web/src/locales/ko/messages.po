@@ -3426,6 +3426,9 @@ msgstr "공유 이미지 준비에 실패했습니다."
 msgid "Voted"
 msgstr "투표함"
 
+msgid "Bad response"
+msgstr ""
+
 msgid "Lucky Drop"
 msgstr "럭키 드롭"
 
@@ -6279,6 +6282,9 @@ msgstr "비밀번호 변경"
 
 msgid "at"
 msgstr "가격"
+
+msgid "Good response"
+msgstr ""
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."

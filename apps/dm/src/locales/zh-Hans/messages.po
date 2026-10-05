@@ -726,6 +726,9 @@ msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "# 处匹配 {pattern}"
 
+msgid "Bad response"
+msgstr ""
+
 msgid "Thought briefly"
 msgstr "短暂思考"
 
@@ -1302,6 +1305,9 @@ msgstr "显示对话"
 
 msgid "Swap"
 msgstr "兑换"
+
+msgid "Good response"
+msgstr ""
 
 msgid "Tue"
 msgstr "二"

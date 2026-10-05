@@ -18,6 +18,8 @@ export const MessageActionsDemo = memo(function MessageActionsDemo() {
             copiedLabel="Copied"
             shareLabel="Share"
             reloadLabel="Reload"
+            likeLabel="Good response"
+            dislikeLabel="Bad response"
             onShare={noop}
             onReload={noop}
         />

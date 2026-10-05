@@ -3426,6 +3426,9 @@ msgstr "分享圖片準備失敗。"
 msgid "Voted"
 msgstr "已投票"
 
+msgid "Bad response"
+msgstr ""
+
 msgid "Lucky Drop"
 msgstr "紅包"
 
@@ -6279,6 +6282,9 @@ msgstr "變更密碼"
 
 msgid "at"
 msgstr "價格"
+
+msgid "Good response"
+msgstr ""
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合約擁有者對交易冷卻時間有限制。"

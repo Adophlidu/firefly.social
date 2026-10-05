@@ -636,6 +636,9 @@ msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "# 處符合 {pattern}"
 
+msgid "Bad response"
+msgstr "不好的回答"
+
 msgid "Thought briefly"
 msgstr "短暫思考"
 
@@ -1138,6 +1141,9 @@ msgstr "恐懼貪婪指數"
 
 msgid "Swap"
 msgstr "兌換"
+
+msgid "Good response"
+msgstr "好的回答"
 
 msgid "Start a new chat"
 msgstr "開始新對話"

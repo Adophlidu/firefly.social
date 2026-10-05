@@ -643,6 +643,9 @@ msgid_plural "# matches for {pattern}"
 msgstr[0] "# coincidencia de {pattern}"
 msgstr[1] "# coincidencias de {pattern}"
 
+msgid "Bad response"
+msgstr "Mala respuesta"
+
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
 
@@ -1149,6 +1152,9 @@ msgstr "Miedo y avaricia"
 
 msgid "Swap"
 msgstr "Intercambiar"
+
+msgid "Good response"
+msgstr "Buena respuesta"
 
 msgid "Start a new chat"
 msgstr "Iniciar un chat nuevo"

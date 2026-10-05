@@ -6,7 +6,14 @@ import CopyIcon from '@dimensiondev/assets/copy.svg';
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { HandThumbDownIcon, HandThumbUpIcon } from '@heroicons/react/24/outline';
+import {
+    HandThumbDownIcon as HandThumbDownSolidIcon,
+    HandThumbUpIcon as HandThumbUpSolidIcon,
+} from '@heroicons/react/24/solid';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
+
+export type MessageFeedback = 'like' | 'dislike';
 
 export interface MessageActionsProps {
     text: string;
@@ -14,18 +21,37 @@ export interface MessageActionsProps {
     copiedLabel: string;
     shareLabel?: string;
     reloadLabel?: string;
+    /** Like and dislike show only when both labels are given. */
+    likeLabel?: string;
+    dislikeLabel?: string;
     onShare?: () => void;
     onReload?: () => void;
+    /** Called with the new selection, or null when it is cleared. */
+    onFeedback?: (feedback: MessageFeedback | null) => void;
     className?: string;
 }
 
-function ActionIconButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+function ActionIconButton({
+    label,
+    onClick,
+    pressed,
+    children,
+}: {
+    label: string;
+    onClick: () => void;
+    pressed?: boolean;
+    children: ReactNode;
+}) {
     return (
         <Tooltip content={label} placement="bottom">
             <button
                 type="button"
                 aria-label={label}
-                className="text-second hover:bg-lightBg hover:text-main rounded p-1.5"
+                aria-pressed={pressed}
+                className={classNames(
+                    'hover:bg-lightBg hover:text-main rounded p-1.5',
+                    pressed ? 'text-main' : 'text-second',
+                )}
                 onClick={onClick}
             >
                 {children}
@@ -40,11 +66,15 @@ export const MessageActions = memo(function MessageActions({
     copiedLabel,
     shareLabel,
     reloadLabel,
+    likeLabel,
+    dislikeLabel,
     onShare,
     onReload,
+    onFeedback,
     className,
 }: MessageActionsProps) {
     const [copied, setCopied] = useState(false);
+    const [feedback, setFeedback] = useState<MessageFeedback | null>(null);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(
@@ -62,11 +92,18 @@ export const MessageActions = memo(function MessageActions({
         });
     };
 
+    const toggleFeedback = (value: MessageFeedback) => {
+        const next = feedback === value ? null : value;
+        setFeedback(next);
+        onFeedback?.(next);
+    };
+
     const showCopy = Boolean(text);
     const showShare = Boolean(onShare && shareLabel);
     const showReload = Boolean(onReload && reloadLabel);
+    const showFeedback = Boolean(likeLabel && dislikeLabel);
 
-    if (!showCopy && !showShare && !showReload) return null;
+    if (!showCopy && !showShare && !showReload && !showFeedback) return null;
 
     const copyButtonLabel = copied ? copiedLabel : copyLabel;
 
@@ -85,6 +122,32 @@ export const MessageActions = memo(function MessageActions({
             {onShare && shareLabel ? (
                 <ActionIconButton label={shareLabel} onClick={onShare}>
                     <ArrowUpTrayIcon width={16} height={16} />
+                </ActionIconButton>
+            ) : null}
+            {likeLabel && dislikeLabel && feedback !== 'dislike' ? (
+                <ActionIconButton
+                    label={likeLabel}
+                    pressed={feedback === 'like'}
+                    onClick={() => toggleFeedback('like')}
+                >
+                    {feedback === 'like' ? (
+                        <HandThumbUpSolidIcon width={16} height={16} />
+                    ) : (
+                        <HandThumbUpIcon width={16} height={16} />
+                    )}
+                </ActionIconButton>
+            ) : null}
+            {likeLabel && dislikeLabel && feedback !== 'like' ? (
+                <ActionIconButton
+                    label={dislikeLabel}
+                    pressed={feedback === 'dislike'}
+                    onClick={() => toggleFeedback('dislike')}
+                >
+                    {feedback === 'dislike' ? (
+                        <HandThumbDownSolidIcon width={16} height={16} />
+                    ) : (
+                        <HandThumbDownIcon width={16} height={16} />
+                    )}
                 </ActionIconButton>
             ) : null}
         </div>

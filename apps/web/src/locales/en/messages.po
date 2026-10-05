@@ -3447,6 +3447,9 @@ msgstr "Failed to prepare the share image."
 msgid "Voted"
 msgstr "Voted"
 
+msgid "Bad response"
+msgstr "Bad response"
+
 msgid "Lucky Drop"
 msgstr "Lucky Drop"
 
@@ -6315,6 +6318,9 @@ msgstr "Change Password"
 
 msgid "at"
 msgstr "at"
+
+msgid "Good response"
+msgstr "Good response"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "The contract owner has restrictions on trading cooldown."

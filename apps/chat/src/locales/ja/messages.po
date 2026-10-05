@@ -636,6 +636,9 @@ msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "{pattern} に # 件の一致"
 
+msgid "Bad response"
+msgstr "悪い回答"
+
 msgid "Thought briefly"
 msgstr "短く思考"
 
@@ -1138,6 +1141,9 @@ msgstr "恐怖と貪欲指数"
 
 msgid "Swap"
 msgstr "スワップ"
+
+msgid "Good response"
+msgstr "良い回答"
 
 msgid "Start a new chat"
 msgstr "新しいチャットを開始"
