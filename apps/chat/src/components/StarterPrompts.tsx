@@ -8,6 +8,11 @@ import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useStarterPrompts } from '#/hooks/useStarterPrompts.js';
 import { getStarterPromptsDismissed, setStarterPromptsDismissed } from '#/lib/starterPromptsPreference.js';
 
+const controlClassName =
+    'flex size-6 items-center justify-center rounded-full text-second transition hover:bg-lightBg hover:text-main disabled:pointer-events-none disabled:opacity-30';
+const cardClassName =
+    'flex w-[calc((100%-8px)/1.2)] shrink-0 snap-start flex-col gap-2 rounded-2xl border border-line px-4 py-3 md:w-[calc((100%-16px)/3)]';
+
 interface StarterPromptsProps {
     onSelect: (prompt: string) => void;
     className?: string;
@@ -23,6 +28,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
     const [canScrollPrev, setCanScrollPrev] = useState(false);
     const [canScrollNext, setCanScrollNext] = useState(false);
     const prompts = useStarterPrompts(!dismissed);
+    const loading = !dismissed && prompts === null;
     const visible = !dismissed && !!prompts?.length;
 
     const updateScrollState = useCallback(() => {
@@ -57,10 +63,8 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
         setDismissed(true);
     };
 
+    if (loading) return <StarterPromptsSkeleton className={className} />;
     if (!visible) return null;
-
-    const controlClassName =
-        'flex size-6 items-center justify-center rounded-full text-second transition hover:bg-lightBg hover:text-main disabled:pointer-events-none disabled:opacity-30';
 
     return (
         <section
@@ -109,7 +113,10 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                     <button
                         key={id}
                         type="button"
-                        className="flex w-[calc((100%-8px)/1.2)] shrink-0 snap-start flex-col gap-2 rounded-2xl border border-line px-4 py-3 text-left transition hover:bg-lightBg focus-visible:bg-lightBg active:scale-[0.98] md:w-[calc((100%-16px)/3)]"
+                        className={classNames(
+                            cardClassName,
+                            'text-left transition hover:bg-lightBg focus-visible:bg-lightBg active:scale-[0.98]',
+                        )}
                         onClick={() => onSelect(prompt)}
                     >
                         <span className="flex flex-col gap-0.5 leading-5">
@@ -120,5 +127,29 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                 ))}
             </div>
         </section>
+    );
+});
+
+const StarterPromptsSkeleton = memo(function StarterPromptsSkeleton({ className }: { className?: string }) {
+    return (
+        <div
+            aria-hidden
+            className={classNames('flex w-full min-w-0 animate-pulse select-none flex-col gap-2', className)}
+        >
+            <div className="flex h-6 items-center ps-1">
+                <span className="h-3.5 w-40 rounded-full bg-lightBg" />
+            </div>
+            <div className="flex gap-2 overflow-hidden px-1 py-0.5">
+                {[0, 1, 2].map((index) => (
+                    <div key={index} className={cardClassName}>
+                        <span className="flex flex-col gap-1.5 py-0.5">
+                            <span className="h-3.5 w-3/5 rounded-full bg-lightBg" />
+                            <span className="h-3 w-full rounded-full bg-lightBg" />
+                            <span className="h-3 w-4/5 rounded-full bg-lightBg" />
+                        </span>
+                    </div>
+                ))}
+            </div>
+        </div>
     );
 });
