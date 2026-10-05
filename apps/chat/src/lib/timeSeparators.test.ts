@@ -38,6 +38,19 @@ describe('collectUserMessageTimes', () => {
         });
     });
 
+    it('keys context.cleared times by the /clear command row', () => {
+        const times = collectUserMessageTimes([
+            {
+                type: 'context.cleared',
+                data: { sequence: 4, sessionId: 's1', turnId: 't3' },
+                meta: { at: '2026-10-05T03:41:00.000Z', id: 'evt-9' },
+            },
+        ] as MessageStreamEvent[]);
+        expect(Object.fromEntries(times)).toEqual({
+            'command:clear:evt-9': Date.parse('2026-10-05T03:41:00.000Z'),
+        });
+    });
+
     it('skips events with an unparseable time', () => {
         expect(collectUserMessageTimes([received('evt-1', 'not a date')]).size).toBe(0);
     });

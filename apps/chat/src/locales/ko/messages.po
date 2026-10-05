@@ -292,9 +292,6 @@ msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
 
-msgid "Reset failed."
-msgstr "재설정에 실패했습니다."
-
 msgid "Grep"
 msgstr "Grep"
 
@@ -1325,9 +1322,6 @@ msgstr "답글 {0}"
 
 msgid "Smart"
 msgstr "스마트"
-
-msgid "Retire this conversation and start fresh"
-msgstr "이 대화를 종료하고 새로 시작"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회를 완료함"

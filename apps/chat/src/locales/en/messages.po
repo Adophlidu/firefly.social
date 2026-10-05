@@ -293,9 +293,6 @@ msgstr "Approve {who} to spend {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
 
-msgid "Reset failed."
-msgstr "Reset failed."
-
 msgid "Grep"
 msgstr "Grep"
 
@@ -1336,9 +1333,6 @@ msgstr "{0} replies"
 
 msgid "Smart"
 msgstr "Smart"
-
-msgid "Retire this conversation and start fresh"
-msgstr "Retire this conversation and start fresh"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Made {etherscanCount} Etherscan requests"

@@ -1,17 +1,23 @@
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 
+import { clearCommandMessageId } from '#/lib/clearCommand.js';
+
 const DAY_MS = 86_400_000;
 
 /**
  * When each confirmed user message reached the server, keyed by the message id
- * eve's reducer gives it on `message.received`.
+ * eve's reducer gives it on `message.received` (or ours on `context.cleared`).
  */
 export function collectUserMessageTimes(events: readonly MessageStreamEvent[] | undefined): Map<string, number> {
     const times = new Map<string, number>();
     for (const event of events ?? []) {
-        if (event.type !== 'message.received') continue;
+        if (event.type !== 'message.received' && event.type !== 'context.cleared') continue;
         const time = Date.parse(event.meta.at);
         if (!Number.isFinite(time)) continue;
+        if (event.type === 'context.cleared') {
+            times.set(clearCommandMessageId(event), time);
+            continue;
+        }
         // Mirrors eve's id: events from older streams have no `meta.id`.
         const eventId = event.meta.id ?? `${event.data.turnId}:${event.data.sequence}`;
         times.set(`${eventId}:user`, time);

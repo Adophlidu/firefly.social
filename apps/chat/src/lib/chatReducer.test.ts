@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe('createChatReducer', () => {
-    it('drops projected messages when the session history is cleared', () => {
+    it('replaces projected messages with the /clear command when the history is cleared', () => {
         const reducer = createChatReducer();
         const withUser = reducer.reduce(reducer.initial(), {
             type: 'message.received',
@@ -23,7 +23,14 @@ describe('createChatReducer', () => {
             data: { sequence: 1, sessionId: 'ses-1', turnId: 'turn-1' },
             meta: { ...meta, id: 'evt-2' },
         });
-        expect(cleared.messages).toEqual([]);
+        expect(cleared.messages).toEqual([
+            {
+                id: 'command:clear:evt-2',
+                role: 'user',
+                parts: [{ type: 'text', text: '/clear' }],
+                metadata: { status: 'complete' },
+            },
+        ]);
     });
 
     it('projects messages that arrive after a clear', () => {
@@ -38,8 +45,9 @@ describe('createChatReducer', () => {
             data: { message: 'again', sequence: 2, turnId: 'turn-2' },
             meta: { ...meta, id: 'evt-2' },
         });
-        expect(next.messages).toHaveLength(1);
-        expect(next.messages[0]?.parts).toEqual([{ state: 'done', text: 'again', type: 'text' }]);
+        expect(next.messages).toHaveLength(2);
+        expect(next.messages[0]?.id).toBe('command:clear:evt-1');
+        expect(next.messages[1]?.parts).toEqual([{ state: 'done', text: 'again', type: 'text' }]);
     });
 
     it('keeps file parts on the optimistic user row instead of the [file] summary', () => {

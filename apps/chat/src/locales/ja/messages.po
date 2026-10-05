@@ -292,9 +292,6 @@ msgstr "{who} が {formatted} {0} を使用することを承認"
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
 
-msgid "Reset failed."
-msgstr "リセットに失敗しました。"
-
 msgid "Grep"
 msgstr "Grep"
 
@@ -1325,9 +1322,6 @@ msgstr "{0} 返信"
 
 msgid "Smart"
 msgstr "スマート"
-
-msgid "Retire this conversation and start fresh"
-msgstr "この会話を終了して新しく始める"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"

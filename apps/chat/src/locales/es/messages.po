@@ -294,9 +294,6 @@ msgstr "Aprobar que {who} gaste {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
 
-msgid "Reset failed."
-msgstr "Error al reiniciar."
-
 msgid "Grep"
 msgstr "Grep"
 
@@ -1337,9 +1334,6 @@ msgstr "{0} respuestas"
 
 msgid "Smart"
 msgstr "Inteligente"
-
-msgid "Retire this conversation and start fresh"
-msgstr "Retirar esta conversación y empezar de nuevo"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Hizo {etherscanCount} solicitudes a Etherscan"

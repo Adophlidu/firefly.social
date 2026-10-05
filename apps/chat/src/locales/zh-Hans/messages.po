@@ -292,9 +292,6 @@ msgstr "授权 {who} 支出 {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "向左滚动标签"
 
-msgid "Reset failed."
-msgstr "重置失败。"
-
 msgid "Grep"
 msgstr "Grep"
 
@@ -1325,9 +1322,6 @@ msgstr "{0} 回复"
 
 msgid "Smart"
 msgstr "智能"
-
-msgid "Retire this conversation and start fresh"
-msgstr "结束此对话并重新开始"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "已发起 {etherscanCount} 次 Etherscan 请求"

@@ -25,7 +25,7 @@ import {
     UserPlusIcon,
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ClientError, parseInputResponses } from 'eve/client';
+import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
 import { openConversationInputs, useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -37,10 +37,11 @@ import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
-import { type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
+import { type ChatSessionHistory, clearSession, compactSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import { fetchChatInviteUrl } from '#/lib/chatInvite.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
+import { createClearCommandMessage, isClearCommandMessage, localClearCommandMessageId } from '#/lib/clearCommand.js';
 import {
     isEmbedded,
     isHostComposeMessage,
@@ -99,7 +100,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const router = useRouter();
     const COMMANDS: ChatCommand[] = [
         { name: 'compact', description: t`Compact older conversation history` },
-        { name: 'reset', description: t`Retire this conversation and start fresh` },
         { name: 'clear', description: t`Clear conversation history` },
     ];
     const [embedded, setEmbedded] = useState(false);
@@ -124,7 +124,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // never gets.
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
     const [isArchived, setIsArchived] = useState(initialData?.session.isArchived ?? false);
-    const [clearedMessageIds, setClearedMessageIds] = useState<ReadonlySet<string> | null>(null);
+    // A `/clear` whose `context.cleared` has not reached the store yet: hide
+    // the turns it dropped and show the command in their place.
+    const [localClear, setLocalClear] = useState<{ hiddenIds: ReadonlySet<string>; message: EveMessage } | null>(null);
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
         !IS_PRODUCTION && sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
@@ -309,10 +311,12 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     }, [embedded, effectiveSessionId, isBusy]);
 
     const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? undefined;
-    const visibleMessages = useMemo(
-        () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
-        [clearedMessageIds, messages],
-    );
+    const visibleMessages = useMemo(() => {
+        if (!localClear) return messages;
+        const kept = messages.filter((message) => !localClear.hiddenIds.has(message.id));
+        // Once the reducer has projected the clear itself, drop the stand-in.
+        return kept.some(isClearCommandMessage) ? kept : [localClear.message, ...kept];
+    }, [localClear, messages]);
     const visibleMessagesRef = useRef(visibleMessages);
     visibleMessagesRef.current = visibleMessages;
     const pendingOutgoing = useMemo(() => pending.map(draftToPendingUserMessage), [pending]);
@@ -680,7 +684,10 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
         try {
             await clearSession(id);
-            setClearedMessageIds(new Set(messages.map((message) => message.id)));
+            setLocalClear({
+                hiddenIds: new Set(messages.map((message) => message.id)),
+                message: createClearCommandMessage(localClearCommandMessageId()),
+            });
 
             for (const draft of pending) {
                 for (const image of draft.attachments) {
@@ -693,21 +700,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             setToast({ type: 'success', message: t`Conversation cleared.` });
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Clear failed.` });
-        }
-    };
-
-    const handleReset = async () => {
-        const id = liveSessionId();
-        if (!id) {
-            handleNewSession();
-            return;
-        }
-
-        try {
-            await resetSession(id);
-            handleNewSession();
-        } catch (error) {
-            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Reset failed.` });
         }
     };
 
@@ -728,7 +720,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         setValue('');
         if (name === 'clear') void handleClear();
         else if (name === 'compact') void handleCompact();
-        else if (name === 'reset') void handleReset();
         textareaRef.current?.focus();
     };
 

@@ -6,6 +6,8 @@ import {
     type EveMessagePart,
 } from 'eve/client';
 
+import { clearCommandMessageId, createClearCommandMessage } from '#/lib/clearCommand.js';
+
 export interface OptimisticUserFilePart {
     readonly mediaType: string;
     readonly url: string;
@@ -61,8 +63,8 @@ function withOptimisticFileParts(data: EveMessageData, submissionId: string): Ev
 
 /**
  * eve's default reducer ignores `context.cleared`, so a replayed history
- * after `/clear` would still render the forgotten turns. Drop the projection
- * at that boundary; later events rebuild the thread from the next message.
+ * after `/clear` would still render the forgotten turns. Restart the
+ * projection at that boundary with the `/clear` command as its first row.
  */
 export function createChatReducer(): EveAgentReducer<EveMessageData> {
     const inner = defaultMessageReducer();
@@ -71,7 +73,7 @@ export function createChatReducer(): EveAgentReducer<EveMessageData> {
         reduce(data: EveMessageData, event: EveAgentReducerEvent): EveMessageData {
             if (event.type === 'context.cleared') {
                 pendingOptimisticUserTurn = null;
-                return inner.initial();
+                return { messages: [createClearCommandMessage(clearCommandMessageId(event), 'complete')] };
             }
 
             const next = inner.reduce(data, event);

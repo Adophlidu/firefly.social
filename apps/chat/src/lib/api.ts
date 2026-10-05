@@ -111,10 +111,10 @@ export function putCredential(
     });
 }
 
-type SessionControl = 'clear' | 'compact' | 'reset';
+type SessionControl = 'clear' | 'compact';
 
 /**
- * `/eve/v1/session/:id/{clear,compact,reset}` — framework routes addressed
+ * `/eve/v1/session/:id/{clear,compact}` — framework routes addressed
  * by the durable session id, not under `/api/*`, so they do not use the
  * `{ ok: true, ... }` envelope the read-model routes do. Both `accepted` and
  * `no_active_session` come back as success; the result lands on the open
@@ -139,9 +139,4 @@ export function compactSession(sessionId: string): Promise<void> {
 
 export function clearSession(sessionId: string): Promise<void> {
     return postSessionControl('clear', sessionId);
-}
-
-/** Retires the session for good; a fresh conversation needs a new session. */
-export function resetSession(sessionId: string): Promise<void> {
-    return postSessionControl('reset', sessionId);
 }
