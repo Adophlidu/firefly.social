@@ -44,14 +44,18 @@ export function ChannelInfoAction({
 
     return (
         <div className={classNames('flex items-center gap-2', className)}>
-            {showAskChat ? (
-                <AskChatButton kind="channel" getTool={() => channelToChatClientTool(data || defaultChannel)} />
-            ) : null}
             <ToggleFollowChannelButton
                 needRefetch={!needRefetch}
                 loading={isLoading}
                 channel={data || defaultChannel}
             />
+            {showAskChat ? (
+                <AskChatButton
+                    kind="channel"
+                    getTool={() => channelToChatClientTool(data || defaultChannel)}
+                    buttonClassName="border border-lightLineSecond text-lightMain"
+                />
+            ) : null}
             <ChannelMoreAction channel={data || defaultChannel} />
         </div>
     );
