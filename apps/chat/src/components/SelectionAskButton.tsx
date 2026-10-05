@@ -76,9 +76,10 @@ export const SelectionAskButton = memo(function SelectionAskButton({ containerRe
             // Keep the selection alive until the click lands.
             onPointerDown={(event) => event.preventDefault()}
             onClick={() => {
-                onAsk(anchor.text);
+                // Clear first: removing ranges after the composer takes focus drops its caret.
                 window.getSelection()?.removeAllRanges();
                 setAnchor(null);
+                onAsk(anchor.text);
             }}
         >
             <SparklesIcon width={16} height={16} className="shrink-0" />

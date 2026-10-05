@@ -569,7 +569,13 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const handleAskSelection = useCallback((text: string) => {
         setQuote(text);
-        textareaRef.current?.focus();
+        // Focus once the quote has rendered, with the caret after any draft.
+        requestAnimationFrame(() => {
+            const textarea = textareaRef.current;
+            if (!textarea) return;
+            textarea.focus();
+            textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+        });
     }, []);
 
     const handleSendFollowup = useCallback(
