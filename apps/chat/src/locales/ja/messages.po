@@ -13,9 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Try"
-msgstr "試す"
-
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
