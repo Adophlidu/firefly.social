@@ -26,7 +26,9 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { SelectionAskButton } from '#/components/SelectionAskButton.js';
+import { TimeSeparator } from '#/components/TimeSeparator.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
+import { collectUserMessageTimes, resolveTimeSeparators } from '#/lib/timeSeparators.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,
@@ -283,9 +285,11 @@ export const MessageList = memo(function MessageList({
             // reply can fill in below it. Follow stays on, so once that reply grows
             // past the fold we pin again instead of leaving it off-screen.
             if (container && userMessage && userMessageCount > 1) {
+                // Keep a day label that opens this question in view with it.
+                const previous = userMessage.previousElementSibling;
+                const anchor = previous?.getAttribute('role') === 'separator' ? previous : userMessage;
                 const nextTop =
-                    container.scrollTop +
-                    (userMessage.getBoundingClientRect().top - container.getBoundingClientRect().top);
+                    container.scrollTop + (anchor.getBoundingClientRect().top - container.getBoundingClientRect().top);
                 programmaticScrollRef.current = true;
                 container.scrollTop = nextTop;
                 programmaticScrollRef.current = false;
@@ -315,6 +319,12 @@ export const MessageList = memo(function MessageList({
         return -1;
     }, [messages]);
 
+    const userMessageTimes = useMemo(() => collectUserMessageTimes(events), [events]);
+    const { separators, now } = useMemo(() => {
+        const now = Date.now();
+        return { separators: resolveTimeSeparators(messages, userMessageTimes, now), now };
+    }, [messages, userMessageTimes]);
+
     const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
 
     return (
@@ -324,8 +334,12 @@ export const MessageList = memo(function MessageList({
                     {messages.map((message, index) => {
                         const showThinkingAfter = thinkingPlacement !== null && index === thinkingPlacement.afterIndex;
                         if (message.role === 'user') {
+                            const separatorTime = separators.get(message.id);
                             return (
                                 <Fragment key={message.id}>
+                                    {separatorTime !== undefined ? (
+                                        <TimeSeparator time={separatorTime} now={now} />
+                                    ) : null}
                                     <UserMessage
                                         message={message}
                                         ref={index === lastUserIndex ? lastUserMessageRef : undefined}
