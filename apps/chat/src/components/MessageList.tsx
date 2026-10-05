@@ -26,7 +26,7 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { SelectionAskButton } from '#/components/SelectionAskButton.js';
-import { findQuoteSourceRange, flashQuoteHighlight } from '#/lib/quoteSource.js';
+import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,
@@ -100,6 +100,8 @@ export const MessageList = memo(function MessageList({
     // follow-pin for that resize so the row opens downward instead of the tail
     // pulling the header up — especially after a reload when follow starts on.
     const skipPinRef = useRef(false);
+    // Line boxes of a clicked quote's source, painted over the reply until the flash ends.
+    const [quoteFlash, setQuoteFlash] = useState<{ id: number; rects: HighlightRect[] } | null>(null);
     const userTurnsRef = useRef(userTurns);
     userTurnsRef.current = userTurns;
 
@@ -195,7 +197,8 @@ export const MessageList = memo(function MessageList({
             const nextTop = container.scrollTop + (rect.top - container.getBoundingClientRect().top) - offset;
             programmaticScrollRef.current = true;
             container.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
-            flashQuoteHighlight(range);
+            const content = contentRef.current;
+            if (content) setQuoteFlash({ id: Date.now(), rects: getRangeLineRects(range, content) });
         },
         [syncFollowing],
     );
@@ -317,7 +320,7 @@ export const MessageList = memo(function MessageList({
     return (
         <div className={classNames('relative min-h-0', className)}>
             <div ref={containerRef} className="overflow-anchor-none h-full overflow-y-auto">
-                <div ref={contentRef} className="mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4">
+                <div ref={contentRef} className="relative mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4">
                     {messages.map((message, index) => {
                         const showThinkingAfter = thinkingPlacement !== null && index === thinkingPlacement.afterIndex;
                         if (message.role === 'user') {
@@ -366,6 +369,27 @@ export const MessageList = memo(function MessageList({
                     })}
                     {thinkingPlacement?.afterIndex === -1 ? <ThinkingIndicator /> : null}
                     {streamFailure ? <TurnFailureNotice failure={streamFailure} /> : null}
+                    {quoteFlash ? (
+                        <div
+                            key={quoteFlash.id}
+                            aria-hidden
+                            className="pointer-events-none absolute inset-0 animate-[quote-source-flash_2s_ease-out_forwards]"
+                            onAnimationEnd={() => setQuoteFlash(null)}
+                        >
+                            {quoteFlash.rects.map((rect, index) => (
+                                <span
+                                    key={index}
+                                    className="absolute rounded-md bg-[rgb(255_221_0/0.35)]"
+                                    style={{
+                                        top: rect.top - 2,
+                                        left: rect.left - 3,
+                                        width: rect.width + 6,
+                                        height: rect.height + 4,
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    ) : null}
                 </div>
             </div>
             {onAskSelection ? <SelectionAskButton containerRef={containerRef} onAsk={onAskSelection} /> : null}

@@ -60,14 +60,50 @@ export function findQuoteSourceRange(userMessage: Element, container: Element, q
     return null;
 }
 
-const QUOTE_HIGHLIGHT_NAME = 'chat-quote-source';
-const QUOTE_HIGHLIGHT_MS = 2000;
-let clearHighlightTimer: ReturnType<typeof setTimeout> | undefined;
+export interface HighlightRect {
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+}
 
-/** Paints `range` once through the CSS Custom Highlight API, leaving the DOM untouched; a no-op where it is unsupported. */
-export function flashQuoteHighlight(range: Range) {
-    if (typeof CSS === 'undefined' || !('highlights' in CSS) || typeof Highlight === 'undefined') return;
-    clearTimeout(clearHighlightTimer);
-    CSS.highlights.set(QUOTE_HIGHLIGHT_NAME, new Highlight(range));
-    clearHighlightTimer = setTimeout(() => CSS.highlights.delete(QUOTE_HIGHLIGHT_NAME), QUOTE_HIGHLIGHT_MS);
+/**
+ * Joins the fragments `Range.getClientRects()` returns for one line (one per
+ * inline element) into a single box, so each line paints as one rounded block.
+ */
+export function mergeLineRects(rects: readonly HighlightRect[]): HighlightRect[] {
+    const sorted = rects
+        .filter((rect) => rect.width > 0 && rect.height > 0)
+        .sort((a, b) => a.top - b.top || a.left - b.left);
+    const lines: HighlightRect[] = [];
+    for (const rect of sorted) {
+        const line = lines.at(-1);
+        const overlap = line
+            ? Math.min(line.top + line.height, rect.top + rect.height) - Math.max(line.top, rect.top)
+            : 0;
+        if (!line || overlap < Math.min(line.height, rect.height) / 2) {
+            lines.push({ ...rect });
+            continue;
+        }
+        const top = Math.min(line.top, rect.top);
+        const left = Math.min(line.left, rect.left);
+        line.height = Math.max(line.top + line.height, rect.top + rect.height) - top;
+        line.width = Math.max(line.left + line.width, rect.left + rect.width) - left;
+        line.top = top;
+        line.left = left;
+    }
+    return lines;
+}
+
+/** The line boxes of `range`, relative to `origin`'s top-left corner. */
+export function getRangeLineRects(range: Range, origin: Element): HighlightRect[] {
+    const base = origin.getBoundingClientRect();
+    return mergeLineRects(
+        Array.from(range.getClientRects(), (rect) => ({
+            top: rect.top - base.top,
+            left: rect.left - base.left,
+            width: rect.width,
+            height: rect.height,
+        })),
+    );
 }
