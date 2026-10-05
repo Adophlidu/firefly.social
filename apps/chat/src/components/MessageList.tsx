@@ -367,6 +367,7 @@ export const MessageList = memo(function MessageList({
                         // until content replaces it.
                         if (!hasVisibleContent(message)) return null;
                         const isLatest = index === messages.length - 1;
+                        const interactive = isLatest && !readOnly;
                         return (
                             <Fragment key={message.id}>
                                 <div data-assistant-message="" className="min-w-0">
@@ -378,10 +379,10 @@ export const MessageList = memo(function MessageList({
                                         // stays `approval-requested`, and a reload can show it either
                                         // way. Gating on status would hide the options of a question
                                         // that is still waiting for a reply.
-                                        interactive={isLatest && !readOnly}
+                                        interactive={interactive}
                                         onRespond={onRespond}
                                         onShare={onShare}
-                                        onReload={isLatest && !readOnly ? onReload : undefined}
+                                        onReload={interactive ? onReload : undefined}
                                         sessionId={sessionId}
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}
