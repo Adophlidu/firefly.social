@@ -885,7 +885,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     )}
                     {hasMessages ? (
                         <p className="mb-2 max-w-2xl text-center text-[11px] text-second">
-                            <Trans>Firefly can make mistakes. Always do your own research.</Trans>
+                            <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
                         </p>
                     ) : null}
                     {hasMessages && isArchived ? (

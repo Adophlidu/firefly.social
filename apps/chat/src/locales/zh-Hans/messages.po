@@ -923,8 +923,8 @@ msgstr[0] "# 条结果"
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
-msgid "Firefly can make mistakes. Always do your own research."
-msgstr "Firefly 可能会出错，请务必自行研究。"
+msgid "Firefly AI can make mistakes. Always do your own research."
+msgstr "Firefly AI 可能会出错，请务必自行研究。"
 
 msgid "Unfollow"
 msgstr "取消关注"

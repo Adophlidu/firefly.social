@@ -933,8 +933,8 @@ msgstr[1] "# resultados"
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
-msgid "Firefly can make mistakes. Always do your own research."
-msgstr "Firefly puede cometer errores. Investiga siempre por tu cuenta."
+msgid "Firefly AI can make mistakes. Always do your own research."
+msgstr "Firefly AI puede cometer errores. Investiga siempre por tu cuenta."
 
 msgid "Unfollow"
 msgstr "Dejar de seguir"

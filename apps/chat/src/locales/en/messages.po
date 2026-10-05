@@ -932,8 +932,8 @@ msgstr[1] "# results"
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
-msgid "Firefly can make mistakes. Always do your own research."
-msgstr "Firefly can make mistakes. Always do your own research."
+msgid "Firefly AI can make mistakes. Always do your own research."
+msgstr "Firefly AI can make mistakes. Always do your own research."
 
 msgid "Unfollow"
 msgstr "Unfollow"
