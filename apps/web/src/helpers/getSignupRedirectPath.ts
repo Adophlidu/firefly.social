@@ -1,7 +1,7 @@
+import { TWITTER_TIMELINE_WHITELIST_UID_SET } from '@dimensiondev/constants/whitelist';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 
-import { TWITTER_TIMELINE_WHITELIST_UID_SET } from '#/constants/twitterTimelineWhitelist.js';
 import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { resolveSignupNextPath, SIGNUP_NEXT_PARAM } from '#/helpers/signupNextPath.js';

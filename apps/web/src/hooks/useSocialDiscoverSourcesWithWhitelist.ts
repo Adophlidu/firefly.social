@@ -1,7 +1,7 @@
 import { SOCIAL_DISCOVER_SOURCE, SOCIAL_DISCOVER_WHITELIST_SOURCE } from '@dimensiondev/constants/computed';
+import { TWITTER_TIMELINE_WHITELIST_UID_SET } from '@dimensiondev/constants/whitelist';
 import { HomeTab } from '@dimensiondev/enums';
 
-import { TWITTER_TIMELINE_WHITELIST_UID_SET } from '#/constants/twitterTimelineWhitelist.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 
 export function useSocialDiscoverSourcesWithWhitelist(tab: HomeTab) {

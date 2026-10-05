@@ -11,7 +11,7 @@ vi.mock('#/helpers/getCurrentAvailableSources.js', () => ({ getCurrentAvailableS
 vi.mock('#/helpers/getCurrentProfileFromStorage.js', () => ({
     getCurrentProfileFromStorage: () => (state.twitterProfileId ? { profileId: state.twitterProfileId } : null),
 }));
-vi.mock('#/constants/twitterTimelineWhitelist.js', () => ({
+vi.mock('@dimensiondev/constants/whitelist', () => ({
     TWITTER_TIMELINE_WHITELIST_UID_SET: new Set(['allowed']),
 }));
 vi.mock('#/libs/Logger.js', () => ({ logger: { error: vi.fn() } }));

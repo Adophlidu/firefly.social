@@ -34,6 +34,11 @@
             "types": "./dist/mentions.d.ts",
             "import": "./dist/mentions.js",
             "require": "./dist/mentions.cjs"
+        },
+        "./whitelist": {
+            "types": "./dist/whitelist.d.ts",
+            "import": "./dist/whitelist.js",
+            "require": "./dist/whitelist.cjs"
         }
     },
     "dependencies": {
