@@ -1,7 +1,8 @@
 'use client';
 
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from '@heroicons/react/20/solid';
+import { ChevronLeftIcon, ChevronRightIcon, LightBulbIcon, XMarkIcon } from '@heroicons/react/20/solid';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 
@@ -69,39 +70,49 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
     return (
         <section
             aria-labelledby={headingId}
-            className={classNames('flex w-full min-w-0 select-none flex-col gap-2', className)}
+            className={classNames('group flex w-full min-w-0 select-none flex-col gap-2', className)}
         >
             <div className="flex items-center justify-between gap-2 ps-1">
-                <h2 id={headingId} className="truncate text-sm text-second">
-                    <Trans>See what Firefly AI can do</Trans>
+                <h2 id={headingId} className="flex min-w-0 items-center gap-1.5 text-sm text-second">
+                    <LightBulbIcon className="size-4 shrink-0" aria-hidden />
+                    <span className="truncate">
+                        <Trans>See what Firefly AI can do</Trans>
+                    </span>
                 </h2>
-                <div className="flex shrink-0 items-center gap-1">
-                    <button
-                        type="button"
-                        aria-label={t`Previous suggestions`}
-                        className={classNames(controlClassName, 'max-md:hidden')}
-                        disabled={!canScrollPrev}
-                        onClick={() => scrollPage(-1)}
-                    >
-                        <ChevronLeftIcon className="size-3.5" aria-hidden />
-                    </button>
-                    <button
-                        type="button"
-                        aria-label={t`Next suggestions`}
-                        className={classNames(controlClassName, 'max-md:hidden')}
-                        disabled={!canScrollNext}
-                        onClick={() => scrollPage(1)}
-                    >
-                        <ChevronRightIcon className="size-3.5" aria-hidden />
-                    </button>
-                    <button
-                        type="button"
-                        aria-label={t`Dismiss suggestions`}
-                        className={controlClassName}
-                        onClick={handleDismiss}
-                    >
-                        <XMarkIcon className="size-3.5" aria-hidden />
-                    </button>
+                {/* Hover-capable devices reveal the controls on hover or keyboard focus; touch keeps them visible. */}
+                <div className="flex shrink-0 items-center gap-1 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0">
+                    <Tooltip content={t`Previous suggestions`} placement="top">
+                        <button
+                            type="button"
+                            aria-label={t`Previous suggestions`}
+                            className={classNames(controlClassName, 'max-md:hidden')}
+                            disabled={!canScrollPrev}
+                            onClick={() => scrollPage(-1)}
+                        >
+                            <ChevronLeftIcon className="size-3.5" aria-hidden />
+                        </button>
+                    </Tooltip>
+                    <Tooltip content={t`Next suggestions`} placement="top">
+                        <button
+                            type="button"
+                            aria-label={t`Next suggestions`}
+                            className={classNames(controlClassName, 'max-md:hidden')}
+                            disabled={!canScrollNext}
+                            onClick={() => scrollPage(1)}
+                        >
+                            <ChevronRightIcon className="size-3.5" aria-hidden />
+                        </button>
+                    </Tooltip>
+                    <Tooltip content={t`Dismiss suggestions`} placement="top">
+                        <button
+                            type="button"
+                            aria-label={t`Dismiss suggestions`}
+                            className={controlClassName}
+                            onClick={handleDismiss}
+                        >
+                            <XMarkIcon className="size-3.5" aria-hidden />
+                        </button>
+                    </Tooltip>
                 </div>
             </div>
             <div
