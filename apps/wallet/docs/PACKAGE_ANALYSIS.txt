@@ -480,10 +480,10 @@ Packages with Single Version
  @csstools/css-parser-algorithms@4.0.0
  @csstools/css-syntax-patches-for-csstree@1.1.5
  @csstools/css-tokenizer@4.0.0
- @dimensiondev/kline-core@1.4.4
- @dimensiondev/kline-hyperliquid@1.4.4
-*@dimensiondev/perps-core@1.4.4
-*@dimensiondev/perps-react@1.4.4
+ @dimensiondev/kline-core@1.4.6
+ @dimensiondev/kline-hyperliquid@1.4.6
+*@dimensiondev/perps-core@1.4.6
+*@dimensiondev/perps-react@1.4.6
  @discoveryjs/json-ext@0.5.7
  @discoveryjs/natural-compare@1.1.0
  @emotion/is-prop-valid@1.4.0
