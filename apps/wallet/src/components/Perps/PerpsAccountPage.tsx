@@ -6,7 +6,6 @@ import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-c
 import {
     formatPerpsBalance,
     formatPerpsPercent,
-    formatPerpsPnl,
     formatPerpsPrice,
     formatPerpsSize,
     formatPerpsUsd,
@@ -25,6 +24,7 @@ import {
 } from '@dimensiondev/perps-react';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
@@ -55,9 +55,11 @@ import { PositionCard, PositionMetric } from '#/components/Perps/PositionCard.js
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
+import { getWalletPortfolioSummaryQueryOptions } from '#/queries/firefly/getWalletPortfolioSummaryQueryOptions.js';
 
 type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdraw' | 'place-order' }>;
 type OpenOrder = FrontendOpenOrdersResponse[number];
@@ -312,22 +314,13 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
         [accountQueries, markets.data, spotAccount.data?.balances],
     );
     const isUnifiedAccount = abstraction.data === 'unifiedAccount';
-    const unrealizedPnl = useMemo(
-        () => positions.reduce((total, item) => total.plus(item.position.unrealizedPnl), new BigNumber(0)),
-        [positions],
-    );
     const maintenanceMargin = isUnifiedAccount ? unifiedRisk.maintenanceMargin : data?.crossMaintenanceMarginUsed;
     const crossRatio = isUnifiedAccount
         ? new BigNumber(unifiedRisk.ratio)
         : new BigNumber(data?.crossMarginSummary.totalMarginUsed || 0).dividedBy(
               data?.crossMarginSummary.accountValue || 1,
           );
-    // Header PnL percent is the account ROE: unrealized PnL over total margin used (Figma 2687:22003).
-    const totalMarginUsed = data?.marginSummary.totalMarginUsed;
-    const pnlPercent =
-        totalMarginUsed && new BigNumber(totalMarginUsed).gt(0)
-            ? unrealizedPnl.dividedBy(totalMarginUsed).multipliedBy(100)
-            : undefined;
+    const { data: perpsAccount } = useQuery(getWalletPortfolioSummaryQueryOptions(address ?? undefined, 'perps'));
     const withdrawable = computedAccount.withdrawable ?? data?.withdrawable;
     const isBalanceLoading = isAccountLoading || computedAccount.isQueryPending;
     const visiblePositions = fills.isLoading ? [] : positions;
@@ -374,7 +367,8 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                     <PortfolioCard
                         value={computedAccount.accountValue ?? data?.marginSummary.accountValue ?? '0'}
                         isLoading={isBalanceLoading}
-                        pnl={unrealizedPnl.toNumber()}
+                        address={address ?? undefined}
+                        accountType="perps"
                         labelExtra={
                             <div className="flex items-center gap-1 whitespace-nowrap text-sm leading-5">
                                 <span className="font-medium text-ui-v2-text-tertiary">
@@ -388,15 +382,19 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                         actions={<TransferExploreButtons account="perps" explorePath="/perpetuals/BTC-USDC" />}
                         className="mx-0 mt-0"
                     >
-                        <div
-                            className={classNames(
-                                'mt-1 w-full whitespace-nowrap font-mono text-sm font-medium leading-5',
-                                unrealizedPnl.gte(0) ? 'text-ui-v2-text-success' : 'text-ui-v2-text-danger',
-                            )}
-                        >
-                            {formatPerpsPnl(unrealizedPnl)}
-                            {pnlPercent ? `(${formatPerpsPercent(pnlPercent)})` : null}
-                        </div>
+                        {perpsAccount ? (
+                            <MaskedValue
+                                className={classNames(
+                                    'mt-1 w-full whitespace-nowrap font-mono text-sm font-medium leading-5',
+                                    Number(perpsAccount.pnl_24h) >= 0
+                                        ? 'text-ui-v2-text-success'
+                                        : 'text-ui-v2-text-accent',
+                                )}
+                            >
+                                {formatPnlUSD(perpsAccount.pnl_24h)}(
+                                {formatPercentRate(Number(perpsAccount.pnl_24h_percent) / 100)})
+                            </MaskedValue>
+                        ) : null}
                         <dl className="mt-3 grid w-full grid-cols-2 gap-2">
                             <div className="rounded-lg bg-ui-v2-surface-background px-2 py-1.5">
                                 <dt className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">

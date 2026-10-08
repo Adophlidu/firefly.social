@@ -64,6 +64,55 @@ export interface WalletHistoryTransactionsResponseData {
 
 export type WalletHistoryTransactionsResponse = Response<WalletHistoryTransactionsResponseData>;
 
+/** Account buckets of `/v1/wallet/portfolio` (FW-8196). Amounts are decimal strings, timestamps unix seconds. */
+export type PortfolioAccountType = 'total' | 'tokens' | 'predictions' | 'perps';
+
+/** Range pills of the expanded chart (Figma 2568:21314 — four pills, no 1Y). */
+export const PORTFOLIO_RANGES = ['1D', '1W', '1M', 'ALL'] as const;
+export type PortfolioRange = (typeof PORTFOLIO_RANGES)[number];
+
+export interface WalletPortfolioPoint {
+    timestamp: number;
+    value: string;
+}
+
+export interface WalletPortfolioAccount {
+    usd_value: string;
+    /** Current value minus the value 24h ago. */
+    pnl_24h: string;
+    /** Already ×100: "-0.33" means −0.33%. */
+    pnl_24h_percent: string;
+    trend_1d: WalletPortfolioPoint[];
+    available_usd?: string;
+    maint_margin_usd?: string;
+    margin_ratio?: string;
+}
+
+export interface WalletPortfolioSummaryData {
+    /** True when a third-party source timed out and the data comes from a ≤10min-old cache; rendered anyway. */
+    is_stale: boolean;
+    total_assets: WalletPortfolioAccount;
+    tokens: WalletPortfolioAccount;
+    predictions: WalletPortfolioAccount;
+    perps: WalletPortfolioAccount;
+}
+
+export type WalletPortfolioSummaryResponse = Response<WalletPortfolioSummaryData>;
+
+export interface WalletPortfolioChartData {
+    account_type: PortfolioAccountType;
+    range: PortfolioRange;
+    start_timestamp: number;
+    end_timestamp: number;
+    pnl_amount: string;
+    /** Already ×100: "5.84" means +5.84%. */
+    pnl_percent: string;
+    is_stale: boolean;
+    points: WalletPortfolioPoint[];
+}
+
+export type WalletPortfolioChartResponse = Response<WalletPortfolioChartData>;
+
 /**
  * Response of `/v2/wallet/profileinfo/list`. Each requested wallet maps to a record keyed by the
  * resolved on-chain address, so a Polymarket-proxy lookup (`is_polymarketProxy = true`) returns the

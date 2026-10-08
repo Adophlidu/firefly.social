@@ -9,7 +9,7 @@ import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
-import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { Suspense, useCallback, useEffect } from 'react';
 
@@ -26,10 +26,11 @@ import { InvalidPolymarketAccountError } from '#/constants/error.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { usePolymarketBalance } from '#/hooks/usePolymarketBalance.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
 import { getPolymarketUpgradeTaskQueryOptions } from '#/queries/firefly/getPolymarketUpgradeTaskQueryOptions.js';
+import { getWalletPortfolioSummaryQueryOptions } from '#/queries/firefly/getWalletPortfolioSummaryQueryOptions.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 const POLYMARKET_HOME_POLL_MS = 10_000;
@@ -192,18 +193,22 @@ export function ClientLayout() {
         }
     }, [proxyAddress, queryClient, releaseAmountText]);
 
-    const { data: profile } = useSuspenseQuery({
-        ...getPolymarketProfileListQueryOptions(proxyAddress, true),
-        refetchInterval: POLYMARKET_HOME_POLL_MS,
-    });
-    const pnlValue = profile?.pnl ?? 0;
-    const pnlRate = profile?.pnl_rate ?? 0;
+    // The portfolio summary resolves the Polymarket proxy from the embedded
+    // wallet address itself; pass that, not proxyAddress.
+    const { evmAddress, solanaAddress } = useCachedWalletAddresses();
+    const portfolioAddress = evmAddress ?? solanaAddress ?? undefined;
+    const { data: predictionsAccount } = useQuery(
+        getWalletPortfolioSummaryQueryOptions(portfolioAddress, 'predictions'),
+    );
+    const pnlValue = predictionsAccount ? Number(predictionsAccount.pnl_24h) : null;
+    const pnlRate = predictionsAccount ? Number(predictionsAccount.pnl_24h_percent) / 100 : null;
 
     return (
         <>
             <PortfolioCard
                 value={totalBalance}
-                pnl={pnlValue}
+                address={portfolioAddress}
+                accountType="predictions"
                 label={
                     <button
                         type="button"
@@ -228,17 +233,18 @@ export function ClientLayout() {
                         </MaskedValue>
                     </div>
                 }
-                historyUser={proxyAddress}
                 actions={<TransferExploreButtons account="predictions" explorePath="/predictions/category/trending" />}
             >
-                <div
-                    className={classNames(
-                        'mt-1 whitespace-nowrap font-mono text-sm font-medium leading-5',
-                        pnlValue >= 0 ? 'text-ui-v2-text-success' : 'text-ui-v2-text-accent',
-                    )}
-                >
-                    {formatPnlUSD(pnlValue)}({formatPercentRate(pnlRate)})
-                </div>
+                {pnlValue !== null && pnlRate !== null ? (
+                    <MaskedValue
+                        className={classNames(
+                            'mt-1 whitespace-nowrap font-mono text-sm font-medium leading-5',
+                            pnlValue >= 0 ? 'text-ui-v2-text-success' : 'text-ui-v2-text-accent',
+                        )}
+                    >
+                        {formatPnlUSD(pnlValue)}({formatPercentRate(pnlRate)})
+                    </MaskedValue>
+                ) : null}
             </PortfolioCard>
             {showToRelease ? (
                 <div className="w-full px-4">

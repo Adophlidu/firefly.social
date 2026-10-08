@@ -2,39 +2,36 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { t } from '@lingui/core/macro';
+import { useQuery } from '@tanstack/react-query';
 import { useAtom } from 'jotai';
-import { memo, useMemo, useState } from 'react';
+import { memo, useState } from 'react';
 
 import { CurrencyAmount } from '#/components/Bet/CurrencyAmount.js';
 import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioChart } from '#/components/FireflyWallet/PortfolioChart.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
-import { usePortfolioValueHistory } from '#/hooks/usePortfolioValueHistory.js';
+import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useShrinkToFit } from '#/hooks/useShrinkToFit.js';
 import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
+import { getWalletPortfolioSummaryQueryOptions } from '#/queries/firefly/getWalletPortfolioSummaryQueryOptions.js';
 import { walletPrivacyMaskedAtom } from '#/store/walletPrivacy.js';
 
 /**
  * Total-assets hero of the wallets home (Figma 2567:21225): aggregated value
- * across the sub-accounts, click to toggle the privacy mask. The change row
- * (+$x(+y%)) and sparkline derive from the portfolio value history and stay
- * hidden until a history source exists (FW-8181 follow-up: no backend
- * total-portfolio history yet).
+ * across the sub-accounts (kept client-side, feeds the plus affordance and
+ * transfer defaults), click to toggle the privacy mask. The 24h change row
+ * (+$x(+y%)) and the sparkline come from the Firefly portfolio summary
+ * (FW-8196); the headline itself stays off that endpoint.
  */
 export const TotalAssetsCard = memo(function TotalAssetsCard() {
     const { total, isLoading } = useTotalPortfolioValue();
     const [masked, setMasked] = useAtom(walletPrivacyMaskedAtom);
     const [chartExpanded, setChartExpanded] = useState(false);
-    const { series } = usePortfolioValueHistory();
+    const { evmAddress, solanaAddress } = useCachedWalletAddresses();
+    const portfolioAddress = evmAddress ?? solanaAddress ?? undefined;
+    const { data: totalAssets } = useQuery(getWalletPortfolioSummaryQueryOptions(portfolioAddress, 'total'));
     const { ref, scale } = useShrinkToFit<HTMLDivElement>();
-
-    const change = useMemo(() => {
-        if (!series || series.length < 2) return null;
-        const delta = series[series.length - 1] - series[0];
-        const base = series[0];
-        return { delta, rate: base > 0 ? delta / base : 0 };
-    }, [series]);
 
     return (
         <section className="w-full p-4">
@@ -45,7 +42,11 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                     onClick={() => setMasked((prev) => !prev)}
                 >
                     {isLoading ? (
-                        <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-primaryBottom" />
+                        // Skeleton mirrors the loaded layout: value, 24h PnL row, sparkline.
+                        <>
+                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-primaryBottom" />
+                            <div className="h-5 w-28 animate-pulse rounded bg-primaryBottom" />
+                        </>
                     ) : (
                         <>
                             <MaskedValue className="text-5xl font-semibold leading-none text-main">
@@ -57,24 +58,29 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                                     <CurrencyAmount amount={total} formatted={formatPortfolioUSD(total)} />
                                 </div>
                             </MaskedValue>
-                            {change ? (
-                                <div
+                            {totalAssets ? (
+                                <MaskedValue
                                     className={classNames(
                                         'mt-2 whitespace-nowrap font-mono text-sm font-medium leading-5',
-                                        change.delta >= 0 ? 'text-ui-v2-text-success' : 'text-ui-v2-text-accent',
+                                        Number(totalAssets.pnl_24h) >= 0
+                                            ? 'text-ui-v2-text-success'
+                                            : 'text-ui-v2-text-accent',
                                     )}
                                 >
-                                    {formatPnlUSD(change.delta)}({formatPercentRate(change.rate)})
-                                </div>
+                                    {formatPnlUSD(totalAssets.pnl_24h)}(
+                                    {formatPercentRate(Number(totalAssets.pnl_24h_percent) / 100)})
+                                </MaskedValue>
                             ) : null}
                         </>
                     )}
                 </ClickableButton>
-                {masked || chartExpanded ? null : (
+                {isLoading ? (
+                    <div className="mt-4 h-16 w-[88px] shrink-0 animate-pulse rounded-lg bg-primaryBottom" />
+                ) : masked || chartExpanded ? null : (
                     <PortfolioChart
-                        series={series}
+                        address={portfolioAddress}
+                        accountType="total"
                         className="mt-4 shrink-0"
-                        pnl={undefined}
                         onExpand={() => setChartExpanded(true)}
                     />
                 )}
@@ -82,8 +88,8 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
             {masked || !chartExpanded ? null : (
                 <PortfolioChart
                     variant="expanded"
-                    series={series}
-                    pnl={undefined}
+                    address={portfolioAddress}
+                    accountType="total"
                     className="mt-4"
                     onCollapse={() => setChartExpanded(false)}
                 />

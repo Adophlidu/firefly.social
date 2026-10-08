@@ -52,10 +52,14 @@ import {
     type PolymarketUpgradeResponse,
     type PolymarketUpgradeTaskResponse,
     type PolymarketWithdrawResponse,
+    type PortfolioAccountType,
+    type PortfolioRange,
     type PreviewPolymarketWithdrawResponse,
     type SearchTokenInfosResponse,
     type SearchTokenResponse,
     type WalletHistoryTransactionsResponse,
+    type WalletPortfolioChartResponse,
+    type WalletPortfolioSummaryResponse,
     type WalletProfileInfoListResponse,
     type WithdrawSupportedTokensResponse,
 } from '#/providers/types/Firefly.js';
@@ -155,6 +159,28 @@ export class FireflyEndpoint extends Fetch {
         const data = resolveFireflyResponseData(result.data);
         if (!data?.list) return data;
         return { ...data, list: data.list.map(decodeRobinhoodTokenNames) };
+    }
+
+    /** Portfolio summary with 24h PnL per account (public endpoint, no JWT needed). */
+    async getWalletPortfolioSummary(address: string, signal?: AbortSignal) {
+        const url = urlcat('/v1/wallet/portfolio/summary', { address });
+        const result = await this.get<WalletPortfolioSummaryResponse>(url, { signal });
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async getWalletPortfolioChart(
+        address: string,
+        accountType: PortfolioAccountType,
+        range: PortfolioRange,
+        signal?: AbortSignal,
+    ) {
+        const url = urlcat('/v1/wallet/portfolio/chart', {
+            address,
+            account_type: accountType,
+            range,
+        });
+        const result = await this.get<WalletPortfolioChartResponse>(url, { signal });
+        return resolveFireflyResponseData(result.data);
     }
 
     async searchIdentity(

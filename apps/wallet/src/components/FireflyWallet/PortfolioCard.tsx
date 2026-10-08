@@ -4,13 +4,13 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useAtom } from 'jotai';
 import { memo, type ReactNode, useState } from 'react';
-import type { Address } from 'viem';
 
 import { CurrencyAmount } from '#/components/Bet/CurrencyAmount.js';
 import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioChart } from '#/components/FireflyWallet/PortfolioChart.js';
 import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
 import { useShrinkToFit } from '#/hooks/useShrinkToFit.js';
+import type { PortfolioAccountType } from '#/providers/types/Firefly.js';
 import { walletPrivacyMaskedAtom } from '#/store/walletPrivacy.js';
 
 interface Props {
@@ -25,10 +25,10 @@ interface Props {
     children?: ReactNode;
     /** Full-width card footer (Transfer/Explore buttons). */
     actions?: ReactNode;
-    /** Account whose value history feeds the sparkline / expanded chart. */
-    historyUser?: Address;
-    /** Sign picks the chart line color (green up / pink down). */
-    pnl?: number;
+    /** Wallet address feeding the portfolio summary / chart queries. */
+    address?: string;
+    /** Which sub-account bucket the sparkline and expanded chart render. */
+    accountType: PortfolioAccountType;
     className?: string;
 }
 
@@ -45,8 +45,8 @@ export const PortfolioCard = memo(function PortfolioCard({
     labelExtra,
     children,
     actions,
-    historyUser,
-    pnl,
+    address,
+    accountType,
     className,
 }: Props) {
     const [masked, setMasked] = useAtom(walletPrivacyMaskedAtom);
@@ -86,8 +86,8 @@ export const PortfolioCard = memo(function PortfolioCard({
                 </div>
                 {masked || chartExpanded ? null : (
                     <PortfolioChart
-                        historyUser={historyUser}
-                        pnl={pnl}
+                        address={address}
+                        accountType={accountType}
                         className="mt-1.5"
                         onExpand={() => setChartExpanded(true)}
                     />
@@ -96,8 +96,8 @@ export const PortfolioCard = memo(function PortfolioCard({
             {masked || !chartExpanded ? null : (
                 <PortfolioChart
                     variant="expanded"
-                    historyUser={historyUser}
-                    pnl={pnl}
+                    address={address}
+                    accountType={accountType}
                     className="mt-4"
                     onCollapse={() => setChartExpanded(false)}
                 />

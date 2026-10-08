@@ -1,10 +1,17 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
-import { ChevronUp } from 'lucide-react';
-import { memo, useId, useMemo, useState } from 'react';
-import type { Address } from 'viem';
+import { useQuery } from '@tanstack/react-query';
+import { ChevronUp, Loader2 } from 'lucide-react';
+import { type CSSProperties, memo, useId, useMemo, useState } from 'react';
 
-import { PORTFOLIO_RANGES, type PortfolioRange, usePortfolioValueHistory } from '#/hooks/usePortfolioValueHistory.js';
+import {
+    PORTFOLIO_RANGES,
+    type PortfolioAccountType,
+    type PortfolioRange,
+    type WalletPortfolioPoint,
+} from '#/providers/types/Firefly.js';
+import { getWalletPortfolioChartQueryOptions } from '#/queries/firefly/getWalletPortfolioChartQueryOptions.js';
+import { getWalletPortfolioSummaryQueryOptions } from '#/queries/firefly/getWalletPortfolioSummaryQueryOptions.js';
 
 interface Point {
     x: number;
@@ -32,6 +39,21 @@ function toPoints(series: readonly number[], width: number, height: number, padd
     }));
 }
 
+/** Linearly resample to a fixed segment count. Ranges carry different point counts
+ * (1D=24 … ALL≤60); a shared count keeps the path structure identical across ranges
+ * so the CSS `d` transition can morph the line instead of snapping. */
+function resampleSeries(series: readonly number[], count: number): number[] {
+    if (series.length <= 1) return series.slice();
+    const out = new Array<number>(count);
+    for (let i = 0; i < count; i += 1) {
+        const t = (i / (count - 1)) * (series.length - 1);
+        const lo = Math.floor(t);
+        const hi = Math.min(lo + 1, series.length - 1);
+        out[i] = series[lo] + (series[hi] - series[lo]) * (t - lo);
+    }
+    return out;
+}
+
 function buildPaths(points: readonly Point[], height: number) {
     const line = points
         .map((point, index) => `${index === 0 ? 'M' : 'L'}${point.x.toFixed(2)},${point.y.toFixed(2)}`)
@@ -43,30 +65,48 @@ function buildPaths(points: readonly Point[], height: number) {
     return { line, area };
 }
 
+/** The `d` attribute stays as the fallback; browsers without CSS-path support just snap. */
+function pathStyle(d: string): CSSProperties {
+    return { d: `path('${d}')` } as CSSProperties;
+}
+
+const PATH_TRANSITION_CLASS = 'transition-[d] duration-300 ease-out';
+
+/** Sort trend points oldest-first and map them to numbers; empty input maps to null (callers hide the chart). */
+export function toTrendSeries(points: readonly WalletPortfolioPoint[] | undefined): readonly number[] | null {
+    if (!points?.length) return null;
+    return points
+        .slice()
+        .sort((a, b) => a.timestamp - b.timestamp)
+        .map((point) => Number(point.value));
+}
+
 export interface PortfolioChartProps {
-    /** Account whose value history feeds the chart (Polymarket data-api /value). */
-    historyUser?: Address;
-    /** Explicit series override, oldest first. When omitted the history query is used. */
-    series?: readonly number[] | null;
+    /** Wallet address (embedded EVM, or Solana when there is no EVM wallet) the portfolio queries resolve. */
+    address?: string;
+    /** Which summary bucket / chart account the series renders. */
+    accountType: PortfolioAccountType;
     /** Which state to render: the 88×64 sparkline or the full-width expanded chart. */
     variant?: 'mini' | 'expanded';
-    /** Sign picks the line color (green up / pink down); derived from the series when omitted. */
-    pnl?: number;
     onExpand?: () => void;
     onCollapse?: () => void;
     className?: string;
 }
 
 /**
- * Hand-rolled SVG portfolio chart (Figma 2344:3122): collapsed it is a flat
- * sparkline next to the balance; expanded it becomes a 180px area chart with
- * 1D/1W/1M/1Y/ALL segmented pills and a collapse button. No chart library.
+ * Hand-rolled SVG portfolio chart (Figma 2344:3122, range pills 2568:21314):
+ * collapsed it is a flat sparkline next to the balance; expanded it becomes a
+ * 180px area chart with 1D/1W/1M/ALL segmented pills and a collapse button.
+ * No chart library. The sparkline rides the summary request the page already
+ * makes; only the expanded state pays for /chart, keyed to the active range
+ * pill. While a range fetches, the chart dims with a centered spinner; on
+ * arrival the line/area morph to the new data (CSS `d` transition over a
+ * fixed segment count).
  */
 export const PortfolioChart = memo(function PortfolioChart({
-    historyUser,
-    series,
+    address,
+    accountType,
     variant = 'mini',
-    pnl,
     onExpand,
     onCollapse,
     className,
@@ -74,23 +114,36 @@ export const PortfolioChart = memo(function PortfolioChart({
     const [range, setRange] = useState<PortfolioRange>('1D');
     const gradientId = useId();
 
-    const { series: fetched } = usePortfolioValueHistory(variant === 'expanded' ? range : '1D', historyUser);
-    const raw = series !== undefined ? series : fetched;
+    const { data: bucket } = useQuery(getWalletPortfolioSummaryQueryOptions(address, accountType));
+    const { data: chartData, isFetching } = useQuery({
+        ...getWalletPortfolioChartQueryOptions(address, accountType, range),
+        enabled: variant === 'expanded' && Boolean(address),
+    });
+
+    const raw = useMemo(() => {
+        if (variant === 'expanded' && chartData) return toTrendSeries(chartData.points);
+        // While the expanded 1D chart loads, the summary trend (same 24 points) fills in instantly.
+        return toTrendSeries(bucket?.trend_1d);
+    }, [variant, chartData, bucket]);
 
     // A single snapshot still draws as a flat line.
     const resolved = useMemo(() => (raw?.length === 1 ? [raw[0], raw[0]] : raw), [raw]);
     const chart = useMemo(() => {
         if (!resolved?.length) return null;
-        if (variant === 'expanded') return buildPaths(toPoints(resolved, 335, 180, 6), 180);
+        if (variant === 'expanded') {
+            // 60 segments: the largest backend range is capped at 60 points, so
+            // resampling only interpolates — never drops detail.
+            return buildPaths(toPoints(resampleSeries(resolved, 60), 335, 180, 6), 180);
+        }
         return buildPaths(toPoints(resolved, 88, 64, 4), 64);
     }, [resolved, variant]);
 
-    if (!chart) return null;
-
-    const isPositive = (pnl ?? (resolved?.[resolved.length - 1] ?? 0) - (resolved?.[0] ?? 0)) >= 0;
+    const pnl = variant === 'expanded' && chartData ? Number(chartData.pnl_amount) : Number(bucket?.pnl_24h ?? 0);
+    const isPositive = pnl >= 0;
     const lineClass = isPositive ? 'text-ui-v2-text-success' : 'text-ui-v2-text-accent';
 
     if (variant === 'mini') {
+        if (!chart) return null;
         return (
             <button
                 type="button"
@@ -108,10 +161,11 @@ export const PortfolioChart = memo(function PortfolioChart({
                     <path d={chart.area} fill={`url(#${gradientId})`} />
                     <path
                         d={chart.line}
+                        style={pathStyle(chart.line)}
+                        className={classNames(lineClass, PATH_TRANSITION_CLASS)}
                         fill="none"
-                        className={lineClass}
                         stroke="currentColor"
-                        strokeWidth={1.5}
+                        strokeWidth={2}
                         strokeLinejoin="round"
                         strokeLinecap="round"
                         vectorEffect="non-scaling-stroke"
@@ -123,32 +177,52 @@ export const PortfolioChart = memo(function PortfolioChart({
 
     return (
         <div className={classNames('w-full', className)}>
-            <svg
-                viewBox="0 0 335 180"
-                className="h-[180px] w-full cursor-pointer"
-                preserveAspectRatio="none"
-                role="img"
-                aria-label={t`Portfolio value history`}
-                onClick={onCollapse}
-            >
-                <defs>
-                    <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" className={lineClass} stopColor="currentColor" stopOpacity={0.32} />
-                        <stop offset="100%" className={lineClass} stopColor="currentColor" stopOpacity={0} />
-                    </linearGradient>
-                </defs>
-                <path d={chart.area} fill={`url(#${gradientId})`} />
-                <path
-                    d={chart.line}
-                    fill="none"
-                    className={lineClass}
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                />
-            </svg>
+            <div className="relative">
+                <div className={classNames('transition-opacity duration-200', isFetching ? 'opacity-40' : undefined)}>
+                    <svg
+                        viewBox="0 0 335 180"
+                        className="h-[180px] w-full cursor-pointer"
+                        preserveAspectRatio="none"
+                        role="img"
+                        aria-label={t`Portfolio value history`}
+                        onClick={onCollapse}
+                    >
+                        <defs>
+                            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" className={lineClass} stopColor="currentColor" stopOpacity={0.32} />
+                                <stop offset="100%" className={lineClass} stopColor="currentColor" stopOpacity={0} />
+                            </linearGradient>
+                        </defs>
+                        {/* A range with no points leaves the area blank; the pills and collapse button stay usable. */}
+                        {chart ? (
+                            <>
+                                <path
+                                    d={chart.area}
+                                    style={pathStyle(chart.area)}
+                                    className={PATH_TRANSITION_CLASS}
+                                    fill={`url(#${gradientId})`}
+                                />
+                                <path
+                                    d={chart.line}
+                                    style={pathStyle(chart.line)}
+                                    className={classNames(lineClass, PATH_TRANSITION_CLASS)}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    strokeLinejoin="round"
+                                    strokeLinecap="round"
+                                    vectorEffect="non-scaling-stroke"
+                                />
+                            </>
+                        ) : null}
+                    </svg>
+                </div>
+                {isFetching ? (
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                        <Loader2 className="size-6 animate-spin text-ui-v2-text-secondary" />
+                    </div>
+                ) : null}
+            </div>
             <div className="mt-4 flex h-10 items-center justify-between">
                 <div className="flex items-center rounded-full bg-ui-v2-surface-elevated p-1">
                     {PORTFOLIO_RANGES.map((option) => (
@@ -156,10 +230,10 @@ export const PortfolioChart = memo(function PortfolioChart({
                             key={option}
                             type="button"
                             className={classNames(
-                                'rounded-full px-4 py-1.5 text-sm font-medium leading-5',
+                                'rounded-full px-4 py-1.5 text-sm leading-5',
                                 option === range
-                                    ? 'bg-ui-v2-surface-neutral text-ui-v2-text-inverse'
-                                    : 'text-ui-v2-text-secondary',
+                                    ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'
+                                    : 'font-medium text-ui-v2-text-secondary',
                             )}
                             onClick={() => setRange(option)}
                         >
@@ -170,7 +244,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                 <button
                     type="button"
                     aria-label={t`Collapse chart`}
-                    className="flex h-10 items-center justify-center rounded-full bg-ui-v2-surface-elevated px-4 text-ui-v2-text-primary"
+                    className="flex h-10 items-center justify-center rounded-full bg-ui-v2-surface-elevated px-4 text-ui-v2-text-secondary"
                     onClick={onCollapse}
                 >
                     <ChevronUp size={20} />

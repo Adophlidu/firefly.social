@@ -1,13 +1,19 @@
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { Trans } from '@lingui/react/macro';
+import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 
+import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
 import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExploreButtons.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
+import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useTotalBalance } from '#/hooks/useTotalBalance.js';
+import { getWalletPortfolioSummaryQueryOptions } from '#/queries/firefly/getWalletPortfolioSummaryQueryOptions.js';
 
 export const Route = createFileRoute('/tokens')({
     component: TokensLayout,
@@ -17,6 +23,9 @@ function TokensLayout() {
     const navigate = useNavigate();
     const pathname = useLocation().pathname;
     const { data: balance = '0', isFetching: isLoading } = useTotalBalance();
+    const { evmAddress, solanaAddress } = useCachedWalletAddresses();
+    const portfolioAddress = evmAddress ?? solanaAddress ?? undefined;
+    const { data: tokensAccount } = useQuery(getWalletPortfolioSummaryQueryOptions(portfolioAddress, 'tokens'));
 
     const tabs = [
         { path: '/tokens', label: <Trans>Crypto</Trans> },
@@ -25,7 +34,7 @@ function TokensLayout() {
     ];
 
     return (
-        <div className="flex w-full flex-1 flex-col items-center bg-pageBg dark:bg-lightBg">
+        <div className="ui-v2 flex w-full flex-1 flex-col items-center bg-pageBg dark:bg-lightBg">
             <NavigationBar
                 className="sticky top-0 z-20 shrink-0 bg-pageBg dark:bg-lightBg"
                 onBack={() => navigate({ to: '/', replace: true })}
@@ -36,8 +45,24 @@ function TokensLayout() {
                 <PortfolioCard
                     value={balance}
                     isLoading={isLoading}
+                    address={portfolioAddress}
+                    accountType="tokens"
                     actions={<TransferExploreButtons account="tokens" explorePath="/explore/tokens" />}
-                />
+                >
+                    {tokensAccount ? (
+                        <MaskedValue
+                            className={classNames(
+                                'mt-1 whitespace-nowrap font-mono text-sm font-medium leading-5',
+                                Number(tokensAccount.pnl_24h) >= 0
+                                    ? 'text-ui-v2-text-success'
+                                    : 'text-ui-v2-text-accent',
+                            )}
+                        >
+                            {formatPnlUSD(tokensAccount.pnl_24h)}(
+                            {formatPercentRate(Number(tokensAccount.pnl_24h_percent) / 100)})
+                        </MaskedValue>
+                    ) : null}
+                </PortfolioCard>
                 <TabBar
                     value={pathname}
                     onValueChange={(path) => navigate({ to: path, resetScroll: false })}
