@@ -303,10 +303,10 @@ export const clientToolsCategory: CatalogCategory = {
             ],
         },
         {
-            slug: 'social-entity-cards',
-            title: 'Social Entity Cards',
+            slug: 'social-post',
+            title: 'Social Post',
             description:
-                'Live @dimensiondev/ui/SocialPostCard, SocialProfileCard and ChannelClientCard — @firefly/social-post, @firefly/social-profile and @firefly/channel-card. X / Farcaster / Lens / Bluesky need a signed-in SDK, so these payloads carry the rendered fields and the cards are pure presentation; the link is derived from source + id / handle. The same cards ride in a user message when someone asks the agent about a post, profile or channel from Firefly.',
+                'Live @dimensiondev/ui/SocialPostCard — @firefly/social-post. X / Farcaster / Lens / Bluesky need a signed-in SDK, so the payload carries the rendered fields and the card is pure presentation; the link is derived from source + id. The same card rides in a user message when someone asks the agent about a post from Firefly.',
             examples: [
                 {
                     label: 'html comment',
@@ -320,7 +320,8 @@ export const clientToolsCategory: CatalogCategory = {
                 },
                 {
                     label: 'post',
-                    description: 'Author, source icon, three-line excerpt, first image, date and engagement.',
+                    description:
+                        'Author, handle and source icon, three-line excerpt, first image, date and engagement.',
                     render: <SocialPostCardDemo />,
                     usage: `import { SocialPostCard } from '@dimensiondev/ui/SocialPostCard';
 
@@ -333,8 +334,34 @@ export const clientToolsCategory: CatalogCategory = {
                     usage: `<SocialPostCard data={data} />`,
                 },
                 {
+                    label: 'in a user message',
+                    description: 'The card attached to a user turn (compact), above what the user typed.',
+                    render: <UserMessageWithCardDemo />,
+                    usage: `import { composeUserMessageText } from '@dimensiondev/ui/userClientTools';
+
+send(composeUserMessageText({ name: '@firefly/social-post', payload }, 'Summarize this post'));`,
+                },
+            ],
+        },
+        {
+            slug: 'social-profile',
+            title: 'Social Profile',
+            description:
+                'Live @dimensiondev/ui/SocialProfileCard and ChannelClientCard — @firefly/social-profile and @firefly/channel-card. Like social-post, the payloads carry the rendered fields; the link is derived from source + handle / id. The same cards ride in a user message when someone asks the agent about a profile or channel from Firefly.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment in an assistant reply.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.socialProfile} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/social-profile
+{"source":"lens","handle":"…","displayName":"…"}
+\`\`\`
+-->`,
+                },
+                {
                     label: 'profile',
-                    description: 'Avatar, name, handle, bio and follower counts.',
+                    description: 'Avatar, name with source icon, handle, bio and follower counts.',
                     render: <SocialProfileCardDemo />,
                     usage: `import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
 
@@ -342,19 +369,11 @@ export const clientToolsCategory: CatalogCategory = {
                 },
                 {
                     label: 'channel',
-                    description: 'Channel image, name, member count and description.',
+                    description: 'Channel image, name with source icon, member count and description.',
                     render: <ChannelClientCardDemo />,
                     usage: `import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 
 <ChannelClientCard data={data} />`,
-                },
-                {
-                    label: 'in a user message',
-                    description: 'The card attached to a user turn (compact), above what the user typed.',
-                    render: <UserMessageWithCardDemo />,
-                    usage: `import { composeUserMessageText } from '@dimensiondev/ui/userClientTools';
-
-send(composeUserMessageText({ name: '@firefly/social-post', payload }, 'Summarize this post'));`,
                 },
             ],
         },

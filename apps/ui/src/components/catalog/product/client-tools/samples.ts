@@ -27,6 +27,14 @@ export const CLIENT_TOOL_SAMPLES = {
 \`\`\`
 -->
 `,
+    socialProfile: `Stani runs Lens.
+
+<!-- firefly-ui
+\`\`\`@firefly/social-profile
+{"source":"lens","handle":"stani","displayName":"Stani","bio":"Founder of Lens and Aave.","followerCount":145000,"followingCount":890}
+\`\`\`
+-->
+`,
     articleCard: `Here’s the piece it’s based on.
 
 <!-- firefly-ui

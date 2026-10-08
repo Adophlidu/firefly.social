@@ -46,7 +46,6 @@ export const SocialPostCard = memo(function SocialPostCard({ data, compact, clas
                 <Avatar src={data.author.avatar} size={20} className="shrink-0 rounded-full" alt="" />
                 <span className="text-main truncate text-sm font-bold leading-5">{data.author.displayName}</span>
                 <span className="text-second min-w-0 truncate text-xs leading-4">@{data.author.handle}</span>
-                <span className="ml-auto" />
                 <SocialEntitySourceIcon source={data.source} />
             </span>
             <span className="mt-1.5 flex gap-2">

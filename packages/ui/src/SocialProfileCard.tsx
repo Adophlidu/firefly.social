@@ -24,10 +24,12 @@ export const SocialProfileCard = memo(function SocialProfileCard({ data, compact
             <span className="flex items-center gap-2">
                 <Avatar src={data.avatar} size={40} className="shrink-0 rounded-full" alt="" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-main truncate text-sm font-bold leading-5">{data.displayName}</span>
+                    <span className="flex min-w-0 items-center gap-1.5">
+                        <span className="text-main truncate text-sm font-bold leading-5">{data.displayName}</span>
+                        <SocialEntitySourceIcon source={data.source} size={16} />
+                    </span>
                     <span className="text-second truncate text-xs leading-4">@{data.handle}</span>
                 </span>
-                <SocialEntitySourceIcon source={data.source} size={16} />
             </span>
             {data.bio ? (
                 <span className="text-main mt-2 line-clamp-2 break-words text-sm leading-5">{data.bio}</span>

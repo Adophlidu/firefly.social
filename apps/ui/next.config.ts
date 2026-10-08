@@ -81,6 +81,12 @@ const config: NextConfig = {
                 destination: '/post-links/snap-card',
                 permanent: true,
             },
+            {
+                // "Social Entity Cards" split into Social Post and Social Profile.
+                source: '/client-tools/social-entity-cards',
+                destination: '/client-tools/social-post',
+                permanent: true,
+            },
         ];
     },
 };

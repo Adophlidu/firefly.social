@@ -24,14 +24,16 @@ export const ChannelClientCard = memo(function ChannelClientCard({ data, compact
             <span className="flex items-center gap-2">
                 <Avatar src={data.image} size={40} className="shrink-0 rounded-lg" alt="" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-main truncate text-sm font-bold leading-5">{data.name}</span>
+                    <span className="flex min-w-0 items-center gap-1.5">
+                        <span className="text-main truncate text-sm font-bold leading-5">{data.name}</span>
+                        <SocialEntitySourceIcon source={data.source} size={16} />
+                    </span>
                     {data.followerCount !== undefined ? (
                         <span className="text-second truncate text-xs tabular-nums leading-4">
                             <Trans>{nFormatter(data.followerCount)} members</Trans>
                         </span>
                     ) : null}
                 </span>
-                <SocialEntitySourceIcon source={data.source} size={16} />
             </span>
             {data.description ? (
                 <span className="text-main mt-2 line-clamp-2 break-words text-sm leading-5">{data.description}</span>
