@@ -94,7 +94,7 @@ export const PositionCard = memo(function PositionCard({
     const [sizeInUsd, setSizeInUsd] = useState(false);
 
     return (
-        <article className="ui-v2 rounded-2xl bg-primaryBottom p-3 text-main">
+        <article className="ui-v2 rounded-2xl bg-ui-v2-surface-base p-3 text-main">
             <div className="flex h-9 flex-col justify-between">
                 <div className="flex items-center justify-between">
                     <button

@@ -20,7 +20,7 @@ export const Route = createFileRoute('/_home')({
 function RootLayout() {
     // ui-v2: scopes the token variables the portfolio hero (PnL row, chart) uses.
     return (
-        <div className="ui-v2 flex w-full flex-1 flex-col items-center bg-pageBg dark:bg-lightBg">
+        <div className="ui-v2 flex w-full flex-1 flex-col items-center bg-ui-v2-surface-background">
             <FireflyWalletHomePage>
                 <Outlet />
             </FireflyWalletHomePage>

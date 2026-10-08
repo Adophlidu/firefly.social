@@ -48,7 +48,7 @@ export function FireflyWalletHomePage({ children }: PropsWithChildren) {
                         resetScroll: false,
                     });
                 }}
-                className="sticky top-0 z-10 mb-2 w-full bg-pageBg px-4 dark:bg-lightBg"
+                className="sticky top-0 z-10 mb-2 w-full border-b border-ui-v2-border-subtle/50 bg-ui-v2-surface-background px-4"
             >
                 <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}>
                     {tabs.map(({ id, label }) => (

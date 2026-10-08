@@ -34,9 +34,9 @@ function TokensLayout() {
     ];
 
     return (
-        <div className="ui-v2 flex w-full flex-1 flex-col items-center bg-pageBg dark:bg-lightBg">
+        <div className="ui-v2 flex w-full flex-1 flex-col items-center bg-ui-v2-surface-background">
             <NavigationBar
-                className="sticky top-0 z-20 shrink-0 bg-pageBg dark:bg-lightBg"
+                className="sticky top-0 z-20 shrink-0 bg-ui-v2-surface-background dark:bg-ui-v2-surface-base"
                 onBack={() => navigate({ to: '/', replace: true })}
             >
                 <Trans>Tokens</Trans>
@@ -66,7 +66,7 @@ function TokensLayout() {
                 <TabBar
                     value={pathname}
                     onValueChange={(path) => navigate({ to: path, resetScroll: false })}
-                    className="sticky top-11 z-10 mt-2 w-full border-b border-b-[#EAEDF0] bg-pageBg px-4 dark:border-b-line dark:bg-lightBg"
+                    className="sticky top-11 z-10 mt-2 w-full border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4"
                 >
                     <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'w-full gap-5')}>
                         {tabs.map(({ path, label }) => (

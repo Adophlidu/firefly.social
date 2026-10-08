@@ -29,7 +29,7 @@ const SubAccountCard = memo(function SubAccountCard({ label, value, onClick }: S
     return (
         <button
             type="button"
-            className="flex w-full min-w-0 cursor-pointer flex-col gap-2 rounded-lg bg-primaryBottom px-2 py-1.5 text-left duration-100 hover:bg-lightBg active:scale-[0.99]"
+            className="flex w-full min-w-0 cursor-pointer flex-col gap-2 rounded-lg bg-ui-v2-surface-base px-2 py-1.5 text-left duration-100 hover:bg-ui-v2-surface-elevated active:scale-[0.99]"
             onClick={onClick}
         >
             <span className="flex items-center justify-between gap-1">
@@ -41,7 +41,7 @@ const SubAccountCard = memo(function SubAccountCard({ label, value, onClick }: S
             {value === null ? (
                 <AddCircleIcon className="size-4 text-main" />
             ) : value === undefined ? (
-                <span className="block h-4 w-14 animate-pulse rounded bg-lightBg" />
+                <span className="block h-4 w-14 animate-pulse rounded bg-ui-v2-surface-elevated" />
             ) : (
                 <MaskedValue className="truncate text-[15px] font-semibold leading-4 text-main">{value}</MaskedValue>
             )}

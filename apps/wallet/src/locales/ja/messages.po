@@ -1368,9 +1368,6 @@ msgstr "ロング"
 msgid "Transaction failed during execution."
 msgstr "実行中にトランザクションが失敗しました。"
 
-msgid "Failed to fetch token info"
-msgstr "トークン情報の取得に失敗しました"
-
 msgid "Close All Positions"
 msgstr "すべてのポジションを決済"
 
@@ -1560,9 +1557,6 @@ msgstr "建値"
 msgid "View on Explorer"
 msgstr "エクスプローラーで表示"
 
-msgid "Add Token"
-msgstr "トークンを追加"
-
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "資産を保護するため、リカバリーメール {0} に送信された確認コードを入力して本人確認を完了してください。"
@@ -1611,9 +1605,6 @@ msgstr "暗号アドレスで入金"
 
 msgid "Token"
 msgstr "トークン"
-
-msgid "Contract address"
-msgstr "コントラクトアドレス"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
@@ -1857,9 +1848,6 @@ msgstr "続ける"
 msgid "Chain"
 msgstr "チェーン"
 
-msgid "Failed to add token"
-msgstr "トークンの追加に失敗しました"
-
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "スワップを成功させるための最適なルートを見つけます"
 
@@ -1877,9 +1865,6 @@ msgstr "このマーケットはクローズ済みとしてマークされてい
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "資産を保護するために PIN を設定してください。このコードはトランザクションの確認に使用されます。"
-
-msgid "Token added"
-msgstr "トークンを追加しました"
 
 msgid "PIN is extremely strong."
 msgstr "PIN は非常に強固です。"

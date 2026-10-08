@@ -44,8 +44,8 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                     {isLoading ? (
                         // Skeleton mirrors the loaded layout: value, 24h PnL row, sparkline.
                         <>
-                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-primaryBottom" />
-                            <div className="h-5 w-28 animate-pulse rounded bg-primaryBottom" />
+                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
+                            <div className="h-5 w-28 animate-pulse rounded bg-ui-v2-surface-elevated" />
                         </>
                     ) : (
                         <>
@@ -75,7 +75,7 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                     )}
                 </ClickableButton>
                 {isLoading ? (
-                    <div className="mt-4 h-16 w-[88px] shrink-0 animate-pulse rounded-lg bg-primaryBottom" />
+                    <div className="mt-4 h-16 w-[88px] shrink-0 animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
                 ) : masked || chartExpanded ? null : (
                     <PortfolioChart
                         address={portfolioAddress}

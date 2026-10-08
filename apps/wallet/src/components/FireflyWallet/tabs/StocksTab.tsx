@@ -23,7 +23,7 @@ const StockRow = memo(function StockRow({ token }: { token: SwapToken }) {
     return (
         <button
             type="button"
-            className="flex h-16 w-full items-center gap-2.5 px-4 text-left duration-100 hover:bg-primaryBottom"
+            className="flex h-16 w-full items-center gap-2.5 px-4 text-left duration-100 hover:bg-ui-v2-surface-base"
             onClick={handleClick}
         >
             <TokenIcon
@@ -60,7 +60,7 @@ export const StocksTab = memo(function StocksTab() {
     if (isLoading) {
         return (
             <div className="w-full px-4 py-3">
-                <div className="h-16 animate-pulse rounded-xl bg-primaryBottom" />
+                <div className="h-16 animate-pulse rounded-xl bg-ui-v2-surface-elevated" />
             </div>
         );
     }

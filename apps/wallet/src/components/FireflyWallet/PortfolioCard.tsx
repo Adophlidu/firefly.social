@@ -54,7 +54,7 @@ export const PortfolioCard = memo(function PortfolioCard({
     const { ref, scale } = useShrinkToFit<HTMLDivElement>();
 
     return (
-        <section className={classNames('mx-4 mt-2 rounded-2xl bg-primaryBottom p-3', className)}>
+        <section className={classNames('mx-4 mt-2 rounded-2xl bg-ui-v2-surface-base p-3', className)}>
             <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 flex-1 flex-col items-start">
                     <div className="flex w-full items-center justify-between gap-2">
@@ -69,7 +69,7 @@ export const PortfolioCard = memo(function PortfolioCard({
                         onClick={() => setMasked((prev) => !prev)}
                     >
                         {isLoading ? (
-                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-lightBg" />
+                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
                         ) : (
                             <MaskedValue className="text-5xl font-semibold leading-none text-main">
                                 <div

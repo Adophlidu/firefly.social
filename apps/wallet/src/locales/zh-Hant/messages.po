@@ -1368,9 +1368,6 @@ msgstr "做多"
 msgid "Transaction failed during execution."
 msgstr "交易在執行過程中失敗。"
 
-msgid "Failed to fetch token info"
-msgstr "獲取代幣資訊失敗"
-
 msgid "Close All Positions"
 msgstr "平掉所有倉位"
 
@@ -1560,9 +1557,6 @@ msgstr "開倉價格"
 msgid "View on Explorer"
 msgstr "在區塊瀏覽器上查看"
 
-msgid "Add Token"
-msgstr "新增代幣"
-
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "為了保護您的資產安全，請輸入發送到您的備援信箱 {0} 的驗證碼以驗證您的身份。"
@@ -1611,9 +1605,6 @@ msgstr "透過加密貨幣地址入金"
 
 msgid "Token"
 msgstr "代幣"
-
-msgid "Contract address"
-msgstr "合約地址"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
@@ -1857,9 +1848,6 @@ msgstr "繼續"
 msgid "Chain"
 msgstr "鏈"
 
-msgid "Failed to add token"
-msgstr "新增代幣失敗"
-
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "我們將尋找最優路徑以確保兌換成功"
 
@@ -1877,9 +1865,6 @@ msgstr "該市場已關閉。"
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "設定 PIN 碼以保護您的資產安全。此代碼將用於確認交易。"
-
-msgid "Token added"
-msgstr "代幣已新增"
 
 msgid "PIN is extremely strong."
 msgstr "PIN 碼非常強。"

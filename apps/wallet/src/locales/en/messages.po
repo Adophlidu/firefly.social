@@ -1369,9 +1369,6 @@ msgstr "Long"
 msgid "Transaction failed during execution."
 msgstr "Transaction failed during execution."
 
-msgid "Failed to fetch token info"
-msgstr "Failed to fetch token info"
-
 msgid "Close All Positions"
 msgstr "Close All Positions"
 
@@ -1561,9 +1558,6 @@ msgstr "Entry Price"
 msgid "View on Explorer"
 msgstr "View on Explorer"
 
-msgid "Add Token"
-msgstr "Add Token"
-
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
@@ -1612,9 +1606,6 @@ msgstr "Deposit via Crypto Address"
 
 msgid "Token"
 msgstr "Token"
-
-msgid "Contract address"
-msgstr "Contract address"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
@@ -1858,9 +1849,6 @@ msgstr "Continue"
 msgid "Chain"
 msgstr "Chain"
 
-msgid "Failed to add token"
-msgstr "Failed to add token"
-
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "We will find the lowest slippage for a successful swap"
 
@@ -1878,9 +1866,6 @@ msgstr "The market is marked as closed."
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "Set a PIN to secure your assets. This code will be used to confirm transactions."
-
-msgid "Token added"
-msgstr "Token added"
 
 msgid "PIN is extremely strong."
 msgstr "PIN is extremely strong."

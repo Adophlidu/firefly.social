@@ -91,7 +91,7 @@ export const PerpsTab = memo(function PerpsTab() {
     if (isLoading) {
         return (
             <div className="w-full px-4 py-3">
-                <div className="h-16 animate-pulse rounded-xl bg-primaryBottom" />
+                <div className="h-16 animate-pulse rounded-xl bg-ui-v2-surface-elevated" />
             </div>
         );
     }
@@ -116,7 +116,7 @@ export const PerpsTab = memo(function PerpsTab() {
             </div>
             <button
                 type="button"
-                className="mx-4 mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-primaryBottom px-3 text-sm font-medium text-main duration-100 hover:opacity-80"
+                className="mx-4 mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-sm font-medium text-main duration-100 hover:opacity-80"
                 onClick={() => navigate({ to: '/perps' })}
             >
                 <Trans>Show all</Trans>

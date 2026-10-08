@@ -1368,9 +1368,6 @@ msgstr "롱"
 msgid "Transaction failed during execution."
 msgstr "트랜잭션 실행 중 실패했습니다."
 
-msgid "Failed to fetch token info"
-msgstr "토큰 정보 가져오기 실패"
-
 msgid "Close All Positions"
 msgstr "모든 포지션 종료"
 
@@ -1560,9 +1557,6 @@ msgstr "진입 가격"
 msgid "View on Explorer"
 msgstr "블록 탐색기에서 보기"
 
-msgid "Add Token"
-msgstr "토큰 추가"
-
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "자산 보호를 위해 복구 이메일 {0}로 전송된 인증 코드를 입력하여 신원을 확인해 주세요."
@@ -1611,9 +1605,6 @@ msgstr "암호화 주소로 입금"
 
 msgid "Token"
 msgstr "토큰"
-
-msgid "Contract address"
-msgstr "컨트랙트 주소"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
@@ -1857,9 +1848,6 @@ msgstr "계속"
 msgid "Chain"
 msgstr "체인"
 
-msgid "Failed to add token"
-msgstr "토큰 추가 실패"
-
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "스왑 성공을 위한 최저 슬리피지를 찾아드립니다"
 
@@ -1877,9 +1865,6 @@ msgstr "이 마켓은 종료된 것으로 표시되어 있습니다."
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "자산 보호를 위해 PIN을 설정하세요. 이 코드는 트랜잭션 확인에 사용됩니다."
-
-msgid "Token added"
-msgstr "토큰 추가됨"
 
 msgid "PIN is extremely strong."
 msgstr "PIN이 매우 강력합니다."

@@ -7,11 +7,11 @@ import * as React from 'react';
  * The five parts below are everything the app still mounts. The scroll buttons, group,
  * label and separator that shadcn ships were never used by any call site and are gone.
  *
- * Unlike the other controls unified in this branch, this one stays on Radix, and all
- * three call sites left here need it. `SelectContent` below sizes its viewport off
+ * Unlike the other controls unified in this branch, this one stays on Radix, and both
+ * call sites left here need it. `SelectContent` below sizes its viewport off
  * `--radix-select-trigger-height` / `--radix-select-trigger-width`, which only Radix's
  * popper publishes — that is one shared component, so every consumer of this file
- * depends on it. `AddCustomERC20Modal` and `PerpsAdjustMarginDrawer` additionally render
+ * depends on it. `PerpsAdjustMarginDrawer` additionally renders
  * inside a modal Radix Dialog / vaul drawer, whose trapped `FocusScope` pulls focus back
  * out of any portal that does not register with Radix's focus-scope stack — Radix Select
  * does, a Headless UI Listbox does not, so arrow-key navigation would break there too.

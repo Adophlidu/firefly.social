@@ -35,7 +35,8 @@ function QuickActionButton({
             onClick={onClick}
             {...iconPlaying}
         >
-            <span className="flex size-12 items-center justify-center rounded-full bg-highlight text-primaryBottom md:size-14">
+            {/* Figma surface/brand + text/on-brand (theme-dependent: dark uses #7c67e0/#f3f2ff). */}
+            <span className="flex size-12 items-center justify-center rounded-full bg-[#6B56D6] text-[#E9E7FF] dark:bg-[#7C67E0] dark:text-[#F3F2FF] md:size-14">
                 <QuickActionIcon name={name} />
             </span>
             <span className="whitespace-nowrap text-xs font-medium leading-4 text-main">{label}</span>

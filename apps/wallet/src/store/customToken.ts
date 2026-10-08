@@ -1,6 +1,4 @@
-import { CustomTokenType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { produce } from 'immer';
+import type { CustomTokenType } from '@dimensiondev/enums';
 import { atom } from 'jotai';
 import { atomWithStorage, unwrap } from 'jotai/utils';
 import type { Address } from 'viem';
@@ -17,26 +15,11 @@ export interface ERC20Token {
     decimals: number;
 }
 
-export type CustomToken = ERC20Token;
-
-type TokenIndex = Pick<CustomToken, 'chainId' | 'address' | 'type'>;
-
 interface CustomTokensStorableStore {
     state: {
-        tokens: Record<string, CustomToken>;
+        tokens: Record<string, ERC20Token>;
     };
     version: number;
-}
-
-function generateTokenKey(token: TokenIndex): string | null {
-    const type = token.type;
-    switch (type) {
-        case CustomTokenType.ERC20:
-            return `${type}:${token.chainId}:${token.address}`;
-        default:
-            safeUnreachable(type);
-            return null;
-    }
 }
 
 const customTokensStorageAtom = atomWithStorage<CustomTokensStorableStore>(
@@ -59,13 +42,3 @@ const customTokensAtom = atom(async (get) => {
 // Read-side wrapper: underlying storage is async (localforage), so reading
 // customTokensAtom directly suspends. Unwrap returns a sync fallback instead.
 export const customTokensUnwrappedAtom = unwrap(customTokensAtom, (prev) => prev ?? []);
-
-export const addCustomTokenAtom = atom(null, async (get, set, token: CustomToken) => {
-    const key = generateTokenKey(token);
-    if (!key) return;
-    const currentState = await get(customTokensStorageAtom);
-    const newState = produce(currentState, (draft) => {
-        draft.state.tokens[key] = token;
-    });
-    await set(customTokensStorageAtom, newState);
-});

@@ -1,11 +1,7 @@
-import AddIcon from '@dimensiondev/assets/add-small.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
-import { memo, type ReactNode, useMemo, useState } from 'react';
+import { memo, useMemo } from 'react';
 import urlcat from 'urlcat';
 
-import { AddCustomERC20Modal } from '#/components/AddCustomERC20Modal.js';
-import { Button } from '#/components/Button.js';
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { SmallAssetsToggle } from '#/components/FireflyWallet/tabs/SmallAssetsToggle.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
@@ -28,9 +24,6 @@ export const TokensList = memo(function TokensList() {
 
     return (
         <div className="relative w-full">
-            <div className="-mt-12 ml-auto flex h-12 w-9 -translate-x-4 flex-row items-center justify-end">
-                <AddButton />
-            </div>
             {isLoading ? (
                 <LoadingPanel />
             ) : !tokens.length ? (
@@ -42,7 +35,7 @@ export const TokensList = memo(function TokensList() {
                             token={token}
                             key={`${token.chainId}-${token.id}`}
                             variant="portfolio"
-                            className="rounded-none px-4 duration-100 hover:bg-primaryBottom"
+                            className="rounded-none px-4 duration-100 hover:bg-ui-v2-surface-base"
                             onClick={() => {
                                 iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
                                     path: urlcat(`/token/${token.symbol}`, {
@@ -60,20 +53,3 @@ export const TokensList = memo(function TokensList() {
         </div>
     );
 });
-
-function AddButton({ icon, className }: { icon?: ReactNode; className?: string }) {
-    const [open, setOpen] = useState(false);
-    return (
-        <>
-            <AddCustomERC20Modal open={open} onClose={() => setOpen(false)} />
-            <Button
-                variant="ghost"
-                size="icon"
-                className={classNames('[&_svg]:size-5', className)}
-                onClick={() => setOpen(true)}
-            >
-                {icon ? icon : <AddIcon width={20} height={20} />}
-            </Button>
-        </>
-    );
-}

@@ -1369,9 +1369,6 @@ msgstr "Long"
 msgid "Transaction failed during execution."
 msgstr "La transacción falló durante la ejecución."
 
-msgid "Failed to fetch token info"
-msgstr "Error al obtener información del token"
-
 msgid "Close All Positions"
 msgstr "Cerrar todas las posiciones"
 
@@ -1561,9 +1558,6 @@ msgstr "Precio de entrada"
 msgid "View on Explorer"
 msgstr "Ver en el explorador"
 
-msgid "Add Token"
-msgstr "Agregar token"
-
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "Para proteger sus activos, ingrese el código de verificación enviado a su correo de recuperación {0} para verificar su identidad."
@@ -1612,9 +1606,6 @@ msgstr "Depositar con dirección cripto"
 
 msgid "Token"
 msgstr "Token"
-
-msgid "Contract address"
-msgstr "Dirección del contrato"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
@@ -1858,9 +1849,6 @@ msgstr "Continuar"
 msgid "Chain"
 msgstr "Cadena"
 
-msgid "Failed to add token"
-msgstr "Error al agregar token"
-
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "Encontraremos el menor deslizamiento para un intercambio exitoso"
 
@@ -1878,9 +1866,6 @@ msgstr "El mercado está marcado como cerrado."
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "Establezca un PIN para proteger sus activos. Este código se usará para confirmar las transacciones."
-
-msgid "Token added"
-msgstr "Token agregado"
 
 msgid "PIN is extremely strong."
 msgstr "El PIN es extremadamente seguro."

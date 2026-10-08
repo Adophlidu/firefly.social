@@ -13,7 +13,7 @@ export const SmallAssetsToggle = memo(function SmallAssetsToggle({
 }) {
     return (
         <ClickableButton
-            className="mx-4 mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-primaryBottom px-3 text-[15px] font-medium text-main duration-100 hover:opacity-80"
+            className="mx-4 mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-[15px] font-medium text-main duration-100 hover:opacity-80"
             onClick={onToggle}
         >
             <span>{showSmall ? <Trans>Show less</Trans> : <Trans>Show all</Trans>}</span>
