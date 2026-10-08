@@ -250,6 +250,8 @@ export const PasswordWorkflowConfig: Record<PasswordWorkflow, PasswordStep[]> = 
 export enum SignupStep {
     Welcome = 'welcome',
     LoginSocialPlatform = 'login_social_platform',
+    AddEmail = 'add_email',
+    ConnectAccounts = 'connect_accounts',
     CreateAccountForm = 'create_account_form',
     Success = 'success',
 }

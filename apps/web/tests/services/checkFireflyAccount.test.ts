@@ -25,9 +25,10 @@ const { usePreferencesState, getAllConnections } = vi.hoisted(() => {
 
 vi.mock('#/store/usePreferenceStore.js', () => ({ usePreferencesState }));
 vi.mock('#/providers/firefly/endpoint/getAllConnections.js', () => ({ getAllConnections }));
-vi.mock('#/configs/queryClient.js', () => ({ queryClient: { fetchQuery: vi.fn(), setQueryData: vi.fn() } }));
+const queryClient = vi.hoisted(() => ({ fetchQuery: vi.fn(), setQueryData: vi.fn() }));
+vi.mock('#/configs/queryClient.js', () => ({ queryClient }));
 
-import { checkFireflyAccount } from '#/services/checkFireflyAccount.js';
+import { checkFireflyAccount, recordFireflyAccountCheck } from '#/services/checkFireflyAccount.js';
 
 function connections(overrides: { displayName?: string; avatar?: string }) {
     return {
@@ -80,5 +81,22 @@ describe('checkFireflyAccount', () => {
             avatar: undefined,
         });
         expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({});
+    });
+
+    test('recordFireflyAccountCheck remembers and caches a check made from fetched connections', () => {
+        const check = recordFireflyAccountCheck(
+            'uid-1',
+            connections({ displayName: 'dudu', avatar: 'https://cdn/a.png' }).account,
+        );
+        expect(check).toEqual({ hasFireflyAccount: true, displayName: 'dudu', avatar: 'https://cdn/a.png' });
+        expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({ 'uid-1': true });
+        expect(queryClient.setQueryData).toHaveBeenCalledWith(['check-firefly-account', 'uid-1'], check);
+    });
+
+    test('recordFireflyAccountCheck caches an incomplete profile without remembering it', () => {
+        const check = recordFireflyAccountCheck('uid-1', connections({ displayName: 'dudu' }).account);
+        expect(check.hasFireflyAccount).toBe(false);
+        expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({});
+        expect(queryClient.setQueryData).toHaveBeenCalledWith(['check-firefly-account', 'uid-1'], check);
     });
 });

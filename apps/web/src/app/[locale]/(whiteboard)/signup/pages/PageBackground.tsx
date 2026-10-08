@@ -23,11 +23,19 @@ type PageBackgroundProps = PropsWithChildren<{
 const bgClassNames: Record<SignupStep, string> = {
     [SignupStep.Welcome]: 'bg-[#FFF3EB] text-[#FFE5D4] [--cloud-main-color:#FFCEAD]',
     [SignupStep.LoginSocialPlatform]: 'text-[#DEE8FC] [--cloud-main-color:#C0D3FA]',
+    [SignupStep.AddEmail]: 'text-[#DEE8FC] [--cloud-main-color:#C0D3FA]',
+    [SignupStep.ConnectAccounts]: 'text-[#DEE8FC] [--cloud-main-color:#C0D3FA]',
     [SignupStep.CreateAccountForm]: 'text-[#DEE8FC] [--cloud-main-color:#C0D3FA]',
     [SignupStep.Success]: 'text-[#DEE8FC] [--cloud-main-color:#C0D3FA]',
 };
 const bgStyles: Partial<Record<SignupStep, React.CSSProperties>> = {
     [SignupStep.LoginSocialPlatform]: {
+        background: 'linear-gradient(180deg, #5E69FF 0%, #79AAFF 45.81%, #9EFFFF 100%)',
+    },
+    [SignupStep.AddEmail]: {
+        background: 'linear-gradient(180deg, #5E69FF 0%, #79AAFF 45.81%, #9EFFFF 100%)',
+    },
+    [SignupStep.ConnectAccounts]: {
         background: 'linear-gradient(180deg, #5E69FF 0%, #79AAFF 45.81%, #9EFFFF 100%)',
     },
     [SignupStep.CreateAccountForm]: {
@@ -44,6 +52,16 @@ const cloudStyles: Record<SignupStep, Record<'small' | 'medium' | 'big', React.C
         big: { width: '43.75%', right: '0', top: '5.37%' },
     },
     [SignupStep.LoginSocialPlatform]: {
+        small: { width: '22.08%', right: 'calc(16.18% - 0px)', bottom: 'calc(40.37% - 0px)' },
+        medium: { width: '22.08%', left: 'calc(4.61% - 0px)', top: 'calc(30% - 0px)' },
+        big: { width: '43.75%', right: '0', top: '5.37%' },
+    },
+    [SignupStep.AddEmail]: {
+        small: { width: '22.08%', right: 'calc(16.18% - 0px)', bottom: 'calc(40.37% - 0px)' },
+        medium: { width: '22.08%', left: 'calc(4.61% - 0px)', top: 'calc(30% - 0px)' },
+        big: { width: '43.75%', right: '0', top: '5.37%' },
+    },
+    [SignupStep.ConnectAccounts]: {
         small: { width: '22.08%', right: 'calc(16.18% - 0px)', bottom: 'calc(40.37% - 0px)' },
         medium: { width: '22.08%', left: 'calc(4.61% - 0px)', top: 'calc(30% - 0px)' },
         big: { width: '43.75%', right: '0', top: '5.37%' },

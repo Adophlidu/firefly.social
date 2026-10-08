@@ -22,6 +22,9 @@ msgstr "ミュート解除しました。"
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
 
+msgid "Pair code"
+msgstr "ペアコード"
+
 msgid "Kill Handicap"
 msgstr "キルハンディキャップ"
 
@@ -463,6 +466,9 @@ msgstr "リカバリーフレーズはパスワードと同様です。秘密に
 msgid "X login expired"
 msgstr "Xのログインの有効期限切れ"
 
+msgid "Failed to load your account. Please try again."
+msgstr "アカウントを読み込めませんでした。もう一度お試しください。"
+
 msgid "Open"
 msgstr "開く"
 
@@ -484,6 +490,9 @@ msgstr "最大試行回数を超えました。後でもう一度お試しくだ
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "To enhance your account security and ensure you receive critical notifications."
+msgstr "アカウントの安全性を高め、重要な通知を確実に受け取るためです。"
 
 msgid "Crypto Quotes"
 msgstr "暗号資産相場"
@@ -800,9 +809,6 @@ msgstr "ニックネーム"
 msgid "MAX"
 msgstr "最大"
 
-msgid "Scan with your phone, or connect instantly via social."
-msgstr "スマートフォンでスキャンするか、ソーシャルアカウントですぐに接続してください。"
-
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "投稿に失敗した部分を下書きに保存して、後から送信できます。"
 
@@ -1104,6 +1110,9 @@ msgstr "取引クールダウン機能。"
 
 msgid "Event Ended!"
 msgstr "イベントが終了しました！"
+
+msgid "Google Account"
+msgstr "Googleアカウント"
 
 msgid "Bluesky"
 msgstr "Bluesky"
@@ -1426,6 +1435,9 @@ msgstr "暗号化されたデータが見つかりませんでした。"
 
 msgid "New Connect"
 msgstr "新しい接続"
+
+msgid "Add your Email"
+msgstr "メールアドレスを追加"
 
 msgid "Connected accounts"
 msgstr "接続済みアカウント"
@@ -2115,9 +2127,6 @@ msgstr "最終結果"
 msgid "The contract owner has no restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けていません。"
 
-msgid "Available"
-msgstr "利用可能"
-
 msgid "Event Status"
 msgstr "イベントステータス"
 
@@ -2513,6 +2522,9 @@ msgstr "不明"
 msgid "Connect your wallet to view positions"
 msgstr "ポジションを表示するにはウォレットを接続してください"
 
+msgid "Connect more accounts"
+msgstr "他のアカウントを連携"
+
 msgid "Claimed lucky drop successfully"
 msgstr "ラッキードロップの受け取りに成功しました"
 
@@ -2811,6 +2823,9 @@ msgstr "決議済みを表示"
 msgid "Live market updates are reconnecting."
 msgstr "リアルタイム市場データを再接続しています。"
 
+msgid "Fewer social options"
+msgstr "ソーシャルの選択肢を減らす"
+
 msgid "View {title}"
 msgstr "{title} を表示"
 
@@ -2920,6 +2935,9 @@ msgstr "匿名モードでこのページを離れると、コンテンツは失
 
 msgid "Perpetuals account"
 msgstr "無期限契約アカウント"
+
+msgid "Apple ID"
+msgstr "Apple ID"
 
 msgid "Worked"
 msgstr "作業済み"
@@ -3456,9 +3474,6 @@ msgstr "兵舎ハンディキャップ"
 msgid "Decrypt"
 msgstr "復号化"
 
-msgid "Bad login state, please try to login again."
-msgstr "ログイン状態が不正です。再度ログインしてください。"
-
 msgid "Sign to Confirm"
 msgstr "署名して確認"
 
@@ -3690,6 +3705,9 @@ msgstr "ユーザーが操作をキャンセルしました。"
 msgid "Most Barracks"
 msgstr "兵舎最多"
 
+msgid "Open Orb App"
+msgstr "Orbアプリを開く"
+
 msgid "Sign in on mobile"
 msgstr "モバイルでログイン"
 
@@ -3838,6 +3856,9 @@ msgstr "ミュート中..."
 
 msgid "Exchange Info"
 msgstr "取引所情報"
+
+msgid "Set up your Profile"
+msgstr "プロフィールを設定"
 
 msgid "Reset Password"
 msgstr "パスワードをリセット"
@@ -4218,6 +4239,9 @@ msgstr "当選者数を入力"
 msgid "Please enter your 2FA confirmation code"
 msgstr "2FA 確認コードを入力してください"
 
+msgid "Connect your Web3 social graph or continue with your email."
+msgstr "Web3ソーシャルグラフを接続するか、メールアドレスで続行してください。"
+
 msgid "What is this channel about?"
 msgstr "このチャンネルは何について話していますか？"
 
@@ -4408,9 +4432,6 @@ msgstr "{0} への返信に失敗しました。"
 msgid "Opening 1 site preview"
 msgstr "サイトプレビューを 1 件開いています"
 
-msgid "Your gateway to a personalized social experience."
-msgstr "パーソナライズされたソーシャル体験へのゲートウェイ。"
-
 msgid "Account or App Password"
 msgstr "アカウントまたはアプリパスワード"
 
@@ -4596,6 +4617,9 @@ msgstr "サイトプレビューを 1 件開きました"
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0} があなたの <0>チップ</0> にいいねしました"
 
+msgid "Link your existing social profiles to find friends, sync your feed, and build your decentralized identity."
+msgstr "既存のソーシャルプロフィールを連携して、友達を見つけ、フィードを同期し、分散型アイデンティティを構築しましょう。"
+
 msgid "Wallet Balance"
 msgstr "ウォレット残高"
 
@@ -4754,6 +4778,9 @@ msgid "# Attention item"
 msgid_plural "# Attention items"
 msgstr[0] "# 注意項目"
 
+msgid "Open Firefly App"
+msgstr "Fireflyアプリを開く"
+
 msgid "No chart data available"
 msgstr "利用可能なチャートデータがありません"
 
@@ -4863,6 +4890,9 @@ msgstr "Firefly リワード"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquidに報告される外部参照価格です。"
+
+msgid "Add Later"
+msgstr "あとで追加"
 
 msgid "Long"
 msgstr "ロング"
@@ -5373,6 +5403,9 @@ msgstr "最大レバレッジ"
 msgid "Hide tokens with small balances"
 msgstr "少額残高のトークンを非表示"
 
+msgid "Welcome back to Firefly!"
+msgstr "Firefly へようこそ！"
+
 msgid "Read File"
 msgstr "ファイルを読み取り"
 
@@ -5564,6 +5597,9 @@ msgstr "フォローバック"
 
 msgid "Updating todos {count} times"
 msgstr "To-do を {count} 回更新中"
+
+msgid "Failed to connect on {name}"
+msgstr "{name}への接続に失敗しました"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "このウォレットは侵害されたとフラグが付けられています。信頼したり操作したりしないでください。取引や機密情報の共有を避けてください。安全に！"
@@ -6461,6 +6497,9 @@ msgstr "両チーム得点 - 後半"
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "注文約定：{side} {amount} {coin} @ ${averagePrice}"
 
+msgid "Open the app to access your account"
+msgstr "アプリを開いてアカウントにアクセス"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "異なるソーシャルログインで複数の Firefly アカウントを作成している場合、このアカウントを削除するとソーシャルアカウントを1つに統合できます。ただし、別のソーシャルアカウントにリンクされた別の Firefly ウォレットにアクセスしたい場合は、削除ではなくアカウントの切り替えを検討してください。"
 
@@ -6957,6 +6996,9 @@ msgstr "イベントが見つかりませんでした。"
 msgid "Non-honeypot related address."
 msgstr "ハニーポット関連ではないアドレス。"
 
+msgid "Choose an avatar and nickname to represent you across the Firefly social network."
+msgstr "Firefly ソーシャルネットワークであなたを表すアバターとニックネームを選んでください。"
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{direction}: {0} at {1}"
@@ -7079,6 +7121,9 @@ msgstr "{sourceName} で @{0} のブロックに失敗しました。"
 msgid "GIFs"
 msgstr "GIF"
 
+msgid "More social options"
+msgstr "その他のソーシャルの選択肢"
+
 msgid "Hide assets < 1 USD"
 msgstr "1ドル未満の資産を非表示"
 
@@ -7186,9 +7231,6 @@ msgstr "グループ"
 
 msgid "Would you like to restore it?"
 msgstr "復元しますか？"
-
-msgid "Create your Firefly profile"
-msgstr "Firefly プロフィールを作成"
 
 msgid "Collect Price"
 msgstr "収集価格"

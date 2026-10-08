@@ -232,6 +232,18 @@ export enum EventId {
     ORB_LOGIN_IN_CLICK = 'orb_log_in_click',
     ORB_LOGIN_IN_SUCCESS = 'orb_log_in_success',
 
+    // sign-in flow (FW-8177): fired on login success or bind-after-login success per channel
+    SIGN_IN_FIREFLY_APP_SUCCESS = 'signin_firefly_app_success',
+    SIGN_IN_ORB_APP_SUCCESS = 'signin_orb_app_success',
+    SIGN_IN_GOOGLE_SUCCESS = 'signin_google_success',
+    SIGN_IN_EMAIL_SUCCESS = 'signin_email_success',
+    SIGN_IN_APPLE_SUCCESS = 'signin_apple_success',
+    SIGN_IN_TG_SUCCESS = 'signin_tg_success',
+    SIGN_IN_X_SUCCESS = 'signin_x_success',
+    SIGN_IN_LENS_SUCCESS = 'signin_lens_success',
+    SIGN_IN_FAR_SUCCESS = 'signin_far_success',
+    SIGN_IN_BSKY_SUCCESS = 'signin_bsky_success',
+
     // wallet
     WALLET_FOLLOW_SUCCESS = 'wallet_follow_success',
     WALLET_UNFOLLOW_SUCCESS = 'wallet_unfollow_success',
@@ -1477,6 +1489,68 @@ export interface Events extends Record<EventId, Event> {
         parameters: {
             firefly_account_id: string;
             lens_accounts: AccountPairs;
+        };
+    };
+
+    // Sign-in flow
+    [EventId.SIGN_IN_FIREFLY_APP_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_ORB_APP_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_GOOGLE_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_EMAIL_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_APPLE_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_TG_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_X_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_LENS_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_FAR_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.SIGN_IN_BSKY_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
         };
     };
 

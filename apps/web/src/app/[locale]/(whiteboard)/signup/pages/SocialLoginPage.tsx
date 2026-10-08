@@ -1,69 +1,47 @@
 'use client';
 
-import FireflyLogo from '@dimensiondev/assets/firefly-small.svg';
 import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
-import OrbLogo from '@dimensiondev/assets/orb.svg';
-import QrScan from '@dimensiondev/assets/qr-scan.svg';
-import { AsyncStatus, LensSignType, type SocialSource, Source } from '@dimensiondev/enums';
+import { SignupStep, Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
-import { motion } from 'framer-motion';
-import { type ReactNode, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
 import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
-import {
-    LoggedInProfiles,
-    LoggedInProfilesThirdParty,
-} from '#/app/[locale]/(whiteboard)/components/Signup/LoggedInProfiles.js';
 import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/LoginButton.js';
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
+import { QrLoginTabs } from '#/app/[locale]/(whiteboard)/signup/components/QrLoginTabs.js';
+import type { SignInWith } from '#/app/[locale]/(whiteboard)/signup/hooks/useSignupFlow.js';
 import { activateWalletStack } from '#/controllers/activateWalletStack.js';
-import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
-import { openAndWaitForCloseSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
-import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
-import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { autoLoginLensAccountsInSignup } from '#/providers/lens/autoLoginLensAccountsInSignup.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
-import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
+
+/** the collapsed "More social options" list, in Figma order */
+const MORE_SOCIAL_SOURCES = [
+    Source.Twitter,
+    Source.Lens,
+    Source.Farcaster,
+    Source.Bsky,
+    Source.Telegram,
+    Source.Apple,
+] as const;
 
 interface SocialLoginPageProps {
-    /** the flow is deciding where the visitor goes, or already navigating away */
+    /** the flow is running the post-login checks, or already navigating away */
     busy: boolean;
+    /** the post-login checks failed; `onRetry` runs them again */
+    error: boolean;
+    onRetry: () => void;
     onBack: () => void;
-    onSignIn: (openModal: () => Promise<unknown>) => Promise<void>;
-    onNext: () => Promise<void>;
+    onSignIn: SignInWith;
 }
 
-interface QrScanLoginProps {
-    logo: ReactNode;
-    title: ReactNode;
-    description: ReactNode;
-    onLogin: () => void;
-}
-
-function QrScanLogin({ logo, title, description, onLogin }: QrScanLoginProps) {
-    return (
-        <motion.button
-            whileTap={{ scale: 0.95 }}
-            className="flex w-full cursor-pointer items-center gap-6 rounded-xl p-4"
-            style={{
-                backgroundColor: 'rgba(124, 127, 163, 0.06)',
-            }}
-            onClick={onLogin}
-        >
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-                {logo}
-                <div className="text-left">
-                    <p className="text-base font-semibold text-main">{title}</p>
-                    <p className="text-sm text-second">{description}</p>
-                </div>
-            </div>
-            <QrScan width={28} height={28} className="shrink-0" />
-        </motion.button>
-    );
-}
-
-export function SocialLoginPage({ busy, onBack, onSignIn, onNext }: SocialLoginPageProps) {
+/**
+ * Step 1 (FW-8177): the Firefly App / Orb App QR code, Google and Email first, the social
+ * options folded. No Next button: a session appearing on any channel moves the flow on.
+ */
+export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: SocialLoginPageProps) {
     // Reaching the login step is the first point a wallet flow (Lens / wallet
     // connect) can be triggered on /signup. Mount the deferred wallet stack now,
     // before any login modal opens, so the wagmi/AppKit context is ready without
@@ -73,15 +51,8 @@ export function SocialLoginPage({ busy, onBack, onSignIn, onNext }: SocialLoginP
         void activateWalletStack();
     }, []);
 
-    const isLogin = useIsLogin();
-    const { status: fireflyStatus } = useFireflyProfileStore();
-    const isSyncing = useAsyncStatusAll();
-    const { accounts } = useThirdPartyProfileStore();
-
-    const canGoNext = isLogin || accounts.length > 0;
-    // A login modal that is still signing in shows its own spinner; underneath it the Next
-    // button only refuses clicks, it does not spin a second one.
-    const signingIn = isSyncing || fireflyStatus === AsyncStatus.Pending;
+    const [expanded, setExpanded] = useState(false);
+    const moreRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         return useFireflyProfileStore.subscribe((state, prevState) => {
@@ -93,95 +64,96 @@ export function SocialLoginPage({ busy, onBack, onSignIn, onNext }: SocialLoginP
         });
     }, []);
 
-    const signInWithSource = (source: SocialSource) =>
-        onSignIn(() => openAndWaitForCloseLoginModal({ source, options: { noBackButton: true } }));
-
     return (
         <ShadowInAndOut className="absolute inset-0 z-1 flex items-center justify-center overflow-hidden">
             <Card>
+                {busy ? (
+                    // the post-login checks take well under a second: a quiet spinner, not the
+                    // profile form's "Generating" progress bar
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white/80">
+                        <LoadingIcon size={32} className="text-[#171717]" />
+                        <span className="text-sm font-medium text-[#171717]">
+                            <Trans>Signing in...</Trans>
+                        </span>
+                    </div>
+                ) : error ? (
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-white/90 p-6 text-center">
+                        <span className="text-sm font-medium text-[#171717]">
+                            <Trans>Failed to load your account. Please try again.</Trans>
+                        </span>
+                        <SquareButton colorMode="dark" onClick={onRetry}>
+                            <span className="text-base font-medium text-white">
+                                <Trans>Retry</Trans>
+                            </span>
+                        </SquareButton>
+                    </div>
+                ) : null}
                 <div className="flex h-full flex-col p-3 md:p-12">
-                    <div className="shrink-0 bg-white">
-                        <motion.button whileTap={{ scale: 0.8 }} onClick={onBack}>
+                    <div className="h-6 shrink-0 bg-white">
+                        <motion.button whileTap={{ scale: 0.8 }} onClick={onBack} aria-label="Back">
                             <ShadowLeftArrow width={24} height={24} />
                         </motion.button>
                     </div>
                     <div className="no-scrollbar min-h-0 w-full flex-1 overflow-y-auto">
-                        <div className="mt-6 text-center">
+                        <div className="mt-4 text-center">
                             <h1 className="text-2xl font-semibold text-[#171717]">
                                 <Trans>Pick a way to sign in</Trans>
                             </h1>
-                            <p className="mt-2 text-sm font-medium text-[#6b6b6b]">
-                                <Trans>Scan with your phone, or connect instantly via social.</Trans>
+                            <p className="text-sm font-medium text-[#6b6b6b]">
+                                <Trans>Connect your Web3 social graph or continue with your email.</Trans>
                             </p>
-                        </div>
-
-                        <div className="mt-6 space-y-2">
-                            <QrScanLogin
-                                logo={
-                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white">
-                                        <FireflyLogo width={23} height={30} />
-                                    </div>
-                                }
-                                title={<Trans>Firefly Mobile</Trans>}
-                                description={<Trans>Scan QR code to access your account</Trans>}
-                                onLogin={() => onSignIn(() => openAndWaitForCloseSignInWithFireflyAppModal())}
-                            />
-                            <QrScanLogin
-                                logo={<OrbLogo className="shrink-0" width={40} height={40} />}
-                                title={<Trans>Orb Mobile</Trans>}
-                                description={<Trans>Scan QR code to access your account</Trans>}
-                                onLogin={() =>
-                                    onSignIn(() =>
-                                        openAndWaitForCloseLoginModal({
-                                            source: Source.Lens,
-                                            options: {
-                                                noBackButton: true,
-                                                expectedLensSignType: LensSignType.OrbScan,
-                                            },
-                                        }),
-                                    )
-                                }
-                            />
                         </div>
 
                         <div className="mt-6">
-                            <p className="text-center text-sm font-medium text-[#6b6b6b]">
-                                <Trans>Social accounts</Trans>
-                            </p>
-                            <div className="mt-6 flex flex-wrap justify-center gap-2 md:gap-6">
-                                <LoggedInProfiles source={Source.Twitter} />
-                                <LoginButton source={Source.Twitter} onClick={() => signInWithSource(Source.Twitter)} />
-
-                                <LoggedInProfiles source={Source.Lens} />
-                                <LoginButton source={Source.Lens} onClick={() => signInWithSource(Source.Lens)} />
-
-                                <LoggedInProfiles source={Source.Farcaster} />
-                                <LoginButton
-                                    source={Source.Farcaster}
-                                    onClick={() => signInWithSource(Source.Farcaster)}
-                                />
-
-                                <LoggedInProfiles source={Source.Bsky} />
-                                <LoginButton source={Source.Bsky} onClick={() => signInWithSource(Source.Bsky)} />
-
-                                <LoggedInProfilesThirdParty />
-                                <LoginButton
-                                    source="other"
-                                    onClick={() =>
-                                        onSignIn(() =>
-                                            openAndWaitForCloseLoginModal({ options: { hideSocialLogin: true } }),
-                                        )
-                                    }
-                                />
-                            </div>
+                            <QrLoginTabs />
                         </div>
-                    </div>
-                    <div className="h-14 w-full shrink-0 bg-white pt-2 text-center">
-                        <SquareButton disabled={!canGoNext || signingIn} loading={busy} onClick={() => onNext()}>
-                            <span className="text-base font-medium">
-                                <Trans>Next</Trans>
-                            </span>
-                        </SquareButton>
+
+                        <div className="mt-6 space-y-3">
+                            <LoginButton source={Source.Google} variant="row" signInWith={onSignIn} />
+                            <LoginButton source={Source.Email} variant="row" signInWith={onSignIn} />
+                        </div>
+
+                        {/* the underline sits below the text box; keep room for it at the bottom of the scroll area */}
+                        <div className="mt-6 pb-2 text-center">
+                            <button
+                                type="button"
+                                className="text-sm font-medium text-[#6b6b6b] underline underline-offset-2"
+                                aria-expanded={expanded}
+                                onClick={() => setExpanded((x) => !x)}
+                            >
+                                {expanded ? <Trans>Fewer social options</Trans> : <Trans>More social options</Trans>}
+                            </button>
+                        </div>
+
+                        <AnimatePresence initial={false}>
+                            {expanded ? (
+                                <motion.div
+                                    ref={moreRef}
+                                    key="more-social-options"
+                                    className="overflow-hidden"
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: 'auto', opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                                    onAnimationComplete={() => {
+                                        // Figma: the card content scrolls up so the list is in view, the QR
+                                        // code peeking above; bring it in once it has its final height
+                                        moreRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                                    }}
+                                >
+                                    <div className="mt-6 flex flex-wrap justify-center gap-6 pb-2">
+                                        {MORE_SOCIAL_SOURCES.map((source) => (
+                                            <LoginButton
+                                                key={source}
+                                                source={source}
+                                                returnStep={SignupStep.LoginSocialPlatform}
+                                                signInWith={onSignIn}
+                                            />
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            ) : null}
+                        </AnimatePresence>
                     </div>
                 </div>
             </Card>

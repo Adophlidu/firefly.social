@@ -22,6 +22,9 @@ msgstr "Unmute successfully."
 msgid "Copy to clipboard"
 msgstr "Copy to clipboard"
 
+msgid "Pair code"
+msgstr "Pair code"
+
 msgid "Kill Handicap"
 msgstr "Kill Handicap"
 
@@ -465,6 +468,9 @@ msgstr "Your recovery phrase is like a password, keep it secret."
 msgid "X login expired"
 msgstr "X login expired"
 
+msgid "Failed to load your account. Please try again."
+msgstr "Failed to load your account. Please try again."
+
 msgid "Open"
 msgstr "Open"
 
@@ -486,6 +492,9 @@ msgstr "You have exceeded the maximum number of attempts. Please try again later
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "To enhance your account security and ensure you receive critical notifications."
+msgstr "To enhance your account security and ensure you receive critical notifications."
 
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
@@ -805,9 +814,6 @@ msgstr "Nickname"
 msgid "MAX"
 msgstr "MAX"
 
-msgid "Scan with your phone, or connect instantly via social."
-msgstr "Scan with your phone, or connect instantly via social."
-
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "You can save the failed parts of posts and send them later from your Drafts."
 
@@ -1111,6 +1117,9 @@ msgstr "Trading cooldown function."
 
 msgid "Event Ended!"
 msgstr "Event Ended!"
+
+msgid "Google Account"
+msgstr "Google Account"
 
 msgid "Bluesky"
 msgstr "Bluesky"
@@ -1434,6 +1443,9 @@ msgstr "The encrypted data not found."
 
 msgid "New Connect"
 msgstr "New Connect"
+
+msgid "Add your Email"
+msgstr "Add your Email"
 
 msgid "Connected accounts"
 msgstr "Connected accounts"
@@ -2125,9 +2137,6 @@ msgstr "Final Outcome"
 msgid "The contract owner has no restrictions on trading cooldown."
 msgstr "The contract owner has no restrictions on trading cooldown."
 
-msgid "Available"
-msgstr "Available"
-
 msgid "Event Status"
 msgstr "Event Status"
 
@@ -2527,6 +2536,9 @@ msgstr "Unknown"
 msgid "Connect your wallet to view positions"
 msgstr "Connect your wallet to view positions"
 
+msgid "Connect more accounts"
+msgstr "Connect more accounts"
+
 msgid "Claimed lucky drop successfully"
 msgstr "Claimed lucky drop successfully"
 
@@ -2825,6 +2837,9 @@ msgstr "View resolved"
 msgid "Live market updates are reconnecting."
 msgstr "Live market updates are reconnecting."
 
+msgid "Fewer social options"
+msgstr "Fewer social options"
+
 msgid "View {title}"
 msgstr "View {title}"
 
@@ -2935,6 +2950,9 @@ msgstr "Content will be lost when leaving this page in anonymous mode."
 
 msgid "Perpetuals account"
 msgstr "Perpetuals account"
+
+msgid "Apple ID"
+msgstr "Apple ID"
 
 msgid "Worked"
 msgstr "Worked"
@@ -3477,9 +3495,6 @@ msgstr "Barrack Handicap"
 msgid "Decrypt"
 msgstr "Decrypt"
 
-msgid "Bad login state, please try to login again."
-msgstr "Bad login state, please try to login again."
-
 msgid "Sign to Confirm"
 msgstr "Sign to Confirm"
 
@@ -3713,6 +3728,9 @@ msgstr "The user canceled the operation."
 msgid "Most Barracks"
 msgstr "Most Barracks"
 
+msgid "Open Orb App"
+msgstr "Open Orb App"
+
 msgid "Sign in on mobile"
 msgstr "Sign in on mobile"
 
@@ -3861,6 +3879,9 @@ msgstr "Muting..."
 
 msgid "Exchange Info"
 msgstr "Exchange Info"
+
+msgid "Set up your Profile"
+msgstr "Set up your Profile"
 
 msgid "Reset Password"
 msgstr "Reset Password"
@@ -4244,6 +4265,9 @@ msgstr "Enter Number of Winners"
 msgid "Please enter your 2FA confirmation code"
 msgstr "Please enter your 2FA confirmation code"
 
+msgid "Connect your Web3 social graph or continue with your email."
+msgstr "Connect your Web3 social graph or continue with your email."
+
 msgid "What is this channel about?"
 msgstr "What is this channel about?"
 
@@ -4436,9 +4460,6 @@ msgstr "Failed to reply on {0}."
 msgid "Opening 1 site preview"
 msgstr "Opening 1 site preview"
 
-msgid "Your gateway to a personalized social experience."
-msgstr "Your gateway to a personalized social experience."
-
 msgid "Account or App Password"
 msgstr "Account or App Password"
 
@@ -4624,6 +4645,9 @@ msgstr "Opened 1 site preview"
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0} liked your <0>tip</0>"
 
+msgid "Link your existing social profiles to find friends, sync your feed, and build your decentralized identity."
+msgstr "Link your existing social profiles to find friends, sync your feed, and build your decentralized identity."
+
 msgid "Wallet Balance"
 msgstr "Wallet Balance"
 
@@ -4784,6 +4808,9 @@ msgid_plural "# Attention items"
 msgstr[0] "# Attention item"
 msgstr[1] "# Attention items"
 
+msgid "Open Firefly App"
+msgstr "Open Firefly App"
+
 msgid "No chart data available"
 msgstr "No chart data available"
 
@@ -4894,6 +4921,9 @@ msgstr "Firefly Rewards"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "The external reference price reported to Hyperliquid."
+
+msgid "Add Later"
+msgstr "Add Later"
 
 msgid "Long"
 msgstr "Long"
@@ -5407,6 +5437,9 @@ msgstr "Maximum leverage"
 msgid "Hide tokens with small balances"
 msgstr "Hide tokens with small balances"
 
+msgid "Welcome back to Firefly!"
+msgstr "Welcome back to Firefly!"
+
 msgid "Read File"
 msgstr "Read File"
 
@@ -5599,6 +5632,9 @@ msgstr "Follow Back"
 
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
+
+msgid "Failed to connect on {name}"
+msgstr "Failed to connect on {name}"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
@@ -6498,6 +6534,9 @@ msgstr "Both Teams To Score - 2nd Half"
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 
+msgid "Open the app to access your account"
+msgstr "Open the app to access your account"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 
@@ -6995,6 +7034,9 @@ msgstr "Event could not be found."
 msgid "Non-honeypot related address."
 msgstr "Non-honeypot related address."
 
+msgid "Choose an avatar and nickname to represent you across the Firefly social network."
+msgstr "Choose an avatar and nickname to represent you across the Firefly social network."
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{direction}: {0} at {1}"
@@ -7117,6 +7159,9 @@ msgstr "Failed to block @{0} on {sourceName}."
 msgid "GIFs"
 msgstr "GIFs"
 
+msgid "More social options"
+msgstr "More social options"
+
 msgid "Hide assets < 1 USD"
 msgstr "Hide assets < 1 USD"
 
@@ -7225,9 +7270,6 @@ msgstr "Groups"
 
 msgid "Would you like to restore it?"
 msgstr "Would you like to restore it?"
-
-msgid "Create your Firefly profile"
-msgstr "Create your Firefly profile"
 
 msgid "Collect Price"
 msgstr "Collect Price"

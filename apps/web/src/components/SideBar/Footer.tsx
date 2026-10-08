@@ -1,7 +1,6 @@
 'use client';
 
 import DoubleUser from '@dimensiondev/assets/double-user.svg';
-import { SignupStep } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -11,7 +10,6 @@ import { Trans } from '@lingui/react/macro';
 
 import { AccountConnectButton } from '#/components/AccountConnectButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -64,7 +62,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                             onClick={async () => {
                                 updateSidebarOpen(false);
                                 await delay(300);
-                                location.href = RouteResolver.signup(SignupStep.LoginSocialPlatform);
+                                openLoginModalWithGuard();
                             }}
                             aria-label="Sign In"
                         >

@@ -11,6 +11,7 @@ import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
 import { buildSignupPath, SIGNUP_NEXT_PARAM } from '#/helpers/signupNextPath.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { usePollingAppScanLogin } from '#/hooks/usePollingAppScanLogin.js';
+import { resolveSignupReturnPath } from '#/services/resolveSignupReturnPath.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export default function Page({
@@ -30,18 +31,21 @@ export default function Page({
     const fireflyStatus = useFireflyProfileStore.use.status();
     const ready = fireflyHydrated && fireflyStatus === AsyncStatus.Idle;
 
-    // Anything but a login goes back to /signup so the visitor can retry, keeping the
-    // `?next=` the modal carried over.
+    // Anything but a login goes back to the /signup step the QR code was shown on, or to the
+    // signup page so the visitor can retry, keeping the `?next=` the modal carried over.
     const backToSignup = () => {
-        router.replace(buildSignupPath(new URLSearchParams(bom.location?.search).get(SIGNUP_NEXT_PARAM)));
+        router.replace(
+            resolveSignupReturnPath(buildSignupPath(new URLSearchParams(bom.location?.search).get(SIGNUP_NEXT_PARAM))),
+        );
     };
 
     usePollingAppScanLogin(otp, session, {
         enabled: ready,
         onSuccess() {
-            // The hint cookie is already `1` here, but `/` would still be a proxy round trip;
-            // go where the signup page sends a signed-in visitor.
-            router.replace(getSignupRedirectPath());
+            // Back into the /signup step that showed the QR code so the flow can run its checks;
+            // from the login modal there is none, so go where the signup page sends a signed-in
+            // visitor (the hint cookie is already `1`, but `/` would still be a proxy round trip).
+            router.replace(resolveSignupReturnPath(getSignupRedirectPath()));
         },
         onCancel: backToSignup,
         onExpired: backToSignup,

@@ -39,6 +39,12 @@ export async function captureMobileQrLoginClickEvent() {
     });
 }
 
+export async function captureSignInWithFireflyAppSuccessEvent() {
+    return runInSafeAsync(async () => {
+        return TelemetryProvider.captureEvent(EventId.SIGN_IN_FIREFLY_APP_SUCCESS, {});
+    });
+}
+
 export async function captureSignInToAppClickEvent() {
     return runInSafeAsync(async () => {
         return TelemetryProvider.captureEvent(EventId.SIGN_IN_TO_APP_CLICK, {});

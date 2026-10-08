@@ -10,6 +10,7 @@ import { useEffect, useRef } from 'react';
 import { enqueueErrorMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { getErrorMessageFromError } from '#/helpers/getSnackbarMessageFromError.js';
 import { getDesktopStatus } from '#/providers/firefly/endpoint/getDesktopStatus.js';
+import { captureSignInWithFireflyAppSuccessEvent } from '#/providers/telemetry/captureSyncTokenEvent.js';
 import { DesktopLinkInfoStatus, type DesktopLinkInfoStatusData } from '#/providers/types/Firefly.js';
 import { loginWithAppScan } from '#/services/loginWithAppScan.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -57,8 +58,10 @@ export function usePollingAppScanLogin(
                 setAsyncStatus(Source.Firefly, AsyncStatus.Pending);
 
                 const isSigned = await loginWithAppScan(data, otp);
-                if (isSigned) onSuccessRef.current?.();
-                else onCancelRef.current?.();
+                if (isSigned) {
+                    captureSignInWithFireflyAppSuccessEvent();
+                    onSuccessRef.current?.();
+                } else onCancelRef.current?.();
             } catch (error) {
                 // The toast only shows a generic message for most of these errors; keep the
                 // real one (superseded transition, unauthorized session, ...) in the tracker.

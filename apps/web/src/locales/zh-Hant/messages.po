@@ -22,6 +22,9 @@ msgstr "成功取消隱藏。"
 msgid "Copy to clipboard"
 msgstr "複製到剪貼簿"
 
+msgid "Pair code"
+msgstr "配對碼"
+
 msgid "Kill Handicap"
 msgstr "擊殺讓分"
 
@@ -463,6 +466,9 @@ msgstr "您的助記詞就像密碼一樣，請務必保密。"
 msgid "X login expired"
 msgstr "X 登入已過期"
 
+msgid "Failed to load your account. Please try again."
+msgstr "載入帳號失敗，請重試。"
+
 msgid "Open"
 msgstr "開啟"
 
@@ -484,6 +490,9 @@ msgstr "您已超過最大嘗試次數，請稍後再試。"
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "To enhance your account security and ensure you receive critical notifications."
+msgstr "提升帳號安全性，確保你能收到重要通知。"
 
 msgid "Crypto Quotes"
 msgstr "加密行情"
@@ -800,9 +809,6 @@ msgstr "暱稱"
 msgid "MAX"
 msgstr "最大"
 
-msgid "Scan with your phone, or connect instantly via social."
-msgstr "行動版掃碼登入，或選擇社交帳號立即連接。"
-
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "您可以保存發布失敗的貼文，稍後從草稿箱發布。"
 
@@ -1104,6 +1110,9 @@ msgstr "交易冷卻功能。"
 
 msgid "Event Ended!"
 msgstr "活動已結束！"
+
+msgid "Google Account"
+msgstr "Google 帳號"
 
 msgid "Bluesky"
 msgstr "Bluesky"
@@ -1426,6 +1435,9 @@ msgstr "未找到加密數據。"
 
 msgid "New Connect"
 msgstr "連接新帳號"
+
+msgid "Add your Email"
+msgstr "新增電子郵件"
 
 msgid "Connected accounts"
 msgstr "已綁定的帳號"
@@ -2115,9 +2127,6 @@ msgstr "最終結果"
 msgid "The contract owner has no restrictions on trading cooldown."
 msgstr "合約擁有者未設定交易冷卻限制。"
 
-msgid "Available"
-msgstr "可用的"
-
 msgid "Event Status"
 msgstr "賽事狀態"
 
@@ -2513,6 +2522,9 @@ msgstr "未知"
 msgid "Connect your wallet to view positions"
 msgstr "連接錢包以查看持倉"
 
+msgid "Connect more accounts"
+msgstr "連結更多帳號"
+
 msgid "Claimed lucky drop successfully"
 msgstr "紅包領取成功"
 
@@ -2811,6 +2823,9 @@ msgstr "查看已結算"
 msgid "Live market updates are reconnecting."
 msgstr "即時行情更新正在重新連接。"
 
+msgid "Fewer social options"
+msgstr "收合社群登入方式"
+
 msgid "View {title}"
 msgstr "檢視 {title}"
 
@@ -2920,6 +2935,9 @@ msgstr "匿名模式下離開此頁面內容將丟失。"
 
 msgid "Perpetuals account"
 msgstr "永續合約帳戶"
+
+msgid "Apple ID"
+msgstr "Apple ID"
 
 msgid "Worked"
 msgstr "已完成工作"
@@ -3456,9 +3474,6 @@ msgstr "兵營讓分"
 msgid "Decrypt"
 msgstr "解密"
 
-msgid "Bad login state, please try to login again."
-msgstr "登入狀態異常，請重新登入。"
-
 msgid "Sign to Confirm"
 msgstr "簽名確認"
 
@@ -3690,6 +3705,9 @@ msgstr "用戶已取消操作。"
 msgid "Most Barracks"
 msgstr "最多兵營"
 
+msgid "Open Orb App"
+msgstr "開啟 Orb 應用程式"
+
 msgid "Sign in on mobile"
 msgstr "登入行動應用程式"
 
@@ -3838,6 +3856,9 @@ msgstr "隱藏中..."
 
 msgid "Exchange Info"
 msgstr "交易所資訊"
+
+msgid "Set up your Profile"
+msgstr "設定你的個人資料"
 
 msgid "Reset Password"
 msgstr "重設密碼"
@@ -4218,6 +4239,9 @@ msgstr "輸入獲獎人數"
 msgid "Please enter your 2FA confirmation code"
 msgstr "請輸入您的 2FA 確認碼"
 
+msgid "Connect your Web3 social graph or continue with your email."
+msgstr "連結你的 Web3 社交圖譜，或使用電子郵件繼續。"
+
 msgid "What is this channel about?"
 msgstr "這個頻道在聊什麼？"
 
@@ -4408,9 +4432,6 @@ msgstr "在 {0} 上回覆失敗。"
 msgid "Opening 1 site preview"
 msgstr "正在開啟 1 個網站預覽"
 
-msgid "Your gateway to a personalized social experience."
-msgstr "通往個人化社交體驗的入口。"
-
 msgid "Account or App Password"
 msgstr "帳號或應用程式密碼"
 
@@ -4596,6 +4617,9 @@ msgstr "已開啟 1 個網站預覽"
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0} 讚了你的 <0>打賞</0>"
 
+msgid "Link your existing social profiles to find friends, sync your feed, and build your decentralized identity."
+msgstr "連結你既有的社群帳號，尋找好友、同步動態，建立你的去中心化身分。"
+
 msgid "Wallet Balance"
 msgstr "錢包餘額"
 
@@ -4754,6 +4778,9 @@ msgid "# Attention item"
 msgid_plural "# Attention items"
 msgstr[0] "# 中風險項"
 
+msgid "Open Firefly App"
+msgstr "開啟 Firefly 應用程式"
+
 msgid "No chart data available"
 msgstr "暫無圖表數據"
 
@@ -4863,6 +4890,9 @@ msgstr "Firefly 獎勵"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "回報給 Hyperliquid 的外部參考價格。"
+
+msgid "Add Later"
+msgstr "稍後新增"
 
 msgid "Long"
 msgstr "做多"
@@ -5373,6 +5403,9 @@ msgstr "最大槓桿"
 msgid "Hide tokens with small balances"
 msgstr "隱藏小額代幣"
 
+msgid "Welcome back to Firefly!"
+msgstr "歡迎回到 Firefly！"
+
 msgid "Read File"
 msgstr "讀取檔案"
 
@@ -5564,6 +5597,9 @@ msgstr "回追"
 
 msgid "Updating todos {count} times"
 msgstr "正在更新待辦 {count} 次"
+
+msgid "Failed to connect on {name}"
+msgstr "連結 {name} 失敗"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "此錢包已被標記為有風險。請勿信任或與其進行互動。避免任何交易或分享敏感資訊。請保持安全！"
@@ -6461,6 +6497,9 @@ msgstr "雙方球隊均得分 - 下半場"
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "訂單已成交：{side} {amount} {coin}，均價 ${averagePrice}"
 
+msgid "Open the app to access your account"
+msgstr "開啟應用程式以存取你的帳號"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "如果你使用不同的社交帳號建立了多個 Firefly 帳戶，刪除此帳戶可以幫助你整合所有社交帳戶。但如果你仍想存取綁定至另一個社交帳號的 Firefly 錢包，建議你切換帳戶，而不是刪除帳戶。"
 
@@ -6957,6 +6996,9 @@ msgstr "找不到該活動。"
 msgid "Non-honeypot related address."
 msgstr "非詐騙相關地址。"
 
+msgid "Choose an avatar and nickname to represent you across the Firefly social network."
+msgstr "選擇一個頭像和暱稱，在 Firefly 社交網路中代表你。"
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{direction}: {0} at {1}"
@@ -7079,6 +7121,9 @@ msgstr "在 {sourceName} 上封鎖 @{0} 失敗。"
 msgid "GIFs"
 msgstr "GIF"
 
+msgid "More social options"
+msgstr "更多社群登入方式"
+
 msgid "Hide assets < 1 USD"
 msgstr "隱藏少於 1 美元的資產"
 
@@ -7186,9 +7231,6 @@ msgstr "小組賽"
 
 msgid "Would you like to restore it?"
 msgstr "是否恢復？"
-
-msgid "Create your Firefly profile"
-msgstr "建立你的 Firefly 個人檔案"
 
 msgid "Collect Price"
 msgstr "鑄造收集費"

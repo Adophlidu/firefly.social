@@ -84,8 +84,9 @@ export function createModalEventDispatcher<TName extends string>(options: Create
         // Close/abort on an unmounted modal is a no-op by definition.
         if (detail.action !== 'open' && detail.action !== 'openAndWaitForClose') return;
 
-        const pending = ensureHost?.(name);
-        if (!pending) return;
+        // A modal that is not in a deferred cluster still lives in a lazily loaded host, so an
+        // open fired before that host mounts (a click right after hydration) must be retried too.
+        const pending = ensureHost?.(name) ?? Promise.resolve();
         void pending.then(() => redispatchUntilHandled(eventName, detail));
     }
 

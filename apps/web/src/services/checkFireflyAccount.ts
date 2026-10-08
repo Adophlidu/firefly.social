@@ -1,8 +1,8 @@
 import { queryClient } from '#/configs/queryClient.js';
-import { STALE_TIMES } from '#/constants/query.js';
 import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
 import { hasFireflyAccount } from '#/helpers/hasFireflyAccount.js';
 import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
+import type { FireflyConnection } from '#/providers/types/Firefly.js';
 import { usePreferencesState } from '#/store/usePreferenceStore.js';
 
 /** A Firefly profile id as the session holds it. */
@@ -25,33 +25,41 @@ export function getCheckFireflyAccountQueryKey(accountId: FireflyAccountId | und
 export async function checkFireflyAccount(accountId: FireflyAccountId | undefined): Promise<FireflyAccountCheck> {
     if (!accountId) return { hasFireflyAccount: false };
 
-    const { preferences, setPreference } = usePreferencesState.getState();
+    const { preferences } = usePreferencesState.getState();
     if (preferences.FIREFLY_ACCOUNT_CHECKED_MAP[accountId]) return { hasFireflyAccount: true };
 
     const connections = await getAllConnections();
-    const created = hasFireflyAccount(connections.account);
-    if (created) {
-        setPreference('FIREFLY_ACCOUNT_CHECKED_MAP', (prev) => ({ ...prev, [accountId]: true }));
-    }
+    const check = toFireflyAccountCheck(connections.account);
+    if (check.hasFireflyAccount) rememberFireflyAccount(accountId);
+    return check;
+}
 
-    const profile = formatFireflyAccountProfileFromFireflyConnections(connections.account, false);
+function toFireflyAccountCheck(connections: FireflyConnection[]): FireflyAccountCheck {
+    const profile = formatFireflyAccountProfileFromFireflyConnections(connections, false);
     return {
-        hasFireflyAccount: created,
+        hasFireflyAccount: hasFireflyAccount(connections),
         displayName: profile?.displayName ?? undefined,
         avatar: profile?.avatar ?? undefined,
     };
 }
 
+function rememberFireflyAccount(accountId: FireflyAccountId) {
+    usePreferencesState.getState().setPreference('FIREFLY_ACCOUNT_CHECKED_MAP', (prev) => ({
+        ...prev,
+        [accountId]: true,
+    }));
+}
+
 /**
- * The same check through the query cache, so an imperative caller (the signup flow) and
- * `useCheckFireflyAccount` share one request and one cached answer.
+ * The same check for connections a caller already fetched (the signup flow reads the whole
+ * account to pick its next step): remembered and cached exactly like a query result, so
+ * `useCheckFireflyAccount` and `openLoginModalWithGuard` agree with the flow.
  */
-export function fetchFireflyAccountCheck(accountId: FireflyAccountId | undefined) {
-    return queryClient.fetchQuery({
-        queryKey: getCheckFireflyAccountQueryKey(accountId),
-        queryFn: () => checkFireflyAccount(accountId),
-        staleTime: STALE_TIMES.MINUTE_30,
-    });
+export function recordFireflyAccountCheck(accountId: FireflyAccountId, connections: FireflyConnection[]) {
+    const check = toFireflyAccountCheck(connections);
+    if (check.hasFireflyAccount) rememberFireflyAccount(accountId);
+    queryClient.setQueryData<FireflyAccountCheck>(getCheckFireflyAccountQueryKey(accountId), check);
+    return check;
 }
 
 /** Record a profile the user just created, so no caller re-checks it. */
@@ -59,10 +67,7 @@ export function markFireflyAccountCreated(
     accountId: FireflyAccountId,
     profile: { displayName: string; avatar: string },
 ) {
-    usePreferencesState.getState().setPreference('FIREFLY_ACCOUNT_CHECKED_MAP', (prev) => ({
-        ...prev,
-        [accountId]: true,
-    }));
+    rememberFireflyAccount(accountId);
     queryClient.setQueryData<FireflyAccountCheck>(getCheckFireflyAccountQueryKey(accountId), {
         hasFireflyAccount: true,
         displayName: profile.displayName,

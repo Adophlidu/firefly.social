@@ -23,6 +23,9 @@ msgstr "Sonido activado con éxito."
 msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
 
+msgid "Pair code"
+msgstr "Código de emparejamiento"
+
 msgid "Kill Handicap"
 msgstr "Handicap de bajas"
 
@@ -466,6 +469,9 @@ msgstr "Tu frase de recuperación es como una contraseña, mantenla en secreto."
 msgid "X login expired"
 msgstr "Sesión de X caducada"
 
+msgid "Failed to load your account. Please try again."
+msgstr "No se pudo cargar tu cuenta. Inténtalo de nuevo."
+
 msgid "Open"
 msgstr "Abrir"
 
@@ -487,6 +493,9 @@ msgstr "Ha superado el número máximo de intentos. Por favor, inténtelo de nue
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "To enhance your account security and ensure you receive critical notifications."
+msgstr "Para reforzar la seguridad de tu cuenta y asegurarte de recibir las notificaciones importantes."
 
 msgid "Crypto Quotes"
 msgstr "Cotizaciones cripto"
@@ -806,9 +815,6 @@ msgstr "Apodo"
 msgid "MAX"
 msgstr "MÁX"
 
-msgid "Scan with your phone, or connect instantly via social."
-msgstr "Escanea con tu teléfono o conéctate al instante por redes sociales."
-
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "Puedes guardar las partes fallidas de las publicaciones y enviarlas más tarde desde tus Borradores."
 
@@ -1112,6 +1118,9 @@ msgstr "Función de periodo de espera de operaciones."
 
 msgid "Event Ended!"
 msgstr "¡Evento finalizado!"
+
+msgid "Google Account"
+msgstr "Cuenta de Google"
 
 msgid "Bluesky"
 msgstr "Bluesky"
@@ -1435,6 +1444,9 @@ msgstr "Datos cifrados no encontrados."
 
 msgid "New Connect"
 msgstr "Nueva Conexión"
+
+msgid "Add your Email"
+msgstr "Añade tu correo electrónico"
 
 msgid "Connected accounts"
 msgstr "Cuentas conectadas"
@@ -2126,9 +2138,6 @@ msgstr "Resultado Final"
 msgid "The contract owner has no restrictions on trading cooldown."
 msgstr "El propietario del contrato no tiene restricciones sobre el periodo de enfriamiento de negociación."
 
-msgid "Available"
-msgstr "Disponible"
-
 msgid "Event Status"
 msgstr "Estado del evento"
 
@@ -2528,6 +2537,9 @@ msgstr "Desconocido"
 msgid "Connect your wallet to view positions"
 msgstr "Conecta tu monedero para ver las posiciones"
 
+msgid "Connect more accounts"
+msgstr "Conecta más cuentas"
+
 msgid "Claimed lucky drop successfully"
 msgstr "Reclamado botín de la suerte con éxito"
 
@@ -2826,6 +2838,9 @@ msgstr "Ver resueltos"
 msgid "Live market updates are reconnecting."
 msgstr "Las actualizaciones del mercado en vivo se están reconectando."
 
+msgid "Fewer social options"
+msgstr "Menos opciones sociales"
+
 msgid "View {title}"
 msgstr "Ver {title}"
 
@@ -2936,6 +2951,9 @@ msgstr "Se perderá el contenido al abandonar esta página en modo anónimo."
 
 msgid "Perpetuals account"
 msgstr "Cuenta de perpetuos"
+
+msgid "Apple ID"
+msgstr "Apple ID"
 
 msgid "Worked"
 msgstr "Trabajó"
@@ -3478,9 +3496,6 @@ msgstr "Hándicap de barracones"
 msgid "Decrypt"
 msgstr "Descifrar"
 
-msgid "Bad login state, please try to login again."
-msgstr "Estado de inicio de sesión incorrecto, por favor vuelva a iniciar sesión."
-
 msgid "Sign to Confirm"
 msgstr "Firmar para confirmar"
 
@@ -3714,6 +3729,9 @@ msgstr "El usuario canceló la operación."
 msgid "Most Barracks"
 msgstr "Más barracones"
 
+msgid "Open Orb App"
+msgstr "Abrir la app de Orb"
+
 msgid "Sign in on mobile"
 msgstr "Iniciar sesión en el móvil"
 
@@ -3862,6 +3880,9 @@ msgstr "Silenciando..."
 
 msgid "Exchange Info"
 msgstr "Info de exchange"
+
+msgid "Set up your Profile"
+msgstr "Configura tu perfil"
 
 msgid "Reset Password"
 msgstr "Restablecer Contraseña"
@@ -4245,6 +4266,9 @@ msgstr "Ingrese el número de ganadores"
 msgid "Please enter your 2FA confirmation code"
 msgstr "Por favor, introduzca su código de confirmación 2FA"
 
+msgid "Connect your Web3 social graph or continue with your email."
+msgstr "Conecta tu grafo social Web3 o continúa con tu correo electrónico."
+
 msgid "What is this channel about?"
 msgstr "¿De qué trata este canal?"
 
@@ -4437,9 +4461,6 @@ msgstr "No se pudo responder en {0}."
 msgid "Opening 1 site preview"
 msgstr "Abriendo 1 vista previa"
 
-msgid "Your gateway to a personalized social experience."
-msgstr "Tu puerta de entrada a una experiencia social personalizada."
-
 msgid "Account or App Password"
 msgstr "Contraseña de la cuenta o de la aplicación"
 
@@ -4625,6 +4646,9 @@ msgstr "Abrió 1 vista previa"
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0} marcó tu <0>consejo</0> como me gusta"
 
+msgid "Link your existing social profiles to find friends, sync your feed, and build your decentralized identity."
+msgstr "Vincula tus perfiles sociales para encontrar amigos, sincronizar tu feed y construir tu identidad descentralizada."
+
 msgid "Wallet Balance"
 msgstr "Saldo de wallet"
 
@@ -4785,6 +4809,9 @@ msgid_plural "# Attention items"
 msgstr[0] "# Elemento de atención"
 msgstr[1] "# Elementos de atención"
 
+msgid "Open Firefly App"
+msgstr "Abrir la app de Firefly"
+
 msgid "No chart data available"
 msgstr "No hay datos disponibles para el gráfico"
 
@@ -4895,6 +4922,9 @@ msgstr "Recompensas de Firefly"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "El precio de referencia externo reportado a Hyperliquid."
+
+msgid "Add Later"
+msgstr "Añadir más tarde"
 
 msgid "Long"
 msgstr "Long"
@@ -5408,6 +5438,9 @@ msgstr "Apalancamiento máximo"
 msgid "Hide tokens with small balances"
 msgstr "Ocultar tokens con saldos pequeños"
 
+msgid "Welcome back to Firefly!"
+msgstr "¡Bienvenido de nuevo a Firefly!"
+
 msgid "Read File"
 msgstr "Leer archivo"
 
@@ -5600,6 +5633,9 @@ msgstr "Seguir de vuelta"
 
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
+
+msgid "Failed to connect on {name}"
+msgstr "No se pudo conectar con {name}"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "Esta cartera ha sido marcada como comprometida. Por favor, no confíes ni interactúes con ella. Evita realizar cualquier transacción o compartir información sensible. ¡Mantente a salvo!"
@@ -6499,6 +6535,9 @@ msgstr "Ambos equipos marcan - 2.ª parte"
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Orden ejecutada: {side} {amount} {coin} @ ${averagePrice}"
 
+msgid "Open the app to access your account"
+msgstr "Abre la app para acceder a tu cuenta"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "Si tienes varias cuentas de Firefly creadas con distintos inicios de sesión sociales, eliminar esta cuenta te ayudará a consolidar tus cuentas sociales en una sola. Sin embargo, si intentas acceder a otra cartera de Firefly vinculada a otra cuenta social, considera cambiar de cuenta en lugar de eliminarla."
 
@@ -6996,6 +7035,9 @@ msgstr "No se pudo encontrar el evento."
 msgid "Non-honeypot related address."
 msgstr "Dirección no relacionada con honeypot."
 
+msgid "Choose an avatar and nickname to represent you across the Firefly social network."
+msgstr "Elige un avatar y un apodo que te representen en la red social Firefly."
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{direction}: {0} at {1}"
@@ -7118,6 +7160,9 @@ msgstr "No se pudo bloquear a @{0} en {sourceName}."
 msgid "GIFs"
 msgstr "GIFs"
 
+msgid "More social options"
+msgstr "Más opciones sociales"
+
 msgid "Hide assets < 1 USD"
 msgstr "Ocultar activos < 1 USD"
 
@@ -7226,9 +7271,6 @@ msgstr "Grupos"
 
 msgid "Would you like to restore it?"
 msgstr "¿Desea restaurarlo?"
-
-msgid "Create your Firefly profile"
-msgstr "Crea tu perfil de Firefly"
 
 msgid "Collect Price"
 msgstr "Precio de coleccionar"

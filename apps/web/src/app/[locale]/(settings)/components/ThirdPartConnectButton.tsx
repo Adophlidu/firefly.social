@@ -1,44 +1,22 @@
 'use client';
 
 import type { ThirdPartySource } from '@dimensiondev/enums';
-import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
-import { signIn } from 'next-auth/react';
 
-import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
-import { getTelegramLoginUrl } from '#/providers/firefly/auth/getTelegramLoginUrl.js';
+import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 
 interface Props {
-    source: ThirdPartySource | Source.Email;
+    source: ThirdPartySource;
 }
 
 export function ThirdPartConnectButton({ source }: Props) {
-    const [{ loading }, handleConnect] = useAsyncFn(async (source: ThirdPartySource | Source.Email) => {
+    const [{ loading }, handleConnect] = useAsyncFn(async (source: ThirdPartySource) => {
         try {
-            switch (source) {
-                case Source.Telegram:
-                    const url = await getTelegramLoginUrl();
-                    if (!url) return;
-                    location.href = url;
-                    break;
-                case Source.Apple:
-                case Source.Google:
-                    await signIn(resolveSourceInUrl(source));
-                    break;
-                case Source.Email:
-                    await openAndWaitForCloseLoginModal({
-                        source: Source.Email,
-                    });
-                    break;
-                default:
-                    safeUnreachable(source);
-            }
+            await startThirdPartyAuth(source);
         } catch (error) {
             enqueueMessageFromError(error, <Trans>Failed to connect on {source}</Trans>);
             throw error;

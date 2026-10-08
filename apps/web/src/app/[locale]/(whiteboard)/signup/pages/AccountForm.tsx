@@ -15,7 +15,6 @@ import { useCallback, useMemo, useState } from 'react';
 import { type AvatarConfig, AvatarSelector } from '#/app/[locale]/(whiteboard)/components/Signup/AvatarSelector.js';
 import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
 import { LoadingBar } from '#/app/[locale]/(whiteboard)/components/Signup/LoadingBar.js';
-import { LoggedInSources } from '#/app/[locale]/(whiteboard)/components/Signup/LoggedInSources.js';
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
 import type { CreatedProfile } from '#/app/[locale]/(whiteboard)/signup/hooks/useSignupFlow.js';
@@ -29,7 +28,8 @@ import { autoCreateLensAccount } from '#/services/account.js';
 import { uploadToS3 } from '#/services/uploadToS3.js';
 
 interface AccountFormProps {
-    onBack: () => void;
+    /** undefined when there is no earlier check step to go back to: the profile is mandatory */
+    onBack?: () => void;
     onCompleted: (profile: CreatedProfile) => void;
 }
 
@@ -115,7 +115,6 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
     }, [avatar, nickname, onCompleted]);
 
     const nicknameError = useMemo(() => checkNickname(nickname), [nickname]);
-    const isValidNickname = !!nickname && !nicknameError;
     const canGoNext =
         !!trimify(nickname) && (avatar.type === 'custom' ? !!avatar.file : !!avatar.url) && !nicknameError;
 
@@ -129,18 +128,22 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                 ) : (
                     <div className="no-scrollbar flex h-full flex-col justify-between overflow-y-auto p-3 pt-0 md:p-12 md:pt-0">
                         <div className="w-full">
-                            <div className="sticky top-0 z-1 flex items-center gap-4 bg-white pt-3 md:pt-12">
-                                <motion.button whileTap={{ scale: 0.8 }} onClick={onBack}>
-                                    <ShadowLeftArrow width={24} height={24} />
-                                </motion.button>
-                                <LoggedInSources />
+                            <div className="sticky top-0 z-1 flex h-9 items-center bg-white pt-3 md:h-[72px] md:pt-12">
+                                {onBack ? (
+                                    <motion.button whileTap={{ scale: 0.8 }} onClick={onBack} aria-label="Back">
+                                        <ShadowLeftArrow width={24} height={24} />
+                                    </motion.button>
+                                ) : null}
                             </div>
                             <div className="mt-6 text-center">
                                 <h1 className="text-2xl font-semibold text-[#171717]">
-                                    <Trans>Create your Firefly profile</Trans>
+                                    <Trans>Set up your Profile</Trans>
                                 </h1>
-                                <p className="mt-2 text-sm font-medium text-[#6b6b6b]">
-                                    <Trans>Your gateway to a personalized social experience.</Trans>
+                                <p className="mt-2 px-6 text-sm font-medium text-[#6b6b6b]">
+                                    <Trans>
+                                        Choose an avatar and nickname to represent you across the Firefly social
+                                        network.
+                                    </Trans>
                                 </p>
                             </div>
                             <AvatarSelector
@@ -149,7 +152,7 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                                 profiles={availableProfiles}
                                 onChange={onAvatarChange}
                             />
-                            <div className="mt-6">
+                            <div className="mx-auto mt-6 w-full max-w-72">
                                 <label htmlFor="firefly-nickname" className="text-sm font-medium text-[#171717]">
                                     <Trans>Nickname</Trans>
                                 </label>
@@ -158,7 +161,7 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                                     id="firefly-nickname"
                                     value={nickname}
                                     className={classNames(
-                                        'mt-2 h-12 w-full rounded-lg border border-transparent text-center text-[#171717] outline-0 focus:outline-0 focus:ring-0',
+                                        'mt-2 h-12 w-full rounded-lg border border-transparent px-3 text-[#171717] outline-0 focus:outline-0 focus:ring-0',
                                         !nickname ? 'focus:border-danger' : 'focus:border-highlight',
                                     )}
                                     style={{
@@ -170,14 +173,7 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                                     autoComplete="off"
                                     spellCheck="false"
                                 />
-                                <p
-                                    className={classNames(
-                                        'mt-2 h-4 text-center text-xs font-medium',
-                                        isValidNickname ? 'text-success' : 'text-danger',
-                                    )}
-                                >
-                                    {isValidNickname ? <Trans>Available</Trans> : nicknameError}
-                                </p>
+                                <p className="mt-2 h-4 text-xs font-medium text-danger">{nicknameError}</p>
                             </div>
                         </div>
                         <div className="mt-2 w-full text-center md:mt-0">

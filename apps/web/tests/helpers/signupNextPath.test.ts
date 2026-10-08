@@ -1,3 +1,4 @@
+import { SignupStep } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
 import { buildSignupPath, resolveSignupNextPath } from '#/helpers/signupNextPath.js';
@@ -30,6 +31,13 @@ describe('buildSignupPath', () => {
         expect(buildSignupPath('/following/posts?source=lens')).toBe(
             '/signup?next=%2Ffollowing%2Fposts%3Fsource%3Dlens',
         );
+    });
+
+    test('opens a given step, before next so the step reads first', () => {
+        expect(buildSignupPath('/posts', SignupStep.LoginSocialPlatform)).toBe(
+            '/signup?step=login_social_platform&next=%2Fposts',
+        );
+        expect(buildSignupPath(undefined, SignupStep.LoginSocialPlatform)).toBe('/signup?step=login_social_platform');
     });
 
     test('falls back to a bare /signup for an invalid next', () => {

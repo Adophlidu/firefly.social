@@ -1,6 +1,7 @@
-import { PageRoute } from '@dimensiondev/enums';
+import { PageRoute, type SignupStep } from '@dimensiondev/enums';
 
 export const SIGNUP_NEXT_PARAM = 'next';
+export const SIGNUP_STEP_PARAM = 'step';
 
 /**
  * The page to return to after signing up, from a `?next=` value. Only a same-origin path is
@@ -21,9 +22,14 @@ export function resolveSignupNextPath(value: string | null | undefined): string 
     return value;
 }
 
-/** `/signup`, carrying the page to return to when there is a valid one. */
-export function buildSignupPath(next?: string | null) {
+/**
+ * `/signup`, carrying the page to return to when there is a valid one, and the step to open
+ * when the caller wants to skip the welcome screen.
+ */
+export function buildSignupPath(next?: string | null, step?: SignupStep) {
+    const params: string[] = [];
+    if (step) params.push(`${SIGNUP_STEP_PARAM}=${step}`);
     const resolved = resolveSignupNextPath(next);
-    if (!resolved) return PageRoute.Signup;
-    return `${PageRoute.Signup}?${SIGNUP_NEXT_PARAM}=${encodeURIComponent(resolved)}`;
+    if (resolved) params.push(`${SIGNUP_NEXT_PARAM}=${encodeURIComponent(resolved)}`);
+    return params.length ? `${PageRoute.Signup}?${params.join('&')}` : PageRoute.Signup;
 }

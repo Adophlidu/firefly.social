@@ -10,7 +10,7 @@ import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { useSearchParams } from 'next/navigation.js';
-import { Suspense, useMemo } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
 
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
@@ -25,6 +25,7 @@ import { isSameSession } from '#/helpers/isSameSession.js';
 import { ThirdPartySession } from '#/providers/third-party/Session.js';
 import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { resolveSignupReturnPath } from '#/services/resolveSignupReturnPath.js';
 import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 import { DeviceType } from '#/types/device.js';
 
@@ -41,8 +42,13 @@ function TelegramLoginPage() {
         };
     }, [token]);
 
+    // the effect can run twice (StrictMode, a remount); log in once per token
+    const startedFor = useRef<string | null>(null);
+
     useAsync(async () => {
         if (os !== 'web' || !token) return;
+        if (startedFor.current === token) return;
+        startedFor.current = token;
 
         try {
             const session = new ThirdPartySession(
@@ -74,7 +80,7 @@ function TelegramLoginPage() {
             );
 
             if (!result) {
-                router.replace('/');
+                router.replace(resolveSignupReturnPath());
                 return;
             }
 
@@ -82,18 +88,21 @@ function TelegramLoginPage() {
 
             await delay(1000);
 
-            router.replace('/');
+            router.replace(resolveSignupReturnPath());
         } catch (error) {
             if (AbortError.is(error)) return;
             if (error instanceof ForbiddenError) {
                 enqueueForbiddenMessage();
+                router.replace(resolveSignupReturnPath());
                 return;
             }
             if (error instanceof FireflyAlreadyBoundError) {
                 enqueueWarningMessage(<Trans>This Telegram account is already linked</Trans>);
+                router.replace(resolveSignupReturnPath());
                 return;
             }
             enqueueMessageFromError(error, <Trans>Oops... Something went wrong. Please try again</Trans>);
+            router.replace(resolveSignupReturnPath());
             throw error;
         }
     }, [os, router, token]);

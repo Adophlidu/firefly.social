@@ -10,11 +10,9 @@ import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch, useRouter } from '@tanstack/react-router';
-import { signIn } from 'next-auth/react';
 import { useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 
@@ -32,9 +30,9 @@ import { CurrentProfilesCard } from '#/modals/LoginModal/CurrentProfilesCard.js'
 import { FireflyAccount } from '#/modals/LoginModal/FireflyAccount.js';
 import { LensCurrentProfilesCard } from '#/modals/LoginModal/LensCurrentProfilesCard.js';
 import type { LoginModalOpenProps } from '#/modals/LoginModal/refs.js';
-import { getTelegramLoginUrl } from '#/providers/firefly/auth/getTelegramLoginUrl.js';
 import { formatThirdPartyProfileName } from '#/providers/lens/formatThirdPartyProfileName.js';
 import { captureMobileQrLoginClickEvent } from '#/providers/telemetry/captureSyncTokenEvent.js';
+import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 
 function FireflyAccountLoadingSkeleton() {
     return (
@@ -93,22 +91,7 @@ export function MainView() {
     const [{ loading }, onAuthClick] = useAsyncFn(async (source: ThirdPartySource) => {
         try {
             setSelectedSource(source);
-
-            switch (source) {
-                case Source.Telegram:
-                    const url = await getTelegramLoginUrl();
-                    if (!url) return;
-                    location.href = url;
-                    break;
-                case Source.Apple:
-                case Source.Google:
-                    await signIn(resolveSourceInUrl(source));
-                    break;
-                case Source.Email:
-                    break;
-                default:
-                    safeUnreachable(source);
-            }
+            await startThirdPartyAuth(source);
         } finally {
             setSelectedSource(undefined);
         }

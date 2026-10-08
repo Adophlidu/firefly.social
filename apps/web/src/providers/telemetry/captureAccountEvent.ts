@@ -27,6 +27,26 @@ const resolveLoginEventId = createLookupTableResolver<LoginSource, EventId>(
     },
 );
 
+/**
+ * FW-8177 sign-in funnel: one event per channel, fired on login success and
+ * on bind-after-login success alike (both go through addAccount).
+ */
+export const resolveSignInEventId = createLookupTableResolver<LoginSource, EventId>(
+    {
+        [Source.Farcaster]: EventId.SIGN_IN_FAR_SUCCESS,
+        [Source.Lens]: EventId.SIGN_IN_LENS_SUCCESS,
+        [Source.Twitter]: EventId.SIGN_IN_X_SUCCESS,
+        [Source.Bsky]: EventId.SIGN_IN_BSKY_SUCCESS,
+        [Source.Google]: EventId.SIGN_IN_GOOGLE_SUCCESS,
+        [Source.Apple]: EventId.SIGN_IN_APPLE_SUCCESS,
+        [Source.Telegram]: EventId.SIGN_IN_TG_SUCCESS,
+        [Source.Email]: EventId.SIGN_IN_EMAIL_SUCCESS,
+    },
+    (source) => {
+        throw new UnreachableError('source', source);
+    },
+);
+
 const resolveLogoutEventId = createLookupTableResolver<LoginSource, EventId>(
     {
         [Source.Farcaster]: EventId.FARCASTER_LOG_OUT_SUCCESS,
@@ -156,11 +176,17 @@ export function captureAccountCreateSuccessEvent(account: Account) {
 
 export async function captureAccountLoginEvent(account: Account, extraParams?: Record<string, string>) {
     return runInSafeAsync(async () => {
-        const source = account.profile.source;
-        return TelemetryProvider.captureEvent(resolveLoginEventId(source), {
+        // third-party accounts carry a dummy social `source`; `profileSource` is the channel
+        const source = account.profile.profileSource;
+        if (source === Source.Firefly || source === Source.FireflyLens) throw new NotAllowedError();
+        await TelemetryProvider.captureEvent(resolveLoginEventId(source), {
             ...getAccountEventParameters(account),
             ...extraParams,
         });
+        // accounts pulled in by a token sync were not signed in by the user;
+        // an Orb sign-in is reported as signin_orb_app_success by the Orb flow
+        if (account.origin === 'sync' || account.origin === 'orb') return;
+        return TelemetryProvider.captureEvent(resolveSignInEventId(source), {});
     });
 }
 

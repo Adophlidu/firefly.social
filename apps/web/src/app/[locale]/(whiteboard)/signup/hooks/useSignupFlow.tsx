@@ -2,34 +2,62 @@
 
 import { useRouter } from '@bprogress/next';
 import { PageRoute, SignupStep } from '@dimensiondev/enums';
-import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { useSearchParams } from 'next/navigation.js';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { playSignupAudio, preloadSignupAudio } from '#/app/[locale]/(whiteboard)/signup/pages/audio.js';
+import { queryClient } from '#/configs/queryClient.js';
 import { enqueueErrorMessage, enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getAllAccounts } from '#/helpers/getAllProfiles.js';
 import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import {
+    hasEmailConnection,
+    resolveNextSignupStep,
+    resolveSignupLanding,
+    type SignupLanding,
+} from '#/helpers/resolveNextSignupStep.js';
+import { SIGNUP_STEP_PARAM } from '#/helpers/signupNextPath.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { logger } from '#/libs/Logger.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
 import { resumeFireflySession } from '#/services/account.js';
 import {
-    fetchFireflyAccountCheck,
     type FireflyAccountId,
     markFireflyAccountCreated,
+    recordFireflyAccountCheck,
 } from '#/services/checkFireflyAccount.js';
 import { waitForMetricsSynced } from '#/services/waitForMetricsSynced.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
-
-const STEP_PARAM = 'step';
+import { useSignupFlowStore } from '#/store/useSignupFlowStore.js';
 
 export interface CreatedProfile {
     nickname: string;
     avatar: string;
 }
+
+/** What the Success step celebrates: a new identity, or a returning user who completed a check. */
+export interface SignupOutcome {
+    kind: Exclude<SignupLanding, 'redirect'>;
+    profile: CreatedProfile;
+}
+
+/** steps that only make sense with a Firefly session: the post-login checks and the profile form */
+const SIGNED_IN_STEPS = new Set<SignupStep>([
+    SignupStep.AddEmail,
+    SignupStep.ConnectAccounts,
+    SignupStep.CreateAccountForm,
+]);
+/** steps where a Firefly session appearing means "the visitor just signed in" */
+const ENTRY_STEPS = new Set<SignupStep>([SignupStep.Welcome, SignupStep.LoginSocialPlatform]);
+/** the skippable checks; being shown once is what counts, whether completed or skipped */
+const OPTIONAL_STEPS = new Set<SignupStep>([SignupStep.AddEmail, SignupStep.ConnectAccounts]);
 
 function parseStep(value: string | null): SignupStep {
     return value && (Object.values(SignupStep) as string[]).includes(value)
@@ -39,7 +67,7 @@ function parseStep(value: string | null): SignupStep {
 
 function writeStep(step: SignupStep) {
     const url = new URL(location.href);
-    url.searchParams.set(STEP_PARAM, step);
+    url.searchParams.set(SIGNUP_STEP_PARAM, step);
     // The native History API is what Next.js syncs useSearchParams with; unlike router.replace
     // it does not fetch the page again for a step change, and replace keeps the wizard out of
     // the browser history: the in-page arrows are the way back.
@@ -59,11 +87,26 @@ function hasNewLogin(before: AccountsSnapshot, after: AccountsSnapshot) {
     return after.fireflyAccountId !== before.fireflyAccountId || after.count > before.count;
 }
 
+async function fetchConnections() {
+    const data = await queryClient.fetchQuery({ ...queryMyAllConnections, staleTime: 0, retry: 2 });
+    return data.__origin__;
+}
+
+/**
+ * `isNew` stays on the session for its lifetime, so an account that already went through the
+ * profile form (recorded in the checked map) is a returning one whatever the payload says.
+ */
+function isNewAccount(session: FireflySession, accountId: string) {
+    if (!session.payload?.isNew) return false;
+    return !usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP[accountId];
+}
+
 /**
  * Owns the /signup wizard: the step (read from `?step=`, guarded so a step the visitor is not
- * ready for falls back), the profile created on the form, and the one place that decides where
- * a signed-in visitor goes, whether the session was there on page load, came out of a login
- * modal, or was resumed by the Next button.
+ * ready for falls back), the post-login checks of FW-8177 (email, social accounts, profile, in
+ * `resolveNextSignupStep`), and the one place that decides where a signed-in visitor goes,
+ * whether the session was there on page load, came back from an OAuth redirect, or came out
+ * of a login modal.
  */
 export function useSignupFlow() {
     const router = useRouter();
@@ -72,18 +115,19 @@ export function useSignupFlow() {
     const fireflyAccountId = currentProfileSession?.profileId;
     const hasFireflySession = !!fireflyAccountId;
 
-    const [createdProfile, setCreatedProfile] = useState<CreatedProfile | null>(null);
-    const [settling, setSettling] = useState(false);
+    const [outcome, setOutcome] = useState<SignupOutcome | null>(null);
+    const [resolving, setResolving] = useState(false);
+    const [resolveError, setResolveError] = useState(false);
     const [leaving, setLeaving] = useState(false);
     const leavingRef = useRef(false);
     const loginInFlight = useRef(false);
-    const settleTask = useRef<Promise<boolean> | null>(null);
+    const resolveTask = useRef<Promise<void> | null>(null);
 
-    const requestedStep = parseStep(searchParams.get(STEP_PARAM));
+    const requestedStep = parseStep(searchParams.get(SIGNUP_STEP_PARAM));
     const step =
-        requestedStep === SignupStep.CreateAccountForm && !hasFireflySession
+        SIGNED_IN_STEPS.has(requestedStep) && !hasFireflySession
             ? SignupStep.LoginSocialPlatform
-            : requestedStep === SignupStep.Success && !createdProfile
+            : requestedStep === SignupStep.Success && !outcome
               ? hasFireflySession
                   ? SignupStep.LoginSocialPlatform
                   : SignupStep.Welcome
@@ -101,47 +145,91 @@ export function useSignupFlow() {
         if (next === SignupStep.CreateAccountForm) preloadSignupAudio();
     }, []);
 
+    // A check counts as shown the moment it opens; the profile form only once it is submitted,
+    // so a reload in the middle of it comes back to the form instead of skipping it.
+    const enter = useCallback(
+        (next: SignupStep) => {
+            if (OPTIONAL_STEPS.has(next)) useSignupFlowStore.getState().markShown(next);
+            goTo(next);
+        },
+        [goTo],
+    );
+
     const leave = useCallback(() => {
         if (leavingRef.current) return;
         leavingRef.current = true;
         setLeaving(true);
+        useSignupFlowStore.getState().reset();
         router.replace(getSignupRedirectPath());
     }, [router]);
 
-    // Wait for the post-login metrics sync, then answer whether the Firefly account behind the
-    // current session has finished signup. Concurrent callers share one run.
-    const settle = useCallback(() => {
-        if (!settleTask.current) {
-            settleTask.current = (async () => {
-                setSettling(true);
+    // The post-login checks: wait for the metrics sync, read the account's connections and move
+    // to the first check it still needs, or settle the landing. Concurrent callers share one run.
+    const resolve = useCallback(() => {
+        if (!resolveTask.current) {
+            resolveTask.current = (async () => {
+                setResolving(true);
+                setResolveError(false);
                 try {
                     await waitForMetricsSynced();
-                    const accountId = useFireflyProfileStore.getState().currentProfileSession?.profileId;
-                    const check = await fetchFireflyAccountCheck(accountId);
-                    return check.hasFireflyAccount;
+                    const session = useFireflyProfileStore.getState().currentProfileSession as FireflySession | null;
+                    const accountId = session?.profileId;
+                    // signed out while waiting: there is nothing to check
+                    if (!session || !accountId) return;
+
+                    const flow = useSignupFlowStore.getState();
+                    flow.start(accountId, isNewAccount(session, accountId));
+                    const connections = await fetchConnections();
+                    const check = recordFireflyAccountCheck(accountId, connections.account);
+                    const next = resolveNextSignupStep(connections, useSignupFlowStore.getState());
+                    if (next !== SignupStep.Success) {
+                        enter(next);
+                        return;
+                    }
+
+                    const landing = resolveSignupLanding(useSignupFlowStore.getState());
+                    if (landing === 'redirect') {
+                        leave();
+                        return;
+                    }
+                    setOutcome({
+                        kind: landing,
+                        profile: { nickname: check.displayName ?? '', avatar: check.avatar ?? '' },
+                    });
+                } catch (error) {
+                    setResolveError(true);
+                    enqueueMessageFromError(error, <Trans>Failed to load your account. Please try again.</Trans>);
                 } finally {
-                    settleTask.current = null;
-                    setSettling(false);
+                    resolveTask.current = null;
+                    setResolving(false);
                 }
             })();
         }
-        return settleTask.current;
-    }, []);
+        return resolveTask.current;
+    }, [enter, leave]);
 
-    // A login just produced a session: an existing account goes to the feed, a new one to the form.
-    const finishLogin = useCallback(async () => {
+    // Social sessions can exist without a Firefly session (a login modal that stopped short):
+    // resume one from the first of them so the checks have an account to read.
+    const ensureFireflySession = useCallback(async () => {
+        if (useFireflyProfileStore.getState().currentProfileSession) return true;
+        const account = first(getAllAccounts());
+        if (!account) return false;
         try {
-            if (await settle()) leave();
-            else goTo(SignupStep.CreateAccountForm);
-        } catch (error) {
-            enqueueMessageFromError(error, <Trans>Failed to resume Firefly session. Please try again.</Trans>);
+            await resumeFireflySession(account);
+            return true;
+        } catch {
+            enqueueErrorMessage(<Trans>Failed to resume Firefly session. Please try again.</Trans>);
+            return false;
         }
-    }, [settle, leave, goTo]);
+    }, []);
 
     /**
      * Run a login modal to completion. `openModal` resolves when the modal closes; only a close
-     * that added a session continues into the flow, a dismissed modal changes nothing.
+     * that added a session continues into the checks, a dismissed modal changes nothing. A
+     * login that leaves the page (Google, Apple, Telegram) never resolves: the page reload
+     * brings the session back through the effect below.
      */
+    const resolvedFor = useRef<FireflyAccountId | null>(null);
     const signInWith = useCallback(
         async (openModal: () => Promise<unknown>) => {
             if (leavingRef.current || loginInFlight.current) return;
@@ -149,84 +237,96 @@ export function useSignupFlow() {
             const before = snapshotAccounts();
             try {
                 await openModal();
+                if (!hasNewLogin(before, snapshotAccounts())) return;
+                if (!(await ensureFireflySession())) return;
+                // claimed before the modal guard lifts, so the effect below does not run the checks a second time
+                resolvedFor.current = useFireflyProfileStore.getState().currentProfileSession?.profileId ?? null;
             } catch (error) {
                 logger.warn('[signup] login modal aborted', error);
                 return;
             } finally {
                 loginInFlight.current = false;
             }
-            if (!hasNewLogin(before, snapshotAccounts())) return;
-            await finishLogin();
+            await resolve();
         },
-        [finishLogin],
+        [ensureFireflySession, resolve],
     );
 
-    const [{ loading: advancing }, next] = useAsyncFn(async () => {
-        if (leavingRef.current) return;
-        if (!useFireflyProfileStore.getState().currentProfileSession) {
-            // social accounts without a Firefly session: resume one from the first of them
-            const account = first(getAllAccounts());
-            if (!account) {
-                enqueueErrorMessage(<Trans>Bad login state, please try to login again.</Trans>);
-                return;
-            }
-            loginInFlight.current = true;
-            try {
-                await resumeFireflySession(account);
-            } catch {
-                enqueueErrorMessage(<Trans>Failed to resume Firefly session. Please try again.</Trans>);
-                return;
-            } finally {
-                loginInFlight.current = false;
-            }
-        }
-        await finishLogin();
-    }, [finishLogin]);
+    // A session present on an entry step (page load, an OAuth redirect coming back, an inline QR
+    // login) is the "just signed in" signal: run the checks once per account. A modal in flight
+    // owns its own session and hands over through signInWith.
+    useEffect(() => {
+        if (!fireflyAccountId) return;
+        router.prefetch(PageRoute.FollowingPosts);
+        if (!ENTRY_STEPS.has(step)) return;
+        if (loginInFlight.current || resolvedFor.current === fireflyAccountId) return;
+        resolvedFor.current = fireflyAccountId;
+        void resolve();
+    }, [fireflyAccountId, step, router, resolve]);
+
+    /** Leave the current check, done or skipped, and move to whatever the account still needs. */
+    const advance = useCallback(async () => {
+        useSignupFlowStore.getState().markShown(step);
+        await resolve();
+    }, [step, resolve]);
 
     const completeProfile = useCallback((profile: CreatedProfile) => {
         const accountId = useFireflyProfileStore.getState().currentProfileSession?.profileId;
         if (accountId) markFireflyAccountCreated(accountId, { displayName: profile.nickname, avatar: profile.avatar });
-        setCreatedProfile(profile);
+        const flow = useSignupFlowStore.getState();
+        flow.markShown(SignupStep.CreateAccountForm);
+        // a submitted form is a completed check, so a returning user is welcomed back
+        const landing = resolveSignupLanding(useSignupFlowStore.getState());
+        setOutcome({ kind: landing === 'welcome_back' ? 'welcome_back' : 'identity_active', profile });
     }, []);
 
-    // The success step needs the created profile committed before its guard sees the URL change.
+    // The success step needs its outcome committed before its guard sees the URL change.
     useEffect(() => {
-        if (!createdProfile) return;
+        if (!outcome) return;
         goTo(SignupStep.Success);
         delay(500).then(() => playSignupAudio());
-    }, [createdProfile, goTo]);
+    }, [outcome, goTo]);
 
-    // A session that is already here (page load, or a login that reloaded the page) leaves
-    // when its account exists and otherwise stays put; only a login event enters the form.
-    // A modal in flight owns its own session, so it is left to signInWith / next.
-    const settledFor = useRef<FireflyAccountId | null>(null);
-    useEffect(() => {
-        if (!fireflyAccountId) return;
-        router.prefetch(PageRoute.FollowingPosts);
-        if (loginInFlight.current || settledFor.current === fireflyAccountId) return;
-        settledFor.current = fireflyAccountId;
-        settle()
-            .then((created) => {
-                if (created) leave();
-            })
-            .catch((error) => {
-                logger.warn('[signup] account check failed', error);
-            });
-    }, [fireflyAccountId, router, settle, leave]);
+    // The check step shown right before the current one, if any. The email check has nothing
+    // to go back to once an email is bound. sessionStorage is client-only: the server renders
+    // no Back button.
+    const shown = useSignupFlowStore.use.shown();
+    const mounted = useMounted();
+    const { data: connections } = useAllConnections();
+    const previousStep = useMemo(() => {
+        if (!mounted) return null;
+        const index = shown.indexOf(step);
+        const before = index === -1 ? shown : shown.slice(0, index);
+        const emailBound = !!connections && hasEmailConnection(connections.__origin__);
+        return before.filter((x) => !(emailBound && x === SignupStep.AddEmail)).at(-1) ?? null;
+    }, [mounted, shown, step, connections]);
+
+    const goBack = useCallback(() => {
+        if (!previousStep) return;
+        useSignupFlowStore.getState().backTo(previousStep);
+        enter(previousStep);
+    }, [previousStep, enter]);
 
     return {
         step,
-        goTo,
         hasFireflySession,
-        createdProfile,
+        outcome,
         /** the page is deciding where a signed-in visitor goes, or already navigating away */
-        busy: settling || advancing || leaving,
+        busy: resolving || leaving,
         leaving,
+        /** the last run of the checks failed; `retry` runs it again */
+        resolveError,
+        retry: resolve,
+        /** null when there is no earlier check step to go back to */
+        previousStep,
+        goTo,
+        goBack,
+        advance,
         signInWith,
-        next,
         completeProfile,
         leave,
     };
 }
 
 export type SignupFlow = ReturnType<typeof useSignupFlow>;
+export type SignInWith = SignupFlow['signInWith'];

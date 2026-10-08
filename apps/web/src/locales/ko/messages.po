@@ -22,6 +22,9 @@ msgstr "숨김 해제되었습니다."
 msgid "Copy to clipboard"
 msgstr "클립보드에 복사"
 
+msgid "Pair code"
+msgstr "페어링 코드"
+
 msgid "Kill Handicap"
 msgstr "킬 핸디캡"
 
@@ -463,6 +466,9 @@ msgstr "복구 구문은 비밀번호와 같습니다. 반드시 비밀로 유�
 msgid "X login expired"
 msgstr "X 로그인 만료됨"
 
+msgid "Failed to load your account. Please try again."
+msgstr "계정을 불러오지 못했습니다. 다시 시도해 주세요."
+
 msgid "Open"
 msgstr "열기"
 
@@ -484,6 +490,9 @@ msgstr "최대 시도 횟수를 초과했습니다. 나중에 다시 시도해 �
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "To enhance your account security and ensure you receive critical notifications."
+msgstr "계정 보안을 강화하고 중요한 알림을 놓치지 않도록 하기 위해서입니다."
 
 msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
@@ -800,9 +809,6 @@ msgstr "닉네임"
 msgid "MAX"
 msgstr "최대"
 
-msgid "Scan with your phone, or connect instantly via social."
-msgstr "휴대폰으로 스캔하거나 소셜 계정으로 즉시 연결하세요."
-
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "게시에 실패한 부분을 저장하고 나중에 임시 보관함에서 발송할 수 있습니다."
 
@@ -1104,6 +1110,9 @@ msgstr "거래 쿨다운 기능."
 
 msgid "Event Ended!"
 msgstr "이벤트가 종료되었습니다!"
+
+msgid "Google Account"
+msgstr "Google 계정"
 
 msgid "Bluesky"
 msgstr "Bluesky"
@@ -1426,6 +1435,9 @@ msgstr "암호화된 데이터를 찾을 수 없습니다."
 
 msgid "New Connect"
 msgstr "새 연결"
+
+msgid "Add your Email"
+msgstr "이메일 추가"
 
 msgid "Connected accounts"
 msgstr "연결된 계정"
@@ -2115,9 +2127,6 @@ msgstr "최종 결과"
 msgid "The contract owner has no restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 없습니다."
 
-msgid "Available"
-msgstr "사용 가능"
-
 msgid "Event Status"
 msgstr "이벤트 상태"
 
@@ -2513,6 +2522,9 @@ msgstr "알 수 없음"
 msgid "Connect your wallet to view positions"
 msgstr "포지션을 보려면 지갑을 연결하세요"
 
+msgid "Connect more accounts"
+msgstr "더 많은 계정 연결"
+
 msgid "Claimed lucky drop successfully"
 msgstr "럭키 드롭을 성공적으로 수령했습니다"
 
@@ -2811,6 +2823,9 @@ msgstr "결산된 항목 보기"
 msgid "Live market updates are reconnecting."
 msgstr "실시간 시세 업데이트를 다시 연결하는 중입니다."
 
+msgid "Fewer social options"
+msgstr "소셜 옵션 접기"
+
 msgid "View {title}"
 msgstr "{title} 보기"
 
@@ -2920,6 +2935,9 @@ msgstr "익명 모드에서 이 페이지를 떠나면 콘텐츠가 사라집니
 
 msgid "Perpetuals account"
 msgstr "무기한 계약 계정"
+
+msgid "Apple ID"
+msgstr "Apple ID"
 
 msgid "Worked"
 msgstr "작업함"
@@ -3456,9 +3474,6 @@ msgstr "막사 핸디캡"
 msgid "Decrypt"
 msgstr "복호화"
 
-msgid "Bad login state, please try to login again."
-msgstr "로그인 상태가 올바르지 않습니다. 다시 로그인해 주세요."
-
 msgid "Sign to Confirm"
 msgstr "서명하여 확인"
 
@@ -3690,6 +3705,9 @@ msgstr "사용자가 작업을 취소했습니다."
 msgid "Most Barracks"
 msgstr "최다 막사"
 
+msgid "Open Orb App"
+msgstr "Orb 앱 열기"
+
 msgid "Sign in on mobile"
 msgstr "모바일에서 로그인"
 
@@ -3838,6 +3856,9 @@ msgstr "숨기는 중..."
 
 msgid "Exchange Info"
 msgstr "거래소 정보"
+
+msgid "Set up your Profile"
+msgstr "프로필 설정"
 
 msgid "Reset Password"
 msgstr "비밀번호 재설정"
@@ -4218,6 +4239,9 @@ msgstr "수령자 수 입력"
 msgid "Please enter your 2FA confirmation code"
 msgstr "2FA 확인 코드를 입력하세요"
 
+msgid "Connect your Web3 social graph or continue with your email."
+msgstr "Web3 소셜 그래프를 연결하거나 이메일로 계속하세요."
+
 msgid "What is this channel about?"
 msgstr "이 채널은 어떤 곳인가요?"
 
@@ -4408,9 +4432,6 @@ msgstr "{0}에 답글에 실패했습니다."
 msgid "Opening 1 site preview"
 msgstr "사이트 미리보기 1개 여는 중"
 
-msgid "Your gateway to a personalized social experience."
-msgstr "개인화된 소셜 경험으로 가는 관문입니다."
-
 msgid "Account or App Password"
 msgstr "계정 또는 앱 비밀번호"
 
@@ -4596,6 +4617,9 @@ msgstr "사이트 미리보기 1개를 염"
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0}님이 회원님의 <0>팁</0>에 좋아요를 눌렀습니다"
 
+msgid "Link your existing social profiles to find friends, sync your feed, and build your decentralized identity."
+msgstr "기존 소셜 프로필을 연결해 친구를 찾고, 피드를 동기화하고, 탈중앙화 아이덴티티를 만들어 보세요."
+
 msgid "Wallet Balance"
 msgstr "지갑 잔액"
 
@@ -4754,6 +4778,9 @@ msgid "# Attention item"
 msgid_plural "# Attention items"
 msgstr[0] "# 주의 항목"
 
+msgid "Open Firefly App"
+msgstr "Firefly 앱 열기"
+
 msgid "No chart data available"
 msgstr "사용 가능한 차트 데이터가 없습니다"
 
@@ -4863,6 +4890,9 @@ msgstr "Firefly 리워드"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquid에 보고되는 외부 참조 가격입니다."
+
+msgid "Add Later"
+msgstr "나중에 추가"
 
 msgid "Long"
 msgstr "롱"
@@ -5373,6 +5403,9 @@ msgstr "최대 레버리지"
 msgid "Hide tokens with small balances"
 msgstr "소액 잔액 토큰 숨기기"
 
+msgid "Welcome back to Firefly!"
+msgstr "Firefly에 다시 오신 것을 환영합니다!"
+
 msgid "Read File"
 msgstr "파일 읽기"
 
@@ -5564,6 +5597,9 @@ msgstr "맞팔로우"
 
 msgid "Updating todos {count} times"
 msgstr "할 일을 {count}회 업데이트 중"
+
+msgid "Failed to connect on {name}"
+msgstr "{name} 연결에 실패했습니다"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "이 지갑은 손상된 것으로 표시되었습니다. 신뢰하거나 상호작용하지 마세요. 거래나 민감한 정보 공유를 피하세요. 안전에 유의하세요!"
@@ -6461,6 +6497,9 @@ msgstr "양 팀 득점 - 후반"
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "주문 체결: {side} {amount} {coin} @ ${averagePrice}"
 
+msgid "Open the app to access your account"
+msgstr "앱을 열어 계정에 접근하세요"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "다른 소셜 로그인으로 여러 Firefly 계정을 만든 경우 이 계정을 삭제하면 소셜 계정을 하나로 통합하는 데 도움이 됩니다. 그러나 다른 소셜 계정에 연결된 다른 Firefly 지갑에 액세스하려는 경우 삭제 대신 계정 전환을 고려하세요."
 
@@ -6957,6 +6996,9 @@ msgstr "이벤트를 찾을 수 없습니다."
 msgid "Non-honeypot related address."
 msgstr "허니팟 관련이 아닌 주소."
 
+msgid "Choose an avatar and nickname to represent you across the Firefly social network."
+msgstr "Firefly 소셜 네트워크에서 나를 나타낼 아바타와 닉네임을 선택하세요."
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{direction}: {0} at {1}"
@@ -7079,6 +7121,9 @@ msgstr "{sourceName}에서 @{0} 차단에 실패했습니다."
 msgid "GIFs"
 msgstr "GIF"
 
+msgid "More social options"
+msgstr "더 많은 소셜 옵션"
+
 msgid "Hide assets < 1 USD"
 msgstr "1달러 미만 자산 숨기기"
 
@@ -7186,9 +7231,6 @@ msgstr "그룹"
 
 msgid "Would you like to restore it?"
 msgstr "복원하시겠습니까?"
-
-msgid "Create your Firefly profile"
-msgstr "Firefly 프로필 만들기"
 
 msgid "Collect Price"
 msgstr "수집 가격"

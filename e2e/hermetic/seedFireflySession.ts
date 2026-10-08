@@ -21,6 +21,8 @@ export interface SeedOptions {
     nowMs?: number;
     /** Session lifetime; default 7 days. */
     ttlMs?: number;
+    /** Mark the session as a freshly created Firefly account (LoginResponse.isNew). */
+    isNew?: boolean;
 }
 
 export const FIREFLY_STATE_KEY = 'firefly-state';
@@ -30,10 +32,11 @@ function b64(json: string): string {
 }
 
 /**
- * Serialized FireflySession string. Format (SessionFactory.createSession):
- *   "Firefly:<base64 of {type,profileId,token,createdAt,expiresAt}>"
- * The remaining fragments (parent / signature / isNew / payload / jwt) are all optional, so the
- * minimal form is type + the base64 core.
+ * Serialized FireflySession string. Format (SessionFactory.createSession / FireflySession.serialize):
+ *   "Firefly:<base64 core>:<parent>:<signature>:<isNew 1|0>:<payload>:<jwt>"
+ * The fragments after the core are optional, so the minimal form is type + the base64 core. A
+ * new account carries the `isNew` flag in the payload fragment (that is what the signup flow
+ * reads, see `isNewAccount` in useSignupFlow).
  */
 function serializeFireflySession(opts: SeedOptions = {}): string {
     const now = opts.nowMs ?? Date.now();
@@ -44,7 +47,10 @@ function serializeFireflySession(opts: SeedOptions = {}): string {
         createdAt: now,
         expiresAt: now + (opts.ttlMs ?? 7 * 24 * 60 * 60 * 1000),
     };
-    return `Firefly:${b64(JSON.stringify(core))}`;
+    const head = `Firefly:${b64(JSON.stringify(core))}`;
+    if (!opts.isNew) return head;
+    // encodeNoAsciiPayload: btoa(unescape(encodeURIComponent(json))) == base64 of the utf8 bytes
+    return `${head}:::1:${b64(JSON.stringify({ isNew: true }))}:`;
 }
 
 /**
