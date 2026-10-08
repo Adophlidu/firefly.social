@@ -2,7 +2,13 @@
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
-import { type ChartApi, createTradeMarkersPrimitive, type OrderLine, type TradeMarker } from '@dimensiondev/kline-core';
+import {
+    type ChartApi,
+    createOrderLinesPrimitive,
+    createTradeMarkersPrimitive,
+    type OrderLine,
+    type TradeMarker,
+} from '@dimensiondev/kline-core';
 import {
     KlineChart,
     type KlineDrawingsToolbarConfig,
@@ -206,12 +212,12 @@ export const PerpsChart = memo(function PerpsChart({
             'main',
             createTradeMarkersPrimitive({ markers: () => tradeMarkersRef.current }),
         );
-        // const removeLines = chartApi.registerPrimitive(
-        //     'main',
-        //     createOrderLinesPrimitive({ lines: () => orderLinesRef.current }),
-        // );
+        const removeLines = chartApi.registerPrimitive(
+            'main',
+            createOrderLinesPrimitive({ lines: () => orderLinesRef.current }),
+        );
         return () => {
-            // removeLines();
+            removeLines();
             removeMarkers();
         };
     }, [chartApi]);
