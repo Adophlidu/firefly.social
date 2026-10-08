@@ -2,6 +2,7 @@
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
+import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
 import {
     type ChartApi,
     createOrderLinesPrimitive,
@@ -18,7 +19,7 @@ import {
 import { createHyperliquidDataFeed } from '@dimensiondev/kline-hyperliquid';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
-import { formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
+import { canonicalizePerpsPrice, formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
 import {
     perpsAccountQueryOptions,
     type PerpsAddress,
@@ -32,6 +33,7 @@ import { t } from '@lingui/core/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { toDisplayPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { resolvePerpsChartChangeType } from '#/components/Perps/perpsChartTelemetry.js';
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
@@ -46,6 +48,15 @@ interface Props {
     displayCoin?: string;
     address?: PerpsAddress;
     telemetryToken: string;
+    /** Receives the edit-tpsl / cancel-order intents raised by dragging or dismissing a TP/SL line. */
+    onIntent?: (intent: PerpsIntent) => void;
+}
+
+interface TriggerLineTarget {
+    coin: string;
+    orderId: string;
+    isTakeProfit: boolean;
+    isPositionTpsl: boolean;
 }
 
 function translateFillDirection(direction: string) {
@@ -110,6 +121,7 @@ export const PerpsChart = memo(function PerpsChart({
     displayCoin = coin,
     address,
     telemetryToken,
+    onIntent,
 }: Props) {
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
@@ -161,11 +173,13 @@ export const PerpsChart = memo(function PerpsChart({
                 .filter((marker) => Number.isFinite(marker.price)),
         [coin, fills.data, szDecimals],
     );
-    const orderLines = useMemo<OrderLine[]>(() => {
+    const interactive = Boolean(onIntent);
+    const { orderLines, triggerLineTargets } = useMemo(() => {
         const positions = accountQueries.flatMap((query) => query.data?.assetPositions ?? []);
         const orders = orderQueries.flatMap((query) => query.data ?? []);
         const position = positions.find((item) => item.position.coin === coin)?.position;
         const lines: OrderLine[] = [];
+        const targets = new Map<string, TriggerLineTarget>();
         const entryPrice = Number(position?.entryPx);
         if (position && Number.isFinite(entryPrice)) {
             lines.push({
@@ -187,8 +201,15 @@ export const PerpsChart = memo(function PerpsChart({
             if (!Number.isFinite(price)) continue;
             const isTakeProfit = order.orderType.startsWith('Take Profit');
             const size = order.isPositionTpsl && Number(order.sz) === 0 ? position?.szi.replace('-', '') : order.sz;
+            const id = `trigger-${order.oid}`;
+            targets.set(id, {
+                coin: order.coin,
+                orderId: String(order.oid),
+                isTakeProfit,
+                isPositionTpsl: order.isPositionTpsl,
+            });
             lines.push({
-                id: `trigger-${order.oid}`,
+                id,
                 price,
                 label: isTakeProfit ? t`Take Profit` : t`Stop Loss`,
                 detail:
@@ -196,15 +217,24 @@ export const PerpsChart = memo(function PerpsChart({
                         ? undefined
                         : `${ORDER_LINE_DETAIL_SPACER}${szDecimals === undefined ? size : formatPerpsSize(size, szDecimals)}`,
                 color: isTakeProfit ? '#3dc233' : '#ff3545',
+                // Only a whole-position TP/SL can be re-placed through the position TP/SL drawer.
+                draggable: interactive && order.isPositionTpsl,
+                cancellable: interactive,
             });
         }
 
-        return lines;
-    }, [accountQueries, coin, displayCoin, orderQueries, szDecimals]);
+        return { orderLines: lines, triggerLineTargets: targets };
+    }, [accountQueries, coin, displayCoin, interactive, orderQueries, szDecimals]);
     const tradeMarkersRef = useRef(tradeMarkers);
     const orderLinesRef = useRef(orderLines);
+    const triggerLineTargetsRef = useRef(triggerLineTargets);
+    const onIntentRef = useRef(onIntent);
+    const szDecimalsRef = useRef(szDecimals);
     tradeMarkersRef.current = tradeMarkers;
     orderLinesRef.current = orderLines;
+    triggerLineTargetsRef.current = triggerLineTargets;
+    onIntentRef.current = onIntent;
+    szDecimalsRef.current = szDecimals;
 
     useEffect(() => {
         if (!chartApi) return;
@@ -214,7 +244,32 @@ export const PerpsChart = memo(function PerpsChart({
         );
         const removeLines = chartApi.registerPrimitive(
             'main',
-            createOrderLinesPrimitive({ lines: () => orderLinesRef.current }),
+            createOrderLinesPrimitive({
+                lines: () => orderLinesRef.current,
+                onPriceChange(id, newPrice) {
+                    const target = triggerLineTargetsRef.current.get(id);
+                    const currentSzDecimals = szDecimalsRef.current;
+                    if (!target?.isPositionTpsl || currentSzDecimals === undefined || !Number.isFinite(newPrice)) {
+                        return;
+                    }
+                    const price = canonicalizePerpsPrice(newPrice, currentSzDecimals);
+                    onIntentRef.current?.({
+                        kind: 'edit-tpsl',
+                        coin: toDisplayPerpsMarketName(target.coin),
+                        positionId: target.coin,
+                        ...(target.isTakeProfit ? { tpPrice: price } : { slPrice: price }),
+                    });
+                },
+                onCancel(id) {
+                    const target = triggerLineTargetsRef.current.get(id);
+                    if (!target) return;
+                    onIntentRef.current?.({
+                        kind: 'cancel-order',
+                        coin: toDisplayPerpsMarketName(target.coin),
+                        orderId: target.orderId,
+                    });
+                },
+            }),
         );
         return () => {
             removeLines();

@@ -886,6 +886,9 @@ msgstr "戻る"
 msgid "Margin cannot be removed from this market."
 msgstr "この市場から証拠金を引き出せません。"
 
+msgid "Replaces the current stop loss at {price}"
+msgstr "現在の損切り価格 {price} を置き換えます"
+
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "ソーシャルアカウントに紐付けられたウォレットアドレスは変更される場合があります。送金前に必ず確認してください。"
 
@@ -1916,6 +1919,9 @@ msgstr "ポジション設定を更新しました。"
 
 msgid "Swap faster by skipping the review step"
 msgstr "確認ステップをスキップしてスワップを高速化"
+
+msgid "Replaces the current take profit at {price}"
+msgstr "現在の利確価格 {price} を置き換えます"
 
 msgid "Hide assets < 1 USD"
 msgstr "1ドル未満の資産を非表示"

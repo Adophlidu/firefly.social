@@ -886,6 +886,9 @@ msgstr "返回"
 msgid "Margin cannot be removed from this market."
 msgstr "无法从该市场移除保证金。"
 
+msgid "Replaces the current stop loss at {price}"
+msgstr "将替换当前止损价 {price}"
+
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "绑定到社交账号的地址可能会变动。发送前请务必仔细核实。"
 
@@ -1916,6 +1919,9 @@ msgstr "持仓设置已更新。"
 
 msgid "Swap faster by skipping the review step"
 msgstr "跳过预览步骤以实现极速兑换"
+
+msgid "Replaces the current take profit at {price}"
+msgstr "将替换当前止盈价 {price}"
 
 msgid "Hide assets < 1 USD"
 msgstr "隐藏小于 1 美元的资产"

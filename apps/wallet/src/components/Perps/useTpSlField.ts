@@ -96,9 +96,11 @@ export interface TpSlField {
  * normalization and validation stay with the caller — this hook owns only the anchor
  * state machine and its derived displays.
  */
-export function useTpSlField(context: TpSlFieldContext & { initialMethod?: ComputeMethod }): TpSlField {
-    const { initialMethod = 'usd', ...conversion } = context;
-    const [price, setPrice] = useState('');
+export function useTpSlField(
+    context: TpSlFieldContext & { initialMethod?: ComputeMethod; initialPrice?: string },
+): TpSlField {
+    const { initialMethod = 'usd', initialPrice = '', ...conversion } = context;
+    const [price, setPrice] = useState(initialPrice);
     const [gain, setGain] = useState('');
     const [anchor, setAnchor] = useState<TpSlAnchor>('price');
     const [method, setMethod] = useState<ComputeMethod>(initialMethod);

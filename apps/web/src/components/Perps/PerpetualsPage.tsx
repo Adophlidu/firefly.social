@@ -560,6 +560,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             displayCoin={selectedMarketDisplayName}
                             address={accountAddress}
                             telemetryToken={telemetryToken}
+                            onIntent={handleWalletIntent}
                         />
                     </div>
                     <div

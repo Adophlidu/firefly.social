@@ -15,6 +15,8 @@ interface PerpsTradeSearch {
     direction?: 'buy' | 'sell';
     orderType?: 'market' | 'limit';
     limitPrice?: string;
+    tpPrice?: string;
+    slPrice?: string;
     requestId?: string;
     favorite?: string;
     token?: string;

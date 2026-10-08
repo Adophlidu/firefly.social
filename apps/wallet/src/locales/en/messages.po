@@ -887,6 +887,9 @@ msgstr "Back"
 msgid "Margin cannot be removed from this market."
 msgstr "Margin cannot be removed from this market."
 
+msgid "Replaces the current stop loss at {price}"
+msgstr "Replaces the current stop loss at {price}"
+
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 
@@ -1917,6 +1920,9 @@ msgstr "Position settings updated."
 
 msgid "Swap faster by skipping the review step"
 msgstr "Swap faster by skipping the review step"
+
+msgid "Replaces the current take profit at {price}"
+msgstr "Replaces the current take profit at {price}"
 
 msgid "Hide assets < 1 USD"
 msgstr "Hide assets < 1 USD"

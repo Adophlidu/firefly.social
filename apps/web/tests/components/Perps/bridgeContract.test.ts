@@ -159,6 +159,32 @@ describe('Perpetuals web-to-wallet intent contract', () => {
         },
     );
 
+    it('round-trips an edit-tpsl intent that carries a prefilled trigger price', () => {
+        const tpIntent = {
+            kind: 'edit-tpsl',
+            coin: 'BTC-USDC',
+            positionId: 'BTC',
+            tpPrice: '84000',
+        } satisfies PerpsIntent;
+        const slIntent = {
+            kind: 'edit-tpsl',
+            coin: 'BTC-USDC',
+            positionId: 'BTC',
+            slPrice: '82000.5',
+        } satisfies PerpsIntent;
+
+        expect(roundTrip(tpIntent)).toEqual({ ok: true, value: tpIntent }); // ASSERTION (frozen)
+        expect(roundTrip(slIntent)).toEqual({ ok: true, value: slIntent }); // ASSERTION (frozen)
+    });
+
+    it.each([
+        'kind=edit-tpsl&coin=BTC-USDC&positionId=BTC&tpPrice=0',
+        'kind=edit-tpsl&coin=BTC-USDC&positionId=BTC&slPrice=abc',
+        'kind=edit-tpsl&coin=BTC-USDC&positionId=BTC&tpPrice=-1',
+    ])('rejects an edit-tpsl intent with an invalid prefilled price: %s', (encodedIntent) => {
+        expect(decodePerpsIntent(encodedIntent)).toMatchObject({ ok: false, error: { recoverable: true } }); // ASSERTION (frozen)
+    });
+
     it('round-trips cancel-order with a stable order identifier instead of a mutable snapshot', () => {
         const orderIntent = {
             kind: 'cancel-order',

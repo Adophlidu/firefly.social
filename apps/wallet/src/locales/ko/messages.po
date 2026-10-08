@@ -886,6 +886,9 @@ msgstr "뒤로"
 msgid "Margin cannot be removed from this market."
 msgstr "이 시장에서는 증거금을 제거할 수 없습니다."
 
+msgid "Replaces the current stop loss at {price}"
+msgstr "현재 손절가 {price}을(를) 대체합니다"
+
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "소셜 계정에 연결된 지갑 주소는 변경되거나 부정확할 수 있습니다. 전송 전 반드시 확인하세요."
 
@@ -1916,6 +1919,9 @@ msgstr "포지션 설정이 업데이트되었습니다."
 
 msgid "Swap faster by skipping the review step"
 msgstr "검토 단계를 건너뛰어 더 빠르게 스왑"
+
+msgid "Replaces the current take profit at {price}"
+msgstr "현재 익절가 {price}을(를) 대체합니다"
 
 msgid "Hide assets < 1 USD"
 msgstr "1 USD 미만 자산 숨기기"

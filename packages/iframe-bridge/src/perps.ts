@@ -14,9 +14,18 @@ export type PerpsIntent =
           favorite?: boolean;
       }
     | {
-          kind: 'add-margin' | 'edit-tpsl' | 'market-close' | 'limit-close';
+          kind: 'add-margin' | 'market-close' | 'limit-close';
           coin: string;
           positionId: string;
+      }
+    | {
+          kind: 'edit-tpsl';
+          coin: string;
+          positionId: string;
+          /** Prefilled take-profit trigger price, e.g. from dragging the chart line. */
+          tpPrice?: string;
+          /** Prefilled stop-loss trigger price, e.g. from dragging the chart line. */
+          slPrice?: string;
       }
     | { kind: 'cancel-order'; coin: string; orderId: string }
     | { kind: 'modify-order'; coin: string; orderId: string; field: PerpsOrderEditField; value: string }
@@ -80,6 +89,11 @@ export interface PerpsDecodeError {
 export type PerpsDecodeResult<T> = { ok: true; value: T } | { ok: false; error: PerpsDecodeError };
 
 const positionActions = new Set<PerpsIntent['kind']>(['add-margin', 'edit-tpsl', 'market-close', 'limit-close']);
+
+function isValidPrefilledPrice(value: string | null) {
+    return value === null || (Number.isFinite(Number(value)) && Number(value) > 0);
+}
+
 const operations = new Set<PerpsMutationOperation>([
     'place-order',
     'add-margin',
@@ -107,6 +121,8 @@ export function encodePerpsIntent(intent: PerpsIntent): string {
     if ('requestId' in intent && intent.requestId) params.set('requestId', intent.requestId);
     if ('favorite' in intent && intent.favorite !== undefined) params.set('favorite', String(intent.favorite));
     if ('positionId' in intent) params.set('positionId', intent.positionId);
+    if ('tpPrice' in intent && intent.tpPrice) params.set('tpPrice', intent.tpPrice);
+    if ('slPrice' in intent && intent.slPrice) params.set('slPrice', intent.slPrice);
     if ('orderId' in intent) params.set('orderId', intent.orderId);
     if ('field' in intent) params.set('field', intent.field);
     if ('value' in intent) params.set('value', intent.value);
@@ -158,6 +174,23 @@ export function decodePerpsIntent(value: string | URLSearchParams): PerpsDecodeR
     if (kind && positionActions.has(kind as PerpsIntent['kind'])) {
         const positionId = params.get('positionId') || '';
         if (!coin || !positionId) return failure('invalid-intent', 'Position actions require a stable target.');
+        if (kind === 'edit-tpsl') {
+            const tpPrice = params.get('tpPrice');
+            const slPrice = params.get('slPrice');
+            if (!isValidPrefilledPrice(tpPrice) || !isValidPrefilledPrice(slPrice)) {
+                return failure('invalid-intent', 'The TP/SL price is invalid.');
+            }
+            return {
+                ok: true,
+                value: {
+                    kind,
+                    coin,
+                    positionId,
+                    ...(tpPrice ? { tpPrice } : {}),
+                    ...(slPrice ? { slPrice } : {}),
+                },
+            };
+        }
         return { ok: true, value: { kind: kind as 'add-margin', coin, positionId } };
     }
 

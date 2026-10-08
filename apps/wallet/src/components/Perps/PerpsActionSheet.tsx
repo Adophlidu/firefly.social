@@ -8,7 +8,6 @@ import {
     closeRatioToAmount,
     type ComputeMethod,
     computeTpslExpectedPnlUsd,
-    isValidSize,
     normalizePriceInput,
     type PerpsWalletClient,
     resolvePerpCoinIndex,
@@ -49,6 +48,7 @@ import { PerpsAdjustMarginDrawer } from '#/components/Perps/PerpsAdjustMarginDra
 import { PerpsBatchError, toPerpsBatchError } from '#/components/Perps/PerpsBatchError.js';
 import { toPerpsCoinDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
+import { resolvePositionTpslSubmission } from '#/components/Perps/resolvePositionTpslSubmission.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
@@ -177,8 +177,21 @@ export function PerpsActionSheet({
         szDecimals: tpslSzDecimals,
         initialMethod: 'ratio' as const,
     };
-    const tpField = useTpSlField({ ...tpslContext, isTp: true });
-    const slField = useTpSlField({ ...tpslContext, isTp: false });
+    // A prefilled price (e.g. from dragging the chart line) opens the drawer in replace mode for that side.
+    const prefilledTpPrice = intent.kind === 'edit-tpsl' ? intent.tpPrice : undefined;
+    const prefilledSlPrice = intent.kind === 'edit-tpsl' ? intent.slPrice : undefined;
+    const tpField = useTpSlField({ ...tpslContext, isTp: true, initialPrice: prefilledTpPrice });
+    const slField = useTpSlField({ ...tpslContext, isTp: false, initialPrice: prefilledSlPrice });
+    const replacingTp = prefilledTpPrice ? positionTpsl.tp : undefined;
+    const replacingSl = prefilledSlPrice ? positionTpsl.sl : undefined;
+    const tpslSubmission =
+        tpslSzDecimals === undefined
+            ? undefined
+            : resolvePositionTpslSubmission({
+                  tp: { existing: positionTpsl.tp, replace: Boolean(prefilledTpPrice), price: tpField.priceDisplay },
+                  sl: { existing: positionTpsl.sl, replace: Boolean(prefilledSlPrice), price: slField.priceDisplay },
+                  szDecimals: tpslSzDecimals,
+              });
     const toggleTpSlMethod = () => {
         tpField.toggleMethod();
         slField.toggleMethod();
@@ -337,15 +350,21 @@ export function PerpsActionSheet({
                     return;
                 }
                 if (intent.kind === 'edit-tpsl') {
+                    if (!tpslSubmission?.canSubmit) throw new Error('Enter a valid TP/SL price.');
                     const isLong = new BigNumber(targetPosition.szi).gt(0);
+                    if (tpslSubmission.cancelOrderIds.length) {
+                        await exchange.cancel({
+                            cancels: tpslSubmission.cancelOrderIds.map((oid) => ({ a: coinInfo.index, o: oid })),
+                        });
+                    }
                     await exchange.order(
                         buildPerpsPositionTpsl({
                             asset: coinInfo.index,
                             isLong,
                             markPrice: markPrice ?? '0',
                             szDecimals: coinInfo.szDecimals,
-                            tpPrice: positionTpsl.tp ? undefined : tpField.priceDisplay,
-                            slPrice: positionTpsl.sl ? undefined : slField.priceDisplay,
+                            tpPrice: tpslSubmission.tpPrice,
+                            slPrice: tpslSubmission.slPrice,
                         }),
                     );
                     return;
@@ -559,9 +578,7 @@ export function PerpsActionSheet({
     }
 
     if (intent.kind === 'edit-tpsl' && targetPosition && coinInfo) {
-        const canSubmitTpsl =
-            (!positionTpsl.tp && isValidSize(tpField.priceDisplay)) ||
-            (!positionTpsl.sl && isValidSize(slField.priceDisplay));
+        const canSubmitTpsl = tpslSubmission?.canSubmit ?? false;
         return (
             <TpslDrawer
                 coin={targetCoin}
@@ -571,8 +588,10 @@ export function PerpsActionSheet({
                 liquidationPrice={targetPosition.liquidationPx}
                 positionSize={absolutePositionSize}
                 side={tpslSide}
-                existingTp={positionTpsl.tp}
-                existingSl={positionTpsl.sl}
+                existingTp={replacingTp ? undefined : positionTpsl.tp}
+                existingSl={replacingSl ? undefined : positionTpsl.sl}
+                replacingTp={replacingTp}
+                replacingSl={replacingSl}
                 tpPrice={tpField.priceDisplay}
                 slPrice={slField.priceDisplay}
                 tpGain={tpField.gainDisplay}
@@ -1058,6 +1077,8 @@ function TpslDrawer({
     side,
     existingTp,
     existingSl,
+    replacingTp,
+    replacingSl,
     tpPrice,
     slPrice,
     tpGain,
@@ -1086,6 +1107,9 @@ function TpslDrawer({
     side: 'long' | 'short';
     existingTp?: TpslOrder;
     existingSl?: TpslOrder;
+    /** Resting orders that the prefilled price will replace on confirm. */
+    replacingTp?: TpslOrder;
+    replacingSl?: TpslOrder;
     tpPrice: string;
     slPrice: string;
     tpGain: string;
@@ -1144,6 +1168,7 @@ function TpslDrawer({
                     onToggleGainMethod={onToggleTpGainMethod}
                 />
             )}
+            {replacingTp ? <TpslReplacementHint order={replacingTp} szDecimals={szDecimals} isTp /> : null}
             {existingSl ? (
                 <ExistingTpslRow
                     label={<Trans>Stop loss</Trans>}
@@ -1168,6 +1193,7 @@ function TpslDrawer({
                     onToggleGainMethod={onToggleSlGainMethod}
                 />
             )}
+            {replacingSl ? <TpslReplacementHint order={replacingSl} szDecimals={szDecimals} isTp={false} /> : null}
             <button
                 type="button"
                 disabled={!canSubmit || pending}
@@ -1177,6 +1203,19 @@ function TpslDrawer({
                 {pending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
             </button>
         </PerpsDrawerFrame>
+    );
+}
+
+function TpslReplacementHint({ order, szDecimals, isTp }: { order: TpslOrder; szDecimals: number; isTp: boolean }) {
+    const price = formatPerpsPrice(order.triggerPx, szDecimals);
+    return (
+        <p className="text-xs font-medium leading-[14px] text-second">
+            {isTp ? (
+                <Trans>Replaces the current take profit at {price}</Trans>
+            ) : (
+                <Trans>Replaces the current stop loss at {price}</Trans>
+            )}
+        </p>
     );
 }
 
