@@ -1,4 +1,4 @@
-import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
+import { encodePerpsIntent, type PerpsIntent } from '@dimensiondev/iframe-bridge';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
 import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
@@ -502,7 +502,10 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                 </section>
             </main>
             {intent ? (
+                // Remount per open: the sheet seeds its inputs (e.g. a TP/SL price dragged on the chart)
+                // from the intent on mount, and a second open would otherwise keep the first values.
                 <PerpsActionSheet
+                    key={openId ?? encodePerpsIntent(intent)}
                     intent={intent}
                     positions={positions.map(({ position }) => position)}
                     orders={openOrders}
