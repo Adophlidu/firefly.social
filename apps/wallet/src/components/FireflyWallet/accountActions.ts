@@ -1,22 +1,5 @@
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-
 /** The three wallet sub-accounts (FW-8181). */
 export type PortfolioAccount = 'tokens' | 'predictions' | 'perps';
-
-/** Route of each account's send/withdraw entry (v1 maps onto existing flows). */
-export function resolveAccountSendRoute(account: PortfolioAccount): string {
-    switch (account) {
-        case 'tokens':
-            return '/send/tokens';
-        case 'predictions':
-            return '/bet/withdraw';
-        case 'perps':
-            return '/perps/withdraw';
-        default:
-            safeUnreachable(account);
-            return '/send/tokens';
-    }
-}
 
 /**
  * Jira transfer defaults: on the wallets home the pair is the global

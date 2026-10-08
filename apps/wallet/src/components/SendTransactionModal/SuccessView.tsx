@@ -12,18 +12,24 @@ import { useRef } from 'react';
 import { ActionButton } from '#/components/ActionButton.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { RecipientItem, type RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
-import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
+import {
+    type FormValues,
+    RoutePath,
+    useSendStepSearch,
+    useSendToken,
+} from '#/components/SendTransactionModal/types.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 
 export function SuccessView() {
     const navigate = useNavigate();
     const { token: contextToken } = useSendToken();
+    const sendSearch = useSendStepSearch();
     const location = useLocation();
     const state = location.state as unknown as FormValues & { hash: string };
     const stateRef = useRef(state);
 
     if (!contextToken || !stateRef.current?.token) {
-        return <Navigate to={RoutePath.SelectToken} />;
+        return <Navigate to={RoutePath.SelectToken} search={sendSearch} />;
     }
 
     const { token, recipient, amount, to, hash } = stateRef.current;

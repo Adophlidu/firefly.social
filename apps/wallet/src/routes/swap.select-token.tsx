@@ -101,7 +101,9 @@ function toStockTokenItemData(token: SwapToken, supportedChains: readonly Suppor
 }
 
 export function SelectTokenPage() {
-    const { side, from } = useSearch({ from: '/swap/select-token' }) as Partial<SelectTokenSearch>;
+    const { side, from, account, transferFrom, transferTo } = useSearch({
+        from: '/swap/select-token',
+    }) as Partial<SelectTokenSearch>;
     const navigate = useNavigate();
     const location = useLocation();
     const goBack = useGoBackAfterSelectToken(from);
@@ -143,7 +145,12 @@ export function SelectTokenPage() {
     const isBetDeposit = from === SwapFromPage.BetDeposit;
     const isPerpsDeposit = from === SwapFromPage.PerpsDeposit;
     const isWalletDeposit = isBetDeposit || isPerpsDeposit;
-    const isBetPage = isWalletDeposit || from === SwapFromPage.BetWithdraw;
+    // A transfer out of the Predictions account draws from the same Polymarket
+    // withdraw whitelist as the bet deposit/withdraw pickers.
+    const isBetPage =
+        isWalletDeposit ||
+        from === SwapFromPage.BetWithdraw ||
+        (from === SwapFromPage.Transfer && account === 'predictions');
 
     const { data: trendingTokensForWithdraw } = useTrendingTokensForWithdraw({
         enabled: from === SwapFromPage.BetWithdraw,
@@ -266,6 +273,8 @@ export function SelectTokenPage() {
                 goBack({
                     address: token.address,
                     chainId: token.chainId,
+                    transferFrom,
+                    transferTo,
                 });
                 return;
             }
@@ -311,6 +320,8 @@ export function SelectTokenPage() {
             toChainId,
             fromAddress,
             from,
+            transferFrom,
+            transferTo,
         ],
     );
 

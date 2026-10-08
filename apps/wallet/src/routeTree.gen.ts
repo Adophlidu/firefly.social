@@ -13,12 +13,14 @@ import { Route as HomeRouteImport } from './routes/_home'
 import { Route as BetRouteImport } from './routes/bet'
 import { Route as ChooseWalletRouteImport } from './routes/choose-wallet'
 import { Route as ConnectingWalletsRouteImport } from './routes/connecting-wallets'
+import { Route as DepositRouteImport } from './routes/deposit'
 import { Route as DevRouteImport } from './routes/dev'
 import { Route as PerpsRouteImport } from './routes/perps'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SendRouteImport } from './routes/send'
 import { Route as SwapRouteImport } from './routes/swap'
 import { Route as TokensRouteImport } from './routes/tokens'
+import { Route as TransferRouteImport } from './routes/transfer'
 import { Route as HomeIndexRouteImport } from './routes/_home.index'
 import { Route as HomeReceiveRouteImport } from './routes/_home.receive'
 import { Route as HomeTransactionsRouteImport } from './routes/_home.transactions'
@@ -27,6 +29,11 @@ import { Route as BetDepositRouteImport } from './routes/bet.deposit'
 import { Route as BetDepositViaCryptoRouteImport } from './routes/bet.deposit-via-crypto'
 import { Route as BetPositionRouteImport } from './routes/bet.position'
 import { Route as BetWithdrawRouteImport } from './routes/bet.withdraw'
+import { Route as DepositIndexRouteImport } from './routes/deposit.index'
+import { Route as DepositMethodRouteImport } from './routes/deposit.method'
+import { Route as DepositNetworkRouteImport } from './routes/deposit.network'
+import { Route as DepositQrRouteImport } from './routes/deposit.qr'
+import { Route as DepositTokenRouteImport } from './routes/deposit.token'
 import { Route as DevEthereumRouteImport } from './routes/dev.ethereum'
 import { Route as DevSolanaRouteImport } from './routes/dev.solana'
 import { Route as PerpsIndexRouteImport } from './routes/perps.index'
@@ -38,6 +45,7 @@ import { Route as SecurityIndexRouteImport } from './routes/security.index'
 import { Route as SendIndexRouteImport } from './routes/send.index'
 import { Route as SendFailedRouteImport } from './routes/send.failed'
 import { Route as SendFormRouteImport } from './routes/send.form'
+import { Route as SendNetworkRouteImport } from './routes/send.network'
 import { Route as SendRecipientsRouteImport } from './routes/send.recipients'
 import { Route as SendSuccessRouteImport } from './routes/send.success'
 import { Route as SendTokensRouteImport } from './routes/send.tokens'
@@ -53,7 +61,6 @@ import { Route as BetHomeIndexRouteImport } from './routes/bet._home.index'
 import { Route as BetHomeExportKeyRouteImport } from './routes/bet._home.export-key'
 import { Route as BetHomeHistoryRouteImport } from './routes/bet._home.history'
 import { Route as BetEventIdRouteImport } from './routes/bet.event.$id'
-import { Route as SendRecipientChooseRouteImport } from './routes/send.recipient.choose'
 import { Route as BetHomeOrderOpenRouteImport } from './routes/bet._home.order.open'
 
 const HomeRoute = HomeRouteImport.update({
@@ -73,6 +80,11 @@ const ChooseWalletRoute = ChooseWalletRouteImport.update({
 const ConnectingWalletsRoute = ConnectingWalletsRouteImport.update({
   id: '/connecting-wallets',
   path: '/connecting-wallets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepositRoute = DepositRouteImport.update({
+  id: '/deposit',
+  path: '/deposit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevRoute = DevRouteImport.update({
@@ -103,6 +115,11 @@ const SwapRoute = SwapRouteImport.update({
 const TokensRoute = TokensRouteImport.update({
   id: '/tokens',
   path: '/tokens',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransferRoute = TransferRouteImport.update({
+  id: '/transfer',
+  path: '/transfer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeIndexRoute = HomeIndexRouteImport.update({
@@ -143,6 +160,31 @@ const BetWithdrawRoute = BetWithdrawRouteImport.update({
   id: '/withdraw',
   path: '/withdraw',
   getParentRoute: () => BetRoute,
+} as any)
+const DepositIndexRoute = DepositIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DepositRoute,
+} as any)
+const DepositMethodRoute = DepositMethodRouteImport.update({
+  id: '/method',
+  path: '/method',
+  getParentRoute: () => DepositRoute,
+} as any)
+const DepositNetworkRoute = DepositNetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
+  getParentRoute: () => DepositRoute,
+} as any)
+const DepositQrRoute = DepositQrRouteImport.update({
+  id: '/qr',
+  path: '/qr',
+  getParentRoute: () => DepositRoute,
+} as any)
+const DepositTokenRoute = DepositTokenRouteImport.update({
+  id: '/token',
+  path: '/token',
+  getParentRoute: () => DepositRoute,
 } as any)
 const DevEthereumRoute = DevEthereumRouteImport.update({
   id: '/ethereum',
@@ -197,6 +239,11 @@ const SendFailedRoute = SendFailedRouteImport.update({
 const SendFormRoute = SendFormRouteImport.update({
   id: '/form',
   path: '/form',
+  getParentRoute: () => SendRoute,
+} as any)
+const SendNetworkRoute = SendNetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
   getParentRoute: () => SendRoute,
 } as any)
 const SendRecipientsRoute = SendRecipientsRouteImport.update({
@@ -274,11 +321,6 @@ const BetEventIdRoute = BetEventIdRouteImport.update({
   path: '/event/$id',
   getParentRoute: () => BetRoute,
 } as any)
-const SendRecipientChooseRoute = SendRecipientChooseRouteImport.update({
-  id: '/recipient/choose',
-  path: '/recipient/choose',
-  getParentRoute: () => SendRoute,
-} as any)
 const BetHomeOrderOpenRoute = BetHomeOrderOpenRouteImport.update({
   id: '/order/open',
   path: '/order/open',
@@ -290,18 +332,24 @@ export interface FileRoutesByFullPath {
   '/bet': typeof BetRouteWithChildren
   '/choose-wallet': typeof ChooseWalletRoute
   '/connecting-wallets': typeof ConnectingWalletsRoute
+  '/deposit': typeof DepositRouteWithChildren
   '/dev': typeof DevRouteWithChildren
   '/perps': typeof PerpsRouteWithChildren
   '/security': typeof SecurityRouteWithChildren
   '/send': typeof SendRouteWithChildren
   '/swap': typeof SwapRouteWithChildren
   '/tokens': typeof TokensRouteWithChildren
+  '/transfer': typeof TransferRoute
   '/receive': typeof HomeReceiveRoute
   '/transactions': typeof HomeTransactionsRoute
   '/bet/deposit': typeof BetDepositRoute
   '/bet/deposit-via-crypto': typeof BetDepositViaCryptoRoute
   '/bet/position': typeof BetPositionRoute
   '/bet/withdraw': typeof BetWithdrawRoute
+  '/deposit/method': typeof DepositMethodRoute
+  '/deposit/network': typeof DepositNetworkRoute
+  '/deposit/qr': typeof DepositQrRoute
+  '/deposit/token': typeof DepositTokenRoute
   '/dev/ethereum': typeof DevEthereumRoute
   '/dev/solana': typeof DevSolanaRoute
   '/perps/deposit': typeof PerpsDepositRoute
@@ -310,12 +358,14 @@ export interface FileRoutesByFullPath {
   '/perps/withdraw': typeof PerpsWithdrawRoute
   '/send/failed': typeof SendFailedRoute
   '/send/form': typeof SendFormRoute
+  '/send/network': typeof SendNetworkRoute
   '/send/recipients': typeof SendRecipientsRoute
   '/send/success': typeof SendSuccessRoute
   '/send/tokens': typeof SendTokensRoute
   '/swap/select-token': typeof SwapSelectTokenRoute
   '/tokens/activities': typeof TokensActivitiesRoute
   '/tokens/stocks': typeof TokensStocksRoute
+  '/deposit/': typeof DepositIndexRoute
   '/perps/': typeof PerpsIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/send/': typeof SendIndexRoute
@@ -327,7 +377,6 @@ export interface FileRoutesByFullPath {
   '/bet/export-key': typeof BetHomeExportKeyRoute
   '/bet/history': typeof BetHomeHistoryRoute
   '/bet/event/$id': typeof BetEventIdRoute
-  '/send/recipient/choose': typeof SendRecipientChooseRoute
   '/bet/': typeof BetHomeIndexRoute
   '/bet/order/open': typeof BetHomeOrderOpenRoute
 }
@@ -336,12 +385,17 @@ export interface FileRoutesByTo {
   '/choose-wallet': typeof ChooseWalletRoute
   '/connecting-wallets': typeof ConnectingWalletsRoute
   '/dev': typeof DevRouteWithChildren
+  '/transfer': typeof TransferRoute
   '/receive': typeof HomeReceiveRoute
   '/transactions': typeof HomeTransactionsRoute
   '/bet/deposit': typeof BetDepositRoute
   '/bet/deposit-via-crypto': typeof BetDepositViaCryptoRoute
   '/bet/position': typeof BetPositionRoute
   '/bet/withdraw': typeof BetWithdrawRoute
+  '/deposit/method': typeof DepositMethodRoute
+  '/deposit/network': typeof DepositNetworkRoute
+  '/deposit/qr': typeof DepositQrRoute
+  '/deposit/token': typeof DepositTokenRoute
   '/dev/ethereum': typeof DevEthereumRoute
   '/dev/solana': typeof DevSolanaRoute
   '/perps/deposit': typeof PerpsDepositRoute
@@ -350,6 +404,7 @@ export interface FileRoutesByTo {
   '/perps/withdraw': typeof PerpsWithdrawRoute
   '/send/failed': typeof SendFailedRoute
   '/send/form': typeof SendFormRoute
+  '/send/network': typeof SendNetworkRoute
   '/send/recipients': typeof SendRecipientsRoute
   '/send/success': typeof SendSuccessRoute
   '/send/tokens': typeof SendTokensRoute
@@ -357,6 +412,7 @@ export interface FileRoutesByTo {
   '/tokens/activities': typeof TokensActivitiesRoute
   '/tokens/stocks': typeof TokensStocksRoute
   '/': typeof HomeIndexRoute
+  '/deposit': typeof DepositIndexRoute
   '/perps': typeof PerpsIndexRoute
   '/security': typeof SecurityIndexRoute
   '/send': typeof SendIndexRoute
@@ -368,7 +424,6 @@ export interface FileRoutesByTo {
   '/bet/export-key': typeof BetHomeExportKeyRoute
   '/bet/history': typeof BetHomeHistoryRoute
   '/bet/event/$id': typeof BetEventIdRoute
-  '/send/recipient/choose': typeof SendRecipientChooseRoute
   '/bet/order/open': typeof BetHomeOrderOpenRoute
 }
 export interface FileRoutesById {
@@ -377,12 +432,14 @@ export interface FileRoutesById {
   '/bet': typeof BetRouteWithChildren
   '/choose-wallet': typeof ChooseWalletRoute
   '/connecting-wallets': typeof ConnectingWalletsRoute
+  '/deposit': typeof DepositRouteWithChildren
   '/dev': typeof DevRouteWithChildren
   '/perps': typeof PerpsRouteWithChildren
   '/security': typeof SecurityRouteWithChildren
   '/send': typeof SendRouteWithChildren
   '/swap': typeof SwapRouteWithChildren
   '/tokens': typeof TokensRouteWithChildren
+  '/transfer': typeof TransferRoute
   '/_home/receive': typeof HomeReceiveRoute
   '/_home/transactions': typeof HomeTransactionsRoute
   '/bet/_home': typeof BetHomeRouteWithChildren
@@ -390,6 +447,10 @@ export interface FileRoutesById {
   '/bet/deposit-via-crypto': typeof BetDepositViaCryptoRoute
   '/bet/position': typeof BetPositionRoute
   '/bet/withdraw': typeof BetWithdrawRoute
+  '/deposit/method': typeof DepositMethodRoute
+  '/deposit/network': typeof DepositNetworkRoute
+  '/deposit/qr': typeof DepositQrRoute
+  '/deposit/token': typeof DepositTokenRoute
   '/dev/ethereum': typeof DevEthereumRoute
   '/dev/solana': typeof DevSolanaRoute
   '/perps/deposit': typeof PerpsDepositRoute
@@ -398,6 +459,7 @@ export interface FileRoutesById {
   '/perps/withdraw': typeof PerpsWithdrawRoute
   '/send/failed': typeof SendFailedRoute
   '/send/form': typeof SendFormRoute
+  '/send/network': typeof SendNetworkRoute
   '/send/recipients': typeof SendRecipientsRoute
   '/send/success': typeof SendSuccessRoute
   '/send/tokens': typeof SendTokensRoute
@@ -405,6 +467,7 @@ export interface FileRoutesById {
   '/tokens/activities': typeof TokensActivitiesRoute
   '/tokens/stocks': typeof TokensStocksRoute
   '/_home/': typeof HomeIndexRoute
+  '/deposit/': typeof DepositIndexRoute
   '/perps/': typeof PerpsIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/send/': typeof SendIndexRoute
@@ -416,7 +479,6 @@ export interface FileRoutesById {
   '/bet/_home/export-key': typeof BetHomeExportKeyRoute
   '/bet/_home/history': typeof BetHomeHistoryRoute
   '/bet/event/$id': typeof BetEventIdRoute
-  '/send/recipient/choose': typeof SendRecipientChooseRoute
   '/bet/_home/': typeof BetHomeIndexRoute
   '/bet/_home/order/open': typeof BetHomeOrderOpenRoute
 }
@@ -427,18 +489,24 @@ export interface FileRouteTypes {
     | '/bet'
     | '/choose-wallet'
     | '/connecting-wallets'
+    | '/deposit'
     | '/dev'
     | '/perps'
     | '/security'
     | '/send'
     | '/swap'
     | '/tokens'
+    | '/transfer'
     | '/receive'
     | '/transactions'
     | '/bet/deposit'
     | '/bet/deposit-via-crypto'
     | '/bet/position'
     | '/bet/withdraw'
+    | '/deposit/method'
+    | '/deposit/network'
+    | '/deposit/qr'
+    | '/deposit/token'
     | '/dev/ethereum'
     | '/dev/solana'
     | '/perps/deposit'
@@ -447,12 +515,14 @@ export interface FileRouteTypes {
     | '/perps/withdraw'
     | '/send/failed'
     | '/send/form'
+    | '/send/network'
     | '/send/recipients'
     | '/send/success'
     | '/send/tokens'
     | '/swap/select-token'
     | '/tokens/activities'
     | '/tokens/stocks'
+    | '/deposit/'
     | '/perps/'
     | '/security/'
     | '/send/'
@@ -464,7 +534,6 @@ export interface FileRouteTypes {
     | '/bet/export-key'
     | '/bet/history'
     | '/bet/event/$id'
-    | '/send/recipient/choose'
     | '/bet/'
     | '/bet/order/open'
   fileRoutesByTo: FileRoutesByTo
@@ -473,12 +542,17 @@ export interface FileRouteTypes {
     | '/choose-wallet'
     | '/connecting-wallets'
     | '/dev'
+    | '/transfer'
     | '/receive'
     | '/transactions'
     | '/bet/deposit'
     | '/bet/deposit-via-crypto'
     | '/bet/position'
     | '/bet/withdraw'
+    | '/deposit/method'
+    | '/deposit/network'
+    | '/deposit/qr'
+    | '/deposit/token'
     | '/dev/ethereum'
     | '/dev/solana'
     | '/perps/deposit'
@@ -487,6 +561,7 @@ export interface FileRouteTypes {
     | '/perps/withdraw'
     | '/send/failed'
     | '/send/form'
+    | '/send/network'
     | '/send/recipients'
     | '/send/success'
     | '/send/tokens'
@@ -494,6 +569,7 @@ export interface FileRouteTypes {
     | '/tokens/activities'
     | '/tokens/stocks'
     | '/'
+    | '/deposit'
     | '/perps'
     | '/security'
     | '/send'
@@ -505,7 +581,6 @@ export interface FileRouteTypes {
     | '/bet/export-key'
     | '/bet/history'
     | '/bet/event/$id'
-    | '/send/recipient/choose'
     | '/bet/order/open'
   id:
     | '__root__'
@@ -513,12 +588,14 @@ export interface FileRouteTypes {
     | '/bet'
     | '/choose-wallet'
     | '/connecting-wallets'
+    | '/deposit'
     | '/dev'
     | '/perps'
     | '/security'
     | '/send'
     | '/swap'
     | '/tokens'
+    | '/transfer'
     | '/_home/receive'
     | '/_home/transactions'
     | '/bet/_home'
@@ -526,6 +603,10 @@ export interface FileRouteTypes {
     | '/bet/deposit-via-crypto'
     | '/bet/position'
     | '/bet/withdraw'
+    | '/deposit/method'
+    | '/deposit/network'
+    | '/deposit/qr'
+    | '/deposit/token'
     | '/dev/ethereum'
     | '/dev/solana'
     | '/perps/deposit'
@@ -534,6 +615,7 @@ export interface FileRouteTypes {
     | '/perps/withdraw'
     | '/send/failed'
     | '/send/form'
+    | '/send/network'
     | '/send/recipients'
     | '/send/success'
     | '/send/tokens'
@@ -541,6 +623,7 @@ export interface FileRouteTypes {
     | '/tokens/activities'
     | '/tokens/stocks'
     | '/_home/'
+    | '/deposit/'
     | '/perps/'
     | '/security/'
     | '/send/'
@@ -552,7 +635,6 @@ export interface FileRouteTypes {
     | '/bet/_home/export-key'
     | '/bet/_home/history'
     | '/bet/event/$id'
-    | '/send/recipient/choose'
     | '/bet/_home/'
     | '/bet/_home/order/open'
   fileRoutesById: FileRoutesById
@@ -562,12 +644,14 @@ export interface RootRouteChildren {
   BetRoute: typeof BetRouteWithChildren
   ChooseWalletRoute: typeof ChooseWalletRoute
   ConnectingWalletsRoute: typeof ConnectingWalletsRoute
+  DepositRoute: typeof DepositRouteWithChildren
   DevRoute: typeof DevRouteWithChildren
   PerpsRoute: typeof PerpsRouteWithChildren
   SecurityRoute: typeof SecurityRouteWithChildren
   SendRoute: typeof SendRouteWithChildren
   SwapRoute: typeof SwapRouteWithChildren
   TokensRoute: typeof TokensRouteWithChildren
+  TransferRoute: typeof TransferRoute
   ApiPolymarketClobSplatRoute: typeof ApiPolymarketClobSplatRoute
   ApiPolymarketDataSplatRoute: typeof ApiPolymarketDataSplatRoute
   ApiPolymarketSplatRoute: typeof ApiPolymarketSplatRoute
@@ -601,6 +685,13 @@ declare module '@tanstack/react-router' {
       path: '/connecting-wallets'
       fullPath: '/connecting-wallets'
       preLoaderRoute: typeof ConnectingWalletsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deposit': {
+      id: '/deposit'
+      path: '/deposit'
+      fullPath: '/deposit'
+      preLoaderRoute: typeof DepositRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev': {
@@ -643,6 +734,13 @@ declare module '@tanstack/react-router' {
       path: '/tokens'
       fullPath: '/tokens'
       preLoaderRoute: typeof TokensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transfer': {
+      id: '/transfer'
+      path: '/transfer'
+      fullPath: '/transfer'
+      preLoaderRoute: typeof TransferRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_home/': {
@@ -700,6 +798,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/bet/withdraw'
       preLoaderRoute: typeof BetWithdrawRouteImport
       parentRoute: typeof BetRoute
+    }
+    '/deposit/': {
+      id: '/deposit/'
+      path: '/'
+      fullPath: '/deposit/'
+      preLoaderRoute: typeof DepositIndexRouteImport
+      parentRoute: typeof DepositRoute
+    }
+    '/deposit/method': {
+      id: '/deposit/method'
+      path: '/method'
+      fullPath: '/deposit/method'
+      preLoaderRoute: typeof DepositMethodRouteImport
+      parentRoute: typeof DepositRoute
+    }
+    '/deposit/network': {
+      id: '/deposit/network'
+      path: '/network'
+      fullPath: '/deposit/network'
+      preLoaderRoute: typeof DepositNetworkRouteImport
+      parentRoute: typeof DepositRoute
+    }
+    '/deposit/qr': {
+      id: '/deposit/qr'
+      path: '/qr'
+      fullPath: '/deposit/qr'
+      preLoaderRoute: typeof DepositQrRouteImport
+      parentRoute: typeof DepositRoute
+    }
+    '/deposit/token': {
+      id: '/deposit/token'
+      path: '/token'
+      fullPath: '/deposit/token'
+      preLoaderRoute: typeof DepositTokenRouteImport
+      parentRoute: typeof DepositRoute
     }
     '/dev/ethereum': {
       id: '/dev/ethereum'
@@ -776,6 +909,13 @@ declare module '@tanstack/react-router' {
       path: '/form'
       fullPath: '/send/form'
       preLoaderRoute: typeof SendFormRouteImport
+      parentRoute: typeof SendRoute
+    }
+    '/send/network': {
+      id: '/send/network'
+      path: '/network'
+      fullPath: '/send/network'
+      preLoaderRoute: typeof SendNetworkRouteImport
       parentRoute: typeof SendRoute
     }
     '/send/recipients': {
@@ -883,13 +1023,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BetEventIdRouteImport
       parentRoute: typeof BetRoute
     }
-    '/send/recipient/choose': {
-      id: '/send/recipient/choose'
-      path: '/recipient/choose'
-      fullPath: '/send/recipient/choose'
-      preLoaderRoute: typeof SendRecipientChooseRouteImport
-      parentRoute: typeof SendRoute
-    }
     '/bet/_home/order/open': {
       id: '/bet/_home/order/open'
       path: '/order/open'
@@ -951,6 +1084,25 @@ const BetRouteChildren: BetRouteChildren = {
 
 const BetRouteWithChildren = BetRoute._addFileChildren(BetRouteChildren)
 
+interface DepositRouteChildren {
+  DepositMethodRoute: typeof DepositMethodRoute
+  DepositNetworkRoute: typeof DepositNetworkRoute
+  DepositQrRoute: typeof DepositQrRoute
+  DepositTokenRoute: typeof DepositTokenRoute
+  DepositIndexRoute: typeof DepositIndexRoute
+}
+
+const DepositRouteChildren: DepositRouteChildren = {
+  DepositMethodRoute: DepositMethodRoute,
+  DepositNetworkRoute: DepositNetworkRoute,
+  DepositQrRoute: DepositQrRoute,
+  DepositTokenRoute: DepositTokenRoute,
+  DepositIndexRoute: DepositIndexRoute,
+}
+
+const DepositRouteWithChildren =
+  DepositRoute._addFileChildren(DepositRouteChildren)
+
 interface DevRouteChildren {
   DevEthereumRoute: typeof DevEthereumRoute
   DevSolanaRoute: typeof DevSolanaRoute
@@ -996,21 +1148,21 @@ const SecurityRouteWithChildren = SecurityRoute._addFileChildren(
 interface SendRouteChildren {
   SendFailedRoute: typeof SendFailedRoute
   SendFormRoute: typeof SendFormRoute
+  SendNetworkRoute: typeof SendNetworkRoute
   SendRecipientsRoute: typeof SendRecipientsRoute
   SendSuccessRoute: typeof SendSuccessRoute
   SendTokensRoute: typeof SendTokensRoute
   SendIndexRoute: typeof SendIndexRoute
-  SendRecipientChooseRoute: typeof SendRecipientChooseRoute
 }
 
 const SendRouteChildren: SendRouteChildren = {
   SendFailedRoute: SendFailedRoute,
   SendFormRoute: SendFormRoute,
+  SendNetworkRoute: SendNetworkRoute,
   SendRecipientsRoute: SendRecipientsRoute,
   SendSuccessRoute: SendSuccessRoute,
   SendTokensRoute: SendTokensRoute,
   SendIndexRoute: SendIndexRoute,
-  SendRecipientChooseRoute: SendRecipientChooseRoute,
 }
 
 const SendRouteWithChildren = SendRoute._addFileChildren(SendRouteChildren)
@@ -1047,12 +1199,14 @@ const rootRouteChildren: RootRouteChildren = {
   BetRoute: BetRouteWithChildren,
   ChooseWalletRoute: ChooseWalletRoute,
   ConnectingWalletsRoute: ConnectingWalletsRoute,
+  DepositRoute: DepositRouteWithChildren,
   DevRoute: DevRouteWithChildren,
   PerpsRoute: PerpsRouteWithChildren,
   SecurityRoute: SecurityRouteWithChildren,
   SendRoute: SendRouteWithChildren,
   SwapRoute: SwapRouteWithChildren,
   TokensRoute: TokensRouteWithChildren,
+  TransferRoute: TransferRoute,
   ApiPolymarketClobSplatRoute: ApiPolymarketClobSplatRoute,
   ApiPolymarketDataSplatRoute: ApiPolymarketDataSplatRoute,
   ApiPolymarketSplatRoute: ApiPolymarketSplatRoute,

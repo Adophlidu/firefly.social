@@ -7,7 +7,7 @@ import { useRef, useState } from 'react';
 
 import { ActionButton } from '#/components/ActionButton.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
+import { RoutePath, useSendStepSearch, useSendToken } from '#/components/SendTransactionModal/types.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 
 export function FailedView() {
@@ -15,6 +15,7 @@ export function FailedView() {
 
     const navigate = useNavigate();
     const { token } = useSendToken();
+    const sendSearch = useSendStepSearch();
     const location = useLocation();
     const state = location.state as unknown as { error: Error };
 
@@ -33,12 +34,12 @@ export function FailedView() {
     }, []);
 
     if (!errorRef.current) {
-        return <Navigate to={token ? RoutePath.Form : RoutePath.SelectToken} />;
+        return <Navigate to={token ? RoutePath.Form : RoutePath.SelectToken} search={sendSearch} />;
     }
 
     return (
         <div className="flex w-full flex-1 flex-col pb-4">
-            <NavigationBar onBack={() => navigate({ to: RoutePath.Form, replace: true })}>
+            <NavigationBar onBack={() => navigate({ to: RoutePath.Form, search: sendSearch, replace: true })}>
                 <Trans>Transaction failed</Trans>
             </NavigationBar>
             <div className="my-auto flex size-full flex-col justify-between px-4">
@@ -63,7 +64,7 @@ export function FailedView() {
                     </ActionButton>
                     <ActionButton
                         className="h-10 w-full rounded-lg"
-                        onClick={() => navigate({ to: RoutePath.Form, replace: true })}
+                        onClick={() => navigate({ to: RoutePath.Form, search: sendSearch, replace: true })}
                     >
                         <span className="text-medium">
                             <Trans>Try again</Trans>

@@ -1,4 +1,3 @@
-import SearchIcon from '@dimensiondev/assets/search.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import type { ErrorPageProps } from '@dimensiondev/types';
@@ -10,8 +9,9 @@ import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
-import { type HistoryState, useLocation, useRouter } from '@tanstack/react-router';
+import { Navigate, useLocation, useRouter } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
+import { Search } from 'lucide-react';
 import * as React from 'react';
 import { Suspense, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
@@ -19,13 +19,23 @@ import type { Address } from 'viem';
 
 import { BaseNotFound } from '#/components/BaseNotFound.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary.js';
+import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { NavigationBar } from '#/components/NavigationBar.js';
+import { RecentRecipientsList } from '#/components/Send/RecentRecipientsList.js';
 import { RecipientItem, type RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
-import { type FormValues, RoutePath } from '#/components/SendTransactionModal/types.js';
+import { SelectWalletSheet } from '#/components/SendTransactionModal/SelectWalletSheet.js';
+import {
+    type FormValues,
+    RoutePath,
+    useSendStepSearch,
+    useSendToken,
+} from '#/components/SendTransactionModal/types.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatSearchIdentities } from '#/helpers/formatSearchIdentities.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import type { SelectWalletRow } from '#/helpers/send/buildSelectWalletRows.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { filterRecipientsByNetwork, useRecentRecipients } from '#/hooks/useRecentRecipients.js';
 import { logger } from '#/lib/Logger.js';
 import { fireflyWorkerEndpoint } from '#/providers/firefly/worker.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
@@ -61,36 +71,96 @@ export function SearchRecipientView() {
     const { control, setValue } = useFormContext<FormValues>();
     const token = useWatch({ control, name: 'token' });
     const router = useRouter();
+    const { account } = useSendToken();
+    const sendSearch = useSendStepSearch();
+    const recents = useRecentRecipients(account ?? 'tokens');
+    // Social matches carry no address yet; picking one opens the Select Wallet
+    // sheet listing the user's wallets (Figma 2882:25697).
+    const [walletPicker, setWalletPicker] = useState<RecipientItemProps | null>(null);
+    if (!token) {
+        return <Navigate to={RoutePath.SelectToken} search={sendSearch} />;
+    }
+    // RecentRecipientsList renders nothing when empty; fall back to the empty state.
+    const networkRecents = filterRecipientsByNetwork(recents, token.networkType);
+    const selectWallet = (row: SelectWalletRow) => {
+        const social = walletPicker;
+        if (!social) return;
+        captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_RECIPIENT_SELECT, {
+            chain_id: token.chainId,
+            recipient_type: 'social_user',
+            target_firefly_account_id: social.fireflyId ?? undefined,
+            target_social_handle: social.handle ?? undefined,
+            target_wallet_address: row.address,
+            target_ens: row.ens ?? undefined,
+        });
+        captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_RECIPIENT_WALLET_CHANGE, {
+            target_firefly_account_id: social.fireflyId ?? undefined,
+            target_social_handle: social.handle ?? undefined,
+            target_wallet_address: row.address,
+        });
+        setValue('recipient', {
+            ...social,
+            address: row.address,
+            ens: row.ens,
+            avatar: row.ens ? row.avatar : social.avatar,
+        });
+        setValue('to', row.address, { shouldValidate: true });
+        setWalletPicker(null);
+        router.navigate({
+            to: RoutePath.Form,
+            search: sendSearch,
+            replace: true,
+        });
+    };
     return (
-        <SearchRecipient
-            networkType={token.networkType}
-            initialKeyword={search.keyword}
-            onClick={(recipient) => {
-                if (isZeroAddressEthereum(recipient.address)) {
-                    router.navigate({
-                        to: RoutePath.ChooseRecipient,
-                        state: { recipient } as unknown as HistoryState,
+        <>
+            <SearchRecipient
+                networkType={token.networkType}
+                initialKeyword={search.keyword}
+                onClick={(recipient) => {
+                    if (isZeroAddressEthereum(recipient.address)) {
+                        setWalletPicker(recipient);
+                        return;
+                    }
+                    captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_RECIPIENT_SELECT, {
+                        chain_id: token.chainId,
+                        recipient_type: recipient.source ? 'social_user' : 'onchain_address',
+                        target_firefly_account_id: recipient.fireflyId ?? undefined,
+                        target_social_handle: recipient.handle ?? undefined,
+                        target_wallet_address: recipient.address,
+                        target_ens: recipient.ens ?? undefined,
                     });
-                    return;
+                    setValue('recipient', recipient);
+                    setValue('to', recipient.address, {
+                        shouldValidate: true,
+                    });
+                    router.navigate({
+                        to: RoutePath.Form,
+                        search: sendSearch,
+                        replace: true,
+                    });
+                }}
+                renderRecent={
+                    networkRecents.length ? (
+                        <RecentRecipientsList
+                            recipients={networkRecents}
+                            onSelect={(recent) => {
+                                setValue('to', recent.address, { shouldValidate: true });
+                                setValue('recipient', undefined);
+                                router.navigate({ to: RoutePath.Form, search: sendSearch, replace: true });
+                            }}
+                        />
+                    ) : undefined
                 }
-                captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_RECIPIENT_SELECT, {
-                    chain_id: token.chainId,
-                    recipient_type: recipient.source ? 'social_user' : 'onchain_address',
-                    target_firefly_account_id: recipient.fireflyId ?? undefined,
-                    target_social_handle: recipient.handle ?? undefined,
-                    target_wallet_address: recipient.address,
-                    target_ens: recipient.ens ?? undefined,
-                });
-                setValue('recipient', recipient);
-                setValue('to', recipient.address, {
-                    shouldValidate: true,
-                });
-                router.navigate({
-                    to: RoutePath.Form,
-                    replace: true,
-                });
-            }}
-        />
+            />
+            <SelectWalletSheet
+                recipient={walletPicker}
+                networkType={token.networkType}
+                open={!!walletPicker}
+                onClose={() => setWalletPicker(null)}
+                onSelect={selectWallet}
+            />
+        </>
     );
 }
 
@@ -98,37 +168,53 @@ function SearchRecipient({
     onClick,
     networkType,
     initialKeyword = '',
+    renderRecent,
 }: {
     onClick: (recipient: RecipientItemProps, debouncedKeyword: string) => void;
     networkType: NetworkType;
     initialKeyword?: string;
+    /** Shown instead of the empty state while no keyword is typed. */
+    renderRecent?: React.ReactNode;
 }) {
-    const router = useRouter();
     const [keyword, setKeyword] = useState(initialKeyword);
     const debouncedKeyword = useDebouncedValue(keyword, 300);
 
     const isTyping = keyword !== debouncedKeyword;
 
+    // Always-visible paste affordance (FW-8185): fills the search and lets the
+    // existing debounce drive resolution; denied reads surface a toast.
+    const handlePaste = () => {
+        navigator.clipboard
+            ?.readText()
+            .then((text) => {
+                const trimmed = text.trim();
+                if (trimmed) setKeyword(trimmed);
+            })
+            .catch(() => enqueueErrorMessage(<Trans>Failed to read clipboard.</Trans>));
+    };
+
     return (
-        <div className="flex h-svh w-full flex-col gap-2 pb-4 md:h-full">
-            <NavigationBar onBack={() => router.navigate({ to: RoutePath.Form, replace: true })}>
-                <Trans>Recipient</Trans>
-            </NavigationBar>
-            <div className="shrink-0 px-4">
-                <div className="flex w-full items-center rounded-lg border border-transparent bg-lightBg px-3 transition-all focus-within:border-highlight">
-                    <SearchIcon width={18} height={18} className="mr-2 shrink-0 text-second" />
-                    <input
-                        autoFocus
-                        className="h-10 w-full border-0 bg-transparent px-0 py-2 text-main placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 sm:text-sm sm:leading-6"
-                        autoComplete="off"
-                        placeholder={t`Address, ENS, or social handle`}
-                        value={keyword}
-                        onChange={(e) => setKeyword(e.target.value)}
-                    />
-                </div>
+        <div className="flex min-h-0 w-full flex-1 flex-col">
+            <div className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-ui-v2-surface-base px-2.5">
+                <Search size={20} strokeWidth={1.5} className="size-5 shrink-0 text-ui-v2-text-primary" aria-hidden />
+                <input
+                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
+                    type="search"
+                    autoComplete="off"
+                    placeholder={t`Address, ENS, or social handle`}
+                    value={keyword}
+                    onChange={(e) => setKeyword(e.target.value)}
+                />
+                <button
+                    type="button"
+                    className="shrink-0 cursor-pointer text-[15px] font-medium text-ui-v2-action-primary"
+                    onClick={handlePaste}
+                >
+                    <Trans>Paste</Trans>
+                </button>
             </div>
 
-            <div className="min-h-0 flex-1 px-4">
+            <div className="mt-3 min-h-0 flex-1">
                 {isTyping ? (
                     <div className="flex h-full flex-1 items-center justify-center">
                         <LoadingIcon />
@@ -145,7 +231,9 @@ function SearchRecipient({
                             <RecipientList keyword={debouncedKeyword} networkType={networkType} onClick={onClick} />
                         </Suspense>
                     </ErrorBoundary>
-                ) : null}
+                ) : (
+                    (renderRecent ?? <TabEmptyState />)
+                )}
             </div>
         </div>
     );
@@ -196,7 +284,7 @@ function RecipientList({
             <div
                 role="button"
                 tabIndex={0}
-                className="w-full cursor-pointer rounded-lg px-3 py-2 hover:bg-bg"
+                className="w-full cursor-pointer py-3 text-left"
                 onClick={() => onClick(recipient, keyword)}
             >
                 <RecipientItem {...recipient} explorerLink showSources />
@@ -235,7 +323,7 @@ function RecipientList({
                 <div
                     role="button"
                     tabIndex={0}
-                    className="w-full cursor-pointer rounded-lg px-3 py-2 hover:bg-bg"
+                    className="w-full cursor-pointer py-3 text-left"
                     onClick={() => onClick(directRecipient, keyword)}
                 >
                     <RecipientItem {...directRecipient} explorerLink />
@@ -313,7 +401,7 @@ function ENSLookupResult({
             <div
                 role="button"
                 tabIndex={0}
-                className="w-full cursor-pointer rounded-lg px-3 py-2 hover:bg-bg"
+                className="w-full cursor-pointer py-3 text-left"
                 onClick={() => onClick(recipient, keyword)}
             >
                 <RecipientItem {...recipient} explorerLink showSources />

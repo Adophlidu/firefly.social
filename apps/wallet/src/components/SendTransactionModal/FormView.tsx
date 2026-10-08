@@ -33,34 +33,49 @@ import { type Address, formatEther } from 'viem';
 import { useConnections } from 'wagmi';
 
 import { ActionButton } from '#/components/ActionButton.js';
+import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
+import { buildSendFlowSteps } from '#/components/Send/SendFlowSteps.js';
 import {
     isOnlyAddress,
     isSocialRecipient,
     RecipientItem,
     type RecipientItemProps,
 } from '#/components/SendTransactionModal/RecipientItem.js';
-import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
+import {
+    type FormValues,
+    isAccountSendSupported,
+    RoutePath,
+    useSendStepSearch,
+    useSendToken,
+} from '#/components/SendTransactionModal/types.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import { sendChainName } from '#/helpers/send/sendChainName.js';
+import { resolveSendQuickAmount } from '#/helpers/send/sendQuickAmount.js';
 import { resolveSwapEvmSigningWallet } from '#/helpers/swap/resolveSwapSigningWallet.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { recordRecentRecipient } from '#/hooks/useRecentRecipients.js';
 import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
 import { EthereumTransfer } from '#/providers/ethereum/Transfer.js';
 import { SolanaTransfer } from '#/providers/solana/Transfer.js';
 import type { Token, TransferProvider } from '#/providers/types/Transfer.js';
 
+/** 25/50/75/Max quick-amount buttons of the send form (Figma FW-8185). */
+const QUICK_AMOUNT_RATES = [0.25, 0.5, 0.75, 1] as const;
+
 export function FormView() {
     const { token } = useSendToken();
+    const sendSearch = useSendStepSearch();
     const navigate = useNavigate();
 
     if (!token) {
-        return <Navigate to={RoutePath.SelectToken} />;
+        return <Navigate to={RoutePath.SelectToken} search={sendSearch} />;
     }
 
     return (
@@ -75,9 +90,33 @@ export function FormView() {
     );
 }
 
+/** The four wizard nodes (Figma 2977:3087); completed nodes carry their chosen mark. */
+function useFormSteps({
+    token,
+    hasRecipient,
+    recipientAddress,
+}: {
+    token: Token;
+    hasRecipient: boolean;
+    recipientAddress?: string;
+}) {
+    return useMemo(
+        () =>
+            buildSendFlowSteps({
+                token,
+                chainId: token.chainId,
+                chainName: sendChainName(token.chainId),
+                recipientAddress: hasRecipient ? recipientAddress : undefined,
+            }),
+        [hasRecipient, recipientAddress, token],
+    );
+}
+
 function Form() {
     const router = useRouter();
     const { handleSubmit, control, register, setValue } = useFormContext<FormValues>();
+    const { account: sendAccount } = useSendToken();
+    const sendSearch = useSendStepSearch();
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
     const connections = useConnections();
 
@@ -92,6 +131,11 @@ function Form() {
     const networkType = token?.networkType;
 
     const [isFocusingAddressInput, setIsFocusingAddressInput] = useState(false);
+
+    const hasRecipient = Boolean(to && isValidAddress(to));
+    const formSteps = useFormSteps({ token, hasRecipient, recipientAddress: to });
+    // Predictions/Perps sends to arbitrary recipients wait on backend gaps 2/3.
+    const sendSupported = isAccountSendSupported(sendAccount);
 
     const toQueryKey = networkType === NetworkType.Ethereum ? (to?.toLowerCase() ?? '') : (to ?? '');
     const tokenQueryKey = token ? { id: token.id, chainId: token.chainId, decimals: token.decimals } : null;
@@ -213,6 +257,17 @@ function Form() {
         retry: 1,
     });
 
+    // 25/50/75/Max quick amounts (FW-8185). Max leaves the network cost behind,
+    // but only when the sent token itself pays the gas (native EVM/SOL); an
+    // unresolved estimate deducts nothing — submit re-validates the total.
+    const pickQuickAmount = (rate: number) => {
+        if (!token) return;
+        const gasAmount = isNativeTokenDebank(token) ? (estimatedGas?.amount ?? null) : null;
+        setValue('amount', resolveSendQuickAmount({ rate, availableBalance, decimals: token.decimals, gasAmount }), {
+            shouldValidate: true,
+        });
+    };
+
     const resolveTransferProvider = useCallback(
         (networkType: NetworkType) => {
             switch (networkType) {
@@ -293,18 +348,27 @@ function Form() {
                     chain_id: chainId,
                 });
 
+                recordRecentRecipient(sendAccount ?? 'tokens', {
+                    address: to,
+                    networkType,
+                    label: values.recipient?.handle,
+                    avatar: values.recipient?.avatar,
+                });
+
                 router.navigate({
                     to: RoutePath.Success,
+                    search: sendSearch,
                     state: { ...values, hash } as unknown as HistoryState,
                 });
             } catch (error) {
                 router.navigate({
                     to: RoutePath.Failed,
+                    search: sendSearch,
                     state: { error } as unknown as HistoryState,
                 });
             }
         },
-        [evmAddress, solanaAddress, connections, router, networkType, resolveTransferProvider],
+        [evmAddress, solanaAddress, connections, router, networkType, resolveTransferProvider, sendAccount, sendSearch],
     );
 
     useAutoHeightTextarea(() => document.getElementById('send-transaction-recipient') as HTMLTextAreaElement);
@@ -315,6 +379,15 @@ function Form() {
             onSubmit={handleSubmit((values) => onSubmit(values))}
         >
             <div className="no-scrollbar -mx-px flex min-h-0 w-full grow flex-col gap-3 overflow-y-auto px-px">
+                <div className="-mx-4 px-4 py-1">
+                    <FlowStepper
+                        steps={formSteps}
+                        currentIndex={hasRecipient ? 3 : 2}
+                        onStepClick={(index) => {
+                            if (index <= 1) router.navigate({ to: RoutePath.SelectToken, search: sendSearch });
+                        }}
+                    />
+                </div>
                 <ClickableButton
                     className="flex w-full items-center justify-between rounded-xl bg-line p-4"
                     onClick={() => router.navigate({ to: RoutePath.SelectToken })}
@@ -389,8 +462,9 @@ function Form() {
                             router.navigate({
                                 to: RoutePath.SearchRecipients,
                                 search: isValidAddress(to)
-                                    ? undefined
+                                    ? sendSearch
                                     : {
+                                          ...sendSearch,
                                           keyword: to || '',
                                       },
                             })
@@ -444,20 +518,20 @@ function Form() {
                             className="no-spinner h-9 flex-1 border-none bg-transparent p-0 pl-3 text-medium text-main placeholder:font-normal placeholder:text-second focus:!shadow-none focus:!outline-none focus:!ring-transparent"
                             placeholder={t`Enter amount`}
                         />
-                        <ClickableButton
-                            onClick={() => {
-                                if (!availableBalance) return;
-                                setValue('amount', availableBalance, {
-                                    shouldValidate: true,
-                                });
-                            }}
-                            loading={isLoadingAvailableBalance}
-                            onlyLoading
-                            type="button"
-                            className="flex size-9 items-center justify-center text-medium font-semibold uppercase text-highlight"
-                        >
-                            <Trans>Max</Trans>
-                        </ClickableButton>
+                        <div className="flex shrink-0 items-center gap-1 pl-2">
+                            {QUICK_AMOUNT_RATES.map((rate) => (
+                                <ClickableButton
+                                    key={rate}
+                                    onClick={() => pickQuickAmount(rate)}
+                                    loading={isLoadingAvailableBalance}
+                                    onlyLoading
+                                    type="button"
+                                    className="h-9 px-1.5 text-medium font-semibold uppercase text-highlight"
+                                >
+                                    {rate === 1 ? <Trans>Max</Trans> : `${rate * 100}%`}
+                                </ClickableButton>
+                            ))}
+                        </div>
                     </label>
                 </div>
                 <div className="flex h-[18px] w-full flex-row justify-between whitespace-nowrap text-sm leading-[18px]">
@@ -492,9 +566,11 @@ function Form() {
                     className="h-10 w-full rounded-lg"
                     type="submit"
                     loading={isSending}
-                    disabled={!!validatedResult?.error || isValidating || !to || !amount || !token}
+                    disabled={!sendSupported || !!validatedResult?.error || isValidating || !to || !amount || !token}
                 >
-                    <span className="text-medium">{validatedResult?.error ?? <Trans>Send</Trans>}</span>
+                    <span className="text-medium">
+                        {!sendSupported ? <Trans>Coming soon</Trans> : (validatedResult?.error ?? <Trans>Send</Trans>)}
+                    </span>
                 </ActionButton>
             </div>
         </form>

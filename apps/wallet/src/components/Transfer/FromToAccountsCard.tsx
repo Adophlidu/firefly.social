@@ -1,0 +1,168 @@
+import TransferDirectionIcon from '@dimensiondev/assets/transfer2.svg';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { Trans } from '@lingui/react/macro';
+import { memo, type ReactNode } from 'react';
+
+import { AccountSelectorCard } from '#/components/AccountSelectorCard.js';
+import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import type { TransferFromToken } from '#/hooks/useTransferFlow.js';
+
+interface Props {
+    from: PortfolioAccount;
+    to: PortfolioAccount | null;
+    onOpenFromPicker: () => void;
+    onOpenToPicker: () => void;
+    onSwapDirection: () => void;
+    fromToken: TransferFromToken | null;
+    isFromTokenLoading: boolean;
+    /** Tokens-account From opens the token picker; the whitelisted accounts have no pill. */
+    onPickFromToken: () => void;
+    amountInputProps: React.InputHTMLAttributes<HTMLInputElement>;
+    /** `0` in the token-amount input mode, `$0` otherwise. */
+    amountPlaceholder?: string;
+    availableCaption: ReactNode;
+    toBalanceCaption: ReactNode;
+    /** Right-aligned preview of what the To account receives. */
+    receiveText: ReactNode;
+}
+
+function TokenPill({
+    token,
+    isLoading,
+    selectable,
+    onClick,
+}: {
+    token: TransferFromToken | null;
+    isLoading: boolean;
+    selectable: boolean;
+    onClick: () => void;
+}) {
+    if (isLoading || !token) {
+        return <span className="h-10 w-28 animate-pulse rounded-full bg-ui-v2-surface-elevated" />;
+    }
+    const content = (
+        <>
+            <TokenIcon
+                size={28}
+                badgeSize={13}
+                chainId={token.chainId}
+                icon={token.logoUrl}
+                symbol={token.symbol}
+                name={token.name}
+            />
+            <span className="max-w-24 truncate text-base font-semibold text-ui-v2-text-primary">{token.symbol}</span>
+        </>
+    );
+    if (!selectable) {
+        return (
+            <span className="flex h-10 items-center gap-2 rounded-full bg-ui-v2-surface-elevated px-2">{content}</span>
+        );
+    }
+    return (
+        <button
+            type="button"
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-full bg-ui-v2-surface-elevated px-2 duration-100 hover:bg-ui-v2-border-subtle active:scale-95"
+            onClick={onClick}
+        >
+            {content}
+        </button>
+    );
+}
+
+/**
+ * The From/To card stack of the unified Transfer page (Figma 2290:3870,
+ * 2365:4029, 2365:4105): only the Tokens account carries a token pill — the
+ * whitelisted accounts show the bare mono amount — the direction-swap button
+ * straddles the seam, and an unchosen To renders the `-` / `Balance: -` empty
+ * state. Reads the ui-v2 tokens — mount inside a `.ui-v2` scope.
+ */
+export const FromToAccountsCard = memo(function FromToAccountsCard({
+    from,
+    to,
+    onOpenFromPicker,
+    onOpenToPicker,
+    onSwapDirection,
+    fromToken,
+    isFromTokenLoading,
+    onPickFromToken,
+    amountInputProps,
+    amountPlaceholder = '$0',
+    availableCaption,
+    toBalanceCaption,
+    receiveText,
+}: Props) {
+    // Figma's Geist Mono amount: 40px/48px semibold, borderless input.
+    const amountClassName =
+        'min-w-0 flex-1 appearance-none border-none bg-transparent text-right font-mono text-[40px] font-semibold leading-[48px] text-ui-v2-text-primary outline-none focus:border-transparent focus:outline-none placeholder:text-ui-v2-text-disabled';
+
+    return (
+        <div className="relative flex flex-col gap-3">
+            <AccountSelectorCard
+                label={<Trans>From</Trans>}
+                account={from}
+                onOpenPicker={onOpenFromPicker}
+                caption={availableCaption}
+            >
+                <div className="flex items-center justify-between gap-3">
+                    {from === 'tokens' ? (
+                        <TokenPill
+                            token={fromToken}
+                            isLoading={isFromTokenLoading}
+                            selectable
+                            onClick={onPickFromToken}
+                        />
+                    ) : null}
+                    <input
+                        {...amountInputProps}
+                        autoComplete="off"
+                        inputMode="decimal"
+                        placeholder={amountPlaceholder}
+                        aria-label="Transfer amount"
+                        className={amountClassName}
+                    />
+                </div>
+            </AccountSelectorCard>
+
+            <button
+                type="button"
+                aria-label="Swap direction"
+                disabled={to === null}
+                className={classNames(
+                    'absolute left-1/2 top-1/2 z-10 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-1',
+                    'border-2 border-ui-v2-border-subtle bg-ui-v2-surface-base text-ui-v2-text-primary duration-100 active:scale-95',
+                    to === null ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+                )}
+                onClick={onSwapDirection}
+            >
+                <TransferDirectionIcon className="size-6" aria-hidden />
+            </button>
+
+            <AccountSelectorCard
+                label={<Trans>To</Trans>}
+                account={to}
+                onOpenPicker={onOpenToPicker}
+                caption={toBalanceCaption}
+            >
+                <div className="flex min-h-12 items-center justify-between gap-3">
+                    {to === 'tokens' ? (
+                        <TokenPill
+                            token={fromToken}
+                            isLoading={isFromTokenLoading}
+                            selectable={false}
+                            onClick={() => {}}
+                        />
+                    ) : null}
+                    <span
+                        className={classNames(
+                            'min-w-0 flex-1 truncate text-right font-mono text-[40px] font-semibold leading-[48px]',
+                            to === null || !receiveText ? 'text-ui-v2-text-disabled' : 'text-ui-v2-text-primary',
+                        )}
+                    >
+                        {to === null ? '-' : (receiveText ?? (to === 'tokens' ? '0' : '$0'))}
+                    </span>
+                </div>
+            </AccountSelectorCard>
+        </div>
+    );
+});

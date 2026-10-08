@@ -759,3 +759,68 @@ interface UserDisplayInfo {
     fireflyUid: string;
     fireflyAvatarUrl: string;
 }
+// #region Perps withdraw (Relay) — FW-8185
+
+/** Body of `POST /perps/v1/perps/withdraw/quote` and `/submit`. */
+export interface PerpsWithdrawRequest {
+    /** Relay destination chain id (the EVM chain id, or 101 for Solana). */
+    destinationChainId: string;
+    /** Destination token address; the zero address means the native asset. */
+    destinationCurrency: string;
+    /** Perps USDC amount in raw units with Hyperliquid's 8 decimals ("1000000000" = 10 USDC). */
+    amount: string;
+    slippage?: string;
+    originChainId?: string;
+    originCurrency?: string;
+    signatureChainId?: number;
+    privy_code_hash?: string;
+    privy_code_id?: string;
+}
+
+/**
+ * Relay `/quote/v2` passthrough. Only the fields the wallet reads are typed;
+ * everything else (currencies, amounts, per-step items) stays opaque.
+ */
+export interface PerpsWithdrawQuote {
+    steps?: Array<{
+        id?: string;
+        requestId?: string;
+        fees?: Array<{ amountInUsd?: number | string }>;
+    }>;
+    [key: string]: unknown;
+}
+
+export interface PerpsWithdrawExecuteResult {
+    /** Poll `GET /perps/v1/perps/withdraw/status` with this id. */
+    requestId: string;
+    /** Privy wallet that initiated the withdrawal. */
+    address: string;
+}
+
+export type PerpsWithdrawStatusValue =
+    | 'waiting'
+    | 'depositing'
+    | 'pending'
+    | 'submitted'
+    | 'success'
+    | 'delayed'
+    | 'refund'
+    | 'failure';
+
+export interface PerpsWithdrawStatus {
+    status: PerpsWithdrawStatusValue;
+    details?: string;
+    inTxHashes?: string[];
+    txHashes?: string[];
+    updatedAt?: number;
+    originChainId?: number;
+    destinationChainId?: number;
+    failReason?: string | null;
+    refundFailReason?: string | null;
+}
+
+export type PerpsWithdrawQuoteResponse = Response<PerpsWithdrawQuote>;
+export type PerpsWithdrawExecuteResponse = Response<PerpsWithdrawExecuteResult>;
+export type PerpsWithdrawStatusResponse = Response<PerpsWithdrawStatus>;
+
+// #endregion

@@ -4,10 +4,10 @@ import { useNavigate } from '@tanstack/react-router';
 import { useSetAtom } from 'jotai';
 import { memo, useCallback, useState } from 'react';
 
-import { DepositModal } from '#/components/DepositModal/index.js';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { type AccountPickerOption, AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';
 import { QuickActionIcon, type QuickActionName } from '#/components/FireflyWallet/QuickActionIcon.js';
+import { isAccountSendSupported } from '#/components/SendTransactionModal/types.js';
 import { iconPlayingHandlers } from '#/helpers/iconPlayingHandlers.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useAccountActions } from '#/hooks/useAccountActions.js';
@@ -51,36 +51,38 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
     const navigate = useNavigate();
     const resetSwapCtx = useSetAtom(resetSwapWalletContext);
     const { perAccount } = useTotalPortfolioValue();
-    const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
     const [pickerAction, setPickerAction] = useState<Extract<QuickAction, 'deposit' | 'send'> | null>(null);
 
-    const { openDeposit, openSend, openTransfer } = useAccountActions(
-        useCallback(() => setIsDepositModalOpen(true), []),
-    );
+    const { openDeposit, openSend, openTransfer } = useAccountActions();
 
     const accountOptions: AccountPickerOption[] = [
         { account: 'tokens', label: <Trans>Tokens Account</Trans> },
         { account: 'predictions', label: <Trans>Predictions Account</Trans> },
         { account: 'perps', label: <Trans>Perps Account</Trans> },
     ];
+    // Accounts whose Send can't reach a recipient yet are hidden from the picker.
+    const sendOptions = accountOptions.filter(({ account }) => isAccountSendSupported(account));
     // Jira: the Send picker defaults to the highest-USD account — order rows by
     // value descending. Deposit keeps the fixed Tokens/Predictions/Perps order.
     const options =
         pickerAction === 'send'
-            ? [...accountOptions].sort(
-                  (a, b) => Number(perAccount[b.account] ?? 0) - Number(perAccount[a.account] ?? 0),
-              )
+            ? sendOptions.sort((a, b) => Number(perAccount[b.account] ?? 0) - Number(perAccount[a.account] ?? 0))
             : accountOptions;
+
+    const startSend = useCallback(
+        (account: PortfolioAccount) => {
+            captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_CLICK, {});
+            openSend(account);
+        },
+        [openSend],
+    );
 
     const handleSelect = useCallback(
         (account: PortfolioAccount) => {
             if (pickerAction === 'deposit') openDeposit(account);
-            else if (pickerAction === 'send') {
-                captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_CLICK, {});
-                openSend(account);
-            }
+            else if (pickerAction === 'send') startSend(account);
         },
-        [openDeposit, openSend, pickerAction],
+        [openDeposit, pickerAction, startSend],
     );
 
     const handleSwap = useCallback(() => {
@@ -104,7 +106,9 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
                     label={label}
                     name={id}
                     onClick={() => {
-                        if (id === 'deposit' || id === 'send') setPickerAction(id);
+                        // A single sendable account needs no picker.
+                        if (id === 'send' && sendOptions.length === 1) startSend(sendOptions[0].account);
+                        else if (id === 'deposit' || id === 'send') setPickerAction(id);
                         else if (id === 'transfer') openTransfer();
                         else handleSwap();
                     }}
@@ -119,7 +123,6 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
                 options={options}
                 onSelect={handleSelect}
             />
-            <DepositModal open={isDepositModalOpen} onClose={() => setIsDepositModalOpen(false)} />
         </div>
     );
 });

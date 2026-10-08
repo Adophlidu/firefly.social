@@ -1,6 +1,7 @@
 import ComebackIcon from '@dimensiondev/assets/comeback2.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
+import { X } from 'lucide-react';
 import type { HTMLProps, ReactNode } from 'react';
 
 import { Button } from '#/components/Button.js';
@@ -11,6 +12,7 @@ export function NavigationBar({
     className,
     onBack,
     backIcon,
+    onClose,
 }: HTMLProps<'div'> & {
     /**
      * Override default "comeback" behavior.
@@ -18,6 +20,8 @@ export function NavigationBar({
      */
     onBack?: () => void;
     backIcon?: ReactNode;
+    /** Renders a right-aligned close (X) button; e.g. the deposit QR exits the flow entirely. */
+    onClose?: () => void;
 }) {
     const comeback = useComeback();
     return (
@@ -37,6 +41,17 @@ export function NavigationBar({
                 {backIcon ?? <ComebackIcon aria-hidden />}
             </Button>
             {children}
+            {onClose ? (
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={t`Close`}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 [&_svg]:size-6"
+                    onClick={onClose}
+                >
+                    <X aria-hidden />
+                </Button>
+            ) : null}
         </div>
     );
 }

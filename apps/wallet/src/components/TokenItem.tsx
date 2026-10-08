@@ -28,6 +28,8 @@ interface TokenItemProps extends ClickableButtonProps {
     disableChainIcon?: boolean;
     secondaryText?: ReactNode;
     withArrow?: boolean;
+    /** Badge next to the symbol, e.g. the send list's Multichain tag. */
+    tag?: ReactNode;
     /** `portfolio`: Figma 2344:3159 token row — 40px icon, 15px texts. */
     variant?: 'default' | 'portfolio';
 }
@@ -37,6 +39,7 @@ export function TokenItem({
     token,
     disableChainIcon,
     withArrow,
+    tag,
     variant = 'default',
     ...props
 }: TokenItemProps) {
@@ -89,6 +92,11 @@ export function TokenItem({
                         {token.custom ? (
                             <span className="ml-2.5 inline-block h-5 shrink-0 rounded bg-lightBg px-2 text-xs font-medium leading-5 text-second">
                                 <Trans>Added</Trans>
+                            </span>
+                        ) : null}
+                        {tag ? (
+                            <span className="ml-2.5 inline-block h-5 shrink-0 rounded bg-lightBg px-2 text-xs font-medium leading-5 text-second">
+                                {tag}
                             </span>
                         ) : null}
                         {withArrow ? <ChevronDown className="ml-1 shrink-0" width={16} height={16} /> : null}

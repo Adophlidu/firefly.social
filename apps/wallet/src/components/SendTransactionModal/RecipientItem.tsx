@@ -27,6 +27,11 @@ export interface RecipientItemProps extends Pick<HTMLProps<'div'>, 'className'> 
     tags?: ReactNode[];
 }
 
+/**
+ * A recipient row of the Send flow (Figma 2290:5594 / 2290:5652): avatar with
+ * its social-source badge, name and mono address below. Reads the ui-v2 tokens —
+ * mount inside a `.ui-v2` scope.
+ */
 export function RecipientItem({
     address,
     avatar,
@@ -44,36 +49,38 @@ export function RecipientItem({
 }: RecipientItemProps) {
     return (
         <div className={classNames('flex w-full flex-row text-left', className)} {...props}>
-            <div className="relative mr-3 size-9">
+            <div className="relative mr-2.5 size-10">
                 {(!forceAddress || ens) && avatar ? (
-                    <Image src={avatar} alt={address} width={36} height={36} className="size-9 rounded-full" />
+                    <Image src={avatar} alt={address} width={40} height={40} className="size-10 rounded-full" />
                 ) : (
-                    <div className="border-line2 flex size-9 items-center justify-center rounded-lg border bg-primaryBottom">
-                        <WalletIcon width={24} height={24} className="text-third" />
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-ui-v2-action-primary text-white">
+                        <WalletIcon width={24} height={24} />
                     </div>
                 )}
                 {!forceAddress && source ? (
                     <SocialSourceIcon
                         source={source}
                         size={15}
-                        className="absolute -right-2 bottom-0 z-10 rounded-full border border-primaryBottom"
+                        className="absolute -right-2 bottom-0 z-10 rounded-full border border-ui-v2-surface-base"
                     />
                 ) : null}
             </div>
             {forceAddress || (!username && !ens) ? (
-                <div className="flex w-full flex-1 flex-col items-center justify-center space-y-1 text-[13px]">
+                <div className="flex w-full flex-1 flex-col items-center justify-center gap-0.5 text-[13px]">
                     {forceAddress && ens ? (
                         <>
-                            <div className="w-full truncate pr-3 font-bold leading-[18px]">{ens}</div>
-                            <div className="w-full truncate pr-3 leading-[14px] text-second">
+                            <div className="w-full truncate pr-3 text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                                {ens}
+                            </div>
+                            <div className="w-full truncate pr-3 font-mono text-xs font-medium leading-4 text-ui-v2-text-tertiary">
                                 {formatAddress(address, 6)}
                             </div>
                         </>
                     ) : (
                         <div
                             className={classNames(
-                                'w-full pr-3 font-bold leading-[18px]',
-                                tags?.length ? 'truncate' : 'line-clamp-2 whitespace-pre-wrap break-all',
+                                'w-full break-all pr-3 text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary',
+                                tags?.length ? 'truncate' : 'line-clamp-2 whitespace-pre-wrap',
                             )}
                         >
                             {tags?.length ? formatAddress(address, 6) : address}
@@ -81,10 +88,16 @@ export function RecipientItem({
                     )}
                 </div>
             ) : (
-                <div className="flex flex-1 flex-col items-start space-y-1 text-[13px]">
-                    <div className="h-[18px] truncate font-bold leading-[18px]">{username || ens}</div>
-                    <div className="h-3.5 leading-[14px] text-second">
-                        {handle ? `@${handle}` : formatAddress(address, 4)}
+                <div className="flex flex-1 flex-col items-start gap-0.5">
+                    <div className="h-[22px] truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                        {username || ens}
+                    </div>
+                    <div className="h-4 leading-4 text-ui-v2-text-tertiary">
+                        {handle ? (
+                            <span className="text-[13px] font-medium">@{handle}</span>
+                        ) : (
+                            <span className="font-mono text-xs font-medium">{formatAddress(address, 4)}</span>
+                        )}
                     </div>
                 </div>
             )}
@@ -125,7 +138,7 @@ function ExplorerLink({ address }: { address: string }) {
     const link = getBlockExplorersURL(mainnet.id, address, 'address');
     if (!link) return null;
     return (
-        <a href={link} target="_blank" rel="noopener noreferrer" className="my-auto ml-auto text-second">
+        <a href={link} target="_blank" rel="noopener noreferrer" className="my-auto ml-auto text-ui-v2-text-tertiary">
             <LinkIcon width={20} height={20} />
         </a>
     );

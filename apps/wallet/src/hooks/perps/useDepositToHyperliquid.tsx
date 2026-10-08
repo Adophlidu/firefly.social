@@ -3,6 +3,7 @@ import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 
 import { useComeback } from '#/components/useComeback.js';
 import {
@@ -31,10 +32,13 @@ interface Options {
     amount: string;
     toastId: string;
     onSettled?: () => void;
+    /** When set, skip the perps-deposit close/comeback and land here instead (Transfer page). */
+    successPath?: string;
 }
 
-export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettled }: Options) {
+export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettled, successPath }: Options) {
     const comeback = useComeback('/perps');
+    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { evmAddress, solanaAddress, isPrivyReady } = useEmbeddedWalletAddresses();
     const { mutateAsync: transferArbUsdc } = useDepositArbitrumUsdcToHyperliquid({ toastId });
@@ -88,6 +92,11 @@ export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettl
             await invalidatePerpsQueries(queryClient, { includeTokenBalance: true });
             closeSnackbar(toastId);
             await publishPerpsMutation('deposit', 'success');
+            if (successPath) {
+                enqueueSuccessMessage(<Trans>Transfer submitted. Funds will appear on Hyperliquid shortly.</Trans>);
+                navigate({ to: successPath });
+                return;
+            }
             const didCloseWallet = await closeFireflyWallet();
             if (!didCloseWallet) {
                 enqueueSuccessMessage(<Trans>Deposit submitted. Funds will appear on Hyperliquid shortly.</Trans>);

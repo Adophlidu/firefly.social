@@ -77,9 +77,6 @@ msgstr "履歴"
 msgid "Funding"
 msgstr "ファンディング"
 
-msgid "Make sure to send funds on Ethereum."
-msgstr "Ethereum ネットワークで送金してください。"
-
 msgid "Load failed"
 msgstr "読み込みに失敗しました"
 
@@ -149,9 +146,6 @@ msgstr "予測ウォレットの作成に失敗しました。{message}"
 msgid "Sell / Short"
 msgstr "売り / ショート"
 
-msgid "Transfer from an exchange"
-msgstr "取引所から送金"
-
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {成功} fail {失敗} other {失敗}}"
@@ -193,6 +187,9 @@ msgstr "トランザクション Nonce エラーです。再試行してくだ�
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Hyperliquidで無期限契約を取引"
 
+msgid "Multichain"
+msgstr "マルチチェーン"
+
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
 msgid "{0} {1} in your Firefly wallet"
@@ -209,9 +206,6 @@ msgstr "最大"
 
 msgid "Solana"
 msgstr "Solana"
-
-msgid "Receive funds"
-msgstr "資金を受け取る"
 
 msgid "Failed to claim winnings"
 msgstr "賞金の受け取りに失敗しました"
@@ -230,6 +224,9 @@ msgstr "この操作はHyperliquidに送信されます。"
 
 msgid "Review"
 msgstr "確認"
+
+msgid "Token Contract"
+msgstr "トークンコントラクト"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "PIN コードをリセットしますか？セキュリティのため、本人確認のためにリカバリーメールに確認コードを送信する必要があります。"
@@ -263,6 +260,9 @@ msgstr "株式"
 
 msgid "Your Private Key"
 msgstr "秘密鍵"
+
+msgid "Choose Account"
+msgstr "アカウントを選択"
 
 msgid "Retry"
 msgstr "再試行"
@@ -391,6 +391,9 @@ msgstr "入金がアカウントに反映されました。"
 msgid "Won"
 msgstr "勝利"
 
+msgid "Fiat deposit via bank, Apple Pay or card"
+msgstr "銀行、Apple Pay、カードでの入金"
+
 msgid "Failed to load image."
 msgstr "画像を読み込めませんでした。"
 
@@ -404,11 +407,20 @@ msgstr "{0} 口利用可能"
 msgid "Calldata says {declaredLabel} but the transaction sends {sentLabel}"
 msgstr "コールデータでは {declaredLabel} ですが、トランザクションは {sentLabel} を送信します"
 
+msgid "Select Wallet"
+msgstr "ウォレットを選択"
+
+msgid "Transfer from Coinbase"
+msgstr "Coinbase から送金"
+
 msgid "Withdrawal submitted."
 msgstr "出金を送信しました。"
 
 msgid "Predicting markets on Polymarket"
 msgstr "Polymarketでマーケットを予測"
+
+msgid "Your withdrawal is arriving later than usual."
+msgstr "出金の到着が通常より遅れています。"
 
 msgid "Price"
 msgstr "価格"
@@ -439,6 +451,9 @@ msgstr "予測ウォレット支払い"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "次の東部時間午前 0 時に期限切れになります({dayEtDateText})。"
+
+msgid "Coming soon"
+msgstr "近日公開"
 
 msgid "Insufficient Margin"
 msgstr "証拠金不足"
@@ -548,6 +563,9 @@ msgstr "ウォレットまたは市場を利用できません。"
 msgid "Slippage"
 msgstr "スリッページ"
 
+msgid "Select Recipient"
+msgstr "受取人を選択"
+
 msgid "Token categories"
 msgstr "トークンカテゴリー"
 
@@ -556,6 +574,9 @@ msgstr "利用可能"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
+
+msgid "Not supported route"
+msgstr "サポートされていないルートです"
 
 msgid "Portfolio value history"
 msgstr "ポートフォリオ価値の履歴"
@@ -653,6 +674,9 @@ msgstr "資金が予測ウォレットに入金されました。"
 msgid "Filter out transactions less than $0.1"
 msgstr "$0.1 未満の取引を除外"
 
+msgid "From"
+msgstr "差出人"
+
 msgid "No positions found"
 msgstr "ポジションが見つかりません"
 
@@ -671,6 +695,9 @@ msgstr "PIN は使用可能ですが、より多くの異なる数字を使用�
 msgid "Installed"
 msgstr "インストール済み"
 
+msgid "Min"
+msgstr "最低"
+
 msgid "Firefly Wallet Pay"
 msgstr "Firefly ウォレット支払い"
 
@@ -688,6 +715,10 @@ msgstr "削除可能額"
 
 msgid "Unable to add funds to predictions account."
 msgstr "予測アカウントへの入金ができません。"
+
+#. placeholder {0}: Number(balance ?? 0) .toFixed(4) .replace(/\.?0+$/, '')
+msgid "Available: {0} {symbol}"
+msgstr "利用可能：{0} {symbol}"
 
 msgid "Back to Bets"
 msgstr "ベットに戻る"
@@ -727,6 +758,9 @@ msgstr "これ以上の注文はありません"
 
 msgid "This will cancel all your open orders, including take-profit and stop-loss orders."
 msgstr "テイクプロフィットおよびストップロス注文を含む、すべての未約定注文がキャンセルされます。"
+
+msgid "Search token or contract"
+msgstr "トークンまたはコントラクトを検索"
 
 msgid "No more positions"
 msgstr "これ以上のポジションはありません"
@@ -837,6 +871,9 @@ msgstr "次へ"
 msgid "Tokens Account"
 msgstr "トークンアカウント"
 
+msgid "Paste"
+msgstr "貼り付け"
+
 msgid "Recipient"
 msgstr "受取人"
 
@@ -915,6 +952,9 @@ msgstr "送金"
 msgid "Enter a valid order size."
 msgstr "有効な注文数量を入力してください。"
 
+msgid "Fast transfer using Coinbase"
+msgstr "Coinbase を使った高速送金"
+
 msgid "You've hit rock bottom."
 msgstr "一番下まで来ました。"
 
@@ -980,6 +1020,9 @@ msgstr "エラーが発生しました。"
 
 msgid "Your funds are on the way..."
 msgstr "資金が送金中です..."
+
+msgid "Transfer from Tokens"
+msgstr "トークン口座から移す"
 
 msgid "Deposit"
 msgstr "入金"
@@ -1071,6 +1114,9 @@ msgstr "時間"
 msgid "Explore markets"
 msgstr "マーケットを探す"
 
+msgid "Select Network"
+msgstr "ネットワークを選択"
+
 msgid "Margin"
 msgstr "証拠金"
 
@@ -1098,6 +1144,12 @@ msgstr "価格が{0}を上回る"
 
 msgid "The address could not be found."
 msgstr "アドレスが見つかりませんでした。"
+
+msgid "Deposit address"
+msgstr "入金アドレス"
+
+msgid "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
+msgstr "パープスへの外部入金はまだ利用できません。代わりにトークン口座から移してください。Arbitrum 上の USDC として届きます。"
 
 msgid "Amount({coinDisplayName})"
 msgstr "数量({coinDisplayName})"
@@ -1137,6 +1189,9 @@ msgstr "接続を確認して、もう一度お試しください。"
 
 msgid "Fee payer"
 msgstr "手数料の支払者"
+
+msgid "Deposit via Crypto"
+msgstr "暗号資産で入金"
 
 msgid "Sort closed positions"
 msgstr "クローズドポジションを並び替え"
@@ -1187,11 +1242,20 @@ msgstr "カスタム承認額"
 msgid "Failed to add funds."
 msgstr "入金に失敗しました。"
 
+msgid "Transfer completed."
+msgstr "送金が完了しました。"
+
 msgid "Claim all the winnings"
 msgstr "すべての賞金を受け取る"
 
 msgid "Unlimited"
 msgstr "無制限"
+
+msgid "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
+msgstr "最低入金 ${MIN_PERPS_DEPOSIT_USD} USDC"
+
+msgid "Send from any wallet or exchange"
+msgstr "任意のウォレットや取引所から送信"
 
 msgid "Deposit failed."
 msgstr "入金に失敗しました。"
@@ -1253,6 +1317,9 @@ msgstr "平均価格"
 msgid "Contract deployment"
 msgstr "コントラクトのデプロイ"
 
+msgid "Deposit Account"
+msgstr "入金アカウント"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "現在のレバレッジでの最大ポジション: {maxPosition} USDC。"
 
@@ -1310,6 +1377,9 @@ msgstr "今回は逃しました"
 msgid "Authentication"
 msgstr "認証"
 
+msgid "Failed to read clipboard."
+msgstr "クリップボードの読み取りに失敗しました。"
+
 msgid "Sent Failed"
 msgstr "送信に失敗しました"
 
@@ -1321,6 +1391,7 @@ msgstr "すべての注文をキャンセル"
 
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
+#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "最低 ${0}"
 
@@ -1336,6 +1407,9 @@ msgstr "新しいメールアドレスを入力してください。変更確認
 msgid "No data"
 msgstr "データがありません"
 
+msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
+msgstr "<0>取引所</0>からの直接入金は避けてください。より安全に入金するには、個人ウォレットから送金してください。"
+
 msgid "The order is no longer available."
 msgstr "注文は利用できなくなりました。"
 
@@ -1347,6 +1421,9 @@ msgstr "読み込み中…"
 
 msgid "Confirming..."
 msgstr "確認中..."
+
+msgid "No networks found"
+msgstr "ネットワークが見つかりません"
 
 msgid "Margin Ratio"
 msgstr "証拠金比率"
@@ -1390,6 +1467,12 @@ msgstr "金額が利用可能な証拠金を超えています"
 msgid "Market price is unavailable."
 msgstr "市場価格を利用できません。"
 
+msgid "Your funds are safe in your Firefly Token account."
+msgstr "資産は Firefly トークン口座に安全に保管されています。"
+
+msgid "Execution fee"
+msgstr "実行手数料"
+
 msgid "Auto"
 msgstr "自動"
 
@@ -1423,6 +1506,9 @@ msgstr "Polymarket V2 が公開されました。予測を継続するために�
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "<0>{0}</0> から"
+
+msgid "No execution fee"
+msgstr "実行手数料なし"
 
 msgid "Failed to download image. Please try again later."
 msgstr "画像をダウンロードできませんでした。後でもう一度お試しください。"
@@ -1520,6 +1606,9 @@ msgstr "推定手数料"
 msgid "Deposit via Crypto Address"
 msgstr "暗号アドレスで入金"
 
+msgid "Token"
+msgstr "トークン"
+
 msgid "Contract address"
 msgstr "コントラクトアドレス"
 
@@ -1560,9 +1649,6 @@ msgstr "このユーザーのウォレットアドレスが見つかりません
 msgid "Transaction failed"
 msgstr "トランザクションが失敗しました"
 
-msgid "All Chains"
-msgstr "すべてのチェーン"
-
 msgid "Status"
 msgstr "ステータス"
 
@@ -1578,9 +1664,6 @@ msgstr "受取予定"
 
 msgid "Signing In"
 msgstr "サインイン中"
-
-msgid "Search token"
-msgstr "トークンを検索"
 
 msgid "No open orders"
 msgstr "未約定の注文はありません"
@@ -1630,9 +1713,6 @@ msgstr "ウォレット接続"
 msgid "Keep it safe and do not share"
 msgstr "安全に保管し、共有しないでください"
 
-msgid "Scan this code or copy your wallet address to receive funds on Ethereum."
-msgstr "このコードをスキャンするか、ウォレットアドレスをコピーして Ethereum で資金を受け取ってください。"
-
 msgid "Limit Close"
 msgstr "指値決済"
 
@@ -1644,6 +1724,10 @@ msgstr "有効な決済数量を入力してください。"
 
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "小数点以下 2 桁以内の有効な証拠金額を入力してください。"
+
+#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+msgid "Balance: {0}"
+msgstr "残高：{0}"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "Firefly ウォレットへの出金が完了しました。"
@@ -1684,6 +1768,9 @@ msgstr "リクエスト元"
 msgid "Enter the PIN code to verify identity"
 msgstr "本人確認のために PIN コードを入力"
 
+msgid "Transfer submitted. Funds will appear on Hyperliquid shortly."
+msgstr "送金を送信しました。まもなく Hyperliquid に反映されます。"
+
 msgid "Mark Price"
 msgstr "マーク価格"
 
@@ -1705,6 +1792,10 @@ msgstr "クイック購入"
 
 msgid "Your tokens"
 msgstr "保有トークン"
+
+#. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+msgid "Available: {0}"
+msgstr "利用可能：{0}"
 
 msgid "Trigger Condition"
 msgstr "トリガー条件"
@@ -1799,6 +1890,9 @@ msgstr "チャートを展開"
 msgid "Post"
 msgstr "投稿"
 
+msgid "Fiat On-Ramp"
+msgstr "フィアット入金"
+
 msgid "Available:"
 msgstr "利用可能："
 
@@ -1859,6 +1953,9 @@ msgstr "承認"
 msgid "Avg {0}"
 msgstr "平均 {0}"
 
+msgid "Select Method"
+msgstr "方法を選択"
+
 msgid "Current settings"
 msgstr "現在の設定"
 
@@ -1881,6 +1978,9 @@ msgstr "残高：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "このウォレットアドレスは無効です"
+
+msgid "Search network"
+msgstr "ネットワークを検索"
 
 msgid "Trading Suspended"
 msgstr "取引停止中"

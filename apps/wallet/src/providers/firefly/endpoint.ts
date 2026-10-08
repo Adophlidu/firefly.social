@@ -37,6 +37,10 @@ import {
     type GetPolymarketHistoryResponse,
     type GetPolymarketToWinAmountResponse,
     type GetPolymarketV2PositionsResponse,
+    type PerpsWithdrawExecuteResponse,
+    type PerpsWithdrawQuoteResponse,
+    type PerpsWithdrawRequest,
+    type PerpsWithdrawStatusResponse,
     type PolymarketAccount,
     type PolymarketActivityResponse,
     type PolymarketBatchClaimV2Body,
@@ -92,6 +96,27 @@ export class FireflyEndpoint extends Fetch {
         const result = await this.post<Response<void>>('/v1/perps/favorites/remove', { name });
         return resolveFireflyResponseData(result.data);
     }
+
+    // #region Perps withdraw (Relay) — FW-8185
+
+    async perpsWithdrawQuote(body: PerpsWithdrawRequest) {
+        const result = await this.post<PerpsWithdrawQuoteResponse>('/perps/v1/perps/withdraw/quote', body);
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async perpsWithdrawExecute(body: PerpsWithdrawRequest) {
+        const result = await this.post<PerpsWithdrawExecuteResponse>('/perps/v1/perps/withdraw/submit', body);
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async getPerpsWithdrawStatus(requestId: string) {
+        const result = await this.get<PerpsWithdrawStatusResponse>(
+            urlcat('/perps/v1/perps/withdraw/status', { requestId }),
+        );
+        return resolveFireflyResponseData(result.data);
+    }
+
+    // #endregion
 
     async getMultiChainTokenList(addresses: string[], chains: number[]) {
         const result = await this.get<GetMultiChainTokenListResponse>(

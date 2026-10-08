@@ -77,9 +77,6 @@ msgstr "历史记录"
 msgid "Funding"
 msgstr "资金费"
 
-msgid "Make sure to send funds on Ethereum."
-msgstr "请确保在以太坊 (Ethereum) 网络上发送资金。"
-
 msgid "Load failed"
 msgstr "加载失败"
 
@@ -149,9 +146,6 @@ msgstr "创建预测钱包失败。{message}"
 msgid "Sell / Short"
 msgstr "卖出 / 做空"
 
-msgid "Transfer from an exchange"
-msgstr "从交易所转账"
-
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {成功} fail {失败} other {失败}}"
@@ -193,6 +187,9 @@ msgstr "交易随机数 (Nonce) 错误，请重试。"
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "在 Hyperliquid 交易永续合约"
 
+msgid "Multichain"
+msgstr "多链"
+
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
 msgid "{0} {1} in your Firefly wallet"
@@ -209,9 +206,6 @@ msgstr "最大"
 
 msgid "Solana"
 msgstr "Solana"
-
-msgid "Receive funds"
-msgstr "接收资金"
 
 msgid "Failed to claim winnings"
 msgstr "领取奖金失败"
@@ -230,6 +224,9 @@ msgstr "此操作将提交至 Hyperliquid。"
 
 msgid "Review"
 msgstr "预览/检查"
+
+msgid "Token Contract"
+msgstr "代币合约"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "确认重置 PIN 码？为了您的安全，此操作需要向您的恢复邮箱发送验证码以确认您的身份。"
@@ -263,6 +260,9 @@ msgstr "股票"
 
 msgid "Your Private Key"
 msgstr "您的私钥"
+
+msgid "Choose Account"
+msgstr "选择账户"
 
 msgid "Retry"
 msgstr "重试"
@@ -391,6 +391,9 @@ msgstr "你的充值已到账。"
 msgid "Won"
 msgstr "盈利"
 
+msgid "Fiat deposit via bank, Apple Pay or card"
+msgstr "通过银行、Apple Pay 或银行卡入金"
+
 msgid "Failed to load image."
 msgstr "加载图片失败。"
 
@@ -404,11 +407,20 @@ msgstr "{0} 份可用"
 msgid "Calldata says {declaredLabel} but the transaction sends {sentLabel}"
 msgstr "调用数据显示为 {declaredLabel}，但交易实际发送 {sentLabel}"
 
+msgid "Select Wallet"
+msgstr "选择钱包"
+
+msgid "Transfer from Coinbase"
+msgstr "从 Coinbase 转账"
+
 msgid "Withdrawal submitted."
 msgstr "提现已提交。"
 
 msgid "Predicting markets on Polymarket"
 msgstr "在 Polymarket 预测市场"
+
+msgid "Your withdrawal is arriving later than usual."
+msgstr "您的提现到账时间比平时稍长。"
 
 msgid "Price"
 msgstr "价格"
@@ -439,6 +451,9 @@ msgstr "预测钱包支付"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "订单将在下一个美东时间午夜 12 点到期({dayEtDateText})。"
+
+msgid "Coming soon"
+msgstr "即将推出"
 
 msgid "Insufficient Margin"
 msgstr "保证金不足"
@@ -548,6 +563,9 @@ msgstr "钱包或市场不可用。"
 msgid "Slippage"
 msgstr "滑点"
 
+msgid "Select Recipient"
+msgstr "选择收款方"
+
 msgid "Token categories"
 msgstr "代币类别"
 
@@ -556,6 +574,9 @@ msgstr "可用"
 
 msgid "Connect Wallet"
 msgstr "连接钱包"
+
+msgid "Not supported route"
+msgstr "不支持该路径"
 
 msgid "Portfolio value history"
 msgstr "投资组合价值历史"
@@ -653,6 +674,9 @@ msgstr "资金已到达您的预测钱包。"
 msgid "Filter out transactions less than $0.1"
 msgstr "过滤小于 $0.1 的交易"
 
+msgid "From"
+msgstr "从"
+
 msgid "No positions found"
 msgstr "未找到仓位"
 
@@ -671,6 +695,9 @@ msgstr "PIN 码可用，但建议添加更多不重复的数字以提高安全�
 msgid "Installed"
 msgstr "已安装"
 
+msgid "Min"
+msgstr "最低"
+
 msgid "Firefly Wallet Pay"
 msgstr "Firefly 钱包支付"
 
@@ -688,6 +715,10 @@ msgstr "可移除"
 
 msgid "Unable to add funds to predictions account."
 msgstr "无法向预测账户充值。"
+
+#. placeholder {0}: Number(balance ?? 0) .toFixed(4) .replace(/\.?0+$/, '')
+msgid "Available: {0} {symbol}"
+msgstr "可用：{0} {symbol}"
 
 msgid "Back to Bets"
 msgstr "返回投注"
@@ -727,6 +758,9 @@ msgstr "没有更多订单"
 
 msgid "This will cancel all your open orders, including take-profit and stop-loss orders."
 msgstr "这将取消您所有的当前委托，包括止盈和止损订单。"
+
+msgid "Search token or contract"
+msgstr "搜索代币或合约"
 
 msgid "No more positions"
 msgstr "没有更多仓位"
@@ -837,6 +871,9 @@ msgstr "下一步"
 msgid "Tokens Account"
 msgstr "代币账户"
 
+msgid "Paste"
+msgstr "粘贴"
+
 msgid "Recipient"
 msgstr "收款方"
 
@@ -915,6 +952,9 @@ msgstr "发送"
 msgid "Enter a valid order size."
 msgstr "请输入有效的委托数量。"
 
+msgid "Fast transfer using Coinbase"
+msgstr "使用 Coinbase 快速转账"
+
 msgid "You've hit rock bottom."
 msgstr "已经到底啦。"
 
@@ -980,6 +1020,9 @@ msgstr "出错了。"
 
 msgid "Your funds are on the way..."
 msgstr "资金正在到账途中..."
+
+msgid "Transfer from Tokens"
+msgstr "从代币账户转入"
 
 msgid "Deposit"
 msgstr "充值"
@@ -1071,6 +1114,9 @@ msgstr "时间"
 msgid "Explore markets"
 msgstr "探索市场"
 
+msgid "Select Network"
+msgstr "选择网络"
+
 msgid "Margin"
 msgstr "保证金"
 
@@ -1098,6 +1144,12 @@ msgstr "价格高于 {0}"
 
 msgid "The address could not be found."
 msgstr "找不到该地址。"
+
+msgid "Deposit address"
+msgstr "充值地址"
+
+msgid "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
+msgstr "暂不支持向合约账户外部充值。请改从代币账户转入——资金将以 Arbitrum 上的 USDC 到账。"
 
 msgid "Amount({coinDisplayName})"
 msgstr "数量({coinDisplayName})"
@@ -1137,6 +1189,9 @@ msgstr "请检查网络连接后重试。"
 
 msgid "Fee payer"
 msgstr "手续费支付方"
+
+msgid "Deposit via Crypto"
+msgstr "通过加密货币充值"
 
 msgid "Sort closed positions"
 msgstr "排序已平仓位"
@@ -1187,11 +1242,20 @@ msgstr "自定义额度"
 msgid "Failed to add funds."
 msgstr "充值失败。"
 
+msgid "Transfer completed."
+msgstr "转账已完成。"
+
 msgid "Claim all the winnings"
 msgstr "领取所有奖金"
 
 msgid "Unlimited"
 msgstr "无限量"
+
+msgid "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
+msgstr "最低充值 ${MIN_PERPS_DEPOSIT_USD} USDC"
+
+msgid "Send from any wallet or exchange"
+msgstr "从任意钱包或交易所发送"
 
 msgid "Deposit failed."
 msgstr "充值失败。"
@@ -1253,6 +1317,9 @@ msgstr "均价"
 msgid "Contract deployment"
 msgstr "合约部署"
 
+msgid "Deposit Account"
+msgstr "充值账户"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "当前杠杆下的最大持仓：{maxPosition} USDC。"
 
@@ -1310,6 +1377,9 @@ msgstr "错过了这一轮"
 msgid "Authentication"
 msgstr "身份验证"
 
+msgid "Failed to read clipboard."
+msgstr "读取剪贴板失败。"
+
 msgid "Sent Failed"
 msgstr "发送失败"
 
@@ -1321,6 +1391,7 @@ msgstr "取消所有订单"
 
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
+#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "最低 ${0}"
 
@@ -1336,6 +1407,9 @@ msgstr "请输入您的新邮箱地址。我们将发送验证码以确认更改
 msgid "No data"
 msgstr "暂无数据"
 
+msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
+msgstr "请避免从<0>交易所</0>直接充值。如需更安全地充值，请先将资产转入您的个人钱包。"
+
 msgid "The order is no longer available."
 msgstr "该订单已不存在。"
 
@@ -1347,6 +1421,9 @@ msgstr "加载中…"
 
 msgid "Confirming..."
 msgstr "确认中..."
+
+msgid "No networks found"
+msgstr "未找到网络"
 
 msgid "Margin Ratio"
 msgstr "保证金比率"
@@ -1390,6 +1467,12 @@ msgstr "金额超出可用保证金"
 msgid "Market price is unavailable."
 msgstr "市场价格不可用。"
 
+msgid "Your funds are safe in your Firefly Token account."
+msgstr "您的资金安全地存放在 Firefly 代币账户中。"
+
+msgid "Execution fee"
+msgstr "执行费用"
+
 msgid "Auto"
 msgstr "自动"
 
@@ -1423,6 +1506,9 @@ msgstr "Polymarket V2 现已上线。将您可用的 {releaseAmountText} USDC.e 
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "来自 <0>{0}</0>"
+
+msgid "No execution fee"
+msgstr "无执行费用"
 
 msgid "Failed to download image. Please try again later."
 msgstr "下载图片失败。请稍后重试。"
@@ -1520,6 +1606,9 @@ msgstr "预估费用"
 msgid "Deposit via Crypto Address"
 msgstr "通过加密货币地址充值"
 
+msgid "Token"
+msgstr "代币"
+
 msgid "Contract address"
 msgstr "合约地址"
 
@@ -1560,9 +1649,6 @@ msgstr "未找到该用户的钱包地址。"
 msgid "Transaction failed"
 msgstr "交易失败"
 
-msgid "All Chains"
-msgstr "所有链"
-
 msgid "Status"
 msgstr "状态"
 
@@ -1578,9 +1664,6 @@ msgstr "预计收到"
 
 msgid "Signing In"
 msgstr "登录中"
-
-msgid "Search token"
-msgstr "搜索代币"
 
 msgid "No open orders"
 msgstr "暂无未成交订单"
@@ -1630,9 +1713,6 @@ msgstr "连接钱包"
 msgid "Keep it safe and do not share"
 msgstr "请妥善保管，切勿泄露"
 
-msgid "Scan this code or copy your wallet address to receive funds on Ethereum."
-msgstr "扫描此二维码或复制您的钱包地址，以在以太坊网络接收资金。"
-
 msgid "Limit Close"
 msgstr "限价平仓"
 
@@ -1644,6 +1724,10 @@ msgstr "请输入有效的平仓数量。"
 
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "请输入有效的保证金金额，且小数位数不超过 2 位。"
+
+#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+msgid "Balance: {0}"
+msgstr "余额：{0}"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "资金已成功提现至您的 Firefly 钱包。"
@@ -1684,6 +1768,9 @@ msgstr "请求方"
 msgid "Enter the PIN code to verify identity"
 msgstr "输入 PIN 码以验证身份"
 
+msgid "Transfer submitted. Funds will appear on Hyperliquid shortly."
+msgstr "转账已提交。资金稍后将显示在 Hyperliquid 上。"
+
 msgid "Mark Price"
 msgstr "标记价格"
 
@@ -1705,6 +1792,10 @@ msgstr "快捷买入"
 
 msgid "Your tokens"
 msgstr "您的代币资产"
+
+#. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+msgid "Available: {0}"
+msgstr "可用：{0}"
 
 msgid "Trigger Condition"
 msgstr "触发条件"
@@ -1799,6 +1890,9 @@ msgstr "展开图表"
 msgid "Post"
 msgstr "发布"
 
+msgid "Fiat On-Ramp"
+msgstr "法币入金"
+
 msgid "Available:"
 msgstr "可用："
 
@@ -1859,6 +1953,9 @@ msgstr "授权"
 msgid "Avg {0}"
 msgstr "平均 {0}"
 
+msgid "Select Method"
+msgstr "选择方式"
+
 msgid "Current settings"
 msgstr "当前设置"
 
@@ -1881,6 +1978,9 @@ msgstr "余额：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "钱包地址无效"
+
+msgid "Search network"
+msgstr "搜索网络"
 
 msgid "Trading Suspended"
 msgstr "交易已暂停"

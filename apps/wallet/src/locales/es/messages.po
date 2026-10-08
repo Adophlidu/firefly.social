@@ -77,9 +77,6 @@ msgstr "Historial"
 msgid "Funding"
 msgstr "Financiación"
 
-msgid "Make sure to send funds on Ethereum."
-msgstr "Asegúrese de enviar fondos en la red Ethereum."
-
 msgid "Load failed"
 msgstr "Error al cargar"
 
@@ -149,9 +146,6 @@ msgstr "No se pudo crear la billetera de predicciones. {message}"
 msgid "Sell / Short"
 msgstr "Vender / Short"
 
-msgid "Transfer from an exchange"
-msgstr "Transferir desde un exchange"
-
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {Exitoso} fail {Fallido} other {Fallido}}"
@@ -193,6 +187,9 @@ msgstr "Error de nonce en la transacción. Inténtelo nuevamente."
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Opera perpetuos en Hyperliquid"
 
+msgid "Multichain"
+msgstr "Multicadena"
+
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
 msgid "{0} {1} in your Firefly wallet"
@@ -209,9 +206,6 @@ msgstr "MÁX"
 
 msgid "Solana"
 msgstr "Solana"
-
-msgid "Receive funds"
-msgstr "Recibir fondos"
 
 msgid "Failed to claim winnings"
 msgstr "Error al reclamar las ganancias"
@@ -230,6 +224,9 @@ msgstr "Esta acción se enviará a Hyperliquid."
 
 msgid "Review"
 msgstr "Revisar"
+
+msgid "Token Contract"
+msgstr "Contrato del token"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "¿Confirmar el restablecimiento del PIN? Por su seguridad, esta acción requiere enviar un código de verificación a su correo de recuperación para confirmar su identidad."
@@ -263,6 +260,9 @@ msgstr "Acciones"
 
 msgid "Your Private Key"
 msgstr "Su clave privada"
+
+msgid "Choose Account"
+msgstr "Elegir cuenta"
 
 msgid "Retry"
 msgstr "Reintentar"
@@ -391,6 +391,9 @@ msgstr "Tu depósito se ha acreditado en tu cuenta."
 msgid "Won"
 msgstr "Ganado"
 
+msgid "Fiat deposit via bank, Apple Pay or card"
+msgstr "Depósito fiduciario vía banco, Apple Pay o tarjeta"
+
 msgid "Failed to load image."
 msgstr "No se pudo cargar la imagen."
 
@@ -404,11 +407,20 @@ msgstr "{0} acciones disponibles"
 msgid "Calldata says {declaredLabel} but the transaction sends {sentLabel}"
 msgstr "Los datos de la llamada indican {declaredLabel}, pero la transacción envía {sentLabel}"
 
+msgid "Select Wallet"
+msgstr "Seleccionar billetera"
+
+msgid "Transfer from Coinbase"
+msgstr "Transferir desde Coinbase"
+
 msgid "Withdrawal submitted."
 msgstr "Retiro enviado."
 
 msgid "Predicting markets on Polymarket"
 msgstr "Predice mercados en Polymarket"
+
+msgid "Your withdrawal is arriving later than usual."
+msgstr "Tu retiro está tardando más de lo habitual."
 
 msgid "Price"
 msgstr "Precio"
@@ -439,6 +451,9 @@ msgstr "Pago con billetera de predicciones"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "La orden caduca a la próxima medianoche ET ({dayEtDateText} ET)."
+
+msgid "Coming soon"
+msgstr "Próximamente"
 
 msgid "Insufficient Margin"
 msgstr "Margen insuficiente"
@@ -548,6 +563,9 @@ msgstr "La cartera o el mercado no están disponibles."
 msgid "Slippage"
 msgstr "Deslizamiento"
 
+msgid "Select Recipient"
+msgstr "Seleccionar destinatario"
+
 msgid "Token categories"
 msgstr "Categorías de tokens"
 
@@ -556,6 +574,9 @@ msgstr "Disponible"
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
+
+msgid "Not supported route"
+msgstr "Ruta no compatible"
 
 msgid "Portfolio value history"
 msgstr "Historial de valor de la cartera"
@@ -653,6 +674,9 @@ msgstr "Sus fondos ya están en su billetera de predicciones."
 msgid "Filter out transactions less than $0.1"
 msgstr "Filtrar transacciones inferiores a $0.1"
 
+msgid "From"
+msgstr "Desde"
+
 msgid "No positions found"
 msgstr "No se encontraron posiciones"
 
@@ -671,6 +695,9 @@ msgstr "El PIN es aceptable, pero considere agregar más dígitos únicos."
 msgid "Installed"
 msgstr "Instalado"
 
+msgid "Min"
+msgstr "Mín."
+
 msgid "Firefly Wallet Pay"
 msgstr "Pago con Firefly Wallet"
 
@@ -688,6 +715,10 @@ msgstr "Disponible para retirar"
 
 msgid "Unable to add funds to predictions account."
 msgstr "No se pueden agregar fondos a la cuenta de predicciones."
+
+#. placeholder {0}: Number(balance ?? 0) .toFixed(4) .replace(/\.?0+$/, '')
+msgid "Available: {0} {symbol}"
+msgstr "Disponible: {0} {symbol}"
 
 msgid "Back to Bets"
 msgstr "Volver a las apuestas"
@@ -727,6 +758,9 @@ msgstr "No hay más órdenes"
 
 msgid "This will cancel all your open orders, including take-profit and stop-loss orders."
 msgstr "Esto cancelará todas tus órdenes abiertas, incluidas las órdenes de take profit y stop loss."
+
+msgid "Search token or contract"
+msgstr "Buscar token o contrato"
 
 msgid "No more positions"
 msgstr "No hay más posiciones"
@@ -838,6 +872,9 @@ msgstr "Siguiente"
 msgid "Tokens Account"
 msgstr "Cuenta de tokens"
 
+msgid "Paste"
+msgstr "Pegar"
+
 msgid "Recipient"
 msgstr "Destinatario"
 
@@ -916,6 +953,9 @@ msgstr "Enviar"
 msgid "Enter a valid order size."
 msgstr "Introduce una cantidad de orden válida."
 
+msgid "Fast transfer using Coinbase"
+msgstr "Transferencia rápida con Coinbase"
+
 msgid "You've hit rock bottom."
 msgstr "Has llegado al fondo."
 
@@ -981,6 +1021,9 @@ msgstr "Algo salió mal."
 
 msgid "Your funds are on the way..."
 msgstr "Sus fondos están en camino..."
+
+msgid "Transfer from Tokens"
+msgstr "Transferir desde Tokens"
 
 msgid "Deposit"
 msgstr "Depositar"
@@ -1072,6 +1115,9 @@ msgstr "Hora"
 msgid "Explore markets"
 msgstr "Explorar mercados"
 
+msgid "Select Network"
+msgstr "Seleccionar red"
+
 msgid "Margin"
 msgstr "Margen"
 
@@ -1099,6 +1145,12 @@ msgstr "Precio superior a {0}"
 
 msgid "The address could not be found."
 msgstr "No se pudo encontrar la dirección."
+
+msgid "Deposit address"
+msgstr "Dirección de depósito"
+
+msgid "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
+msgstr "Los depósitos externos en perps aún no están disponibles. Transfiere desde tu cuenta de Tokens en su lugar; llega como USDC en Arbitrum."
 
 msgid "Amount({coinDisplayName})"
 msgstr "Importe({coinDisplayName})"
@@ -1138,6 +1190,9 @@ msgstr "Comprueba tu conexión e inténtalo de nuevo."
 
 msgid "Fee payer"
 msgstr "Pagador de la comisión"
+
+msgid "Deposit via Crypto"
+msgstr "Depositar con cripto"
 
 msgid "Sort closed positions"
 msgstr "Ordenar posiciones cerradas"
@@ -1188,11 +1243,20 @@ msgstr "Límite personalizado"
 msgid "Failed to add funds."
 msgstr "Error al agregar fondos."
 
+msgid "Transfer completed."
+msgstr "Transferencia completada."
+
 msgid "Claim all the winnings"
 msgstr "Reclamar todas las ganancias"
 
 msgid "Unlimited"
 msgstr "Ilimitado"
+
+msgid "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
+msgstr "Depósito mínimo de ${MIN_PERPS_DEPOSIT_USD} USDC"
+
+msgid "Send from any wallet or exchange"
+msgstr "Envía desde cualquier wallet o exchange"
 
 msgid "Deposit failed."
 msgstr "Error al depositar."
@@ -1254,6 +1318,9 @@ msgstr "Precio prom."
 msgid "Contract deployment"
 msgstr "Despliegue de contrato"
 
+msgid "Deposit Account"
+msgstr "Cuenta de depósito"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "Posición máxima con el apalancamiento actual: {maxPosition} USDC."
 
@@ -1311,6 +1378,9 @@ msgstr "Se perdió esta ronda"
 msgid "Authentication"
 msgstr "Autenticación"
 
+msgid "Failed to read clipboard."
+msgstr "No se pudo leer el portapapeles."
+
 msgid "Sent Failed"
 msgstr "Error al enviar"
 
@@ -1322,6 +1392,7 @@ msgstr "Cancelar todas las órdenes"
 
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
+#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "Mínimo ${0}"
 
@@ -1337,6 +1408,9 @@ msgstr "Ingrese su nueva dirección de correo. Le enviaremos un código de verif
 msgid "No data"
 msgstr "Sin datos"
 
+msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
+msgstr "Evita los depósitos directos desde <0>exchanges</0>. Para un depósito más seguro, transfiere primero desde tu billetera personal."
+
 msgid "The order is no longer available."
 msgstr "La orden ya no está disponible."
 
@@ -1348,6 +1422,9 @@ msgstr "Cargando…"
 
 msgid "Confirming..."
 msgstr "Confirmando..."
+
+msgid "No networks found"
+msgstr "No se encontraron redes"
 
 msgid "Margin Ratio"
 msgstr "Ratio de margen"
@@ -1391,6 +1468,12 @@ msgstr "El importe supera el margen disponible"
 msgid "Market price is unavailable."
 msgstr "El precio de mercado no está disponible."
 
+msgid "Your funds are safe in your Firefly Token account."
+msgstr "Tus fondos están seguros en tu cuenta de Tokens de Firefly."
+
+msgid "Execution fee"
+msgstr "Tarifa de ejecución"
+
 msgid "Auto"
 msgstr "Automático"
 
@@ -1424,6 +1507,9 @@ msgstr "Polymarket V2 ya está activo. Libere su saldo disponible de {releaseAmo
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "De <0>{0}</0>"
+
+msgid "No execution fee"
+msgstr "Sin tarifa de ejecución"
 
 msgid "Failed to download image. Please try again later."
 msgstr "No se pudo descargar la imagen. Inténtalo de nuevo más tarde."
@@ -1521,6 +1607,9 @@ msgstr "Comisión est."
 msgid "Deposit via Crypto Address"
 msgstr "Depositar con dirección cripto"
 
+msgid "Token"
+msgstr "Token"
+
 msgid "Contract address"
 msgstr "Dirección del contrato"
 
@@ -1561,9 +1650,6 @@ msgstr "No se encontró dirección de billetera para este usuario."
 msgid "Transaction failed"
 msgstr "Transacción fallida"
 
-msgid "All Chains"
-msgstr "Todas las cadenas"
-
 msgid "Status"
 msgstr "Estado"
 
@@ -1579,9 +1665,6 @@ msgstr "Importe estimado a recibir"
 
 msgid "Signing In"
 msgstr "Iniciando sesión"
-
-msgid "Search token"
-msgstr "Buscar token"
 
 msgid "No open orders"
 msgstr "No hay órdenes abiertas"
@@ -1631,9 +1714,6 @@ msgstr "Conectar billetera"
 msgid "Keep it safe and do not share"
 msgstr "Guárdelo en un lugar seguro y no lo comparta"
 
-msgid "Scan this code or copy your wallet address to receive funds on Ethereum."
-msgstr "Escanee este código o copie su dirección de billetera para recibir fondos en Ethereum."
-
 msgid "Limit Close"
 msgstr "Cierre límite"
 
@@ -1645,6 +1725,10 @@ msgstr "Introduce una cantidad de cierre válida."
 
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "Introduce una cantidad de margen válida con un máximo de 2 decimales."
+
+#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+msgid "Balance: {0}"
+msgstr "Saldo: {0}"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "Sus fondos han sido retirados a su billetera Firefly."
@@ -1685,6 +1769,9 @@ msgstr "Solicitado por"
 msgid "Enter the PIN code to verify identity"
 msgstr "Ingrese el PIN para verificar su identidad"
 
+msgid "Transfer submitted. Funds will appear on Hyperliquid shortly."
+msgstr "Transferencia enviada. Los fondos aparecerán en Hyperliquid en breve."
+
 msgid "Mark Price"
 msgstr "Precio de Marca"
 
@@ -1706,6 +1793,10 @@ msgstr "Compra rápida"
 
 msgid "Your tokens"
 msgstr "Sus tokens"
+
+#. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+msgid "Available: {0}"
+msgstr "Disponible: {0}"
 
 msgid "Trigger Condition"
 msgstr "Condición de activación"
@@ -1800,6 +1891,9 @@ msgstr "Expandir gráfico"
 msgid "Post"
 msgstr "Publicar"
 
+msgid "Fiat On-Ramp"
+msgstr "Depósito fiduciario"
+
 msgid "Available:"
 msgstr "Disponible:"
 
@@ -1860,6 +1954,9 @@ msgstr "Aprobar"
 msgid "Avg {0}"
 msgstr "Prom. {0}"
 
+msgid "Select Method"
+msgstr "Seleccionar método"
+
 msgid "Current settings"
 msgstr "Configuración actual"
 
@@ -1882,6 +1979,9 @@ msgstr "Saldo: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "Esta dirección de billetera no es válida"
+
+msgid "Search network"
+msgstr "Buscar red"
 
 msgid "Trading Suspended"
 msgstr "Negociación suspendida"

@@ -749,6 +749,7 @@ export enum SwapFromPage {
     BetWithdraw = 'bet-withdraw',
     BetDeposit = 'bet-deposit',
     PerpsDeposit = 'perps-deposit',
+    Transfer = 'transfer',
 }
 
 export enum EnsNameSource {

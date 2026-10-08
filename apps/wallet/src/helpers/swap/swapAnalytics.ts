@@ -13,6 +13,7 @@ export enum WalletTelemetryEventId {
     WALLET_RECEIVE_CLICK = 'Firefly_wallet_receive_click',
     WALLET_SEND_CLICK = 'Firefly_wallet_send_click',
     WALLET_SWAP_CLICK = 'Firefly_wallet_swap_click',
+    WALLET_TRANSFER_SUBMIT_CLICK = 'Firefly_wallet_transfer_submit_click',
     WALLET_TOKENS_TAB_CLICK = 'Firefly_wallet_tokens_tab_click',
     WALLET_TRANSACTIONS_TAB_CLICK = 'Firefly_wallet_transactions_tab_click',
 

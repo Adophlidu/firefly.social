@@ -31,6 +31,9 @@ export const HYPERLIQUID_CHAIN_ID = 1337;
 /** Relay's special currency identifier for Hyperliquid perps USDC. */
 const HYPERLIQUID_USDC_ADDRESS = '0x00000000000000000000000000000000';
 
+/** Hyperliquid books USDC with 8 decimals (not EVM-USDC's 6) — the Relay withdraw API expects raw units of this. */
+export const PERPS_USDC_DECIMALS = 8;
+
 // -----------------------------------------------------------------------------
 // Bridge / deposit (same addresses as OneKey `packages/shared/types/hyperliquid/perp.constants.ts`)
 // -----------------------------------------------------------------------------
@@ -40,6 +43,9 @@ export const HYPERLIQUID_DEPOSIT_ADDRESS = '0x2df1c51e09aecf9cacb7bc98cb1742757f
 
 /** Minimum deposit in USDC (UI convention aligned with OneKey). */
 export const MIN_HYPERLIQUID_DEPOSIT_USDC = 5;
+
+/** FW-8185: minimum in/out of the perps account in USD (Jira). */
+export const MIN_PERPS_DEPOSIT_USD = 1;
 
 export const arbUsdcTokenFallback: SwapToken = {
     address: ARBITRUM_USDC_ADDRESS,

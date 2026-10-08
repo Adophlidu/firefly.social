@@ -276,4 +276,12 @@ export interface SwapDetail {
 export interface SelectTokenSearch {
     from: SwapFromPage;
     side?: 'pay' | 'receive';
+    /** Transfer page only: which sub-account's token list to show (predictions is whitelist-filtered). */
+    account?: 'tokens' | 'predictions';
+    /**
+     * Transfer page only: the pair echoed back to `/transfer` after a pick, so
+     * the roundtrip does not reset it (`transferTo` omitted = To still unchosen).
+     */
+    transferFrom?: 'tokens' | 'predictions' | 'perps';
+    transferTo?: 'tokens' | 'predictions' | 'perps';
 }

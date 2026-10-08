@@ -1,152 +1,56 @@
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { visibleChains } from '@dimensiondev/web3/chains/eth';
-import { solana } from '@dimensiondev/web3/chains/sol';
-import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router';
-import { uniq } from 'lodash-es';
-import { ChevronUp } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { z } from 'zod';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
+import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { NoResultsFallback } from '#/components/NoResultsFallback.js';
-import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
-import { TokenItem } from '#/components/TokenItem.js';
-import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
-import { sendTokensSearchSchema } from '#/helpers/sendTokensSearch.js';
-import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
-import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
+import { buildSendFlowSteps } from '#/components/Send/SendFlowSteps.js';
+import { SendTokenList } from '#/components/Send/SendTokenList.js';
+import {
+    type FormValues,
+    RoutePath,
+    useSendStepSearch,
+    useSendToken,
+} from '#/components/SendTransactionModal/types.js';
+import { aggregateSendTokens } from '#/helpers/send/aggregateSendTokens.js';
+import { useSendAccountTokens } from '#/hooks/useSendAccountTokens.js';
 
-function ChainFilterDropdown({
-    chainId,
-    onChainChange,
-    selectableChains,
-}: {
-    chainId?: number;
-    onChainChange: (chainId?: number) => void;
-    selectableChains: Array<{ id: number; name: string }>;
-}) {
-    const [open, setOpen] = useState(false);
-    const ref = useRef<HTMLDivElement>(null);
-
-    const handleClickOutside = useCallback((e: MouseEvent) => {
-        if (ref.current && !ref.current.contains(e.target as Node)) {
-            setOpen(false);
-        }
-    }, []);
-
-    useEffect(() => {
-        if (!open) return;
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, [open, handleClickOutside]);
-
-    return (
-        <div className="relative" ref={ref}>
-            <button
-                type="button"
-                className="flex h-10 w-auto max-w-[150px] items-center justify-between whitespace-nowrap rounded-md border border-line bg-transparent px-3 py-2 text-sm shadow-sm"
-                onClick={() => setOpen((prev) => !prev)}
-            >
-                {chainId ? (
-                    <ChainIcon chainId={chainId} size={15} className="mr-1" />
-                ) : (
-                    <span className="text-xs">
-                        <Trans>All Chains</Trans>
-                    </span>
-                )}
-                <svg
-                    className="ml-1 size-4 opacity-50"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                >
-                    <path d="m6 9 6 6 6-6" />
-                </svg>
-            </button>
-            {open ? (
-                <div className="absolute left-0 top-full z-50 mt-1 w-[180px] rounded-md border border-line bg-primaryBottom py-3 shadow-md">
-                    <button
-                        type="button"
-                        className="w-full cursor-pointer px-3 py-1 text-left text-xs text-main opacity-50 hover:bg-lightBg"
-                        onClick={() => {
-                            onChainChange(undefined);
-                            setOpen(false);
-                        }}
-                    >
-                        <Trans>All Chains</Trans>
-                    </button>
-                    {selectableChains.map((chain) => (
-                        <button
-                            type="button"
-                            key={chain.id}
-                            className="flex w-full cursor-pointer items-center px-3 py-1 text-left hover:bg-lightBg"
-                            onClick={() => {
-                                onChainChange(chain.id);
-                                setOpen(false);
-                            }}
-                        >
-                            <span className="flex items-center text-xs">
-                                <ChainIcon chainId={chain.id} className="mr-2" size={15} />
-                                {chain.name}
-                            </span>
-                        </button>
-                    ))}
-                </div>
-            ) : null}
-        </div>
-    );
-}
+const sendTokensSearchSchema = z.object({
+    chain: z.coerce.number().optional(),
+    token: z.string().optional(),
+    to: z.string().optional(),
+    amount: z.string().optional(),
+    account: z.enum(['tokens', 'predictions', 'perps']).optional(),
+});
 
 export const Route = createFileRoute('/send/tokens')({
     validateSearch: sendTokensSearchSchema,
     component: SelectTokenPage,
 });
 
+/**
+ * "Select Token" of the Send wizard (Figma 2290:5048 / 2365:4274): one row per
+ * asset with the flow's step indicator above; picking an asset moves on to its
+ * network. Reads the ui-v2 tokens — the `/send` layout carries the scope.
+ */
 function SelectTokenPage() {
     const search = Route.useSearch();
-    const [chainId, setChainId] = useState<number | undefined>(() => search.chain);
-    const [keyword, setKeyword] = useState('');
-    const { data: rawData, isLoading } = useMultiChainTokens();
-    const data = useMemo(
-        () => rawData?.tokenAssets?.map((token) => formatTokenFromFireflyTokenAsset(token)) ?? [],
-        [rawData],
-    );
-    const { tokens, canExpand, showSmall, setShowSmall } = useExpandableTokens(data, {
-        keyword,
-        chainId,
-    });
-
-    const chainIds = uniq(data.map((token) => token.chainId));
-    const selectableChains = useMemo(() => {
-        if (chainIds.length) {
-            return chainIds.map((id) => ({
-                id,
-                name: id === solana.id ? 'Solana' : visibleChains.find((chain) => chain.id === id)?.name || '',
-            }));
-        }
-        return [
-            ...visibleChains.map((chain) => ({
-                id: chain.id,
-                name: chain.name,
-            })),
-            {
-                id: solana.id,
-                name: 'Solana',
-            },
-        ];
-    }, [chainIds]);
-
-    const { setValue } = useFormContext<FormValues>();
-    const { setToken } = useSendToken();
-    const router = useRouter();
     const navigate = useNavigate();
-    const didAutoAdvance = useRef(false);
+    const router = useRouter();
+    const { account, setToken, setDraft } = useSendToken();
+    const sendSearch = useSendStepSearch();
+    const { data, isLoading } = useSendAccountTokens(account);
+    const { setValue } = useFormContext<FormValues>();
 
+    const tokens = useMemo(() => aggregateSendTokens(data), [data]);
+    const steps = useMemo(() => buildSendFlowSteps({}), []);
+
+    // A deep link with a concrete token+chain skips the wizard straight to the form.
+    const didAutoAdvance = useRef(false);
     useEffect(() => {
         if (didAutoAdvance.current || isLoading || !search.token || !data.length) return;
         const wantChain = search.chain;
@@ -160,78 +64,38 @@ function SelectTokenPage() {
         setValue('token', match);
         setValue('to', search.to ?? '', { shouldValidate: true });
         setValue('amount', search.amount ?? '', { shouldValidate: true });
-        router.navigate({ to: RoutePath.Form });
-    }, [data, isLoading, router, search.amount, search.chain, search.to, search.token, setToken, setValue]);
+        router.navigate({ to: RoutePath.Form, search: sendSearch });
+    }, [data, isLoading, router, search.amount, search.chain, search.to, search.token, sendSearch, setToken, setValue]);
 
     return (
-        <div className="flex w-full flex-col gap-4 pb-4">
+        <>
             <NavigationBar onBack={() => navigate({ to: '/', replace: true })}>
                 <Trans>Select Token</Trans>
             </NavigationBar>
-            <div className="sticky top-0 z-10 bg-pageBg px-4">
-                <div className="flex items-center space-x-2.5 pb-2">
-                    <ChainFilterDropdown
-                        chainId={chainId}
-                        onChainChange={setChainId}
-                        selectableChains={selectableChains}
+            <div className="flex w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
+                <FlowStepper steps={steps} currentIndex={0} className="shrink-0" />
+                {isLoading ? (
+                    <div className="flex w-full flex-1 items-center justify-center py-20">
+                        <LoadingIcon />
+                    </div>
+                ) : !data.length ? (
+                    <NoResultsFallback className="mt-8" message={<Trans>No tokens available</Trans>} />
+                ) : (
+                    <SendTokenList
+                        tokens={tokens}
+                        showBalances={account === undefined || account === 'tokens'}
+                        onSelect={(token) => {
+                            setDraft({
+                                symbol: token.symbol,
+                                name: token.name,
+                                logoUrl: token.logoUrl,
+                                networkType: token.networkType,
+                            });
+                            router.navigate({ to: RoutePath.SelectNetwork, search: sendSearch });
+                        }}
                     />
-                    <input
-                        autoComplete="off"
-                        spellCheck="false"
-                        className="h-10 w-full rounded-lg border-0 bg-primaryBottom px-3 py-1.5 text-main placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:bg-[rgba(255,255,255,0.12)] sm:text-sm sm:leading-6"
-                        type="search"
-                        value={keyword}
-                        name="searchText"
-                        placeholder={t`Search token`}
-                        onChange={(e) => setKeyword(e.target.value)}
-                    />
-                </div>
+                )}
             </div>
-            {isLoading ? (
-                <div className="flex w-full flex-1 items-center justify-center py-20">
-                    <LoadingIcon />
-                </div>
-            ) : (
-                <div className="w-full space-y-2 px-4">
-                    {tokens.length ? (
-                        tokens.map((token) => (
-                            <TokenItem
-                                token={token}
-                                key={`${token.chainId}-${token.id}`}
-                                className="px-2 duration-100 hover:bg-bg"
-                                onClick={() => {
-                                    setToken(token);
-                                    setValue('token', token);
-                                    setValue('amount', '', {
-                                        shouldValidate: true,
-                                    });
-                                    router.navigate({ to: RoutePath.Form });
-                                }}
-                            />
-                        ))
-                    ) : (
-                        <NoResultsFallback
-                            className="py-8"
-                            message={keyword ? <Trans>No tokens found</Trans> : <Trans>No tokens available</Trans>}
-                        />
-                    )}
-                    {tokens.length && canExpand ? (
-                        <ClickableButton
-                            className="mt-2 flex w-full items-center justify-center gap-0.5 rounded-lg py-2 text-sm font-bold text-highlight hover:bg-lightBg"
-                            onClick={() => setShowSmall((prev) => !prev)}
-                        >
-                            <span>
-                                {showSmall ? (
-                                    <Trans>Hide assets &lt; 1 USD</Trans>
-                                ) : (
-                                    <Trans>Show assets &lt; 1 USD</Trans>
-                                )}
-                            </span>
-                            <ChevronUp width={20} height={20} className={showSmall ? '' : 'rotate-180'} />
-                        </ClickableButton>
-                    ) : null}
-                </div>
-            )}
-        </div>
+        </>
     );
 }

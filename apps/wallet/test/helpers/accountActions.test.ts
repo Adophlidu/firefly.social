@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveAccountSendRoute, resolveTransferPair } from '#/components/FireflyWallet/accountActions';
-
-describe('resolveAccountSendRoute', () => {
-    it('maps each account onto its send/withdraw route', () => {
-        expect(resolveAccountSendRoute('tokens')).toBe('/send/tokens');
-        expect(resolveAccountSendRoute('predictions')).toBe('/bet/withdraw');
-        expect(resolveAccountSendRoute('perps')).toBe('/perps/withdraw');
-    });
-});
+import { resolveTransferPair } from '#/components/FireflyWallet/accountActions';
 
 describe('resolveTransferPair', () => {
     it('picks highest-USD → lowest-USD without an anchor (home)', () => {

@@ -1,0 +1,79 @@
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
+import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
+import { Search } from 'lucide-react';
+import { memo, useState } from 'react';
+
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { sendChainName } from '#/helpers/send/sendChainName.js';
+import type { Token } from '#/providers/types/Transfer.js';
+
+/**
+ * "Select Network" list of the Send flow (Figma 2290:5224 / 2365:4366): the
+ * chain variants of the picked token as flat rows, with the per-chain balance
+ * on the right when `showBalances` is set. Reads the ui-v2 tokens — mount
+ * inside a `.ui-v2` scope.
+ */
+export const SendNetworkList = memo(function SendNetworkList({
+    variants,
+    showBalances,
+    onSelect,
+}: {
+    variants: Token[];
+    /** The tokens account shows holdings; the whitelisted accounts show plain rows. */
+    showBalances?: boolean;
+    onSelect: (token: Token) => void;
+}) {
+    const [keyword, setKeyword] = useState('');
+
+    const keywordLower = keyword.trim().toLowerCase();
+    const filtered = keywordLower
+        ? variants.filter((variant) => sendChainName(variant.chainId).toLowerCase().includes(keywordLower))
+        : variants;
+
+    return (
+        <div className="flex flex-1 flex-col gap-3 overflow-hidden">
+            <div className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-ui-v2-surface-base px-2.5">
+                <Search size={20} strokeWidth={1.5} className="size-5 shrink-0 text-ui-v2-text-primary" aria-hidden />
+                <input
+                    type="search"
+                    value={keyword}
+                    placeholder={t`Search network`}
+                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
+                    onChange={(event) => setKeyword(event.target.value)}
+                />
+            </div>
+            <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
+                {filtered.length ? (
+                    filtered.map((variant) => (
+                        <button
+                            key={`${variant.chainId}-${variant.id}`}
+                            type="button"
+                            className="flex w-full cursor-pointer items-center gap-2.5 py-3 text-left"
+                            onClick={() => onSelect(variant)}
+                        >
+                            <ChainIcon chainId={variant.chainId} icon={variant.chainLogoUrl} size={40} />
+                            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                                {sendChainName(variant.chainId)}
+                            </span>
+                            {showBalances ? (
+                                <span className="flex shrink-0 flex-col items-end">
+                                    <span className="font-mono text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                                        {formatTokenItemAmount(variant.amount)}
+                                    </span>
+                                    <span className="font-mono text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+                                        ${renderShrankPrice(formatPrice(String(variant.usdValue)) ?? '-')}
+                                    </span>
+                                </span>
+                            ) : null}
+                        </button>
+                    ))
+                ) : (
+                    <NoResultsFallback className="mt-8" message={<Trans>No networks found</Trans>} />
+                )}
+            </div>
+        </div>
+    );
+});

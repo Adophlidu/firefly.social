@@ -1,4 +1,4 @@
-import { BET_DEPOSIT_MIN_USD, PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { BET_DEPOSIT_MIN_USD } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
@@ -8,14 +8,13 @@ import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
-import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
-import { useConnectors, useSignMessage } from 'wagmi';
 
 import { BetError } from '#/components/Bet/BetError.js';
 import { Button } from '#/components/Button.js';
@@ -23,26 +22,15 @@ import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { useComeback } from '#/components/useComeback.js';
-import {
-    closeSnackbar,
-    enqueueErrorMessage,
-    enqueueLoadingMessage,
-    enqueueSuccessMessage,
-} from '#/helpers/enqueueMessage.js';
-import { optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { waitForPolymarketWithdraw } from '#/helpers/waitForPolymarketWithdraw.js';
 import { useWithdrawToken } from '#/hooks/bet/useTokenDetail.js';
 import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
+import { usePolymarketWithdrawToWallet } from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
 import { getPolymarketWithdrawableAmountQueryOptions } from '#/queries/firefly/getPolymarketWithdrawableAmountQueryOptions.js';
 import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
-import { getPolymarketUserValueQueryOptions } from '#/queries/polymarket/getPolymarketUserValueQueryOptions.js';
-import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
-import { store } from '#/store/index.js';
 
 export const Route = createFileRoute('/bet/withdraw')({
     component: WithdrawPage,
@@ -73,11 +61,8 @@ function WithdrawPage() {
 
 function WithdrawClient() {
     const comeback = useComeback('/bet');
-    const queryClient = useQueryClient();
-    const connectors = useConnectors();
 
     const { evmAddress, solanaAddress, isLoading: isEmbeddedWalletLoading } = useEmbeddedWalletAddresses();
-    const { mutateAsync } = useSignMessage();
     const inputRef = useRef<HTMLInputElement | null>(null);
     const [value, setValue] = useState('');
     const { inputProps } = useDecimalInput({ value, onValueChange: setValue, maxDecimals: 2 });
@@ -118,74 +103,11 @@ function WithdrawClient() {
     }, []);
 
     const receiverAddress = !targetToken ? null : isSolanaChain(targetToken.chainId) ? solanaAddress : evmAddress;
-    const { mutate, isPending, isSuccess } = useMutation({
-        async mutationFn() {
-            if (!targetToken) {
-                throw new Error('No token selected');
-            }
-            if (!receiverAddress) {
-                throw new Error('Embedded wallet not ready');
-            }
-
-            enqueueLoadingMessage(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, {
-                toastId,
-                dismissible: true,
-            });
-            store.set(showEmbeddedWalletUIAtom, false);
-            const amount = parseUnits(value, 6);
-            const originalMessage = 'polymarket withdraw';
-            const signature = await mutateAsync({
-                message: originalMessage,
-                connector: connectors.find((c) => c.id === PRIVY_CONNECTOR_ID),
-            });
-            const { hash, isDepositAddress } = await getFireflyEndpoint().polymarketWithdraw(
-                amount.toString(),
-                targetToken.id,
-                targetToken.chainId,
-                originalMessage,
-                signature,
-            );
-
-            const status = await waitForPolymarketWithdraw(hash, targetToken.chainId !== polygon.id, isDepositAddress);
-            if (!status) {
-                throw new Error('Failed to confirm withdraw status from Firefly');
-            }
-
-            await getFireflyEndpoint().polymarketWithdrawUpload(
-                account.proxyAddress,
-                receiverAddress,
-                amount.toString(),
-                hash,
-            );
-        },
-        async onSuccess() {
-            store.set(showEmbeddedWalletUIAtom, true);
-            optimisticSubtractBalance(queryClient, account.proxyAddress, value);
-            const profileQuery = getPolymarketProfileListQueryOptions(account.proxyAddress, true);
-
-            await Promise.allSettled([
-                queryClient.refetchQueries({ queryKey: profileQuery.queryKey, exact: true, type: 'all' }),
-                queryClient.refetchQueries({
-                    queryKey: getPolymarketUserValueQueryOptions(account.proxyAddress).queryKey,
-                    exact: true,
-                    type: 'all',
-                }),
-                queryClient.refetchQueries({ queryKey: ['polymarket-balance'] }),
-                queryClient.invalidateQueries({
-                    queryKey: ['multi-chain-token'],
-                }),
-            ]);
-            closeSnackbar(toastId);
-            enqueueSuccessMessage(<Trans>Your funds have been withdrawn to your Firefly wallet.</Trans>);
-            comeback();
-        },
-        onError(error: unknown) {
-            store.set(showEmbeddedWalletUIAtom, true);
-            closeSnackbar(toastId);
-            enqueueErrorMessage(<Trans>Failed to withdraw.</Trans>, {
-                description: (error instanceof Error ? error.message : String(error)).split('\n')[0],
-            });
-        },
+    const { mutate, isPending, isSuccess } = usePolymarketWithdrawToWallet({
+        targetToken,
+        proxyAddress: account.proxyAddress,
+        amount: value,
+        toastId,
         onSettled() {
             isSubmittingRef.current = false;
         },

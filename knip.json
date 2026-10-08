@@ -81,11 +81,6 @@
                 // Aliased by module id in vite.config.ts.
                 "src/shims/*.ts",
                 "test/**/*.test.{ts,tsx}"
-            ],
-            "ignore": [
-                // Temporarily disabled feature: the only call site is commented out in
-                // `components/DepositModal/index.tsx`, so keep the component around.
-                "src/components/DepositModal/QrCodeEntrance.tsx"
             ]
         },
         "apps/web": {

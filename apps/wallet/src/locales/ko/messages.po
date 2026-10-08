@@ -77,9 +77,6 @@ msgstr "기록"
 msgid "Funding"
 msgstr "펀딩비"
 
-msgid "Make sure to send funds on Ethereum."
-msgstr "Ethereum 네트워크에서 자금을 전송하세요."
-
 msgid "Load failed"
 msgstr "불러오기 실패"
 
@@ -149,9 +146,6 @@ msgstr "예측 지갑 생성에 실패했습니다. {message}"
 msgid "Sell / Short"
 msgstr "매도 / 숏"
 
-msgid "Transfer from an exchange"
-msgstr "거래소에서 전송"
-
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {성공} fail {실패} other {실패}}"
@@ -193,6 +187,9 @@ msgstr "트랜잭션 Nonce 오류입니다. 다시 시도해 주세요."
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Hyperliquid에서 무기한 계약 거래"
 
+msgid "Multichain"
+msgstr "멀티체인"
+
 #. placeholder {0}: formatTokenItemAmount(token.balance ?? '0')
 #. placeholder {1}: token.symbol
 msgid "{0} {1} in your Firefly wallet"
@@ -209,9 +206,6 @@ msgstr "최대"
 
 msgid "Solana"
 msgstr "Solana"
-
-msgid "Receive funds"
-msgstr "자금 받기"
 
 msgid "Failed to claim winnings"
 msgstr "상금 수령 실패"
@@ -230,6 +224,9 @@ msgstr "이 작업은 Hyperliquid에 제출됩니다."
 
 msgid "Review"
 msgstr "검토"
+
+msgid "Token Contract"
+msgstr "토큰 컨트랙트"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "PIN 코드를 재설정하시겠습니까? 보안을 위해 신원 확인을 위한 인증 코드가 복구 이메일로 전송됩니다."
@@ -263,6 +260,9 @@ msgstr "주식"
 
 msgid "Your Private Key"
 msgstr "개인 키"
+
+msgid "Choose Account"
+msgstr "계정 선택"
 
 msgid "Retry"
 msgstr "다시 시도"
@@ -391,6 +391,9 @@ msgstr "입금액이 계정에 적립되었습니다."
 msgid "Won"
 msgstr "수익"
 
+msgid "Fiat deposit via bank, Apple Pay or card"
+msgstr "은행, Apple Pay 또는 카드로 입금"
+
 msgid "Failed to load image."
 msgstr "이미지를 불러오지 못했습니다."
 
@@ -404,11 +407,20 @@ msgstr "{0}주 사용 가능"
 msgid "Calldata says {declaredLabel} but the transaction sends {sentLabel}"
 msgstr "콜데이터에는 {declaredLabel}(으)로 되어 있지만 트랜잭션은 {sentLabel}을(를) 전송합니다"
 
+msgid "Select Wallet"
+msgstr "지갑 선택"
+
+msgid "Transfer from Coinbase"
+msgstr "Coinbase에서 이체"
+
 msgid "Withdrawal submitted."
 msgstr "출금이 제출되었습니다."
 
 msgid "Predicting markets on Polymarket"
 msgstr "Polymarket에서 시장 예측"
+
+msgid "Your withdrawal is arriving later than usual."
+msgstr "출금이 평소보다 늦게 도착하고 있습니다."
 
 msgid "Price"
 msgstr "가격"
@@ -439,6 +451,9 @@ msgstr "예측 지갑 결제"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "다음 동부시간 오전 12시에 만료됩니다({dayEtDateText})."
+
+msgid "Coming soon"
+msgstr "곧 출시 예정"
 
 msgid "Insufficient Margin"
 msgstr "마진 부족"
@@ -548,6 +563,9 @@ msgstr "지갑 또는 시장을 사용할 수 없습니다."
 msgid "Slippage"
 msgstr "슬리피지"
 
+msgid "Select Recipient"
+msgstr "수신자 선택"
+
 msgid "Token categories"
 msgstr "토큰 카테고리"
 
@@ -556,6 +574,9 @@ msgstr "사용 가능"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
+
+msgid "Not supported route"
+msgstr "지원되지 않는 경로입니다"
 
 msgid "Portfolio value history"
 msgstr "포트폴리오 가치 기록"
@@ -653,6 +674,9 @@ msgstr "자금이 예측 지갑에 입금되었습니다."
 msgid "Filter out transactions less than $0.1"
 msgstr "$0.1 미만 거래 필터링"
 
+msgid "From"
+msgstr "보내는 곳"
+
 msgid "No positions found"
 msgstr "포지션을 찾을 수 없습니다"
 
@@ -671,6 +695,9 @@ msgstr "PIN은 사용 가능하지만, 더 다양한 숫자를 추가하는 것�
 msgid "Installed"
 msgstr "설치됨"
 
+msgid "Min"
+msgstr "최소"
+
 msgid "Firefly Wallet Pay"
 msgstr "Firefly 지갑 결제"
 
@@ -688,6 +715,10 @@ msgstr "제거 가능"
 
 msgid "Unable to add funds to predictions account."
 msgstr "예측 계정에 자금을 추가할 수 없습니다."
+
+#. placeholder {0}: Number(balance ?? 0) .toFixed(4) .replace(/\.?0+$/, '')
+msgid "Available: {0} {symbol}"
+msgstr "사용 가능: {0} {symbol}"
 
 msgid "Back to Bets"
 msgstr "베팅으로 돌아가기"
@@ -727,6 +758,9 @@ msgstr "더 이상 주문이 없습니다"
 
 msgid "This will cancel all your open orders, including take-profit and stop-loss orders."
 msgstr "이익 실현 및 손절매 주문을 포함한 모든 미체결 주문이 취소됩니다."
+
+msgid "Search token or contract"
+msgstr "토큰 또는 컨트랙트 검색"
 
 msgid "No more positions"
 msgstr "더 이상 포지션이 없습니다"
@@ -837,6 +871,9 @@ msgstr "다음"
 msgid "Tokens Account"
 msgstr "토큰 계정"
 
+msgid "Paste"
+msgstr "붙여넣기"
+
 msgid "Recipient"
 msgstr "수신자"
 
@@ -915,6 +952,9 @@ msgstr "전송"
 msgid "Enter a valid order size."
 msgstr "유효한 주문 수량을 입력하세요."
 
+msgid "Fast transfer using Coinbase"
+msgstr "Coinbase로 빠르게 이체"
+
 msgid "You've hit rock bottom."
 msgstr "더 이상 없습니다."
 
@@ -980,6 +1020,9 @@ msgstr "오류가 발생했습니다."
 
 msgid "Your funds are on the way..."
 msgstr "자금이 전송 중입니다..."
+
+msgid "Transfer from Tokens"
+msgstr "토큰 계정에서 이체"
 
 msgid "Deposit"
 msgstr "입금"
@@ -1071,6 +1114,9 @@ msgstr "시간"
 msgid "Explore markets"
 msgstr "마켓 탐색"
 
+msgid "Select Network"
+msgstr "네트워크 선택"
+
 msgid "Margin"
 msgstr "마진"
 
@@ -1098,6 +1144,12 @@ msgstr "가격이 {0} 초과"
 
 msgid "The address could not be found."
 msgstr "주소를 찾을 수 없습니다."
+
+msgid "Deposit address"
+msgstr "입금 주소"
+
+msgid "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
+msgstr "퍼스로의 외부 입금은 아직 지원되지 않습니다. 대신 토큰 계정에서 이체하세요. Arbitrum의 USDC로 도착합니다."
 
 msgid "Amount({coinDisplayName})"
 msgstr "수량({coinDisplayName})"
@@ -1137,6 +1189,9 @@ msgstr "연결 상태를 확인하고 다시 시도하세요."
 
 msgid "Fee payer"
 msgstr "수수료 지불자"
+
+msgid "Deposit via Crypto"
+msgstr "암호화폐로 입금"
 
 msgid "Sort closed positions"
 msgstr "종료 포지션 정렬"
@@ -1187,11 +1242,20 @@ msgstr "사용자 지정 한도"
 msgid "Failed to add funds."
 msgstr "자금 추가 실패."
 
+msgid "Transfer completed."
+msgstr "이체가 완료되었습니다."
+
 msgid "Claim all the winnings"
 msgstr "모든 상금 수령"
 
 msgid "Unlimited"
 msgstr "무제한"
+
+msgid "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
+msgstr "최소 입금 ${MIN_PERPS_DEPOSIT_USD} USDC"
+
+msgid "Send from any wallet or exchange"
+msgstr "어떤 지갑이나 거래소에서든 보내기"
 
 msgid "Deposit failed."
 msgstr "입금 실패."
@@ -1253,6 +1317,9 @@ msgstr "평균가"
 msgid "Contract deployment"
 msgstr "컨트랙트 배포"
 
+msgid "Deposit Account"
+msgstr "입금 계정"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "현재 레버리지에서 최대 포지션: {maxPosition} USDC."
 
@@ -1310,6 +1377,9 @@ msgstr "이번 라운드 놓침"
 msgid "Authentication"
 msgstr "인증"
 
+msgid "Failed to read clipboard."
+msgstr "클립보드를 읽지 못했습니다."
+
 msgid "Sent Failed"
 msgstr "전송 실패"
 
@@ -1321,6 +1391,7 @@ msgstr "모든 주문 취소"
 
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
+#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "최소 ${0}"
 
@@ -1336,6 +1407,9 @@ msgstr "새 이메일 주소를 입력해 주세요. 변경 확인을 위해 인
 msgid "No data"
 msgstr "데이터 없음"
 
+msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
+msgstr "<0>거래소</0>에서 직접 입금하는 것은 피하세요. 더 안전한 입금을 위해 개인 지갑에서 전송하세요."
+
 msgid "The order is no longer available."
 msgstr "주문을 더 이상 사용할 수 없습니다."
 
@@ -1347,6 +1421,9 @@ msgstr "불러오는 중…"
 
 msgid "Confirming..."
 msgstr "확인 중..."
+
+msgid "No networks found"
+msgstr "네트워크를 찾을 수 없습니다"
 
 msgid "Margin Ratio"
 msgstr "마진 비율"
@@ -1390,6 +1467,12 @@ msgstr "금액이 사용 가능한 마진을 초과합니다"
 msgid "Market price is unavailable."
 msgstr "시장 가격을 사용할 수 없습니다."
 
+msgid "Your funds are safe in your Firefly Token account."
+msgstr "자금은 Firefly 토큰 계정에 안전하게 보관되어 있습니다."
+
+msgid "Execution fee"
+msgstr "실행 수수료"
+
 msgid "Auto"
 msgstr "자동"
 
@@ -1423,6 +1506,9 @@ msgstr "Polymarket V2가 출시되었습니다. 예측을 계속하려면 {relea
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "<0>{0}</0>에서"
+
+msgid "No execution fee"
+msgstr "실행 수수료 없음"
 
 msgid "Failed to download image. Please try again later."
 msgstr "이미지를 다운로드하지 못했습니다. 나중에 다시 시도해 주세요."
@@ -1520,6 +1606,9 @@ msgstr "예상 수수료"
 msgid "Deposit via Crypto Address"
 msgstr "암호화 주소로 입금"
 
+msgid "Token"
+msgstr "토큰"
+
 msgid "Contract address"
 msgstr "컨트랙트 주소"
 
@@ -1560,9 +1649,6 @@ msgstr "이 사용자의 지갑 주소를 찾을 수 없습니다."
 msgid "Transaction failed"
 msgstr "트랜잭션 실패"
 
-msgid "All Chains"
-msgstr "모든 체인"
-
 msgid "Status"
 msgstr "상태"
 
@@ -1578,9 +1664,6 @@ msgstr "예상 수령액"
 
 msgid "Signing In"
 msgstr "로그인 중"
-
-msgid "Search token"
-msgstr "토큰 검색"
 
 msgid "No open orders"
 msgstr "미체결 주문 없음"
@@ -1630,9 +1713,6 @@ msgstr "지갑 연결"
 msgid "Keep it safe and do not share"
 msgstr "안전하게 보관하고 공유하지 마세요"
 
-msgid "Scan this code or copy your wallet address to receive funds on Ethereum."
-msgstr "이 코드를 스캔하거나 지갑 주소를 복사하여 Ethereum에서 자금을 받으세요."
-
 msgid "Limit Close"
 msgstr "지정가 청산"
 
@@ -1644,6 +1724,10 @@ msgstr "유효한 청산 수량을 입력하세요."
 
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "소수점 이하 2자리 이내의 유효한 증거금 금액을 입력하세요."
+
+#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+msgid "Balance: {0}"
+msgstr "잔액: {0}"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "자금이 Firefly 지갑으로 출금되었습니다."
@@ -1684,6 +1768,9 @@ msgstr "요청자"
 msgid "Enter the PIN code to verify identity"
 msgstr "신원 확인을 위해 PIN 코드를 입력하세요"
 
+msgid "Transfer submitted. Funds will appear on Hyperliquid shortly."
+msgstr "이체가 제출되었습니다. 곧 Hyperliquid에 표시됩니다."
+
 msgid "Mark Price"
 msgstr "마크 가격"
 
@@ -1705,6 +1792,10 @@ msgstr "빠른 매수"
 
 msgid "Your tokens"
 msgstr "내 토큰"
+
+#. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+msgid "Available: {0}"
+msgstr "사용 가능: {0}"
 
 msgid "Trigger Condition"
 msgstr "트리거 조건"
@@ -1799,6 +1890,9 @@ msgstr "차트 펼치기"
 msgid "Post"
 msgstr "게시"
 
+msgid "Fiat On-Ramp"
+msgstr "법정화폐 입금"
+
 msgid "Available:"
 msgstr "사용 가능:"
 
@@ -1859,6 +1953,9 @@ msgstr "승인"
 msgid "Avg {0}"
 msgstr "평균 {0}"
 
+msgid "Select Method"
+msgstr "방법 선택"
+
 msgid "Current settings"
 msgstr "현재 설정"
 
@@ -1881,6 +1978,9 @@ msgstr "잔액: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "유효하지 않은 지갑 주소입니다"
+
+msgid "Search network"
+msgstr "네트워크 검색"
 
 msgid "Trading Suspended"
 msgstr "거래 중단"

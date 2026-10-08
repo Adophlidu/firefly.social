@@ -1,0 +1,160 @@
+import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
+import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
+import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
+import { z } from 'zod';
+
+import { portfolioAccountLabel } from '#/components/AccountSelectorCard.js';
+import { AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';
+import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
+import { FromToAccountsCard } from '#/components/Transfer/FromToAccountsCard.js';
+import { TransferSubmitBar } from '#/components/Transfer/TransferSubmitBar.js';
+import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { resolveTransferQuickTokenAmount, resolveTransferQuickUsdAmount } from '#/helpers/transfer/quickAmount.js';
+import { transferCandidates } from '#/helpers/transfer/routeMatrix.js';
+import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
+import { useTransferFlow } from '#/hooks/useTransferFlow.js';
+
+const transferSearchSchema = z.object({
+    from: z.enum(['tokens', 'predictions', 'perps']).optional(),
+    to: z.enum(['tokens', 'predictions', 'perps']).optional(),
+    // Set on return from /swap/select-token.
+    address: z.string().optional(),
+    chainId: z.coerce.number().optional(),
+});
+
+export const Route = createFileRoute('/transfer')({
+    validateSearch: transferSearchSchema,
+    component: TransferPage,
+});
+
+function TransferPage() {
+    const search = Route.useSearch();
+    const navigate = useNavigate();
+    const flow = useTransferFlow(search);
+    const { perAccount } = useTotalPortfolioValue();
+    const [pickerSide, setPickerSide] = useState<'from' | 'to' | null>(null);
+
+    // Tokens account types token units (its input accepts the token's decimals);
+    // the other accounts type USD.
+    const { inputProps } = useDecimalInput({
+        value: flow.amount,
+        onValueChange: flow.setAmount,
+        maxDecimals: flow.isTokenAmountMode ? (flow.fromToken?.swapToken?.decimals ?? 8) : 2,
+    });
+
+    const availableCaption = (() => {
+        if (flow.isFromTokenLoading) return <span className="opacity-0">-</span>;
+        if (flow.from === 'tokens' && flow.fromToken?.swapToken) {
+            const { balance, symbol } = flow.fromToken.swapToken;
+            return (
+                <Trans>
+                    Available:{' '}
+                    {Number(balance ?? 0)
+                        .toFixed(4)
+                        .replace(/\.?0+$/, '')}{' '}
+                    {symbol}
+                </Trans>
+            );
+        }
+        if (flow.from === 'predictions' || flow.from === 'perps') {
+            return <Trans>Available: {formatPortfolioUSD(flow.availableUsd ?? 0)}</Trans>;
+        }
+        return null;
+    })();
+
+    const pickPercentage = (rate: number) => {
+        const feeUsd = flow.fee === 'loading' ? null : flow.fee === 'free' ? 0 : flow.fee.usd;
+        flow.setAmount(
+            flow.isTokenAmountMode && flow.fromToken?.swapToken
+                ? resolveTransferQuickTokenAmount({
+                      rate,
+                      balance: flow.fromToken.swapToken.balance,
+                      price: flow.fromToken.swapToken.price,
+                      decimals: flow.fromToken.swapToken.decimals,
+                      feeUsd,
+                  })
+                : resolveTransferQuickUsdAmount({ rate, availableUsd: flow.availableUsd, feeUsd }),
+        );
+    };
+
+    const handleSubmit = () => {
+        if (flow.validation || flow.isPending) return;
+        captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_TRANSFER_SUBMIT_CLICK, {
+            transfer_from: flow.from,
+            transfer_to: flow.to,
+            amount_usd: flow.amountUsd,
+        });
+        flow.execute();
+    };
+
+    return (
+        <main className="ui-v2 flex min-h-screen w-full flex-col bg-pageBg">
+            <NavigationBar onBack={() => navigate({ to: '/', replace: true })}>
+                <Trans>Transfer</Trans>
+                <NavigationBarRight>
+                    <button
+                        type="button"
+                        aria-label={t`Deposit`}
+                        className="flex items-center justify-center rounded-md p-1 text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
+                        onClick={() => navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } })}
+                    >
+                        <QrCodeIcon width={24} height={24} aria-hidden />
+                    </button>
+                </NavigationBarRight>
+            </NavigationBar>
+
+            <div className="flex w-full flex-1 flex-col justify-between gap-4 px-4 pb-4 pt-2">
+                <FromToAccountsCard
+                    from={flow.from}
+                    to={flow.to}
+                    onOpenFromPicker={() => setPickerSide('from')}
+                    onOpenToPicker={() => setPickerSide('to')}
+                    onSwapDirection={flow.swapDirection}
+                    fromToken={flow.fromToken}
+                    isFromTokenLoading={flow.isFromTokenLoading}
+                    onPickFromToken={flow.pickFromToken}
+                    amountInputProps={inputProps}
+                    amountPlaceholder={flow.isTokenAmountMode ? '0' : '$0'}
+                    availableCaption={availableCaption}
+                    toBalanceCaption={
+                        <Trans>Balance: {flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'}</Trans>
+                    }
+                    receiveText={
+                        flow.validation === null && flow.amountUsd > 0 ? (
+                            <span>≈ {formatPortfolioUSD(flow.amountUsd)}</span>
+                        ) : null
+                    }
+                />
+
+                <TransferSubmitBar
+                    minUsd={flow.minUsd}
+                    validation={flow.validation}
+                    fee={flow.fee}
+                    isPending={flow.isPending}
+                    onPickPercentage={pickPercentage}
+                    onSubmit={handleSubmit}
+                />
+            </div>
+
+            <AccountPickerSheet
+                open={pickerSide !== null}
+                onClose={() => setPickerSide(null)}
+                title={<Trans>Choose Account</Trans>}
+                options={transferCandidates(pickerSide === 'from' ? flow.to : flow.from, flow.perpsEnabled).map(
+                    (account) => ({
+                        account,
+                        label: portfolioAccountLabel(account),
+                    }),
+                )}
+                onSelect={(account) => {
+                    if (pickerSide === 'from') flow.setFrom(account);
+                    else if (pickerSide === 'to') flow.setTo(account);
+                }}
+            />
+        </main>
+    );
+}

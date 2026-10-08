@@ -4,13 +4,11 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { ChevronRight } from 'lucide-react';
-import { memo, type ReactNode, useCallback, useState } from 'react';
+import { memo, type ReactNode, useCallback } from 'react';
 
 import AddCircleIcon from '#/assets/firefly-wallet/add-circle.svg';
-import { DepositModal } from '#/components/DepositModal/index.js';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
-import { ModalType } from '#/configs/modalRoutes.js';
 import { formatPortfolioUSDCompact } from '#/helpers/formatPortfolioUSD.js';
 import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -56,23 +54,22 @@ export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }
     const navigate = useNavigate();
     const perpsEnabled = envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled;
     const { perAccount, activated, isLoading } = useTotalPortfolioValue();
-    const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
-    const { openDeposit } = useAccountActions(useCallback(() => setIsDepositModalOpen(true), []));
+    const { openDeposit } = useAccountActions();
 
     const openAccount = useCallback(
         (account: PortfolioAccount) => {
             if (account === 'tokens' && !activated.tokens) {
-                openDeposit('tokens');
+                openDeposit(account);
                 return;
             }
             if (account === 'predictions' && !activated.predictions) {
                 // Plus affordance always opens the account's QR crypto deposit —
                 // never the swap-based flow useOpenBetDeposit falls back to.
-                navigate({ to: '/bet', search: { modal: ModalType.DepositViaCrypto } });
+                openDeposit(account);
                 return;
             }
             if (account === 'perps' && !activated.perps) {
-                openDeposit('perps');
+                openDeposit(account);
                 return;
             }
             void (async () => {
@@ -117,7 +114,6 @@ export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }
                     onClick={() => openAccount('perps')}
                 />
             ) : null}
-            <DepositModal open={isDepositModalOpen} onClose={() => setIsDepositModalOpen(false)} />
         </div>
     );
 });

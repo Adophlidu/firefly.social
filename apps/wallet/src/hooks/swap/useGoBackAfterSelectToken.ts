@@ -15,20 +15,36 @@ function resolveBackPath(from?: SwapFromPage): string {
             return '/bet/deposit';
         case SwapFromPage.PerpsDeposit:
             return '/perps/deposit';
+        case SwapFromPage.Transfer:
+            return '/transfer';
         default:
             safeUnreachable(from);
             return '/swap';
     }
 }
 
+/** A picked token, plus the Transfer pair to restore (see `SelectTokenSearch`). */
+interface GoBackToken {
+    address: string;
+    chainId: number;
+    transferFrom?: 'tokens' | 'predictions' | 'perps';
+    transferTo?: 'tokens' | 'predictions' | 'perps';
+}
+
 export function useGoBackAfterSelectToken(from?: SwapFromPage) {
     const navigate = useNavigate();
 
     return useCallback(
-        (token?: { address: string; chainId: number }) => {
+        (token?: GoBackToken) => {
+            // The Transfer page addresses its pair as from/to; other pages only
+            // ever consumed address/chainId.
+            const search =
+                token && from === SwapFromPage.Transfer
+                    ? { address: token.address, chainId: token.chainId, from: token.transferFrom, to: token.transferTo }
+                    : token;
             navigate({
                 to: resolveBackPath(from),
-                search: token || undefined,
+                search,
                 replace: true,
             });
         },
