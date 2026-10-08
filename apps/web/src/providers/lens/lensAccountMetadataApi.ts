@@ -1,3 +1,4 @@
+import { MetadataAttributeType } from '@dimensiondev/enums';
 import { InvalidResultError } from '@dimensiondev/utils/error';
 import { retry } from '@dimensiondev/utils/retry';
 
@@ -48,15 +49,17 @@ interface LensTransactionStatus {
 }
 
 interface LensAccountMetadataAttribute {
-    type: 'STRING';
+    type: MetadataAttributeType.STRING;
     key: 'location' | 'website';
     value: string;
 }
 
 function createLensAccountMetadata(profile: ProfileEditable) {
     const attributes: LensAccountMetadataAttribute[] = [];
-    if (profile.website) attributes.push({ type: 'STRING', key: 'website', value: profile.website });
-    if (profile.location) attributes.push({ type: 'STRING', key: 'location', value: profile.location });
+    if (profile.website)
+        attributes.push({ type: MetadataAttributeType.STRING, key: 'website', value: profile.website });
+    if (profile.location)
+        attributes.push({ type: MetadataAttributeType.STRING, key: 'location', value: profile.location });
 
     return {
         $schema: 'https://json-schemas.lens.dev/account/1.0.0.json',

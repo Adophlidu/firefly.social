@@ -64,8 +64,8 @@ describe('lensAccountMetadataApi', () => {
                 bio: 'Builder',
                 picture: 'https://example.com/avatar.png',
                 attributes: [
-                    { type: 'STRING', key: 'website', value: 'https://example.com' },
-                    { type: 'STRING', key: 'location', value: 'Earth' },
+                    { type: 'String', key: 'website', value: 'https://example.com' },
+                    { type: 'String', key: 'location', value: 'Earth' },
                 ],
             },
         });
