@@ -64,6 +64,9 @@ msgstr "ミュート済み"
 msgid "Made {count} wallet lookups"
 msgstr "ウォレット照会を {count} 件実行しました"
 
+msgid "Yesterday's Uniswap volume and the chains it came from."
+msgstr "昨日の Uniswap の取引高とチェーン別の内訳。"
+
 msgid "Thinking…"
 msgstr "考え中…"
 
@@ -112,6 +115,9 @@ msgstr "暗号資産相場"
 
 msgid "Ended"
 msgstr "終了"
+
+msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
+msgstr "USDC を持っていて、Arbitrum で利回りを得たいです。おすすめは何ですか？"
 
 msgid "More"
 msgstr "もっと見る"
@@ -181,6 +187,9 @@ msgstr "ツイートを取得"
 msgid "Couldn’t load this market"
 msgstr "このマーケットを読み込めませんでした"
 
+msgid "Lending protocols on Base ranked by TVL."
+msgstr "Base 上のレンディングプロトコルを TVL 順に。"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
 
@@ -231,6 +240,9 @@ msgstr "エージェントが完了する前に接続が切断されました。
 msgid "Send {0} {symbol} to {1}"
 msgstr "{1} に {0} {symbol} を送信"
 
+msgid "Stablecoin market trend"
+msgstr "ステーブルコイン市場の推移"
+
 msgid "Copied"
 msgstr "コピーしました"
 
@@ -262,6 +274,9 @@ msgstr "アイデンティティ検索"
 msgid "Only people who follow you"
 msgstr "あなたをフォローしている人のみ"
 
+msgid "OP Mainnet TVL trend"
+msgstr "OP Mainnet の TVL 推移"
+
 msgid "Search Tweets"
 msgstr "ツイートを検索"
 
@@ -274,6 +289,15 @@ msgstr "提案された結果: {outcomeLabel}"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
+
+msgid "Rank the chains by TVL and show each one's share of the total."
+msgstr "チェーンを TVL 順に並べ、それぞれの全体に占める割合を示してください。"
+
+msgid "How has the total stablecoin market cap changed over the past month?"
+msgstr "ステーブルコイン市場全体の時価総額は過去 1 か月でどう変化しましたか？"
+
+msgid "Aave's current TVL and how it splits across chains."
+msgstr "Aave の現在の TVL とチェーンごとの内訳。"
 
 msgid "Type something here..."
 msgstr "ここに入力してください..."
@@ -310,6 +334,12 @@ msgstr "タブを左にスクロール"
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Farcaster の最新動向を教えてください：今話題の投稿、ユーザー、チャンネルは？"
 
+msgid "Which has the larger TVL, Aave V3 or Compound?"
+msgstr "Aave V3 と Compound、TVL が大きいのはどちらですか？"
+
+msgid "Lido stETH APY trend"
+msgstr "Lido stETH の APY 推移"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -318,6 +348,9 @@ msgstr "プロフィールを取得"
 
 msgid "Host"
 msgstr "ホスト"
+
+msgid "Look up the TVL of \"uni\"."
+msgstr "「uni」の TVL を調べてください。"
 
 msgid "This feature is currently unavailable in your region."
 msgstr "この機能は現在、お住まいの地域ではご利用いただけません。"
@@ -346,6 +379,9 @@ msgstr "Polymarket で勝っているのは誰で、何に賭けているのか�
 msgid "Speed and quality"
 msgstr "速度と品質のバランス"
 
+msgid "Every chain's TVL and its share of the total."
+msgstr "各チェーンの TVL と全体に占める割合。"
+
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "vitalik.eth の保有資産と最近のオンチェーン活動。"
 
@@ -363,6 +399,9 @@ msgstr "ソーシャルネットワークを 1 件照会しました"
 
 msgid "Win rate"
 msgstr "勝率"
+
+msgid "Hyperliquid's earnings"
+msgstr "Hyperliquid の収益"
 
 msgid "FINAL"
 msgstr "FINAL"
@@ -403,6 +442,9 @@ msgstr "このトークンを読み込めませんでした"
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
 
+msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
+msgstr "30 日平均 APY が最も高く安定している ETH ステーキングプールはどれですか？"
+
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
 
@@ -421,8 +463,14 @@ msgstr "PDF"
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
 
+msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
+msgstr "時価総額上位のステーブルコインと、30 日間で最も成長した銘柄。"
+
 msgid "Querying {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会中"
+
+msgid "Largest stablecoins"
+msgstr "時価総額上位のステーブルコイン"
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "自己紹介は {extra} 文字以内にしてください"
@@ -433,11 +481,17 @@ msgstr "「{primaryType}」は通常のメッセージではなく、支出の�
 msgid "Delete"
 msgstr "削除"
 
+msgid "Recommended ways to earn on USDC on Arbitrum."
+msgstr "Arbitrum で USDC を運用するおすすめの方法。"
+
 msgid "Final Outcome"
 msgstr "最終結果"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
+
+msgid "Where USDC lives"
+msgstr "USDC の分布"
 
 msgid "Making {count} wallet lookups"
 msgstr "ウォレット照会を {count} 件実行中"
@@ -488,6 +542,9 @@ msgstr "ユーザー名は {extra} 文字以内にしてください"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "{who} が無制限の {0} を使用することを承認"
 
+msgid "Uniswap's daily volume"
+msgstr "Uniswap の日次取引高"
+
 msgid "Ports {list} · {path}"
 msgstr "ポート {list} · {path}"
 
@@ -535,6 +592,9 @@ msgstr "純資産"
 msgid "There is no data available to display"
 msgstr "表示できるデータがありません"
 
+msgid "What are the 5 largest hacks this year by amount stolen?"
+msgstr "今年、被害額が最も大きかったハッキング事件トップ 5 は何ですか？"
+
 msgid "Active"
 msgstr "アクティブ"
 
@@ -543,6 +603,9 @@ msgstr "承認が必要です"
 
 msgid "Thought"
 msgstr "思考"
+
+msgid "Protocols on BSC that were exploited recently."
+msgstr "最近攻撃を受けた BSC 上のプロトコル。"
 
 msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
@@ -583,6 +646,9 @@ msgstr "作業済み"
 msgid "Update File"
 msgstr "ファイルを更新"
 
+msgid "Earn yield on USDC"
+msgstr "USDC で利回りを得る"
+
 msgid "Failed to load history."
 msgstr "履歴の読み込みに失敗しました。"
 
@@ -590,6 +656,9 @@ msgstr "履歴の読み込みに失敗しました。"
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "{pattern} に # 件のファイル"
+
+msgid "Recent hacks on BSC"
+msgstr "BSC での最近のハッキング"
 
 msgid "This conversation is archived."
 msgstr "この会話はアーカイブされています。"
@@ -626,6 +695,9 @@ msgstr "コマンドを実行しました"
 msgid "Copy"
 msgstr "コピー"
 
+msgid "Protocols ranked by revenue, not fees."
+msgstr "手数料ではなく収益で並べたプロトコル。"
+
 msgid "Amount"
 msgstr "数量"
 
@@ -654,6 +726,9 @@ msgstr "Firefly AI でできること"
 
 msgid "Reload"
 msgstr "再生成"
+
+msgid "Check the TVL of \"uni\"."
+msgstr "「uni」の TVL を確認。"
 
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
@@ -701,6 +776,9 @@ msgstr "{0} でこのトランザクションに署名しますか？今はブ�
 
 msgid "Couldn’t load this article"
 msgstr "この記事を読み込めませんでした"
+
+msgid "ETH staking pools with the highest, steadiest 30-day average APY."
+msgstr "30 日平均 APY が最も高く安定した ETH ステーキングプール。"
 
 msgid "Select model"
 msgstr "モデルを選択"
@@ -756,6 +834,9 @@ msgstr "連携済み"
 
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
+
+msgid "How USDC supply is distributed across chains."
+msgstr "USDC の供給量がチェーンごとにどう分布しているか。"
 
 msgid "Add API key"
 msgstr "API キーを追加"
@@ -834,6 +915,12 @@ msgstr "{0} バイト"
 msgid "Fastest responses"
 msgstr "最速の応答"
 
+msgid "Perp DEXs by open interest"
+msgstr "建玉上位のパーペチュアル DEX"
+
+msgid "How has TVL on OP Mainnet trended over the last 90 days?"
+msgstr "OP Mainnet の TVL は過去 90 日間でどう推移しましたか？"
+
 msgid "Deploy contract"
 msgstr "コントラクトをデプロイ"
 
@@ -877,8 +964,14 @@ msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "{label} の投稿 # 件"
 
+msgid "Which lending protocols on Base have the largest TVL?"
+msgstr "Base 上で TVL が最も大きいレンディングプロトコルはどれですか？"
+
 msgid "Sign Message"
 msgstr "メッセージに署名"
+
+msgid "How TVL on OP Mainnet has moved over the last 90 days."
+msgstr "過去 90 日間の OP Mainnet の TVL の推移。"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -929,6 +1022,9 @@ msgstr "この抜粋について質問"
 msgid "Current Results"
 msgstr "現在の結果"
 
+msgid "Which protocols have the highest revenue? I mean revenue, not fees."
+msgstr "収益が最も高いプロトコルはどれですか？手数料（fees）ではなく収益（revenue）です。"
+
 msgid "Chain ID"
 msgstr "チェーン ID"
 
@@ -947,11 +1043,17 @@ msgstr "ウォレット残高"
 msgid "Passed"
 msgstr "可決"
 
+msgid "Which stablecoins are on Solana and how much of each."
+msgstr "Solana 上にあるステーブルコインとそれぞれの量。"
+
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
 
 msgid "Unpin"
 msgstr "ピン留め解除"
+
+msgid "Compare the TVL of two lending giants."
+msgstr "2 大レンディングプロトコルの TVL を比較。"
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
@@ -969,6 +1071,9 @@ msgstr "損益"
 msgid "Image Context"
 msgstr "画像コンテキスト"
 
+msgid "How is USDC distributed across chains?"
+msgstr "USDC は各チェーンにどのように分布していますか？"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -976,6 +1081,9 @@ msgstr[0] "# 件の結果"
 
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
+
+msgid "The 10 DeFi protocols holding the most value right now."
+msgstr "現在最も多くの資産がロックされている DeFi プロトコル トップ 10。"
 
 msgid "Unfollow"
 msgstr "フォロー解除"
@@ -1015,14 +1123,26 @@ msgstr "投稿は削除されました"
 msgid "Dismiss suggestions"
 msgstr "提案を閉じる"
 
+msgid "Aave V3 vs Compound"
+msgstr "Aave V3 と Compound の比較"
+
 msgid "Making 1 trade lookup"
 msgstr "取引照会を 1 件実行中"
+
+msgid "Which 10 DeFi protocols have the highest TVL right now?"
+msgstr "現在 TVL が最も高い DeFi プロトコル 10 個はどれですか？"
 
 msgid "Gas at most"
 msgstr "ガス上限"
 
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"
+
+msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
+msgstr "過去 24 時間の取引高で DEX をランキングしてください。BSC ではどうですか？"
+
+msgid "How has the APY of the Lido stETH pool changed over the past month?"
+msgstr "Lido stETH プールの APY は過去 1 か月でどう変化しましたか？"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 取引量"
@@ -1035,14 +1155,23 @@ msgstr "{0} に金額 0 のトランザクションを送信"
 msgid "{0} following"
 msgstr "{0} フォロー中"
 
+msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
+msgstr "Uniswap の昨日の取引高はいくらでしたか？どのチェーンで最も多かったですか？"
+
 msgid "Previous 30 Days"
 msgstr "過去30日間"
 
 msgid "Proposal"
 msgstr "提案"
 
+msgid "How total stablecoin market cap changed over the past month."
+msgstr "過去 1 か月のステーブルコイン総時価総額の変化。"
+
 msgid "Restricted Region"
 msgstr "制限地域"
+
+msgid "Today's fastest-growing protocols"
+msgstr "今日最も伸びているプロトコル"
 
 msgid "Loading 1 skill"
 msgstr "スキルを 1 件読み込み中"
@@ -1055,6 +1184,9 @@ msgstr "24時間取引量"
 
 msgid "Pin"
 msgstr "ピン留め"
+
+msgid "How much Hyperliquid made over the last 30 days."
+msgstr "過去 30 日間に Hyperliquid が稼いだ金額。"
 
 msgid "Read File"
 msgstr "ファイルを読み取り"
@@ -1077,6 +1209,9 @@ msgstr "プレビュー"
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
 
+msgid "How the stETH pool's APY moved over the past month."
+msgstr "過去 1 か月の stETH プールの APY の推移。"
+
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI は間違えることがあります。必ずご自身で調べてください。"
 
@@ -1089,6 +1224,9 @@ msgstr "最終結果: {outcomeLabel}"
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} バイト"
 
+msgid "Top DeFi protocols by TVL"
+msgstr "TVL 上位の DeFi プロトコル"
+
 msgid "Todo"
 msgstr "To-do"
 
@@ -1097,6 +1235,9 @@ msgstr "次の提案"
 
 msgid "Final review"
 msgstr "最終レビュー"
+
+msgid "Which stablecoins have the largest market cap right now, and which grew fastest over the last 30 days?"
+msgstr "現在時価総額が最も大きいステーブルコインはどれですか？過去 30 日間で最も成長したのはどれですか？"
 
 msgid "unknown"
 msgstr "不明"
@@ -1122,14 +1263,26 @@ msgstr "ウォレット"
 msgid "Sources"
 msgstr "出典"
 
+msgid "Protocols whose TVL climbed the most today."
+msgstr "今日 TVL が最も伸びたプロトコル。"
+
 msgid "Glob"
 msgstr "Glob"
+
+msgid "Which protocols have seen the biggest TVL gains today?"
+msgstr "今日 TVL が最も大きく伸びたプロトコルはどれですか？"
+
+msgid "Which stablecoins are on Solana, and how much of each is there?"
+msgstr "Solana 上にはどんなステーブルコインがあり、それぞれどれくらいありますか？"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
 
 msgid "Share is coming soon."
 msgstr "共有機能は近日公開予定です。"
+
+msgid "How much did Hyperliquid earn over the last 30 days?"
+msgstr "Hyperliquid は過去 30 日間でいくら稼ぎましたか？"
 
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
@@ -1146,6 +1299,9 @@ msgstr "削除"
 
 msgid "Ports {list}"
 msgstr "ポート {list}"
+
+msgid "24-hour DEX volume rankings, overall and on BSC."
+msgstr "24 時間の DEX 取引高ランキング（全体と BSC）。"
 
 msgid "Updating todos"
 msgstr "To-do を更新中"
@@ -1168,6 +1324,9 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "アカウント接続"
 
+msgid "Biggest lending protocols on Base"
+msgstr "Base 上の大手レンディングプロトコル"
+
 msgid "Find top prediction traders"
 msgstr "トップ予測トレーダーを探す"
 
@@ -1179,6 +1338,12 @@ msgstr "トークン"
 
 msgid "Could not attach that image."
 msgstr "画像を添付できませんでした。"
+
+msgid "Best ETH staking pools"
+msgstr "おすすめの ETH ステーキングプール"
+
+msgid "The 5 largest hacks of the year by amount stolen."
+msgstr "被害額が大きい今年のハッキング事件トップ 5。"
 
 msgid "Build a token watchlist app"
 msgstr "トークンウォッチリストアプリを作る"
@@ -1194,6 +1359,18 @@ msgstr "取引照会を 1 件実行しました"
 
 msgid "Pending"
 msgstr "保留中"
+
+msgid "Look up a protocol's TVL"
+msgstr "プロトコルの TVL を調べる"
+
+msgid "What is Aave's TVL right now, and which chains is it spread across?"
+msgstr "Aave の現在の TVL はいくらですか？どのチェーンに分布していますか？"
+
+msgid "Perpetual futures DEXs ranked by open interest."
+msgstr "建玉（OI）順に並べたパーペチュアル先物 DEX。"
+
+msgid "Check Aave's TVL"
+msgstr "Aave の TVL を確認"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
@@ -1211,6 +1388,9 @@ msgstr "自己紹介は {extra} 文字以上にしてください"
 msgid "Fear and Greed"
 msgstr "恐怖と貪欲指数"
 
+msgid "Rank perpetual futures DEXs by open interest (OI)."
+msgstr "パーペチュアル先物 DEX を建玉（OI）順にランキングしてください。"
+
 msgid "Swap"
 msgstr "スワップ"
 
@@ -1222,6 +1402,9 @@ msgstr "新しいチャットを開始"
 
 msgid "Tue"
 msgstr "火"
+
+msgid "Which protocols on BSC have been hacked recently?"
+msgstr "最近ハッキングされた BSC 上のプロトコルはどれですか？"
 
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "サインインプロセスが中断されました。もう一度お試しください"
@@ -1244,6 +1427,9 @@ msgstr "リンクをコピーできませんでした。"
 
 msgid "Get Feed"
 msgstr "フィードを取得"
+
+msgid "Biggest hacks this year"
+msgstr "今年最大のハッキング事件"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} の認証がタイムアウトしました。"
@@ -1271,6 +1457,12 @@ msgstr "今 Polymarket で最も注目されている予測市場のイベント
 
 msgid "Spender"
 msgstr "支出者"
+
+msgid "Top DEXs by volume"
+msgstr "取引高上位の DEX"
+
+msgid "Rank chains by TVL"
+msgstr "チェーン別 TVL ランキング"
 
 msgid "Followers"
 msgstr "フォロワー"
@@ -1383,6 +1575,9 @@ msgstr "読み込み中"
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
 
+msgid "Stablecoins on Solana"
+msgstr "Solana 上のステーブルコイン"
+
 msgid "GIFs"
 msgstr "GIF"
 
@@ -1412,6 +1607,9 @@ msgstr "スマート"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
+
+msgid "Highest-earning protocols"
+msgstr "収益上位のプロトコル"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

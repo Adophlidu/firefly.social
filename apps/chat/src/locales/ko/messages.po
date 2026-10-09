@@ -64,6 +64,9 @@ msgstr "숨겨짐"
 msgid "Made {count} wallet lookups"
 msgstr "지갑 조회 {count}회를 완료함"
 
+msgid "Yesterday's Uniswap volume and the chains it came from."
+msgstr "어제 Uniswap 거래량과 체인별 출처."
+
 msgid "Thinking…"
 msgstr "생각 중…"
 
@@ -112,6 +115,9 @@ msgstr "암호화폐 시세"
 
 msgid "Ended"
 msgstr "종료됨"
+
+msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
+msgstr "USDC가 있는데 Arbitrum에서 수익을 내고 싶어요. 무엇을 추천하나요?"
 
 msgid "More"
 msgstr "더 보기"
@@ -181,6 +187,9 @@ msgstr "트윗 가져오기"
 msgid "Couldn’t load this market"
 msgstr "이 마켓을 불러올 수 없습니다"
 
+msgid "Lending protocols on Base ranked by TVL."
+msgstr "TVL 순으로 정렬한 Base의 대출 프로토콜."
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
 
@@ -231,6 +240,9 @@ msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
 msgid "Send {0} {symbol} to {1}"
 msgstr "{1}에게 {0} {symbol} 보내기"
 
+msgid "Stablecoin market trend"
+msgstr "스테이블코인 시장 추이"
+
 msgid "Copied"
 msgstr "복사됨"
 
@@ -262,6 +274,9 @@ msgstr "신원 검색"
 msgid "Only people who follow you"
 msgstr "나를 팔로우하는 사람만"
 
+msgid "OP Mainnet TVL trend"
+msgstr "OP 메인넷 TVL 추이"
+
 msgid "Search Tweets"
 msgstr "트윗 검색"
 
@@ -274,6 +289,15 @@ msgstr "제안된 결과: {outcomeLabel}"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
+
+msgid "Rank the chains by TVL and show each one's share of the total."
+msgstr "체인을 TVL 순으로 정렬하고 각 체인의 전체 대비 비중을 보여주세요."
+
+msgid "How has the total stablecoin market cap changed over the past month?"
+msgstr "지난 한 달간 스테이블코인 시장 전체 시가총액은 어떻게 변했나요?"
+
+msgid "Aave's current TVL and how it splits across chains."
+msgstr "Aave의 현재 TVL과 체인별 분포."
 
 msgid "Type something here..."
 msgstr "여기에 입력하세요..."
@@ -310,6 +334,12 @@ msgstr "탭 왼쪽으로 스크롤"
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Farcaster 소식을 알려 주세요: 지금 인기 있는 게시물, 사람, 채널은 무엇인가요?"
 
+msgid "Which has the larger TVL, Aave V3 or Compound?"
+msgstr "Aave V3와 Compound 중 TVL이 더 큰 쪽은 어디인가요?"
+
+msgid "Lido stETH APY trend"
+msgstr "Lido stETH APY 추이"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -318,6 +348,9 @@ msgstr "프로필 가져오기"
 
 msgid "Host"
 msgstr "호스트"
+
+msgid "Look up the TVL of \"uni\"."
+msgstr "\"uni\"의 TVL을 조회해 주세요."
 
 msgid "This feature is currently unavailable in your region."
 msgstr "이 기능은 현재 해당 지역에서 사용할 수 없습니다."
@@ -346,6 +379,9 @@ msgstr "Polymarket에서 누가 이기고 있고 무엇에 베팅하는지."
 msgid "Speed and quality"
 msgstr "속도와 품질의 균형"
 
+msgid "Every chain's TVL and its share of the total."
+msgstr "각 체인의 TVL과 전체 대비 비중."
+
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "vitalik.eth가 무엇을 보유하고 온체인에서 무엇을 했는지 확인하세요."
 
@@ -363,6 +399,9 @@ msgstr "소셜 네트워크 1개를 조회함"
 
 msgid "Win rate"
 msgstr "승률"
+
+msgid "Hyperliquid's earnings"
+msgstr "Hyperliquid 수익"
 
 msgid "FINAL"
 msgstr "FINAL"
@@ -403,6 +442,9 @@ msgstr "이 토큰을 불러올 수 없습니다"
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
 
+msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
+msgstr "30일 평균 APY가 가장 높고 안정적인 ETH 스테이킹 풀은 무엇인가요?"
+
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
 
@@ -421,8 +463,14 @@ msgstr "PDF"
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
 
+msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
+msgstr "시가총액 상위 스테이블코인과 30일간 가장 빠르게 성장한 코인."
+
 msgid "Querying {networks} social networks"
 msgstr "소셜 네트워크 {networks}개 조회 중"
+
+msgid "Largest stablecoins"
+msgstr "최대 스테이블코인"
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "소개는 {extra}자를 초과할 수 없습니다"
@@ -433,11 +481,17 @@ msgstr "\"{primaryType}\"은 일반 메시지가 아니라 지출 승인입니�
 msgid "Delete"
 msgstr "삭제"
 
+msgid "Recommended ways to earn on USDC on Arbitrum."
+msgstr "Arbitrum에서 USDC로 수익을 내는 추천 방법."
+
 msgid "Final Outcome"
 msgstr "최종 결과"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
+
+msgid "Where USDC lives"
+msgstr "USDC 분포"
 
 msgid "Making {count} wallet lookups"
 msgstr "지갑 조회 {count}회 진행 중"
@@ -488,6 +542,9 @@ msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "{who}이(가) {0}을(를) 무제한으로 사용하도록 승인"
 
+msgid "Uniswap's daily volume"
+msgstr "Uniswap 일일 거래량"
+
 msgid "Ports {list} · {path}"
 msgstr "포트 {list} · {path}"
 
@@ -535,6 +592,9 @@ msgstr "순자산"
 msgid "There is no data available to display"
 msgstr "표시할 데이터가 없습니다"
 
+msgid "What are the 5 largest hacks this year by amount stolen?"
+msgstr "올해 탈취 금액이 가장 큰 해킹 사건 5건은 무엇인가요?"
+
 msgid "Active"
 msgstr "활성"
 
@@ -543,6 +603,9 @@ msgstr "승인이 필요합니다"
 
 msgid "Thought"
 msgstr "생각"
+
+msgid "Protocols on BSC that were exploited recently."
+msgstr "최근 공격을 받은 BSC 프로토콜."
 
 msgid "Preview sticker"
 msgstr "스티커 미리보기"
@@ -583,6 +646,9 @@ msgstr "작업함"
 msgid "Update File"
 msgstr "파일 업데이트"
 
+msgid "Earn yield on USDC"
+msgstr "USDC로 수익 얻기"
+
 msgid "Failed to load history."
 msgstr "기록을 불러오지 못했습니다."
 
@@ -590,6 +656,9 @@ msgstr "기록을 불러오지 못했습니다."
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "{pattern}에 파일 #개"
+
+msgid "Recent hacks on BSC"
+msgstr "최근 BSC 해킹 사건"
 
 msgid "This conversation is archived."
 msgstr "이 대화는 보관되었습니다."
@@ -626,6 +695,9 @@ msgstr "명령을 실행함"
 msgid "Copy"
 msgstr "복사"
 
+msgid "Protocols ranked by revenue, not fees."
+msgstr "수수료가 아닌 수익 기준 프로토콜 순위."
+
 msgid "Amount"
 msgstr "수량"
 
@@ -654,6 +726,9 @@ msgstr "Firefly AI로 할 수 있는 일"
 
 msgid "Reload"
 msgstr "다시 생성"
+
+msgid "Check the TVL of \"uni\"."
+msgstr "\"uni\"의 TVL 확인."
 
 msgid "Output truncated"
 msgstr "출력이 잘림"
@@ -701,6 +776,9 @@ msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스
 
 msgid "Couldn’t load this article"
 msgstr "이 글을 불러올 수 없습니다"
+
+msgid "ETH staking pools with the highest, steadiest 30-day average APY."
+msgstr "30일 평균 APY가 가장 높고 안정적인 ETH 스테이킹 풀."
 
 msgid "Select model"
 msgstr "모델 선택"
@@ -756,6 +834,9 @@ msgstr "연결됨"
 
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"
+
+msgid "How USDC supply is distributed across chains."
+msgstr "체인별 USDC 공급량 분포."
 
 msgid "Add API key"
 msgstr "API 키 추가"
@@ -834,6 +915,12 @@ msgstr "{0}바이트"
 msgid "Fastest responses"
 msgstr "가장 빠른 응답"
 
+msgid "Perp DEXs by open interest"
+msgstr "미결제약정 상위 무기한 DEX"
+
+msgid "How has TVL on OP Mainnet trended over the last 90 days?"
+msgstr "최근 90일간 OP 메인넷의 TVL은 어떻게 움직였나요?"
+
 msgid "Deploy contract"
 msgstr "컨트랙트 배포"
 
@@ -877,8 +964,14 @@ msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "{label}의 게시물 #개"
 
+msgid "Which lending protocols on Base have the largest TVL?"
+msgstr "Base에서 TVL이 가장 큰 대출 프로토콜은 무엇인가요?"
+
 msgid "Sign Message"
 msgstr "메시지 서명"
+
+msgid "How TVL on OP Mainnet has moved over the last 90 days."
+msgstr "최근 90일간 OP 메인넷 TVL의 변화."
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -929,6 +1022,9 @@ msgstr "이 발췌문에 대해 질문하기"
 msgid "Current Results"
 msgstr "현재 결과"
 
+msgid "Which protocols have the highest revenue? I mean revenue, not fees."
+msgstr "수익이 가장 높은 프로토콜은 무엇인가요? 수수료(fees)가 아니라 수익(revenue) 기준이에요."
+
 msgid "Chain ID"
 msgstr "체인 ID"
 
@@ -947,11 +1043,17 @@ msgstr "지갑 잔액"
 msgid "Passed"
 msgstr "통과"
 
+msgid "Which stablecoins are on Solana and how much of each."
+msgstr "Solana에 있는 스테이블코인과 각각의 규모."
+
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
 
 msgid "Unpin"
 msgstr "고정 해제"
+
+msgid "Compare the TVL of two lending giants."
+msgstr "두 대형 대출 프로토콜의 TVL 비교."
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
@@ -969,6 +1071,9 @@ msgstr "손익"
 msgid "Image Context"
 msgstr "이미지 컨텍스트"
 
+msgid "How is USDC distributed across chains?"
+msgstr "USDC는 체인별로 어떻게 분포되어 있나요?"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -976,6 +1081,9 @@ msgstr[0] "결과 #개"
 
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
+
+msgid "The 10 DeFi protocols holding the most value right now."
+msgstr "현재 가장 많은 자산이 예치된 DeFi 프로토콜 10개."
 
 msgid "Unfollow"
 msgstr "팔로우 취소"
@@ -1015,14 +1123,26 @@ msgstr "게시물이 삭제되었습니다"
 msgid "Dismiss suggestions"
 msgstr "제안 닫기"
 
+msgid "Aave V3 vs Compound"
+msgstr "Aave V3 vs Compound"
+
 msgid "Making 1 trade lookup"
 msgstr "거래 조회 1회 진행 중"
+
+msgid "Which 10 DeFi protocols have the highest TVL right now?"
+msgstr "현재 TVL이 가장 높은 DeFi 프로토콜 10개는 무엇인가요?"
 
 msgid "Gas at most"
 msgstr "최대 가스"
 
 msgid "Deploy a new contract"
 msgstr "새 컨트랙트 배포"
+
+msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
+msgstr "최근 24시간 거래량 기준으로 DEX 순위를 알려주세요. BSC에서는요?"
+
+msgid "How has the APY of the Lido stETH pool changed over the past month?"
+msgstr "지난 한 달간 Lido stETH 풀의 APY는 어떻게 변했나요?"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 거래량"
@@ -1035,14 +1155,23 @@ msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
 msgid "{0} following"
 msgstr "팔로잉 {0}"
 
+msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
+msgstr "Uniswap의 어제 거래량은 얼마였고, 어느 체인에서 가장 많았나요?"
+
 msgid "Previous 30 Days"
 msgstr "지난 30일"
 
 msgid "Proposal"
 msgstr "제안"
 
+msgid "How total stablecoin market cap changed over the past month."
+msgstr "지난 한 달간 스테이블코인 총 시가총액의 변화."
+
 msgid "Restricted Region"
 msgstr "제한 지역"
+
+msgid "Today's fastest-growing protocols"
+msgstr "오늘 가장 빠르게 성장한 프로토콜"
 
 msgid "Loading 1 skill"
 msgstr "스킬 1개 불러오는 중"
@@ -1055,6 +1184,9 @@ msgstr "24시간 거래량"
 
 msgid "Pin"
 msgstr "고정"
+
+msgid "How much Hyperliquid made over the last 30 days."
+msgstr "최근 30일간 Hyperliquid가 번 금액."
 
 msgid "Read File"
 msgstr "파일 읽기"
@@ -1077,6 +1209,9 @@ msgstr "미리보기"
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"
 
+msgid "How the stETH pool's APY moved over the past month."
+msgstr "지난 한 달간 stETH 풀 APY의 변화."
+
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI는 실수할 수 있습니다. 항상 직접 조사하세요."
 
@@ -1089,6 +1224,9 @@ msgstr "최종 결과: {outcomeLabel}"
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes}바이트"
 
+msgid "Top DeFi protocols by TVL"
+msgstr "TVL 상위 DeFi 프로토콜"
+
 msgid "Todo"
 msgstr "할 일"
 
@@ -1097,6 +1235,9 @@ msgstr "다음 제안"
 
 msgid "Final review"
 msgstr "최종 검토"
+
+msgid "Which stablecoins have the largest market cap right now, and which grew fastest over the last 30 days?"
+msgstr "현재 시가총액이 가장 큰 스테이블코인은 무엇이며, 최근 30일간 가장 빠르게 성장한 것은 무엇인가요?"
 
 msgid "unknown"
 msgstr "알 수 없음"
@@ -1122,14 +1263,26 @@ msgstr "지갑"
 msgid "Sources"
 msgstr "출처"
 
+msgid "Protocols whose TVL climbed the most today."
+msgstr "오늘 TVL이 가장 많이 오른 프로토콜."
+
 msgid "Glob"
 msgstr "Glob"
+
+msgid "Which protocols have seen the biggest TVL gains today?"
+msgstr "오늘 TVL이 가장 크게 오른 프로토콜은 무엇인가요?"
+
+msgid "Which stablecoins are on Solana, and how much of each is there?"
+msgstr "Solana에는 어떤 스테이블코인이 있고, 각각 얼마나 있나요?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니다."
 
 msgid "Share is coming soon."
 msgstr "공유 기능은 곧 제공됩니다."
+
+msgid "How much did Hyperliquid earn over the last 30 days?"
+msgstr "Hyperliquid는 최근 30일간 얼마를 벌었나요?"
 
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
@@ -1146,6 +1299,9 @@ msgstr "제거"
 
 msgid "Ports {list}"
 msgstr "포트 {list}"
+
+msgid "24-hour DEX volume rankings, overall and on BSC."
+msgstr "24시간 DEX 거래량 순위 (전체 및 BSC)."
 
 msgid "Updating todos"
 msgstr "할 일 업데이트 중"
@@ -1168,6 +1324,9 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "계정 연결"
 
+msgid "Biggest lending protocols on Base"
+msgstr "Base 최대 대출 프로토콜"
+
 msgid "Find top prediction traders"
 msgstr "최고의 예측 트레이더 찾기"
 
@@ -1179,6 +1338,12 @@ msgstr "토큰"
 
 msgid "Could not attach that image."
 msgstr "이미지를 첨부할 수 없습니다."
+
+msgid "Best ETH staking pools"
+msgstr "최고의 ETH 스테이킹 풀"
+
+msgid "The 5 largest hacks of the year by amount stolen."
+msgstr "탈취 금액 기준 올해 최대 해킹 사건 5건."
 
 msgid "Build a token watchlist app"
 msgstr "토큰 관심 목록 앱 만들기"
@@ -1194,6 +1359,18 @@ msgstr "거래 조회 1회를 완료함"
 
 msgid "Pending"
 msgstr "대기 중"
+
+msgid "Look up a protocol's TVL"
+msgstr "프로토콜 TVL 조회"
+
+msgid "What is Aave's TVL right now, and which chains is it spread across?"
+msgstr "Aave의 현재 TVL은 얼마이며, 어떤 체인에 분포되어 있나요?"
+
+msgid "Perpetual futures DEXs ranked by open interest."
+msgstr "미결제약정(OI) 기준 무기한 선물 DEX 순위."
+
+msgid "Check Aave's TVL"
+msgstr "Aave TVL 확인"
 
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"
@@ -1211,6 +1388,9 @@ msgstr "소개는 최소 {extra}자 이상이어야 합니다"
 msgid "Fear and Greed"
 msgstr "공포와 탐욕 지수"
 
+msgid "Rank perpetual futures DEXs by open interest (OI)."
+msgstr "무기한 선물 DEX를 미결제약정(OI) 기준으로 순위를 매겨주세요."
+
 msgid "Swap"
 msgstr "스왑"
 
@@ -1222,6 +1402,9 @@ msgstr "새 채팅 시작"
 
 msgid "Tue"
 msgstr "화"
+
+msgid "Which protocols on BSC have been hacked recently?"
+msgstr "최근 해킹당한 BSC 프로토콜은 무엇인가요?"
 
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "로그인 과정이 중단되었습니다. 다시 시도해 주세요"
@@ -1244,6 +1427,9 @@ msgstr "링크를 복사하지 못했습니다."
 
 msgid "Get Feed"
 msgstr "피드 가져오기"
+
+msgid "Biggest hacks this year"
+msgstr "올해 최대 해킹 사건"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 인증 시간이 초과되었습니다."
@@ -1271,6 +1457,12 @@ msgstr "지금 Polymarket에서 가장 인기 있는 예측 시장 이벤트는 
 
 msgid "Spender"
 msgstr "지출자"
+
+msgid "Top DEXs by volume"
+msgstr "거래량 상위 DEX"
+
+msgid "Rank chains by TVL"
+msgstr "체인별 TVL 순위"
 
 msgid "Followers"
 msgstr "팔로워"
@@ -1383,6 +1575,9 @@ msgstr "불러오는 중"
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 유동성"
 
+msgid "Stablecoins on Solana"
+msgstr "Solana의 스테이블코인"
+
 msgid "GIFs"
 msgstr "GIF"
 
@@ -1412,6 +1607,9 @@ msgstr "스마트"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회를 완료함"
+
+msgid "Highest-earning protocols"
+msgstr "수익 상위 프로토콜"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

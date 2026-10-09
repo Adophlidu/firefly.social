@@ -64,6 +64,9 @@ msgstr "已隱藏"
 msgid "Made {count} wallet lookups"
 msgstr "已查詢 {count} 個錢包"
 
+msgid "Yesterday's Uniswap volume and the chains it came from."
+msgstr "Uniswap 昨天的交易量及其來自哪些鏈。"
+
 msgid "Thinking…"
 msgstr "思考中…"
 
@@ -112,6 +115,9 @@ msgstr "加密行情"
 
 msgid "Ended"
 msgstr "已結束"
+
+msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
+msgstr "我有 USDC，想在 Arbitrum 上賺點收益，有什麼推薦？"
 
 msgid "More"
 msgstr "更多"
@@ -181,6 +187,9 @@ msgstr "取得推文"
 msgid "Couldn’t load this market"
 msgstr "無法載入此市場"
 
+msgid "Lending protocols on Base ranked by TVL."
+msgstr "依 TVL 排序的 Base 鏈借貸協議。"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授權已被拒絕。"
 
@@ -231,6 +240,9 @@ msgstr "連線在助手完成之前已中斷。"
 msgid "Send {0} {symbol} to {1}"
 msgstr "向 {1} 傳送 {0} {symbol}"
 
+msgid "Stablecoin market trend"
+msgstr "穩定幣市場走勢"
+
 msgid "Copied"
 msgstr "已複製"
 
@@ -262,6 +274,9 @@ msgstr "搜尋身分"
 msgid "Only people who follow you"
 msgstr "僅限追蹤您的人"
 
+msgid "OP Mainnet TVL trend"
+msgstr "OP 鏈 TVL 走勢"
+
 msgid "Search Tweets"
 msgstr "搜尋推文"
 
@@ -274,6 +289,15 @@ msgstr "建議結果：{outcomeLabel}"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "核准 {who} 支出位於 {0} 代幣中的 {formatted}"
+
+msgid "Rank the chains by TVL and show each one's share of the total."
+msgstr "各條鏈的 TVL 排名和佔比"
+
+msgid "How has the total stablecoin market cap changed over the past month?"
+msgstr "整個穩定幣市場的總市值最近一個月怎麼變的？"
+
+msgid "Aave's current TVL and how it splits across chains."
+msgstr "Aave 目前的 TVL 及其在各鏈上的分布。"
 
 msgid "Type something here..."
 msgstr "在此輸入內容..."
@@ -310,6 +334,12 @@ msgstr "向左捲動標籤"
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "帶我了解一下 Farcaster：現在有哪些熱門貼文、使用者和頻道？"
 
+msgid "Which has the larger TVL, Aave V3 or Compound?"
+msgstr "Aave V3 和 Compound 哪個 TVL 更大？"
+
+msgid "Lido stETH APY trend"
+msgstr "Lido stETH APY 走勢"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -318,6 +348,9 @@ msgstr "取得資料"
 
 msgid "Host"
 msgstr "主持人"
+
+msgid "Look up the TVL of \"uni\"."
+msgstr "查一下 \"uni\" 的 TVL"
 
 msgid "This feature is currently unavailable in your region."
 msgstr "此功能目前在您所在的地區無法使用。"
@@ -346,6 +379,9 @@ msgstr "誰在 Polymarket 上贏錢，他們在押注什麼。"
 msgid "Speed and quality"
 msgstr "速度與品質兼顧"
 
+msgid "Every chain's TVL and its share of the total."
+msgstr "各條鏈的 TVL 及其佔比。"
+
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "看看 vitalik.eth 持有什麼、最近在鏈上做了什麼。"
 
@@ -363,6 +399,9 @@ msgstr "已查詢 1 個社交網路"
 
 msgid "Win rate"
 msgstr "勝率"
+
+msgid "Hyperliquid's earnings"
+msgstr "Hyperliquid 的收入"
 
 msgid "FINAL"
 msgstr "已結束"
@@ -403,6 +442,9 @@ msgstr "無法載入此代幣"
 msgid "Editing 1 file"
 msgstr "正在編輯 1 個檔案"
 
+msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
+msgstr "30 天平均 APY 最穩定、最高的 ETH 質押池子是哪些？"
+
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在發起 {etherscanCount} 次 Etherscan 請求"
 
@@ -421,8 +463,14 @@ msgstr "PDF"
 msgid "Making 1 wallet lookup"
 msgstr "正在查詢 1 個錢包"
 
+msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
+msgstr "市值最大的穩定幣，以及 30 天內誰成長最快。"
+
 msgid "Querying {networks} social networks"
 msgstr "正在查詢 {networks} 個社交網路"
+
+msgid "Largest stablecoins"
+msgstr "市值最大的穩定幣"
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "個人簡介不能超過 {extra} 個字元"
@@ -433,11 +481,17 @@ msgstr "「{primaryType}」是一項支出授權，不是普通訊息。簽署�
 msgid "Delete"
 msgstr "刪除"
 
+msgid "Recommended ways to earn on USDC on Arbitrum."
+msgstr "在 Arbitrum 上用 USDC 賺收益的推薦方案。"
+
 msgid "Final Outcome"
 msgstr "最終結果"
 
 msgid "Connect Wallet"
 msgstr "連接錢包"
+
+msgid "Where USDC lives"
+msgstr "USDC 在哪些鏈上"
 
 msgid "Making {count} wallet lookups"
 msgstr "正在查詢 {count} 個錢包"
@@ -488,6 +542,9 @@ msgstr "用戶名稱不應超過 {extra} 個字元"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "核准 {who} 無限量支出 {0}"
 
+msgid "Uniswap's daily volume"
+msgstr "Uniswap 日交易量"
+
 msgid "Ports {list} · {path}"
 msgstr "連接埠 {list} · {path}"
 
@@ -535,6 +592,9 @@ msgstr "淨值"
 msgid "There is no data available to display"
 msgstr "暫無可顯示資料"
 
+msgid "What are the 5 largest hacks this year by amount stolen?"
+msgstr "今年金額最大的 5 起駭客事件"
+
 msgid "Active"
 msgstr "活躍中"
 
@@ -543,6 +603,9 @@ msgstr "需要你的批准"
 
 msgid "Thought"
 msgstr "思考過程"
+
+msgid "Protocols on BSC that were exploited recently."
+msgstr "BSC 上最近被攻擊的協議。"
 
 msgid "Preview sticker"
 msgstr "預覽貼紙"
@@ -583,6 +646,9 @@ msgstr "已完成工作"
 msgid "Update File"
 msgstr "更新檔案"
 
+msgid "Earn yield on USDC"
+msgstr "用 USDC 賺收益"
+
 msgid "Failed to load history."
 msgstr "載入歷史記錄失敗。"
 
@@ -590,6 +656,9 @@ msgstr "載入歷史記錄失敗。"
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "# 個檔案符合 {pattern}"
+
+msgid "Recent hacks on BSC"
+msgstr "BSC 近期被駭事件"
 
 msgid "This conversation is archived."
 msgstr "此對話已封存。"
@@ -626,6 +695,9 @@ msgstr "已執行命令"
 msgid "Copy"
 msgstr "複製"
 
+msgid "Protocols ranked by revenue, not fees."
+msgstr "依收入（revenue，而非 fees）排序的協議。"
+
 msgid "Amount"
 msgstr "數量"
 
@@ -654,6 +726,9 @@ msgstr "看看 Firefly AI 能做什麼"
 
 msgid "Reload"
 msgstr "重新產生"
+
+msgid "Check the TVL of \"uni\"."
+msgstr "查一下 \"uni\" 的 TVL。"
 
 msgid "Output truncated"
 msgstr "輸出已截斷"
@@ -701,6 +776,9 @@ msgstr "在 {0} 上簽署此交易？現在不會廣播，但持有該簽章的�
 
 msgid "Couldn’t load this article"
 msgstr "無法載入此文章"
+
+msgid "ETH staking pools with the highest, steadiest 30-day average APY."
+msgstr "30 天平均 APY 最高、最穩定的 ETH 質押池。"
 
 msgid "Select model"
 msgstr "選擇模型"
@@ -756,6 +834,9 @@ msgstr "已連結"
 
 msgid "Queried {networks} social networks"
 msgstr "已查詢 {networks} 個社交網路"
+
+msgid "How USDC supply is distributed across chains."
+msgstr "USDC 供應量在各條鏈上的分布。"
 
 msgid "Add API key"
 msgstr "新增 API 金鑰"
@@ -834,6 +915,12 @@ msgstr "{0} 位元組"
 msgid "Fastest responses"
 msgstr "回應最快"
 
+msgid "Perp DEXs by open interest"
+msgstr "永續 DEX 持倉量排名"
+
+msgid "How has TVL on OP Mainnet trended over the last 90 days?"
+msgstr "OP 鏈最近 90 天 TVL 走勢怎麼樣？"
+
 msgid "Deploy contract"
 msgstr "部署合約"
 
@@ -877,8 +964,14 @@ msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "# 則貼文：{label}"
 
+msgid "Which lending protocols on Base have the largest TVL?"
+msgstr "Base 鏈上 TVL 最大的借貸協議有哪些？"
+
 msgid "Sign Message"
 msgstr "簽署訊息"
+
+msgid "How TVL on OP Mainnet has moved over the last 90 days."
+msgstr "OP 鏈最近 90 天的 TVL 變化。"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -929,6 +1022,9 @@ msgstr "就這段內容提問"
 msgid "Current Results"
 msgstr "目前結果"
 
+msgid "Which protocols have the highest revenue? I mean revenue, not fees."
+msgstr "哪些協議收入最高？注意是 revenue，不是 fees"
+
 msgid "Chain ID"
 msgstr "鏈 ID"
 
@@ -947,11 +1043,17 @@ msgstr "錢包餘額"
 msgid "Passed"
 msgstr "已通過"
 
+msgid "Which stablecoins are on Solana and how much of each."
+msgstr "Solana 上有哪些穩定幣，各有多少。"
+
 msgid "Only people you follow"
 msgstr "僅限你追蹤的人"
 
 msgid "Unpin"
 msgstr "取消置頂"
+
+msgid "Compare the TVL of two lending giants."
+msgstr "對比兩大借貸協議的 TVL。"
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
@@ -969,6 +1071,9 @@ msgstr "盈虧"
 msgid "Image Context"
 msgstr "圖像上下文"
 
+msgid "How is USDC distributed across chains?"
+msgstr "USDC 在各條鏈上是怎麼分布的？"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -976,6 +1081,9 @@ msgstr[0] "# 則結果"
 
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
+
+msgid "The 10 DeFi protocols holding the most value right now."
+msgstr "目前鎖倉價值最高的 10 個 DeFi 協議。"
 
 msgid "Unfollow"
 msgstr "取消追蹤"
@@ -1015,14 +1123,26 @@ msgstr "貼文已刪除"
 msgid "Dismiss suggestions"
 msgstr "關閉建議"
 
+msgid "Aave V3 vs Compound"
+msgstr "Aave V3 對比 Compound"
+
 msgid "Making 1 trade lookup"
 msgstr "正在查詢 1 次交易資料"
+
+msgid "Which 10 DeFi protocols have the highest TVL right now?"
+msgstr "現在 TVL 最高的 10 個 DeFi 協議是哪些？"
 
 msgid "Gas at most"
 msgstr "最高 Gas"
 
 msgid "Deploy a new contract"
 msgstr "部署新合約"
+
+msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
+msgstr "過去 24 小時 DEX 交易量排名，BSC 上呢？"
+
+msgid "How has the APY of the Lido stETH pool changed over the past month?"
+msgstr "Lido stETH 池子最近一個月 APY 怎麼變的？"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
@@ -1035,14 +1155,23 @@ msgstr "向 {0} 傳送一筆金額為零的交易"
 msgid "{0} following"
 msgstr "{0} 追蹤中"
 
+msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
+msgstr "Uniswap 昨天交易量多少？在哪些鏈上最多？"
+
 msgid "Previous 30 Days"
 msgstr "過去 30 天"
 
 msgid "Proposal"
 msgstr "提案"
 
+msgid "How total stablecoin market cap changed over the past month."
+msgstr "穩定幣總市值最近一個月的變化。"
+
 msgid "Restricted Region"
 msgstr "受限地區"
+
+msgid "Today's fastest-growing protocols"
+msgstr "今日成長最快的協議"
 
 msgid "Loading 1 skill"
 msgstr "正在載入 1 個技能"
@@ -1055,6 +1184,9 @@ msgstr "24 小時交易量"
 
 msgid "Pin"
 msgstr "置頂"
+
+msgid "How much Hyperliquid made over the last 30 days."
+msgstr "Hyperliquid 過去 30 天賺了多少。"
 
 msgid "Read File"
 msgstr "讀取檔案"
@@ -1077,6 +1209,9 @@ msgstr "預覽"
 msgid "Edit 1 file"
 msgstr "編輯了 1 個檔案"
 
+msgid "How the stETH pool's APY moved over the past month."
+msgstr "stETH 池子最近一個月的 APY 變化。"
+
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI 可能會出錯，請務必自行研究。"
 
@@ -1089,6 +1224,9 @@ msgstr "最終結果：{outcomeLabel}"
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} 位元組"
 
+msgid "Top DeFi protocols by TVL"
+msgstr "TVL 最高的 DeFi 協議"
+
 msgid "Todo"
 msgstr "待辦"
 
@@ -1097,6 +1235,9 @@ msgstr "下一組建議"
 
 msgid "Final review"
 msgstr "最終審核"
+
+msgid "Which stablecoins have the largest market cap right now, and which grew fastest over the last 30 days?"
+msgstr "現在市值最大的穩定幣有哪些？最近 30 天誰成長最快？"
 
 msgid "unknown"
 msgstr "未知"
@@ -1122,14 +1263,26 @@ msgstr "錢包"
 msgid "Sources"
 msgstr "來源"
 
+msgid "Protocols whose TVL climbed the most today."
+msgstr "今天 TVL 漲幅最大的協議。"
+
 msgid "Glob"
 msgstr "Glob"
+
+msgid "Which protocols have seen the biggest TVL gains today?"
+msgstr "今天 TVL 漲得最猛的協議有哪些？"
+
+msgid "Which stablecoins are on Solana, and how much of each is there?"
+msgstr "Solana 上有哪些穩定幣？各有多少？"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "您需要連接您的 {sourceName} 帳號才可使用此功能。"
 
 msgid "Share is coming soon."
 msgstr "分享功能即將推出。"
+
+msgid "How much did Hyperliquid earn over the last 30 days?"
+msgstr "Hyperliquid 過去 30 天賺了多少錢？"
 
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"
@@ -1146,6 +1299,9 @@ msgstr "移除"
 
 msgid "Ports {list}"
 msgstr "連接埠 {list}"
+
+msgid "24-hour DEX volume rankings, overall and on BSC."
+msgstr "過去 24 小時 DEX 交易量排名，全網及 BSC。"
 
 msgid "Updating todos"
 msgstr "正在更新待辦"
@@ -1168,6 +1324,9 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "帳戶連線"
 
+msgid "Biggest lending protocols on Base"
+msgstr "Base 鏈上最大的借貸協議"
+
 msgid "Find top prediction traders"
 msgstr "尋找頂尖預測交易者"
 
@@ -1179,6 +1338,12 @@ msgstr "代幣"
 
 msgid "Could not attach that image."
 msgstr "無法新增該圖片。"
+
+msgid "Best ETH staking pools"
+msgstr "最佳 ETH 質押池"
+
+msgid "The 5 largest hacks of the year by amount stolen."
+msgstr "今年被盜金額最大的 5 起駭客事件。"
 
 msgid "Build a token watchlist app"
 msgstr "建立代幣自選應用"
@@ -1194,6 +1359,18 @@ msgstr "已查詢 1 次交易資料"
 
 msgid "Pending"
 msgstr "待定中"
+
+msgid "Look up a protocol's TVL"
+msgstr "查詢協議的 TVL"
+
+msgid "What is Aave's TVL right now, and which chains is it spread across?"
+msgstr "Aave 現在的 TVL 是多少？分布在哪些鏈上？"
+
+msgid "Perpetual futures DEXs ranked by open interest."
+msgstr "依持倉量（OI）排序的永續合約 DEX。"
+
+msgid "Check Aave's TVL"
+msgstr "查看 Aave 的 TVL"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查詢 1 次鏈上資料"
@@ -1211,6 +1388,9 @@ msgstr "個人簡介至少需要 {extra} 個字元"
 msgid "Fear and Greed"
 msgstr "恐懼貪婪指數"
 
+msgid "Rank perpetual futures DEXs by open interest (OI)."
+msgstr "永續合約 DEX 的持倉量（OI）排名"
+
 msgid "Swap"
 msgstr "兌換"
 
@@ -1222,6 +1402,9 @@ msgstr "開始新對話"
 
 msgid "Tue"
 msgstr "二"
+
+msgid "Which protocols on BSC have been hacked recently?"
+msgstr "BSC 上最近有哪些協議被駭？"
 
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "您的登入流程已中斷，請重試"
@@ -1244,6 +1427,9 @@ msgstr "無法複製連結。"
 
 msgid "Get Feed"
 msgstr "取得動態"
+
+msgid "Biggest hacks this year"
+msgstr "今年最大的駭客事件"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 授權已逾時。"
@@ -1271,6 +1457,12 @@ msgstr "Polymarket 上當下最熱門的預測市場事件有哪些？它們目�
 
 msgid "Spender"
 msgstr "授權對象"
+
+msgid "Top DEXs by volume"
+msgstr "DEX 交易量排名"
+
+msgid "Rank chains by TVL"
+msgstr "各鏈 TVL 排名"
 
 msgid "Followers"
 msgstr "追蹤者"
@@ -1383,6 +1575,9 @@ msgstr "正在載入"
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
 
+msgid "Stablecoins on Solana"
+msgstr "Solana 上的穩定幣"
+
 msgid "GIFs"
 msgstr "GIF"
 
@@ -1412,6 +1607,9 @@ msgstr "智慧"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "已發起 {etherscanCount} 次 Etherscan 請求"
+
+msgid "Highest-earning protocols"
+msgstr "收入最高的協議"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

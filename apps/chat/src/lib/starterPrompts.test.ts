@@ -2,7 +2,13 @@ import type { MessageDescriptor } from '@lingui/core';
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_STARTER_PROMPTS } from '#/lib/defaultStarterPrompts.js';
-import { localizeStarterPrompts, parseStarterPrompts } from '#/lib/starterPrompts.js';
+import {
+    getStarterPromptsRotationTtl,
+    localizeStarterPrompts,
+    parseStarterPrompts,
+    rotateStarterPrompts,
+    STARTER_PROMPTS_ROTATION_MS,
+} from '#/lib/starterPrompts.js';
 
 const i18n = { _: (descriptor: MessageDescriptor) => `[${descriptor.message}]` };
 
@@ -34,5 +40,39 @@ describe('parseStarterPrompts', () => {
     it('returns an empty list for a malformed body', () => {
         expect(parseStarterPrompts(null)).toEqual([]);
         expect(parseStarterPrompts({ prompts: 'nope' })).toEqual([]);
+    });
+});
+
+describe('rotateStarterPrompts', () => {
+    const items = Array.from({ length: 30 }, (_, index) => index);
+    const windowStart = 1_000 * STARTER_PROMPTS_ROTATION_MS;
+
+    it('keeps the same order within one 10-minute window', () => {
+        expect(rotateStarterPrompts(items, windowStart, 9)).toEqual(
+            rotateStarterPrompts(items, windowStart + STARTER_PROMPTS_ROTATION_MS - 1, 9),
+        );
+    });
+
+    it('changes the order in the next window', () => {
+        expect(rotateStarterPrompts(items, windowStart)).not.toEqual(
+            rotateStarterPrompts(items, windowStart + STARTER_PROMPTS_ROTATION_MS),
+        );
+    });
+
+    it('returns distinct items from the pool without mutating it', () => {
+        const picked = rotateStarterPrompts(items, windowStart, 9);
+        expect(picked).toHaveLength(9);
+        expect(new Set(picked).size).toBe(9);
+        expect(picked.every((item) => items.includes(item))).toBe(true);
+        expect(items).toEqual(Array.from({ length: 30 }, (_, index) => index));
+    });
+});
+
+describe('getStarterPromptsRotationTtl', () => {
+    it('counts the seconds left in the window', () => {
+        const windowStart = 5 * STARTER_PROMPTS_ROTATION_MS;
+        expect(getStarterPromptsRotationTtl(windowStart)).toBe(600);
+        expect(getStarterPromptsRotationTtl(windowStart + 9 * 60 * 1000 + 30_500)).toBe(30);
+        expect(getStarterPromptsRotationTtl(windowStart + STARTER_PROMPTS_ROTATION_MS - 1)).toBe(1);
     });
 });

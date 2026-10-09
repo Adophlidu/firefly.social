@@ -65,6 +65,9 @@ msgstr "Silenciado"
 msgid "Made {count} wallet lookups"
 msgstr "Consultó {count} wallets"
 
+msgid "Yesterday's Uniswap volume and the chains it came from."
+msgstr "El volumen de Uniswap de ayer y de qué cadenas vino."
+
 msgid "Thinking…"
 msgstr "Pensando…"
 
@@ -113,6 +116,9 @@ msgstr "Cotizaciones cripto"
 
 msgid "Ended"
 msgstr "Finalizado"
+
+msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
+msgstr "Tengo USDC y quiero obtener algo de rendimiento en Arbitrum. ¿Qué me recomiendas?"
 
 msgid "More"
 msgstr "Más"
@@ -183,6 +189,9 @@ msgstr "Obtener tweet"
 msgid "Couldn’t load this market"
 msgstr "No se pudo cargar este mercado"
 
+msgid "Lending protocols on Base ranked by TVL."
+msgstr "Protocolos de préstamos en Base ordenados por TVL."
+
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
 
@@ -233,6 +242,9 @@ msgstr "La conexión se cerró antes de que el agente terminara."
 msgid "Send {0} {symbol} to {1}"
 msgstr "Enviar {0} {symbol} a {1}"
 
+msgid "Stablecoin market trend"
+msgstr "Tendencia del mercado de stablecoins"
+
 msgid "Copied"
 msgstr "Copiado"
 
@@ -264,6 +276,9 @@ msgstr "Buscar identidad"
 msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
 
+msgid "OP Mainnet TVL trend"
+msgstr "Tendencia del TVL de OP Mainnet"
+
 msgid "Search Tweets"
 msgstr "Buscar tweets"
 
@@ -276,6 +291,15 @@ msgstr "Resultado propuesto: {outcomeLabel}"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
+
+msgid "Rank the chains by TVL and show each one's share of the total."
+msgstr "Ordena las cadenas por TVL y muestra la participación de cada una en el total."
+
+msgid "How has the total stablecoin market cap changed over the past month?"
+msgstr "¿Cómo ha cambiado la capitalización total del mercado de stablecoins en el último mes?"
+
+msgid "Aave's current TVL and how it splits across chains."
+msgstr "El TVL actual de Aave y cómo se reparte entre cadenas."
 
 msgid "Type something here..."
 msgstr "Escribe algo aquí..."
@@ -312,6 +336,12 @@ msgstr "Desplazar pestañas a la izquierda"
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Ponme al día con Farcaster: ¿qué publicaciones, personas y canales son tendencia ahora mismo?"
 
+msgid "Which has the larger TVL, Aave V3 or Compound?"
+msgstr "¿Cuál tiene mayor TVL, Aave V3 o Compound?"
+
+msgid "Lido stETH APY trend"
+msgstr "Tendencia del APY de Lido stETH"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -320,6 +350,9 @@ msgstr "Obtener perfil"
 
 msgid "Host"
 msgstr "Anfitrión"
+
+msgid "Look up the TVL of \"uni\"."
+msgstr "Busca el TVL de \"uni\"."
 
 msgid "This feature is currently unavailable in your region."
 msgstr "Esta función no está disponible actualmente en tu región."
@@ -348,6 +381,9 @@ msgstr "Quién está ganando en Polymarket y a qué está apostando."
 msgid "Speed and quality"
 msgstr "Velocidad y calidad"
 
+msgid "Every chain's TVL and its share of the total."
+msgstr "El TVL de cada cadena y su participación en el total."
+
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "Mira qué tiene vitalik.eth y qué ha hecho onchain."
 
@@ -365,6 +401,9 @@ msgstr "Consultó 1 red social"
 
 msgid "Win rate"
 msgstr "Tasa de acierto"
+
+msgid "Hyperliquid's earnings"
+msgstr "Ganancias de Hyperliquid"
 
 msgid "FINAL"
 msgstr "FINAL"
@@ -405,6 +444,9 @@ msgstr "No se pudo cargar este token"
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
 
+msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
+msgstr "¿Qué pools de staking de ETH tienen el APY medio a 30 días más alto y estable?"
+
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
 
@@ -423,8 +465,14 @@ msgstr "PDF"
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
 
+msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
+msgstr "Las mayores stablecoins por capitalización y cuáles crecieron más en 30 días."
+
 msgid "Querying {networks} social networks"
 msgstr "Consultando {networks} redes sociales"
+
+msgid "Largest stablecoins"
+msgstr "Las mayores stablecoins"
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "La biografía no debe exceder {extra} caracteres"
@@ -435,11 +483,17 @@ msgstr "\"{primaryType}\" es una autorización de gasto, no un mensaje simple. F
 msgid "Delete"
 msgstr "Eliminar"
 
+msgid "Recommended ways to earn on USDC on Arbitrum."
+msgstr "Formas recomendadas de ganar con USDC en Arbitrum."
+
 msgid "Final Outcome"
 msgstr "Resultado Final"
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
+
+msgid "Where USDC lives"
+msgstr "Dónde está USDC"
 
 msgid "Making {count} wallet lookups"
 msgstr "Consultando {count} wallets"
@@ -490,6 +544,9 @@ msgstr "El nombre de usuario no debe exceder {extra} caracteres"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "Aprobar que {who} gaste una cantidad ILIMITADA de {0}"
 
+msgid "Uniswap's daily volume"
+msgstr "Volumen diario de Uniswap"
+
 msgid "Ports {list} · {path}"
 msgstr "Puertos {list} · {path}"
 
@@ -538,6 +595,9 @@ msgstr "Patrimonio"
 msgid "There is no data available to display"
 msgstr "No hay datos disponibles para mostrar"
 
+msgid "What are the 5 largest hacks this year by amount stolen?"
+msgstr "¿Cuáles son los 5 mayores hackeos de este año por monto robado?"
+
 msgid "Active"
 msgstr "Activo"
 
@@ -546,6 +606,9 @@ msgstr "Requiere tu aprobación"
 
 msgid "Thought"
 msgstr "Pensamiento"
+
+msgid "Protocols on BSC that were exploited recently."
+msgstr "Protocolos en BSC que sufrieron exploits recientemente."
 
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
@@ -586,6 +649,9 @@ msgstr "Trabajó"
 msgid "Update File"
 msgstr "Actualizar archivo"
 
+msgid "Earn yield on USDC"
+msgstr "Gana rendimiento con USDC"
+
 msgid "Failed to load history."
 msgstr "No se pudo cargar el historial."
 
@@ -594,6 +660,9 @@ msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "# archivo para {pattern}"
 msgstr[1] "# archivos para {pattern}"
+
+msgid "Recent hacks on BSC"
+msgstr "Hackeos recientes en BSC"
 
 msgid "This conversation is archived."
 msgstr "Esta conversación está archivada."
@@ -631,6 +700,9 @@ msgstr "Ejecutó un comando"
 msgid "Copy"
 msgstr "Copiar"
 
+msgid "Protocols ranked by revenue, not fees."
+msgstr "Protocolos ordenados por ingresos, no por comisiones."
+
 msgid "Amount"
 msgstr "Cantidad"
 
@@ -660,6 +732,9 @@ msgstr "Descubre lo que puede hacer Firefly AI"
 
 msgid "Reload"
 msgstr "Regenerar"
+
+msgid "Check the TVL of \"uni\"."
+msgstr "Consulta el TVL de \"uni\"."
 
 msgid "Output truncated"
 msgstr "Salida truncada"
@@ -709,6 +784,9 @@ msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquier
 
 msgid "Couldn’t load this article"
 msgstr "No se pudo cargar este artículo"
+
+msgid "ETH staking pools with the highest, steadiest 30-day average APY."
+msgstr "Pools de staking de ETH con el APY medio a 30 días más alto y estable."
 
 msgid "Select model"
 msgstr "Seleccionar modelo"
@@ -764,6 +842,9 @@ msgstr "Vinculado"
 
 msgid "Queried {networks} social networks"
 msgstr "Consultó {networks} redes sociales"
+
+msgid "How USDC supply is distributed across chains."
+msgstr "Cómo se distribuye el suministro de USDC entre cadenas."
 
 msgid "Add API key"
 msgstr "Añadir clave de API"
@@ -842,6 +923,12 @@ msgstr "{0} bytes"
 msgid "Fastest responses"
 msgstr "Respuestas más rápidas"
 
+msgid "Perp DEXs by open interest"
+msgstr "Perp DEX por interés abierto"
+
+msgid "How has TVL on OP Mainnet trended over the last 90 days?"
+msgstr "¿Cómo ha evolucionado el TVL de OP Mainnet en los últimos 90 días?"
+
 msgid "Deploy contract"
 msgstr "Implementar contrato"
 
@@ -886,8 +973,14 @@ msgid_plural "# posts for {label}"
 msgstr[0] "# publicación de {label}"
 msgstr[1] "# publicaciones de {label}"
 
+msgid "Which lending protocols on Base have the largest TVL?"
+msgstr "¿Qué protocolos de préstamos en Base tienen el mayor TVL?"
+
 msgid "Sign Message"
 msgstr "Firmar mensaje"
+
+msgid "How TVL on OP Mainnet has moved over the last 90 days."
+msgstr "Cómo se ha movido el TVL de OP Mainnet en los últimos 90 días."
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -938,6 +1031,9 @@ msgstr "Pregunta sobre este fragmento"
 msgid "Current Results"
 msgstr "Resultados Actuales"
 
+msgid "Which protocols have the highest revenue? I mean revenue, not fees."
+msgstr "¿Qué protocolos tienen los mayores ingresos? Me refiero a ingresos (revenue), no a comisiones (fees)."
+
 msgid "Chain ID"
 msgstr "ID de cadena"
 
@@ -956,11 +1052,17 @@ msgstr "Saldo de wallet"
 msgid "Passed"
 msgstr "Aprobado"
 
+msgid "Which stablecoins are on Solana and how much of each."
+msgstr "Qué stablecoins hay en Solana y cuánto de cada una."
+
 msgid "Only people you follow"
 msgstr "Solo las personas que sigues"
 
 msgid "Unpin"
 msgstr "Desfijar"
+
+msgid "Compare the TVL of two lending giants."
+msgstr "Compara el TVL de dos gigantes de los préstamos."
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
@@ -978,6 +1080,9 @@ msgstr "PyG"
 msgid "Image Context"
 msgstr "Contexto de imagen"
 
+msgid "How is USDC distributed across chains?"
+msgstr "¿Cómo está distribuido USDC entre las cadenas?"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -986,6 +1091,9 @@ msgstr[1] "# resultados"
 
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
+
+msgid "The 10 DeFi protocols holding the most value right now."
+msgstr "Los 10 protocolos DeFi con más valor bloqueado ahora mismo."
 
 msgid "Unfollow"
 msgstr "Dejar de seguir"
@@ -1026,14 +1134,26 @@ msgstr "La publicación ha sido eliminada"
 msgid "Dismiss suggestions"
 msgstr "Descartar sugerencias"
 
+msgid "Aave V3 vs Compound"
+msgstr "Aave V3 vs Compound"
+
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"
+
+msgid "Which 10 DeFi protocols have the highest TVL right now?"
+msgstr "¿Cuáles son los 10 protocolos DeFi con mayor TVL ahora mismo?"
 
 msgid "Gas at most"
 msgstr "Gas máximo"
 
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
+
+msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
+msgstr "Ordena los DEX por volumen de trading de las últimas 24 horas. ¿Y en BSC?"
+
+msgid "How has the APY of the Lido stETH pool changed over the past month?"
+msgstr "¿Cómo ha cambiado el APY del pool de Lido stETH en el último mes?"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
@@ -1046,14 +1166,23 @@ msgstr "Enviar una transacción de valor cero a {0}"
 msgid "{0} following"
 msgstr "{0} siguiendo"
 
+msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
+msgstr "¿Cuánto volumen hizo Uniswap ayer y en qué cadenas fue mayor?"
+
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
 
 msgid "Proposal"
 msgstr "Propuesta"
 
+msgid "How total stablecoin market cap changed over the past month."
+msgstr "Cómo cambió la capitalización total de stablecoins en el último mes."
+
 msgid "Restricted Region"
 msgstr "Región restringida"
+
+msgid "Today's fastest-growing protocols"
+msgstr "Los protocolos que más crecen hoy"
 
 msgid "Loading 1 skill"
 msgstr "Cargando 1 habilidad"
@@ -1066,6 +1195,9 @@ msgstr "Vol 24h"
 
 msgid "Pin"
 msgstr "Fijar"
+
+msgid "How much Hyperliquid made over the last 30 days."
+msgstr "Cuánto ganó Hyperliquid en los últimos 30 días."
 
 msgid "Read File"
 msgstr "Leer archivo"
@@ -1088,6 +1220,9 @@ msgstr "Vista previa"
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
 
+msgid "How the stETH pool's APY moved over the past month."
+msgstr "Cómo se movió el APY del pool de stETH en el último mes."
+
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI puede cometer errores. Investiga siempre por tu cuenta."
 
@@ -1100,6 +1235,9 @@ msgstr "Resultado final: {outcomeLabel}"
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} bytes"
 
+msgid "Top DeFi protocols by TVL"
+msgstr "Protocolos DeFi con mayor TVL"
+
 msgid "Todo"
 msgstr "Tareas"
 
@@ -1108,6 +1246,9 @@ msgstr "Sugerencias siguientes"
 
 msgid "Final review"
 msgstr "Revisión final"
+
+msgid "Which stablecoins have the largest market cap right now, and which grew fastest over the last 30 days?"
+msgstr "¿Qué stablecoins tienen la mayor capitalización ahora mismo y cuáles crecieron más en los últimos 30 días?"
 
 msgid "unknown"
 msgstr "desconocido"
@@ -1133,14 +1274,26 @@ msgstr "Billetera"
 msgid "Sources"
 msgstr "Fuentes"
 
+msgid "Protocols whose TVL climbed the most today."
+msgstr "Protocolos cuyo TVL más subió hoy."
+
 msgid "Glob"
 msgstr "Glob"
+
+msgid "Which protocols have seen the biggest TVL gains today?"
+msgstr "¿Qué protocolos han tenido las mayores subidas de TVL hoy?"
+
+msgid "Which stablecoins are on Solana, and how much of each is there?"
+msgstr "¿Qué stablecoins hay en Solana y cuánto hay de cada una?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
 
 msgid "Share is coming soon."
 msgstr "Compartir estará disponible próximamente."
+
+msgid "How much did Hyperliquid earn over the last 30 days?"
+msgstr "¿Cuánto ganó Hyperliquid en los últimos 30 días?"
 
 msgid "View on explorer"
 msgstr "Ver en el explorador"
@@ -1157,6 +1310,9 @@ msgstr "Eliminar"
 
 msgid "Ports {list}"
 msgstr "Puertos {list}"
+
+msgid "24-hour DEX volume rankings, overall and on BSC."
+msgstr "Ranking de volumen de DEX en 24 horas, en total y en BSC."
 
 msgid "Updating todos"
 msgstr "Actualizando tareas"
@@ -1179,6 +1335,9 @@ msgstr "Polymarket"
 msgid "Account Connection"
 msgstr "Conexión de cuenta"
 
+msgid "Biggest lending protocols on Base"
+msgstr "Mayores protocolos de préstamos en Base"
+
 msgid "Find top prediction traders"
 msgstr "Encontrar a los mejores traders de predicción"
 
@@ -1190,6 +1349,12 @@ msgstr "Token"
 
 msgid "Could not attach that image."
 msgstr "No se pudo adjuntar esa imagen."
+
+msgid "Best ETH staking pools"
+msgstr "Los mejores pools de staking de ETH"
+
+msgid "The 5 largest hacks of the year by amount stolen."
+msgstr "Los 5 mayores hackeos del año por monto robado."
 
 msgid "Build a token watchlist app"
 msgstr "Crear una app de seguimiento de tokens"
@@ -1205,6 +1370,18 @@ msgstr "Consultó 1 dato de trading"
 
 msgid "Pending"
 msgstr "Pendiente"
+
+msgid "Look up a protocol's TVL"
+msgstr "Consulta el TVL de un protocolo"
+
+msgid "What is Aave's TVL right now, and which chains is it spread across?"
+msgstr "¿Cuál es el TVL de Aave ahora mismo y en qué cadenas está distribuido?"
+
+msgid "Perpetual futures DEXs ranked by open interest."
+msgstr "DEX de futuros perpetuos ordenados por interés abierto."
+
+msgid "Check Aave's TVL"
+msgstr "Consulta el TVL de Aave"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
@@ -1222,6 +1399,9 @@ msgstr "La biografía debe tener al menos {extra} caracteres"
 msgid "Fear and Greed"
 msgstr "Miedo y avaricia"
 
+msgid "Rank perpetual futures DEXs by open interest (OI)."
+msgstr "Ordena los DEX de futuros perpetuos por interés abierto (OI)."
+
 msgid "Swap"
 msgstr "Intercambiar"
 
@@ -1233,6 +1413,9 @@ msgstr "Iniciar un chat nuevo"
 
 msgid "Tue"
 msgstr "Mar"
+
+msgid "Which protocols on BSC have been hacked recently?"
+msgstr "¿Qué protocolos en BSC han sido hackeados recientemente?"
 
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de nuevo"
@@ -1255,6 +1438,9 @@ msgstr "No se pudo copiar el enlace."
 
 msgid "Get Feed"
 msgstr "Obtener feed"
+
+msgid "Biggest hacks this year"
+msgstr "Los mayores hackeos del año"
 
 msgid "{displayName} authorization timed out."
 msgstr "La autorización de {displayName} expiró."
@@ -1282,6 +1468,12 @@ msgstr "¿Cuáles son los eventos de mercados de predicción más populares en P
 
 msgid "Spender"
 msgstr "Gastador"
+
+msgid "Top DEXs by volume"
+msgstr "DEX con mayor volumen"
+
+msgid "Rank chains by TVL"
+msgstr "Ranking de cadenas por TVL"
 
 msgid "Followers"
 msgstr "Seguidores"
@@ -1394,6 +1586,9 @@ msgstr "Cargando"
 msgid "Uniswap V3 Liquidity"
 msgstr "Liquidez Uniswap V3"
 
+msgid "Stablecoins on Solana"
+msgstr "Stablecoins en Solana"
+
 msgid "GIFs"
 msgstr "GIFs"
 
@@ -1424,6 +1619,9 @@ msgstr "Inteligente"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
+
+msgid "Highest-earning protocols"
+msgstr "Protocolos con más ingresos"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

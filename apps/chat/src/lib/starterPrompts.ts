@@ -37,6 +37,46 @@ export function localizeStarterPrompts(
     }));
 }
 
+/** How long one ordering of the starter prompts stays put. */
+export const STARTER_PROMPTS_ROTATION_MS = 10 * 60 * 1000;
+
+const RANDOM_MODULUS = 2147483647;
+
+/**
+ * Small seeded PRNG (Park-Miller), so every request in the same window gets
+ * the same order. Plain arithmetic stays exact in doubles; a few warm-up
+ * steps decorrelate consecutive window seeds.
+ */
+function createRandom(seed: number) {
+    let state = (Math.abs(Math.floor(seed)) % (RANDOM_MODULUS - 1)) + 1;
+    const next = () => {
+        state = (state * 16807) % RANDOM_MODULUS;
+        return (state - 1) / (RANDOM_MODULUS - 1);
+    };
+    for (let step = 0; step < 8; step += 1) next();
+    return next;
+}
+
+/**
+ * Picks `count` prompts in an order that depends only on the 10-minute window
+ * `now` falls in: users opening the chat at different times see different
+ * suggestions, and the order changes every window.
+ */
+export function rotateStarterPrompts<T>(items: readonly T[], now: number, count = items.length): T[] {
+    const random = createRandom(Math.floor(now / STARTER_PROMPTS_ROTATION_MS));
+    const shuffled = [...items];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const swap = Math.floor(random() * (index + 1));
+        [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+    }
+    return shuffled.slice(0, count);
+}
+
+/** Seconds until the current rotation window ends, for `Cache-Control`. */
+export function getStarterPromptsRotationTtl(now: number): number {
+    return Math.max(1, Math.ceil((STARTER_PROMPTS_ROTATION_MS - (now % STARTER_PROMPTS_ROTATION_MS)) / 1000));
+}
+
 function isStarterPrompt(value: unknown): value is StarterPrompt {
     if (!value || typeof value !== 'object') return false;
     const record = value as Record<string, unknown>;
