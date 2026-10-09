@@ -215,12 +215,13 @@ export function useTransferFlow(search: TransferSearch) {
             case 'predictions': {
                 // The Perps bridge leg locks the withdraw to Arbitrum USDC.
                 if (to === 'perps') {
-                    return whitelistArbUsdc
-                        ? {
-                              key: `${whitelistArbUsdc.chain_id}-${whitelistArbUsdc.token_address}`,
-                              ...toWithdrawTarget(whitelistArbUsdc),
-                          }
-                        : null;
+                    if (!whitelistArbUsdc) return null;
+                    const polymarketTarget = toWithdrawTarget(whitelistArbUsdc);
+                    return {
+                        key: `${whitelistArbUsdc.chain_id}-${whitelistArbUsdc.token_address}`,
+                        ...polymarketTarget,
+                        polymarketTarget,
+                    };
                 }
                 const picks: Array<{ address: string; chainId: number }> = compact([
                     search.address && search.chainId ? { address: search.address, chainId: search.chainId } : null,
@@ -238,9 +239,9 @@ export function useTransferFlow(search: TransferSearch) {
                     .find(Boolean);
                 const fallback = withdrawWhitelist?.find((token) => token.chain_id === 137);
                 const target = match ?? fallback ?? withdrawWhitelist?.[0];
-                return target
-                    ? { key: `${target.chain_id}-${target.token_address}`, ...toWithdrawTarget(target) }
-                    : null;
+                if (!target) return null;
+                const polymarketTarget = toWithdrawTarget(target);
+                return { key: `${target.chain_id}-${target.token_address}`, ...polymarketTarget, polymarketTarget };
             }
             case 'perps':
                 return {
