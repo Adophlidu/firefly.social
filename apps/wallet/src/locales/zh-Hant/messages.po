@@ -110,9 +110,6 @@ msgstr "此操作將提交至 Hyperliquid，請確認後繼續。"
 msgid "Skip reviews"
 msgstr "跳過預覽"
 
-msgid "Address, ENS, or social handle"
-msgstr "地址、ENS 或社交帳號"
-
 msgid "Est. Liq. Price(USDC)"
 msgstr "預計強平價格(USDC)"
 
@@ -749,6 +746,9 @@ msgstr "需要使用統一帳戶"
 
 msgid "Approved Failed"
 msgstr "授權失敗"
+
+msgid "Address, domain, or social handle"
+msgstr "地址、域名或社交帳號"
 
 msgid "Rate"
 msgstr "匯率"
@@ -1619,6 +1619,12 @@ msgstr "取消訂單"
 msgid "Deposit via QR code"
 msgstr "透過 QR code 入金"
 
+msgid "Settings"
+msgstr "設定"
+
+msgid "Address, or social handle"
+msgstr "地址或社交帳號"
+
 msgid "Review request"
 msgstr "審核請求"
 
@@ -1962,7 +1968,7 @@ msgstr "轉帳"
 msgid "Failed to cancel order"
 msgstr "取消訂單失敗"
 
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : availableBalance || token.balance || '0'
+#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
 #. placeholder {1}: token.symbol || '-'
 msgid "Balance: {0} {1}"
 msgstr "餘額：{0} {1}"

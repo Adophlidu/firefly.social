@@ -3,11 +3,12 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import {
     ConnectionController as CoreConnectionController,
+    ConnectionControllerUtil as CoreConnectionControllerUtil,
     ConnectorController as CoreConnectorController,
 } from '@reown/appkit-controllers';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Loader2 } from 'lucide-react';
-import { memo, useCallback, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { appKit } from '#/configs/appkit.js';
@@ -73,17 +74,19 @@ function findPhantomSolanaConnector() {
 const WalletOptionRow = memo(function WalletOptionRow({
     wallet,
     pending,
+    disabled,
     onChoose,
 }: {
     wallet: ChooseableWallet;
     pending: boolean;
+    disabled: boolean;
     onChoose: (wallet: ChooseableWallet) => void;
 }) {
     return (
         <button
             type="button"
             className="flex w-full items-center justify-between gap-2 rounded-xl bg-ui-v2-surface-base p-2 text-left disabled:opacity-60"
-            disabled={pending}
+            disabled={disabled}
             onClick={() => onChoose(wallet)}
         >
             <span className="flex min-w-0 flex-1 items-center gap-2">
@@ -110,12 +113,46 @@ const WalletOptionRow = memo(function WalletOptionRow({
     );
 });
 
+function solanaConnectionAddresses(): string[] {
+    return CoreConnectionControllerUtil.getConnectionsData('solana').connections.flatMap((connection) =>
+        connection.accounts.map((account) => account.address),
+    );
+}
+
+/**
+ * Wait for a Solana account that was not there before `connectExternal` was
+ * called. The call resolves before the adapter's async accountChanged lands —
+ * and it also resolves when nothing ever connected (the extension never
+ * injected into this frame, FW-8241) — so the address diff, not the call
+ * itself, decides success. Stops polling once the page is gone.
+ */
+async function waitForNewSolanaAccount(known: Set<string>, timeoutMs: number, isActive: () => boolean) {
+    const deadline = Date.now() + timeoutMs;
+    for (;;) {
+        if (!isActive()) return false;
+        const arrived = solanaConnectionAddresses().some((address) => !known.has(address));
+        if (arrived || Date.now() >= deadline) return arrived;
+        await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+}
+
 function ChooseWalletPage() {
     const navigate = useNavigate();
     const [pendingId, setPendingId] = useState<string | null>(null);
+    const mountedRef = useRef(true);
+    const pendingRef = useRef(false);
+
+    useEffect(() => {
+        // StrictMode remounts effects once; re-arm after the first cleanup.
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+        };
+    }, []);
 
     const handleChoose = useCallback(
         async (wallet: ChooseableWallet) => {
+            if (pendingRef.current) return;
             // Phantom is registered as a Solana adapter (configs/solanaClient.ts),
             // so it can connect directly. EVM extensions stay undetectable in this
             // iframe (MIPD off, FW-7834) and go through the modal's WalletConnect flow.
@@ -124,6 +161,7 @@ function ChooseWalletPage() {
                 return;
             }
 
+            pendingRef.current = true;
             setPendingId(wallet.id);
 
             try {
@@ -131,15 +169,34 @@ function ChooseWalletPage() {
                 if (!connector) {
                     // Phantom is not injecting into this frame — fall back to the
                     // modal (WalletConnect path) instead of failing outright.
-                    appKit.open();
+                    if (mountedRef.current) appKit.open();
                     return;
                 }
+                const knownAccounts = new Set(solanaConnectionAddresses());
+                // A pre-existing Phantom connection needs no new account to land;
+                // the known set alone must not decide this — it also holds the
+                // embedded wallet's accounts (FW-8241).
+                const phantomAlreadyConnected = CoreConnectionControllerUtil.getConnectionsData(
+                    'solana',
+                ).connections.some(
+                    (connection) => connection.connectorId === connector.id && connection.accounts.length > 0,
+                );
                 await CoreConnectionController.connectExternal(connector, 'solana');
-                navigate({ to: '/connecting-wallets' });
+                // Wait for a Phantom account to land (see waitForNewSolanaAccount);
+                // a silent no-op falls back to the modal's WalletConnect path.
+                const connected =
+                    phantomAlreadyConnected ||
+                    (await waitForNewSolanaAccount(knownAccounts, 4000, () => mountedRef.current));
+                if (!connected) {
+                    if (mountedRef.current) appKit.open();
+                    return;
+                }
+                if (mountedRef.current) navigate({ to: '/connecting-wallets' });
             } catch {
-                enqueueErrorMessage(<Trans>Failed to connect wallet.</Trans>);
+                if (mountedRef.current) enqueueErrorMessage(<Trans>Failed to connect wallet.</Trans>);
             } finally {
-                setPendingId(null);
+                pendingRef.current = false;
+                if (mountedRef.current) setPendingId(null);
             }
         },
         [navigate],
@@ -161,6 +218,7 @@ function ChooseWalletPage() {
                             key={wallet.id}
                             wallet={wallet}
                             pending={pendingId === wallet.id}
+                            disabled={pendingId !== null}
                             onChoose={handleChoose}
                         />
                     ))}
@@ -172,8 +230,9 @@ function ChooseWalletPage() {
                         className={classNames(
                             'flex h-[52px] w-full items-center justify-center gap-2 rounded-full',
                             'bg-ui-v2-action-neutral text-base font-medium text-ui-v2-text-on-primary',
-                            'duration-100 active:scale-[0.98]',
+                            'duration-100 active:scale-[0.98] disabled:opacity-60',
                         )}
+                        disabled={!!pendingId}
                         onClick={() => appKit.open()}
                     >
                         <Trans>More wallets</Trans>

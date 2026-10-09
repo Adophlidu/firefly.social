@@ -110,9 +110,6 @@ msgstr "この操作はHyperliquidに送信されます。続行するには確�
 msgid "Skip reviews"
 msgstr "確認をスキップ"
 
-msgid "Address, ENS, or social handle"
-msgstr "アドレス、ENS、またはソーシャルハンドル"
-
 msgid "Est. Liq. Price(USDC)"
 msgstr "推定強制決済価格(USDC)"
 
@@ -749,6 +746,9 @@ msgstr "統合アカウントが必要です"
 
 msgid "Approved Failed"
 msgstr "承認に失敗しました"
+
+msgid "Address, domain, or social handle"
+msgstr "アドレス、ドメイン、またはソーシャルハンドル"
 
 msgid "Rate"
 msgstr "レート"
@@ -1619,6 +1619,12 @@ msgstr "注文をキャンセル"
 msgid "Deposit via QR code"
 msgstr "QR コードで入金"
 
+msgid "Settings"
+msgstr "設定"
+
+msgid "Address, or social handle"
+msgstr "アドレスまたはソーシャルハンドル"
+
 msgid "Review request"
 msgstr "リクエストを確認"
 
@@ -1962,7 +1968,7 @@ msgstr "移動"
 msgid "Failed to cancel order"
 msgstr "注文のキャンセルに失敗しました"
 
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : availableBalance || token.balance || '0'
+#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
 #. placeholder {1}: token.symbol || '-'
 msgid "Balance: {0} {1}"
 msgstr "残高：{0} {1}"

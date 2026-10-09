@@ -24,6 +24,12 @@ export interface RecipientItemProps extends Pick<HTMLProps<'div'>, 'className'> 
     fireflyId?: string;
     id?: string;
     forceAddress?: boolean;
+    /**
+     * Render the address as the title with the ENS/social name below it — set
+     * when the pick itself was a pasted address or ENS (FW-8232), so the pasted
+     * value stays the anchor instead of the resolved identity's name.
+     */
+    addressPrimary?: boolean;
     tags?: ReactNode[];
 }
 
@@ -44,6 +50,7 @@ export function RecipientItem({
     explorerLink,
     showSources = false,
     forceAddress = false,
+    addressPrimary = false,
     tags,
     ...props
 }: RecipientItemProps) {
@@ -65,7 +72,16 @@ export function RecipientItem({
                     />
                 ) : null}
             </div>
-            {forceAddress || (!username && !ens) ? (
+            {addressPrimary ? (
+                <div className="flex w-full flex-1 flex-col items-center justify-center gap-0.5 text-[13px]">
+                    <div className="w-full truncate pr-3 font-mono text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                        {formatAddress(address, 6)}
+                    </div>
+                    <div className="w-full truncate pr-3 text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+                        {ens || username || (handle ? `@${handle}` : null)}
+                    </div>
+                </div>
+            ) : forceAddress || (!username && !ens) ? (
                 <div className="flex w-full flex-1 flex-col items-center justify-center gap-0.5 text-[13px]">
                     {forceAddress && ens ? (
                         <>

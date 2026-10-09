@@ -110,9 +110,6 @@ msgstr "Esta acción se enviará a Hyperliquid. Confirma para continuar."
 msgid "Skip reviews"
 msgstr "Omitir revisión"
 
-msgid "Address, ENS, or social handle"
-msgstr "Dirección, ENS o usuario de red social"
-
 msgid "Est. Liq. Price(USDC)"
 msgstr "Precio Liq. est.(USDC)"
 
@@ -749,6 +746,9 @@ msgstr "Se requiere una Cuenta unificada"
 
 msgid "Approved Failed"
 msgstr "Error al aprobar"
+
+msgid "Address, domain, or social handle"
+msgstr "Dirección, dominio o usuario de red social"
 
 msgid "Rate"
 msgstr "Tasa"
@@ -1620,6 +1620,12 @@ msgstr "Cancelar orden"
 msgid "Deposit via QR code"
 msgstr "Depositar mediante código QR"
 
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Address, or social handle"
+msgstr "Dirección o usuario de red social"
+
 msgid "Review request"
 msgstr "Revisar solicitud"
 
@@ -1963,7 +1969,7 @@ msgstr "Transferir"
 msgid "Failed to cancel order"
 msgstr "Error al cancelar la orden"
 
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : availableBalance || token.balance || '0'
+#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
 #. placeholder {1}: token.symbol || '-'
 msgid "Balance: {0} {1}"
 msgstr "Saldo: {0} {1}"

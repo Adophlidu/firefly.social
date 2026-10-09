@@ -8,7 +8,7 @@ import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
 import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useQueries, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { Navigate, useLocation, useRouter } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
 import { Search } from 'lucide-react';
@@ -31,12 +31,16 @@ import {
     useSendToken,
 } from '#/components/SendTransactionModal/types.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { formatSearchIdentities } from '#/helpers/formatSearchIdentities.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { SelectWalletRow } from '#/helpers/send/buildSelectWalletRows.js';
+import { hasChainWalletProfile } from '#/helpers/send/hasChainWallet.js';
+import { summarizeRecipientPreflight } from '#/helpers/send/recipientRowVisibility.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { filterRecipientsByNetwork, useRecentRecipients } from '#/hooks/useRecentRecipients.js';
 import { logger } from '#/lib/Logger.js';
+import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/getAllPlatformProfileFromFirefly.js';
 import { fireflyWorkerEndpoint } from '#/providers/firefly/worker.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
@@ -66,6 +70,36 @@ function EnsLookupErrorFallback({ reset }: ErrorPageProps) {
     );
 }
 
+/** The typed value itself was an address or ENS domain — the pick renders address-first (FW-8232). */
+function isAddressLikeKeyword(keyword: string) {
+    return isValidAddressEthereum(keyword) || isValidAddressSolana(keyword) || isValidDomainEthereum(keyword);
+}
+
+/**
+ * Profileinfo preflight for a search row (FW-8235). Social matches carry no
+ * address yet — the wallets the Select Wallet sheet would list come from
+ * profileinfo — so a row stays out of the list until that lookup confirms a
+ * wallet on the network. The search index alone cannot decide this: it keeps
+ * Solana addresses profileinfo no longer returns. A failed lookup stays visible.
+ */
+function recipientWalletPreflightQuery(recipient: RecipientItemProps, networkType: NetworkType) {
+    // Zero-address picks open the sheet; address-carrying picks resolve inline.
+    const needsWalletLookup = isZeroAddressEthereum(recipient.address);
+    return {
+        queryKey: ['recipient-wallet-preflight', recipient.source, recipient.id, networkType] as const,
+        enabled: needsWalletLookup,
+        staleTime: 30_000,
+        retry: 1,
+        queryFn: async () => {
+            const profiles = await getAllPlatformProfileFromFirefly(
+                { source: recipient.source!, id: recipient.id! },
+                false,
+            );
+            return hasChainWalletProfile(formatFireflyProfilesFromWalletProfiles(profiles), networkType);
+        },
+    };
+}
+
 export function SearchRecipientView() {
     const { search } = useLocation();
     const { control, setValue } = useFormContext<FormValues>();
@@ -75,16 +109,20 @@ export function SearchRecipientView() {
     const sendSearch = useSendStepSearch();
     const recents = useRecentRecipients(account ?? 'tokens');
     // Social matches carry no address yet; picking one opens the Select Wallet
-    // sheet listing the user's wallets (Figma 2882:25697).
-    const [walletPicker, setWalletPicker] = useState<RecipientItemProps | null>(null);
+    // sheet listing the user's wallets (Figma 2882:25697). The flag keeps an
+    // address/ENS keyword address-first through the wallet merge (FW-8232).
+    const [walletPicker, setWalletPicker] = useState<{ recipient: RecipientItemProps; addressPrimary: boolean } | null>(
+        null,
+    );
     if (!token) {
         return <Navigate to={RoutePath.SelectToken} search={sendSearch} />;
     }
     // RecentRecipientsList renders nothing when empty; fall back to the empty state.
     const networkRecents = filterRecipientsByNetwork(recents, token.networkType);
     const selectWallet = (row: SelectWalletRow) => {
-        const social = walletPicker;
-        if (!social) return;
+        const picker = walletPicker;
+        if (!picker) return;
+        const social = picker.recipient;
         captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_RECIPIENT_SELECT, {
             chain_id: token.chainId,
             recipient_type: 'social_user',
@@ -101,8 +139,11 @@ export function SearchRecipientView() {
         setValue('recipient', {
             ...social,
             address: row.address,
-            ens: row.ens,
+            // The keyword's name-service name survives the merge when the
+            // chosen wallet carries none (FW-8236).
+            ens: row.ens ?? social.ens,
             avatar: row.ens ? row.avatar : social.avatar,
+            ...(picker.addressPrimary ? { addressPrimary: true } : {}),
         });
         setValue('to', row.address, { shouldValidate: true });
         setWalletPicker(null);
@@ -117,9 +158,14 @@ export function SearchRecipientView() {
             <SearchRecipient
                 networkType={token.networkType}
                 initialKeyword={search.keyword}
-                onClick={(recipient) => {
+                onClick={(recipient, keyword) => {
+                    // A keyword that was itself an address or ENS keeps the pick
+                    // address-first (FW-8232) — the resolved name moves below it.
+                    const addressPrimary =
+                        isAddressLikeKeyword(keyword) &&
+                        Boolean(recipient.ens || recipient.username || recipient.handle);
                     if (isZeroAddressEthereum(recipient.address)) {
-                        setWalletPicker(recipient);
+                        setWalletPicker({ recipient, addressPrimary });
                         return;
                     }
                     captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_RECIPIENT_SELECT, {
@@ -130,7 +176,7 @@ export function SearchRecipientView() {
                         target_wallet_address: recipient.address,
                         target_ens: recipient.ens ?? undefined,
                     });
-                    setValue('recipient', recipient);
+                    setValue('recipient', addressPrimary ? { ...recipient, addressPrimary: true } : recipient);
                     setValue('to', recipient.address, {
                         shouldValidate: true,
                     });
@@ -154,7 +200,7 @@ export function SearchRecipientView() {
                 }
             />
             <SelectWalletSheet
-                recipient={walletPicker}
+                recipient={walletPicker?.recipient ?? null}
                 networkType={token.networkType}
                 open={!!walletPicker}
                 onClose={() => setWalletPicker(null)}
@@ -201,7 +247,11 @@ function SearchRecipient({
                     className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
                     type="search"
                     autoComplete="off"
-                    placeholder={t`Address, ENS, or social handle`}
+                    placeholder={
+                        networkType === NetworkType.Solana
+                            ? t`Address, or social handle`
+                            : t`Address, domain, or social handle`
+                    }
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                 />
@@ -278,6 +328,24 @@ function RecipientList({
     });
 
     const recipients = queryResult.data ?? [];
+    // The same profileinfo check the row used to do on its own. Hidden rows
+    // must not count as results, or a page of people with no wallet on this
+    // network stays blank: no ENS resolution and no "not found".
+    const preflightQueries = useQueries({
+        queries: recipients.map((recipient) => recipientWalletPreflightQuery(recipient, networkType)),
+    });
+    const { visibleIndexes, isPending: isPreflightPending } = summarizeRecipientPreflight(
+        recipients.map((recipient, index) => ({
+            needsWalletLookup: isZeroAddressEthereum(recipient.address),
+            isPending: preflightQueries[index]?.isPending ?? false,
+            isError: preflightQueries[index]?.isError ?? false,
+            hasWallet: preflightQueries[index]?.data,
+        })),
+    );
+    const visibleRecipients = visibleIndexes.flatMap((index) => {
+        const recipient = recipients[index];
+        return recipient ? [recipient] : [];
+    });
 
     const renderRecipientItem = React.useCallback(
         (_: number, recipient: RecipientItemProps) => (
@@ -290,11 +358,19 @@ function RecipientList({
                 <RecipientItem {...recipient} explorerLink showSources />
             </div>
         ),
-        [onClick, keyword],
+        [keyword, onClick],
     );
 
-    // Handle ENS lookup when no results found
-    if (recipients.length === 0 && networkType === NetworkType.Ethereum && isValidDomainEthereum(keyword)) {
+    if (visibleRecipients.length === 0 && isPreflightPending) {
+        return (
+            <div className="flex w-full flex-1 items-center justify-center">
+                <LoadingIcon />
+            </div>
+        );
+    }
+
+    // Handle ENS lookup when no visible results remain
+    if (visibleRecipients.length === 0 && networkType === NetworkType.Ethereum && isValidDomainEthereum(keyword)) {
         return (
             <ErrorBoundary key={keyword} fallback={EnsLookupErrorFallback}>
                 <Suspense
@@ -310,7 +386,7 @@ function RecipientList({
         );
     }
 
-    if (recipients.length === 0) {
+    if (visibleRecipients.length === 0) {
         const isDirectAddress =
             (networkType === NetworkType.Ethereum && isValidAddressEthereum(keyword)) ||
             (networkType === NetworkType.Solana && isValidAddressSolana(keyword));
@@ -342,7 +418,7 @@ function RecipientList({
 
     return (
         <ListInPage<RecipientItemProps>
-            queryResult={queryResult}
+            queryResult={{ ...queryResult, data: visibleRecipients }}
             noResultsFallbackRequired={false}
             className="no-scrollbar mt-2"
             VirtualListProps={{

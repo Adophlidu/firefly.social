@@ -4,6 +4,7 @@ import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { memo, useCallback } from 'react';
@@ -86,9 +87,14 @@ function ConnectingWalletsPage() {
                 >
                     <Trans>Connecting Wallets</Trans>
                     <NavigationBarRight>
-                        <span aria-hidden className="flex size-6 items-center justify-center">
+                        <button
+                            type="button"
+                            aria-label={t`Settings`}
+                            className="flex size-6 cursor-pointer items-center justify-center"
+                            onClick={() => navigate({ to: '/security' })}
+                        >
                             <SettingIcon className="size-6" />
-                        </span>
+                        </button>
                     </NavigationBarRight>
                 </NavigationBar>
 

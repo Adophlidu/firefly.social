@@ -3,9 +3,10 @@ import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.fill.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
-import { NetworkType } from '@dimensiondev/enums';
+import { NetworkType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useAutoHeightTextarea } from '@dimensiondev/hooks/useAutoHeightTextarea';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -18,16 +19,19 @@ import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { isGreaterThanOrEqualTo, multipliedBy, plus } from '@dimensiondev/web3/numbers';
 import { formatLamportsToSol } from '@dimensiondev/web3/utils/formatLamportsToSol';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
+import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
+import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HistoryState, Navigate, useNavigate, useRouter } from '@tanstack/react-router';
 import { omit } from 'lodash-es';
 import { ChevronDown, RefreshCcw } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { type Address, formatEther } from 'viem';
 import { useConnections } from 'wagmi';
@@ -53,6 +57,7 @@ import { TokenIcon } from '#/components/TokenIcon.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { sendChainName } from '#/helpers/send/sendChainName.js';
 import { resolveSendQuickAmount } from '#/helpers/send/sendQuickAmount.js';
@@ -63,6 +68,7 @@ import { recordRecentRecipient } from '#/hooks/useRecentRecipients.js';
 import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
 import { EthereumTransfer } from '#/providers/ethereum/Transfer.js';
+import { fireflyWorkerEndpoint } from '#/providers/firefly/worker.js';
 import { SolanaTransfer } from '#/providers/solana/Transfer.js';
 import type { Token, TransferProvider } from '#/providers/types/Transfer.js';
 
@@ -114,7 +120,7 @@ function useFormSteps({
 
 function Form() {
     const router = useRouter();
-    const { handleSubmit, control, register, setValue } = useFormContext<FormValues>();
+    const { handleSubmit, control, register, setValue, getValues } = useFormContext<FormValues>();
     const { account: sendAccount } = useSendToken();
     const sendSearch = useSendStepSearch();
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
@@ -257,6 +263,44 @@ function Form() {
         retry: 1,
     });
 
+    // Direct ENS entry in the To field (FW-8237): a fully typed domain resolves
+    // through the ENS worker and becomes the picked recipient — the field swaps
+    // to the address and the overlay shows it with the domain as the secondary
+    // line, the same result as picking the name from the search page.
+    const debouncedTo = useDebouncedValue(to ?? '', 500);
+    useEffect(() => {
+        if (networkType !== NetworkType.Ethereum || !isValidDomainEthereum(debouncedTo)) return;
+        const domain = debouncedTo;
+        const controller = new AbortController();
+        fireflyWorkerEndpoint
+            .lookup(domain, { signal: controller.signal })
+            .then((address) => {
+                // The user may have kept typing (or pasted an address) while the
+                // debounce lagged — only apply the lookup to the text it resolved.
+                if (
+                    controller.signal.aborted ||
+                    getValues('to') !== domain ||
+                    !address ||
+                    !isValidAddressEthereum(address) ||
+                    isZeroAddressEthereum(address)
+                )
+                    return;
+                setValue('to', address, { shouldValidate: true });
+                setValue('recipient', {
+                    address,
+                    ens: domain,
+                    avatar: getStampAvatarByProfileId(Source.Wallet, domain),
+                    addressPrimary: true,
+                });
+            })
+            .catch(() => {
+                // Unresolvable or unreachable: leave the text; validation reports it.
+            });
+        return () => {
+            controller.abort();
+        };
+    }, [debouncedTo, networkType, getValues, setValue]);
+
     // 25/50/75/Max quick amounts (FW-8185). Max leaves the network cost behind,
     // but only when the sent token itself pays the gas (native EVM/SOL); an
     // unresolved estimate deducts nothing — submit re-validates the total.
@@ -392,7 +436,7 @@ function Form() {
                     className="flex w-full items-center justify-between rounded-xl bg-line p-4"
                     onClick={() => router.navigate({ to: RoutePath.SelectToken })}
                 >
-                    <div className="flex items-center gap-x-4">
+                    <div className="flex min-w-0 items-center gap-x-4">
                         <TokenIcon
                             icon={token.logoUrl}
                             networkType={networkType}
@@ -401,12 +445,14 @@ function Form() {
                             symbol={token.symbol}
                             name={token.name}
                         />
-                        <div className="flex flex-col space-y-1 text-left text-medium">
-                            <span className="h-[18px] leading-[18px]">{token.name}</span>
-                            <span className="h-3.5 text-[13px] leading-[14px] text-second">
+                        <div className="flex min-w-0 flex-col space-y-1 text-left text-medium">
+                            <span className="h-[18px] truncate leading-[18px]">{token.name}</span>
+                            <span className="h-3.5 truncate text-[13px] leading-[14px] text-second">
                                 <Trans>
                                     Balance:{' '}
-                                    {isLoadingAvailableBalance ? '...' : availableBalance || token.balance || '0'}{' '}
+                                    {isLoadingAvailableBalance
+                                        ? '...'
+                                        : formatTokenItemAmount(availableBalance || token.balance || '0')}{' '}
                                     {token.symbol || '-'}
                                 </Trans>
                             </span>
@@ -491,7 +537,7 @@ function Form() {
                 <div className="text-sm font-medium">
                     <Trans>Amount</Trans>
                 </div>
-                <div className="flex w-full flex-col space-y-1">
+                <div className="flex w-full flex-col gap-3">
                     <label
                         htmlFor="send-transaction-amount"
                         className="flex cursor-text items-center rounded-xl bg-line p-4 pl-2 duration-100 focus-within:bg-primaryBottom focus-within:ring-1 focus-within:ring-highlight"
@@ -518,21 +564,22 @@ function Form() {
                             className="no-spinner h-9 flex-1 border-none bg-transparent p-0 pl-3 text-medium text-main placeholder:font-normal placeholder:text-second focus:!shadow-none focus:!outline-none focus:!ring-transparent"
                             placeholder={t`Enter amount`}
                         />
-                        <div className="flex shrink-0 items-center gap-1 pl-2">
-                            {QUICK_AMOUNT_RATES.map((rate) => (
-                                <ClickableButton
-                                    key={rate}
-                                    onClick={() => pickQuickAmount(rate)}
-                                    loading={isLoadingAvailableBalance}
-                                    onlyLoading
-                                    type="button"
-                                    className="h-9 px-1.5 text-medium font-semibold uppercase text-highlight"
-                                >
-                                    {rate === 1 ? <Trans>Max</Trans> : `${rate * 100}%`}
-                                </ClickableButton>
-                            ))}
-                        </div>
                     </label>
+                    {/* 4 equal pills under the amount card (Figma 2290:6245), mirroring the Transfer footer. */}
+                    <div className="flex items-center justify-between gap-3">
+                        {QUICK_AMOUNT_RATES.map((rate) => (
+                            <ClickableButton
+                                key={rate}
+                                onClick={() => pickQuickAmount(rate)}
+                                loading={isLoadingAvailableBalance}
+                                onlyLoading
+                                type="button"
+                                className="h-11 flex-1 rounded-full bg-line text-medium font-semibold text-highlight duration-75 active:scale-95 active:bg-primaryBottom"
+                            >
+                                {rate === 1 ? <Trans>Max</Trans> : `${rate * 100}%`}
+                            </ClickableButton>
+                        ))}
+                    </div>
                 </div>
                 <div className="flex h-[18px] w-full flex-row justify-between whitespace-nowrap text-sm leading-[18px]">
                     <div className="font-normal text-second">

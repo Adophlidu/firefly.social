@@ -74,16 +74,19 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                         </>
                     )}
                 </ClickableButton>
-                {isLoading ? (
-                    <div className="mt-4 h-16 w-[88px] shrink-0 animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
-                ) : masked || chartExpanded ? null : (
-                    <PortfolioChart
-                        address={portfolioAddress}
-                        accountType="total"
-                        className="mt-4 shrink-0"
-                        onExpand={() => setChartExpanded(true)}
-                    />
-                )}
+                {/* The sparkline's box stays reserved in every state — masking the
+                    balances or expanding the chart must not shift the page below. */}
+                <div className="mt-4 h-16 w-[88px] shrink-0">
+                    {isLoading ? (
+                        <div className="size-full animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
+                    ) : masked || chartExpanded ? null : (
+                        <PortfolioChart
+                            address={portfolioAddress}
+                            accountType="total"
+                            onExpand={() => setChartExpanded(true)}
+                        />
+                    )}
+                </div>
             </div>
             {masked || !chartExpanded ? null : (
                 <PortfolioChart

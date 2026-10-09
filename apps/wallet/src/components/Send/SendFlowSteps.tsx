@@ -29,7 +29,7 @@ export function buildSendFlowSteps({
     /** Picked chain; its node carries the chain mark and `chainName` label. */
     chainId?: number;
     chainName?: string;
-    /** Picked recipient address; its node carries the truncated-address pill. */
+    /** Picked recipient address; its label shows the truncated address. */
     recipientAddress?: string;
 }) {
     return [
@@ -53,12 +53,9 @@ export function buildSendFlowSteps({
         },
         {
             key: 'recipient',
-            label: <Trans>Recipient</Trans>,
-            content: recipientAddress ? (
-                <span className="flex h-6 items-center rounded-full bg-white px-2 font-mono text-[10px] text-neutral-900">
-                    {formatTokenAddress(recipientAddress)}
-                </span>
-            ) : null,
+            // The node keeps the Wallet glyph (Figma 2882:25615); the picked
+            // address becomes the truncated label under it.
+            label: recipientAddress ? formatTokenAddress(recipientAddress) : <Trans>Recipient</Trans>,
             icon: <Wallet size={16} strokeWidth={1.5} aria-hidden />,
         },
         {

@@ -110,9 +110,6 @@ msgstr "此操作将提交至 Hyperliquid，请确认后继续。"
 msgid "Skip reviews"
 msgstr "跳过预览"
 
-msgid "Address, ENS, or social handle"
-msgstr "地址、ENS 或社交账号"
-
 msgid "Est. Liq. Price(USDC)"
 msgstr "预计强平价格(USDC)"
 
@@ -749,6 +746,9 @@ msgstr "需要使用统一账户"
 
 msgid "Approved Failed"
 msgstr "授权失败"
+
+msgid "Address, domain, or social handle"
+msgstr "地址、域名或社交账号"
 
 msgid "Rate"
 msgstr "汇率"
@@ -1619,6 +1619,12 @@ msgstr "取消订单"
 msgid "Deposit via QR code"
 msgstr "通过二维码充值"
 
+msgid "Settings"
+msgstr "设置"
+
+msgid "Address, or social handle"
+msgstr "地址或社交账号"
+
 msgid "Review request"
 msgstr "审核请求"
 
@@ -1962,7 +1968,7 @@ msgstr "转账"
 msgid "Failed to cancel order"
 msgstr "取消订单失败"
 
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : availableBalance || token.balance || '0'
+#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
 #. placeholder {1}: token.symbol || '-'
 msgid "Balance: {0} {1}"
 msgstr "余额：{0} {1}"

@@ -15,6 +15,7 @@ import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions
 import { resolveTransferPair } from '#/components/FireflyWallet/accountActions.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
+import { carryTransferTokenSearch } from '#/helpers/transfer/carriedTokenSearch.js';
 import { resolveTransferDefaultToken } from '#/helpers/transfer/defaultToken.js';
 import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
 import { isTransferAccount, type TransferPair } from '#/helpers/transfer/routeMatrix.js';
@@ -99,10 +100,6 @@ export function useTransferFlow(search: TransferSearch) {
         },
         [from, navigate],
     );
-    const setTo = useCallback(
-        (account: PortfolioAccount) => navigate({ to: '/transfer', search: { from, to: account }, replace: true }),
-        [from, navigate],
-    );
     const swapDirection = useCallback(() => {
         if (to === null) return;
         navigate({ to: '/transfer', search: { from: to, to: from }, replace: true });
@@ -149,6 +146,19 @@ export function useTransferFlow(search: TransferSearch) {
         search.address ?? defaultPick?.id ?? (from === 'perps' ? arbUsdcTokenFallback.address : undefined);
     const selectedChainId =
         search.chainId ?? defaultPick?.chainId ?? (from === 'perps' ? ARBITRUM_CHAIN_ID : undefined);
+
+    // Switching only the destination must not re-pick the From token (FW-8230):
+    // the carried address/chainId pin the resolution the new pair's default
+    // query (remembered atom + preferred chain) would otherwise restart.
+    const setTo = useCallback(
+        (account: PortfolioAccount) =>
+            navigate({
+                to: '/transfer',
+                search: { from, to: account, ...carryTransferTokenSearch(from, selectedAddress, selectedChainId) },
+                replace: true,
+            }),
+        [from, navigate, selectedAddress, selectedChainId],
+    );
 
     // Predictions account: the Polymarket withdraw whitelist is the candidate set.
     const { data: withdrawWhitelist, isLoading: isWhitelistLoading } = useQuery({

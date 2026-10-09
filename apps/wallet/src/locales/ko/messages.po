@@ -110,9 +110,6 @@ msgstr "이 작업은 Hyperliquid에 제출됩니다. 계속하려면 확인해 
 msgid "Skip reviews"
 msgstr "검토 건너뛰기"
 
-msgid "Address, ENS, or social handle"
-msgstr "주소, ENS 또는 소셜 계정"
-
 msgid "Est. Liq. Price(USDC)"
 msgstr "예상 청산가(USDC)"
 
@@ -749,6 +746,9 @@ msgstr "통합 계정 필요"
 
 msgid "Approved Failed"
 msgstr "승인 실패"
+
+msgid "Address, domain, or social handle"
+msgstr "주소, 도메인 또는 소셜 계정"
 
 msgid "Rate"
 msgstr "환율"
@@ -1619,6 +1619,12 @@ msgstr "주문 취소"
 msgid "Deposit via QR code"
 msgstr "QR 코드로 입금"
 
+msgid "Settings"
+msgstr "설정"
+
+msgid "Address, or social handle"
+msgstr "주소 또는 소셜 계정"
+
 msgid "Review request"
 msgstr "요청 검토"
 
@@ -1962,7 +1968,7 @@ msgstr "이체"
 msgid "Failed to cancel order"
 msgstr "주문 취소 실패"
 
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : availableBalance || token.balance || '0'
+#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
 #. placeholder {1}: token.symbol || '-'
 msgid "Balance: {0} {1}"
 msgstr "잔액: {0} {1}"

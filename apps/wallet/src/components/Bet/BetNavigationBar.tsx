@@ -41,7 +41,13 @@ export function BetNavigationBar({ hideActions, hideExportKey, title, onBack, cl
 
     return (
         <NavigationBar
-            className={classNames('sticky top-0 z-10 bg-pageBg dark:bg-lightBg', className)}
+            className={classNames(
+                // Opaque in dark mode (FW-8239): the legacy dark:bg-lightBg is a
+                // translucent glass color, so scrolling content bled through the
+                // sticky bar. Mirrors the tokens-page header treatment (z-20).
+                'sticky top-0 z-20 shrink-0 bg-ui-v2-surface-background dark:bg-ui-v2-surface-base',
+                className,
+            )}
             onBack={onBack ?? (() => navigate({ to: '/', replace: true }))}
         >
             {title ?? <Trans>Predictions</Trans>}

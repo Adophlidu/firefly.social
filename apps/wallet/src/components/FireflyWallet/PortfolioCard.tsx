@@ -84,14 +84,17 @@ export const PortfolioCard = memo(function PortfolioCard({
                     </ClickableButton>
                     {children}
                 </div>
-                {masked || chartExpanded ? null : (
-                    <PortfolioChart
-                        address={address}
-                        accountType={accountType}
-                        className="mt-1.5"
-                        onExpand={() => setChartExpanded(true)}
-                    />
-                )}
+                {/* Reserved like the wallets-home hero: masking the balances or
+                    expanding the chart must not shift the card below. */}
+                <div className="mt-1.5 h-16 w-[88px] shrink-0">
+                    {masked || chartExpanded ? null : (
+                        <PortfolioChart
+                            address={address}
+                            accountType={accountType}
+                            onExpand={() => setChartExpanded(true)}
+                        />
+                    )}
+                </div>
             </div>
             {masked || !chartExpanded ? null : (
                 <PortfolioChart
