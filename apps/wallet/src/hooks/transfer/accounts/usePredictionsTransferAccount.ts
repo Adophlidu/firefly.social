@@ -1,0 +1,186 @@
+import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { useQuery } from '@tanstack/react-query';
+import { compact } from 'lodash-es';
+import { useMemo } from 'react';
+
+import type { FeeValue } from '#/components/FeeRow.js';
+import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
+import { isCompositeTransferLeg } from '#/helpers/transfer/accounts/registry.js';
+import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
+import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
+import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
+import { runFundHookLeg } from '#/helpers/transfer/runFundHookLeg.js';
+import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
+import type {
+    TransferAccountView,
+    TransferFromToken,
+    TransferLegsContext,
+    TransferViewContext,
+} from '#/hooks/transfer/accounts/types.js';
+import {
+    type PolymarketWithdrawTarget,
+    usePolymarketWithdrawToWallet,
+} from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
+import type { WithdrawSupportedToken } from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getPolymarketWithdrawableAmountQueryOptions } from '#/queries/firefly/getPolymarketWithdrawableAmountQueryOptions.js';
+import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
+
+function toWithdrawTarget(supported: WithdrawSupportedToken): PolymarketWithdrawTarget {
+    return {
+        id: supported.token_address,
+        chainId: supported.chain_id,
+        symbol: supported.token_symbol,
+        name: supported.token_name,
+        logoUrl: supported.token_icon,
+        decimals: supported.token_decimals,
+    };
+}
+
+/** A whitelist entry as the From token; the withdraw and its fee preview both run on `polymarketTarget`. */
+function toFromToken(supported: WithdrawSupportedToken): TransferFromToken {
+    const target = toWithdrawTarget(supported);
+    return {
+        key: `${target.chainId}-${target.id}`,
+        symbol: target.symbol,
+        name: target.name,
+        logoUrl: target.logoUrl,
+        chainId: target.chainId,
+        polymarketTarget: target,
+    };
+}
+
+/** The Polymarket proxy wallet: Predictions deposits land in it and withdraws leave from it. */
+export function usePolymarketProxyAddress({ from, to }: TransferPair) {
+    const { data: account } = useQuery({
+        ...getPolymarketAccountQueryOptions(),
+        enabled: from === 'predictions' || to === 'predictions',
+    });
+    return account?.proxyAddress;
+}
+
+/**
+ * The Predictions account as the From side: the Polymarket withdraw whitelist is the candidate set
+ * (picked → remembered → Polygon → first), locked to Arbitrum USDC for the Perps bridge leg; the
+ * withdrawable USD is the balance and the withdraw preview the fee.
+ */
+export function usePredictionsTransferView({
+    pair: { from, to },
+    picked,
+    rememberedToken,
+    debouncedAmount,
+    proxyAddress,
+}: TransferViewContext): TransferAccountView {
+    const isFrom = from === 'predictions';
+
+    const { data: withdrawWhitelist, isLoading: isWhitelistLoading } = useQuery({
+        ...getPolymarketWithdrawSupportedTokensQueryOptions(),
+        enabled: isFrom,
+    });
+    const whitelistArbUsdc = useMemo(
+        () =>
+            withdrawWhitelist?.find(
+                (token) =>
+                    token.chain_id === ARBITRUM_CHAIN_ID &&
+                    isSameEthereumAddress(token.token_address, ARBITRUM_USDC_ADDRESS),
+            ),
+        [withdrawWhitelist],
+    );
+
+    const token = useMemo<TransferFromToken | null>(() => {
+        if (!isFrom) return null;
+        // The Perps bridge leg locks the withdraw to Arbitrum USDC.
+        if (to === 'perps') {
+            return whitelistArbUsdc ? toFromToken(whitelistArbUsdc) : null;
+        }
+        const picks: Array<{ address: string; chainId: number }> = compact([
+            picked.address && picked.chainId ? { address: picked.address, chainId: picked.chainId } : null,
+            rememberedToken
+                ? { address: rememberedToken.tokenId, chainId: rememberedToken.chainId }
+                : (null as { address: string; chainId: number } | null),
+        ]);
+        const match = picks
+            .map((pick) =>
+                withdrawWhitelist?.find(
+                    (entry) => entry.chain_id === pick.chainId && isSameAddress(entry.token_address, pick.address),
+                ),
+            )
+            .find(Boolean);
+        const fallback = withdrawWhitelist?.find((entry) => entry.chain_id === 137);
+        const target = match ?? fallback ?? withdrawWhitelist?.[0];
+        return target ? toFromToken(target) : null;
+    }, [isFrom, picked.address, picked.chainId, rememberedToken, to, whitelistArbUsdc, withdrawWhitelist]);
+
+    const { data: withdrawableAmount, isLoading: isWithdrawableLoading } = useQuery({
+        ...getPolymarketWithdrawableAmountQueryOptions(proxyAddress),
+        enabled: isFrom,
+    });
+
+    const { data: withdrawPreview } = useQuery({
+        queryKey: [
+            'transfer-withdraw-preview',
+            token?.polymarketTarget?.chainId,
+            token?.polymarketTarget?.id,
+            debouncedAmount,
+        ],
+        enabled: isFrom && Number(debouncedAmount) > 0 && Boolean(token?.polymarketTarget),
+        staleTime: 30_000,
+        queryFn: async () => {
+            const target = token?.polymarketTarget;
+            if (!target) return null;
+            const raw = (Number(debouncedAmount) * 1_000_000).toFixed(0);
+            return getFireflyEndpoint().getPolymarketWithdrawAmount(raw, target.id, target.chainId);
+        },
+    });
+
+    const fee = useMemo<FeeValue>(() => {
+        if (Number(debouncedAmount) <= 0) return 'loading';
+        const previewFee = withdrawPreview && 'fee' in withdrawPreview ? Number(withdrawPreview.fee) : null;
+        if (previewFee === null || !Number.isFinite(previewFee)) return 'loading';
+        return previewFee === 0 ? 'free' : { usd: previewFee };
+    }, [debouncedAmount, withdrawPreview]);
+
+    return {
+        token,
+        isTokenLoading: isWhitelistLoading,
+        isAvailableLoading: isWithdrawableLoading,
+        availableUsd: Number(withdrawableAmount ?? 0),
+        fee,
+        routeUnavailable: isFrom && to === 'perps' && !whitelistArbUsdc,
+    };
+}
+
+/** The Predictions legs: the Polymarket withdraw to the EOA and the add-funds deposit from it. */
+export function usePredictionsTransferLegs({
+    pair,
+    amount,
+    fromToken,
+    polymarketTarget,
+    proxyAddress,
+    toastId,
+    successPath,
+}: TransferLegsContext): TransferAccountLegs {
+    const addFunds = useAddFunds({
+        depositToken: resolveEoaDepositToken(pair, fromToken),
+        polymarketAddress: proxyAddress,
+        amount,
+        toastId,
+        successPath,
+    });
+    const polymarketWithdraw = usePolymarketWithdrawToWallet({
+        targetToken: polymarketTarget,
+        proxyAddress,
+        amount,
+        toastId,
+        successPath,
+        // Leg A of a composite must stay on the page for the deposit leg.
+        navigateOnSuccess: !(pair.from === 'predictions' && isCompositeTransferLeg(pair.from, pair.to)),
+    });
+
+    return {
+        withdrawToEoa: ({ role }) => runFundHookLeg(polymarketWithdraw, role),
+        depositFromEoa: ({ role, onSuccess }) => runFundHookLeg(addFunds, role, onSuccess),
+        isPending: addFunds.isPending || polymarketWithdraw.isPending,
+    };
+}

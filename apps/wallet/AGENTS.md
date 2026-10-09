@@ -20,6 +20,10 @@ Its own Vercel project (`firefly-social-wallet`, framework preset `nitro`, Node 
 
 `routes/` → `components/` → `hooks/` → `queries/`, `providers/`, `helpers/`, `lib/`. Same downward-only rule as apps/web; ESLint does not lint the zones here yet, so check it yourself.
 
+## Transfer
+
+The Transfer page moves funds between sub-accounts through the Tokens account (the Privy EOA). Each sub-account is an adapter: a pure descriptor in `src/helpers/transfer/accounts/<account>.ts` (order, flags, pairing capabilities, minimum, amount mode, funding token) registered in `accounts/registry.ts`, and a hook in `src/hooks/transfer/accounts/use<Account>TransferAccount.ts` with the from-view and the `withdrawToEoa` / `depositFromEoa` legs, composed in `hooks/transfer/useTransferAccounts.ts`. Pair rules, candidates, the default pair and minimums derive from the descriptors; `helpers/transfer/runTransferLegs.ts` composes legs. To add a fund source, add a descriptor, a registry line, a hook and its line in the composer, plus the id in `PortfolioAccount` and the `/transfer` search schema; do not add per-pair branches to `useTransferFlow` or `useTransferExecution`.
+
 ## Perps
 
 Perps UI lives in `src/components/Perps/` and `src/routes/perps.*.tsx`. Shared, framework-agnostic logic is in `packages/perps`; market data and trading come from the published `@dimensiondev/perps-core`, `perps-react` and `kline-*` packages. Nothing here uses Tamagui or React Native.

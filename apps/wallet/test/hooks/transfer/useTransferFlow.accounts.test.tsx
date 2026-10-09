@@ -1,0 +1,584 @@
+/// @vitest-environment jsdom
+
+import { i18n } from '@lingui/core';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
+import { type TransferSearch, useTransferFlow } from '#/hooks/useTransferFlow.js';
+
+/**
+ * Characterization of `useTransferFlow` per From account before the account-adapter refactor: the
+ * from token, available balance, fee kind, minimum, amount mode, token picker, route availability
+ * and the pair navigation, with the Perps flag variants.
+ */
+
+const ME = '0x00000000000000000000000000000000000000aa';
+const PROXY = '0x00000000000000000000000000000000000000bb';
+const ARB_USDC = '0xaf88d065e77c8cC2239327C5EDb3A432268e5831';
+const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+const POLY_USDCE = '0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174';
+const ETH = '0x0000000000000000000000000000000000000000';
+
+function whitelistEntry(chainId: number, address: string, symbol: string) {
+    return {
+        chain_id: chainId,
+        chain_name: `chain-${chainId}`,
+        token_address: address,
+        token_symbol: symbol,
+        token_name: `${symbol} token`,
+        min_checkout_usd: 1,
+        token_icon: `${symbol}.png`,
+        token_decimals: 6,
+    };
+}
+
+const W_BASE = whitelistEntry(8453, BASE_USDC, 'USDC');
+const W_ARB = whitelistEntry(42161, ARB_USDC, 'USDC');
+const W_POLY = whitelistEntry(137, POLY_USDCE, 'USDC.e');
+
+const mocks = vi.hoisted(() => ({
+    flags: { perps: true },
+    navigate: vi.fn(),
+    useTokenBalance: vi.fn(),
+    useSwapTokenDetail: vi.fn(),
+    usePerpsComputedAccountValue: vi.fn(),
+    useTransferExecution: vi.fn(),
+    getUserTokenBalancesMultiChain: vi.fn(),
+    getPolymarketWithdrawAmount: vi.fn(),
+    perpsWithdrawQuote: vi.fn(),
+    whitelist: [] as unknown[],
+    walletTokens: [] as unknown[],
+    withdrawable: '0',
+    perpsWithdrawable: '0',
+    perpsBlocked: false,
+    perAccount: { tokens: '100', predictions: '0', perps: '0' } as Record<string, string>,
+}));
+
+vi.mock('@dimensiondev/envs/wallet', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@dimensiondev/envs/wallet')>();
+    const { STATUS } = await import('@dimensiondev/enums');
+    const external = new Proxy(actual.envs.external, {
+        get(target, key, receiver) {
+            if (key === 'NEXT_PUBLIC_PERPS_FEATURES') return mocks.flags.perps ? STATUS.Enabled : STATUS.Disabled;
+            return Reflect.get(target, key, receiver);
+        },
+    });
+    return { ...actual, envs: { ...actual.envs, external } };
+});
+vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
+vi.mock('@dimensiondev/hooks/useDebouncedValue', () => ({ useDebouncedValue: (value: unknown) => value }));
+vi.mock('@dimensiondev/perps-react', () => ({ usePerpsComputedAccountValue: mocks.usePerpsComputedAccountValue }));
+vi.mock('#/store/swapEndpoint.js', () => ({
+    getSwapEndpoint: () => ({ getUserTokenBalancesMultiChain: mocks.getUserTokenBalancesMultiChain }),
+}));
+vi.mock('#/store/fireflyEndpoint.js', () => ({
+    getFireflyEndpoint: () => ({
+        getPolymarketWithdrawSupportedTokens: async () => mocks.whitelist,
+        getPolymarketAccount: async () => ({ proxyAddress: PROXY }),
+        getPolymarketWithdrawAmount: mocks.getPolymarketWithdrawAmount,
+        perpsWithdrawQuote: mocks.perpsWithdrawQuote,
+    }),
+}));
+vi.mock('#/queries/firefly/getPolymarketWithdrawableAmountQueryOptions.js', () => ({
+    getPolymarketWithdrawableAmountQueryOptions: (proxy?: string) => ({
+        queryKey: ['withdrawable-test', proxy],
+        queryFn: async () => mocks.withdrawable,
+    }),
+}));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => ({ perAccount: mocks.perAccount }),
+}));
+vi.mock('#/hooks/transfer/useTransferExecution.js', () => ({ useTransferExecution: mocks.useTransferExecution }));
+vi.mock('#/hooks/swap/useSwapTokenDetail.js', () => ({ useSwapTokenDetail: mocks.useSwapTokenDetail }));
+vi.mock('#/hooks/useTokenBalance.js', () => ({ useTokenBalance: mocks.useTokenBalance }));
+vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
+    useEmbeddedWalletAddresses: () => ({ evmAddress: ME, solanaAddress: null, isPrivyReady: true, isLoading: false }),
+}));
+vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: mocks.perpsBlocked }) }));
+const SYMBOLS: Record<string, string> = {
+    [ARB_USDC.toLowerCase()]: 'USDC',
+    [BASE_USDC.toLowerCase()]: 'USDC',
+    [ETH]: 'ETH',
+};
+
+let result: ReturnType<typeof useTransferFlow>;
+let root: Root;
+let queryClient: QueryClient;
+const reactTestEnvironment = globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean };
+
+function Harness({ search }: { search: TransferSearch }) {
+    result = useTransferFlow(search);
+    return null;
+}
+
+async function settle() {
+    for (let i = 0; i < 5; i += 1) {
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+    }
+}
+
+async function render(search: TransferSearch) {
+    await act(async () => {
+        root.render(createElement(QueryClientProvider, { client: queryClient }, createElement(Harness, { search })));
+    });
+    await settle();
+}
+
+async function type(amount: string) {
+    act(() => result.setAmount(amount));
+    await settle();
+}
+
+function lastExecutionContext() {
+    return mocks.useTransferExecution.mock.calls.at(-1)?.[0] as Record<string, unknown>;
+}
+
+beforeAll(() => {
+    reactTestEnvironment.IS_REACT_ACT_ENVIRONMENT = true;
+    i18n.loadAndActivate({ locale: 'en', messages: {} });
+});
+
+afterAll(() => {
+    reactTestEnvironment.IS_REACT_ACT_ENVIRONMENT = false;
+});
+
+beforeEach(() => {
+    queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    root = createRoot(document.createElement('div'));
+    window.localStorage.clear();
+    mocks.flags.perps = true;
+    mocks.whitelist = [W_BASE, W_ARB, W_POLY];
+    mocks.walletTokens = [
+        { address: ETH, chainId: 1, symbol: 'ETH', balance: '0.2', price: 2500 },
+        { address: BASE_USDC, chainId: 8453, symbol: 'USDC', balance: '40', price: 1 },
+        { address: ARB_USDC, chainId: 42161, symbol: 'USDC', balance: '10', price: 1 },
+    ];
+    mocks.withdrawable = '7.5';
+    mocks.perpsWithdrawable = '20.5';
+    mocks.perpsBlocked = false;
+    mocks.perAccount = { tokens: '100', predictions: '0', perps: '0' };
+    mocks.getUserTokenBalancesMultiChain.mockImplementation(
+        async () => new Map([[ME.toLowerCase(), mocks.walletTokens]]),
+    );
+    mocks.getPolymarketWithdrawAmount.mockResolvedValue({ amount: 5, amount_usd: 5, fee: 0.3 });
+    mocks.perpsWithdrawQuote.mockResolvedValue({ steps: [{ fees: [{ amountInUsd: '0.12' }] }] });
+    mocks.useTransferExecution.mockImplementation(() => ({ execute: vi.fn(), isPending: false }));
+    mocks.usePerpsComputedAccountValue.mockImplementation(() => ({
+        withdrawable: mocks.perpsWithdrawable,
+        isQueryPending: false,
+    }));
+    mocks.useSwapTokenDetail.mockImplementation(({ address, chainId }: { address?: string; chainId?: number }) => ({
+        data: address
+            ? {
+                  address,
+                  chainId,
+                  symbol: SYMBOLS[address.toLowerCase()] ?? 'TKN',
+                  name: 'Detail name',
+                  logoURI: 'detail.png',
+                  decimals: 6,
+                  price: 1,
+              }
+            : undefined,
+        isLoading: false,
+    }));
+    mocks.useTokenBalance.mockImplementation(({ address }: { address?: string }) => ({
+        data: address ? { balance: '12.349', price: 2 } : null,
+        isLoading: false,
+    }));
+});
+
+afterEach(() => {
+    act(() => root.unmount());
+    vi.clearAllMocks();
+});
+
+describe('useTransferFlow — From Tokens', () => {
+    it('Tokens → Predictions: highest-USD stablecoin across chains, token-amount mode, no fee, $3 minimum', async () => {
+        await render({ from: 'tokens', to: 'predictions' });
+
+        expect(mocks.getUserTokenBalancesMultiChain).toHaveBeenCalledWith([ME], [1, 137, 8453, 42161, 10, 101]);
+        expect(mocks.useTokenBalance).toHaveBeenLastCalledWith(
+            expect.objectContaining({ walletAddress: ME, address: BASE_USDC, chainId: 8453 }),
+        );
+        expect(result.fromToken).toMatchObject({
+            key: BASE_USDC,
+            symbol: 'USDC',
+            chainId: 8453,
+            logoUrl: 'detail.png',
+        });
+        expect(result.fromToken?.swapToken).toMatchObject({ address: BASE_USDC, balance: '12.349', price: 2 });
+        expect(result.fromToken?.polymarketTarget).toBeUndefined();
+        // balance × price, not cut to cents; the caption reads the swap token (token units).
+        expect(result.availableUsd).toBeCloseTo(24.698);
+        expect(result.fee).toBe('loading');
+        expect(result.minUsd).toBe(3);
+        expect(result.minUsd).toBe(resolveTransferMinUsd({ from: 'tokens', to: 'predictions' }));
+        expect(result.isTokenAmountMode).toBe(true);
+        expect(result.isPending).toBe(false);
+        expect(lastExecutionContext()).toMatchObject({
+            pair: { from: 'tokens', to: 'predictions' },
+            fromToken: expect.objectContaining({ address: BASE_USDC }),
+            polymarketTarget: null,
+            proxyAddress: PROXY,
+        });
+    });
+
+    it('token-amount mode sizes the USD amount by the token price', async () => {
+        await render({ from: 'tokens', to: 'predictions' });
+
+        await type('10');
+        expect(result.amountUsd).toBe(20);
+        expect(result.validation).toBeNull();
+        await type('1');
+        expect(result.validation).toBe('below-minimum');
+        await type('13');
+        expect(result.validation).toBe('insufficient-balance');
+    });
+
+    it('Tokens → Perps prefers Arbitrum and has the $1 minimum', async () => {
+        await render({ from: 'tokens', to: 'perps' });
+
+        expect(mocks.useTokenBalance).toHaveBeenLastCalledWith(
+            expect.objectContaining({ address: ARB_USDC, chainId: 42161 }),
+        );
+        expect(result.fromToken).toMatchObject({ key: ARB_USDC, chainId: 42161 });
+        expect(result.minUsd).toBe(1);
+        expect(result.fee).toBe('loading');
+        expect(result.isTokenAmountMode).toBe(true);
+    });
+
+    it('a token picked in the selector wins over the default and skips the balance scan', async () => {
+        await render({ from: 'tokens', to: 'predictions', address: ETH, chainId: 1 });
+
+        expect(mocks.getUserTokenBalancesMultiChain).not.toHaveBeenCalled();
+        expect(result.fromToken).toMatchObject({ key: ETH, symbol: 'ETH', chainId: 1 });
+    });
+
+    it('with no To yet: the default token still resolves, no minimum, destination required', async () => {
+        await render({ from: 'tokens' });
+
+        expect(result.pair).toEqual({ from: 'tokens', to: null });
+        expect(result.fromToken).toMatchObject({ key: BASE_USDC });
+        expect(result.minUsd).toBe(0);
+        expect(result.isTokenAmountMode).toBe(true);
+        await type('5');
+        expect(result.validation).toBe('destination-required');
+    });
+
+    it('opens the token picker, echoing the pair', async () => {
+        await render({ from: 'tokens', to: 'predictions' });
+        act(() => result.pickFromToken());
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/swap/select-token',
+            search: {
+                side: 'pay',
+                from: 'transfer',
+                account: 'tokens',
+                transferFrom: 'tokens',
+                transferTo: 'predictions',
+            },
+        });
+
+        mocks.navigate.mockClear();
+        await render({ from: 'tokens' });
+        act(() => result.pickFromToken());
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/swap/select-token',
+            search: { side: 'pay', from: 'transfer', account: 'tokens', transferFrom: 'tokens' },
+        });
+    });
+
+    it('Tokens → Perps is unavailable while Perps is geoblocked', async () => {
+        mocks.perpsBlocked = true;
+        await render({ from: 'tokens', to: 'perps' });
+
+        await type('5');
+        expect(result.validation).toBe('route-unavailable');
+    });
+});
+
+describe('useTransferFlow — From Predictions', () => {
+    it('Predictions → Tokens: the Polygon whitelist entry, USD mode, withdrawable balance, $3 minimum', async () => {
+        await render({ from: 'predictions', to: 'tokens' });
+
+        expect(result.fromToken).toEqual({
+            key: `137-${POLY_USDCE}`,
+            chainId: 137,
+            symbol: 'USDC.e',
+            name: 'USDC.e token',
+            logoUrl: 'USDC.e.png',
+            polymarketTarget: {
+                id: POLY_USDCE,
+                chainId: 137,
+                symbol: 'USDC.e',
+                name: 'USDC.e token',
+                logoUrl: 'USDC.e.png',
+                decimals: 6,
+            },
+        });
+        expect(result.availableUsd).toBe(7.5);
+        expect(result.fee).toBe('loading');
+        expect(result.minUsd).toBe(3);
+        expect(result.isTokenAmountMode).toBe(false);
+        expect(mocks.useTokenBalance).toHaveBeenLastCalledWith(
+            expect.objectContaining({ walletAddress: undefined, address: undefined, chainId: undefined }),
+        );
+    });
+
+    it('the chosen whitelist entry is the polymarketTarget of the withdraw and of its fee preview', async () => {
+        await render({ from: 'predictions', to: 'tokens' });
+        await type('5');
+
+        expect(result.fromToken?.polymarketTarget).toMatchObject({ id: POLY_USDCE, chainId: 137 });
+        expect(lastExecutionContext()).toMatchObject({
+            polymarketTarget: { id: POLY_USDCE, chainId: 137 },
+            fromToken: null,
+            proxyAddress: PROXY,
+        });
+        expect(mocks.getPolymarketWithdrawAmount).toHaveBeenCalledWith('5000000', POLY_USDCE, 137);
+        expect(result.fee).toEqual({ usd: 0.3 });
+        expect(result.validation).toBeNull();
+    });
+
+    it('a picked whitelist entry is the polymarketTarget', async () => {
+        await render({ from: 'predictions', to: 'tokens', address: BASE_USDC.toLowerCase(), chainId: 8453 });
+        await type('5');
+
+        expect(lastExecutionContext()).toMatchObject({ polymarketTarget: { id: BASE_USDC, chainId: 8453 } });
+        expect(mocks.getPolymarketWithdrawAmount).toHaveBeenCalledWith('5000000', BASE_USDC, 8453);
+    });
+
+    it('a token picked in the selector is used when whitelisted', async () => {
+        await render({ from: 'predictions', to: 'tokens', address: BASE_USDC.toLowerCase(), chainId: 8453 });
+        expect(result.fromToken).toMatchObject({ key: `8453-${BASE_USDC}`, chainId: 8453 });
+
+        await render({ from: 'predictions', to: 'tokens', address: ETH, chainId: 1 });
+        expect(result.fromToken).toMatchObject({ chainId: 137 });
+    });
+
+    it('falls back to the first whitelist entry without a Polygon one', async () => {
+        mocks.whitelist = [W_BASE, W_ARB];
+        await render({ from: 'predictions', to: 'tokens' });
+        expect(result.fromToken).toMatchObject({ chainId: 8453 });
+    });
+
+    it('Predictions → Perps locks the whitelisted Arbitrum USDC', async () => {
+        await render({ from: 'predictions', to: 'perps' });
+
+        expect(result.fromToken).toMatchObject({ key: `42161-${ARB_USDC}`, chainId: 42161, symbol: 'USDC' });
+        expect(result.fromToken?.polymarketTarget).toMatchObject({ id: ARB_USDC, chainId: 42161 });
+        expect(result.minUsd).toBe(3);
+        await type('5');
+        expect(result.validation).toBeNull();
+    });
+
+    it('Predictions → Perps is unavailable without Arbitrum USDC in the whitelist', async () => {
+        mocks.whitelist = [W_BASE, W_POLY];
+        await render({ from: 'predictions', to: 'perps' });
+
+        expect(result.fromToken).toBeNull();
+        await type('5');
+        expect(result.validation).toBe('route-unavailable');
+    });
+
+    it('Predictions → Perps is unavailable while Perps is geoblocked', async () => {
+        mocks.perpsBlocked = true;
+        await render({ from: 'predictions', to: 'perps' });
+        await type('5');
+        expect(result.validation).toBe('route-unavailable');
+    });
+
+    it('has no token picker', async () => {
+        await render({ from: 'predictions', to: 'tokens' });
+        act(() => result.pickFromToken());
+        expect(mocks.navigate).not.toHaveBeenCalled();
+    });
+});
+
+describe('useTransferFlow — From Perps', () => {
+    it('Perps → Tokens: fixed Arbitrum USDC, withdrawable balance, quoted fee, $1 minimum', async () => {
+        await render({ from: 'perps', to: 'tokens' });
+
+        expect(result.fromToken).toEqual({
+            key: 'perps-usdc',
+            symbol: 'USDC',
+            name: 'USD Coin',
+            logoUrl: 'https://sdk-cdn.fun.xyz/images/usdc.svg',
+            chainId: 42161,
+        });
+        expect(mocks.usePerpsComputedAccountValue).toHaveBeenLastCalledWith(ME);
+        expect(result.availableUsd).toBe(20.5);
+        expect(result.minUsd).toBe(1);
+        expect(result.isTokenAmountMode).toBe(false);
+        // No amount, no quote.
+        expect(result.fee).toBe('loading');
+        expect(mocks.perpsWithdrawQuote).not.toHaveBeenCalled();
+    });
+
+    it('quotes the withdraw to Arbitrum USDC once an amount is typed', async () => {
+        await render({ from: 'perps', to: 'tokens' });
+        await type('5');
+
+        expect(mocks.perpsWithdrawQuote).toHaveBeenCalledWith({
+            destinationChainId: '42161',
+            destinationCurrency: ARB_USDC,
+            // Hyperliquid USDC raw units (8 decimals).
+            amount: '500000000',
+            slippage: undefined,
+            originChainId: '1337',
+        });
+        expect(result.fee).toEqual({ usd: 0.12 });
+        expect(result.validation).toBeNull();
+    });
+
+    it('a zero-fee quote shows free', async () => {
+        mocks.perpsWithdrawQuote.mockResolvedValue({ steps: [{ fees: [{ amountInUsd: 0 }] }] });
+        await render({ from: 'perps', to: 'tokens' });
+        await type('5');
+        expect(result.fee).toBe('free');
+    });
+
+    it('Perps → Predictions takes the $3 minimum of Predictions', async () => {
+        await render({ from: 'perps', to: 'predictions' });
+
+        expect(result.minUsd).toBe(3);
+        expect(result.fromToken).toMatchObject({ key: 'perps-usdc' });
+        await type('2');
+        expect(result.validation).toBe('below-minimum');
+    });
+
+    it('is unavailable while Perps is geoblocked', async () => {
+        mocks.perpsBlocked = true;
+        await render({ from: 'perps', to: 'tokens' });
+        await type('5');
+        expect(result.validation).toBe('route-unavailable');
+    });
+});
+
+describe('useTransferFlow — Perps flag off', () => {
+    beforeEach(() => {
+        mocks.flags.perps = false;
+    });
+
+    it('reports the flag off', async () => {
+        await render({ from: 'tokens', to: 'predictions' });
+
+        expect(result.perpsEnabled).toBe(false);
+    });
+
+    it('treats a Perps side in the URL as missing', async () => {
+        // From falls back to the home default (Tokens); To then equals From and is dropped.
+        await render({ from: 'perps', to: 'tokens' });
+        expect(result.pair).toEqual({ from: 'tokens', to: null });
+
+        await render({ from: 'tokens', to: 'perps' });
+        expect(result.pair).toEqual({ from: 'tokens', to: null });
+
+        await render({ from: 'predictions', to: 'perps' });
+        expect(result.pair).toEqual({ from: 'predictions', to: null });
+    });
+
+    it('the home default never picks Perps', async () => {
+        mocks.perAccount = { tokens: '1', predictions: '2', perps: '500' };
+        await render({});
+        expect(result.pair).toEqual({ from: 'predictions', to: null });
+    });
+});
+
+describe('useTransferFlow — pair navigation', () => {
+    it('the home default is the highest-USD account with no To', async () => {
+        await render({});
+        expect(result.pair).toEqual({ from: 'tokens', to: null });
+
+        mocks.perAccount = { tokens: '1', predictions: '2', perps: '500' };
+        await render({});
+        expect(result.pair).toEqual({ from: 'perps', to: null });
+    });
+
+    it('drops a To equal to From', async () => {
+        await render({ from: 'perps', to: 'perps' });
+        expect(result.pair).toEqual({ from: 'perps', to: null });
+    });
+
+    it('setFrom resets To and the amount; picking the same From does nothing', async () => {
+        await render({ from: 'tokens', to: 'predictions' });
+        await type('5');
+
+        act(() => result.setFrom('tokens'));
+        expect(mocks.navigate).not.toHaveBeenCalled();
+        expect(result.amount).toBe('5');
+
+        act(() => result.setFrom('perps'));
+        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/transfer', search: { from: 'perps' }, replace: true });
+        expect(result.amount).toBe('');
+    });
+
+    it('setTo carries the resolved Tokens pick (FW-8230)', async () => {
+        await render({ from: 'tokens', to: 'predictions' });
+        act(() => result.setTo('perps'));
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/transfer',
+            search: { from: 'tokens', to: 'perps', address: BASE_USDC, chainId: 8453 },
+            replace: true,
+        });
+
+        mocks.navigate.mockClear();
+        await render({ from: 'tokens', to: 'predictions', address: ETH, chainId: 1 });
+        act(() => result.setTo('perps'));
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/transfer',
+            search: { from: 'tokens', to: 'perps', address: ETH, chainId: 1 },
+            replace: true,
+        });
+    });
+
+    it('setTo carries nothing out of the whitelisted accounts', async () => {
+        await render({ from: 'predictions', to: 'tokens', address: BASE_USDC, chainId: 8453 });
+        act(() => result.setTo('perps'));
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/transfer',
+            search: { from: 'predictions', to: 'perps' },
+            replace: true,
+        });
+
+        mocks.navigate.mockClear();
+        await render({ from: 'perps', to: 'tokens' });
+        act(() => result.setTo('predictions'));
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/transfer',
+            search: { from: 'perps', to: 'predictions' },
+            replace: true,
+        });
+    });
+
+    it('swapDirection flips a full pair and ignores an unset To', async () => {
+        await render({ from: 'tokens' });
+        act(() => result.swapDirection());
+        expect(mocks.navigate).not.toHaveBeenCalled();
+
+        await render({ from: 'tokens', to: 'perps', address: ETH, chainId: 1 });
+        act(() => result.swapDirection());
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/transfer',
+            search: { from: 'perps', to: 'tokens' },
+            replace: true,
+        });
+    });
+
+    it('is pending while the From balance resolves', async () => {
+        mocks.usePerpsComputedAccountValue.mockImplementation(() => ({
+            withdrawable: undefined,
+            isQueryPending: true,
+        }));
+        await render({ from: 'perps', to: 'tokens' });
+        expect(result.isPending).toBe(true);
+
+        await render({ from: 'tokens', to: 'perps' });
+        expect(result.isPending).toBe(false);
+    });
+});

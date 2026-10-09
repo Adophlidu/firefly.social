@@ -13,6 +13,7 @@ import { FromToAccountsCard } from '#/components/Transfer/FromToAccountsCard.js'
 import { TransferSubmitBar } from '#/components/Transfer/TransferSubmitBar.js';
 import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import { resolveTransferQuickTokenAmount, resolveTransferQuickUsdAmount } from '#/helpers/transfer/quickAmount.js';
 import { transferCandidates } from '#/helpers/transfer/routeMatrix.js';
 import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
@@ -46,24 +47,24 @@ function TransferPage() {
         maxDecimals: flow.isTokenAmountMode ? (flow.fromToken?.swapToken?.decimals ?? 8) : 2,
     });
 
+    // By the From account's own amount mode: a token account shows its token
+    // balance, a USD account its USD balance.
     const availableCaption = (() => {
         if (flow.isFromTokenLoading) return <span className="opacity-0">-</span>;
-        if (flow.from === 'tokens' && flow.fromToken?.swapToken) {
-            const { balance, symbol } = flow.fromToken.swapToken;
-            return (
-                <Trans>
-                    Available:{' '}
-                    {Number(balance ?? 0)
-                        .toFixed(4)
-                        .replace(/\.?0+$/, '')}{' '}
-                    {symbol}
-                </Trans>
-            );
-        }
-        if (flow.from === 'predictions' || flow.from === 'perps') {
+        if (getTransferAccountDescriptor(flow.from).amountMode.asSource === 'usd') {
             return <Trans>Available: {formatPortfolioUSD(flow.availableUsd ?? 0)}</Trans>;
         }
-        return null;
+        if (!flow.fromToken?.swapToken) return null;
+        const { balance, symbol } = flow.fromToken.swapToken;
+        return (
+            <Trans>
+                Available:{' '}
+                {Number(balance ?? 0)
+                    .toFixed(4)
+                    .replace(/\.?0+$/, '')}{' '}
+                {symbol}
+            </Trans>
+        );
     })();
 
     const pickPercentage = (rate: number) => {

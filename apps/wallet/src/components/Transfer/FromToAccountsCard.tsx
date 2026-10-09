@@ -6,7 +6,7 @@ import { memo, type ReactNode } from 'react';
 import { AccountSelectorCard } from '#/components/AccountSelectorCard.js';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import type { TransferFromToken } from '#/hooks/useTransferFlow.js';
+import type { TransferFromToken } from '#/hooks/transfer/accounts/types.js';
 
 interface Props {
     from: PortfolioAccount;

@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import {
+    isEnabledTransferAccount,
     isTransferAccount,
     isValidTransferPair,
     swapTransferPair,
@@ -31,8 +33,30 @@ describe('isTransferAccount', () => {
     });
 });
 
+function setPerpsEnabled(enabled: boolean) {
+    vi.spyOn(getTransferAccountDescriptor('perps'), 'isEnabled').mockReturnValue(enabled);
+}
+
+afterEach(() => {
+    vi.restoreAllMocks();
+});
+
+describe('isEnabledTransferAccount', () => {
+    it('rejects unknown accounts and Perps while its flag is off', () => {
+        setPerpsEnabled(true);
+        expect(isEnabledTransferAccount('perps')).toBe(true);
+        setPerpsEnabled(false);
+        expect(isEnabledTransferAccount('perps')).toBe(false);
+        expect(isEnabledTransferAccount('tokens')).toBe(true);
+        expect(isEnabledTransferAccount('predictions')).toBe(true);
+        expect(isEnabledTransferAccount('solana')).toBe(false);
+        expect(isEnabledTransferAccount(undefined)).toBe(false);
+    });
+});
+
 describe('isValidTransferPair', () => {
     it('accepts all six legs', () => {
+        setPerpsEnabled(true);
         expect(isValidTransferPair('tokens', 'predictions')).toBe(true);
         expect(isValidTransferPair('tokens', 'perps')).toBe(true);
         expect(isValidTransferPair('predictions', 'tokens')).toBe(true);
@@ -45,6 +69,13 @@ describe('isValidTransferPair', () => {
         expect(isValidTransferPair('tokens', 'tokens')).toBe(false);
         expect(isValidTransferPair('tokens', undefined)).toBe(false);
         expect(isValidTransferPair(null, 'perps')).toBe(false);
+    });
+
+    it('rejects a Perps side while the Perps flag is off', () => {
+        setPerpsEnabled(false);
+        expect(isValidTransferPair('tokens', 'perps')).toBe(false);
+        expect(isValidTransferPair('perps', 'tokens')).toBe(false);
+        expect(isValidTransferPair('tokens', 'predictions')).toBe(true);
     });
 });
 

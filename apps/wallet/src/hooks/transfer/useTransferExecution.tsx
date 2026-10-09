@@ -1,195 +1,87 @@
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
-import type { Address } from 'viem';
 
-import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
-import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
-import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
-import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
-import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
-import { useDepositToHyperliquid } from '#/hooks/perps/useDepositToHyperliquid.js';
-import { usePerpsWithdraw } from '#/hooks/perps/usePerpsWithdraw.js';
-import {
-    type PolymarketWithdrawTarget,
-    usePolymarketWithdrawToWallet,
-} from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
-import type { SwapToken } from '#/providers/swap/types.js';
-import type { PerpsWithdrawStatus } from '#/providers/types/Firefly.js';
+import { closeSnackbar, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { isCompositeTransferLeg, isTransferLeg } from '#/helpers/transfer/accounts/registry.js';
+import { runTransferLegs } from '#/helpers/transfer/runTransferLegs.js';
+import type { TransferExecutionContext } from '#/hooks/transfer/accounts/types.js';
+import { useTransferAccountLegs } from '#/hooks/transfer/useTransferAccounts.js';
 import { store } from '#/store/index.js';
 import { transferTokenAtom } from '#/store/transfer/transferSettings.js';
 
-export interface TransferExecutionContext {
-    pair: TransferPair;
-    /**
-     * Amount as typed: token units for tokens-account legs (token-amount input
-     * mode), USD for predictions/perps legs.
-     */
-    amount: string;
-    /** Token the tokens account spends; unused by predictions/perps legs. */
-    fromToken: SwapToken | null;
-    /** Whitelist target the predictions account withdraws; unused otherwise. */
-    polymarketTarget: PolymarketWithdrawTarget | null;
-    proxyAddress?: Address;
-}
+export type { TransferExecutionContext } from '#/hooks/transfer/accounts/types.js';
 
 const TOAST_ID = 'unified-transfer';
 const SUCCESS_PATH = '/';
 
 /**
- * Executes one leg of the FW-8185 transfer matrix. Single-account legs map onto
- * the existing fund hooks; the two composite legs (Predictions↔Perps) run
- * withdraw → deposit sequentially through the user's Arbitrum USDC balance —
- * until the backend ships an orchestrated endpoint, a leg-B failure leaves the
- * funds safely in the embedded wallet and says so.
+ * Executes one leg of the transfer matrix (FW-8185) on the accounts' adapters through
+ * `runTransferLegs`, then maps the outcome to the page's toasts and navigation. Hub legs are settled
+ * by their account (the fund hooks toast); a leg that settles here (a composite, Perps → Tokens)
+ * toasts its completion here and goes home. A leg B failure reassures that the funds sit safely in
+ * the embedded wallet — until the backend ships an orchestrated endpoint.
  */
-export function useTransferExecution({
-    pair,
-    amount,
-    fromToken,
-    polymarketTarget,
-    proxyAddress,
-}: TransferExecutionContext) {
+export function useTransferExecution(context: TransferExecutionContext) {
+    const { pair, amount, fromToken } = context;
     const navigate = useNavigate();
     const [isComposing, setIsComposing] = useState(false);
+    const accounts = useTransferAccountLegs({ ...context, toastId: TOAST_ID, successPath: SUCCESS_PATH });
 
-    const legKey = `${pair.from}>${pair.to}`;
-    const isComposite = legKey === 'predictions>perps' || legKey === 'perps>predictions';
-
-    // Composite legs bridge over Arbitrum USDC, so their second leg always spends it.
-    const depositToken = pair.from === 'tokens' ? fromToken : arbUsdcTokenFallback;
-
-    const addFunds = useAddFunds({
-        depositToken: depositToken ?? undefined,
-        polymarketAddress: proxyAddress,
-        amount,
-        toastId: TOAST_ID,
-        successPath: SUCCESS_PATH,
-    });
-    const depositToHyperliquid = useDepositToHyperliquid({
-        depositToken: depositToken ?? undefined,
-        amount,
-        toastId: TOAST_ID,
-        successPath: SUCCESS_PATH,
-    });
-    const polymarketWithdraw = usePolymarketWithdrawToWallet({
-        targetToken: polymarketTarget,
-        proxyAddress,
-        amount,
-        toastId: TOAST_ID,
-        successPath: SUCCESS_PATH,
-        // Leg A of Predictions→Perps must stay on the page for the deposit leg.
-        navigateOnSuccess: legKey !== 'predictions>perps',
-    });
-    const perpsWithdraw = usePerpsWithdraw();
-
-    const isPending =
-        addFunds.isPending ||
-        depositToHyperliquid.isPending ||
-        polymarketWithdraw.isPending ||
-        perpsWithdraw.isPending ||
-        isComposing;
+    const isPending = Object.values(accounts).some((account) => account.isPending) || isComposing;
 
     const execute = useCallback(() => {
+        const { from, to } = pair;
+        if (to === null || !isTransferLeg(from, to)) return;
+        const isComposite = isCompositeTransferLeg(from, to);
+
         const rememberToken = () => {
-            if (pair.from === 'tokens' && pair.to && fromToken) {
-                store.set(transferTokenAtom(pair.from, pair.to), {
-                    tokenId: fromToken.address,
-                    chainId: fromToken.chainId,
-                });
+            if (from === 'tokens' && fromToken) {
+                store.set(transferTokenAtom(from, to), { tokenId: fromToken.address, chainId: fromToken.chainId });
             }
         };
-        const goHome = () => navigate({ to: SUCCESS_PATH });
 
-        const withdrawPerpsToArbUsdc = () =>
-            perpsWithdraw
-                .mutateAsync({
-                    amount,
-                    destinationChainId: ARBITRUM_CHAIN_ID,
-                    destinationCurrency: ARBITRUM_USDC_ADDRESS,
-                    onDelayed: () => {
-                        enqueueSuccessMessage(<Trans>Your withdrawal is arriving later than usual.</Trans>);
-                        if (!isComposite) goHome();
-                    },
-                })
-                .then((status) => {
-                    if (!isComposite) {
-                        rememberToken();
-                        goHome();
-                    }
-                    return status;
-                });
-
-        switch (legKey) {
-            case 'tokens>predictions':
-                addFunds.mutate(undefined, { onSuccess: rememberToken });
-                return;
-            case 'tokens>perps':
-                depositToHyperliquid.mutate(undefined, { onSuccess: rememberToken });
-                return;
-            case 'predictions>tokens':
-                polymarketWithdraw.mutate();
-                return;
-            case 'perps>tokens':
-                void withdrawPerpsToArbUsdc().catch((error: unknown) => {
-                    closeSnackbar(TOAST_ID);
-                    const { message: userHint, details } = getUserFacingErrorMessage(error);
-                    enqueueErrorMessage(<Trans>Withdrawal failed.</Trans>, { description: userHint || details });
-                });
-                return;
-            case 'predictions>perps':
-            case 'perps>predictions': {
-                setIsComposing(true);
-                // Both arms settle to the perps-withdraw status shape (null for the
-                // Polymarket arm) so a `delayed` bridge can stop the chain early.
-                const legA: () => Promise<PerpsWithdrawStatus | null> =
-                    legKey === 'predictions>perps'
-                        ? async () => {
-                              await polymarketWithdraw.mutateAsync();
-                              return null;
-                          }
-                        : withdrawPerpsToArbUsdc;
-                void legA()
-                    .then((status): Promise<unknown> | null => {
-                        // A delayed bridge cannot fund leg B yet — stop here; the funds
-                        // are on their way to the embedded wallet.
-                        if (status?.status === 'delayed') return null;
-                        closeSnackbar(TOAST_ID);
-                        return legKey === 'predictions>perps'
-                            ? depositToHyperliquid.mutateAsync()
-                            : addFunds.mutateAsync();
-                    })
-                    .then((result) => {
-                        if (result === null) return;
-                        enqueueSuccessMessage(<Trans>Transfer completed.</Trans>);
-                        goHome();
-                    })
-                    .catch(() => {
-                        // The failed hook already toasted its own error; reassure that
-                        // leg A's funds sit safely in the embedded wallet.
+        if (isComposite) setIsComposing(true);
+        void runTransferLegs({
+            fromId: from,
+            toId: to,
+            from: accounts[from],
+            to: accounts[to],
+            amount,
+            fromToken,
+            onHubDepositSuccess: rememberToken,
+            onLegADelivered: () => closeSnackbar(TOAST_ID),
+        })
+            .then((outcome) => {
+                switch (outcome.kind) {
+                    case 'done':
+                        if (outcome.leg.status === 'handed-off') return;
+                        // A delayed leg has already toasted "arriving later".
+                        if (outcome.leg.status === 'success') {
+                            enqueueSuccessMessage(<Trans>Transfer completed.</Trans>);
+                        }
+                        navigate({ to: SUCCESS_PATH });
+                        return;
+                    case 'stopped-after-a':
+                        // A delayed bridge cannot fund leg B; the funds are on their way to the Tokens account.
+                        navigate({ to: SUCCESS_PATH });
+                        return;
+                    case 'b-failed':
+                        // The failed hook already toasted its own error.
                         enqueueSuccessMessage(<Trans>Your funds are safe in your Firefly Token account.</Trans>, {
                             toastId: TOAST_ID,
                         });
-                    })
-                    .finally(() => setIsComposing(false));
-                return;
-            }
-            default:
-                return;
-        }
-    }, [
-        addFunds,
-        amount,
-        depositToHyperliquid,
-        fromToken,
-        isComposite,
-        legKey,
-        navigate,
-        perpsWithdraw,
-        polymarketWithdraw,
-        pair.from,
-        pair.to,
-    ]);
+                        return;
+                    case 'a-failed':
+                    // No money moved; leg A has already reported its own failure.
+                    case 'failed':
+                        return;
+                }
+            })
+            .finally(() => {
+                if (isComposite) setIsComposing(false);
+            });
+    }, [accounts, amount, fromToken, navigate, pair]);
 
     return { execute, isPending, toastId: TOAST_ID };
 }

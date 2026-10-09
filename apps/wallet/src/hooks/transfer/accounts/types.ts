@@ -1,0 +1,70 @@
+import type { Address } from 'viem';
+
+import type { FeeValue } from '#/components/FeeRow.js';
+import type { RememberedTransferToken } from '#/helpers/transfer/defaultToken.js';
+import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
+import type { PolymarketWithdrawTarget } from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+
+/** Token view shared by all the from-accounts. */
+export interface TransferFromToken {
+    key: string;
+    symbol: string;
+    name?: string;
+    logoUrl?: string;
+    chainId: number;
+    /** Tokens-account legs execute with this. */
+    swapToken?: SwapToken;
+    /** Predictions-account legs withdraw this whitelisted token. */
+    polymarketTarget?: PolymarketWithdrawTarget;
+}
+
+/** What one account contributes to the Transfer form; the From fields are read only for the From side. */
+export interface TransferAccountView {
+    token: TransferFromToken | null;
+    isTokenLoading: boolean;
+    isAvailableLoading: boolean;
+    availableUsd: number | null;
+    fee: FeeValue;
+    /** The current pair cannot run because of this account, on either side (geoblock, missing token). */
+    routeUnavailable: boolean;
+    /** Opens the token picker; only the Tokens account has one. */
+    pickToken?: () => void;
+    /**
+     * The From token as `/transfer` search params, carried when only the To side changes (FW-8230):
+     * only the Tokens account re-resolves its default per pair, so only it sets them.
+     */
+    tokenSearch?: { address?: string; chainId?: number };
+}
+
+export interface TransferViewContext {
+    pair: TransferPair;
+    /** The token picked in `/swap/select-token`, echoed back in the search params. */
+    picked: { address?: string; chainId?: number };
+    /** The last token transferred on this pair. */
+    rememberedToken: RememberedTransferToken | null | undefined;
+    /** The typed amount, debounced for the fee previews. */
+    debouncedAmount: string;
+    proxyAddress?: Address;
+}
+
+export interface TransferExecutionContext {
+    pair: TransferPair;
+    /**
+     * Amount as typed: token units for tokens-account legs (token-amount input
+     * mode), USD for predictions/perps legs.
+     */
+    amount: string;
+    /** Token the tokens account spends; unused by predictions/perps legs. */
+    fromToken: SwapToken | null;
+    /** Whitelist target the predictions account withdraws; unused otherwise. */
+    polymarketTarget: PolymarketWithdrawTarget | null;
+    proxyAddress?: Address;
+}
+
+export interface TransferLegsContext extends TransferExecutionContext {
+    /** The transfer's toast; the fund hooks update and close it. */
+    toastId: string;
+    /** Where a finished transfer lands. */
+    successPath: '/';
+}

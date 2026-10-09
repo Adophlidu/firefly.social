@@ -1,0 +1,56 @@
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import { useAtomValue } from 'jotai';
+import type { Address } from 'viem';
+
+import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
+import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
+import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
+import type { TransferAccountView, TransferLegsContext, TransferViewContext } from '#/hooks/transfer/accounts/types.js';
+import { usePerpsTransferLegs, usePerpsTransferView } from '#/hooks/transfer/accounts/usePerpsTransferAccount.js';
+import {
+    usePredictionsTransferLegs,
+    usePredictionsTransferView,
+} from '#/hooks/transfer/accounts/usePredictionsTransferAccount.js';
+import { useTokensTransferView } from '#/hooks/transfer/accounts/useTokensTransferAccount.js';
+import { transferTokenAtom } from '#/store/transfer/transferSettings.js';
+
+/** The hub has no primitives of its own: every leg runs on the other account's. */
+const TOKENS_TRANSFER_LEGS: TransferAccountLegs = { isPending: false };
+
+/**
+ * The form side of every Transfer account. The hooks are called one by one (a `.map()` over hooks
+ * breaks the rules of hooks); `satisfies` fails until a new account is wired in here.
+ */
+export function useTransferAccountViews({
+    pair,
+    picked,
+    amount,
+    proxyAddress,
+}: {
+    pair: TransferPair;
+    picked: TransferViewContext['picked'];
+    amount: string;
+    proxyAddress?: Address;
+}): Record<PortfolioAccount, TransferAccountView> {
+    const context: TransferViewContext = {
+        pair,
+        picked,
+        rememberedToken: useAtomValue(transferTokenAtom(pair.from, pair.to)),
+        debouncedAmount: useDebouncedValue(amount, 300),
+        proxyAddress,
+    };
+    return {
+        tokens: useTokensTransferView(context),
+        predictions: usePredictionsTransferView(context),
+        perps: usePerpsTransferView(context),
+    } satisfies Record<PortfolioAccount, TransferAccountView>;
+}
+
+/** The execution side of every Transfer account; mounted on every render, like the fund hooks were. */
+export function useTransferAccountLegs(context: TransferLegsContext): Record<PortfolioAccount, TransferAccountLegs> {
+    return {
+        tokens: TOKENS_TRANSFER_LEGS,
+        predictions: usePredictionsTransferLegs(context),
+        perps: usePerpsTransferLegs(context),
+    } satisfies Record<PortfolioAccount, TransferAccountLegs>;
+}
