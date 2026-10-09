@@ -27,8 +27,8 @@
         "@hono/zod-validator": "^0.7.6",
         "@noble/ed25519": "^1.7.5",
         "@noble/hashes": "^1.7.2",
-        "hono": "^4.13.12",
-        "viem": "^2.48.11",
+        "hono": "^4.13.13",
+        "viem": "^2.56.9",
         "zod": "^4.0.17"
     },
     "devDependencies": {

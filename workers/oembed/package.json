@@ -25,7 +25,7 @@
         "@dimensiondev/workers-shared": "workspace:*",
         "@dimensiondev/workers-sizeof": "workspace:*",
         "@hono/zod-validator": "^0.7.6",
-        "hono": "^4.13.12",
+        "hono": "^4.13.13",
         "zod": "^4.0.17"
     },
     "devDependencies": {
