@@ -35,8 +35,8 @@
         "production": "https://the-international-2026.firefly.social/dota-iframe"
     },
     "/about": {
-        "staging": "https://firefly-social-about.vercel.app/about",
-        "canary": "https://firefly-social-about.vercel.app/about",
+        "staging": "https://firefly-social-about-git-main-dimension-dev.vercel.app/about",
+        "canary": "https://firefly-social-about-git-main-dimension-dev.vercel.app/about",
         "production": "https://firefly-social-about.vercel.app/about"
     },
     "/sitemap": {
