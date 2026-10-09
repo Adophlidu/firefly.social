@@ -20,6 +20,13 @@ const EXTRA_SOURCES = IS_DEVELOPMENT
 const CSP_REPORT_PATH = '/api/beacon/csp';
 const CSP_REPORT_GROUP = 'csp-endpoint';
 
+// apps/ui assetPrefix (cross-origin /_next chunks when /ui is rewritten onto firefly.social)
+const UI_CATALOG_ORIGINS = [
+    'https://firefly-social-ui.firefly.social',
+    'https://firefly-social-ui-staging.firefly.social',
+    'https://firefly-social-ui-canary.firefly.social',
+];
+
 /**
  * Builds CSP policy.
  * This matches the CSP_SETTINGS from next.config.ts
@@ -115,6 +122,7 @@ function buildCSP(): string {
         IS_DEVELOPMENT ? "'unsafe-eval' 'unsafe-inline'" : null,
         'www.googletagmanager.com',
         'static.cloudflareinsights.com',
+        ...UI_CATALOG_ORIGINS,
         ...EXTRA_SOURCES,
     ].filter(Boolean) as string[];
 
@@ -130,6 +138,7 @@ function buildCSP(): string {
         'coin-images.coingecko.com',
         'imagedelivery.net',
         'warpcast.com',
+        ...UI_CATALOG_ORIGINS,
         ...EXTRA_SOURCES,
     ];
 
@@ -141,6 +150,7 @@ function buildCSP(): string {
         'coin-images.coingecko.com',
         'media.firefly.land',
         'warpcast.com',
+        ...UI_CATALOG_ORIGINS,
         ...EXTRA_SOURCES,
     ];
 

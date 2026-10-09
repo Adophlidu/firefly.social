@@ -2,8 +2,6 @@
 
 import { execSync } from 'child_process';
 import { createRequire } from 'module';
-
-import { withMicrofrontends } from '@vercel/microfrontends/next/config';
 import type { NextConfig } from 'next';
 
 import { headersConfig } from './.next-config/headers.config';
@@ -138,4 +136,4 @@ const config: NextConfig = {
     },
 };
 
-export default withMicrofrontends(config);
+export default config;
