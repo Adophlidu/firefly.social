@@ -1120,9 +1120,6 @@ msgstr "{head} ほか全 {total} 件のウォレット"
 msgid "Post has been deleted"
 msgstr "投稿は削除されました"
 
-msgid "Dismiss suggestions"
-msgstr "提案を閉じる"
-
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 と Compound の比較"
 

@@ -1120,9 +1120,6 @@ msgstr "{head} 等 {total} 个钱包"
 msgid "Post has been deleted"
 msgstr "帖子已被删除"
 
-msgid "Dismiss suggestions"
-msgstr "关闭建议"
-
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 对比 Compound"
 

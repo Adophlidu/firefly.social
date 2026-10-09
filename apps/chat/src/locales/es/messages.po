@@ -1131,9 +1131,6 @@ msgstr "{head} entre {total} wallets"
 msgid "Post has been deleted"
 msgstr "La publicación ha sido eliminada"
 
-msgid "Dismiss suggestions"
-msgstr "Descartar sugerencias"
-
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
 

@@ -2,12 +2,11 @@
 
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronLeftIcon, ChevronRightIcon, LightBulbIcon, XMarkIcon } from '@heroicons/react/20/solid';
+import { ChevronLeftIcon, ChevronRightIcon, LightBulbIcon } from '@heroicons/react/20/solid';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { useStarterPrompts } from '#/hooks/useStarterPrompts.js';
-import { getStarterPromptsDismissed, setStarterPromptsDismissed } from '#/lib/starterPromptsPreference.js';
 
 const controlClassName =
     'flex size-6 items-center justify-center rounded-full text-second transition hover:bg-lightBg hover:text-main disabled:pointer-events-none disabled:opacity-30';
@@ -24,23 +23,16 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
     const { t } = useLingui();
     const headingId = useId();
     const scrollerRef = useRef<HTMLDivElement>(null);
-    // Dismissed until mounted: the flag lives in localStorage, which SSR cannot read.
-    const [dismissed, setDismissed] = useState(true);
     const [canScrollPrev, setCanScrollPrev] = useState(false);
     const [canScrollNext, setCanScrollNext] = useState(false);
-    const prompts = useStarterPrompts(!dismissed);
-    const loading = !dismissed && prompts === null;
-    const visible = !dismissed && !!prompts?.length;
+    const prompts = useStarterPrompts();
+    const visible = !!prompts?.length;
 
     const updateScrollState = useCallback(() => {
         const element = scrollerRef.current;
         if (!element) return;
         setCanScrollPrev(element.scrollLeft > 1);
         setCanScrollNext(element.scrollLeft + element.clientWidth < element.scrollWidth - 1);
-    }, []);
-
-    useEffect(() => {
-        setDismissed(getStarterPromptsDismissed());
     }, []);
 
     useEffect(() => {
@@ -59,12 +51,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
         element.scrollBy({ left: direction * element.clientWidth, behavior: 'smooth' });
     };
 
-    const handleDismiss = () => {
-        setStarterPromptsDismissed();
-        setDismissed(true);
-    };
-
-    if (loading) return <StarterPromptsSkeleton className={className} />;
+    if (prompts === null) return <StarterPromptsSkeleton className={className} />;
     if (!visible) return null;
 
     return (
@@ -101,16 +88,6 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                             onClick={() => scrollPage(1)}
                         >
                             <ChevronRightIcon className="size-3.5" aria-hidden />
-                        </button>
-                    </Tooltip>
-                    <Tooltip content={t`Dismiss suggestions`} placement="top">
-                        <button
-                            type="button"
-                            aria-label={t`Dismiss suggestions`}
-                            className={controlClassName}
-                            onClick={handleDismiss}
-                        >
-                            <XMarkIcon className="size-3.5" aria-hidden />
                         </button>
                     </Tooltip>
                 </div>

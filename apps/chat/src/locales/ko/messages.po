@@ -1120,9 +1120,6 @@ msgstr "{head} 외 지갑 {total}개"
 msgid "Post has been deleted"
 msgstr "게시물이 삭제되었습니다"
 
-msgid "Dismiss suggestions"
-msgstr "제안 닫기"
-
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
 
