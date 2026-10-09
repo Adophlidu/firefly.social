@@ -3,6 +3,7 @@
 import HypeliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { formatPerpsPnl } from '@dimensiondev/perps-core/utils';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -19,7 +20,8 @@ interface HyperliquidProfileCardProps {
  * unrealized PnL. Reads directly from Hyperliquid's public endpoints via
  * {@link useHyperliquidProfileAccount}, so it needs no auth or
  * PerpsClientProvider. Values match the perps account page in apps/wallet;
- * see that hook for the computation.
+ * see that hook for the computation. Display trims trailing zeros so the
+ * digits match the sibling Polymarket card on the same page (FW-8238).
  *
  * Only renders for wallets that actually have Hyperliquid activity
  * (account value > 0 or at least one open position); returns null otherwise
@@ -50,14 +52,18 @@ export const HyperliquidProfileCard = memo<HyperliquidProfileCardProps>(function
                     <div className="text-xs text-second">
                         <Trans>Portfolio</Trans>
                     </div>
-                    <div className="text-sm font-semibold text-main">{formatPerpsAccountBalance(accountValue)}</div>
+                    <div className="text-sm font-semibold text-main">
+                        {removeTrailingZeros(formatPerpsAccountBalance(accountValue))}
+                    </div>
                 </div>
                 <div className="flex h-9 flex-1 shrink-0 flex-col items-end justify-between gap-1">
                     <div className="text-xs text-second">
                         <Trans>Unrealized PnL</Trans>
                     </div>
                     <div className={unrealizedPnl.isNegative() ? 'text-danger' : 'text-success'}>
-                        <span className="text-sm font-semibold">{formatPerpsPnl(unrealizedPnl)}</span>
+                        <span className="text-sm font-semibold">
+                            {removeTrailingZeros(formatPerpsPnl(unrealizedPnl))}
+                        </span>
                     </div>
                 </div>
             </div>
