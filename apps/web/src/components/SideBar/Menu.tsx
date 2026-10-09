@@ -134,6 +134,8 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                 match: () => isRoutePathname(pathname, PageRoute.Events),
                             },
                             {
+                                // settingsHref changes after mount; a stable key avoids remounting the row.
+                                key: 'settings',
                                 href: settingsHref,
                                 name: <Trans>Settings</Trans>,
                                 iconName: 'settings' as const,
@@ -153,7 +155,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                     className={classNames('flex w-full rounded-lg text-main outline-none', {
                                         'pointer-events-none': isReserved,
                                     })}
-                                    key={item.href}
+                                    key={item.key ?? item.href}
                                     aria-disabled={isReserved || undefined}
                                     data-session-only={isReserved ? '' : undefined}
                                     onClick={() => {
