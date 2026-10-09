@@ -13,7 +13,7 @@ Firefly (firefly.social) lets one **Firefly account** act on several social netw
 | AI chat                      | `apps/chat`   | `/chat-iframe` on `/chat`                                                                             | `eve` agent backend (`NEXT_PUBLIC_EVE_HOST`)           |
 | Design catalog               | `apps/ui`     | `/ui`                                                                                                 | none                                                   |
 
-The rewrites that map those paths to the deployed apps per tier are in `apps/web/.next-config/rewrite.config.json`; the same file lists other externally hosted paths (`/prophet-iframe`, `/world-cup-iframe`, `/perp-kline-chart`, `/onramp`, `/about`, ...). Native mobile apps (iOS/Android) load web pages in a WebView and talk to them through `@dimensiondev/native-bridge`; the web app also supports "app scan login" (log in on desktop by scanning a QR with the phone app, `apps/web/src/services/loginWithAppScan.ts`).
+`/ui` is routed by the Vercel microfrontends group defined in `apps/web/microfrontends.json`. The rewrites that map the other paths to the deployed apps per tier are in `apps/web/.next-config/rewrite.config.json`; the same file lists other externally hosted paths (`/prophet-iframe`, `/world-cup-iframe`, `/perp-kline-chart`, `/onramp`, `/about`, ...). Native mobile apps (iOS/Android) load web pages in a WebView and talk to them through `@dimensiondev/native-bridge`; the web app also supports "app scan login" (log in on desktop by scanning a QR with the phone app, `apps/web/src/services/loginWithAppScan.ts`).
 
 ## 2. Sources
 

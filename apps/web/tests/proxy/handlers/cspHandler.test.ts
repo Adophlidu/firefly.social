@@ -23,17 +23,6 @@ describe('CSP handler', () => {
         expect(policy).toContain("worker-src 'self' blob:");
     });
 
-    test('allows Firefly UI catalog origins for rewritten /ui assets', () => {
-        const response = handleCSP(new NextRequest('https://firefly.social/ui'), () => NextResponse.next());
-        const policy =
-            response?.headers.get('Content-Security-Policy') ??
-            response?.headers.get('Content-Security-Policy-Report-Only');
-
-        expect(policy).toContain('https://firefly-social-ui.firefly.social');
-        expect(policy).toContain('https://firefly-social-ui-staging.firefly.social');
-        expect(policy).toContain('https://firefly-social-ui-canary.firefly.social');
-    });
-
     test('allows YouTube embed origins for article iframes', () => {
         const response = handleCSP(new NextRequest('https://firefly.social/article/nuq9lqfv4g3d'), () =>
             NextResponse.next(),

@@ -1,0 +1,23 @@
+{
+    "$schema": "https://openapi.vercel.sh/microfrontends.json",
+    "applications": {
+        "firefly-social": {
+            "packageName": "@dimensiondev/firefly-web",
+            "development": {
+                "local": 3000,
+                "fallback": "staging.firefly.social"
+            }
+        },
+        "firefly-social-ui": {
+            "packageName": "@dimensiondev/firefly-ui",
+            "development": {
+                "local": 3004
+            },
+            "routing": [
+                {
+                    "paths": ["/ui", "/ui/:path*"]
+                }
+            ]
+        }
+    }
+}
