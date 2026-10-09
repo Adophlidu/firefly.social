@@ -55,7 +55,6 @@ overrides:
     qs: '>=6.16.0 <7.0.0'
     react: 19.2.8
     react-dom: 19.2.8
-    react-use: 17.6.1
     serialize-javascript: '>=7.0.3'
     sha.js: 2.4.12
     sharp: '>=0.35.4 <0.36.0'
@@ -94,7 +93,6 @@ patchedDependencies:
     '@lexical/react@0.18.0': patches/@lexical__react@0.18.0.patch
     '@tippyjs/react@4.2.6': patches/@tippyjs__react@4.2.6.patch
     eslint-plugin-tailwindcss@3.18.2: patches/eslint-plugin-tailwindcss@3.18.2.patch
-    react-use@17.6.1: patches/react-use@17.6.1.patch
     twitter-text@3.1.0: patches/twitter-text@3.1.0.patch
     urlcat@3.1.0: patches/urlcat@3.1.0.patch
     '@bprogress/react@1.2.7': patches/@bprogress__react@1.2.7.patch
