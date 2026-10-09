@@ -143,6 +143,9 @@ msgstr "Failed to create predict wallet. {message}"
 msgid "Sell / Short"
 msgstr "Sell / Short"
 
+msgid "This domain could not be resolved"
+msgstr "This domain could not be resolved"
+
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {Success} fail {Failed} other {Failed}}"

@@ -266,10 +266,16 @@ function Form() {
     // Direct ENS entry in the To field (FW-8237): a fully typed domain resolves
     // through the ENS worker and becomes the picked recipient — the field swaps
     // to the address and the overlay shows it with the domain as the secondary
-    // line, the same result as picking the name from the search page.
+    // line, the same result as picking the name from the search page. A domain
+    // the lookup cannot resolve is reported as such, not as an invalid address.
     const debouncedTo = useDebouncedValue(to ?? '', 500);
+    const [unresolvedDomain, setUnresolvedDomain] = useState<string | null>(null);
     useEffect(() => {
-        if (networkType !== NetworkType.Ethereum || !isValidDomainEthereum(debouncedTo)) return;
+        if (networkType !== NetworkType.Ethereum || !isValidDomainEthereum(debouncedTo)) {
+            // A failure must not outlive the text it failed on.
+            setUnresolvedDomain(null);
+            return;
+        }
         const domain = debouncedTo;
         const controller = new AbortController();
         fireflyWorkerEndpoint
@@ -277,14 +283,12 @@ function Form() {
             .then((address) => {
                 // The user may have kept typing (or pasted an address) while the
                 // debounce lagged — only apply the lookup to the text it resolved.
-                if (
-                    controller.signal.aborted ||
-                    getValues('to') !== domain ||
-                    !address ||
-                    !isValidAddressEthereum(address) ||
-                    isZeroAddressEthereum(address)
-                )
+                if (controller.signal.aborted || getValues('to') !== domain) return;
+                if (!address || !isValidAddressEthereum(address) || isZeroAddressEthereum(address)) {
+                    setUnresolvedDomain(domain);
                     return;
+                }
+                setUnresolvedDomain(null);
                 setValue('to', address, { shouldValidate: true });
                 setValue('recipient', {
                     address,
@@ -294,7 +298,8 @@ function Form() {
                 });
             })
             .catch(() => {
-                // Unresolvable or unreachable: leave the text; validation reports it.
+                // Unresolvable or unreachable: leave the text; the button explains.
+                if (!controller.signal.aborted && getValues('to') === domain) setUnresolvedDomain(domain);
             });
         return () => {
             controller.abort();
@@ -616,7 +621,13 @@ function Form() {
                     disabled={!sendSupported || !!validatedResult?.error || isValidating || !to || !amount || !token}
                 >
                     <span className="text-medium">
-                        {!sendSupported ? <Trans>Coming soon</Trans> : (validatedResult?.error ?? <Trans>Send</Trans>)}
+                        {!sendSupported ? (
+                            <Trans>Coming soon</Trans>
+                        ) : unresolvedDomain === to ? (
+                            <Trans>This domain could not be resolved</Trans>
+                        ) : (
+                            (validatedResult?.error ?? <Trans>Send</Trans>)
+                        )}
                     </span>
                 </ActionButton>
             </div>

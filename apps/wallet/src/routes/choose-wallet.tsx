@@ -63,12 +63,24 @@ const walletLogoUrl = (logoId: string) =>
  * only when the extension actually injects into this frame; its id may be the
  * rdns, the wallet name or an explorer UUID depending on who registered it.
  */
+function isPhantomConnector(id: string | undefined, name?: string | null) {
+    return /phantom/i.test(`${id ?? ''} ${name ?? ''}`);
+}
+
 function findPhantomSolanaConnector() {
     return (
         CoreConnectorController.state.allConnectors.find(
-            (connector) => connector.chain === 'solana' && /phantom/i.test(`${connector.id} ${connector.name ?? ''}`),
+            (connector) => connector.chain === 'solana' && isPhantomConnector(connector.id, connector.name),
         ) ?? null
     );
+}
+
+/** A stored Solana connection counts as Phantom's however its connector was registered. */
+function isPhantomSolanaConnection(connection: { connectorId?: string }) {
+    const connector = connection.connectorId
+        ? CoreConnectorController.getConnectorById(connection.connectorId)
+        : undefined;
+    return isPhantomConnector(connection.connectorId, connector?.name);
 }
 
 const WalletOptionRow = memo(function WalletOptionRow({
@@ -179,7 +191,7 @@ function ChooseWalletPage() {
                 const phantomAlreadyConnected = CoreConnectionControllerUtil.getConnectionsData(
                     'solana',
                 ).connections.some(
-                    (connection) => connection.connectorId === connector.id && connection.accounts.length > 0,
+                    (connection) => isPhantomSolanaConnection(connection) && connection.accounts.length > 0,
                 );
                 await CoreConnectionController.connectExternal(connector, 'solana');
                 // Wait for a Phantom account to land (see waitForNewSolanaAccount);

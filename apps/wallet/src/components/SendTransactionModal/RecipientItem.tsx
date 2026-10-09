@@ -15,6 +15,12 @@ export interface RecipientItemProps extends Pick<HTMLProps<'div'>, 'className'> 
     address: string;
     avatar?: string;
     ens?: string;
+    /**
+     * Address the `ens` name resolved to in the search index — kept through the
+     * dedup merge so the wallet pick can verify the name still matches the
+     * chosen wallet (FW-8236). Data-only; never rendered.
+     */
+    ensAddress?: string;
     sources?: SocialSource[];
     source?: SocialSource;
     handle?: string;
@@ -42,6 +48,7 @@ export function RecipientItem({
     address,
     avatar,
     ens,
+    ensAddress,
     sources,
     source,
     handle,

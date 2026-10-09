@@ -143,6 +143,9 @@ msgstr "建立預測錢包失敗。{message}"
 msgid "Sell / Short"
 msgstr "賣出 / 做空"
 
+msgid "This domain could not be resolved"
+msgstr "無法解析該域名"
+
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {成功} fail {失敗} other {失敗}}"

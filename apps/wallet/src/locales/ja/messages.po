@@ -143,6 +143,9 @@ msgstr "予測ウォレットの作成に失敗しました。{message}"
 msgid "Sell / Short"
 msgstr "売り / ショート"
 
+msgid "This domain could not be resolved"
+msgstr "このドメインは解決できませんでした"
+
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {成功} fail {失敗} other {失敗}}"

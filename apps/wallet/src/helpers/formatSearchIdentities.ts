@@ -142,10 +142,17 @@ export function formatSearchIdentities(identities: SearchProfileListItem[], netw
                 result.push(item);
             } else {
                 const existing = result[existingIndex];
+                // A social row merged with an ENS row keeps the name (FW-8236)
+                // plus the address that name resolved to, so the wallet pick
+                // can verify the name still matches the chosen wallet.
                 if (item.source && !existing.source) {
-                    result[existingIndex] = { ...item, ens: existing.ens || item.ens };
+                    result[existingIndex] = {
+                        ...item,
+                        ens: existing.ens || item.ens,
+                        ...(existing.ens ? { ensAddress: existing.address } : {}),
+                    };
                 } else if (item.ens && !existing.ens) {
-                    result[existingIndex] = { ...existing, ens: item.ens };
+                    result[existingIndex] = { ...existing, ens: item.ens, ensAddress: item.address };
                 }
             }
         }

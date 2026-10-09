@@ -12,7 +12,7 @@ function hasENS(wallet: WalletProfile): boolean {
     return !!(wallet.primary_ens || wallet.ens?.length);
 }
 
-function isRiskWallet(wallet: WalletProfile): boolean {
+export function isRiskWallet(wallet: WalletProfile): boolean {
     return wallet.blocked === true || wallet.hacked === true;
 }
 

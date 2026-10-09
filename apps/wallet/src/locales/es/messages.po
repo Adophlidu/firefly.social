@@ -143,6 +143,9 @@ msgstr "No se pudo crear la billetera de predicciones. {message}"
 msgid "Sell / Short"
 msgstr "Vender / Short"
 
+msgid "This domain could not be resolved"
+msgstr "No se pudo resolver este dominio"
+
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {Exitoso} fail {Fallido} other {Fallido}}"

@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest';
 
 import { hasChainWalletProfile } from '#/helpers/send/hasChainWallet.js';
 
-function walletProfile(blockchain: NetworkType): WalletProfile {
+function walletProfile(blockchain: NetworkType, overrides?: Partial<WalletProfile>): WalletProfile {
     return {
         address: '0x0000000000000000000000000000000000000001',
         blockchain,
         is_connected: false,
         verifiedSources: [],
+        ...overrides,
     };
 }
 
@@ -49,5 +50,32 @@ describe('hasChainWalletProfile', () => {
 
     it('misses when no wallet profile is present at all', () => {
         expect(hasChainWalletProfile([fireflySocial()], NetworkType.Solana)).toBe(false);
+    });
+
+    it('misses when the only wallet on the network is risk-flagged, as the sheet drops it', () => {
+        expect(
+            hasChainWalletProfile(
+                [fireflyWallet(walletProfile(NetworkType.Solana, { blocked: true }))],
+                NetworkType.Solana,
+            ),
+        ).toBe(false);
+        expect(
+            hasChainWalletProfile(
+                [fireflyWallet(walletProfile(NetworkType.Solana, { hacked: true }))],
+                NetworkType.Solana,
+            ),
+        ).toBe(false);
+    });
+
+    it('still sees a healthy wallet when another wallet of the network is risk-flagged', () => {
+        expect(
+            hasChainWalletProfile(
+                [
+                    fireflyWallet(walletProfile(NetworkType.Solana, { hacked: true })),
+                    fireflyWallet(walletProfile(NetworkType.Solana)),
+                ],
+                NetworkType.Solana,
+            ),
+        ).toBe(true);
     });
 });

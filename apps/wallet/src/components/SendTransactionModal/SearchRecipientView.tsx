@@ -36,6 +36,7 @@ import { formatSearchIdentities } from '#/helpers/formatSearchIdentities.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { SelectWalletRow } from '#/helpers/send/buildSelectWalletRows.js';
 import { hasChainWalletProfile } from '#/helpers/send/hasChainWallet.js';
+import { mergeWalletPickRecipient } from '#/helpers/send/mergeWalletPickRecipient.js';
 import { summarizeRecipientPreflight } from '#/helpers/send/recipientRowVisibility.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { filterRecipientsByNetwork, useRecentRecipients } from '#/hooks/useRecentRecipients.js';
@@ -136,15 +137,7 @@ export function SearchRecipientView() {
             target_social_handle: social.handle ?? undefined,
             target_wallet_address: row.address,
         });
-        setValue('recipient', {
-            ...social,
-            address: row.address,
-            // The keyword's name-service name survives the merge when the
-            // chosen wallet carries none (FW-8236).
-            ens: row.ens ?? social.ens,
-            avatar: row.ens ? row.avatar : social.avatar,
-            ...(picker.addressPrimary ? { addressPrimary: true } : {}),
-        });
+        setValue('recipient', mergeWalletPickRecipient(social, row, picker.addressPrimary));
         setValue('to', row.address, { shouldValidate: true });
         setWalletPicker(null);
         router.navigate({
