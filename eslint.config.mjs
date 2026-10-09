@@ -46,6 +46,8 @@ export default defineConfig([
         'packages/design/**',
         'apps/**/src/polyfills',
         'apps/**/src/locales/**',
+        // Panda CSS codegen output (apps/about `pnpm codegen`).
+        'apps/about/src/styled-system/**',
         'packages/**/src/locales/**',
         'apps/**/.next-config/**',
         'apps/**/.vercel-config/**',
@@ -364,6 +366,61 @@ export default defineConfig([
             // v3 tailwind.config.cjs every other app uses. eslint-plugin-tailwindcss 3.18.2
             // still calls tailwindcss/resolveConfig internally regardless of settings, and
             // that export doesn't exist in v4, so it throws for any file these rules touch.
+            'tailwindcss/no-custom-classname': 'off',
+            'tailwindcss/enforces-shorthand': 'off',
+            'tailwindcss/enforces-negative-arbitrary-values': 'off',
+            'tailwindcss/migration-from-tailwind-2': 'off',
+            'tailwindcss/no-contradicting-classname': 'off',
+            'tailwindcss/no-unnecessary-arbitrary-value': 'off',
+
+            ...nextPlugin.configs['core-web-vitals'].rules,
+        },
+    },
+    {
+        files: ['apps/about/**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+        plugins: {
+            ...sharedEslintPlugins,
+            '@next/next': nextPlugin,
+            'use-client-newline': useClientNewline,
+        },
+
+        languageOptions: {
+            parser: tsParser,
+            ecmaVersion: 'latest',
+            sourceType: 'script',
+
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+                warnOnUnsupportedTypeScriptVersion: false,
+            },
+        },
+        settings: {
+            next: {
+                rootDir: 'apps/*',
+            },
+            'import/resolver': {
+                typescript: {
+                    alwaysTryTypes: true,
+                    project: './apps/about/tsconfig.eslint.json',
+                },
+                node: true,
+            },
+            ...sharedReactTailwindSettings,
+        },
+        rules: {
+            ...sharedEslintRulesWithoutRelativePaths,
+            'use-client-newline/require-newline-after-use-client': 'warn',
+
+            'no-relative-import-paths/no-relative-import-paths': [
+                'warn',
+                {
+                    prefix: '#',
+                    rootDir: 'apps/about/src',
+                },
+            ],
+
+            // This app is styled with Panda CSS, not Tailwind.
             'tailwindcss/no-custom-classname': 'off',
             'tailwindcss/enforces-shorthand': 'off',
             'tailwindcss/enforces-negative-arbitrary-values': 'off',

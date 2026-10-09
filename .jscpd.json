@@ -13,6 +13,7 @@
         "**/src/locales/**",
         "**/*.d.ts",
         "**/routeTree.gen.ts",
+        "**/src/styled-system/**",
         "**/tests/**",
         "**/test/**",
         "**/e2e/**"

@@ -23,7 +23,9 @@
         // Generated: TanStack Router route tree, Lingui catalogs, ambient declarations.
         "**/routeTree.gen.ts",
         "**/src/locales/**",
-        "**/*.d.ts"
+        "**/*.d.ts",
+        // Generated: Panda CSS codegen output (apps/about `pnpm codegen`).
+        "apps/about/src/styled-system/**"
     ],
     "ignoreBinaries": ["wrangler"],
     "workspaces": {

@@ -1,0 +1,475 @@
+@layer reset, base, tokens, recipes, utilities;
+
+/* The design leaves the document line-height at the browser default keyword
+   `normal` (~1.2). Park UI's reset sets it to 1.5 inside @layer reset, and
+   Panda's `lineHeights.normal` token is also 1.5 — so this must be the literal
+   keyword, declared unlayered so it beats every @layer on the html/body element.
+   Children with no explicit line-height inherit `normal`; the few elements that
+   set one (h1, lead paragraph, store CTA, feed caption) keep it, since a value
+   applied directly to an element always beats an inherited one. */
+html,
+body {
+    line-height: normal;
+    /* Mobile Safari: fill the dynamic viewport and paint overscroll areas dark. */
+    min-height: 100%;
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+}
+
+/* Always reserve the scrollbar gutter so pages that scroll (home) and pages that
+   fit exactly in the viewport (/claim) keep the same content width. Without this,
+   the missing scrollbar on a non-scrolling page widens the viewport by ~15px,
+   which shifts the `clamp(24px, 5vw, 72px)` page padding and nudges the logo. */
+html {
+    background-color: #08050f;
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+}
+
+body {
+    background-color: #08050f;
+}
+
+::selection {
+    color: #fff;
+    background: var(--colors-accent-pink);
+}
+
+img {
+    user-select: none;
+}
+
+:root {
+    --scroll-y: 0;
+}
+
+/* Landing: product-led interactions and quiet, modern surfaces. */
+.landing-hero {
+    position: relative;
+    min-height: 960px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 80% 40%, #27213f 0, transparent 49%), #0c0b12;
+}
+.landing-body {
+    max-width: 1440px;
+    margin: auto;
+    padding: 38px 72px 124px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+.landing-copy h1 {
+    font-size: clamp(52px, 5.1vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -4px;
+    font-weight: 500;
+    margin: 28px 0;
+}
+/* Keep "Everything app" on one line; font clamps below so it still fits on narrow phones. */
+.landing-title-keep {
+    white-space: nowrap;
+}
+.landing-copy em {
+    font-style: normal;
+    color: #b8a6ff;
+    /* Keep "Web3 natives" together; "Everything app" may wrap on narrow screens. */
+    white-space: nowrap;
+}
+.landing-copy > p {
+    color: #a6a2b3;
+    font-size: 17px;
+    line-height: 1.8;
+}
+.landing-stores {
+    display: flex;
+    gap: 12px;
+    margin-top: 34px;
+}
+.landing-also {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #85808f;
+}
+.landing-also a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.experience {
+    position: relative;
+    min-width: 0;
+}
+.phone-stage {
+    isolation: isolate;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+.modern-phone {
+    z-index: 0;
+    isolation: isolate;
+    width: 344px;
+    height: 712px;
+    flex-shrink: 0;
+    position: relative;
+    border-radius: 48px;
+    padding: 7px;
+    background: linear-gradient(130deg, #77747e, #29272f 25%, #514b60 70%, #25232c);
+    box-shadow:
+        0 32px 80px #0009,
+        0 0 0 1px #ffffff25;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.phone-app {
+    border-radius: 41px;
+    background: #08090a;
+}
+.phone-island {
+    position: absolute;
+    width: 94px;
+    height: 24px;
+    background: #000;
+    border-radius: 99px;
+    top: 17px;
+    left: calc(50% - 47px);
+    z-index: 60;
+    pointer-events: none;
+}
+.orbit-card {
+    position: absolute;
+    z-index: 3;
+    padding: 18px;
+    text-align: left;
+    border-radius: 18px;
+    border: 1px solid #ffffff1c;
+    background: #24212df2;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 38px #0004;
+    transition:
+        transform 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s;
+}
+.orbit-card:hover {
+    transform: translateY(-5px);
+    border-color: #b8a6ff88;
+}
+/* Marks the card whose flow is currently playing in the phone frame. */
+.orbit-card--active {
+    border-color: #b8a6ff8c;
+    animation: orbit-active-glow 2.4s ease-in-out infinite;
+}
+.orbit-card--active .orbit-label {
+    color: #d9cfff;
+}
+.orbit-card--active .orbit-label::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    border-radius: 50%;
+    background: #b8a6ff;
+    box-shadow: 0 0 6px 1px #b8a6ffaa;
+    animation: orbit-active-dot 1.6s ease-in-out infinite;
+}
+@keyframes orbit-active-glow {
+    0%,
+    100% {
+        box-shadow:
+            0 16px 38px #0004,
+            0 0 0 1px #b8a6ff3d,
+            0 0 22px 1px #b8a6ff26;
+    }
+    50% {
+        box-shadow:
+            0 16px 38px #0004,
+            0 0 0 1px #b8a6ff70,
+            0 0 30px 5px #b8a6ff4d;
+    }
+}
+@keyframes orbit-active-dot {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .orbit-card--active {
+        animation: none;
+        box-shadow:
+            0 16px 38px #0004,
+            0 0 0 1px #b8a6ff70,
+            0 0 26px 3px #b8a6ff40;
+    }
+    .orbit-card--active .orbit-label::before {
+        animation: none;
+    }
+}
+.orbit-market {
+    width: 222px;
+    top: 124px;
+    left: -62px;
+    transform: rotate(-5deg);
+}
+.orbit-label {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 1.4px;
+    color: #aaa0bc;
+    margin-bottom: 10px;
+}
+.orbit-card strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+}
+.orbit-market > div {
+    display: flex;
+    gap: 6px;
+    margin: 16px 0 12px;
+}
+.orbit-market > div > span {
+    background: #8beaab13;
+    color: #95deb9;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    flex: 1;
+}
+.orbit-market > div > span + span {
+    background: #f39cb313;
+    color: #e9a5ba;
+}
+.orbit-market b {
+    float: right;
+}
+.orbit-card small {
+    font-size: 10px;
+    color: #a9a0b6;
+}
+.orbit-social {
+    width: 230px;
+    right: -45px;
+    bottom: 124px;
+    transform: rotate(5deg);
+}
+.orbit-people {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+.orbit-people > span {
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    background: #8beaab26;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+.orbit-trend-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+.orbit-trend-arrow {
+    offset-path: path('M2 17 L8.5 10.5 L13.5 15.5 L22 7');
+    offset-distance: 100%;
+    offset-rotate: 0deg;
+}
+.orbit-social:hover .orbit-trend-line {
+    animation: orbit-trend-draw 0.5s ease both;
+}
+.orbit-social:hover .orbit-trend-arrow {
+    animation: orbit-trend-move 0.5s ease both;
+}
+@keyframes orbit-trend-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+@keyframes orbit-trend-move {
+    from {
+        offset-distance: 0%;
+    }
+    to {
+        offset-distance: 100%;
+    }
+}
+button {
+    cursor: pointer;
+}
+button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible {
+    outline: 2px solid #b8a6ff;
+    outline-offset: 3px;
+}
+.phone-app .social-post {
+    border-bottom: 1px solid #24272a;
+    padding: 14px 2px;
+}
+/* Retriggered by remounting with a new `key` each time the like count ticks
+   up, so the heart pops again on every increment (see SharedPost.tsx). */
+@keyframes heart-pop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.35);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.heart-pulse {
+    display: inline-flex;
+    animation: heart-pop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.phone-primary {
+    background: #b9a8ff;
+    color: #181321;
+    padding: 13px 18px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 16px;
+}
+.phone-secondary {
+    color: #aeb5bd;
+    font-size: 13px;
+    margin-top: 16px;
+    padding: 8px;
+}
+.share-card {
+    border: 1px solid #33323b;
+    border-radius: 18px;
+    background: linear-gradient(140deg, #272232, #11191a);
+    padding: 22px;
+    margin: 18px 0;
+    color: #eef1f4;
+}
+.share-card small {
+    display: block;
+    color: #a49cac;
+    font-size: 11px;
+}
+.share-card strong {
+    display: block;
+    font-size: 30px;
+    color: #7bdfb0;
+    margin: 16px 0;
+    font-variant-numeric: tabular-nums;
+}
+.share-card p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+.phone-app textarea {
+    background: #141619;
+    border: 1px solid #33353a;
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px;
+    color: #eff0f1;
+    resize: none;
+    font-size: 14px;
+    line-height: 1.5;
+}
+@media (max-width: 1190px) {
+    .landing-body {
+        padding-left: 40px;
+        padding-right: 40px;
+        gap: 30px;
+    }
+    .orbit-market {
+        left: -20px;
+        width: 190px;
+        top: 160px;
+    }
+    .orbit-social {
+        right: -12px;
+        width: 196px;
+        bottom: 100px;
+    }
+}
+@media (max-width: 1000px) {
+    .orbit-card {
+        display: none;
+    }
+    .landing-copy h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+}
+@media (max-width: 780px) {
+    .landing-body {
+        grid-template-columns: 1fr;
+        padding: 36px 24px 130px;
+        gap: 48px;
+    }
+    .landing-copy {
+        text-align: center;
+    }
+    .landing-copy h1 {
+        font-size: clamp(36px, 11vw, 50px);
+        letter-spacing: -0.05em;
+    }
+    .landing-copy > p {
+        font-size: 15px;
+    }
+    .modern-phone {
+        width: 344px;
+        max-width: 100%;
+    }
+    .experience {
+        max-width: 440px;
+        width: 100%;
+        margin: auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+@media (min-width: 781px) and (max-width: 919px) {
+    .landing-body {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    .landing-copy {
+        text-align: center;
+    }
+    .experience {
+        max-width: 440px;
+        margin: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 919px) {
+    .landing-stores {
+        justify-content: center;
+    }
+}

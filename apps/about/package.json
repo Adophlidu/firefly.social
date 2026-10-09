@@ -1,0 +1,35 @@
+{
+    "name": "@dimensiondev/firefly-about",
+    "imports": {
+        "#/*": "./src/*"
+    },
+    "type": "module",
+    "version": "8.7.2",
+    "private": true,
+    "scripts": {
+        "codegen": "panda codegen && node -e \"require('fs').writeFileSync('src/styled-system/package.json', '{}\\n')\"",
+        "dev": "pnpm run codegen && next dev --turbo -p 3005",
+        "build": "pnpm run codegen && next build",
+        "start": "next start -p 3005",
+        "lint": "eslint --cache --cache-location .eslintcache .",
+        "lint:fix": "eslint --fix --cache --cache-location .eslintcache .",
+        "typecheck": "pnpm run codegen && pnpm dlx --package typescript@7 tsc --build --pretty",
+        "clean": "rm -rf .next .turbo src/styled-system"
+    },
+    "dependencies": {
+        "@vercel/analytics": "^2",
+        "@vercel/speed-insights": "^2",
+        "next": "16.3.7",
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
+    },
+    "devDependencies": {
+        "@masknet/config": "^0.2.1",
+        "@pandacss/dev": "1.12.1",
+        "@park-ui/panda-preset": "0.38.1",
+        "@types/node": "22.19.21",
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.4",
+        "typescript": "npm:@typescript/typescript6@^6.0.0"
+    }
+}

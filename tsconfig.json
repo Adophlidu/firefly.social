@@ -1,6 +1,7 @@
 {
     "files": [],
     "references": [
+        { "path": "./apps/about" },
         { "path": "./apps/chat" },
         { "path": "./apps/dm" },
         { "path": "./apps/hotpot" },
