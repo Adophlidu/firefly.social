@@ -7,7 +7,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { OTPExceededMaximumLimit } from '#/constants/error.js';
+import { DisposableEmailError, OTPExceededMaximumLimit } from '#/constants/error.js';
 import { EMAIL_REGEX } from '#/constants/regexp.js';
 import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { generateEmailOTP } from '#/providers/firefly/auth/generateEmailOTP.js';
@@ -44,6 +44,10 @@ export function SendPasscodeButton({ email, disabled }: Props) {
             if (error instanceof OTPExceededMaximumLimit) {
                 enqueueWarningMessage(
                     <Trans>You have exceeded the maximum number of attempts. Please try again later.</Trans>,
+                );
+            } else if (error instanceof DisposableEmailError) {
+                enqueueWarningMessage(
+                    <Trans>Disposable email addresses are not supported. Please use a different email address.</Trans>,
                 );
             } else {
                 enqueueMessageFromError(error, <Trans>Failed to send.</Trans>);

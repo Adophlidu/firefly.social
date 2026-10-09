@@ -4588,6 +4588,9 @@ msgstr "Non-sanctioned address."
 msgid "Current Results"
 msgstr "Current Results"
 
+msgid "Disposable email addresses are not supported. Please use a different email address."
+msgstr "Disposable email addresses are not supported. Please use a different email address."
+
 msgid "Solana wallets"
 msgstr "Solana wallets"
 

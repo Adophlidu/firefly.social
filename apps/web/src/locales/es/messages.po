@@ -4589,6 +4589,9 @@ msgstr "Dirección no sancionada."
 msgid "Current Results"
 msgstr "Resultados Actuales"
 
+msgid "Disposable email addresses are not supported. Please use a different email address."
+msgstr "Las direcciones de correo desechables no son compatibles. Utilice otra dirección de correo."
+
 msgid "Solana wallets"
 msgstr "Carteras de Solana"
 

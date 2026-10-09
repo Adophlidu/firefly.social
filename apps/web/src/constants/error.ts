@@ -191,6 +191,14 @@ export class OTPExceededMaximumLimit extends Error {
     }
 }
 
+export class DisposableEmailError extends Error {
+    override name = 'DisposableEmailError';
+
+    constructor(message?: string) {
+        super(message ?? 'Disposable email addresses are not supported.');
+    }
+}
+
 export class LoginEmailError extends Error {
     override name = 'LoginEmailError';
 

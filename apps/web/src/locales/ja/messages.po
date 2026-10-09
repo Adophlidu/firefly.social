@@ -4560,6 +4560,9 @@ msgstr "制裁対象外のアドレスです。"
 msgid "Current Results"
 msgstr "現在の結果"
 
+msgid "Disposable email addresses are not supported. Please use a different email address."
+msgstr "使い捨てメールアドレスはサポートされていません。別のメールアドレスをご利用ください。"
+
 msgid "Solana wallets"
 msgstr "Solana ウォレット"
 

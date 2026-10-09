@@ -4560,6 +4560,9 @@ msgstr "제재 대상이 아닌 주소입니다."
 msgid "Current Results"
 msgstr "현재 결과"
 
+msgid "Disposable email addresses are not supported. Please use a different email address."
+msgstr "일회용 이메일 주소는 지원되지 않습니다. 다른 이메일 주소를 사용해 주세요."
+
 msgid "Solana wallets"
 msgstr "Solana 지갑"
 
