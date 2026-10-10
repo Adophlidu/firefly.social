@@ -3,7 +3,12 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs, SITE_URL } from '@dimensiondev/envs/web';
 import { bom } from '@dimensiondev/utils/bom';
 import { ForbiddenError, NetworkError } from '@dimensiondev/utils/error';
-import { FIREFLY_DEV_KEY_HEADER, isFireflyApiOrigin, readFireflyDevKey } from '@dimensiondev/utils/fireflyDevKey';
+import {
+    FIREFLY_DEV_KEY_HEADER,
+    isFireflyApiOrigin,
+    isFireflyDevKeyOrigin,
+    readFireflyDevKey,
+} from '@dimensiondev/utils/fireflyDevKey';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
@@ -62,7 +67,7 @@ function patchServerHeaders(headers: HeadersInit | undefined, u: URL) {
     // Server-side requests (shared `use cache` entries, prerenders) have no visitor key to
     // forward, so they send the deployment's own; the proxy keeps out visitors without it.
     const devKeyHeaders =
-        isDevKeyGateEnabled() && isFireflyApiOrigin(u) && envs.internal.FIREFLY_DEV_KEY
+        isDevKeyGateEnabled() && isFireflyDevKeyOrigin(u) && envs.internal.FIREFLY_DEV_KEY
             ? { [FIREFLY_DEV_KEY_HEADER]: envs.internal.FIREFLY_DEV_KEY }
             : null;
     // The bypass secret is only meant for our own deployment; sending it to
@@ -82,7 +87,7 @@ function patchServerHeaders(headers: HeadersInit | undefined, u: URL) {
 }
 
 function patchClientHeaders(headers: HeadersInit | undefined, u: URL | null) {
-    if (!u || !isDevKeyGateEnabled() || !isFireflyApiOrigin(u)) return headers;
+    if (!u || !isDevKeyGateEnabled() || !isFireflyDevKeyOrigin(u)) return headers;
     const key = readFireflyDevKey();
     return key ? addHeaders(headers ?? {}, { [FIREFLY_DEV_KEY_HEADER]: key }) : headers;
 }

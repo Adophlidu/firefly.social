@@ -5,6 +5,7 @@ import {
     FIREFLY_DEV_KEY_HEADER,
     installFireflyDevKeyFetch,
     isFireflyApiOrigin,
+    isFireflyDevKeyOrigin,
     readFireflyDevKey,
     saveFireflyDevKey,
 } from '../fireflyDevKey';
@@ -58,6 +59,15 @@ describe('isFireflyApiOrigin', () => {
     });
 });
 
+describe('isFireflyDevKeyOrigin', () => {
+    it('matches only the hosts behind the dev-key check', () => {
+        expect(isFireflyDevKeyOrigin(new URL('https://api-dev.firefly.land/v1/x'))).toBe(true);
+        expect(isFireflyDevKeyOrigin(new URL('https://mask-network-dev.firefly.land/v1/x'))).toBe(false);
+        expect(isFireflyDevKeyOrigin(new URL('https://stamp-dev.firefly.land/avatar'))).toBe(false);
+        expect(isFireflyDevKeyOrigin(new URL('https://api.firefly.land/v1/x'))).toBe(false);
+    });
+});
+
 describe('dev key storage', () => {
     it('saves to sessionStorage and a session cookie, and clears both', () => {
         saveFireflyDevKey('s3cret');
@@ -77,25 +87,28 @@ describe('dev key storage', () => {
 });
 
 describe('installFireflyDevKeyFetch', () => {
-    it('adds the header to Firefly API requests and leaves other hosts alone', async () => {
+    it('adds the header to api-dev requests and leaves other hosts alone', async () => {
         saveFireflyDevKey('s3cret');
         installFireflyDevKeyFetch();
 
         await fetch('https://api-dev.firefly.land/v1/user', { headers: { Authorization: 'Bearer t' } });
         await fetch('https://example.com/a');
+        // Not behind the key check, and its CORS policy would reject the header.
+        await fetch('https://mask-network-dev.firefly.land/v1/calendar');
 
         const [, firstInit] = fetchMock.mock.calls[0];
         const headers = new Headers(firstInit.headers);
         expect(headers.get(FIREFLY_DEV_KEY_HEADER)).toBe('s3cret');
         expect(headers.get('Authorization')).toBe('Bearer t');
         expect(fetchMock.mock.calls[1][1]).toBeUndefined();
+        expect(fetchMock.mock.calls[2][1]).toBeUndefined();
     });
 
     it('keeps the headers of a Request input', async () => {
         saveFireflyDevKey('s3cret');
         installFireflyDevKeyFetch();
 
-        await fetch(new Request('https://api.firefly.land/v1/x', { headers: { 'X-Test': '1' } }));
+        await fetch(new Request('https://api-dev.firefly.land/v1/x', { headers: { 'X-Test': '1' } }));
 
         const headers = new Headers(fetchMock.mock.calls[0][1].headers);
         expect(headers.get('X-Test')).toBe('1');

@@ -2,8 +2,8 @@ import { readCookieValue } from '#/readCookie.js';
 
 /**
  * Debug-mode access key for the Firefly test backend. When an app turns on its
- * `NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE` flag, every request to a Firefly API origin
- * carries the key the user typed in. The key lives in sessionStorage, mirrored
+ * `NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE` flag, every request to the protected test
+ * backend carries the key the user typed in. The key lives in sessionStorage, mirrored
  * into a session cookie so the apps/web proxy can check it on page requests and
  * so a new tab of the same browser session picks it up.
  */
@@ -22,6 +22,17 @@ export const FIREFLY_API_ORIGINS = [
 
 export function isFireflyApiOrigin(url: URL) {
     return FIREFLY_API_ORIGINS.includes(url.origin);
+}
+
+/**
+ * Origins that sit behind the dev-key check. Only these get the header: a custom header makes the
+ * browser send a CORS preflight, and hosts that do not list it in Access-Control-Allow-Headers
+ * (mask-network-dev today) then fail every request. Add a host here once it checks the key.
+ */
+const FIREFLY_DEV_KEY_ORIGINS = ['https://api-dev.firefly.land'];
+
+export function isFireflyDevKeyOrigin(url: URL) {
+    return FIREFLY_DEV_KEY_ORIGINS.includes(url.origin);
 }
 
 // Without a Max-Age the cookie lives for the browser session, like sessionStorage.
@@ -82,7 +93,7 @@ function resolveUrl(input: RequestInfo | URL) {
 }
 
 /**
- * Wraps `globalThis.fetch` so requests to a Firefly API origin carry the key.
+ * Wraps `globalThis.fetch` so requests to a dev-key origin carry the key.
  * Covers code that calls `fetch` directly (shared packages, perps, raw calls)
  * instead of an app's own fetch helper. Browser only; safe to call twice.
  */
@@ -97,7 +108,7 @@ export function installFireflyDevKeyFetch() {
     const originalFetch = globalThis.fetch;
     globalThis.fetch = (input, init) => {
         const url = resolveUrl(input);
-        const key = url && isFireflyApiOrigin(url) ? readFireflyDevKey() : '';
+        const key = url && isFireflyDevKeyOrigin(url) ? readFireflyDevKey() : '';
         if (!key) return originalFetch(input, init);
 
         // `init.headers` replaces the headers of a Request input, so start from whichever wins.

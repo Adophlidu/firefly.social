@@ -119,18 +119,19 @@ describe.each([true, false])('fetch with isServer=%s', (isServer) => {
         expect(bypassHeaders).toEqual([isServer ? 'bypass-secret' : null, null, null]);
     });
 
-    test('sends the dev key to Firefly APIs only, from the server env or the visitor session', async () => {
+    test('sends the dev key to api-dev only, from the server env or the visitor session', async () => {
         envState.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE = 'enabled';
         vi.stubGlobal('sessionStorage', { getItem: () => 'visitor-key', setItem: vi.fn() });
         const expectedFetch = isServer ? patchedFetch : originalFetch;
 
         await fetchJson('https://api-dev.firefly.land/v1/activity/list');
+        await fetchJson('https://mask-network-dev.firefly.land/v1/calendar/crypto_event_list');
         await fetchJson('https://cdn.jsdelivr.net/npm/foo');
 
         const devKeyHeaders = expectedFetch.mock.calls.map(([, init]) =>
             new Headers(init?.headers).get('firefly_dev_key'),
         );
-        expect(devKeyHeaders).toEqual([isServer ? 'server-key' : 'visitor-key', null]);
+        expect(devKeyHeaders).toEqual([isServer ? 'server-key' : 'visitor-key', null, null]);
     });
 
     test('sends no dev key while the gate is off', async () => {
