@@ -1,37 +1,29 @@
 import { web3 } from '@coral-xyz/anchor';
-import InfoIcon from '@dimensiondev/assets/info-outline.svg';
-import SearchIcon from '@dimensiondev/assets/search.svg';
-import WalletIcon from '@dimensiondev/assets/wallet.fill.svg';
+import BetSwitchIcon from '@dimensiondev/assets/bet-exchange.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
-import { NetworkType, Source } from '@dimensiondev/enums';
+import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { useAutoHeightTextarea } from '@dimensiondev/hooks/useAutoHeightTextarea';
-import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { safeUnreachable, unreachable } from '@dimensiondev/utils/unreachable';
 import { resolveWagmiChain } from '@dimensiondev/web3/chains/resolveWagmiChain';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
-import { isGreaterThanOrEqualTo, multipliedBy, plus } from '@dimensiondev/web3/numbers';
+import { isGreaterThanOrEqualTo, multipliedBy, plus, toFixed } from '@dimensiondev/web3/numbers';
 import { formatLamportsToSol } from '@dimensiondev/web3/utils/formatLamportsToSol';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
-import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
-import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
-import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HistoryState, Navigate, useNavigate, useRouter } from '@tanstack/react-router';
-import { omit } from 'lodash-es';
-import { ChevronDown, RefreshCcw } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { RefreshCcw } from 'lucide-react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { type Address, formatEther } from 'viem';
 import { useConnections } from 'wagmi';
@@ -41,56 +33,69 @@ import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { buildSendFlowSteps } from '#/components/Send/SendFlowSteps.js';
 import {
-    isOnlyAddress,
-    isSocialRecipient,
-    RecipientItem,
-    type RecipientItemProps,
-} from '#/components/SendTransactionModal/RecipientItem.js';
-import {
     type FormValues,
     isAccountSendSupported,
     RoutePath,
     useSendStepSearch,
     useSendToken,
 } from '#/components/SendTransactionModal/types.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
-import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { sendChainName } from '#/helpers/send/sendChainName.js';
 import { resolveSendQuickAmount } from '#/helpers/send/sendQuickAmount.js';
 import { resolveSwapEvmSigningWallet } from '#/helpers/swap/resolveSwapSigningWallet.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { convertDepositUsdToTokenAmount } from '#/hooks/deposit/useDepositAmountConversion.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { recordRecentRecipient } from '#/hooks/useRecentRecipients.js';
 import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
 import { EthereumTransfer } from '#/providers/ethereum/Transfer.js';
-import { fireflyWorkerEndpoint } from '#/providers/firefly/worker.js';
 import { SolanaTransfer } from '#/providers/solana/Transfer.js';
 import type { Token, TransferProvider } from '#/providers/types/Transfer.js';
 
-/** 25/50/75/Max quick-amount buttons of the send form (Figma FW-8185). */
+/** 25/50/75/Max quick-amount buttons of the amount page (Figma FW-8185). */
 const QUICK_AMOUNT_RATES = [0.25, 0.5, 0.75, 1] as const;
 
-export function FormView() {
+/** Label-left / value-right fee line of the amount page (Figma 2976:2893). */
+function FeeLine({ label, children }: { label: ReactNode; children: ReactNode }) {
+    return (
+        <div className="flex items-center justify-between gap-2 text-sm">
+            <span className="text-ui-v2-text-tertiary">{label}</span>
+            <span className="font-medium text-ui-v2-text-secondary">{children}</span>
+        </div>
+    );
+}
+
+export function EnterAmountView() {
     const { token } = useSendToken();
     const sendSearch = useSendStepSearch();
     const navigate = useNavigate();
+    const { control } = useFormContext<FormValues>();
+    const to = useWatch({ control, name: 'to' });
 
     if (!token) {
         return <Navigate to={RoutePath.SelectToken} search={sendSearch} />;
     }
 
     return (
-        <div className="box-border flex h-screen flex-col">
-            <NavigationBar onBack={() => navigate({ to: '/', replace: true })}>
-                <Trans>Send</Trans>
+        <div className="flex h-svh w-full flex-col">
+            <NavigationBar
+                onBack={() =>
+                    navigate({
+                        to: RoutePath.SearchRecipients,
+                        search: isValidAddress(to) ? sendSearch : { ...sendSearch, keyword: to || '' },
+                        replace: true,
+                    })
+                }
+            >
+                <Trans>Enter Amount</Trans>
             </NavigationBar>
-            <div className="no-scrollbar min-h-0 overflow-auto p-4 pb-0">
-                <Form />
+            <div className="flex min-h-0 w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
+                <AmountForm />
             </div>
         </div>
     );
@@ -118,9 +123,9 @@ function useFormSteps({
     );
 }
 
-function Form() {
+function AmountForm() {
     const router = useRouter();
-    const { handleSubmit, control, register, setValue, getValues } = useFormContext<FormValues>();
+    const { handleSubmit, control, setValue, getValues } = useFormContext<FormValues>();
     const { account: sendAccount } = useSendToken();
     const sendSearch = useSendStepSearch();
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
@@ -132,11 +137,7 @@ function Form() {
     const watching = useWatch({ control });
     const { to, amount } = watching;
     const token = watching.token as Token;
-    const recipient = watching.recipient as RecipientItemProps | undefined;
-    const showRecipient = recipient && !isOnlyAddress(recipient) && recipient?.address === watching.to;
     const networkType = token?.networkType;
-
-    const [isFocusingAddressInput, setIsFocusingAddressInput] = useState(false);
 
     const hasRecipient = Boolean(to && isValidAddress(to));
     const formSteps = useFormSteps({ token, hasRecipient, recipientAddress: to });
@@ -263,48 +264,45 @@ function Form() {
         retry: 1,
     });
 
-    // Direct ENS entry in the To field (FW-8237): a fully typed domain resolves
-    // through the ENS worker and becomes the picked recipient — the field swaps
-    // to the address and the overlay shows it with the domain as the secondary
-    // line, the same result as picking the name from the search page. A domain
-    // the lookup cannot resolve is reported as such, not as an invalid address.
-    const debouncedTo = useDebouncedValue(to ?? '', 500);
-    const [unresolvedDomain, setUnresolvedDomain] = useState<string | null>(null);
-    useEffect(() => {
-        if (networkType !== NetworkType.Ethereum || !isValidDomainEthereum(debouncedTo)) {
-            // A failure must not outlive the text it failed on.
-            setUnresolvedDomain(null);
-            return;
-        }
-        const domain = debouncedTo;
-        const controller = new AbortController();
-        fireflyWorkerEndpoint
-            .lookup(domain, { signal: controller.signal })
-            .then((address) => {
-                // The user may have kept typing (or pasted an address) while the
-                // debounce lagged — only apply the lookup to the text it resolved.
-                if (controller.signal.aborted || getValues('to') !== domain) return;
-                if (!address || !isValidAddressEthereum(address) || isZeroAddressEthereum(address)) {
-                    setUnresolvedDomain(domain);
-                    return;
-                }
-                setUnresolvedDomain(null);
-                setValue('to', address, { shouldValidate: true });
-                setValue('recipient', {
-                    address,
-                    ens: domain,
-                    avatar: getStampAvatarByProfileId(Source.Wallet, domain),
-                    addressPrimary: true,
-                });
-            })
-            .catch(() => {
-                // Unresolvable or unreachable: leave the text; the button explains.
-                if (!controller.signal.aborted && getValues('to') === domain) setUnresolvedDomain(domain);
-            });
-        return () => {
-            controller.abort();
-        };
-    }, [debouncedTo, networkType, getValues, setValue]);
+    // USD ⇄ token denomination of the input (Figma 2976:2893 ⇄ toggle). The form
+    // value always keeps token units — gas, validation and submit are
+    // denomination-agnostic — while the input shows and takes the selected one.
+    const price = Number(token.price ?? 0);
+    const hasPrice = Number.isFinite(price) && price > 0;
+    const [isUsd, setIsUsd] = useState(false);
+    const [inputValue, setInputValue] = useState(() => getValues('amount') ?? '');
+
+    const tokenToUsdText = useCallback(
+        (tokenAmount: string) => (tokenAmount ? removeTrailingZeros(toFixed(multipliedBy(tokenAmount, price), 2)) : ''),
+        [price],
+    );
+    const usdToTokenText = useCallback(
+        (usdAmount: string) =>
+            usdAmount ? convertDepositUsdToTokenAmount(usdAmount, price, token.decimals, true) : '',
+        [price, token.decimals],
+    );
+
+    const handleAmountChange = (raw: string) => {
+        const normalized = normalizeDecimalInput(raw, {
+            maxDecimals: isUsd ? 2 : token.decimals,
+            min: 0,
+        });
+        setInputValue(normalized);
+        // A USD entry converts rounding down: a send must never exceed the
+        // dollar figure the user typed.
+        setValue('amount', isUsd ? usdToTokenText(normalized) : normalized, { shouldValidate: true });
+    };
+
+    const toggleDenomination = () => {
+        if (!hasPrice) return;
+        const nextIsUsd = !isUsd;
+        // The display is always derived from the form value, never from the
+        // previous display string — a USD round-trip (2 decimals) must not
+        // drift the shown amount away from the one Confirm submits.
+        const tokenAmount = getValues('amount');
+        setInputValue(nextIsUsd ? tokenToUsdText(tokenAmount) : tokenAmount);
+        setIsUsd(nextIsUsd);
+    };
 
     // 25/50/75/Max quick amounts (FW-8185). Max leaves the network cost behind,
     // but only when the sent token itself pays the gas (native EVM/SOL); an
@@ -312,9 +310,11 @@ function Form() {
     const pickQuickAmount = (rate: number) => {
         if (!token) return;
         const gasAmount = isNativeTokenDebank(token) ? (estimatedGas?.amount ?? null) : null;
-        setValue('amount', resolveSendQuickAmount({ rate, availableBalance, decimals: token.decimals, gasAmount }), {
+        const tokenAmount = resolveSendQuickAmount({ rate, availableBalance, decimals: token.decimals, gasAmount });
+        setValue('amount', tokenAmount, {
             shouldValidate: true,
         });
+        setInputValue(isUsd ? tokenToUsdText(tokenAmount) : tokenAmount);
     };
 
     const resolveTransferProvider = useCallback(
@@ -420,177 +420,102 @@ function Form() {
         [evmAddress, solanaAddress, connections, router, networkType, resolveTransferProvider, sendAccount, sendSearch],
     );
 
-    useAutoHeightTextarea(() => document.getElementById('send-transaction-recipient') as HTMLTextAreaElement);
+    // Confirm submits directly (FW-8247): no review page, and a validation that
+    // fails after the last keystroke surfaces here as a toast instead of
+    // disabling the button.
+    const onConfirm = handleSubmit((values) => {
+        if (validatedResult?.error) {
+            enqueueErrorMessage(validatedResult.error);
+            return;
+        }
+        return onSubmit(values);
+    });
+
+    const balance = availableBalance || token.balance || '0';
+    const balanceTokenText = formatTokenItemAmount(balance);
+    const balanceUsd = hasPrice ? formatTokenUSD(multipliedBy(balance, price).toString()) : null;
+    const receiveTokenText = formatTokenItemAmount(amount || '0');
+    const receiveUsd = hasPrice ? formatTokenUSD(multipliedBy(amount || '0', price).toString()) : null;
 
     return (
-        <form
-            className="flex min-h-0 w-full flex-col items-center gap-4 md:rounded-xl"
-            onSubmit={handleSubmit((values) => onSubmit(values))}
-        >
-            <div className="no-scrollbar -mx-px flex min-h-0 w-full grow flex-col gap-3 overflow-y-auto px-px">
-                <div className="-mx-4 px-4 py-1">
-                    <FlowStepper
-                        steps={formSteps}
-                        currentIndex={hasRecipient ? 3 : 2}
-                        onStepClick={(index) => {
-                            if (index <= 1) router.navigate({ to: RoutePath.SelectToken, search: sendSearch });
-                        }}
-                    />
-                </div>
-                <ClickableButton
-                    className="flex w-full items-center justify-between rounded-xl bg-line p-4"
-                    onClick={() => router.navigate({ to: RoutePath.SelectToken })}
-                >
-                    <div className="flex min-w-0 items-center gap-x-4">
-                        <TokenIcon
-                            icon={token.logoUrl}
-                            networkType={networkType}
-                            chainId={token.chainId}
-                            size={36}
-                            symbol={token.symbol}
-                            name={token.name}
-                        />
-                        <div className="flex min-w-0 flex-col space-y-1 text-left text-medium">
-                            <span className="h-[18px] truncate leading-[18px]">{token.name}</span>
-                            <span className="h-3.5 truncate text-[13px] leading-[14px] text-second">
-                                <Trans>
-                                    Balance:{' '}
-                                    {isLoadingAvailableBalance
-                                        ? '...'
-                                        : formatTokenItemAmount(availableBalance || token.balance || '0')}{' '}
-                                    {token.symbol || '-'}
-                                </Trans>
-                            </span>
-                        </div>
-                    </div>
-                    <div className="flex flex-col items-end justify-center">
-                        <ChevronDown width={18} height={18} />
-                    </div>
-                </ClickableButton>
-                <div className="text-sm font-medium">
-                    <Trans>To</Trans>
-                </div>
-                <div className="relative flex w-full rounded-xl bg-line focus-within:bg-primaryBottom focus-within:ring-1 focus-within:ring-highlight">
-                    {showRecipient && recipient ? (
-                        <div
-                            className={classNames(
-                                'pointer-events-none absolute left-0 top-0 flex w-full cursor-text p-4 duration-100',
-                                {
-                                    'opacity-0': isFocusingAddressInput,
-                                },
-                            )}
-                        >
-                            <RecipientItem {...(omit(recipient, 'handle', 'tags') as RecipientItemProps)} />
-                        </div>
-                    ) : null}
-                    <label
-                        htmlFor="send-transaction-recipient"
-                        className={classNames('flex w-full min-w-0 cursor-text items-center p-4 pr-0 duration-100', {
-                            'opacity-0': !!showRecipient && !isFocusingAddressInput,
-                        })}
-                    >
-                        <div className="flex size-9 items-center justify-center rounded-lg border bg-primaryBottom">
-                            <WalletIcon width={24} height={24} className="text-third" />
-                        </div>
-                        <textarea
-                            id="send-transaction-recipient"
-                            {...register('to', {
-                                required: true,
-                                onBlur() {
-                                    setIsFocusingAddressInput(false);
-                                },
-                            })}
-                            onFocus={() => setIsFocusingAddressInput(true)}
-                            className="no-scrollbar max-h-9 min-h-[18px] flex-1 resize-none border-none bg-transparent p-0 pl-3 text-medium font-medium leading-[18px] text-main placeholder:text-second focus:!shadow-none focus:!outline-none focus:!ring-transparent"
-                            autoComplete="off"
-                            autoCorrect="off"
-                            spellCheck="false"
-                            placeholder={t`Enter or search for a recipient wallet`}
-                        />
-                    </label>
-                    <ClickableButton
-                        onClick={() =>
-                            router.navigate({
-                                to: RoutePath.SearchRecipients,
-                                search: isValidAddress(to)
-                                    ? sendSearch
-                                    : {
-                                          ...sendSearch,
-                                          keyword: to || '',
-                                      },
-                            })
+        <form className="flex min-h-0 w-full flex-1 flex-col" onSubmit={onConfirm}>
+            <div className="-mx-4 shrink-0 px-4 py-1">
+                <FlowStepper
+                    steps={formSteps}
+                    currentIndex={3}
+                    onStepClick={(index) => {
+                        switch (index) {
+                            case 0:
+                                router.navigate({ to: RoutePath.SelectToken, search: sendSearch });
+                                return;
+                            case 1:
+                                router.navigate({ to: RoutePath.SelectNetwork, search: sendSearch });
+                                return;
+                            case 2:
+                                router.navigate({
+                                    to: RoutePath.SearchRecipients,
+                                    search: isValidAddress(to)
+                                        ? sendSearch
+                                        : {
+                                              ...sendSearch,
+                                              keyword: to || '',
+                                          },
+                                });
+                                return;
                         }
-                        type="button"
-                        className="relative z-10 flex h-full items-center justify-center p-4 pl-0"
-                    >
-                        <span className="flex size-9 items-center justify-center">
-                            <SearchIcon width={18} height={18} />
+                    }}
+                />
+            </div>
+            <div className="no-scrollbar -mx-px flex min-h-0 w-full grow flex-col gap-3 overflow-y-auto px-px">
+                <div className="flex w-full flex-col gap-1.5 rounded-2xl bg-ui-v2-surface-base px-4 pb-4 pt-3">
+                    <div className="flex w-full items-center justify-between">
+                        <span className="text-[15px] font-semibold text-ui-v2-text-primary">
+                            <Trans>Send Amount</Trans>
                         </span>
-                    </ClickableButton>
-                </div>
-                {recipient && isSocialRecipient(recipient) && isSameAddress(recipient.address, to) ? (
-                    <div className="flex items-center space-x-3 rounded-2xl border border-current p-3 text-left text-[13px] font-medium leading-5 text-warn">
-                        <InfoIcon width={24} height={24} className="shrink-0" />
-                        <div>
-                            <Trans>
-                                Wallet addresses linked to social accounts may change or be inaccurate. Always verify
-                                before sending.
-                            </Trans>
-                        </div>
+                        {hasPrice ? (
+                            <ClickableButton
+                                type="button"
+                                aria-label={t`Switch between USD and token amount`}
+                                className="flex size-8 items-center justify-center rounded-full text-ui-v2-text-secondary duration-75 active:scale-95"
+                                onClick={toggleDenomination}
+                            >
+                                <BetSwitchIcon width={16} height={16} />
+                            </ClickableButton>
+                        ) : null}
                     </div>
-                ) : null}
-                <div className="text-sm font-medium">
-                    <Trans>Amount</Trans>
-                </div>
-                <div className="flex w-full flex-col gap-3">
-                    <label
-                        htmlFor="send-transaction-amount"
-                        className="flex cursor-text items-center rounded-xl bg-line p-4 pl-2 duration-100 focus-within:bg-primaryBottom focus-within:ring-1 focus-within:ring-highlight"
-                    >
+                    <label htmlFor="send-amount-input" className="flex w-full cursor-text flex-col items-center py-3">
                         <input
-                            id="send-transaction-amount"
+                            id="send-amount-input"
                             type="text"
-                            {...register('amount', {
-                                required: true,
-                                onChange(e) {
-                                    const normalized = normalizeDecimalInput(e.target.value, {
-                                        maxDecimals: token.decimals,
-                                        min: 0,
-                                    });
-                                    if (normalized !== e.target.value) {
-                                        setValue('amount', normalized, { shouldValidate: true });
-                                    }
-                                },
-                            })}
+                            value={isUsd && inputValue ? `$${inputValue}` : inputValue}
+                            onChange={(e) => handleAmountChange(e.target.value)}
+                            autoFocus
                             autoComplete="off"
                             autoCorrect="off"
-                            spellCheck="false"
+                            spellCheck={false}
                             inputMode="decimal"
-                            className="no-spinner h-9 flex-1 border-none bg-transparent p-0 pl-3 text-medium text-main placeholder:font-normal placeholder:text-second focus:!shadow-none focus:!outline-none focus:!ring-transparent"
-                            placeholder={t`Enter amount`}
+                            className="h-10 w-full border-none bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-ui-v2-text-primary outline-none placeholder:font-bold placeholder:text-ui-v2-text-disabled focus:outline-none focus:ring-0"
+                            placeholder={isUsd ? '$0' : '0'}
                         />
                     </label>
-                    {/* 4 equal pills under the amount card (Figma 2290:6245), mirroring the Transfer footer. */}
-                    <div className="flex items-center justify-between gap-3">
-                        {QUICK_AMOUNT_RATES.map((rate) => (
-                            <ClickableButton
-                                key={rate}
-                                onClick={() => pickQuickAmount(rate)}
-                                loading={isLoadingAvailableBalance}
-                                onlyLoading
-                                type="button"
-                                className="h-11 flex-1 rounded-full bg-line text-medium font-semibold text-highlight duration-75 active:scale-95 active:bg-primaryBottom"
-                            >
-                                {rate === 1 ? <Trans>Max</Trans> : `${rate * 100}%`}
-                            </ClickableButton>
-                        ))}
+                    <div className="min-h-5 text-[13px] leading-5 text-ui-v2-text-tertiary">
+                        {isLoadingAvailableBalance ? (
+                            <span>
+                                <Trans>Available:</Trans> ...
+                            </span>
+                        ) : balanceUsd ? (
+                            <Trans>
+                                Available: {balanceUsd} (Est. {balanceTokenText} {token.symbol})
+                            </Trans>
+                        ) : (
+                            <Trans>
+                                Available: {balanceTokenText} {token.symbol}
+                            </Trans>
+                        )}
                     </div>
                 </div>
-                <div className="flex h-[18px] w-full flex-row justify-between whitespace-nowrap text-sm leading-[18px]">
-                    <div className="font-normal text-second">
-                        <Trans>Network cost</Trans>
-                    </div>
-                    <div className="flex items-center gap-1 font-medium">
+                <div className="flex w-full flex-col gap-2.5 px-1 pb-1">
+                    <FeeLine label={<Trans>Network Fee</Trans>}>
                         {isEstimatingGas ? (
                             <LoadingIcon size={14} />
                         ) : estimatedGas ? (
@@ -600,7 +525,7 @@ function Form() {
                             </>
                         ) : estimateGasError ? (
                             <ClickableButton
-                                className="flex items-center gap-1 text-second"
+                                className="flex items-center gap-1"
                                 onClick={() => refetchEstimateGas()}
                                 type="button"
                             >
@@ -610,24 +535,51 @@ function Form() {
                         ) : (
                             '-'
                         )}
-                    </div>
+                    </FeeLine>
+                    <FeeLine label={<Trans>Service Fee</Trans>}>
+                        <Trans>Free</Trans>
+                    </FeeLine>
+                    <FeeLine label={<Trans>Est. Receive</Trans>}>
+                        {amount ? (
+                            receiveUsd ? (
+                                <Trans>
+                                    {receiveTokenText} {token.symbol} ({receiveUsd})
+                                </Trans>
+                            ) : (
+                                <Trans>
+                                    {receiveTokenText} {token.symbol}
+                                </Trans>
+                            )
+                        ) : (
+                            '-'
+                        )}
+                    </FeeLine>
                 </div>
             </div>
-            <div className="w-full shrink-0">
+            <div className="flex w-full shrink-0 flex-col gap-3 pt-3">
+                {/* 4 equal pills under the fee rows (Figma 2976:2893), mirroring the Transfer footer. */}
+                <div className="flex items-center justify-between gap-3">
+                    {QUICK_AMOUNT_RATES.map((rate) => (
+                        <ClickableButton
+                            key={rate}
+                            onClick={() => pickQuickAmount(rate)}
+                            loading={isLoadingAvailableBalance}
+                            onlyLoading
+                            type="button"
+                            className="h-11 flex-1 rounded-full bg-ui-v2-surface-elevated text-[15px] font-semibold text-ui-v2-text-primary duration-75 active:scale-95"
+                        >
+                            {rate === 1 ? <Trans>Max</Trans> : `${rate * 100}%`}
+                        </ClickableButton>
+                    ))}
+                </div>
                 <ActionButton
                     className="h-10 w-full rounded-lg"
                     type="submit"
                     loading={isSending}
-                    disabled={!sendSupported || !!validatedResult?.error || isValidating || !to || !amount || !token}
+                    disabled={!sendSupported || !to || !amount || !token || isValidating}
                 >
                     <span className="text-medium">
-                        {!sendSupported ? (
-                            <Trans>Coming soon</Trans>
-                        ) : unresolvedDomain === to ? (
-                            <Trans>This domain could not be resolved</Trans>
-                        ) : (
-                            (validatedResult?.error ?? <Trans>Send</Trans>)
-                        )}
+                        {!sendSupported ? <Trans>Coming soon</Trans> : <Trans>Confirm</Trans>}
                     </span>
                 </ActionButton>
             </div>

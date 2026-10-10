@@ -7,7 +7,7 @@ import type { SendDraftToken } from '#/helpers/send/aggregateSendTokens.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
 export enum RoutePath {
-    Form = '/send/form',
+    Amount = '/send/amount',
     SelectToken = '/send/tokens',
     SelectNetwork = '/send/network',
     SearchRecipients = '/send/recipients',

@@ -17,6 +17,7 @@ import {
     useSendToken,
 } from '#/components/SendTransactionModal/types.js';
 import { aggregateSendTokens } from '#/helpers/send/aggregateSendTokens.js';
+import { isValidRecipientAddress } from '#/helpers/send/isValidRecipientAddress.js';
 import { useSendAccountTokens } from '#/hooks/useSendAccountTokens.js';
 
 const sendTokensSearchSchema = z.object({
@@ -62,9 +63,13 @@ function SelectTokenPage() {
         didAutoAdvance.current = true;
         setToken(match);
         setValue('token', match);
-        setValue('to', search.to ?? '', { shouldValidate: true });
+        // A deep-linked recipient of the wrong chain family is dropped, not kept
+        // as an invalid address the user has to notice (FW-8250).
+        setValue('to', isValidRecipientAddress(search.to, match.networkType) ? search.to! : '', {
+            shouldValidate: true,
+        });
         setValue('amount', search.amount ?? '', { shouldValidate: true });
-        router.navigate({ to: RoutePath.Form, search: sendSearch });
+        router.navigate({ to: RoutePath.Amount, search: sendSearch });
     }, [data, isLoading, router, search.amount, search.chain, search.to, search.token, sendSearch, setToken, setValue]);
 
     return (

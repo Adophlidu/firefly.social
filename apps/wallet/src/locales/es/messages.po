@@ -28,6 +28,9 @@ msgstr "Para"
 msgid "Unlimited Amount"
 msgstr "Monto ilimitado"
 
+msgid "Service Fee"
+msgstr "Tarifa de servicio"
+
 msgid "Market order prices cannot be modified."
 msgstr "No se pueden modificar los precios de las órdenes de mercado."
 
@@ -143,8 +146,8 @@ msgstr "No se pudo crear la billetera de predicciones. {message}"
 msgid "Sell / Short"
 msgstr "Vender / Short"
 
-msgid "This domain could not be resolved"
-msgstr "No se pudo resolver este dominio"
+msgid "Free"
+msgstr "Gratis"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -413,6 +416,10 @@ msgstr "Seleccionar billetera"
 msgid "Transfer from Coinbase"
 msgstr "Transferir desde Coinbase"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceTokenText} {0}"
+msgstr "Disponible: {balanceTokenText} {0}"
+
 msgid "Withdrawal submitted."
 msgstr "Retiro enviado."
 
@@ -460,6 +467,10 @@ msgstr "Margen insuficiente"
 
 msgid "with"
 msgstr "con"
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0}"
+msgstr "{receiveTokenText} {0}"
 
 msgid "shares"
 msgstr "acciones"
@@ -514,9 +525,6 @@ msgstr "Acción"
 
 msgid "Fund via Firefly Wallet"
 msgstr "Fondear con Firefly Wallet"
-
-msgid "Network cost"
-msgstr "Costo de red"
 
 msgid "No open positions"
 msgstr "Sin posiciones abiertas"
@@ -707,6 +715,9 @@ msgstr "Resultado"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "Introduce un precio de toma de ganancias o de límite de pérdidas."
 
+msgid "Send Amount"
+msgstr "Importe a enviar"
+
 msgid "Failed to upgrade"
 msgstr "Error al actualizar"
 
@@ -878,6 +889,9 @@ msgstr "Cuenta de tokens"
 msgid "Paste"
 msgstr "Pegar"
 
+msgid "Est. Receive"
+msgstr "Recepción estimada"
+
 msgid "Recipient"
 msgstr "Destinatario"
 
@@ -892,9 +906,6 @@ msgstr "No se puede retirar margen de este mercado."
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "Reemplaza el stop loss actual en {price}"
-
-msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
-msgstr "Las direcciones vinculadas a cuentas sociales pueden cambiar o ser inexactas. Verifique siempre antes de enviar."
 
 msgid "Enter an amount"
 msgstr "Ingrese un monto"
@@ -920,9 +931,6 @@ msgstr "Valor de la orden"
 
 msgid "Bridge"
 msgstr "Puente"
-
-msgid "Enter amount"
-msgstr "Ingresar monto"
 
 msgid "Failed to switch wallet."
 msgstr "No se pudo cambiar de billetera."
@@ -1291,9 +1299,6 @@ msgstr "Cancelando orden..."
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
-msgid "Enter or search for a recipient wallet"
-msgstr "Ingrese o busque una billetera destinataria"
-
 msgid "Instructions"
 msgstr "Instrucciones"
 
@@ -1369,6 +1374,10 @@ msgstr "Retirar"
 msgid "Long"
 msgstr "Long"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceUsd} (Est. {balanceTokenText} {0})"
+msgstr "Disponible: {balanceUsd} (aprox. {balanceTokenText} {0})"
+
 msgid "Transaction failed during execution."
 msgstr "La transacción falló durante la ejecución."
 
@@ -1383,6 +1392,10 @@ msgstr "Autenticación"
 
 msgid "Failed to read clipboard."
 msgstr "No se pudo leer el portapapeles."
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0} ({receiveUsd})"
+msgstr "{receiveTokenText} {0} ({receiveUsd})"
 
 msgid "Sent Failed"
 msgstr "Error al enviar"
@@ -1888,11 +1901,17 @@ msgstr "Expandir gráfico"
 msgid "Post"
 msgstr "Publicar"
 
+msgid "Switch between USD and token amount"
+msgstr "Alternar entre USD y tokens"
+
 msgid "Fiat On-Ramp"
 msgstr "Depósito fiduciario"
 
 msgid "Available:"
 msgstr "Disponible:"
+
+msgid "Enter Amount"
+msgstr "Introducir el importe"
 
 msgid "Function"
 msgstr "Función"
@@ -1971,11 +1990,6 @@ msgstr "Transferir"
 
 msgid "Failed to cancel order"
 msgstr "Error al cancelar la orden"
-
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
-#. placeholder {1}: token.symbol || '-'
-msgid "Balance: {0} {1}"
-msgstr "Saldo: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "Esta dirección de billetera no es válida"

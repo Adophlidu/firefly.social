@@ -34,12 +34,12 @@ export function FailedView() {
     }, []);
 
     if (!errorRef.current) {
-        return <Navigate to={token ? RoutePath.Form : RoutePath.SelectToken} search={sendSearch} />;
+        return <Navigate to={token ? RoutePath.Amount : RoutePath.SelectToken} search={sendSearch} />;
     }
 
     return (
         <div className="flex w-full flex-1 flex-col pb-4">
-            <NavigationBar onBack={() => navigate({ to: RoutePath.Form, search: sendSearch, replace: true })}>
+            <NavigationBar onBack={() => navigate({ to: RoutePath.Amount, search: sendSearch, replace: true })}>
                 <Trans>Transaction failed</Trans>
             </NavigationBar>
             <div className="my-auto flex size-full flex-col justify-between px-4">
@@ -64,7 +64,7 @@ export function FailedView() {
                     </ActionButton>
                     <ActionButton
                         className="h-10 w-full rounded-lg"
-                        onClick={() => navigate({ to: RoutePath.Form, search: sendSearch, replace: true })}
+                        onClick={() => navigate({ to: RoutePath.Amount, search: sendSearch, replace: true })}
                     >
                         <span className="text-medium">
                             <Trans>Try again</Trans>

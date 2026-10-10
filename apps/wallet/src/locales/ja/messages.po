@@ -28,6 +28,9 @@ msgstr "宛先"
 msgid "Unlimited Amount"
 msgstr "無制限"
 
+msgid "Service Fee"
+msgstr "サービス手数料"
+
 msgid "Market order prices cannot be modified."
 msgstr "成行注文の価格は変更できません。"
 
@@ -143,8 +146,8 @@ msgstr "予測ウォレットの作成に失敗しました。{message}"
 msgid "Sell / Short"
 msgstr "売り / ショート"
 
-msgid "This domain could not be resolved"
-msgstr "このドメインは解決できませんでした"
+msgid "Free"
+msgstr "無料"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -413,6 +416,10 @@ msgstr "ウォレットを選択"
 msgid "Transfer from Coinbase"
 msgstr "Coinbase から送金"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceTokenText} {0}"
+msgstr "利用可能：{balanceTokenText} {0}"
+
 msgid "Withdrawal submitted."
 msgstr "出金を送信しました。"
 
@@ -460,6 +467,10 @@ msgstr "証拠金不足"
 
 msgid "with"
 msgstr "で"
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0}"
+msgstr "{receiveTokenText} {0}"
 
 msgid "shares"
 msgstr "口"
@@ -514,9 +525,6 @@ msgstr "操作"
 
 msgid "Fund via Firefly Wallet"
 msgstr "Fireflyウォレットで入金"
-
-msgid "Network cost"
-msgstr "ネットワークコスト"
 
 msgid "No open positions"
 msgstr "保有ポジションはありません"
@@ -707,6 +715,9 @@ msgstr "結果"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "利確または損切り価格を入力してください。"
 
+msgid "Send Amount"
+msgstr "送金額"
+
 msgid "Failed to upgrade"
 msgstr "アップグレードに失敗しました"
 
@@ -877,6 +888,9 @@ msgstr "トークンアカウント"
 msgid "Paste"
 msgstr "貼り付け"
 
+msgid "Est. Receive"
+msgstr "受取予定額"
+
 msgid "Recipient"
 msgstr "受取人"
 
@@ -891,9 +905,6 @@ msgstr "この市場から証拠金を引き出せません。"
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "現在の損切り価格 {price} を置き換えます"
-
-msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
-msgstr "ソーシャルアカウントに紐付けられたウォレットアドレスは変更される場合があります。送金前に必ず確認してください。"
 
 msgid "Enter an amount"
 msgstr "金額を入力"
@@ -919,9 +930,6 @@ msgstr "注文金額"
 
 msgid "Bridge"
 msgstr "ブリッジ"
-
-msgid "Enter amount"
-msgstr "金額を入力"
 
 msgid "Failed to switch wallet."
 msgstr "ウォレットの切り替えに失敗しました。"
@@ -1290,9 +1298,6 @@ msgstr "注文をキャンセル中..."
 msgid "Something went wrong"
 msgstr "エラーが発生しました"
 
-msgid "Enter or search for a recipient wallet"
-msgstr "受取ウォレットを入力または検索"
-
 msgid "Instructions"
 msgstr "インストラクション"
 
@@ -1368,6 +1373,10 @@ msgstr "出金"
 msgid "Long"
 msgstr "ロング"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceUsd} (Est. {balanceTokenText} {0})"
+msgstr "利用可能：{balanceUsd}（推定 {balanceTokenText} {0}）"
+
 msgid "Transaction failed during execution."
 msgstr "実行中にトランザクションが失敗しました。"
 
@@ -1382,6 +1391,10 @@ msgstr "認証"
 
 msgid "Failed to read clipboard."
 msgstr "クリップボードの読み取りに失敗しました。"
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0} ({receiveUsd})"
+msgstr "{receiveTokenText} {0}（{receiveUsd}）"
 
 msgid "Sent Failed"
 msgstr "送信に失敗しました"
@@ -1887,11 +1900,17 @@ msgstr "チャートを展開"
 msgid "Post"
 msgstr "投稿"
 
+msgid "Switch between USD and token amount"
+msgstr "USDとトークン金額を切り替える"
+
 msgid "Fiat On-Ramp"
 msgstr "フィアット入金"
 
 msgid "Available:"
 msgstr "利用可能："
+
+msgid "Enter Amount"
+msgstr "金額を入力"
 
 msgid "Function"
 msgstr "関数"
@@ -1970,11 +1989,6 @@ msgstr "移動"
 
 msgid "Failed to cancel order"
 msgstr "注文のキャンセルに失敗しました"
-
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
-#. placeholder {1}: token.symbol || '-'
-msgid "Balance: {0} {1}"
-msgstr "残高：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "このウォレットアドレスは無効です"

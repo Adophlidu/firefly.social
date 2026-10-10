@@ -46,7 +46,7 @@ function SelectRecipientPage() {
     );
     // Back returns one wizard step: the form while re-editing its recipient,
     // the network picker when the recipient is being chosen for the first time.
-    const backTo = to ? RoutePath.Form : RoutePath.SelectNetwork;
+    const backTo = to ? RoutePath.Amount : RoutePath.SelectNetwork;
 
     if (!token) {
         return <Navigate to={RoutePath.SelectToken} search={sendSearch} />;

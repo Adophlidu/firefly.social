@@ -28,6 +28,9 @@ msgstr "至"
 msgid "Unlimited Amount"
 msgstr "無限額度"
 
+msgid "Service Fee"
+msgstr "服務費"
+
 msgid "Market order prices cannot be modified."
 msgstr "市價單價格無法修改。"
 
@@ -143,8 +146,8 @@ msgstr "建立預測錢包失敗。{message}"
 msgid "Sell / Short"
 msgstr "賣出 / 做空"
 
-msgid "This domain could not be resolved"
-msgstr "無法解析該域名"
+msgid "Free"
+msgstr "免費"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -413,6 +416,10 @@ msgstr "選擇錢包"
 msgid "Transfer from Coinbase"
 msgstr "從 Coinbase 轉帳"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceTokenText} {0}"
+msgstr "可用餘額：{balanceTokenText} {0}"
+
 msgid "Withdrawal submitted."
 msgstr "提現已提交。"
 
@@ -460,6 +467,10 @@ msgstr "保證金不足"
 
 msgid "with"
 msgstr "與"
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0}"
+msgstr "{receiveTokenText} {0}"
 
 msgid "shares"
 msgstr "份"
@@ -514,9 +525,6 @@ msgstr "操作"
 
 msgid "Fund via Firefly Wallet"
 msgstr "透過 Firefly 錢包入金"
-
-msgid "Network cost"
-msgstr "網路成本"
 
 msgid "No open positions"
 msgstr "暫無持倉"
@@ -707,6 +715,9 @@ msgstr "預測結果"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "請輸入止盈或止損價格。"
 
+msgid "Send Amount"
+msgstr "發送金額"
+
 msgid "Failed to upgrade"
 msgstr "升級失敗"
 
@@ -877,6 +888,9 @@ msgstr "代幣帳戶"
 msgid "Paste"
 msgstr "貼上"
 
+msgid "Est. Receive"
+msgstr "預計到帳"
+
 msgid "Recipient"
 msgstr "收款方"
 
@@ -891,9 +905,6 @@ msgstr "無法從該市場移除保證金。"
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "將取代目前止損價 {price}"
-
-msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
-msgstr "綁定到社交帳號的地址可能會變動。發送前請務必仔細核實。"
 
 msgid "Enter an amount"
 msgstr "輸入金額"
@@ -919,9 +930,6 @@ msgstr "委託價值"
 
 msgid "Bridge"
 msgstr "跨鏈橋"
-
-msgid "Enter amount"
-msgstr "輸入金額"
 
 msgid "Failed to switch wallet."
 msgstr "切換錢包失敗。"
@@ -1290,9 +1298,6 @@ msgstr "正在取消訂單..."
 msgid "Something went wrong"
 msgstr "出錯了"
 
-msgid "Enter or search for a recipient wallet"
-msgstr "輸入或搜尋收款錢包"
-
 msgid "Instructions"
 msgstr "指令"
 
@@ -1368,6 +1373,10 @@ msgstr "提現"
 msgid "Long"
 msgstr "做多"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceUsd} (Est. {balanceTokenText} {0})"
+msgstr "可用餘額：{balanceUsd}（預計 {balanceTokenText} {0}）"
+
 msgid "Transaction failed during execution."
 msgstr "交易在執行過程中失敗。"
 
@@ -1382,6 +1391,10 @@ msgstr "身份驗證"
 
 msgid "Failed to read clipboard."
 msgstr "讀取剪貼簿失敗。"
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0} ({receiveUsd})"
+msgstr "{receiveTokenText} {0}（{receiveUsd}）"
 
 msgid "Sent Failed"
 msgstr "發送失敗"
@@ -1887,11 +1900,17 @@ msgstr "展開圖表"
 msgid "Post"
 msgstr "發佈"
 
+msgid "Switch between USD and token amount"
+msgstr "在美元與代幣金額之間切換"
+
 msgid "Fiat On-Ramp"
 msgstr "法幣入金"
 
 msgid "Available:"
 msgstr "可用："
+
+msgid "Enter Amount"
+msgstr "輸入金額"
 
 msgid "Function"
 msgstr "函式"
@@ -1970,11 +1989,6 @@ msgstr "轉帳"
 
 msgid "Failed to cancel order"
 msgstr "取消訂單失敗"
-
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
-#. placeholder {1}: token.symbol || '-'
-msgid "Balance: {0} {1}"
-msgstr "餘額：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "錢包地址無效"

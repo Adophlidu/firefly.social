@@ -15,6 +15,7 @@ import {
     useSendStepSearch,
     useSendToken,
 } from '#/components/SendTransactionModal/types.js';
+import { isValidRecipientAddress } from '#/helpers/send/isValidRecipientAddress.js';
 import { multichainTokenKey } from '#/helpers/send/multichainTokenKeys.js';
 import { useSendAccountTokens } from '#/hooks/useSendAccountTokens.js';
 
@@ -33,7 +34,7 @@ function SelectNetworkPage() {
     const navigate = useNavigate();
     const sendSearch = useSendStepSearch();
     const { account, draft, setToken } = useSendToken();
-    const { setValue } = useFormContext<FormValues>();
+    const { setValue, getValues } = useFormContext<FormValues>();
     const { data, isLoading } = useSendAccountTokens(account);
 
     // The draft carries the symbol picked on Select Token; match its variants by
@@ -70,6 +71,12 @@ function SelectNetworkPage() {
                             setToken(token);
                             setValue('token', token);
                             setValue('amount', '', { shouldValidate: true });
+                            // A recipient picked for another chain family (EVM ⇄ Solana)
+                            // cannot follow the token onto this network (FW-8250).
+                            if (!isValidRecipientAddress(getValues('to'), token.networkType)) {
+                                setValue('to', '', { shouldValidate: true });
+                                setValue('recipient', undefined);
+                            }
                             navigate({ to: RoutePath.SearchRecipients, search: sendSearch });
                         }}
                     />

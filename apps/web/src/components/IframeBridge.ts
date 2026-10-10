@@ -482,6 +482,19 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             const blob = await createPolymarketShareImage(shareParams);
             return { dataUrl: await blobToDataUrl(blob) };
         },
+        [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: async (_, sender) => {
+            // Chrome never prompts for an iframe-initiated clipboard read, so the wallet asks
+            // here, where readText() surfaces the normal permission prompt (FW-8248).
+            if (sender.kind !== 'wallet') throw new Error('READ_CLIPBOARD is for the wallet frame only');
+
+            try {
+                return { text: await navigator.clipboard.readText() };
+            } catch {
+                // Denied or unavailable: answer with null instead of rejecting, so the
+                // wallet can show its own message rather than a bridge error.
+                return { text: null };
+            }
+        },
     };
     return allEvents;
 };

@@ -43,8 +43,8 @@ import { Route as PerpsTokenRouteImport } from './routes/perps.token'
 import { Route as PerpsWithdrawRouteImport } from './routes/perps.withdraw'
 import { Route as SecurityIndexRouteImport } from './routes/security.index'
 import { Route as SendIndexRouteImport } from './routes/send.index'
+import { Route as SendAmountRouteImport } from './routes/send.amount'
 import { Route as SendFailedRouteImport } from './routes/send.failed'
-import { Route as SendFormRouteImport } from './routes/send.form'
 import { Route as SendNetworkRouteImport } from './routes/send.network'
 import { Route as SendRecipientsRouteImport } from './routes/send.recipients'
 import { Route as SendSuccessRouteImport } from './routes/send.success'
@@ -231,14 +231,14 @@ const SendIndexRoute = SendIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SendRoute,
 } as any)
+const SendAmountRoute = SendAmountRouteImport.update({
+  id: '/amount',
+  path: '/amount',
+  getParentRoute: () => SendRoute,
+} as any)
 const SendFailedRoute = SendFailedRouteImport.update({
   id: '/failed',
   path: '/failed',
-  getParentRoute: () => SendRoute,
-} as any)
-const SendFormRoute = SendFormRouteImport.update({
-  id: '/form',
-  path: '/form',
   getParentRoute: () => SendRoute,
 } as any)
 const SendNetworkRoute = SendNetworkRouteImport.update({
@@ -356,8 +356,8 @@ export interface FileRoutesByFullPath {
   '/perps/history': typeof PerpsHistoryRoute
   '/perps/token': typeof PerpsTokenRoute
   '/perps/withdraw': typeof PerpsWithdrawRoute
+  '/send/amount': typeof SendAmountRoute
   '/send/failed': typeof SendFailedRoute
-  '/send/form': typeof SendFormRoute
   '/send/network': typeof SendNetworkRoute
   '/send/recipients': typeof SendRecipientsRoute
   '/send/success': typeof SendSuccessRoute
@@ -402,8 +402,8 @@ export interface FileRoutesByTo {
   '/perps/history': typeof PerpsHistoryRoute
   '/perps/token': typeof PerpsTokenRoute
   '/perps/withdraw': typeof PerpsWithdrawRoute
+  '/send/amount': typeof SendAmountRoute
   '/send/failed': typeof SendFailedRoute
-  '/send/form': typeof SendFormRoute
   '/send/network': typeof SendNetworkRoute
   '/send/recipients': typeof SendRecipientsRoute
   '/send/success': typeof SendSuccessRoute
@@ -457,8 +457,8 @@ export interface FileRoutesById {
   '/perps/history': typeof PerpsHistoryRoute
   '/perps/token': typeof PerpsTokenRoute
   '/perps/withdraw': typeof PerpsWithdrawRoute
+  '/send/amount': typeof SendAmountRoute
   '/send/failed': typeof SendFailedRoute
-  '/send/form': typeof SendFormRoute
   '/send/network': typeof SendNetworkRoute
   '/send/recipients': typeof SendRecipientsRoute
   '/send/success': typeof SendSuccessRoute
@@ -513,8 +513,8 @@ export interface FileRouteTypes {
     | '/perps/history'
     | '/perps/token'
     | '/perps/withdraw'
+    | '/send/amount'
     | '/send/failed'
-    | '/send/form'
     | '/send/network'
     | '/send/recipients'
     | '/send/success'
@@ -559,8 +559,8 @@ export interface FileRouteTypes {
     | '/perps/history'
     | '/perps/token'
     | '/perps/withdraw'
+    | '/send/amount'
     | '/send/failed'
-    | '/send/form'
     | '/send/network'
     | '/send/recipients'
     | '/send/success'
@@ -613,8 +613,8 @@ export interface FileRouteTypes {
     | '/perps/history'
     | '/perps/token'
     | '/perps/withdraw'
+    | '/send/amount'
     | '/send/failed'
-    | '/send/form'
     | '/send/network'
     | '/send/recipients'
     | '/send/success'
@@ -897,18 +897,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SendIndexRouteImport
       parentRoute: typeof SendRoute
     }
+    '/send/amount': {
+      id: '/send/amount'
+      path: '/amount'
+      fullPath: '/send/amount'
+      preLoaderRoute: typeof SendAmountRouteImport
+      parentRoute: typeof SendRoute
+    }
     '/send/failed': {
       id: '/send/failed'
       path: '/failed'
       fullPath: '/send/failed'
       preLoaderRoute: typeof SendFailedRouteImport
-      parentRoute: typeof SendRoute
-    }
-    '/send/form': {
-      id: '/send/form'
-      path: '/form'
-      fullPath: '/send/form'
-      preLoaderRoute: typeof SendFormRouteImport
       parentRoute: typeof SendRoute
     }
     '/send/network': {
@@ -1146,8 +1146,8 @@ const SecurityRouteWithChildren = SecurityRoute._addFileChildren(
 )
 
 interface SendRouteChildren {
+  SendAmountRoute: typeof SendAmountRoute
   SendFailedRoute: typeof SendFailedRoute
-  SendFormRoute: typeof SendFormRoute
   SendNetworkRoute: typeof SendNetworkRoute
   SendRecipientsRoute: typeof SendRecipientsRoute
   SendSuccessRoute: typeof SendSuccessRoute
@@ -1156,8 +1156,8 @@ interface SendRouteChildren {
 }
 
 const SendRouteChildren: SendRouteChildren = {
+  SendAmountRoute: SendAmountRoute,
   SendFailedRoute: SendFailedRoute,
-  SendFormRoute: SendFormRoute,
   SendNetworkRoute: SendNetworkRoute,
   SendRecipientsRoute: SendRecipientsRoute,
   SendSuccessRoute: SendSuccessRoute,

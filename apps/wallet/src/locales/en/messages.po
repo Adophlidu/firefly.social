@@ -28,6 +28,9 @@ msgstr "To"
 msgid "Unlimited Amount"
 msgstr "Unlimited Amount"
 
+msgid "Service Fee"
+msgstr "Service Fee"
+
 msgid "Market order prices cannot be modified."
 msgstr "Market order prices cannot be modified."
 
@@ -143,8 +146,8 @@ msgstr "Failed to create predict wallet. {message}"
 msgid "Sell / Short"
 msgstr "Sell / Short"
 
-msgid "This domain could not be resolved"
-msgstr "This domain could not be resolved"
+msgid "Free"
+msgstr "Free"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -413,6 +416,10 @@ msgstr "Select Wallet"
 msgid "Transfer from Coinbase"
 msgstr "Transfer from Coinbase"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceTokenText} {0}"
+msgstr "Available: {balanceTokenText} {0}"
+
 msgid "Withdrawal submitted."
 msgstr "Withdrawal submitted."
 
@@ -460,6 +467,10 @@ msgstr "Insufficient Margin"
 
 msgid "with"
 msgstr "with"
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0}"
+msgstr "{receiveTokenText} {0}"
 
 msgid "shares"
 msgstr "shares"
@@ -514,9 +525,6 @@ msgstr "Action"
 
 msgid "Fund via Firefly Wallet"
 msgstr "Fund via Firefly Wallet"
-
-msgid "Network cost"
-msgstr "Network cost"
 
 msgid "No open positions"
 msgstr "No open positions"
@@ -707,6 +715,9 @@ msgstr "Outcome"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "Enter a take-profit or stop-loss price."
 
+msgid "Send Amount"
+msgstr "Send Amount"
+
 msgid "Failed to upgrade"
 msgstr "Failed to upgrade"
 
@@ -878,6 +889,9 @@ msgstr "Tokens Account"
 msgid "Paste"
 msgstr "Paste"
 
+msgid "Est. Receive"
+msgstr "Est. Receive"
+
 msgid "Recipient"
 msgstr "Recipient"
 
@@ -892,9 +906,6 @@ msgstr "Margin cannot be removed from this market."
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "Replaces the current stop loss at {price}"
-
-msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
-msgstr "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 
 msgid "Enter an amount"
 msgstr "Enter an amount"
@@ -920,9 +931,6 @@ msgstr "Order Value"
 
 msgid "Bridge"
 msgstr "Bridge"
-
-msgid "Enter amount"
-msgstr "Enter amount"
 
 msgid "Failed to switch wallet."
 msgstr "Failed to switch wallet."
@@ -1291,9 +1299,6 @@ msgstr "Cancelling order..."
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-msgid "Enter or search for a recipient wallet"
-msgstr "Enter or search for a recipient wallet"
-
 msgid "Instructions"
 msgstr "Instructions"
 
@@ -1369,6 +1374,10 @@ msgstr "Withdraw"
 msgid "Long"
 msgstr "Long"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceUsd} (Est. {balanceTokenText} {0})"
+msgstr "Available: {balanceUsd} (Est. {balanceTokenText} {0})"
+
 msgid "Transaction failed during execution."
 msgstr "Transaction failed during execution."
 
@@ -1383,6 +1392,10 @@ msgstr "Authentication"
 
 msgid "Failed to read clipboard."
 msgstr "Failed to read clipboard."
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0} ({receiveUsd})"
+msgstr "{receiveTokenText} {0} ({receiveUsd})"
 
 msgid "Sent Failed"
 msgstr "Sent Failed"
@@ -1888,11 +1901,17 @@ msgstr "Expand chart"
 msgid "Post"
 msgstr "Post"
 
+msgid "Switch between USD and token amount"
+msgstr "Switch between USD and token amount"
+
 msgid "Fiat On-Ramp"
 msgstr "Fiat On-Ramp"
 
 msgid "Available:"
 msgstr "Available:"
+
+msgid "Enter Amount"
+msgstr "Enter Amount"
 
 msgid "Function"
 msgstr "Function"
@@ -1971,11 +1990,6 @@ msgstr "Transfer"
 
 msgid "Failed to cancel order"
 msgstr "Failed to cancel order"
-
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
-#. placeholder {1}: token.symbol || '-'
-msgid "Balance: {0} {1}"
-msgstr "Balance: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "This wallet address is invalid"

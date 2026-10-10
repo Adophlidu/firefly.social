@@ -209,6 +209,12 @@ export enum IframeBridgeMethod {
     FIREFLY_WALLET_CONFETTI = 'firefly_wallet_confetti',
     /** Wallet iframe asks the host to render a Polymarket share image (client-side satori) and return a PNG data URL. */
     FIREFLY_WALLET_GENERATE_SHARE_IMAGE = 'firefly_wallet_generate_share_image',
+    /**
+     * Wallet iframe asks the host to read the clipboard. Chrome never shows the clipboard-read
+     * permission prompt for an iframe-initiated `navigator.clipboard.readText()`, so the wallet
+     * asks the host, whose read goes through the normal prompt (and is silent once granted).
+     */
+    FIREFLY_WALLET_READ_CLIPBOARD = 'firefly_wallet_read_clipboard',
 
     // firefly.social/dm-iframe
     /**
@@ -413,6 +419,7 @@ export interface IframeBridgeRequestArguments {
     [IframeBridgeMethod.FIREFLY_WALLET_GENERATE_SHARE_IMAGE]: {
         params: PolymarketShareBridgeParams;
     };
+    [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: {};
 }
 
 /**
@@ -489,4 +496,9 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.FIREFLY_WALLET_SKIP_WALLET_AUTH]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_CONFETTI]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_GENERATE_SHARE_IMAGE]: { dataUrl: string };
+    /**
+     * The clipboard text, or `null` when the read failed or was denied — an
+     * answerable null rather than a rejection, so the iframe can toast on it.
+     */
+    [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: { text: string | null };
 }

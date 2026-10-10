@@ -34,8 +34,10 @@ import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { formatSearchIdentities } from '#/helpers/formatSearchIdentities.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { readClipboardText } from '#/helpers/readClipboardText.js';
 import type { SelectWalletRow } from '#/helpers/send/buildSelectWalletRows.js';
 import { hasChainWalletProfile } from '#/helpers/send/hasChainWallet.js';
+import { isValidRecipientAddress } from '#/helpers/send/isValidRecipientAddress.js';
 import { mergeWalletPickRecipient } from '#/helpers/send/mergeWalletPickRecipient.js';
 import { summarizeRecipientPreflight } from '#/helpers/send/recipientRowVisibility.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -141,7 +143,7 @@ export function SearchRecipientView() {
         setValue('to', row.address, { shouldValidate: true });
         setWalletPicker(null);
         router.navigate({
-            to: RoutePath.Form,
+            to: RoutePath.Amount,
             search: sendSearch,
             replace: true,
         });
@@ -174,7 +176,7 @@ export function SearchRecipientView() {
                         shouldValidate: true,
                     });
                     router.navigate({
-                        to: RoutePath.Form,
+                        to: RoutePath.Amount,
                         search: sendSearch,
                         replace: true,
                     });
@@ -186,7 +188,7 @@ export function SearchRecipientView() {
                             onSelect={(recent) => {
                                 setValue('to', recent.address, { shouldValidate: true });
                                 setValue('recipient', undefined);
-                                router.navigate({ to: RoutePath.Form, search: sendSearch, replace: true });
+                                router.navigate({ to: RoutePath.Amount, search: sendSearch, replace: true });
                             }}
                         />
                     ) : undefined
@@ -220,16 +222,25 @@ function SearchRecipient({
 
     const isTyping = keyword !== debouncedKeyword;
 
+    // A plain address of the token's network skips the identity pipeline
+    // entirely (FW-8253): the address card renders at once, with no
+    // searchIdentity call, no profileinfo preflights and no handle rows first.
+    const isDirectAddress = isValidRecipientAddress(debouncedKeyword, networkType);
+
     // Always-visible paste affordance (FW-8185): fills the search and lets the
-    // existing debounce drive resolution; denied reads surface a toast.
+    // existing debounce drive resolution; denied reads surface a toast. The read
+    // goes through the host inside the iframe — Chrome never prompts for an
+    // iframe-initiated readText() (FW-8248). Only a failed read (`null`) toasts:
+    // a successful read of an empty clipboard stays silent, like a no-op paste.
     const handlePaste = () => {
-        navigator.clipboard
-            ?.readText()
-            .then((text) => {
-                const trimmed = text.trim();
-                if (trimmed) setKeyword(trimmed);
-            })
-            .catch(() => enqueueErrorMessage(<Trans>Failed to read clipboard.</Trans>));
+        void readClipboardText().then((text) => {
+            if (text === null) {
+                enqueueErrorMessage(<Trans>Failed to read clipboard.</Trans>);
+                return;
+            }
+            const trimmed = text.trim();
+            if (trimmed) setKeyword(trimmed);
+        });
     };
 
     return (
@@ -263,21 +274,48 @@ function SearchRecipient({
                         <LoadingIcon />
                     </div>
                 ) : debouncedKeyword ? (
-                    <ErrorBoundary key={debouncedKeyword} fallback={SearchRecipientQueryErrorFallback}>
-                        <Suspense
-                            fallback={
-                                <div className="flex h-full flex-1 items-center justify-center">
-                                    <LoadingIcon />
-                                </div>
-                            }
-                        >
-                            <RecipientList keyword={debouncedKeyword} networkType={networkType} onClick={onClick} />
-                        </Suspense>
-                    </ErrorBoundary>
+                    isDirectAddress ? (
+                        <DirectRecipientAddressCard address={debouncedKeyword} onClick={onClick} />
+                    ) : (
+                        <ErrorBoundary key={debouncedKeyword} fallback={SearchRecipientQueryErrorFallback}>
+                            <Suspense
+                                fallback={
+                                    <div className="flex h-full flex-1 items-center justify-center">
+                                        <LoadingIcon />
+                                    </div>
+                                }
+                            >
+                                <RecipientList keyword={debouncedKeyword} networkType={networkType} onClick={onClick} />
+                            </Suspense>
+                        </ErrorBoundary>
+                    )
                 ) : (
                     (renderRecent ?? <TabEmptyState />)
                 )}
             </div>
+        </div>
+    );
+}
+
+/** The typed keyword itself was the address — offered as the pick, address-first (FW-8253). */
+function DirectRecipientAddressCard({
+    address,
+    onClick,
+}: {
+    address: string;
+    onClick: (recipient: RecipientItemProps, keyword: string) => void;
+}) {
+    const recipient: RecipientItemProps = {
+        address: address as Address,
+    };
+    return (
+        <div
+            role="button"
+            tabIndex={0}
+            className="w-full cursor-pointer py-3 text-left"
+            onClick={() => onClick(recipient, address)}
+        >
+            <RecipientItem {...recipient} explorerLink />
         </div>
     );
 }
@@ -379,27 +417,10 @@ function RecipientList({
         );
     }
 
+    // A plain-address keyword never reaches this list — SearchRecipient renders
+    // the direct card instead (FW-8253) — so an empty page here is a genuine
+    // "not found" for a handle or domain search.
     if (visibleRecipients.length === 0) {
-        const isDirectAddress =
-            (networkType === NetworkType.Ethereum && isValidAddressEthereum(keyword)) ||
-            (networkType === NetworkType.Solana && isValidAddressSolana(keyword));
-
-        if (isDirectAddress) {
-            const directRecipient: RecipientItemProps = {
-                address: keyword as Address,
-            };
-            return (
-                <div
-                    role="button"
-                    tabIndex={0}
-                    className="w-full cursor-pointer py-3 text-left"
-                    onClick={() => onClick(directRecipient, keyword)}
-                >
-                    <RecipientItem {...directRecipient} explorerLink />
-                </div>
-            );
-        }
-
         return (
             <BaseNotFound className="!border-0">
                 <div className="mt-11 text-sm font-bold">

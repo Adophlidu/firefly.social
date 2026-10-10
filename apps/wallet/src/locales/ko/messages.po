@@ -28,6 +28,9 @@ msgstr "받는 주소"
 msgid "Unlimited Amount"
 msgstr "무제한 금액"
 
+msgid "Service Fee"
+msgstr "서비스 수수료"
+
 msgid "Market order prices cannot be modified."
 msgstr "시장가 주문 가격은 수정할 수 없습니다."
 
@@ -143,8 +146,8 @@ msgstr "예측 지갑 생성에 실패했습니다. {message}"
 msgid "Sell / Short"
 msgstr "매도 / 숏"
 
-msgid "This domain could not be resolved"
-msgstr "이 도메인을 확인할 수 없습니다"
+msgid "Free"
+msgstr "무료"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -413,6 +416,10 @@ msgstr "지갑 선택"
 msgid "Transfer from Coinbase"
 msgstr "Coinbase에서 이체"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceTokenText} {0}"
+msgstr "사용 가능: {balanceTokenText} {0}"
+
 msgid "Withdrawal submitted."
 msgstr "출금이 제출되었습니다."
 
@@ -460,6 +467,10 @@ msgstr "마진 부족"
 
 msgid "with"
 msgstr "사용"
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0}"
+msgstr "{receiveTokenText} {0}"
 
 msgid "shares"
 msgstr "주"
@@ -514,9 +525,6 @@ msgstr "작업"
 
 msgid "Fund via Firefly Wallet"
 msgstr "Firefly 지갑으로 입금"
-
-msgid "Network cost"
-msgstr "네트워크 비용"
 
 msgid "No open positions"
 msgstr "보유 중인 포지션이 없습니다"
@@ -707,6 +715,9 @@ msgstr "결과"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "익절 또는 손절 가격을 입력하세요."
 
+msgid "Send Amount"
+msgstr "보낼 금액"
+
 msgid "Failed to upgrade"
 msgstr "업그레이드 실패"
 
@@ -877,6 +888,9 @@ msgstr "토큰 계정"
 msgid "Paste"
 msgstr "붙여넣기"
 
+msgid "Est. Receive"
+msgstr "예상 수령액"
+
 msgid "Recipient"
 msgstr "수신자"
 
@@ -891,9 +905,6 @@ msgstr "이 시장에서는 증거금을 제거할 수 없습니다."
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "현재 손절가 {price}을(를) 대체합니다"
-
-msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
-msgstr "소셜 계정에 연결된 지갑 주소는 변경되거나 부정확할 수 있습니다. 전송 전 반드시 확인하세요."
 
 msgid "Enter an amount"
 msgstr "금액을 입력하세요"
@@ -919,9 +930,6 @@ msgstr "주문 금액"
 
 msgid "Bridge"
 msgstr "브릿지"
-
-msgid "Enter amount"
-msgstr "금액 입력"
 
 msgid "Failed to switch wallet."
 msgstr "지갑 전환에 실패했습니다."
@@ -1290,9 +1298,6 @@ msgstr "주문 취소 중..."
 msgid "Something went wrong"
 msgstr "오류가 발생했습니다"
 
-msgid "Enter or search for a recipient wallet"
-msgstr "수신 지갑 입력 또는 검색"
-
 msgid "Instructions"
 msgstr "명령어"
 
@@ -1368,6 +1373,10 @@ msgstr "출금"
 msgid "Long"
 msgstr "롱"
 
+#. placeholder {0}: token.symbol
+msgid "Available: {balanceUsd} (Est. {balanceTokenText} {0})"
+msgstr "사용 가능: {balanceUsd} (예상 {balanceTokenText} {0})"
+
 msgid "Transaction failed during execution."
 msgstr "트랜잭션 실행 중 실패했습니다."
 
@@ -1382,6 +1391,10 @@ msgstr "인증"
 
 msgid "Failed to read clipboard."
 msgstr "클립보드를 읽지 못했습니다."
+
+#. placeholder {0}: token.symbol
+msgid "{receiveTokenText} {0} ({receiveUsd})"
+msgstr "{receiveTokenText} {0} ({receiveUsd})"
 
 msgid "Sent Failed"
 msgstr "전송 실패"
@@ -1887,11 +1900,17 @@ msgstr "차트 펼치기"
 msgid "Post"
 msgstr "게시"
 
+msgid "Switch between USD and token amount"
+msgstr "USD와 토큰 금액 전환"
+
 msgid "Fiat On-Ramp"
 msgstr "법정화폐 입금"
 
 msgid "Available:"
 msgstr "사용 가능:"
+
+msgid "Enter Amount"
+msgstr "금액 입력"
 
 msgid "Function"
 msgstr "함수"
@@ -1970,11 +1989,6 @@ msgstr "이체"
 
 msgid "Failed to cancel order"
 msgstr "주문 취소 실패"
-
-#. placeholder {0}: isLoadingAvailableBalance ? '...' : formatTokenItemAmount(availableBalance || token.balance || '0')
-#. placeholder {1}: token.symbol || '-'
-msgid "Balance: {0} {1}"
-msgstr "잔액: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "유효하지 않은 지갑 주소입니다"
