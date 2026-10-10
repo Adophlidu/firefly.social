@@ -76,3 +76,19 @@ await writeFile(
     }),
     'utf8',
 );
+
+// Sign in with Orb opt-in manifest: `origin` must equal the site's origin exactly.
+// Production serves firefly.social; staging.firefly.social is the preview build of main.
+const orbSiwoOrigin =
+    process.env.VERCEL_ENV === 'production'
+        ? 'https://firefly.social'
+        : process.env.VERCEL_GIT_COMMIT_REF === 'main'
+          ? 'https://staging.firefly.social'
+          : null;
+if (orbSiwoOrigin) {
+    await writeFile(
+        join(webRoot, 'public/.well-known/orb-siwo.json'),
+        JSON.stringify({ version: 1, origin: orbSiwoOrigin }),
+        'utf8',
+    );
+}

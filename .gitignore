@@ -25,6 +25,7 @@ statoscope.html
 
 # debug
 next-debug.log*
+apps/web/public/.well-known/orb-siwo.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
