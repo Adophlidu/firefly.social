@@ -1,9 +1,11 @@
 import '#/globals.css';
 import '@dimensiondev/ui/Tooltip.css';
 
-import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
+import { STATUS } from '@dimensiondev/enums';
+import { APP_BASE_PATH, envs } from '@dimensiondev/envs/wallet';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { installFireflyDevKeyFetch } from '@dimensiondev/utils/fireflyDevKey';
 import { THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import {
     createRootRoute,
@@ -34,6 +36,11 @@ import { ModalType } from '#/configs/modalRoutes.js';
 import { useHideW3mModalScrollbars } from '#/hooks/useHideW3mModalScrollbars.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { Modals } from '#/modals/index.js';
+
+// At module scope, before any route queries: Firefly API requests carry the test-backend key
+// entered on the apps/web gate. TanStack Start uses its built-in client entry (there is no
+// src/client.tsx; src/entry-client.tsx is not loaded), so this is the earliest app module. No-op on the server.
+if (envs.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE === STATUS.Enabled) installFireflyDevKeyFetch();
 
 const rootSearchSchema = z.object({
     modal: z.nativeEnum(ModalType).optional(),
