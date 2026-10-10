@@ -1,7 +1,6 @@
 'use client';
 
-import { AsyncStatus, PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
-import { useMounted } from '@dimensiondev/hooks/useMounted';
+import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -15,12 +14,12 @@ import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
 import { resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
 import { withDeadline } from '#/helpers/withDeadline.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
 import { useHomeFeedInitialData } from '#/hooks/useHomeFeedInitialData.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { usePersonalizedFeedReconciliation } from '#/hooks/usePersonalizedFeedReconciliation.js';
 import { getDiscoverBetsFeed } from '#/providers/firefly/feed/getDiscoverBetsFeed.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
-import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import type { HomeFeedSeed } from '#/types/HomeFeedSeed.js';
 
 const PLATFORMS: PredictionPlatform[] = [PredictionPlatform.Polymarket];
@@ -65,11 +64,7 @@ export function DiscoverPredictionTimeline({
     initialFeedSeed?: HomeFeedSeed<DiscoverPredictionInitialData>;
 }) {
     const locale = useLocale();
-    const mounted = useMounted();
-    const fireflyStatus = useFireflyProfileStore.use.status();
-    const currentProfileSession = useFireflyProfileStore.use.currentProfileSession();
-    const fireflyAccountId =
-        mounted && fireflyStatus === AsyncStatus.Idle ? currentProfileSession?.profileId : undefined;
+    const fireflyAccountId = useFireflyAccountId();
     const accountScope = fireflyAccountId ? resolveFollowingQueryScope(fireflyAccountId) : undefined;
     const queryScope = accountScope ?? 'anonymous';
     const anonymousQueryKey = useMemo(() => ['bets', 'list', 'discover', 'anonymous', locale], [locale]);
