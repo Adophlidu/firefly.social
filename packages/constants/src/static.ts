@@ -42,7 +42,7 @@ export const X_WEBHOOK_RECEIVER_URL = 'https://x-webhook-receiver.r2d2.to';
 export const EXCEPTION_TRACKER_URL = 'https://firefly-exception-tracker.r2d2.to';
 
 export const FARCASTER_REPLY_COUNTDOWN = 50; // in seconds
-export const ORB_REPLY_COUNTDOWN = 60; // in seconds
+export const ORB_REPLY_COUNTDOWN = 300; // in seconds, the SIWO approval window
 
 export const RP_HASH_TAG = '#FireflyLuckyDrop';
 

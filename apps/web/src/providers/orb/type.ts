@@ -6,21 +6,13 @@ export interface OrbResponse<T> {
     msg?: string;
 }
 
-export interface SignInResponseData {
-    qrCode: string;
-    secret: string;
-    deepLink: string;
-}
+export type InitSiteSignInData =
+    | { phase: 'PROVISIONING'; retryAfterMs: number }
+    | { phase: 'READY'; session: string; qrCode: string; deepLink: string; expiresAt: string | number };
 
-export interface PollSignInResponseData {
-    processed: boolean;
-    source: string;
-    user_id: string;
-    handle: string;
-    idToken: string | null;
-    accessToken: string | null;
-    refreshToken: string | null;
-}
+export type PollSiteSignInData =
+    | { processed: false }
+    | { processed: true; source: string; user_id: string; idToken: string; accessToken: string };
 
 interface OrbPollOption {
     myVote: boolean;
@@ -68,10 +60,6 @@ export interface CreatePollResult {
 export type PollResponse = OrbResponse<OrbPoll>;
 
 export type VoteResultResponse = OrbResponse<VoteResult>;
-
-export type SignInResponse = OrbResponse<SignInResponseData>;
-
-export type PollSignInResponse = OrbResponse<PollSignInResponseData>;
 
 export type CreatePollResponse = OrbResponse<CreatePollResult>;
 

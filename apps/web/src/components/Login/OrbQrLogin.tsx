@@ -5,7 +5,6 @@ import { ORB_REPLY_COUNTDOWN, SEVEN_DAYS } from '@dimensiondev/constants/static'
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
-import { useAsyncRetry } from '@dimensiondev/hooks/useAsyncRetry';
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
@@ -14,7 +13,6 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { AbortError, ForbiddenError, InvalidResultError } from '@dimensiondev/utils/error';
-import { retry } from '@dimensiondev/utils/retry';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
@@ -32,8 +30,7 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
 import { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
-import { initSignIn } from '#/providers/orb/initSignIn.js';
-import { pollSignIn } from '#/providers/orb/pollSignIn.js';
+import { type OrbSignInQr, signInWithOrb } from '#/providers/orb/signInWithOrb.js';
 import { getAccountPairs } from '#/providers/telemetry/captureAccountEvent.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
@@ -64,28 +61,29 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
         countStop: 0,
         isIncrement: false,
     });
-    const { loading: initSignInLoading, value: initSignInData, retry: retryInitSignIn } = useAsyncRetry(initSignIn, []);
+    // each attempt owns its own PKCE state; bump to start a new one
+    const [attempt, setAttempt] = useState(0);
+    const [qr, setQr] = useState<OrbSignInQr | null>(null);
+
+    const retrySignIn = () => {
+        controller.current.abort();
+        setAttempt((x) => x + 1);
+    };
 
     useAsync(async () => {
+        controller.current.renew();
+        const signal = controller.current.signal;
         try {
-            controller.current.renew();
-            if (!initSignInData) return;
+            setQr(null);
             setPollError(null);
             resetCountdown();
-            startCountdown();
-            const result = await retry(
-                async (signal) => {
-                    const pollResult = await pollSignIn(initSignInData.secret, signal);
-
-                    if (!pollResult.processed) throw new InvalidResultError();
-
-                    return pollResult;
+            const result = await signInWithOrb({
+                signal,
+                onQr(nextQr) {
+                    setQr(nextQr);
+                    startCountdown();
                 },
-                {
-                    times: 20,
-                    signal: controller.current.signal,
-                },
-            );
+            });
 
             stopCountdown();
 
@@ -104,19 +102,20 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
                 result.accessToken,
                 Date.now(),
                 Date.now() + SEVEN_DAYS,
-                result.refreshToken || FAKE_REFRESH_TOKEN,
+                // the browser-site flow never returns a refresh token
+                FAKE_REFRESH_TOKEN,
                 profile.address,
-                result.idToken || '',
+                result.idToken,
             );
 
             const account = {
                 origin: 'orb' as const,
                 profile,
                 session,
-                fireflySession: await bindOrRestoreFireflySession(session, controller.current.signal),
+                fireflySession: await bindOrRestoreFireflySession(session, signal),
             };
             const done = await addAccount(account, {
-                signal: controller.current.signal,
+                signal,
             });
             if (!done) return;
 
@@ -129,9 +128,10 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
             });
             TelemetryProvider.captureEvent(EventId.SIGN_IN_ORB_APP_SUCCESS, {});
         } catch (error) {
-            if (error instanceof AbortError) return;
+            if (error instanceof AbortError || signal?.aborted) return;
             if (error instanceof ForbiddenError) {
                 enqueueForbiddenMessage();
+                setPollError(error);
                 return;
             }
             if (error instanceof InvalidResultError) {
@@ -154,7 +154,7 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
             setAsyncStatus(Source.Lens, AsyncStatus.Idle);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [initSignInData, setAsyncStatus]);
+    }, [attempt, setAsyncStatus]);
 
     useEffect(() => {
         return () => {
@@ -163,12 +163,14 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
         };
     }, []);
 
-    if (isMobile && initSignInData && !initSignInLoading) {
+    const loading = !qr && !pollError;
+
+    if (isMobile && qr) {
         return (
             <div className="flex w-full flex-col items-center gap-3">
                 <a
                     className="flex h-12 w-full items-center justify-center rounded-xl bg-[#171717] text-base font-medium text-white"
-                    href={initSignInData.deepLink}
+                    href={qr.deepLink}
                     target="_blank"
                     rel="noreferrer"
                 >
@@ -181,22 +183,18 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
 
     return (
         <ClickableArea
-            disabled={scanned || initSignInLoading || !initSignInData}
+            disabled={scanned || !qr}
             className={classNames('relative flex items-center justify-center', {
                 'cursor-pointer': !scanned,
             })}
-            onClick={() => {
-                controller.current.abort();
-
-                retryInitSignIn();
-            }}
+            onClick={retrySignIn}
         >
-            {initSignInLoading || !initSignInData ? (
+            {!qr ? (
                 <div className="flex items-center justify-center" style={{ width: size + 32, height: size + 32 }}>
-                    {initSignInLoading ? (
+                    {loading ? (
                         <LoadingIcon size={26} />
                     ) : (
-                        <ClickableButton onClick={retryInitSignIn} aria-label="Retry sign in">
+                        <ClickableButton onClick={retrySignIn} aria-label="Retry sign in">
                             <ReloadIcon width={36} height={36} />
                         </ClickableButton>
                     )}
@@ -204,7 +202,7 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
             ) : (
                 <ScannableQRCode
                     size={size}
-                    url={initSignInData.deepLink}
+                    url={qr.deepLink}
                     scanned={scanned}
                     countdown={count}
                     showReload={!!pollError}
