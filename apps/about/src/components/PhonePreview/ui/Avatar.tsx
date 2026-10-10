@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Flex } from '#/styled-system/jsx/index.js';
 
-import { C, PLATFORM_META, type Author } from '#/fixtures/phonePreview/shared.js';
+import { type Author, C, PLATFORM_META } from '#/fixtures/phonePreview/shared.js';
+import { Flex } from '#/styled-system/jsx/index.js';
 
 type AvatarAuthor = Pick<Author, 'initials' | 'platform' | 'color' | 'emoji' | 'gradient' | 'avatar' | 'avatarFit'>;
 

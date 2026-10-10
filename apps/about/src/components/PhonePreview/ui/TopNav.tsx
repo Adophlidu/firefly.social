@@ -1,11 +1,9 @@
-import { Flex, styled } from '#/styled-system/jsx/index.js';
-
-import { C, CURRENT_USER, TOP_TABS } from '#/fixtures/phonePreview/shared.js';
-
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
 import { GiftIcon } from '#/components/PhonePreview/ui/icons.js';
 import { useTabIndicator } from '#/components/PhonePreview/ui/useTabIndicator.js';
+import { C, CURRENT_USER, TOP_TABS } from '#/fixtures/phonePreview/shared.js';
+import { Flex, styled } from '#/styled-system/jsx/index.js';
 
 const UNDERLINE_W = 18;
 

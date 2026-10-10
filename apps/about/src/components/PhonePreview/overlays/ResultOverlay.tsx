@@ -1,10 +1,8 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-
 import { predictionProceeds, usePhoneApp } from '#/components/PhonePreview/state.js';
 import { Confetti } from '#/components/PhonePreview/ui/Confetti.js';
 import { PixelCheck } from '#/components/PhonePreview/ui/PixelCheck.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Success result page with confetti, shown after a swap or order confirms. */
 export function ResultOverlay({ kind, exiting }: { kind: 'swap' | 'order' | 'claim'; exiting?: boolean }) {

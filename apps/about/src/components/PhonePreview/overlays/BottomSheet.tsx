@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /**
  * Shared bottom-sheet scaffold: dark backdrop + slide-up card. Reused by every
@@ -68,11 +66,11 @@ export function BottomSheet({
                 />
                 <Flex align="center" justify="center" position="relative" flexShrink="0" mb="14px">
                     <span style={{ fontSize: 17, fontWeight: 700, color: C.textMain }}>{title}</span>
-                    {headerRight && (
+                    {headerRight ? (
                         <Box position="absolute" style={{ right: 0, top: '50%', transform: 'translateY(-50%)' }}>
                             {headerRight}
                         </Box>
-                    )}
+                    ) : null}
                 </Flex>
                 {/* content column; in tall mode it fills + the keypad/CTA sit at the bottom */}
                 <Flex direction="column" flex={tall ? '1' : undefined} minH="0">

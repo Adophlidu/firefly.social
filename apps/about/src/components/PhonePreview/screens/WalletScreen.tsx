@@ -1,9 +1,7 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import { WALLET_FIXTURE } from '#/fixtures/phonePreview/appScreens.js';
-
 import { TokenChip } from '#/components/PhonePreview/ui/TokenChip.js';
+import { WALLET_FIXTURE } from '#/fixtures/phonePreview/appScreens.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Wallet tab: static balance summary (docs/FLOWS.md app shell). */
 export function WalletScreen() {

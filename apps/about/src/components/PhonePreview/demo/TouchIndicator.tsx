@@ -1,6 +1,5 @@
-import { Box } from '#/styled-system/jsx/index.js';
-
 import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box } from '#/styled-system/jsx/index.js';
 
 export interface TouchState {
     x: number;

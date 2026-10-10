@@ -1,10 +1,8 @@
-import { Flex } from '#/styled-system/jsx/index.js';
-
-import { C, type Author, type Platform } from '#/fixtures/phonePreview/shared.js';
-
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
 import { CheckIcon, MenuIcon } from '#/components/PhonePreview/ui/icons.js';
 import { PlatformBadge } from '#/components/PhonePreview/ui/PlatformBadge.js';
+import { type Author, C, type Platform } from '#/fixtures/phonePreview/shared.js';
+import { Flex } from '#/styled-system/jsx/index.js';
 
 /**
  * Shared feed-card header: avatar · name (+verified) · platform/cross-post badge ·
@@ -40,8 +38,8 @@ export function AuthorRow({
                     >
                         {author.displayName}
                     </span>
-                    {showPlatform && <PlatformBadge platform={author.platform} size={12} />}
-                    {author.verified && (
+                    {showPlatform ? <PlatformBadge platform={author.platform} size={12} /> : null}
+                    {author.verified ? (
                         <span
                             style={{
                                 display: 'inline-flex',
@@ -57,11 +55,11 @@ export function AuthorRow({
                         >
                             <CheckIcon size={9} />
                         </span>
-                    )}
-                    {author.crossPostPlatform && <PlatformBadge platform={author.crossPostPlatform} size={12} />}
+                    ) : null}
+                    {author.crossPostPlatform ? <PlatformBadge platform={author.crossPostPlatform} size={12} /> : null}
                 </Flex>
                 <Flex align="center" gap="6px" style={{ fontSize: 12.5, color: C.textMuted }}>
-                    {author.handle && <span>{author.handle}</span>}
+                    {author.handle ? <span>{author.handle}</span> : null}
                     {/* on posts the time moves to the top-right beside the platform icon */}
                     {!sourcePlatform && (
                         <>

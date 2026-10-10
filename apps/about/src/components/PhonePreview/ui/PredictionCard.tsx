@@ -1,8 +1,8 @@
-import { C } from '#/fixtures/phonePreview/shared.js';
-import type { PredictionMarket } from '#/fixtures/phonePreview/flowC.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
 import { HeartIcon, ShareIcon } from '#/components/PhonePreview/ui/icons.js';
+import type { PredictionMarket } from '#/fixtures/phonePreview/flowC.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
 
 /** Timeline embeds follow Figma 1484:5047: author, context, inset market and social row. */
 export function PredictionCard({ market, dataDemo }: { market: PredictionMarket; dataDemo?: string }) {

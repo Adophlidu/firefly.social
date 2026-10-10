@@ -1,11 +1,9 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import { SEARCH_FIXTURE } from '#/fixtures/phonePreview/appScreens.js';
-
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
 import { ChevronRightIcon, SearchIcon } from '#/components/PhonePreview/ui/icons.js';
 import { PlatformBadge } from '#/components/PhonePreview/ui/PlatformBadge.js';
+import { SEARCH_FIXTURE } from '#/fixtures/phonePreview/appScreens.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Search tab: input + trending people and markets (docs/FLOWS.md app shell). */
 export function SearchScreen() {

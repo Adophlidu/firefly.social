@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import { BottomSheet } from '#/components/PhonePreview/overlays/BottomSheet.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
-import { Spinner } from '#/components/PhonePreview/ui/Spinner.js';
 import { ShareCard } from '#/components/PhonePreview/ui/SharedPost.js';
+import { Spinner } from '#/components/PhonePreview/ui/Spinner.js';
 
 export function ShareOverlay({ exiting }: { exiting?: boolean }) {
     const { state, dispatch } = usePhoneApp();

@@ -1,9 +1,7 @@
-import { Flex, styled } from '#/styled-system/jsx/index.js';
-
-import { BOTTOM_NAV } from '#/fixtures/phonePreview/shared.js';
-
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { TabBarIcon } from '#/components/PhonePreview/ui/TabBarIcon.js';
+import { BOTTOM_NAV } from '#/fixtures/phonePreview/shared.js';
+import { Flex, styled } from '#/styled-system/jsx/index.js';
 
 /** Bottom navigation pill bar: Home · Search · Wallet · Predictions · Notifications. */
 export function BottomNav() {

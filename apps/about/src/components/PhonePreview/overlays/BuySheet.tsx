@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 
-import { AMOUNT_INPUT_STYLE, C } from '#/fixtures/phonePreview/shared.js';
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
+import { BottomSheet } from '#/components/PhonePreview/overlays/BottomSheet.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { Keypad } from '#/components/PhonePreview/ui/Keypad.js';
 import { Spinner } from '#/components/PhonePreview/ui/Spinner.js';
 import { TokenChip } from '#/components/PhonePreview/ui/TokenChip.js';
-import { BottomSheet } from '#/components/PhonePreview/overlays/BottomSheet.js';
+import { AMOUNT_INPUT_STYLE, C } from '#/fixtures/phonePreview/shared.js';
 
 /** Figma 1471:2829: token header, prominent amount, percentage shortcuts, keypad. */
 export function BuySheet({ exiting }: { exiting?: boolean }) {

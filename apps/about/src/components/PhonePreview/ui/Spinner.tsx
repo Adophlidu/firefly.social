@@ -1,6 +1,5 @@
-import { Box } from '#/styled-system/jsx/index.js';
-
 import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box } from '#/styled-system/jsx/index.js';
 
 /** Small indeterminate spinner (uses the ff-spin keyframe). */
 export function Spinner({

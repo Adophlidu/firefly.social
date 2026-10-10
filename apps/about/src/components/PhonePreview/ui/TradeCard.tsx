@@ -1,12 +1,10 @@
-import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import type { Trade, TradeToken } from '#/fixtures/phonePreview/flowB.js';
-
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
 import { BoltIcon, HeartIcon, MenuIcon, ShareIcon, SwapIcon } from '#/components/PhonePreview/ui/icons.js';
 import { TokenChip } from '#/components/PhonePreview/ui/TokenChip.js';
+import type { Trade, TradeToken } from '#/fixtures/phonePreview/flowB.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
 
 function fmtAmount(n: number) {
     const sign = n > 0 ? '+' : '';

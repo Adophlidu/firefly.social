@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { usePhoneApp, predictionProceeds, type PhoneAppState } from '#/components/PhonePreview/state.js';
+
+import { type PhoneAppState, predictionProceeds, usePhoneApp } from '#/components/PhonePreview/state.js';
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
-import { CURRENT_USER } from '#/fixtures/phonePreview/shared.js';
 import { HeartIcon } from '#/components/PhonePreview/ui/icons.js';
+import { CURRENT_USER } from '#/fixtures/phonePreview/shared.js';
 
 export function ShareCard({ kind, snapshot }: { kind: 'prediction' | 'swap'; snapshot?: PhoneAppState['sharedPost'] }) {
     const context = usePhoneApp();

@@ -6,7 +6,7 @@
  * (A–H) up front so each flow plugs in without reshaping state. Flows A, B, C
  * are wired today.
  */
-import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react';
+import { createContext, type ReactNode, useContext, useEffect, useReducer } from 'react';
 
 import type { BottomTab, Overlay, SubTab, TopTab } from '#/fixtures/phonePreview/shared.js';
 

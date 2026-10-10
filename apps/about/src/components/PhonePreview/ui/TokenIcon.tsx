@@ -1,8 +1,7 @@
 import { type ReactElement, useState } from 'react';
 
-import { Flex } from '#/styled-system/jsx/index.js';
-
 import { PHONE_FONT } from '#/fixtures/phonePreview/shared.js';
+import { Flex } from '#/styled-system/jsx/index.js';
 
 /**
  * Token logos, in priority order:

@@ -1,9 +1,7 @@
+import { GradientLink } from '#/components/ClaimPage/ui.js';
+import { FIREFLY_APP_URL } from '#/constants/index.js';
 import { Image } from '#/esm/Image.js';
 import { styled, VStack } from '#/styled-system/jsx/index.js';
-
-import { FIREFLY_APP_URL } from '#/constants/index.js';
-
-import { GradientLink } from '#/components/ClaimPage/ui.js';
 
 const PASS_ANIMATION = '/about/firefly-pass-animation.gif';
 

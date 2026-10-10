@@ -1,9 +1,7 @@
-import { Box, styled } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-
 import { keypadDemo } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, styled } from '#/styled-system/jsx/index.js';
 
 const KEYS: string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'back'];
 

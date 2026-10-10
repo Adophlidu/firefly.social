@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { C, type Overlay } from '#/fixtures/phonePreview/shared.js';
-
-import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { BottomSheet } from '#/components/PhonePreview/overlays/BottomSheet.js';
 import { BuySheet } from '#/components/PhonePreview/overlays/BuySheet.js';
 import { ClaimConfirmOverlay } from '#/components/PhonePreview/overlays/ClaimConfirmOverlay.js';
 import { OrderConfirmSheet } from '#/components/PhonePreview/overlays/OrderConfirmSheet.js';
 import { PostDetailOverlay } from '#/components/PhonePreview/overlays/PostDetailOverlay.js';
-import { ShareOverlay } from '#/components/PhonePreview/overlays/ShareOverlay.js';
 import { ResultOverlay } from '#/components/PhonePreview/overlays/ResultOverlay.js';
+import { ShareOverlay } from '#/components/PhonePreview/overlays/ShareOverlay.js';
+import { usePhoneApp } from '#/components/PhonePreview/state.js';
+import { C, type Overlay } from '#/fixtures/phonePreview/shared.js';
 
 /** Exit animation duration — must match the longest sheet exit in BottomSheet. */
 const EXIT_MS = 280;

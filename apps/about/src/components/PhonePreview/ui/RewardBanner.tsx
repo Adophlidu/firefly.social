@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { styled } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import { FLOW_C } from '#/fixtures/phonePreview/flowC.js';
-
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
+import { FLOW_C } from '#/fixtures/phonePreview/flowC.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { styled } from '#/styled-system/jsx/index.js';
 
 /**
  * Green rewards banner — the claim entrance. Hidden until `rewardBannerShown`

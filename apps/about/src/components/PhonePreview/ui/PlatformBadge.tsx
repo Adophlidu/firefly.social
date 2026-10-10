@@ -1,6 +1,5 @@
+import { type Platform, PLATFORM_META } from '#/fixtures/phonePreview/shared.js';
 import { Flex } from '#/styled-system/jsx/index.js';
-
-import { PLATFORM_META, type Platform } from '#/fixtures/phonePreview/shared.js';
 
 /**
  * Monochrome platform marks (currentColor). Farcaster / X / Lens paths are the

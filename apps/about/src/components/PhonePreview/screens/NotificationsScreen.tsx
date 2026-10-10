@@ -1,9 +1,7 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import { PRICE_ALERTS } from '#/fixtures/phonePreview/flowA.js';
-
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
+import { PRICE_ALERTS } from '#/fixtures/phonePreview/flowA.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Flow A3 — Notifications tab: the price alerts as standalone rows. */
 export function NotificationsScreen() {

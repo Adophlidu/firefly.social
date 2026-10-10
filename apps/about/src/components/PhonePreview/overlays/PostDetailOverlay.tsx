@@ -1,16 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import {
-    FLOW_A,
-    GENERIC_COMMENTS,
-    POST_COMMENTS,
-    SHARED_POST_COMMENTS_BY_KIND,
-    type Comment,
-} from '#/fixtures/phonePreview/flowA.js';
-
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
@@ -19,6 +8,15 @@ import { PostCard } from '#/components/PhonePreview/ui/PostCard.js';
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
 import { AUTO_LIKE_TARGET_BY_KIND, SharedPost } from '#/components/PhonePreview/ui/SharedPost.js';
 import { Spinner } from '#/components/PhonePreview/ui/Spinner.js';
+import {
+    type Comment,
+    FLOW_A,
+    GENERIC_COMMENTS,
+    POST_COMMENTS,
+    SHARED_POST_COMMENTS_BY_KIND,
+} from '#/fixtures/phonePreview/flowA.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Comments loaded per page (infinite scroll appends pages, no repeated authors). */
 const PAGE_SIZE = 10;
@@ -251,23 +249,23 @@ export function PostDetailOverlay({ exiting }: { exiting?: boolean }) {
                           </Rise>
                       ))}
 
-                {!view.isShared && loading && (
+                {!view.isShared && loading ? (
                     <Flex justify="center" align="center" style={{ padding: '20px 0 26px' }}>
                         <Spinner />
                     </Flex>
-                )}
-                {view.isShared && sharedComments.length === 0 && (
+                ) : null}
+                {view.isShared && sharedComments.length === 0 ? (
                     <Flex justify="center" style={{ padding: '16px 0 24px' }}>
                         <span style={{ fontSize: 12.5, color: C.textFaint }}>No comments yet</span>
                     </Flex>
-                )}
-                {!view.isShared && !loading && atEnd && (
+                ) : null}
+                {!view.isShared && !loading && atEnd ? (
                     <Flex justify="center" style={{ padding: '16px 0 24px' }}>
                         <span style={{ fontSize: 12.5, color: C.textFaint }}>
                             {total === 0 ? 'No comments yet' : 'No more comments'}
                         </span>
                     </Flex>
-                )}
+                ) : null}
             </Box>
         </Flex>
     );

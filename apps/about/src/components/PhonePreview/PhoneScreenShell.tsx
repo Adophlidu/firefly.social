@@ -1,17 +1,15 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
-
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
+import { type ReactNode, useEffect, useRef } from 'react';
 
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { BottomNav } from '#/components/PhonePreview/ui/BottomNav.js';
 import { StatusBar } from '#/components/PhonePreview/ui/StatusBar.js';
 import { SubTabBar } from '#/components/PhonePreview/ui/SubTabBar.js';
-import { TopNav } from '#/components/PhonePreview/ui/TopNav.js';
 import { Toast } from '#/components/PhonePreview/ui/Toast.js';
+import { TopNav } from '#/components/PhonePreview/ui/TopNav.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /**
  * Persistent app chrome shared by every screen (docs/FLOWS.md "Global App
@@ -41,7 +39,7 @@ export function PhoneScreenShell({ children }: { children: ReactNode }) {
         <Flex direction="column" h="100%" w="100%" position="relative" style={{ background: C.bg, color: C.textMain }}>
             <StatusBar />
             <TopNav />
-            {showSubTabs && <SubTabBar />}
+            {showSubTabs ? <SubTabBar /> : null}
 
             {/* scrollable content region */}
             <Box

@@ -1,11 +1,9 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import { LONG_POSTS } from '#/fixtures/phonePreview/longPost.js';
-
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
 import { BookmarkIcon, HeartIcon } from '#/components/PhonePreview/ui/icons.js';
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
+import { LONG_POSTS } from '#/fixtures/phonePreview/longPost.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Long Post feed — long-form articles. Static (no demo). */
 export function LongPostScreen() {

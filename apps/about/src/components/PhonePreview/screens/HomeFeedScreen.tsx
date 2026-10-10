@@ -1,17 +1,15 @@
-import { Flex } from '#/styled-system/jsx/index.js';
-
-import { FLOW_B } from '#/fixtures/phonePreview/flowB.js';
-import { FLOW_C } from '#/fixtures/phonePreview/flowC.js';
-import { PredictionCard } from '#/components/PhonePreview/ui/PredictionCard.js';
-import { TradeCard } from '#/components/PhonePreview/ui/TradeCard.js';
-import { RewardBanner } from '#/components/PhonePreview/ui/RewardBanner.js';
-import { SharedPost } from '#/components/PhonePreview/ui/SharedPost.js';
-import { FLOW_A } from '#/fixtures/phonePreview/flowA.js';
-
 import { postDemo } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { PostCard } from '#/components/PhonePreview/ui/PostCard.js';
+import { PredictionCard } from '#/components/PhonePreview/ui/PredictionCard.js';
+import { RewardBanner } from '#/components/PhonePreview/ui/RewardBanner.js';
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
+import { SharedPost } from '#/components/PhonePreview/ui/SharedPost.js';
+import { TradeCard } from '#/components/PhonePreview/ui/TradeCard.js';
+import { FLOW_A } from '#/fixtures/phonePreview/flowA.js';
+import { FLOW_B } from '#/fixtures/phonePreview/flowB.js';
+import { FLOW_C } from '#/fixtures/phonePreview/flowC.js';
+import { Flex } from '#/styled-system/jsx/index.js';
 
 /** Flow A1 — Posts feed: tap a post to open its detail page. */
 export function HomeFeedScreen() {

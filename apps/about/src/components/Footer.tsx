@@ -1,10 +1,8 @@
-import { Image } from '#/esm/Image.js';
-import { Link } from '#/esm/Link.js';
-
-import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
-
 import { Container } from '#/components/Container.js';
 import { CONTACT_LINKS, MASK_URL, PRODUCT_LINKS, SUPPORT_LINKS } from '#/constants/index.js';
+import { Image } from '#/esm/Image.js';
+import { Link } from '#/esm/Link.js';
+import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
 
 const ContactLink = styled('a', {
     base: {

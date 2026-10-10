@@ -1,11 +1,9 @@
-import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import { PREDICTION_DETAIL, type DetailMarket } from '#/fixtures/phonePreview/flowC.js';
-
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { ChevronLeftIcon } from '#/components/PhonePreview/ui/icons.js';
+import { type DetailMarket, PREDICTION_DETAIL } from '#/fixtures/phonePreview/flowC.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
 
 const D = PREDICTION_DETAIL;
 

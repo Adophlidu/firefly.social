@@ -2,10 +2,6 @@
 
 import { useRef, useState } from 'react';
 
-import { Box, styled } from '#/styled-system/jsx/index.js';
-
-import { PHONE_FONT } from '#/fixtures/phonePreview/shared.js';
-
 import { DemoController } from '#/components/PhonePreview/demo/DemoController.js';
 import { OverlayHost } from '#/components/PhonePreview/overlays/OverlayHost.js';
 import { PredictionDetailOverlay } from '#/components/PhonePreview/overlays/PredictionDetailOverlay.js';
@@ -18,7 +14,9 @@ import { PredictionsScreen } from '#/components/PhonePreview/screens/Predictions
 import { SearchScreen } from '#/components/PhonePreview/screens/SearchScreen.js';
 import { TradesScreen } from '#/components/PhonePreview/screens/TradesScreen.js';
 import { WalletScreen } from '#/components/PhonePreview/screens/WalletScreen.js';
-import { PhoneAppProvider, usePhoneApp, type PhoneAppState } from '#/components/PhonePreview/state.js';
+import { PhoneAppProvider, type PhoneAppState, usePhoneApp } from '#/components/PhonePreview/state.js';
+import { PHONE_FONT } from '#/fixtures/phonePreview/shared.js';
+import { Box, styled } from '#/styled-system/jsx/index.js';
 
 /** Routes the current nav state to a screen (docs/FLOWS.md "Flow J"). */
 function ActiveScreen() {

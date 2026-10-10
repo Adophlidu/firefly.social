@@ -19,7 +19,7 @@ const {
     loading: vi.fn(() => null),
     predictionActivityItem: vi.fn(),
     state: {
-        mounted: false,
+        hydrated: false,
         refresh: { isPersonalized: false, isRefreshing: false },
         session: null as { profileId: string } | null,
     },
@@ -28,7 +28,7 @@ const {
     useSuspenseInfiniteQuery: vi.fn(() => ({ data: [], isFetchedAfterMount: false, isFetching: false })),
 }));
 
-vi.mock('@dimensiondev/hooks/useMounted', () => ({ useMounted: () => state.mounted }));
+vi.mock('#/hooks/usePersistHydrated.js', () => ({ usePersistHydrated: () => state.hydrated }));
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: loading }));
 vi.mock('@tanstack/react-query', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@tanstack/react-query')>()),
@@ -83,7 +83,7 @@ function getQueryOptions() {
 describe('DiscoverPredictionTimeline', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        state.mounted = false;
+        state.hydrated = false;
         state.refresh = { isPersonalized: false, isRefreshing: false };
         state.session = null;
         getDiscoverBetsFeed.mockImplementation((options) => Promise.resolve(createPageable([], options.indicator)));
@@ -146,7 +146,7 @@ describe('DiscoverPredictionTimeline', () => {
     });
 
     test('keeps pagination anonymous until the personalized first page is reconciled', async () => {
-        state.mounted = true;
+        state.hydrated = true;
         state.session = { profileId: 'private-account-id' };
         state.refresh = { isPersonalized: false, isRefreshing: true };
         renderToStaticMarkup(

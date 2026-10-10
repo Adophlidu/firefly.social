@@ -1,11 +1,10 @@
-import { Image } from '#/esm/Image.js';
-import { Link } from '#/esm/Link.js';
-import { Box, Center, styled } from '#/styled-system/jsx/index.js';
-
 import { AmbientBackground } from '#/components/AmbientBackground.js';
 import { ClaimContent } from '#/components/ClaimPage/ClaimContent.js';
 import { Container } from '#/components/Container.js';
 import { Footer } from '#/components/Footer.js';
+import { Image } from '#/esm/Image.js';
+import { Link } from '#/esm/Link.js';
+import { Box, Center, styled } from '#/styled-system/jsx/index.js';
 
 export default function ClaimPage() {
     return (

@@ -1,7 +1,6 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
 import type { LinkPreview } from '#/fixtures/phonePreview/flowA.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Open-graph link preview card shown under a post body (title · domain · thumbnail). */
 export function OgCard({ link }: { link: LinkPreview }) {
@@ -40,7 +39,7 @@ export function OgCard({ link }: { link: LinkPreview }) {
                     background: 'linear-gradient(135deg,#7c6bff,#e84bd6)',
                 }}
             >
-                {link.image && (
+                {link.image ? (
                     <img
                         src={link.image}
                         alt=""
@@ -49,7 +48,7 @@ export function OgCard({ link }: { link: LinkPreview }) {
                             (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
                         }}
                     />
-                )}
+                ) : null}
             </Box>
         </Flex>
     );

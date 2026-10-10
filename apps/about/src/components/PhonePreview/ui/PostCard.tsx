@@ -1,12 +1,10 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import type { FeedPost } from '#/fixtures/phonePreview/flowA.js';
-
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
 import { HeartIcon, ReplyIcon, RepostIcon, ShareIcon } from '#/components/PhonePreview/ui/icons.js';
 import { OgCard } from '#/components/PhonePreview/ui/OgCard.js';
 import { PostImages } from '#/components/PhonePreview/ui/PostImages.js';
+import type { FeedPost } from '#/fixtures/phonePreview/flowA.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 function Stat({ icon, count }: { icon: React.ReactNode; count?: number }) {
     return (
@@ -60,17 +58,17 @@ export function PostCard({ post, onOpen, dataDemo }: { post: FeedPost; onOpen?: 
 
             <PostBody text={post.body} />
 
-            {post.images && (
+            {post.images ? (
                 <Box mb="10px">
                     <PostImages images={post.images} />
                 </Box>
-            )}
+            ) : null}
 
-            {post.link && (
+            {post.link ? (
                 <Box mb="10px">
                     <OgCard link={post.link} />
                 </Box>
-            )}
+            ) : null}
 
             {/* action row */}
             <Flex align="center" gap="26px" mt="4px" style={{ color: C.textFaint }}>

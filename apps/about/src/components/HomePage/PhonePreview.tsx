@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useState } from 'react';
+
 import { PhoneApp } from '#/components/PhonePreview/PhoneApp.js';
 
 const FLOW_ORDER = ['prediction', 'swap'] as const;

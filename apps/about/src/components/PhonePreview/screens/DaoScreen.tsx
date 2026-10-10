@@ -1,10 +1,8 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-import { DAO_META, PROPOSALS, type ProposalStatus } from '#/fixtures/phonePreview/dao.js';
-
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
+import { DAO_META, PROPOSALS, type ProposalStatus } from '#/fixtures/phonePreview/dao.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 const STATUS_STYLE: Record<ProposalStatus, { bg: string; color: string }> = {
     Active: { bg: 'rgba(124,107,255,0.18)', color: C.purple },

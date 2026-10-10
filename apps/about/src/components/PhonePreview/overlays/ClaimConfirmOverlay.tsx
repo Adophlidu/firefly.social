@@ -1,11 +1,9 @@
-import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
 import { predictionProceeds, usePhoneApp } from '#/components/PhonePreview/state.js';
 import { PixelCheck } from '#/components/PhonePreview/ui/PixelCheck.js';
 import { Spinner } from '#/components/PhonePreview/ui/Spinner.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
 
 /** Flow C4 — claim confirmation modal. "Claim proceeds" processes, then advances. */
 export function ClaimConfirmOverlay({ exiting }: { exiting?: boolean }) {

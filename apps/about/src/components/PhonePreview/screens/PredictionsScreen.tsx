@@ -1,11 +1,9 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { FLOW_C } from '#/fixtures/phonePreview/flowC.js';
-
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
 import { PredictionCard } from '#/components/PhonePreview/ui/PredictionCard.js';
 import { RewardBanner } from '#/components/PhonePreview/ui/RewardBanner.js';
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
+import { FLOW_C } from '#/fixtures/phonePreview/flowC.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Flow C1 — Predictions feed: prediction cards (reward banner appears after an order). */
 export function PredictionsScreen() {

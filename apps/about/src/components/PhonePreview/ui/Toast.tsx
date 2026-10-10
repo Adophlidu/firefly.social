@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { Flex } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
-
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Flex } from '#/styled-system/jsx/index.js';
 
 /** Transient success toast pinned near the top; animates in and out. */
 export function Toast() {

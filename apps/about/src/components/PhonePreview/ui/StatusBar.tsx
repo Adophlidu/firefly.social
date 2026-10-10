@@ -1,8 +1,6 @@
-import { Box, Flex } from '#/styled-system/jsx/index.js';
-
-import { C, STATUS_BAR } from '#/fixtures/phonePreview/shared.js';
-
 import { BatteryIcon, SignalIcon, WifiIcon } from '#/components/PhonePreview/ui/icons.js';
+import { C, STATUS_BAR } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex } from '#/styled-system/jsx/index.js';
 
 /** Dynamic island pill — black with a faint ring + camera lens so it reads
  *  against the all-black app background (mirrors the frame SVG's island). */

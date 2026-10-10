@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { type RefObject, useEffect, useRef, useState } from 'react';
 
-import { usePhoneApp } from '#/components/PhonePreview/state.js';
-import { demoSelector, DEMO_TARGET, tradeBuyDemo } from '#/components/PhonePreview/demo/targets.js';
+import { DEMO_TARGET, demoSelector, tradeBuyDemo } from '#/components/PhonePreview/demo/targets.js';
 import { TouchIndicator, type TouchState } from '#/components/PhonePreview/demo/TouchIndicator.js';
+import { usePhoneApp } from '#/components/PhonePreview/state.js';
 
 const HIDDEN: TouchState = { x: 0, y: 0, visible: false, tapNonce: 0, pressed: false, dragging: false };
 
@@ -104,6 +104,8 @@ export function DemoController({
         // don't re-assert lights-off here or the first paint goes black again.
 
         let cancelled = false;
+        // Loop conditions read it through a call; the effect cleanup flips it.
+        const isCancelled = () => cancelled;
         // First gotoSubTab of a cold mount skips the mask; remounts / later loops use it.
         let firstScene = true;
         const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -126,7 +128,7 @@ export function DemoController({
         async function waitForEl(key: string, timeout = 1500): Promise<HTMLElement | null> {
             const sel = demoSelector(key);
             const start = Date.now();
-            while (!cancelled && Date.now() - start < timeout) {
+            while (!isCancelled() && Date.now() - start < timeout) {
                 const el = rootRef.current?.querySelector(sel) as HTMLElement | null;
                 if (el) return el;
                 await sleep(60);
@@ -152,10 +154,11 @@ export function DemoController({
             let prev: DOMRect | null = null;
             let stable = 0;
             const start = Date.now();
-            while (!cancelled && Date.now() - start < timeout) {
+            while (!isCancelled() && Date.now() - start < timeout) {
                 const r = el.getBoundingClientRect();
                 if (prev && Math.abs(r.top - prev.top) < 0.5 && Math.abs(r.left - prev.left) < 0.5) {
-                    if (++stable >= 2) return; // two consecutive stable frames → done
+                    stable += 1;
+                    if (stable >= 2) return; // two consecutive stable frames → done
                 } else {
                     stable = 0;
                 }
@@ -265,7 +268,7 @@ export function DemoController({
             const startScroll = el.scrollTop;
             const steps = 18;
             const dur = 560;
-            for (let i = 1; i <= steps; i++) {
+            for (let i = 1; i <= steps; i += 1) {
                 if (cancelled) return;
                 const t = i / steps;
                 const ease = 1 - Math.pow(1 - t, 2); // ease-out
@@ -381,7 +384,7 @@ export function DemoController({
         const run = { posts: runPosts, prediction: runPrediction, swap: runSwap };
 
         (async () => {
-            while (!cancelled) {
+            while (!isCancelled()) {
                 for (const id of demos) {
                     if (cancelled) break;
                     cancelHide();

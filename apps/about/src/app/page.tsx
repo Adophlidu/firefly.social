@@ -1,7 +1,6 @@
-import { styled } from '#/styled-system/jsx/index.js';
-
 import { Footer } from '#/components/Footer.js';
 import { Section1 } from '#/components/HomePage/Section1.js';
+import { styled } from '#/styled-system/jsx/index.js';
 
 export default function Home() {
     return (

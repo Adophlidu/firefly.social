@@ -1,7 +1,7 @@
-import { NavigationBar } from '#/components/NavigationBar.js';
 import { AppDownloadButton } from '#/components/AppDownloadButton.js';
 import { PhonePreview } from '#/components/HomePage/PhonePreview.js';
 import { PlatformsMarquee } from '#/components/HomePage/PlatformsMarquee.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
 import { ANDROID_APK_URL, APPLE_TESTFLIGHT_URL } from '#/constants/index.js';
 
 export function Section1() {

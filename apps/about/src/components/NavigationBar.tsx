@@ -1,8 +1,6 @@
-import { Image } from '#/esm/Image.js';
-
-import { Flex, styled } from '#/styled-system/jsx/index.js';
-
 import { Container } from '#/components/Container.js';
+import { Image } from '#/esm/Image.js';
+import { Flex, styled } from '#/styled-system/jsx/index.js';
 
 const launchAppStyle = {
     background: 'linear-gradient(100deg,#e84bd6,#7c6bff)',

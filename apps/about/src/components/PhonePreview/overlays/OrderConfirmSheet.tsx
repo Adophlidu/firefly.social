@@ -1,14 +1,12 @@
 import { useRef } from 'react';
 
-import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
-
-import { AMOUNT_INPUT_STYLE, C } from '#/fixtures/phonePreview/shared.js';
-
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
+import { BottomSheet } from '#/components/PhonePreview/overlays/BottomSheet.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { Keypad } from '#/components/PhonePreview/ui/Keypad.js';
 import { Spinner } from '#/components/PhonePreview/ui/Spinner.js';
-import { BottomSheet } from '#/components/PhonePreview/overlays/BottomSheet.js';
+import { AMOUNT_INPUT_STYLE, C } from '#/fixtures/phonePreview/shared.js';
+import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
 
 const AVAILABLE_USD = 234.56;
 const QUICK_ADDS = [1, 20, 100] as const;

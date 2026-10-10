@@ -1,7 +1,6 @@
-import { Box } from '#/styled-system/jsx/index.js';
-
-import { C } from '#/fixtures/phonePreview/shared.js';
 import type { PostImage } from '#/fixtures/phonePreview/flowA.js';
+import { C } from '#/fixtures/phonePreview/shared.js';
+import { Box } from '#/styled-system/jsx/index.js';
 
 const PLACEHOLDERS = [
     'linear-gradient(135deg,#7c6bff,#3b2fb0)',

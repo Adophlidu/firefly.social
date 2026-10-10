@@ -3,7 +3,7 @@
  * Follow prediction-market orders, place Yes/No bets, claim rewards.
  */
 import { PROFILES } from '#/fixtures/phonePreview/profiles.js';
-import type { Author, TopTab, SubTab } from '#/fixtures/phonePreview/shared.js';
+import type { Author, SubTab, TopTab } from '#/fixtures/phonePreview/shared.js';
 
 /** Position holder shown on the winnings / claim-reward card (Flow C4). */
 export const PREDICTION_HOLDER: Author = {
