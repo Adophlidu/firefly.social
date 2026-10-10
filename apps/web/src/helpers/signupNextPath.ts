@@ -2,6 +2,8 @@ import { PageRoute, type SignupStep } from '@dimensiondev/enums';
 
 export const SIGNUP_NEXT_PARAM = 'next';
 export const SIGNUP_STEP_PARAM = 'step';
+/** `?more=1`: the sign-in step's "More social options" list is open; travels through OAuth redirects */
+export const SIGNUP_MORE_SOCIAL_PARAM = 'more';
 
 /**
  * The page to return to after signing up, from a `?next=` value. Only a same-origin path is

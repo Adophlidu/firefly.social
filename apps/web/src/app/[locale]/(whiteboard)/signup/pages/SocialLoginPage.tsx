@@ -5,7 +5,8 @@ import { SignupStep, Source } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation.js';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
 import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/LoginButton.js';
@@ -14,6 +15,7 @@ import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/Squa
 import { QrLoginTabs } from '#/app/[locale]/(whiteboard)/signup/components/QrLoginTabs.js';
 import type { SignInWith } from '#/app/[locale]/(whiteboard)/signup/hooks/useSignupFlow.js';
 import { activateWalletStack } from '#/controllers/activateWalletStack.js';
+import { SIGNUP_MORE_SOCIAL_PARAM } from '#/helpers/signupNextPath.js';
 import { autoLoginLensAccountsInSignup } from '#/providers/lens/autoLoginLensAccountsInSignup.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
@@ -51,8 +53,27 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
         void activateWalletStack();
     }, []);
 
-    const [expanded, setExpanded] = useState(false);
+    // The open list lives in the URL (`?more=1`) so it survives the full-page round trip of
+    // the X, Google, Apple and Telegram logins: next-auth and `rememberSignupReturnStep` both
+    // bring the current query back.
+    const searchParams = useSearchParams();
+    const [initialExpanded] = useState(() => searchParams.get(SIGNUP_MORE_SOCIAL_PARAM) === '1');
+    const [expanded, setExpanded] = useState(initialExpanded);
     const moreRef = useRef<HTMLDivElement>(null);
+    const toggleExpanded = useCallback(() => {
+        const url = new URL(location.href);
+        if (expanded) url.searchParams.delete(SIGNUP_MORE_SOCIAL_PARAM);
+        else url.searchParams.set(SIGNUP_MORE_SOCIAL_PARAM, '1');
+        // same as the step: replaceState keeps the toggle out of the history and skips a refetch
+        history.replaceState(null, '', url);
+        setExpanded(!expanded);
+    }, [expanded]);
+
+    // Back from a redirect with the list already open: no expand animation runs, so bring
+    // the list into view right away. Later toggles scroll from onAnimationComplete.
+    useEffect(() => {
+        if (initialExpanded) moreRef.current?.scrollIntoView({ block: 'end' });
+    }, [initialExpanded]);
 
     useEffect(() => {
         return useFireflyProfileStore.subscribe((state, prevState) => {
@@ -94,19 +115,17 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                             <ShadowLeftArrow width={24} height={24} />
                         </motion.button>
                     </div>
-                    <div className="no-scrollbar min-h-0 w-full flex-1 overflow-y-auto">
-                        <div className="mt-4 text-center">
-                            <h1 className="text-2xl font-semibold text-[#171717]">
-                                <Trans>Pick a way to sign in</Trans>
-                            </h1>
-                            <p className="text-sm font-medium text-[#6b6b6b]">
-                                <Trans>Connect your Web3 social graph or continue with your email.</Trans>
-                            </p>
-                        </div>
-
-                        <div className="mt-6">
-                            <QrLoginTabs />
-                        </div>
+                    {/* Figma: the title stays put; only the QR code and the options below it scroll */}
+                    <div className="mt-4 shrink-0 text-center">
+                        <h1 className="text-2xl font-semibold text-[#171717]">
+                            <Trans>Pick a way to sign in</Trans>
+                        </h1>
+                        <p className="text-sm font-medium text-[#6b6b6b]">
+                            <Trans>Connect your Web3 social graph or continue with your email.</Trans>
+                        </p>
+                    </div>
+                    <div className="no-scrollbar mt-6 min-h-0 w-full flex-1 overflow-y-auto">
+                        <QrLoginTabs />
 
                         <div className="mt-6 space-y-3">
                             <LoginButton source={Source.Google} variant="row" signInWith={onSignIn} />
@@ -119,7 +138,7 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                                 type="button"
                                 className="text-sm font-medium text-[#6b6b6b] underline underline-offset-2"
                                 aria-expanded={expanded}
-                                onClick={() => setExpanded((x) => !x)}
+                                onClick={toggleExpanded}
                             >
                                 {expanded ? <Trans>Fewer social options</Trans> : <Trans>More social options</Trans>}
                             </button>

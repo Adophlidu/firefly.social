@@ -21,7 +21,7 @@ import {
     resolveSignupLanding,
     type SignupLanding,
 } from '#/helpers/resolveNextSignupStep.js';
-import { SIGNUP_STEP_PARAM } from '#/helpers/signupNextPath.js';
+import { SIGNUP_MORE_SOCIAL_PARAM, SIGNUP_STEP_PARAM } from '#/helpers/signupNextPath.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { logger } from '#/libs/Logger.js';
 import type { FireflySession } from '#/providers/firefly/Session.js';
@@ -68,6 +68,8 @@ function parseStep(value: string | null): SignupStep {
 function writeStep(step: SignupStep) {
     const url = new URL(location.href);
     url.searchParams.set(SIGNUP_STEP_PARAM, step);
+    // the open "More social options" list belongs to the sign-in step only
+    if (step !== SignupStep.LoginSocialPlatform) url.searchParams.delete(SIGNUP_MORE_SOCIAL_PARAM);
     // The native History API is what Next.js syncs useSearchParams with; unlike router.replace
     // it does not fetch the page again for a step change, and replace keeps the wizard out of
     // the browser history: the in-page arrows are the way back.
