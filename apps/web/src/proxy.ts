@@ -4,6 +4,7 @@ import { type NextRequest, NextResponse } from 'next/server.js';
 
 import { handleClubRoutes } from '#/proxy/handlers/clubRoutes.js';
 import { handleCSP } from '#/proxy/handlers/cspHandler.js';
+import { handleDevKeyGate } from '#/proxy/handlers/devKeyGate.js';
 import { handleDisabledRoutes } from '#/proxy/handlers/disabledRoutes.js';
 import { handleHomeAccess } from '#/proxy/handlers/homeAccess.js';
 import { handleLegacyRedirects } from '#/proxy/handlers/legacyRedirects.js';
@@ -63,6 +64,8 @@ export default function proxy(request: NextRequest) {
     request.headers.delete('X-SEARCH-PARAMS');
 
     const { pathname } = request.nextUrl;
+    const devKeyGateResponse = isPublicAssetPath(pathname) ? undefined : handleDevKeyGate(request);
+    if (devKeyGateResponse) return devKeyGateResponse;
     const disabledRouteResponse = handleDisabledRoutes(request);
     if (disabledRouteResponse) return disabledRouteResponse;
     const perpsRouteResponse = handlePerpsRoutes(request);

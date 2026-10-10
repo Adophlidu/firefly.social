@@ -1,5 +1,8 @@
 'use client';
 
+import { STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
+import { installFireflyDevKeyFetch } from '@dimensiondev/utils/fireflyDevKey';
 import type { ReactNode } from 'react';
 
 import { AppServices, AppWalletService } from '#/components/AppServices.js';
@@ -17,6 +20,10 @@ const Modals = dynamic(() => import('#/modals/index.js').then((m) => m.Modals), 
 const BeforeUnload = dynamic(() => import('#/components/Compose/BeforeUnload.js').then((m) => m.BeforeUnload), {
     ssr: false,
 });
+
+// At module scope, before any query runs: Firefly API requests that bypass helpers/fetch
+// (shared packages, perps) also carry the test-backend key. No-op on the server.
+if (envs.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE === STATUS.Enabled) installFireflyDevKeyFetch();
 
 interface LayoutBodyProps {
     locale?: string;

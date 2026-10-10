@@ -15,6 +15,8 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_BASE_PATH: z.string().default('/wallet-iframe'),
     NEXT_PUBLIC_FIREFLY_ROOT_URL: z.string().default('https://api.firefly.land'),
     NEXT_PUBLIC_FIREFLY_DEV_API: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    /** Mirrors apps/web's flag: Firefly API requests carry the key entered on the web gate. */
+    NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_FIREFLY_JWT_V3: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_DEV_SITE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_PERPS_FEATURES: z.nativeEnum(STATUS).default(STATUS.Disabled),
@@ -36,6 +38,7 @@ export const envs = {
         NEXT_PUBLIC_BASE_PATH: getEnvValue('NEXT_PUBLIC_BASE_PATH') ?? '/wallet-iframe',
         NEXT_PUBLIC_FIREFLY_ROOT_URL: getEnvValue('NEXT_PUBLIC_FIREFLY_ROOT_URL'),
         NEXT_PUBLIC_FIREFLY_DEV_API: getEnvValue('NEXT_PUBLIC_FIREFLY_DEV_API'),
+        NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: getEnvValue('NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE'),
         NEXT_PUBLIC_FIREFLY_JWT_V3: getEnvValue('NEXT_PUBLIC_FIREFLY_JWT_V3'),
         NEXT_PUBLIC_DEV_SITE: getEnvValue('NEXT_PUBLIC_DEV_SITE'),
         NEXT_PUBLIC_PERPS_FEATURES: getEnvValue('NEXT_PUBLIC_PERPS_FEATURES'),

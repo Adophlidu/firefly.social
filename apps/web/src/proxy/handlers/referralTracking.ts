@@ -1,4 +1,7 @@
 import { FIREFLY_ROOT_URL, FIREFLY_ROOT_URL_DEV } from '@dimensiondev/constants/static';
+import { STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
+import { FIREFLY_DEV_KEY_HEADER } from '@dimensiondev/utils/fireflyDevKey';
 import type { NextRequest, NextResponse } from 'next/server.js';
 
 const DEVICE_ID_COOKIE = 'firefly_device_id';
@@ -44,9 +47,11 @@ export function handleReferralTracking(request: NextRequest, response: NextRespo
 
     // Fire-and-forget tracking event
     const apiUrl = resolveApiUrl();
+    const devKey =
+        envs.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE === STATUS.Enabled ? envs.internal.FIREFLY_DEV_KEY : undefined;
     fetch(new URL('/v1/referral/track/event', apiUrl), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(devKey ? { [FIREFLY_DEV_KEY_HEADER]: devKey } : null) },
         body: JSON.stringify({
             inviter_uid: inviterSid,
             invitee_device_id: deviceId,

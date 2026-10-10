@@ -1,5 +1,8 @@
 import '#/globals.css';
 
+import { STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/dm';
+import { installFireflyDevKeyFetch } from '@dimensiondev/utils/fireflyDevKey';
 import { I18nProvider } from '@lingui/react';
 import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
@@ -16,6 +19,9 @@ if (!container) throw new Error('[dm] #root container is missing from index.html
 // sync with the host for the rest of the session. The app lives as long as the document,
 // so the returned unsubscribe has no caller.
 startThemeSync();
+
+// Before the first query, so every Firefly API request carries the test-backend key.
+if (envs.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE === STATUS.Enabled) installFireflyDevKeyFetch();
 
 const i18n = await loadActiveI18n();
 const router = createAppRouter();

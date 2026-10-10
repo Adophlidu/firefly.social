@@ -1,7 +1,9 @@
 import { FIREFLY_USER_AGENT, SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { SITE_URL } from '@dimensiondev/envs/web';
+import { STATUS } from '@dimensiondev/enums';
+import { envs, SITE_URL } from '@dimensiondev/envs/web';
 import { bom } from '@dimensiondev/utils/bom';
 import { ForbiddenError, NetworkError } from '@dimensiondev/utils/error';
+import { FIREFLY_DEV_KEY_HEADER, isFireflyApiOrigin, readFireflyDevKey } from '@dimensiondev/utils/fireflyDevKey';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
@@ -16,15 +18,8 @@ import { logger } from '#/libs/Logger.js';
 
 const { fetch: originalFetch } = globalThis;
 
-function isFireflyApi(url: URL) {
-    return [
-        'https://api.firefly.land',
-        'https://api-dev.firefly.land',
-        'https://stamp.firefly.land',
-        'https://stamp-dev.firefly.land',
-        'https://mask-network.firefly.land',
-        'https://mask-network-dev.firefly.land',
-    ].includes(url.origin);
+function isDevKeyGateEnabled() {
+    return envs.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE === STATUS.Enabled;
 }
 
 function isFireflyLandApi(url: URL) {
@@ -58,12 +53,18 @@ function describeRequestUrl(u: URL | null, input: RequestInfo | URL) {
 }
 
 function patchServerHeaders(headers: HeadersInit | undefined, u: URL) {
-    const fireflyHeaders = isFireflyApi(u)
+    const fireflyHeaders = isFireflyApiOrigin(u)
         ? {
               Referer: SITE_URL_OFFICIAL,
               'User-Agent': FIREFLY_USER_AGENT,
           }
         : null;
+    // Server-side requests (shared `use cache` entries, prerenders) have no visitor key to
+    // forward, so they send the deployment's own; the proxy keeps out visitors without it.
+    const devKeyHeaders =
+        isDevKeyGateEnabled() && isFireflyApiOrigin(u) && envs.internal.FIREFLY_DEV_KEY
+            ? { [FIREFLY_DEV_KEY_HEADER]: envs.internal.FIREFLY_DEV_KEY }
+            : null;
     // The bypass secret is only meant for our own deployment; sending it to
     // every host handed it to every third-party API we call server-side.
     const bypassHeaders =
@@ -75,8 +76,15 @@ function patchServerHeaders(headers: HeadersInit | undefined, u: URL) {
 
     return addHeaders(headers ?? {}, {
         ...fireflyHeaders,
+        ...devKeyHeaders,
         ...bypassHeaders,
     });
+}
+
+function patchClientHeaders(headers: HeadersInit | undefined, u: URL | null) {
+    if (!u || !isDevKeyGateEnabled() || !isFireflyApiOrigin(u)) return headers;
+    const key = readFireflyDevKey();
+    return key ? addHeaders(headers ?? {}, { [FIREFLY_DEV_KEY_HEADER]: key }) : headers;
 }
 
 const SERVER_FETCH_TIMEOUT = 15 * 1000;
@@ -89,7 +97,8 @@ function defaultFetcher(input: RequestInfo | URL, init?: RequestInit | undefined
     return fetcher(input, {
         ...init,
         signal: init?.signal ?? AbortSignal.timeout(isServer ? SERVER_FETCH_TIMEOUT : CLIENT_FETCH_TIMEOUT),
-        headers: u && isServer ? patchServerHeaders(init?.headers, u) : init?.headers,
+        // `originalFetch` predates the dev-key fetch wrapper, so the client header is added here too.
+        headers: u && isServer ? patchServerHeaders(init?.headers, u) : patchClientHeaders(init?.headers, u),
     });
 }
 

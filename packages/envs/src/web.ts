@@ -33,6 +33,9 @@ const InternalEnvSchema = z.object({
     X_WEBHOOK_RECEIVER_API_KEY: z.string().optional(),
 
     FIREFLY_EXCEPTION_TRACKER_API_KEY: z.string().optional(),
+
+    /** Test-backend access key; server-side requests send it and the proxy checks visitors against it. */
+    FIREFLY_DEV_KEY: z.string().optional(),
 });
 
 const ExternalEnvSchema = z.object({
@@ -54,6 +57,8 @@ const ExternalEnvSchema = z.object({
         .nativeEnum(STATUS)
         .default(process.env.NEXT_PUBLIC_VERCEL_ENV === VERCEL_ENV.Production ? STATUS.Disabled : STATUS.Enabled),
     NEXT_PUBLIC_FIREFLY_DEV_API: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    /** Debug mode for the test backend: visitors enter FIREFLY_DEV_KEY before any page loads. */
+    NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     /** Master switch for the JWT v3 auth. Disable to fall back to legacy v1 tokens only. */
     NEXT_PUBLIC_FIREFLY_JWT_V3: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_IFRAME_BRIDGE: z.nativeEnum(STATUS).default(STATUS.Enabled),
@@ -135,6 +140,7 @@ export const envs = {
         NEXT_PUBLIC_COMPOSE_GIF: process.env.NEXT_PUBLIC_COMPOSE_GIF,
         NEXT_PUBLIC_DM: process.env.NEXT_PUBLIC_DM,
         NEXT_PUBLIC_FIREFLY_DEV_API: process.env.NEXT_PUBLIC_FIREFLY_DEV_API,
+        NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: process.env.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE,
         NEXT_PUBLIC_FIREFLY_JWT_V3: process.env.NEXT_PUBLIC_FIREFLY_JWT_V3,
         NEXT_PUBLIC_IFRAME_BRIDGE: process.env.NEXT_PUBLIC_IFRAME_BRIDGE,
         NEXT_PUBLIC_FORCE_SIGNUP: process.env.NEXT_PUBLIC_FORCE_SIGNUP,

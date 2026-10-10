@@ -16,6 +16,8 @@ const ExternalEnvSchema = z.object({
     // Mirrors apps/web's flag of the same name: the DM conversation menu hides its "Send a tip"
     // entry when tips are off, so the entry never opens a host modal that would refuse it.
     NEXT_PUBLIC_TIPS: z.nativeEnum(STATUS).default(STATUS.Enabled),
+    /** Mirrors apps/web's flag: Firefly API requests carry the key entered on the web gate. */
+    NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: z.nativeEnum(STATUS).default(STATUS.Disabled),
 });
 
 export const envs = {
@@ -26,6 +28,7 @@ export const envs = {
         NEXT_PUBLIC_BASE_PATH: getEnvValue('NEXT_PUBLIC_BASE_PATH') ?? '/dm-iframe',
         NEXT_PUBLIC_SITE_URL: getEnvValue('NEXT_PUBLIC_SITE_URL'),
         NEXT_PUBLIC_TIPS: getEnvValue('NEXT_PUBLIC_TIPS'),
+        NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: getEnvValue('NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE'),
     }),
 };
 

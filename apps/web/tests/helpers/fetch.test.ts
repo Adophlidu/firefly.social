@@ -1,13 +1,17 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const runtime = vi.hoisted(() => ({ isServer: true }));
+const envState = vi.hoisted(() => ({
+    external: { NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: 'disabled' },
+    internal: { FIREFLY_DEV_KEY: 'server-key' },
+}));
 
 vi.mock('@tanstack/react-query', () => ({
     get isServer() {
         return runtime.isServer;
     },
 }));
-vi.mock('@dimensiondev/envs/web', () => ({ SITE_URL: 'https://firefly.social' }));
+vi.mock('@dimensiondev/envs/web', () => ({ SITE_URL: 'https://firefly.social', envs: envState }));
 vi.mock('#/libs/Logger.js', () => ({ logger: { warn: vi.fn() } }));
 vi.mock('#/constants/error.js', () => ({ FetchError: { from: vi.fn() } }));
 
@@ -30,6 +34,7 @@ describe.each([true, false])('fetch with isServer=%s', (isServer) => {
     afterEach(() => {
         vi.unstubAllGlobals();
         vi.unstubAllEnvs();
+        envState.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE = 'disabled';
     });
 
     test.each([
@@ -112,5 +117,28 @@ describe.each([true, false])('fetch with isServer=%s', (isServer) => {
             new Headers(init?.headers).get('x-vercel-protection-bypass'),
         );
         expect(bypassHeaders).toEqual([isServer ? 'bypass-secret' : null, null, null]);
+    });
+
+    test('sends the dev key to Firefly APIs only, from the server env or the visitor session', async () => {
+        envState.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE = 'enabled';
+        vi.stubGlobal('sessionStorage', { getItem: () => 'visitor-key', setItem: vi.fn() });
+        const expectedFetch = isServer ? patchedFetch : originalFetch;
+
+        await fetchJson('https://api-dev.firefly.land/v1/activity/list');
+        await fetchJson('https://cdn.jsdelivr.net/npm/foo');
+
+        const devKeyHeaders = expectedFetch.mock.calls.map(([, init]) =>
+            new Headers(init?.headers).get('firefly_dev_key'),
+        );
+        expect(devKeyHeaders).toEqual([isServer ? 'server-key' : 'visitor-key', null]);
+    });
+
+    test('sends no dev key while the gate is off', async () => {
+        vi.stubGlobal('sessionStorage', { getItem: () => 'visitor-key', setItem: vi.fn() });
+        const expectedFetch = isServer ? patchedFetch : originalFetch;
+
+        await fetchJson('https://api-dev.firefly.land/v1/activity/list');
+
+        expect(new Headers(expectedFetch.mock.calls[0]![1]!.headers).get('firefly_dev_key')).toBeNull();
     });
 });
