@@ -141,7 +141,13 @@ describe('PortfolioChart expanded range switching', () => {
         clickPill('1W');
         await waitFor(() => state.chartCalls.includes('total:1W'));
         await waitFor(() => chartPath() !== path1D);
-        expect(chartPath()).not.toBe(path1D);
+        const path1W = chartPath();
+        expect(path1W).not.toBe(path1D);
+
+        clickPill('1Y');
+        await waitFor(() => state.chartCalls.includes('total:1Y'));
+        await waitFor(() => chartPath() !== path1W);
+        expect(chartPath()).not.toBe(path1W);
 
         clickPill('ALL');
         await waitFor(() => state.chartCalls.includes('total:ALL'));

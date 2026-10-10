@@ -74,12 +74,12 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                         </>
                     )}
                 </ClickableButton>
-                {/* The sparkline's box stays reserved in every state — masking the
-                    balances or expanding the chart must not shift the page below. */}
+                {/* The sparkline's box stays reserved in every state — loading or
+                    expanding the chart must not shift the page below. */}
                 <div className="mt-4 h-16 w-[88px] shrink-0">
                     {isLoading ? (
                         <div className="size-full animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
-                    ) : masked || chartExpanded ? null : (
+                    ) : chartExpanded ? null : (
                         <PortfolioChart
                             address={portfolioAddress}
                             accountType="total"
@@ -88,7 +88,7 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                     )}
                 </div>
             </div>
-            {masked || !chartExpanded ? null : (
+            {!chartExpanded ? null : (
                 <PortfolioChart
                     variant="expanded"
                     address={portfolioAddress}

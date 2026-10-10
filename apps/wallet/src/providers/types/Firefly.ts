@@ -67,8 +67,8 @@ export type WalletHistoryTransactionsResponse = Response<WalletHistoryTransactio
 /** Account buckets of `/v1/wallet/portfolio` (FW-8196). Amounts are decimal strings, timestamps unix seconds. */
 export type PortfolioAccountType = 'total' | 'tokens' | 'predictions' | 'perps';
 
-/** Range pills of the expanded chart (Figma 2568:21314 — four pills, no 1Y). */
-export const PORTFOLIO_RANGES = ['1D', '1W', '1M', 'ALL'] as const;
+/** Range pills of the expanded chart (Figma 2568:21314 omitted 1Y; added per FW-8251). */
+export const PORTFOLIO_RANGES = ['1D', '1W', '1M', '1Y', 'ALL'] as const;
 export type PortfolioRange = (typeof PORTFOLIO_RANGES)[number];
 
 export interface WalletPortfolioPoint {

@@ -96,7 +96,7 @@ export interface PortfolioChartProps {
 /**
  * Hand-rolled SVG portfolio chart (Figma 2344:3122, range pills 2568:21314):
  * collapsed it is a flat sparkline next to the balance; expanded it becomes a
- * 180px area chart with 1D/1W/1M/ALL segmented pills and a collapse button.
+ * 180px area chart with 1D/1W/1M/1Y/ALL segmented pills and a collapse button.
  * No chart library. The sparkline rides the summary request the page already
  * makes; only the expanded state pays for /chart, keyed to the active range
  * pill. While a range fetches, the chart dims with a centered spinner; on
@@ -230,7 +230,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                             key={option}
                             type="button"
                             className={classNames(
-                                'rounded-full px-4 py-1.5 text-sm leading-5',
+                                'rounded-full px-3 py-1.5 text-sm leading-5',
                                 option === range
                                     ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'
                                     : 'font-medium text-ui-v2-text-secondary',
