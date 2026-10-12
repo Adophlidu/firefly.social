@@ -7,8 +7,8 @@ const STARTER_PROMPTS_COUNT = 9;
 
 // Placeholder: serves a rotating slice of the built-in list. Per-user targeting goes here later.
 export async function GET(request: Request) {
-    // Fake 1-3s latency until the real recommendation backend lands.
-    await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 2000));
+    // Fake 300-800ms latency until the real recommendation backend lands.
+    await new Promise((resolve) => setTimeout(resolve, 300 + Math.random() * 500));
     const now = Date.now();
     const locale = new URL(request.url).searchParams.get('locale') ?? '';
     const descriptors = rotateStarterPrompts(DEFAULT_STARTER_PROMPTS, now, STARTER_PROMPTS_COUNT);
