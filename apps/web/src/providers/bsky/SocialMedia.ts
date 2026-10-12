@@ -134,9 +134,6 @@ class BskySocialMedia implements Provider {
     ): Promise<{ postId: string; contentURI?: string }> {
         return publishBskyPost(post, signal);
     }
-    async collectPost(postId: string, collectionId?: string): Promise<void> {
-        throw new NotImplementedError();
-    }
     async getCollectedPostsByProfileId(
         profileId: string,
         indicator?: PageIndicator,
@@ -166,9 +163,6 @@ class BskySocialMedia implements Provider {
     }
     async getProfileByIdOrHandle(profileIdOrHandle: string): Promise<Profile> {
         return getBskyProfileById(profileIdOrHandle);
-    }
-    async getProfileBySession(session: Session): Promise<Profile> {
-        return getBskyProfileBySession(session as BskySession);
     }
     async getPostById(postId: string): Promise<Post> {
         return getBskyPostById(postId);
@@ -238,15 +232,6 @@ class BskySocialMedia implements Provider {
     ): Promise<Pageable<Post, PageIndicator>> {
         throw new NotImplementedError();
     }
-    async getPostsBeMentioned(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-    async getPostsLiked(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-    async getPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
     async getFriendship(profileId: string): Promise<Friendship | null> {
         throw new NotImplementedError();
     }
@@ -291,9 +276,6 @@ class BskySocialMedia implements Provider {
         indicator?: PageIndicator,
     ): Promise<Pageable<Notification, PageIndicator>> {
         return getBskyNotifications(indicator);
-    }
-    async getNotificationSettings(): Promise<NotificationSettings> {
-        return getBskyNotificationSettings();
     }
     async setNotificationSettings(settings: NotificationSettings): Promise<boolean> {
         return setBskyNotificationSettings(settings);
@@ -383,9 +365,6 @@ class BskySocialMedia implements Provider {
         throw new NotImplementedError();
     }
     async reportPost(post: Post): Promise<boolean> {
-        throw new NotImplementedError();
-    }
-    async reportChannel(channelId: string): Promise<boolean> {
         throw new NotImplementedError();
     }
     async updateProfile(profile: ProfileEditable): Promise<boolean> {

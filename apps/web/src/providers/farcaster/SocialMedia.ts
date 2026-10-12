@@ -21,12 +21,10 @@ import { getFarcasterProfilesByIds } from '#/providers/farcaster/getFarcasterPro
 import { getFarcasterSessionType } from '#/providers/farcaster/getFarcasterSessionType.js';
 import { resolveFidFromAbnormalFarHandle } from '#/providers/farcaster/isAbnormalFarHandle.js';
 import { registerFarcasterAccount } from '#/providers/farcaster/registerFarcasterAccount.js';
-import type { FarcasterSession } from '#/providers/farcaster/Session.js';
 import { bookmark } from '#/providers/firefly/endpoint/bookmark.js';
 import { discoverPostsById } from '#/providers/firefly/endpoint/discoverPostsById.js';
 import { getBookmarks } from '#/providers/firefly/endpoint/getBookmarks.js';
 import { getLikedPostsByProfileId } from '#/providers/firefly/endpoint/getLikedPostsByProfileId.js';
-import { getNotificationPushSwitch } from '#/providers/firefly/endpoint/getNotificationPushSwitch.js';
 import { getPostsByProfileId } from '#/providers/firefly/endpoint/getPostsByProfileId.js';
 import { getRepliesPostsByProfileId } from '#/providers/firefly/endpoint/getRepliesPostsByProfileId.js';
 import { reportPost } from '#/providers/firefly/endpoint/reportPost.js';
@@ -65,13 +63,7 @@ import { reportProfile } from '#/providers/firefly/report/reportProfile.js';
 import { neynarSocialMediaProvider } from '#/providers/neynar/SocialMedia.js';
 import { updateProfile } from '#/providers/neynar/updateProfile.js';
 import type { Account } from '#/providers/types/Account.js';
-import {
-    NotificationPlatform,
-    NotificationPushType,
-    type NotificationSettings,
-    NotificationTitle,
-} from '#/providers/types/Firefly.js';
-import type { Session } from '#/providers/types/Session.js';
+import { NotificationPlatform, NotificationPushType, type NotificationSettings } from '#/providers/types/Firefly.js';
 import type {
     Channel,
     DiscoverPostsOptions,
@@ -115,10 +107,6 @@ class FarcasterSocialMedia implements Provider {
         return neynarSocialMediaProvider.commentPost(postId, post);
     }
 
-    collectPost(postId: string, collectionId?: string): Promise<void> {
-        throw new NotImplementedError();
-    }
-
     getFriendship(profileId: string): Promise<Friendship | null> {
         throw new NotImplementedError();
     }
@@ -135,11 +123,6 @@ class FarcasterSocialMedia implements Provider {
         const fid = resolveFidFromAbnormalFarHandle(handle);
         if (fid) return getProfileById(fid);
         return getProfileByHandle(handle);
-    }
-
-    getProfileBySession(session: Session): Promise<Profile> {
-        const farcasterSession = session as FarcasterSession;
-        return getProfileById(farcasterSession.profileId);
     }
 
     actPost(postId: string, options: unknown): Promise<void> {
@@ -252,18 +235,6 @@ class FarcasterSocialMedia implements Provider {
         return getMutualFollowers(profileId, indicator);
     }
 
-    async getPostsLiked(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    async getPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    async getPostsBeMentioned(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
     async publishPost(post: Post): Promise<{ postId: string }> {
         const { isGrantByPermission } = getFarcasterSessionType();
         if (isGrantByPermission) return neynarSocialMediaProvider.publishPost(post);
@@ -339,19 +310,6 @@ class FarcasterSocialMedia implements Provider {
         const { isGrantByPermission } = getFarcasterSessionType();
         if (isGrantByPermission) return getNotifications(indicator);
         throw new Error('No session found.');
-    }
-
-    async getNotificationSettings(): Promise<NotificationSettings> {
-        const settings = await getNotificationPushSwitch();
-        const current = settings.list.find((x) => x.title === NotificationTitle.NotificationsMode);
-
-        return {
-            priority:
-                current?.list.find(
-                    (x) =>
-                        x.platform === NotificationPlatform.Priority && x.push_type === NotificationPushType.Priority,
-                )?.state ?? false,
-        };
     }
 
     async setNotificationSettings(settings: NotificationSettings) {

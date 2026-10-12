@@ -20,7 +20,6 @@ import { quotePost } from '#/providers/neynar/quotePost.js';
 import { searchProfiles } from '#/providers/neynar/searchProfiles.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { Channel as FireflyChannel, NotificationSettings } from '#/providers/types/Firefly.js';
-import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     Friendship,
@@ -66,10 +65,6 @@ class NeynarSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    reportChannel(channelId: string): Promise<boolean> {
-        throw new NotImplementedError();
-    }
-
     getFriendship(profileId: string): Promise<Friendship | null> {
         throw new NotImplementedError();
     }
@@ -111,10 +106,6 @@ class NeynarSocialMedia implements Provider {
 
     async quotePost(postId: string, post: Post, authorId?: number): Promise<{ postId: string }> {
         return quotePost(postId, post, authorId);
-    }
-
-    collectPost(postId: string, collectionId?: string): Promise<void> {
-        throw new NotImplementedError();
     }
 
     isFollowedByMe(profileId: string): Promise<boolean> {
@@ -230,10 +221,6 @@ class NeynarSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    getProfileBySession(session: Session): Promise<Profile> {
-        throw new NotImplementedError();
-    }
-
     getPostById(postId: string): Promise<Post> {
         throw new NotImplementedError();
     }
@@ -251,18 +238,6 @@ class NeynarSocialMedia implements Provider {
     }
 
     getPostsByProfileId(profileId: string): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsBeMentioned(profileId: string): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsLiked(profileId: string): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsReplies(profileId: string): Promise<Pageable<Post>> {
         throw new NotImplementedError();
     }
 
@@ -303,10 +278,6 @@ class NeynarSocialMedia implements Provider {
     }
 
     getNotifications(_highSignalFilter?: boolean, _indicator?: PageIndicator): Promise<Pageable<Notification>> {
-        throw new NotImplementedError();
-    }
-
-    async getNotificationSettings(): Promise<NotificationSettings> {
         throw new NotImplementedError();
     }
 

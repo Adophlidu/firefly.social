@@ -540,15 +540,6 @@ export interface Provider {
     commentPost: (postId: string, post: Post, signal?: AbortSignal) => Promise<{ postId: string; contentURI?: string }>;
 
     /**
-     * Collects a post with the specified post ID.
-     *
-     * @param postId The ID of the post to collect.
-     * @param collectionId The ID of the collection to collect the post to.
-     * @returns A promise that resolves to void.
-     */
-    collectPost?: (postId: string, collectionId?: string) => Promise<void>;
-
-    /**
      * Act a post with the specified post ID.
      */
     actPost: (postId: string, options: unknown) => Promise<void>;
@@ -608,12 +599,6 @@ export interface Provider {
      * @returns
      */
     getProfileByHandle: (handle: string, includeGraphStats?: boolean) => Promise<Profile>;
-
-    /**
-     * Retrieves a user's profile by their session.
-     * (This api will be used for validating the session.)
-     */
-    getProfileBySession: (session: Session) => Promise<Profile>;
 
     /**
      * Retrieves a post by its post ID.
@@ -680,11 +665,6 @@ export interface Provider {
      * @returns A promise that resolves to Comments list.
      */
     getCommentsById: (postId: string, indicator?: PageIndicator) => Promise<Pageable<Post, PageIndicator>>;
-
-    /**
-     * Retrieves Firefly LPT-1 Orb comments for a given Polymarket event (Lens-only).
-     */
-    getOrbCommentsByEvent?: (eventSlug: string, indicator?: PageIndicator) => Promise<Pageable<Post, PageIndicator>>;
 
     /**
      * Retrieves recent posts in reverse chronological order.
@@ -771,33 +751,6 @@ export interface Provider {
     getPostsByChannelHandle: (channelHandle: string, indicator?: PageIndicator) => Promise<Pageable<Post>>;
 
     /**
-     * Retrieves posts where a user is mentioned by their profile ID.
-     *
-     * @param profileId The ID of the user's profile.
-     * @param indicator Optional PageIndicator for pagination.
-     * @returns A promise that resolves to a pageable list of Post objects.
-     */
-    getPostsBeMentioned: (profileId: string, indicator?: PageIndicator) => Promise<Pageable<Post>>;
-
-    /**
-     * Retrieves posts that a user has liked.
-     *
-     * @param profileId The ID of the user's profile.
-     * @param indicator Optional PageIndicator for pagination.
-     * @returns A promise that resolves to a pageable list of Post objects.
-     */
-    getPostsLiked: (profileId: string, indicator?: PageIndicator) => Promise<Pageable<Post>>;
-
-    /**
-     * Retrieves posts that are replied by user.
-     *
-     * @param profileId The ID of the user's profile.
-     * @param indicator Optional PageIndicator for pagination.
-     * @returns A promise that resolves to a pageable list of Post objects.
-     */
-    getPostsReplies: (profileId: string, indicator?: PageIndicator) => Promise<Pageable<Post>>;
-
-    /**
      * Retrieves friendship status between the current logged user and another profile.
      * @param profileId
      */
@@ -865,12 +818,6 @@ export interface Provider {
      * @returns A promise that resolves to a pageable list of Notification objects.
      */
     getNotifications: (highSignalFilter?: boolean, indicator?: PageIndicator) => Promise<Pageable<Notification>>;
-
-    /**
-     * Retrieves notification settings.
-     * @returns A promise that resolves to settings object.
-     */
-    getNotificationSettings: () => Promise<NotificationSettings>;
 
     /**
      * Sets notification settings.
@@ -1080,11 +1027,6 @@ export interface Provider {
      * Report spam or inappropriate post content.
      */
     reportPost?: (post: Post) => Promise<boolean>;
-
-    /**
-     * Report spam or inappropriate channel content.
-     */
-    reportChannel?: (channelId: string) => Promise<boolean>;
 
     /**
      * Update profile

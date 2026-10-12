@@ -56,10 +56,6 @@ class WarpcastSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    reportChannel(channelId: string): Promise<boolean> {
-        throw new NotImplementedError();
-    }
-
     getFriendship(profileId: string): Promise<Friendship | null> {
         throw new NotImplementedError();
     }
@@ -68,19 +64,11 @@ class WarpcastSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    collectPost(postId: string, collectionId?: string): Promise<void> {
-        throw new NotImplementedError();
-    }
-
     getProfilesByIds(ids: string[]): Promise<Profile[]> {
         throw new NotImplementedError();
     }
 
     getProfileByHandle(handle: string): Promise<Profile> {
-        throw new NotImplementedError();
-    }
-
-    getProfileBySession(session: Session): Promise<Profile> {
         throw new NotImplementedError();
     }
 
@@ -295,18 +283,6 @@ class WarpcastSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    getPostsLiked(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsBeMentioned(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
     publishPost(post: Post): Promise<{ postId: string }> {
         throw new NotImplementedError();
     }
@@ -363,10 +339,6 @@ class WarpcastSocialMedia implements Provider {
         _highSignalFilter?: boolean,
         indicator?: PageIndicator,
     ): Promise<Pageable<Notification, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    getNotificationSettings(): Promise<NotificationSettings> {
         throw new NotImplementedError();
     }
 

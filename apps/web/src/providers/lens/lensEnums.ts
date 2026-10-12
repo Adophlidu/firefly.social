@@ -69,3 +69,10 @@ export enum ReferenceRelevancyFilter {
     Relevant = 'RELEVANT',
     NotRelevant = 'NOT_RELEVANT',
 }
+
+export enum TimelineEventItemType {
+    Post = 'POST',
+    Comment = 'COMMENT',
+    Repost = 'REPOST',
+    Quote = 'QUOTE',
+}

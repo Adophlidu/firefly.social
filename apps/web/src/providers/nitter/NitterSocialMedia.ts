@@ -24,12 +24,10 @@ import { formatTwitterProfileFromNitter } from '#/providers/nitter/formatTwitter
 import { NitterAPIProvider } from '#/providers/nitter/Nitter.js';
 import { withFullStatusTweetWithPagination } from '#/providers/nitter/withFullStatusTweetWithPagination.js';
 import { withReplyPostsToTimelineWithPagination } from '#/providers/nitter/withReplyPostsToTimelineWithPagination.js';
-import type { TwitterSession } from '#/providers/twitter/Session.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { NotificationSettings } from '#/providers/types/Firefly.js';
 import { UserTimelineTab } from '#/providers/types/Nitter.js';
-import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     Friendship,
@@ -81,27 +79,11 @@ class NitterSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    collectPost(postId: string, collectionId?: string): Promise<void> {
-        throw new NotImplementedError();
-    }
-
     getHiddenComments(postId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         throw new NotImplementedError();
     }
 
     actPost(postId: string, options: unknown): Promise<void> {
-        throw new NotImplementedError();
-    }
-
-    getPostsBeMentioned(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsLiked(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         throw new NotImplementedError();
     }
 
@@ -141,10 +123,6 @@ class NitterSocialMedia implements Provider {
         _highSignalFilter?: boolean,
         indicator?: PageIndicator,
     ): Promise<Pageable<Notification, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    async getNotificationSettings(): Promise<NotificationSettings> {
         throw new NotImplementedError();
     }
 
@@ -291,11 +269,6 @@ class NitterSocialMedia implements Provider {
             if (profile) return profile;
         }
         return this.getProfileByHandle(profileIdOrHandle);
-    }
-
-    async getProfileBySession(session: Session): Promise<Profile> {
-        const { profileId } = session as TwitterSession;
-        return this.getProfileById(profileId);
     }
 
     getCollectedPostsByProfileId(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {

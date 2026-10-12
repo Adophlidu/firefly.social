@@ -606,7 +606,7 @@ export function formatLensPostV3(result: AnyPost): Post {
     }
 }
 
-export function formatLensPostByFeedV3(result: TimelineItem): Post | null {
+export function formatLensPostByFeedV3(result: Pick<TimelineItem, 'primary' | 'comments' | 'reposts'>): Post | null {
     const firstComment = result.comments.length ? first(result.comments) : undefined;
     const basePost = result.primary;
     if (isMutedLensAccount(basePost.author)) return null;

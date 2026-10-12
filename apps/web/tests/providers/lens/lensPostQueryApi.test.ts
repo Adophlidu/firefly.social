@@ -7,12 +7,14 @@ import {
     PostType,
     PostVisibilityFilter,
     ReferenceRelevancyFilter,
+    TimelineEventItemType,
 } from '#/providers/lens/lensEnums.js';
 import {
     fetchLensPost,
     fetchLensPostBookmarks,
     fetchLensPostReferences,
     fetchLensPosts,
+    fetchLensTimeline,
 } from '#/providers/lens/lensPostQueryApi.js';
 
 const mocks = vi.hoisted(() => ({
@@ -74,6 +76,7 @@ describe('lensPostQueryApi', () => {
                 pageSize: PageSize.Fifty,
                 filter: {
                     authors: ['0x1234567890123456789012345678901234567890'],
+                    accountScore: { atLeast: 9000 },
                     collectedBy: { account: '0x1234567890123456789012345678901234567890' },
                     metadata: { mainContentFocus: [MainContentFocus.Image] },
                     postTypes: [PostType.Root, PostType.Comment],
@@ -96,9 +99,71 @@ describe('lensPostQueryApi', () => {
                     metadata: { mainContentFocus: ['IMAGE'] },
                     postTypes: ['ROOT', 'COMMENT'],
                     searchQuery: 'lens',
+                    accountScore: { atLeast: 9000 },
                 },
             },
         });
+    });
+
+    it('supports transaction hash post lookups', async () => {
+        const post = { id: 'post-1' };
+        mocks.getSessionFromStorage.mockReturnValue(null);
+        mocks.fetchJson.mockResolvedValue({ data: { value: post } });
+
+        await expect(fetchLensPost({ txHash: '0xtransaction' })).resolves.toBe(post);
+
+        const [{ body }] = getRequests();
+        expect(body.variables).toMatchObject({ request: { txHash: '0xtransaction' } });
+    });
+
+    it('can omit the stored session for public post queries', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'stored-token' });
+        mocks.fetchJson.mockResolvedValue({ data: { posts: { items: [], pageInfo: { next: null } } } });
+
+        await fetchLensPosts(
+            {
+                pageSize: PageSize.Ten,
+                filter: { postTypes: [PostType.Root] },
+            },
+            undefined,
+            false,
+        );
+
+        const [{ init }] = getRequests();
+        expect(init.headers).toBeUndefined();
+        expect(mocks.getSessionFromStorage).not.toHaveBeenCalled();
+    });
+
+    it('fetches account timeline items directly through Lens GraphQL', async () => {
+        const page = { items: [], pageInfo: { next: null } };
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token' });
+        mocks.fetchJson.mockResolvedValue({ data: { value: page } });
+
+        await expect(
+            fetchLensTimeline({
+                account: '0x1234567890123456789012345678901234567890',
+                cursor: 'current-page',
+                filter: {
+                    eventType: [TimelineEventItemType.Post, TimelineEventItemType.Quote, TimelineEventItemType.Repost],
+                },
+            }),
+        ).resolves.toBe(page);
+
+        const [{ url, init, body }] = getRequests();
+        expect(url).toBe('https://api.lens.xyz/graphql');
+        expect(init.headers).toEqual({ 'X-Access-Token': 'lens-access-token' });
+        expect(body.operationName).toBe('FireflyLensTimeline');
+        expect(body.variables).toMatchObject({
+            request: {
+                account: '0x1234567890123456789012345678901234567890',
+                cursor: 'current-page',
+                filter: { eventType: ['POST', 'QUOTE', 'REPOST'] },
+            },
+        });
+        expect(body.query).toContain('timeline(request: $request)');
+        expect(body.query).toContain('primary {\n                    ...FireflyLensPost\n                }');
+        expect(body.query).toContain('comments {\n                    ...FireflyLensPost\n                }');
+        expect(body.query).not.toContain('fragment FireflyLensAnyPost on AnyPost');
     });
 
     it('fetches bookmarked posts directly through Lens GraphQL', async () => {

@@ -53,7 +53,6 @@ import { getTwitterProfileHandleFromUrl } from '#/providers/twitter/getTwitterPr
 import { resolveTwitterPaginationToken } from '#/providers/twitter/resolveTwitterPaginationToken.js';
 import { resolveTwitterReplyRestriction } from '#/providers/twitter/resolveTwitterReplyRestriction.js';
 import { resolveTwitterResponseData } from '#/providers/twitter/resolveTwitterResponseData.js';
-import { TwitterSession } from '#/providers/twitter/Session.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import type { Account } from '#/providers/types/Account.js';
 import {
@@ -61,7 +60,6 @@ import {
     TwitterUserInfoProfileImageShape,
     TwitterUserInfoVerifiedType,
 } from '#/providers/types/Firefly.js';
-import type { Session } from '#/providers/types/Session.js';
 import {
     type Channel,
     type Friendship,
@@ -124,27 +122,11 @@ class OfficialSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    collectPost(postId: string, collectionId?: string): Promise<void> {
-        throw new NotImplementedError();
-    }
-
     getHiddenComments(postId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         throw new NotImplementedError();
     }
 
     actPost(postId: string, options: unknown): Promise<void> {
-        throw new NotImplementedError();
-    }
-
-    getPostsBeMentioned(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsLiked(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         throw new NotImplementedError();
     }
 
@@ -223,10 +205,6 @@ class OfficialSocialMedia implements Provider {
                 indicator,
             });
         });
-    }
-
-    async getNotificationSettings(): Promise<NotificationSettings> {
-        throw new NotImplementedError();
     }
 
     async setNotificationSettings(settings: NotificationSettings): Promise<boolean> {
@@ -397,16 +375,6 @@ class OfficialSocialMedia implements Provider {
             if (profile) return profile;
         }
         return this.getProfileByHandle(profileIdOrHandle);
-    }
-
-    async getProfileBySession(session: Session): Promise<Profile> {
-        const { profileId, payload } = session as TwitterSession;
-        const response = await twitterSessionHolder.fetch<ResponseJson<UserV2>>(`/api/twitter/user/${profileId}`, {
-            headers: TwitterSession.payloadToHeaders(payload),
-        });
-        const data = resolveTwitterResponseData(response);
-        data.url = data.url && !isServer ? ((await resolveTcoLink(data.url)) ?? data.url) : data.url;
-        return formatTwitterProfile(data);
     }
 
     getCollectedPostsByProfileId(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {

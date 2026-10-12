@@ -8,10 +8,11 @@ import type {
     PostType,
     PostVisibilityFilter,
     ReferenceRelevancyFilter,
+    TimelineEventItemType,
 } from '#/providers/lens/lensEnums.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 
-const POST_FRAGMENTS = String.raw`
+const LENS_ANY_POST_FRAGMENT = String.raw`
     fragment FireflyLensAnyPost on AnyPost {
         ... on Post {
             ...FireflyLensPost
@@ -35,7 +36,9 @@ const POST_FRAGMENTS = String.raw`
             }
         }
     }
+`;
 
+const POST_FRAGMENTS = String.raw`
     fragment FireflyLensPost on Post {
         __typename
         id
@@ -468,6 +471,7 @@ const LENS_POST_QUERY = `
         }
     }
     ${POST_FRAGMENTS}
+    ${LENS_ANY_POST_FRAGMENT}
 `;
 
 const LENS_POSTS_QUERY = `
@@ -482,6 +486,7 @@ const LENS_POSTS_QUERY = `
         }
     }
     ${POST_FRAGMENTS}
+    ${LENS_ANY_POST_FRAGMENT}
 `;
 
 const LENS_POST_REFERENCES_QUERY = `
@@ -496,6 +501,7 @@ const LENS_POST_REFERENCES_QUERY = `
         }
     }
     ${POST_FRAGMENTS}
+    ${LENS_ANY_POST_FRAGMENT}
 `;
 
 const LENS_POST_BOOKMARKS_QUERY = `
@@ -503,6 +509,48 @@ const LENS_POST_BOOKMARKS_QUERY = `
         postBookmarks(request: $request) {
             items {
                 ...FireflyLensAnyPost
+            }
+            pageInfo {
+                next
+            }
+        }
+    }
+    ${POST_FRAGMENTS}
+    ${LENS_ANY_POST_FRAGMENT}
+`;
+
+const LENS_TIMELINE_QUERY = `
+    query FireflyLensTimeline($request: TimelineRequest!, $proGroupId: String!) {
+        value: timeline(request: $request) {
+            items {
+                __typename
+                id
+                primary {
+                    ...FireflyLensPost
+                }
+                comments {
+                    ...FireflyLensPost
+                }
+                reposts {
+                    ... on Repost {
+                        __typename
+                        id
+                        slug
+                        isDeleted
+                        timestamp
+                        app {
+                            metadata {
+                                name
+                            }
+                        }
+                        author {
+                            ...FireflyLensPostAccount
+                        }
+                        repostOf {
+                            ...FireflyLensPost
+                        }
+                    }
+                }
             }
             pageInfo {
                 next
@@ -522,7 +570,7 @@ export interface LensPostPage {
 }
 
 export interface LensPostsFilter {
-    accountScore?: { atLeast: number };
+    accountScore?: { atLeast: number } | { lessThan: number };
     authors?: Array<`0x${string}`>;
     collectedBy?: { account: `0x${string}` };
     feeds?: Array<{ feed: `0x${string}` }>;
@@ -554,7 +602,23 @@ export interface LensPostBookmarksRequest {
     pageSize: PageSize;
 }
 
-export function fetchLensPost(request: { legacyId: string } | { post: string }, signal?: AbortSignal) {
+export interface LensTimelineItem {
+    __typename: 'TimelineItem';
+    id: string;
+    primary: Extract<AnyPost, { __typename: 'Post' }>;
+    comments: Array<Extract<AnyPost, { __typename: 'Post' }>>;
+    reposts: Array<Extract<AnyPost, { __typename: 'Repost' }>>;
+}
+
+export interface LensTimelinePage {
+    items: LensTimelineItem[];
+    pageInfo: LensPageInfo;
+}
+
+export function fetchLensPost(
+    request: { legacyId: string } | { post: string } | { txHash: string },
+    signal?: AbortSignal,
+) {
     return queryLensGraphQL<{ value: AnyPost | null }, { request: typeof request; proGroupId: string }>(
         'FireflyLensPost',
         LENS_POST_QUERY,
@@ -563,12 +627,13 @@ export function fetchLensPost(request: { legacyId: string } | { post: string }, 
     ).then(({ value }) => value);
 }
 
-export function fetchLensPosts(request: LensPostsRequest, signal?: AbortSignal) {
+export function fetchLensPosts(request: LensPostsRequest, signal?: AbortSignal, withSession = true) {
     return queryLensGraphQL<{ posts: LensPostPage }, { request: LensPostsRequest; proGroupId: string }>(
         'FireflyLensPosts',
         LENS_POSTS_QUERY,
         { request, proGroupId: LENS_PRO_GROUP_ID },
         signal,
+        { withSession },
     ).then(({ posts }) => posts);
 }
 
@@ -588,4 +653,21 @@ export function fetchLensPostBookmarks(request: LensPostBookmarksRequest, signal
         { request, proGroupId: LENS_PRO_GROUP_ID },
         signal,
     ).then(({ postBookmarks }) => postBookmarks);
+}
+
+export interface LensTimelineRequest {
+    account: `0x${string}`;
+    cursor?: string;
+    filter?: {
+        eventType?: TimelineEventItemType[];
+    };
+}
+
+export function fetchLensTimeline(request: LensTimelineRequest, signal?: AbortSignal) {
+    return queryLensGraphQL<{ value: LensTimelinePage }, { request: LensTimelineRequest; proGroupId: string }>(
+        'FireflyLensTimeline',
+        LENS_TIMELINE_QUERY,
+        { request, proGroupId: LENS_PRO_GROUP_ID },
+        signal,
+    ).then(({ value }) => value);
 }

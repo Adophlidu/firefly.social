@@ -16,11 +16,9 @@ import { patchPostClientToFirefly, patchPostsClientToFirefly } from '#/helpers/p
 import { formatTwitterPostFromKoo } from '#/providers/koo/formatTwitterPostFromKoo.js';
 import { formatTwitterProfileFromKoo } from '#/providers/koo/formatTwitterProfileFromKoo.js';
 import { KooAPIProvider } from '#/providers/koo/Koo.js';
-import type { TwitterSession } from '#/providers/twitter/Session.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { NotificationSettings } from '#/providers/types/Firefly.js';
 import type { KooTweetPage, KooUserPage } from '#/providers/types/Koo.js';
-import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     Friendship,
@@ -97,28 +95,12 @@ class KooSocialMedia implements Provider {
         throw new NotImplementedError();
     }
 
-    collectPost(postId: string, collectionId?: string): Promise<void> {
-        throw new NotImplementedError();
-    }
-
     getHiddenComments(postId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         throw new NotImplementedError();
     }
 
     actPost(postId: string, options: unknown): Promise<void> {
         throw new NotImplementedError();
-    }
-
-    getPostsBeMentioned(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsLiked(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    getPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        return this.getRepliesPostsByProfileId(profileId, indicator);
     }
 
     getFollowers(profileId: string, indicator?: PageIndicator): Promise<Pageable<Profile, PageIndicator>> {
@@ -159,10 +141,6 @@ class KooSocialMedia implements Provider {
         _highSignalFilter?: boolean,
         indicator?: PageIndicator,
     ): Promise<Pageable<Notification, PageIndicator>> {
-        throw new NotImplementedError();
-    }
-
-    async getNotificationSettings(): Promise<NotificationSettings> {
         throw new NotImplementedError();
     }
 
@@ -272,11 +250,6 @@ class KooSocialMedia implements Provider {
             if (profile) return profile;
         }
         return this.getProfileByHandle(profileIdOrHandle);
-    }
-
-    getProfileBySession(session: Session): Promise<Profile> {
-        const { profileId } = session as TwitterSession;
-        return this.getProfileById(profileId);
     }
 
     getCollectedPostsByProfileId(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {

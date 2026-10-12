@@ -19,7 +19,6 @@ import { WithMutedProfilesQuery } from '#/decorators/WithMutedProfilesQuery.js';
 import { actLensPost } from '#/providers/lens/actLensPost.js';
 import { blockLensProfile } from '#/providers/lens/blockLensProfile.js';
 import { bookmarkLensPost } from '#/providers/lens/bookmarkLensPost.js';
-import { collectLensPost } from '#/providers/lens/collectLensPost.js';
 import { commentLensPost } from '#/providers/lens/commentLensPost.js';
 import { createLensAccount } from '#/providers/lens/createLensAccount.js';
 import { deleteLensPost } from '#/providers/lens/deleteLensPost.js';
@@ -40,17 +39,12 @@ import { getLensLikeReactors } from '#/providers/lens/getLensLikeReactors.js';
 import { getLensMediaPostsByProfileId } from '#/providers/lens/getLensMediaPostsByProfileId.js';
 import { getLensMutualFollowers } from '#/providers/lens/getLensMutualFollowers.js';
 import { getLensNotifications } from '#/providers/lens/getLensNotifications.js';
-import { getLensNotificationSettings } from '#/providers/lens/getLensNotificationSettings.js';
 import { getLensPostById } from '#/providers/lens/getLensPostById.js';
-import { getLensPostsBeMentioned } from '#/providers/lens/getLensPostsBeMentioned.js';
 import { getLensPostsByChannelId } from '#/providers/lens/getLensPostsByChannelId.js';
-import { getLensPostsByLpt1Item } from '#/providers/lens/getLensPostsByLpt1Item.js';
 import { getLensPostsByProfileId } from '#/providers/lens/getLensPostsByProfileId.js';
 import { getLensPostsQuoteOn } from '#/providers/lens/getLensPostsQuoteOn.js';
-import { getLensPostsReplies } from '#/providers/lens/getLensPostsReplies.js';
 import { getLensProfileByHandle } from '#/providers/lens/getLensProfileByHandle.js';
 import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
-import { getLensProfileBySession } from '#/providers/lens/getLensProfileBySession.js';
 import { getLensProfilesByIds } from '#/providers/lens/getLensProfilesById.js';
 import { getLensRepliesPostsByProfileId } from '#/providers/lens/getLensRepliesPostsByProfileId.js';
 import { getLensRepostReactors } from '#/providers/lens/getLensRepostReactors.js';
@@ -70,7 +64,6 @@ import { reportLensProfile } from '#/providers/lens/reportLensProfile.js';
 import { searchLensChannels } from '#/providers/lens/searchLensChannels.js';
 import { searchLensPosts } from '#/providers/lens/searchLensPosts.js';
 import { searchLensProfiles } from '#/providers/lens/searchLensProfiles.js';
-import type { LensSession } from '#/providers/lens/Session.js';
 import { setLensNotificationSettings } from '#/providers/lens/setLensNotificationSettings.js';
 import { unblockLensProfile } from '#/providers/lens/unblockLensProfile.js';
 import { unbookmarkLensPost } from '#/providers/lens/unbookmarkLensPost.js';
@@ -81,7 +74,6 @@ import { unmuteLensProfile } from '#/providers/lens/unmuteLensProfile.js';
 import { updateLensProfile } from '#/providers/lens/updateLensProfile.js';
 import type { Account as FireflyAccount } from '#/providers/types/Account.js';
 import type { NotificationSettings } from '#/providers/types/Firefly.js';
-import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     DiscoverPostsOptions,
@@ -217,10 +209,6 @@ class LensSocialMedia implements Provider {
         return quoteLensPost(postId, draftPost);
     }
 
-    async collectPost(postId: string): Promise<void> {
-        await collectLensPost(postId);
-    }
-
     async actPost(postId: string) {
         await actLensPost(postId);
     }
@@ -253,10 +241,6 @@ class LensSocialMedia implements Provider {
         return getLensProfileByHandle(handle, includeGraphStats);
     }
 
-    async getProfileBySession(session: Session): Promise<Profile> {
-        return getLensProfileBySession(session as LensSession);
-    }
-
     async getProfileByIdOrHandle(profileIdOrHandle: string, includeGraphStats?: boolean): Promise<Profile> {
         if (isValidAddressEthereum(profileIdOrHandle)) return getLensProfileById(profileIdOrHandle, includeGraphStats);
         return getLensProfileByHandle(profileIdOrHandle, includeGraphStats);
@@ -272,10 +256,6 @@ class LensSocialMedia implements Provider {
         hasFilter = true,
     ): Promise<Pageable<Post, PageIndicator>> {
         return getCommentsByPostId(postId, indicator, hasFilter);
-    }
-
-    async getOrbCommentsByEvent(eventSlug: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        return getLensPostsByLpt1Item(eventSlug, indicator);
     }
 
     async discoverPosts(
@@ -315,19 +295,6 @@ class LensSocialMedia implements Provider {
         return getLensMediaPostsByProfileId(profileId, indicator);
     }
 
-    // TODO: Invalid
-    async getPostsBeMentioned(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        return getLensPostsBeMentioned(profileId, indicator);
-    }
-
-    async getPostsLiked(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        throw new NotImplementedError();
-    }
-
-    async getPostsReplies(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post>> {
-        return getLensPostsReplies(profileId, indicator);
-    }
-
     async follow(profileId: string): Promise<boolean> {
         return followLensProfile(profileId);
     }
@@ -360,10 +327,6 @@ class LensSocialMedia implements Provider {
         indicator?: PageIndicator,
     ): Promise<Pageable<Notification, PageIndicator>> {
         return getLensNotifications(highSignalFilter, indicator);
-    }
-
-    async getNotificationSettings(): Promise<NotificationSettings> {
-        return getLensNotificationSettings();
     }
 
     async setNotificationSettings(settings: NotificationSettings) {
