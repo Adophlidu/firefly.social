@@ -1,0 +1,557 @@
+import type { AnyPost } from '@lens-protocol/client';
+
+import { LENS_PRO_GROUP_ID } from '#/constants/lens.js';
+import type {
+    MainContentFocus,
+    PageSize,
+    PostReferenceType,
+    PostType,
+    PostVisibilityFilter,
+    ReferenceRelevancyFilter,
+} from '#/providers/lens/lensEnums.js';
+import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
+
+const POST_FRAGMENTS = String.raw`
+    fragment FireflyLensAnyPost on AnyPost {
+        ... on Post {
+            ...FireflyLensPost
+        }
+        ... on Repost {
+            __typename
+            id
+            slug
+            isDeleted
+            timestamp
+            app {
+                metadata {
+                    name
+                }
+            }
+            author {
+                ...FireflyLensPostAccount
+            }
+            repostOf {
+                ...FireflyLensPost
+            }
+        }
+    }
+
+    fragment FireflyLensPost on Post {
+        __typename
+        id
+        author {
+            ...FireflyLensPostAccount
+        }
+        ...FireflyLensPostFields
+        root {
+            ...FireflyLensReferencedPost
+        }
+        quoteOf {
+            ...FireflyLensReferencedPost
+        }
+        commentOn {
+            ...FireflyLensReferencedPost
+        }
+    }
+
+    fragment FireflyLensReferencedPost on Post {
+        __typename
+        id
+        author {
+            ...FireflyLensPostAccount
+        }
+        ...FireflyLensPostFields
+    }
+
+    fragment FireflyLensPostFields on Post {
+        slug
+        isEdited
+        isDeleted
+        timestamp
+        contentUri
+        feed {
+            address
+            group {
+                address
+                metadata {
+                    name
+                    description
+                    icon
+                }
+            }
+        }
+        app {
+            metadata {
+                name
+            }
+        }
+        metadata {
+            ...FireflyLensPostMetadata
+        }
+        mentions {
+            ... on AccountMention {
+                __typename
+                account
+                replace {
+                    from
+                    to
+                }
+            }
+            ... on GroupMention {
+                __typename
+                group
+                replace {
+                    from
+                    to
+                }
+            }
+        }
+        stats {
+            bookmarks
+            comments
+            reposts
+            quotes
+            collects
+            upvotes: reactions(request: { type: UPVOTE })
+        }
+        operations {
+            hasBookmarked
+            hasReported
+            hasUpvoted: hasReacted(request: { type: UPVOTE })
+            canComment {
+                __typename
+            }
+            canQuote {
+                __typename
+            }
+            canRepost {
+                __typename
+            }
+            hasQuoted {
+                onChain
+            }
+            hasReposted {
+                onChain
+            }
+            hasSimpleCollected
+        }
+        actions {
+            ... on SimpleCollectAction {
+                __typename
+                address
+                collectLimit
+                endsAt
+                followerOnGraph {
+                    globalGraph
+                    graph
+                }
+                payToCollect {
+                    amount: price {
+                        ... on Erc20Amount {
+                            value
+                            asset {
+                                symbol
+                                contract {
+                                    address
+                                    chainId
+                                }
+                            }
+                        }
+                        ... on NativeAmount {
+                            value
+                            asset {
+                                symbol
+                                contract {
+                                    address
+                                    chainId
+                                }
+                            }
+                        }
+                    }
+                    referralShare
+                }
+            }
+            ... on UnknownPostAction {
+                __typename
+                address
+            }
+        }
+    }
+
+    fragment FireflyLensPostAccount on Account {
+        address
+        owner
+        username(request: { autoResolve: true }) {
+            localName
+            value
+        }
+        metadata {
+            name
+            bio
+            picture
+            attributes {
+                key
+                value
+            }
+        }
+        operations {
+            isFollowedByMe
+            isFollowingMe
+            isMutedByMe
+            isBlockedByMe
+            canFollow {
+                __typename
+                ... on AccountFollowOperationValidationFailed {
+                    unsatisfiedRules {
+                        __typename
+                    }
+                }
+            }
+            canUnfollow {
+                __typename
+                ... on AccountFollowOperationValidationFailed {
+                    unsatisfiedRules {
+                        __typename
+                    }
+                }
+            }
+        }
+        hasSubscribed: isMemberOf(request: { group: $proGroupId })
+    }
+
+    fragment FireflyLensPostMetadata on PostMetadata {
+        ... on ArticleMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on AudioMetadata {
+            __typename
+            content
+            locale
+            tags
+            audio {
+                ...FireflyLensMediaAudio
+            }
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on CheckingInMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on EmbedMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on EventMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on ImageMetadata {
+            __typename
+            content
+            locale
+            tags
+            image {
+                ...FireflyLensMediaImage
+            }
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on LinkMetadata {
+            __typename
+            content
+            locale
+            tags
+            sharingLink
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on LivestreamMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on MintMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on SpaceMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on StoryMetadata {
+            __typename
+            locale
+            tags
+            asset {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on TextOnlyMetadata {
+            __typename
+            content
+            locale
+            tags
+            attributes {
+                key
+                value
+            }
+        }
+        ... on ThreeDMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on TransactionMetadata {
+            __typename
+            content
+            locale
+            tags
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+        ... on UnknownPostMetadata {
+            __typename
+        }
+        ... on VideoMetadata {
+            __typename
+            content
+            locale
+            tags
+            video {
+                ...FireflyLensMediaVideo
+            }
+            attachments {
+                ...FireflyLensAnyMedia
+            }
+            attributes {
+                key
+                value
+            }
+        }
+    }
+
+    fragment FireflyLensAnyMedia on AnyMedia {
+        ... on MediaAudio {
+            ...FireflyLensMediaAudio
+        }
+        ... on MediaImage {
+            ...FireflyLensMediaImage
+        }
+        ... on MediaVideo {
+            ...FireflyLensMediaVideo
+        }
+    }
+
+    fragment FireflyLensMediaAudio on MediaAudio {
+        __typename
+        artist
+        cover
+        item
+        type
+    }
+
+    fragment FireflyLensMediaImage on MediaImage {
+        __typename
+        altTag
+        item
+        type
+    }
+
+    fragment FireflyLensMediaVideo on MediaVideo {
+        __typename
+        cover
+        item
+        type
+    }
+`;
+
+const LENS_POST_QUERY = `
+    query FireflyLensPost($request: PostRequest!, $proGroupId: String!) {
+        value: post(request: $request) {
+            ...FireflyLensAnyPost
+        }
+    }
+    ${POST_FRAGMENTS}
+`;
+
+const LENS_POSTS_QUERY = `
+    query FireflyLensPosts($request: PostsRequest!, $proGroupId: String!) {
+        posts(request: $request) {
+            items {
+                ...FireflyLensAnyPost
+            }
+            pageInfo {
+                next
+            }
+        }
+    }
+    ${POST_FRAGMENTS}
+`;
+
+const LENS_POST_REFERENCES_QUERY = `
+    query FireflyLensPostReferences($request: PostReferencesRequest!, $proGroupId: String!) {
+        postReferences(request: $request) {
+            items {
+                ...FireflyLensAnyPost
+            }
+            pageInfo {
+                next
+            }
+        }
+    }
+    ${POST_FRAGMENTS}
+`;
+
+interface LensPageInfo {
+    next: string | null;
+}
+
+export interface LensPostPage {
+    items: AnyPost[];
+    pageInfo: LensPageInfo;
+}
+
+export interface LensPostsFilter {
+    authors?: Array<`0x${string}`>;
+    feeds?: Array<{ feed: `0x${string}` }>;
+    metadata?: { mainContentFocus: MainContentFocus[] } | null;
+    postTypes?: PostType[];
+}
+
+export interface LensPostsRequest {
+    cursor?: string;
+    pageSize: PageSize;
+    filter: LensPostsFilter;
+}
+
+export interface LensPostReferencesRequest {
+    cursor?: string;
+    pageSize: PageSize;
+    referencedPost: string;
+    referenceTypes: PostReferenceType[];
+    relevancyFilter: ReferenceRelevancyFilter;
+    visibilityFilter: PostVisibilityFilter;
+}
+
+export function fetchLensPost(request: { legacyId: string } | { post: string }, signal?: AbortSignal) {
+    return queryLensGraphQL<{ value: AnyPost | null }, { request: typeof request; proGroupId: string }>(
+        'FireflyLensPost',
+        LENS_POST_QUERY,
+        { request, proGroupId: LENS_PRO_GROUP_ID },
+        signal,
+    ).then(({ value }) => value);
+}
+
+export function fetchLensPosts(request: LensPostsRequest, signal?: AbortSignal) {
+    return queryLensGraphQL<{ posts: LensPostPage }, { request: LensPostsRequest; proGroupId: string }>(
+        'FireflyLensPosts',
+        LENS_POSTS_QUERY,
+        { request, proGroupId: LENS_PRO_GROUP_ID },
+        signal,
+    ).then(({ posts }) => posts);
+}
+
+export function fetchLensPostReferences(request: LensPostReferencesRequest, signal?: AbortSignal) {
+    return queryLensGraphQL<
+        { postReferences: LensPostPage },
+        { request: LensPostReferencesRequest; proGroupId: string }
+    >('FireflyLensPostReferences', LENS_POST_REFERENCES_QUERY, { request, proGroupId: LENS_PRO_GROUP_ID }, signal).then(
+        ({ postReferences }) => postReferences,
+    );
+}
