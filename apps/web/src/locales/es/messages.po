@@ -1417,6 +1417,9 @@ msgstr "No se pudo seguir a @{0} en {sourceName}."
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "No se pudo descifrar la publicación en {sourceName}."
 
+msgid "What is this token?"
+msgstr "¿Qué es este token?"
+
 msgid "No predictions found"
 msgstr "No se encontraron predicciones"
 
@@ -2205,6 +2208,9 @@ msgstr "Creado"
 
 msgid "The content of this account is currently unavailable"
 msgstr "El contenido de esta cuenta no está disponible actualmente"
+
+msgid "What are the risks?"
+msgstr "¿Cuáles son los riesgos?"
 
 msgid "Failed to like article."
 msgstr "No se pudo marcar el artículo como Me gusta."
@@ -5657,6 +5663,9 @@ msgstr "Web3, respondida."
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 msgstr "Respondiendo a <0>@{0}</0>, <1>@{1}</1> y <2>@{2}</2> en {3}"
+
+msgid "What is driving its price lately?"
+msgstr "¿Qué está impulsando su precio últimamente?"
 
 msgid "Follow Back"
 msgstr "Seguir de vuelta"

@@ -10,6 +10,7 @@ import {
     channelToChatClientTool,
     postToChatClientTool,
     profileToChatClientTool,
+    tokenToChatClientTool,
 } from '#/helpers/toChatClientTool.js';
 import type { Channel, Post, Profile } from '#/providers/types/SocialMedia.js';
 
@@ -128,5 +129,33 @@ describe('canAskChatAbout*', () => {
         expect(canAskChatAboutPost(post({ author: profile(Source.Twitter, { protected: true }) }))).toBe(false);
         expect(canAskChatAboutProfile(profile(Source.Twitter, { protected: true }))).toBe(false);
         expect(canAskChatAboutProfile(profile(Source.Lens))).toBe(true);
+    });
+});
+
+describe('tokenToChatClientTool', () => {
+    it('keys a CEX token by its CoinGecko id', () => {
+        const tool = tokenToChatClientTool({ coingeckoId: 'bitcoin', symbol: 'btc' });
+        expect(tool).toEqual({ name: '@firefly/token-card', payload: { coingecko_id: 'bitcoin', symbol: 'BTC' } });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+
+    it('keys a DEX token by chain id and address, Solana included', () => {
+        const tool = tokenToChatClientTool({
+            chainId: 101,
+            address: 'HMYd9tosnUXuNHmq7pXmoePRVBLBBjA3JBfydq6upump',
+            symbol: 'SI276',
+        });
+        expect(tool.payload).toEqual({
+            chain_id: 101,
+            address: 'HMYd9tosnUXuNHmq7pXmoePRVBLBBjA3JBfydq6upump',
+            symbol: 'SI276',
+        });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+
+    it('drops a symbol the card would reject', () => {
+        expect(tokenToChatClientTool({ coingeckoId: 'bitcoin', symbol: 'not a ticker!' }).payload).toEqual({
+            coingecko_id: 'bitcoin',
+        });
     });
 });

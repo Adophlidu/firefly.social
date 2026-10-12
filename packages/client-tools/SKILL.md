@@ -153,7 +153,7 @@ Never put series points or prices in the payload. Bitcoin is `{"ticker":"BTC","i
 Compact token stat card — logo, name, ticker, price, 24h change, market cap, 24h volume, linking to the Firefly token detail page. No chart; emit `@firefly/price-chart` when the user wants the series. After `crypto_quotes_latest` succeeds, send **one** identity path:
 
 - CEX (listed coin): `coingecko_id` — the CoinGecko coin id, same value as `@firefly/price-chart`'s `id` and Firefly's `/token/cex/:id`. Bitcoin is `bitcoin`, Ether is `ethereum`.
-- DEX (on-chain token): `chain_id` (EVM chain id) **and** `address` (contract address).
+- DEX (on-chain token): `chain_id` (EVM chain id, or `101` for Solana) **and** `address` (contract address, or the base58 mint on Solana).
 
 Send one path, not both. Optional `symbol` is a display fallback shown only until the API responds. The card fetches `/v2/token/single_token` or `/v1/dex/coin/detail` itself — never put price, market cap, or other market data in the payload.
 
@@ -167,7 +167,7 @@ ETH is trading around $3,421, up about 2% on the day.
 -->
 ````
 
-DEX token: `{"chain_id":8453,"address":"0x4200000000000000000000000000000000000006"}`.
+DEX token: `{"chain_id":8453,"address":"0x4200000000000000000000000000000000000006"}`. Solana: `{"chain_id":101,"address":"<base58 mint>"}`.
 
 ### `@firefly/prediction-event`
 

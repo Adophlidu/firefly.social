@@ -1416,6 +1416,9 @@ msgstr "Failed to follow @{0} on {sourceName}."
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "Failed to decrypt post on {sourceName}."
 
+msgid "What is this token?"
+msgstr "What is this token?"
+
 msgid "No predictions found"
 msgstr "No predictions found"
 
@@ -2204,6 +2207,9 @@ msgstr "Created"
 
 msgid "The content of this account is currently unavailable"
 msgstr "The content of this account is currently unavailable"
+
+msgid "What are the risks?"
+msgstr "What are the risks?"
 
 msgid "Failed to like article."
 msgstr "Failed to like article."
@@ -5656,6 +5662,9 @@ msgstr "Web3, answered."
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 msgstr "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
+
+msgid "What is driving its price lately?"
+msgstr "What is driving its price lately?"
 
 msgid "Follow Back"
 msgstr "Follow Back"

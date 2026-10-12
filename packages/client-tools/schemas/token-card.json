@@ -4,7 +4,7 @@
     "schemaVersion": 1,
     "execution": "client",
     "hydrateFrom": ["crypto_quotes_latest"],
-    "description": "Render a compact token stat card (logo, name, ticker, price, 24h change, market cap, 24h volume) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public token API; the payload carries only identity. Use the CEX path for a listed coin: coingecko_id (CoinGecko coin id, e.g. ethereum — the same id used by /token/cex/:id and @firefly/price-chart). Use the DEX path for an on-chain token: chain_id (EVM chain id) plus address (contract address). Send one path, not both. Optional symbol is a display fallback only. Prefer @firefly/price-chart when the user wants the chart; use @firefly/token-card for the key numbers.",
+    "description": "Render a compact token stat card (logo, name, ticker, price, 24h change, market cap, 24h volume) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public token API; the payload carries only identity. Use the CEX path for a listed coin: coingecko_id (CoinGecko coin id, e.g. ethereum — the same id used by /token/cex/:id and @firefly/price-chart). Use the DEX path for an on-chain token: chain_id (EVM chain id, or 101 for Solana) plus address (contract or mint address). Send one path, not both. Optional symbol is a display fallback only. Prefer @firefly/price-chart when the user wants the chart; use @firefly/token-card for the key numbers.",
     "schema": {
         "$id": "https://firefly.social/client-tools/@firefly/token-card/v1",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -27,13 +27,13 @@
             "chain_id": {
                 "type": "integer",
                 "minimum": 1,
-                "description": "DEX path. EVM chain id of the token contract (1 = Ethereum, 8453 = Base, …). Requires address."
+                "description": "DEX path. Chain id of the token contract (1 = Ethereum, 8453 = Base, 101 = Solana, …). Requires address."
             },
             "address": {
                 "type": "string",
                 "minLength": 1,
-                "pattern": "^0x[a-fA-F0-9]{40}$",
-                "description": "DEX path. Token contract address on chain_id."
+                "pattern": "^(?:0x[a-fA-F0-9]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$",
+                "description": "DEX path. Token contract address on chain_id: 0x EVM address, or the base58 mint address on Solana (chain_id 101)."
             },
             "symbol": {
                 "type": "string",

@@ -8,6 +8,7 @@ import { CategoryTabs } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[
 import LoadingPage from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { MobileSwapButton } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/MobileSwapButton.js';
 import { resolveTokenDetailQueryOptions } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/resolveTokenDetailQueryOptions.js';
+import { TokenAskChatButton } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/TokenAskChatButton.js';
 import { WrapTokenMarketData } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/WrapTokenMarketData.js';
 import { Comeback } from '#/components/Comeback.js';
 import { TokenContextProvider } from '#/contexts/TokenContext.js';
@@ -125,7 +126,15 @@ async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
                         {token?.symbol || (isNewRoute ? slug : legacySymbol)}
                     </span>
                 </div>
-                <MobileSwapButton className="ml-auto flex !gap-2 whitespace-nowrap !px-4 font-bold" token={token} />
+                <div className="ml-auto flex shrink-0 items-center gap-2">
+                    <TokenAskChatButton
+                        coingeckoId={query.coingecko_id}
+                        chainId={query.chain_id}
+                        address={query.address}
+                        symbol={token.symbol}
+                    />
+                    <MobileSwapButton className="flex !gap-2 whitespace-nowrap !px-4 font-bold" token={token} />
+                </div>
             </div>
             <WrapTokenMarketData className="sticky" token={token} />
             <CategoryTabs token={token} className="sticky top-[54px] !z-30 md:top-[60px]" />

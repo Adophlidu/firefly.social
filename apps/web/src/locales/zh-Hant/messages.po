@@ -1408,6 +1408,9 @@ msgstr "在 {sourceName} 上追蹤 @{0} 失敗。"
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "無法解密 {sourceName} 的貼文。"
 
+msgid "What is this token?"
+msgstr "這是什麼代幣？"
+
 msgid "No predictions found"
 msgstr "未發現任何預測"
 
@@ -2193,6 +2196,9 @@ msgstr "已建立"
 
 msgid "The content of this account is currently unavailable"
 msgstr "此帳戶內容目前無法顯示"
+
+msgid "What are the risks?"
+msgstr "有哪些風險？"
 
 msgid "Failed to like article."
 msgstr "按赞文章失敗。"
@@ -5621,6 +5627,9 @@ msgstr "Web3，有問必答。"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 msgstr "在 {3} 上回覆 <0>@{0}</0>、<1>@{1}</1> 及 <2>其他{2}人</2>"
+
+msgid "What is driving its price lately?"
+msgstr "最近是什麼在推動它的價格？"
 
 msgid "Follow Back"
 msgstr "回追"

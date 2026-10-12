@@ -1408,6 +1408,9 @@ msgstr "{sourceName}에서 @{0} 팔로우에 실패했습니다."
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "{sourceName}의 게시물 복호화에 실패했습니다."
 
+msgid "What is this token?"
+msgstr "이 토큰은 무엇인가요?"
+
 msgid "No predictions found"
 msgstr "예측 결과 없음"
 
@@ -2193,6 +2196,9 @@ msgstr "생성됨"
 
 msgid "The content of this account is currently unavailable"
 msgstr "이 계정의 콘텐츠를 현재 이용할 수 없습니다"
+
+msgid "What are the risks?"
+msgstr "어떤 위험이 있나요?"
 
 msgid "Failed to like article."
 msgstr "아티클 좋아요에 실패했습니다."
@@ -5621,6 +5627,9 @@ msgstr "Web3, 답을 찾다."
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 msgstr "{3}에서 <0>@{0}</0>, <1>@{1}</1> 및 <2>@{2}</2>에게 답글 중"
+
+msgid "What is driving its price lately?"
+msgstr "최근 가격 변동의 원인은 무엇인가요?"
 
 msgid "Follow Back"
 msgstr "맞팔로우"

@@ -1,5 +1,6 @@
 const COIN_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
+/** EVM contract address or base58 Solana mint. */
+const ADDRESS = /^(?:0x[a-fA-F0-9]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/;
 const SYMBOL = /^[A-Za-z0-9.$-]{1,24}$/;
 
 /** A listed coin, keyed by CoinGecko id (same key as `/token/cex/:id`). */

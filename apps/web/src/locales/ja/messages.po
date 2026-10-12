@@ -1408,6 +1408,9 @@ msgstr "{sourceName} で @{0} のフォローに失敗しました。"
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "{sourceName} の投稿の復号化に失敗しました。"
 
+msgid "What is this token?"
+msgstr "このトークンは何ですか？"
+
 msgid "No predictions found"
 msgstr "予測が見つかりません"
 
@@ -2193,6 +2196,9 @@ msgstr "作成済み"
 
 msgid "The content of this account is currently unavailable"
 msgstr "このアカウントのコンテンツは現在利用できません"
+
+msgid "What are the risks?"
+msgstr "リスクは何ですか？"
 
 msgid "Failed to like article."
 msgstr "記事へのいいねに失敗しました。"
@@ -5621,6 +5627,9 @@ msgstr "Web3 の答えがここに。"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 msgstr "{3} で <0>@{0}</0>、<1>@{1}</1>、<2>@{2}</2> に返信中"
+
+msgid "What is driving its price lately?"
+msgstr "最近の価格の動きの要因は？"
 
 msgid "Follow Back"
 msgstr "フォローバック"

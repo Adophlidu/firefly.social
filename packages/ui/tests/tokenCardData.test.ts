@@ -29,6 +29,17 @@ describe('parseTokenCardPayload', () => {
         });
     });
 
+    it('accepts a Solana mint on the DEX path', () => {
+        expect(
+            parseTokenCardPayload({ chain_id: 101, address: 'HMYd9tosnUXuNHmq7pXmoePRVBLBBjA3JBfydq6upump' }),
+        ).toEqual({
+            kind: 'dex',
+            chainId: 101,
+            address: 'HMYd9tosnUXuNHmq7pXmoePRVBLBBjA3JBfydq6upump',
+            symbol: undefined,
+        });
+    });
+
     it('rejects both paths at once, or neither', () => {
         expect(parseTokenCardPayload({})).toBeNull();
         expect(parseTokenCardPayload({ symbol: 'ETH' })).toBeNull();
@@ -49,6 +60,7 @@ describe('parseTokenCardPayload', () => {
             parseTokenCardPayload({ chain_id: 0, address: '0x4200000000000000000000000000000000000006' }),
         ).toBeNull();
         expect(parseTokenCardPayload({ chain_id: 1, address: '0xdead' })).toBeNull();
+        expect(parseTokenCardPayload({ chain_id: 101, address: 'not a mint 0OIl' })).toBeNull();
     });
 });
 

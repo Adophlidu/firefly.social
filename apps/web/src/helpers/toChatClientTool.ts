@@ -114,3 +114,30 @@ export function channelToChatClientTool(channel: Channel): ClientToolInvocation 
         }),
     };
 }
+
+export interface ChatTokenTarget {
+    /** CEX route: CoinGecko coin id. */
+    coingeckoId?: string;
+    /** DEX route: chain id + contract (or Solana mint) address. */
+    chainId?: number;
+    address?: string;
+    symbol?: string;
+}
+
+/** Identity only: the token card fetches its own market data. */
+export function tokenToChatClientTool({
+    coingeckoId,
+    chainId,
+    address,
+    symbol,
+}: ChatTokenTarget): ClientToolInvocation {
+    const displaySymbol = symbol && /^[A-Za-z0-9.$-]{1,24}$/.test(symbol) ? symbol.toUpperCase() : undefined;
+    return {
+        name: '@firefly/token-card',
+        payload: compactPayload(
+            coingeckoId
+                ? { coingecko_id: coingeckoId, symbol: displaySymbol }
+                : { chain_id: chainId, address, symbol: displaySymbol },
+        ),
+    };
+}
