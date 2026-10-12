@@ -95,11 +95,22 @@ interface RawMatch {
     end: number;
     kind: EntityKind;
     make: (raw: string) => EntityInline;
+    /** Came from source API facets rather than a regex guess. */
+    known?: boolean;
 }
 
 /** True when `text[index]` starts at string-start or right after whitespace. */
 function atBoundary(text: string, index: number): boolean {
     return index === 0 || /\s/.test(text[index - 1]!);
+}
+
+/**
+ * True when an `@` at `text[index]` may start a mention. Follows twitter-text: anything
+ * but a word char or `!#$%&*@＠` may precede it, so `找@a` and `，@a` match while
+ * `foo@bar.com` stays an email. `/` is excluded too, so `medium.com/@a` stays one URL.
+ */
+function atMentionBoundary(text: string, index: number): boolean {
+    return index === 0 || !/[A-Za-z0-9_!#$%&*@＠/]/.test(text[index - 1]!);
 }
 
 /** Every non-overlapping occurrence of `needle` in `text`. */
@@ -126,6 +137,7 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
                     end: at + link.raw.length,
                     kind: 'url',
                     make: (raw) => ({ type: 'url', href: link.href, raw }),
+                    known: true,
                 });
             }
         }
@@ -140,11 +152,12 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
             for (const handle of new Set([mention.handle, mention.fullHandle].filter(Boolean) as string[])) {
                 for (const at of indicesOf(text, `@${handle}`)) {
                     const end = at + handle.length + 1;
-                    if (atBoundary(text, at) && !/[\w.-]/.test(text[end] ?? '')) {
+                    if (atMentionBoundary(text, at) && !/[\w.-]/.test(text[end] ?? '')) {
                         matches.push({
                             start: at,
                             end,
                             kind: 'mention',
+                            known: true,
                             make: (raw) => ({
                                 type: 'mention',
                                 handle: mention.handle,
@@ -161,7 +174,12 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
     }
 
     // 3. Regex detectors.
-    const run = (regex: RegExp, kind: EntityKind, make: RawMatch['make'], opts: { boundary?: boolean } = {}) => {
+    const run = (
+        regex: RegExp,
+        kind: EntityKind,
+        make: RawMatch['make'],
+        opts: { boundary?: (text: string, index: number) => boolean } = {},
+    ) => {
         if (!ctx.enabled.has(kind)) return;
         regex.lastIndex = 0;
         let m: RegExpExecArray | null;
@@ -170,14 +188,14 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
                 regex.lastIndex += 1;
                 continue;
             }
-            if (opts.boundary && !atBoundary(text, m.index)) continue;
+            if (opts.boundary && !opts.boundary(text, m.index)) continue;
             matches.push({ start: m.index, end: m.index + m[0].length, kind, make });
         }
     };
 
     if (ctx.enabled.has('mention')) {
-        // `boundary: true` — a bare `@x` is only a mention at string-start or after
-        // whitespace; `foo@bar.com` is an email, never a mention.
+        // A bare `@x` may follow CJK text or punctuation (`找@x`, `，@x`), but not a word
+        // char: `foo@bar.com` is an email, never a mention.
         run(
             mentionRegex(ctx.source),
             'mention',
@@ -189,23 +207,23 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
                 resolved: false,
                 raw,
             }),
-            { boundary: true },
+            { boundary: atMentionBoundary },
         );
     }
     run(TCO_URL_REGEX, 'url', (raw) => ({ type: 'url', href: raw, raw }));
     run(URL_REGEX, 'url', (raw) => ({ type: 'url', href: raw, raw }));
     run(EMAIL_REGEX, 'email', (raw) => ({ type: 'email', value: raw, raw }));
     run(CASHTAG_REGEX, 'cashtag', (raw) => ({ type: 'cashtag', symbol: raw.replace(/^\$/, ''), raw }), {
-        boundary: true,
+        boundary: atBoundary,
     });
     run(CHANNEL_REGEX, 'channel', (raw) => ({ type: 'channel', id: raw.replace(/^\//, ''), source: ctx.source, raw }), {
-        boundary: true,
+        boundary: atBoundary,
     });
     run(
         hashtagRegex(ctx.source),
         'hashtag',
         (raw) => ({ type: 'hashtag', tag: raw.replace(/^#/, ''), source: ctx.source, raw }),
-        { boundary: true },
+        { boundary: atBoundary },
     );
     run(EVM_ADDRESS_REGEX, 'address', (raw) => ({ type: 'address', chain: 'evm', value: raw, raw }));
     run(SOLANA_ADDRESS_REGEX, 'address', (raw) => ({ type: 'address', chain: 'solana', value: raw, raw }));
@@ -214,9 +232,9 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
 }
 
 /**
- * Drop matches that overlap a kept one; higher {@link PRIORITY}, then earlier start,
- * then longer, wins. Known links / mentions are pushed before the regex detectors,
- * so an equal-span regex match loses the tie to the resolved one.
+ * Drop matches that overlap a kept one; higher {@link PRIORITY}, then known (from
+ * facets) over regex, then earlier start, then longer, wins. Known beats a longer regex
+ * match so Farcaster's permissive pattern can't swallow `@dwr来帮你` past a resolved `@dwr`.
  */
 function resolveOverlaps(matches: RawMatch[]): RawMatch[] {
     const ranked = matches
@@ -225,6 +243,7 @@ function resolveOverlaps(matches: RawMatch[]): RawMatch[] {
             const pa = PRIORITY.indexOf(a.match.kind);
             const pb = PRIORITY.indexOf(b.match.kind);
             if (pa !== pb) return pa - pb;
+            if (!!a.match.known !== !!b.match.known) return a.match.known ? -1 : 1;
             if (a.match.start !== b.match.start) return a.match.start - b.match.start;
             const lenDiff = b.match.end - b.match.start - (a.match.end - a.match.start);
             return lenDiff !== 0 ? lenDiff : a.order - b.order;

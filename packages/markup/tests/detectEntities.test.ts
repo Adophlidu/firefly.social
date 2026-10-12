@@ -338,3 +338,56 @@ describe('detectEntities — facets', () => {
         ).toHaveLength(0);
     });
 });
+
+describe('detectEntities — mention boundary (CJK / punctuation before `@`)', () => {
+    const mentions = (text: string, options: Parameters<typeof detectEntities>[1]) =>
+        detect(text, { enabled: ALL_ENTITIES, ...options })
+            .filter((e) => e.type === 'mention')
+            .map((e) => (e as { raw: string }).raw);
+
+    it('matches a mention right after CJK text or full-width punctuation', () => {
+        expect(mentions('不是找@heyibinance 来帮你', { source: Source.Twitter })).toEqual(['@heyibinance']);
+        expect(mentions('最重要的，@heyibinance 人生几何', { source: Source.Twitter })).toEqual(['@heyibinance']);
+        expect(mentions('(@alice) and "@bob"', { source: Source.Twitter })).toEqual(['@alice', '@bob']);
+    });
+
+    it('matches a known mention after CJK text', () => {
+        const ents = detect('不是找@heyibinance 来帮你', {
+            source: Source.Twitter,
+            knownMentions: [{ handle: 'heyibinance', profileId: '1', source: Source.Twitter }],
+            enabled: ALL_ENTITIES,
+        });
+        expect(ents).toHaveLength(1);
+        expect(ents[0]).toMatchObject({ type: 'mention', handle: 'heyibinance', resolved: true });
+    });
+
+    it('turns `你好@dwr.eth` into a mention, not an email', () => {
+        expect(detect('你好@dwr.eth 和', { source: Source.Farcaster, enabled: ALL_ENTITIES })).toEqual([
+            expect.objectContaining({ type: 'mention', raw: '@dwr.eth' }),
+        ]);
+    });
+
+    it('still leaves emails, `a@b` and `/@x` URLs alone', () => {
+        expect(detect('mail foo@bar.com now', { source: Source.Twitter, enabled: ALL_ENTITIES })).toEqual([
+            expect.objectContaining({ type: 'email', raw: 'foo@bar.com' }),
+        ]);
+        expect(mentions('a@b c@d', { source: Source.Twitter })).toEqual([]);
+        expect(
+            detect('read https://medium.com/@alice/post-1 ok', { source: Source.Twitter, enabled: ALL_ENTITIES }),
+        ).toEqual([expect.objectContaining({ type: 'url', raw: 'https://medium.com/@alice/post-1' })]);
+        expect(mentions('node_modules/@types/react', { source: Source.Farcaster })).toEqual([]);
+    });
+
+    it('keeps the CJK boundary for cashtag, channel and hashtag', () => {
+        expect(detect('中文/abc 中文#tag 中文$OP', { source: Source.Farcaster, enabled: ALL_ENTITIES })).toEqual([]);
+    });
+
+    it('prefers a known mention over a longer regex match', () => {
+        expect(
+            mentions('找@dwr来帮你', {
+                source: Source.Farcaster,
+                knownMentions: [{ handle: 'dwr', profileId: '3', source: Source.Farcaster }],
+            }),
+        ).toEqual(['@dwr']);
+    });
+});
