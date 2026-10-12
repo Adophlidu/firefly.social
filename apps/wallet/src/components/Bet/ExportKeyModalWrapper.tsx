@@ -145,9 +145,15 @@ export function ExportKeyModalWrapper({ modalType, open, onClose }: RouteModalPr
                                             proxy_wallet_address: account?.proxyAddress,
                                             deposit_wallet_address: account?.address,
                                         });
-                                        setConfirmed(true);
-                                        const pk = await exportPrivateKey();
-                                        if (pk) setPrivateKey(pk);
+                                        // Only move past the warning view once the key
+                                        // actually exists: rejecting the signature review
+                                        // keeps the user on this view instead of an empty
+                                        // result sheet.
+                                        const pk = await exportPrivateKey().catch(() => null);
+                                        if (pk) {
+                                            setPrivateKey(pk);
+                                            setConfirmed(true);
+                                        }
                                     }}
                                     variant="danger"
                                     rounded

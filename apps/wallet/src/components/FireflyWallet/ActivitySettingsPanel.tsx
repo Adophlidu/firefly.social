@@ -37,8 +37,8 @@ function SettingRow({
                 aria-label={label}
                 size="small"
                 tone="none"
-                className="h-5 w-9 bg-ui-v2-surface-elevated data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
-                thumbClassName="size-4 group-data-[checked]:translate-x-[18px] dark:bg-third"
+                className="h-5 w-9 bg-ui-v2-surface-elevated data-[checked]:bg-ui-v2-action-primary dark:data-[checked]:bg-ui-v2-action-primary"
+                thumbClassName="size-4 bg-white group-data-[checked]:translate-x-[18px] dark:bg-white"
             />
         </div>
     );

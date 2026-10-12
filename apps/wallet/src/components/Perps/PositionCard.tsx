@@ -9,7 +9,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import BigNumber from 'bignumber.js';
-import { ChevronDown } from 'lucide-react';
+import { ChevronsDown, ChevronsUp } from 'lucide-react';
 import { memo, useState } from 'react';
 
 import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
@@ -165,10 +165,10 @@ export const PositionCard = memo(function PositionCard({
                             type="button"
                             aria-label="Expand position"
                             aria-expanded={false}
-                            className="flex size-6 shrink-0 items-center justify-center text-second"
+                            className="flex size-6 shrink-0 items-center justify-center"
                             onClick={() => setCollapsed(false)}
                         >
-                            <ChevronDown className="size-4" />
+                            <ChevronsDown className="size-6 text-ui-v2-text-primary" />
                         </button>
                     </div>
                     <PerpsIntentButton
@@ -282,10 +282,10 @@ export const PositionCard = memo(function PositionCard({
                             type="button"
                             aria-label="Collapse position"
                             aria-expanded
-                            className="ml-auto flex size-6 shrink-0 items-center justify-center text-second"
+                            className="ml-auto flex size-6 shrink-0 items-center justify-center"
                             onClick={() => setCollapsed(true)}
                         >
-                            <ChevronDown className="size-4 rotate-180" />
+                            <ChevronsUp className="size-6 text-ui-v2-text-primary" />
                         </button>
                     </div>
 

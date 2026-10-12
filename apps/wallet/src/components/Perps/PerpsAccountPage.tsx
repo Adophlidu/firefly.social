@@ -46,7 +46,7 @@ import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExplo
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { computeUnifiedAccountRisk } from '#/components/Perps/computeUnifiedAccountRisk.js';
 import { isClosePositionOpenOrder } from '#/components/Perps/openOrderPresentation.js';
-import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
+import { openPerpsMarketOnWeb, toPerpsMarketPath } from '#/components/Perps/openPerpsMarketOnWeb.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '#/components/Perps/PerpsActionSheet.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
@@ -356,9 +356,14 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                     <Trans>Perpetuals</Trans>
                 </h1>
                 <NavigationBarRight>
-                    <span aria-hidden className="flex size-6 items-center justify-center">
+                    <button
+                        type="button"
+                        aria-label={t`Settings`}
+                        className="flex size-6 cursor-pointer items-center justify-center"
+                        onClick={() => navigate({ to: '/security' })}
+                    >
                         <SettingIcon className="size-6" />
-                    </span>
+                    </button>
                 </NavigationBarRight>
             </NavigationBar>
 
@@ -379,7 +384,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                                 </MaskedValue>
                             </div>
                         }
-                        actions={<TransferExploreButtons account="perps" explorePath="/perpetuals/BTC-USDC" />}
+                        actions={<TransferExploreButtons account="perps" explorePath={toPerpsMarketPath('BTC-USDC')} />}
                         className="mx-0 mt-0"
                     >
                         {perpsAccount ? (

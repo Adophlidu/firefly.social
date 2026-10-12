@@ -2,7 +2,7 @@ import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 import { z } from 'zod';
 
@@ -35,6 +35,8 @@ export const Route = createFileRoute('/transfer')({
 function TransferPage() {
     const search = Route.useSearch();
     const navigate = useNavigate();
+    const router = useRouter();
+    const canGoBack = useCanGoBack();
     const flow = useTransferFlow(search);
     const { perAccount } = useTotalPortfolioValue();
     const [pickerSide, setPickerSide] = useState<'from' | 'to' | null>(null);
@@ -94,7 +96,9 @@ function TransferPage() {
 
     return (
         <main className="ui-v2 flex min-h-screen w-full flex-col bg-pageBg">
-            <NavigationBar onBack={() => navigate({ to: '/', replace: true })}>
+            {/* Back returns to the page that opened Transfer (the sub-account page keeps
+                its state); a Transfer opened directly falls back to home. */}
+            <NavigationBar onBack={() => (canGoBack ? router.history.back() : navigate({ to: '/', replace: true }))}>
                 <Trans>Transfer</Trans>
                 <NavigationBarRight>
                     <button

@@ -55,16 +55,14 @@ export const PortfolioCard = memo(function PortfolioCard({
 
     return (
         <section className={classNames('mx-4 mt-2 rounded-2xl bg-ui-v2-surface-base p-3', className)}>
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex w-full items-center justify-between gap-2">
+                <div className="text-sm font-medium leading-5 text-second">{label ?? <Trans>Portfolio</Trans>}</div>
+                {labelExtra}
+            </div>
+            <div className="mt-4 flex items-start justify-between gap-4">
                 <div className="flex min-w-0 flex-1 flex-col items-start">
-                    <div className="flex w-full items-center justify-between gap-2">
-                        <div className="text-sm font-medium leading-5 text-second">
-                            {label ?? <Trans>Portfolio</Trans>}
-                        </div>
-                        {labelExtra}
-                    </div>
                     <ClickableButton
-                        className="mt-4 cursor-pointer text-left"
+                        className="cursor-pointer text-left"
                         aria-label={masked ? t`Show balances` : t`Hide balances`}
                         onClick={() => setMasked((prev) => !prev)}
                     >
@@ -86,7 +84,7 @@ export const PortfolioCard = memo(function PortfolioCard({
                 </div>
                 {/* Reserved like the wallets-home hero: loading or expanding the
                     chart must not shift the card below. */}
-                <div className="mt-1.5 h-16 w-[88px] shrink-0">
+                <div className="h-16 w-[88px] shrink-0">
                     {chartExpanded ? null : (
                         <PortfolioChart
                             address={address}

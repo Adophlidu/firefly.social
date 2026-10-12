@@ -49,10 +49,10 @@
     --ui-v2-text-danger: 255 105 118;
     --ui-v2-border-subtle: 34 38 42;
     --ui-v2-border-inverse: 8 9 10;
-    --ui-v2-action-primary: 172 157 246; /* #ac9df6 */
+    --ui-v2-action-primary: 124 103 224; /* #7c67e0 */
     --ui-v2-action-neutral: 234 237 240; /* #eaedf0 */
     --ui-v2-text-on-primary: 8 9 10;
-    --ui-v2-text-on-brand: 8 9 10;
+    --ui-v2-text-on-brand: 243 242 255; /* #f3f2ff */
 }
 
 .ui-v2 .ui-v2-token-badge {

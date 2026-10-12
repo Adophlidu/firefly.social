@@ -89,8 +89,8 @@ export function SecuritySettings() {
 
     return (
         <div className="space-y-4">
-            <div className="flex h-12 items-center justify-between rounded-2xl bg-primaryBottom px-3 dark:bg-lightBg">
-                <span className="text-sm font-medium text-main">
+            <div className="flex h-12 items-center justify-between rounded-xl bg-ui-v2-surface-base px-3">
+                <span className="text-sm font-medium text-ui-v2-text-primary">
                     <Trans>Enable authentication</Trans>
                 </span>
                 {loading || isRefetching ? (
@@ -99,8 +99,8 @@ export function SecuritySettings() {
                     <Switch
                         size="large"
                         tone="none"
-                        className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
-                        thumbClassName="pointer-events-none shadow-sm dark:bg-third"
+                        className="relative cursor-pointer bg-ui-v2-surface-elevated data-[checked]:bg-ui-v2-action-primary dark:data-[checked]:bg-ui-v2-action-primary"
+                        thumbClassName="pointer-events-none bg-white shadow-sm dark:bg-white"
                         checked={enabled}
                         onChange={togglePinCode}
                     />
@@ -108,21 +108,23 @@ export function SecuritySettings() {
             </div>
             <ClickableButton
                 disabled={disabled || resetLoading}
-                className="h-12 w-full rounded-2xl bg-primaryBottom px-3 text-left text-sm font-medium text-highlight dark:bg-lightBg"
+                className="h-12 w-full rounded-xl bg-ui-v2-surface-base px-3 text-left text-sm font-medium text-ui-v2-text-primary"
                 onClick={disabled ? undefined : resetPinCode}
             >
                 <Trans>Reset PIN Code</Trans>
             </ClickableButton>
-            <div className="w-full overflow-hidden rounded-2xl bg-primaryBottom dark:bg-lightBg">
+            <div className="w-full overflow-hidden rounded-xl bg-ui-v2-surface-base">
                 <div className="flex h-12 items-center justify-between px-3">
-                    <span className="text-sm font-medium text-main">
+                    <span className="text-sm font-medium text-ui-v2-text-primary">
                         <Trans>Recovery Email</Trans>
                     </span>
-                    <span className="text-[13px] text-second">{data?.email ? desensitizeEmail(data.email) : ''}</span>
+                    <span className="text-[13px] text-ui-v2-text-secondary">
+                        {data?.email ? desensitizeEmail(data.email) : ''}
+                    </span>
                 </div>
                 <ClickableButton
                     disabled={disabled || resetEmailLoading}
-                    className="h-12 w-full border-t border-[#CFCFCF] bg-primaryBottom px-3 text-left text-sm font-medium text-highlight dark:bg-lightBg"
+                    className="h-12 w-full border-t border-ui-v2-border-subtle px-3 text-left text-sm font-medium text-ui-v2-text-primary"
                     onClick={resetEmail}
                 >
                     <Trans>Change Email</Trans>
