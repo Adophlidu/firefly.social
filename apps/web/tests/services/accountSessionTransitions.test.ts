@@ -776,7 +776,7 @@ describe('account overwrite transaction', () => {
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-failed');
     });
 
-    test('finishes the exact marker when the caller aborts immediately after overwrite', async () => {
+    test('switches accounts after the login view aborts its signal while the conflict modal is open', async () => {
         const controller = new AbortController();
         const fireflyState = createState(createAccount('firefly-current'));
         const farcasterState = createState(createFarcasterAccount('social-current'));
@@ -788,22 +788,28 @@ describe('account overwrite transaction', () => {
             return emptyState;
         });
         mocks.fireflySessionHolder.session = fireflyState.currentProfileSession;
+        mocks.fireflySessionHolder.resumeSession.mockImplementation(async (session) => {
+            mocks.fireflySessionHolder.session = session;
+        });
         mocks.twitterSessionHolder.session = null;
+        mocks.socialSessionHolder.session = null;
         mocks.socialSessionHolder.resumeSession.mockResolvedValue(undefined);
-        mocks.beginFireflySessionReplacement.mockReturnValue('replacement-aborted');
-        const addAccountToState = farcasterState.addAccount;
-        farcasterState.addAccount = (account, setAsCurrent) => {
-            addAccountToState(account, setAsCurrent);
-            controller.abort(new DOMException('Stopped.', 'AbortError'));
-        };
+        mocks.beginFireflySessionReplacement.mockReturnValue('replacement-conflict');
+        mocks.getAllConnections.mockResolvedValue(connection('firefly-b'));
+        // Closing the login modal unmounts the login view, whose controller aborts.
+        mocks.closeLoginModal.mockImplementation(() => controller.abort(new DOMException('Unmounted.', 'AbortError')));
         const accountB = {
             ...createFarcasterAccount('social-b'),
             fireflySession: createSession('firefly-b'),
         } as Account;
 
-        await expect(addAccount(accountB, { signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
+        await expect(addAccount(accountB, { signal: controller.signal, skipSyncAccounts: true })).resolves.toBe(true);
 
-        expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-aborted');
+        expect(mocks.confirmFireflyConflict).toHaveBeenCalledOnce();
+        expect(farcasterState.currentProfileSession?.profileId).toBe('social-b');
+        expect(fireflyState.currentProfileSession?.profileId).toBe('firefly-b');
+        expect(mocks.getAllConnections).toHaveBeenCalledWith(undefined);
+        expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-conflict');
     });
 
     test('finishes the first marker when a later pre-resume step rejects', async () => {

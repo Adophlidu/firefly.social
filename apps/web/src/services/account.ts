@@ -623,8 +623,8 @@ export async function addAccount(account: Account, options?: AccountOptions) {
         skipSyncAccounts = false,
         bindLensManager = true,
         forceUploadMetrics = false,
-        signal,
     } = options ?? {};
+    let signal = options?.signal;
     throwIfAborted(signal);
 
     const { state, sessionHolder } = getContext(account.profile.profileSource);
@@ -648,12 +648,14 @@ export async function addAccount(account: Account, options?: AccountOptions) {
 
     // resolve conflicted firefly sessions
     if (!skipResumeFireflyAccounts && fireflySession && !belongsTo) {
+        // Closing the login modal unmounts the view that owns `signal` and aborts
+        // it, so from here the user's answer in the confirm modal decides alone.
+        signal = undefined;
         closeLoginModal();
 
         const confirmed = await openAndWaitForCloseConfirmFireflyModal({
             account,
         });
-        throwIfAborted(signal);
 
         if (currentFireflySession?.profileId) {
             captureAccountConflictEvent(fireflySession.accountIdForEvent, confirmed);
