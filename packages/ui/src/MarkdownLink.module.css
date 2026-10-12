@@ -133,13 +133,28 @@
 }
 
 :global(.tippy-box).previewBox {
-    background: color-mix(in srgb, rgb(var(--color-bottom)) 88%, rgb(var(--color-main)));
+    /* Light: plain surface + popover shadow; dark lifts the surface off the near-black page. */
+    --preview-bg: rgb(var(--color-bottom));
+    --preview-shadow: 0 0 16px rgb(101 119 134 / 0.2);
+    background: var(--preview-bg);
     color: rgb(var(--color-main));
     border-radius: 12px;
     border: 1px solid var(--color-line);
-    box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+    box-shadow: var(--preview-shadow);
     font-size: 13px;
     line-height: 1.4;
+}
+
+:global(.dark) :global(.tippy-box).previewBox {
+    --preview-bg: color-mix(in srgb, rgb(var(--color-bottom)) 88%, rgb(var(--color-main)));
+    --preview-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+    :global(:root:not(.light)) :global(.tippy-box).previewBox {
+        --preview-bg: color-mix(in srgb, rgb(var(--color-bottom)) 88%, rgb(var(--color-main)));
+        --preview-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+    }
 }
 
 :global(.tippy-box).previewBox :global(.tippy-content) {
