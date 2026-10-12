@@ -50,6 +50,7 @@ import {
     isEmbedded,
     isHostComposeMessage,
     isHostFocusComposerMessage,
+    isHostResetChatMessage,
     isHostSessionArchivedMessage,
     requestHostCloseMediaViewer,
     requestHostComposeReady,
@@ -78,6 +79,7 @@ import {
     getChatModelOptions,
     parseChatModelId,
 } from '#/lib/models.js';
+import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { getRegenerateTurn } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
@@ -152,6 +154,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const outgoingRef = useRef(false);
     const selectedModelIdRef = useRef(selectedModelId);
     selectedModelIdRef.current = selectedModelId;
+    const handleNewSessionRef = useRef<() => void>(() => {});
 
     useEffect(() => {
         setEmbedded(isEmbedded());
@@ -180,6 +183,18 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             if (event.origin !== window.location.origin) return;
             if (!isHostFocusComposerMessage(event.data)) return;
             textareaRef.current?.focus();
+        };
+        window.addEventListener('message', listener);
+        return () => window.removeEventListener('message', listener);
+    }, []);
+
+    // The host history drawer's New chat cannot see a thread that never
+    // received a session id, so it asks this frame to drop that local state.
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (!isHostResetChatMessage(event.data)) return;
+            handleNewSessionRef.current();
         };
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
@@ -638,8 +653,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     };
 
     const handleNewSession = () => {
-        // Already a blank new chat — remounting just flashes the empty page.
-        if (sessionId === null && !effectiveSessionId) return;
+        // A truly empty composer stays put — remounting just flashes the page
+        // and wipes a draft. A failed first send is not that: the user turn
+        // and the stream error stay on screen even though eve never assigned
+        // a session id, and both New chat buttons have to clear it.
+        if (isAlreadyBlankChat(sessionId, effectiveSessionId, hasMessages || displayError !== undefined)) return;
         requestHostCloseMediaViewer();
         requestHostNewChat();
         // Session id was mirrored with replaceState, so Next still considers
@@ -651,6 +669,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         }
         router.push('/');
     };
+    handleNewSessionRef.current = handleNewSession;
 
     const liveSessionId = () => agent.session?.sessionId ?? effectiveSessionId;
 

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { isHostComposeMessage, isHostFocusComposerMessage, isHostSessionArchivedMessage } from '#/lib/iframeBridge.js';
+import {
+    isHostComposeMessage,
+    isHostFocusComposerMessage,
+    isHostResetChatMessage,
+    isHostSessionArchivedMessage,
+} from '#/lib/iframeBridge.js';
 
 describe('isHostFocusComposerMessage', () => {
     it('accepts the host focus-composer payload', () => {
@@ -11,6 +16,18 @@ describe('isHostFocusComposerMessage', () => {
         expect(isHostFocusComposerMessage(null)).toBe(false);
         expect(isHostFocusComposerMessage({ source: 'firefly-chat', type: 'new-chat' })).toBe(false);
         expect(isHostFocusComposerMessage({ source: 'firefly-web', type: 'session' })).toBe(false);
+    });
+});
+
+describe('isHostResetChatMessage', () => {
+    it('accepts the host reset-chat payload', () => {
+        expect(isHostResetChatMessage({ source: 'firefly-web', type: 'reset-chat' })).toBe(true);
+    });
+
+    it('rejects unrelated messages', () => {
+        expect(isHostResetChatMessage(null)).toBe(false);
+        expect(isHostResetChatMessage({ source: 'firefly-chat', type: 'new-chat' })).toBe(false);
+        expect(isHostResetChatMessage({ source: 'firefly-web', type: 'focus-composer' })).toBe(false);
     });
 });
 

@@ -4,7 +4,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }));
 vi.mock('#/components/ChatHistoryDrawer.js', () => ({ ChatHistoryDrawer: () => null }));
@@ -31,11 +32,12 @@ import { ChatEmbed } from '#/components/ChatEmbed.js';
 
 function renderEmbed(sessionId?: string) {
     const result = render(createElement(ChatEmbed, { sessionId }));
-    return { frame: screen.getByTitle('Firefly Chat'), ...result };
+    return { frame: screen.getByTitle('Firefly Chat') as HTMLIFrameElement, ...result };
 }
 
 afterEach(() => {
     cleanup();
+    push.mockClear();
 });
 
 // apps/chat is a separate deployment behind the /chat-iframe proxy, so the
@@ -62,5 +64,18 @@ describe('ChatEmbed loading state', () => {
 
         fireEvent.load(nextFrame);
         expect(screen.queryByRole('status')).toBeNull();
+    });
+});
+
+describe('ChatEmbed new chat', () => {
+    test('asks the iframe to drop a thread that never received a session id', () => {
+        const { frame } = renderEmbed();
+        const postMessage = vi.spyOn(frame.contentWindow!, 'postMessage');
+
+        window.dispatchEvent(new Event('firefly-chat-reset'));
+
+        expect(postMessage).toHaveBeenCalledWith({ source: 'firefly-web', type: 'reset-chat' }, window.location.origin);
+        expect(frame.getAttribute('src')).toBe('/chat-iframe');
+        expect(push).not.toHaveBeenCalled();
     });
 });

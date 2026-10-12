@@ -70,6 +70,21 @@ export function isHostFocusComposerMessage(data: unknown): data is { source: 'fi
 }
 
 /**
+ * Host → iframe: the history drawer's New chat was clicked while the host
+ * still thinks this is a blank `/chat`. The iframe drops a local thread
+ * (a stream that failed before a session id existed) and ignores the ping
+ * when the page is actually empty, so an unsent draft is left alone.
+ */
+export function isHostResetChatMessage(data: unknown): data is { source: 'firefly-web'; type: 'reset-chat' } {
+    return (
+        typeof data === 'object' &&
+        data !== null &&
+        (data as { source?: unknown }).source === 'firefly-web' &&
+        (data as { type?: unknown }).type === 'reset-chat'
+    );
+}
+
+/**
  * Host → iframe: the currently viewed thread was archived from the host
  * history drawer. Standalone chat sets this locally via ChatHistoryPanel;
  * embedded chat has to hear it from the host, or the composer would stay

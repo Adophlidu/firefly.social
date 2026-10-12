@@ -26,7 +26,7 @@ function replaceChatUrl(path: string) {
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials /
 // requestHostComposeReady / inbound focus-composer / inbound session-archived
-// / inbound compose). Not part of
+// / inbound compose / outbound reset-chat). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
 // these are fire-and-forget signals specific to this one wrapper.
@@ -141,9 +141,18 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     // closed, so there's no transition to key the composer-focus ping off of
     // — the newly (re)mounted iframe focuses its own composer on mount instead.
     const resetToNewChat = () => {
-        // Already sitting on a blank /chat — remounting the iframe
-        // looks like a full page refresh and wipes in-progress input.
-        if (!sessionId && !lastSyncedSessionId.current) return;
+        // No session was ever mirrored, so this looks like a blank /chat.
+        // Remounting the iframe would flash and wipe an unsent draft, but the
+        // iframe can still be showing a turn whose stream failed before a
+        // session id existed. Ask it to drop that local thread; it ignores
+        // the ping when the composer is actually empty.
+        if (!sessionId && !lastSyncedSessionId.current) {
+            iframeRef.current?.contentWindow?.postMessage(
+                { source: 'firefly-web', type: 'reset-chat' },
+                window.location.origin,
+            );
+            return;
+        }
         lastSyncedSessionId.current = undefined;
         setStreamingSessionId(null);
         // replaceState'd /chat/:id keeps Next on `/chat`, so push is
