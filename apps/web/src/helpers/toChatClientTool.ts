@@ -155,3 +155,8 @@ export function predictionEventToChatClientTool(
 ): ClientToolInvocation {
     return { name: '@firefly/prediction-event', payload: compactPayload({ platform, id, multi: multi || undefined }) };
 }
+
+/** Identity only: the trader card fetches the name, PnL and volume itself. */
+export function predictionTraderToChatClientTool(platform: PredictionPlatform, address: string): ClientToolInvocation {
+    return { name: '@firefly/prediction-trader', payload: { platform, address } };
+}

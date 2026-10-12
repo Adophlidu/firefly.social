@@ -1552,6 +1552,9 @@ msgstr "Origen de GIF no compatible. Orígenes compatibles: {0}"
 msgid "Game Lines"
 msgstr "Líneas de Apuestas"
 
+msgid "What are their open positions?"
+msgstr "¿Cuáles son sus posiciones abiertas?"
+
 msgid "Remove Address"
 msgstr "Eliminar Dirección"
 
@@ -3540,6 +3543,9 @@ msgstr "Debido a <0>las limitaciones de la API de X</0>, solo puedes responder a
 
 msgid "Tokenized Stock"
 msgstr "Acción tokenizada"
+
+msgid "Who is this trader?"
+msgstr "¿Quién es este trader?"
 
 msgid "Failed to load groups"
 msgstr "No se pudieron cargar los grupos"
@@ -7373,6 +7379,9 @@ msgstr "Buscar mercados"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "Saldo: {0} {1}"
+
+msgid "How have they been trading lately?"
+msgstr "¿Cómo ha estado operando últimamente?"
 
 msgid "Multi-device login"
 msgstr "Inicio de sesión multi-dispositivo"

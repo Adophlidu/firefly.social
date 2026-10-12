@@ -1543,6 +1543,9 @@ msgstr "GIF 출처가 지원되지 않습니다. 지원되는 출처: {0}"
 msgid "Game Lines"
 msgstr "게임 라인"
 
+msgid "What are their open positions?"
+msgstr "보유 중인 포지션은 무엇인가요?"
+
 msgid "Remove Address"
 msgstr "주소 삭제"
 
@@ -3518,6 +3521,9 @@ msgstr "<0>X API 제한</0>으로 인해 회원님을 멘션한 게시물에만 
 
 msgid "Tokenized Stock"
 msgstr "토큰화 주식"
+
+msgid "Who is this trader?"
+msgstr "이 트레이더는 누구인가요?"
 
 msgid "Failed to load groups"
 msgstr "그룹을 불러오지 못했습니다"
@@ -7332,6 +7338,9 @@ msgstr "마켓 검색"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "잔액: {0} {1}"
+
+msgid "How have they been trading lately?"
+msgstr "최근 거래 현황은 어떤가요?"
 
 msgid "Multi-device login"
 msgstr "다중 기기 로그인"

@@ -1543,6 +1543,9 @@ msgstr "この GIF ソースはサポートされていません。サポート�
 msgid "Game Lines"
 msgstr "ゲームライン"
 
+msgid "What are their open positions?"
+msgstr "現在のオープンポジションは？"
+
 msgid "Remove Address"
 msgstr "アドレスを削除"
 
@@ -3518,6 +3521,9 @@ msgstr "<0>X の API 制限</0>により、あなたにメンションした投�
 
 msgid "Tokenized Stock"
 msgstr "トークン化株式"
+
+msgid "Who is this trader?"
+msgstr "このトレーダーは誰ですか？"
 
 msgid "Failed to load groups"
 msgstr "グループを読み込めませんでした"
@@ -7332,6 +7338,9 @@ msgstr "マーケットを検索"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "残高: {0} {1}"
+
+msgid "How have they been trading lately?"
+msgstr "最近のトレード状況は？"
 
 msgid "Multi-device login"
 msgstr "マルチデバイスログイン"

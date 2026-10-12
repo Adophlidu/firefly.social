@@ -1551,6 +1551,9 @@ msgstr "GIF source not supported. Supported sources: {0}"
 msgid "Game Lines"
 msgstr "Game Lines"
 
+msgid "What are their open positions?"
+msgstr "What are their open positions?"
+
 msgid "Remove Address"
 msgstr "Remove Address"
 
@@ -3539,6 +3542,9 @@ msgstr "Due to <0>X's API limitations</0>, you can only reply to posts that ment
 
 msgid "Tokenized Stock"
 msgstr "Tokenized Stock"
+
+msgid "Who is this trader?"
+msgstr "Who is this trader?"
 
 msgid "Failed to load groups"
 msgstr "Failed to load groups"
@@ -7372,6 +7378,9 @@ msgstr "Search markets"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "Balance: {0} {1}"
+
+msgid "How have they been trading lately?"
+msgstr "How have they been trading lately?"
 
 msgid "Multi-device login"
 msgstr "Multi-device login"

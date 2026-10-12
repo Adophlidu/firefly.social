@@ -10,6 +10,7 @@ import {
     channelToChatClientTool,
     postToChatClientTool,
     predictionEventToChatClientTool,
+    predictionTraderToChatClientTool,
     profileToChatClientTool,
     tokenToChatClientTool,
     walletToChatClientTool,
@@ -188,6 +189,20 @@ describe('predictionEventToChatClientTool', () => {
     it('marks a multi-market Opinion topic', () => {
         const tool = predictionEventToChatClientTool(PredictionPlatform.Opinion, '1234', true);
         expect(tool.payload).toEqual({ platform: 'opinion', id: '1234', multi: true });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+});
+
+describe('predictionTraderToChatClientTool', () => {
+    it('keys a trader by platform and address', () => {
+        const tool = predictionTraderToChatClientTool(
+            PredictionPlatform.Polymarket,
+            '0x2117ae94a97d69b78cbc81b6680a62deb1955c26',
+        );
+        expect(tool).toEqual({
+            name: '@firefly/prediction-trader',
+            payload: { platform: 'polymarket', address: '0x2117ae94a97d69b78cbc81b6680a62deb1955c26' },
+        });
         expect(toUserClientToolInvocation(tool)).toEqual(tool);
     });
 });

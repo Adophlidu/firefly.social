@@ -1543,6 +1543,9 @@ msgstr "不支援GIF來源。支援來源：{0}"
 msgid "Game Lines"
 msgstr "單局盤口"
 
+msgid "What are their open positions?"
+msgstr "目前有哪些持倉？"
+
 msgid "Remove Address"
 msgstr "移除地址"
 
@@ -3518,6 +3521,9 @@ msgstr "由於 <0>X 的 API 限制</0>，你只能回覆提及你的貼文。"
 
 msgid "Tokenized Stock"
 msgstr "代幣化股票"
+
+msgid "Who is this trader?"
+msgstr "這位交易者是誰？"
 
 msgid "Failed to load groups"
 msgstr "載入群組失敗"
@@ -7332,6 +7338,9 @@ msgstr "搜尋市場"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "餘額： {0} {1}"
+
+msgid "How have they been trading lately?"
+msgstr "最近的交易表現如何？"
 
 msgid "Multi-device login"
 msgstr "多裝置登入"

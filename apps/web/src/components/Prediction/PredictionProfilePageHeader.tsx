@@ -6,9 +6,11 @@ import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObse
 import { classNames } from '@dimensiondev/utils/classNames';
 import { useEffect } from 'react';
 
+import { AskChatButton } from '#/components/AskChatButton.js';
 import { Comeback } from '#/components/Comeback.js';
 import { PredictionProfileFollowButton } from '#/components/Prediction/PredictionProfileFollowButton.js';
 import { PredictionProfileShareButton } from '#/components/Prediction/PredictionProfileShareButton.js';
+import { predictionTraderToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
 
 interface PredictionProfilePageHeaderProps {
@@ -54,6 +56,11 @@ export function PredictionProfilePageHeader({
                 <div className={classNames(!showFollowButton ? 'pointer-events-none opacity-0' : '')}>
                     <PredictionProfileFollowButton address={address} platform={platform} />
                 </div>
+                <AskChatButton
+                    kind="predictionTrader"
+                    getTool={() => predictionTraderToChatClientTool(platform, address)}
+                    buttonClassName="size-auto"
+                />
                 <PredictionProfileShareButton address={address} platform={platform} />
             </div>
         </div>
