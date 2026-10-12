@@ -92,7 +92,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onExited={onExited}
             onNewChat={onNewChat}
             sessions={sessions}
-            error={isError && !isFetching}
+            error={isError ? !isFetching : false}
             onRetry={() => void refetch()}
             activeSessionId={activeSessionId}
             streamingSessionId={streamingSessionId}
