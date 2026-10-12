@@ -498,6 +498,20 @@ const LENS_POST_REFERENCES_QUERY = `
     ${POST_FRAGMENTS}
 `;
 
+const LENS_POST_BOOKMARKS_QUERY = `
+    query FireflyLensPostBookmarks($request: PostBookmarksRequest!, $proGroupId: String!) {
+        postBookmarks(request: $request) {
+            items {
+                ...FireflyLensAnyPost
+            }
+            pageInfo {
+                next
+            }
+        }
+    }
+    ${POST_FRAGMENTS}
+`;
+
 interface LensPageInfo {
     next: string | null;
 }
@@ -508,10 +522,16 @@ export interface LensPostPage {
 }
 
 export interface LensPostsFilter {
+    accountScore?: { atLeast: number };
     authors?: Array<`0x${string}`>;
+    collectedBy?: { account: `0x${string}` };
     feeds?: Array<{ feed: `0x${string}` }>;
-    metadata?: { mainContentFocus: MainContentFocus[] } | null;
+    metadata?: {
+        mainContentFocus?: MainContentFocus[];
+        tags?: { all?: string[]; oneOf?: string[] };
+    } | null;
     postTypes?: PostType[];
+    searchQuery?: string;
 }
 
 export interface LensPostsRequest {
@@ -525,8 +545,13 @@ export interface LensPostReferencesRequest {
     pageSize: PageSize;
     referencedPost: string;
     referenceTypes: PostReferenceType[];
-    relevancyFilter: ReferenceRelevancyFilter;
-    visibilityFilter: PostVisibilityFilter;
+    relevancyFilter?: ReferenceRelevancyFilter;
+    visibilityFilter?: PostVisibilityFilter;
+}
+
+export interface LensPostBookmarksRequest {
+    cursor?: string;
+    pageSize: PageSize;
 }
 
 export function fetchLensPost(request: { legacyId: string } | { post: string }, signal?: AbortSignal) {
@@ -554,4 +579,13 @@ export function fetchLensPostReferences(request: LensPostReferencesRequest, sign
     >('FireflyLensPostReferences', LENS_POST_REFERENCES_QUERY, { request, proGroupId: LENS_PRO_GROUP_ID }, signal).then(
         ({ postReferences }) => postReferences,
     );
+}
+
+export function fetchLensPostBookmarks(request: LensPostBookmarksRequest, signal?: AbortSignal) {
+    return queryLensGraphQL<{ postBookmarks: LensPostPage }, { request: LensPostBookmarksRequest; proGroupId: string }>(
+        'FireflyLensPostBookmarks',
+        LENS_POST_BOOKMARKS_QUERY,
+        { request, proGroupId: LENS_PRO_GROUP_ID },
+        signal,
+    ).then(({ postBookmarks }) => postBookmarks);
 }

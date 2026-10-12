@@ -8,7 +8,12 @@ import {
     PostVisibilityFilter,
     ReferenceRelevancyFilter,
 } from '#/providers/lens/lensEnums.js';
-import { fetchLensPost, fetchLensPostReferences, fetchLensPosts } from '#/providers/lens/lensPostQueryApi.js';
+import {
+    fetchLensPost,
+    fetchLensPostBookmarks,
+    fetchLensPostReferences,
+    fetchLensPosts,
+} from '#/providers/lens/lensPostQueryApi.js';
 
 const mocks = vi.hoisted(() => ({
     fetchJson: vi.fn(),
@@ -69,8 +74,10 @@ describe('lensPostQueryApi', () => {
                 pageSize: PageSize.Fifty,
                 filter: {
                     authors: ['0x1234567890123456789012345678901234567890'],
+                    collectedBy: { account: '0x1234567890123456789012345678901234567890' },
                     metadata: { mainContentFocus: [MainContentFocus.Image] },
                     postTypes: [PostType.Root, PostType.Comment],
+                    searchQuery: 'lens',
                 },
             }),
         ).resolves.toBe(page);
@@ -85,10 +92,28 @@ describe('lensPostQueryApi', () => {
                 pageSize: 'FIFTY',
                 filter: {
                     authors: ['0x1234567890123456789012345678901234567890'],
+                    collectedBy: { account: '0x1234567890123456789012345678901234567890' },
                     metadata: { mainContentFocus: ['IMAGE'] },
                     postTypes: ['ROOT', 'COMMENT'],
+                    searchQuery: 'lens',
                 },
             },
+        });
+    });
+
+    it('fetches bookmarked posts directly through Lens GraphQL', async () => {
+        const page = { items: [{ id: 'post-1' }], pageInfo: { next: null } };
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token' });
+        mocks.fetchJson.mockResolvedValue({ data: { postBookmarks: page } });
+
+        await expect(fetchLensPostBookmarks({ cursor: 'current-page', pageSize: PageSize.Fifty })).resolves.toBe(page);
+
+        const [{ url, init, body }] = getRequests();
+        expect(url).toBe('https://api.lens.xyz/graphql');
+        expect(init.headers).toEqual({ 'X-Access-Token': 'lens-access-token' });
+        expect(body.operationName).toBe('FireflyLensPostBookmarks');
+        expect(body.variables).toMatchObject({
+            request: { cursor: 'current-page', pageSize: 'FIFTY' },
         });
     });
 
