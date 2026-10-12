@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 
-import { extractEmbedResources } from '#/components/EmbedCards/helpers.js';
+import { extractEmbedResources, isAvailableAddress } from '#/components/EmbedCards/helpers.js';
+import type { DetectedAddress } from '#/providers/types/Firefly.js';
 
 // Mock to avoid circular dependency (Account -> FireflySession -> BaseSession -> SocialMedia -> Account)
 vi.mock('#/providers/firefly/Session.js', () => ({
@@ -238,5 +239,30 @@ describe('extractEmbedResources', () => {
             expect(result.domains).toEqual(['vitalik.eth']);
             expect(result.addresses).toEqual(['0x1234567890123456789012345678901234567890']);
         });
+    });
+});
+
+describe('isAvailableAddress', () => {
+    const base = { chain: 'ethereum', chain_id: '1' };
+
+    test('accepts wallets and known contracts', () => {
+        expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'eoa' } as DetectedAddress)).toBe(true);
+        expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'contract', contract_type: 'ERC20' })).toBe(
+            true,
+        );
+    });
+
+    test('rejects unknown and program contracts', () => {
+        expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'contract', contract_type: 'unknown' })).toBe(
+            false,
+        );
+        expect(
+            isAvailableAddress({ ...base, type: 'solana', address_type: 'contract', contract_type: 'program' }),
+        ).toBe(false);
+    });
+
+    // The detect API answers this for base58 addresses it cannot classify, e.g. Tron addresses (FW-8254)
+    test('rejects addresses the backend cannot classify', () => {
+        expect(isAvailableAddress({ type: 'unknown', address_type: 'unknown' } as DetectedAddress)).toBe(false);
     });
 });

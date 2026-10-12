@@ -1491,10 +1491,11 @@ export type GetCollectStatusResponse = Response<MintMetadata>;
 export type CollectArticleResponse = Response<FreeMintResult>;
 
 export interface DetectedAddress {
-    type: 'eth' | 'solana';
+    /** `unknown` for addresses the backend cannot classify, e.g. Tron addresses matched as Solana */
+    type: 'eth' | 'solana' | 'unknown';
     chain: string;
     chain_id: string;
-    address_type: 'eoa' | 'soa' | 'contract';
+    address_type: 'eoa' | 'soa' | 'contract' | 'unknown';
     contract_type: 'ERC20' | 'ERC721' | 'ERC1155' | 'token' | 'nft' | 'program' | 'unknown';
     /** To detect collection, use v1/nft/detect API instead */
     contract_info?: CoinGeckoAsset;

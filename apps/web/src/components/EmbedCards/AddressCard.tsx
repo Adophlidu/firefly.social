@@ -35,6 +35,8 @@ export const AddressCard = memo<AddressCardProps>(function AddressCard(props) {
                     className={classNames('min-h-[109px]', props.className)}
                 />
             );
+        case 'unknown':
+            return null;
         default:
             safeUnreachable(address_type);
             return null;
@@ -80,7 +82,12 @@ export const AddressCardIndicator = memo<AddressCardIndicatorProps>(function Add
     const isWalletButNotLoaded = isWallet && !walletProfile && !isLoadingWalletProfile;
 
     const unavailable =
-        !addressType || isUnknownContract || isCollection || isTokenButNotLoaded || isWalletButNotLoaded;
+        !addressType ||
+        addressType === 'unknown' ||
+        isUnknownContract ||
+        isCollection ||
+        isTokenButNotLoaded ||
+        isWalletButNotLoaded;
 
     useLayoutEffect(() => {
         onAvailableUpdate(data, !unavailable);
