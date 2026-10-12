@@ -11,11 +11,13 @@ import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
+import { AskChatButton } from '#/components/AskChatButton.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { WalletMoreAction } from '#/components/Profile/WalletMoreAction.js';
 import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { openWindow } from '#/helpers/openWindow.js';
+import { walletToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -64,6 +66,12 @@ export function WalletActions({ profile }: { profile: WalletProfile }) {
                 address={profile.address}
                 ens={profile.primary_ens ?? undefined}
                 variant={isMedium ? 'text' : 'icon'}
+            />
+            <AskChatButton
+                kind="wallet"
+                getTool={() => walletToChatClientTool(profile.address)}
+                className="mr-1"
+                buttonClassName="bg-primaryBottom dark:bg-white dark:bg-opacity-[0.08]"
             />
             <WalletMoreAction profile={profile} />
         </NoSSR>

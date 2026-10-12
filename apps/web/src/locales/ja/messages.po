@@ -3462,6 +3462,9 @@ msgstr "オラクル"
 msgid "Failed to show more. {0}"
 msgstr "さらに表示できませんでした。{0}"
 
+msgid "Who owns this wallet?"
+msgstr "このウォレットの持ち主は？"
+
 msgid "Notifications"
 msgstr "通知"
 
@@ -7176,8 +7179,14 @@ msgstr "1ドル未満の資産を非表示"
 msgid "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 msgstr "<0/> <1>があなたの </1><2>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</2> を収集しました"
 
+msgid "What does it hold?"
+msgstr "何を保有していますか？"
+
 msgid "Spread"
 msgstr "スプレッド"
+
+msgid "What has this wallet been doing on-chain lately?"
+msgstr "このウォレットの最近のオンチェーン活動は？"
 
 msgid "Hours"
 msgstr "時間"

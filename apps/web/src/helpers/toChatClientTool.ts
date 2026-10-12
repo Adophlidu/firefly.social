@@ -141,3 +141,8 @@ export function tokenToChatClientTool({
         ),
     };
 }
+
+/** Identity only: the wallet card resolves the name, avatar and net worth itself. */
+export function walletToChatClientTool(address: string): ClientToolInvocation {
+    return { name: '@firefly/wallet-card', payload: { address } };
+}

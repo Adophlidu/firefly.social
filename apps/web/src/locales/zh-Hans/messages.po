@@ -3462,6 +3462,9 @@ msgstr "预言机"
 msgid "Failed to show more. {0}"
 msgstr "无法展示更多内容。{0}"
 
+msgid "Who owns this wallet?"
+msgstr "这个钱包属于谁？"
+
 msgid "Notifications"
 msgstr "通知"
 
@@ -7176,8 +7179,14 @@ msgstr "隐藏少于 1 美元的资产"
 msgid "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 msgstr "0/> <1>收藏了你的 </1><2>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {内容}}</2>"
 
+msgid "What does it hold?"
+msgstr "它持有哪些资产？"
+
 msgid "Spread"
 msgstr "价差"
+
+msgid "What has this wallet been doing on-chain lately?"
+msgstr "这个钱包最近有哪些链上活动？"
 
 msgid "Hours"
 msgstr "小时"

@@ -3484,6 +3484,9 @@ msgstr "Oráculo"
 msgid "Failed to show more. {0}"
 msgstr "No se pudo mostrar más. {0}"
 
+msgid "Who owns this wallet?"
+msgstr "¿De quién es esta wallet?"
+
 msgid "Notifications"
 msgstr "Notificaciones"
 
@@ -7215,8 +7218,14 @@ msgstr "Ocultar activos < 1 USD"
 msgid "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 msgstr "<0/> <1>añadió a su colección tu </1><2>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</2>"
 
+msgid "What does it hold?"
+msgstr "¿Qué activos tiene?"
+
 msgid "Spread"
 msgstr "Spread"
+
+msgid "What has this wallet been doing on-chain lately?"
+msgstr "¿Qué ha hecho esta wallet on-chain últimamente?"
 
 msgid "Hours"
 msgstr "Horas"

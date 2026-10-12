@@ -3462,6 +3462,9 @@ msgstr "오라클"
 msgid "Failed to show more. {0}"
 msgstr "더 보기에 실패했습니다. {0}"
 
+msgid "Who owns this wallet?"
+msgstr "이 지갑의 소유자는 누구인가요?"
+
 msgid "Notifications"
 msgstr "알림"
 
@@ -7176,8 +7179,14 @@ msgstr "1달러 미만 자산 숨기기"
 msgid "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 msgstr "<0/> <1>님이 회원님의 </1><2>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</2>을(를) 수집함"
 
+msgid "What does it hold?"
+msgstr "어떤 자산을 보유하고 있나요?"
+
 msgid "Spread"
 msgstr "스프레드"
+
+msgid "What has this wallet been doing on-chain lately?"
+msgstr "이 지갑의 최근 온체인 활동은 무엇인가요?"
 
 msgid "Hours"
 msgstr "시간"

@@ -11,6 +11,7 @@ import {
     postToChatClientTool,
     profileToChatClientTool,
     tokenToChatClientTool,
+    walletToChatClientTool,
 } from '#/helpers/toChatClientTool.js';
 import type { Channel, Post, Profile } from '#/providers/types/SocialMedia.js';
 
@@ -157,5 +158,18 @@ describe('tokenToChatClientTool', () => {
         expect(tokenToChatClientTool({ coingeckoId: 'bitcoin', symbol: 'not a ticker!' }).payload).toEqual({
             coingecko_id: 'bitcoin',
         });
+    });
+});
+
+describe('walletToChatClientTool', () => {
+    it('carries the address only, EVM or Solana', () => {
+        for (const address of [
+            '0x2117ae94a97d69b78cbc81b6680a62deb1955c26',
+            '12jc1DzJpzbCDaKuM4brAKh9jcFry2TLG1FfGsL4ftCG',
+        ]) {
+            const tool = walletToChatClientTool(address);
+            expect(tool).toEqual({ name: '@firefly/wallet-card', payload: { address } });
+            expect(toUserClientToolInvocation(tool)).toEqual(tool);
+        }
     });
 });

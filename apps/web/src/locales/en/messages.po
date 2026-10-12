@@ -3483,6 +3483,9 @@ msgstr "Oracle"
 msgid "Failed to show more. {0}"
 msgstr "Failed to show more. {0}"
 
+msgid "Who owns this wallet?"
+msgstr "Who owns this wallet?"
+
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -7214,8 +7217,14 @@ msgstr "Hide assets < 1 USD"
 msgid "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 msgstr "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 
+msgid "What does it hold?"
+msgstr "What does it hold?"
+
 msgid "Spread"
 msgstr "Spread"
+
+msgid "What has this wallet been doing on-chain lately?"
+msgstr "What has this wallet been doing on-chain lately?"
 
 msgid "Hours"
 msgstr "Hours"

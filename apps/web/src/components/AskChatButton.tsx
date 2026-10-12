@@ -17,7 +17,7 @@ import { useIsChatWhitelisted } from '#/hooks/useIsChatWhitelisted.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
-type AskChatKind = 'post' | 'profile' | 'channel' | 'token';
+type AskChatKind = 'post' | 'profile' | 'channel' | 'token' | 'wallet';
 
 interface AskChatButtonProps {
     kind: AskChatKind;
@@ -55,6 +55,7 @@ export const AskChatButton = memo(function AskChatButton({
             t`Who are the notable members?`,
         ],
         token: [t`What is this token?`, t`What is driving its price lately?`, t`What are the risks?`],
+        wallet: [t`Who owns this wallet?`, t`What has this wallet been doing on-chain lately?`, t`What does it hold?`],
     };
 
     const ask = (prompt: string | undefined, preset: string) => {
