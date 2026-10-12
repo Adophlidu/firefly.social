@@ -1,7 +1,8 @@
-import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps, ReactNode } from 'react';
+
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 
 export interface NoResultsFallbackProps extends HTMLProps<HTMLDivElement> {
     message?: ReactNode;
@@ -11,7 +12,7 @@ export interface NoResultsFallbackProps extends HTMLProps<HTMLDivElement> {
 export function NoResultsFallback({ icon, message, className, ...rest }: NoResultsFallbackProps) {
     return (
         <div className={classNames('flex flex-col items-center py-12 text-secondary', className)} {...rest}>
-            {icon ?? <GhostHoleIcon width={200} height={143} className="text-third" />}
+            {icon ?? <NoDataIllustration className="size-[88px]" />}
             <div className="mt-3 break-words text-center text-medium font-bold">
                 {message ?? (
                     <div className="mt-10">
