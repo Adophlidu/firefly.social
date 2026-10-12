@@ -634,6 +634,9 @@ msgstr "已完成工作"
 msgid "Update File"
 msgstr "更新檔案"
 
+msgid "Failed to load history."
+msgstr "載入歷史記錄失敗。"
+
 msgid "Hide conversation"
 msgstr "隱藏對話"
 

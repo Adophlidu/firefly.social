@@ -636,6 +636,9 @@ msgstr "Worked"
 msgid "Update File"
 msgstr "Update File"
 
+msgid "Failed to load history."
+msgstr "Failed to load history."
+
 msgid "Hide conversation"
 msgstr "Hide conversation"
 

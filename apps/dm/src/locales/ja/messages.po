@@ -634,6 +634,9 @@ msgstr "作業済み"
 msgid "Update File"
 msgstr "ファイルを更新"
 
+msgid "Failed to load history."
+msgstr "履歴の読み込みに失敗しました。"
+
 msgid "Hide conversation"
 msgstr "会話を非表示"
 

@@ -1,5 +1,6 @@
 'use client';
 
+import LoadFailedIcon from '@dimensiondev/assets/bet-load-failed.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -35,7 +36,9 @@ export interface ChatHistoryDrawerProps {
     onNewChat: () => void;
     /** `undefined` while the first load is in flight. */
     sessions: readonly ChatHistorySession[] | undefined;
-    error?: string | null;
+    /** The first load failed; shows the load-failed placeholder instead of the list. */
+    error?: boolean;
+    onRetry?: () => void;
     activeSessionId: string | null;
     streamingSessionId?: string | null;
     onSelect: (sessionId: string) => void;
@@ -51,7 +54,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onExited,
     onNewChat,
     sessions,
-    error = null,
+    error = false,
+    onRetry,
     activeSessionId,
     streamingSessionId = null,
     onSelect,
@@ -120,7 +124,21 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
 
                             <div className="flex flex-1 flex-col overflow-y-auto">
                                 {sessions === undefined && error ? (
-                                    <p className="text-danger px-6 py-4 text-sm">{error}</p>
+                                    <div className="flex flex-1 flex-col items-center justify-center gap-4">
+                                        <LoadFailedIcon width={160} height={128} className="text-third" />
+                                        <p className="text-third text-sm font-semibold">
+                                            <Trans>Failed to load history.</Trans>
+                                        </p>
+                                        {onRetry ? (
+                                            <button
+                                                type="button"
+                                                className="bg-lightBg text-main rounded-full px-5 py-1 text-sm font-bold"
+                                                onClick={onRetry}
+                                            >
+                                                <Trans>Retry</Trans>
+                                            </button>
+                                        ) : null}
+                                    </div>
                                 ) : sessions === undefined ? (
                                     <div className="flex flex-1 items-center justify-center">
                                         <LoadingIcon size={24} className="text-second" />

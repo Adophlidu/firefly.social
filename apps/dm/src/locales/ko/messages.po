@@ -634,6 +634,9 @@ msgstr "작업함"
 msgid "Update File"
 msgstr "파일 업데이트"
 
+msgid "Failed to load history."
+msgstr "기록을 불러오지 못했습니다."
+
 msgid "Hide conversation"
 msgstr "대화 숨기기"
 

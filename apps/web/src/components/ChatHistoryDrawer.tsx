@@ -1,7 +1,6 @@
 'use client';
 
 import { ChatHistoryDrawer as GenericChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
-import { useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { memo } from 'react';
 
@@ -36,9 +35,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onNewChat,
     onArchive,
 }: ChatHistoryDrawerProps) {
-    const { t } = useLingui();
     const queryClient = useQueryClient();
-    const { data: sessions, error } = useChatSessions(open);
+    const { data: sessions, isError, isFetching, refetch } = useChatSessions(open);
 
     const handleSelect = (sessionId: string) => {
         onClose();
@@ -94,7 +92,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onExited={onExited}
             onNewChat={onNewChat}
             sessions={sessions}
-            error={error ? (error instanceof Error ? error.message : t`Failed to load history.`) : null}
+            error={isError && !isFetching}
+            onRetry={() => void refetch()}
             activeSessionId={activeSessionId}
             streamingSessionId={streamingSessionId}
             onSelect={handleSelect}

@@ -522,6 +522,9 @@ msgstr "Worked"
 msgid "Update File"
 msgstr "Update File"
 
+msgid "Failed to load history."
+msgstr "Failed to load history."
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"

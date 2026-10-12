@@ -1,7 +1,6 @@
 'use client';
 
 import { ChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
-import { useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
 import { memo, useEffect, useState } from 'react';
 
@@ -30,10 +29,11 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     onNewChat,
     onArchive,
 }: ChatHistoryPanelProps) {
-    const { t } = useLingui();
     const router = useRouter();
     const [sessions, setSessions] = useState<ChatSessionRow[] | null>(cachedSessions);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState(false);
+    // Bumped by Retry to re-run the load effect.
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
         if (!open) return;
@@ -43,17 +43,20 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                 if (cancelled) return;
                 cachedSessions = next;
                 setSessions(next);
-                setError(null);
+                setError(false);
             })
-            .catch((err: unknown) => {
-                if (!cancelled && cachedSessions === null) {
-                    setError(err instanceof Error ? err.message : t`Failed to load history.`);
-                }
+            .catch(() => {
+                if (!cancelled && cachedSessions === null) setError(true);
             });
         return () => {
             cancelled = true;
         };
-    }, [open, t]);
+    }, [open, attempt]);
+
+    const handleRetry = () => {
+        setError(false);
+        setAttempt((n) => n + 1);
+    };
 
     const openSession = (sessionId: string) => {
         onClose();
@@ -115,6 +118,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
             onNewChat={onNewChat}
             sessions={sessions ?? undefined}
             error={error}
+            onRetry={handleRetry}
             activeSessionId={activeSessionId}
             streamingSessionId={streamingSessionId}
             onSelect={openSession}
