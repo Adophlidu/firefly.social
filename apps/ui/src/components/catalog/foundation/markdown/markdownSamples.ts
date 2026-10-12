@@ -189,13 +189,6 @@ I would wait for a close back above $3,280.[^close]
 Fallbacks keep the UTC text: <time datetime="not a date">03:08 UTC</time>, and an unclosed <time datetime="2026-10-12T03:08:00Z">03:08 UTC
 `,
 
-    localTime: `The funding rate resets at <time datetime="2026-10-12T08:00:00Z">08:00 UTC</time>; the last quote was at <time datetime="2026-10-12T03:08:00Z">**03:08** UTC</time>.
-
-- Settlement: <time datetime="2026-10-13T00:00:00Z">Oct 13, 00:00 UTC</time>
-
-Fallbacks keep the UTC text: <time datetime="not a date">03:08 UTC</time>, and an unclosed <time datetime="2026-10-12T03:08:00Z">03:08 UTC
-`,
-
     horizontalRule: `Above the rule.
 
 ---

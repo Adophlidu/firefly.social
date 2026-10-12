@@ -3,8 +3,9 @@
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { useLingui } from '@lingui/react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { ExtraProps } from 'react-markdown';
 
-interface LocalTimeProps extends ComponentPropsWithoutRef<'time'> {
+interface LocalTimeProps extends ComponentPropsWithoutRef<'time'>, ExtraProps {
     children?: ReactNode;
     /** From the markdown `datetime` attribute; react-markdown passes it camel-cased. */
     dateTime?: string;
@@ -27,7 +28,7 @@ function formatLocal(instant: Date, locale: string): string {
  * parse) it renders the UTC text the agent wrote, so server render and
  * client render start identical and nothing hydrates mismatched.
  */
-export function LocalTime({ dateTime, children, title, ...props }: LocalTimeProps) {
+export function LocalTime({ dateTime, children, title, node: _node, ...props }: LocalTimeProps) {
     const mounted = useMounted();
     const { i18n } = useLingui();
     const instant = dateTime ? new Date(dateTime) : null;
