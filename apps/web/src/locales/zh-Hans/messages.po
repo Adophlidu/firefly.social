@@ -568,6 +568,9 @@ msgstr "已查询 {count} 次链上数据"
 msgid "Free"
 msgstr "免费"
 
+msgid "Failed to join the waitlist."
+msgstr "加入候补名单失败。"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove address: {0}"
 msgstr "移除地址失败：{0}"
@@ -713,6 +716,9 @@ msgstr "存在外部调用的潜在风险。"
 msgid "Muted {handleOrEnsOrAddress}."
 msgstr "隐藏 {handleOrEnsOrAddress}"
 
+msgid "Enter invite code here"
+msgstr "在此输入邀请码"
+
 msgid "Swap liked."
 msgstr "已点赞。"
 
@@ -848,6 +854,9 @@ msgstr "上市公司和国库持有的 {0} 总额。"
 
 msgid "Failed to un-bookmark article."
 msgstr "取消收藏文章失败。"
+
+msgid "You are on the waitlist."
+msgstr "你已在候补名单中。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth 向您发送了打赏 100 USDC"
@@ -1028,13 +1037,13 @@ msgstr "下半场结果"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
 
+msgid "Invite code"
+msgstr "邀请码"
+
 #. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
 msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
 msgstr[0] "你关注的人中有 # 人交易过"
-
-msgid "Failed to accept the invitation."
-msgstr "接受邀请失败。"
 
 msgid "Show less"
 msgstr "收起"
@@ -1360,6 +1369,9 @@ msgstr "扫描此二维码，并在 Farcaster 移动端应用中确认注册认�
 msgid "Made 1 wallet lookup"
 msgstr "已查询 1 个钱包"
 
+msgid "Closed Alpha · Invite-Only"
+msgstr "封闭内测 · 仅限邀请"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[图片]} Video {[视频]} Audio {[音频]} Poll {[投票]} other {}}"
@@ -1648,9 +1660,6 @@ msgstr "发现诈骗相关地址。"
 
 msgid "Suspected malicious address."
 msgstr "发现疑似恶意地址。"
-
-msgid "This invitation link is invalid."
-msgstr "此邀请链接无效。"
 
 msgid "Muted {walletHandle}."
 msgstr "已隐藏 {walletHandle}。"
@@ -2287,6 +2296,9 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "抱歉，今天的免费铸造收集额度已用完。"
 
+msgid "Failed to verify the invite code."
+msgstr "邀请码验证失败。"
+
 msgid "Failed to un-bookmark snapshot."
 msgstr "取消收藏投票失败。"
 
@@ -2415,6 +2427,9 @@ msgstr "市场上流通并可供公众交易的货币数量。这相当于市场
 
 msgid "{outcomeLabel} Holders"
 msgstr "{outcomeLabel} 持仓者"
+
+msgid "Verifying..."
+msgstr "验证中..."
 
 msgid "[Photo]"
 msgstr "[照片]"
@@ -2775,6 +2790,9 @@ msgstr "大"
 msgid "Darkweb transactions."
 msgstr "暗网交易。"
 
+msgid "Don't have an invite code? <0>Join the waitlist</0>"
+msgstr "没有邀请码？<0>加入候补名单</0>"
+
 msgid "Resolution"
 msgstr "结算结果"
 
@@ -2942,9 +2960,6 @@ msgstr "Apple ID"
 msgid "Worked"
 msgstr "已完成工作"
 
-msgid "Sign in to accept"
-msgstr "登录后接受"
-
 msgid "1st Set Winner"
 msgstr "首盘胜者"
 
@@ -3085,6 +3100,9 @@ msgstr "被 {0} 和 {1} 关注中"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
+
+msgid "Unlock Access"
+msgstr "解锁访问"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
@@ -3236,6 +3254,9 @@ msgstr "数据"
 msgid "New order size"
 msgstr "新委托数量"
 
+msgid "PASTE"
+msgstr "粘贴"
+
 msgid "Failed to add favorite"
 msgstr "添加收藏失败"
 
@@ -3286,6 +3307,9 @@ msgstr "未涉及盗窃攻击。"
 
 msgid "First Blood"
 msgstr "一血"
+
+msgid "🎉 Access unlocked!"
+msgstr "🎉 访问已解锁！"
 
 msgid "Join now"
 msgstr "立即加入"
@@ -3598,6 +3622,9 @@ msgstr "找不到任何账户"
 msgid "Refund"
 msgstr "退款"
 
+msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
+msgstr "目前访问受限。输入邀请码即可解锁 Web3 AI 搜索和链上分析。"
+
 msgid "Connecting..."
 msgstr "正在连接…"
 
@@ -3662,9 +3689,6 @@ msgstr "合约所有者对反鲸鱼机制有限制。"
 
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "忘记密码？<0>重置密码</0>"
-
-msgid "Accept the invitation to start chatting with Firefly AI."
-msgstr "接受邀请，开始与 Firefly AI 聊天。"
 
 msgid "Everyone can reply"
 msgstr "所有人可评论"
@@ -3841,9 +3865,6 @@ msgstr "未找到代币"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "对不起，我们未找到此代币"
-
-msgid "Accept invitation"
-msgstr "接受邀请"
 
 msgid "Add API key"
 msgstr "添加 API 密钥"
@@ -4108,6 +4129,9 @@ msgstr "Firefly"
 
 msgid "No voting power"
 msgstr "没有投票权"
+
+msgid "Firefly AI Early Access"
+msgstr "Firefly AI 抢先体验"
 
 msgid "Invalid website format"
 msgstr "无效的网站格式"
@@ -5278,6 +5302,9 @@ msgstr "Truth Social"
 msgid "Associated wallets"
 msgstr "关联钱包"
 
+msgid "You're on the waitlist!"
+msgstr "你已加入候补名单！"
+
 msgid "Portfolio account value"
 msgstr "投资组合账户价值"
 
@@ -5543,9 +5570,6 @@ msgstr "未知"
 msgid "Line wrap"
 msgstr "自动换行"
 
-msgid "Chat is currently available to invited users only."
-msgstr "聊天目前仅对受邀用户开放。"
-
 msgid "Display Name should not be blank"
 msgstr "全名不可以为空"
 
@@ -5587,6 +5611,9 @@ msgstr "领取条件"
 
 msgid "Failed to fetch bookmarks."
 msgstr "获取收藏夹失败。"
+
+msgid "Web3, answered."
+msgstr "Web3，有问必答。"
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -5722,9 +5749,6 @@ msgstr "合约介绍"
 msgid "Halftime"
 msgstr "中场"
 
-msgid "You're invited to Firefly Chat"
-msgstr "你受邀使用 Firefly Chat"
-
 msgid "Your Telegram account is now connected"
 msgstr "您的 Telegram 账户已绑定"
 
@@ -5779,6 +5803,9 @@ msgstr "24小时涨跌幅"
 
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "重连失败，请重新扫描二维码建立连接。"
+
+msgid "Each invite code can only be redeemed once."
+msgstr "每个邀请码仅可使用一次。"
 
 msgid "Closed PNL"
 msgstr "已实现盈亏"
@@ -6334,6 +6361,9 @@ msgstr "部分成交：{amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "正在回复"
 
+msgid "Invalid or expired invite code. Please try again."
+msgstr "邀请码无效或已过期，请重试。"
+
 msgid "Hide"
 msgstr "隐藏"
 
@@ -6344,6 +6374,9 @@ msgstr "<0>已领取: </0><1>{claim_numbers}/{total_numbers}</1> <2>{0}/{1}</2> 
 
 msgid "Hide details"
 msgstr "隐藏详情"
+
+msgid "Log in to use Firefly AI"
+msgstr "登录以使用 Firefly AI"
 
 msgid "Comment on X once"
 msgstr "在 X 上评论一次"

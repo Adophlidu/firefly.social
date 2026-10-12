@@ -19,11 +19,9 @@ import {
     ArchiveBoxIcon,
     ArrowDownIcon,
     ArrowUpTrayIcon,
-    CheckIcon,
     ClockIcon,
     PaperAirplaneIcon,
     PencilSquareIcon,
-    UserPlusIcon,
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
@@ -41,7 +39,6 @@ import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
 import { type ChatSessionHistory, clearSession, compactSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
-import { fetchChatInviteUrl } from '#/lib/chatInvite.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import { createClearCommandMessage, isClearCommandMessage, localClearCommandMessageId } from '#/lib/clearCommand.js';
 import {
@@ -111,8 +108,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         { name: 'clear', description: t`Clear conversation history` },
     ];
     const [embedded, setEmbedded] = useState(false);
-    const [inviteUrl, setInviteUrl] = useState<string | null>(null);
-    const [inviteCopied, setInviteCopied] = useState(false);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ImageAttachmentDraft[]>([]);
@@ -167,12 +162,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         const timer = setTimeout(() => setToast(null), TOAST_DURATION_MS);
         return () => clearTimeout(timer);
     }, [toast]);
-
-    useEffect(() => {
-        if (!inviteCopied) return;
-        const timer = setTimeout(() => setInviteCopied(false), 1000);
-        return () => clearTimeout(timer);
-    }, [inviteCopied]);
 
     useEffect(
         () => () => {
@@ -566,20 +555,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         return () => window.removeEventListener('message', listener);
     }, [sessionId, initialData]);
 
-    useEffect(() => {
-        let active = true;
-        fetchChatInviteUrl()
-            .then((url) => {
-                if (active) setInviteUrl(url);
-            })
-            .catch(() => {
-                // No invite button when the check fails.
-            });
-        return () => {
-            active = false;
-        };
-    }, []);
-
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
             setStreamError(null);
@@ -657,16 +632,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         try {
             await navigator.clipboard.writeText(shareUrl);
             setToast({ type: 'success', message: t`Link copied.` });
-        } catch {
-            setToast({ type: 'error', message: t`Could not copy the link.` });
-        }
-    };
-
-    const handleCopyInviteLink = async () => {
-        if (!inviteUrl) return;
-        try {
-            await navigator.clipboard.writeText(inviteUrl);
-            setInviteCopied(true);
         } catch {
             setToast({ type: 'error', message: t`Could not copy the link.` });
         }
@@ -802,22 +767,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 })}
             >
                 <div className="flex items-center justify-end gap-3 p-4 md:px-6">
-                    {inviteUrl && !hasMessages ? (
-                        <Tooltip content={t`Copy invite link`} placement="top">
-                            <button
-                                type="button"
-                                aria-label={t`Copy invite link`}
-                                className="rounded p-1 text-main hover:bg-lightBg"
-                                onClick={() => void handleCopyInviteLink()}
-                            >
-                                {inviteCopied ? (
-                                    <CheckIcon width={20} height={20} />
-                                ) : (
-                                    <UserPlusIcon width={20} height={20} />
-                                )}
-                            </button>
-                        </Tooltip>
-                    ) : null}
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
                             <Tooltip content={t`Share`} placement="top">

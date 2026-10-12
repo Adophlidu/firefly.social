@@ -56,7 +56,7 @@ vi.mock('#/components/MoreActionMenu.js', () => ({
 vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureChatEntryClickEvent: vi.fn() }));
 
 vi.mock('#/libs/ChatAccessApi.js', () => ({
-    getChatAccess: vi.fn(async () => ({ whitelisted: false, invitePath: null })),
+    getChatAccess: vi.fn(async () => ({ whitelisted: false })),
 }));
 
 function renderButton() {
@@ -77,10 +77,11 @@ afterEach(() => {
 });
 
 describe('AskChatButton visibility', () => {
-    test('shows for everyone outside production (staging)', () => {
+    test('hides for a non-whitelisted account outside production too (staging)', () => {
         state.isProduction = false;
+        state.fireflyUID = 'not-whitelisted-uid';
         renderButton();
-        expect(screen.queryByTestId('ask-chat')).not.toBeNull();
+        expect(screen.queryByTestId('ask-chat')).toBeNull();
     });
 
     test('shows for a whitelisted account on production', () => {
@@ -101,7 +102,7 @@ describe('AskChatButton visibility', () => {
     });
 
     test('hides when chat is disabled for the deployment', () => {
-        state.isProduction = false;
+        state.fireflyUID = WHITELISTED_UID;
         state.chat = 'disabled';
         renderButton();
         expect(screen.queryByTestId('ask-chat')).toBeNull();

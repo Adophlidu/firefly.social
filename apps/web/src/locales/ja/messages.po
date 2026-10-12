@@ -568,6 +568,9 @@ msgstr "オンチェーン照会を {count} 件実行しました"
 msgid "Free"
 msgstr "無料"
 
+msgid "Failed to join the waitlist."
+msgstr "ウェイトリストへの登録に失敗しました。"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove address: {0}"
 msgstr "アドレスの削除に失敗しました: {0}"
@@ -713,6 +716,9 @@ msgstr "外部呼び出しの潜在的なリスクがあります。"
 msgid "Muted {handleOrEnsOrAddress}."
 msgstr "{handleOrEnsOrAddress} をミュートしました。"
 
+msgid "Enter invite code here"
+msgstr "招待コードを入力してください"
+
 msgid "Swap liked."
 msgstr "いいねしました。"
 
@@ -848,6 +854,9 @@ msgstr "上場企業と政府が保有する {0} の総額。"
 
 msgid "Failed to un-bookmark article."
 msgstr "記事のブックマーク解除に失敗しました。"
+
+msgid "You are on the waitlist."
+msgstr "すでにウェイトリストに登録されています。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth があなたに 100 USDC のチップを送りました"
@@ -1028,13 +1037,13 @@ msgstr "後半の結果"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
 
+msgid "Invite code"
+msgstr "招待コード"
+
 #. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
 msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
 msgstr[0] "フォロー中のユーザーのうち # 人が取引"
-
-msgid "Failed to accept the invitation."
-msgstr "招待を受け入れられませんでした。"
 
 msgid "Show less"
 msgstr "表示を減らす"
@@ -1360,6 +1369,9 @@ msgstr "この QR コードをスキャンし、Farcaster モバイルアプリ�
 msgid "Made 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行しました"
 
+msgid "Closed Alpha · Invite-Only"
+msgstr "クローズドアルファ · 招待制"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[画像]} Video {[動画]} Audio {[音声]} Poll {[アンケート]} other {}}"
@@ -1648,9 +1660,6 @@ msgstr "ハニーポット関連のアドレスが検出されました。"
 
 msgid "Suspected malicious address."
 msgstr "疑わしい悪意のあるアドレスです。"
-
-msgid "This invitation link is invalid."
-msgstr "この招待リンクは無効です。"
 
 msgid "Muted {walletHandle}."
 msgstr "{walletHandle} をミュートしました。"
@@ -2287,6 +2296,9 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "申し訳ありません。本日の無料コレクト枠は上限に達しました。"
 
+msgid "Failed to verify the invite code."
+msgstr "招待コードを確認できませんでした。"
+
 msgid "Failed to un-bookmark snapshot."
 msgstr "Snapshot のブックマーク解除に失敗しました。"
 
@@ -2415,6 +2427,9 @@ msgstr "市場で流通し、一般の人が取引できるコインの量です
 
 msgid "{outcomeLabel} Holders"
 msgstr "{outcomeLabel} ホルダー"
+
+msgid "Verifying..."
+msgstr "確認中..."
 
 msgid "[Photo]"
 msgstr "[写真]"
@@ -2775,6 +2790,9 @@ msgstr "オーバー"
 msgid "Darkweb transactions."
 msgstr "ダークウェブ取引。"
 
+msgid "Don't have an invite code? <0>Join the waitlist</0>"
+msgstr "招待コードをお持ちでない方は<0>ウェイトリストに登録</0>"
+
 msgid "Resolution"
 msgstr "決議"
 
@@ -2942,9 +2960,6 @@ msgstr "Apple ID"
 msgid "Worked"
 msgstr "作業済み"
 
-msgid "Sign in to accept"
-msgstr "サインインして受け入れる"
-
 msgid "1st Set Winner"
 msgstr "第1セットの勝者"
 
@@ -3085,6 +3100,9 @@ msgstr "{0} と {1} にフォローされています"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
+
+msgid "Unlock Access"
+msgstr "アクセスを解除"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
@@ -3236,6 +3254,9 @@ msgstr "データ"
 msgid "New order size"
 msgstr "新しい注文数量"
 
+msgid "PASTE"
+msgstr "貼り付け"
+
 msgid "Failed to add favorite"
 msgstr "お気に入りの追加に失敗しました"
 
@@ -3286,6 +3307,9 @@ msgstr "窃取攻撃は検出されませんでした。"
 
 msgid "First Blood"
 msgstr "ファーストブラッド"
+
+msgid "🎉 Access unlocked!"
+msgstr "🎉 アクセスが解除されました！"
 
 msgid "Join now"
 msgstr "今すぐ参加"
@@ -3598,6 +3622,9 @@ msgstr "プロフィールが見つかりません"
 msgid "Refund"
 msgstr "返金"
 
+msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
+msgstr "現在アクセスは限定されています。招待コードを入力すると、Web3 AI 検索とオンチェーン分析が利用できます。"
+
 msgid "Connecting..."
 msgstr "接続中..."
 
@@ -3662,9 +3689,6 @@ msgstr "コントラクトオーナーは反クジラに制限を設けていま
 
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "パスワードをお忘れですか？ <0>パスワードをリセット</0>"
-
-msgid "Accept the invitation to start chatting with Firefly AI."
-msgstr "招待を受け入れて Firefly AI とのチャットを始めましょう。"
 
 msgid "Everyone can reply"
 msgstr "全員が返信可能"
@@ -3841,9 +3865,6 @@ msgstr "トークンが見つかりません"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
-
-msgid "Accept invitation"
-msgstr "招待を受け入れる"
 
 msgid "Add API key"
 msgstr "API キーを追加"
@@ -4108,6 +4129,9 @@ msgstr "Firefly"
 
 msgid "No voting power"
 msgstr "投票権がありません"
+
+msgid "Firefly AI Early Access"
+msgstr "Firefly AI 早期アクセス"
 
 msgid "Invalid website format"
 msgstr "無効なウェブサイト形式"
@@ -5278,6 +5302,9 @@ msgstr "Truth Social"
 msgid "Associated wallets"
 msgstr "関連ウォレット"
 
+msgid "You're on the waitlist!"
+msgstr "ウェイトリストに登録しました！"
+
 msgid "Portfolio account value"
 msgstr "ポートフォリオ口座価値"
 
@@ -5543,9 +5570,6 @@ msgstr "不明"
 msgid "Line wrap"
 msgstr "折り返し"
 
-msgid "Chat is currently available to invited users only."
-msgstr "チャットは現在、招待されたユーザーのみご利用いただけます。"
-
 msgid "Display Name should not be blank"
 msgstr "表示名を空にすることはできません"
 
@@ -5587,6 +5611,9 @@ msgstr "受け取り条件"
 
 msgid "Failed to fetch bookmarks."
 msgstr "ブックマークの取得に失敗しました。"
+
+msgid "Web3, answered."
+msgstr "Web3 の答えがここに。"
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -5722,9 +5749,6 @@ msgstr "コントラクト概要"
 msgid "Halftime"
 msgstr "ハーフタイム"
 
-msgid "You're invited to Firefly Chat"
-msgstr "Firefly Chat に招待されました"
-
 msgid "Your Telegram account is now connected"
 msgstr "あなたの Telegram アカウントが接続されました"
 
@@ -5779,6 +5803,9 @@ msgstr "24時間変動率"
 
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "再接続に失敗しました。新しい接続を確立するには別の QR コードをスキャンしてください。"
+
+msgid "Each invite code can only be redeemed once."
+msgstr "各招待コードは一度しか使用できません。"
 
 msgid "Closed PNL"
 msgstr "確定損益"
@@ -6334,6 +6361,9 @@ msgstr "一部約定：{amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "返信先"
 
+msgid "Invalid or expired invite code. Please try again."
+msgstr "招待コードが無効か期限切れです。もう一度お試しください。"
+
 msgid "Hide"
 msgstr "非表示"
 
@@ -6344,6 +6374,9 @@ msgstr "<0>受け取り済み: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/
 
 msgid "Hide details"
 msgstr "詳細を非表示"
+
+msgid "Log in to use Firefly AI"
+msgstr "Firefly AI を使うにはログインしてください"
 
 msgid "Comment on X once"
 msgstr "Xに一度コメントする"

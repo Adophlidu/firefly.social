@@ -1,23 +1,27 @@
 'use client';
 
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode } from 'react';
+import { memo, type ReactNode, useEffect } from 'react';
 
-import { ChatInviteAccept } from '#/components/ChatInviteAccept.js';
-import { CHAT_INVITE_QUERY_PARAM } from '#/helpers/chatInvites.js';
+import { ChatAccessPlaceholder } from '#/components/ChatAccessPlaceholder.js';
+import { ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useChatAccess } from '#/hooks/useIsChatWhitelisted.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export const ChatAccessGate = memo(function ChatAccessGate({ children }: { children: ReactNode }) {
     const hydrated = usePersistHydrated(useFireflyProfileStore);
-    const { isWhitelisted, isLoading } = useChatAccess();
-    // Read after hydration instead of useSearchParams, which needs a Suspense boundary under cacheComponents.
-    const inviterUid = hydrated ? new URLSearchParams(window.location.search).get(CHAT_INVITE_QUERY_PARAM) : null;
+    const { isLogin, fireflyUID, isWhitelisted, isLoading } = useChatAccess();
+    const signedOut = hydrated && !isLogin;
 
-    // The UID lives in the persisted store; wait for it so whitelisted users never see the message flash.
+    useEffect(() => {
+        if (signedOut) openLoginModalWithGuard();
+    }, [signedOut]);
+
+    // The UID lives in the persisted store; wait for it so whitelisted users never see the gate flash.
     if (!hydrated || isLoading) {
         return (
             <div role="status" aria-busy className="flex h-dvh w-full items-center justify-center">
@@ -26,17 +30,20 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         );
     }
 
-    if (!isWhitelisted) {
-        return (
-            <div className="flex h-dvh w-full items-center justify-center px-4">
-                {inviterUid ? (
-                    <ChatInviteAccept inviterUid={inviterUid} />
+    if (isWhitelisted) return children;
+
+    return (
+        <div className="relative h-dvh w-full overflow-hidden">
+            <ChatAccessPlaceholder />
+            <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-primaryBottom/30 px-4 py-6">
+                {isLogin ? (
+                    <ChatInviteCodeModal fireflyUID={fireflyUID} />
                 ) : (
-                    <NoResultsFallback message={<Trans>Chat is currently available to invited users only.</Trans>} />
+                    <ActionButton className="w-auto flex-none px-6" onClick={() => openLoginModalWithGuard()}>
+                        <Trans>Log in to use Firefly AI</Trans>
+                    </ActionButton>
                 )}
             </div>
-        );
-    }
-
-    return children;
+        </div>
+    );
 });

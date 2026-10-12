@@ -568,6 +568,9 @@ msgstr "온체인 조회 {count}회를 완료함"
 msgid "Free"
 msgstr "무료"
 
+msgid "Failed to join the waitlist."
+msgstr "대기자 명단에 등록하지 못했습니다."
+
 #. placeholder {0}: error.message
 msgid "Failed to remove address: {0}"
 msgstr "주소 삭제에 실패했습니다: {0}"
@@ -713,6 +716,9 @@ msgstr "외부 호출의 잠재적 위험이 있습니다."
 msgid "Muted {handleOrEnsOrAddress}."
 msgstr "{handleOrEnsOrAddress}을(를) 숨겼습니다."
 
+msgid "Enter invite code here"
+msgstr "초대 코드를 입력하세요"
+
 msgid "Swap liked."
 msgstr "스왑에 좋아요를 눌렀습니다."
 
@@ -848,6 +854,9 @@ msgstr "상장 기업 및 정부 기관이 보유한 {0}의 총 수량입니다.
 
 msgid "Failed to un-bookmark article."
 msgstr "아티클 북마크 해제에 실패했습니다."
+
+msgid "You are on the waitlist."
+msgstr "이미 대기자 명단에 등록되어 있습니다."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
@@ -1028,13 +1037,13 @@ msgstr "후반 결과"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다.<0/>접근을 요청하려면 팔로우를 클릭하세요."
 
+msgid "Invite code"
+msgstr "초대 코드"
+
 #. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
 msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
 msgstr[0] "팔로우 중인 사람 #명이 거래함"
-
-msgid "Failed to accept the invitation."
-msgstr "초대를 수락하지 못했습니다."
 
 msgid "Show less"
 msgstr "접기"
@@ -1360,6 +1369,9 @@ msgstr "이 QR 코드를 스캔하고 Farcaster 모바일 앱에서 확인하여
 msgid "Made 1 wallet lookup"
 msgstr "지갑 조회 1회를 완료함"
 
+msgid "Closed Alpha · Invite-Only"
+msgstr "비공개 알파 · 초대 전용"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[이미지]} Video {[동영상]} Audio {[오디오]} Poll {[투표]} other {}}"
@@ -1648,9 +1660,6 @@ msgstr "허니팟 관련 주소가 발견되었습니다."
 
 msgid "Suspected malicious address."
 msgstr "악성 주소가 의심됩니다."
-
-msgid "This invitation link is invalid."
-msgstr "유효하지 않은 초대 링크입니다."
 
 msgid "Muted {walletHandle}."
 msgstr "{walletHandle}을(를) 숨겼습니다."
@@ -2287,6 +2296,9 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "죄송합니다. 오늘의 무료 수집 할당량이 소진되었습니다."
 
+msgid "Failed to verify the invite code."
+msgstr "초대 코드를 확인하지 못했습니다."
+
 msgid "Failed to un-bookmark snapshot."
 msgstr "스냅샷 북마크 해제에 실패했습니다."
 
@@ -2415,6 +2427,9 @@ msgstr "시장에서 유통되며 대중이 거래할 수 있는 코인 수량�
 
 msgid "{outcomeLabel} Holders"
 msgstr "{outcomeLabel} 보유자"
+
+msgid "Verifying..."
+msgstr "확인 중..."
 
 msgid "[Photo]"
 msgstr "[사진]"
@@ -2775,6 +2790,9 @@ msgstr "오버"
 msgid "Darkweb transactions."
 msgstr "다크웹 거래."
 
+msgid "Don't have an invite code? <0>Join the waitlist</0>"
+msgstr "초대 코드가 없으신가요? <0>대기자 명단에 등록하기</0>"
+
 msgid "Resolution"
 msgstr "결산"
 
@@ -2942,9 +2960,6 @@ msgstr "Apple ID"
 msgid "Worked"
 msgstr "작업함"
 
-msgid "Sign in to accept"
-msgstr "로그인하여 수락"
-
 msgid "1st Set Winner"
 msgstr "1세트 승자"
 
@@ -3085,6 +3100,9 @@ msgstr "{0} 및 {1}님이 팔로우함"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 종료"
+
+msgid "Unlock Access"
+msgstr "액세스 잠금 해제"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
@@ -3236,6 +3254,9 @@ msgstr "데이터"
 msgid "New order size"
 msgstr "새 주문 수량"
 
+msgid "PASTE"
+msgstr "붙여넣기"
+
 msgid "Failed to add favorite"
 msgstr "즐겨찾기 추가 실패"
 
@@ -3286,6 +3307,9 @@ msgstr "탈취 공격이 발견되지 않았습니다."
 
 msgid "First Blood"
 msgstr "퍼스트 블러드"
+
+msgid "🎉 Access unlocked!"
+msgstr "🎉 액세스가 잠금 해제되었습니다!"
 
 msgid "Join now"
 msgstr "지금 참여"
@@ -3598,6 +3622,9 @@ msgstr "프로필을 찾을 수 없습니다"
 msgid "Refund"
 msgstr "환불"
 
+msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
+msgstr "현재 액세스가 제한되어 있습니다. 초대 코드를 입력하여 Web3 AI 검색과 온체인 분석을 이용하세요."
+
 msgid "Connecting..."
 msgstr "연결 중..."
 
@@ -3662,9 +3689,6 @@ msgstr "컨트랙트 소유자에게 반고래 제한이 있습니다."
 
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "비밀번호를 잊으셨나요? <0>비밀번호 재설정</0>"
-
-msgid "Accept the invitation to start chatting with Firefly AI."
-msgstr "초대를 수락하고 Firefly AI와 채팅을 시작하세요."
 
 msgid "Everyone can reply"
 msgstr "모든 사람이 답글 가능"
@@ -3841,9 +3865,6 @@ msgstr "토큰을 찾을 수 없습니다"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "죄송합니다. 이 토큰을 찾을 수 없습니다"
-
-msgid "Accept invitation"
-msgstr "초대 수락"
 
 msgid "Add API key"
 msgstr "API 키 추가"
@@ -4108,6 +4129,9 @@ msgstr "Firefly"
 
 msgid "No voting power"
 msgstr "투표권 없음"
+
+msgid "Firefly AI Early Access"
+msgstr "Firefly AI 얼리 액세스"
 
 msgid "Invalid website format"
 msgstr "유효하지 않은 웹사이트 형식"
@@ -5278,6 +5302,9 @@ msgstr "Truth Social"
 msgid "Associated wallets"
 msgstr "연결된 지갑"
 
+msgid "You're on the waitlist!"
+msgstr "대기자 명단에 등록되었습니다!"
+
 msgid "Portfolio account value"
 msgstr "포트폴리오 계정 가치"
 
@@ -5543,9 +5570,6 @@ msgstr "알 수 없음"
 msgid "Line wrap"
 msgstr "줄 바꿈"
 
-msgid "Chat is currently available to invited users only."
-msgstr "채팅은 현재 초대된 사용자만 이용할 수 있습니다."
-
 msgid "Display Name should not be blank"
 msgstr "표시 이름은 비워 둘 수 없습니다"
 
@@ -5587,6 +5611,9 @@ msgstr "수령 조건"
 
 msgid "Failed to fetch bookmarks."
 msgstr "북마크를 가져오지 못했습니다."
+
+msgid "Web3, answered."
+msgstr "Web3, 답을 찾다."
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -5722,9 +5749,6 @@ msgstr "계약 개요"
 msgid "Halftime"
 msgstr "하프타임"
 
-msgid "You're invited to Firefly Chat"
-msgstr "Firefly Chat에 초대되었습니다"
-
 msgid "Your Telegram account is now connected"
 msgstr "Telegram 계정이 연결되었습니다"
 
@@ -5779,6 +5803,9 @@ msgstr "24시간 변동"
 
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "다시 연결하지 못했습니다. 새 QR 코드를 스캔하여 연결을 설정하세요."
+
+msgid "Each invite code can only be redeemed once."
+msgstr "각 초대 코드는 한 번만 사용할 수 있습니다."
 
 msgid "Closed PNL"
 msgstr "실현 손익"
@@ -6334,6 +6361,9 @@ msgstr "부분 체결: {amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "답글 대상"
 
+msgid "Invalid or expired invite code. Please try again."
+msgstr "유효하지 않거나 만료된 초대 코드입니다. 다시 시도해 주세요."
+
 msgid "Hide"
 msgstr "숨기기"
 
@@ -6344,6 +6374,9 @@ msgstr "<0>수령: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{t
 
 msgid "Hide details"
 msgstr "세부 정보 숨기기"
+
+msgid "Log in to use Firefly AI"
+msgstr "Firefly AI를 사용하려면 로그인하세요"
 
 msgid "Comment on X once"
 msgstr "X에 한 번 댓글 달기"

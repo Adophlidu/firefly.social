@@ -572,6 +572,9 @@ msgstr "Consultó {count} datos on-chain"
 msgid "Free"
 msgstr "Gratis"
 
+msgid "Failed to join the waitlist."
+msgstr "No se pudo unir a la lista de espera."
+
 #. placeholder {0}: error.message
 msgid "Failed to remove address: {0}"
 msgstr "No se pudo eliminar la dirección: {0}"
@@ -718,6 +721,9 @@ msgstr "Riesgo potencial de llamada externa."
 msgid "Muted {handleOrEnsOrAddress}."
 msgstr "Silenciaste a {handleOrEnsOrAddress}."
 
+msgid "Enter invite code here"
+msgstr "Introduce aquí el código de invitación"
+
 msgid "Swap liked."
 msgstr "Me gustó el intercambio."
 
@@ -854,6 +860,9 @@ msgstr "Cantidad total de {0} en las tesorerías de empresas públicas y gobiern
 
 msgid "Failed to un-bookmark article."
 msgstr "No se pudo desmarcar el artículo como favorito."
+
+msgid "You are on the waitlist."
+msgstr "Ya estás en la lista de espera."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth te dio 100 USDC"
@@ -1034,14 +1043,14 @@ msgstr "Resultado del segundo tiempo"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
 
+msgid "Invite code"
+msgstr "Código de invitación"
+
 #. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
 msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
 msgstr[0] "Operado por # persona que sigues"
 msgstr[1] "Operado por # personas que sigues"
-
-msgid "Failed to accept the invitation."
-msgstr "No se pudo aceptar la invitación."
 
 msgid "Show less"
 msgstr "Mostrar menos"
@@ -1369,6 +1378,9 @@ msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
 
+msgid "Closed Alpha · Invite-Only"
+msgstr "Alfa cerrada · Solo con invitación"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[Imagen]} Video {[Vídeo]} Audio {[Audio]} Poll {[Encuesta]} other {}}"
@@ -1658,9 +1670,6 @@ msgstr "Dirección relacionada con honeypot encontrada."
 
 msgid "Suspected malicious address."
 msgstr "Dirección posiblemente maliciosa."
-
-msgid "This invitation link is invalid."
-msgstr "Este enlace de invitación no es válido."
 
 msgid "Muted {walletHandle}."
 msgstr "Silenciado {walletHandle}."
@@ -2299,6 +2308,9 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "Lo sentimos, la cuota gratuita de collect de hoy se ha agotado."
 
+msgid "Failed to verify the invite code."
+msgstr "No se pudo verificar el código de invitación."
+
 msgid "Failed to un-bookmark snapshot."
 msgstr "No se pudo desmarcar la instantánea como favorita."
 
@@ -2427,6 +2439,9 @@ msgstr "La cantidad de monedas que circulan en el mercado y son comerciables por
 
 msgid "{outcomeLabel} Holders"
 msgstr "{outcomeLabel} Titulares"
+
+msgid "Verifying..."
+msgstr "Verificando..."
 
 msgid "[Photo]"
 msgstr "Foto"
@@ -2790,6 +2805,9 @@ msgstr "Más"
 msgid "Darkweb transactions."
 msgstr "Transacciones Darkweb."
 
+msgid "Don't have an invite code? <0>Join the waitlist</0>"
+msgstr "¿No tienes un código de invitación? <0>Únete a la lista de espera</0>"
+
 msgid "Resolution"
 msgstr "Resolución"
 
@@ -2958,9 +2976,6 @@ msgstr "Apple ID"
 msgid "Worked"
 msgstr "Trabajó"
 
-msgid "Sign in to accept"
-msgstr "Inicia sesión para aceptar"
-
 msgid "1st Set Winner"
 msgstr "Ganador del 1.er set"
 
@@ -3102,6 +3117,9 @@ msgstr "Seguido por {0} y {1}"
 
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
+
+msgid "Unlock Access"
+msgstr "Desbloquear acceso"
 
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
@@ -3255,6 +3273,9 @@ msgstr "Datos"
 msgid "New order size"
 msgstr "Nuevo tamaño de la orden"
 
+msgid "PASTE"
+msgstr "PEGAR"
+
 msgid "Failed to add favorite"
 msgstr "Error al añadir a favoritos"
 
@@ -3306,6 +3327,9 @@ msgstr "No se detectó ataque de robo."
 
 msgid "First Blood"
 msgstr "Primera sangre"
+
+msgid "🎉 Access unlocked!"
+msgstr "🎉 ¡Acceso desbloqueado!"
 
 msgid "Join now"
 msgstr "Unirse ahora"
@@ -3621,6 +3645,9 @@ msgstr "No se encontró perfil"
 msgid "Refund"
 msgstr "Reembolso"
 
+msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
+msgstr "El acceso es limitado por ahora. Introduce tu código de invitación para desbloquear la búsqueda con IA de Web3 y el análisis on-chain."
+
 msgid "Connecting..."
 msgstr "Conectando..."
 
@@ -3685,9 +3712,6 @@ msgstr "El propietario del contrato tiene restricciones sobre medidas anti-balle
 
 msgid "Forgot your password? <0>Reset password</0>"
 msgstr "¿Olvidaste tu contraseña? <0>Restablecer contraseña</0>"
-
-msgid "Accept the invitation to start chatting with Firefly AI."
-msgstr "Acepta la invitación para empezar a chatear con Firefly AI."
 
 msgid "Everyone can reply"
 msgstr "Todos pueden responder"
@@ -3865,9 +3889,6 @@ msgstr "No se encontraron tokens"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "Lo sentimos, no podemos encontrar este token"
-
-msgid "Accept invitation"
-msgstr "Aceptar invitación"
 
 msgid "Add API key"
 msgstr "Añadir clave de API"
@@ -4135,6 +4156,9 @@ msgstr "Firefly"
 
 msgid "No voting power"
 msgstr "Sin poder de voto"
+
+msgid "Firefly AI Early Access"
+msgstr "Acceso anticipado a Firefly AI"
 
 msgid "Invalid website format"
 msgstr "Formato De Sitio Web No Válido"
@@ -5313,6 +5337,9 @@ msgstr "Truth Social"
 msgid "Associated wallets"
 msgstr "Carteras asociadas"
 
+msgid "You're on the waitlist!"
+msgstr "¡Estás en la lista de espera!"
+
 msgid "Portfolio account value"
 msgstr "Valor de la cuenta de la cartera"
 
@@ -5579,9 +5606,6 @@ msgstr "desconocido"
 msgid "Line wrap"
 msgstr "Ajuste de línea"
 
-msgid "Chat is currently available to invited users only."
-msgstr "El chat solo está disponible para usuarios invitados por ahora."
-
 msgid "Display Name should not be blank"
 msgstr "Nombre para mostrar no debe estar vacío"
 
@@ -5623,6 +5647,9 @@ msgstr "Requisitos de reclamación"
 
 msgid "Failed to fetch bookmarks."
 msgstr "No se pudieron obtener los marcadores."
+
+msgid "Web3, answered."
+msgstr "Web3, respondida."
 
 #. placeholder {0}: filteredProfiles[0].handle
 #. placeholder {1}: filteredProfiles[1].handle
@@ -5758,9 +5785,6 @@ msgstr "Descripción del contrato"
 msgid "Halftime"
 msgstr "Descanso"
 
-msgid "You're invited to Firefly Chat"
-msgstr "Te han invitado a Firefly Chat"
-
 msgid "Your Telegram account is now connected"
 msgstr "Tu cuenta de Telegram ahora está conectada"
 
@@ -5815,6 +5839,9 @@ msgstr "Cambio 24h"
 
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "No se pudo reconectar. Por favor, escanee otro código QR para establecer una nueva conexión."
+
+msgid "Each invite code can only be redeemed once."
+msgstr "Cada código de invitación solo se puede canjear una vez."
 
 msgid "Closed PNL"
 msgstr "PNL realizado"
@@ -6371,6 +6398,9 @@ msgstr "Ejecutado parcialmente: {amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "Respondiendo a"
 
+msgid "Invalid or expired invite code. Please try again."
+msgstr "Código de invitación no válido o caducado. Inténtalo de nuevo."
+
 msgid "Hide"
 msgstr "Ocultar"
 
@@ -6381,6 +6411,9 @@ msgstr "<0>Reclamado: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3
 
 msgid "Hide details"
 msgstr "Ocultar detalles"
+
+msgid "Log in to use Firefly AI"
+msgstr "Inicia sesión para usar Firefly AI"
 
 msgid "Comment on X once"
 msgstr "Comentar una vez en X"

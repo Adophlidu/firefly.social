@@ -1474,9 +1474,6 @@ msgstr "Rank chains by TVL"
 msgid "Followers"
 msgstr "Followers"
 
-msgid "Copy invite link"
-msgstr "Copy invite link"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."

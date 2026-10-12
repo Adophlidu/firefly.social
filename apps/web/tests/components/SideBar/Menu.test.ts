@@ -8,7 +8,6 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { Menu } from '#/components/SideBar/Menu.js';
-import { CHAT_WHITELIST_UID_SET } from '#/constants/chatWhitelist.js';
 
 const { menuState } = vi.hoisted(() => ({
     menuState: {
@@ -17,12 +16,10 @@ const { menuState } = vi.hoisted(() => ({
         mounted: true,
         profilesReady: true,
         fireflyUID: undefined as string | undefined,
-        isProduction: true,
     },
 }));
 
 const ACCOUNT_MENUS = ['Notifications', 'Bookmarks', 'Profile'];
-const WHITELISTED_UID = CHAT_WHITELIST_UID_SET.values().next().value as string;
 
 function renderMenu() {
     return render(createElement(Menu), { wrapper: createQueryClientWrapper() });
@@ -45,7 +42,7 @@ vi.mock('@dimensiondev/assets/setting.svg', () => ({ default: () => null }));
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
 vi.mock('#/libs/ChatAccessApi.js', () => ({
-    getChatAccess: vi.fn(async () => ({ whitelisted: false, invitePath: null })),
+    getChatAccess: vi.fn(async () => ({ whitelisted: false })),
 }));
 
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
@@ -153,13 +150,6 @@ vi.mock('#/store/useNavigatorStore.js', () => ({
     useNavigatorState: () => ({ updateSidebarOpen: vi.fn() }),
 }));
 
-vi.mock('@dimensiondev/constants', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@dimensiondev/constants')>()),
-    get IS_PRODUCTION() {
-        return menuState.isProduction;
-    },
-}));
-
 vi.mock('@dimensiondev/envs/web', () => ({
     envs: { external: { NEXT_PUBLIC_CHAT: 'enabled' } },
 }));
@@ -171,7 +161,6 @@ afterEach(() => {
     menuState.mounted = true;
     menuState.profilesReady = true;
     menuState.fireflyUID = undefined;
-    menuState.isProduction = true;
 });
 
 describe('Menu', () => {
@@ -186,40 +175,31 @@ describe('Menu', () => {
         expect(screen.getByText('Settings')).toBeTruthy();
     });
 
-    test('shows notifications, bookmarks, and profile after a social login', () => {
+    test('shows notifications, bookmarks, chat, and profile after a social login', () => {
         menuState.isLogin = true;
 
         renderMenu();
 
-        expect(screen.queryByText('Chat')).toBeNull();
+        expect(screen.getByText('Chat')).toBeTruthy();
         expect(sessionOnlyAttributes()).toEqual([null, null, null]);
     });
 
-    test('shows notifications, bookmarks, and profile after a Firefly login', () => {
+    test('shows notifications, bookmarks, chat, and profile after a Firefly login', () => {
         menuState.isLoginFirefly = true;
-
-        renderMenu();
-
-        expect(screen.queryByText('Chat')).toBeNull();
-        expect(sessionOnlyAttributes()).toEqual([null, null, null]);
-    });
-
-    test('shows chat only for a whitelisted Firefly account', () => {
-        menuState.isLoginFirefly = true;
-        menuState.fireflyUID = WHITELISTED_UID;
-
-        renderMenu();
-
-        expect(screen.getByText('Chat').closest('li')?.getAttribute('data-session-only')).toBeNull();
-    });
-
-    test('shows chat for any logged-in account outside production', () => {
-        menuState.isLoginFirefly = true;
-        menuState.isProduction = false;
 
         renderMenu();
 
         expect(screen.getByText('Chat')).toBeTruthy();
+        expect(sessionOnlyAttributes()).toEqual([null, null, null]);
+    });
+
+    test('shows chat to a signed-in account that is not whitelisted, so it can reach the invite gate', () => {
+        menuState.isLoginFirefly = true;
+        menuState.fireflyUID = '1';
+
+        renderMenu();
+
+        expect(screen.getByText('Chat').closest('li')?.getAttribute('data-session-only')).toBeNull();
     });
 
     test('reserves the account menus until the persisted profiles are ready', () => {

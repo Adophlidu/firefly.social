@@ -1464,9 +1464,6 @@ msgstr "チェーン別 TVL ランキング"
 msgid "Followers"
 msgstr "フォロワー"
 
-msgid "Copy invite link"
-msgstr "招待リンクをコピー"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "これにより {0} は追加の確認なしにこのトークンをウォレットから移動できます。使用または取り消しまで有効です。"

@@ -1464,9 +1464,6 @@ msgstr "체인별 TVL 순위"
 msgid "Followers"
 msgstr "팔로워"
 
-msgid "Copy invite link"
-msgstr "초대 링크 복사"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "이렇게 하면 {0}이(가) 추가 확인 없이 이 토큰을 지갑에서 이동할 수 있습니다. 사용되거나 철회될 때까지 유효합니다."

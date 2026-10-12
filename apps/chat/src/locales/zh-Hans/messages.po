@@ -1464,9 +1464,6 @@ msgstr "各链 TVL 排名"
 msgid "Followers"
 msgstr "关注者"
 
-msgid "Copy invite link"
-msgstr "复制邀请链接"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "这将授予 {0} 在无需再次确认的情况下将此代币转出钱包的权限。该授权在使用完毕或被撤销前一直有效。"
