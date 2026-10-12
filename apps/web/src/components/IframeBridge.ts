@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
+import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import {
     type EvmRpcResult,
@@ -48,6 +48,7 @@ import {
 } from '#/helpers/enqueueMessage.js';
 import { fetchImageAsMediaObject } from '#/helpers/fetchImageAsMediaObject.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
+import { isSocialSource } from '#/helpers/isSource.js';
 import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { transformComposeTextToChars } from '#/helpers/transformComposeTextToChars.js';
@@ -246,7 +247,8 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         [IframeBridgeMethod.LOGIN]: async (params: IframeBridgeRequestArguments[IframeBridgeMethod.LOGIN]) => {
             openLoginModalWithGuard(
                 {
-                    source: params.source as ProfileSource | undefined,
+                    // Iframes send a free-form string; a non-social one gets the generic login flow
+                    source: isSocialSource(params.source as Source) ? (params.source as SocialSource) : undefined,
                 },
                 params.forceOpen,
             );

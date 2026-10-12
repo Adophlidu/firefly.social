@@ -16,7 +16,7 @@ export function isEmbedded(): boolean {
 /** Ask the host to open its login flow. No-op outside an iframe. */
 export function requestHostLogin() {
     if (!isEmbedded()) return;
-    void iframeBridgeProvider.request(IframeBridgeMethod.LOGIN, { source: 'chat' });
+    void iframeBridgeProvider.request(IframeBridgeMethod.LOGIN, {});
 }
 
 /**
