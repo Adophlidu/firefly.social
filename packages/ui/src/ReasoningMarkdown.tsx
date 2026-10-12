@@ -117,7 +117,12 @@ export const ReasoningMarkdown = memo(function ReasoningMarkdown({
     if (!children) return null;
 
     return (
-        <div ref={scrollRef} className={classNames(css.scroll, className)} onScroll={follow ? handleScroll : undefined}>
+        <div
+            ref={scrollRef}
+            data-reasoning=""
+            className={classNames(css.scroll, className)}
+            onScroll={follow ? handleScroll : undefined}
+        >
             <div className={css.markdown}>
                 <ReactMarkdown remarkPlugins={REMARK_PLUGINS} urlTransform={sanitizeUrl} components={COMPONENTS}>
                     {children}
