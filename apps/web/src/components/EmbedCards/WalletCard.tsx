@@ -54,7 +54,7 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
 
     const { data: profiles = EMPTY_LIST } = useWalletRelatedProfiles(address);
 
-    const { data: walletSecurity } = useQuery({
+    const { data: walletSecurity, isPending: isLoadingSecurity } = useQuery({
         queryKey: ['wallet', 'security', address.toLowerCase()],
         queryFn: async () => getAddressSecurity(address),
     });
@@ -78,6 +78,9 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
 
     if (!walletProfile) return null;
 
+    // A wallet GoPlus flags (e.g. a drainer) must not be offered as a tip target; wait for the check so Tips doesn't flash.
+    const isFlagged = !!walletSecurity?.risk_item_quantity || !!walletSecurity?.warn_item_quantity;
+    const showTips = networkType === NetworkType.Ethereum && !isLoadingSecurity && !isFlagged;
     const networkIcon = networkType ? resolveNetworkIcon(networkType, isDarkMode) : null;
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: address });
 
@@ -145,9 +148,7 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
                                 </Link>
                             );
                         })}
-                        {networkType === NetworkType.Ethereum ? (
-                            <Tips identity={identity} pureWallet isAuthRequired={false} />
-                        ) : null}
+                        {showTips ? <Tips identity={identity} pureWallet isAuthRequired={false} /> : null}
                     </div>
                 </div>
             </div>
