@@ -7,4 +7,5 @@ export const CHAT_WHITELIST_UID_SET: ReadonlySet<string> = new Set([
     '2438216760', // kimmo
     '2294642392', // @kelsie676 staging
     '1272042038', // @yixing staging
+    '3202221768', // @xingya staging
 ]);
