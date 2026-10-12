@@ -65,7 +65,6 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onSettled }: Opti
                     txType: FreeGasTxType.TokenTransfer,
                     from: embeddedAddress as Address,
                     to: ARBITRUM_USDC_ADDRESS,
-                    tokenAddress: ARBITRUM_USDC_ADDRESS,
                     data: encodeFunctionData({
                         abi: erc20Abi,
                         functionName: 'transfer',

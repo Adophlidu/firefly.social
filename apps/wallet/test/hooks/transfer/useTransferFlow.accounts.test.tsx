@@ -7,6 +7,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { type TransferSearch, useTransferFlow } from '#/hooks/useTransferFlow.js';
 
 /**
@@ -49,6 +50,7 @@ const mocks = vi.hoisted(() => ({
     getUserTokenBalancesMultiChain: vi.fn(),
     getPolymarketWithdrawAmount: vi.fn(),
     perpsWithdrawQuote: vi.fn(),
+    checkFreeGas: vi.fn(),
     whitelist: [] as unknown[],
     walletTokens: [] as unknown[],
     withdrawable: '0',
@@ -73,6 +75,9 @@ vi.mock('@dimensiondev/hooks/useDebouncedValue', () => ({ useDebouncedValue: (va
 vi.mock('@dimensiondev/perps-react', () => ({ usePerpsComputedAccountValue: mocks.usePerpsComputedAccountValue }));
 vi.mock('#/store/swapEndpoint.js', () => ({
     getSwapEndpoint: () => ({ getUserTokenBalancesMultiChain: mocks.getUserTokenBalancesMultiChain }),
+}));
+vi.mock('#/helpers/freeGas/checkFreeGasEligibility.js', () => ({
+    checkFreeGasEligibility: mocks.checkFreeGas,
 }));
 vi.mock('#/store/fireflyEndpoint.js', () => ({
     getFireflyEndpoint: () => ({
@@ -167,6 +172,7 @@ beforeEach(() => {
     );
     mocks.getPolymarketWithdrawAmount.mockResolvedValue({ amount: 5, amount_usd: 5, fee: 0.3 });
     mocks.perpsWithdrawQuote.mockResolvedValue({ steps: [{ fees: [{ amountInUsd: '0.12' }] }] });
+    mocks.checkFreeGas.mockResolvedValue(false);
     mocks.useTransferExecution.mockImplementation(() => ({ execute: vi.fn(), isPending: false }));
     mocks.usePerpsComputedAccountValue.mockImplementation(() => ({
         withdrawable: mocks.perpsWithdrawable,
@@ -250,6 +256,34 @@ describe('useTransferFlow — From Tokens', () => {
         expect(result.minUsd).toBe(1);
         expect(result.fee).toBe('loading');
         expect(result.isTokenAmountMode).toBe(true);
+    });
+
+    it('shows no execution fee when the free-gas check passes (FW-8229)', async () => {
+        mocks.checkFreeGas.mockResolvedValue(true);
+        await render({ from: 'tokens', to: 'perps' });
+
+        expect(mocks.checkFreeGas).toHaveBeenCalledWith({
+            chainId: 42161,
+            txType: FreeGasTxType.TokenTransfer,
+            to: ARB_USDC,
+        });
+        expect(result.fee).toBe('free');
+    });
+
+    it('does not claim free gas for a swap route', async () => {
+        mocks.checkFreeGas.mockResolvedValue(true);
+        await render({ from: 'tokens', to: 'predictions' });
+
+        expect(result.fromToken).toMatchObject({ key: BASE_USDC, chainId: 8453 });
+        expect(mocks.checkFreeGas).not.toHaveBeenCalled();
+        expect(result.fee).toBe('loading');
+    });
+
+    it('does not claim free gas for the native token', async () => {
+        await render({ from: 'tokens', to: 'predictions', address: ETH, chainId: 1 });
+
+        expect(mocks.checkFreeGas).not.toHaveBeenCalled();
+        expect(result.fee).toBe('loading');
     });
 
     it('a token picked in the selector wins over the default and skips the balance scan', async () => {

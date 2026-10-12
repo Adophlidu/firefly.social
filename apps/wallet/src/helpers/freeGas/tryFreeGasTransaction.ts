@@ -1,13 +1,14 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains/isFreeGasSupportedChain';
-import { isSupportedStablecoin } from '@dimensiondev/web3/utils/isSupportedStablecoin';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import type { Address } from 'viem';
 
+import { queryClient } from '#/configs/queryClient.js';
+import { checkFreeGasEligibility } from '#/helpers/freeGas/checkFreeGasEligibility.js';
 import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
 import { logger } from '#/lib/Logger.js';
-import { type FreeGasResponse, type FreeGasTx, FreeGasTxType } from '#/providers/types/FreeGas.js';
+import type { FreeGasResponse, FreeGasTx, FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export interface TryFreeGasParams {
@@ -17,21 +18,15 @@ export interface TryFreeGasParams {
     to: Address;
     data: `0x${string}`;
     value?: string;
-    tokenAddress?: string;
 }
 export type TryFreeGasResult = { type: 'free-gas'; hash: string } | { type: 'fallback' };
 
 async function executeFreeGasTransaction(params: TryFreeGasParams, privyCodeHash?: string): Promise<TryFreeGasResult> {
     let apiResult: FreeGasResponse | undefined;
     try {
-        const { chainId, txType, from, to, data, value, tokenAddress } = params;
+        const { chainId, txType, from, to, data, value } = params;
 
         if (!isFreeGasSupportedChain(chainId)) return { type: 'fallback' } as const;
-
-        // Only token transfers are restricted to supported stablecoins
-        if (txType === FreeGasTxType.TokenTransfer && !isSupportedStablecoin(chainId, tokenAddress ?? to)) {
-            return { type: 'fallback' } as const;
-        }
 
         const client = createWagmiPublicClient(chainId, resolvePublicRpcUrl(chainId));
 
@@ -104,5 +99,21 @@ async function executeFreeGasTransaction(params: TryFreeGasParams, privyCodeHash
 }
 
 export async function tryFreeGasTransaction(params: TryFreeGasParams): Promise<TryFreeGasResult> {
-    return withPinCodeCheck((codeHash) => executeFreeGasTransaction(params, codeHash));
+    // FW-8229: eligibility is the backend's call (the day's first token_transfer is free for any
+    // token, stablecoins afterwards). A definitive "no" skips the PIN prompt and the doomed submit;
+    // a failed check still tries — the backend re-validates on submit anyway. `to` is the tx target
+    // the submit sends (the router for swaps), so the preview matches what the backend validates.
+    const isEligible = await checkFreeGasEligibility({
+        chainId: params.chainId,
+        txType: params.txType,
+        to: params.to,
+    }).catch(() => undefined);
+    if (isEligible === false) return { type: 'fallback' };
+
+    const result = await withPinCodeCheck((codeHash) => executeFreeGasTransaction(params, codeHash));
+    // A sponsored submit may have consumed the day's free transfer; re-check the Transfer footer.
+    if (result.type === 'free-gas') {
+        void queryClient.invalidateQueries({ queryKey: ['transfer-free-gas-check'] });
+    }
+    return result;
 }

@@ -174,7 +174,6 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
         from: walletAddress as Address,
         to: approveTo,
         data: approveData,
-        tokenAddress: fromToken.address,
     });
 
     let approveHash: Hex;

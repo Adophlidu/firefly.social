@@ -131,7 +131,7 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
 
         const amount = parseUnits(options.amount, options.token.decimals);
 
-        // Try free-gas for stablecoin transfers
+        // Free-gas: the day's first transfer of any token, then stablecoins within the day quota
         const abi = getTokenAbiForWagmi(options.token.chainId, options.token.id);
         const calldata = encodeFunctionData({
             abi,

@@ -6,9 +6,11 @@ import { compact } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
 
 import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
+import { checkFreeGasEligibility } from '#/helpers/freeGas/checkFreeGasEligibility.js';
 import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import { carryTransferTokenSearch } from '#/helpers/transfer/carriedTokenSearch.js';
 import { resolveTransferDefaultToken } from '#/helpers/transfer/defaultToken.js';
+import { resolveTransferFreeGasCheck } from '#/helpers/transfer/freeGasCheck.js';
 import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
 import type { TransferAccountView, TransferFromToken, TransferViewContext } from '#/hooks/transfer/accounts/types.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
@@ -78,6 +80,17 @@ export function useTokensTransferView({
         refetchInterval: 1000 * 40,
     });
 
+    // FW-8229: would this deposit be gas-free? Only direct (non-swap) routes can be, and the check
+    // mirrors the tx type the fund hook submits; the backend check is the single source of truth.
+    const freeGasCheck = isFrom ? resolveTransferFreeGasCheck(to, selectedChainId, selectedAddress) : null;
+    const { data: isFreeGas } = useQuery({
+        queryKey: ['transfer-free-gas-check', evmAddress, freeGasCheck],
+        enabled: Boolean(evmAddress) && freeGasCheck !== null,
+        staleTime: 30_000,
+        retry: false,
+        queryFn: () => checkFreeGasEligibility(freeGasCheck!),
+    });
+
     const token = useMemo<TransferFromToken | null>(() => {
         if (!isFrom || !tokenDetail) return null;
         return {
@@ -120,8 +133,8 @@ export function useTokensTransferView({
         isTokenLoading: isDefaultTokenLoading || isDetailLoading || isBalanceLoading,
         isAvailableLoading: isBalanceLoading,
         availableUsd,
-        // The fee endpoint of the Tokens legs is a backend gap (FW-8185 PR table): shown as "-".
-        fee: 'loading',
+        // An unchecked/erroring or ineligible leg shows "-", only a definitive pass claims free.
+        fee: isFreeGas === true ? 'free' : 'loading',
         routeUnavailable: false,
         pickToken,
         tokenSearch,

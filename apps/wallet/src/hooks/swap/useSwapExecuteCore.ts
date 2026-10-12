@@ -112,7 +112,6 @@ interface SendEvmSwapTransactionParams {
     requestHostEvmRpc?: HostEvmRpcRequest;
     chainId: number;
     walletAddress: string;
-    fromTokenAddress: string;
     freeGasTxType?: FreeGasTxType;
 }
 
@@ -183,7 +182,6 @@ async function sendEvmSwapTransaction({
     requestHostEvmRpc,
     chainId,
     walletAddress,
-    fromTokenAddress,
     freeGasTxType,
 }: SendEvmSwapTransactionParams): Promise<Hex> {
     const value = BigInt(tx.value || '0');
@@ -207,7 +205,6 @@ async function sendEvmSwapTransaction({
             to: tx.to as Address,
             data: tx.data as Hex,
             value: value.toString(),
-            tokenAddress: fromTokenAddress,
         });
         if (freeGasResult.type === 'free-gas') return freeGasResult.hash as Hex;
     }
@@ -301,7 +298,6 @@ async function executeEvmSwap({
         requestHostEvmRpc,
         chainId,
         walletAddress,
-        fromTokenAddress: fromToken.address,
         freeGasTxType,
     });
 
@@ -410,7 +406,6 @@ async function executeStockEvmSwap({
                   requestHostEvmRpc,
                   chainId,
                   walletAddress,
-                  fromTokenAddress: fromToken.address,
                   freeGasTxType,
               });
     setTxHash(hash);
