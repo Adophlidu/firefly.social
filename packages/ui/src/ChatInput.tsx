@@ -1,5 +1,7 @@
 'use client';
 
+import AttachIcon from '@dimensiondev/assets/chat-attach.svg';
+import SendIcon from '@dimensiondev/assets/chat-send.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatModelMenu, type ChatModelMenuOption } from '@dimensiondev/ui/ChatModelMenu';
@@ -8,13 +10,16 @@ import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ComposerImageStrip, type ComposerImageStripItem } from '@dimensiondev/ui/ComposerImageStrip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ArrowUpIcon, ChevronDownIcon, PaperClipIcon, PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { ChevronDownIcon, PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } from 'react';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
+
+const composerActionClassName =
+    'flex size-10 items-center justify-center rounded-full bg-black/5 text-[#374151] hover:bg-black/10 dark:bg-white/10 dark:text-main dark:hover:bg-white/15';
 
 function filesFromDataTransfer(data: DataTransfer | null): File[] {
     if (!data) return [];
@@ -178,9 +183,9 @@ export const ChatInput = memo(function ChatInput({
         <div className={classNames('w-full', className)}>
             <div
                 className={classNames(
-                    'relative isolate flex w-full flex-col gap-3 rounded-3xl border px-3',
-                    isExpanded ? 'py-4' : 'py-3',
-                    isDraggingOver ? 'border-main' : 'border-line',
+                    'relative isolate flex w-full flex-col gap-3 border bg-white/[0.58] px-4 shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
+                    isExpanded ? 'rounded-3xl py-4' : 'rounded-[36px] py-2.5',
+                    isDraggingOver ? 'border-main' : 'dark:border-line border-white/85',
                 )}
                 onDragEnter={(event) => {
                     if (!onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
@@ -205,7 +210,7 @@ export const ChatInput = memo(function ChatInput({
                 <div
                     aria-hidden
                     className={classNames(
-                        'bg-lightBg pointer-events-none absolute inset-0 -z-10 rounded-3xl transition-opacity duration-500 ease-out motion-reduce:transition-none',
+                        'bg-lightBg pointer-events-none absolute inset-0 -z-10 rounded-[inherit] transition-opacity duration-500 ease-out motion-reduce:transition-none',
                         filled ? 'opacity-100' : 'opacity-0',
                     )}
                 />
@@ -333,10 +338,10 @@ export const ChatInput = memo(function ChatInput({
                                     type="button"
                                     aria-label={t`Attach`}
                                     disabled={attachDisabled}
-                                    className="bg-lightBg hover:bg-line flex size-8 items-center justify-center rounded-full disabled:opacity-40"
+                                    className={classNames(composerActionClassName, 'disabled:opacity-40')}
                                     onClick={() => fileInputRef.current?.click()}
                                 >
-                                    <PaperClipIcon width={16} height={16} className="text-main" />
+                                    <AttachIcon width={20} height={20} className="-rotate-45" />
                                 </button>
                             </Tooltip>
                         ) : null}
@@ -347,10 +352,10 @@ export const ChatInput = memo(function ChatInput({
                                         type="button"
                                         aria-label={t`Commands`}
                                         aria-expanded={isCommandMenuOpen}
-                                        className="bg-lightBg hover:bg-line flex size-8 items-center justify-center rounded-full"
+                                        className={composerActionClassName}
                                         onClick={() => setIsCommandMenuOpen((current) => !current)}
                                     >
-                                        <PlusIcon width={16} height={16} className="text-main" />
+                                        <PlusIcon width={20} height={20} />
                                     </button>
                                 </Tooltip>
                             </div>
@@ -396,7 +401,7 @@ export const ChatInput = memo(function ChatInput({
                                 <button
                                     type="button"
                                     aria-label={t`Stop`}
-                                    className="bg-main text-primaryBottom flex size-8 shrink-0 items-center justify-center rounded-full"
+                                    className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full"
                                     onClick={onStop}
                                 >
                                     <StopIcon width={18} height={18} />
@@ -408,10 +413,10 @@ export const ChatInput = memo(function ChatInput({
                                     type="button"
                                     disabled={!canSend}
                                     aria-label={t`Send`}
-                                    className="bg-main text-primaryBottom flex size-8 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
+                                    className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
                                     onClick={handleSend}
                                 >
-                                    <ArrowUpIcon width={16} height={16} strokeWidth={2} />
+                                    <SendIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                         )}

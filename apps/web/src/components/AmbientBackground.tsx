@@ -6,13 +6,15 @@ import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useState } from 'react';
 
+type SparkTone = 'pink' | 'blush' | 'purple' | 'indigo' | 'periwinkle';
+
 interface SparkSpec {
     top: string;
     left: string;
     size: number;
     cycle: string;
     path: 'a' | 'b' | 'c' | 'd';
-    tone: 'pink' | 'purple';
+    tone: SparkTone;
 }
 
 const SPARK_APPEAR_START_S = 5;
@@ -29,22 +31,22 @@ function sparkAppearDelay(index: number) {
 // staggered per spark so a refresh does not pop the whole field at once.
 const BREATHS = ['5.2s', '6.3s', '5.6s', '7.0s', '5.8s', '6.6s'] as const;
 const SPARKS: readonly SparkSpec[] = [
-    { top: '8%', left: '6%', size: 3, cycle: '56s', path: 'a', tone: 'pink' },
-    { top: '14%', left: '22%', size: 4, cycle: '64s', path: 'b', tone: 'purple' },
-    { top: '18%', left: '63%', size: 4, cycle: '72s', path: 'd', tone: 'purple' },
-    { top: '7%', left: '81%', size: 3, cycle: '54s', path: 'a', tone: 'pink' },
-    { top: '32%', left: '12%', size: 3, cycle: '62s', path: 'c', tone: 'purple' },
-    { top: '38%', left: '33%', size: 4, cycle: '58s', path: 'd', tone: 'pink' },
-    { top: '42%', left: '74%', size: 5, cycle: '66s', path: 'b', tone: 'purple' },
-    { top: '48%', left: '4%', size: 4, cycle: '55s', path: 'c', tone: 'pink' },
-    { top: '51%', left: '47%', size: 4, cycle: '59s', path: 'a', tone: 'pink' },
-    { top: '58%', left: '68%', size: 3, cycle: '71s', path: 'b', tone: 'purple' },
-    { top: '67%', left: '16%', size: 3, cycle: '65s', path: 'd', tone: 'purple' },
-    { top: '72%', left: '39%', size: 4, cycle: '61s', path: 'a', tone: 'pink' },
-    { top: '78%', left: '79%', size: 5, cycle: '53s', path: 'c', tone: 'pink' },
-    { top: '84%', left: '9%', size: 4, cycle: '67s', path: 'd', tone: 'purple' },
-    { top: '81%', left: '55%', size: 4, cycle: '64s', path: 'b', tone: 'purple' },
-    { top: '91%', left: '72%', size: 3, cycle: '73s', path: 'c', tone: 'pink' },
+    { top: '8%', left: '6%', size: 7, cycle: '56s', path: 'a', tone: 'pink' },
+    { top: '14%', left: '22%', size: 8, cycle: '64s', path: 'b', tone: 'indigo' },
+    { top: '18%', left: '63%', size: 9, cycle: '72s', path: 'd', tone: 'purple' },
+    { top: '7%', left: '81%', size: 6, cycle: '54s', path: 'a', tone: 'periwinkle' },
+    { top: '32%', left: '12%', size: 7, cycle: '62s', path: 'c', tone: 'purple' },
+    { top: '38%', left: '33%', size: 8, cycle: '58s', path: 'd', tone: 'blush' },
+    { top: '42%', left: '74%', size: 10, cycle: '66s', path: 'b', tone: 'pink' },
+    { top: '48%', left: '4%', size: 9, cycle: '55s', path: 'c', tone: 'periwinkle' },
+    { top: '51%', left: '47%', size: 8, cycle: '59s', path: 'a', tone: 'pink' },
+    { top: '58%', left: '68%', size: 7, cycle: '71s', path: 'b', tone: 'indigo' },
+    { top: '67%', left: '16%', size: 7, cycle: '65s', path: 'd', tone: 'blush' },
+    { top: '72%', left: '39%', size: 10, cycle: '61s', path: 'a', tone: 'pink' },
+    { top: '78%', left: '79%', size: 11, cycle: '53s', path: 'c', tone: 'purple' },
+    { top: '84%', left: '9%', size: 8, cycle: '67s', path: 'd', tone: 'indigo' },
+    { top: '81%', left: '55%', size: 9, cycle: '64s', path: 'b', tone: 'blush' },
+    { top: '91%', left: '72%', size: 7, cycle: '73s', path: 'c', tone: 'pink' },
 ];
 
 function isBareChatPathname(pathname: string) {
@@ -150,7 +152,10 @@ export const AmbientBackground = memo(function AmbientBackground() {
                             <span
                                 className={classNames('chat-spark', {
                                     'chat-spark-pink': spark.tone === 'pink',
+                                    'chat-spark-blush': spark.tone === 'blush',
                                     'chat-spark-purple': spark.tone === 'purple',
+                                    'chat-spark-indigo': spark.tone === 'indigo',
+                                    'chat-spark-periwinkle': spark.tone === 'periwinkle',
                                 })}
                                 style={{
                                     width: spark.size,

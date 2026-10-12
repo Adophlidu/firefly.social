@@ -11,7 +11,7 @@ import { useStarterPrompts } from '#/hooks/useStarterPrompts.js';
 const controlClassName =
     'flex size-6 items-center justify-center rounded-full text-second transition hover:bg-lightBg hover:text-main disabled:pointer-events-none disabled:opacity-30';
 const cardClassName =
-    'flex w-[calc((100%-8px)/1.2)] shrink-0 snap-start flex-col gap-2 rounded-2xl border border-line px-4 py-3 md:w-[calc((100%-16px)/3)]';
+    'flex w-[calc((100%-8px)/1.2)] shrink-0 snap-start flex-col gap-2 rounded-2xl border border-white/75 bg-white/[0.42] px-4 py-3 backdrop-blur-[6px] dark:border-line dark:bg-transparent md:w-[calc((100%-16px)/3)]';
 
 interface StarterPromptsProps {
     onSelect: (prompt: string) => void;

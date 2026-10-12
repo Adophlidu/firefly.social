@@ -10,6 +10,7 @@ import type { ReactNode } from 'react';
 
 import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
 import { ThemeSync } from '#/components/ThemeSync.js';
+import { inter } from '#/fonts/inter.js';
 import { setupAndActiveI18n } from '#/i18n/server.js';
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 {/* eslint-disable-next-line react/no-danger -- must run synchronously before first paint */}
                 <script dangerouslySetInnerHTML={{ __html: EMBEDDED_THEME_INIT_SCRIPT }} />
             </head>
-            <body>
+            <body className={inter.variable}>
                 <ThemeSync />
                 <LinguiClientProvider locale={localeCookie}>
                     {/* Client cookie can differ from the SSR-resolved locale above only in the

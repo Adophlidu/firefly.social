@@ -16,6 +16,9 @@ module.exports = {
             boxShadow: {
                 popover: '0px 0px 16px 0px #65778633',
             },
+            fontFamily: {
+                inter: ['var(--font-inter)', 'sans-serif'],
+            },
             fontSize: {
                 medium: '0.9375rem',
             },

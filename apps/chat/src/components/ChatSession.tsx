@@ -2,6 +2,7 @@
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
+import { ChatHistoryIcon } from '@dimensiondev/ui/ChatHistoryIcon';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
@@ -19,7 +20,6 @@ import {
     ArchiveBoxIcon,
     ArrowDownIcon,
     ArrowUpTrayIcon,
-    ClockIcon,
     PaperAirplaneIcon,
     PencilSquareIcon,
 } from '@heroicons/react/24/outline';
@@ -786,7 +786,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     className="rounded p-1 text-main hover:bg-lightBg"
                                     onClick={openHistory}
                                 >
-                                    <ClockIcon width={20} height={20} />
+                                    <ChatHistoryIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                             <Tooltip content={t`New chat`} placement="top">
@@ -803,10 +803,10 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : (
                         <button
                             type="button"
-                            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-main hover:bg-lightBg"
+                            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[15px] font-bold leading-[22px] text-main hover:bg-lightBg"
                             onClick={openHistory}
                         >
-                            <ClockIcon width={20} height={20} />
+                            <ChatHistoryIcon width={20} height={20} />
                             <Trans>History</Trans>
                         </button>
                     )}
@@ -853,11 +853,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             </Tooltip>
                         ) : null
                     ) : (
-                        <div className="mb-2 flex items-center gap-2 text-main">
-                            <span className="text-2xl">
-                                <Trans>Web3, answered.</Trans>
-                            </span>
-                        </div>
+                        <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-[1.25] tracking-[-0.025em] text-main md:text-[44px]">
+                            <Trans>Web3, answered.</Trans>
+                        </h1>
                     )}
                     {hasMessages ? (
                         <p className="mb-2 max-w-2xl text-center text-[11px] text-second">

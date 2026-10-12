@@ -894,6 +894,7 @@ body {
     display: block;
     opacity: 0;
     border-radius: 9999px;
+    filter: blur(1px);
     animation-timing-function: ease-in-out;
     animation-fill-mode: both;
     animation-iteration-count: infinite;
@@ -915,170 +916,220 @@ body {
     animation-name: chat-spark-life-d;
 }
 
+/* Solid colored dots (Figma "Background+Blur" specks); see `.chat-spark` blur. */
 .chat-spark-pink {
-    background: #e8a8d8;
-    box-shadow: 0 0 5px 1px rgba(232, 75, 214, 0.42);
+    background: #f472b6;
+}
+
+.chat-spark-blush {
+    background: #f9a8d4;
 }
 
 .chat-spark-purple {
-    background: #c4bcf5;
-    box-shadow: 0 0 5px 1px rgba(124, 107, 255, 0.38);
+    background: #c084fc;
 }
 
-.light .chat-spark-pink {
-    background: #d96ec8;
-    box-shadow:
-        0 0 8px 2px rgba(232, 75, 214, 0.7),
-        0 0 18px 6px rgba(232, 75, 214, 0.35);
+.chat-spark-indigo {
+    background: #818cf8;
 }
 
-.light .chat-spark-purple {
-    background: #8f82ee;
-    box-shadow:
-        0 0 8px 2px rgba(124, 107, 255, 0.65),
-        0 0 18px 6px rgba(124, 107, 255, 0.32);
+.chat-spark-periwinkle {
+    background: #a5b4fc;
 }
 
-/* Each path keeps a long visible stretch and a short hop-gap, but the gaps
-   sit at different points in the cycle so the field never goes dark together. */
+/* Each visible stretch ends by fading and shrinking while the spark drifts off;
+   the hop to its next spot (drift keyframes) only happens at opacity 0, and every
+   cycle ends at 0 so the loop never pops. Gaps sit at different points per path. */
 @keyframes chat-spark-life-a {
     0% {
         opacity: 0;
+        transform: scale(0.4);
     }
     5% {
         opacity: 0.5;
+        transform: scale(1);
     }
     18% {
         opacity: 0.22;
     }
-    32% {
+    30% {
         opacity: 0.48;
+        transform: scale(1);
     }
     42% {
         opacity: 0;
+        transform: scale(0.4);
     }
     50% {
         opacity: 0;
+        transform: scale(0.4);
     }
     56% {
         opacity: 0.5;
+        transform: scale(1);
     }
-    72% {
-        opacity: 0.2;
+    70% {
+        opacity: 0.22;
     }
-    86% {
+    82% {
         opacity: 0.45;
+        transform: scale(1);
+    }
+    94% {
+        opacity: 0;
+        transform: scale(0.4);
     }
     100% {
-        opacity: 0.28;
+        opacity: 0;
+        transform: scale(0.4);
     }
 }
 
 @keyframes chat-spark-life-b {
     0% {
         opacity: 0;
+        transform: scale(0.4);
     }
     5% {
         opacity: 0.48;
+        transform: scale(1);
     }
-    16% {
-        opacity: 0.2;
+    14% {
+        opacity: 0.4;
+        transform: scale(1);
     }
     22% {
         opacity: 0;
+        transform: scale(0.4);
     }
     30% {
         opacity: 0;
+        transform: scale(0.4);
     }
     36% {
         opacity: 0.5;
+        transform: scale(1);
     }
-    52% {
+    46% {
         opacity: 0.22;
     }
-    64% {
-        opacity: 0;
+    54% {
+        opacity: 0.45;
+        transform: scale(1);
     }
-    72% {
+    62% {
         opacity: 0;
+        transform: scale(0.4);
     }
-    78% {
+    70% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    76% {
         opacity: 0.48;
+        transform: scale(1);
     }
-    92% {
-        opacity: 0.2;
+    86% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    94% {
+        opacity: 0;
+        transform: scale(0.4);
     }
     100% {
-        opacity: 0.32;
+        opacity: 0;
+        transform: scale(0.4);
     }
 }
 
 @keyframes chat-spark-life-c {
     0% {
         opacity: 0;
+        transform: scale(0.4);
     }
     5% {
         opacity: 0.5;
+        transform: scale(1);
     }
     22% {
         opacity: 0.2;
     }
-    38% {
+    36% {
         opacity: 0.46;
+        transform: scale(1);
     }
     48% {
         opacity: 0;
+        transform: scale(0.4);
     }
     56% {
         opacity: 0;
+        transform: scale(0.4);
     }
     62% {
         opacity: 0.5;
+        transform: scale(1);
     }
-    78% {
+    74% {
         opacity: 0.22;
     }
-    90% {
+    84% {
         opacity: 0.4;
+        transform: scale(1);
+    }
+    94% {
+        opacity: 0;
+        transform: scale(0.4);
     }
     100% {
-        opacity: 0.26;
+        opacity: 0;
+        transform: scale(0.4);
     }
 }
 
 @keyframes chat-spark-life-d {
     0% {
         opacity: 0;
+        transform: scale(0.4);
     }
     5% {
         opacity: 0.48;
+        transform: scale(1);
+    }
+    20% {
+        opacity: 0.2;
     }
     28% {
-        opacity: 0.2;
+        opacity: 0.4;
+        transform: scale(1);
     }
     36% {
         opacity: 0;
+        transform: scale(0.4);
     }
     44% {
         opacity: 0;
+        transform: scale(0.4);
     }
     50% {
         opacity: 0.5;
+        transform: scale(1);
     }
     66% {
         opacity: 0.22;
     }
     78% {
         opacity: 0.46;
+        transform: scale(1);
     }
     88% {
         opacity: 0;
-    }
-    96% {
-        opacity: 0;
+        transform: scale(0.4);
     }
     100% {
         opacity: 0;
+        transform: scale(0.4);
     }
 }
 
@@ -1105,17 +1156,25 @@ body {
     0% {
         transform: translate3d(0, 0, 0);
     }
+    30% {
+        transform: translate3d(2.5vw, -1.5vh, 0);
+        animation-timing-function: ease-in;
+    }
     42% {
-        transform: translate3d(3vw, -2vh, 0);
+        transform: translate3d(6vw, -4vh, 0);
     }
     50% {
         transform: translate3d(16vw, 9vh, 0);
     }
-    86% {
+    82% {
         transform: translate3d(18vw, 7vh, 0);
+        animation-timing-function: ease-in;
+    }
+    94% {
+        transform: translate3d(21vw, 4vh, 0);
     }
     100% {
-        transform: translate3d(4vw, 12vh, 0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -1123,20 +1182,35 @@ body {
     0% {
         transform: translate3d(0, 0, 0);
     }
+    14% {
+        transform: translate3d(-1.5vw, 1.5vh, 0);
+        animation-timing-function: ease-in;
+    }
     22% {
-        transform: translate3d(-2vw, 2vh, 0);
+        transform: translate3d(-4vw, 4vh, 0);
     }
     30% {
         transform: translate3d(-14vw, 10vh, 0);
     }
-    64% {
+    54% {
         transform: translate3d(-12vw, 8vh, 0);
+        animation-timing-function: ease-in;
     }
-    72% {
+    62% {
+        transform: translate3d(-9vw, 5vh, 0);
+    }
+    70% {
         transform: translate3d(11vw, -9vh, 0);
     }
+    86% {
+        transform: translate3d(9vw, -7vh, 0);
+        animation-timing-function: ease-in;
+    }
+    94% {
+        transform: translate3d(6vw, -3vh, 0);
+    }
     100% {
-        transform: translate3d(8vw, -6vh, 0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -1144,17 +1218,25 @@ body {
     0% {
         transform: translate3d(0, 0, 0);
     }
+    36% {
+        transform: translate3d(2vw, 1.5vh, 0);
+        animation-timing-function: ease-in;
+    }
     48% {
-        transform: translate3d(2.5vw, 2vh, 0);
+        transform: translate3d(4.5vw, 4vh, 0);
     }
     56% {
         transform: translate3d(8vw, 14vh, 0);
     }
-    90% {
+    84% {
         transform: translate3d(6vw, 11vh, 0);
+        animation-timing-function: ease-in;
+    }
+    94% {
+        transform: translate3d(3vw, 8vh, 0);
     }
     100% {
-        transform: translate3d(-8vw, 4vh, 0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -1162,20 +1244,25 @@ body {
     0% {
         transform: translate3d(0, 0, 0);
     }
+    28% {
+        transform: translate3d(-1.5vw, -1.5vh, 0);
+        animation-timing-function: ease-in;
+    }
     36% {
-        transform: translate3d(-2vw, -2vh, 0);
+        transform: translate3d(-4vw, -4vh, 0);
     }
     44% {
         transform: translate3d(12vw, -11vh, 0);
     }
-    88% {
+    78% {
         transform: translate3d(10vw, -8vh, 0);
+        animation-timing-function: ease-in;
     }
-    96% {
-        transform: translate3d(-7vw, 12vh, 0);
+    88% {
+        transform: translate3d(7vw, -4vh, 0);
     }
     100% {
-        transform: translate3d(-5vw, 10vh, 0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
