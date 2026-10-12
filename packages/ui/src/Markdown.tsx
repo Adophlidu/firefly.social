@@ -22,6 +22,8 @@ import remarkGfm from 'remark-gfm';
 
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 import { ClientToolCard, type RenderClientTool, RenderClientToolContext } from '#/ClientToolCard.js';
+import { FireflyLink } from '#/FireflyLink.js';
+import { parseFireflyLinkUrl } from '#/fireflyLinkData.js';
 import { isolateFireflyUiComments, splitMarkdownWithClientTools } from '#/fireflyUi.js';
 import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
 import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
@@ -49,6 +51,8 @@ export interface MarkdownProps {
     citationTurns?: ReadonlyArray<readonly SearchCitationSource[]>;
     /** Host-owned client-tool cards (sandbox open/download). Omit for the default widgets. */
     renderClientTool?: RenderClientTool;
+    /** Render links to firefly.social pages as entity chips (agent replies). */
+    fireflyLinks?: boolean;
 }
 
 const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong, remarkTimeTags];
@@ -56,6 +60,7 @@ const REHYPE_HIGHLIGHT = [rehypeHighlight];
 
 const LinkComponentContext = createContext<ComponentType<MarkdownLinkProps>>(MarkdownLink);
 const FenceContext = createContext(false);
+const FireflyLinksContext = createContext(false);
 
 function Fence({ children }: { children: ReactNode }) {
     return <FenceContext.Provider value>{children}</FenceContext.Provider>;
@@ -97,6 +102,7 @@ function isFootnoteRef(props: object): boolean {
 
 function Anchor({ href, children, node: _node, title, className, ...props }: MarkdownElement<'a'>) {
     const LinkComponent = useContext(LinkComponentContext);
+    const fireflyLinks = useContext(FireflyLinksContext);
     const safeHref = sanitizeUrl(href ?? '');
     if (safeHref === '') return children;
     if (isFootnoteBackref(props)) {
@@ -110,6 +116,13 @@ function Anchor({ href, children, node: _node, title, className, ...props }: Mar
                 <ArrowTurnDownLeftIcon width={14} height={14} aria-hidden />
             </a>
         );
+    }
+    const fireflyTarget = fireflyLinks ? parseFireflyLinkUrl(safeHref) : null;
+    if (fireflyTarget) {
+        const text = nodeText(children).trim();
+        // A bare URL says nothing; let the chip derive a label from the link instead.
+        const label = text && text !== safeHref && !/^https?:\/\//i.test(text) ? text : undefined;
+        return <FireflyLink target={fireflyTarget} href={safeHref} label={label} />;
     }
     if (isFootnoteRef(props)) {
         return (
@@ -328,6 +341,7 @@ export const Markdown = memo(function Markdown({
     LinkComponent = MarkdownLink,
     citationTurns,
     renderClientTool,
+    fireflyLinks = false,
 }: MarkdownProps) {
     const { text, citations } = useMemo(() => {
         const rewritten = rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS);
@@ -347,13 +361,15 @@ export const Markdown = memo(function Markdown({
     }, [text, streaming]);
 
     return (
-        <LinkComponentContext.Provider value={LinkComponent}>
-            <RenderClientToolContext.Provider value={renderClientTool}>
-                <div className={css.markdown}>
-                    {content}
-                    {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
-                </div>
-            </RenderClientToolContext.Provider>
-        </LinkComponentContext.Provider>
+        <FireflyLinksContext.Provider value={fireflyLinks}>
+            <LinkComponentContext.Provider value={LinkComponent}>
+                <RenderClientToolContext.Provider value={renderClientTool}>
+                    <div className={css.markdown}>
+                        {content}
+                        {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
+                    </div>
+                </RenderClientToolContext.Provider>
+            </LinkComponentContext.Provider>
+        </FireflyLinksContext.Provider>
     );
 });

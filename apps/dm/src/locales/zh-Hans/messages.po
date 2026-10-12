@@ -271,6 +271,9 @@ msgstr "搜索身份"
 msgid "Only people who follow you"
 msgstr "仅限关注您的人"
 
+msgid "{platform} post"
+msgstr "{platform} 帖子"
+
 msgid "Muted {displayHandle}"
 msgstr "已隐藏 {displayHandle}"
 
@@ -577,6 +580,9 @@ msgstr "净值"
 msgid "There is no data available to display"
 msgstr "没有可显示的数据"
 
+msgid "Article"
+msgstr "文章"
+
 msgid "Followed {displayHandle}"
 msgstr "已关注 {displayHandle}"
 
@@ -730,7 +736,7 @@ msgid_plural "# matches for {pattern}"
 msgstr[0] "# 处匹配 {pattern}"
 
 msgid "Bad response"
-msgstr ""
+msgstr "回答不佳"
 
 msgid "Thought briefly"
 msgstr "短暂思考"
@@ -1310,7 +1316,7 @@ msgid "Swap"
 msgstr "兑换"
 
 msgid "Good response"
-msgstr ""
+msgstr "回答很好"
 
 msgid "Tue"
 msgstr "二"

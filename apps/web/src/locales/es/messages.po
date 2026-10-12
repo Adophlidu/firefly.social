@@ -1195,6 +1195,9 @@ msgstr "Seguido por {0}, {1} y {2} más que sigues"
 msgid "Net funding payments since the position was opened."
 msgstr "Pagos netos de financiación desde que se abrió la posición."
 
+msgid "{platform} post"
+msgstr "Publicación de {platform}"
+
 msgid "Ensure the pair code matches"
 msgstr "Asegúrese de que el código de emparejamiento coincida"
 
@@ -3509,7 +3512,7 @@ msgid "Voted"
 msgstr "Votado"
 
 msgid "Bad response"
-msgstr ""
+msgstr "Mala respuesta"
 
 msgid "Lucky Drop"
 msgstr "Lucky Drop"
@@ -6417,7 +6420,7 @@ msgid "at"
 msgstr "a"
 
 msgid "Good response"
-msgstr ""
+msgstr "Buena respuesta"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."

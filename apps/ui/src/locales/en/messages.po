@@ -236,6 +236,9 @@ msgstr "Search Identity"
 msgid "Only people who follow you"
 msgstr "Only people who follow you"
 
+msgid "{platform} post"
+msgstr "{platform} post"
+
 msgid "Search Tweets"
 msgstr "Search Tweets"
 
@@ -476,6 +479,9 @@ msgstr "Net worth"
 
 msgid "There is no data available to display"
 msgstr "There is no data available to display"
+
+msgid "Article"
+msgstr "Article"
 
 msgid "Active"
 msgstr "Active"

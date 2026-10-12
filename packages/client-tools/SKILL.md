@@ -274,6 +274,34 @@ This cast started the thread.
 -->
 ````
 
+## Linking Firefly pages (plain links, not a client tool)
+
+When the reply names something Firefly has a page for, link it with an **ordinary markdown link** to firefly.social. Don't use an HTML comment: clients such as Telegram hide comments, and the entity would vanish from the sentence. The Firefly chat recognises these URLs and renders them as inline chips (icon + name); every other client shows a normal link.
+
+```markdown
+[Vitalik Buterin](https://firefly.social/profile/farcaster/vitalik.eth) is betting on [Presidential Election Winner 2028](https://firefly.social/polymarket/event/presidential-election-winner-2028).
+```
+
+- **Origin and path.** Use `https://firefly.social` with no locale prefix. Build the path from identifiers copied verbatim from a tool result; never guess a handle, slug or address.
+- **Link text.** Make it readable on its own (display name, token symbol, event title).
+- **Repeats.** One link per entity per paragraph.
+
+| Page                      | URL                                                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------- |
+| Post                      | `/post/{farcaster\|lens\|x\|bsky}/{id}` (cast hash, Lens slug or id, tweet id, bsky `{did}_{rkey}`) |
+| Profile                   | `/profile/{farcaster\|lens\|x\|bsky}/{handle}`                                                      |
+| Wallet                    | `/profile/wallet/{address}`                                                                         |
+| Prediction event / trader | `/{polymarket\|opinion}/event/{slug_or_id}`, `/{polymarket\|opinion}/profile/{address}`             |
+| Token                     | `/token/cex/{coingecko_id}`, `/token/dex/{chain_id}/{address}`                                      |
+| Perps                     | `/perpetuals/{coin}`                                                                                |
+| Transaction               | `/tx/{chain_id}/{hash}`                                                                             |
+| Club                      | `/club/{farcaster\|lens\|bsky}/{id}`                                                                |
+| Article                   | `/article/{id}`                                                                                     |
+| Search                    | `/search/{users\|tokens\|prediction}?q=`                                                            |
+| Prediction category       | `/predictions/category/{slug}[/{slug}]`                                                             |
+
+Full inventory with formats and examples: [DimensionDev/firefly-social#10905](https://github.com/DimensionDev/firefly-social/issues/10905).
+
 ## Cards in user messages
 
 When a user asks about something from a Firefly detail page, their message starts with **one** of these comments (`social-post`, `social-profile`, `channel-card`, `token-card`, `prediction-event`, `prediction-trader`, `article-card`, `wallet-card`), followed by their question. It is the entity they are pointing at:

@@ -276,6 +276,9 @@ msgstr "Buscar identidad"
 msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
 
+msgid "{platform} post"
+msgstr "Publicación de {platform}"
+
 msgid "OP Mainnet TVL trend"
 msgstr "Tendencia del TVL de OP Mainnet"
 
@@ -594,6 +597,9 @@ msgstr "Patrimonio"
 
 msgid "There is no data available to display"
 msgstr "No hay datos disponibles para mostrar"
+
+msgid "Article"
+msgstr "Artículo"
 
 msgid "What are the 5 largest hacks this year by amount stolen?"
 msgstr "¿Cuáles son los 5 mayores hackeos de este año por monto robado?"

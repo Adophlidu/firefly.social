@@ -274,6 +274,9 @@ msgstr "신원 검색"
 msgid "Only people who follow you"
 msgstr "나를 팔로우하는 사람만"
 
+msgid "{platform} post"
+msgstr "{platform} 게시물"
+
 msgid "OP Mainnet TVL trend"
 msgstr "OP 메인넷 TVL 추이"
 
@@ -591,6 +594,9 @@ msgstr "순자산"
 
 msgid "There is no data available to display"
 msgstr "표시할 데이터가 없습니다"
+
+msgid "Article"
+msgstr "아티클"
 
 msgid "What are the 5 largest hacks this year by amount stolen?"
 msgstr "올해 탈취 금액이 가장 큰 해킹 사건 5건은 무엇인가요?"

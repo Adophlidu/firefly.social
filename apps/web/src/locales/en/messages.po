@@ -1194,6 +1194,9 @@ msgstr "Followed by {0} , {1}, and {2} others you follow"
 msgid "Net funding payments since the position was opened."
 msgstr "Net funding payments since the position was opened."
 
+msgid "{platform} post"
+msgstr "{platform} post"
+
 msgid "Ensure the pair code matches"
 msgstr "Ensure the pair code matches"
 

@@ -5,6 +5,7 @@ import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 
 import { modelsGroup } from '#/catalog/entries/product/models.js';
 import type { CatalogCategory } from '#/catalog/types.js';
+import { MarkdownDemo, MarkdownStreamingDemo } from '#/components/catalog/foundation/markdown/MarkdownDemo.js';
 import { ChatCommandMenuDemo } from '#/components/catalog/product/chat/ChatCommandMenuDemo.js';
 import { ChatContentStateDemo } from '#/components/catalog/product/chat/ChatContentStateDemo.js';
 import { ChatHistoryDrawerDemo } from '#/components/catalog/product/chat/ChatHistoryDrawerDemo.js';
@@ -15,6 +16,11 @@ import { ChatModelMenuDemo } from '#/components/catalog/product/chat/ChatModelMe
 import { ChatNotificationCardDemo } from '#/components/catalog/product/chat/ChatNotificationCardDemo.js';
 import { ChatToastDemo } from '#/components/catalog/product/chat/ChatToastDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/product/chat/ChatToolCallsDemo.js';
+import {
+    FIREFLY_LINK_SAMPLE,
+    FireflyLinkKindsDemo,
+    FireflyLinkStatesDemo,
+} from '#/components/catalog/product/chat/FireflyLinkDemo.js';
 import {
     BashToolResultErrorDemo,
     BashToolResultMultilineDemo,
@@ -601,6 +607,51 @@ import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
 
 <TurnActivityRow kind="think" running={false} count={1} fileCount={0} thinkEffort="high" durationMs={3200} startMs={undefined} />
 <TurnActivityRow kind="chain" running={false} count={2} fileCount={0} thinkEffort={null} durationMs={5400} startMs={undefined} etherscanCount={2} />`,
+                },
+            ],
+        },
+        {
+            slug: 'firefly-link',
+            title: 'Firefly Link',
+            description:
+                'Live @dimensiondev/ui/FireflyLink. The agent writes ordinary markdown links to firefly.social pages, so Telegram and other plain clients still show a working link. In Firefly chat (Markdown fireflyLinks, on in AssistantMessage), a link whose URL matches a Firefly page (post, profile, wallet, prediction event or trader, token, perps, tx, club, article, search, prediction category) becomes an inline chip: icon + the entity name fetched from Firefly once it scrolls into view, with the link text as the fallback. Other links stay normal. Route inventory: #10905.',
+            examples: [
+                {
+                    label: 'agent reply',
+                    description:
+                        'Plain markdown links. Firefly URLs become chips; the Polymarket link stays a normal link.',
+                    render: <MarkdownDemo source={FIREFLY_LINK_SAMPLE} fireflyLinks />,
+                    usage: `<Markdown fireflyLinks>{'[Vitalik Buterin](https://firefly.social/profile/farcaster/vitalik.eth) is betting on …'}</Markdown>`,
+                },
+                {
+                    label: 'off',
+                    description: 'Same source without fireflyLinks (the default): ordinary links.',
+                    render: <MarkdownDemo source={FIREFLY_LINK_SAMPLE} />,
+                    usage: `<Markdown>{source}</Markdown>`,
+                },
+                {
+                    label: 'streaming',
+                    description: 'A half-written link stays text until its URL is complete, then becomes a chip.',
+                    render: <MarkdownStreamingDemo source={FIREFLY_LINK_SAMPLE} fireflyLinks />,
+                    usage: `<Markdown streaming fireflyLinks>{text}</Markdown>`,
+                },
+                {
+                    label: 'kinds',
+                    description:
+                        'One live chip per kind. Lens and X have no anonymous lookup yet and keep the link text.',
+                    render: <FireflyLinkKindsDemo />,
+                    usage: `import { FireflyLink, parseFireflyLinkUrl } from '@dimensiondev/ui/FireflyLink';
+
+const target = parseFireflyLinkUrl('https://firefly.social/token/cex/ethereum');
+<FireflyLink target={target} label="ETH" />`,
+                },
+                {
+                    label: 'states',
+                    description:
+                        'Pass display to skip the fetch. Pending shimmers the link text; a failed or missing lookup keeps it, still clickable. Without link text the label comes from the URL.',
+                    render: <FireflyLinkStatesDemo />,
+                    usage: `<FireflyLink target={target} label="Vitalik" display={{ primary: 'Vitalik Buterin', secondary: '@vitalik.eth', image }} />
+<FireflyLink target={target} label="Vitalik" display={null} pending />`,
                 },
             ],
         },

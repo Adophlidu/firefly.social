@@ -149,6 +149,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                         LinkComponent={LinkComponent}
                         citationTurns={citationTurns}
                         renderClientTool={renderClientTool}
+                        fireflyLinks
                     >
                         {part.text}
                     </Markdown>

@@ -1187,6 +1187,9 @@ msgstr "被您关注的 {0}、{1} 和其他 {2} 人关注着"
 msgid "Net funding payments since the position was opened."
 msgstr "自仓位开立以来的净资金费支付。"
 
+msgid "{platform} post"
+msgstr "{platform} 帖子"
+
 msgid "Ensure the pair code matches"
 msgstr "请确保配对码一致"
 
@@ -3487,7 +3490,7 @@ msgid "Voted"
 msgstr "已投票"
 
 msgid "Bad response"
-msgstr ""
+msgstr "回答不佳"
 
 msgid "Lucky Drop"
 msgstr "红包"
@@ -6380,7 +6383,7 @@ msgid "at"
 msgstr "价格"
 
 msgid "Good response"
-msgstr ""
+msgstr "回答很好"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合约所有者对交易冷却时间有限制。"

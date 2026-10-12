@@ -271,6 +271,9 @@ msgstr "アイデンティティ検索"
 msgid "Only people who follow you"
 msgstr "あなたをフォローしている人のみ"
 
+msgid "{platform} post"
+msgstr "{platform} の投稿"
+
 msgid "Muted {displayHandle}"
 msgstr "{displayHandle} をミュートしました"
 
@@ -577,6 +580,9 @@ msgstr "純資産"
 msgid "There is no data available to display"
 msgstr "表示できるデータがありません"
 
+msgid "Article"
+msgstr "記事"
+
 msgid "Followed {displayHandle}"
 msgstr "{displayHandle} をフォローしました"
 
@@ -730,7 +736,7 @@ msgid_plural "# matches for {pattern}"
 msgstr[0] "{pattern} に # 件の一致"
 
 msgid "Bad response"
-msgstr ""
+msgstr "良くない回答"
 
 msgid "Thought briefly"
 msgstr "短く思考"
@@ -1310,7 +1316,7 @@ msgid "Swap"
 msgstr "スワップ"
 
 msgid "Good response"
-msgstr ""
+msgstr "良い回答"
 
 msgid "Tue"
 msgstr "火"

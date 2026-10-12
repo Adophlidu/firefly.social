@@ -274,6 +274,9 @@ msgstr "搜尋身分"
 msgid "Only people who follow you"
 msgstr "僅限追蹤您的人"
 
+msgid "{platform} post"
+msgstr "{platform} 貼文"
+
 msgid "OP Mainnet TVL trend"
 msgstr "OP 鏈 TVL 走勢"
 
@@ -591,6 +594,9 @@ msgstr "淨值"
 
 msgid "There is no data available to display"
 msgstr "暫無可顯示資料"
+
+msgid "Article"
+msgstr "文章"
 
 msgid "What are the 5 largest hacks this year by amount stolen?"
 msgstr "今年金額最大的 5 起駭客事件"

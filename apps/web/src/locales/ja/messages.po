@@ -1187,6 +1187,9 @@ msgstr "あなたがフォローしている {0}、{1}、他 {2} 人にフォロ
 msgid "Net funding payments since the position was opened."
 msgstr "ポジションを建ててからの資金調達料の純支払額です。"
 
+msgid "{platform} post"
+msgstr "{platform} の投稿"
+
 msgid "Ensure the pair code matches"
 msgstr "ペアコードが一致していることを確認してください"
 
@@ -3487,7 +3490,7 @@ msgid "Voted"
 msgstr "投票済み"
 
 msgid "Bad response"
-msgstr ""
+msgstr "良くない回答"
 
 msgid "Lucky Drop"
 msgstr "ラッキードロップ"
@@ -6380,7 +6383,7 @@ msgid "at"
 msgstr "価格"
 
 msgid "Good response"
-msgstr ""
+msgstr "良い回答"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"

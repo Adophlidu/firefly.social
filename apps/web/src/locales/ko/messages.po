@@ -1187,6 +1187,9 @@ msgstr "회원님이 팔로우하는 {0}, {1} 및 {2}명이 팔로우합니다"
 msgid "Net funding payments since the position was opened."
 msgstr "포지션을 개설한 이후의 순 펀딩 지급액입니다."
 
+msgid "{platform} post"
+msgstr "{platform} 게시물"
+
 msgid "Ensure the pair code matches"
 msgstr "페어 코드가 일치하는지 확인하세요"
 
@@ -3487,7 +3490,7 @@ msgid "Voted"
 msgstr "투표함"
 
 msgid "Bad response"
-msgstr ""
+msgstr "좋지 않은 응답"
 
 msgid "Lucky Drop"
 msgstr "럭키 드롭"
@@ -6380,7 +6383,7 @@ msgid "at"
 msgstr "가격"
 
 msgid "Good response"
-msgstr ""
+msgstr "좋은 응답"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."

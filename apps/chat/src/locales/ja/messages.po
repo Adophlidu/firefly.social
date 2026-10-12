@@ -274,6 +274,9 @@ msgstr "アイデンティティ検索"
 msgid "Only people who follow you"
 msgstr "あなたをフォローしている人のみ"
 
+msgid "{platform} post"
+msgstr "{platform} の投稿"
+
 msgid "OP Mainnet TVL trend"
 msgstr "OP Mainnet の TVL 推移"
 
@@ -591,6 +594,9 @@ msgstr "純資産"
 
 msgid "There is no data available to display"
 msgstr "表示できるデータがありません"
+
+msgid "Article"
+msgstr "記事"
 
 msgid "What are the 5 largest hacks this year by amount stolen?"
 msgstr "今年、被害額が最も大きかったハッキング事件トップ 5 は何ですか？"

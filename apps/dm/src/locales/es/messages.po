@@ -272,6 +272,9 @@ msgstr "Buscar identidad"
 msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
 
+msgid "{platform} post"
+msgstr "Publicación de {platform}"
+
 msgid "Muted {displayHandle}"
 msgstr "{displayHandle} silenciado"
 
@@ -579,6 +582,9 @@ msgstr "Patrimonio"
 msgid "There is no data available to display"
 msgstr "No hay datos disponibles para mostrar"
 
+msgid "Article"
+msgstr "Artículo"
+
 msgid "Followed {displayHandle}"
 msgstr "Siguiendo a {displayHandle}"
 
@@ -736,7 +742,7 @@ msgstr[0] "# coincidencia de {pattern}"
 msgstr[1] "# coincidencias de {pattern}"
 
 msgid "Bad response"
-msgstr ""
+msgstr "Mala respuesta"
 
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
@@ -1321,7 +1327,7 @@ msgid "Swap"
 msgstr "Intercambiar"
 
 msgid "Good response"
-msgstr ""
+msgstr "Buena respuesta"
 
 msgid "Tue"
 msgstr "Mar"
