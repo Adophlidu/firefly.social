@@ -12,8 +12,7 @@ export const articleCategory: CatalogCategory = {
     slug: 'article',
     section: 'product',
     label: 'Article',
-    description:
-        'Timeline cards for long-form posts (Mirror, Paragraph, Limo, Matters, X articles). The card shell, its clamped headline, and the no-hero inline preview are shared @dimensiondev/ui primitives; apps/web wraps them with the real Article type, cover resolution, author, and actions in components/Article/ArticleBody.tsx.',
+    description: 'Timeline cards for long-form posts — Mirror, Paragraph, Limo, Matters, X articles.',
     entries: [
         {
             slug: 'article-card',

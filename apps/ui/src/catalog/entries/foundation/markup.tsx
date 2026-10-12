@@ -19,8 +19,7 @@ export const markupCategory: CatalogCategory = {
     slug: 'markup',
     section: 'foundation',
     label: 'Markup',
-    description:
-        'Post / article / Snapshot body renderer. @dimensiondev/markup parses any source string — a plaintext post, a GFM article, a Snapshot proposal — into one Document token tree; @dimensiondev/ui/MarkupRenderer draws it. Source-agnostic: it only sees tokens plus the MarkupServices from context. See GH #10320.',
+    description: 'Source-agnostic body renderer for posts, articles, and Snapshot proposals.',
     entries: [
         {
             slug: 'snapshot-body',

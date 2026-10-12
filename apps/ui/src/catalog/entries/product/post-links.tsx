@@ -15,8 +15,7 @@ export const postLinksCategory: CatalogCategory = {
     slug: 'post-links',
     section: 'product',
     label: 'Post Links',
-    description:
-        'The rich embeds a timeline post renders below its text — OpenGraph link cards, Farcaster mini apps (Frame V2), Frames (V1), and Snaps (the server-driven JSON UI protocol). The worker classifies each URL in a cast; these @dimensiondev/ui primitives render the result. apps/web wraps them with the oembed fetch, the isLarge sizing, the Farcaster frame host, the Snap JFS submit / open-url / token actions, the viewer modal, and the auth guard (components/Oembed, components/Frame, components/Snap, components/Posts/PostLinks.tsx).',
+    description: 'Rich embeds below a post — link cards, mini apps, Frames, and Snaps.',
     entries: [
         {
             slug: 'timeline',

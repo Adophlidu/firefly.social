@@ -11,8 +11,7 @@ export const calendarCategory: CatalogCategory = {
     slug: 'calendar',
     section: 'product',
     label: 'Calendar',
-    description:
-        'The right-sidebar Web3 Calendar card — a News/Events tabbed widget over a week strip, composing the Foundation DatePicker primitive. Data (queries, pagination) lives in apps/web; these are the presentational pieces.',
+    description: 'The right-sidebar Web3 Calendar card — News/Events tabs over a week strip.',
     entries: [
         {
             slug: 'calendar-card',

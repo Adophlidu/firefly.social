@@ -15,8 +15,7 @@ export const markdownCategory: CatalogCategory = {
     slug: 'markdown',
     section: 'foundation',
     label: 'Markdown',
-    description:
-        'Agent streaming reply body. Live @dimensiondev/ui/Markdown — GitHub Flavored Markdown plus CJK-friendly strong, chip links, and fenced CodeBlock highlighting once the reply settles.',
+    description: 'Agent reply body — GFM with CJK-friendly strong, chip links, and code highlighting.',
     entries: [
         {
             slug: 'all-formats',
