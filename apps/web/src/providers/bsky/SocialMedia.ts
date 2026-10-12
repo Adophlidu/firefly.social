@@ -36,7 +36,6 @@ import { getBskyLikeReactors } from '#/providers/bsky/getBskyLikeReactors.js';
 import { getBskyMediaPostsByProfileId } from '#/providers/bsky/getBskyMediaPostsByProfileId.js';
 import { getBskyMutualFollowers } from '#/providers/bsky/getBskyMutualFollowers.js';
 import { getBskyNotifications } from '#/providers/bsky/getBskyNotifications.js';
-import { getBskyNotificationSettings } from '#/providers/bsky/getBskyNotificationSettings.js';
 import { getBskyPinnedPost } from '#/providers/bsky/getBskyPinnedPost.js';
 import { getBskyPostById } from '#/providers/bsky/getBskyPostById.js';
 import { getBskyPostsByChannelId } from '#/providers/bsky/getBskyPostsByChannelId.js';
@@ -44,7 +43,6 @@ import { getBskyPostsByProfileId } from '#/providers/bsky/getBskyPostsByProfileI
 import { getBskyPostsQuoteOn } from '#/providers/bsky/getBskyPostsQuoteOn.js';
 import { getBskyProfileByHandle } from '#/providers/bsky/getBskyProfileByHandle.js';
 import { getBskyProfileById } from '#/providers/bsky/getBskyProfileById.js';
-import { getBskyProfileBySession } from '#/providers/bsky/getBskyProfileBySession.js';
 import { getBskyProfilesByIds } from '#/providers/bsky/getBskyProfilesByIds.js';
 import { getBskyRepliesPostsByProfileId } from '#/providers/bsky/getBskyRepliesPostsByProfileId.js';
 import { getBskyRepostReactors } from '#/providers/bsky/getBskyRepostReactors.js';
@@ -62,7 +60,6 @@ import { quoteBskyPost } from '#/providers/bsky/quoteBskyPost.js';
 import { searchBskyChannels } from '#/providers/bsky/searchBskyChannels.js';
 import { searchBskyPosts } from '#/providers/bsky/searchBskyPosts.js';
 import { searchBskyProfiles } from '#/providers/bsky/searchBskyProfiles.js';
-import type { BskySession } from '#/providers/bsky/Session.js';
 import { setBskyNotificationSettings } from '#/providers/bsky/setBskyNotificationSettings.js';
 import { unblockBskyProfile } from '#/providers/bsky/unblockBskyProfile.js';
 import { unfollowBskyProfile } from '#/providers/bsky/unfollowBskyProfile.js';
@@ -74,7 +71,6 @@ import { bookmark } from '#/providers/firefly/endpoint/bookmark.js';
 import { unbookmark } from '#/providers/firefly/endpoint/unbookmark.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { NotificationSettings } from '#/providers/types/Firefly.js';
-import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     DiscoverPostsOptions,

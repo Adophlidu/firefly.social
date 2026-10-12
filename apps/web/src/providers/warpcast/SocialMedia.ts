@@ -20,7 +20,6 @@ import { getFarcasterAuthToken } from '#/providers/farcaster/getFarcasterAuthTok
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { NotificationSettings } from '#/providers/types/Firefly.js';
-import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     Friendship,

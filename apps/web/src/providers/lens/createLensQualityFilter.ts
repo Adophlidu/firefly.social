@@ -1,4 +1,4 @@
-import type { PostsRequest } from '@lens-protocol/client';
+import type { LensPostsFilter } from '#/providers/lens/lensPostQueryApi.js';
 
 /**
  * Minimum Lens account score for posts shown on public discovery surfaces
@@ -11,6 +11,6 @@ import type { PostsRequest } from '@lens-protocol/client';
  */
 export const LENS_MIN_ACCOUNT_SCORE = 9000;
 
-export function createLensQualityFilter(): Pick<NonNullable<PostsRequest['filter']>, 'accountScore'> {
+export function createLensQualityFilter(): Pick<LensPostsFilter, 'accountScore'> {
     return { accountScore: { atLeast: LENS_MIN_ACCOUNT_SCORE } };
 }
