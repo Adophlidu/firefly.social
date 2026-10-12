@@ -13,6 +13,10 @@ import { ThemeSync } from '#/components/ThemeSync.js';
 import { inter } from '#/fonts/inter.js';
 import { setupAndActiveI18n } from '#/i18n/server.js';
 
+// Tells the /chat host its spinner can go as soon as the SSR'd shell is parsed;
+// the iframe `load` event waits for every JS chunk and font. See apps/web's ChatEmbed.tsx.
+const HOST_PAINTED_SCRIPT = `try{if(window.self!==window.top)window.parent.postMessage({source:'firefly-chat',type:'painted'},window.location.origin)}catch(e){}`;
+
 export const metadata: Metadata = {
     title: 'Firefly Chat',
 };
@@ -40,6 +44,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                     <LangSetter locale={localeCookie} />
                     {children}
                 </LinguiClientProvider>
+                {/* eslint-disable-next-line react/no-danger -- must run during parse, before the JS bundles load */}
+                <script dangerouslySetInnerHTML={{ __html: HOST_PAINTED_SCRIPT }} />
             </body>
         </html>
     );

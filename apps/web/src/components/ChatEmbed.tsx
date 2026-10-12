@@ -25,7 +25,8 @@ function replaceChatUrl(path: string) {
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials /
-// requestHostComposeReady / inbound focus-composer / inbound session-archived
+// requestHostComposeReady / the layout's inline `painted` script /
+// inbound focus-composer / inbound session-archived
 // / inbound compose / outbound reset-chat). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
@@ -38,6 +39,7 @@ interface ChatBridgeMessage {
         | 'open-history'
         | 'open-credentials'
         | 'compose-ready'
+        | 'painted'
         | 'streaming'
         | 'open-media-viewer'
         | 'close-media-viewer'
@@ -105,10 +107,13 @@ interface ChatEmbedProps {
  * (painted on LayoutBody, behind this column) shows through. Until the child
  * document's `load` event fires that transparency shows nothing but the bare
  * page background — apps/chat is a separate deployment behind the
- * `/chat-iframe` reverse proxy, so its HTML + JS round-trip is a visible
- * blank — hence the host paints a spinner over the frame until then. It's
- * keyed on `iframeKey`, so a session switch (which remounts the iframe)
- * brings it back without an effect-driven reset.
+ * `/chat-iframe` reverse proxy, so its HTML round-trip is a visible blank —
+ * hence the host paints a spinner over the frame. It clears on the child's
+ * `painted` message (an inline script at the end of its SSR'd body), since
+ * `load` also waits for every JS chunk and font, long after the shell shows;
+ * `onLoad` stays as the fallback for cross-origin local dev. It's keyed on
+ * `iframeKey`, so a session switch (which remounts the iframe) brings it back
+ * without an effect-driven reset.
  */
 export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) {
     const router = useRouter();
@@ -134,6 +139,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
     const iframeKey = sessionId ?? `new-${blankChatNonce}`;
     const isIframeLoaded = loadedIframeKey === iframeKey;
+    const iframeKeyRef = useRef(iframeKey);
+    iframeKeyRef.current = iframeKey;
 
     // pendingComposerFocus is deliberately NOT set here: it exists only to
     // survive the history drawer's close transition (see onExited below), and
@@ -192,6 +199,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
             if (event.source !== iframeRef.current?.contentWindow) return;
             if (!isChatBridgeMessage(event.data)) return;
 
+            if (event.data.type === 'painted') {
+                setLoadedIframeKey(iframeKeyRef.current);
+                return;
+            }
             if (event.data.type === 'compose-ready') {
                 // A blank chat is listening: hand over the entity an "Ask
                 // Firefly AI" entry picked, once.

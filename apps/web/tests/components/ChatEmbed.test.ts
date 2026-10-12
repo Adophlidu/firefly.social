@@ -1,6 +1,6 @@
 /// @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
@@ -48,6 +48,22 @@ describe('ChatEmbed loading state', () => {
         expect(screen.getByRole('status')).toBeTruthy();
 
         fireEvent.load(frame);
+        expect(screen.queryByRole('status')).toBeNull();
+    });
+
+    test('hides the spinner once the iframe reports its shell painted, before load', () => {
+        const { frame } = renderEmbed();
+        expect(screen.getByRole('status')).toBeTruthy();
+
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', type: 'painted' },
+                    origin: window.location.origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
         expect(screen.queryByRole('status')).toBeNull();
     });
 
