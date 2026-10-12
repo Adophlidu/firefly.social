@@ -127,9 +127,9 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                                 onClick={() => setIsFullscreen((current) => !current)}
                             >
                                 {isFullscreen ? (
-                                    <ArrowsPointingInIcon width={18} height={18} className="text-second" />
+                                    <ArrowsPointingInIcon width={18} height={18} className="text-main" />
                                 ) : (
-                                    <ArrowsPointingOutIcon width={18} height={18} className="text-second" />
+                                    <ArrowsPointingOutIcon width={18} height={18} className="text-main" />
                                 )}
                             </IconButton>
                             <IconButton
@@ -138,7 +138,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                                 aria-label="Close"
                                 onClick={handleClose}
                             >
-                                <XMarkIcon width={18} height={18} className="text-second" />
+                                <XMarkIcon width={18} height={18} className="text-main" />
                             </IconButton>
                         </div>
                     </div>
