@@ -25,11 +25,13 @@ import { ClientToolCard, type RenderClientTool, RenderClientToolContext } from '
 import { isolateFireflyUiComments, splitMarkdownWithClientTools } from '#/fireflyUi.js';
 import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
 import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
+import { LocalTime } from '#/LocalTime.js';
 import css from '#/Markdown.module.css';
 import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import { MarkdownLink, type MarkdownLinkProps } from '#/MarkdownLink.js';
 import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
 import { rewriteSearchCitations, type SearchCitationSource } from '#/searchCitations.js';
+import { remarkTimeTags } from '#/timeTags.js';
 
 export type { RenderClientTool } from '#/ClientToolCard.js';
 export type { SearchCitationSource } from '#/searchCitations.js';
@@ -49,7 +51,7 @@ export interface MarkdownProps {
     renderClientTool?: RenderClientTool;
 }
 
-const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong];
+const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong, remarkTimeTags];
 const REHYPE_HIGHLIGHT = [rehypeHighlight];
 
 const LinkComponentContext = createContext<ComponentType<MarkdownLinkProps>>(MarkdownLink);
@@ -204,7 +206,7 @@ function SettledPre(props: MarkdownElement<'pre'>) {
 }
 
 function createComponents(pre: NonNullable<Components['pre']>): Components {
-    return { table: Table, a: Anchor, img: Image, code: Code, pre };
+    return { table: Table, a: Anchor, img: Image, code: Code, pre, time: LocalTime };
 }
 
 const STREAMING_COMPONENTS = createComponents(StreamingPre);
