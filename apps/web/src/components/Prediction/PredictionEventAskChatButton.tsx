@@ -1,0 +1,27 @@
+'use client';
+
+import type { PredictionPlatform } from '@dimensiondev/enums';
+import { memo } from 'react';
+
+import { AskChatButton } from '#/components/AskChatButton.js';
+import { predictionEventToChatClientTool } from '#/helpers/toChatClientTool.js';
+
+interface PredictionEventAskChatButtonProps {
+    platform: PredictionPlatform;
+    eventId: string;
+    isMulti: boolean;
+}
+
+export const PredictionEventAskChatButton = memo(function PredictionEventAskChatButton({
+    platform,
+    eventId,
+    isMulti,
+}: PredictionEventAskChatButtonProps) {
+    return (
+        <AskChatButton
+            kind="predictionEvent"
+            getTool={() => predictionEventToChatClientTool(platform, eventId, isMulti)}
+            buttonClassName="size-auto"
+        />
+    );
+});

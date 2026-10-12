@@ -11,6 +11,7 @@ import { PredictionBaseInfoTabContent } from '#/components/Prediction/Prediction
 import { PredictionBaseInfoTabs } from '#/components/Prediction/PredictionBaseInfoTabs.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
 import { PredictionContextProvider } from '#/components/Prediction/PredictionContext.js';
+import { PredictionEventAskChatButton } from '#/components/Prediction/PredictionEventAskChatButton.js';
 import { PredictionEventOverview } from '#/components/Prediction/PredictionEventOverview.js';
 import { PredictionEventPageHeader } from '#/components/Prediction/PredictionEventPageHeader.js';
 import { PredictionEventShareButton } from '#/components/Prediction/PredictionEventShareButton.js';
@@ -81,6 +82,7 @@ export async function PredictionEventDetailContent({
                                 queryStatus
                             />
                         ) : null}
+                        <PredictionEventAskChatButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
                         <PredictionEventShareButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
                     </div>
                 }

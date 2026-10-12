@@ -1,4 +1,4 @@
-import { AttachmentType, Source } from '@dimensiondev/enums';
+import { AttachmentType, type PredictionPlatform, Source } from '@dimensiondev/enums';
 import type { ClientToolInvocation } from '@dimensiondev/ui/userClientTools';
 
 import type { Channel, Post, Profile } from '#/providers/types/SocialMedia.js';
@@ -145,4 +145,13 @@ export function tokenToChatClientTool({
 /** Identity only: the wallet card resolves the name, avatar and net worth itself. */
 export function walletToChatClientTool(address: string): ClientToolInvocation {
     return { name: '@firefly/wallet-card', payload: { address } };
+}
+
+/** Identity only: the event card fetches the title, odds and volume itself. */
+export function predictionEventToChatClientTool(
+    platform: PredictionPlatform,
+    id: string,
+    multi: boolean,
+): ClientToolInvocation {
+    return { name: '@firefly/prediction-event', payload: compactPayload({ platform, id, multi: multi || undefined }) };
 }

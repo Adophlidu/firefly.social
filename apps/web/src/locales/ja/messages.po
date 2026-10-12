@@ -2561,6 +2561,9 @@ msgstr "再度リポスト"
 msgid "Index"
 msgstr "インデックス"
 
+msgid "What is the latest news on this?"
+msgstr "これに関する最新ニュースは？"
+
 msgid "New connection via Farcaster"
 msgstr "Farcaster で新規接続"
 
@@ -4399,6 +4402,9 @@ msgstr "リキャストまたは引用"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "リポストまたは引用"
+
+msgid "Explain this market"
+msgstr "このマーケットを解説して"
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "おっと… 問題が発生しました。もう一度お試しください"
@@ -6550,6 +6556,9 @@ msgstr "アプリを開いてアカウントにアクセス"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "異なるソーシャルログインで複数の Firefly アカウントを作成している場合、このアカウントを削除するとソーシャルアカウントを1つに統合できます。ただし、別のソーシャルアカウントにリンクされた別の Firefly ウォレットにアクセスしたい場合は、削除ではなくアカウントの切り替えを検討してください。"
+
+msgid "What could move the odds?"
+msgstr "オッズを動かしそうな要因は？"
 
 msgid "If order A is filled, orders B and C will be placed"
 msgstr "注文 A が約定すると、注文 B と C が発注されます"

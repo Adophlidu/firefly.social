@@ -2561,6 +2561,9 @@ msgstr "再次转发"
 msgid "Index"
 msgstr "索引"
 
+msgid "What is the latest news on this?"
+msgstr "这件事有什么最新消息？"
+
 msgid "New connection via Farcaster"
 msgstr "使用 Farcaster 新连接"
 
@@ -4399,6 +4402,9 @@ msgstr "转发或引用"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "转发或者引用"
+
+msgid "Explain this market"
+msgstr "解释一下这个市场"
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "哎呀！出错了。 请再试一次"
@@ -6550,6 +6556,9 @@ msgstr "打开应用以访问你的账号"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "如果你使用不同的社交账号创建了多个 Firefly 账户，删除此账户可以帮助你整合社交账号。但如果你仍想访问另一个社交账号绑定的 Firefly 钱包，建议你切换账户，而不是删除账户。"
+
+msgid "What could move the odds?"
+msgstr "什么可能改变赔率？"
 
 msgid "If order A is filled, orders B and C will be placed"
 msgstr "如果订单 A 成交，将下达订单 B 和 C"

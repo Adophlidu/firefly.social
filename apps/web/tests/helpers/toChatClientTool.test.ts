@@ -1,4 +1,4 @@
-import { AttachmentType, Source } from '@dimensiondev/enums';
+import { AttachmentType, PredictionPlatform, Source } from '@dimensiondev/enums';
 import { toUserClientToolInvocation } from '@dimensiondev/ui/userClientTools';
 import { describe, expect, it } from 'vitest';
 
@@ -9,6 +9,7 @@ import {
     canAskChatAboutProfile,
     channelToChatClientTool,
     postToChatClientTool,
+    predictionEventToChatClientTool,
     profileToChatClientTool,
     tokenToChatClientTool,
     walletToChatClientTool,
@@ -171,5 +172,22 @@ describe('walletToChatClientTool', () => {
             expect(tool).toEqual({ name: '@firefly/wallet-card', payload: { address } });
             expect(toUserClientToolInvocation(tool)).toEqual(tool);
         }
+    });
+});
+
+describe('predictionEventToChatClientTool', () => {
+    it('keys a Polymarket event by slug', () => {
+        const tool = predictionEventToChatClientTool(PredictionPlatform.Polymarket, 'lol-kt-vit-2026-10-12', false);
+        expect(tool).toEqual({
+            name: '@firefly/prediction-event',
+            payload: { platform: 'polymarket', id: 'lol-kt-vit-2026-10-12' },
+        });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+
+    it('marks a multi-market Opinion topic', () => {
+        const tool = predictionEventToChatClientTool(PredictionPlatform.Opinion, '1234', true);
+        expect(tool.payload).toEqual({ platform: 'opinion', id: '1234', multi: true });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
     });
 });

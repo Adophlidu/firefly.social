@@ -2575,6 +2575,9 @@ msgstr "Repost again"
 msgid "Index"
 msgstr "Index"
 
+msgid "What is the latest news on this?"
+msgstr "What is the latest news on this?"
+
 msgid "New connection via Farcaster"
 msgstr "New connection via Farcaster"
 
@@ -4427,6 +4430,9 @@ msgstr "Recast or Quote"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "Repost or Quote"
+
+msgid "Explain this market"
+msgstr "Explain this market"
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "Oops… Something went wrong. Please try again"
@@ -6587,6 +6593,9 @@ msgstr "Open the app to access your account"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
+
+msgid "What could move the odds?"
+msgstr "What could move the odds?"
 
 msgid "If order A is filled, orders B and C will be placed"
 msgstr "If order A is filled, orders B and C will be placed"

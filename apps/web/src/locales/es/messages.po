@@ -2576,6 +2576,9 @@ msgstr "Republicar de nuevo"
 msgid "Index"
 msgstr "Índice"
 
+msgid "What is the latest news on this?"
+msgstr "¿Cuáles son las últimas noticias sobre esto?"
+
 msgid "New connection via Farcaster"
 msgstr "Nueva conexión vía Farcaster"
 
@@ -4428,6 +4431,9 @@ msgstr "Recompartir o Citar"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "Recompartir o Citar"
+
+msgid "Explain this market"
+msgstr "Explica este mercado"
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "Ups… Algo salió mal. Por favor inténtalo de nuevo"
@@ -6588,6 +6594,9 @@ msgstr "Abre la app para acceder a tu cuenta"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "Si tienes varias cuentas de Firefly creadas con distintos inicios de sesión sociales, eliminar esta cuenta te ayudará a consolidar tus cuentas sociales en una sola. Sin embargo, si intentas acceder a otra cartera de Firefly vinculada a otra cuenta social, considera cambiar de cuenta en lugar de eliminarla."
+
+msgid "What could move the odds?"
+msgstr "¿Qué podría cambiar las probabilidades?"
 
 msgid "If order A is filled, orders B and C will be placed"
 msgstr "Si se ejecuta la orden A, se colocarán las órdenes B y C"
