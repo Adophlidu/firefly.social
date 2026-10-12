@@ -17,7 +17,15 @@ import { useIsChatWhitelisted } from '#/hooks/useIsChatWhitelisted.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
-type AskChatKind = 'post' | 'profile' | 'channel' | 'token' | 'wallet' | 'predictionEvent' | 'predictionTrader';
+type AskChatKind =
+    | 'post'
+    | 'profile'
+    | 'channel'
+    | 'token'
+    | 'wallet'
+    | 'predictionEvent'
+    | 'predictionTrader'
+    | 'article';
 
 interface AskChatButtonProps {
     kind: AskChatKind;
@@ -62,6 +70,7 @@ export const AskChatButton = memo(function AskChatButton({
             t`How have they been trading lately?`,
             t`What are their open positions?`,
         ],
+        article: [t`Summarize this article`, t`What are the key takeaways?`, t`Assess the claims and risks`],
     };
 
     const ask = (prompt: string | undefined, preset: string) => {

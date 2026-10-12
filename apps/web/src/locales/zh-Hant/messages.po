@@ -1720,6 +1720,9 @@ msgstr "此使用者名稱已被佔用"
 msgid "Toggle trade view"
 msgstr "切換交易視圖"
 
+msgid "What are the key takeaways?"
+msgstr "有哪些關鍵要點？"
+
 msgid "Ask anything"
 msgstr "問點什麼"
 
@@ -4283,6 +4286,9 @@ msgstr "請輸入您的 2FA 確認碼"
 
 msgid "Connect your Web3 social graph or continue with your email."
 msgstr "連結你的 Web3 社交圖譜，或使用電子郵件繼續。"
+
+msgid "Summarize this article"
+msgstr "總結這篇文章"
 
 msgid "What is this channel about?"
 msgstr "這個頻道在聊什麼？"

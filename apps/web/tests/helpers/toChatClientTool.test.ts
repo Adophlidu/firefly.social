@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { createDummyPost } from '#/helpers/createDummyPost.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import {
+    articleToChatClientTool,
     canAskChatAboutPost,
     canAskChatAboutProfile,
     channelToChatClientTool,
@@ -203,6 +204,14 @@ describe('predictionTraderToChatClientTool', () => {
             name: '@firefly/prediction-trader',
             payload: { platform: 'polymarket', address: '0x2117ae94a97d69b78cbc81b6680a62deb1955c26' },
         });
+        expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+});
+
+describe('articleToChatClientTool', () => {
+    it('carries the article id only', () => {
+        const tool = articleToChatClientTool('2a43a7493c5419a8e52524e7a9d6dbfe');
+        expect(tool).toEqual({ name: '@firefly/article-card', payload: { id: '2a43a7493c5419a8e52524e7a9d6dbfe' } });
         expect(toUserClientToolInvocation(tool)).toEqual(tool);
     });
 });

@@ -12,6 +12,7 @@ import { compact } from 'lodash-es';
 import { useCallback } from 'react';
 
 import { ArticleHeader } from '#/components/Article/ArticleHeader.js';
+import { AskChatButton } from '#/components/AskChatButton.js';
 import { Comeback } from '#/components/Comeback.js';
 import { SanitizerDiv } from '#/components/DomPurify.js';
 import { Link } from '#/components/Link.js';
@@ -23,6 +24,7 @@ import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
 import { interceptExternalUrl } from '#/helpers/interceptExternalUrl.js';
 import { isTrustedUrl } from '#/helpers/isTrustedUrl.js';
 import { openWindow } from '#/helpers/openWindow.js';
+import { articleToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
@@ -53,6 +55,14 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
                 <h2 className="text-xl font-black leading-6">
                     <Trans>Details</Trans>
                 </h2>
+                {!isMuted ? (
+                    <AskChatButton
+                        kind="article"
+                        getTool={() => articleToChatClientTool(article.id)}
+                        className="ml-auto"
+                        buttonClassName="size-auto"
+                    />
+                ) : null}
             </div>
 
             <div className="px-4">

@@ -160,3 +160,8 @@ export function predictionEventToChatClientTool(
 export function predictionTraderToChatClientTool(platform: PredictionPlatform, address: string): ClientToolInvocation {
     return { name: '@firefly/prediction-trader', payload: { platform, address } };
 }
+
+/** Identity only: the article card fetches the title, excerpt and author itself. */
+export function articleToChatClientTool(id: string): ClientToolInvocation {
+    return { name: '@firefly/article-card', payload: { id } };
+}

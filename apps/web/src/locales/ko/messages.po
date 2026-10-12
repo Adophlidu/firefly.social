@@ -1720,6 +1720,9 @@ msgstr "사용자 이름을 사용할 수 없습니다"
 msgid "Toggle trade view"
 msgstr "거래 보기 전환"
 
+msgid "What are the key takeaways?"
+msgstr "핵심 요점은 무엇인가요?"
+
 msgid "Ask anything"
 msgstr "무엇이든 물어보세요"
 
@@ -4283,6 +4286,9 @@ msgstr "2FA 확인 코드를 입력하세요"
 
 msgid "Connect your Web3 social graph or continue with your email."
 msgstr "Web3 소셜 그래프를 연결하거나 이메일로 계속하세요."
+
+msgid "Summarize this article"
+msgstr "이 글을 요약해 주세요"
 
 msgid "What is this channel about?"
 msgstr "이 채널은 어떤 곳인가요?"

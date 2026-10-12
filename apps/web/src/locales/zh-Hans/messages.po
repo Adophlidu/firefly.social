@@ -1720,6 +1720,9 @@ msgstr "用户名不可用"
 msgid "Toggle trade view"
 msgstr "切换交易视图"
 
+msgid "What are the key takeaways?"
+msgstr "有哪些关键要点？"
+
 msgid "Ask anything"
 msgstr "问点什么"
 
@@ -4283,6 +4286,9 @@ msgstr "请输入您的 2FA 确认码"
 
 msgid "Connect your Web3 social graph or continue with your email."
 msgstr "连接你的 Web3 社交图谱，或使用邮箱继续。"
+
+msgid "Summarize this article"
+msgstr "总结这篇文章"
 
 msgid "What is this channel about?"
 msgstr "这个频道在聊什么？"

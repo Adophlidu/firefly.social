@@ -1720,6 +1720,9 @@ msgstr "ユーザー名は使用できません"
 msgid "Toggle trade view"
 msgstr "取引ビューを切り替え"
 
+msgid "What are the key takeaways?"
+msgstr "重要なポイントは？"
+
 msgid "Ask anything"
 msgstr "何でも聞いてください"
 
@@ -4283,6 +4286,9 @@ msgstr "2FA 確認コードを入力してください"
 
 msgid "Connect your Web3 social graph or continue with your email."
 msgstr "Web3ソーシャルグラフを接続するか、メールアドレスで続行してください。"
+
+msgid "Summarize this article"
+msgstr "この記事を要約して"
 
 msgid "What is this channel about?"
 msgstr "このチャンネルは何について話していますか？"

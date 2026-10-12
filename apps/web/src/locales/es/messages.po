@@ -1730,6 +1730,9 @@ msgstr "Nombre de Usuario no está disponible"
 msgid "Toggle trade view"
 msgstr "Alternar vista de operaciones"
 
+msgid "What are the key takeaways?"
+msgstr "¿Cuáles son las conclusiones clave?"
+
 msgid "Ask anything"
 msgstr "Pregunta lo que quieras"
 
@@ -4310,6 +4313,9 @@ msgstr "Por favor, introduzca su código de confirmación 2FA"
 
 msgid "Connect your Web3 social graph or continue with your email."
 msgstr "Conecta tu grafo social Web3 o continúa con tu correo electrónico."
+
+msgid "Summarize this article"
+msgstr "Resume este artículo"
 
 msgid "What is this channel about?"
 msgstr "¿De qué trata este canal?"

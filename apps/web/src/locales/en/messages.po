@@ -1729,6 +1729,9 @@ msgstr "User Name is not available"
 msgid "Toggle trade view"
 msgstr "Toggle trade view"
 
+msgid "What are the key takeaways?"
+msgstr "What are the key takeaways?"
+
 msgid "Ask anything"
 msgstr "Ask anything"
 
@@ -4309,6 +4312,9 @@ msgstr "Please enter your 2FA confirmation code"
 
 msgid "Connect your Web3 social graph or continue with your email."
 msgstr "Connect your Web3 social graph or continue with your email."
+
+msgid "Summarize this article"
+msgstr "Summarize this article"
 
 msgid "What is this channel about?"
 msgstr "What is this channel about?"
