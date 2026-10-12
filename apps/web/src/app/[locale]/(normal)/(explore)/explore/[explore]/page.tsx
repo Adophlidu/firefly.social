@@ -20,7 +20,8 @@ export function generateStaticParams() {
 async function getCachedEventSlugList() {
     'use cache';
     cacheLife({ revalidate: 60 });
-    return getEventSlugList();
+    // Catch inside the cache scope: an error thrown here fails the build-time prerender even if the caller catches it.
+    return runInSafeAsync(() => getEventSlugList());
 }
 
 export default async function Page(props: Props) {
@@ -32,7 +33,7 @@ export default async function Page(props: Props) {
         // Do NOT seed the shared queryClient singleton here: this branch redirects away, so
         // the write never reaches the destination page and only leaks state across requests.
         // A failed slug-list fetch must not fail the prerender (and the build); fall back to trending.
-        const slug = first(await runInSafeAsync(() => getCachedEventSlugList()));
+        const slug = first(await getCachedEventSlugList());
         if (slug) redirect(urlcat('/explore/:explore/:source', { explore, source: slug.slug }), RedirectType.replace);
     }
     redirect(resolveExploreUrl(explore), RedirectType.replace);

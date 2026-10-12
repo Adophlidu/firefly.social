@@ -77,11 +77,20 @@ describe('getDiscoverPredictionPageData', () => {
         expect(cacheLife).toHaveBeenCalledWith('homeFeed');
     });
 
-    test('does not cache provider failures', async () => {
+    test('returns a short-cached empty seed when the provider fails', async () => {
         getDiscoverBetsFeed.mockRejectedValue(new Error('Unavailable'));
 
-        await expect(getDiscoverPredictionPageData(Locale.en)).rejects.toThrow('Unavailable');
-        expect(cacheLife).not.toHaveBeenCalled();
+        const seed = await getDiscoverPredictionPageData(Locale.en);
+
+        expect(seed).toEqual({
+            data: {
+                pages: [expect.objectContaining({ data: [] })],
+                pageParams: [''],
+            },
+            status: 'partial',
+        });
+        expect(cacheLife).toHaveBeenCalledWith('homeFeedPartial');
+        expect(cacheLife).not.toHaveBeenCalledWith('homeFeed');
     });
 
     test('returns a short-cached empty seed when the provider misses the deadline', async () => {

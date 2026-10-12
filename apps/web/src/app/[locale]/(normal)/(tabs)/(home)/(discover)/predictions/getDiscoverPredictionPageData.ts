@@ -52,10 +52,9 @@ async function getCachedDiscoverPredictionPageData(
             },
             status: 'complete' as const,
         };
-    } catch (error) {
-        // A thrown timeout fails Next's static export (Vercel prerenders
+    } catch {
+        // Any error thrown in a 'use cache' scope fails Next's static export (Vercel prerenders
         // every locale). Keep the empty seed short-lived so the client can refetch.
-        if (!(error instanceof HomeFeedProviderTimeoutError)) throw error;
         cacheLife('homeFeedPartial');
         return {
             data: {
