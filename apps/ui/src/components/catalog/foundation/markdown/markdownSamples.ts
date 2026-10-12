@@ -174,13 +174,20 @@ Local and non-http sources render the alt text instead:
 
 I would wait for a close back above $3,280.[^close]
 
-今日紫外线强度为 **中等**。^[来源：中国天气网「紫外线指数-温州」页，今日与未来几天均为中等]
+今日紫外线强度为 **中等**。^[来源：中国天气网「紫外线指数-上海」页，今日与未来几天均为中等]
 
 [^4h]: Four-hour candle, UTC.
 [^close]: A close, not a wick, through the level.
 `,
 
-    searchCitations: `温州空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。\uE200cite\uE202turn0search0\uE202turn0search1\uE201`,
+    searchCitations: `上海空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。\uE200cite\uE202turn0search0\uE202turn0search1\uE201`,
+
+    localTime: `The funding rate resets at <time datetime="2026-10-12T08:00:00Z">08:00 UTC</time>; the last quote was at <time datetime="2026-10-12T03:08:00Z">**03:08** UTC</time>.
+
+- Settlement: <time datetime="2026-10-13T00:00:00Z">Oct 13, 00:00 UTC</time>
+
+Fallbacks keep the UTC text: <time datetime="not a date">03:08 UTC</time>, and an unclosed <time datetime="2026-10-12T03:08:00Z">03:08 UTC
+`,
 
     horizontalRule: `Above the rule.
 

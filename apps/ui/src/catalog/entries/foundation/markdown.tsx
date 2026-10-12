@@ -173,6 +173,18 @@ export const markdownCategory: CatalogCategory = {
             ],
         },
         {
+            slug: 'local-time',
+            title: 'Local Time',
+            description:
+                'The agent quotes clock times in UTC wrapped as <time datetime="…">… UTC</time>. Once mounted, each one renders in the viewer’s timezone and app locale, with the UTC text as the tooltip. Before mount, or when the tag is malformed, unclosed, or not a date, the UTC text shows as written.',
+            examples: [
+                {
+                    render: <MarkdownDemo source={MARKDOWN_SAMPLES.localTime} />,
+                    usage: `<Markdown>{'Resets at <time datetime="2026-10-12T08:00:00Z">08:00 UTC</time>'}</Markdown>`,
+                },
+            ],
+        },
+        {
             slug: 'horizontal-rule',
             title: 'Horizontal Rule',
             description: 'A 1px rule in 10% main. ---, ***, or ___ on their own line.',
