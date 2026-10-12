@@ -618,6 +618,9 @@ msgstr "Protocols on BSC that were exploited recently."
 msgid "Preview sticker"
 msgstr "Preview sticker"
 
+msgid "Funding (1h)"
+msgstr "Funding (1h)"
+
 msgid "Sign Typed Data"
 msgstr "Sign Typed Data"
 
@@ -1138,6 +1141,9 @@ msgstr "Post has been deleted"
 
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
+
+msgid "Open Interest"
+msgstr "Open Interest"
 
 msgid "Making 1 trade lookup"
 msgstr "Making 1 trade lookup"

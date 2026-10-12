@@ -616,6 +616,9 @@ msgstr "BSC 上最近被攻擊的協議。"
 msgid "Preview sticker"
 msgstr "預覽貼紙"
 
+msgid "Funding (1h)"
+msgstr "資金費率 (1h)"
+
 msgid "Sign Typed Data"
 msgstr "簽署類型化資料"
 
@@ -1128,6 +1131,9 @@ msgstr "貼文已刪除"
 
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 對比 Compound"
+
+msgid "Open Interest"
+msgstr "未平倉總量"
 
 msgid "Making 1 trade lookup"
 msgstr "正在查詢 1 次交易資料"

@@ -165,3 +165,8 @@ export function predictionTraderToChatClientTool(platform: PredictionPlatform, a
 export function articleToChatClientTool(id: string): ClientToolInvocation {
     return { name: '@firefly/article-card', payload: { id } };
 }
+
+/** Identity only: the perps card fetches price, funding and open interest from Hyperliquid. */
+export function perpsToChatClientTool(coin: string): ClientToolInvocation {
+    return { name: '@firefly/perps-card', payload: { coin } };
+}

@@ -15,7 +15,8 @@
         "./schemas/transaction-card.json": "./schemas/transaction-card.json",
         "./schemas/social-post.json": "./schemas/social-post.json",
         "./schemas/social-profile.json": "./schemas/social-profile.json",
-        "./schemas/channel-card.json": "./schemas/channel-card.json"
+        "./schemas/channel-card.json": "./schemas/channel-card.json",
+        "./schemas/perps-card.json": "./schemas/perps-card.json"
     },
     "files": [
         "schemas/*.json",

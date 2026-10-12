@@ -1142,6 +1142,9 @@ msgstr "这些帖子受保护"
 msgid "The author is muted by you."
 msgstr "您已隐藏此作者。"
 
+msgid "Give me an overview of this market"
+msgstr "介绍一下这个市场"
+
 msgid "Bookmarks"
 msgstr "收藏夹"
 
@@ -2816,6 +2819,9 @@ msgstr "结算结果"
 
 msgid "Show more"
 msgstr "显示更多"
+
+msgid "Funding (1h)"
+msgstr "资金费率 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "流动性不足。"
@@ -5636,6 +5642,9 @@ msgstr "清除所有任务"
 msgid "please <0>change</0> to another wallet."
 msgstr "请 <0>切换</0> 其他钱包。"
 
+msgid "What do funding and open interest say?"
+msgstr "资金费率和未平仓权益说明了什么？"
+
 msgid "Claim Requirements"
 msgstr "领取条件"
 
@@ -7347,6 +7356,9 @@ msgstr "搜索市场"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "余额： {0} {1}"
+
+msgid "Are traders leaning long or short?"
+msgstr "交易者更偏向做多还是做空？"
 
 msgid "How have they been trading lately?"
 msgstr "最近的交易表现如何？"

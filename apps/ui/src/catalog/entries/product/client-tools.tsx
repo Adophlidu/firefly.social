@@ -7,6 +7,13 @@ import {
     ArticleCardWithCoverDemo,
 } from '#/components/catalog/product/client-tools/ArticleClientCardDemo.js';
 import {
+    PerpsCardBuilderDexDemo,
+    PerpsCardDemo,
+    PerpsCardErrorDemo,
+    PerpsCardPendingDemo,
+    PerpsCardStaticDemo,
+} from '#/components/catalog/product/client-tools/PerpsCardDemo.js';
+import {
     PredictionEventBinaryDemo,
     PredictionEventErrorDemo,
     PredictionEventFieldDemo,
@@ -152,6 +159,56 @@ export const clientToolsCategory: CatalogCategory = {
                         'Unsupported id — the request resolves empty and the card shows an error with a retry.',
                     render: <TokenCardErrorDemo />,
                     usage: `<TokenCard target={{ kind: 'cex', coingeckoId: 'unsupported-token-demo' }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'perps-card',
+            title: 'Perps Card',
+            description:
+                'Live @dimensiondev/ui/PerpsCard — a compact Hyperliquid perpetuals market card (coin icon, market, max leverage, mark price, 24h change, hourly funding, open interest, 24h volume) that links to the Firefly perpetuals page. The payload carries identity only: coin, the raw Hyperliquid market name (BTC, xyz:TSLA). The card fetches Hyperliquid metaAndAssetCtxs itself.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment. Live BTC from Hyperliquid.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.perpsCard} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/perps-card
+{"coin":"BTC"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'main dex',
+                    description: 'Live market by its raw Hyperliquid name — same value as /perpetuals/:coin.',
+                    render: <PerpsCardDemo />,
+                    usage: `import { PerpsCard } from '@dimensiondev/ui/PerpsCard';
+
+<PerpsCard target={{ coin: 'BTC' }} />`,
+                },
+                {
+                    label: 'builder dex',
+                    description: 'A builder-deployed market keeps its dex prefix; the card shows it next to the name.',
+                    render: <PerpsCardBuilderDexDemo />,
+                    usage: `<PerpsCard target={{ coin: 'xyz:TSLA' }} />`,
+                },
+                {
+                    label: 'static',
+                    description: 'Pass data to skip the fetch (offline demo / server render).',
+                    render: <PerpsCardStaticDemo />,
+                    usage: `<PerpsCard target={{ coin: 'BTC' }} data={perpsCardData} />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <PerpsCardPendingDemo />,
+                    usage: `<PerpsCard target={{ coin: 'BTC' }} data={perpsCardData} pending />`,
+                },
+                {
+                    label: 'error',
+                    description: 'Unlisted coin — the market is missing and the card shows an error with a retry.',
+                    render: <PerpsCardErrorDemo />,
+                    usage: `<PerpsCard target={{ coin: 'NOTAMARKET' }} />`,
                 },
             ],
         },

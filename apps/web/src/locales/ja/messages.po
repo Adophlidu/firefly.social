@@ -1142,6 +1142,9 @@ msgstr "これらの投稿は保護されています"
 msgid "The author is muted by you."
 msgstr "この投稿者をミュートしています。"
 
+msgid "Give me an overview of this market"
+msgstr "このマーケットの概要を教えて"
+
 msgid "Bookmarks"
 msgstr "ブックマーク"
 
@@ -2816,6 +2819,9 @@ msgstr "決議"
 
 msgid "Show more"
 msgstr "もっと見る"
+
+msgid "Funding (1h)"
+msgstr "資金調達率 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "流動性が不足しています。"
@@ -5636,6 +5642,9 @@ msgstr "すべての条件をクリア"
 msgid "please <0>change</0> to another wallet."
 msgstr "別のウォレットに<0>切り替え</0>てください。"
 
+msgid "What do funding and open interest say?"
+msgstr "資金調達率と建玉から何が読み取れますか？"
+
 msgid "Claim Requirements"
 msgstr "受け取り条件"
 
@@ -7347,6 +7356,9 @@ msgstr "マーケットを検索"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "残高: {0} {1}"
+
+msgid "Are traders leaning long or short?"
+msgstr "トレーダーはロングとショートのどちらに傾いていますか？"
 
 msgid "How have they been trading lately?"
 msgstr "最近のトレード状況は？"

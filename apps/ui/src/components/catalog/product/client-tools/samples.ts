@@ -97,6 +97,15 @@ The landing page is ready.
 -->
 `,
 
+    perpsCard: `BTC funding is slightly positive, so longs are paying shorts.
+
+<!-- firefly-ui
+\`\`\`@firefly/perps-card
+{"coin":"BTC","ref":"perps-1"}
+\`\`\`
+-->
+`,
+
     sandboxPreviewFormats: `A few files from the sandbox:
 
 <!-- firefly-ui

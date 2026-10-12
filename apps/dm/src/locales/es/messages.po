@@ -606,6 +606,9 @@ msgstr "Vista previa de la pegatina"
 msgid "Failed to upload video. Please try again."
 msgstr "No se pudo subir el vídeo. Inténtalo de nuevo."
 
+msgid "Funding (1h)"
+msgstr "Financiación (1h)"
+
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
 
@@ -1108,6 +1111,9 @@ msgstr "La publicación ha sido eliminada"
 
 msgid "You are all caught up."
 msgstr "Estás al día."
+
+msgid "Open Interest"
+msgstr "Interés Abierto"
 
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"

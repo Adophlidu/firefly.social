@@ -2,6 +2,7 @@
 
 import { ArticleClientCard } from '@dimensiondev/ui/ArticleClientCard';
 import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
+import { PerpsCard } from '@dimensiondev/ui/PerpsCard';
 import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
 import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
@@ -15,6 +16,7 @@ import { useLingui } from '@lingui/react/macro';
 import { createContext, memo, type ReactNode, useContext } from 'react';
 
 import { parseArticleCardPayload } from '#/articleCardData.js';
+import { parsePerpsCardPayload } from '#/perpsCardData.js';
 import { parsePredictionEventPayload } from '#/predictionEventData.js';
 import { parsePredictionTraderPayload } from '#/predictionTraderData.js';
 import { parsePriceChartPayload } from '#/priceChartSeries.js';
@@ -72,6 +74,12 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
         const target = parseTokenCardPayload(payload);
         if (!target) return null;
         return <TokenCard target={target} />;
+    }
+
+    if (name === '@firefly/perps-card') {
+        const target = parsePerpsCardPayload(payload);
+        if (!target) return null;
+        return <PerpsCard target={target} />;
     }
 
     if (name === '@firefly/prediction-event') {

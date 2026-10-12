@@ -91,6 +91,14 @@ describe('parseFireflyUiComment', () => {
         ).toBeNull();
     });
 
+    it('parses a perps-card payload', () => {
+        expect(parseFireflyUiComment(comment('@firefly/perps-card', '{"coin":"xyz:TSLA"}'))).toEqual({
+            name: '@firefly/perps-card',
+            payload: { coin: 'xyz:TSLA' },
+        });
+        expect(parseFireflyUiComment(comment('@firefly/perps-card', '{"coin":"BTC","price":1}'))).toBeNull();
+    });
+
     it('parses a prediction-event payload', () => {
         expect(
             parseFireflyUiComment(

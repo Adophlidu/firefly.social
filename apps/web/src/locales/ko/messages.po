@@ -1142,6 +1142,9 @@ msgstr "이 게시물은 보호되어 있습니다"
 msgid "The author is muted by you."
 msgstr "이 작성자를 숨겼습니다."
 
+msgid "Give me an overview of this market"
+msgstr "이 마켓의 개요를 알려 주세요"
+
 msgid "Bookmarks"
 msgstr "북마크"
 
@@ -2816,6 +2819,9 @@ msgstr "결산"
 
 msgid "Show more"
 msgstr "더 보기"
+
+msgid "Funding (1h)"
+msgstr "펀딩 비율 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "유동성이 부족합니다."
@@ -5636,6 +5642,9 @@ msgstr "모든 요구 사항 지우기"
 msgid "please <0>change</0> to another wallet."
 msgstr "다른 지갑으로 <0>전환</0>해 주세요."
 
+msgid "What do funding and open interest say?"
+msgstr "펀딩 비율과 미결제약정은 무엇을 말해 주나요?"
+
 msgid "Claim Requirements"
 msgstr "수령 조건"
 
@@ -7347,6 +7356,9 @@ msgstr "마켓 검색"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "잔액: {0} {1}"
+
+msgid "Are traders leaning long or short?"
+msgstr "트레이더들은 롱과 숏 중 어느 쪽으로 기울어 있나요?"
 
 msgid "How have they been trading lately?"
 msgstr "최근 거래 현황은 어떤가요?"

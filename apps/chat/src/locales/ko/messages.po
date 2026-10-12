@@ -616,6 +616,9 @@ msgstr "최근 공격을 받은 BSC 프로토콜."
 msgid "Preview sticker"
 msgstr "스티커 미리보기"
 
+msgid "Funding (1h)"
+msgstr "펀딩 비율 (1h)"
+
 msgid "Sign Typed Data"
 msgstr "타입 데이터 서명"
 
@@ -1128,6 +1131,9 @@ msgstr "게시물이 삭제되었습니다"
 
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
+
+msgid "Open Interest"
+msgstr "미결제약정"
 
 msgid "Making 1 trade lookup"
 msgstr "거래 조회 1회 진행 중"

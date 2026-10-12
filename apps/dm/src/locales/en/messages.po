@@ -606,6 +606,9 @@ msgstr "Preview sticker"
 msgid "Failed to upload video. Please try again."
 msgstr "Failed to upload video. Please try again."
 
+msgid "Funding (1h)"
+msgstr "Funding (1h)"
+
 msgid "Sign Typed Data"
 msgstr "Sign Typed Data"
 
@@ -1108,6 +1111,9 @@ msgstr "Post has been deleted"
 
 msgid "You are all caught up."
 msgstr "You are all caught up."
+
+msgid "Open Interest"
+msgstr "Open Interest"
 
 msgid "Making 1 trade lookup"
 msgstr "Making 1 trade lookup"

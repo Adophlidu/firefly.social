@@ -25,7 +25,8 @@ type AskChatKind =
     | 'wallet'
     | 'predictionEvent'
     | 'predictionTrader'
-    | 'article';
+    | 'article'
+    | 'perps';
 
 interface AskChatButtonProps {
     kind: AskChatKind;
@@ -71,6 +72,11 @@ export const AskChatButton = memo(function AskChatButton({
             t`What are their open positions?`,
         ],
         article: [t`Summarize this article`, t`What are the key takeaways?`, t`Assess the claims and risks`],
+        perps: [
+            t`Give me an overview of this market`,
+            t`What do funding and open interest say?`,
+            t`Are traders leaning long or short?`,
+        ],
     };
 
     const ask = (prompt: string | undefined, preset: string) => {

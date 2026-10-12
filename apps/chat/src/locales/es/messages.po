@@ -619,6 +619,9 @@ msgstr "Protocolos en BSC que sufrieron exploits recientemente."
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
 
+msgid "Funding (1h)"
+msgstr "Financiación (1h)"
+
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
 
@@ -1139,6 +1142,9 @@ msgstr "La publicación ha sido eliminada"
 
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
+
+msgid "Open Interest"
+msgstr "Interés Abierto"
 
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"

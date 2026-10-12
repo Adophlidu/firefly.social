@@ -111,6 +111,7 @@ describe('isUserClientTool', () => {
     it('allows entity cards only', () => {
         expect(isUserClientTool('@firefly/social-post')).toBe(true);
         expect(isUserClientTool('@firefly/token-card')).toBe(true);
+        expect(isUserClientTool('@firefly/perps-card')).toBe(true);
         expect(isUserClientTool('@firefly/sandbox-preview')).toBe(false);
         expect(isUserClientTool('@firefly/price-chart')).toBe(false);
     });
@@ -144,5 +145,6 @@ describe('clientToolLabel', () => {
         expect(clientToolLabel({ name: '@firefly/token-card', payload: { coingecko_id: 'ethereum' } })).toBe(
             'ethereum',
         );
+        expect(clientToolLabel({ name: '@firefly/perps-card', payload: { coin: 'BTC' } })).toBe('BTC');
     });
 });

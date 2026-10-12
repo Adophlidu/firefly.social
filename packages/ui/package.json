@@ -92,6 +92,14 @@
             "types": "./src/markdownLinkView.ts",
             "import": "./src/markdownLinkView.ts"
         },
+        "./perpsCardData": {
+            "types": "./src/perpsCardData.ts",
+            "import": "./src/perpsCardData.ts"
+        },
+        "./perpsCardFetch": {
+            "types": "./src/perpsCardFetch.ts",
+            "import": "./src/perpsCardFetch.ts"
+        },
         "./predictionEventData": {
             "types": "./src/predictionEventData.ts",
             "import": "./src/predictionEventData.ts"

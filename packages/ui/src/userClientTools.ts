@@ -16,6 +16,7 @@ export const USER_CLIENT_TOOLS: ReadonlySet<string> = new Set([
     '@firefly/prediction-trader',
     '@firefly/article-card',
     '@firefly/wallet-card',
+    '@firefly/perps-card',
 ]);
 
 export function isUserClientTool(name: string): boolean {
@@ -124,6 +125,7 @@ export function clientToolLabel({ name, payload }: ClientToolInvocation): string
     if (name === '@firefly/channel-card') return stringField(payload, 'name') ?? 'Channel';
     return (
         stringField(payload, 'symbol') ??
+        stringField(payload, 'coin') ??
         stringField(payload, 'coingecko_id') ??
         stringField(payload, 'id') ??
         stringField(payload, 'address') ??

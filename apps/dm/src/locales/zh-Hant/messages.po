@@ -604,6 +604,9 @@ msgstr "預覽貼紙"
 msgid "Failed to upload video. Please try again."
 msgstr "影片上傳失敗，請重試。"
 
+msgid "Funding (1h)"
+msgstr "資金費率 (1h)"
+
 msgid "Sign Typed Data"
 msgstr "簽署類型化資料"
 
@@ -1098,6 +1101,9 @@ msgstr "貼文已刪除"
 
 msgid "You are all caught up."
 msgstr "你已讀完所有訊息。"
+
+msgid "Open Interest"
+msgstr "未平倉總量"
 
 msgid "Making 1 trade lookup"
 msgstr "正在查詢 1 次交易資料"

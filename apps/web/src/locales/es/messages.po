@@ -1150,6 +1150,9 @@ msgstr "Estas publicaciones están protegidas"
 msgid "The author is muted by you."
 msgstr "El autor está silenciado por ti."
 
+msgid "Give me an overview of this market"
+msgstr "Dame un resumen de este mercado"
+
 msgid "Bookmarks"
 msgstr "Marcadores"
 
@@ -2831,6 +2834,9 @@ msgstr "Resolución"
 
 msgid "Show more"
 msgstr "Mostrar más"
+
+msgid "Funding (1h)"
+msgstr "Financiación (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "Liquidez insuficiente."
@@ -5672,6 +5678,9 @@ msgstr "Borrar todos los requisitos"
 msgid "please <0>change</0> to another wallet."
 msgstr "por favor <0>cambie</0> a otra billetera."
 
+msgid "What do funding and open interest say?"
+msgstr "¿Qué indican la financiación y el interés abierto?"
+
 msgid "Claim Requirements"
 msgstr "Requisitos de reclamación"
 
@@ -7388,6 +7397,9 @@ msgstr "Buscar mercados"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "Saldo: {0} {1}"
+
+msgid "Are traders leaning long or short?"
+msgstr "¿Los traders se inclinan por largos o cortos?"
 
 msgid "How have they been trading lately?"
 msgstr "¿Cómo ha estado operando últimamente?"

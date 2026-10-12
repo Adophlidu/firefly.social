@@ -604,6 +604,9 @@ msgstr "스티커 미리보기"
 msgid "Failed to upload video. Please try again."
 msgstr "동영상 업로드에 실패했습니다. 다시 시도해 주세요."
 
+msgid "Funding (1h)"
+msgstr "펀딩 비율 (1h)"
+
 msgid "Sign Typed Data"
 msgstr "타입 데이터 서명"
 
@@ -1098,6 +1101,9 @@ msgstr "게시물이 삭제되었습니다"
 
 msgid "You are all caught up."
 msgstr "모든 메시지를 확인했습니다."
+
+msgid "Open Interest"
+msgstr "미결제약정"
 
 msgid "Making 1 trade lookup"
 msgstr "거래 조회 1회 진행 중"

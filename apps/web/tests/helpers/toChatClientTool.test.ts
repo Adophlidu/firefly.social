@@ -9,6 +9,7 @@ import {
     canAskChatAboutPost,
     canAskChatAboutProfile,
     channelToChatClientTool,
+    perpsToChatClientTool,
     postToChatClientTool,
     predictionEventToChatClientTool,
     predictionTraderToChatClientTool,
@@ -213,5 +214,15 @@ describe('articleToChatClientTool', () => {
         const tool = articleToChatClientTool('2a43a7493c5419a8e52524e7a9d6dbfe');
         expect(tool).toEqual({ name: '@firefly/article-card', payload: { id: '2a43a7493c5419a8e52524e7a9d6dbfe' } });
         expect(toUserClientToolInvocation(tool)).toEqual(tool);
+    });
+});
+
+describe('perpsToChatClientTool', () => {
+    it('carries the raw Hyperliquid market name', () => {
+        for (const coin of ['BTC', 'xyz:TSLA']) {
+            const tool = perpsToChatClientTool(coin);
+            expect(tool).toEqual({ name: '@firefly/perps-card', payload: { coin } });
+            expect(toUserClientToolInvocation(tool)).toEqual(tool);
+        }
     });
 });

@@ -1,0 +1,35 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/perps-card",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["perps_markets_lookup"],
+    "description": "Render a compact Hyperliquid perpetuals market card (coin icon, market name, max leverage, mark price, 24h change, funding rate, open interest, 24h volume) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Hyperliquid's public info API; the payload carries only identity. coin is the raw Hyperliquid market name: BTC, ETH, kPEPE, or a builder-deployed market with its dex prefix such as xyz:TSLA. Never add a -USDC suffix. Copy coin from the perps lookup tool; do not guess a market name.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/perps-card/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["coin"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "coin": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^(?:[a-z][a-z0-9]*:)?[A-Za-z0-9]{1,32}$",
+                "description": "Raw Hyperliquid perps market name (BTC, ETH, kPEPE, xyz:TSLA). Same value as /perpetuals/:coin. No -USDC suffix."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "perps_markets_lookup toolCallId this market came from."
+            }
+        }
+    }
+}

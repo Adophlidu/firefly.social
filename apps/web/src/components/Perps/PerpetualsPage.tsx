@@ -22,6 +22,7 @@ import { useSearchParams } from 'next/navigation.js';
 import { useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
+import { AskChatButton } from '#/components/AskChatButton.js';
 import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { createPerpsOrderBookIntent } from '#/components/Perps/orderBookIntent.js';
 import { PerpsAccountHeader } from '#/components/Perps/PerpsAccountHeader.js';
@@ -42,6 +43,7 @@ import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { perpsToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
@@ -386,6 +388,12 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     <h1 className={classNames(styles.pageTitle, 'font-bold')}>
                         <Trans>Perpetuals</Trans>
                     </h1>
+                    <AskChatButton
+                        kind="perps"
+                        getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
+                        className="mr-auto"
+                        buttonClassName="size-auto"
+                    />
                     <PerpsAccountHeader
                         address={accountAddress}
                         onIntent={(intent) => void handleWalletIntent(intent)}

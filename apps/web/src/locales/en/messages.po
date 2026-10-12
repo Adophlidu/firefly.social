@@ -1149,6 +1149,9 @@ msgstr "These posts are protected"
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
 
+msgid "Give me an overview of this market"
+msgstr "Give me an overview of this market"
+
 msgid "Bookmarks"
 msgstr "Bookmarks"
 
@@ -2830,6 +2833,9 @@ msgstr "Resolution"
 
 msgid "Show more"
 msgstr "Show more"
+
+msgid "Funding (1h)"
+msgstr "Funding (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "Insufficient liquidity."
@@ -5671,6 +5677,9 @@ msgstr "Clear all requirements"
 msgid "please <0>change</0> to another wallet."
 msgstr "please <0>change</0> to another wallet."
 
+msgid "What do funding and open interest say?"
+msgstr "What do funding and open interest say?"
+
 msgid "Claim Requirements"
 msgstr "Claim Requirements"
 
@@ -7387,6 +7396,9 @@ msgstr "Search markets"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "Balance: {0} {1}"
+
+msgid "Are traders leaning long or short?"
+msgstr "Are traders leaning long or short?"
 
 msgid "How have they been trading lately?"
 msgstr "How have they been trading lately?"
