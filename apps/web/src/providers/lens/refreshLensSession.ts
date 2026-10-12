@@ -3,17 +3,35 @@ import { Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { delay } from '@dimensiondev/utils/delay';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { InvariantError } from '@lens-protocol/client';
-import { refresh } from '@lens-protocol/client/actions';
 
 import { SessionExpiredError } from '#/constants/error.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
 import { autoLoginWithPrivy } from '#/providers/lens/autoLoginWithPrivy.js';
-import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 import { LensSession } from '#/providers/lens/Session.js';
 
 const MAX_RETRIES = 5;
+
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts#L161-L169
+const LENS_REFRESH_MUTATION = `
+    mutation FireflyLensRefresh($request: RefreshRequest!) {
+        value: refresh(request: $request) {
+            __typename
+            ... on AuthenticationTokens {
+                accessToken
+                refreshToken
+                idToken
+            }
+            ... on ForbiddenError {
+                reason
+            }
+        }
+    }
+`;
+
+type LensRefreshResult =
+    | { __typename: 'AuthenticationTokens'; accessToken: string; refreshToken: string; idToken: string }
+    | { __typename: 'ForbiddenError'; reason: string };
 
 export async function refreshLensSession(oldSession: LensSession): Promise<LensSession> {
     if (!oldSession.refreshToken || oldSession.refreshToken === FAKE_REFRESH_TOKEN) {
@@ -21,15 +39,19 @@ export async function refreshLensSession(oldSession: LensSession): Promise<LensS
     }
 
     try {
-        const client = createLensPublicClient();
         for (let attempt = 0; attempt < MAX_RETRIES; attempt += 1) {
-            const response = await ensureLensResult(
-                refresh(client, {
-                    refreshToken: oldSession.refreshToken,
-                }),
+            const { value: response } = await queryLensGraphQL<
+                { value: LensRefreshResult },
+                { request: { refreshToken: string } }
+            >(
+                'FireflyLensRefresh',
+                LENS_REFRESH_MUTATION,
+                { request: { refreshToken: oldSession.refreshToken } },
+                undefined,
+                { withSession: false },
             );
             if (response.__typename === 'ForbiddenError') {
-                throw new SessionExpiredError(Source.Lens, 'ForbiddenError');
+                throw new SessionExpiredError(Source.Lens, response.reason || 'ForbiddenError');
             }
             if (response.__typename === 'AuthenticationTokens') {
                 const { accessToken, refreshToken, idToken } = response;
@@ -59,7 +81,7 @@ export async function refreshLensSession(oldSession: LensSession): Promise<LensS
     } catch (error) {
         if (
             error instanceof SessionExpiredError ||
-            (error instanceof InvariantError &&
+            (error instanceof Error &&
                 (error.message.includes('Invalid JWT format') || error.message.includes('ExpiredSignature')))
         ) {
             // try re-login with privy wallet
@@ -75,7 +97,7 @@ export async function refreshLensSession(oldSession: LensSession): Promise<LensS
             const message =
                 error instanceof SessionExpiredError
                     ? error.message
-                    : error instanceof InvariantError
+                    : error instanceof Error
                       ? error.message
                       : 'Unable to refresh or re-login to Lens session';
             throw new SessionExpiredError(Source.Lens, message);

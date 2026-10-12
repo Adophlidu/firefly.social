@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    actLensPostDirect,
     commentLensPostDirect,
     deleteLensPostDirect,
     publishLensPostDirect,
@@ -49,6 +50,23 @@ afterEach(() => {
 });
 
 describe('lensPostActionApi', () => {
+    it('executes a simple collect action directly and waits for the transaction', async () => {
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token', profileId: '0xauthor' });
+        mocks.fetchJson
+            .mockResolvedValueOnce({ data: { value: { __typename: 'ExecutePostActionResponse', hash: '0xaction' } } })
+            .mockResolvedValueOnce({ data: { value: { __typename: 'FinishedTransactionStatus' } } });
+
+        await expect(actLensPostDirect('post-1')).resolves.toBeUndefined();
+
+        expect(getRequests().map(({ body }) => [body.operationName, body.variables])).toEqual([
+            [
+                'FireflyLensExecutePostAction',
+                { request: { post: 'post-1', action: { simpleCollect: { selected: true } } } },
+            ],
+            ['FireflyLensTransactionStatus', { request: { txHash: '0xaction' } }],
+        ]);
+    });
+
     it('publishes directly and resolves the created post id from its transaction', async () => {
         mocks.getSessionFromStorage.mockReturnValue({ token: 'lens-access-token', profileId: '0xauthor' });
         mockCreatedPost('post-1');

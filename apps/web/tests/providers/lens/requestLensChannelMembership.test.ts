@@ -4,9 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
 const mocks = vi.hoisted(() => ({
-    requestGroupMembership: vi.fn(),
-    ensureLensResult: vi.fn(),
-    handleOperationWithLensChain: vi.fn(),
+    requestLensGroupMembershipDirect: vi.fn(),
     joinChannel: vi.fn(),
     leaveChannel: vi.fn(),
     markJoined: vi.fn(),
@@ -16,8 +14,8 @@ const mocks = vi.hoisted(() => ({
     invalidateQueries: vi.fn(),
 }));
 
-vi.mock('@lens-protocol/client/actions', () => ({
-    requestGroupMembership: mocks.requestGroupMembership,
+vi.mock('#/providers/lens/lensGroupActionApi.js', () => ({
+    requestLensGroupMembershipDirect: mocks.requestLensGroupMembershipDirect,
 }));
 vi.mock('#/configs/queryClient.js', () => ({
     queryClient: {
@@ -28,15 +26,6 @@ vi.mock('#/configs/queryClient.js', () => ({
 }));
 vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
     resolveSocialMediaProvider: () => ({ joinChannel: mocks.joinChannel, leaveChannel: mocks.leaveChannel }),
-}));
-vi.mock('#/providers/lens/ensureLensResult.js', () => ({
-    ensureLensResult: mocks.ensureLensResult,
-}));
-vi.mock('#/providers/lens/handleOperationWithLensChain.js', () => ({
-    handleOperationWithLensChain: mocks.handleOperationWithLensChain,
-}));
-vi.mock('#/providers/lens/LensSessionClientHolder.js', () => ({
-    lensSessionClientHolder: { sessionClient: 'session-client' },
 }));
 vi.mock('#/store/useJoinedChannelStore.js', () => ({
     useJoinedChannelStore: { getState: () => ({ markJoined: mocks.markJoined, markLeft: mocks.markLeft }) },
@@ -63,9 +52,7 @@ function channel(membershipStatus: Channel['membershipStatus']): Channel {
 
 beforeEach(() => {
     vi.clearAllMocks();
-    mocks.requestGroupMembership.mockReturnValue('request-result');
-    mocks.ensureLensResult.mockResolvedValue('operation');
-    mocks.handleOperationWithLensChain.mockResolvedValue(undefined);
+    mocks.requestLensGroupMembershipDirect.mockResolvedValue(undefined);
     mocks.joinChannel.mockResolvedValue(true);
     mocks.leaveChannel.mockResolvedValue(true);
     mocks.invalidateQueries.mockResolvedValue(undefined);
@@ -77,8 +64,7 @@ describe('joinOrRequestLensChannel', () => {
 
         await expect(joinOrRequestLensChannel(club, PROFILE_ID)).resolves.toBe('pending');
 
-        expect(mocks.requestGroupMembership).toHaveBeenCalledWith('session-client', { group: club.id });
-        expect(mocks.handleOperationWithLensChain).toHaveBeenCalledWith('operation');
+        expect(mocks.requestLensGroupMembershipDirect).toHaveBeenCalledWith(club.id);
         expect(mocks.joinChannel).not.toHaveBeenCalled();
         expect(mocks.markJoined).not.toHaveBeenCalled();
         expect(mocks.setQueryData).toHaveBeenCalledWith(
@@ -95,7 +81,7 @@ describe('joinOrRequestLensChannel', () => {
 
     it('re-requests approval after a rejection', async () => {
         await expect(joinOrRequestLensChannel(channel('pendingRequestRejected'), PROFILE_ID)).resolves.toBe('pending');
-        expect(mocks.requestGroupMembership).toHaveBeenCalledOnce();
+        expect(mocks.requestLensGroupMembershipDirect).toHaveBeenCalledOnce();
         expect(mocks.joinChannel).not.toHaveBeenCalled();
     });
 
@@ -105,7 +91,7 @@ describe('joinOrRequestLensChannel', () => {
         await expect(joinOrRequestLensChannel(club, PROFILE_ID)).resolves.toBe('joined');
 
         expect(mocks.joinChannel).toHaveBeenCalledWith(club);
-        expect(mocks.requestGroupMembership).not.toHaveBeenCalled();
+        expect(mocks.requestLensGroupMembershipDirect).not.toHaveBeenCalled();
         expect(mocks.markJoined).toHaveBeenCalledWith(PROFILE_ID, club.id);
         expect(mocks.invalidateQueries).toHaveBeenCalledWith({
             queryKey: ['channel', Source.Lens, club.id],
@@ -117,7 +103,7 @@ describe('joinOrRequestLensChannel', () => {
     });
 
     it('does not update caches when an approval request fails', async () => {
-        mocks.ensureLensResult.mockRejectedValue(new Error('request failed'));
+        mocks.requestLensGroupMembershipDirect.mockRejectedValue(new Error('request failed'));
 
         await expect(joinOrRequestLensChannel(channel('requestToJoin'), PROFILE_ID)).rejects.toThrow('request failed');
 

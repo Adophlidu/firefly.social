@@ -7,12 +7,10 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
 import type { PostActionExecuted } from '@lens-protocol/client';
-import { fetchNotifications } from '@lens-protocol/client/actions';
 import { compact, first, flatMap } from 'lodash-es';
 
 import { uniqProfiles } from '#/helpers/uniqProfiles.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { filterNotifications } from '#/providers/lens/filterNotifications.js';
 import { formatLensPostV3, formatLensQuoteOrCommentV3 } from '#/providers/lens/formatLensPost.js';
 import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
@@ -29,21 +27,21 @@ import {
     isReactionNotification,
     isRepostNotification,
 } from '#/providers/lens/isNotification.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { fetchLensNotifications } from '#/providers/lens/lensNotificationApi.js';
 import { type Notification, ReactionType } from '#/providers/types/SocialMedia.js';
 
 export async function getLensNotifications(
     highSignalFilter?: boolean,
     indicator?: PageIndicator,
 ): Promise<Pageable<Notification, PageIndicator>> {
-    const result = await ensureLensResult(
-        fetchNotifications(lensSessionClientHolder.sessionClient, {
-            cursor: ensureCursor(indicator),
-            filter: {
-                includeLowScore: !highSignalFilter,
-            },
-        }),
-    );
+    const result = await fetchLensNotifications({
+        cursor: ensureCursor(indicator),
+        orderBy: 'DEFAULT',
+        filter: {
+            includeLowScore: !highSignalFilter,
+            timeBasedAggregation: false,
+        },
+    });
 
     const data = filterNotifications(result.items).map<Notification | null>((item) => {
         if (isRepostNotification(item)) {
@@ -156,7 +154,6 @@ export async function getLensNotifications(
         }
 
         if (isPostActionExecutedNotification(item)) {
-            // The future-proof union member carries no fields; keep the concrete executions.
             const executions = item.actions.filter(
                 (action): action is Exclude<PostActionExecuted, { __typename: symbol }> =>
                     typeof action.__typename === 'string',

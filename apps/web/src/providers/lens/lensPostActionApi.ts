@@ -5,6 +5,24 @@ import { retry } from '@dimensiondev/utils/retry';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import type { LensPostRules } from '#/providers/lens/formatLensPostRules.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
+import {
+    completeLensTransaction,
+    LENS_TRANSACTION_RESULT_FIELDS,
+    type LensTransactionOperation,
+} from '#/providers/lens/lensTransactionApi.js';
+
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/actions.ts#L171-L179
+const LENS_EXECUTE_POST_ACTION_MUTATION = `
+    mutation FireflyLensExecutePostAction($request: ExecutePostActionRequest!) {
+        value: executePostAction(request: $request) {
+            __typename
+            ... on ExecutePostActionResponse {
+                hash
+            }
+${LENS_TRANSACTION_RESULT_FIELDS}
+        }
+    }
+`;
 
 const LENS_POST_MUTATION = `
     mutation FireflyLensCreatePost($request: CreatePostRequest!) {
@@ -135,6 +153,11 @@ interface ReportLensPostRequest {
     reason: 'SCAM';
 }
 
+interface ExecutePostActionRequest {
+    post: string;
+    action: { simpleCollect: { selected: true } };
+}
+
 function getLensOperationHash(result: LensPostResult, successType: string) {
     if (result.__typename === successType && result.hash) return result.hash;
     throw new Error(result.reason || `Lens ${result.__typename} operation failed`);
@@ -176,6 +199,20 @@ export function publishLensPostDirect(contentUri: string, rules?: LensPostRules,
         },
         signal,
     );
+}
+
+export async function actLensPostDirect(postId: string, signal?: AbortSignal) {
+    const { value } = await queryLensGraphQL<
+        { value: LensTransactionOperation | null },
+        { request: ExecutePostActionRequest }
+    >(
+        'FireflyLensExecutePostAction',
+        LENS_EXECUTE_POST_ACTION_MUTATION,
+        { request: { post: postId, action: { simpleCollect: { selected: true } } } },
+        signal,
+    );
+    if (!value) throw new Error('Lens execute post action returned no operation result');
+    await completeLensTransaction(value, signal);
 }
 
 export async function commentLensPostDirect(postId: string, contentUri: string, feed?: string, signal?: AbortSignal) {

@@ -115,6 +115,10 @@ describe('lensProfileActionApi', () => {
             ['FireflyLensBlockAccount', { request: { account: '0x1234' } }],
             ['FireflyLensUnblockAccount', { request: { account: '0x1234' } }],
         ]);
+        expect(getRequests().map(({ body }) => body.query)).toEqual([
+            expect.stringContaining('mutation FireflyLensBlockAccount($request: BlockRequest!)'),
+            expect.stringContaining('mutation FireflyLensUnblockAccount($request: UnblockRequest!)'),
+        ]);
     });
 
     it('preserves idempotent block and unblock behavior', async () => {

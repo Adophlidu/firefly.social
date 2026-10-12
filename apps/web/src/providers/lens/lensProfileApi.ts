@@ -185,12 +185,13 @@ const LENS_ACCOUNT_WITH_STATS_QUERY = `
     ${LENS_PROFILE_FRAGMENT}
 `;
 
-export function fetchLensAccount(request: AccountRequest, signal?: AbortSignal) {
+export function fetchLensAccount(request: AccountRequest, signal?: AbortSignal, accessToken?: string) {
     return queryLensGraphQL<{ account: Account | null }, { request: AccountRequest; proGroupId: string }>(
         'FireflyLensAccount',
         LENS_ACCOUNT_QUERY,
         { request, proGroupId: LENS_PRO_GROUP_ID },
         signal,
+        accessToken ? { accessToken } : undefined,
     ).then(({ account }) => account);
 }
 

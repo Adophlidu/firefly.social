@@ -63,10 +63,12 @@ export async function queryLensGraphQL<TData, TVariables>(
     query: string,
     variables: TVariables,
     signal?: AbortSignal,
-    options?: { withSession?: boolean },
+    options?: { withSession?: boolean; accessToken?: string },
 ): Promise<TData> {
-    const session = options?.withSession === false ? undefined : getSessionFromStorage(SessionType.Lens);
-    let response = await executeLensGraphQL<TData, TVariables>(operationName, query, variables, session?.token, signal);
+    const session =
+        options?.withSession === false || options?.accessToken ? undefined : getSessionFromStorage(SessionType.Lens);
+    const accessToken = options?.accessToken ?? session?.token;
+    let response = await executeLensGraphQL<TData, TVariables>(operationName, query, variables, accessToken, signal);
 
     if (session && hasAuthenticationError(response)) {
         const refreshed = await refreshLensAccessToken();

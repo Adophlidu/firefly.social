@@ -79,7 +79,7 @@ const LENS_BLOCK_ACCOUNT_MUTATION = `
 `;
 
 const LENS_UNBLOCK_ACCOUNT_MUTATION = `
-    mutation FireflyLensUnblockAccount($request: BlockRequest!) {
+    mutation FireflyLensUnblockAccount($request: UnblockRequest!) {
         value: unblock(request: $request) {
             __typename
             ... on AccountUnblockedResponse {

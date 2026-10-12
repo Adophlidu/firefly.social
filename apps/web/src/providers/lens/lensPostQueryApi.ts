@@ -12,6 +12,7 @@ import type {
 } from '#/providers/lens/lensEnums.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/fragments/post.ts#L652-L664
 const LENS_ANY_POST_FRAGMENT = String.raw`
     fragment FireflyLensAnyPost on AnyPost {
         ... on Post {
@@ -38,7 +39,10 @@ const LENS_ANY_POST_FRAGMENT = String.raw`
     }
 `;
 
-const POST_FRAGMENTS = String.raw`
+// Lens SDK refs:
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/fragments/post.ts#L572-L664
+// https://github.com/lens-protocol/lens-sdk/tree/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/fragments
+export const POST_FRAGMENTS = String.raw`
     fragment FireflyLensPost on Post {
         __typename
         id
@@ -464,6 +468,11 @@ const POST_FRAGMENTS = String.raw`
     }
 `;
 
+const POST_FRAGMENT_START = '    fragment FireflyLensPost on Post {';
+
+export const POST_NOTIFICATION_FRAGMENTS = POST_FRAGMENTS.slice(POST_FRAGMENTS.indexOf(POST_FRAGMENT_START));
+
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/post.ts#L82-L90
 const LENS_POST_QUERY = `
     query FireflyLensPost($request: PostRequest!, $proGroupId: String!) {
         value: post(request: $request) {
@@ -474,6 +483,7 @@ const LENS_POST_QUERY = `
     ${LENS_ANY_POST_FRAGMENT}
 `;
 
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/post.ts#L92-L105
 const LENS_POSTS_QUERY = `
     query FireflyLensPosts($request: PostsRequest!, $proGroupId: String!) {
         posts(request: $request) {
@@ -489,6 +499,7 @@ const LENS_POSTS_QUERY = `
     ${LENS_ANY_POST_FRAGMENT}
 `;
 
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/post.ts#L202-L215
 const LENS_POST_REFERENCES_QUERY = `
     query FireflyLensPostReferences($request: PostReferencesRequest!, $proGroupId: String!) {
         postReferences(request: $request) {
@@ -504,6 +515,7 @@ const LENS_POST_REFERENCES_QUERY = `
     ${LENS_ANY_POST_FRAGMENT}
 `;
 
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/post.ts#L187-L200
 const LENS_POST_BOOKMARKS_QUERY = `
     query FireflyLensPostBookmarks($request: PostBookmarksRequest!, $proGroupId: String!) {
         postBookmarks(request: $request) {
@@ -519,6 +531,7 @@ const LENS_POST_BOOKMARKS_QUERY = `
     ${LENS_ANY_POST_FRAGMENT}
 `;
 
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/timeline.ts#L39-L52
 const LENS_TIMELINE_QUERY = `
     query FireflyLensTimeline($request: TimelineRequest!, $proGroupId: String!) {
         value: timeline(request: $request) {
