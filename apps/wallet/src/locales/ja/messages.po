@@ -1035,9 +1035,6 @@ msgstr "エラーが発生しました。"
 msgid "Your funds are on the way..."
 msgstr "資金が送金中です..."
 
-msgid "Transfer from Tokens"
-msgstr "トークン口座から移す"
-
 msgid "Deposit"
 msgstr "入金"
 
@@ -1162,9 +1159,6 @@ msgstr "アドレスが見つかりませんでした。"
 msgid "Deposit address"
 msgstr "入金アドレス"
 
-msgid "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
-msgstr "パープスへの外部入金はまだ利用できません。代わりにトークン口座から移してください。Arbitrum 上の USDC として届きます。"
-
 msgid "Amount({coinDisplayName})"
 msgstr "数量({coinDisplayName})"
 
@@ -1264,9 +1258,6 @@ msgstr "すべての賞金を受け取る"
 
 msgid "Unlimited"
 msgstr "無制限"
-
-msgid "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
-msgstr "最低入金 ${MIN_PERPS_DEPOSIT_USD} USDC"
 
 msgid "Send from any wallet or exchange"
 msgstr "任意のウォレットや取引所から送信"
@@ -1597,6 +1588,9 @@ msgstr "価格インパクト"
 
 msgid "No history yet"
 msgstr "履歴はまだありません"
+
+msgid "Couldn't load the deposit address."
+msgstr "入金アドレスを読み込めませんでした。"
 
 msgid "Market Closed"
 msgstr "市場は閉場しています"

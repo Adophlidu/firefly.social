@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveDepositEntryTarget, resolveTokensCryptoTarget } from '#/helpers/deposit/depositEntry.js';
+import {
+    PERPS_DEPOSIT_TRANSFER_SEARCH,
+    resolveDepositEntryTarget,
+    resolveTokensCryptoTarget,
+} from '#/helpers/deposit/depositEntry.js';
 
 describe('resolveDepositEntryTarget', () => {
     it('tokens always starts at Select Method, even with a remembered network', () => {
@@ -8,21 +12,28 @@ describe('resolveDepositEntryTarget', () => {
         expect(resolveDepositEntryTarget('tokens', { chainId: 137 })).toEqual({ to: '/deposit/method' });
     });
 
-    it('whitelisted accounts reuse a remembered token+network straight to the QR', () => {
+    it('perps lands on the Tokens → Perps transfer, remembered pick or not (FW-8271)', () => {
+        expect(resolveDepositEntryTarget('perps', null)).toEqual({
+            to: '/transfer',
+            search: PERPS_DEPOSIT_TRANSFER_SEARCH,
+        });
+        expect(resolveDepositEntryTarget('perps', { chainId: 42161 })).toEqual({
+            to: '/transfer',
+            search: PERPS_DEPOSIT_TRANSFER_SEARCH,
+        });
+        expect(PERPS_DEPOSIT_TRANSFER_SEARCH).toEqual({ from: 'tokens', to: 'perps' });
+    });
+
+    it('predictions reuses a remembered token+network straight to the QR', () => {
         expect(resolveDepositEntryTarget('predictions', { chainId: 137, tokenAddress: '0xUSDC' })).toEqual({
             to: '/deposit/qr',
             chainId: 137,
             tokenAddress: '0xUSDC',
         });
-        expect(resolveDepositEntryTarget('perps', { chainId: 42161 })).toEqual({
-            to: '/deposit/qr',
-            chainId: 42161,
-        });
     });
 
-    it('whitelisted accounts without a memory start at Select Token', () => {
+    it('predictions without a memory starts at Select Token', () => {
         expect(resolveDepositEntryTarget('predictions', null)).toEqual({ to: '/deposit/token' });
-        expect(resolveDepositEntryTarget('perps', null)).toEqual({ to: '/deposit/token' });
     });
 });
 

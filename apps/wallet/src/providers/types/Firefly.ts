@@ -156,6 +156,7 @@ export type PolymarketUpgradeResponse = Response<{
 
 export enum ErrorCode {
     InvalidPolymarketAccount = 2600,
+    PolymarketAccountNotFound = 2606,
 }
 
 export interface PolymarketProfilePnL {
@@ -810,7 +811,7 @@ interface UserDisplayInfo {
 }
 // #region Perps withdraw (Relay) — FW-8185
 
-/** Body of `POST /perps/v1/perps/withdraw/quote` and `/submit`. */
+/** Body of `POST /v1/perps/withdraw/quote` and `/submit`. */
 export interface PerpsWithdrawRequest {
     /** Relay destination chain id (the EVM chain id, or 101 for Solana). */
     destinationChainId: string;
@@ -840,7 +841,7 @@ export interface PerpsWithdrawQuote {
 }
 
 export interface PerpsWithdrawExecuteResult {
-    /** Poll `GET /perps/v1/perps/withdraw/status` with this id. */
+    /** Poll `GET /v1/perps/withdraw/status` with this id. */
     requestId: string;
     /** Privy wallet that initiated the withdrawal. */
     address: string;

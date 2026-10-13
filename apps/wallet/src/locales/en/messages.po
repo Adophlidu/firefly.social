@@ -1036,9 +1036,6 @@ msgstr "Something went wrong."
 msgid "Your funds are on the way..."
 msgstr "Your funds are on the way..."
 
-msgid "Transfer from Tokens"
-msgstr "Transfer from Tokens"
-
 msgid "Deposit"
 msgstr "Deposit"
 
@@ -1163,9 +1160,6 @@ msgstr "The address could not be found."
 msgid "Deposit address"
 msgstr "Deposit address"
 
-msgid "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
-msgstr "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
-
 msgid "Amount({coinDisplayName})"
 msgstr "Amount({coinDisplayName})"
 
@@ -1265,9 +1259,6 @@ msgstr "Claim all the winnings"
 
 msgid "Unlimited"
 msgstr "Unlimited"
-
-msgid "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
-msgstr "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
 
 msgid "Send from any wallet or exchange"
 msgstr "Send from any wallet or exchange"
@@ -1598,6 +1589,9 @@ msgstr "Price Impact"
 
 msgid "No history yet"
 msgstr "No history yet"
+
+msgid "Couldn't load the deposit address."
+msgstr "Couldn't load the deposit address."
 
 msgid "Market Closed"
 msgstr "Market Closed"

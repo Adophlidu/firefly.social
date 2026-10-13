@@ -14,6 +14,7 @@ import {
     enqueueSuccessMessage,
 } from '#/helpers/enqueueMessage.js';
 import { optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
+import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { waitForPolymarketWithdraw } from '#/helpers/waitForPolymarketWithdraw.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
@@ -42,8 +43,8 @@ interface Options {
     onSettled?: () => void;
     /** Where success lands; the bet withdraw page keeps its default /bet. */
     successPath?: string;
-    /** Composite transfers set this so the leg-A success stays on the page for leg B. */
-    navigateOnSuccess?: boolean;
+    /** Leg A of a composite stays quiet: no toasts, no navigation — the executor owns the outcome. */
+    compositeLegA?: boolean;
 }
 
 /**
@@ -58,7 +59,7 @@ export function usePolymarketWithdrawToWallet({
     toastId,
     onSettled,
     successPath,
-    navigateOnSuccess = true,
+    compositeLegA = false,
 }: Options) {
     const queryClient = useQueryClient();
     const comeback = useComeback(successPath ?? '/bet');
@@ -74,16 +75,25 @@ export function usePolymarketWithdrawToWallet({
             if (!proxyAddress) throw new Error('Polymarket account not ready');
             if (!receiverAddress) throw new Error('Embedded wallet not ready');
 
-            enqueueLoadingMessage(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, {
-                toastId,
-                dismissible: true,
-            });
+            if (!compositeLegA) {
+                enqueueLoadingMessage(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, {
+                    toastId,
+                    dismissible: true,
+                });
+            }
             store.set(showEmbeddedWalletUIAtom, false);
             const parsedAmount = parseUnits(amount, 6);
+            const connector = connectors.find((c) => c.id === PRIVY_CONNECTOR_ID);
+            // The signature is chain-agnostic, but Privy's modal labels it with the
+            // connector's current chain — align it with the withdraw target so it
+            // doesn't mislead (FW-8273). A failed switch must not block the withdraw.
+            if (connector && !isSolanaChain(targetToken.chainId)) {
+                await switchEvmConnectorChain(connector, targetToken.chainId).catch(() => {});
+            }
             const originalMessage = 'polymarket withdraw';
             const signature = await mutateAsync({
                 message: originalMessage,
-                connector: connectors.find((c) => c.id === PRIVY_CONNECTOR_ID),
+                connector,
             });
             const { hash, isDepositAddress } = await getFireflyEndpoint().polymarketWithdraw(
                 parsedAmount.toString(),
@@ -124,8 +134,9 @@ export function usePolymarketWithdrawToWallet({
                 }),
             ]);
             closeSnackbar(toastId);
+            if (compositeLegA) return;
             enqueueSuccessMessage(<Trans>Your funds have been withdrawn to your Firefly wallet.</Trans>);
-            if (navigateOnSuccess) comeback();
+            comeback();
         },
         onError(error: unknown) {
             store.set(showEmbeddedWalletUIAtom, true);

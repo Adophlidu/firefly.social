@@ -161,12 +161,15 @@ export function usePredictionsTransferLegs({
     toastId,
     successPath,
 }: TransferLegsContext): TransferAccountLegs {
+    // In a composite the executor owns the outcome: both legs stay quiet on success.
+    const isComposite = isCompositeTransferLeg(pair.from, pair.to);
     const addFunds = useAddFunds({
         depositToken: resolveEoaDepositToken(pair, fromToken),
         polymarketAddress: proxyAddress,
         amount,
         toastId,
         successPath,
+        compositeLegB: isComposite,
     });
     const polymarketWithdraw = usePolymarketWithdrawToWallet({
         targetToken: polymarketTarget,
@@ -175,7 +178,7 @@ export function usePredictionsTransferLegs({
         toastId,
         successPath,
         // Leg A of a composite must stay on the page for the deposit leg.
-        navigateOnSuccess: !(pair.from === 'predictions' && isCompositeTransferLeg(pair.from, pair.to)),
+        compositeLegA: pair.from === 'predictions' && isComposite,
     });
 
     return {

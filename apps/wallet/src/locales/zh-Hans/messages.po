@@ -1035,9 +1035,6 @@ msgstr "出错了。"
 msgid "Your funds are on the way..."
 msgstr "资金正在到账途中..."
 
-msgid "Transfer from Tokens"
-msgstr "从代币账户转入"
-
 msgid "Deposit"
 msgstr "充值"
 
@@ -1162,9 +1159,6 @@ msgstr "找不到该地址。"
 msgid "Deposit address"
 msgstr "充值地址"
 
-msgid "External deposits to perps are not available yet. Transfer from your Token account instead — it arrives as USDC on Arbitrum."
-msgstr "暂不支持向合约账户外部充值。请改从代币账户转入——资金将以 Arbitrum 上的 USDC 到账。"
-
 msgid "Amount({coinDisplayName})"
 msgstr "数量({coinDisplayName})"
 
@@ -1264,9 +1258,6 @@ msgstr "领取所有奖金"
 
 msgid "Unlimited"
 msgstr "无限量"
-
-msgid "Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit"
-msgstr "最低充值 ${MIN_PERPS_DEPOSIT_USD} USDC"
 
 msgid "Send from any wallet or exchange"
 msgstr "从任意钱包或交易所发送"
@@ -1597,6 +1588,9 @@ msgstr "价格影响"
 
 msgid "No history yet"
 msgstr "暂无记录"
+
+msgid "Couldn't load the deposit address."
+msgstr "无法加载充值地址。"
 
 msgid "Market Closed"
 msgstr "市场已休市"

@@ -8,6 +8,7 @@ import { CircleAlert, Copy } from 'lucide-react';
 import { memo } from 'react';
 
 import { portfolioAccountLabel } from '#/components/AccountSelectorCard.js';
+import { Button } from '#/components/Button.js';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 
 /**
@@ -46,6 +47,21 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
                     <Copy size={20} strokeWidth={1.5} aria-hidden />
                 </button>
             </div>
+        </div>
+    );
+});
+
+/** The deposit address could not be loaded: an error and a retry instead of an eternal spinner (FW-8270). */
+export const DepositAddressError = memo(function DepositAddressError({ onRetry }: { onRetry: () => void }) {
+    return (
+        <div className="flex w-full flex-col items-center gap-3 py-10 text-center">
+            <CircleAlert size={32} strokeWidth={1.25} className="text-ui-v2-text-tertiary" aria-hidden />
+            <p className="text-sm leading-5 text-ui-v2-text-secondary">
+                <Trans>Couldn't load the deposit address.</Trans>
+            </p>
+            <Button variant="secondary" size="sm" onClick={onRetry}>
+                <Trans>Retry</Trans>
+            </Button>
         </div>
     );
 });

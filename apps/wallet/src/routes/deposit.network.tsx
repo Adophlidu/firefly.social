@@ -4,11 +4,12 @@ import { solana } from '@dimensiondev/web3/chains/sol';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useEffect } from 'react';
 
 import { DepositNetworkList, type DepositNetworkOption } from '#/components/Deposit/DepositNetworkList.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
+import { PERPS_DEPOSIT_TRANSFER_SEARCH } from '#/helpers/deposit/depositEntry.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { findDepositChainToken, resolveDepositTokenSymbol } from '#/helpers/deposit/depositSupportedTokens.js';
 import { getPolymarketDepositAllSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketDepositAllSupportedTokensQueryOptions.js';
@@ -23,7 +24,8 @@ const TRON_CHAIN_INFO = getChainInfo('tron', undefined);
 /**
  * "Select Network" (Figma 2290:5472): the tokens account picks any network its
  * embedded wallet lives on; predictions lists the chains its whitelisted token
- * is bridge-depositable on; perps credits deposits on Arbitrum only.
+ * is bridge-depositable on. Perps never reaches it — its flow collapses into
+ * the Transfer (FW-8271).
  */
 function DepositNetworkPage() {
     const search = Route.useSearch();
@@ -40,23 +42,31 @@ function DepositNetworkPage() {
         ? (resolveDepositTokenSymbol(depositChains ?? [], search.token) ?? search.token)
         : undefined;
 
+    // A deep link straight to the perps network picker lands on the Transfer (FW-8271).
+    useEffect(() => {
+        if (account === 'perps') {
+            navigate({ to: '/transfer', search: PERPS_DEPOSIT_TRANSFER_SEARCH, replace: true });
+        }
+    }, [account, navigate]);
+
     const networks: DepositNetworkOption[] =
         account === 'tokens'
             ? [
                   ...privyVisibleChains.map((chain) => ({ chainId: chain.id, chainName: chain.name })),
                   { chainId: solana.id, chainName: 'Solana' },
               ]
-            : account === 'perps'
-              ? [{ chainId: ARBITRUM_CHAIN_ID, chainName: 'Arbitrum' }]
-              : (depositChains ?? [])
-                    .filter((chain) => (pickedSymbol ? Boolean(findDepositChainToken(chain, pickedSymbol)) : true))
-                    .map((chain) => ({
-                        chainId: chain.chain_id,
-                        chainName: chain.chain_name ?? '',
-                        icon: chain.chain_type === 'tron' ? TRON_CHAIN_INFO?.icon : undefined,
-                    }));
+            : (depositChains ?? [])
+                  .filter((chain) => (pickedSymbol ? Boolean(findDepositChainToken(chain, pickedSymbol)) : true))
+                  .map((chain) => ({
+                      chainId: chain.chain_id,
+                      chainName: chain.chain_name ?? '',
+                      icon: chain.chain_type === 'tron' ? TRON_CHAIN_INFO?.icon : undefined,
+                  }));
 
     const isLoading = account === 'predictions' && isLoadingDepositChains;
+
+    // Perps is on its way to the Transfer; nothing to pick here.
+    if (account === 'perps') return <LoadingPanel />;
 
     return (
         <>

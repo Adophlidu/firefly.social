@@ -44,9 +44,6 @@ export const HYPERLIQUID_DEPOSIT_ADDRESS = '0x2df1c51e09aecf9cacb7bc98cb1742757f
 /** Minimum deposit in USDC (UI convention aligned with OneKey). */
 export const MIN_HYPERLIQUID_DEPOSIT_USDC = 5;
 
-/** FW-8185: minimum in/out of the perps account in USD (Jira). */
-export const MIN_PERPS_DEPOSIT_USD = 1;
-
 export const arbUsdcTokenFallback: SwapToken = {
     address: ARBITRUM_USDC_ADDRESS,
     symbol: 'USDC',

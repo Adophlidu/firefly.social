@@ -35,6 +35,8 @@ interface Options {
     onSettled?: () => void;
     /** Where success lands; the bet deposit flow keeps its default /bet. */
     successPath?: string;
+    /** Leg B of a composite skips its success toast and navigation — the executor owns both. */
+    compositeLegB?: boolean;
 }
 
 export function useAddFunds(options: Options) {
@@ -43,7 +45,7 @@ export function useAddFunds(options: Options) {
     const { evmAddress, solanaAddress, isPrivyReady } = useEmbeddedWalletAddresses();
     const [, addFundsWithPolUsdc] = useAddFundsWithPolUsdc(options);
 
-    const { depositToken, polymarketAddress, amount, toastId, onSettled, successPath } = options;
+    const { depositToken, polymarketAddress, amount, toastId, onSettled, successPath, compositeLegB } = options;
     const walletAddress = !depositToken ? null : isSolanaChain(depositToken.chainId) ? solanaAddress : evmAddress;
     const { execute: addFundsWithSwap } = useSwapExecuteCore({
         fromToken: depositToken ?? null,
@@ -135,6 +137,7 @@ export function useAddFunds(options: Options) {
                 }),
             ]);
             closeSnackbar(toastId);
+            if (compositeLegB) return;
             enqueueSuccessMessage(<Trans>Your funds are now in your predict wallet.</Trans>);
             navigate({ to: successPath ?? '/bet' });
         },

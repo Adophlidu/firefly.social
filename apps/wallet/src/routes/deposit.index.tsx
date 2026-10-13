@@ -16,8 +16,9 @@ export const Route = createFileRoute('/deposit/')({
  * Client-side entry redirector: the remembered selection lives in localStorage
  * (unreadable in beforeLoad/SSR), so on mount it resolves where the flow starts.
  * Tokens always starts at "Select Method" (its remembered network only skips that
- * method's Network step); Predictions/Perps jump straight to the remembered
- * token's QR, else start at "Select Token".
+ * method's Network step); Predictions jumps straight to the remembered token's
+ * QR, else starts at "Select Token"; Perps has no deposit flow of its own and
+ * lands on the Transfer it ended in anyway (FW-8271).
  */
 function DepositIndex() {
     const search = Route.useSearch();
@@ -27,6 +28,10 @@ function DepositIndex() {
 
     useEffect(() => {
         const target = resolveDepositEntryTarget(account, remembered);
+        if (target.to === '/transfer') {
+            navigate({ to: target.to, search: target.search, replace: true });
+            return;
+        }
         navigate(
             target.to === '/deposit/qr'
                 ? {

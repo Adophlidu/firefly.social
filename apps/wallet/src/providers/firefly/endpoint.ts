@@ -104,19 +104,17 @@ export class FireflyEndpoint extends Fetch {
     // #region Perps withdraw (Relay) — FW-8185
 
     async perpsWithdrawQuote(body: PerpsWithdrawRequest) {
-        const result = await this.post<PerpsWithdrawQuoteResponse>('/perps/v1/perps/withdraw/quote', body);
+        const result = await this.post<PerpsWithdrawQuoteResponse>('/v1/perps/withdraw/quote', body);
         return resolveFireflyResponseData(result.data);
     }
 
     async perpsWithdrawExecute(body: PerpsWithdrawRequest) {
-        const result = await this.post<PerpsWithdrawExecuteResponse>('/perps/v1/perps/withdraw/submit', body);
+        const result = await this.post<PerpsWithdrawExecuteResponse>('/v1/perps/withdraw/submit', body);
         return resolveFireflyResponseData(result.data);
     }
 
     async getPerpsWithdrawStatus(requestId: string) {
-        const result = await this.get<PerpsWithdrawStatusResponse>(
-            urlcat('/perps/v1/perps/withdraw/status', { requestId }),
-        );
+        const result = await this.get<PerpsWithdrawStatusResponse>(urlcat('/v1/perps/withdraw/status', { requestId }));
         return resolveFireflyResponseData(result.data);
     }
 

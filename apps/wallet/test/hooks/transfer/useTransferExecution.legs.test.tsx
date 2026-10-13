@@ -203,12 +203,14 @@ describe('useTransferExecution — hook options per leg', () => {
             amount: AMOUNT,
             toastId: TOAST_ID,
             successPath: '/',
+            compositeLegB: false,
         });
         expect(mocks.options.depositToHyperliquid.at(-1)).toEqual({
             depositToken: FROM_TOKEN,
             amount: AMOUNT,
             toastId: TOAST_ID,
             successPath: '/',
+            compositeLegB: false,
         });
     });
 
@@ -235,11 +237,11 @@ describe('useTransferExecution — hook options per leg', () => {
     });
 
     it.each([
-        ['predictions', 'tokens', true],
-        ['predictions', 'perps', false],
-        ['perps', 'predictions', true],
-        ['tokens', 'predictions', true],
-    ] as const)('%s → %s: the Polymarket withdraw navigates on success: %s', async (from, to, navigateOnSuccess) => {
+        ['predictions', 'tokens', false],
+        ['predictions', 'perps', true],
+        ['perps', 'predictions', false],
+        ['tokens', 'predictions', false],
+    ] as const)('%s → %s: the Polymarket withdraw is a quiet composite leg A: %s', async (from, to, compositeLegA) => {
         await mount({ from, to });
 
         expect(mocks.options.polymarketWithdraw.at(-1)).toEqual({
@@ -248,7 +250,7 @@ describe('useTransferExecution — hook options per leg', () => {
             amount: AMOUNT,
             toastId: TOAST_ID,
             successPath: '/',
-            navigateOnSuccess,
+            compositeLegA,
         });
     });
 });
@@ -418,7 +420,7 @@ describe('useTransferExecution — Predictions → Perps (composite)', () => {
         mocks.depositToHyperliquid.mutateAsync.mockResolvedValue({ ok: true });
         await run(pair);
 
-        expect(mocks.options.polymarketWithdraw.at(-1)).toMatchObject({ navigateOnSuccess: false });
+        expect(mocks.options.polymarketWithdraw.at(-1)).toMatchObject({ compositeLegA: true });
         expect(mocks.polymarketWithdraw.mutateAsync).toHaveBeenCalledWith();
         expect(mocks.depositToHyperliquid.mutateAsync).toHaveBeenCalledWith();
         expect(mocks.options.depositToHyperliquid.at(-1)).toEqual({
@@ -426,6 +428,7 @@ describe('useTransferExecution — Predictions → Perps (composite)', () => {
             amount: AMOUNT,
             toastId: TOAST_ID,
             successPath: '/',
+            compositeLegB: true,
         });
         expect(mocks.polymarketWithdraw.mutateAsync.mock.invocationCallOrder[0]).toBeLessThan(
             mocks.depositToHyperliquid.mutateAsync.mock.invocationCallOrder[0]!,
@@ -518,6 +521,7 @@ describe('useTransferExecution — Perps → Predictions (composite)', () => {
             amount: AMOUNT,
             toastId: TOAST_ID,
             successPath: '/',
+            compositeLegB: true,
         });
         expect(mocks.perpsWithdraw.mutateAsync.mock.invocationCallOrder[0]).toBeLessThan(
             mocks.addFunds.mutateAsync.mock.invocationCallOrder[0]!,

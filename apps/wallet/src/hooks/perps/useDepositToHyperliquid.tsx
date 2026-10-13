@@ -34,9 +34,18 @@ interface Options {
     onSettled?: () => void;
     /** When set, skip the perps-deposit close/comeback and land here instead (Transfer page). */
     successPath?: string;
+    /** Leg B of a composite skips its success toast and navigation — the executor owns both. */
+    compositeLegB?: boolean;
 }
 
-export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettled, successPath }: Options) {
+export function useDepositToHyperliquid({
+    depositToken,
+    amount,
+    toastId,
+    onSettled,
+    successPath,
+    compositeLegB,
+}: Options) {
     const comeback = useComeback('/perps');
     const navigate = useNavigate();
     const queryClient = useQueryClient();
@@ -93,8 +102,10 @@ export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettl
             closeSnackbar(toastId);
             await publishPerpsMutation('deposit', 'success');
             if (successPath) {
-                enqueueSuccessMessage(<Trans>Transfer submitted. Funds will appear on Hyperliquid shortly.</Trans>);
-                navigate({ to: successPath });
+                if (!compositeLegB) {
+                    enqueueSuccessMessage(<Trans>Transfer submitted. Funds will appear on Hyperliquid shortly.</Trans>);
+                    navigate({ to: successPath });
+                }
                 return;
             }
             const didCloseWallet = await closeFireflyWallet();

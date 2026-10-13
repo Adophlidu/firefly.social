@@ -14,7 +14,7 @@ export class PerpsWithdrawFailedError extends Error {
 }
 
 /**
- * Polls `GET /perps/v1/perps/withdraw/status` until the withdraw settles.
+ * Polls `GET /v1/perps/withdraw/status` until the withdraw settles.
  * `success` and `delayed` resolve (`delayed` = funds arriving later, not lost);
  * `failure`/`refund` throw `PerpsWithdrawFailedError` immediately. Relay bridges
  * can take minutes, so this polls slower than the Polymarket helper: 100 × 3 s.

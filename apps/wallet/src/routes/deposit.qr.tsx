@@ -7,17 +7,18 @@ import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
-import { Button } from '#/components/Button.js';
 import {
     DepositAccountRow,
     DepositAddressBlock,
+    DepositAddressError,
     DepositMinRow,
     DepositWarningBanner,
     TokenContractRow,
 } from '#/components/Deposit/DepositQrDetails.js';
 import { type DepositQrChain, DepositQrPanel } from '#/components/Deposit/DepositQrPanel.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { MIN_PERPS_DEPOSIT_USD } from '#/constants/hyperliquid.js';
+import { PERPS_DEPOSIT_TRANSFER_SEARCH } from '#/helpers/deposit/depositEntry.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { findDepositChainToken, resolveDepositTokenSymbol } from '#/helpers/deposit/depositSupportedTokens.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
@@ -44,7 +45,8 @@ const TOKENS_QR_CHAINS: DepositQrChain[] = [
  * The deposit QR (Figma 2930:3010 / 2290:4433). Tokens shows the embedded
  * wallet's own address on the picked network; Predictions shows its bridge
  * deposit address with a token dropdown and minimum; Perps has no external
- * address yet (backend FW-8185 gap 4) and guides to a Token-account transfer.
+ * address yet (backend FW-8185 gap 4) and never reaches this page — its flow
+ * collapses into the Transfer (FW-8271).
  */
 function DepositQrPage() {
     const search = Route.useSearch();
@@ -56,7 +58,11 @@ function DepositQrPage() {
         ...getPolymarketDepositAllSupportedTokensQueryOptions(),
         enabled: account === 'predictions',
     });
-    const { data: depositAddresses } = useQuery({
+    const {
+        data: depositAddresses,
+        isError: isDepositAddressError,
+        refetch: refetchDepositAddress,
+    } = useQuery({
         ...getPolymarketDepositAddressQueryOptions(),
         enabled: account === 'predictions',
     });
@@ -71,37 +77,17 @@ function DepositQrPage() {
         });
     }, [account, search.chain, search.token]);
 
+    // A deep link straight to the perps QR lands on the Transfer the flow ends in (FW-8271).
+    useEffect(() => {
+        if (account === 'perps') {
+            navigate({ to: '/transfer', search: PERPS_DEPOSIT_TRANSFER_SEARCH, replace: true });
+        }
+    }, [account, navigate]);
+
     // The QR page's close exits the whole deposit flow (back only returns one step).
     const exitDeposit = () => navigate({ to: '/', replace: true });
 
-    if (account === 'perps') {
-        return (
-            <>
-                <NavigationBar onClose={exitDeposit}>
-                    <Trans>Deposit</Trans>
-                </NavigationBar>
-                <div className="flex w-full flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-                    <p className="text-base font-semibold text-ui-v2-text-primary">
-                        <Trans>Minimum ${MIN_PERPS_DEPOSIT_USD} USDC deposit</Trans>
-                    </p>
-                    <p className="text-sm leading-5 text-ui-v2-text-secondary">
-                        <Trans>
-                            External deposits to perps are not available yet. Transfer from your Token account instead —
-                            it arrives as USDC on Arbitrum.
-                        </Trans>
-                    </p>
-                    <Button
-                        variant="primary"
-                        size="lg"
-                        className="h-12 w-full max-w-72 shrink-0 rounded-full"
-                        onClick={() => navigate({ to: '/transfer', search: { from: 'tokens', to: 'perps' } })}
-                    >
-                        <Trans>Transfer from Tokens</Trans>
-                    </Button>
-                </div>
-            </>
-        );
-    }
+    if (account === 'perps') return <LoadingPanel />;
 
     if (account === 'tokens') {
         const chainId = search.chain ?? TOKENS_QR_CHAINS[0].chainId;
@@ -136,6 +122,8 @@ function DepositQrPage() {
             search={search}
             depositChains={depositChains}
             depositAddresses={depositAddresses}
+            isDepositAddressError={isDepositAddressError}
+            onRetryDepositAddress={() => refetchDepositAddress()}
         />
     );
 }
@@ -145,11 +133,15 @@ function PredictionsQr({
     search,
     depositChains,
     depositAddresses,
+    isDepositAddressError,
+    onRetryDepositAddress,
 }: {
     account: 'predictions';
     search: { chain?: number; token?: string };
     depositChains?: DepositAllSupportedTokensChain[];
     depositAddresses?: PolymarketDepositAddresses;
+    isDepositAddressError: boolean;
+    onRetryDepositAddress: () => void;
 }) {
     const navigate = useNavigate();
 
@@ -179,30 +171,36 @@ function PredictionsQr({
                 <Trans>Deposit via Crypto</Trans>
             </NavigationBar>
             <div className="no-scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto p-4">
-                <DepositQrPanel
-                    chains={chains}
-                    selectedChainId={search.chain ?? null}
-                    onChangeChain={(chainId) =>
-                        navigate({
-                            to: '/deposit/qr',
-                            search: { account, chain: chainId, token: search.token },
-                            replace: true,
-                        })
-                    }
-                    tokens={tokens}
-                    selectedTokenAddress={selectedToken?.token_address ?? null}
-                    onChangeToken={(tokenAddress) =>
-                        navigate({
-                            to: '/deposit/qr',
-                            search: { account, chain: search.chain, token: tokenAddress },
-                            replace: true,
-                        })
-                    }
-                    address={address}
-                    tokenSymbol={selectedToken?.token_symbol}
-                />
+                {isDepositAddressError ? (
+                    // Without an address the QR is pointless; offer a retry instead of the
+                    // eternal spinners (FW-8270).
+                    <DepositAddressError onRetry={onRetryDepositAddress} />
+                ) : (
+                    <DepositQrPanel
+                        chains={chains}
+                        selectedChainId={search.chain ?? null}
+                        onChangeChain={(chainId) =>
+                            navigate({
+                                to: '/deposit/qr',
+                                search: { account, chain: chainId, token: search.token },
+                                replace: true,
+                            })
+                        }
+                        tokens={tokens}
+                        selectedTokenAddress={selectedToken?.token_address ?? null}
+                        onChangeToken={(tokenAddress) =>
+                            navigate({
+                                to: '/deposit/qr',
+                                search: { account, chain: search.chain, token: tokenAddress },
+                                replace: true,
+                            })
+                        }
+                        address={address}
+                        tokenSymbol={selectedToken?.token_symbol}
+                    />
+                )}
                 <div className="flex w-full flex-col px-2">
-                    <DepositAddressBlock address={address} />
+                    {isDepositAddressError ? null : <DepositAddressBlock address={address} />}
                     <DepositAccountRow account="predictions" />
                     {selectedToken ? <TokenContractRow address={selectedToken.token_address} /> : null}
                     <DepositMinRow usd={selectedChain?.min_checkout_usd ?? 3} />

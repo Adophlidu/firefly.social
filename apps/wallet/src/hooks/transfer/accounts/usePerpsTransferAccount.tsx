@@ -14,6 +14,7 @@ import {
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
 import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
+import { isCompositeTransferLeg } from '#/helpers/transfer/accounts/registry.js';
 import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
 import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
 import { runFundHookLeg } from '#/helpers/transfer/runFundHookLeg.js';
@@ -90,6 +91,8 @@ export function usePerpsTransferLegs({
         amount,
         toastId,
         successPath,
+        // In a composite the executor owns the outcome: leg B stays quiet on success.
+        compositeLegB: isCompositeTransferLeg(pair.from, pair.to),
     });
     const perpsWithdraw = usePerpsWithdraw();
 
