@@ -4,15 +4,13 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { WalletSource } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { getAllConnectionsFormatted } from '#/providers/firefly/endpoint/getAllConnectionsFormatted.js';
+import type { getAllConnectionsFormatted } from '#/providers/firefly/endpoint/getAllConnectionsFormatted.js';
 
 export function getPrivyWalletConnectionsQuery() {
     return {
-        queryKey: ['allConnections'],
-        queryFn() {
-            return getAllConnectionsFormatted();
-        },
+        ...queryMyAllConnections,
         select(data: Awaited<ReturnType<typeof getAllConnectionsFormatted>>) {
             return data?.connected.filter((connect) => connect.source === WalletSource.Privy) ?? EMPTY_LIST;
         },
