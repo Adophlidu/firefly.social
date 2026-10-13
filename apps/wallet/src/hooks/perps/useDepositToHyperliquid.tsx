@@ -98,7 +98,12 @@ export function useDepositToHyperliquid({
             }),
         async onSuccess() {
             store.set(showEmbeddedWalletUIAtom, true);
-            await invalidatePerpsQueries(queryClient, { includeTokenBalance: true });
+            // The deposit also spends the EOA tokens behind the wallet token lists —
+            // refresh them too or the home balances stay stale until a reload (FW-8277).
+            await Promise.all([
+                invalidatePerpsQueries(queryClient, { includeTokenBalance: true }),
+                queryClient.invalidateQueries({ queryKey: ['multi-chain-token'] }),
+            ]);
             closeSnackbar(toastId);
             await publishPerpsMutation('deposit', 'success');
             if (successPath) {

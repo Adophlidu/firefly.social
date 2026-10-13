@@ -4,13 +4,11 @@ import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
-import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { memo, useCallback } from 'react';
 
-import SettingIcon from '#/assets/firefly-wallet/settings.svg';
-import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { type ConnectingWallet, switchConnectingWallet, useConnectingWallets } from '#/hooks/useConnectingWallets.js';
 
@@ -86,16 +84,6 @@ function ConnectingWalletsPage() {
                     onBack={() => navigate({ to: '/', replace: true })}
                 >
                     <Trans>Connecting Wallets</Trans>
-                    <NavigationBarRight>
-                        <button
-                            type="button"
-                            aria-label={t`Settings`}
-                            className="flex size-6 cursor-pointer items-center justify-center"
-                            onClick={() => navigate({ to: '/security' })}
-                        >
-                            <SettingIcon className="size-6" />
-                        </button>
-                    </NavigationBarRight>
                 </NavigationBar>
 
                 <div className="flex w-full flex-1 flex-col px-4 pb-28 pt-4">

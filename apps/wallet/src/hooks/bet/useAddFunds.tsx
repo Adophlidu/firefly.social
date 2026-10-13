@@ -8,7 +8,6 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import type { Address } from 'viem';
-import { polygon } from 'viem/chains';
 
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
@@ -128,7 +127,9 @@ export function useAddFunds(options: Options) {
                 queryClient.refetchQueries({
                     queryKey: getPolymarketProfileListQueryOptions(proxyAddress, true).queryKey,
                 }),
-                queryClient.refetchQueries({ queryKey: ['multi-chain-token', proxyAddress.toLowerCase(), polygon.id] }),
+                // Prefix-wide: the deposit spends EOA tokens too, so every wallet token
+                // list must go stale — not just the proxy's USDC row (FW-8277).
+                queryClient.invalidateQueries({ queryKey: ['multi-chain-token'] }),
                 queryClient.refetchQueries({ queryKey: ['polymarket-balance'] }),
                 queryClient.refetchQueries({
                     queryKey: getPolymarketUserValueQueryOptions(proxyAddress).queryKey,
