@@ -5,17 +5,20 @@ import { useNavigate } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
 
+import type { FeeValue } from '#/components/FeeRow.js';
 import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
 import { checkFreeGasEligibility } from '#/helpers/freeGas/checkFreeGasEligibility.js';
 import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import { carryTransferTokenSearch } from '#/helpers/transfer/carriedTokenSearch.js';
 import { resolveTransferDefaultToken } from '#/helpers/transfer/defaultToken.js';
 import { resolveTransferFreeGasCheck } from '#/helpers/transfer/freeGasCheck.js';
+import { resolveTransferSwapRoute } from '#/helpers/transfer/swapRoute.js';
 import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
 import type { TransferAccountView, TransferFromToken, TransferViewContext } from '#/hooks/transfer/accounts/types.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useTokenBalance } from '#/hooks/useTokenBalance.js';
 import type { SwapToken } from '#/providers/swap/types.js';
+import { getSlippagePercent } from '#/store/swap/swapSettings.js';
 import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 /**
@@ -27,6 +30,8 @@ export function useTokensTransferView({
     pair: { from, to },
     picked,
     rememberedToken,
+    debouncedAmount,
+    proxyAddress,
 }: TransferViewContext): TransferAccountView {
     const navigate = useNavigate();
     const isFrom = from === 'tokens';
@@ -91,6 +96,59 @@ export function useTokensTransferView({
         queryFn: () => checkFreeGasEligibility(freeGasCheck!),
     });
 
+    // Every other token bridges to the destination's funding token: quote that swap to show its
+    // execution fee (FW-8185). The quote names the router, so the sponsored-gas preview below can
+    // run the exact check the submit pre-flights — display and execution agree on both routes.
+    const swapRoute = isFrom ? resolveTransferSwapRoute(to, selectedChainId, selectedAddress) : null;
+    const quoteWalletAddress = isSolanaToken ? solanaAddress : evmAddress;
+    const recipientWalletAddress = swapRoute?.recipient === 'polymarket-proxy' ? proxyAddress : evmAddress;
+    const quoteDecimals = tokenDetail?.decimals;
+    const { data: swapQuote } = useQuery({
+        queryKey: [
+            'transfer-swap-quote',
+            quoteWalletAddress,
+            recipientWalletAddress,
+            selectedAddress,
+            selectedChainId,
+            swapRoute?.toTokenAddress,
+            debouncedAmount,
+        ],
+        enabled:
+            swapRoute !== null &&
+            quoteDecimals !== undefined &&
+            Number(debouncedAmount) > 0 &&
+            Boolean(quoteWalletAddress) &&
+            Boolean(recipientWalletAddress),
+        staleTime: 10_000,
+        retry: 1,
+        queryFn: () =>
+            getSwapEndpoint().getCrossChainQuote({
+                fromTokenAddress: selectedAddress!,
+                toTokenAddress: swapRoute!.toTokenAddress,
+                amount: debouncedAmount,
+                fromChainId: selectedChainId!,
+                toChainId: swapRoute!.toChainId,
+                fromDecimals: quoteDecimals!,
+                // The fund hooks submit with 'auto'; the quote endpoint takes the resolved number.
+                slippage: getSlippagePercent('auto').toString(),
+                userWalletAddress: quoteWalletAddress!,
+                recipientWalletAddress: recipientWalletAddress!,
+            }),
+    });
+
+    const routerAddress = swapQuote?.tx?.to;
+    const routerFreeGasCheck =
+        swapRoute !== null && routerAddress && selectedChainId !== undefined
+            ? { chainId: selectedChainId, txType: swapRoute.freeGasTxType, to: routerAddress }
+            : null;
+    const { data: isRouterFreeGas } = useQuery({
+        queryKey: ['transfer-free-gas-check', evmAddress, routerFreeGasCheck],
+        enabled: Boolean(evmAddress) && routerFreeGasCheck !== null,
+        staleTime: 30_000,
+        retry: false,
+        queryFn: () => checkFreeGasEligibility(routerFreeGasCheck!),
+    });
+
     const token = useMemo<TransferFromToken | null>(() => {
         if (!isFrom || !tokenDetail) return null;
         return {
@@ -128,13 +186,27 @@ export function useTokensTransferView({
     const swapToken = token?.swapToken;
     const availableUsd = swapToken ? Number(swapToken.balance ?? 0) * (swapToken.price ?? 0) : null;
 
+    const fee = useMemo<FeeValue>(() => {
+        // Direct (non-swap) routes: an unchecked/erroring or ineligible leg shows "-", only a
+        // definitive pass claims free (FW-8229). Swap routes: the platform fee always applies and
+        // the gas does too unless the router tx is sponsored; a quote without any fee field keeps "-".
+        if (swapRoute === null) return isFreeGas === true ? 'free' : 'loading';
+        if (Number(debouncedAmount) <= 0 || !swapQuote) return 'loading';
+        const gasPart = isRouterFreeGas === true ? 0 : swapQuote.gasUsd;
+        const parts = [swapQuote.platformFeeUsd, gasPart].filter(
+            (value): value is number => value !== undefined && Number.isFinite(value),
+        );
+        if (parts.length === 0) return 'loading';
+        const usd = parts.reduce((total, value) => total + value, 0);
+        return usd === 0 ? 'free' : { usd };
+    }, [debouncedAmount, isFreeGas, isRouterFreeGas, swapQuote, swapRoute]);
+
     return {
         token,
         isTokenLoading: isDefaultTokenLoading || isDetailLoading || isBalanceLoading,
         isAvailableLoading: isBalanceLoading,
         availableUsd,
-        // An unchecked/erroring or ineligible leg shows "-", only a definitive pass claims free.
-        fee: isFreeGas === true ? 'free' : 'loading',
+        fee,
         routeUnavailable: false,
         pickToken,
         tokenSearch,

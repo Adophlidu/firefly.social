@@ -21,6 +21,9 @@ const PROXY = '0x00000000000000000000000000000000000000bb';
 const ARB_USDC = '0xaf88d065e77c8cC2239327C5EDb3A432268e5831';
 const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 const POLY_USDCE = '0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174';
+const ARB_DAI = '0xDA10009cBd5D07dd0CeCc6364758481a1E35DC3c';
+const P_USD = '0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb';
+const ROUTER = '0x00000000000000000000000000000000000000cc';
 const ETH = '0x0000000000000000000000000000000000000000';
 
 function whitelistEntry(chainId: number, address: string, symbol: string) {
@@ -48,6 +51,7 @@ const mocks = vi.hoisted(() => ({
     usePerpsComputedAccountValue: vi.fn(),
     useTransferExecution: vi.fn(),
     getUserTokenBalancesMultiChain: vi.fn(),
+    getCrossChainQuote: vi.fn(),
     getPolymarketWithdrawAmount: vi.fn(),
     perpsWithdrawQuote: vi.fn(),
     checkFreeGas: vi.fn(),
@@ -74,7 +78,10 @@ vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }))
 vi.mock('@dimensiondev/hooks/useDebouncedValue', () => ({ useDebouncedValue: (value: unknown) => value }));
 vi.mock('@dimensiondev/perps-react', () => ({ usePerpsComputedAccountValue: mocks.usePerpsComputedAccountValue }));
 vi.mock('#/store/swapEndpoint.js', () => ({
-    getSwapEndpoint: () => ({ getUserTokenBalancesMultiChain: mocks.getUserTokenBalancesMultiChain }),
+    getSwapEndpoint: () => ({
+        getUserTokenBalancesMultiChain: mocks.getUserTokenBalancesMultiChain,
+        getCrossChainQuote: mocks.getCrossChainQuote,
+    }),
 }));
 vi.mock('#/helpers/freeGas/checkFreeGasEligibility.js', () => ({
     checkFreeGasEligibility: mocks.checkFreeGas,
@@ -170,6 +177,7 @@ beforeEach(() => {
     mocks.getUserTokenBalancesMultiChain.mockImplementation(
         async () => new Map([[ME.toLowerCase(), mocks.walletTokens]]),
     );
+    mocks.getCrossChainQuote.mockResolvedValue(null);
     mocks.getPolymarketWithdrawAmount.mockResolvedValue({ amount: 5, amount_usd: 5, fee: 0.3 });
     mocks.perpsWithdrawQuote.mockResolvedValue({ steps: [{ fees: [{ amountInUsd: '0.12' }] }] });
     mocks.checkFreeGas.mockResolvedValue(false);
@@ -277,6 +285,77 @@ describe('useTransferFlow — From Tokens', () => {
         expect(result.fromToken).toMatchObject({ key: BASE_USDC, chainId: 8453 });
         expect(mocks.checkFreeGas).not.toHaveBeenCalled();
         expect(result.fee).toBe('loading');
+    });
+
+    it('quotes the swap route once an amount is typed and drops the gas when the router is sponsored', async () => {
+        mocks.getCrossChainQuote.mockResolvedValue({ gasUsd: 0.4, platformFeeUsd: 0.1, tx: { to: ROUTER } });
+        mocks.checkFreeGas.mockResolvedValue(true);
+        await render({ from: 'tokens', to: 'predictions' });
+
+        await type('10');
+
+        expect(mocks.getCrossChainQuote).toHaveBeenCalledWith(
+            expect.objectContaining({
+                fromTokenAddress: BASE_USDC,
+                toTokenAddress: P_USD,
+                amount: '10',
+                fromChainId: 8453,
+                toChainId: 137,
+                slippage: '1',
+                userWalletAddress: ME,
+                recipientWalletAddress: PROXY,
+            }),
+        );
+        expect(mocks.checkFreeGas).toHaveBeenCalledWith({
+            chainId: 8453,
+            txType: FreeGasTxType.PolymarketDeposit,
+            to: ROUTER,
+        });
+        expect(result.fee).toEqual({ usd: 0.1 });
+    });
+
+    it('adds the gas to the swap fee when the router is not sponsored', async () => {
+        mocks.getCrossChainQuote.mockResolvedValue({ gasUsd: 0.4, platformFeeUsd: 0.1, tx: { to: ROUTER } });
+        mocks.checkFreeGas.mockResolvedValue(false);
+        await render({ from: 'tokens', to: 'predictions' });
+
+        await type('10');
+
+        expect(result.fee).toEqual({ usd: 0.5 });
+    });
+
+    it('shows no execution fee when a sponsored swap quotes zero fees', async () => {
+        mocks.getCrossChainQuote.mockResolvedValue({ gasUsd: 0, platformFeeUsd: 0, tx: { to: ROUTER } });
+        mocks.checkFreeGas.mockResolvedValue(true);
+        await render({ from: 'tokens', to: 'predictions' });
+
+        await type('10');
+
+        expect(result.fee).toBe('free');
+    });
+
+    it('quotes a Tokens → Perps swap to Arbitrum USDC for a non-USDC token', async () => {
+        mocks.walletTokens.push({ address: ARB_DAI, chainId: 42161, symbol: 'DAI', balance: '50', price: 1 });
+        mocks.getCrossChainQuote.mockResolvedValue({ gasUsd: 0.2, tx: { to: ROUTER } });
+        await render({ from: 'tokens', to: 'perps' });
+
+        await type('5');
+
+        expect(mocks.getCrossChainQuote).toHaveBeenCalledWith(
+            expect.objectContaining({
+                fromTokenAddress: ARB_DAI,
+                toTokenAddress: ARB_USDC,
+                toChainId: 42161,
+                recipientWalletAddress: ME,
+            }),
+        );
+        // useDepositToHyperliquid submits the router tx as a token transfer, not a Polymarket deposit.
+        expect(mocks.checkFreeGas).toHaveBeenCalledWith({
+            chainId: 42161,
+            txType: FreeGasTxType.TokenTransfer,
+            to: ROUTER,
+        });
+        expect(result.fee).toEqual({ usd: 0.2 });
     });
 
     it('does not claim free gas for the native token', async () => {
