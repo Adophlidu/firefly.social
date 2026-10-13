@@ -5,6 +5,7 @@ import LikedIcon from '@dimensiondev/assets/liked.svg';
 import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { PageRoute, PostType, Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
@@ -182,6 +183,15 @@ function PostRoot({ post, isDetail, listKey, index }: PostParentProps) {
 }
 
 function PostParent({ post, isDetail, listKey, index }: PostParentProps) {
+    // Checked before the type: a Farcaster reply whose parent is gone is not typed as a Comment.
+    if (post.isParentDeleted) {
+        return (
+            <div>
+                <CollapsedContent isQuote={false} />
+                <div className="ml-5 h-3 w-0 border-[0.8px] border-gray-300 bg-gray-300 dark:border-gray-700 dark:bg-gray-700" />
+            </div>
+        );
+    }
     if (post.type !== PostType.Comment) return null;
     if (post.commentOn) {
         return <ThreadBody isDetail={isDetail} post={post.commentOn} listKey={listKey} index={index} />;

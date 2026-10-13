@@ -267,6 +267,13 @@ export interface Post {
      */
     commentOn?: Post;
     root?: Post;
+    /**
+     * Farcaster only
+     * The post replies to a cast that the backend no longer has (deleted). Only set by the
+     * single-cast lookup: list endpoints skip parent hydration and return `parentCast: null`
+     * even when the parent still exists, so a missing `commentOn` alone proves nothing.
+     */
+    isParentDeleted?: boolean;
     quoteOn?: Post;
     mirrorOn?: Post;
     comments?: Post[];

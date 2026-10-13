@@ -22,8 +22,10 @@ export async function getPostById(postId: string): Promise<Post> {
             },
         });
 
-        const post = cast ? formatFarcasterPostFromFirefly(normalizeCast(cast)) : null;
-        if (!post) throw new NotFoundError(`Farcaster post not found with postId=${postId}.`);
+        if (!cast) throw new NotFoundError(`Farcaster post not found with postId=${postId}.`);
+        const post = formatFarcasterPostFromFirefly(normalizeCast(cast));
+        // This endpoint always hydrates the parent and only returns null when it is gone.
+        if (cast.parent_hash && !cast.parentCast) return { ...post, isParentDeleted: true };
         return post;
     });
 }

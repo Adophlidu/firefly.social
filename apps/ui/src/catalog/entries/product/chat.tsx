@@ -17,11 +17,6 @@ import { ChatNotificationCardDemo } from '#/components/catalog/product/chat/Chat
 import { ChatToastDemo } from '#/components/catalog/product/chat/ChatToastDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/product/chat/ChatToolCallsDemo.js';
 import {
-    FIREFLY_LINK_SAMPLE,
-    FireflyLinkKindsDemo,
-    FireflyLinkStatesDemo,
-} from '#/components/catalog/product/chat/FireflyLinkDemo.js';
-import {
     BashToolResultErrorDemo,
     BashToolResultMultilineDemo,
     BashToolResultRunningDemo,
@@ -39,6 +34,11 @@ import { ChatToolStateDemo } from '#/components/catalog/product/chat/ChatToolSta
 import { ChatTurnStateDemo } from '#/components/catalog/product/chat/ChatTurnStateDemo.js';
 import { ComposerToolButtonDemo } from '#/components/catalog/product/chat/ComposerToolButtonDemo.js';
 import { CredentialFormDialogDemo } from '#/components/catalog/product/chat/CredentialFormDialogDemo.js';
+import {
+    FIREFLY_LINK_SAMPLE,
+    FireflyLinkKindsDemo,
+    FireflyLinkStatesDemo,
+} from '#/components/catalog/product/chat/FireflyLinkDemo.js';
 import {
     FollowupSuggestionsDemo,
     FollowupSuggestionsEmptyDemo,

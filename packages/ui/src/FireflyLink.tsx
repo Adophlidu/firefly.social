@@ -19,8 +19,8 @@ import { useLingui } from '@lingui/react/macro';
 import { type AnchorHTMLAttributes, memo, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
 
 import {
-    type FireflyLinkPredictionPlatform,
     fireflyLinkPlatformName,
+    type FireflyLinkPredictionPlatform,
     type FireflyLinkSocialSource,
     type FireflyLinkTarget,
     resolveFireflyLinkHref,
@@ -60,9 +60,9 @@ function derivedImage(target: FireflyLinkTarget): string | undefined {
 /** Deterministic two-color disc for an address, so wallets differ before their avatar loads. */
 function AddressDisc({ address }: { address: string }) {
     let hash = 0;
-    for (const char of address.toLowerCase()) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+    for (const char of address.toLowerCase()) hash = (hash * 31 + char.charCodeAt(0)) % 2 ** 32;
     const from = hash % 360;
-    const to = (from + 40 + ((hash >>> 9) % 120)) % 360;
+    const to = (from + 40 + (Math.floor(hash / 512) % 120)) % 360;
     return (
         <span
             className="block size-full rounded-full"
