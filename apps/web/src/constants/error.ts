@@ -41,8 +41,14 @@ export class FetchError extends Error {
         throw this;
     }
 
-    static from(input: RequestInfo | URL | string, response: Response, text: string, message?: string) {
-        const method = typeof input === 'string' ? 'GET' : input instanceof URL ? 'GET' : input.method.toUpperCase();
+    static from(
+        input: RequestInfo | URL | string,
+        init: RequestInit | undefined,
+        response: Response,
+        text: string,
+        message?: string,
+    ) {
+        const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase();
 
         return new FetchError(
             message ??

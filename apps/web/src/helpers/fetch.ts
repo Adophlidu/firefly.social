@@ -150,7 +150,7 @@ async function executeFetch(
     if (!response.ok && !options?.noStrictOK) {
         const text = await getResponseText(response);
 
-        const fetchError = FetchError.from(u ?? input, response, text);
+        const fetchError = FetchError.from(input, init, response, text);
         fetchError.toThrow();
     }
     return response;
