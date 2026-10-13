@@ -10,6 +10,30 @@ function getDeploymentTier(): DeploymentTier {
     return 'staging';
 }
 
+// Hosts a wallet override may point at: Vercel deployment and branch URLs, and our own domains.
+const WALLET_ORIGIN_HOSTS = [/\.vercel\.app$/, /^firefly\.social$/, /\.firefly\.social$/];
+
+// PREVIEW_WALLET_ORIGIN lets a web Preview embed another wallet deployment, usually the wallet's
+// branch alias for the same feature branch. Set it on the web project as a Preview env var scoped
+// to that branch, then redeploy the web Preview; it is ignored on canary and production.
+function getPreviewWalletOrigin(tier: DeploymentTier): string | undefined {
+    const value = process.env.PREVIEW_WALLET_ORIGIN?.trim();
+    if (!value || tier !== 'staging') return;
+
+    let url: URL;
+    try {
+        url = new URL(value);
+    } catch {
+        throw new Error(`[rewrites.config] PREVIEW_WALLET_ORIGIN is not a valid URL: "${value}"`);
+    }
+    if (url.protocol !== 'https:' || !WALLET_ORIGIN_HOSTS.some((pattern) => pattern.test(url.hostname))) {
+        throw new Error(
+            `[rewrites.config] PREVIEW_WALLET_ORIGIN must be an https URL on *.vercel.app or *.firefly.social: "${value}"`,
+        );
+    }
+    return url.origin;
+}
+
 export const rewritesConfig: NonNullable<NextConfig['rewrites']> = async () => {
     const tier = getDeploymentTier();
     const rules: Array<{ source: string; destination: string }> = [];
@@ -33,6 +57,12 @@ export const rewritesConfig: NonNullable<NextConfig['rewrites']> = async () => {
             );
         }
         routes.set(path, destination);
+    }
+
+    const walletOrigin = getPreviewWalletOrigin(tier);
+    if (walletOrigin) {
+        routes.set('/wallet-iframe', `${walletOrigin}/wallet-iframe/`);
+        routes.set('/perp-kline-chart', `${walletOrigin}/wallet-iframe/perp-kline-chart`);
     }
 
     // Local-dev overrides from .next-config/rewrite.config.dev.json (git-ignored).
