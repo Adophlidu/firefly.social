@@ -1,6 +1,5 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { memo, useCallback, useMemo } from 'react';
-import urlcat from 'urlcat';
 
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { SmallAssetsToggle } from '#/components/FireflyWallet/tabs/SmallAssetsToggle.js';
@@ -10,15 +9,16 @@ import {
     formatStockTokenUsdValue,
 } from '#/components/SwapUI/TokenSelector/stockTokenPresentation.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
+import { getTokenPagePath } from '#/helpers/getTokenPagePath.js';
 import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
 import type { SwapToken } from '#/providers/swap/types.js';
 
 const StockRow = memo(function StockRow({ token }: { token: SwapToken }) {
     const handleClick = useCallback(() => {
         iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
-            path: urlcat(`/token/${token.symbol}`, { chainId: token.chainId }),
+            path: getTokenPagePath(token),
         });
-    }, [token.chainId, token.symbol]);
+    }, [token]);
 
     return (
         <button

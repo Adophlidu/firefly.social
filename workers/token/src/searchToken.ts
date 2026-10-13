@@ -1,4 +1,3 @@
-import { first } from '@dimensiondev/workers-shared/helpers/first.js';
 import { isValidAddressSolana } from '@dimensiondev/workers-shared/helpers/isAddress.js';
 import { SolanaChainId } from '@dimensiondev/workers-shared/types/solana.js';
 import type { Context } from 'hono';
@@ -7,13 +6,14 @@ import { getCoinInfo } from '#/getCoinInfo.js';
 import { getSingleCoin } from '#/getSingleCoin.js';
 import { getTokens } from '#/getTokens.js';
 import { isTokenMatched } from '#/isTokenMatched.js';
+import { pickSearchTokenInfo } from '#/pickSearchTokenInfo.js';
 import { searchTokenByAddress } from '#/searchTokenByAddress.js';
 import { searchTokenInfos } from '#/searchTokenInfos.js';
-import type { CoinGeckoAsset, CoinGeckoToken, GetTokenOptions, SearchTokenInfo } from '#/types.js';
+import type { CoinGeckoAsset, CoinGeckoToken, GetTokenOptions } from '#/types.js';
 
 export async function searchToken(options: GetTokenOptions, c: Context): Promise<CoinGeckoToken | null> {
     let tokenAsset: CoinGeckoAsset | null = null;
-    let searchTokenInfo: SearchTokenInfo | null | undefined = null;
+    let searchTokenInfo: ReturnType<typeof pickSearchTokenInfo>;
     if (options.address) {
         tokenAsset = await searchTokenByAddress(options.address, c);
     }
@@ -21,12 +21,13 @@ export async function searchToken(options: GetTokenOptions, c: Context): Promise
     const chainId = isSolAddress ? SolanaChainId.Mainnet : options.chain_id;
     const isPrecise = !!(chainId && options.address);
     const symbol = options.token_symbol;
-    if (!isPrecise && symbol && !options.coingecko_id) {
+    const isSymbolSearch = !isPrecise && !!symbol && !options.coingecko_id;
+    if (isSymbolSearch) {
         const tokens = await getTokens(c);
         const token = tokens.find((x) => isTokenMatched(x, symbol));
         if (token) return token;
         const infos = await searchTokenInfos(symbol, false, c);
-        searchTokenInfo = first(infos);
+        searchTokenInfo = pickSearchTokenInfo(infos ?? undefined, chainId);
     }
 
     const updatedOptions = {
@@ -34,12 +35,17 @@ export async function searchToken(options: GetTokenOptions, c: Context): Promise
         chain_id: searchTokenInfo ? searchTokenInfo.chain_id : chainId,
         address: searchTokenInfo ? searchTokenInfo.contract_address : options.address,
     };
-    const coin = await getSingleCoin(updatedOptions, c);
+    // A symbol the search could not find leaves only chain_id, and single_token
+    // answers that with the chain's native coin; skip it and try the symbol as a coin id.
+    const coin = isSymbolSearch && !searchTokenInfo && chainId ? null : await getSingleCoin(updatedOptions, c);
     const isRuntimePrecise = !!(updatedOptions.chain_id && updatedOptions.address);
 
-    if (isRuntimePrecise && coin?.id) {
+    // A dex-only result (no CoinGecko id) picked from the symbol search has no
+    // address asset or coin to fall back on below, so build it from the coin itself.
+    const isDexOnlySearchResult = !!searchTokenInfo && !tokenAsset && !!coin?.symbol;
+    if (isRuntimePrecise && coin && (coin.id || isDexOnlySearchResult)) {
         return {
-            id: coin.id,
+            id: coin.id || null,
             symbol: coin.symbol,
             chainId: updatedOptions.chain_id,
             address: coin.contract_address,

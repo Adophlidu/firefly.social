@@ -18,18 +18,33 @@ export function useTokenPageParams({ params, searchParams }: TokenPageProps) {
 
     const isCex = exchange === 'cex';
     const isDex = exchange === 'dex';
-    const { chainId: paramChainId, trader, traderName, address: paramAddress, category: current } = use(searchParams);
+    const {
+        chainId: paramChainId,
+        trader,
+        traderName,
+        address: paramAddress,
+        category: current,
+        isCoinId,
+    } = use(searchParams);
     const addressSlug = slug[1];
     const chainIdSlug = isDex ? +slug[0] : undefined;
     const isSolAddress = isValidAddressSolana(addressSlug);
     const isAddress = isValidAddressEthereum(addressSlug) || isSolAddress;
 
+    // Legacy route /token/[symbol or address]: resolve the same lookup as the layout
+    // (resolveTokenDetailQueryOptions), otherwise only chain_id is sent and the worker
+    // answers with that chain's native token while the main column shows not-found.
+    const isLegacy = !isCex && !isDex;
+    const legacySymbol = decodeURIComponent(exchange).replace(/^\$/, '');
+    const isLegacyAddress = isLegacy && (isValidAddressEthereum(legacySymbol) || isValidAddressSolana(legacySymbol));
+    const legacyTokenSymbol = isLegacyAddress || isCoinId === 'true' ? undefined : legacySymbol;
+
     const chainId = paramChainId ? +paramChainId : isSolAddress ? solana.id : chainIdSlug;
     const { data: token, isPending: isTokenPending } = useTokenInfo({
-        token_symbol: isAddress ? undefined : slug[1],
+        token_symbol: isLegacy ? legacyTokenSymbol : isAddress ? undefined : slug[1],
         coingecko_id: isCex ? slug[0] : undefined,
         chain_id: chainId,
-        address: paramAddress || (isAddress ? addressSlug : undefined),
+        address: paramAddress || (isAddress ? addressSlug : isLegacyAddress ? legacySymbol : undefined),
     });
     const tokenId = token?.id;
     const coinChainId = tokenId ? resolveCoinGeckoCoinChainId(tokenId) : undefined;

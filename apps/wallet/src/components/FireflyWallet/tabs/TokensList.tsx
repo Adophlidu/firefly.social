@@ -1,12 +1,12 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { memo, useMemo } from 'react';
-import urlcat from 'urlcat';
 
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { SmallAssetsToggle } from '#/components/FireflyWallet/tabs/SmallAssetsToggle.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { TokenItem } from '#/components/TokenItem.js';
 import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { getTokenPagePath } from '#/helpers/getTokenPagePath.js';
 import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
 import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
 
@@ -38,8 +38,10 @@ export const TokensList = memo(function TokensList() {
                             className="rounded-none px-4 duration-100 hover:bg-ui-v2-surface-base"
                             onClick={() => {
                                 iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
-                                    path: urlcat(`/token/${token.symbol}`, {
+                                    path: getTokenPagePath({
+                                        symbol: token.symbol,
                                         chainId: token.chainId,
+                                        address: token.id,
                                     }),
                                 });
                             }}
