@@ -4605,6 +4605,9 @@ msgstr "返信"
 msgid "What are the recent hot topics here?"
 msgstr "最近の話題は何ですか？"
 
+msgid "Flagged by GoPlus: {riskReasons}. Do not send funds to this address."
+msgstr "GoPlus による警告：{riskReasons}。このアドレスに送金しないでください。"
+
 msgid "Ask about this excerpt"
 msgstr "この抜粋について質問"
 

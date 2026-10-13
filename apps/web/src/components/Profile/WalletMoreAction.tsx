@@ -22,6 +22,7 @@ import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { useFireflyProfileByIdentity } from '#/hooks/useFireflyProfileByIdentity.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import { useIsWalletMuted } from '#/hooks/useIsWalletMuted.js';
+import { useWalletRisk } from '#/hooks/useWalletRisk.js';
 
 interface MoreProps extends Omit<MenuProps<'div'>, 'className'> {
     profile: WalletProfile;
@@ -35,6 +36,7 @@ export const WalletMoreAction = memo<MoreProps>(function WalletMoreAction({ prof
 
     const identity = useFireflyIdentity(Source.Wallet, profile.address);
     const isMyWallet = useIsMyRelatedProfile(identity.source, identity.id);
+    const { isRisky } = useWalletRisk(profile);
 
     const ensOrAddress = profile.primary_ens || ens || formatAddress(profile.address, 4, undefined, false);
 
@@ -65,7 +67,7 @@ export const WalletMoreAction = memo<MoreProps>(function WalletMoreAction({ prof
                         ensOrAddress={ensOrAddress}
                     />
                 ) : null}
-                {isValidAddressEthereum(profile.address) ? (
+                {isValidAddressEthereum(profile.address) && !isRisky ? (
                     <MenuItem>
                         {({ close }) => (
                             <Tips

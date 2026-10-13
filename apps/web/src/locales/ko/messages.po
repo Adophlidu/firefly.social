@@ -4605,6 +4605,9 @@ msgstr "답글"
 msgid "What are the recent hot topics here?"
 msgstr "최근 인기 주제는 무엇인가요?"
 
+msgid "Flagged by GoPlus: {riskReasons}. Do not send funds to this address."
+msgstr "GoPlus 위험 표시: {riskReasons}. 이 주소로 자금을 보내지 마세요."
+
 msgid "Ask about this excerpt"
 msgstr "이 발췌문에 대해 질문하기"
 

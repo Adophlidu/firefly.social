@@ -19,6 +19,7 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
+import { useWalletRisk } from '#/hooks/useWalletRisk.js';
 import { captureProfileAccountClickSimple } from '#/providers/telemetry/captureProfileAccountEvent.js';
 import { captureProfileChangeAccountClick } from '#/providers/telemetry/captureProfileActionEvent.js';
 
@@ -26,6 +27,9 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
     const pathname = usePathname();
     const source = profile.identity.source as ProfilePageSource;
     const [isMounted, setIsMounted] = useState(false);
+    const { isHacked, isRisky } = useWalletRisk(
+        source === Source.Wallet ? (profile.__origin__ as WalletProfile) : null,
+    );
 
     useMount(() => {
         void (async () => {
@@ -93,7 +97,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
                     'bg-lensPrimary text-lensText': source === Source.Lens,
                     'bg-mainLight text-white': source === Source.Twitter,
                     'bg-bskyPrimary text-white': source === Source.Bsky,
-                    'bg-highlight text-white': isWalletProfile && !(profile.__origin__ as WalletProfile)?.hacked,
+                    'bg-highlight text-white': isWalletProfile && !isHacked && !isRisky,
                     'outline outline-[0.5px] outline-current': isCurrentSource,
                 })}
             >
@@ -110,9 +114,9 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
 
 export function ProfileMenuItem({ profile }: { profile: FireflyProfile }) {
     const source = profile.identity.source;
+    const origin = source === Source.Wallet ? (profile.__origin__ as WalletProfile) : null;
+    const { isHacked, isRisky } = useWalletRisk(origin);
     if (!isProfilePageSource(source)) return null;
-    const origin = profile.identity.source === Source.Wallet ? (profile.__origin__ as WalletProfile) : null;
-    const isHacked = origin?.hacked ?? false;
     const isMPC = !!origin && isMPCWallet(origin);
     return (
         <MenuItem>
@@ -125,7 +129,7 @@ export function ProfileMenuItem({ profile }: { profile: FireflyProfile }) {
                 key={profile.identity.id}
                 className="flex h-6 w-full items-center space-x-1 truncate leading-6 hover:opacity-60"
             >
-                {isHacked ? (
+                {isHacked || isRisky ? (
                     <SourceIcon source={Source.Wallet} size={14} danger />
                 ) : isMPC ? (
                     <FireflyLogo width={14} height={14} className="shrink-0" />

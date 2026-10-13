@@ -23,6 +23,8 @@ import { WalletActions } from '#/components/Profile/WalletActions.js';
 import { WalletProfileTags } from '#/components/Profile/WalletProfileTags.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { useWalletRisk } from '#/hooks/useWalletRisk.js';
 import { getUserTotalBalance } from '#/providers/debank/getUserTotalBalance.js';
 import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
 import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
@@ -57,6 +59,14 @@ export function WalletInfo({ profile }: WalletInfoProps) {
             : null;
 
     const isMPC = isMPCWallet(profile);
+    const { isHacked, riskSecurity } = useWalletRisk(profile);
+    const locale = useLocale();
+    // Rule titles end with a full stop ("Stealing attack."), strip it so they read as one list.
+    const riskReasons = riskSecurity?.message_list
+        ? new Intl.ListFormat(locale).format(
+              riskSecurity.message_list.map((x) => x.title(riskSecurity).replace(/[.。]$/u, '')),
+          )
+        : '';
     const ensName = getEnsNameFromWalletProfile(profile);
     const showFireflyWallet = isMPC && profile.dataSource;
     const displayName = showFireflyWallet ? (
@@ -148,13 +158,19 @@ export function WalletInfo({ profile }: WalletInfoProps) {
                 <PredictionProfilesCard address={profile.address} />
                 {networkType === NetworkType.Ethereum ? <HyperliquidProfileCard address={profile.address} /> : null}
             </div>
-            {profile.hacked ? (
+            {isHacked ? (
                 <div className="mt-3 w-full">
                     <p className="w-full rounded-lg bg-danger bg-opacity-[0.16] px-3 py-2 text-sm leading-[18px] text-danger">
                         <Trans>
                             This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid
                             any transactions or sharing of sensitive information. Stay safe!
                         </Trans>
+                    </p>
+                </div>
+            ) : riskSecurity ? (
+                <div className="mt-3 w-full">
+                    <p className="w-full rounded-lg bg-danger bg-opacity-[0.16] px-3 py-2 text-sm leading-[18px] text-danger">
+                        <Trans>Flagged by GoPlus: {riskReasons}. Do not send funds to this address.</Trans>
                     </p>
                 </div>
             ) : null}

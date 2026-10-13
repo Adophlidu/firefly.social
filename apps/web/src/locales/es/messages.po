@@ -4634,6 +4634,9 @@ msgstr "Respuestas"
 msgid "What are the recent hot topics here?"
 msgstr "¿Cuáles son los temas más populares recientes?"
 
+msgid "Flagged by GoPlus: {riskReasons}. Do not send funds to this address."
+msgstr "Marcada por GoPlus: {riskReasons}. No envíes fondos a esta dirección."
+
 msgid "Ask about this excerpt"
 msgstr "Pregunta sobre este fragmento"
 

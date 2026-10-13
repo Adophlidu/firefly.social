@@ -4605,6 +4605,9 @@ msgstr "留言"
 msgid "What are the recent hot topics here?"
 msgstr "最近有哪些熱門話題？"
 
+msgid "Flagged by GoPlus: {riskReasons}. Do not send funds to this address."
+msgstr "GoPlus 風險標記：{riskReasons}。請勿向此地址轉帳。"
+
 msgid "Ask about this excerpt"
 msgstr "就這段內容提問"
 

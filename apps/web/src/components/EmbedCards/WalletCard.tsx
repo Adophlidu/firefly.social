@@ -16,7 +16,6 @@ import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 import { mainnet } from 'viem/chains';
 
@@ -33,8 +32,8 @@ import { resolveNetworkIcon } from '#/helpers/resolveNetworkIcon.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useWalletRelatedProfiles } from '#/hooks/useWalletRelatedProfiles.js';
+import { useWalletSecurity } from '#/hooks/useWalletRisk.js';
 import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
-import { getAddressSecurity } from '#/providers/goplus/getAddressSecurity.js';
 
 function resolveProfileUrlBySource(source: ProfilePageSource, profiles: FireflyProfile[]) {
     const currentSourceProfiles = profiles.filter((profile) => profile.identity.source === source);
@@ -54,10 +53,7 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
 
     const { data: profiles = EMPTY_LIST } = useWalletRelatedProfiles(address);
 
-    const { data: walletSecurity, isPending: isLoadingSecurity } = useQuery({
-        queryKey: ['wallet', 'security', address.toLowerCase()],
-        queryFn: async () => getAddressSecurity(address),
-    });
+    const { data: walletSecurity, isPending: isLoadingSecurity } = useWalletSecurity(address);
     const addressLink = useMemo(() => {
         if (!networkType) return null;
 

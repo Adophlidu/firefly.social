@@ -4633,6 +4633,9 @@ msgstr "Replies"
 msgid "What are the recent hot topics here?"
 msgstr "What are the recent hot topics here?"
 
+msgid "Flagged by GoPlus: {riskReasons}. Do not send funds to this address."
+msgstr "Flagged by GoPlus: {riskReasons}. Do not send funds to this address."
+
 msgid "Ask about this excerpt"
 msgstr "Ask about this excerpt"
 
