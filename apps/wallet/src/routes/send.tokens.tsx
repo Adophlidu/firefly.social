@@ -69,7 +69,9 @@ function SelectTokenPage() {
             shouldValidate: true,
         });
         setValue('amount', search.amount ?? '', { shouldValidate: true });
-        router.navigate({ to: RoutePath.Amount, search: sendSearch });
+        // Replace, not push: the deep-link entry still carries `token`, so going
+        // back to it would remount this page and auto-advance again (FW-8282).
+        router.navigate({ to: RoutePath.Amount, search: sendSearch, replace: true });
     }, [data, isLoading, router, search.amount, search.chain, search.to, search.token, sendSearch, setToken, setValue]);
 
     return (

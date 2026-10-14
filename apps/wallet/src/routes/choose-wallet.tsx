@@ -6,7 +6,7 @@ import {
     ConnectionControllerUtil as CoreConnectionControllerUtil,
     ConnectorController as CoreConnectorController,
 } from '@reown/appkit-controllers';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { Loader2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -128,6 +128,8 @@ function solanaConnectionAddresses(): string[] {
 
 function ChooseWalletPage() {
     const navigate = useNavigate();
+    const router = useRouter();
+    const canGoBack = useCanGoBack();
     const [pendingId, setPendingId] = useState<string | null>(null);
     const [installed, setInstalled] = useState<Set<string>>(() =>
         installedWalletIds(CoreConnectorController.state.allConnectors),
@@ -206,7 +208,12 @@ function ChooseWalletPage() {
                     // poll needed.
                     await CoreConnectionController.connectExternal(connector, 'eip155');
                 }
-                if (mountedRef.current) navigate({ to: '/connecting-wallets' });
+                // Return to Connecting Wallets rather than pushing a second copy,
+                // so back from there goes to its opener, not here (FW-8283).
+                if (mountedRef.current) {
+                    if (canGoBack) router.history.back();
+                    else navigate({ to: '/connecting-wallets', replace: true });
+                }
             } catch (error) {
                 // Dismissing the extension popup is a choice, not a failure —
                 // no toast for it (appkit's UserRejectedRequestError or EIP-1193 4001).
@@ -224,15 +231,19 @@ function ChooseWalletPage() {
                 if (mountedRef.current) setPendingId(null);
             }
         },
-        [navigate],
+        [canGoBack, navigate, router],
     );
 
     return (
         <div className="ui-v2 flex min-h-full w-full flex-1 flex-col items-center bg-ui-v2-surface-background">
             <div className="flex w-full max-w-[800px] flex-1 flex-col">
+                {/* Back follows history so the connect sub-flow (connecting-wallets →
+                    here → connect lands back there → back) drains to its entry instead
+                    of pushing connecting-wallets again; the linear flow's parent is the
+                    fallback (FW-8283). */}
                 <NavigationBar
                     className="shrink-0 bg-ui-v2-surface-background"
-                    onBack={() => navigate({ to: '/connecting-wallets' })}
+                    onBack={() => (canGoBack ? router.history.back() : navigate({ to: '/connecting-wallets' }))}
                 >
                     <Trans>Choose Wallet</Trans>
                 </NavigationBar>

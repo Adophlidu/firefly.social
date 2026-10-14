@@ -1,6 +1,6 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
-import { createFileRoute, Navigate, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Navigate, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { lazy, Suspense, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -29,10 +29,11 @@ const SearchRecipientView = lazy(() =>
  */
 function SelectRecipientPage() {
     const navigate = useNavigate();
+    const router = useRouter();
+    const canGoBack = useCanGoBack();
     const sendSearch = useSendStepSearch();
     const { control } = useFormContext<FormValues>();
     const token = useWatch({ control, name: 'token' });
-    const to = useWatch({ control, name: 'to' });
     const { token: pickedToken } = useSendToken();
 
     const steps = useMemo(
@@ -44,9 +45,6 @@ function SelectRecipientPage() {
             }),
         [pickedToken],
     );
-    // Back returns one wizard step: the form while re-editing its recipient,
-    // the network picker when the recipient is being chosen for the first time.
-    const backTo = to ? RoutePath.Amount : RoutePath.SelectNetwork;
 
     if (!token) {
         return <Navigate to={RoutePath.SelectToken} search={sendSearch} />;
@@ -54,7 +52,17 @@ function SelectRecipientPage() {
 
     return (
         <div className="flex h-svh w-full flex-col">
-            <NavigationBar onBack={() => navigate({ to: backTo, search: sendSearch, replace: true })}>
+            {/* Back follows history — the amount step's back returns here with the
+                form's `to` still set, so a target computed from it would move forward
+                and trap the flow in a loop (FW-8282). Direct entry falls back to the
+                previous wizard step. */}
+            <NavigationBar
+                onBack={() =>
+                    canGoBack
+                        ? router.history.back()
+                        : navigate({ to: RoutePath.SelectNetwork, search: sendSearch, replace: true })
+                }
+            >
                 <Trans>Select Recipient</Trans>
             </NavigationBar>
             <div className="flex min-h-0 w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">

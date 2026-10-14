@@ -5,7 +5,7 @@ import { Switch } from '@dimensiondev/ui/Switch';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { memo, useCallback } from 'react';
 
 import { NavigationBar } from '#/components/NavigationBar.js';
@@ -64,6 +64,8 @@ const WalletRow = memo(function WalletRow({
 
 function ConnectingWalletsPage() {
     const navigate = useNavigate();
+    const router = useRouter();
+    const canGoBack = useCanGoBack();
     const { fireflyWallets, externalWallets } = useConnectingWallets();
 
     const handleToggle = useCallback(async (wallet: ConnectingWallet) => {
@@ -79,9 +81,11 @@ function ConnectingWalletsPage() {
     return (
         <div className="ui-v2 flex min-h-full w-full flex-1 flex-col items-center bg-ui-v2-surface-background">
             <div className="flex w-full max-w-[800px] flex-1 flex-col">
+                {/* Back returns to the page that opened this one (the host "…" menu
+                    pushes it); a directly-opened page falls back to home (FW-8283). */}
                 <NavigationBar
                     className="shrink-0 bg-ui-v2-surface-background"
-                    onBack={() => navigate({ to: '/', replace: true })}
+                    onBack={() => (canGoBack ? router.history.back() : navigate({ to: '/', replace: true }))}
                 >
                     <Trans>Connecting Wallets</Trans>
                 </NavigationBar>
