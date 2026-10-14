@@ -10,9 +10,12 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 
 import { walletConnectIcon, walletConnectId } from '#/constants/reown.js';
+import {
+    runAsUserConnectionChange,
+    type WalletNamespace,
+    writeActiveConnectingWallet,
+} from '#/helpers/activeConnectingWallet.js';
 import { useWalletDomainNames } from '#/hooks/useWalletDomainNames.js';
-
-export type WalletNamespace = 'eip155' | 'solana';
 
 export interface ConnectingWallet {
     key: string;
@@ -112,9 +115,17 @@ export function useConnectingWallets() {
 }
 
 /** Switch the active account of a namespace to another connected wallet. */
-export async function switchConnectingWallet(row: Pick<ConnectingWallet, 'connection' | 'namespace'>) {
-    await CoreConnectionController.switchConnection({
-        connection: row.connection,
-        namespace: row.namespace,
+export async function switchConnectingWallet(row: Pick<ConnectingWallet, 'address' | 'connection' | 'namespace'>) {
+    await runAsUserConnectionChange(async () => {
+        await CoreConnectionController.switchConnection({
+            connection: row.connection,
+            namespace: row.namespace,
+        });
+        // Remember the choice — embedded included — so boot can re-assert it
+        // after the Privy automator re-points the active account (FW-8285).
+        writeActiveConnectingWallet(row.namespace, {
+            connectorId: row.connection.connectorId,
+            address: row.address,
+        });
     });
 }

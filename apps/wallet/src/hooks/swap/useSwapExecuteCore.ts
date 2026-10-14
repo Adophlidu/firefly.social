@@ -24,6 +24,7 @@ import { getWalletClient, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { runAsUserConnectionChange } from '#/helpers/activeConnectingWallet.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
@@ -452,27 +453,29 @@ async function executeSolanaSwap({
     const txBytes = bs58.decode(quoteResult.tx.data);
     const transaction = web3.VersionedTransaction.deserialize(txBytes);
 
-    // Ensure the wallet is connected to the correct chain before signing
-    await CoreConnectionController.switchConnection({
-        connection: solanaSigningWallet.wallet.connection,
-        namespace: 'solana',
-    });
+    // Guarded so the active-wallet restore doesn't switch away from the signer mid-swap (FW-8285).
+    const hash = await runAsUserConnectionChange(async () => {
+        // Ensure the wallet is connected to the correct chain before signing
+        await CoreConnectionController.switchConnection({
+            connection: solanaSigningWallet.wallet.connection,
+            namespace: 'solana',
+        });
 
-    let hash: string;
-    if (
-        solanaSigningWallet.type !== 'privy' ||
-        solanaSigningWallet.wallet.connection.connectorId !== PRIVY_CONNECTOR_ID
-    ) {
-        const provider = CoreProviderController.state.providers.solana as SolanaProvider;
-        if (!provider) throw new Error('AppKit Solana provider not available');
+        if (
+            solanaSigningWallet.type !== 'privy' ||
+            solanaSigningWallet.wallet.connection.connectorId !== PRIVY_CONNECTOR_ID
+        ) {
+            const provider = CoreProviderController.state.providers.solana as SolanaProvider;
+            if (!provider) throw new Error('AppKit Solana provider not available');
 
-        const connection = new web3.Connection(getSolanaRPCUrl({ httpUrl: SOLANA_RPC_URL }), 'confirmed');
-        const signature = await provider.sendTransaction(transaction, connection);
-        hash = typeof signature === 'string' ? signature : bs58.encode(signature);
-    } else {
+            const connection = new web3.Connection(getSolanaRPCUrl({ httpUrl: SOLANA_RPC_URL }), 'confirmed');
+            const signature = await provider.sendTransaction(transaction, connection);
+            return typeof signature === 'string' ? signature : bs58.encode(signature);
+        }
+
         // Use Privy signing path
-        hash = await signAndBroadcastSolanaTransaction(privySolanaProvider, transaction);
-    }
+        return signAndBroadcastSolanaTransaction(privySolanaProvider, transaction);
+    });
     setTxHash(hash);
 
     // Show loading toast, reset amount

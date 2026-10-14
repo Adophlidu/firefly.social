@@ -8,6 +8,7 @@ import { initExceptionTracker } from '#/configs/exceptionTracker.js';
 interface PrivyClientModules {
     Providers: ComponentType<{ children: ReactNode }>;
     PrivyWalletAutomator: ComponentType;
+    RestoreActiveConnectingWallet: ComponentType;
     FireflyWalletIframeBridge: ComponentType;
 }
 
@@ -28,11 +29,13 @@ export function ClientProviders({ children }: ClientProvidersProps) {
         Promise.all([
             import('./Providers.js'),
             import('./PrivyWalletAutomator.js'),
+            import('./RestoreActiveConnectingWallet.js'),
             import('./FireflyWalletIframeBridge.js'),
-        ]).then(([providersModule, privyWalletAutomatorModule, iframeBridgeModule]) => {
+        ]).then(([providersModule, privyWalletAutomatorModule, restoreWalletModule, iframeBridgeModule]) => {
             setModules({
                 Providers: providersModule.Providers,
                 PrivyWalletAutomator: privyWalletAutomatorModule.PrivyWalletAutomator,
+                RestoreActiveConnectingWallet: restoreWalletModule.RestoreActiveConnectingWallet,
                 FireflyWalletIframeBridge: iframeBridgeModule.FireflyWalletIframeBridge,
             });
         });
@@ -43,11 +46,12 @@ export function ClientProviders({ children }: ClientProvidersProps) {
         return <DefaultPendingComponent />;
     }
 
-    const { Providers, PrivyWalletAutomator, FireflyWalletIframeBridge } = modules;
+    const { Providers, PrivyWalletAutomator, RestoreActiveConnectingWallet, FireflyWalletIframeBridge } = modules;
 
     return (
         <Providers>
             <PrivyWalletAutomator />
+            <RestoreActiveConnectingWallet />
             {isRunningInIframe() ? <FireflyWalletIframeBridge /> : null}
             {children}
         </Providers>

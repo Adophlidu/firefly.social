@@ -1,6 +1,7 @@
 import { envs } from '@dimensiondev/envs/wallet';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
+import type { Connection } from '@reown/appkit/react';
 import {
     ConnectionController as CoreConnectionController,
     ConnectionControllerUtil as CoreConnectionControllerUtil,
@@ -14,6 +15,7 @@ import { mainnet } from 'viem/chains';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { appKit } from '#/configs/appkit.js';
 import { config, wagmiNetworks } from '#/configs/wagmiClient.js';
+import { runAsUserConnectionChange, writeActiveConnectingWallet } from '#/helpers/activeConnectingWallet.js';
 import { isSupportedAppKitEvmChain, selectAppKitEvmNetworks } from '#/helpers/appKitNetworks.js';
 import {
     findEvmWalletConnector,
@@ -130,6 +132,23 @@ function solanaConnectionAddresses(): string[] {
     );
 }
 
+/**
+ * A direct connect makes the wallet its namespace's active connection; persist
+ * that as the user's choice so it survives reloads (FW-8285). The matcher is
+ * the caller's: a stored Solana connection may carry whatever connector id
+ * Phantom was registered under, the EVM connector keeps its own.
+ */
+function rememberDirectConnect(namespace: 'eip155' | 'solana', isConnection: (connection: Connection) => boolean) {
+    const connection = CoreConnectionControllerUtil.getConnectionsData(namespace).connections.find(isConnection);
+    const address = connection?.accounts[0]?.address;
+    if (connection && address) {
+        writeActiveConnectingWallet(namespace, {
+            connectorId: connection.connectorId,
+            address,
+        });
+    }
+}
+
 // The chains a freshly connected wallet may sit on (mainnets only, FW-8286).
 const appKitEvmNetworks = selectAppKitEvmNetworks(wagmiNetworks);
 
@@ -194,17 +213,21 @@ function ChooseWalletPage() {
                     ).connections.some(
                         (connection) => isPhantomSolanaConnection(connection) && connection.accounts.length > 0,
                     );
-                    await CoreConnectionController.connectExternal(connector, 'solana');
                     // Wait for a Phantom account to land (see waitForNewAccount);
                     // a silent no-op falls back to the modal's WalletConnect path.
-                    const connected =
-                        phantomAlreadyConnected ||
-                        (await waitForNewAccount(
-                            knownAccounts,
-                            4000,
-                            () => mountedRef.current,
-                            solanaConnectionAddresses,
-                        ));
+                    const connected = await runAsUserConnectionChange(async () => {
+                        await CoreConnectionController.connectExternal(connector, 'solana');
+                        const landed =
+                            phantomAlreadyConnected ||
+                            (await waitForNewAccount(
+                                knownAccounts,
+                                4000,
+                                () => mountedRef.current,
+                                solanaConnectionAddresses,
+                            ));
+                        if (landed) rememberDirectConnect('solana', isPhantomSolanaConnection);
+                        return landed;
+                    });
                     if (!connected) {
                         if (mountedRef.current) appKit.open({ view: 'Connect' });
                         return;
@@ -213,7 +236,10 @@ function ChooseWalletPage() {
                     // wagmi's connect resolves with the accounts once the user
                     // approves the extension popup — no Phantom-style account
                     // poll needed.
-                    await CoreConnectionController.connectExternal(connector, 'eip155');
+                    await runAsUserConnectionChange(async () => {
+                        await CoreConnectionController.connectExternal(connector, 'eip155');
+                        rememberDirectConnect('eip155', (candidate) => candidate.connectorId === connector.id);
+                    });
                     // The wallet may sit on a chain appkit does not offer
                     // (testnets are filtered out). Prompt the switch now — the
                     // extension shows its own UI — and keep the wallet

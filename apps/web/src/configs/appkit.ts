@@ -31,6 +31,12 @@ export const appkit = createAppKit({
     metadata,
     projectId: envs.external.NEXT_PUBLIC_W3M_PROJECT_ID,
     showWallets: false,
+    // The wallet iframe is same-origin and shares appkit's unprefixed
+    // `@appkit/*` localStorage keys, so wallets connected there restore here
+    // too. A wallet sitting on a chain outside `networks` must not trap the
+    // page in appkit's auto-opened UnsupportedChain modal — it can't be
+    // closed (FW-8285), same flag as apps/wallet's instance.
+    allowUnsupportedChain: true,
     features: {
         email: false,
         socials: [],
