@@ -1632,6 +1632,9 @@ msgstr "QR コードで入金"
 msgid "Settings"
 msgstr "設定"
 
+msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
+msgstr "Fireflyはこのネットワークに対応していません。続行するにはウォレットでネットワークを切り替えてください。"
+
 msgid "Address, or social handle"
 msgstr "アドレスまたはソーシャルハンドル"
 

@@ -1,8 +1,11 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
+import { useAppKitAccount } from '@reown/appkit/react';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Address } from 'viem';
+import { useConnections } from 'wagmi';
 
+import { resolveSwapContextEvmWallet } from '#/helpers/swap/resolveSwapContextEvmWallet.js';
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 import { accessPathAtom } from '#/store/swap/swapState.js';
 import {
@@ -115,7 +118,11 @@ export function useEmbeddedEvmWalletContext(): {
     };
 }
 
-/** Swap UI: in-wallet (`accessPath` 2) always uses embedded Firefly wallets, not Privy’s first-linked external wallet */
+/**
+ * Swap UI: in-wallet (`accessPath` 2) uses embedded Firefly wallets, not
+ * Privy's first-linked external wallet — except the external EVM wallet made
+ * active on Connecting Wallets, which swap then pays and signs from (FW-8284).
+ */
 export function useSwapContextWalletAddresses(): {
     evmAddress: string | null;
     solanaAddress: string | null;
@@ -127,15 +134,26 @@ export function useSwapContextWalletAddresses(): {
     const accessPath = useAtomValue(accessPathAtom);
     const cached = useCachedWalletAddresses();
     const embedded = useEmbeddedWalletAddresses();
+    const activeEvmAccount = useAppKitAccount({ namespace: 'eip155' });
+    const connections = useConnections();
 
     if (accessPath === SwapAccessPath.WalletGUI) {
+        const evm = resolveSwapContextEvmWallet({
+            activeAppKitEvmAddress: activeEvmAccount.address,
+            embedded: {
+                evmAddress: embedded.evmAddress,
+                isPrivyReady: embedded.isPrivyReady,
+                isLoading: embedded.isLoading,
+            },
+            connections,
+        });
         return {
-            evmAddress: embedded.evmAddress,
+            evmAddress: evm.evmAddress,
             solanaAddress: embedded.solanaAddress,
-            evmWalletName: 'Embedded',
+            evmWalletName: evm.evmWalletName,
             solanaWalletName: 'Embedded',
-            isPrivyReady: embedded.isPrivyReady,
-            isLoading: embedded.isLoading,
+            isPrivyReady: evm.isPrivyReady,
+            isLoading: evm.isLoading,
         };
     }
 

@@ -1632,6 +1632,9 @@ msgstr "通过二维码充值"
 msgid "Settings"
 msgstr "设置"
 
+msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
+msgstr "Firefly 不支持该网络。请在钱包中切换网络后继续。"
+
 msgid "Address, or social handle"
 msgstr "地址或社交账号"
 

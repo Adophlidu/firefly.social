@@ -5,8 +5,11 @@ import { OptionsController } from '@reown/appkit-controllers';
 
 import { solanaAdapter, solanaNetworks } from '#/configs/solanaClient.js';
 import { wagmiAdapter, wagmiNetworks } from '#/configs/wagmiClient.js';
+import { selectAppKitEvmNetworks } from '#/helpers/appKitNetworks.js';
 
-const networks = [...wagmiNetworks, ...solanaNetworks] as [AppKitNetwork, ...AppKitNetwork[]];
+// appkit gets mainnets only (FW-8286); wagmiNetworks itself stays complete —
+// the embedded Privy connector resolves its chains from wagmi config.
+const networks = [...selectAppKitEvmNetworks(wagmiNetworks), ...solanaNetworks] as [AppKitNetwork, ...AppKitNetwork[]];
 
 // Exported so the Connecting Wallets page can open the connect modal (FW-8181).
 export const appKit = createAppKit({
@@ -14,6 +17,12 @@ export const appKit = createAppKit({
     networks,
     projectId: envs.external.NEXT_PUBLIC_W3M_PROJECT_ID,
     showWallets: false,
+    // A wallet already on a chain outside `networks` must not trap the user in
+    // appkit's auto-opened UnsupportedChain modal (unclosable: ModalUtil
+    // refuses overlay/Escape close and the view has no X, FW-8285). With this
+    // on, appkit keeps the wallet's chain as the active network and the
+    // unsupported-chain guard runs at connect instead (choose-wallet, FW-8286).
+    allowUnsupportedChain: true,
     features: {
         email: false,
         socials: [],

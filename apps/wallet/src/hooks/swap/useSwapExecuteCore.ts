@@ -566,7 +566,9 @@ export function useSwapExecuteCore({
             return;
         }
 
-        if (!walletAddress) {
+        // An EVM payer can be ready before Privy (external wallet, FW-8284), but a
+        // Solana destination still needs the embedded Solana address.
+        if (!walletAddress || (toChainId && isSolanaChain(toChainId) && !recipientAddress)) {
             setError('Wallet not connected');
             return;
         }

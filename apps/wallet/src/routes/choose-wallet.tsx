@@ -9,9 +9,12 @@ import {
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { Loader2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { mainnet } from 'viem/chains';
 
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { appKit } from '#/configs/appkit.js';
+import { config, wagmiNetworks } from '#/configs/wagmiClient.js';
+import { isSupportedAppKitEvmChain, selectAppKitEvmNetworks } from '#/helpers/appKitNetworks.js';
 import {
     findEvmWalletConnector,
     installedWalletIds,
@@ -19,6 +22,7 @@ import {
     waitForNewAccount,
 } from '#/helpers/chooseWallet.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 
 export const Route = createFileRoute('/choose-wallet')({
     component: ChooseWalletPage,
@@ -126,6 +130,9 @@ function solanaConnectionAddresses(): string[] {
     );
 }
 
+// The chains a freshly connected wallet may sit on (mainnets only, FW-8286).
+const appKitEvmNetworks = selectAppKitEvmNetworks(wagmiNetworks);
+
 function ChooseWalletPage() {
     const navigate = useNavigate();
     const router = useRouter();
@@ -207,6 +214,28 @@ function ChooseWalletPage() {
                     // approves the extension popup — no Phantom-style account
                     // poll needed.
                     await CoreConnectionController.connectExternal(connector, 'eip155');
+                    // The wallet may sit on a chain appkit does not offer
+                    // (testnets are filtered out). Prompt the switch now — the
+                    // extension shows its own UI — and keep the wallet
+                    // connected when declined: per-transaction chain switching
+                    // still guards later interactions (FW-8286).
+                    // By the appkit connector's id: it may have matched on info.rdns.
+                    const wagmiConnector = config.connectors.find((c) => c.id === connector.id);
+                    if (wagmiConnector) {
+                        const chainId = await wagmiConnector.getChainId().catch(() => null);
+                        if (chainId !== null && !isSupportedAppKitEvmChain(appKitEvmNetworks, chainId)) {
+                            await switchEvmConnectorChain(wagmiConnector, mainnet.id).catch(() => {
+                                if (mountedRef.current) {
+                                    enqueueErrorMessage(
+                                        <Trans>
+                                            Firefly doesn't support this network. Switch the network in your wallet to
+                                            continue.
+                                        </Trans>,
+                                    );
+                                }
+                            });
+                        }
+                    }
                 }
                 // Return to Connecting Wallets rather than pushing a second copy,
                 // so back from there goes to its opener, not here (FW-8283).
