@@ -39,6 +39,18 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
         return isNativeTokenDebank(token);
     }
 
+    /**
+     * The address that will sign: the pinned connector's account, not wagmi's
+     * current account — since FW-8241 an external wallet can be current while
+     * the embedded wallet signs, and a `from` that mismatches the signer fails
+     * the transaction.
+     */
+    private async resolveSignerAddress(options: TransactionOptions<number, Address>): Promise<Address | undefined> {
+        if (options.account) return options.account;
+        const connectorAccounts = await options.connector?.getAccounts().catch(() => undefined);
+        return connectorAccounts?.[0] ?? getAccount(this.config).address;
+    }
+
     async validateBalance(options: TransactionOptions<number, Address>): Promise<boolean> {
         const balance = await this.getAvailableBalance(options);
         return !isGreaterThan(rightShift(options.amount, options.token.decimals), balance);
@@ -46,17 +58,17 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
 
     async validateGas(options: TransactionOptions<number, Address>) {
         const { token } = options;
-        const account = getAccount(this.config);
-        if (!account.address) {
+        const accountAddress = await this.resolveSignerAddress(options);
+        if (!accountAddress) {
             throw new Error('Wallet not connected');
         }
         // Parallelize balance and gas estimation for better performance
         const [nativeBalance, { gas }] = await Promise.all([
             getBalance(this.config, {
-                address: account.address,
+                address: accountAddress,
                 chainId: token.chainId,
             }),
-            getDefaultGas(this.config, options),
+            getDefaultGas(this.config, { ...options, account: accountAddress }),
         ]);
 
         return {
@@ -67,7 +79,7 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
 
     async getAvailableBalance(options: TransactionOptions<number, Address>): Promise<string> {
         const { token } = options;
-        const accountAddress = options.account ?? getAccount(this.config).address;
+        const accountAddress = await this.resolveSignerAddress(options);
         if (!accountAddress) {
             throw new Error('Wallet not connected');
         }
@@ -75,7 +87,7 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
         let balance = rawBalance.value.toString();
         if (this.isNativeToken(token)) {
             try {
-                const { gas } = await getDefaultGas(this.config, options);
+                const { gas } = await getDefaultGas(this.config, { ...options, account: accountAddress });
                 const available = minus(rawBalance.value.toString(), gas);
                 balance = isLessThan(available, 0) ? '0' : available.toString();
             } catch (error) {
@@ -92,15 +104,18 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
     }
 
     private async transferNative(options: TransactionOptions<number, Address>): Promise<Address> {
-        const { isEIP1559, gasPrice, maxFeePerGas } = await getDefaultGas(this.config, options);
-        const gas = multipliedBy((this.isNativeToken(options.token) ? 21000n : 50000n).toString(), '1.1').toFixed(0);
-        const account = getAccount(this.config);
-        if (!account.address) {
+        const accountAddress = await this.resolveSignerAddress(options);
+        if (!accountAddress) {
             throw new Error('Wallet not connected');
         }
+        const { isEIP1559, gasPrice, maxFeePerGas } = await getDefaultGas(this.config, {
+            ...options,
+            account: accountAddress,
+        });
+        const gas = multipliedBy((this.isNativeToken(options.token) ? 21000n : 50000n).toString(), '1.1').toFixed(0);
         const parameters = {
             chainId: options.token.chainId,
-            account: account.address,
+            account: accountAddress,
             to: options.to,
             value: parseUnits(options.amount, options.token.decimals),
             gas: BigInt(gas),
@@ -123,11 +138,13 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
     }
 
     private async transferContract(options: TransactionOptions<number, Address>): Promise<Address> {
-        const { isEIP1559, gasPrice, maxFeePerGas, maxPriorityFeePerGas } = await getDefaultGas(this.config, options);
+        const accountAddress = await this.resolveSignerAddress(options);
+        if (!accountAddress) throw new Error('Wallet not connected');
+        const { isEIP1559, gasPrice, maxFeePerGas, maxPriorityFeePerGas } = await getDefaultGas(this.config, {
+            ...options,
+            account: accountAddress,
+        });
         const gas = multipliedBy((this.isNativeToken(options.token) ? 21000n : 50000n).toString(), '3').toFixed(0);
-
-        const account = getAccount(this.config);
-        if (!account.address) throw new Error('Wallet not connected');
 
         const amount = parseUnits(options.amount, options.token.decimals);
 
@@ -141,7 +158,7 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
         const result = await tryFreeGasTransaction({
             chainId: options.token.chainId,
             txType: FreeGasTxType.TokenTransfer,
-            from: account.address,
+            from: accountAddress,
             to: options.token.id,
             data: calldata,
         });

@@ -4,9 +4,9 @@ import { ConnectionController as CoreConnectionController } from '@reown/appkit-
 import { useQuery } from '@tanstack/react-query';
 import { ClientOnly } from '@tanstack/react-router';
 import { useAtom, useAtomValue } from 'jotai';
-import { memo, useEffect, useMemo } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import { sha256, stringToHex } from 'viem';
-import { useConnect, useConnection, useConnectors, useDisconnect } from 'wagmi';
+import { useConnect, useConnections, useConnectors, useDisconnect } from 'wagmi';
 
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
 import { logger } from '#/lib/Logger.js';
@@ -19,9 +19,10 @@ const PrivyWalletAutomatorBase = memo(function PrivyWalletAutomator() {
     // Query keys end up in devtools and persisted caches; key on a digest instead of the raw JWT.
     const tokenDigest = useMemo(() => (token ? sha256(stringToHex(token)).slice(0, 18) : null), [token]);
     const connectors = useConnectors();
+    const connections = useConnections();
     const { mutate: connect } = useConnect();
-    const { isConnected, connector: activeConnector } = useConnection();
     const { mutate: disconnect } = useDisconnect();
+    const privyConnectInFlight = useRef(false);
 
     const [evmAddress, setEvmAddress] = useAtom(evmWalletAddressAtom);
     const [solanaAddress, setSolanaAddress] = useAtom(solanaWalletAddressAtom);
@@ -54,24 +55,39 @@ const PrivyWalletAutomatorBase = memo(function PrivyWalletAutomator() {
 
     // Evm wallet connection automator
     useEffect(() => {
-        const backendConnector = connectors.find((c) => c.id === PRIVY_CONNECTOR_ID);
+        const privyConnector = connectors.find((c) => c.id === PRIVY_CONNECTOR_ID);
+        const privyConnections = connections.filter((c) => c.connector.id === PRIVY_CONNECTOR_ID);
 
-        if (isConnected && activeConnector && activeConnector.id !== PRIVY_CONNECTOR_ID) {
-            logger.warn(
-                `Connected to a non-Privy connector (${activeConnector.name}). Disconnecting to avoid conflicts...`,
-            );
-            disconnect();
-            return;
-        }
-
-        if (evmAddress && !isConnected && backendConnector) {
+        // External connectors (MIPD, FW-8241) may connect alongside the embedded
+        // wallet as their own wagmi connections — never disconnect them: they
+        // share the per-origin eth_accounts grant with the host app, and
+        // revoking it here broke the host's MetaMask (FW-7834).
+        if (evmAddress && privyConnections.length === 0 && privyConnector) {
+            // A connection event or late MIPD registration can re-run this
+            // effect while connect() is still awaiting the review/PIN modal —
+            // one connect in flight at a time.
+            if (privyConnectInFlight.current) return;
+            privyConnectInFlight.current = true;
             logger.info('Connecting to Privy EVM wallet...');
-            connect({ connector: backendConnector });
-        } else if (!evmAddress && isConnected && activeConnector?.id === PRIVY_CONNECTOR_ID) {
+            // connect() adds the Privy connection and makes it current, so the
+            // embedded wallet also stays the active signer after an external
+            // connector was restored as current on mount.
+            connect(
+                { connector: privyConnector },
+                {
+                    onSettled: () => {
+                        privyConnectInFlight.current = false;
+                    },
+                },
+            );
+        } else if (!evmAddress && privyConnections.length > 0) {
             logger.info('Disconnecting from Privy EVM wallet...');
-            disconnect();
+
+            for (const connection of privyConnections) {
+                disconnect({ connector: connection.connector });
+            }
         }
-    }, [evmAddress, isConnected, connectors, connect, disconnect, activeConnector]);
+    }, [evmAddress, connections, connectors, connect, disconnect]);
 
     // Solana wallet connection automator
     useEffect(() => {

@@ -20,17 +20,18 @@ async function estimateGasForErc20Token(
         decimals: number;
     },
     amount: string,
+    account?: Address,
 ) {
     const client = createWagmiPublicClient(token.chainId, resolvePublicRpcUrl(token.chainId));
-    const account = getAccount(config);
-    if (!account.address) throw new Error('Wallet not connected');
+    const accountAddress = account ?? getAccount(config).address;
+    if (!accountAddress) throw new Error('Wallet not connected');
 
     const data = await client.estimateContractGas({
         abi: getTokenAbiForWagmi(token.chainId, token.address as Address),
         functionName: 'transfer',
         address: token.address as Address,
         args: [to as Address, parseUnits(amount, token.decimals)],
-        account: account.address,
+        account: accountAddress,
     });
 
     return data || 0n;
@@ -55,7 +56,10 @@ async function estimateGasForNativeToken(
     return data || 0n;
 }
 
-export async function getDefaultGas(config: Config, { token, to, amount }: GetDefaultGasOptions<number, Address>) {
+export async function getDefaultGas(
+    config: Config,
+    { token, to, amount, account }: GetDefaultGasOptions<number, Address>,
+) {
     const isEIP1559 = false; // TODO
     const isNative = isNativeTokenDebank(token);
     const parameters = {
@@ -73,7 +77,7 @@ export async function getDefaultGas(config: Config, { token, to, amount }: GetDe
         }),
         (isNative
             ? estimateGasForNativeToken(config, to, parameters, amount)
-            : estimateGasForErc20Token(config, to, parameters, amount)
+            : estimateGasForErc20Token(config, to, parameters, amount, account)
         ).catch((error) => {
             captureException(ExceptionId.RUNTIME_ERROR, error, {
                 handler: 'getDefaultGas',

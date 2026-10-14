@@ -81,17 +81,13 @@ export const wagmiAdapter = new WagmiAdapter({
     },
     storage,
     connectors: [createPrivyWalletConnector()],
-    // FW-7834: this app is the embedded-wallet iframe, not a host for external
-    // wallets. MIPD is on by default, which made this iframe auto-discover
-    // MetaMask via the shared per-origin window.ethereum grant — so when the host
-    // connected MetaMask, it appeared here as the active connector and
-    // PrivyWalletAutomator disconnected it ("to avoid conflicts"), calling
-    // wallet_revokePermissions and tearing the host's per-origin eth_accounts
-    // grant → EIP-1193 4100 on the host's personal_sign. With MIPD off, this
-    // iframe only ever registers the Privy connector above; external wallets the
-    // host connects are invisible here, so the automator never sees a conflict
-    // and the host grant is never revoked.
-    multiInjectedProviderDiscovery: false,
+    // MIPD stays on so installed EVM extensions register as connectors and
+    // Choose Wallet can direct-connect them (FW-8241). The FW-7834 hazard this
+    // once caused — this iframe revoking the host's shared per-origin
+    // eth_accounts grant — is handled in PrivyWalletAutomator: it never
+    // disconnects non-Privy connectors and keeps the embedded wallet as its own
+    // wagmi connection, and embedded-only signers pick the Privy connector by
+    // id.
 });
 
 export const config = wagmiAdapter.wagmiConfig;

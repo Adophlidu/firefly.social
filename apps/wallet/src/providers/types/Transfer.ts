@@ -41,6 +41,8 @@ export interface GetDefaultGasOptions<ChainIdLike = number, AddressLike = string
     to: AddressLike;
     amount: string;
     token: Pick<Token<ChainIdLike, AddressLike>, 'chainId' | 'id' | 'decimals'>;
+    connector?: Connector;
+    account?: AddressLike;
 }
 
 export interface TransferProvider<ChainIdLike = number, AddressLike = string, HashLike = string> {

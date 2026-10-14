@@ -12,6 +12,12 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { appKit } from '#/configs/appkit.js';
+import {
+    findEvmWalletConnector,
+    installedWalletIds,
+    isPhantomConnector,
+    waitForNewAccount,
+} from '#/helpers/chooseWallet.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 
 export const Route = createFileRoute('/choose-wallet')({
@@ -25,7 +31,6 @@ interface ChooseableWallet {
     /** Reown explorer logo id; same CDN the connect modal renders its list from. */
     logoId: string;
     chains: 'evm' | 'both';
-    installed: boolean;
 }
 
 // Curated external wallets (Figma 2856:23395). Chain coverage follows the
@@ -36,36 +41,24 @@ const WALLETS: ChooseableWallet[] = [
         name: 'MetaMask',
         logoId: 'eebe4a7f-7166-402f-92e0-1f64ca2aa800',
         chains: 'evm',
-        installed: true,
     },
-    { id: 'io.rabby', name: 'Rabby', logoId: '255e6ba2-8dfd-43ad-e88e-57cbb98f6800', chains: 'evm', installed: false },
+    { id: 'io.rabby', name: 'Rabby', logoId: '255e6ba2-8dfd-43ad-e88e-57cbb98f6800', chains: 'evm' },
     {
         id: 'com.okex.wallet',
         name: 'OKX Wallet',
         logoId: '45f2f08e-fc0c-4d62-3e63-404e72170500',
         chains: 'both',
-        installed: true,
     },
     {
         id: 'app.phantom',
         name: 'Phantom',
         logoId: 'b6ec7b81-bb4f-427d-e290-7631e6e50d00',
         chains: 'both',
-        installed: true,
     },
 ];
 
 const walletLogoUrl = (logoId: string) =>
     `https://explorer-api.walletconnect.com/v3/logo/md/${logoId}?projectId=${envs.external.NEXT_PUBLIC_W3M_PROJECT_ID}`;
-
-/**
- * Phantom's Solana connector is registered from the wallet-standard registry
- * only when the extension actually injects into this frame; its id may be the
- * rdns, the wallet name or an explorer UUID depending on who registered it.
- */
-function isPhantomConnector(id: string | undefined, name?: string | null) {
-    return /phantom/i.test(`${id ?? ''} ${name ?? ''}`);
-}
 
 function findPhantomSolanaConnector() {
     return (
@@ -87,11 +80,13 @@ const WalletOptionRow = memo(function WalletOptionRow({
     wallet,
     pending,
     disabled,
+    installed,
     onChoose,
 }: {
     wallet: ChooseableWallet;
     pending: boolean;
     disabled: boolean;
+    installed: boolean;
     onChoose: (wallet: ChooseableWallet) => void;
 }) {
     return (
@@ -116,7 +111,7 @@ const WalletOptionRow = memo(function WalletOptionRow({
             </span>
             {pending ? (
                 <Loader2 className="size-4 shrink-0 animate-spin text-ui-v2-text-tertiary" />
-            ) : wallet.installed ? (
+            ) : installed ? (
                 <span className="bg-ui-v2-text-success/16 shrink-0 rounded-full px-2 py-1 text-[13px] font-medium leading-4 text-ui-v2-text-success">
                     <Trans>Installed</Trans>
                 </span>
@@ -131,26 +126,12 @@ function solanaConnectionAddresses(): string[] {
     );
 }
 
-/**
- * Wait for a Solana account that was not there before `connectExternal` was
- * called. The call resolves before the adapter's async accountChanged lands —
- * and it also resolves when nothing ever connected (the extension never
- * injected into this frame, FW-8241) — so the address diff, not the call
- * itself, decides success. Stops polling once the page is gone.
- */
-async function waitForNewSolanaAccount(known: Set<string>, timeoutMs: number, isActive: () => boolean) {
-    const deadline = Date.now() + timeoutMs;
-    for (;;) {
-        if (!isActive()) return false;
-        const arrived = solanaConnectionAddresses().some((address) => !known.has(address));
-        if (arrived || Date.now() >= deadline) return arrived;
-        await new Promise((resolve) => setTimeout(resolve, 150));
-    }
-}
-
 function ChooseWalletPage() {
     const navigate = useNavigate();
     const [pendingId, setPendingId] = useState<string | null>(null);
+    const [installed, setInstalled] = useState<Set<string>>(() =>
+        installedWalletIds(CoreConnectorController.state.allConnectors),
+    );
     const mountedRef = useRef(true);
     const pendingRef = useRef(false);
 
@@ -162,14 +143,31 @@ function ChooseWalletPage() {
         };
     }, []);
 
+    useEffect(() => {
+        // "Installed" must reflect what actually injected into this frame, not a
+        // hardcoded list (FW-8241: the badge claimed MetaMask was installed while
+        // clicking it did nothing).
+        const read = () => setInstalled(installedWalletIds(CoreConnectorController.state.allConnectors));
+        read();
+        return CoreConnectorController.subscribeKey('allConnectors', read);
+    }, []);
+
     const handleChoose = useCallback(
         async (wallet: ChooseableWallet) => {
             if (pendingRef.current) return;
-            // Phantom is registered as a Solana adapter (configs/solanaClient.ts),
-            // so it can connect directly. EVM extensions stay undetectable in this
-            // iframe (MIPD off, FW-7834) and go through the modal's WalletConnect flow.
-            if (wallet.id !== 'app.phantom') {
-                appKit.open();
+
+            // Phantom connects through its Solana adapter (configs/solanaClient.ts);
+            // every other wallet direct-connects through its EVM connector when the
+            // extension injected into this frame (MIPD, FW-8241) and falls back to
+            // the modal otherwise.
+            const isPhantom = wallet.id === 'app.phantom';
+            const connector = isPhantom
+                ? findPhantomSolanaConnector()
+                : findEvmWalletConnector(CoreConnectorController.state.allConnectors, wallet.id);
+            if (!connector) {
+                // Not injecting into this frame — the modal's WalletConnect flow.
+                // Explicit view: a bare open() shows Account for a connected user.
+                appKit.open({ view: 'Connect' });
                 return;
             }
 
@@ -177,35 +175,50 @@ function ChooseWalletPage() {
             setPendingId(wallet.id);
 
             try {
-                const connector = findPhantomSolanaConnector();
-                if (!connector) {
-                    // Phantom is not injecting into this frame — fall back to the
-                    // modal (WalletConnect path) instead of failing outright.
-                    if (mountedRef.current) appKit.open();
-                    return;
-                }
-                const knownAccounts = new Set(solanaConnectionAddresses());
-                // A pre-existing Phantom connection needs no new account to land;
-                // the known set alone must not decide this — it also holds the
-                // embedded wallet's accounts (FW-8241).
-                const phantomAlreadyConnected = CoreConnectionControllerUtil.getConnectionsData(
-                    'solana',
-                ).connections.some(
-                    (connection) => isPhantomSolanaConnection(connection) && connection.accounts.length > 0,
-                );
-                await CoreConnectionController.connectExternal(connector, 'solana');
-                // Wait for a Phantom account to land (see waitForNewSolanaAccount);
-                // a silent no-op falls back to the modal's WalletConnect path.
-                const connected =
-                    phantomAlreadyConnected ||
-                    (await waitForNewSolanaAccount(knownAccounts, 4000, () => mountedRef.current));
-                if (!connected) {
-                    if (mountedRef.current) appKit.open();
-                    return;
+                if (isPhantom) {
+                    const knownAccounts = new Set(solanaConnectionAddresses());
+                    // A pre-existing Phantom connection needs no new account to land;
+                    // the known set alone must not decide this — it also holds the
+                    // embedded wallet's accounts (FW-8241).
+                    const phantomAlreadyConnected = CoreConnectionControllerUtil.getConnectionsData(
+                        'solana',
+                    ).connections.some(
+                        (connection) => isPhantomSolanaConnection(connection) && connection.accounts.length > 0,
+                    );
+                    await CoreConnectionController.connectExternal(connector, 'solana');
+                    // Wait for a Phantom account to land (see waitForNewAccount);
+                    // a silent no-op falls back to the modal's WalletConnect path.
+                    const connected =
+                        phantomAlreadyConnected ||
+                        (await waitForNewAccount(
+                            knownAccounts,
+                            4000,
+                            () => mountedRef.current,
+                            solanaConnectionAddresses,
+                        ));
+                    if (!connected) {
+                        if (mountedRef.current) appKit.open({ view: 'Connect' });
+                        return;
+                    }
+                } else {
+                    // wagmi's connect resolves with the accounts once the user
+                    // approves the extension popup — no Phantom-style account
+                    // poll needed.
+                    await CoreConnectionController.connectExternal(connector, 'eip155');
                 }
                 if (mountedRef.current) navigate({ to: '/connecting-wallets' });
-            } catch {
-                if (mountedRef.current) enqueueErrorMessage(<Trans>Failed to connect wallet.</Trans>);
+            } catch (error) {
+                // Dismissing the extension popup is a choice, not a failure —
+                // no toast for it (appkit's UserRejectedRequestError or EIP-1193 4001).
+                const isUserRejected =
+                    (typeof error === 'object' &&
+                        error !== null &&
+                        'name' in error &&
+                        error.name === 'UserRejectedRequestError') ||
+                    (typeof error === 'object' && error !== null && 'code' in error && error.code === 4001);
+                if (!isUserRejected && mountedRef.current) {
+                    enqueueErrorMessage(<Trans>Failed to connect wallet.</Trans>);
+                }
             } finally {
                 pendingRef.current = false;
                 if (mountedRef.current) setPendingId(null);
@@ -231,6 +244,7 @@ function ChooseWalletPage() {
                             wallet={wallet}
                             pending={pendingId === wallet.id}
                             disabled={pendingId !== null}
+                            installed={installed.has(wallet.id)}
                             onChoose={handleChoose}
                         />
                     ))}
@@ -245,7 +259,7 @@ function ChooseWalletPage() {
                             'duration-100 active:scale-[0.98] disabled:opacity-60',
                         )}
                         disabled={!!pendingId}
-                        onClick={() => appKit.open()}
+                        onClick={() => appKit.open({ view: 'AllWallets' })}
                     >
                         <Trans>More wallets</Trans>
                     </button>
