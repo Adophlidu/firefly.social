@@ -4,8 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     getSessionFromStorage: vi.fn(),
     getAllPlatformProfileByIdentity: vi.fn(),
-    fetchAccountsBulk: vi.fn(),
-    ensureLensResult: vi.fn(),
+    fetchLensAccountsByUsernames: vi.fn(),
     muteBsky: vi.fn(),
     muteFarcaster: vi.fn(),
     muteLens: vi.fn(),
@@ -19,11 +18,8 @@ vi.mock('#/helpers/getSessionFromStorage.js', () => ({
 vi.mock('#/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js', () => ({
     getAllPlatformProfileByIdentity: mocks.getAllPlatformProfileByIdentity,
 }));
-vi.mock('@lens-protocol/client/actions', () => ({
-    fetchAccountsBulk: mocks.fetchAccountsBulk,
-}));
-vi.mock('#/providers/lens/ensureLensResult.js', () => ({
-    ensureLensResult: mocks.ensureLensResult,
+vi.mock('#/providers/lens/lensProfileApi.js', () => ({
+    fetchLensAccountsByUsernames: mocks.fetchLensAccountsByUsernames,
 }));
 vi.mock('#/providers/bsky/SocialMedia.js', () => ({
     bskySocialMediaProvider: { muteProfile: mocks.muteBsky },
@@ -33,9 +29,6 @@ vi.mock('#/providers/farcaster/SocialMedia.js', () => ({
 }));
 vi.mock('#/providers/firefly/Wallet.js', () => ({
     fireflyWalletProvider: { blockWallet: mocks.blockWallet },
-}));
-vi.mock('#/providers/lens/LensSessionClientHolder.js', () => ({
-    lensSessionClientHolder: { sessionClient: {} },
 }));
 vi.mock('#/providers/lens/SocialMedia.js', () => ({
     lensSocialMediaProvider: { muteProfile: mocks.muteLens },
@@ -55,7 +48,6 @@ describe('muteAllSocialProfiles', () => {
         vi.clearAllMocks();
         mocks.getSessionFromStorage.mockReturnValue(null);
         mocks.getAllPlatformProfileByIdentity.mockResolvedValue([]);
-        mocks.ensureLensResult.mockImplementation(async (result) => result);
         mocks.muteBsky.mockResolvedValue(true);
         mocks.muteFarcaster.mockResolvedValue(true);
         mocks.muteLens.mockResolvedValue(true);
@@ -75,7 +67,7 @@ describe('muteAllSocialProfiles', () => {
 
         const result = await muteAllSocialProfiles({ source: Source.Twitter, id: '100' });
 
-        expect(mocks.fetchAccountsBulk).not.toHaveBeenCalled();
+        expect(mocks.fetchLensAccountsByUsernames).not.toHaveBeenCalled();
         expect(mocks.muteBsky).toHaveBeenCalledWith('did:plc:alice');
         expect(mocks.muteFarcaster).toHaveBeenCalledWith('42');
         expect(mocks.blockWallet).toHaveBeenCalledWith('0x1234');
@@ -118,6 +110,27 @@ describe('muteAllSocialProfiles', () => {
         expect(mocks.muteBsky).toHaveBeenCalledWith('did:plc:alice');
     });
 
+    it('resolves Lens usernames and mutes only accounts not already muted', async () => {
+        mocks.getSessionFromStorage.mockImplementation((type: SessionType) => (type === SessionType.Lens ? {} : null));
+        mocks.getAllPlatformProfileByIdentity.mockResolvedValue([
+            profile(Source.Lens, 'alice'),
+            profile(Source.Lens, 'bob'),
+        ]);
+        mocks.fetchLensAccountsByUsernames.mockResolvedValue([
+            { address: '0x1234', operations: { isMutedByMe: true } },
+            { address: '0x5678', operations: { isMutedByMe: false } },
+        ]);
+
+        const result = await muteAllSocialProfiles({ source: Source.Lens, id: 'alice' });
+
+        expect(mocks.fetchLensAccountsByUsernames).toHaveBeenCalledWith({
+            usernames: [{ localName: 'alice' }, { localName: 'bob' }],
+        });
+        expect(mocks.muteLens).toHaveBeenCalledExactlyOnceWith('0x5678');
+        expect(result).toContainEqual({ snsId: '0x5678', snsPlatform: SourceInURL.Lens });
+        expect(result).not.toContainEqual({ snsId: '0x1234', snsPlatform: SourceInURL.Lens });
+    });
+
     it('rejects when Lens account resolution fails but still attempts later platforms', async () => {
         mocks.getSessionFromStorage.mockImplementation((type: SessionType) =>
             type === SessionType.Lens || type === SessionType.Bsky ? {} : null,
@@ -126,8 +139,7 @@ describe('muteAllSocialProfiles', () => {
             profile(Source.Lens, 'alice'),
             profile(Source.Bsky, 'did:plc:alice'),
         ]);
-        mocks.fetchAccountsBulk.mockReturnValue({});
-        mocks.ensureLensResult.mockRejectedValue(new Error('Lens lookup failed'));
+        mocks.fetchLensAccountsByUsernames.mockRejectedValue(new Error('Lens lookup failed'));
 
         const result = muteAllSocialProfiles({ source: Source.Lens, id: 'alice' });
 

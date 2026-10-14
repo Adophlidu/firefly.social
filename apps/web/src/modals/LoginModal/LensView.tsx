@@ -13,7 +13,6 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
-import { lastLoggedInAccount } from '@lens-protocol/client/actions';
 import { Trans } from '@lingui/react/macro';
 import { useAppKitAccount } from '@reown/appkit/react';
 import { useQuery } from '@tanstack/react-query';
@@ -40,9 +39,8 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCanBindMoreAccount } from '#/hooks/useCanBindMoreAccount.js';
 import { logger } from '#/libs/Logger.js';
 import { createAccountForProfileId } from '#/providers/lens/createAccountForProfileId.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
-import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import { fetchLensLastLoggedInAccount } from '#/providers/lens/lensAccountReadApi.js';
 import { reLoginLensCurrentAccountWithPrivy } from '#/providers/lens/reLoginLensCurrentAccountWithPrivy.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -95,9 +93,7 @@ export const LensView = memo(function LensView() {
                 if (!address) return EMPTY_LIST;
 
                 const profiles = await getProfilesByAddress(address);
-                const lastLoggedIn = await runInSafeAsync(() =>
-                    ensureLensResult(lastLoggedInAccount(lensClientHolder.client, { address })),
-                );
+                const lastLoggedIn = await runInSafeAsync(() => fetchLensLastLoggedInAccount(address));
                 return uniqBy(
                     compact([
                         lastLoggedIn

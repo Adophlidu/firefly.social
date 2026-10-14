@@ -7,6 +7,7 @@ import {
     fetchLensAccounts,
     fetchLensAccountsAvailable,
     fetchLensAccountsBulk,
+    fetchLensAccountsByUsernames,
     fetchLensAccountWithStats,
     fetchLensFollowers,
     fetchLensFollowersYouKnow,
@@ -71,6 +72,37 @@ describe('lensProfileApi', () => {
         expect(init.headers).toEqual({ 'X-Access-Token': 'lens-access-token' });
         expect(body.operationName).toBe('FireflyLensAccountsBulk');
         expect(body.variables).toMatchObject({ request: { addresses: ['0x1234', '0x5678'] } });
+    });
+
+    it('resolves usernames publicly even when a Lens session exists', async () => {
+        const accounts = [{ address: '0x1234', username: { localName: 'alice', value: 'lens/alice' } }];
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'private-token' });
+        mocks.fetchJson.mockResolvedValue({ data: { accountsBulk: accounts } });
+
+        await expect(
+            fetchLensAccountsByUsernames({ usernames: [{ localName: 'alice' }] }, undefined, { withSession: false }),
+        ).resolves.toBe(accounts);
+
+        const { init, body } = getRequest();
+        expect(init.headers).toBeUndefined();
+        expect(mocks.getSessionFromStorage).not.toHaveBeenCalled();
+        expect(body.variables).toMatchObject({ request: { usernames: [{ localName: 'alice' }] } });
+        expect(body.query).not.toContain('autoResolve');
+    });
+
+    it('refreshes an authenticated username lookup and retains mute operations', async () => {
+        const accounts = [{ address: '0x1234', operations: { isMutedByMe: true } }];
+        mocks.getSessionFromStorage.mockReturnValue({ token: 'expired-token' });
+        mocks.retryOnAutoRefreshError.mockResolvedValue({ accessToken: 'refreshed-token' });
+        mocks.fetchJson
+            .mockResolvedValueOnce({ errors: [{ message: 'Expired', extensions: { code: 'UNAUTHENTICATED' } }] })
+            .mockResolvedValueOnce({ data: { accountsBulk: accounts } });
+
+        await expect(fetchLensAccountsByUsernames({ usernames: [{ localName: 'alice' }] })).resolves.toBe(accounts);
+
+        expect(mocks.fetchJson).toHaveBeenCalledTimes(2);
+        expect(getRequest().init.headers).toEqual({ 'X-Access-Token': 'refreshed-token' });
+        expect(getRequest().body.query).toContain('isMutedByMe');
     });
 
     it('preserves search pagination and ordering variables', async () => {

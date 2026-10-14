@@ -65,6 +65,23 @@ const LENS_ACCOUNTS_BULK_QUERY = `
     ${LENS_PROFILE_FRAGMENT}
 `;
 
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/accounts/account.ts#L40-L48
+// fields: https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/fragments/account.ts
+const LENS_ACCOUNTS_BY_USERNAMES_QUERY = `
+    query FireflyLensAccountsByUsernames($request: AccountsBulkRequest!) {
+        accountsBulk(request: $request) {
+            address
+            username {
+                localName
+                value
+            }
+            operations {
+                isMutedByMe
+            }
+        }
+    }
+`;
+
 const LENS_ACCOUNTS_QUERY = `
     query FireflyLensAccounts($request: AccountsRequest!, $proGroupId: String!) {
         accounts(request: $request) {
@@ -204,6 +221,26 @@ export function fetchLensAccountsBulk(addresses: Array<`0x${string}`>, signal?: 
         LENS_ACCOUNTS_BULK_QUERY,
         { request: { addresses }, proGroupId: LENS_PRO_GROUP_ID },
         signal,
+    ).then(({ accountsBulk }) => accountsBulk);
+}
+
+interface LensUsernameAccount {
+    address: string;
+    username: { localName: string; value: string } | null;
+    operations: { isMutedByMe: boolean } | null;
+}
+
+export function fetchLensAccountsByUsernames(
+    request: { usernames: Array<{ localName: string }> },
+    signal?: AbortSignal,
+    options?: { withSession?: boolean },
+) {
+    return queryLensGraphQL<{ accountsBulk: LensUsernameAccount[] }, { request: typeof request }>(
+        'FireflyLensAccountsByUsernames',
+        LENS_ACCOUNTS_BY_USERNAMES_QUERY,
+        { request },
+        signal,
+        options,
     ).then(({ accountsBulk }) => accountsBulk);
 }
 

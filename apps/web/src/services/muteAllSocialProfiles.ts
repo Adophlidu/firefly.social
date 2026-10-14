@@ -1,15 +1,13 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
-import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
 import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
 import { getAllPlatformProfileByIdentity } from '#/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { fetchLensAccountsByUsernames } from '#/providers/lens/lensProfileApi.js';
 import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 import type { Provider } from '#/providers/types/SocialMedia.js';
@@ -67,11 +65,9 @@ export async function muteAllSocialProfiles(identity: FireflyIdentity) {
             .map((profile) => profile.identity.id);
         if (lensNames.length) {
             try {
-                const lensAccounts = await ensureLensResult(
-                    fetchAccountsBulk(lensSessionClientHolder.sessionClient, {
-                        usernames: lensNames.map((name) => ({ localName: name })),
-                    }),
-                );
+                const lensAccounts = await fetchLensAccountsByUsernames({
+                    usernames: lensNames.map((name) => ({ localName: name })),
+                });
                 const unmutedAccounts = lensAccounts.filter((account) => !account.operations?.isMutedByMe);
                 await collect(
                     unmutedAccounts.map((account) => ({

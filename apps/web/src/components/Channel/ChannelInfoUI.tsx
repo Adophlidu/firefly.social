@@ -75,7 +75,7 @@ export const ChannelInfoUI = memo<Props>(function ChannelInfoUI({
                             </>
                         )}
 
-                        <ChannelFollowerCount channel={channel} />
+                        <ChannelFollowerCount channel={channel} followerCount={channel.followerCount} />
                     </div>
                 </div>
 

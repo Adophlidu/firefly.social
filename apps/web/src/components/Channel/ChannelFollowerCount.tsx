@@ -3,25 +3,15 @@
 import { Source } from '@dimensiondev/enums';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
 
-import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface ChannelFollowerCountProps {
     channel: Channel;
+    followerCount: number;
 }
 
-export function ChannelFollowerCount({ channel }: ChannelFollowerCountProps) {
-    const profile = useCurrentProfile(channel.source);
-
-    // watching the follower count
-    const { data } = useQuery<Channel>({
-        queryKey: ['channel', channel.source, channel.id, profile?.profileId],
-    });
-
-    const followerCount = data?.followerCount || channel.followerCount || 0;
-
+export function ChannelFollowerCount({ channel, followerCount }: ChannelFollowerCountProps) {
     return (
         <data value={followerCount} className="flex items-center gap-1">
             <span className="text-lightMain">{nFormatter(followerCount)}</span>

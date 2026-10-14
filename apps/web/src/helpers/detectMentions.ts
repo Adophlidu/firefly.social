@@ -1,9 +1,7 @@
 import { CharTag, FireflyPlatform } from '@dimensiondev/enums';
-import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
 import { MENTION_REGEX } from '#/constants/regexp.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
-import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import { fetchLensAccountsByUsernames } from '#/providers/lens/lensProfileApi.js';
 import type { Chars } from '#/types/chars.js';
 
 export async function detectMentionsForLens(chars: Chars) {
@@ -27,10 +25,10 @@ export async function detectMentionsForLens(chars: Chars) {
     }, []);
     if (!mentions.length) return list;
 
-    const accounts = await ensureLensResult(
-        fetchAccountsBulk(lensClientHolder.client, {
-            usernames: mentions.map((mention) => ({ localName: mention.slice(1) })),
-        }),
+    const accounts = await fetchLensAccountsByUsernames(
+        { usernames: mentions.map((mention) => ({ localName: mention.slice(1) })) },
+        undefined,
+        { withSession: false },
     );
     if (!accounts.length && !existedMentions.length) return list;
 

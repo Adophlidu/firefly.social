@@ -1,11 +1,10 @@
 import { Source } from '@dimensiondev/enums';
-import { fetchAccountBalances } from '@lens-protocol/client/actions';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { fetchLensAccountBalances } from '#/providers/lens/lensAccountReadApi.js';
 import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 
 export function useTokenBalanceForLoggedInLensProfile(tokenAddress?: string, enabled = true) {
@@ -17,11 +16,7 @@ export function useTokenBalanceForLoggedInLensProfile(tokenAddress?: string, ena
         queryFn: async () => {
             if (!lensSessionClientHolder.sessionClient || !tokenAddress) return;
 
-            const balanceResult = await ensureLensResult(
-                fetchAccountBalances(lensSessionClientHolder.sessionClient, {
-                    tokens: [safeEvmAddress(tokenAddress)],
-                }),
-            );
+            const balanceResult = await fetchLensAccountBalances([safeEvmAddress(tokenAddress)]);
             const balance = first(balanceResult);
 
             return balance?.__typename === 'Erc20Amount' ? Number.parseFloat(balance.value) : 0;
