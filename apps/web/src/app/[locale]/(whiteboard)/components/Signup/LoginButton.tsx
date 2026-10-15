@@ -109,20 +109,24 @@ const runAsIs: SignInWith = async (open) => {
     await open();
 };
 
-/** Sign in with, or bind, `source`; the login modal and the OAuth pages leave the connections stale. */
-async function startLogin(source: LoginSource, returnStep?: SignupStep) {
+/**
+ * Sign in with, or bind, `source`; the login modal and the OAuth pages leave the connections stale.
+ * The sign-in step skips the refresh: the flow's checks fetch the connections themselves, under
+ * the card's loading overlay, so awaiting it here only delays that overlay after the modal closes.
+ */
+async function startLogin(source: LoginSource, returnStep: SignupStep | undefined, refreshConnections: boolean) {
     if (isSocialSource(source)) {
         await openAndWaitForCloseLoginModal({ source, options: { noBackButton: true } });
-        await queryClient.refetchQueries({ queryKey: queryMyAllConnections.queryKey });
+        if (refreshConnections) await queryClient.refetchQueries({ queryKey: queryMyAllConnections.queryKey });
         return;
     }
     await startThirdPartyAuth(source, { returnStep, noBackButton: true });
 }
 
-export function LoginButton({ source, variant = 'chip', returnStep, signInWith = runAsIs }: LoginButtonProps) {
+export function LoginButton({ source, variant = 'chip', returnStep, signInWith }: LoginButtonProps) {
     const [{ loading }, login] = useAsyncFn(async () => {
         try {
-            await signInWith(() => startLogin(source, returnStep));
+            await (signInWith ?? runAsIs)(() => startLogin(source, returnStep, !signInWith));
         } catch (error) {
             const name = resolveSourceName(source);
             enqueueMessageFromError(error, t`Failed to connect on ${name}`);
