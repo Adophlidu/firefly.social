@@ -25,6 +25,7 @@ import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { formatTradingDate } from '#/components/Perps/formatPerpsHistoryTime.js';
 import { getPerpsClosedPnl } from '#/components/Perps/formatPerpsPresentation.js';
+import { ledgerPresentation, type LedgerUpdate } from '#/components/Perps/ledgerPresentation.js';
 import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
@@ -35,33 +36,6 @@ import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 export const Route = createFileRoute('/perps/history')({ component: PerpsHistory });
 
 type Fill = Awaited<ReturnType<PerpsClient['info']['userFills']>>[number];
-type LedgerUpdate = Awaited<ReturnType<PerpsClient['info']['userNonFundingLedgerUpdates']>>[number];
-
-function ledgerPresentation(update: LedgerUpdate) {
-    const { delta } = update;
-    const amount =
-        'usdc' in delta
-            ? delta.usdc
-            : 'amount' in delta
-              ? delta.amount
-              : 'netWithdrawnUsd' in delta
-                ? delta.netWithdrawnUsd
-                : 'accountValue' in delta
-                  ? delta.accountValue
-                  : '0';
-    const isWithdrawal =
-        delta.type === 'withdraw' ||
-        delta.type === 'vaultWithdraw' ||
-        (delta.type === 'accountClassTransfer' && !delta.toPerp) ||
-        (delta.type === 'cStakingTransfer' && !delta.isDeposit) ||
-        (delta.type === 'borrowLend' && delta.operation === 'withdraw');
-
-    return {
-        amount: formatPerpsUsd(new BigNumber(amount).abs().multipliedBy(isWithdrawal ? -1 : 1), { signed: true }),
-        isWithdrawal,
-        label: isWithdrawal ? t`Withdraw` : t`Add Funds`,
-    };
-}
 
 function FillDirectionLabel({ direction }: { direction: string }) {
     switch (direction) {
@@ -148,19 +122,23 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
 
 const AccountActivityCard = memo(function AccountActivityCard({
     update,
+    owner,
     locale,
 }: {
     update: LedgerUpdate;
+    owner: string | undefined;
     locale: string;
 }) {
-    const presentation = ledgerPresentation(update);
-    const ActivityIcon = presentation.isWithdrawal ? AccountWithdrawIcon : AccountDepositIcon;
+    const { amount, isWithdrawal } = ledgerPresentation(update, owner);
+    const ActivityIcon = isWithdrawal ? AccountWithdrawIcon : AccountDepositIcon;
 
     return (
         <article className="flex items-center gap-2 rounded-xl border border-[#f5f5f5] bg-white p-3 text-lightTextMain dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50">
             <ActivityIcon className="size-10 shrink-0" />
             <div className="min-w-0 flex-1">
-                <h2 className="truncate text-sm font-semibold leading-5">{presentation.label}</h2>
+                <h2 className="truncate text-sm font-semibold leading-5">
+                    {isWithdrawal ? <Trans>Withdraw</Trans> : <Trans>Add Funds</Trans>}
+                </h2>
                 <time className="block text-xs leading-[14px] text-[#767676]">
                     {formatRelativeTime(update.time, { locale })}
                 </time>
@@ -168,10 +146,10 @@ const AccountActivityCard = memo(function AccountActivityCard({
             <strong
                 className={classNames(
                     'shrink-0 text-sm font-semibold leading-5',
-                    presentation.isWithdrawal ? 'text-[#ff3545]' : 'text-[#3dc233]',
+                    isWithdrawal ? 'text-[#ff3545]' : 'text-[#3dc233]',
                 )}
             >
-                {presentation.amount}
+                {amount}
             </strong>
         </article>
     );
@@ -260,6 +238,7 @@ function PerpsHistory() {
                               <AccountActivityCard
                                   key={`${update.hash}-${update.time}`}
                                   update={update}
+                                  owner={address ?? undefined}
                                   locale={i18n.locale}
                               />
                           ))
