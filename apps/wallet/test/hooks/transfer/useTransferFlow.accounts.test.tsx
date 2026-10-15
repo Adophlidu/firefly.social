@@ -179,7 +179,7 @@ beforeEach(() => {
     );
     mocks.getCrossChainQuote.mockResolvedValue(null);
     mocks.getPolymarketWithdrawAmount.mockResolvedValue({ amount: 5, amount_usd: 5, fee: 0.3 });
-    mocks.perpsWithdrawQuote.mockResolvedValue({ steps: [{ fees: [{ amountInUsd: '0.12' }] }] });
+    mocks.perpsWithdrawQuote.mockResolvedValue({ fees: { relayer: { amountUsd: '0.12' } } });
     mocks.checkFreeGas.mockResolvedValue(false);
     mocks.useTransferExecution.mockImplementation(() => ({ execute: vi.fn(), isPending: false }));
     mocks.usePerpsComputedAccountValue.mockImplementation(() => ({
@@ -554,7 +554,7 @@ describe('useTransferFlow — From Perps', () => {
     });
 
     it('a zero-fee quote shows free', async () => {
-        mocks.perpsWithdrawQuote.mockResolvedValue({ steps: [{ fees: [{ amountInUsd: 0 }] }] });
+        mocks.perpsWithdrawQuote.mockResolvedValue({ fees: { gas: { amountUsd: '0' }, relayer: { amountUsd: '0' } } });
         await render({ from: 'perps', to: 'tokens' });
         await type('5');
         expect(result.fee).toBe('free');

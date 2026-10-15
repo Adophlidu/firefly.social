@@ -831,11 +831,24 @@ export interface PerpsWithdrawRequest {
  * Relay `/quote/v2` passthrough. Only the fields the wallet reads are typed;
  * everything else (currencies, amounts, per-step items) stays opaque.
  */
+/** One leg of Relay's top-level fee breakdown; `amountUsd` is what it costs in USD. */
+export interface PerpsWithdrawQuoteFee {
+    amountUsd?: number | string;
+}
+
 export interface PerpsWithdrawQuote {
+    /** Relay's fee breakdown: the user pays gas + relayer + app, minus any subsidized part. */
+    fees?: {
+        gas?: PerpsWithdrawQuoteFee;
+        relayer?: PerpsWithdrawQuoteFee;
+        app?: PerpsWithdrawQuoteFee;
+        subsidized?: PerpsWithdrawQuoteFee;
+    };
     steps?: Array<{
         id?: string;
         requestId?: string;
-        fees?: Array<{ amountInUsd?: number | string }>;
+        // Null on Hyperliquid-origin quotes; the amounts live in the top-level `fees`.
+        fees?: Array<{ amountInUsd?: number | string }> | null;
     }>;
     [key: string]: unknown;
 }

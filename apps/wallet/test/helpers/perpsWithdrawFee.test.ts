@@ -4,14 +4,44 @@ import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
 import { resolvePerpsWithdrawOutcome } from '#/helpers/perpsWithdrawStatus.js';
 
 describe('extractPerpsWithdrawFeeUsd', () => {
-    it('sums every step fee in USD', () => {
+    it('sums the top-level fee breakdown (gas + relayer + app)', () => {
         const quote = {
-            steps: [
-                { id: 'authorize', fees: [{ amountInUsd: '0.11' }] },
-                { id: 'deposit', fees: [{ amountInUsd: 0.22 }, { amountInUsd: 0.33 }] },
-            ],
+            fees: {
+                gas: { amountUsd: '0.11' },
+                relayer: { amountUsd: 0.22 },
+                app: { amountUsd: '0.33' },
+                subsidized: { amountUsd: '0' },
+            },
         };
         expect(extractPerpsWithdrawFeeUsd(quote)).toBeCloseTo(0.66, 8);
+    });
+
+    it('subtracts the subsidized part the sponsor pays', () => {
+        const quote = {
+            fees: {
+                gas: { amountUsd: '1' },
+                relayer: { amountUsd: '2' },
+                app: { amountUsd: '0' },
+                subsidized: { amountUsd: '1.5' },
+            },
+        };
+        expect(extractPerpsWithdrawFeeUsd(quote)).toBe(1.5);
+    });
+
+    it('reads the real Hyperliquid quote shape: fees on top, null on every step', () => {
+        const quote = {
+            fees: {
+                gas: { amountUsd: '0' },
+                relayer: { amountUsd: '0.003869' },
+                app: { amountUsd: '0' },
+                subsidized: { amountUsd: '0' },
+            },
+            steps: [
+                { id: 'authorize', fees: null },
+                { id: 'deposit', fees: null },
+            ],
+        };
+        expect(extractPerpsWithdrawFeeUsd(quote)).toBeCloseTo(0.003869, 8);
     });
 
     it('returns null when no fee fields are present', () => {
@@ -21,7 +51,7 @@ describe('extractPerpsWithdrawFeeUsd', () => {
     });
 
     it('treats an explicit 0 fee as known (fee-free relay route)', () => {
-        expect(extractPerpsWithdrawFeeUsd({ steps: [{ fees: [{ amountInUsd: 0 }] }] })).toBe(0);
+        expect(extractPerpsWithdrawFeeUsd({ fees: { gas: { amountUsd: 0 }, relayer: { amountUsd: '0' } } })).toBe(0);
     });
 });
 
