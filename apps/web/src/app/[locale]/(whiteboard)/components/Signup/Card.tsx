@@ -17,3 +17,37 @@ export function Card({ className, children }: CardProps) {
         </div>
     );
 }
+
+// The outline of card-bg.svg (544x680, stretched like the svg), so an overlay keeps the
+// stepped pixel corners instead of painting over them.
+const CARD_OUTLINE = [
+    [16, 0],
+    [528, 0],
+    [528, 8],
+    [536, 8],
+    [536, 16],
+    [544, 16],
+    [544, 664],
+    [536, 664],
+    [536, 672],
+    [528, 672],
+    [528, 680],
+    [16, 680],
+    [16, 672],
+    [8, 672],
+    [8, 664],
+    [0, 664],
+    [0, 16],
+    [8, 16],
+    [8, 8],
+    [16, 8],
+];
+const CARD_CLIP_PATH = `polygon(${CARD_OUTLINE.map(([x, y]) => `${(x / 544) * 100}% ${(y / 680) * 100}%`).join(', ')})`;
+
+export function CardOverlay({ className, children }: React.HTMLProps<HTMLDivElement>) {
+    return (
+        <div className={classNames('absolute inset-0 z-10', className)} style={{ clipPath: CARD_CLIP_PATH }}>
+            {children}
+        </div>
+    );
+}

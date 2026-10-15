@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
+import { Card, CardOverlay } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
 import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/LoginButton.js';
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
@@ -91,14 +91,14 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                 {busy ? (
                     // the post-login checks take well under a second: a quiet spinner, not the
                     // profile form's "Generating" progress bar
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white/80">
+                    <CardOverlay className="flex flex-col items-center justify-center gap-3 bg-white/80">
                         <LoadingIcon size={32} className="text-[#171717]" />
                         <span className="text-sm font-medium text-[#171717]">
                             <Trans>Signing in...</Trans>
                         </span>
-                    </div>
+                    </CardOverlay>
                 ) : error ? (
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-white/90 p-6 text-center">
+                    <CardOverlay className="flex flex-col items-center justify-center gap-6 bg-white/90 p-6 text-center">
                         <span className="text-sm font-medium text-[#171717]">
                             <Trans>Failed to load your account. Please try again.</Trans>
                         </span>
@@ -107,7 +107,7 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                                 <Trans>Retry</Trans>
                             </span>
                         </SquareButton>
-                    </div>
+                    </CardOverlay>
                 ) : null}
                 <div className="flex h-full flex-col p-3 md:p-12">
                     <div className="h-6 shrink-0 bg-white">

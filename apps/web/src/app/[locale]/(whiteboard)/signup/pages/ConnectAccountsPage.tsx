@@ -7,7 +7,7 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { useMemo } from 'react';
 
-import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
+import { Card, CardOverlay } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
 import {
     LoggedInProfiles,
     LoggedInProfileThirdParty,
@@ -99,9 +99,9 @@ export function ConnectAccountsPage({ busy, onBack, onNext }: ConnectAccountsPag
         <ShadowInAndOut className="absolute inset-0 z-1 flex items-center justify-center overflow-hidden">
             <Card>
                 {busy ? (
-                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80">
+                    <CardOverlay className="flex items-center justify-center bg-white/80">
                         <LoadingIcon size={32} className="text-[#171717]" />
-                    </div>
+                    </CardOverlay>
                 ) : null}
                 <div className="flex h-full flex-col p-3 md:p-12">
                     <div className="h-6 shrink-0 bg-white">
