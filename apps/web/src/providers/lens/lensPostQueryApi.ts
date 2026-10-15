@@ -42,7 +42,7 @@ const LENS_ANY_POST_FRAGMENT = String.raw`
 // Lens SDK refs:
 // https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/fragments/post.ts#L572-L664
 // https://github.com/lens-protocol/lens-sdk/tree/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/fragments
-export const POST_FRAGMENTS = String.raw`
+const POST_FRAGMENTS = String.raw`
     fragment FireflyLensPost on Post {
         __typename
         id
@@ -615,7 +615,7 @@ export interface LensPostBookmarksRequest {
     pageSize: PageSize;
 }
 
-export interface LensTimelineItem {
+interface LensTimelineItem {
     __typename: 'TimelineItem';
     id: string;
     primary: Extract<AnyPost, { __typename: 'Post' }>;

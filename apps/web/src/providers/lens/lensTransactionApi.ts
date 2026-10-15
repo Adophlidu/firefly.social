@@ -78,7 +78,7 @@ interface LensTransactionStatus {
     reason?: string;
 }
 
-export async function waitForLensTransaction(
+async function waitForLensTransaction(
     txHash: TxHash,
     signal?: AbortSignal,
     operationName = 'FireflyLensTransactionStatus',

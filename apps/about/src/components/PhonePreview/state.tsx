@@ -11,7 +11,7 @@ import { createContext, type ReactNode, useContext, useEffect, useReducer } from
 import type { BottomTab, Overlay, SubTab, TopTab } from '#/fixtures/phonePreview/shared.js';
 
 /** Draft of a prediction order the user is about to place (Flow C2). */
-export interface OrderDraft {
+interface OrderDraft {
     marketId: string;
     question: string;
     topicEmoji: string;
@@ -21,7 +21,7 @@ export interface OrderDraft {
 }
 
 /** Draft of a token swap the user is about to confirm (Flow B2 — swap sheet). */
-export interface BuyDraft {
+interface BuyDraft {
     tradeId: string;
     venue: string;
     pay: { symbol: string; color: string; balance: number; iconUrl?: string };
@@ -71,7 +71,7 @@ export interface PhoneAppState {
     swapScrollNonce: number;
 }
 
-export type PhoneAction =
+type PhoneAction =
     | { type: 'SET_BOTTOM_TAB'; tab: BottomTab }
     | { type: 'SET_TOP_TAB'; tab: TopTab }
     | { type: 'SET_SUB_TAB'; tab: SubTab }
@@ -98,7 +98,7 @@ export type PhoneAction =
     | { type: 'COMPLETE_PUBLISH' }
     | { type: 'RESET' };
 
-export function makeInitialState(overrides: Partial<PhoneAppState> = {}): PhoneAppState {
+function makeInitialState(overrides: Partial<PhoneAppState> = {}): PhoneAppState {
     return {
         sharedPost: null,
         shareKind: 'prediction',

@@ -22,7 +22,5 @@ const gradientBase = {
     _hover: { transform: 'translateY(-2px)', boxShadow: '0 10px 30px rgba(124,107,255,0.5)' },
 } as const;
 
-export const GradientButton = styled('button', { base: gradientBase });
-
 /** Brand gradient pill link, matching the nav's Launch App button. */
 export const GradientLink = styled('a', { base: gradientBase });

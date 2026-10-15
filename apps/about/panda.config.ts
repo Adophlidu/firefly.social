@@ -165,7 +165,7 @@ export default defineConfig({
     theme: {
         extend: {
             breakpoints: {
-                // Hero + phone preview: mobile layout below 920px (see DESKTOP_MIN_WIDTH).
+                // Hero + phone preview: mobile layout below 920px.
                 desktop: '920px',
             },
             keyframes,

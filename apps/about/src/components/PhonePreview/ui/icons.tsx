@@ -29,48 +29,9 @@ function Svg({ size = 20, children, ...rest }: IconProps & { children: React.Rea
     );
 }
 
-export const HomeIcon = (p: IconProps) => (
-    <Svg {...p}>
-        <path d="M12 13.1 12 16.6M3.69 19.88 3.69 9.25 12 3.25 20.31 9.25 20.31 20.75 4.56 20.75" />
-    </Svg>
-);
-
 export const SearchIcon = (p: IconProps) => (
     <Svg {...p}>
         <path d="M17.52 17.52 20 20M18 11C18 14.87 14.87 18 11 18 7.13 18 4 14.87 4 11 4 7.13 7.13 4 11 4 14.87 4 18 7.13 18 11Z" />
-    </Svg>
-);
-
-export const WalletIcon = (p: IconProps) => (
-    <Svg {...p}>
-        <path d="M4.56 19 20.31 19 20.31 8.5 3.69 8.5M3.69 18.12 3.69 8.5M3.69 8.5 3.69 5.87M4.56 5 19.44 5M16.81 12.88 16.81 14.62" />
-    </Svg>
-);
-
-export const BellIcon = (p: IconProps) => (
-    <Svg {...p}>
-        <path d="M10.25 20.5 13.75 20.5M19 17.5 17.29 7.93C16.83 5.37 14.6 3.5 12 3.5 9.4 3.5 7.17 5.37 6.71 7.93L5 17.5Z" />
-    </Svg>
-);
-
-export const UserIcon = (p: IconProps) => (
-    <Svg {...p}>
-        <path d="M4.75 21.06C4.75 17.06 8 13.81 12 13.81 16 13.81 19.25 17.06 19.25 21.06M16 3.8 16 6.94C16 9.15 14.21 10.94 12 10.94 9.79 10.94 8 9.15 8 6.94 8 4.73 9.79 2.94 12 2.94L15.13 2.94" />
-    </Svg>
-);
-
-export const PredictionsIcon = (p: IconProps) => (
-    <Svg {...p}>
-        {/* crystal ball: orb on a stand + sparkle highlight */}
-        <circle cx="12" cy="9.5" r="6.5" />
-        <path d="M6 17.5h12l-1.5 3h-9z" />
-        <path d="M9.5 7.5a3.5 3.5 0 0 1 2.5-2" />
-    </Svg>
-);
-
-export const PlusIcon = (p: IconProps) => (
-    <Svg strokeWidth={2.4} {...p}>
-        <path d="M12 5v14M5 12h14" />
     </Svg>
 );
 
@@ -149,12 +110,6 @@ export const RepostIcon = (p: IconProps) => (
 export const ShareIcon = (p: IconProps) => (
     <Svg {...p}>
         <path d="M19.25 20.57 4.75 20.57M20.12 11.35 20.12 19.71M3.88 19.71 3.88 11.35M7.05 8.38 12 3.43 16.95 8.38M12 3.43 12 17.35" />
-    </Svg>
-);
-
-export const GearIcon = (p: IconProps) => (
-    <Svg {...p}>
-        <path d="M15.25 9.62 15.25 12C15.25 13.79 13.79 15.25 12 15.25 10.2 15.25 8.75 13.79 8.75 12 8.75 10.21 10.2 8.75 12 8.75L14.37 8.75M12 2.88 19.9 7.44 19.9 16.56 12 21.12 4.1 16.56 4.1 7.44Z" />
     </Svg>
 );
 

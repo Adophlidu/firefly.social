@@ -27,7 +27,7 @@ const pinoLogger = pino({
     ...(typeof window === 'undefined' ? { redact: { paths: REDACT_PATHS, censor: '[Redacted]' } } : {}),
 });
 
-export class Logger {
+class Logger {
     assert(condition: unknown, message: string): void {
         if (!condition) throw new Error(message);
     }

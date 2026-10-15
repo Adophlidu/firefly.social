@@ -76,16 +76,3 @@ export function PlatformBadge({
         </Flex>
     );
 }
-
-/** Polymarket badge — official brand logo (public/polymarket.svg). */
-export function PolymarketBadge({ size = 16 }: { size?: number }) {
-    return (
-        <img
-            src="/about/polymarket.svg"
-            alt="Polymarket"
-            width={size}
-            height={size}
-            style={{ borderRadius: 4, display: 'block' }}
-        />
-    );
-}

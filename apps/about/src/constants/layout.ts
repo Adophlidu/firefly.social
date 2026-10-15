@@ -12,5 +12,3 @@ export const GRID_MAX_WIDTH = 1440; // px
 export const GRID_GUTTER = 24; // px — gap between columns
 export const GRID_MARGIN = 'clamp(24px, 5vw, 72px)'; // outer horizontal padding
 export const GRID_BASELINE = 8; // px — vertical rhythm / baseline unit
-/** Viewports below this width use the mobile hero layout (see `desktop` breakpoint in panda.config). */
-export const DESKTOP_MIN_WIDTH = 920; // px

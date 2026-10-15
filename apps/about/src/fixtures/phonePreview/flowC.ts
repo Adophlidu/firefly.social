@@ -5,28 +5,6 @@
 import { PROFILES } from '#/fixtures/phonePreview/profiles.js';
 import type { Author, SubTab, TopTab } from '#/fixtures/phonePreview/shared.js';
 
-/** Position holder shown on the winnings / claim-reward card (Flow C4). */
-export const PREDICTION_HOLDER: Author = {
-    displayName: 'sujiyan.eth',
-    initials: 'SY',
-    platform: 'farcaster',
-    emoji: '🦊',
-    gradient: ['#f97316', '#b45309'],
-};
-
-/**
- * Fixed winning position behind the rewards banner (Flow C4). The claim flow is
- * independent of the order the user just placed — these are pre-resolved winnings.
- */
-export const CLAIM_REWARD = {
-    question: 'What price will Bitcoin hit in June?',
-    topicEmoji: '⚽',
-    side: 'Yes' as const,
-    returnPct: 18.8,
-    profitUsd: 893.34,
-    holder: PREDICTION_HOLDER,
-};
-
 /** A price-level sub-market on the prediction detail page. */
 export interface DetailMarket {
     id: string;

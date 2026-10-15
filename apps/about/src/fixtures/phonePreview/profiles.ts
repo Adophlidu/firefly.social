@@ -189,5 +189,3 @@ export const PROFILES = {
         gradient: ['#4ade80', '#16a34a'],
     },
 } satisfies Record<string, Author>;
-
-export type ProfileKey = keyof typeof PROFILES;

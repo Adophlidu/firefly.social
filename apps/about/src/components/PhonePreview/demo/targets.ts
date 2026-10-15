@@ -32,7 +32,5 @@ export const subtabDemo = (tab: string) => `subtab-${tab}`;
 /** `data-demo` value for a trade card's Buy button by index (e.g. "trade-buy-2"). */
 export const tradeBuyDemo = (index: number) => `trade-buy-${index}`;
 
-export type DemoTargetKey = (typeof DEMO_TARGET)[keyof typeof DEMO_TARGET];
-
 /** Selector for a `data-demo` value (a DEMO_TARGET value or a dynamic key). */
 export const demoSelector = (key: string) => `[data-demo="${key}"]`;

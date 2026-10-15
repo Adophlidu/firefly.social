@@ -4,7 +4,6 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
-import { omitBy } from 'lodash-es';
 import type { HTMLProps, ReactNode } from 'react';
 import { mainnet } from 'viem/chains';
 
@@ -165,12 +164,4 @@ function ExplorerLink({ address }: { address: string }) {
             <LinkIcon width={20} height={20} />
         </a>
     );
-}
-
-export function isOnlyAddress(recipient: RecipientItemProps) {
-    return Object.keys(omitBy(recipient, (x) => x === undefined || x === null)).length === 1 && 'address' in recipient;
-}
-
-export function isSocialRecipient(recipient: RecipientItemProps | undefined) {
-    return !!recipient?.source;
 }
