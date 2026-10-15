@@ -44,6 +44,8 @@ interface DepositFromEoaParams {
     role: LegRole;
     /** A handed-off single deposit runs this on the fund hook's success (it remembers the Tokens pick). */
     onSuccess?: () => void;
+    /** Composite leg B: what `readDepositBaseline` returned before leg A ran. */
+    baseline?: bigint;
 }
 
 /**
@@ -53,6 +55,8 @@ interface DepositFromEoaParams {
 export interface TransferAccountLegs {
     withdrawToEoa?(params: WithdrawToEoaParams): Promise<LegResult>;
     depositFromEoa?(params: DepositFromEoaParams): Promise<LegResult>;
+    /** Composite destination: the EOA funding-token balance before leg A, so leg B spends only what leg A delivered. */
+    readDepositBaseline?(): Promise<bigint>;
     isPending: boolean;
 }
 
@@ -74,7 +78,8 @@ export interface TransferAccountDescriptor {
     canDepositFromEoa: boolean;
     /** Whether the account takes part in a withdraw → deposit leg between two non-hub accounts. */
     joinsCompositeLegs: boolean;
-    minUsd: number;
+    /** USD floors: `asSource` for what leaves the account, `asDestination` for what arrives in it. */
+    minUsd: { asSource: number; asDestination: number };
     amountMode: {
         asSource: TransferAmountMode;
         /** The amount mode of a Tokens → this account leg; unused by the hub itself. */

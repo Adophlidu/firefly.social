@@ -5,24 +5,40 @@ import { type Address, erc20Abi, formatUnits, parseUnits } from 'viem';
 
 import { FundsNotArrivedError } from '#/constants/error.js';
 
-/** Leg B runs right after leg A's delivery, when a public-RPC node lagging the chain tip still reports zero. */
+/** Leg B runs right after leg A's delivery, when a public-RPC node lagging the chain tip still reports nothing new. */
 const BALANCE_READ_ATTEMPTS = 3;
 const BALANCE_READ_RETRY_MS = 4_000;
 
-interface ClampAmountToDeliveredArgs {
+interface TokenBalanceArgs {
     walletAddress: string;
     tokenAddress: string;
     chainId: number;
+}
+
+interface ClampAmountToDeliveredArgs extends TokenBalanceArgs {
     decimals: number;
     /** Human-readable amount typed on the Transfer page. */
     amount: string;
+    /** The balance before leg A ran; without it the whole balance counts as delivered. */
+    baseline?: bigint;
+}
+
+/** The EOA's raw balance of an ERC-20 token, read from the chain's public RPC. */
+export function readTokenBalance({ walletAddress, tokenAddress, chainId }: TokenBalanceArgs): Promise<bigint> {
+    const client = createWagmiPublicClient(chainId, resolvePublicRpcUrl(chainId));
+    return client.readContract({
+        abi: erc20Abi,
+        address: tokenAddress as Address,
+        functionName: 'balanceOf',
+        args: [walletAddress as Address],
+    });
 }
 
 /**
  * A composite's leg B must spend what leg A actually delivered to the EOA, which is
  * less than the typed amount once the bridge takes its fee: cap the deposit at the
- * on-chain balance so leg B does not revert and strand the funds in the Tokens
- * account (FW-8277).
+ * balance gained since `baseline` so leg B does not revert and strand the funds in
+ * the Tokens account, nor spend funds the EOA already held (FW-8277).
  */
 export async function clampAmountToDelivered({
     walletAddress,
@@ -30,22 +46,17 @@ export async function clampAmountToDelivered({
     chainId,
     decimals,
     amount,
+    baseline = 0n,
 }: ClampAmountToDeliveredArgs): Promise<string> {
-    const client = createWagmiPublicClient(chainId, resolvePublicRpcUrl(chainId));
     const parsed = parseUnits(amount, decimals);
 
-    let sawZeroBalance = false;
+    let sawNothingDelivered = false;
     let lastError: unknown;
     for (let attempt = 1; attempt <= BALANCE_READ_ATTEMPTS; attempt += 1) {
         try {
-            const balance = await client.readContract({
-                abi: erc20Abi,
-                address: tokenAddress as Address,
-                functionName: 'balanceOf',
-                args: [walletAddress as Address],
-            });
-            if (balance > 0n) return formatUnits(balance < parsed ? balance : parsed, decimals);
-            sawZeroBalance = true;
+            const delivered = (await readTokenBalance({ walletAddress, tokenAddress, chainId })) - baseline;
+            if (delivered > 0n) return formatUnits(delivered < parsed ? delivered : parsed, decimals);
+            sawNothingDelivered = true;
         } catch (error) {
             lastError = error;
         }
@@ -53,8 +64,8 @@ export async function clampAmountToDelivered({
         if (attempt < BALANCE_READ_ATTEMPTS) await delay(BALANCE_READ_RETRY_MS);
     }
 
-    // A read that kept answering zero means the funds really are not there yet; reads
+    // A read that kept answering nothing new means the funds really are not there yet; reads
     // that never answered leave the funds status unknown, so surface the RPC error.
-    if (!sawZeroBalance && lastError !== undefined) throw lastError;
+    if (!sawNothingDelivered && lastError !== undefined) throw lastError;
     throw new FundsNotArrivedError();
 }

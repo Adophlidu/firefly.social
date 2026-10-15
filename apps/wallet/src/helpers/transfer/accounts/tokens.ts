@@ -10,7 +10,7 @@ export const tokensTransferAccount: TransferAccountDescriptor = {
     canWithdrawToEoa: false,
     canDepositFromEoa: false,
     joinsCompositeLegs: false,
-    minUsd: 0,
+    minUsd: { asSource: 0, asDestination: 0 },
     amountMode: { asSource: 'token', asDestinationFromHub: 'token' },
     feeKind: 'none',
 };

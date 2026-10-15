@@ -68,10 +68,16 @@ export function useTransferExecution(context: TransferExecutionContext) {
                         navigate({ to: SUCCESS_PATH });
                         return;
                     case 'b-failed':
-                        // The failed hook already toasted its own error. When nothing arrived, the
-                        // funds are still in flight, so the "safe in your Token account" line would
-                        // be false — the hook's error toast is all the user gets.
-                        if (FundsNotArrivedError.is(outcome.error)) return;
+                        // The failed hook already toasted its own error. When nothing arrived yet, leg A
+                        // still settled, so the funds are on their way to the Tokens account: treat it
+                        // like a delayed leg A instead of claiming they are already there.
+                        if (FundsNotArrivedError.is(outcome.error)) {
+                            enqueueSuccessMessage(<Trans>Your withdrawal is arriving later than usual.</Trans>, {
+                                toastId: TOAST_ID,
+                            });
+                            navigate({ to: SUCCESS_PATH });
+                            return;
+                        }
                         enqueueSuccessMessage(<Trans>Your funds are safe in your Firefly Token account.</Trans>, {
                             toastId: TOAST_ID,
                         });

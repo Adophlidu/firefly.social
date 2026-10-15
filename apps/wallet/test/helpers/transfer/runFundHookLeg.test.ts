@@ -30,4 +30,10 @@ describe('runFundHookLeg', () => {
         hook.mutateAsync.mockRejectedValueOnce(new Error('failed'));
         await expect(runFundHookLeg(hook, role)).rejects.toThrow('failed');
     });
+
+    it('passes the variables to an awaited leg', async () => {
+        const hook = mutation();
+        await runFundHookLeg(hook, 'composite-b', undefined, { baseline: 1n });
+        expect(hook.mutateAsync).toHaveBeenCalledWith({ baseline: 1n });
+    });
 });

@@ -43,6 +43,11 @@ interface Options {
     compositeLegB?: boolean;
 }
 
+interface DepositVariables {
+    /** Composite leg B: the EOA's Arbitrum USDC balance before leg A ran. */
+    baseline?: bigint;
+}
+
 export function useDepositToHyperliquid({
     depositToken,
     amount,
@@ -84,7 +89,7 @@ export function useDepositToHyperliquid({
     });
 
     return useMutation({
-        mutationFn: () =>
+        mutationFn: (variables: DepositVariables | void) =>
             withSkipPinCodeCheck(async () => {
                 store.set(showEmbeddedWalletUIAtom, false);
 
@@ -105,6 +110,7 @@ export function useDepositToHyperliquid({
                               chainId: ARBITRUM_CHAIN_ID,
                               decimals: ARBITRUM_USDC_DECIMALS,
                               amount,
+                              baseline: variables?.baseline,
                           })
                         : amount;
                     // The bridge fee can shrink a minimum-sized transfer below Hyperliquid's

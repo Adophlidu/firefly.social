@@ -72,6 +72,8 @@ export async function runTransferLegs({
     }
 
     const funding = getTransferAccountDescriptor(toId).eoaFundingToken;
+    // A failed read only loses the baseline: leg B then counts the whole balance as delivered.
+    const baseline = await to.readDepositBaseline?.().catch(() => undefined);
     let legA: LegResult;
     try {
         if (!from.withdrawToEoa) throw missingPrimitive(fromId, 'withdraw');
@@ -86,7 +88,15 @@ export async function runTransferLegs({
         if (!to.depositFromEoa) throw missingPrimitive(toId, 'deposit');
         // A same-token leg B (Perps) clamps its deposit to what leg A delivered; a swap-based
         // leg B still deposits the typed amount (FW-8277).
-        return { kind: 'done', leg: await to.depositFromEoa({ amount, token: funding, role: 'composite-b' }) };
+        return {
+            kind: 'done',
+            leg: await to.depositFromEoa({
+                amount,
+                token: funding,
+                role: 'composite-b',
+                ...(baseline === undefined ? {} : { baseline }),
+            }),
+        };
     } catch (error) {
         return { kind: 'b-failed', error };
     }

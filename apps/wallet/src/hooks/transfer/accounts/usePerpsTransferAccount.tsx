@@ -16,6 +16,7 @@ import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
 import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
 import { isCompositeTransferLeg } from '#/helpers/transfer/accounts/registry.js';
 import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
+import { readTokenBalance } from '#/helpers/transfer/clampAmountToDelivered.js';
 import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
 import { runFundHookLeg } from '#/helpers/transfer/runFundHookLeg.js';
 import { useDepositToHyperliquid } from '#/hooks/perps/useDepositToHyperliquid.js';
@@ -95,6 +96,7 @@ export function usePerpsTransferLegs({
         compositeLegB: isCompositeTransferLeg(pair.from, pair.to),
     });
     const perpsWithdraw = usePerpsWithdraw();
+    const { evmAddress } = useEmbeddedWalletAddresses();
 
     return {
         withdrawToEoa: async ({ amount: usd, destination = ARBITRUM_USDC_TRANSFER_TOKEN, role }) => {
@@ -105,6 +107,7 @@ export function usePerpsTransferLegs({
                     dismissible: true,
                 });
             }
+
             try {
                 const status = await perpsWithdraw.mutateAsync({
                     amount: usd,
@@ -125,7 +128,16 @@ export function usePerpsTransferLegs({
                 throw error;
             }
         },
-        depositFromEoa: ({ role, onSuccess }) => runFundHookLeg(depositToHyperliquid, role, onSuccess),
+        depositFromEoa: ({ role, onSuccess, baseline }) =>
+            runFundHookLeg(depositToHyperliquid, role, onSuccess, baseline === undefined ? undefined : { baseline }),
+        readDepositBaseline: async () => {
+            if (!evmAddress) throw new Error('Wallet not ready');
+            return readTokenBalance({
+                walletAddress: evmAddress,
+                tokenAddress: ARBITRUM_USDC_ADDRESS,
+                chainId: ARBITRUM_CHAIN_ID,
+            });
+        },
         isPending: depositToHyperliquid.isPending || perpsWithdraw.isPending,
     };
 }

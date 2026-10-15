@@ -34,6 +34,30 @@ describe('clampAmountToDelivered', () => {
         await expect(clampAmountToDelivered({ ...ARGS, amount: '10' })).resolves.toBe('10');
     });
 
+    it('counts only what arrived since the baseline, not funds the EOA already held', async () => {
+        readContract.mockResolvedValue(12_940_000n); // 3 USDC already there + 9.94 delivered
+        await expect(clampAmountToDelivered({ ...ARGS, amount: '10', baseline: 3_000_000n })).resolves.toBe('9.94');
+    });
+
+    it('retries while a lagging node still reports only the baseline', async () => {
+        vi.useFakeTimers();
+        readContract.mockResolvedValueOnce(3_000_000n).mockResolvedValueOnce(12_940_000n);
+        const pending = clampAmountToDelivered({ ...ARGS, amount: '10', baseline: 3_000_000n });
+        const assertion = expect(pending).resolves.toBe('9.94');
+        await vi.advanceTimersByTimeAsync(4_000);
+        await assertion;
+        expect(readContract).toHaveBeenCalledTimes(2);
+    });
+
+    it('reports not-arrived when the balance never rose above the baseline', async () => {
+        vi.useFakeTimers();
+        readContract.mockResolvedValue(3_000_000n);
+        const pending = clampAmountToDelivered({ ...ARGS, amount: '10', baseline: 3_000_000n });
+        const assertion = expect(pending).rejects.toThrow(FundsNotArrivedError);
+        await vi.advanceTimersByTimeAsync(8_000);
+        await assertion;
+    });
+
     it('retries a zero balance in case the node lags the chain tip', async () => {
         vi.useFakeTimers();
         readContract.mockResolvedValueOnce(0n).mockResolvedValueOnce(9_940_000n);

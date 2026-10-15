@@ -486,7 +486,11 @@ describe('useTransferFlow — From Predictions', () => {
         expect(result.fromToken).toMatchObject({ key: `42161-${ARB_USDC}`, chainId: 42161, symbol: 'USDC' });
         expect(result.fromToken?.polymarketTarget).toMatchObject({ id: ARB_USDC, chainId: 42161 });
         expect(result.minUsd).toBe(5);
+        // The $0.30 bridge fee would deliver $4.70, below the Hyperliquid floor (FW-8277).
         await type('5');
+        expect(result.minUsd).toBe(5.3);
+        expect(result.validation).toBe('below-minimum');
+        await type('5.3');
         expect(result.validation).toBeNull();
     });
 
@@ -514,7 +518,7 @@ describe('useTransferFlow — From Predictions', () => {
 });
 
 describe('useTransferFlow — From Perps', () => {
-    it('Perps → Tokens: fixed Arbitrum USDC, withdrawable balance, quoted fee, $5 minimum', async () => {
+    it('Perps → Tokens: fixed Arbitrum USDC, withdrawable balance, quoted fee, $1 minimum', async () => {
         await render({ from: 'perps', to: 'tokens' });
 
         expect(result.fromToken).toEqual({
@@ -526,7 +530,7 @@ describe('useTransferFlow — From Perps', () => {
         });
         expect(mocks.usePerpsComputedAccountValue).toHaveBeenLastCalledWith(ME);
         expect(result.availableUsd).toBe(20.5);
-        expect(result.minUsd).toBe(5);
+        expect(result.minUsd).toBe(1);
         expect(result.isTokenAmountMode).toBe(false);
         // No amount, no quote.
         expect(result.fee).toBe('loading');
@@ -556,10 +560,10 @@ describe('useTransferFlow — From Perps', () => {
         expect(result.fee).toBe('free');
     });
 
-    it('Perps → Predictions takes the $5 minimum of Perps', async () => {
+    it('Perps → Predictions takes the $3 minimum of Predictions', async () => {
         await render({ from: 'perps', to: 'predictions' });
 
-        expect(result.minUsd).toBe(5);
+        expect(result.minUsd).toBe(3);
         expect(result.fromToken).toMatchObject({ key: 'perps-usdc' });
         await type('2');
         expect(result.validation).toBe('below-minimum');

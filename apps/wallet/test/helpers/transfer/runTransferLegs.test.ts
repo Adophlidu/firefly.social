@@ -93,6 +93,38 @@ describe('runTransferLegs', () => {
         );
     });
 
+    it("reads the destination's baseline before leg A and hands it to leg B", async () => {
+        const from = account();
+        const to = { ...account(), readDepositBaseline: vi.fn(async () => 7n) };
+        await runTransferLegs({ fromId: 'predictions', toId: 'perps', from, to, amount: '5', fromToken: null });
+
+        expect(to.readDepositBaseline.mock.invocationCallOrder[0]).toBeLessThan(
+            from.withdrawToEoa.mock.invocationCallOrder[0]!,
+        );
+        expect(to.depositFromEoa).toHaveBeenCalledWith({
+            amount: '5',
+            token: ARB_USDC,
+            role: 'composite-b',
+            baseline: 7n,
+        });
+    });
+
+    it('still runs both legs when the baseline read fails', async () => {
+        const from = account();
+        const to = { ...account(), readDepositBaseline: vi.fn(async () => Promise.reject(new Error('rpc'))) };
+        const outcome = await runTransferLegs({
+            fromId: 'predictions',
+            toId: 'perps',
+            from,
+            to,
+            amount: '5',
+            fromToken: null,
+        });
+
+        expect(outcome).toEqual({ kind: 'done', leg: { status: 'success' } });
+        expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5', token: ARB_USDC, role: 'composite-b' });
+    });
+
     it.each(['delayed', 'pending'] as const)('stops after a %s leg A', async (status) => {
         const from = account(async () => ({ status }));
         const to = account();

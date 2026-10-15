@@ -29,9 +29,9 @@ describe('transfer account descriptors', () => {
 
     it('carries the FW-8185 minimums', () => {
         expect(Object.fromEntries(ACCOUNTS.map((id) => [id, getTransferAccountDescriptor(id).minUsd]))).toEqual({
-            tokens: 0,
-            predictions: 3,
-            perps: 5,
+            tokens: { asSource: 0, asDestination: 0 },
+            predictions: { asSource: 3, asDestination: 3 },
+            perps: { asSource: 1, asDestination: 5 },
         });
     });
 

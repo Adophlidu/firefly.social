@@ -60,8 +60,6 @@ export function useTransferFlow(search: TransferSearch) {
         navigate({ to: '/transfer', search: { from: to, to: from }, replace: true });
     }, [from, to, navigate]);
 
-    const minUsd = resolveTransferMinUsd(pair);
-
     // ---------------------------------------------------------------- accounts
     const proxyAddress = usePolymarketProxyAddress(pair);
     const picked = useMemo(
@@ -81,6 +79,9 @@ export function useTransferFlow(search: TransferSearch) {
             navigate({ to: '/transfer', search: { from, to: account, ...tokenSearch }, replace: true }),
         [from, navigate, tokenSearch],
     );
+
+    // The From view's fee is leg A's fee in a composite, which the delivered amount must cover.
+    const minUsd = resolveTransferMinUsd(pair, typeof view.fee === 'object' ? view.fee.usd : 0);
 
     const routeUnavailable = view.routeUnavailable || (to !== null && accounts[to].routeUnavailable);
 

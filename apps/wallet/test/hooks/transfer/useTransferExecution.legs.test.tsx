@@ -5,6 +5,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { FundsNotArrivedError } from '#/constants/error.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import {
     closeSnackbar,
@@ -55,6 +56,7 @@ const mocks = vi.hoisted(() => {
     const mutation = () => ({ isPending: false, mutate: vi.fn(), mutateAsync: vi.fn() });
     return {
         navigate: vi.fn(),
+        readTokenBalance: vi.fn(async () => 3_000_000n),
         addFunds: mutation(),
         depositToHyperliquid: mutation(),
         polymarketWithdraw: mutation(),
@@ -68,6 +70,15 @@ const mocks = vi.hoisted(() => {
 });
 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
+vi.mock('#/helpers/transfer/clampAmountToDelivered.js', () => ({ readTokenBalance: mocks.readTokenBalance }));
+vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
+    useEmbeddedWalletAddresses: () => ({
+        evmAddress: '0x0000000000000000000000000000000000000e0a',
+        solanaAddress: null,
+        isPrivyReady: true,
+        isLoading: false,
+    }),
+}));
 vi.mock('#/helpers/enqueueMessage.js', () => ({
     closeSnackbar: vi.fn(),
     enqueueErrorMessage: vi.fn(),
@@ -422,7 +433,16 @@ describe('useTransferExecution — Predictions → Perps (composite)', () => {
 
         expect(mocks.options.polymarketWithdraw.at(-1)).toMatchObject({ compositeLegA: true });
         expect(mocks.polymarketWithdraw.mutateAsync).toHaveBeenCalledWith();
-        expect(mocks.depositToHyperliquid.mutateAsync).toHaveBeenCalledWith();
+        // The Arbitrum USDC balance read before leg A, so leg B spends only what leg A delivered.
+        expect(mocks.readTokenBalance).toHaveBeenCalledWith({
+            walletAddress: '0x0000000000000000000000000000000000000e0a',
+            tokenAddress: ARBITRUM_USDC_ADDRESS,
+            chainId: ARBITRUM_CHAIN_ID,
+        });
+        expect(mocks.readTokenBalance.mock.invocationCallOrder[0]).toBeLessThan(
+            mocks.polymarketWithdraw.mutateAsync.mock.invocationCallOrder[0]!,
+        );
+        expect(mocks.depositToHyperliquid.mutateAsync).toHaveBeenCalledWith({ baseline: 3_000_000n });
         expect(mocks.options.depositToHyperliquid.at(-1)).toEqual({
             depositToken: arbUsdcTokenFallback,
             amount: AMOUNT,
@@ -484,6 +504,27 @@ describe('useTransferExecution — Predictions → Perps (composite)', () => {
         expect(enqueueErrorMessage).not.toHaveBeenCalled();
         expect(mocks.navigate).not.toHaveBeenCalled();
         expect(result.isPending).toBe(false);
+    });
+
+    it('a leg B that saw nothing arrive yet says the withdrawal is late and goes home', async () => {
+        mocks.polymarketWithdraw.mutateAsync.mockResolvedValue(undefined);
+        mocks.depositToHyperliquid.mutateAsync.mockRejectedValue(new FundsNotArrivedError());
+        await run(pair);
+
+        expect(texts(enqueueSuccessMessage)).toEqual(['Your withdrawal is arriving later than usual.']);
+        expect(vi.mocked(enqueueSuccessMessage).mock.calls[0]?.[1]).toEqual({ toastId: TOAST_ID });
+        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
+        expect(result.isPending).toBe(false);
+    });
+
+    it('deposits without a baseline when reading it failed', async () => {
+        mocks.readTokenBalance.mockRejectedValueOnce(new Error('RPC unreachable'));
+        mocks.polymarketWithdraw.mutateAsync.mockResolvedValue(undefined);
+        mocks.depositToHyperliquid.mutateAsync.mockResolvedValue({ ok: true });
+        await run(pair);
+
+        expect(mocks.depositToHyperliquid.mutateAsync).toHaveBeenCalledWith();
+        expect(texts(enqueueSuccessMessage)).toEqual(['Transfer completed.']);
     });
 
     it('a failing leg A leaves its error to the Polymarket hook: no "funds are safe", no leg B', async () => {

@@ -10,7 +10,7 @@ export const predictionsTransferAccount: TransferAccountDescriptor = {
     canWithdrawToEoa: true,
     canDepositFromEoa: true,
     joinsCompositeLegs: true,
-    minUsd: 3,
+    minUsd: { asSource: 3, asDestination: 3 },
     amountMode: { asSource: 'usd', asDestinationFromHub: 'token' },
     // Perps → Predictions deposits the Arbitrum USDC the Perps withdraw delivered.
     eoaFundingToken: ARBITRUM_USDC_TRANSFER_TOKEN,
