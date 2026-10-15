@@ -26,6 +26,8 @@ import { getNftDetail } from '#/nft/getNftDetail.js';
 import type { NFTDetail } from '#/nft/types.js';
 import type { BetPortfolioItem, BetsEventDataForUI } from '#/prediction/types.js';
 import { EVM_ADDRESS, TWEET_SPACE_REGEX } from '#/regexp.js';
+import { getXArticleFromUrl } from '#/xArticle/getXArticleFromUrl.js';
+import type { XArticle } from '#/xArticle/types.js';
 
 export interface ClassifiedLinkResult {
     oembed?: LinkDigested;
@@ -34,6 +36,7 @@ export interface ClassifiedLinkResult {
     html?: string;
     article?: Article;
     spaceId?: string;
+    xArticle?: XArticle;
     snapshot?: SnapshotProposal;
     nft?: NFTDetail;
     collection?: EVM.Collection;
@@ -94,6 +97,14 @@ export async function classifyLink(
                 const spaceId = url.match(TWEET_SPACE_REGEX)?.[3];
                 if (!spaceId) return null;
                 return { spaceId };
+            }),
+            createCachedAttempt('xArticle', 0, async () => {
+                const xArticle = await getXArticleFromUrl(url);
+                if (!xArticle) return null;
+
+                console.log(`[classifyLink] Found X article: ${xArticle.id}, tweet: ${xArticle.tweetId}`);
+
+                return { xArticle };
             }),
             createCachedAttempt(
                 'prediction',

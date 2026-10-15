@@ -38,6 +38,7 @@ function getResultDedupeKey(result: ClassifyPostLinkResult): string | null {
         return `frame:${frameUrl}`;
     }
     if (result.article?.id) return `article:${result.article.id}`;
+    if (result.xArticle?.id) return `xArticle:${result.xArticle.id}`;
     if (result.snapshot?.id) return `snapshot:${result.snapshot.id}`;
     if (result.collection?.contract_address) return `collection:${result.collection.contract_address}`;
     if (result.quote?.postId) return `quote:${result.quote.postId}`;
@@ -113,9 +114,28 @@ function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, 
             data.push(item);
             dataByUrl.set(item.url, item);
             if (item.result.frame) frames.push(item);
-            const { snap, frame, article, snapshot, collection, quote, prediction_event, prediction_profile } =
-                item.result;
-            if (snap || frame || article || snapshot || collection || quote || prediction_event || prediction_profile) {
+            const {
+                snap,
+                frame,
+                article,
+                xArticle,
+                snapshot,
+                collection,
+                quote,
+                prediction_event,
+                prediction_profile,
+            } = item.result;
+            if (
+                snap ||
+                frame ||
+                article ||
+                xArticle ||
+                snapshot ||
+                collection ||
+                quote ||
+                prediction_event ||
+                prediction_profile
+            ) {
                 try {
                     richContentHostnames.add(new URL(item.url).hostname);
                 } catch {}

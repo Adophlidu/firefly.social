@@ -5,6 +5,7 @@ import { isLinkMatchingHost } from '@dimensiondev/utils/isLinkMatchingHost';
 import { memo, useMemo } from 'react';
 
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
+import { TwitterArticleBody } from '#/components/Article/TwitterArticleBody.js';
 import { TokenCard } from '#/components/EmbedCards/TokenCard.js';
 import { FrameLayout } from '#/components/Frame/Layout.js';
 import { OembedLayout } from '#/components/Oembed/index.js';
@@ -63,6 +64,10 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
 
     // If the url occurs in the content, it might be rendered as an embed card as well.
     const isInContent = !!post.metadata.content?.content?.includes(url);
+    const isTwitterArticleUrl = TWITTER_ARTICLE_REGEX.test(url);
+
+    // TwitterArticleBody already renders the article this tweet publishes.
+    if (isTwitterArticleUrl && post.metadata.article) return null;
 
     if (farcasterToken) {
         return <TokenCard className="mt-2" address={farcasterToken.address} />;
@@ -72,8 +77,6 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
         if (isInContent) return <PureLink url={url} className="mt-2" />;
         return null;
     }
-
-    const isTwitterArticleUrl = TWITTER_ARTICLE_REGEX.test(url);
 
     return (
         <>
@@ -91,6 +94,14 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
                         router.push(getArticleUrl(data.article));
                         return;
                     }}
+                />
+            ) : null}
+            {data.xArticle ? (
+                <TwitterArticleBody
+                    cover={data.xArticle.cover}
+                    title={data.xArticle.title}
+                    content={data.xArticle.previewText}
+                    oembedUrls={[url]}
                 />
             ) : null}
             {quote ? <Quote disableAnimate={disableAnimate} post={quote} /> : null}

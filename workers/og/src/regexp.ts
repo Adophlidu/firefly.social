@@ -13,6 +13,8 @@ export const WARPCAST_THREAD_REGEX = /^https:\/\/(warpcast\.com|farcaster\.xyz)\
 // https://truthsocial.com/users/realDonaldTrump/statuses/114496851630865496
 export const TRUTH_SOCIAL_POST_REGEXP = /https:\/\/truthsocial\.com\/users\/([^/]+)\/statuses\/([a-zA-Z0-9_]+)/;
 export const TWEET_SPACE_REGEX = /https:\/\/(x\.com|twitter\.com)\/([a-zA-Z0-9_]*)\/spaces\/([a-zA-Z0-9_]*)/;
+// x.com/i/article/<articleId> or x.com/<user>/article/<tweetId>
+export const X_ARTICLE_REGEX = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(i|[a-zA-Z0-9_]+)\/article\/(\d+)/;
 export const EVM_ADDRESS = /\b(0x[a-fA-F0-9]{40})\b/gu;
 
 // Polymarket patterns

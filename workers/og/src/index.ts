@@ -10,3 +10,4 @@ const app = new Hono().use(prettyJSON()).use(withCors()).route('/og', OgRoute).o
 export default app;
 export type AppType = typeof app;
 export type { ClassifiedLinkResult } from './classifyLink.js';
+export type { XArticle } from './xArticle/types.js';

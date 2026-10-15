@@ -1,5 +1,6 @@
 import { isSameUrl } from '@dimensiondev/utils/isSameUrl';
 import { ogWorker } from '@dimensiondev/workers-client';
+import type { XArticle } from '@dimensiondev/workers-og';
 import type { Snap } from '@dimensiondev/workers-snap';
 import { uniqWith } from 'lodash-es';
 
@@ -24,6 +25,7 @@ export interface ClassifyPostLinkResult {
     html?: string;
     article?: Article;
     spaceId?: string;
+    xArticle?: XArticle;
     snapshot?: SnapshotProposal;
     collection?: PostLinkCollection;
     quote?: Post;
