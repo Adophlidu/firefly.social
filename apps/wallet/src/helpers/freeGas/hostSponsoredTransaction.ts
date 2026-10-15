@@ -1,3 +1,4 @@
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { type Address, type Hex, isAddress, isHex } from 'viem';
 
 import { decodeFreeGasTxType } from '#/helpers/freeGas/decodeFreeGasTxType.js';
@@ -13,7 +14,9 @@ export interface SponsorableHostTransaction {
 /**
  * The preconditions for submitting a host-relayed transaction through the
  * gas-sponsoring relay: a recognised selector, hex calldata and valid `to` /
- * `from` (defaulting to the connected wallet). Null when any of them fails.
+ * `from` (defaulting to the connected wallet). Null when any of them fails, or
+ * when `from` is not the connected wallet: the relay only submits the embedded
+ * wallet's own transactions.
  */
 export function parseSponsorableHostTransaction(
     rawTx: { from?: string; to?: string; data?: unknown },
@@ -24,6 +27,7 @@ export function parseSponsorableHostTransaction(
     const from = rawTx.from ?? walletAddress;
     const to = rawTx.to;
     if (txType === null || !data || !to || !isAddress(to) || !isAddress(from)) return null;
+    if (!isSameEthereumAddress(from, walletAddress)) return null;
     return { txType, data, from, to };
 }
 

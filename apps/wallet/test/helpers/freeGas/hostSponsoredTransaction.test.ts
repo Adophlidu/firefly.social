@@ -9,6 +9,7 @@ import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 const wallet = '0x1111111111111111111111111111111111111111';
 const contract = '0x2222222222222222222222222222222222222222';
+const foreign = '0x3333333333333333333333333333333333333333';
 const transferData = encodeFunctionData({ abi: erc20Abi, functionName: 'transfer', args: [wallet, 1n] });
 const approveData = encodeFunctionData({ abi: erc20Abi, functionName: 'approve', args: [wallet, 1n] });
 const redPacketData = encodeFunctionData({
@@ -38,6 +39,10 @@ describe('parseSponsorableHostTransaction', () => {
         expect(parseSponsorableHostTransaction({ to: contract, data: transferData }, '')).toBeNull();
         expect(parseSponsorableHostTransaction({ to: contract, data: '0xdeadbeef' }, wallet)).toBeNull();
     });
+
+    it('rejects a from that is not the connected wallet', () => {
+        expect(parseSponsorableHostTransaction({ from: foreign, to: contract, data: transferData }, wallet)).toBeNull();
+    });
 });
 
 describe('shouldDeferToHostTransactionReview', () => {
@@ -52,6 +57,10 @@ describe('shouldDeferToHostTransactionReview', () => {
         expect(shouldDeferToHostTransactionReview({ to: contract }, wallet)).toBe(false);
         expect(shouldDeferToHostTransactionReview({ to: 'nope', data: transferData }, wallet)).toBe(false);
         expect(shouldDeferToHostTransactionReview({ from: 'nope', to: contract, data: redPacketData }, wallet)).toBe(
+            false,
+        );
+        // A foreign from never reaches the sponsored review, so it must keep the generic one.
+        expect(shouldDeferToHostTransactionReview({ from: foreign, to: contract, data: transferData }, wallet)).toBe(
             false,
         );
     });

@@ -1,3 +1,4 @@
+import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { decodeFunctionData, encodeFunctionData, erc20Abi, maxUint256 } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,18 +8,33 @@ import {
     executeEvmApproval,
 } from '../../src/helpers/swap/executeEvmApproval.js';
 import type { SwapEndpoint } from '../../src/providers/swap/swapEndpoint.js';
+import { FreeGasTxType } from '../../src/providers/types/FreeGas.js';
 
 const mocks = vi.hoisted(() => ({
     readContract: vi.fn(),
+    sendTransaction: vi.fn(),
+    tryFreeGasTransaction: vi.fn(),
+    waitForEthereumTransaction: vi.fn(),
 }));
 
 vi.mock('wagmi/actions', () => ({
     readContract: mocks.readContract,
-    sendTransaction: vi.fn(),
+    sendTransaction: mocks.sendTransaction,
+}));
+
+vi.mock('#/helpers/freeGas/tryFreeGasTransaction.js', () => ({
+    tryFreeGasTransaction: mocks.tryFreeGasTransaction,
+}));
+
+vi.mock('@dimensiondev/web3/actions/waitForEthereumTransaction', () => ({
+    waitForEthereumTransaction: mocks.waitForEthereumTransaction,
 }));
 
 beforeEach(() => {
     vi.clearAllMocks();
+    mocks.sendTransaction.mockResolvedValue('0xhash');
+    mocks.tryFreeGasTransaction.mockResolvedValue({ type: 'fallback' });
+    mocks.waitForEthereumTransaction.mockResolvedValue(undefined);
 });
 
 describe('encodeExactStockApproval', () => {
@@ -129,6 +145,81 @@ describe('executeEvmApproval', () => {
                 routerAddress: '',
             }),
         ).rejects.toThrow('Token approval spender does not match the swap contract');
+    });
+});
+
+describe('executeEvmApproval free-gas routing', () => {
+    const spender = '0x4444444444444444444444444444444444444444';
+    const amount = 1_000_000n;
+
+    function setupEndpoint() {
+        return {
+            getCrossChainApproveTransaction: vi.fn().mockResolvedValue({
+                data: encodeFunctionData({
+                    abi: erc20Abi,
+                    functionName: 'approve',
+                    args: [spender, amount],
+                }),
+                dexContractAddress: spender,
+                gasLimit: '100000',
+            }),
+        } as unknown as SwapEndpoint;
+    }
+
+    function approvalParams(connector?: { id: string }) {
+        return {
+            endpoint: setupEndpoint(),
+            fromToken: {
+                address: '0x3333333333333333333333333333333333333333',
+                symbol: 'USDC',
+                name: 'USD Coin',
+                decimals: 6,
+                chainId: 1,
+            },
+            fromAmount: '1',
+            chainId: 1,
+            toChainId: 137,
+            toTokenAddress: '0x6666666666666666666666666666666666666666',
+            walletAddress: '0x1111111111111111111111111111111111111111',
+            routerAddress: '',
+            connector,
+            requestHostEvmRpc: vi.fn().mockResolvedValue('0xhosthash'),
+        };
+    }
+
+    it.each([
+        ['an external wallet connector', { id: 'metaMask' }],
+        ['a host signer (no local connector)', undefined],
+    ])('never routes %s through the free-gas relay', async (_label, connector) => {
+        mocks.readContract.mockResolvedValue(0n);
+
+        await executeEvmApproval(approvalParams(connector));
+
+        expect(mocks.tryFreeGasTransaction).not.toHaveBeenCalled();
+    });
+
+    it('routes the embedded wallet connector through the free-gas relay', async () => {
+        mocks.readContract.mockResolvedValue(0n);
+
+        await executeEvmApproval(approvalParams({ id: PRIVY_CONNECTOR_ID }));
+
+        expect(mocks.tryFreeGasTransaction).toHaveBeenCalledOnce();
+        expect(mocks.tryFreeGasTransaction).toHaveBeenCalledWith(
+            expect.objectContaining({ txType: FreeGasTxType.TokenApprove, from: approvalParams().walletAddress }),
+        );
+    });
+
+    it('signs the approval with the external connector when free gas is unavailable', async () => {
+        mocks.readContract.mockResolvedValue(0n);
+        const connector = { id: 'metaMask' };
+
+        await executeEvmApproval(approvalParams(connector));
+
+        expect(mocks.sendTransaction).toHaveBeenCalledOnce();
+        expect(mocks.sendTransaction).toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({ connector, account: approvalParams().walletAddress }),
+        );
     });
 });
 

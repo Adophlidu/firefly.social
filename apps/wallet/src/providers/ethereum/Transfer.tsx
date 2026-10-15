@@ -1,3 +1,4 @@
+import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { getBalanceOf } from '@dimensiondev/web3/actions/getBalanceOf';
 import { switchEthereumChain } from '@dimensiondev/web3/actions/switchEthereumChain';
@@ -11,7 +12,7 @@ import type { Config } from 'wagmi';
 import { getAccount, getBalance, getChainId, sendTransaction, writeContract } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
-import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { type TryFreeGasResult, tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import type { Token, TransactionOptions, TransferProvider } from '#/providers/types/Transfer.js';
@@ -148,20 +149,25 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
 
         const amount = parseUnits(options.amount, options.token.decimals);
 
-        // Free-gas: the day's first transfer of any token, then stablecoins within the day quota
+        // Free-gas: the day's first transfer of any token, then stablecoins within the day
+        // quota. The relay submits through the embedded wallet only, so an external
+        // signer (or an unpinned connector) must pay its own gas.
         const abi = getTokenAbiForWagmi(options.token.chainId, options.token.id);
         const calldata = encodeFunctionData({
             abi,
             functionName: 'transfer',
             args: [options.to, amount],
         });
-        const result = await tryFreeGasTransaction({
-            chainId: options.token.chainId,
-            txType: FreeGasTxType.TokenTransfer,
-            from: accountAddress,
-            to: options.token.id,
-            data: calldata,
-        });
+        const result: TryFreeGasResult =
+            options.connector?.id === PRIVY_CONNECTOR_ID
+                ? await tryFreeGasTransaction({
+                      chainId: options.token.chainId,
+                      txType: FreeGasTxType.TokenTransfer,
+                      from: accountAddress,
+                      to: options.token.id,
+                      data: calldata,
+                  })
+                : { type: 'fallback' };
         if (result.type === 'free-gas') return result.hash as Address;
 
         const parameters = {

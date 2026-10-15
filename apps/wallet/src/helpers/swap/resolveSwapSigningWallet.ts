@@ -44,8 +44,13 @@ export function resolveSwapSolanaSigningWallet(
 ): ResolvedSolanaSigningWallet | null {
     if (!walletAddress || !appKitWallets.length) return null;
 
+    // Match by address first: the payer can be an externally connected wallet
+    // (FW-8241), and signing its quote with the embedded wallet fails on-chain.
+    const matches = appKitWallets.filter((wallet) => isSameSolanaAddress(wallet.address, walletAddress));
+    if (matches.length === 0) return null;
+
     if (options?.preferEmbedded) {
-        const privyWallet = appKitWallets.find((wallet) => wallet.connection.connectorId === PRIVY_CONNECTOR_ID);
+        const privyWallet = matches.find((wallet) => wallet.connection.connectorId === PRIVY_CONNECTOR_ID);
         if (privyWallet) {
             return {
                 type: 'privy',
@@ -54,8 +59,5 @@ export function resolveSwapSolanaSigningWallet(
         }
     }
 
-    const appKitWallet = appKitWallets.find((wallet) => isSameSolanaAddress(wallet.address, walletAddress));
-    if (!appKitWallet) return null;
-
-    return { type: 'appkit', wallet: appKitWallet };
+    return { type: 'appkit', wallet: matches[0] };
 }

@@ -1,3 +1,4 @@
+import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { estimateSwapGas } from '@dimensiondev/web3/actions/estimateSwapGas';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import type { ChainId } from '@dimensiondev/web3/chains/eth';
@@ -10,7 +11,7 @@ import { readContract, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
 import { tryParseErc20ApproveFromCalldata } from '#/helpers/evm/tokenApprovalSession.js';
-import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { type TryFreeGasResult, tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { logger } from '#/lib/Logger.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
 import type { SwapToken } from '#/providers/swap/types.js';
@@ -167,14 +168,19 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
               account: walletAddress as Address,
           });
 
-    // Try free gas for approve (stablecoins only)
-    const freeGasResult = await tryFreeGasTransaction({
-        chainId,
-        txType: FreeGasTxType.TokenApprove,
-        from: walletAddress as Address,
-        to: approveTo,
-        data: approveData,
-    });
+    // Free gas is relayed through the embedded wallet: the backend matches tx.from
+    // against the session's Privy wallet and rejects any other signer ("Invalid
+    // wallet"). External wallets and host signers pay their own gas.
+    const isEmbeddedSigner = connector?.id === PRIVY_CONNECTOR_ID;
+    const freeGasResult: TryFreeGasResult = isEmbeddedSigner
+        ? await tryFreeGasTransaction({
+              chainId,
+              txType: FreeGasTxType.TokenApprove,
+              from: walletAddress as Address,
+              to: approveTo,
+              data: approveData,
+          })
+        : { type: 'fallback' };
 
     let approveHash: Hex;
     if (freeGasResult.type === 'free-gas') {

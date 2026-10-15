@@ -198,7 +198,9 @@ async function sendEvmSwapTransaction({
         { fallbackGasLimit: parseGasLimitHint(tx.gas) },
     );
 
-    if (freeGasTxType) {
+    // The free-gas relay only accepts the embedded wallet as tx.from (FW-8284:
+    // external payers would be rejected with "Invalid wallet").
+    if (freeGasTxType && connector?.id === PRIVY_CONNECTOR_ID) {
         const freeGasResult = await tryFreeGasTransaction({
             chainId,
             txType: freeGasTxType,
