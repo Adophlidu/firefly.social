@@ -33,7 +33,7 @@ export function PhonePreview() {
         <div className="experience">
             <div className="phone-stage">
                 <button
-                    className={`orbit-card orbit-market${flow === 'prediction' ? 'orbit-card--active' : ''}`}
+                    className={`orbit-card orbit-market ${flow === 'prediction' ? 'orbit-card--active' : ''}`}
                     aria-pressed={flow === 'prediction'}
                     onClick={() => select('prediction')}
                 >
@@ -54,7 +54,7 @@ export function PhonePreview() {
                     <PhoneApp key={session} demoFlow={flow} onDemoComplete={onDemoComplete} startMasked={session > 0} />
                 </div>
                 <button
-                    className={`orbit-card orbit-social${flow === 'swap' ? 'orbit-card--active' : ''}`}
+                    className={`orbit-card orbit-social ${flow === 'swap' ? 'orbit-card--active' : ''}`}
                     aria-pressed={flow === 'swap'}
                     onClick={() => select('swap')}
                 >
