@@ -1,15 +1,38 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { delay } from '@dimensiondev/utils/delay';
 import { InvariantError } from '@lens-protocol/client';
-import { refresh } from '@lens-protocol/client/actions';
 
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
 import { fetchFireflyLensSession } from '#/providers/firefly-lens/fetchFireflyLensSession.js';
-import { fireflyLensClientHolder } from '#/providers/firefly-lens/LensClientHolder.js';
+import { executeFireflyLensGraphQL } from '#/providers/firefly-lens/fireflyLensGraphQL.js';
 import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 
 const MAX_RETRIES = 5;
+
+// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts#L161-L169
+const LENS_REFRESH_MUTATION = `
+    mutation FireflyLensRefresh($request: RefreshRequest!) {
+        value: refresh(request: $request) {
+            __typename
+            ... on AuthenticationTokens {
+                accessToken
+                refreshToken
+                idToken
+            }
+            ... on ForbiddenError {
+                reason
+            }
+        }
+    }
+`;
+
+type LensRefreshResult =
+    | { __typename: 'AuthenticationTokens'; accessToken: string; refreshToken: string; idToken: string }
+    | { __typename: 'ForbiddenError'; reason: string };
+
+interface LensRefreshData {
+    value: LensRefreshResult;
+}
 
 /**
  * Thrown when the Firefly Social Account's session can't be refreshed or recovered.
@@ -32,18 +55,27 @@ export async function refreshFireflyLensSession(oldSession: FireflyLensSession):
     }
 
     try {
-        const client = fireflyLensClientHolder.lensClient;
         for (let attempt = 0; attempt < MAX_RETRIES; attempt += 1) {
-            const response = await ensureLensResult(
-                refresh(client, {
-                    refreshToken: oldSession.refreshToken,
-                }),
+            const response = await executeFireflyLensGraphQL<LensRefreshData, { request: { refreshToken: string } }>(
+                'FireflyLensRefresh',
+                LENS_REFRESH_MUTATION,
+                { request: { refreshToken: oldSession.refreshToken } },
             );
-            if (response.__typename === 'ForbiddenError') {
+            if (response.errors?.length) {
+                throw new InvariantError(
+                    `Expected a value, got: ${response.errors.map((error) => error.message).join(', ')}`,
+                );
+            }
+            if (!response.data?.value) {
+                throw new InvariantError('Expected a value, got: Firefly Lens refresh returned no data');
+            }
+
+            const { value: responseValue } = response.data;
+            if (responseValue.__typename === 'ForbiddenError') {
                 throw new FireflyLensSessionUnavailableError('ForbiddenError');
             }
-            if (response.__typename === 'AuthenticationTokens') {
-                const { accessToken, refreshToken, idToken } = response;
+            if (responseValue.__typename === 'AuthenticationTokens') {
+                const { accessToken, refreshToken, idToken } = responseValue;
                 if (!accessToken || !refreshToken) {
                     throw new Error('Missing tokens in refresh response');
                 }

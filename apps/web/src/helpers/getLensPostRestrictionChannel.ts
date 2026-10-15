@@ -10,6 +10,7 @@ import type { Channel } from '#/providers/types/SocialMedia.js';
 interface LensChannelSelection {
     channel: Channel | null;
     enabled: boolean;
+    useFireflyLensAccount?: boolean;
 }
 
 /**
@@ -21,8 +22,10 @@ export async function getLensPostRestrictionChannel(
     channels: LensChannelSelection[],
     profileId?: string,
 ): Promise<Channel | undefined> {
-    for (const { channel, enabled } of channels) {
+    for (const { channel, enabled, useFireflyLensAccount } of channels) {
         if (!enabled) continue;
+        // Orb comments publish as the Firefly Social Account, which ensures its own membership.
+        if (useFireflyLensAccount) continue;
         if (!channel || isSameChannel(channel, HOME_CLUB)) continue;
         if (resolveChannelMembershipStatus(channel) === 'joined') continue;
         if (!profileId) return channel;

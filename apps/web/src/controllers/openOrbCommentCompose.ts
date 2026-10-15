@@ -27,6 +27,7 @@ export function openOrbCommentCompose({ eventSlug, position }: OpenOrbCommentCom
         source: [Source.Lens],
         channel: WORLDCUP_2026_GROUP,
         lockThread: true,
+        useFireflyLensAccount: true,
         ...buildOrbComposePayload({ eventSlug, position }),
     });
 }

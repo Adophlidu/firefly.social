@@ -83,6 +83,7 @@ function ComposeModalUI({ ref }: Props) {
         clear,
         updateIsFailedSchedulePost,
         updateDisabledSources,
+        updateUseFireflyLensAccount,
         updateLpt1Tags,
         updateLpt1Attributes,
         updateLockThread,
@@ -110,6 +111,7 @@ function ComposeModalUI({ ref }: Props) {
             isAnonymous,
             disabledSources,
             disableSchedule,
+            useFireflyLensAccount,
             lpt1Tags,
             lpt1Attributes,
             lockThread,
@@ -136,6 +138,7 @@ function ComposeModalUI({ ref }: Props) {
             if (disabledSources && disabledSources.length > 0) updateDisabledSources(disabledSources);
             if (channel) updateChannel(channel);
             if (isAnonymous) toggleAnonymous(true);
+            updateUseFireflyLensAccount(useFireflyLensAccount ?? false);
             if (lpt1Tags) updateLpt1Tags(lpt1Tags);
             if (lpt1Attributes) updateLpt1Attributes(lpt1Attributes);
             if (lockThread) updateLockThread(true);

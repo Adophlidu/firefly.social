@@ -38,7 +38,7 @@ class FireflyLensSessionHolder extends SessionHolder<FireflyLensSession> {
         const transition = this.clientTransition;
         await super.resumeSession(session);
 
-        const lensClient = createFireflyLensSessionClient();
+        const lensClient = createFireflyLensSessionClient(session);
         const sessionClient = await ensureLensResult(lensClient.resumeSession());
         if (transition !== this.clientTransition) throw new SessionTransitionSupersededError();
 

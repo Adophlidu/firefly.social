@@ -69,11 +69,19 @@ describe('lensAccountReadApi', () => {
         const request = getRequest();
         expect(request.init.headers).toEqual({ 'X-Access-Token': 'lens-access-token' });
         expect(request.body.operationName).toBe('FireflyLensAccountBalances');
-        expect(request.body.variables).toEqual({ request: { tokens: [address] } });
+        expect(request.body.variables).toEqual({ request: { tokens: [address], includeNative: false } });
         for (const result of balances) {
             expect(request.body.query).toContain(`... on ${result.__typename}`);
         }
         expect(request.body.query).toContain('__typename');
+    });
+
+    it('requests native balances without treating the native currency as ERC-20', async () => {
+        mocks.fetchJson.mockResolvedValue({ data: { value: [{ __typename: 'NativeAmount', value: '1.25' }] } });
+        await expect(fetchLensAccountBalances([], true)).resolves.toEqual([
+            { __typename: 'NativeAmount', value: '1.25' },
+        ]);
+        expect(getRequest().body.variables).toEqual({ request: { tokens: [], includeNative: true } });
     });
 
     it('refreshes an expired balance session and retries with the new token', async () => {

@@ -85,7 +85,11 @@ export const OrbCommentCell = memo(function OrbCommentCell({
     const commentComposeOptions = useMemo(
         () =>
             !hideCommentAction && eventSlug
-                ? { ...buildOrbComposePayload({ eventSlug, position, scope: 'reply' }), lockThread: true }
+                ? {
+                      ...buildOrbComposePayload({ eventSlug, position, scope: 'reply' }),
+                      lockThread: true,
+                      useFireflyLensAccount: true,
+                  }
                 : undefined,
         [hideCommentAction, eventSlug, position],
     );

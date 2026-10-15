@@ -53,7 +53,7 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
                 className="mb-3 flex h-10 w-full items-center rounded-2xl border border-line bg-primaryBottom px-4 text-left text-medium text-second"
                 onClick={() => {
                     // Always publishes as the Firefly Social Account (postToFireflyLens,
-                    // dispatched from crossPost.ts on lpt1Tags) — no account setup needed here.
+                    // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
                     openOrbCommentCompose({ eventSlug, position: lpt1Position ?? undefined });
                 }}
             >

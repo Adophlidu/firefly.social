@@ -52,11 +52,11 @@ const LENS_LAST_LOGGED_IN_ACCOUNT_QUERY = `
     }
 `;
 
-export async function fetchLensAccountBalances(tokens: Array<`0x${string}`>) {
+export async function fetchLensAccountBalances(tokens: Array<`0x${string}`>, includeNative = false) {
     const { value } = await queryLensGraphQL<
         { value: AnyAccountBalance[] },
-        { request: { tokens: Array<`0x${string}`> } }
-    >('FireflyLensAccountBalances', LENS_ACCOUNT_BALANCES_QUERY, { request: { tokens } });
+        { request: { tokens: Array<`0x${string}`>; includeNative: boolean } }
+    >('FireflyLensAccountBalances', LENS_ACCOUNT_BALANCES_QUERY, { request: { tokens, includeNative } });
     return value;
 }
 

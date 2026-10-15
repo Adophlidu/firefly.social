@@ -71,6 +71,9 @@ export interface CompositePost {
 
     excludeReplyProfileIds?: string[];
 
+    // Local publishing identity; never included in Lens post metadata.
+    useFireflyLensAccount?: boolean;
+
     // LPT-1 (Lens Post Tag Protocol) — set when composing an Orb comment so the
     // published Lens root post carries machine-readable tags + position attributes.
     lpt1Tags?: string[];

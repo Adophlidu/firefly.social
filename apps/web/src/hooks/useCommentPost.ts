@@ -14,6 +14,8 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { resolveXReplyUrl } from '#/helpers/resolveXReplyUrl.js';
 import { useAnonymousPostAvailability } from '#/hooks/useAnonymousPostAvailability.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { canReplyToFireflyLensPost } from '#/providers/firefly-lens/canReplyToFireflyLensPost.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { useHasJoinedChannel } from '#/store/useJoinedChannelStore.js';
@@ -25,6 +27,7 @@ import { useHasJoinedChannel } from '#/store/useJoinedChannelStore.js';
  * comment cell to carry the replier's own LPT-1 position onto a reply.
  */
 export interface CommentComposeOptions {
+    useFireflyLensAccount?: boolean;
     lpt1Tags?: string[];
     lpt1Attributes?: MetadataAttribute[];
     lockThread?: boolean;
@@ -34,7 +37,9 @@ export function useCommentPost(post: Post, disabled = false, commentComposeOptio
     const { source, author } = post;
 
     const myProfile = useCurrentProfile(source);
-    const isLogin = !!myProfile?.profileId;
+    const isFireflyReply = source === Source.Lens && !!commentComposeOptions?.useFireflyLensAccount;
+    const isFireflyLogin = useIsLoginFirefly();
+    const isLogin = isFireflyReply ? isFireflyLogin : !!myProfile?.profileId;
     const { following, followedBy } = author.viewerContext || {};
 
     const { data: canReply } = useQuery({
@@ -50,7 +55,7 @@ export function useCommentPost(post: Post, disabled = false, commentComposeOptio
             followedBy,
             post.canComment,
         ],
-        enabled: isLogin && !disabled,
+        enabled: isLogin && !disabled && !isFireflyReply,
         staleTime: STALE_TIMES.MINUTE_1,
         queryFn: () => canReplyToPost(post, myProfile),
     });
@@ -68,7 +73,10 @@ export function useCommentPost(post: Post, disabled = false, commentComposeOptio
     // and without this the quick-reply panel would open the composer for a post
     // whose gate is already resolved (FW-7785).
     const commentDisabled =
-        disabled || ((canReply === false || (post.canComment === false && canReply !== true)) && !replyClubJoined);
+        disabled ||
+        (!isFireflyReply &&
+            (canReply === false || (post.canComment === false && canReply !== true)) &&
+            !replyClubJoined);
     const disabledMessage = commentDisabled ? resolveMessageForCommentDisabled(post) : null;
 
     const { canPost, sources } = useAnonymousPostAvailability();
@@ -78,6 +86,19 @@ export function useCommentPost(post: Post, disabled = false, commentComposeOptio
         if (!isLogin && !anonymousPostEnabled) {
             openLoginModalWithGuard({ source });
             return;
+        }
+        if (isFireflyReply && !commentDisabled) {
+            try {
+                // The post's operations describe the user's Lens account, not the publishing Firefly account.
+                if (!(await canReplyToFireflyLensPost(post.postId))) {
+                    const restriction = resolveMessageForCommentDisabled({ ...post, canComment: false });
+                    if (restriction) enqueueWarningMessage(restriction.toastMessage ?? restriction.message);
+                    return;
+                }
+            } catch (error) {
+                enqueueErrorMessage(error instanceof Error ? error.message : String(error));
+                return;
+            }
         }
         if (!commentDisabled) {
             openComposeModal({
@@ -109,6 +130,7 @@ export function useCommentPost(post: Post, disabled = false, commentComposeOptio
         }
     }, [
         isLogin,
+        isFireflyReply,
         commentDisabled,
         source,
         post,

@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HOME_CLUB } from '#/constants/channel.js';
 import type { Channel, ChannelMembershipStatus } from '#/providers/types/SocialMedia.js';
@@ -32,6 +32,27 @@ function channel(id: string, membershipStatus: ChannelMembershipStatus): Channel
 }
 
 describe('getLensPostRestrictionChannel', () => {
+    beforeEach(() => vi.resetAllMocks());
+
+    it('leaves Orb membership to the Firefly Social Account without querying the personal Lens account', async () => {
+        await expect(
+            getLensPostRestrictionChannel(
+                [{ channel: channel('worldcup-2026', 'join'), enabled: true, useFireflyLensAccount: true }],
+                'personal-profile',
+            ),
+        ).resolves.toBeUndefined();
+        expect(mocks.getChannelById).not.toHaveBeenCalled();
+    });
+
+    it('still blocks an ordinary non-member post alongside an Orb comment', async () => {
+        const restricted = channel('ordinary-club', 'join');
+        await expect(
+            getLensPostRestrictionChannel([
+                { channel: channel('worldcup-2026', 'join'), enabled: true, useFireflyLensAccount: true },
+                { channel: restricted, enabled: true, useFireflyLensAccount: false },
+            ]),
+        ).resolves.toBe(restricted);
+    });
     it('does not require membership for the Lens Home feed', async () => {
         await expect(getLensPostRestrictionChannel([{ channel: HOME_CLUB, enabled: true }])).resolves.toBeUndefined();
     });

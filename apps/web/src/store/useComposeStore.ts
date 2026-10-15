@@ -99,6 +99,7 @@ interface ComposeState extends ComposeBaseState {
     toggleAnonymous: (isAnonymous: boolean) => void;
 
     // LPT-1 Orb-comment fields (thread-wide, like channel/restriction)
+    updateUseFireflyLensAccount: (enabled: boolean) => void;
     updateLpt1Tags: (tags: string[]) => void;
     updateLpt1Attributes: (attributes: MetadataAttribute[]) => void;
     updateLockThread: (lockThread: boolean) => void;
@@ -168,6 +169,7 @@ export function createInitSinglePostState(cursor: Cursor): CompositePost {
             [Source.Bsky]: null,
         },
         poll: null,
+        useFireflyLensAccount: false,
         lpt1Tags: EMPTY_LIST,
         lpt1Attributes: EMPTY_LIST,
     };
@@ -383,6 +385,11 @@ const useComposeStateBase = create<ComposeState, [['zustand/immer', unknown]]>(
                         [channel.source]: channel,
                     },
                 })),
+            })),
+        updateUseFireflyLensAccount: (enabled) =>
+            set((state) => ({
+                ...state,
+                posts: state.posts.map((x) => ({ ...x, useFireflyLensAccount: enabled })),
             })),
         updateLpt1Tags: (tags) =>
             set((state) => ({

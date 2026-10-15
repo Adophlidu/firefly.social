@@ -269,11 +269,11 @@ export async function crossPost(
 
                 const shouldFixType =
                     type === 'quote' && !!parentPost && (parentPost.source !== source || !canQuotePost(parentPost));
-                // Orb/FIFA comments (carry LPT-1 tags) always publish as the Firefly Social
+                // Orb/FIFA comments explicitly select the Firefly Social
                 // Account via its own standalone provider — never the user's own connected
                 // Lens account — instead of the generic per-source dispatch.
                 const postFn =
-                    source === Source.Lens && compositePost.lpt1Tags?.length
+                    source === Source.Lens && compositePost.useFireflyLensAccount
                         ? postToFireflyLens
                         : resolvePostTo(source);
                 const result = await postFn({
@@ -436,7 +436,7 @@ export async function crossPost(
 
     // refresh Orb (LPT-1) comment lists so the new comment shows without a manual reload
     try {
-        if (updatedCompositePost.lpt1Tags?.length) await refreshOrbCommentQueries();
+        if (updatedCompositePost.useFireflyLensAccount) await refreshOrbCommentQueries();
     } catch (error) {
         logger.error(`[cross post]: failed to refresh Orb comment queries: ${error}`);
     }

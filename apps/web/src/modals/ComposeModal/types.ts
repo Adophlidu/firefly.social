@@ -19,6 +19,7 @@ export interface ComposeModalOpenProps {
     disabledSources?: SocialSource[];
     disableSchedule?: boolean;
     /** LPT-1 tags + position attributes for an Orb comment (Lens root post). */
+    useFireflyLensAccount?: boolean;
     lpt1Tags?: string[];
     lpt1Attributes?: MetadataAttribute[];
     /**

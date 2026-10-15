@@ -63,6 +63,7 @@ export function ComposeSend(_props: ComposeSendProps) {
                 posts.map((post) => ({
                     channel: post.channel[Source.Lens],
                     enabled: post.availableSources.includes(Source.Lens),
+                    useFireflyLensAccount: post.useFireflyLensAccount,
                 })),
                 lensProfile?.profileId,
             );

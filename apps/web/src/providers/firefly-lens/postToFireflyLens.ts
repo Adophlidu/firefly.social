@@ -52,7 +52,7 @@ export async function postToFireflyLens({ type, compositePost, keepPostLinks, si
 
     const session = await fetchFireflyLensSession();
     assertLoggedIn(session, sourceName);
-    if (fireflyLensSessionHolder.session?.profileId !== session.profileId) {
+    if (fireflyLensSessionHolder.session?.token !== session.token) {
         await fireflyLensSessionHolder.resumeSession(session);
     }
     const profileId = session.profileId;
