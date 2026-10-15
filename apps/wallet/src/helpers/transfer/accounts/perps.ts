@@ -1,7 +1,12 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
 
-import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, ARBITRUM_USDC_DECIMALS } from '#/constants/hyperliquid.js';
+import {
+    ARBITRUM_CHAIN_ID,
+    ARBITRUM_USDC_ADDRESS,
+    ARBITRUM_USDC_DECIMALS,
+    MIN_HYPERLIQUID_DEPOSIT_USDC,
+} from '#/constants/hyperliquid.js';
 import type { TransferAccountDescriptor, TransferTokenRef } from '#/helpers/transfer/accounts/types.js';
 
 /** Arbitrum USDC: what the Perps withdraw delivers and the Predictions ↔ Perps composites bridge over. */
@@ -12,7 +17,7 @@ export const ARBITRUM_USDC_TRANSFER_TOKEN: TransferTokenRef = {
     decimals: ARBITRUM_USDC_DECIMALS,
 };
 
-/** Hyperliquid perps (FW-8185): $1 in or out, withdraws quoted per amount. */
+/** Hyperliquid perps (FW-8185): bound by the $5 Hyperliquid deposit minimum, withdraws quoted per amount. */
 export const perpsTransferAccount: TransferAccountDescriptor = {
     id: 'perps',
     order: 2,
@@ -21,7 +26,7 @@ export const perpsTransferAccount: TransferAccountDescriptor = {
     canWithdrawToEoa: true,
     canDepositFromEoa: true,
     joinsCompositeLegs: true,
-    minUsd: 1,
+    minUsd: MIN_HYPERLIQUID_DEPOSIT_USDC,
     amountMode: { asSource: 'usd', asDestinationFromHub: 'token' },
     eoaFundingToken: ARBITRUM_USDC_TRANSFER_TOKEN,
     preferredSourceChainId: ARBITRUM_CHAIN_ID,

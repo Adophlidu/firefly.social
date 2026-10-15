@@ -631,6 +631,9 @@ msgstr "주문하기"
 msgid "available"
 msgstr "사용 가능"
 
+msgid "The withdrawn funds have not arrived in your wallet yet."
+msgstr "인출한 자금이 아직 지갑에 도착하지 않았습니다."
+
 msgid "to"
 msgstr "에게"
 

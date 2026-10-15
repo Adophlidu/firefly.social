@@ -3,7 +3,8 @@ import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { InsufficientFundsError, UserRejectedRequestError } from 'viem';
 
-import { InsufficientGasError } from '#/constants/error.js';
+import { BelowMinimumDepositError, FundsNotArrivedError, InsufficientGasError } from '#/constants/error.js';
+import { MIN_HYPERLIQUID_DEPOSIT_USDC } from '#/constants/hyperliquid.js';
 
 export function getErrorMessage(error: unknown, options?: { fallback?: string; firstLineOnly?: boolean }): string {
     const fallback = options?.fallback ?? 'Unknown error';
@@ -71,6 +72,16 @@ const ERROR_HANDLERS: ErrorHandler[] = [
             /gas\s+price\s+too\s+low/i.test(details) ||
             /transaction underpriced/i.test(details),
         renderMessage: () => <Trans>Not enough gas to pay the network fee.</Trans>,
+    },
+    {
+        id: 'funds-not-arrived',
+        test: (error) => FundsNotArrivedError.is(error),
+        renderMessage: () => <Trans>The withdrawn funds have not arrived in your wallet yet.</Trans>,
+    },
+    {
+        id: 'below-minimum-deposit',
+        test: (error) => BelowMinimumDepositError.is(error),
+        renderMessage: () => <Trans>Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required</Trans>,
     },
     {
         id: 'contract-execution',

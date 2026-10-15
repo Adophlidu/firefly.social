@@ -2,6 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
 
+import { FundsNotArrivedError } from '#/constants/error.js';
 import { closeSnackbar, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { isCompositeTransferLeg, isTransferLeg } from '#/helpers/transfer/accounts/registry.js';
 import { runTransferLegs } from '#/helpers/transfer/runTransferLegs.js';
@@ -67,7 +68,10 @@ export function useTransferExecution(context: TransferExecutionContext) {
                         navigate({ to: SUCCESS_PATH });
                         return;
                     case 'b-failed':
-                        // The failed hook already toasted its own error.
+                        // The failed hook already toasted its own error. When nothing arrived, the
+                        // funds are still in flight, so the "safe in your Token account" line would
+                        // be false — the hook's error toast is all the user gets.
+                        if (FundsNotArrivedError.is(outcome.error)) return;
                         enqueueSuccessMessage(<Trans>Your funds are safe in your Firefly Token account.</Trans>, {
                             toastId: TOAST_ID,
                         });

@@ -631,6 +631,9 @@ msgstr "Realizar orden"
 msgid "available"
 msgstr "disponible"
 
+msgid "The withdrawn funds have not arrived in your wallet yet."
+msgstr "Los fondos retirados aún no han llegado a su cartera."
+
 msgid "to"
 msgstr "a"
 

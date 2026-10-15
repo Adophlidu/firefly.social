@@ -631,6 +631,9 @@ msgstr "下单"
 msgid "available"
 msgstr "可用"
 
+msgid "The withdrawn funds have not arrived in your wallet yet."
+msgstr "提现的资金尚未到达您的钱包。"
+
 msgid "to"
 msgstr "至"
 

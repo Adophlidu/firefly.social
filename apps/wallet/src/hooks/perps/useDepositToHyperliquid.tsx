@@ -1,16 +1,20 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
+import { isLessThan } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 
 import { useComeback } from '#/components/useComeback.js';
+import { BelowMinimumDepositError } from '#/constants/error.js';
 import {
     ARBITRUM_CHAIN_ID,
     ARBITRUM_USDC_ADDRESS,
+    ARBITRUM_USDC_DECIMALS,
     HYPERLIQUID_CHAIN_ID,
     hyperliquidUsdcTokenFallback,
+    MIN_HYPERLIQUID_DEPOSIT_USDC,
 } from '#/constants/hyperliquid.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -18,6 +22,7 @@ import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
+import { clampAmountToDelivered } from '#/helpers/transfer/clampAmountToDelivered.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useDepositArbitrumUsdcToHyperliquid } from '#/hooks/perps/useDepositArbitrumUsdcToHyperliquid.js';
 import { useSwapExecuteCore } from '#/hooks/swap/useSwapExecuteCore.js';
@@ -91,7 +96,24 @@ export function useDepositToHyperliquid({
                 }
 
                 if (isSameToken) {
-                    await transferArbUsdc(amount);
+                    // A composite's leg A delivers the typed amount minus the bridge fee,
+                    // so leg B deposits what actually arrived, not what was typed (FW-8277).
+                    const spendAmount = compositeLegB
+                        ? await clampAmountToDelivered({
+                              walletAddress,
+                              tokenAddress: ARBITRUM_USDC_ADDRESS,
+                              chainId: ARBITRUM_CHAIN_ID,
+                              decimals: ARBITRUM_USDC_DECIMALS,
+                              amount,
+                          })
+                        : amount;
+                    // The bridge fee can shrink a minimum-sized transfer below Hyperliquid's
+                    // deposit floor; leaving the funds in the Tokens account beats stranding
+                    // them at the bridge (FW-8277).
+                    if (compositeLegB && isLessThan(spendAmount, String(MIN_HYPERLIQUID_DEPOSIT_USDC))) {
+                        throw new BelowMinimumDepositError();
+                    }
+                    await transferArbUsdc(spendAmount);
                 } else {
                     await depositWithSwap();
                 }

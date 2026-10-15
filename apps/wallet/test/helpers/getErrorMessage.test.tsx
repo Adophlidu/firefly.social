@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BaseError, InsufficientFundsError, UserRejectedRequestError } from 'viem';
 
+import { BelowMinimumDepositError, FundsNotArrivedError } from '#/constants/error.js';
 import { getUserFacingErrorMessage } from '../../src/helpers/getErrorMessage.js';
 
 describe('getUserFacingErrorMessage stock swap errors', () => {
@@ -13,6 +14,28 @@ describe('getUserFacingErrorMessage stock swap errors', () => {
         ['Enter at least $15 to swap tokenized stocks.', 'stock-minimum-amount'],
     ])('maps %s to %s', (message, id) => {
         expect(getUserFacingErrorMessage(new Error(message))).toMatchObject({ id, details: message });
+    });
+});
+
+describe('getUserFacingErrorMessage transfer errors', () => {
+    it('maps the leg-B funds-not-arrived error', () => {
+        expect(getUserFacingErrorMessage(new FundsNotArrivedError())).toMatchObject({ id: 'funds-not-arrived' });
+    });
+
+    it('maps a funds-not-arrived error nested as a cause', () => {
+        const error = new Error('Deposit failed', { cause: new FundsNotArrivedError() });
+        expect(getUserFacingErrorMessage(error).id).toBe('funds-not-arrived');
+    });
+
+    it('maps the below-minimum deposit error', () => {
+        expect(getUserFacingErrorMessage(new BelowMinimumDepositError())).toMatchObject({
+            id: 'below-minimum-deposit',
+        });
+    });
+
+    it('maps a below-minimum deposit error nested as a cause', () => {
+        const error = new Error('Deposit failed', { cause: new BelowMinimumDepositError() });
+        expect(getUserFacingErrorMessage(error).id).toBe('below-minimum-deposit');
     });
 });
 

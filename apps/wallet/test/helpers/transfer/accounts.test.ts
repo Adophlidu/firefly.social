@@ -31,7 +31,7 @@ describe('transfer account descriptors', () => {
         expect(Object.fromEntries(ACCOUNTS.map((id) => [id, getTransferAccountDescriptor(id).minUsd]))).toEqual({
             tokens: 0,
             predictions: 3,
-            perps: 1,
+            perps: 5,
         });
     });
 

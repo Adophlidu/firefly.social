@@ -254,14 +254,14 @@ describe('useTransferFlow — From Tokens', () => {
         expect(result.validation).toBe('insufficient-balance');
     });
 
-    it('Tokens → Perps prefers Arbitrum and has the $1 minimum', async () => {
+    it('Tokens → Perps prefers Arbitrum and has the $5 minimum', async () => {
         await render({ from: 'tokens', to: 'perps' });
 
         expect(mocks.useTokenBalance).toHaveBeenLastCalledWith(
             expect.objectContaining({ address: ARB_USDC, chainId: 42161 }),
         );
         expect(result.fromToken).toMatchObject({ key: ARB_USDC, chainId: 42161 });
-        expect(result.minUsd).toBe(1);
+        expect(result.minUsd).toBe(5);
         expect(result.fee).toBe('loading');
         expect(result.isTokenAmountMode).toBe(true);
     });
@@ -485,7 +485,7 @@ describe('useTransferFlow — From Predictions', () => {
 
         expect(result.fromToken).toMatchObject({ key: `42161-${ARB_USDC}`, chainId: 42161, symbol: 'USDC' });
         expect(result.fromToken?.polymarketTarget).toMatchObject({ id: ARB_USDC, chainId: 42161 });
-        expect(result.minUsd).toBe(3);
+        expect(result.minUsd).toBe(5);
         await type('5');
         expect(result.validation).toBeNull();
     });
@@ -514,7 +514,7 @@ describe('useTransferFlow — From Predictions', () => {
 });
 
 describe('useTransferFlow — From Perps', () => {
-    it('Perps → Tokens: fixed Arbitrum USDC, withdrawable balance, quoted fee, $1 minimum', async () => {
+    it('Perps → Tokens: fixed Arbitrum USDC, withdrawable balance, quoted fee, $5 minimum', async () => {
         await render({ from: 'perps', to: 'tokens' });
 
         expect(result.fromToken).toEqual({
@@ -526,7 +526,7 @@ describe('useTransferFlow — From Perps', () => {
         });
         expect(mocks.usePerpsComputedAccountValue).toHaveBeenLastCalledWith(ME);
         expect(result.availableUsd).toBe(20.5);
-        expect(result.minUsd).toBe(1);
+        expect(result.minUsd).toBe(5);
         expect(result.isTokenAmountMode).toBe(false);
         // No amount, no quote.
         expect(result.fee).toBe('loading');
@@ -556,10 +556,10 @@ describe('useTransferFlow — From Perps', () => {
         expect(result.fee).toBe('free');
     });
 
-    it('Perps → Predictions takes the $3 minimum of Predictions', async () => {
+    it('Perps → Predictions takes the $5 minimum of Perps', async () => {
         await render({ from: 'perps', to: 'predictions' });
 
-        expect(result.minUsd).toBe(3);
+        expect(result.minUsd).toBe(5);
         expect(result.fromToken).toMatchObject({ key: 'perps-usdc' });
         await type('2');
         expect(result.validation).toBe('below-minimum');

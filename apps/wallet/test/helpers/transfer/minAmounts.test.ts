@@ -9,13 +9,13 @@ describe('resolveTransferMinUsd', () => {
     });
 
     it('applies the Perps rule to both directions', () => {
-        expect(resolveTransferMinUsd({ from: 'tokens', to: 'perps' })).toBe(1);
-        expect(resolveTransferMinUsd({ from: 'perps', to: 'tokens' })).toBe(1);
+        expect(resolveTransferMinUsd({ from: 'tokens', to: 'perps' })).toBe(5);
+        expect(resolveTransferMinUsd({ from: 'perps', to: 'tokens' })).toBe(5);
     });
 
     it('uses the stricter side when Predictions and Perps are both involved', () => {
-        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' })).toBe(3);
-        expect(resolveTransferMinUsd({ from: 'perps', to: 'predictions' })).toBe(3);
+        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' })).toBe(5);
+        expect(resolveTransferMinUsd({ from: 'perps', to: 'predictions' })).toBe(5);
     });
 
     it('has no to-side rule while the destination is unchosen', () => {

@@ -84,7 +84,8 @@ export async function runTransferLegs({
     onLegADelivered?.();
     try {
         if (!to.depositFromEoa) throw missingPrimitive(toId, 'deposit');
-        // Leg B still deposits the typed amount (the delivered amount is a later step).
+        // A same-token leg B (Perps) clamps its deposit to what leg A delivered; a swap-based
+        // leg B still deposits the typed amount (FW-8277).
         return { kind: 'done', leg: await to.depositFromEoa({ amount, token: funding, role: 'composite-b' }) };
     } catch (error) {
         return { kind: 'b-failed', error };

@@ -631,6 +631,9 @@ msgstr "注文する"
 msgid "available"
 msgstr "利用可能"
 
+msgid "The withdrawn funds have not arrived in your wallet yet."
+msgstr "出金した資金はまだウォレットに到着していません。"
+
 msgid "to"
 msgstr "宛先"
 

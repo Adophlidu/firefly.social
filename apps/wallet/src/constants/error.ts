@@ -45,6 +45,30 @@ export class InsufficientGasError extends Error {
     }
 }
 
+export class FundsNotArrivedError extends Error {
+    override name = 'FundsNotArrivedError';
+
+    constructor(message = 'The withdrawn funds have not arrived in your wallet yet') {
+        super(message);
+    }
+
+    static is(error: unknown): error is FundsNotArrivedError {
+        return error instanceof FundsNotArrivedError;
+    }
+}
+
+export class BelowMinimumDepositError extends Error {
+    override name = 'BelowMinimumDepositError';
+
+    constructor(message = 'The deposit amount is below the Hyperliquid minimum') {
+        super(message);
+    }
+
+    static is(error: unknown): error is BelowMinimumDepositError {
+        return error instanceof BelowMinimumDepositError;
+    }
+}
+
 export class EmailCodeLimitExceededError extends Error {
     override name = 'EmailCodeLimitExceededError';
 

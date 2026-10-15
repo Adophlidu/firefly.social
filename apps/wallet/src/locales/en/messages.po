@@ -631,6 +631,9 @@ msgstr "Place Order"
 msgid "available"
 msgstr "available"
 
+msgid "The withdrawn funds have not arrived in your wallet yet."
+msgstr "The withdrawn funds have not arrived in your wallet yet."
+
 msgid "to"
 msgstr "to"
 
