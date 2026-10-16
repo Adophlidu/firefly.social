@@ -95,7 +95,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
                             onClick={handleMirror}
                         >
                             <RepostIcon
-                                className={classNames('size-4', {
+                                className={classNames('size-5', {
                                     'text-secondarySuccess': isReposted,
                                 })}
                             />

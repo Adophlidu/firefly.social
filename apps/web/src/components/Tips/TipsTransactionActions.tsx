@@ -187,9 +187,9 @@ export function TipsTransactionActions({
                     className="flex size-7 items-center justify-center"
                 >
                     {loading || isLoading ? (
-                        <LoadingIcon size={16} />
+                        <LoadingIcon size={20} />
                     ) : (
-                        <RepostIcon className={repostedStatus ? 'text-secondarySuccess' : ''} width={16} height={16} />
+                        <RepostIcon className={repostedStatus ? 'text-secondarySuccess' : ''} width={20} height={20} />
                     )}
                 </motion.button>
                 <LikeButton type={ExtraLikeType.Tips} data={likeStatusData} />
