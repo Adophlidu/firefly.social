@@ -8,14 +8,17 @@ const {
     createPredictionProfileMetadataFromProfile,
     getPredictionProfilePageData,
     getPredictionProfileSocialName,
+    withServerDeadline,
 } = vi.hoisted(() => ({
     cacheLife: vi.fn(),
     createPredictionProfileMetadataFromProfile: vi.fn(),
     getPredictionProfilePageData: vi.fn(),
     getPredictionProfileSocialName: vi.fn(),
+    withServerDeadline: vi.fn(),
 }));
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
+vi.mock('#/helpers/withDeadline.js', () => ({ PROFILE_PAGE_DATA_DEADLINE_MS: 5_000, withServerDeadline }));
 vi.mock('#/providers/firefly/metadata/createPredictionProfileMetadataFromProfile.js', () => ({
     createPredictionProfileMetadataFromProfile,
 }));
@@ -35,6 +38,10 @@ describe('getPredictionProfilePageMetadata', () => {
             platform_name: 'junzhang88',
         });
         createPredictionProfileMetadataFromProfile.mockReturnValue({ title: 'stub' });
+        withServerDeadline.mockImplementation(async (load: () => Promise<unknown>) => ({
+            done: true,
+            value: await load(),
+        }));
     });
 
     it('resolves the social name with the URL address, not the owner EOA', async () => {
@@ -56,6 +63,16 @@ describe('getPredictionProfilePageMetadata', () => {
 
         expect(createPredictionProfileMetadataFromProfile).toHaveBeenCalledWith(
             expect.objectContaining({ displayName: 'junzhang88' }),
+        );
+    });
+
+    it('falls back to the formatted address when both lookups miss the deadline', async () => {
+        withServerDeadline.mockResolvedValue({ done: false });
+
+        await getPredictionProfilePageMetadata(URL_ADDRESS, PredictionPlatform.Polymarket, PATHNAME);
+
+        expect(createPredictionProfileMetadataFromProfile).toHaveBeenCalledWith(
+            expect.objectContaining({ displayName: '0x3D3F...1D8D' }),
         );
     });
 });
