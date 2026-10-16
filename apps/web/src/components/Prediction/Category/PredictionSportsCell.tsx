@@ -3,7 +3,6 @@
 import { useRouter } from '@bprogress/next';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { LiveIcon } from '@dimensiondev/icons/LiveIcon';
 import type { PenaltyKickOutcome } from '@dimensiondev/polymarket/types';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
@@ -15,7 +14,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { type CSSProperties, memo, type MouseEvent, type ReactNode } from 'react';
+import { type CSSProperties, memo, type MouseEvent, type ReactNode, type SVGProps } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
@@ -190,7 +189,7 @@ const LivestreamButton = memo<{ eventSlug: string; isFifa: boolean }>(function L
             onClick={handleClick}
             aria-label={isFifa ? t`Watch Stream` : t`Open livestream`}
         >
-            <LiveIcon width={20} height={20} />
+            <LivestreamBroadcastIcon width={20} height={20} />
         </button>
     );
 
@@ -200,6 +199,25 @@ const LivestreamButton = memo<{ eventSlug: string; isFifa: boolean }>(function L
         <Tooltip content={t`Watch Stream`} placement="top">
             {button}
         </Tooltip>
+    );
+});
+
+const LivestreamBroadcastIcon = memo(function LivestreamBroadcastIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={20}
+            height={20}
+            fill="none"
+            viewBox="0 0 20 20"
+            aria-hidden
+            {...props}
+        >
+            <path
+                fill="currentColor"
+                d="M14.7122 2.01866C14.9577 2.2637 14.9602 2.65948 14.7196 2.90757L14.7122 2.91505L13.2838 4.34069H15.9375C17.3182 4.34069 18.4375 5.45999 18.4375 6.84069V15.5907C18.4375 16.9714 17.3182 18.0907 15.9375 18.0907H4.0625C2.6818 18.0907 1.5625 16.9714 1.5625 15.5907V6.84069C1.5625 5.45999 2.6818 4.34069 4.0625 4.34069H6.72029L5.29195 2.91505C5.04395 2.66751 5.04395 2.26618 5.29195 2.01866C5.53994 1.77112 5.94203 1.77112 6.19004 2.01866L8.51648 4.34069H11.4877L13.8141 2.01866C14.0621 1.77112 14.4642 1.77112 14.7122 2.01866ZM15.9375 5.59069H4.0625C3.37904 5.59069 2.82371 6.13921 2.81268 6.82003L2.8125 6.84069V15.5907C2.8125 16.2741 3.36102 16.8295 4.04184 16.8405L4.0625 16.8407H15.9375C16.621 16.8407 17.1763 16.2922 17.1873 15.6114L17.1875 15.5907V6.84069C17.1875 6.15034 16.6279 5.59069 15.9375 5.59069ZM8.57422 7.97351C8.8048 7.97351 9.03193 8.03808 9.23828 8.16882L12.6172 10.2587C13.197 10.6133 13.3791 11.384 13.0078 11.9774C12.9127 12.1407 12.77 12.2823 12.5977 12.3876L9.21875 14.4383C8.6293 14.7909 7.8615 14.6016 7.5 14.0087C7.38656 13.8152 7.32422 13.5914 7.32422 13.3641V9.22351C7.32422 8.53353 7.88336 7.97351 8.57422 7.97351ZM8.59758 9.42167C8.58231 9.44636 8.57422 9.47482 8.57422 9.50386V13.0865C8.57422 13.1142 8.58159 13.1414 8.59558 13.1654C8.60956 13.1893 8.62966 13.2091 8.65382 13.2227C8.67797 13.2363 8.70531 13.2432 8.73302 13.2428C8.76073 13.2423 8.78783 13.2345 8.81152 13.2201L11.7351 11.4457C11.758 11.4318 11.7769 11.4123 11.7901 11.389C11.8032 11.3658 11.8102 11.3395 11.8103 11.3128C11.8104 11.286 11.8037 11.2597 11.7907 11.2363C11.7777 11.2129 11.759 11.1933 11.7362 11.1792L8.81266 9.37097C8.77741 9.34917 8.73495 9.34226 8.69462 9.35176C8.65429 9.36127 8.61938 9.38641 8.59758 9.42165V9.42167Z"
+            />
+        </svg>
     );
 });
 

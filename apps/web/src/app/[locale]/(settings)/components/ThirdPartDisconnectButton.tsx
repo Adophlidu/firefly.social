@@ -1,5 +1,5 @@
+import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 
@@ -25,7 +25,7 @@ export function ThirdPartDisconnectButton({ account, onSucceed }: Props) {
 
     return (
         <ClickableButton className="text-lightMain" disabled={loading} onClick={handleDisconnect}>
-            <UnlinkIcon width={24} height={24} />
+            <DisconnectIcon width={24} height={24} />
         </ClickableButton>
     );
 }

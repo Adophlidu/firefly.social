@@ -1,5 +1,3 @@
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -12,6 +10,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useQuery } from '@tanstack/react-query';
+import { Pencil, X } from 'lucide-react';
 import { type ChangeEvent, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { createCallable } from 'react-call';
 import { type Address, erc20Abi, formatEther, formatUnits, type Hex, isAddress, parseUnits } from 'viem';
@@ -286,7 +285,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                 }}
                                 aria-label={t`Close`}
                             >
-                                <CloseIcon className="size-[15px]" />
+                                <X className="size-[15px]" />
                             </button>
                         </div>
 
@@ -306,7 +305,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                                 onClick={openCustom}
                                             >
                                                 <span className="truncate">{approveDisplay}</span>
-                                                <EditIcon className="size-4 shrink-0 text-main" aria-hidden />
+                                                <Pencil className="size-4 shrink-0 text-main" aria-hidden />
                                             </button>
                                         )}
                                     </SummaryRow>

@@ -1,11 +1,6 @@
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
-import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
-import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
-
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
+import { BoltIcon, HeartIcon, MenuIcon, ShareIcon, SwapIcon } from '#/components/PhonePreview/ui/icons.js';
 import { TokenChip } from '#/components/PhonePreview/ui/TokenChip.js';
 import type { Trade, TradeToken } from '#/fixtures/phonePreview/flowB.js';
 import { C } from '#/fixtures/phonePreview/shared.js';
@@ -118,7 +113,7 @@ export function TradeCard({ trade, buyDemo }: { trade: Trade; buyDemo?: string }
                         color: C.textMuted,
                     }}
                 >
-                    <TransferIcon width={13} height={13} />
+                    <SwapIcon size={13} />
                     Swapped
                 </Flex>
                 <span style={{ fontSize: 12, color: C.textFaint }}>on {trade.venue}</span>
@@ -137,13 +132,13 @@ export function TradeCard({ trade, buyDemo }: { trade: Trade; buyDemo?: string }
             {/* actions */}
             <Flex align="center" gap="20px" mt="12px">
                 <ActionButton accent onClick={openBuy} dataDemo={buyDemo}>
-                    <LightningIcon variant="filled" width={15} height={15} />
+                    <BoltIcon size={15} />
                     Copy trade
                 </ActionButton>
                 <Flex gap="18px" ml="auto" style={{ color: C.textFaint }}>
-                    <HeartIcon width={17} height={17} />
-                    <ShareIcon width={17} height={17} />
-                    <MoreIcon width={17} height={17} />
+                    <HeartIcon size={17} />
+                    <ShareIcon size={17} />
+                    <MenuIcon size={17} />
                 </Flex>
             </Flex>
         </Box>

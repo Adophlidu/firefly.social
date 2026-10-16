@@ -1,8 +1,8 @@
 'use client';
 
+import ComebackIcon from '@dimensiondev/assets/comeback.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
-import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { PropsWithChildren } from 'react';
 
@@ -26,7 +26,7 @@ export function PageHeader({ enableBack, hideHeadInMobile, children }: PageHeade
                 showBack ? 'flex items-center gap-6' : '',
             )}
         >
-            {showBack ? <ArrowLeftIcon onClick={comeback} className="cursor-pointer" width={24} height={24} /> : null}
+            {showBack ? <ComebackIcon onClick={comeback} className="cursor-pointer" width={24} height={24} /> : null}
             <Headline hideInMobile={hideHeadInMobile}>{children}</Headline>
         </header>
     );

@@ -1,6 +1,6 @@
 'use client';
 
-import { EditIcon } from '@dimensiondev/icons/EditIcon';
+import EditProfileIcon from '@dimensiondev/assets/edit-profile.svg';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -17,7 +17,7 @@ interface EditProfileButtonProps extends Omit<ClickableButtonProps, 'children'> 
 export function EditProfileButton({ profile, variant = 'text', className, ref, ...props }: EditProfileButtonProps) {
     const children = {
         text: <Trans>Edit Profile</Trans>,
-        icon: <EditIcon className="size-4 shrink-0" />,
+        icon: <EditProfileIcon className="size-4 shrink-0" />,
     }[variant];
     return (
         <ClickableButton

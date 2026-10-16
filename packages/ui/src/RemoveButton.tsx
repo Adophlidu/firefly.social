@@ -1,6 +1,6 @@
 'use client';
 
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import CloseIcon from '@dimensiondev/assets/close.svg';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans, useLingui } from '@lingui/react/macro';

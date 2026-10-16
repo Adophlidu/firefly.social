@@ -1,4 +1,4 @@
-import { ScanIcon } from '@dimensiondev/icons/ScanIcon';
+import ScanIcon from '@dimensiondev/assets/scan.svg';
 import {
     AssetController as CoreAssetController,
     AssetUtil as CoreAssetUtil,

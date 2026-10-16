@@ -1,8 +1,8 @@
 'use client';
 
+import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { type ClickOutsideRef, toClickOutsideRefs, useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
-import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import {

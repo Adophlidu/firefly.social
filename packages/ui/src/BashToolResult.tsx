@@ -2,8 +2,8 @@
 
 import '#/Highlight.css';
 
-import { TerminalIcon } from '@dimensiondev/icons/TerminalIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { CommandLineIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo } from 'react';
 
@@ -70,7 +70,7 @@ export const BashToolResult = memo(function BashToolResult({
             running={running}
             canCollapse={canCollapse ?? isSingleLineCommand(view.command)}
             reasonTone={reasonTone}
-            icon={<TerminalIcon width={14} height={14} aria-hidden />}
+            icon={<CommandLineIcon width={14} height={14} aria-hidden />}
             title={view.title}
             reason={view.reason}
             footer={

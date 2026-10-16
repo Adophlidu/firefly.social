@@ -1,7 +1,7 @@
 'use client';
 
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import ArrowLeftIcon from '@dimensiondev/assets/arrow-left.svg';
+import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { type HTMLProps, type PropsWithChildren, useEffect, useLayoutEffect, useRef } from 'react';
@@ -64,7 +64,7 @@ export function SourceTabsBar({ className, children, isStickyOffset }: SourceTab
                 >
                     <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
-                        <ChevronLeftIcon className="relative h-2 w-auto shrink-0" />
+                        <ArrowLeftIcon className="relative h-2 w-auto shrink-0" />
                     </span>
                 </button>
                 <button
@@ -78,7 +78,7 @@ export function SourceTabsBar({ className, children, isStickyOffset }: SourceTab
                 >
                     <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
-                        <ChevronRightIcon className="relative h-2 w-auto shrink-0" />
+                        <ArrowRightIcon className="relative h-2 w-auto shrink-0" />
                     </span>
                 </button>
                 <nav

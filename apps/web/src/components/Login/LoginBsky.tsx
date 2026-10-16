@@ -1,12 +1,12 @@
 'use client';
 
+import AtIcon from '@dimensiondev/assets/at.svg';
+import GlobalIcon from '@dimensiondev/assets/global.svg';
+import LockIcon from '@dimensiondev/assets/lock.svg';
+import SecurityIcon from '@dimensiondev/assets/shield-security.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { AtIcon } from '@dimensiondev/icons/AtIcon';
-import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
-import { LockIcon } from '@dimensiondev/icons/LockIcon';
-import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -242,7 +242,7 @@ export function LoginBsky() {
 
     const isValidServiceUrl =
         !serviceUrl || serviceUrl === DEFAULT_SERVICE_URL || (!!serviceUrl && !isLoading && !!serverDescription);
-    const ServiceUrlIcon = isLoading ? LoadingIcon : GlobeIcon;
+    const ServiceUrlIcon = isLoading ? LoadingIcon : GlobalIcon;
 
     return (
         <form
@@ -367,7 +367,7 @@ export function LoginBsky() {
                 </div>
                 {show2FAInput ? (
                     <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                        <ShieldCheckIcon width={18} height={18} className="absolute left-3 shrink-0" />
+                        <SecurityIcon width={18} height={18} className="absolute left-3 shrink-0" />
                         <input
                             disabled={loading}
                             type="text"

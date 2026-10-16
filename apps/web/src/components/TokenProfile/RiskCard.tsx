@@ -1,4 +1,5 @@
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import DangerIcon from '@dimensiondev/assets/danger.svg';
+import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Fragment, type HTMLProps, memo } from 'react';
 
@@ -18,9 +19,9 @@ interface RiskCardProps extends Omit<HTMLProps<HTMLDivElement>, 'security'> {
 export const RiskCard = memo<RiskCardProps>(function RiskCard({ level, messages, security, ...rest }) {
     const icon =
         level === SecurityMessageLevel.High ? (
-            <AlertCircleIcon variant="filled" color="#ff3545" width={16} height={16} className="shrink-0" />
+            <DangerIcon width={16} height={16} className="shrink-0" />
         ) : level === SecurityMessageLevel.Medium ? (
-            <AlertCircleIcon color="#ff3545" width={16} height={16} className="shrink-0" />
+            <WarningIcon width={16} height={16} className="shrink-0" />
         ) : null;
 
     const textColor = {

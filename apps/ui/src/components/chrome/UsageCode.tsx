@@ -1,8 +1,8 @@
 'use client';
 
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { memo, useState } from 'react';
+
+import { CheckIcon, CopyIcon } from '#/components/catalog/shared/real-icons.js';
 
 interface UsageCodeProps {
     code: string;

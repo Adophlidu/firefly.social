@@ -1,5 +1,5 @@
-import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
+import EyeSlash from '@dimensiondev/assets/eye-slash.svg';
+import TrashIcon from '@dimensiondev/assets/trash.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
@@ -22,7 +22,7 @@ export const CollapsedContent = memo<CollapsedContentProps>(function CollapsedCo
                     isQuote ? '' : 'border px-3',
                 )}
             >
-                {muted ? <EyeOffIcon width={16} height={16} /> : <DeleteIcon width={16} height={16} />}
+                {muted ? <EyeSlash width={16} height={16} /> : <TrashIcon width={16} height={16} />}
                 {muted ? <Trans>The author is muted by you.</Trans> : <Trans>Post has been deleted</Trans>}
             </div>
         </div>

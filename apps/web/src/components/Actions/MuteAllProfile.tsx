@@ -1,8 +1,8 @@
 'use client';
 
+import MuteIcon from '@dimensiondev/assets/mute.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -82,7 +82,7 @@ function MuteAllProfileBase({ identity, onClose, className }: MuteAllProfileBase
 
     return (
         <MenuButton onClick={handleMuteAll} disabled={loading} className={className}>
-            {loading ? <LoadingIcon size={18} /> : <VolumeOffIcon width={18} height={18} />}
+            {loading ? <LoadingIcon size={18} /> : <MuteIcon width={18} height={18} />}
             <span className="font-bold leading-[22px] text-main">
                 <Trans>Mute all</Trans>
             </span>

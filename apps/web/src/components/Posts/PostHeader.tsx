@@ -1,6 +1,6 @@
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import TruthSocialIcon from '@dimensiondev/assets/truth-social.svg';
-import { VerifiedIcon } from '@dimensiondev/icons/VerifiedIcon';
+import VerifyIcon from '@dimensiondev/assets/verify.svg';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { Time } from '@dimensiondev/ui/Time';
@@ -120,7 +120,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                     </ProfileTippy>
                     {post.isTruthSocial ? (
                         <div className="flex shrink-0 items-center space-x-1 sm:mr-2">
-                            <VerifiedIcon variant="filled" style={{ color: '#FF4775' }} className="size-4 shrink-0" />
+                            <VerifyIcon style={{ color: '#FF4775' }} className="size-4 shrink-0" />
                         </div>
                     ) : (
                         <ProfileVerifyBadge className="flex shrink-0 items-center space-x-1 sm:mr-2" profile={author} />

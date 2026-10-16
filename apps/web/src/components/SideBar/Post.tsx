@@ -1,9 +1,9 @@
 'use client';
 
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { PlusIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useEffect } from 'react';
@@ -67,7 +67,7 @@ export function Post({ collapsed = false }: PostProps) {
                     <span className="sidebar-expanded-only">
                         <Trans>Post</Trans>
                     </span>
-                    <AddIcon className="sidebar-compact-only size-5" aria-hidden="true" />
+                    <PlusIcon className="sidebar-compact-only size-5" aria-hidden="true" />
                 </ClickableButton>
             </Tooltip>
         </li>

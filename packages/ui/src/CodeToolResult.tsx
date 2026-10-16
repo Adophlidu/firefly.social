@@ -2,8 +2,8 @@
 
 import '#/Highlight.css';
 
-import { CodeIcon } from '@dimensiondev/icons/CodeIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { CodeBracketIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { type HighlightNode, highlightSourceLines, highlightSourceTree } from '#/highlightCommand.js';
@@ -85,7 +85,7 @@ export const CodeToolResult = memo(function CodeToolResult({ view, stat, running
         <ToolResultPanel
             canCollapse={view.lines.length === 1}
             running={running}
-            icon={<CodeIcon width={14} height={14} aria-hidden />}
+            icon={<CodeBracketIcon width={14} height={14} aria-hidden />}
             title={view.title}
             reason={view.reason}
             trailing={diffStat ? <FileDiffStat stat={diffStat} /> : null}

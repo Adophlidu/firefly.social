@@ -1,8 +1,8 @@
 'use client';
 
+import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils/classNames';

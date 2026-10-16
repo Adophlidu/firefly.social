@@ -1,17 +1,19 @@
 'use client';
 
-import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
-import { CodeIcon } from '@dimensiondev/icons/CodeIcon';
-import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
-import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
-import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
-import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
-import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
-import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
-import { TableIcon } from '@dimensiondev/icons/TableIcon';
-import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import {
+    ArchiveBoxIcon,
+    ArrowDownTrayIcon,
+    CodeBracketIcon,
+    DocumentIcon,
+    DocumentTextIcon,
+    FilmIcon,
+    GlobeAltIcon,
+    MusicalNoteIcon,
+    PhotoIcon,
+    TableCellsIcon,
+} from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -41,15 +43,15 @@ export interface SandboxPreviewCardProps {
 }
 
 const FILE_ICON = {
-    html: GlobeIcon,
+    html: GlobeAltIcon,
     pdf: DocumentIcon,
     markdown: DocumentTextIcon,
-    image: ImageIcon,
-    video: VideoIcon,
-    audio: MusicIcon,
-    code: CodeIcon,
-    table: TableIcon,
-    archive: ArchiveIcon,
+    image: PhotoIcon,
+    video: FilmIcon,
+    audio: MusicalNoteIcon,
+    code: CodeBracketIcon,
+    table: TableCellsIcon,
+    archive: ArchiveBoxIcon,
     file: DocumentIcon,
 } as const satisfies Record<PreviewFileIcon, typeof DocumentIcon>;
 
@@ -128,7 +130,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                             )}
                             onClick={onDownload}
                         >
-                            {downloading ? <LoadingIcon size={18} /> : <DownloadIcon width={18} height={18} />}
+                            {downloading ? <LoadingIcon size={18} /> : <ArrowDownTrayIcon width={18} height={18} />}
                         </button>
                     </Tooltip>
                 ) : null}

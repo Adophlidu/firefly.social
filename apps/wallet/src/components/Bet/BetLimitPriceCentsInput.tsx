@@ -1,7 +1,6 @@
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
-import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { BigNumber } from 'bignumber.js';
+import { Minus, Plus } from 'lucide-react';
 import type React from 'react';
 
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
@@ -52,7 +51,7 @@ export function BetLimitPriceCentsInput({
                 disabled={!canDecrease}
                 aria-label="Decrease limit price"
             >
-                <SubtractIcon className="size-4 text-main" />
+                <Minus className="size-4 text-main" />
             </button>
             <input
                 type="number"
@@ -76,7 +75,7 @@ export function BetLimitPriceCentsInput({
                 onClick={() => applyDelta(1)}
                 aria-label="Increase limit price"
             >
-                <AddIcon className="size-4 text-main" />
+                <Plus className="size-4 text-main" />
             </button>
         </div>
     );

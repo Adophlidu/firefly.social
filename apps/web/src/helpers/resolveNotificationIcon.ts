@@ -1,12 +1,12 @@
+import CollectIcon from '@dimensiondev/assets/collect-large.svg';
+import FollowIcon from '@dimensiondev/assets/follow.svg';
+import LikeIcon from '@dimensiondev/assets/like-large.svg';
+import MessagesIcon from '@dimensiondev/assets/message2.svg';
+import MirrorIcon from '@dimensiondev/assets/mirror-large.svg';
+import PredictionIcon from '@dimensiondev/assets/prediction.svg';
+import ScheduleIcon from '@dimensiondev/assets/schedule.svg';
+import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { NotificationType } from '@dimensiondev/enums';
-import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
-import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
-import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
-import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
-import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
-import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import type { FunctionComponent, SVGAttributes } from 'react';
 
@@ -15,25 +15,25 @@ export const resolveNotificationIcon = createLookupTableResolver<
     FunctionComponent<SVGAttributes<SVGElement>> | null
 >(
     {
-        [NotificationType.Reaction]: HeartIcon,
-        [NotificationType.Act]: LayersIcon,
-        [NotificationType.Comment]: ChatIcon,
-        [NotificationType.Mirror]: RepostIcon,
-        [NotificationType.Quote]: RepostIcon,
-        [NotificationType.Follow]: UserAddIcon,
-        [NotificationType.Mention]: ChatIcon,
-        [NotificationType.Tips]: DollarCircleIcon,
-        [NotificationType.Schedule]: CalendarIcon,
-        [NotificationType.LikeSwap]: HeartIcon,
-        [NotificationType.LikeMatters]: HeartIcon,
-        [NotificationType.LikeMirror]: HeartIcon,
-        [NotificationType.LikeParagraph]: HeartIcon,
-        [NotificationType.LikeLimo]: HeartIcon,
-        [NotificationType.LikeBets]: HeartIcon,
-        [NotificationType.LikeDAO]: HeartIcon,
+        [NotificationType.Reaction]: LikeIcon,
+        [NotificationType.Act]: CollectIcon,
+        [NotificationType.Comment]: MessagesIcon,
+        [NotificationType.Mirror]: MirrorIcon,
+        [NotificationType.Quote]: MirrorIcon,
+        [NotificationType.Follow]: FollowIcon,
+        [NotificationType.Mention]: MessagesIcon,
+        [NotificationType.Tips]: TipsIcon,
+        [NotificationType.Schedule]: ScheduleIcon,
+        [NotificationType.LikeSwap]: LikeIcon,
+        [NotificationType.LikeMatters]: LikeIcon,
+        [NotificationType.LikeMirror]: LikeIcon,
+        [NotificationType.LikeParagraph]: LikeIcon,
+        [NotificationType.LikeLimo]: LikeIcon,
+        [NotificationType.LikeBets]: LikeIcon,
+        [NotificationType.LikeDAO]: LikeIcon,
         // Reward notifications render via their own component (PolymarketRewardNotificationItem),
         // but the lookup table requires every NotificationType to be covered.
-        [NotificationType.PredictionReward]: PredictionsIcon,
+        [NotificationType.PredictionReward]: PredictionIcon,
     },
     null,
 );

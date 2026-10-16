@@ -15,6 +15,11 @@ const { captureSwapActions } = vi.hoisted(() => ({
 vi.mock('@bprogress/next', () => ({
     useRouter: () => ({ prefetch: vi.fn(), push: vi.fn() }),
 }));
+vi.mock('@dimensiondev/assets/arrow-swap-horizontal.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/bought.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/exchange.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/sold.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/swap.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/hooks/useHover', () => ({ useHover: () => false }));
 vi.mock('@dimensiondev/ui/ClickableArea', () => ({
     ClickableArea: ({ children }: { children?: ReactNode }) => createElement('div', null, children),

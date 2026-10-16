@@ -1,8 +1,3 @@
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
 import { encodePerpsIntent, type PerpsIntent } from '@dimensiondev/iframe-bridge';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
@@ -36,8 +31,13 @@ import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
+import { X } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 
+import BackIcon from '#/assets/perps-profile/back.svg';
+import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
+import HistoryIcon from '#/assets/perps-profile/history-clock.svg';
+import TrashIcon from '#/assets/perps-profile/trash.svg';
 import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
@@ -139,13 +139,13 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                             onClick={() => void openPerpsMarketOnWeb(order.coin)}
                         >
                             {coinDisplayName}
-                            <ChevronRightIcon className="size-3" />
+                            <CoinArrowIcon className="size-3" />
                         </button>
                         <PerpsIntentButton
                             intent={{ kind: 'cancel-order', coin, orderId: String(order.oid) }}
                             className="flex size-6 items-center justify-center text-second"
                         >
-                            <DeleteIcon className="size-4" />
+                            <TrashIcon className="size-4" />
                             <span className="sr-only">
                                 <Trans>Cancel order</Trans>
                             </span>
@@ -348,7 +348,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
         <div className="ui-v2 no-scrollbar flex min-h-0 w-full flex-1 flex-col overflow-y-auto overflow-x-hidden bg-ui-v2-surface-background text-main">
             <NavigationBar
                 className="sticky top-0 z-10 shrink-0 bg-ui-v2-surface-background"
-                backIcon={<ChevronLeftIcon className="size-6" />}
+                backIcon={<BackIcon className="size-6" />}
                 onBack={() => navigate({ to: '/', replace: true })}
             >
                 <h1 className="text-lg font-semibold">
@@ -457,7 +457,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                                 className="flex h-9 items-center justify-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-[15px] font-medium text-ui-v2-text-secondary"
                             >
                                 {tab === 'positions' ? <Trans>Close all</Trans> : <Trans>Cancel all</Trans>}
-                                <CloseIcon className="size-3.5" />
+                                <X className="size-3.5" />
                             </PerpsIntentButton>
                         </div>
                     ) : null}

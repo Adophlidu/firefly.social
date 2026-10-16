@@ -1,7 +1,7 @@
 'use client';
 
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
-import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
+import DotsIcon from '@dimensiondev/assets/dots.svg';
+import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -36,7 +36,7 @@ export const ContractList = memo<Props>(function ContractList({
             button={
                 children ?? (
                     <Tooltip content={<Trans>More</Trans>} placement="top">
-                        <MoreIcon className="text-secondary" width={16} height={16} />
+                        <DotsIcon className="text-secondary" width={16} height={16} />
                     </Tooltip>
                 )
             }
@@ -82,7 +82,7 @@ function ContractItem({ contract, ...rest }: ContractItemProps) {
             {icon ? (
                 <Image src={icon} className="shrink-0" alt={name || ''} width={16} height={16} />
             ) : (
-                <QuestionCircleIcon className="ml-1 cursor-pointer text-second" width={16} height={16} />
+                <QuestionIcon className="ml-1 cursor-pointer text-second" width={16} height={16} />
             )}
             <div className="min-w-[100px] grow p-1 leading-4">
                 <div className="text-[12px] font-bold capitalize text-main">{name}</div>

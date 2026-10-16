@@ -1,7 +1,5 @@
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
+import { ChevronRightIcon, SearchIcon } from '#/components/PhonePreview/ui/icons.js';
 import { PlatformBadge } from '#/components/PhonePreview/ui/PlatformBadge.js';
 import { SEARCH_FIXTURE } from '#/fixtures/phonePreview/appScreens.js';
 import { C } from '#/fixtures/phonePreview/shared.js';
@@ -23,7 +21,7 @@ export function SearchScreen() {
                     color: C.textFaint,
                 }}
             >
-                <SearchIcon width={17} height={17} />
+                <SearchIcon size={17} />
                 <span style={{ fontSize: 13.5 }}>{SEARCH_FIXTURE.placeholder}</span>
             </Flex>
 
@@ -73,7 +71,7 @@ export function SearchScreen() {
                             </>
                         )}
                         <span style={{ color: C.textFaint }}>
-                            <ChevronRightIcon width={16} height={16} />
+                            <ChevronRightIcon size={16} />
                         </span>
                     </Flex>
                 ))}

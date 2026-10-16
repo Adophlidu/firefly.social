@@ -1,17 +1,17 @@
 'use client';
 
+import AddUser from '@dimensiondev/assets/add-user.svg';
+import CloseSquareIcon from '@dimensiondev/assets/close-square.svg';
+import Comment from '@dimensiondev/assets/comment-rp.svg';
 import ETHIcon from '@dimensiondev/assets/eth-linear.svg';
 import FarcasterIcon from '@dimensiondev/assets/farcaster-fill.svg';
 import LensIcon from '@dimensiondev/assets/lens-fill.svg';
+import Like from '@dimensiondev/assets/like.svg';
+import LinkIcon from '@dimensiondev/assets/link-square.svg';
+import LoadingIcon from '@dimensiondev/assets/loader2.svg';
+import Repost from '@dimensiondev/assets/repost.svg';
+import TickSquareIcon from '@dimensiondev/assets/tick-square.svg';
 import { Source } from '@dimensiondev/enums';
-import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
-import { CheckSquareIcon } from '@dimensiondev/icons/CheckSquareIcon';
-import { CloseSquareIcon } from '@dimensiondev/icons/CloseSquareIcon';
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
-import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
-import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -36,18 +36,18 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 
 function ResultIcon({ result }: { result: boolean }) {
     return result ? (
-        <CheckSquareIcon variant="filled" className="text-success" width={24} height={24} />
+        <TickSquareIcon className="text-success" width={24} height={24} />
     ) : (
-        <CloseSquareIcon variant="filled" color="#9ea1b0" width={24} height={24} />
+        <CloseSquareIcon width={24} height={24} />
     );
 }
 
 const IconMap: Record<PostReactionKind, React.FunctionComponent<React.SVGAttributes<SVGElement>>> = {
-    like: HeartIcon,
-    repost: RepostIcon,
-    quote: RepostIcon,
-    comment: ChatIcon,
-    collect: RepostIcon,
+    like: Like,
+    repost: Repost,
+    quote: Repost,
+    comment: Comment,
+    collect: Repost,
 };
 
 interface RequirementsModalProps {
@@ -122,7 +122,7 @@ export function RequirementsModal({
                                     )}
                                     key={StrategyType.profileFollow}
                                 >
-                                    <UserAddIcon width={16} height={16} />
+                                    <AddUser width={16} height={16} />
                                     <span className="flex max-w-[352px] flex-1 items-center gap-1 truncate">
                                         <Trans>Follow</Trans>
                                         {payloads.map((x) => (
@@ -132,8 +132,7 @@ export function RequirementsModal({
 
                                     {showResults ? (
                                         isVerifying && !status.result ? (
-                                            <LoaderIcon
-                                                color="#9ea1b0"
+                                            <LoadingIcon
                                                 className="animate-spin text-secondary"
                                                 width={24}
                                                 height={24}
@@ -184,14 +183,13 @@ export function RequirementsModal({
                                                 {TitleMap[condition.key]}
                                                 {postUrl ? (
                                                     <Link href={postUrl} className="text-main">
-                                                        <ExternalLinkIcon width={16} height={16} />
+                                                        <LinkIcon width={16} height={16} />
                                                     </Link>
                                                 ) : null}
                                             </span>
                                             {showResults ? (
                                                 isVerifying && !condition.value ? (
-                                                    <LoaderIcon
-                                                        color="#9ea1b0"
+                                                    <LoadingIcon
                                                         className="animate-spin text-secondary"
                                                         width={24}
                                                         height={24}
@@ -271,8 +269,7 @@ export function RequirementsModal({
                                     </div>
                                     {showResults ? (
                                         isVerifying && !status.result ? (
-                                            <LoaderIcon
-                                                color="#9ea1b0"
+                                            <LoadingIcon
                                                 className="animate-spin text-secondary"
                                                 width={24}
                                                 height={24}
@@ -311,8 +308,7 @@ export function RequirementsModal({
                                         </div>
                                         {showResults ? (
                                             isVerifying && !status.result ? (
-                                                <LoaderIcon
-                                                    color="#9ea1b0"
+                                                <LoadingIcon
                                                     className="animate-spin text-secondary"
                                                     width={24}
                                                     height={24}
@@ -349,8 +345,7 @@ export function RequirementsModal({
                                         </div>
                                         {showResults ? (
                                             isVerifying && !status.result ? (
-                                                <LoaderIcon
-                                                    color="#9ea1b0"
+                                                <LoadingIcon
                                                     className="animate-spin text-secondary"
                                                     width={24}
                                                     height={24}

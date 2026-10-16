@@ -1,6 +1,6 @@
 'use client';
 
-import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
+import PredictionSelectedIcon from '@dimensiondev/assets/prediction.selected.svg';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -39,7 +39,14 @@ export const PredictionMenu = memo<PredictionMenuProps>(function PredictionMenu(
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Predictions</Trans>}
-            icon={<MenuIcon name="predictions" SelectedIcon={PredictionsIcon} isSelected={isSelected} size={size} />}
+            icon={
+                <MenuIcon
+                    name="predictions"
+                    SelectedIcon={PredictionSelectedIcon}
+                    isSelected={isSelected}
+                    size={size}
+                />
+            }
             LinkComponent={Link}
         />
     );

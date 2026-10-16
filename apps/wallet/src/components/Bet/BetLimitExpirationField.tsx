@@ -1,9 +1,8 @@
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatExpirationEtDate } from '@dimensiondev/utils/formatExpirationEt';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
+import { Check, ChevronDown } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
@@ -87,7 +86,7 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                 </span>
                 <span className="flex items-center gap-1 text-sm font-medium leading-5 text-main">
                     {ruleTitle(value)}
-                    <ChevronDownIcon className="size-4" />
+                    <ChevronDown className="size-4" />
                 </span>
             </button>
             {value === BetLimitExpirationRule.DAY_ET && dayEtDateText !== null ? (
@@ -124,7 +123,7 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                                                       'border-[#cbd1d7] text-transparent',
                                             )}
                                         >
-                                            <CheckIcon className="size-4" />
+                                            <Check className="size-4" />
                                         </span>
                                     </div>
                                 );

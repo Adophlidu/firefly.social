@@ -1,8 +1,8 @@
 'use client';
 
+import ArrowDownCircleIcon from '@dimensiondev/assets/arrow-circle-down.svg';
 import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
-import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
@@ -152,7 +152,7 @@ export function HomeTabs({
                                             }
                                         >
                                             {tabLabels[currentTab]}
-                                            <ChevronCircleDownIcon
+                                            <ArrowDownCircleIcon
                                                 width={24}
                                                 height={24}
                                                 className="ml-2 size-6 shrink-0"

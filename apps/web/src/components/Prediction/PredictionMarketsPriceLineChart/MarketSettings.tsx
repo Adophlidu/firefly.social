@@ -1,4 +1,4 @@
-import { AdjustmentsIcon } from '@dimensiondev/icons/AdjustmentsIcon';
+import SettingsIcon from '@dimensiondev/assets/settings.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, memo, useCallback } from 'react';
@@ -39,7 +39,7 @@ export const MarketSettings = memo<MarketSettingsProps>(function MarketSettings(
                             open ? 'bg-bg' : '',
                         )}
                     >
-                        <AdjustmentsIcon width={16} height={16} />
+                        <SettingsIcon width={16} height={16} />
                     </PopoverButton>
                     <Transition
                         as={Fragment}

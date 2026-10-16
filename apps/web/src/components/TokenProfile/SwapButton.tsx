@@ -1,8 +1,8 @@
 'use client';
 
+import SwapIcon from '@dimensiondev/assets/swap.svg';
 import { SwapAccessPath } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { SwapIcon } from '@dimensiondev/icons/SwapIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';

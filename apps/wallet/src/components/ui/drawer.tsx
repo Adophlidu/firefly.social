@@ -1,4 +1,4 @@
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import CloseIcon from '@dimensiondev/assets/close.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import * as React from 'react';
 import { Drawer as DrawerPrimitive } from 'vaul';

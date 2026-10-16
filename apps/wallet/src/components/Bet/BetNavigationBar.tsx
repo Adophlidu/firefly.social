@@ -1,5 +1,3 @@
-import { LeaderboardIcon } from '@dimensiondev/icons/LeaderboardIcon';
-import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -7,6 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
+import LeaderboardIcon from '#/assets/firefly-wallet/leaderboard.svg';
+import SettingIcon from '#/assets/firefly-wallet/settings.svg';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
@@ -65,7 +65,7 @@ export function BetNavigationBar({ hideActions, hideExportKey, title, onBack, cl
                     </button>
                     {showExportKey ? (
                         <button type="button" onClick={openExportKeyModal}>
-                            <SettingsIcon width={24} height={24} />
+                            <SettingIcon width={24} height={24} />
                         </button>
                     ) : null}
                 </NavigationBarRight>

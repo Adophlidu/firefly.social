@@ -1,10 +1,11 @@
 'use client';
 
+import SendIcon from '@dimensiondev/assets/send.svg';
+import Send2Icon from '@dimensiondev/assets/send2.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -158,7 +159,7 @@ export function ComposeSend(_props: ComposeSendProps) {
                     {loading ? (
                         <LoadingIcon size={24} className="text-main" />
                     ) : (
-                        <SendIcon
+                        <Send2Icon
                             className={classNames('text-tabLine', {
                                 'text-commonDanger': hasError,
                                 'text-third': hasError,

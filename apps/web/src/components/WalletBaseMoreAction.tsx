@@ -1,8 +1,8 @@
 'use client';
 
+import MoreIcon from '@dimensiondev/assets/more.svg';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';

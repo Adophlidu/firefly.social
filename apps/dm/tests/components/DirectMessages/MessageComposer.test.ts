@@ -13,6 +13,11 @@ import { MessageComposer } from '#/components/DirectMessages/MessageComposer.js'
 import { render as renderWithProviders } from '#tests/helpers/render.js';
 
 vi.mock('#/bridge/host.js', () => ({ enqueueErrorMessage: vi.fn() }));
+vi.mock('@dimensiondev/assets/add-small.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/arrow-up-send.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/gallery.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/gif.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/play.svg', () => ({ default: () => null }));
 const { menuState, gifPicker } = vi.hoisted(() => ({
     // Off by default: most tests drive the hidden file input directly and want the menu inert.
     menuState: { renderPanel: false },

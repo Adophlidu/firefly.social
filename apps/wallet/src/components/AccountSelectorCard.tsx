@@ -1,6 +1,6 @@
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
+import { ChevronDown } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
@@ -57,7 +57,7 @@ export const AccountSelectorCard = memo(function AccountSelectorCard({
                     <span className="truncate">
                         {account ? portfolioAccountLabel(account) : <Trans>Choose Account</Trans>}
                     </span>
-                    <ChevronDownIcon width={14} height={14} className="shrink-0" />
+                    <ChevronDown size={14} className="shrink-0" />
                 </button>
             </div>
             {children ? <div className="mt-3">{children}</div> : null}

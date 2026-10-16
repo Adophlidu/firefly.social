@@ -1,9 +1,9 @@
 'use client';
 
+import WonIcon from '@dimensiondev/assets/polymarket-claim.svg';
+import LostIcon from '@dimensiondev/assets/polymarket-lost.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -202,11 +202,7 @@ export function PredictionPositionItem({
                                         isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
                                     )}
                                 >
-                                    {isWon ? (
-                                        <CheckCircleIcon variant="filled" color="#16a34a" className="size-3.5" />
-                                    ) : (
-                                        <CloseCircleIcon variant="filled" color="#e13737" className="size-3.5" />
-                                    )}
+                                    {isWon ? <WonIcon className="size-3.5" /> : <LostIcon className="size-3.5" />}
                                     <span>{isWon ? <Trans>Won</Trans> : <Trans>Lost</Trans>}</span>
                                 </span>
                             )}

@@ -1,11 +1,11 @@
 'use client';
 
+import Close from '@dimensiondev/assets/close.svg';
+import Info from '@dimensiondev/assets/info.svg';
+import Trash from '@dimensiondev/assets/trash2.svg';
 import { ScheduleTaskStatus, ScrollListKey } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -145,7 +145,7 @@ const ScheduleTaskItem = memo(function ScheduleTaskItem({ task }: { task: Schedu
                     <LoadingIcon size={20} className="cursor-pointer text-secondary" />
                 ) : (
                     <Tooltip content={<Trans>Delete</Trans>}>
-                        <DeleteIcon className="size-5 cursor-pointer text-secondary" onClick={handleRemove} />
+                        <Trash className="size-5 cursor-pointer text-secondary" onClick={handleRemove} />
                     </Tooltip>
                 )}
             </div>
@@ -240,14 +240,14 @@ export function ScheduleTaskList() {
         <div className="no-scrollbar box-border flex min-h-[478px] grow flex-col gap-1 overflow-auto p-3">
             {preferences.SHOW_SCHEDULE_POST_TIP ? (
                 <div className="flex items-center gap-1.5 rounded-[4px] bg-bg p-3">
-                    <InfoCircleIcon variant="filled" width={20} height={20} className="shrink-0 text-main" />
+                    <Info width={20} height={20} className="shrink-0 text-main" />
                     <div className="min-w-0 flex-1 text-left text-xs leading-4 text-main">
                         <Trans>
                             Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are
                             sent as scheduled, please make sure that multi-device login remains turned on.
                         </Trans>
                     </div>
-                    <CloseIcon
+                    <Close
                         width={20}
                         height={20}
                         className="shrink-0 cursor-pointer text-main"

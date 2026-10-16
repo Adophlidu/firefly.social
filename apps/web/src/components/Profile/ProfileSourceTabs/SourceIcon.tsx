@@ -1,11 +1,11 @@
+import DangerIcon from '@dimensiondev/assets/danger.svg';
 import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
+import WalletIcon from '@dimensiondev/assets/wallet-bold.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveValue } from '@dimensiondev/utils/resolveValue';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import type { HTMLProps } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
@@ -25,8 +25,7 @@ export function SourceIcon({
     active?: boolean;
     isMPC?: boolean;
 }) {
-    if (danger)
-        return <AlertCircleIcon variant="filled" color="#ff3545" width={size} height={size} className="shrink-0" />;
+    if (danger) return <DangerIcon width={size} height={size} className="shrink-0" />;
     size = square ? size - 2 : size;
     const icon = resolveValue(() => {
         if (source === Source.Wallet || source === Source.WalletMix) {

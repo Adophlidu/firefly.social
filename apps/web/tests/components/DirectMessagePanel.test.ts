@@ -9,6 +9,9 @@ import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePa
 const { push } = vi.hoisted(() => ({ push: vi.fn() }));
 
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
+vi.mock('@dimensiondev/assets/close.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/messages.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/minus.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
     Tooltip: ({ children }: { children: ReactNode }) => children,
 }));

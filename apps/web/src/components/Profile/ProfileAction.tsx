@@ -1,8 +1,8 @@
 'use client';
 
+import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -108,7 +108,7 @@ export const ProfileAction = memo(function ProfileAction({
                                 })
                             }
                         >
-                            <MailIcon width={19} height={19} />
+                            <MessagesIcon width={19} height={19} />
                         </button>
                     ) : (
                         <Link
@@ -116,7 +116,7 @@ export const ProfileAction = memo(function ProfileAction({
                             aria-label={t`Message`}
                             className="grid size-8 place-items-center rounded-lg bg-primaryBottom text-lensButton dark:bg-white dark:bg-opacity-[0.08]"
                         >
-                            <MailIcon width={19} height={19} />
+                            <MessagesIcon width={19} height={19} />
                         </Link>
                     )}
                 </Tooltip>

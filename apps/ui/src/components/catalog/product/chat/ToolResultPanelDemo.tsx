@@ -1,11 +1,10 @@
 'use client';
 
-import { CodeIcon } from '@dimensiondev/icons/CodeIcon';
-import { TerminalIcon } from '@dimensiondev/icons/TerminalIcon';
 import { FileDiffStat } from '@dimensiondev/ui/CodeToolResult';
 import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
 import css from '@dimensiondev/ui/ToolResultPanel.module.css';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { CodeBracketIcon, CommandLineIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode } from 'react';
 
 function PanelLine({ gutter, children, className }: { gutter: string; children: ReactNode; className?: string }) {
@@ -24,7 +23,7 @@ export const ToolResultPanelCollapsedDemo = memo(function ToolResultPanelCollaps
         <div className="w-full">
             <ToolResultPanel
                 canCollapse
-                icon={<TerminalIcon width={14} height={14} aria-hidden />}
+                icon={<CommandLineIcon width={14} height={14} aria-hidden />}
                 title="echo hello"
                 reason="Shared panel chrome"
             >
@@ -43,7 +42,7 @@ export const ToolResultPanelOpenDemo = memo(function ToolResultPanelOpenDemo() {
     return (
         <div className="w-full">
             <ToolResultPanel
-                icon={<CodeIcon width={14} height={14} aria-hidden />}
+                icon={<CodeBracketIcon width={14} height={14} aria-hidden />}
                 title="notes.md"
                 reason="Stays open when canCollapse is off"
                 trailing={<FileDiffStat stat={{ additions: 2, deletions: 0 }} />}
@@ -70,7 +69,7 @@ export const ToolResultPanelRunningDemo = memo(function ToolResultPanelRunningDe
                 compact
                 running
                 canCollapse
-                icon={<TerminalIcon width={14} height={14} aria-hidden />}
+                icon={<CommandLineIcon width={14} height={14} aria-hidden />}
                 title="pnpm test"
                 reason="Title pulses while running"
             >
@@ -90,7 +89,7 @@ export const ToolResultPanelOverflowDemo = memo(function ToolResultPanelOverflow
     return (
         <div className="w-full">
             <ToolResultPanel
-                icon={<CodeIcon width={14} height={14} aria-hidden />}
+                icon={<CodeBracketIcon width={14} height={14} aria-hidden />}
                 title="constants.ts"
                 reason="Body starts at half height; hover and click the fade to expand"
             >

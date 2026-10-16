@@ -2,8 +2,6 @@
 
 import '@dimensiondev/ui/ThinkingIndicator.css';
 
-import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
-import { StopIcon } from '@dimensiondev/icons/StopIcon';
 import { AssistantMessage } from '@dimensiondev/ui/AssistantMessage';
 import type { ChatMessage, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
@@ -18,6 +16,8 @@ import {
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ArrowUpIcon } from '@heroicons/react/24/outline';
+import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
 import { Fragment, memo, useState } from 'react';
 
@@ -87,7 +87,7 @@ const SnapshotComposer = memo(function SnapshotComposer({ busy }: { busy: boolea
                                 aria-label={t`Stop`}
                                 className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
                             >
-                                <StopIcon variant="filled" width={18} height={18} />
+                                <StopIcon width={18} height={18} />
                             </button>
                         </Tooltip>
                     ) : (

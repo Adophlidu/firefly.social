@@ -2,10 +2,10 @@
 
 import { SORTED_SOCIAL_SOURCES, SUPPORTED_ANONYMOUS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useRef, useState } from 'react';
 

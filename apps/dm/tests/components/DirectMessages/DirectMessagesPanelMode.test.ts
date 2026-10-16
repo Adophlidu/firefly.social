@@ -34,6 +34,8 @@ const { channel, identity, threadProps } = vi.hoisted(() => ({
 }));
 
 vi.mock('#/bridge/host.js', () => ({ enqueueMessageFromError: vi.fn(), requestLogin: vi.fn() }));
+vi.mock('@dimensiondev/assets/conversation-box.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/messages.svg', () => ({ default: () => null }));
 vi.mock('#/components/DirectMessages/ConversationList.js', () => ({
     ConversationList: () => createElement('div', { 'data-testid': 'conversation-list' }),
 }));

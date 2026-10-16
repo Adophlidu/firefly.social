@@ -1,6 +1,6 @@
 'use client';
 
-import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
+import DraftIconIcon from '@dimensiondev/assets/draft.svg';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -15,7 +15,7 @@ export const DraftButton = memo(function DraftButton({ size = 24, tooltip, IconP
 
     return (
         <IconButton size={size} tooltip={tooltip ?? <Trans>Draft</Trans>} aria-label={t`Draft`} {...rest}>
-            <DocumentIcon
+            <DraftIconIcon
                 {...IconProps}
                 className={classNames(
                     'text-main',

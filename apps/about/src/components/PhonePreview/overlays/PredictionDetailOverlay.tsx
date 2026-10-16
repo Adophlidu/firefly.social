@@ -1,7 +1,6 @@
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
+import { ChevronLeftIcon } from '#/components/PhonePreview/ui/icons.js';
 import { type DetailMarket, PREDICTION_DETAIL } from '#/fixtures/phonePreview/flowC.js';
 import { C } from '#/fixtures/phonePreview/shared.js';
 import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
@@ -165,7 +164,7 @@ export function PredictionDetailOverlay() {
                     style={{ border: 'none', background: 'none', color: C.textMain, display: 'flex', padding: 4 }}
                     aria-label="Back"
                 >
-                    <ChevronLeftIcon width={28} height={28} />
+                    <ChevronLeftIcon size={28} />
                 </button>
                 <span style={{ flex: 1, textAlign: 'center', fontSize: 16, fontWeight: 700, marginRight: 32 }}>
                     {D.title}

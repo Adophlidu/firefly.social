@@ -1,7 +1,7 @@
 'use client';
 
+import NotificationIcon from '@dimensiondev/assets/notification.svg';
 import { NOTIFICATION_PERMISSION_KEY } from '@dimensiondev/constants/static';
-import { NotificationIcon } from '@dimensiondev/icons/NotificationIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { useSnackbar } from '@dimensiondev/ui/Snackbar';

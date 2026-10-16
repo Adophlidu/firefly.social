@@ -4,15 +4,17 @@ import HyperliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { PredictionPlatform, type SocialSource, Source } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
-import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
-import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
-import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
-import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
+import {
+    ChartBarIcon,
+    CurrencyDollarIcon,
+    DocumentTextIcon,
+    LinkIcon,
+    MagnifyingGlassIcon,
+} from '@heroicons/react/20/solid';
 import { useLingui } from '@lingui/react/macro';
 import { type AnchorHTMLAttributes, memo, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
 
@@ -71,7 +73,7 @@ function AddressDisc({ address }: { address: string }) {
 
 function ChainImage({ chainId }: { chainId: number }) {
     const src = getChainIcon(chainId);
-    if (!src) return <LinkIcon variant="filled" className="size-full" />;
+    if (!src) return <LinkIcon className="size-full" />;
     // Chain icons are static files on firefly.social, not on the Next image allowlist.
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt="" className="block size-full rounded-full" />;
@@ -93,18 +95,18 @@ function FallbackIcon({ target }: { target: FireflyLinkTarget }) {
             return target.market === 'dex' ? (
                 <ChainImage chainId={target.chainId} />
             ) : (
-                <DollarCircleIcon variant="filled" className="size-full" />
+                <CurrencyDollarIcon className="size-full" />
             );
         case 'tx':
             return <ChainImage chainId={target.chainId} />;
         case 'perps':
             return <HyperliquidIcon className="size-full" />;
         case 'article':
-            return <DocumentTextIcon variant="filled" className="size-full" />;
+            return <DocumentTextIcon className="size-full" />;
         case 'search':
-            return <SearchIcon variant="filled" className="size-full" />;
+            return <MagnifyingGlassIcon className="size-full" />;
         case 'predictionCategory':
-            return <ChartBarIcon variant="filled" className="size-full" />;
+            return <ChartBarIcon className="size-full" />;
     }
 }
 

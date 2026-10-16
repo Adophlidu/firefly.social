@@ -1,7 +1,7 @@
 'use client';
 
+import MessagesSelectedIcon from '@dimensiondev/assets/messages.selected.svg';
 import { PageRoute } from '@dimensiondev/enums';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
@@ -64,7 +64,7 @@ export const MessagesMenu = memo<MessagesMenuProps>(function MessagesMenu({ isSe
                 </>
             }
             icon={
-                <MenuIcon name="messages" SelectedIcon={MailIcon} isSelected={isSelected} size={size}>
+                <MenuIcon name="messages" SelectedIcon={MessagesSelectedIcon} isSelected={isSelected} size={size}>
                     {collapsed ? <UnreadBadge count={unreadCount} collapsed /> : null}
                 </MenuIcon>
             }

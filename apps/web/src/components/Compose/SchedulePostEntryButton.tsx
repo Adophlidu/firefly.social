@@ -1,10 +1,10 @@
 'use client';
 
+import ScheduleIcon from '@dimensiondev/assets/schedule.svg';
 import { ENABLED_SCHEDULE_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -61,7 +61,7 @@ export function SchedulePostEntryButton({ className, showText, disabled = false,
             onClick={handleClick}
             ref={ref}
         >
-            <CalendarIcon className={classNames('size-6 cursor-pointer', className)} />
+            <ScheduleIcon className={classNames('size-6 cursor-pointer', className)} />
             <span>
                 <Trans>
                     Will send on{' '}
@@ -74,7 +74,7 @@ export function SchedulePostEntryButton({ className, showText, disabled = false,
         </div>
     ) : (
         <div className="flex items-center gap-2.5 text-[13px] text-second" ref={ref}>
-            <CalendarIcon
+            <ScheduleIcon
                 className={classNames(
                     scheduleDisabled ? 'size-6 cursor-not-allowed opacity-50' : 'size-6 cursor-pointer',
                     className,

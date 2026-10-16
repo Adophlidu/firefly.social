@@ -1,7 +1,7 @@
+import LightningIcon from '@dimensiondev/assets/lightning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
-import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';

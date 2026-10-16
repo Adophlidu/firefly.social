@@ -1,7 +1,7 @@
 import MusicBgIcon from '@dimensiondev/assets/music-bg.svg';
+import MusicPlayIcon from '@dimensiondev/assets/music-play.svg';
+import MusicStopIcon from '@dimensiondev/assets/music-stop.svg';
 import { SIGNUP_AUDIO_ID } from '@dimensiondev/constants/static';
-import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
-import { MusicOffIcon } from '@dimensiondev/icons/MusicOffIcon';
 import { motion } from 'framer-motion';
 import { memo, useEffect, useState } from 'react';
 
@@ -34,9 +34,9 @@ export const MusicTogglePlay = memo(function MusicTogglePlay() {
         >
             <MusicBgIcon className="absolute inset-0" width={40} height={40} />
             {isPlaying ? (
-                <MusicIcon width={24} height={24} variant="filled" className="z-1 animate-spin duration-[1.5s]" />
+                <MusicPlayIcon className="z-1 animate-spin duration-[1.5s]" />
             ) : (
-                <MusicOffIcon width={24} height={24} className="z-1" />
+                <MusicStopIcon className="z-1" />
             )}
         </motion.button>
     );

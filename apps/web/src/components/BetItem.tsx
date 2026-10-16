@@ -1,9 +1,9 @@
 'use client';
 
+import TimeIcon from '@dimensiondev/assets/time.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -198,7 +198,7 @@ export const BetItem = memo(function BetItem({
             return (
                 <div className="flex items-center gap-1">
                     <Timer
-                        icon={<ClockIcon className="shrink-0 text-second" width={12} height={12} />}
+                        icon={<TimeIcon className="shrink-0 text-second" width={12} height={12} />}
                         endTime={endTime}
                         className="!bg-inherit !p-0 text-xs leading-[14px] text-second"
                     />
@@ -208,7 +208,7 @@ export const BetItem = memo(function BetItem({
 
         return (
             <div className="flex items-center gap-1">
-                <ClockIcon className="shrink-0 text-second" width={12} height={12} />
+                <TimeIcon className="shrink-0 text-second" width={12} height={12} />
                 <span className="text-xs leading-[14px] text-second">{dayjs(endTime).format('MMM D, YYYY')}</span>
             </div>
         );

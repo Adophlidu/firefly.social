@@ -1,7 +1,7 @@
 'use client';
 
+import ErrorIcon from '@dimensiondev/assets/error-circle.svg';
 import { NetworkType } from '@dimensiondev/enums';
-import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
@@ -31,7 +31,7 @@ function FailedView() {
     return (
         <>
             <div className="flex flex-col items-center gap-4 bg-lightBottom dark:bg-darkBottom">
-                <CloseCircleIcon variant="filled" color="#ff3545" width={64} height={64} />
+                <ErrorIcon width={64} height={64} />
                 <p className="text-2xl font-semibold text-main">
                     <Trans>Transaction failed</Trans>
                 </p>

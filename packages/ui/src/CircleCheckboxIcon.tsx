@@ -1,9 +1,9 @@
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { CircleIcon } from '@dimensiondev/icons/CircleIcon';
+import RadioDisableNoIcon from '@dimensiondev/assets/radio.disable-no.svg';
+import RadioYesIcon from '@dimensiondev/assets/radio.yes.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { SVGProps } from 'react';
 
-export interface CircleCheckboxIconProps extends SVGProps<SVGSVGElement> {
+export interface CircleCheckboxIconProps extends SVGProps<SVGAElement> {
     size?: number;
     checked: boolean;
 }
@@ -11,13 +11,7 @@ export interface CircleCheckboxIconProps extends SVGProps<SVGSVGElement> {
 export function CircleCheckboxIcon({ size = 20, checked, className, ...props }: CircleCheckboxIconProps) {
     if (checked)
         return (
-            <CheckCircleIcon
-                variant="filled"
-                width={size}
-                height={size}
-                {...props}
-                className={classNames('text-highlight', className)}
-            />
+            <RadioYesIcon width={size} height={size} {...props} className={classNames('text-highlight', className)} />
         );
 
     return (
@@ -28,7 +22,7 @@ export function CircleCheckboxIcon({ size = 20, checked, className, ...props }: 
                 height: size,
             }}
         >
-            <CircleIcon className="text-secondaryLine" width={size} height={size} {...props} />
+            <RadioDisableNoIcon className="text-secondaryLine" width={size} height={size} {...props} />
         </div>
     );
 }

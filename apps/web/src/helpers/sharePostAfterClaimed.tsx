@@ -1,7 +1,7 @@
+import CircleSuccessIcon from '@dimensiondev/assets/circle-success.svg';
 import type { NetworkType } from '@dimensiondev/enums';
 import { SessionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
@@ -53,7 +53,7 @@ export function sharePostAfterClaimed({ post, ...rest }: ShareOptions) {
         title: <Trans>Lucky Drop</Trans>,
         content: (
             <div className="flex h-[276px] w-[388px] flex-col items-center max-md:w-auto">
-                <CheckCircleIcon variant="filled" width={90} height={90} />
+                <CircleSuccessIcon width={90} height={90} />
                 <div className="mt-3 text-xl font-bold leading-6 text-success">
                     <Trans>Congratulations!</Trans>
                 </div>

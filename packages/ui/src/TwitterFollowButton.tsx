@@ -1,7 +1,7 @@
 'use client';
 
-import { BlockIcon } from '@dimensiondev/icons/BlockIcon';
-import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import BlockIcon from '@dimensiondev/assets/block.svg';
+import PendingIcon from '@dimensiondev/assets/pending.svg';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -31,7 +31,7 @@ export function TwitterFollowButton({
     if (!isBlocked && !isPending) return null;
 
     const BlockLabel = variant === 'text' ? <Trans>Blocked</Trans> : <BlockIcon className="size-4 shrink-0" />;
-    const PendingLabel = variant === 'text' ? <Trans>Pending</Trans> : <ClockIcon className="size-4 shrink-0" />;
+    const PendingLabel = variant === 'text' ? <Trans>Pending</Trans> : <PendingIcon className="size-4 shrink-0" />;
     return (
         <ClickableButton
             ref={hoverRef}

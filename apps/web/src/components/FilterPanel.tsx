@@ -1,13 +1,13 @@
 'use client';
 
+import FilterIcon from '@dimensiondev/assets/filter.svg';
 import type { NetworkType } from '@dimensiondev/enums';
 import { TimeRangeFilter } from '@dimensiondev/enums';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
 

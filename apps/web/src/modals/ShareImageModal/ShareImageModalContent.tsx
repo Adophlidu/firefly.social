@@ -1,8 +1,8 @@
+import CheckIcon from '@dimensiondev/assets/check.svg';
+import CopyLinearIcon from '@dimensiondev/assets/copy-linear.svg';
+import Download2Icon from '@dimensiondev/assets/download2.svg';
+import Send2Icon from '@dimensiondev/assets/send2.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
-import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -159,7 +159,7 @@ export const ShareImageModalContent = memo(function ShareImageModalContent(props
                             copied ? (
                                 <CheckIcon width={20} height={20} className="text-success" />
                             ) : (
-                                <CopyIcon width={20} height={20} />
+                                <CopyLinearIcon width={20} height={20} />
                             )
                         }
                         disabled={loading || hasError}
@@ -170,7 +170,7 @@ export const ShareImageModalContent = memo(function ShareImageModalContent(props
                 <ShareAction
                     label={<Trans>Download</Trans>}
                     ariaLabel={t`Download`}
-                    icon={<DownloadIcon width={20} height={20} />}
+                    icon={<Download2Icon width={20} height={20} />}
                     disabled={loading || hasError}
                     loading={isDownloading}
                     onClick={handleDownload}
@@ -179,7 +179,7 @@ export const ShareImageModalContent = memo(function ShareImageModalContent(props
                     <ShareAction
                         label={<Trans>Post</Trans>}
                         ariaLabel={t`Post`}
-                        icon={<SendIcon width={20} height={20} />}
+                        icon={<Send2Icon width={20} height={20} />}
                         disabled={loading || hasError}
                         loading={isPosting}
                         onClick={handlePost}

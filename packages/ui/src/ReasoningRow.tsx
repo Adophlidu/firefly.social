@@ -1,7 +1,7 @@
 'use client';
 
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useRef, useState } from 'react';
@@ -57,7 +57,7 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                 onClick={() => setExpanded((current) => !current)}
             >
                 <span className="relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                    <CaretDownIcon
+                    <ArrowDownIcon
                         width={14}
                         height={14}
                         className={classNames(

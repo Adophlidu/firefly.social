@@ -1,8 +1,7 @@
+import AddCircleLinearIcon from '@dimensiondev/assets/add-circle-linear.svg';
 import FireflyRoundIcon from '@dimensiondev/assets/firefly.round.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
-import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -14,6 +13,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { compact, first } from 'lodash-es';
+import { ChevronDown } from 'lucide-react';
 import { type ChangeEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useConnections } from 'wagmi';
 
@@ -318,12 +318,12 @@ export const TokenInput = memo(function TokenInput({
                                 walletNameMap.get(walletAddress ?? '') ??
                                 formatAddress(walletAddress, 4)}
                         </span>
-                        <ChevronDownIcon className="size-3.5" />
+                        <ChevronDown className="size-3.5" />
                     </button>
                 ) : (
                     <span className="flex items-center gap-1 text-[14px] font-medium leading-[14px] text-highlight">
                         <Trans>Connect Wallet</Trans>
-                        <AddCircleIcon className="size-3.5" />
+                        <AddCircleLinearIcon className="size-3.5" />
                     </span>
                 )}
                 <WalletFilter

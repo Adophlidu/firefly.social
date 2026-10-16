@@ -1,4 +1,4 @@
-import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
+import DollarIcon from '@dimensiondev/assets/dollar.svg';
 import type { PendingDmTip } from '@dimensiondev/orb-chat';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -93,7 +93,7 @@ export const TipMessage = memo(function TipMessage({
                                 'bg-[rgba(146,80,255,0.1)] text-fireflyBrand': !isCompleted || isSelf,
                             })}
                         >
-                            <DollarCircleIcon width={22} height={22} />
+                            <DollarIcon width={22} height={22} />
                         </span>
                     </div>
                     <div className="flex flex-1 flex-col items-center justify-center">
@@ -136,7 +136,7 @@ export const TipMessage = memo(function TipMessage({
                             </p>
                         </div>
                         <span className="bg-fireflyBrand/10 grid size-10 place-items-center rounded-lg text-fireflyBrand">
-                            <DollarCircleIcon width={22} height={22} />
+                            <DollarIcon width={22} height={22} />
                         </span>
                     </div>
                     <p className="m-auto max-w-48 text-center text-sm font-semibold leading-6 text-second">

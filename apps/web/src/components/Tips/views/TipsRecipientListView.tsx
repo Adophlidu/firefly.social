@@ -1,8 +1,8 @@
 'use client';
 
 import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
+import WarnIcon from '@dimensiondev/assets/warning-circle.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -38,7 +38,7 @@ export function TipsRecipientListView() {
         <>
             <div className="no-scrollbar h-full overflow-y-auto">
                 <div className="flex items-center gap-3 rounded-2xl border border-warn p-3 text-warn">
-                    <AlertCircleIcon width={24} height={24} className="shrink-0" />
+                    <WarnIcon width={24} height={24} className="shrink-0" />
                     <p className="text-left text-[13px] font-medium leading-5">
                         <Trans>Associated wallet may be outdated or inaccurate. Please verify before sending.</Trans>
                     </p>

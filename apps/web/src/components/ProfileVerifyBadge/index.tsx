@@ -2,8 +2,8 @@
 
 import PolymarketSquare from '@dimensiondev/assets/polymarket-square.svg';
 import PolymarketSquareWhite from '@dimensiondev/assets/polymarket-square-white.svg';
+import VerifyIcon from '@dimensiondev/assets/verify.svg';
 import { Source } from '@dimensiondev/enums';
-import { VerifiedIcon } from '@dimensiondev/icons/VerifiedIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { type HTMLProps, useState } from 'react';
@@ -54,8 +54,7 @@ export function ProfileVerifyBadge({ profile, className }: Props) {
     if (profile.isProUser) {
         return (
             <div className={className}>
-                <VerifiedIcon
-                    variant="filled"
+                <VerifyIcon
                     className={classNames('size-4 shrink-0', {
                         'text-[#FB3E5D]': profile.source === Source.Lens,
                         'text-[#855DCD]': profile.source === Source.Farcaster,
@@ -83,22 +82,12 @@ export function ProfileVerifyBadge({ profile, className }: Props) {
 
                 switch (icon.source) {
                     case Source.Farcaster:
-                        return (
-                            <VerifiedIcon
-                                variant="filled"
-                                key={i}
-                                className="size-4 shrink-0 text-[#855DCD]"
-                                width={16}
-                                height={16}
-                            />
-                        );
+                        return <VerifyIcon key={i} className="size-4 shrink-0 text-[#855DCD]" width={16} height={16} />;
                     case Source.Lens:
                         return null;
                     case Source.Twitter:
                         const color = (icon.color ? presetColors[icon.color] : undefined) ?? 'text-twitterVerified';
-                        return (
-                            <VerifiedIcon variant="filled" key={i} className={classNames('size-4 shrink-0', color)} />
-                        );
+                        return <VerifyIcon key={i} className={classNames('size-4 shrink-0', color)} />;
                     case Source.Bsky:
                         return null;
                     default:

@@ -1,9 +1,9 @@
 'use client';
 
+import QuestionIcon from '@dimensiondev/assets/question.svg';
+import SendIcon from '@dimensiondev/assets/send.svg';
+import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { NetworkType } from '@dimensiondev/enums';
-import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -156,7 +156,7 @@ export const RedPacketCardFooter = memo<Props>(function RedPacketCardFooter({
                             </Trans>
                         }
                     >
-                        <QuestionCircleIcon width={14} height={14} />
+                        <QuestionIcon width={14} height={14} />
                     </Tooltip>
                     <Trans>Access Denied</Trans>
                 </ActionButton>

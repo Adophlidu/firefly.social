@@ -1,5 +1,5 @@
-import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
-import { LocationIcon } from '@dimensiondev/icons/LocationIcon';
+import CalendarIcon from '@dimensiondev/assets/calendar.svg';
+import LocationIcon from '@dimensiondev/assets/location.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { format } from 'date-fns';
 import { type ComponentType, memo } from 'react';

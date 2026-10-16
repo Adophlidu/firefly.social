@@ -1,7 +1,7 @@
 'use client';
 
+import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
-import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { eachDayOfInterval, endOfWeek, isSameDay, startOfWeek } from 'date-fns';
 import { memo, useMemo, useRef } from 'react';

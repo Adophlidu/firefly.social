@@ -1,5 +1,5 @@
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
+import { CheckCircleIcon } from '@heroicons/react/24/outline';
 
 interface Props {
     description?: React.ReactNode;

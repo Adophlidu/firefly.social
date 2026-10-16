@@ -1,5 +1,6 @@
 'use client';
 
+import AddIcon from '@dimensiondev/assets/add-small.svg';
 import GoogleIcon from '@dimensiondev/assets/google-small.svg';
 import AppleIcon from '@dimensiondev/assets/login-apple.svg';
 import BskyGlyph from '@dimensiondev/assets/login-bsky-glyph.svg';
@@ -10,7 +11,6 @@ import TelegramIcon from '@dimensiondev/assets/login-telegram.svg';
 import XGlyph from '@dimensiondev/assets/login-x-glyph.svg';
 import { type LoginSource, type SignupStep, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';

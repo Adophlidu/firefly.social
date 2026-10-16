@@ -8,6 +8,7 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
 
+vi.mock('@dimensiondev/assets/arrow-down.svg', () => ({ default: () => null }));
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('#/components/Perps/usePerpsOrderBook.js', () => ({
     usePerpsOrderBook: () => ({

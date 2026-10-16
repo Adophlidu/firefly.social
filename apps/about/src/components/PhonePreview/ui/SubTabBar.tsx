@@ -1,7 +1,6 @@
-import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
-
 import { subtabDemo } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
+import { FilterIcon } from '#/components/PhonePreview/ui/icons.js';
 import { useTabIndicator } from '#/components/PhonePreview/ui/useTabIndicator.js';
 import { C, SUB_TABS } from '#/fixtures/phonePreview/shared.js';
 import { Box, Flex, styled } from '#/styled-system/jsx/index.js';
@@ -69,7 +68,7 @@ export function SubTabBar() {
                 </Flex>
             </Box>
             <span style={{ color: C.textMuted, paddingLeft: 6, flexShrink: 0 }}>
-                <FilterIcon width={20} height={20} />
+                <FilterIcon size={20} />
             </span>
         </Flex>
     );

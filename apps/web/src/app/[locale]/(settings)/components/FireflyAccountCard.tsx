@@ -1,9 +1,9 @@
 'use client';
 
-import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
-import { LogOutIcon } from '@dimensiondev/icons/LogOutIcon';
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import EditIcon from '@dimensiondev/assets/edit.svg';
+import LogoutIcon from '@dimensiondev/assets/log-out.svg';
+import MoreIcon from '@dimensiondev/assets/more-fill.svg';
+import TrashIcon from '@dimensiondev/assets/trash.svg';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -84,7 +84,7 @@ export function FireflyAccountCard() {
                                 className="flex size-5 items-center justify-center rounded-lg text-danger"
                                 onClick={() => openLogoutModal()}
                             >
-                                <LogOutIcon className="size-5 shrink-0" />
+                                <LogoutIcon className="size-5 shrink-0" />
                             </ClickableButton>
                             <MoreActionMenu
                                 className="z-10"
@@ -108,7 +108,7 @@ export function FireflyAccountCard() {
                                                     captureEditProfileClickEvent();
                                                 }}
                                             >
-                                                <EditSquareIcon width={18} height={18} />
+                                                <EditIcon width={18} height={18} />
                                                 <span className="font-bold leading-[22px] text-main">
                                                     <Trans>Edit profile</Trans>
                                                 </span>
@@ -124,7 +124,7 @@ export function FireflyAccountCard() {
                                                     deleteFireflyAccount();
                                                 }}
                                             >
-                                                <DeleteIcon width={18} height={18} className="text-danger" />
+                                                <TrashIcon width={18} height={18} className="text-danger" />
                                                 <span className="font-bold leading-[22px] text-danger">
                                                     <Trans>Delete Firefly account</Trans>
                                                 </span>

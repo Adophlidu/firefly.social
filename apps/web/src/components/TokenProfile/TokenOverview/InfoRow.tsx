@@ -1,4 +1,4 @@
-import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
+import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
@@ -24,7 +24,7 @@ export function InfoRow({ title, description, amount, asInfinite, value, extra, 
             <span className="whitespace-nowrap text-second">{title}</span>
             {description ? (
                 <Tooltip placement="top" content={description} touch>
-                    <QuestionCircleIcon className="ml-1 cursor-pointer text-second" width={14} height={14} />
+                    <QuestionIcon className="ml-1 cursor-pointer text-second" width={14} height={14} />
                 </Tooltip>
             ) : null}
             {extra ? (

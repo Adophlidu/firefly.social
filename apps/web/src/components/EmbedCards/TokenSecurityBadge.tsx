@@ -1,4 +1,5 @@
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import DangerIcon from '@dimensiondev/assets/danger.svg';
+import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { compact } from 'lodash-es';
 import { memo } from 'react';
 
@@ -25,9 +26,9 @@ export const SecurityBadge = memo<SecurityBadgeProps>(function SecurityBadge({ s
         <TokenSecurityTippy security={security} level={levels} interactive={interactive}>
             <div className="flex items-center">
                 {riskyFactors ? (
-                    <AlertCircleIcon variant="filled" color="#ff3545" width={16} height={16} className="shrink-0" />
+                    <DangerIcon width={16} height={16} className="shrink-0" />
                 ) : attentionFactors ? (
-                    <AlertCircleIcon color="#ff3545" width={16} height={16} className="shrink-0" />
+                    <WarningIcon width={16} height={16} className="shrink-0" />
                 ) : null}
             </div>
         </TokenSecurityTippy>

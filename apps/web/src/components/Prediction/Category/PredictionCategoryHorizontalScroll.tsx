@@ -1,8 +1,8 @@
 'use client';
 
+import ArrowLeftIcon from '@dimensiondev/assets/arrow-left.svg';
+import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { memo, type PropsWithChildren, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -138,7 +138,7 @@ export const PredictionCategoryHorizontalScroll = memo<Props>(function Predictio
             >
                 <span className="absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-primaryBottom to-55%" />
                 <span className="shadow-action relative flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-primaryBottom">
-                    <ChevronLeftIcon className="relative h-2 w-auto shrink-0" />
+                    <ArrowLeftIcon className="relative h-2 w-auto shrink-0" />
                 </span>
             </button>
             <button
@@ -152,7 +152,7 @@ export const PredictionCategoryHorizontalScroll = memo<Props>(function Predictio
             >
                 <span className="absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-primaryBottom to-55%" />
                 <span className="shadow-action relative flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-primaryBottom">
-                    <ChevronRightIcon className="relative h-2 w-auto shrink-0" />
+                    <ArrowRightIcon className="relative h-2 w-auto shrink-0" />
                 </span>
             </button>
             <div

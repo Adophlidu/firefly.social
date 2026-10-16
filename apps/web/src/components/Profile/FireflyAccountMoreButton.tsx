@@ -1,8 +1,8 @@
 'use client';
 
+import MoreIcon from '@dimensiondev/assets/more.svg';
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem, MenuItems } from '@headlessui/react';

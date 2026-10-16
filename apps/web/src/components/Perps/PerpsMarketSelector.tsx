@@ -2,10 +2,10 @@
 
 import '@dimensiondev/ui/Tooltip.css';
 
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
+import CloseIcon from '@dimensiondev/assets/close.svg';
+import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import {
     decodePerpsFavoriteChanged,
     IframeBridgeMethod,
@@ -348,7 +348,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                             })}
                                         >
                                             <span className="truncate">{selectedMoreCategory?.label ?? t`More`}</span>
-                                            <CaretDownIcon className="size-3 shrink-0" />
+                                            <ArrowDownIcon className="size-3 shrink-0" />
                                         </MenuButton>
                                         <MenuItems
                                             transition
@@ -574,7 +574,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     >
                                         {leverage ?? '--'}
                                     </span>
-                                    <CaretDownIcon
+                                    <ArrowDownIcon
                                         className={classNames(
                                             styles.marketArrow,
                                             'size-4 shrink-0 text-main transition-transform',

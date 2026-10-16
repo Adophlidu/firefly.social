@@ -2,8 +2,8 @@
 
 import { useRouter } from '@bprogress/next';
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
+import ScheduleIcon from '@dimensiondev/assets/schedule.svg';
 import { SORTED_SCHEDULE_POST_SOURCES } from '@dimensiondev/constants/computed';
-import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -69,7 +69,7 @@ export function ScheduleNotificationItem({ data }: ScheduleNotificationItemProps
             onClick={handleClickPost}
         >
             <div className="flex w-full items-start gap-4">
-                <CalendarIcon className="shrink-0 text-secondary" width={24} height={24} />
+                <ScheduleIcon className="shrink-0 text-secondary" width={24} height={24} />
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
                         <div className="text-medium font-bold leading-4 text-main">

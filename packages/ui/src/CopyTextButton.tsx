@@ -1,8 +1,8 @@
 'use client';
 
+import CheckIcon from '@dimensiondev/assets/check.svg';
+import CopyIcon from '@dimensiondev/assets/copy.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import type { TippyProps } from '@tippyjs/react';

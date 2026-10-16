@@ -1,15 +1,15 @@
+import DollarIcon from '@dimensiondev/assets/dollar.svg';
+import EyeIcon from '@dimensiondev/assets/eye.svg';
+import EyeSlashIcon from '@dimensiondev/assets/eye-slash.svg';
+import FollowUserIcon from '@dimensiondev/assets/follow-user.svg';
+import MoreIcon from '@dimensiondev/assets/more.svg';
+import MuteIcon from '@dimensiondev/assets/mute.svg';
+import PinnedIcon from '@dimensiondev/assets/pinned.svg';
+import TrashIcon from '@dimensiondev/assets/trash.svg';
+import UnfollowUserIcon from '@dimensiondev/assets/unfollow-user.svg';
+import UnmuteIcon from '@dimensiondev/assets/unmute.svg';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/dm';
-import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
-import { EyeIcon } from '@dimensiondev/icons/EyeIcon';
-import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
-import { PinIcon } from '@dimensiondev/icons/PinIcon';
-import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
-import { UserRemoveIcon } from '@dimensiondev/icons/UserRemoveIcon';
-import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
-import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -241,7 +241,7 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
                                 close();
                             }}
                         >
-                            <PinIcon variant="filled" width={18} height={18} />
+                            <PinnedIcon width={18} height={18} />
                             <span className="font-bold">
                                 {conversation.isPinned ? <Trans>Unpin</Trans> : <Trans>Pin</Trans>}
                             </span>
@@ -251,9 +251,9 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
                         <MenuItem>
                             <MenuButton disabled={isToggling} onClick={() => void handleFollowClick(close)}>
                                 {isFollowing ? (
-                                    <UserRemoveIcon width={18} height={18} />
+                                    <UnfollowUserIcon width={18} height={18} />
                                 ) : (
-                                    <UserAddIcon width={18} height={18} />
+                                    <FollowUserIcon width={18} height={18} />
                                 )}
                                 <span className="font-bold">
                                     {isFollowing ? (
@@ -268,11 +268,7 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
                     {isSelf ? null : (
                         <MenuItem>
                             <MenuButton disabled={isToggling} onClick={() => void handleMuteClick(close)}>
-                                {isMuted ? (
-                                    <VolumeIcon width={18} height={18} />
-                                ) : (
-                                    <VolumeOffIcon width={18} height={18} />
-                                )}
+                                {isMuted ? <UnmuteIcon width={18} height={18} /> : <MuteIcon width={18} height={18} />}
                                 <span className="font-bold">
                                     {isMuted ? (
                                         <Trans>Unmute {displayHandle}</Trans>
@@ -286,7 +282,7 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
                     {shouldShowTips ? (
                         <MenuItem>
                             <MenuButton onClick={() => void handleTipClick(close)}>
-                                <DollarCircleIcon width={18} height={18} />
+                                <DollarIcon width={18} height={18} />
                                 <span className="font-bold">
                                     <Trans>Send a tip</Trans>
                                 </span>
@@ -303,7 +299,7 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
                             {conversation.isHidden ? (
                                 <EyeIcon width={18} height={18} />
                             ) : (
-                                <EyeOffIcon width={18} height={18} />
+                                <EyeSlashIcon width={18} height={18} />
                             )}
                             <span className="font-bold">
                                 {conversation.isHidden ? (
@@ -322,7 +318,7 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
                                 close();
                             }}
                         >
-                            <DeleteIcon width={18} height={18} />
+                            <TrashIcon width={18} height={18} />
                             <span className="font-bold">
                                 <Trans>Delete conversation</Trans>
                             </span>

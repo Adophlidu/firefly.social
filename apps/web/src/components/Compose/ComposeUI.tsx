@@ -1,12 +1,12 @@
 'use client';
 
+import Close from '@dimensiondev/assets/close.svg';
+import Info from '@dimensiondev/assets/info.svg';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useKeyboardHeight } from '@dimensiondev/hooks/useKeyboardHeight';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -100,7 +100,7 @@ export const ComposeUI = memo(function ComposeUI() {
             >
                 {isFailedSchedulePost ? (
                     <div className="mb-6 flex items-center gap-1.5 rounded-[4px] bg-bg p-3">
-                        <InfoCircleIcon variant="filled" width={20} height={20} className="shrink-0 text-main" />
+                        <Info width={20} height={20} className="shrink-0 text-main" />
                         <div className="text-left text-xs leading-4 text-main">
                             <Trans>
                                 For a failed scheduled post, only the text content can be restored. Please redo the
@@ -108,7 +108,7 @@ export const ComposeUI = memo(function ComposeUI() {
                                 cross @, media uploads, and other actions.
                             </Trans>
                         </div>
-                        <CloseIcon
+                        <Close
                             width={20}
                             height={20}
                             className="shrink-0 cursor-pointer text-main"
@@ -120,7 +120,7 @@ export const ComposeUI = memo(function ComposeUI() {
                 ) : null}
                 {showMediaAlert ? (
                     <div className="mb-3 flex items-center gap-1.5 rounded bg-bg px-3 py-2 backdrop-blur-sm">
-                        <InfoCircleIcon variant="filled" width={20} height={20} className="shrink-0 text-main" />
+                        <Info width={20} height={20} className="shrink-0 text-main" />
                         <p className="min-w-0 flex-1 text-left text-xs leading-4 text-main">
                             <Trans>
                                 Note: Cloud drafts save text only. Please upload original images or video again.

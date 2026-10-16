@@ -1,11 +1,11 @@
 'use client';
 
+import CopyIcon from '@dimensiondev/assets/copy.svg';
+import EyeSlashIcon from '@dimensiondev/assets/eye-slash.svg';
+import KeySquareIcon from '@dimensiondev/assets/key-square.svg';
+import ShieldSecurityIcon from '@dimensiondev/assets/shield-security.svg';
+import Warning2Icon from '@dimensiondev/assets/warning-2.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
-import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
-import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
-import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -90,7 +90,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
                     <>
                         <div className="flex flex-col items-center gap-6">
                             <div className="flex size-[60px] items-center justify-center">
-                                <ShieldCheckIcon width={60} height={60} className="text-danger" />
+                                <ShieldSecurityIcon width={60} height={60} className="text-danger" />
                             </div>
 
                             <div className="flex w-full flex-col gap-1 px-10">
@@ -101,7 +101,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
                                 <div className="flex w-full flex-col gap-2">
                                     <div className="flex w-full items-center gap-2">
                                         <div className="flex size-6 shrink-0 items-center justify-center">
-                                            <KeyIcon width={24} height={24} className="text-danger" />
+                                            <KeySquareIcon width={24} height={24} className="text-danger" />
                                         </div>
                                         <p className="flex-1 text-left text-sm font-semibold leading-5 text-main">
                                             <Trans>Your recovery phrase is like a password, keep it secret.</Trans>
@@ -110,7 +110,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
 
                                     <div className="flex w-full items-center gap-2">
                                         <div className="flex size-6 shrink-0 items-center justify-center">
-                                            <EyeOffIcon width={24} height={24} className="text-danger" />
+                                            <EyeSlashIcon width={24} height={24} className="text-danger" />
                                         </div>
                                         <p className="flex-1 text-left text-sm font-semibold leading-5 text-main">
                                             <Trans>
@@ -122,7 +122,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
 
                                     <div className="flex w-full items-center gap-2">
                                         <div className="flex size-6 shrink-0 items-center justify-center">
-                                            <WarningTriangleIcon width={24} height={24} className="text-danger" />
+                                            <Warning2Icon width={24} height={24} className="text-danger" />
                                         </div>
                                         <p className="flex-1 text-left text-sm font-semibold leading-5 text-main">
                                             <Trans>We do not recommend ever sharing it with any app or person.</Trans>
@@ -148,7 +148,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
                     <>
                         <div className="flex items-center justify-center gap-2">
                             <div className="flex size-6 shrink-0 items-center justify-center">
-                                <WarningTriangleIcon width={24} height={24} className="text-danger" />
+                                <Warning2Icon width={24} height={24} className="text-danger" />
                             </div>
                             <p className="text-sm font-semibold leading-5 text-danger">
                                 <Trans>Keep it safe and do not share</Trans>

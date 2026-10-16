@@ -1,12 +1,4 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
-import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { StarIcon } from '@dimensiondev/icons/StarIcon';
-import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
-import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import {
     buildPerpsOrderRequest,
     type ComputeMethod,
@@ -38,6 +30,7 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
+import { ArrowLeftRight, Check, ChevronDown, Minus, Plus, PlusCircle, Star, X } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useConnectors, useWalletClient } from 'wagmi';
 
@@ -569,7 +562,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         )}
                         onClick={() => favoriteMutation.mutate(!isFavorite)}
                     >
-                        <StarIcon className="size-[30px] stroke-[1.5]" fill={isFavorite ? 'currentColor' : 'none'} />
+                        <Star className="size-[30px] stroke-[1.5]" fill={isFavorite ? 'currentColor' : 'none'} />
                     </button>
                     <div className="flex h-10 flex-col justify-center">
                         <div className="flex h-5 items-center gap-0.5">
@@ -596,7 +589,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     className="flex size-6 items-center justify-center"
                     onClick={handleClose}
                 >
-                    <CloseIcon className="size-6 stroke-[1.5]" />
+                    <X className="size-6 stroke-[1.5]" />
                 </button>
             </header>
 
@@ -687,7 +680,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         onClick={() => setShowUnitMenu((value) => !value)}
                     >
                         {sizeUnit === 'USDC' ? 'USDC' : coinDisplayName}
-                        <ChevronDownIcon className="size-3.5" />
+                        <ChevronDown className="size-3.5" />
                     </button>
                     {showUnitMenu ? (
                         <div className="absolute right-0 top-11 z-30 w-16 overflow-hidden rounded-md bg-primaryBottom py-1 shadow-[0_8px_64px_rgba(0,0,0,0.1)] dark:shadow-none">
@@ -721,7 +714,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         onClick={() => void handleOpenDeposit()}
                     >
                         {availableDisplay === undefined ? '--' : formatPerpsUsdValue(availableDisplay)}{' '}
-                        <AddCircleIcon className="size-3 text-highlight" />
+                        <PlusCircle className="size-3 text-highlight" />
                     </button>
                 </div>
 
@@ -859,9 +852,9 @@ function ControlButton({
         >
             {children}
             {icon === 'switch' ? (
-                <TransferIcon className="size-3.5 text-second" />
+                <ArrowLeftRight className="size-3.5 text-second" />
             ) : (
-                <ChevronDownIcon className="size-3.5" />
+                <ChevronDown className="size-3.5" />
             )}
         </button>
     );
@@ -952,7 +945,7 @@ function CheckboxRow({
                 )}
                 onClick={() => onChange(!checked)}
             >
-                {checked ? <CheckIcon className="size-3" /> : null}
+                {checked ? <Check className="size-3" /> : null}
             </button>
             {children}
         </label>
@@ -1013,7 +1006,7 @@ function GainField({
                 className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-xs text-main shadow-none outline-none ring-0 placeholder:text-third focus:border-0 focus:outline-none focus:ring-0"
             />
             <button type="button" className="flex items-center gap-0.5 text-xs font-medium" onClick={onToggleMethod}>
-                {method === 'usd' ? '$' : '%'} <TransferIcon className="size-3 text-second" />
+                {method === 'usd' ? '$' : '%'} <ArrowLeftRight className="size-3 text-second" />
             </button>
         </label>
     );
@@ -1147,7 +1140,7 @@ function MarginOption({
                         selected ? 'border-main bg-main text-primaryBottom' : 'border-main',
                     )}
                 >
-                    {selected ? <CheckIcon className="size-3.5" /> : null}
+                    {selected ? <Check className="size-3.5" /> : null}
                 </span>
                 {title}
             </span>
@@ -1189,11 +1182,11 @@ function LeverageContent({
             </h2>
             <div className="flex items-center justify-between">
                 <LeverageStepButton onClick={() => setValue((currentValue) => clamp(currentValue - 1))}>
-                    <SubtractIcon className="size-6" />
+                    <Minus className="size-6" />
                 </LeverageStepButton>
                 <strong className="text-[32px] font-semibold leading-10">{value}x</strong>
                 <LeverageStepButton onClick={() => setValue((currentValue) => clamp(currentValue + 1))}>
-                    <AddIcon className="size-6" />
+                    <Plus className="size-6" />
                 </LeverageStepButton>
             </div>
             <LeverageSlider value={value} min={1} max={max} onChange={(next) => setValue(clamp(next))} />

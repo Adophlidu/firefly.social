@@ -1,6 +1,6 @@
 'use client';
 
-import { GifIcon } from '@dimensiondev/icons/GifIcon';
+import GifIcon from '@dimensiondev/assets/gif.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';

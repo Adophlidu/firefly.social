@@ -1,9 +1,9 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import SearchIcon from '@dimensiondev/assets/search.svg';
 import { ExploreType, PageRoute, SearchType } from '@dimensiondev/enums';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
-import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Section } from '@dimensiondev/ui/Section';

@@ -1,9 +1,7 @@
 'use client';
 
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
-import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { CheckCircleIcon, EllipsisHorizontalCircleIcon, XCircleIcon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -19,8 +17,8 @@ function PendingIcon() {
 
 function statusIcon(status: TodoItemStatus): ReactNode {
     if (status === 'completed') return <CheckCircleIcon className="size-4" />;
-    if (status === 'in_progress') return <MoreCircleIcon className="size-4" />;
-    if (status === 'cancelled') return <CloseCircleIcon className="size-4" />;
+    if (status === 'in_progress') return <EllipsisHorizontalCircleIcon className="size-4" />;
+    if (status === 'cancelled') return <XCircleIcon className="size-4" />;
     return <PendingIcon />;
 }
 

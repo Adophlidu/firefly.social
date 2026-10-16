@@ -1,5 +1,4 @@
 import { envs } from '@dimensiondev/envs/wallet';
-import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { Connection } from '@reown/appkit/react';
@@ -9,6 +8,7 @@ import {
     ConnectorController as CoreConnectorController,
 } from '@reown/appkit-controllers';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
+import { Loader2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { mainnet } from 'viem/chains';
 
@@ -116,7 +116,7 @@ const WalletOptionRow = memo(function WalletOptionRow({
                 </span>
             </span>
             {pending ? (
-                <LoaderIcon className="size-4 shrink-0 animate-spin text-ui-v2-text-tertiary" />
+                <Loader2 className="size-4 shrink-0 animate-spin text-ui-v2-text-tertiary" />
             ) : installed ? (
                 <span className="bg-ui-v2-text-success/16 shrink-0 rounded-full px-2 py-1 text-[13px] font-medium leading-4 text-ui-v2-text-success">
                     <Trans>Installed</Trans>

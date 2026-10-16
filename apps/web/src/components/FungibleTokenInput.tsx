@@ -1,7 +1,7 @@
 'use client';
 
+import ArrowDown from '@dimensiondev/assets/arrow-down.svg';
 import { NetworkType } from '@dimensiondev/enums';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { rpSupportedChains } from '@dimensiondev/web3/chains/redPacket';
@@ -146,7 +146,7 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(function Fungibl
                     <div className="flex cursor-pointer items-center gap-x-3" onClick={handleTokenChange}>
                         <TokenIcon key={token.id} chainId={token.chainId} name={token.name} icon={token.logoURL} />
                         <span className="text-sm font-bold leading-[18px]">{token.symbol}</span>
-                        <CaretDownIcon width={24} height={24} />
+                        <ArrowDown width={24} height={24} />
                     </div>
                 ) : null}
             </div>

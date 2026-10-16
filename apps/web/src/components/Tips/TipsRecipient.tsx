@@ -2,9 +2,9 @@
 
 import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { motion } from 'framer-motion';

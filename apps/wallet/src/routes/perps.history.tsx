@@ -1,7 +1,3 @@
-import { ArrowDownCircleIcon } from '@dimensiondev/icons/ArrowDownCircleIcon';
-import { ArrowUpCircleIcon } from '@dimensiondev/icons/ArrowUpCircleIcon';
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import type { PerpsClient } from '@dimensiondev/perps-core';
 import {
     formatPerpsPnl,
@@ -22,6 +18,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
 import { memo, useEffect, useMemo, useState } from 'react';
 
+import AccountDepositIcon from '#/assets/perps-history/deposit.svg';
+import AccountWithdrawIcon from '#/assets/perps-history/withdraw.svg';
+import BackIcon from '#/assets/perps-profile/back.svg';
+import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { formatTradingDate } from '#/components/Perps/formatPerpsHistoryTime.js';
 import { getPerpsClosedPnl } from '#/components/Perps/formatPerpsPresentation.js';
@@ -85,7 +85,7 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                         onClick={() => void openPerpsMarketOnWeb(fill.coin)}
                     >
                         <span className="truncate">{coinDisplayName}USDC</span>
-                        <ChevronRightIcon className="size-3 shrink-0" />
+                        <CoinArrowIcon className="size-3 shrink-0" />
                     </button>
                     <p className="text-xs leading-[14px] text-[#767676]">
                         <FillDirectionLabel direction={fill.dir} />
@@ -130,13 +130,11 @@ const AccountActivityCard = memo(function AccountActivityCard({
     locale: string;
 }) {
     const { amount, isWithdrawal } = ledgerPresentation(update, owner);
-    const ActivityIcon = isWithdrawal ? ArrowUpCircleIcon : ArrowDownCircleIcon;
+    const ActivityIcon = isWithdrawal ? AccountWithdrawIcon : AccountDepositIcon;
 
     return (
         <article className="flex items-center gap-2 rounded-xl border border-[#f5f5f5] bg-white p-3 text-lightTextMain dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50">
-            <span className="flex size-10 shrink-0 items-center justify-center">
-                <ActivityIcon className="size-6" />
-            </span>
+            <ActivityIcon className="size-10 shrink-0" />
             <div className="min-w-0 flex-1">
                 <h2 className="truncate text-sm font-semibold leading-5">
                     {isWithdrawal ? <Trans>Withdraw</Trans> : <Trans>Add Funds</Trans>}
@@ -197,7 +195,7 @@ function PerpsHistory() {
 
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-pageBg text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
-            <NavigationBar className="shrink-0 leading-6" backIcon={<ChevronLeftIcon className="size-6" />}>
+            <NavigationBar className="shrink-0 leading-6" backIcon={<BackIcon className="size-6" />}>
                 <Trans>History</Trans>
             </NavigationBar>
 

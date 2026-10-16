@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 const { pathname } = vi.hoisted(() => ({ pathname: { value: '/' } }));
 
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('@dimensiondev/assets/search.svg', () => ({ default: () => createElement('svg') }));
 vi.mock('@dimensiondev/hooks/useOnClickOutside', () => ({ useOnClickOutside: vi.fn() }));
 vi.mock('@dimensiondev/ui/BackButton', () => ({ BackButton: () => createElement('button') }));
 vi.mock('@dimensiondev/ui/SearchInput', () => ({

@@ -1,8 +1,7 @@
 import FireflyIcon from '@dimensiondev/assets/firefly-monochrome.svg';
+import WalletIcon from '@dimensiondev/assets/wallet.fill.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -10,6 +9,7 @@ import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
+import { ExternalLink } from 'lucide-react';
 import { memo, useEffect, useMemo } from 'react';
 import { mainnet } from 'viem/chains';
 
@@ -150,7 +150,7 @@ function SelectWalletRowButton({
                     </>
                 ) : (
                     <span className="flex size-10 items-center justify-center rounded-full bg-ui-v2-action-primary text-white">
-                        <WalletIcon variant="filled" width={24} height={24} />
+                        <WalletIcon width={24} height={24} />
                     </span>
                 )}
             </span>
@@ -193,7 +193,7 @@ function SelectWalletRowButton({
                     className="shrink-0 text-ui-v2-text-primary"
                     onClick={(event) => event.stopPropagation()}
                 >
-                    <ExternalLinkIcon width={16} height={16} aria-hidden />
+                    <ExternalLink size={16} strokeWidth={1.25} aria-hidden />
                 </a>
             ) : null}
         </div>

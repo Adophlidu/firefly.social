@@ -1,6 +1,6 @@
 'use client';
 
-import { CommentIcon } from '@dimensiondev/icons/CommentIcon';
+import ReplyIcon from '@dimensiondev/assets/reply.svg';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -69,7 +69,7 @@ export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu(
                         content={count > 0 ? <Trans>{humanize(count)} Comments</Trans> : <Trans>Comment</Trans>}
                     >
                         <span className="inline-flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2] hover:text-link">
-                            <CommentIcon width={16} height={16} />
+                            <ReplyIcon width={16} height={16} />
                         </span>
                     </Tooltip>
                 </HeadlessMenuButton>
@@ -85,7 +85,7 @@ export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu(
                                 commentOnX(false);
                             }}
                         >
-                            <CommentIcon width={18} height={18} />
+                            <ReplyIcon width={18} height={18} />
                             <span className="font-bold leading-[22px] text-main">
                                 <Trans>Comment on X once</Trans>
                             </span>
@@ -102,7 +102,7 @@ export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu(
                                 commentOnX(true);
                             }}
                         >
-                            <CommentIcon width={18} height={18} />
+                            <ReplyIcon width={18} height={18} />
                             <span className="font-bold leading-[22px] text-main">
                                 <Trans>Comment on X always</Trans>
                             </span>

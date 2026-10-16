@@ -1,7 +1,7 @@
 'use client';
 
+import ComeBackIcon from '@dimensiondev/assets/comeback.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { useState } from 'react';
 
@@ -31,12 +31,7 @@ export function Title({ channel }: TitleProps) {
     return (
         <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom pl-4 pr-3">
             <h1 className="flex min-w-0 items-center gap-7">
-                <ArrowLeftIcon
-                    width={24}
-                    height={24}
-                    className="shrink-0 cursor-pointer text-lightMain"
-                    onClick={comeback}
-                />
+                <ComeBackIcon className="shrink-0 cursor-pointer text-lightMain" onClick={comeback} />
                 <span className="min-w-0 truncate text-xl font-black text-lightMain">
                     {resolveChannelName(channel) || '-'}
                 </span>

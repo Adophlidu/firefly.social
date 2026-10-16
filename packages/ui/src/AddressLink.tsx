@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType, MouseEvent, ReactNode } from 'react';
@@ -28,7 +28,7 @@ export function AddressLink({ addressLink, size = 16, LinkComponent }: AddressLi
                 rel="noopener noreferrer"
                 onClick={(event) => event.stopPropagation()}
             >
-                <ExternalLinkIcon width={size} height={size} />
+                <LinkIcon width={size} height={size} />
             </LinkComponent>
         </Tooltip>
     );

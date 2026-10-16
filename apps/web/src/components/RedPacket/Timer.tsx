@@ -1,7 +1,7 @@
 'use client';
 
+import HourGlassIcon from '@dimensiondev/assets/hourglass.svg';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
-import { HourglassIcon } from '@dimensiondev/icons/HourglassIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -34,7 +34,7 @@ export function Timer({ endTime, className, icon }: TimerProps) {
                 className,
             )}
         >
-            {icon || <HourglassIcon width={12} height={12} />}
+            {icon || <HourGlassIcon width={12} height={12} />}
             <span className="flex-1 text-xs leading-4">
                 <Trans>
                     {timeLeft.hours}h: {timeLeft.minutes}m: {timeLeft.seconds}s

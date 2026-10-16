@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import LinkIcon from '@dimensiondev/assets/link.svg';
 import type { ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -20,7 +20,7 @@ export function DocumentCard({ title, href, icon }: DocumentCardProps) {
             <div className="inline-flex shrink grow basis-0 flex-col items-start justify-center gap-1">
                 <div className="text-medium font-bold leading-[18px] text-main">{title}</div>
             </div>
-            <ExternalLinkIcon width={20} height={20} />
+            <LinkIcon width={20} height={20} />
         </Link>
     );
 }

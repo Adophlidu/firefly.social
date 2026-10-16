@@ -1,11 +1,5 @@
 'use client';
 
-import { MaximizeIcon } from '@dimensiondev/icons/MaximizeIcon';
-import { PauseIcon } from '@dimensiondev/icons/PauseIcon';
-import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
-import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
-import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -460,7 +454,14 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/90 p-8 text-center backdrop-blur-xl">
                     <div className="max-w-xs">
                         <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-red-500/20">
-                            <WarningTriangleIcon className="size-8 text-red-500" />
+                            <svg className="size-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                                />
+                            </svg>
                         </div>
                         <p className="mb-2 text-lg font-semibold text-white">
                             <Trans>Streaming Error</Trans>
@@ -543,9 +544,13 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     className="text-white transition-colors hover:scale-110 hover:text-blue-400 active:scale-95"
                                 >
                                     {isPlaying ? (
-                                        <PauseIcon variant="filled" className="size-8" />
+                                        <svg className="size-8" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                                        </svg>
                                     ) : (
-                                        <PlayIcon variant="filled" className="size-8" />
+                                        <svg className="size-8" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
                                     )}
                                 </button>
 
@@ -558,11 +563,17 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         className="p-1 text-white transition-colors hover:text-blue-400"
                                     >
                                         {isMuted || volume === 0 ? (
-                                            <VolumeOffIcon className="size-6" />
+                                            <svg className="size-6" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+                                            </svg>
                                         ) : volume < 0.5 ? (
-                                            <VolumeIcon className="size-6" />
+                                            <svg className="size-6" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M7 9v6h4l5 5V4l-5 5H7zm11.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.26 2.5-4.02z" />
+                                            </svg>
                                         ) : (
-                                            <VolumeIcon className="size-6" />
+                                            <svg className="size-6" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M3 9v6h4l5 5V4L12 9H7zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                                            </svg>
                                         )}
                                     </button>
                                     <input
@@ -599,7 +610,14 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     }}
                                     className="p-1 text-white transition-colors hover:scale-110 hover:text-blue-400"
                                 >
-                                    <MaximizeIcon className="size-6" />
+                                    <svg className="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth="2"
+                                            d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"
+                                        />
+                                    </svg>
                                 </button>
                             </div>
                         </div>
@@ -614,9 +632,13 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                             className="text-white transition-colors hover:scale-110 hover:text-blue-400 active:scale-95"
                         >
                             {isPlaying ? (
-                                <PauseIcon variant="filled" className="size-8" />
+                                <svg className="size-8" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                                </svg>
                             ) : (
-                                <PlayIcon variant="filled" className="size-8" />
+                                <svg className="size-8" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
                             )}
                         </button>
                         <span className="rounded border border-white/10 bg-white/20 px-1 py-0.5 text-[10px] font-bold uppercase leading-4 tracking-widest text-white">

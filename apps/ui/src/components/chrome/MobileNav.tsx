@@ -1,8 +1,7 @@
 'use client';
 
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { memo, useState } from 'react';
 
 import type { CatalogNavCategory } from '#/catalog/types.js';
@@ -24,7 +23,7 @@ export const MobileNav = memo(function MobileNav({ catalogNav }: { catalogNav: r
                 aria-label="Open catalog menu"
                 className="rounded-lg border border-secondaryLine p-1.5 text-second hover:border-fireflyBrand hover:text-main md:hidden"
             >
-                <MenuIcon className="size-5" aria-hidden />
+                <Bars3Icon className="size-5" aria-hidden />
             </button>
             <Dialog open={open} onClose={setOpen} className="relative z-50 md:hidden">
                 <DialogBackdrop className="fixed inset-0 bg-black/30 duration-150 data-[closed]:opacity-0" />
@@ -38,7 +37,7 @@ export const MobileNav = memo(function MobileNav({ catalogNav }: { catalogNav: r
                                 aria-label="Close catalog menu"
                                 className="rounded-lg p-1 text-second hover:text-main"
                             >
-                                <CloseIcon className="size-5" aria-hidden />
+                                <XMarkIcon className="size-5" aria-hidden />
                             </button>
                         </div>
                         <Sidebar catalogNav={catalogNav} className="min-h-0 flex-1" onNavigate={() => setOpen(false)} />

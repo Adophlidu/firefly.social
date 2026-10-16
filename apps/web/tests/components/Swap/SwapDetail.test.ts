@@ -19,6 +19,14 @@ const { notFound, state, useQuery } = vi.hoisted(() => ({
     useQuery: vi.fn(),
 }));
 
+vi.mock('@dimensiondev/assets/arrow-swap-horizontal.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/bought.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/exchange.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/export.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/more-circle.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/sold.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/swap.svg', () => ({ default: () => null }));
+
 vi.mock('@dimensiondev/ui/EnsName', () => ({
     EnsName: ({ ens }: { ens: string }) => createElement('span', null, ens),
 }));

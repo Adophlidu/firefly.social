@@ -1,6 +1,6 @@
 'use client';
 
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import CloseIcon from '@dimensiondev/assets/close.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, type ReactNode } from 'react';
 

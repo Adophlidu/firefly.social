@@ -1,10 +1,10 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
-import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
+import { ChatBubbleOvalLeftIcon as ChatBubbleOvalLeftSolidIcon } from '@heroicons/react/24/solid';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
@@ -32,7 +32,9 @@ export const ChatMenu = memo<ChatMenuProps>(function ChatMenu({ isSelected, coll
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Chat</Trans>}
-            icon={<MenuIcon name="chat" SelectedIcon={ChatIcon} isSelected={isSelected} size={size} />}
+            icon={
+                <MenuIcon name="chat" SelectedIcon={ChatBubbleOvalLeftSolidIcon} isSelected={isSelected} size={size} />
+            }
             LinkComponent={Link}
             onClick={(event) => {
                 if (!isRoutePathname(stripLocalePathname(pathname), PageRoute.Chat, true)) return;

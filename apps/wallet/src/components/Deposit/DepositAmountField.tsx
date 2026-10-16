@@ -1,4 +1,4 @@
-import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
+import BetSwitchIcon from '@dimensiondev/assets/bet-exchange.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { ChangeEvent, FocusEvent, RefObject } from 'react';
@@ -73,7 +73,7 @@ export function DepositAmountField({
                         }
                     />
                     <span className="text-xs leading-[14px] text-second">{toggle.secondaryText}</span>
-                    <TransferVerticalIcon width={14} height={14} />
+                    <BetSwitchIcon width={14} height={14} />
                 </ClickableButton>
             ) : null}
         </label>

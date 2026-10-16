@@ -1,6 +1,6 @@
 import ColorfulLensIcon from '@dimensiondev/assets/lens-circle-small.svg';
+import SwitchAvatar from '@dimensiondev/assets/switch-avatar.svg';
 import { Source } from '@dimensiondev/enums';
-import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
@@ -19,7 +19,7 @@ export function SocialAvatarSelector({ profiles, onSelect }: SocialAvatarSelecto
             {({ close }) => (
                 <>
                     <PopoverButton className="absolute bottom-0.5 right-1.5 size-7 rounded-full border-2 border-white bg-[#5E69FF]">
-                        <TransferIcon width={24} height={24} />
+                        <SwitchAvatar width={24} height={24} />
                     </PopoverButton>
                     <Transition
                         as={Fragment}

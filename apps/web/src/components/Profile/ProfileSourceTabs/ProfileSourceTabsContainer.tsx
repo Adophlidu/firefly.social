@@ -1,6 +1,6 @@
+import ArrowLeftIcon from '@dimensiondev/assets/arrow-left.svg';
+import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { type PropsWithChildren, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -53,7 +53,7 @@ export function ProfileSourceTabsContainer({ children }: PropsWithChildren) {
             >
                 <span className="absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-primaryBottom to-55%" />
                 <span className="shadow-action relative flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-primaryBottom">
-                    <ChevronLeftIcon className="relative h-2 w-auto shrink-0" />
+                    <ArrowLeftIcon className="relative h-2 w-auto shrink-0" />
                 </span>
             </button>
             <button
@@ -67,7 +67,7 @@ export function ProfileSourceTabsContainer({ children }: PropsWithChildren) {
             >
                 <span className="absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-primaryBottom to-55%" />
                 <span className="shadow-action relative flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-primaryBottom">
-                    <ChevronRightIcon className="relative h-2 w-auto shrink-0" />
+                    <ArrowRightIcon className="relative h-2 w-auto shrink-0" />
                 </span>
             </button>
             <div

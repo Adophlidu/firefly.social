@@ -1,6 +1,6 @@
 'use client';
 
-import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import TimeIcon from '@dimensiondev/assets/time.svg';
 import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -57,7 +57,7 @@ export function PredictionEventOverview() {
                         </span>
                     ) : null}
                     <div className="flex items-center gap-1 text-second">
-                        <ClockIcon width={12} height={12} />
+                        <TimeIcon width={12} height={12} />
                         {isCrypto && detail.startTime && detail.endDate ? (
                             <PredictionEventTimeRange startTime={detail.startTime} endDate={detail.endDate} />
                         ) : detail.endTime ? (

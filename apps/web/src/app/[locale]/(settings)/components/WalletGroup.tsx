@@ -1,7 +1,7 @@
 'use client';
 
+import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { WalletSource } from '@dimensiondev/enums';
-import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { AnimatePresence } from 'framer-motion';
 import { memo, type ReactNode } from 'react';
@@ -30,11 +30,7 @@ export const WalletGroup = memo<WalletGroupProps>(function WalletGroup({
                 {title}
                 {tooltip ? (
                     <Tooltip placement="top" content={<div className="md:!max-w-[290px]">{tooltip}</div>}>
-                        <QuestionCircleIcon
-                            className="ml-1 inline-block cursor-pointer text-second"
-                            width={18}
-                            height={18}
-                        />
+                        <QuestionIcon className="ml-1 inline-block cursor-pointer text-second" width={18} height={18} />
                     </Tooltip>
                 ) : null}
             </p>

@@ -36,12 +36,12 @@ describe('ChatMenu', () => {
         expect(icons[0]?.getAttribute('fill')).toBe('none');
     });
 
-    test('renders only the filled icon when Chat is selected', () => {
+    test('renders only the solid icon when Chat is selected', () => {
         const { container } = render(createElement(ChatMenu, { isSelected: true, collapsed: false }));
         const icons = container.querySelectorAll('svg');
 
         expect(icons).toHaveLength(1);
         expect(icons[0]?.getAttribute('class')).toBeNull();
-        expect(icons[0]?.querySelector('path')?.getAttribute('fill')).toBe('currentColor');
+        expect(icons[0]?.getAttribute('fill')).toBe('currentColor');
     });
 });

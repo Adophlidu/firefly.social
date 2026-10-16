@@ -1,5 +1,5 @@
+import LinkOut from '@dimensiondev/assets/link.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
@@ -60,7 +60,7 @@ export const RedPacketAccountItem = memo(function RedPacketAccountItem({
                     href={profileLink ?? addressLink ?? ''}
                     target="_blank"
                 >
-                    <ExternalLinkIcon className="size-4 text-second" />
+                    <LinkOut className="size-4 text-second" />
                 </Link>
             ) : null}
         </div>

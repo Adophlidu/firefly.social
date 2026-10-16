@@ -1,10 +1,10 @@
-import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { groupAndSortByDate } from '@dimensiondev/utils/groupAndSortByDate';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
+import { FileTextIcon } from 'lucide-react';
 import { Fragment, type KeyboardEvent } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
@@ -201,7 +201,7 @@ function TransactionHistoryTokenItem({ presentation }: { presentation: Transacti
         return (
             <span className="relative" style={{ width: 30, height: 30 }}>
                 <span className="flex size-[30px] items-center justify-center rounded-full bg-main text-primaryBottom">
-                    <DocumentTextIcon width={16} height={16} />
+                    <FileTextIcon size={16} />
                 </span>
                 {!isSolana && chainId ? (
                     <span className="absolute -bottom-px right-[-6px] overflow-hidden rounded-full bg-white p-px">

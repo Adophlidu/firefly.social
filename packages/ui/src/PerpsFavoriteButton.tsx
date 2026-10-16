@@ -1,4 +1,5 @@
-import { StarIcon } from '@dimensiondev/icons/StarIcon';
+import StarFilledIcon from '@dimensiondev/assets/star-filled.svg';
+import StarOutlineIcon from '@dimensiondev/assets/star-outline.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { type ButtonHTMLAttributes, memo } from 'react';
 
@@ -20,7 +21,7 @@ export const PerpsFavoriteButton = memo(function PerpsFavoriteButton({ favorite,
             )}
             {...rest}
         >
-            {favorite ? <StarIcon variant="filled" className="size-full" /> : <StarIcon className="size-full" />}
+            {favorite ? <StarFilledIcon className="size-full" /> : <StarOutlineIcon className="size-full" />}
         </button>
     );
 });

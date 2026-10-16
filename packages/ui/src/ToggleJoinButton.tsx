@@ -1,9 +1,9 @@
 'use client';
 
+import FollowIcon from '@dimensiondev/assets/follow-bold.svg';
+import FollowedIcon from '@dimensiondev/assets/followed.svg';
 import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
-import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
-import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -48,9 +48,9 @@ export const ToggleJoinButton = memo<ToggleJoinButtonProps>(function ToggleJoinB
         <Trans>Pending</Trans>
     ) : variant === 'icon' ? (
         joined ? (
-            <UserCheckIcon className="size-4 shrink-0" />
+            <FollowedIcon className="size-4 shrink-0" />
         ) : (
-            <UserAddIcon className="size-4 shrink-0" />
+            <FollowIcon className="size-4 shrink-0" />
         )
     ) : (
         <JoinLabel source={source} joined={joined} hovered={hovered} />

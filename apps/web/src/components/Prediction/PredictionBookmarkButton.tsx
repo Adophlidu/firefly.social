@@ -1,7 +1,8 @@
 'use client';
 
+import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
+import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { FireflyPlatform } from '@dimensiondev/enums';
-import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -86,7 +87,7 @@ export const PredictionBookmarkButton = memo<Props>(function PredictionBookmarkB
                 onlyLoading
             >
                 {bookmarked ? (
-                    <BookmarkIcon variant="filled" width={20} height={20} className="text-warn" />
+                    <BookmarkActiveIcon width={20} height={20} className="text-warn" />
                 ) : (
                     <BookmarkIcon width={20} height={20} />
                 )}

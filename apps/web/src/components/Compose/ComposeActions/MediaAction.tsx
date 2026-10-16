@@ -1,8 +1,8 @@
 'use client';
 
+import GalleryIcon from '@dimensiondev/assets/gallery.svg';
 import { FileMimeType } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -39,7 +39,7 @@ export const MediaAction = memo(function MediaAction() {
 
     const buttonContent = (
         <Tooltip content={<Trans>Media</Trans>} placement="top" disabled={mediaDisabled}>
-            <ImageIcon
+            <GalleryIcon
                 className={classNames('text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
                 width={24}
                 height={24}

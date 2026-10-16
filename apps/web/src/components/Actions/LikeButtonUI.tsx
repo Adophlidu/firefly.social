@@ -1,7 +1,7 @@
 'use client';
 
+import LikeIcon from '@dimensiondev/assets/like.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -108,7 +108,7 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
                         transition={{ duration: 0.4 }}
                         className="inline-flex size-7 items-center justify-center rounded-full group-hover:bg-danger/20"
                     >
-                        <HeartIcon fill={isLiked ? 'currentColor' : 'none'} width={size} height={size} />
+                        <LikeIcon fill={isLiked ? 'currentColor' : 'none'} width={size} height={size} />
                     </motion.div>
                     {likeCount > 0 ? <span className="-ml-1 text-xs font-bold">{nFormatter(likeCount)}</span> : null}
                 </>
@@ -134,7 +134,7 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
                         transition={{ duration: 0.6, ease: 'easeOut' }}
                         className="pointer-events-none absolute text-danger"
                     >
-                        <HeartIcon fill="currentColor" width={size / 1.5} height={size / 1.5} />
+                        <LikeIcon fill="currentColor" width={size / 1.5} height={size / 1.5} />
                     </motion.div>
                 ))}
             </AnimatePresence>

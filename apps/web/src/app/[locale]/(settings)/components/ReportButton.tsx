@@ -1,7 +1,7 @@
 'use client';
 
+import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 
@@ -35,7 +35,7 @@ export function ReportButton({ connection }: ReportButtonProps) {
             loading={loading}
             className="size-5 shrink-0 cursor-pointer disabled:cursor-wait"
         >
-            <UnlinkIcon width={20} height={20} />
+            <DisconnectIcon width={20} height={20} />
         </ClickableButton>
     );
 }

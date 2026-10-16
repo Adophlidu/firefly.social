@@ -1,12 +1,12 @@
 'use client';
 
+import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { ORB_REPLY_COUNTDOWN, SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
-import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';

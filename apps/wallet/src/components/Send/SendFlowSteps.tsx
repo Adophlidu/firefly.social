@@ -1,9 +1,6 @@
-import { DollarIcon } from '@dimensiondev/icons/DollarIcon';
-import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
-import { TargetIcon } from '@dimensiondev/icons/TargetIcon';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
+import { DollarSign, Globe, Target, Wallet } from 'lucide-react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
@@ -42,7 +39,7 @@ export function buildSendFlowSteps({
             content: token ? (
                 <TokenIcon size={20} disableBadge icon={token.logoUrl} symbol={token.symbol} name={token.name} />
             ) : null,
-            icon: <TargetIcon width={16} height={16} aria-hidden />,
+            icon: <Target size={16} strokeWidth={1.5} aria-hidden />,
         },
         {
             key: 'network',
@@ -52,20 +49,20 @@ export function buildSendFlowSteps({
                     <ChainIcon chainId={chainId} size={16} />
                 </span>
             ) : null,
-            icon: <GlobeIcon width={16} height={16} aria-hidden />,
+            icon: <Globe size={16} strokeWidth={1.5} aria-hidden />,
         },
         {
             key: 'recipient',
-            // The node keeps the WalletIcon glyph (Figma 2882:25615); the picked
+            // The node keeps the Wallet glyph (Figma 2882:25615); the picked
             // address becomes the truncated label under it.
             label: recipientAddress ? formatTokenAddress(recipientAddress) : <Trans>Recipient</Trans>,
-            icon: <WalletIcon width={16} height={16} aria-hidden />,
+            icon: <Wallet size={16} strokeWidth={1.5} aria-hidden />,
         },
         {
             key: 'amount',
             label: <Trans>Amount</Trans>,
             content: null,
-            icon: <DollarIcon width={16} height={16} aria-hidden />,
+            icon: <DollarSign size={16} strokeWidth={1.5} aria-hidden />,
         },
     ];
 }

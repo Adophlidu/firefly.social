@@ -1,6 +1,7 @@
 'use client';
 
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import DangerIcon from '@dimensiondev/assets/danger.svg';
+import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { Plural } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -23,7 +24,7 @@ export const TokenSecurityBar = memo<TokenCardProps>(function TokenSecurityBar({
             {riskyFactors ? (
                 <TokenSecurityTippy security={security} level={SecurityMessageLevel.High}>
                     <div className="flex flex-row items-center gap-1 rounded bg-[#FF35451A] px-2 py-1">
-                        <AlertCircleIcon variant="filled" color="#ff3545" width={16} height={16} className="shrink-0" />
+                        <DangerIcon width={16} height={16} className="shrink-0" />
                         <span className="text-[12px] text-[#FF3545]">
                             <Plural value={riskyFactors} one="# Risky item" other="# Risky items" />
                         </span>
@@ -33,7 +34,7 @@ export const TokenSecurityBar = memo<TokenCardProps>(function TokenSecurityBar({
             {attentionFactors ? (
                 <TokenSecurityTippy security={security} level={SecurityMessageLevel.Medium}>
                     <div className="flex cursor-pointer flex-row items-center gap-1 rounded bg-[#FFB1001A] px-2 py-1">
-                        <AlertCircleIcon color="#ff3545" width={16} height={16} className="shrink-0" />
+                        <WarningIcon width={16} height={16} className="shrink-0" />
                         <span className="text-[12px] text-[#FFB100]">
                             <Plural value={attentionFactors} one="# Attention item" other="# Attention items" />
                         </span>

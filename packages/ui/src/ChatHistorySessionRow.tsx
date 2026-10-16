@@ -1,14 +1,14 @@
 'use client';
 
+import PinnedIcon from '@dimensiondev/assets/pinned.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
-import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
+import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -169,7 +169,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                                     onPin(session.sessionId, !session.isPinned);
                                 }}
                             >
-                                <PinIcon variant="filled" width={16} height={16} className="text-second" />
+                                <PinnedIcon width={16} height={16} className="text-second" />
                             </button>
                         </Tooltip>
                         <button
@@ -188,7 +188,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                                 setMenuOpen((current) => !current);
                             }}
                         >
-                            <MoreIcon width={20} height={20} className="text-second" />
+                            <EllipsisHorizontalIcon width={20} height={20} className="text-second" />
                         </button>
                     </div>
                 </div>

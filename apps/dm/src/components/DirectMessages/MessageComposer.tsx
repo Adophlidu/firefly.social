@@ -1,8 +1,8 @@
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
-import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
-import { GifIcon } from '@dimensiondev/icons/GifIcon';
-import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
-import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
+import AddIcon from '@dimensiondev/assets/add-small.svg';
+import ArrowUpIcon from '@dimensiondev/assets/arrow-up-send.svg';
+import GalleryIcon from '@dimensiondev/assets/gallery.svg';
+import GifIcon from '@dimensiondev/assets/gif.svg';
+import PlayIcon from '@dimensiondev/assets/play.svg';
 import type { DmAttachmentDraft } from '@dimensiondev/orb-chat';
 import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS, MAX_CHAT_MESSAGE_LENGTH } from '@dimensiondev/orb-chat';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -289,7 +289,7 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                                     />
                                     <span className="pointer-events-none absolute inset-0 grid place-items-center bg-black/10 text-white">
                                         <span className="grid size-7 place-items-center rounded-full bg-black/55">
-                                            <PlayIcon variant="filled" width={12} height={12} />
+                                            <PlayIcon width={12} height={12} />
                                         </span>
                                     </span>
                                 </>
@@ -347,7 +347,7 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                                             mediaInputRef.current?.click();
                                         }}
                                     >
-                                        <ImageIcon width={18} height={18} />
+                                        <GalleryIcon width={18} height={18} />
                                         <span className="font-bold">
                                             <Trans>Photo Library</Trans>
                                         </span>

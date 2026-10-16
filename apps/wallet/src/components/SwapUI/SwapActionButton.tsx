@@ -1,4 +1,4 @@
-import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
+import SwapLoadingIcon from '@dimensiondev/assets/swap-loading.svg';
 import { isGreaterThan, isLessThan, minus } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
@@ -114,7 +114,7 @@ export const SwapActionButton = memo(function SwapActionButton({
             return {
                 label: (
                     <span className="flex items-center justify-center gap-2">
-                        <LoaderIcon className="size-5 animate-spin" />
+                        <SwapLoadingIcon className="size-5 animate-spin" />
                         {actionLabel}
                     </span>
                 ),

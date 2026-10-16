@@ -1,6 +1,6 @@
 import EvmDashIcon from '@dimensiondev/assets/evm-dash.svg';
+import WalletIcon from '@dimensiondev/assets/wallet-icon.svg';
 import { NetworkType } from '@dimensiondev/enums';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { solana } from '@dimensiondev/web3/chains/sol';
@@ -40,7 +40,7 @@ export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvat
                         className="size-full rounded-full object-cover"
                     />
                 ) : (
-                    <WalletIcon variant="filled" width={24} height={24} />
+                    <WalletIcon width={24} height={24} />
                 )}
             </div>
             <div

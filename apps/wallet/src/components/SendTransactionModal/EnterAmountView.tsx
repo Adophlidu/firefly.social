@@ -1,9 +1,8 @@
 import { web3 } from '@coral-xyz/anchor';
+import BetSwitchIcon from '@dimensiondev/assets/bet-exchange.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
-import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
@@ -23,6 +22,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HistoryState, Navigate, useNavigate, useRouter } from '@tanstack/react-router';
+import { RefreshCcw } from 'lucide-react';
 import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { type Address, formatEther } from 'viem';
@@ -479,7 +479,7 @@ function AmountForm() {
                                 className="flex size-8 items-center justify-center rounded-full text-ui-v2-text-secondary duration-75 active:scale-95"
                                 onClick={toggleDenomination}
                             >
-                                <TransferVerticalIcon width={16} height={16} />
+                                <BetSwitchIcon width={16} height={16} />
                             </ClickableButton>
                         ) : null}
                     </div>
@@ -530,7 +530,7 @@ function AmountForm() {
                                 type="button"
                             >
                                 -
-                                <RefreshIcon width={14} height={14} />
+                                <RefreshCcw size={14} />
                             </ClickableButton>
                         ) : (
                             '-'

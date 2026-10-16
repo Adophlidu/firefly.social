@@ -1,9 +1,11 @@
-import { FaceFrownIcon } from '@dimensiondev/icons/FaceFrownIcon';
-import { FaceSmileIcon } from '@dimensiondev/icons/FaceSmileIcon';
-import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { ThumbUpIcon } from '@dimensiondev/icons/ThumbUpIcon';
-import { TrendingUpIcon } from '@dimensiondev/icons/TrendingUpIcon';
+import {
+    ArrowTrendingUpIcon,
+    FaceFrownIcon,
+    FaceSmileIcon,
+    HandThumbUpIcon,
+    HeartIcon,
+    SparklesIcon,
+} from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType, SVGProps } from 'react';
 
@@ -32,12 +34,12 @@ export interface GifCategoryDefinition {
  * are not a pill any more — the picker lists them above the grid.
  */
 export const GIF_CATEGORIES: GifCategoryDefinition[] = [
-    { id: GifCategory.Trending, icon: TrendingUpIcon, searchTerm: null },
+    { id: GifCategory.Trending, icon: ArrowTrendingUpIcon, searchTerm: null },
     { id: GifCategory.Love, icon: HeartIcon, searchTerm: 'love' },
     { id: GifCategory.Happy, icon: FaceSmileIcon, searchTerm: 'happy' },
     { id: GifCategory.Sad, icon: FaceFrownIcon, searchTerm: 'cry' },
-    { id: GifCategory.Party, icon: FireflyAiIcon, searchTerm: 'congratulations' },
-    { id: GifCategory.Yes, icon: ThumbUpIcon, searchTerm: 'yes' },
+    { id: GifCategory.Party, icon: SparklesIcon, searchTerm: 'congratulations' },
+    { id: GifCategory.Yes, icon: HandThumbUpIcon, searchTerm: 'yes' },
 ];
 
 export function resolveGifCategorySearchTerm(category: GifCategory) {

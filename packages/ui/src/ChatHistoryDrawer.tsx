@@ -2,14 +2,13 @@
 
 import LoadFailedIcon from '@dimensiondev/assets/bet-load-failed.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { type ChatHistoryTimeGroup, groupChatSessions } from '@dimensiondev/ui/sortChatSessions';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Dialog, Transition } from '@headlessui/react';
+import { PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Fragment, memo } from 'react';
 
@@ -104,7 +103,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                             <div className="border-line flex items-center gap-4 border-b p-4 md:px-6">
                                 <Tooltip content={t`Close`} placement="bottom">
                                     <button type="button" onClick={onClose} aria-label={t`Close`}>
-                                        <CloseIcon width={20} height={20} className="text-main" />
+                                        <XMarkIcon width={20} height={20} className="text-main" />
                                     </button>
                                 </Tooltip>
                                 <Dialog.Title className="text-main text-lg font-bold">
@@ -118,7 +117,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         onNewChat();
                                     }}
                                 >
-                                    <AddIcon width={16} height={16} />
+                                    <PlusIcon width={16} height={16} />
                                     <Trans>New chat</Trans>
                                 </button>
                             </div>

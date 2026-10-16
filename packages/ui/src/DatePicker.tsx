@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -141,10 +141,10 @@ export function DatePicker({
                 <p className="text-main pl-2 font-bold">{format(currentDate, 'MMMM yyyy')}</p>
                 <div className="flex items-center">
                     <ClickableButton onClick={() => handleMonthClick(-1)}>
-                        <ChevronRightIcon className="rotate-180" width={24} height={24} />
+                        <RightArrowIcon className="rotate-180" width={24} height={24} />
                     </ClickableButton>
                     <ClickableButton onClick={() => handleMonthClick(1)}>
-                        <ChevronRightIcon width={24} height={24} />
+                        <RightArrowIcon width={24} height={24} />
                     </ClickableButton>
                 </div>
             </div>

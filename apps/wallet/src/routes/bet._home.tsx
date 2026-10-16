@@ -1,6 +1,6 @@
+import ArrowRightIcon from '@dimensiondev/assets/arrow-right2.svg';
+import HistoryIcon from '@dimensiondev/assets/wallet/cal-history.svg';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import type { ErrorPageProps } from '@dimensiondev/types';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
@@ -220,7 +220,7 @@ export function ClientLayout() {
                         }}
                     >
                         <Trans>Portfolio</Trans>
-                        <ChevronRightIcon width={16} height={16} className="text-ui-v2-text-disabled" />
+                        <ArrowRightIcon width={16} height={16} className="text-ui-v2-text-disabled" />
                     </button>
                 }
                 labelExtra={
@@ -260,7 +260,7 @@ export function ClientLayout() {
                                 <span className="text-[13px] text-second">to release</span>
                             </Trans>
                         </span>
-                        <ChevronRightIcon width={16} height={16} className="text-second" />
+                        <ArrowRightIcon width={16} height={16} className="text-second" />
                     </button>
                 </div>
             ) : null}

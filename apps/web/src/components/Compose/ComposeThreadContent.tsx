@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
+import YesIcon from '@dimensiondev/assets/green-yes.svg';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -67,13 +67,7 @@ export function ComposeThreadContent(props: ComposeThreadContentProps) {
                             <div className="relative">
                                 <ProfileAvatar profile={currentProfile} enableSourceIcon={false} />
                                 {isSucceed ? (
-                                    <CheckCircleIcon
-                                        variant="filled"
-                                        color="#3dc233"
-                                        className="absolute right-0 top-0 z-10"
-                                        width={15}
-                                        height={15}
-                                    />
+                                    <YesIcon className="absolute right-0 top-0 z-10" width={15} height={15} />
                                 ) : null}
                             </div>
                         ) : null}

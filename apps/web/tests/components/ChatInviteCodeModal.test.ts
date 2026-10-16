@@ -18,6 +18,8 @@ vi.mock('@lingui/react/macro', () => ({
     ...createLinguiMacroMock(),
     useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
 }));
+vi.mock('@dimensiondev/assets/key-outlined.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/lock-outlined.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/libs/ChatAccessApi.js', () => api);
 vi.mock('#/helpers/enqueueMessage.js', () => toasts);

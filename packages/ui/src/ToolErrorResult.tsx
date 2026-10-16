@@ -1,7 +1,7 @@
 'use client';
 
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ExclamationCircleIcon } from '@heroicons/react/24/outline';
 import { memo } from 'react';
 
 import { ToolResultPanel, ToolResultPanelBody } from '#/ToolResultPanel.js';
@@ -44,7 +44,7 @@ export const ToolErrorResult = memo(function ToolErrorResult({
     return (
         <ToolResultPanel
             compact
-            icon={<AlertCircleIcon width={14} height={14} aria-hidden />}
+            icon={<ExclamationCircleIcon width={14} height={14} aria-hidden />}
             title={invocation ?? title}
         >
             {(wrap) => <ToolResultPanelBody wrap={wrap}>{renderLines(detail, lineClass)}</ToolResultPanelBody>}

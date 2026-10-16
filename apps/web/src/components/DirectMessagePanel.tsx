@@ -1,10 +1,10 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import CloseIcon from '@dimensiondev/assets/close.svg';
+import MessagesIcon from '@dimensiondev/assets/messages.svg';
+import MinusIcon from '@dimensiondev/assets/minus.svg';
 import { PageRoute } from '@dimensiondev/enums';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
-import { SubtractSquareIcon } from '@dimensiondev/icons/SubtractSquareIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -102,7 +102,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                                     router.push(`${PageRoute.Messages}?to=${encodeURIComponent(target.targetUserId)}`);
                                 }}
                             >
-                                <MailIcon width={18} height={18} />
+                                <MessagesIcon width={18} height={18} />
                             </IconButton>
                             <IconButton
                                 size={18}
@@ -111,7 +111,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                                 className="size-8"
                                 onClick={() => onMinimizedChange(true)}
                             >
-                                <SubtractSquareIcon width={18} height={18} />
+                                <MinusIcon width={18} height={18} />
                             </IconButton>
                         </>
                     )}

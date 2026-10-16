@@ -1,8 +1,9 @@
 'use client';
 
+import LikeIcon from '@dimensiondev/assets/like.svg';
+import LikedIcon from '@dimensiondev/assets/liked.svg';
+import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { PageRoute, PostType, Source } from '@dimensiondev/enums';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
@@ -46,7 +47,7 @@ export const FeedActionType = memo<FeedActionType>(function FeedActionType({
     if (post.isTruthSocial && post.retruthed) {
         return (
             <div className="mb-3 flex w-full items-center space-x-2 text-medium text-secondary">
-                <RepostIcon width={16} height={16} className="shrink-0" />
+                <MirrorIcon width={16} height={16} className="shrink-0" />
                 <Link href={getProfileUrl(post.author)} className="flex min-w-0 space-x-1">
                     {isSameProfile(post.author, currentProfile) ? (
                         <Trans>
@@ -66,7 +67,7 @@ export const FeedActionType = memo<FeedActionType>(function FeedActionType({
         <ClickableArea className="w-full">
             {post.type === PostType.Mirror && post.reporter && !isPostPage ? (
                 <div className="mb-3 flex items-center space-x-2 text-medium text-secondary">
-                    <RepostIcon width={16} height={16} className="shrink-0" />
+                    <MirrorIcon width={16} height={16} className="shrink-0" />
                     <Link href={getProfileUrl(post.reporter)} className="flex min-w-0 space-x-1">
                         {isSameProfile(post.reporter, currentProfile) ? (
                             <Trans>
@@ -83,7 +84,7 @@ export const FeedActionType = memo<FeedActionType>(function FeedActionType({
             ) : null}
             {post.mirrors?.length && !isPostPage ? (
                 <div className="mb-3 flex items-center space-x-2 text-medium text-secondary">
-                    <RepostIcon width={16} height={16} />
+                    <MirrorIcon width={16} height={16} />
                     <Link href={getProfileUrl(first(post.mirrors)!)}>
                         {post.mirrors.some((profile) => isSameProfile(profile, currentProfile)) ? (
                             post.source === Source.Farcaster ? (
@@ -124,11 +125,7 @@ export const FeedActionType = memo<FeedActionType>(function FeedActionType({
             ) : null}
             {post.reactions?.length && !isComment && !isPostPage ? (
                 <div className="mb-3 flex items-center space-x-2 text-medium text-secondary">
-                    {post.hasLiked ? (
-                        <HeartIcon variant="filled" color="#ff3141" width={17} height={16} />
-                    ) : (
-                        <HeartIcon width={17} height={16} />
-                    )}
+                    {post.hasLiked ? <LikedIcon width={17} height={16} /> : <LikeIcon width={17} height={16} />}
                     <Link href={getProfileUrl(first(post.reactions)!)}>
                         {post.reactions.some((profile) => isSameProfile(profile, currentProfile)) ? (
                             <Trans>

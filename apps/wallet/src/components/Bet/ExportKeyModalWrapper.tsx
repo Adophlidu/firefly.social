@@ -1,11 +1,11 @@
+import CheckIcon from '@dimensiondev/assets/check.svg';
+import CopyIcon from '@dimensiondev/assets/copy-2.svg';
+import KeyIcon from '@dimensiondev/assets/key.svg';
+import SecurityIcon from '@dimensiondev/assets/security.svg';
+import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
-import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
-import { ShieldIcon } from '@dimensiondev/icons/ShieldIcon';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -43,7 +43,7 @@ function ExportPrivateKeyResult({
     return (
         <div className="flex h-[252px] flex-col items-center justify-center gap-6">
             <div className="flex items-center gap-2">
-                <AlertCircleIcon color="#ff3545" className="text-danger" width={24} height={24} />
+                <WarningIcon className="text-danger" width={24} height={24} />
                 <p className="text-sm font-semibold text-danger">
                     <Trans>Keep it safe and do not share</Trans>
                 </p>
@@ -117,24 +117,19 @@ export function ExportKeyModalWrapper({ modalType, open, onClose }: RouteModalPr
                         ) : (
                             <>
                                 <div className="flex flex-col items-center gap-2">
-                                    <ShieldIcon color="#ff3545" width={60} height={60} />
+                                    <SecurityIcon width={60} height={60} />
                                     <p className="mt-4 text-second">
                                         <Trans>Keep Your Recovery Phrase Safe</Trans>
                                     </p>
                                     <div className="flex flex-col gap-2">
                                         <div className="flex items-center gap-2">
-                                            <KeyIcon color="#ff3545" width={24} height={24} className="shrink-0" />
+                                            <KeyIcon width={24} height={24} className="shrink-0" />
                                             <p className="text-sm font-semibold text-main">
                                                 <Trans>Your recovery phrase is like a password, keep it secret.</Trans>
                                             </p>
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <AlertCircleIcon
-                                                color="#ff3545"
-                                                width={24}
-                                                height={24}
-                                                className="shrink-0"
-                                            />
+                                            <WarningIcon width={24} height={24} className="shrink-0" />
                                             <p className="text-sm font-semibold text-main">
                                                 <Trans>
                                                     We do not recommend ever sharing it with any app or person.

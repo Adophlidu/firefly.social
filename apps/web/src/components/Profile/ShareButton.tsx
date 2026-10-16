@@ -1,7 +1,7 @@
 'use client';
 
+import ShareIcon from '@dimensiondev/assets/share.svg';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import urlcat from 'urlcat';
 
@@ -27,7 +27,7 @@ export function ShareButton({ profile }: { profile: Profile }) {
                 handleCopy(resolvedUrl);
             }}
         >
-            <ShareIcon width={16} height={16} />
+            <ShareIcon />
         </ClickableButton>
     );
 }

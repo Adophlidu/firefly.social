@@ -1,9 +1,9 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import LikeIcon from '@dimensiondev/assets/heart.svg';
+import UserIcon from '@dimensiondev/assets/user.svg';
 import { Source } from '@dimensiondev/enums';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
@@ -99,11 +99,7 @@ export const ChannelCard = memo<ChannelCardProps>(function ChannelCard({ channel
                             <span className="min-w-0 truncate whitespace-nowrap">/{channel.id}</span>
                         )}
                         <div className="flex items-center gap-2">
-                            {!isBsky ? (
-                                <UserIcon width={18} height={18} />
-                            ) : (
-                                <HeartIcon width={16} height={16} variant="filled" className="text-secondary" />
-                            )}
+                            {!isBsky ? <UserIcon width={18} height={18} /> : <LikeIcon className="text-secondary" />}
                             <data value={followerCount} className="text-medium leading-6 text-lightMain">
                                 {nFormatter(followerCount)}
                             </data>

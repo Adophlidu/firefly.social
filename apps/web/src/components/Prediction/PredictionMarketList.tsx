@@ -1,12 +1,12 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { isZero } from '@dimensiondev/web3/numbers';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { first, sumBy } from 'lodash-es';
 import { memo, use, useCallback } from 'react';

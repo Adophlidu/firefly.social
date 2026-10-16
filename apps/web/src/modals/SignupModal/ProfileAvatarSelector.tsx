@@ -1,5 +1,5 @@
+import EditIcon from '@dimensiondev/assets/edit.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
-import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { first } from 'lodash-es';
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -21,7 +21,7 @@ export const ProfileAvatarSelector = memo<Props>(function ProfileAvatarSelector(
             <label htmlFor={disabled ? undefined : AVATAR_SELECTOR_ID} className="relative cursor-pointer">
                 <EditProfileAvatar pfp="" name="pfp" size={120} />
                 <div className="absolute bottom-1 right-1 z-10 flex size-6 items-center justify-center rounded-full bg-main text-primaryBottom">
-                    <EditSquareIcon className="size-3.5 shrink-0" />
+                    <EditIcon className="size-3.5 shrink-0" />
                 </div>
             </label>
             <input

@@ -1,11 +1,11 @@
 'use client';
 
 import AppleIcon from '@dimensiondev/assets/apple-small.svg';
+import EmailIcon from '@dimensiondev/assets/email.svg';
 import GoogleIcon from '@dimensiondev/assets/google-small.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
@@ -98,7 +98,7 @@ const platforms = [
     },
     {
         source: Source.Email,
-        icon: MailIcon,
+        icon: EmailIcon,
         iconClassName: 'bg-black text-white dark:bg-white dark:text-black',
         iconWidth: 24,
         iconHeight: 20,

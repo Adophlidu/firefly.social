@@ -1,10 +1,10 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import SmallCloseIcon from '@dimensiondev/assets/small-close.svg';
 import { ExploreSwitchType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useHover } from '@dimensiondev/hooks/useHover';
-import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -83,7 +83,7 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
             </SourceTab>
             {isActive || isHover ? (
                 <ClickableButton className="absolute -right-1 top-0 size-[18px]" onClick={handleClick}>
-                    <CloseCircleIcon variant="filled" width={18} height={18} className="text-highlight" />
+                    <SmallCloseIcon width={18} height={18} className="text-highlight" />
                 </ClickableButton>
             ) : null}
         </span>

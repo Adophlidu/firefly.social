@@ -1,4 +1,4 @@
-import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
+import CalendarIcon from '@dimensiondev/assets/activity-calendar.svg';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { classNames } from '@dimensiondev/utils/classNames';
 

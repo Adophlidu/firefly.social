@@ -74,6 +74,16 @@ vi.mock('@dimensiondev/ui/MenuButton', () => ({
 }));
 vi.mock('@dimensiondev/ui/Tooltip', () => ({ Tooltip: ({ children }: { children: ReactNode }) => children }));
 vi.mock('@headlessui/react', () => ({ MenuItem: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@dimensiondev/assets/dollar.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/eye.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/eye-slash.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/follow-user.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/more.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/mute.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/pinned.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/trash.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/unfollow-user.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/unmute.svg', () => ({ default: () => null }));
 
 const conversation: DirectMessageConversation = {
     id: 'channel-1',

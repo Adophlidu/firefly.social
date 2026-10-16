@@ -1,7 +1,7 @@
 'use client';
 
+import SendIcon from '@dimensiondev/assets/send.svg';
 import type { SocialSource } from '@dimensiondev/enums';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';

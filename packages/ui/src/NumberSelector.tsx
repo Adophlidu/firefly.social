@@ -1,4 +1,4 @@
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, Transition } from '@headlessui/react';
@@ -48,11 +48,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                             <div className="text-second text-left text-[13px]">{label}</div>
                             <div className="mt-1 flex items-center justify-between">
                                 <span className="text-lightMain text-base font-bold md:text-lg">{value}</span>
-                                <CaretDownIcon
-                                    width={24}
-                                    height={24}
-                                    className={classNames('text-second', open ? 'rotate-180' : '')}
-                                />
+                                <ArrowDownIcon className={classNames('text-second', open ? 'rotate-180' : '')} />
                             </div>
                         </Popover.Button>
                         <Transition

@@ -1,7 +1,7 @@
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
+import SuccessIcon from '@dimensiondev/assets/circle-success.svg';
+import CloseIcon from '@dimensiondev/assets/close.svg';
+import ErrorIcon from '@dimensiondev/assets/failed.svg';
+import LoadingDotIcon from '@dimensiondev/assets/loading-dot.svg';
 import { t } from '@lingui/core/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -26,32 +26,11 @@ function VariantIcon({ variant }: { variant: WalletSnackbarVariant }) {
     // -1px start margin mirrors the previous toast library's icon-svg rule in LTR.
     switch (variant) {
         case 'success':
-            return (
-                <CheckCircleIcon
-                    variant="filled"
-                    className="-ml-px size-5 shrink-0 text-success"
-                    width={20}
-                    height={20}
-                />
-            );
+            return <SuccessIcon className="-ml-px size-5 shrink-0 text-success" width={20} height={20} />;
         case 'error':
-            return (
-                <CloseCircleIcon
-                    variant="filled"
-                    className="-ml-px size-5 shrink-0 text-danger"
-                    width={20}
-                    height={20}
-                />
-            );
+            return <ErrorIcon className="-ml-px size-5 shrink-0 text-danger" width={20} height={20} />;
         case 'loading':
-            return (
-                <MoreCircleIcon
-                    variant="filled"
-                    className="-ml-px size-5 shrink-0 text-primary"
-                    width={20}
-                    height={20}
-                />
-            );
+            return <LoadingDotIcon className="-ml-px size-5 shrink-0 text-primary" width={20} height={20} />;
     }
 }
 

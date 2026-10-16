@@ -1,13 +1,13 @@
+import ArrowLeftIcon from '@dimensiondev/assets/arrow-circle-left.svg';
+import ArrowRightIcon from '@dimensiondev/assets/arrow-circle-right.svg';
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
+import InfoIcon from '@dimensiondev/assets/info.svg';
+import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { ALLOWED_COVER_MIMES } from '@dimensiondev/constants/computed';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useSelectFiles } from '@dimensiondev/hooks/useSelectFiles';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
-import { ChevronCircleLeftIcon } from '@dimensiondev/icons/ChevronCircleLeftIcon';
-import { ChevronCircleRightIcon } from '@dimensiondev/icons/ChevronCircleRightIcon';
-import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
-import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
@@ -288,7 +288,7 @@ export default memo(function ConfirmView() {
                                     </Trans>
                                 }
                             >
-                                <QuestionCircleIcon width={18} height={18} className="ml-2 text-secondary" />
+                                <QuestionIcon width={18} height={18} className="ml-2 text-secondary" />
                             </Tooltip>
                         </label>
 
@@ -304,7 +304,7 @@ export default memo(function ConfirmView() {
                                         ? (shareFromEnsName ?? formatAddress(shareFrom, 4))
                                         : `@${shareFrom}`}
                                 </span>
-                                <CaretDownIcon width={24} height={24} className="text-secondary" />
+                                <ArrowDownIcon width={24} height={24} className="text-secondary" />
                             </div>
                         </ShareAccountsPopover>
                     </div>
@@ -342,7 +342,7 @@ export default memo(function ConfirmView() {
                                     </div>
                                 ) : (
                                     <div className="flex justify-center gap-3">
-                                        <ChevronCircleLeftIcon
+                                        <ArrowLeftIcon
                                             className={classNames('size-6', {
                                                 'cursor-not-allowed text-third': themeIndex === 0,
                                                 'cursor-pointer text-second': themeIndex !== 0,
@@ -352,7 +352,7 @@ export default memo(function ConfirmView() {
                                                 setTheme(themes[themeIndex - 1]);
                                             }}
                                         />
-                                        <ChevronCircleRightIcon
+                                        <ArrowRightIcon
                                             className={classNames('size-6', {
                                                 'cursor-not-allowed text-third': themeIndex === themes.length - 1,
                                                 'cursor-pointer text-second': themeIndex !== themes.length - 1,
@@ -412,7 +412,7 @@ export default memo(function ConfirmView() {
                 ) : null}
 
                 <div className="flex max-w-[568px] gap-x-[6px] rounded-[4px] bg-bg p-3">
-                    <InfoCircleIcon variant="filled" width={20} height={20} />
+                    <InfoIcon width={20} height={20} />
                     <div className="flex flex-col gap-2.5 text-start text-[13px] leading-[18px]">
                         <div>
                             <Trans>

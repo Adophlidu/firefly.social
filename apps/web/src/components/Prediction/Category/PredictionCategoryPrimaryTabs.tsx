@@ -1,6 +1,7 @@
 'use client';
 
-import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
+import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
+import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -66,7 +67,7 @@ export const PredictionCategoryPrimaryTabs = memo<Props>(function PredictionCate
                     )}
                 >
                     {isBookmarkActive ? (
-                        <BookmarkIcon variant="filled" width={20} height={20} className="-translate-y-0.5" />
+                        <BookmarkActiveIcon width={20} height={20} className="-translate-y-0.5" />
                     ) : (
                         <BookmarkIcon width={20} height={20} className="-translate-y-0.5" />
                     )}

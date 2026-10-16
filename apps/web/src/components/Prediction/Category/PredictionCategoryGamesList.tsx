@@ -2,11 +2,11 @@
 
 import '@dimensiondev/ui/FootballLoading.css';
 
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo, useState } from 'react';

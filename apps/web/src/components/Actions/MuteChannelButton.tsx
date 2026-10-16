@@ -1,6 +1,6 @@
 'use client';
 
-import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
+import MuteIcon from '@dimensiondev/assets/mute.svg';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { t } from '@lingui/core/macro';
@@ -46,7 +46,7 @@ export const MuteChannelButton = memo(function MuteChannelButton({ channel, ref,
             }}
             ref={ref}
         >
-            <VolumeOffIcon width={18} height={18} />
+            <MuteIcon width={18} height={18} />
             <span className="font-bold leading-[22px] text-main">
                 {muted ? <Trans>Unmute /{channel.id}</Trans> : <Trans>Mute /{channel.id}</Trans>}
             </span>

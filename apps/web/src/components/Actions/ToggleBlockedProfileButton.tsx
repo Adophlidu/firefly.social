@@ -1,7 +1,7 @@
 'use client';
 
+import BlockIcon from '@dimensiondev/assets/block.svg';
 import { useHover } from '@dimensiondev/hooks/useHover';
-import { BlockIcon } from '@dimensiondev/icons/BlockIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';

@@ -1,7 +1,7 @@
 'use client';
 
+import Lock from '@dimensiondev/assets/lock.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -36,7 +36,7 @@ export const PostBodyDecryption = memo(function PostBodyDecryption({ ref, ...pro
                 )}
             >
                 <div className="flex items-center gap-1">
-                    <LockIcon width={16} height={16} />
+                    <Lock width={16} height={16} />
                     {loading ? <Trans>Post is decrypting...</Trans> : <Trans>Post has been encrypted</Trans>}
                 </div>
                 {!loading && props.post.canDecrypt ? (

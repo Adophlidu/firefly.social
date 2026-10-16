@@ -1,10 +1,9 @@
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { useEffect, useRef, useState } from 'react';
 
 import { DEMO_TARGET } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
+import { ChevronLeftIcon, HeartIcon } from '#/components/PhonePreview/ui/icons.js';
 import { PostCard } from '#/components/PhonePreview/ui/PostCard.js';
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
 import { AUTO_LIKE_TARGET_BY_KIND, SharedPost } from '#/components/PhonePreview/ui/SharedPost.js';
@@ -63,7 +62,7 @@ function CommentRow({ comment }: { comment: Comment }) {
                     {comment.body}
                 </p>
                 <Flex align="center" gap="5px" style={{ color: C.textFaint, fontSize: 12 }}>
-                    <HeartIcon width={14} height={14} />
+                    <HeartIcon size={14} />
                     {comment.likes}
                 </Flex>
             </Box>
@@ -200,7 +199,7 @@ export function PostDetailOverlay({ exiting }: { exiting?: boolean }) {
                     }}
                     aria-label="Back"
                 >
-                    <ChevronLeftIcon width={28} height={28} />
+                    <ChevronLeftIcon size={28} />
                 </button>
                 <span style={{ fontSize: 16, fontWeight: 700 }}>Post</span>
             </Flex>

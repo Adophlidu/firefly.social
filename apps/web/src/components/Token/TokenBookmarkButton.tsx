@@ -1,6 +1,6 @@
 'use client';
 
-import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
+import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { ClickableArea, type ClickableAreaProps } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';

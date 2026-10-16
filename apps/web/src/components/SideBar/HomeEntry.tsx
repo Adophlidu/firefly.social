@@ -1,8 +1,8 @@
 'use client';
 
+import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { PageRoute, SourceInURL } from '@dimensiondev/enums';
-import { HomeIcon } from '@dimensiondev/icons/HomeIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { Trans } from '@lingui/react/macro';
@@ -47,7 +47,7 @@ export function HomeEntry({ collapsed }: HomeEntryProps) {
                 isSelected={isSelected}
                 collapsed={collapsed}
                 menuName={<Trans>Home</Trans>}
-                icon={<MenuIcon name="home" SelectedIcon={HomeIcon} isSelected={isSelected} />}
+                icon={<MenuIcon name="home" SelectedIcon={HomeSelectedIcon} isSelected={isSelected} />}
                 LinkComponent={Link}
             />
         </li>

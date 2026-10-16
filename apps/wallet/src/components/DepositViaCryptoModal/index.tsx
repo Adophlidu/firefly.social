@@ -1,13 +1,13 @@
+import CloseIcon from '@dimensiondev/assets/close.svg';
+import SelectedIcon from '@dimensiondev/assets/selected.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { splitAddressForHighlight } from '@dimensiondev/web3/utils/splitAddressForHighlight';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import QRCode from 'react-qr-code';
@@ -106,9 +106,8 @@ function SelectorCard({ icon, title, disabled, open, onToggle, children }: Selec
                     <span className="truncate text-[14px] font-semibold leading-5 text-main">{title}</span>
                 </span>
                 {disabled ? null : (
-                    <ChevronDownIcon
-                        width={12}
-                        height={12}
+                    <ChevronDown
+                        size={12}
                         className={classNames('shrink-0 text-secondary transition-transform', { 'rotate-180': open })}
                     />
                 )}
@@ -318,10 +317,7 @@ export function DepositViaCryptoModal({
                                                 {chain.chainName}
                                             </span>
                                             {chain.chainId === selectedChainId ? (
-                                                <CheckCircleIcon
-                                                    variant="filled"
-                                                    className="ml-auto size-5 text-main"
-                                                />
+                                                <SelectedIcon className="ml-auto size-5 text-main" />
                                             ) : null}
                                         </button>
                                     ))}
@@ -356,10 +352,7 @@ export function DepositViaCryptoModal({
                                                 {token.token_symbol}
                                             </span>
                                             {isSameAddress(token.token_address, selectedTokenAddress ?? undefined) ? (
-                                                <CheckCircleIcon
-                                                    variant="filled"
-                                                    className="ml-auto size-5 text-main"
-                                                />
+                                                <SelectedIcon className="ml-auto size-5 text-main" />
                                             ) : null}
                                         </button>
                                     ))}

@@ -1,9 +1,9 @@
 'use client';
 
+import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -96,7 +96,7 @@ export const CommentList = memo<CommentListProps>(function CommentList({
                     ...(customScrollParent ? { customScrollParent, useWindowScroll: false } : undefined),
                 }}
                 NoResultsFallbackProps={{
-                    icon: <MailIcon width={24} height={24} />,
+                    icon: <MessagesIcon width={24} height={24} />,
                     message: <Trans>Be the first one to comment!</Trans>,
                 }}
             />

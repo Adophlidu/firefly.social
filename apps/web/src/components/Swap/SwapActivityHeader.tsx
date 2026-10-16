@@ -1,7 +1,7 @@
-import { CartIcon } from '@dimensiondev/icons/CartIcon';
-import { SwapIcon } from '@dimensiondev/icons/SwapIcon';
-import { TagIcon } from '@dimensiondev/icons/TagIcon';
-import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
+import BoughtIcon from '@dimensiondev/assets/bought.svg';
+import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
+import SoldIcon from '@dimensiondev/assets/sold.svg';
+import SwapIcon from '@dimensiondev/assets/swap.svg';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -38,11 +38,11 @@ function getHistoricalValue(token: SwapToken | null | undefined) {
 function SwapActionTag({ kind }: Pick<SwapActivityPresentation, 'kind'>) {
     const icon =
         kind === 'buy' ? (
-            <CartIcon className="size-3" />
+            <BoughtIcon className="size-3" />
         ) : kind === 'sell' ? (
-            <TagIcon className="size-3" />
+            <SoldIcon className="size-3" />
         ) : kind === 'bridge' ? (
-            <TransferIcon className="size-3" />
+            <ExchangeIcon className="size-3" />
         ) : (
             <SwapIcon className="size-3" />
         );

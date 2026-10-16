@@ -1,12 +1,11 @@
 'use client';
 
+import KeyOutlinedIcon from '@dimensiondev/assets/key-outlined.svg';
+import LockOutlinedIcon from '@dimensiondev/assets/lock-outlined.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ArrowRightIcon } from '@dimensiondev/icons/ArrowRightIcon';
-import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
-import { LockIcon } from '@dimensiondev/icons/LockIcon';
-import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ArrowRightIcon, QuestionMarkCircleIcon } from '@heroicons/react/16/solid';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, memo, useId, useState } from 'react';
 
@@ -75,7 +74,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
             className="w-full max-w-[448px] rounded-3xl border border-[#cbd1d7] bg-[#f6f8fa] px-4 pb-5 pt-7 text-center shadow-[0_20px_50px_0_rgba(147,112,219,0.18),0_4px_16px_0_rgba(0,0,0,0.06)] backdrop-blur-[20px] dark:border-line dark:bg-thirdBottom sm:px-7"
         >
             <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-[rgba(233,213,255,0.6)] bg-[linear-gradient(45deg,rgba(168,85,247,0.15),rgba(99,102,241,0.15))] text-[#7e22ce] shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)]">
-                <LockIcon width={24} height={24} aria-hidden />
+                <LockOutlinedIcon aria-hidden />
             </div>
             <div className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full border border-[rgba(233,213,255,0.5)] bg-[rgba(243,232,255,0.7)] px-3 py-1 text-xs font-medium leading-4 text-[#6b21a8] dark:bg-[rgba(147,51,234,0.15)] dark:text-[#d8b4fe]">
                 <span className="size-1.5 rounded-full bg-[#9333ea]" aria-hidden />
@@ -92,7 +91,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
             <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
                 <div className="flex items-center rounded-2xl border border-[rgba(233,213,255,0.8)] bg-primaryBottom px-[15px] py-[7px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] focus-within:border-[#a855f7]">
                     <span className="shrink-0 pr-2">
-                        <KeyIcon width={20} height={20} className="text-[#868f97]" aria-hidden />
+                        <KeyOutlinedIcon className="text-[#868f97]" aria-hidden />
                     </span>
                     <input
                         autoFocus
@@ -132,7 +131,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                     ) : (
                         <>
                             <Trans>Unlock Access</Trans>
-                            <ArrowRightIcon variant="filled" width={14} height={14} aria-hidden />
+                            <ArrowRightIcon width={14} height={14} aria-hidden />
                         </>
                     )}
                 </button>
@@ -144,13 +143,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                     className="flex items-center gap-1 text-xs font-medium leading-4 text-main disabled:opacity-50"
                     onClick={() => void join()}
                 >
-                    <QuestionCircleIcon
-                        variant="filled"
-                        width={14}
-                        height={14}
-                        className="shrink-0 text-[#868f97]"
-                        aria-hidden
-                    />
+                    <QuestionMarkCircleIcon width={14} height={14} className="shrink-0 text-[#868f97]" aria-hidden />
                     <span>
                         <Trans>
                             Don&apos;t have an invite code? <span className="text-[#9333ea]">Join the waitlist</span>

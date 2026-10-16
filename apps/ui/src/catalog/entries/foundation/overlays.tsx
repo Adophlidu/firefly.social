@@ -1,11 +1,9 @@
 import '@dimensiondev/ui/Tooltip.css';
 
-import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
-import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
+import { PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { InteractiveTippyDemo } from '#/components/catalog/foundation/overlays/InteractiveTippyDemo.js';
@@ -198,7 +196,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
                             <MenuGroup static anchor={false} portal={false}>
                                 <MenuItem>
                                     <div className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-lightBg">
-                                        <EditSquareIcon className="size-4" />
+                                        <PencilSquareIcon className="size-4" />
                                         <span>Edit</span>
                                     </div>
                                 </MenuItem>
@@ -210,7 +208,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
                                 </MenuItem>
                                 <MenuItem>
                                     <div className="flex cursor-pointer items-center gap-2 px-4 py-2 text-danger hover:bg-lightBg">
-                                        <DeleteIcon className="size-4" />
+                                        <TrashIcon className="size-4" />
                                         <span>Delete</span>
                                     </div>
                                 </MenuItem>
@@ -236,7 +234,7 @@ import { Menu, MenuItem } from '@headlessui/react';
     </MenuItem>
     <MenuItem>
       <div className="flex cursor-pointer items-center gap-2 px-4 py-2 text-danger hover:bg-lightBg">
-        <DeleteIcon className="size-4" />
+        <TrashIcon className="size-4" />
         <span>Delete</span>
       </div>
     </MenuItem>

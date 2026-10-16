@@ -1,5 +1,5 @@
+import InfoIcon from '@dimensiondev/assets/info.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
@@ -18,7 +18,7 @@ export default memo(function RequirementsView() {
         <>
             <div className="flex flex-1 flex-col gap-y-4 bg-primaryBottom px-4 py-2">
                 <div className="flex gap-x-[6px] rounded-[4px] bg-bg p-3">
-                    <InfoCircleIcon variant="filled" width={20} height={20} />
+                    <InfoIcon width={20} height={20} />
                     <div className="flex flex-col gap-2.5 text-start text-[13px] leading-[18px]">
                         <div>
                             <Trans>You can set one or multiple rules to be eligible to win a Lucky Drop.</Trans>

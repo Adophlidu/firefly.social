@@ -1,7 +1,6 @@
-import { GiftIcon } from '@dimensiondev/icons/GiftIcon';
-
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
+import { GiftIcon } from '#/components/PhonePreview/ui/icons.js';
 import { useTabIndicator } from '#/components/PhonePreview/ui/useTabIndicator.js';
 import { C, CURRENT_USER, TOP_TABS } from '#/fixtures/phonePreview/shared.js';
 import { Flex, styled } from '#/styled-system/jsx/index.js';
@@ -65,7 +64,7 @@ export function TopNav() {
             </Flex>
 
             <span style={{ color: C.textMuted }}>
-                <GiftIcon width={22} height={22} />
+                <GiftIcon size={22} />
             </span>
         </Flex>
     );

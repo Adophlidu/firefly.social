@@ -1,6 +1,6 @@
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
+import { ChevronDown } from 'lucide-react';
 import { memo } from 'react';
 
 /** "Show all / Show less" pill footer shared by the Crypto and Stocks lists (Figma 2290:3131). */
@@ -17,7 +17,7 @@ export const SmallAssetsToggle = memo(function SmallAssetsToggle({
             onClick={onToggle}
         >
             <span>{showSmall ? <Trans>Show less</Trans> : <Trans>Show all</Trans>}</span>
-            <ChevronDownIcon
+            <ChevronDown
                 width={14}
                 height={14}
                 className={showSmall ? 'rotate-180 transition-transform' : 'transition-transform'}

@@ -1,7 +1,8 @@
 'use client';
 
-import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import SendIcon from '@dimensiondev/assets/send.svg';
+import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
+import ShareIcon from '@dimensiondev/assets/share-solid.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Popover } from '@dimensiondev/ui/Popover';
@@ -39,7 +40,7 @@ export const PredictionPositionShareButton = memo(function PredictionPositionSha
                         data-testid="prediction-position-share"
                         className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link"
                     >
-                        <SendIcon variant="filled" width={16} height={16} className="text-[#8E96FF]" />
+                        <ShareIcon width={16} height={16} className="text-[#8E96FF]" />
                     </span>
                 </Tooltip>
             }
@@ -91,7 +92,7 @@ export const PredictionPositionShareSheet = memo(function PredictionPositionShar
                         openPolymarketSharePreview(payload, postWithImage);
                     }}
                 >
-                    <ImageIcon width={20} height={20} />
+                    <ShareImageIcon width={20} height={20} />
                     <span className="font-bold text-main">
                         <Trans>Share image</Trans>
                     </span>

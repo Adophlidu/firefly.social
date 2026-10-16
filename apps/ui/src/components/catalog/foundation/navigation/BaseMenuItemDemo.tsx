@@ -1,9 +1,9 @@
 'use client';
 
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 
 import { DemoAnchor } from '#/components/catalog/foundation/navigation/DemoAnchor.js';
+import { CloseIcon } from '#/components/catalog/shared/real-icons.js';
 
 export function BaseMenuItemDemo() {
     return (

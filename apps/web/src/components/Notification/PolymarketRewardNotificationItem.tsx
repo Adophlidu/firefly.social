@@ -1,7 +1,7 @@
 'use client';
 
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
-import { GiftIcon } from '@dimensiondev/icons/GiftIcon';
+import GiftIcon from '@dimensiondev/assets/gift.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { Trans } from '@lingui/react/macro';

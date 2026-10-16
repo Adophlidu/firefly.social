@@ -1,4 +1,4 @@
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import ShareIcon from '@dimensiondev/assets/share-solid.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps } from 'react';
 
@@ -30,7 +30,7 @@ export function PositionShareEntrance({ className, onClick, ...rest }: PositionS
                 onClick?.();
             }}
         >
-            <SendIcon variant="filled" width={16} height={16} className="text-[#8E96FF]" />
+            <ShareIcon width={16} height={16} className="text-[#8E96FF]" />
         </div>
     );
 }

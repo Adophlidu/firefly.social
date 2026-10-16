@@ -2,10 +2,10 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useMemo, useState } from 'react';

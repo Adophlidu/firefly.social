@@ -14,7 +14,7 @@ Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and E
 | `apps/chat`, `apps/ui` | Small Next.js apps: AI chat on the `eve` agent backend; the design catalog                                            | their `AGENTS.md`       |
 | `apps/hotpot`          | Standalone promo microsite (Web3 Hotpot Giveaway), no shared deps                                                     | `apps/hotpot/AGENTS.md` |
 | `apps/about`           | Static marketing site at `/about`: Next.js + Panda CSS                                                                | `apps/about/AGENTS.md`  |
-| `packages/*`           | 25 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`    |
+| `packages/*`           | 24 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`    |
 | `workers/*`            | 20 Cloudflare Workers (bsky, farcaster, lens, x, ens, link-preview, og, ...) plus the `shared` and `client` libraries | `workers/AGENTS.md`     |
 | `e2e/`                 | Playwright: hermetic CI suite plus a CDP-attached local suite                                                         | `e2e/AGENTS.md`         |
 
@@ -49,7 +49,7 @@ Read the one your task needs, not all of them.
 
 - `docs/architecture.md` when adding an import across layers or packages, when ESLint reports a layer violation, when creating a package, or when opening a modal from a non-component layer.
 - `docs/i18n.md` when adding or changing user-visible strings or translating catalogs.
-- `docs/adr/` before changing an area an ADR covers: X session handling (0001, 0002), the Firefly Lens account (0003), `@dimensiondev/ui` and which apps may import it (0004, 0005, 0007, 0008, 0009), apps/ui category URLs (0006), package layer assignment (0010), the icon set (0011).
+- `docs/adr/` before changing an area an ADR covers: X session handling (0001, 0002), the Firefly Lens account (0003), `@dimensiondev/ui` and which apps may import it (0004, 0005, 0007, 0008, 0009), apps/ui category URLs (0006), package layer assignment (0010).
 - `docs/domain.md` for what the product is: sources, sessions, wallet, betting, perps, DMs, the request path, releases.
 - `CONTEXT.md` for the domain glossary; use its terms in code, issues and PRs.
 - The header comment of each rule in `rules/*.mjs` explains why that ESLint rule exists.
@@ -71,7 +71,6 @@ Read the one your task needs, not all of them.
 - Client components start with `'use client'`, a blank line, then imports. Page components in `app/` stay server components unless they need client APIs.
 - Non-trivial components are wrapped with `memo()`: `export const Foo = memo(function Foo(props) { ... })`.
 - User-visible strings go through Lingui: `<Trans>` from `@lingui/react/macro` in JSX, `` t`...` `` from `@lingui/core/macro` in JS. Every new `msgid` needs a translation in every locale; a missing one renders as a hash id.
-- Icons come only from `@dimensiondev/icons` (`import { HomeIcon } from '@dimensiondev/icons/HomeIcon'`); no external icon packages and no loose `.svg` icons. A missing glyph is added with the `design-icon` skill. Brand marks and illustrations stay in `@dimensiondev/assets`.
 - Before adding a component to an app, check `packages/ui` and the app's `components/` for an existing one; shared Tailwind components belong in `packages/ui` (ADR 0004). Before adding a helper, search `apps/web/src/helpers/` and `packages/utils`. A new helper gets a test next to the existing ones.
 - Nothing imports `react-native`, `tamagui` or `@dimensiondev/rn-ui`; an architecture test in `apps/web/tests/architecture/` fails if it does.
 - No `as any`. `@ts-expect-error` needs a trailing comment saying why.
@@ -100,4 +99,4 @@ Read the one your task needs, not all of them.
 
 ## Skills
 
-Reusable workflows live in `.agents/skills/<name>/SKILL.md` (`.claude/skills` is a symlink to the directory): `commit`, `create-pr`, `code-review-pr`, `code-quality`, `resolve-jira-issue`, `monitor-pr-ci`, `pkg-upgrade-review`, `implementing-figma-designs`, `design-icon` (add a glyph to the icon set), `ff-spec` (requirement to spec) and `audit-agent-docs`. Each `SKILL.md` says when it applies. Claude Code exposes them as `/<name>`, Codex as `$<name>`; if your harness does not list them, open the file by path. `commit`, `create-pr`, `monitor-pr-ci`, `pkg-upgrade-review` and `audit-agent-docs` push, post or edit shared state: run them only when the user asks, whether or not your harness enforces the `disable-model-invocation` flag.
+Reusable workflows live in `.agents/skills/<name>/SKILL.md` (`.claude/skills` is a symlink to the directory): `commit`, `create-pr`, `code-review-pr`, `code-quality`, `resolve-jira-issue`, `monitor-pr-ci`, `pkg-upgrade-review`, `implementing-figma-designs`, `ff-spec` (requirement to spec) and `audit-agent-docs`. Each `SKILL.md` says when it applies. Claude Code exposes them as `/<name>`, Codex as `$<name>`; if your harness does not list them, open the file by path. `commit`, `create-pr`, `monitor-pr-ci`, `pkg-upgrade-review` and `audit-agent-docs` push, post or edit shared state: run them only when the user asks, whether or not your harness enforces the `disable-model-invocation` flag.

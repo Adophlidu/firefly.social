@@ -1,5 +1,4 @@
 import { ActivityStatus, DefiUnitedTier, RestrictionType, Source } from '@dimensiondev/enums';
-import { VerifiedIcon } from '@dimensiondev/icons/VerifiedIcon';
 import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
@@ -19,6 +18,7 @@ import type { CatalogCategory } from '#/catalog/types.js';
 import { CodeBlockDemo } from '#/components/catalog/foundation/data-display/CodeBlockDemo.js';
 import { StickerMessageDemo } from '#/components/catalog/foundation/data-display/StickerMessageDemo.js';
 import { TimestampFormatterDemo } from '#/components/catalog/foundation/data-display/TimestampFormatterDemo.js';
+import { VerifyIcon } from '#/components/catalog/shared/real-icons.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
 
@@ -105,19 +105,19 @@ export const dataDisplayCategory: CatalogCategory = {
                     render: (
                         <SwatchGrid>
                             <Swatch label="Lens">
-                                <VerifiedIcon variant="filled" className="size-6 text-[#FB3E5D]" />
+                                <VerifyIcon className="size-6 text-[#FB3E5D]" />
                             </Swatch>
                             <Swatch label="Farcaster">
-                                <VerifiedIcon variant="filled" className="size-6 text-[#855DCD]" />
+                                <VerifyIcon className="size-6 text-[#855DCD]" />
                             </Swatch>
                             <Swatch label="Twitter / X">
-                                <VerifiedIcon variant="filled" className="size-6 text-twitterVerified" />
+                                <VerifyIcon className="size-6 text-twitterVerified" />
                             </Swatch>
                         </SwatchGrid>
                     ),
-                    usage: `<VerifiedIcon variant="filled" className="size-4 text-[#FB3E5D]" /> {/* Lens */}
-<VerifiedIcon variant="filled" className="size-4 text-[#855DCD]" /> {/* Farcaster */}
-<VerifiedIcon variant="filled" className="size-4 text-twitterVerified" /> {/* Twitter / X */}`,
+                    usage: `<VerifyIcon className="size-4 text-[#FB3E5D]" /> {/* Lens */}
+<VerifyIcon className="size-4 text-[#855DCD]" /> {/* Farcaster */}
+<VerifyIcon className="size-4 text-twitterVerified" /> {/* Twitter / X */}`,
                 },
             ],
         },
@@ -360,9 +360,7 @@ export const dataDisplayCategory: CatalogCategory = {
                 {
                     render: (
                         <ActivityCellAction>
-                            <ActivityCellActionTag icon={<VerifiedIcon variant="filled" />}>
-                                Voted
-                            </ActivityCellActionTag>
+                            <ActivityCellActionTag icon={<VerifyIcon />}>Voted</ActivityCellActionTag>
                         </ActivityCellAction>
                     ),
                     usage: `import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';

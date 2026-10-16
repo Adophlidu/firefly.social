@@ -14,6 +14,7 @@ const { markRead, messagePages } = vi.hoisted(() => ({
     messagePages: { current: [] as ChatMessage[][] },
 }));
 
+vi.mock('@dimensiondev/assets/arrow-down.svg', () => ({ default: () => null }));
 vi.mock('#/bridge/host.js', () => ({
     navigate: vi.fn(),
     resolveProfilePath: () => '',

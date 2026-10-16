@@ -1,7 +1,7 @@
 'use client';
 
+import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
@@ -147,7 +147,7 @@ export function WalletInfo({ profile }: WalletInfoProps) {
                                     <CopyTextButton text={profile.address} />
                                     {addressLink ? (
                                         <Link target="_blank" href={addressLink}>
-                                            <ExternalLinkIcon width={14} height={14} />
+                                            <LinkIcon width={14} height={14} />
                                         </Link>
                                     ) : null}
                                 </NoSSR>

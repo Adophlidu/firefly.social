@@ -1,7 +1,7 @@
 'use client';
 
+import EditIcon from '@dimensiondev/assets/edit.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
-import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ErrorMessage } from '@dimensiondev/ui/ErrorMessage';
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
@@ -71,7 +71,7 @@ export function EditFireflyProfileForm() {
                     <label htmlFor="avatar-upload" className="relative cursor-pointer">
                         <EditProfileAvatar pfp={context.profile?.avatar} name="avatar" size={120} />
                         <div className="absolute bottom-1 right-1 z-10 flex size-6 items-center justify-center rounded-full bg-main text-primaryBottom">
-                            <EditSquareIcon className="size-3.5 shrink-0" />
+                            <EditIcon className="size-3.5 shrink-0" />
                         </div>
                     </label>
                     <input

@@ -1,7 +1,7 @@
+import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { BET_DEPOSIT_MIN_USD } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
-import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
@@ -82,7 +82,7 @@ function DepositPage() {
                         className="flex items-center justify-center rounded-md p-1 text-main hover:bg-lightBg"
                         onClick={openDepositViaCrypto}
                     >
-                        <QrcodeIcon width={24} height={24} />
+                        <QrCodeIcon width={24} height={24} />
                     </button>
                 </NavigationBarRight>
             </NavigationBar>

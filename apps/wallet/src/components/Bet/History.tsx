@@ -1,15 +1,11 @@
+import ArchiveIcon from '@dimensiondev/assets/archive.svg';
 import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
+import WonIcon from '@dimensiondev/assets/polymarket-claim.svg';
+import LostIcon from '@dimensiondev/assets/polymarket-lost.svg';
 import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
-import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
-import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
-import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import type { PolymarketV2PositionSortBy } from '@dimensiondev/types/firefly';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
@@ -26,6 +22,7 @@ import { useMutation, useQueryClient, useSuspenseInfiniteQuery, useSuspenseQuery
 import { BigNumber } from 'bignumber.js';
 import dayjs from 'dayjs';
 import { compact } from 'lodash-es';
+import { ArrowDown, ArrowUp, ChevronDown, X } from 'lucide-react';
 import type React from 'react';
 import { useMemo, useState } from 'react';
 import { type Address, formatUnits, type Hash, parseUnits } from 'viem';
@@ -296,7 +293,7 @@ function ClosedPositionSortDialog({
                     className="ml-auto flex h-9 items-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-sm leading-[18px] text-main"
                 >
                     <span>{selectedOption?.label}</span>
-                    <ChevronDownIcon className="size-3.5" />
+                    <ChevronDown className="size-3.5" />
                 </button>
             </DialogOrDrawerTrigger>
             <DialogOrDrawerContent className="w-full rounded-t-[36px] px-4 pb-4 pt-2" bodyClassName="px-4 pb-4 pt-2">
@@ -320,9 +317,7 @@ function ClosedPositionSortDialog({
                                 }}
                             >
                                 <span>{option.label}</span>
-                                {active ? (
-                                    <CheckCircleIcon variant="filled" color="#16a34a" className="size-6" />
-                                ) : null}
+                                {active ? <WonIcon className="size-6" /> : null}
                             </button>
                         );
                     })}
@@ -418,11 +413,7 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                                     : 'bg-ui-v2-text-danger/10 text-ui-v2-text-danger',
                             )}
                         >
-                            {isWon ? (
-                                <CheckCircleIcon variant="filled" color="#16a34a" className="size-3.5" />
-                            ) : (
-                                <CloseCircleIcon variant="filled" color="#e13737" className="size-3.5" />
-                            )}
+                            {isWon ? <WonIcon className="size-3.5" /> : <LostIcon className="size-3.5" />}
                             <span>{isWon ? <Trans>Won</Trans> : <Trans>Lost</Trans>}</span>
                         </span>
                     )}
@@ -546,7 +537,7 @@ function CloseLossesDialog({
                     </DialogOrDrawerTitle>
                     <DialogOrDrawerClose asChild>
                         <button type="button" className="shrink-0 rounded p-1 text-main">
-                            <CloseIcon className="size-6" />
+                            <X className="size-6" />
                             <span className="sr-only">Close</span>
                         </button>
                     </DialogOrDrawerClose>
@@ -656,7 +647,7 @@ function HistoryItem({ item }: { item: PolymarketActivityItem }) {
             <HistoryCard>
                 <div className="flex items-center gap-2">
                     <div className="flex size-11 items-center justify-center rounded-xl bg-ui-v2-surface-elevated">
-                        <ArrowDownIcon width={20} height={20} />
+                        <ArrowDown width={20} height={20} />
                     </div>
                     <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-bold leading-5 text-main">
@@ -683,7 +674,7 @@ function HistoryItem({ item }: { item: PolymarketActivityItem }) {
             <HistoryCard>
                 <div className="flex items-center gap-2">
                     <div className="flex size-11 items-center justify-center rounded-xl bg-ui-v2-surface-elevated">
-                        {isIn ? <ArrowDownIcon width={20} height={20} /> : <ArrowUpIcon width={20} height={20} />}
+                        {isIn ? <ArrowDown width={20} height={20} /> : <ArrowUp width={20} height={20} />}
                     </div>
                     <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-bold leading-5 text-main">

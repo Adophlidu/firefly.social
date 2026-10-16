@@ -1,4 +1,4 @@
-import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
+import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -55,7 +55,11 @@ export function WalletItem({ address, isDeleting, onDisconnect }: WalletItemProp
                 className="flex shrink-0 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={handleDisconnect}
             >
-                {isDeleting ? <LoadingIcon size={20} /> : <UnlinkIcon width={20} height={20} className="text-second" />}
+                {isDeleting ? (
+                    <LoadingIcon size={20} />
+                ) : (
+                    <DisconnectIcon width={20} height={20} className="text-second" />
+                )}
             </button>
         </div>
     );

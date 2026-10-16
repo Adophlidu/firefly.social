@@ -1,8 +1,7 @@
 'use client';
 
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -168,7 +167,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
         <nav aria-label="Catalog" className={classNames('flex min-h-0 flex-col', className)}>
             <div className="shrink-0 px-6 pb-4 pt-8">
                 <div className="relative">
-                    <SearchIcon
+                    <MagnifyingGlassIcon
                         className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-third"
                         aria-hidden
                     />

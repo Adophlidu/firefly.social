@@ -14,6 +14,10 @@ vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
     useIsMedium: () => mediaState.isMedium,
 }));
 
+vi.mock('@dimensiondev/assets/search.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/close.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/left-arrow.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/close-circle.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/ghost.svg', () => ({ default: () => null }));
 
 // VirtuosoGrid renders nothing without a measured viewport in jsdom; stand in for it

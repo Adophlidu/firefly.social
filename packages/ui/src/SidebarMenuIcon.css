@@ -26,12 +26,12 @@
 /* home: the house hops, the door follows a beat later. */
 .smi-home .smi-house,
 .smi-home .smi-door {
-    transform-origin: 12px 20.15px;
+    transform-origin: 10px 17.6px;
 }
 
-/* explore: the compass needle looks around its centre. */
+/* explore: the glass looks around its lens centre. */
 .smi-explore .smi-lens {
-    transform-origin: 12px 12px;
+    transform-origin: 9.8px 9.8px;
 }
 
 /* perpetuals: a pulse runs one lap of the loop while the loop itself dims. */
@@ -44,31 +44,26 @@
 /* predictions: the star spins while the ball swells. */
 .smi-predictions .smi-ball,
 .smi-predictions .smi-star {
-    transform-origin: 12px 12px;
+    transform-origin: 10px 8.23px;
 }
 
 /* notifications: the bell swings from its hanger, the clapper lags behind it. */
 .smi-notifications .smi-bell {
-    transform-origin: 12px 3.5px;
+    transform-origin: 10px 2.4px;
 }
 
 .smi-notifications .smi-clapper {
-    transform-origin: 12px 17.5px;
-}
-
-/* messages: the envelope flap dips and settles. */
-.smi-messages .smi-flap {
-    transform-origin: 12px 8.6px;
+    transform-origin: 10px 15.3px;
 }
 
 /* chat: the bubble pops from its tail. */
 .smi-chat .smi-bubble {
-    transform-origin: 3.26px 20.86px;
+    transform-origin: 5.9px 21px;
 }
 
 /* settings: the nut turns one facet. */
 .smi-settings .smi-nut {
-    transform-origin: 12px 12px;
+    transform-origin: 10px 10px;
 }
 
 @media (hover: hover) {
@@ -100,8 +95,16 @@
         animation: smi-twinkle var(--smi-duration) var(--smi-ease-out) both;
     }
 
-    .sidebar-nav-link[data-icon-playing] .smi-messages .smi-flap {
-        animation: smi-nod var(--smi-duration) var(--smi-ease-out) both;
+    .sidebar-nav-link[data-icon-playing] .smi-messages .smi-dot:nth-of-type(1) {
+        animation: smi-dot-1 var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-messages .smi-dot:nth-of-type(2) {
+        animation: smi-dot-2 var(--smi-duration) var(--smi-ease-out) both;
+    }
+
+    .sidebar-nav-link[data-icon-playing] .smi-messages .smi-dot:nth-of-type(3) {
+        animation: smi-dot-3 var(--smi-duration) var(--smi-ease-out) both;
     }
 
     .sidebar-nav-link[data-icon-playing] .smi-notifications .smi-bell {
@@ -220,6 +223,41 @@
     }
     100% {
         transform: rotate(180deg) scale(1);
+    }
+}
+
+@keyframes smi-dot-1 {
+    0%,
+    40%,
+    100% {
+        transform: translateY(0);
+    }
+    20% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes smi-dot-2 {
+    0%,
+    14%,
+    54%,
+    100% {
+        transform: translateY(0);
+    }
+    34% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes smi-dot-3 {
+    0%,
+    28%,
+    68%,
+    100% {
+        transform: translateY(0);
+    }
+    48% {
+        transform: translateY(-2px);
     }
 }
 

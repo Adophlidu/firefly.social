@@ -1,7 +1,7 @@
 'use client';
 
-import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import SendIcon from '@dimensiondev/assets/send.svg';
+import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuItem } from '@headlessui/react';
@@ -76,7 +76,7 @@ export const PolymarketShareMenuItems = memo(function PolymarketShareMenuItems({
                             }
                         }}
                     >
-                        {isPreviewing ? <LoadingIcon size={18} /> : <ImageIcon width={18} height={18} />}
+                        {isPreviewing ? <LoadingIcon size={18} /> : <ShareImageIcon width={18} height={18} />}
                         <span className="font-bold leading-[22px] text-main">
                             <Trans>Share image</Trans>
                         </span>

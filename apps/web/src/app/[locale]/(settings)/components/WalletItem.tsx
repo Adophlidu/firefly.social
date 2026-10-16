@@ -1,11 +1,11 @@
 'use client';
 
 import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
+import InfoIcon from '@dimensiondev/assets/info-outline.svg';
+import WalletIcon from '@dimensiondev/assets/wallet-circle.svg';
 import VerifiedDarkIcon from '@dimensiondev/assets/wallet-circle-verified.dark.svg';
 import VerifiedLightIcon from '@dimensiondev/assets/wallet-circle-verified.light.svg';
 import { WalletSource } from '@dimensiondev/enums';
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -71,7 +71,7 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
                                 </Trans>
                             }
                         >
-                            <AlertCircleIcon width={20} height={20} className="size-5 shrink-0 text-second" />
+                            <InfoIcon width={20} height={20} className="size-5 shrink-0 text-second" />
                         </Tooltip>
                     ) : null}
                 </>

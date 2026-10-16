@@ -1,8 +1,8 @@
 'use client';
 
+import ProfileSelectedIcon from '@dimensiondev/assets/profile.selected.svg';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
-import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { BaseMenuItem, type BaseMenuItemLinkProps } from '@dimensiondev/ui/BaseMenuItem';
 import { matchPath } from '@dimensiondev/utils/matchPath';
 import { Trans } from '@lingui/react/macro';
@@ -82,7 +82,7 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
             isSelected={isSelected}
             collapsed={sideBarCollapsed}
             menuName={<Trans>Profile</Trans>}
-            icon={<MenuIcon name="profile" SelectedIcon={UserIcon} isSelected={isSelected} />}
+            icon={<MenuIcon name="profile" SelectedIcon={ProfileSelectedIcon} isSelected={isSelected} />}
             LinkComponent={ProfileLink}
         />
     );

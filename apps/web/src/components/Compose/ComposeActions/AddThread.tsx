@@ -1,7 +1,7 @@
 'use client';
 
+import AddThreadIcon from '@dimensiondev/assets/add-thread.svg';
 import { MAX_POST_SIZE_PER_THREAD } from '@dimensiondev/envs/web';
-import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
@@ -46,10 +46,10 @@ export const AddThread = memo(function AddThread() {
                     }}
                 >
                     {posts.length >= MAX_POST_SIZE_PER_THREAD ? (
-                        <AddCircleIcon width={24} height={24} className="text-highlight outline-none" />
+                        <AddThreadIcon width={24} height={24} className="text-highlight outline-none" />
                     ) : (
                         <Tooltip content={<Trans>Add</Trans>} placement="top">
-                            <AddCircleIcon width={24} height={24} className="text-highlight outline-none" />
+                            <AddThreadIcon width={24} height={24} className="text-highlight outline-none" />
                         </Tooltip>
                     )}
                 </ClickableButton>

@@ -1,9 +1,9 @@
 import EvmIcon from '@dimensiondev/assets/evm.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
+import SwitchIcon from '@dimensiondev/assets/switch.svg';
+import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { ConnectionSource, NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -117,7 +117,7 @@ export function AppKitAccountItem({
             ) : connected ? (
                 <CircleCheckboxIcon size={20} checked />
             ) : (
-                <TransferIcon width={20} height={20} />
+                <SwitchIcon width={20} height={20} />
             )}
         </ClickableButton>
     );

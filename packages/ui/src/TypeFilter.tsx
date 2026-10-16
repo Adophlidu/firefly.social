@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import CheckIcon from '@dimensiondev/assets/check.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';

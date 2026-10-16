@@ -7,9 +7,9 @@ import RedditRound from '@dimensiondev/assets/reddit-round.svg';
 import TelegramRound from '@dimensiondev/assets/telegram-round.svg';
 import YouTube from '@dimensiondev/assets/youtube.svg';
 import { Source } from '@dimensiondev/enums';
-import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
+import { LinkIcon } from '@heroicons/react/24/outline';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
 import { Link } from '#/components/Link.js';

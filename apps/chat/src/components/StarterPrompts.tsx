@@ -1,10 +1,8 @@
 'use client';
 
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ChevronLeftIcon, ChevronRightIcon, LightBulbIcon } from '@heroicons/react/20/solid';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 
@@ -63,7 +61,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
         >
             <div className="flex items-center justify-between gap-2 ps-1">
                 <h2 id={headingId} className="flex min-w-0 items-center gap-1.5 text-sm text-second">
-                    <LightbulbIcon variant="filled" className="size-4 shrink-0" aria-hidden />
+                    <LightBulbIcon className="size-4 shrink-0" aria-hidden />
                     <span className="truncate">
                         <Trans>See what Firefly AI can do</Trans>
                     </span>
@@ -78,7 +76,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                             disabled={!canScrollPrev}
                             onClick={() => scrollPage(-1)}
                         >
-                            <ChevronLeftIcon variant="filled" className="size-3.5" aria-hidden />
+                            <ChevronLeftIcon className="size-3.5" aria-hidden />
                         </button>
                     </Tooltip>
                     <Tooltip content={t`Next suggestions`} placement="top">
@@ -89,7 +87,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                             disabled={!canScrollNext}
                             onClick={() => scrollPage(1)}
                         >
-                            <ChevronRightIcon variant="filled" className="size-3.5" aria-hidden />
+                            <ChevronRightIcon className="size-3.5" aria-hidden />
                         </button>
                     </Tooltip>
                 </div>

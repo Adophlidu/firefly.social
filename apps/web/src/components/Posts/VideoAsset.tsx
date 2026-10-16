@@ -1,5 +1,5 @@
+import Play from '@dimensiondev/assets/play.svg';
 import { AttachmentType, Source } from '@dimensiondev/enums';
-import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { computeSize } from '@dimensiondev/utils/computeSize';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
@@ -39,7 +39,7 @@ export const VideoAsset = memo<VideoAssetProps>(function VideoAsset({
     return minimal ? (
         <div className="relative size-full">
             <div className="absolute inset-0 m-auto box-border flex size-6 shrink-0 items-center justify-center rounded-xl bg-white/80 text-lightTextMain">
-                <PlayIcon variant="filled" width={16} height={16} />
+                <Play width={16} height={16} />
             </div>
             {asset.coverUri ? (
                 <Image

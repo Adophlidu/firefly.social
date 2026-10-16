@@ -1,8 +1,8 @@
+import AddSmallIcon from '@dimensiondev/assets/add-small.svg';
 import FireflyIcon from '@dimensiondev/assets/firefly.round.svg';
+import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { ConnectionSource, NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
-import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
@@ -174,7 +174,7 @@ export const ConnectedWallets = memo(function ConnectedWallets({ onOpenWallets }
                     <span className="min-w-0 flex-1 truncate text-left text-sm">
                         <Trans>Connecting wallets</Trans>
                     </span>
-                    {loading || isLoading ? <LoadingIcon size={20} /> : <AddIcon width={20} height={20} />}
+                    {loading || isLoading ? <LoadingIcon size={20} /> : <AddSmallIcon width={20} height={20} />}
                 </ClickableButton>
                 {!allAccountsWithEns.length ? (
                     <div className="flex h-20 items-center justify-center text-sm text-secondary">

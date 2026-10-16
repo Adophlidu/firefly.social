@@ -1,11 +1,9 @@
 'use client';
 
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { MaximizeIcon } from '@dimensiondev/icons/MaximizeIcon';
-import { MinimizeIcon } from '@dimensiondev/icons/MinimizeIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ResizableDivider } from '@dimensiondev/ui/ResizableDivider';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ArrowsPointingInIcon, ArrowsPointingOutIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -129,9 +127,9 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                                 onClick={() => setIsFullscreen((current) => !current)}
                             >
                                 {isFullscreen ? (
-                                    <MinimizeIcon width={18} height={18} className="text-main" />
+                                    <ArrowsPointingInIcon width={18} height={18} className="text-main" />
                                 ) : (
-                                    <MaximizeIcon width={18} height={18} className="text-main" />
+                                    <ArrowsPointingOutIcon width={18} height={18} className="text-main" />
                                 )}
                             </IconButton>
                             <IconButton
@@ -140,7 +138,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                                 aria-label="Close"
                                 onClick={handleClose}
                             >
-                                <CloseIcon width={18} height={18} className="text-main" />
+                                <XMarkIcon width={18} height={18} className="text-main" />
                             </IconButton>
                         </div>
                     </div>

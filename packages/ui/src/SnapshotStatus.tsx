@@ -1,9 +1,8 @@
+import ActiveIcon from '@dimensiondev/assets/snapshot-active.svg';
 import { SnapshotState } from '@dimensiondev/enums';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { CheckIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 
 export interface SnapshotStatusProps {
@@ -48,9 +47,9 @@ export function SnapshotStatus({ status, className }: SnapshotStatusProps) {
             )}
         >
             {isActiveOrPending ? (
-                <LightningIcon width={20} height={20} variant="filled" />
+                <ActiveIcon />
             ) : status === SnapshotState.Rejected ? (
-                <CloseIcon width={20} height={20} />
+                <XMarkIcon width={20} height={20} />
             ) : (
                 <CheckIcon width={20} height={20} />
             )}

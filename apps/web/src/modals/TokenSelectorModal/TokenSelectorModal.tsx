@@ -1,5 +1,5 @@
+import AddIcon from '@dimensiondev/assets/add-circle.svg';
 import { NetworkType } from '@dimensiondev/enums';
-import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -69,12 +69,7 @@ export function TokenSelectorModal({ ref }: Props) {
                                 });
                             }}
                         >
-                            <AddCircleIcon
-                                variant="filled"
-                                width={24}
-                                height={24}
-                                className="size-6 shrink-0 text-highlight"
-                            />
+                            <AddIcon width={24} height={24} className="size-6 shrink-0 text-highlight" />
                         </ClickableButton>
                     ) : null}
                 </DialogTitle>

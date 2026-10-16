@@ -1,7 +1,7 @@
 'use client';
 
+import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
@@ -83,7 +83,7 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
                     ),
                 }}
                 NoResultsFallbackProps={{
-                    icon: <MailIcon width={24} height={24} />,
+                    icon: <MessagesIcon width={24} height={24} />,
                     message: <Trans>Be the first one to comment!</Trans>,
                 }}
             />

@@ -1,6 +1,6 @@
+import AddIcon from '@dimensiondev/assets/add-small.svg';
 import EthLinearIcon from '@dimensiondev/assets/eth-linear.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';

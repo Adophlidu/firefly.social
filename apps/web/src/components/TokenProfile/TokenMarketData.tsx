@@ -1,11 +1,10 @@
 'use client';
 
 import DexScreenerIcon from '@dimensiondev/assets/dex-screener.svg';
+import GlobalIcon from '@dimensiondev/assets/global.svg';
 import TwitterIcon from '@dimensiondev/assets/x-fill.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
@@ -18,6 +17,7 @@ import { isZero } from '@dimensiondev/web3/numbers';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isZeroAddress } from '@dimensiondev/web3/utils/isZeroAddress';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
@@ -217,7 +217,7 @@ export const TokenMarketData = memo(function TokenMarketData({
             {
                 name: 'explorer',
                 url: chainId ? resolveAddressLink(chainId, address) : null,
-                icon: GlobeIcon,
+                icon: GlobalIcon,
             },
             {
                 name: 'dex-screener',

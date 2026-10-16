@@ -12,9 +12,12 @@ const { homeState } = vi.hoisted(() => ({
     homeState: { isLogin: true, pathname: '/following/posts' },
 }));
 
-vi.mock('@dimensiondev/icons/HomeIcon', () => ({
-    HomeIcon: ({ variant }: { variant?: string }) =>
-        createElement('svg', { 'data-testid': variant === 'filled' ? 'home-selected-icon' : 'home-icon' }),
+vi.mock('@dimensiondev/assets/home.selected.svg', () => ({
+    default: () => createElement('svg', { 'data-testid': 'home-selected-icon' }),
+}));
+
+vi.mock('@dimensiondev/assets/home.svg', () => ({
+    default: () => createElement('svg', { 'data-testid': 'home-icon' }),
 }));
 
 vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({

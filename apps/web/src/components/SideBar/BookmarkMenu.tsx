@@ -1,8 +1,8 @@
 'use client';
 
+import BookmarkSelectedIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import { BOOKMARK_SOURCES, DEFAULT_BOOKMARK_SOURCE } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
-import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -48,7 +48,7 @@ export const BookmarkMenu = memo<BookmarkMenuProps>(function BookmarkMenu({ isSe
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Bookmarks</Trans>}
-            icon={<MenuIcon name="bookmarks" SelectedIcon={BookmarkIcon} isSelected={isSelected} size={size} />}
+            icon={<MenuIcon name="bookmarks" SelectedIcon={BookmarkSelectedIcon} isSelected={isSelected} size={size} />}
             LinkComponent={Link}
         />
     );

@@ -1,10 +1,10 @@
 'use client';
 
+import EmailIcon from '@dimensiondev/assets/email2.svg';
+import LockIcon from '@dimensiondev/assets/lock.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { LockIcon } from '@dimensiondev/icons/LockIcon';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -110,7 +110,7 @@ export function LoginEmail() {
             </h2>
             <div className="flex w-[300px] flex-col gap-5 max-md:w-full">
                 <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                    <MailIcon width={18} height={18} className="absolute left-3 shrink-0" />
+                    <EmailIcon width={18} height={18} className="absolute left-3 shrink-0" />
                     <input
                         ref={emailRef}
                         disabled={loading}

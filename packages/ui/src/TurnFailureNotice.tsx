@@ -1,6 +1,6 @@
 'use client';
 
-import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
+import { XCircleIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -19,7 +19,7 @@ export const TurnFailureNotice = memo(function TurnFailureNotice({ failure }: Tu
         <div className="flex flex-col gap-1 py-2" role="alert">
             <div className="flex h-6 items-center gap-1.5">
                 <span className="text-second relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                    <CloseCircleIcon width={16} height={16} className="absolute" />
+                    <XCircleIcon width={16} height={16} className="absolute" />
                 </span>
                 <span className="text-second text-xs">{title}</span>
             </div>

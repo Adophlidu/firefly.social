@@ -1,7 +1,8 @@
 'use client';
 
-import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { ComposerToolButton } from '@dimensiondev/ui/ComposerToolButton';
+
+import { CopyIcon } from '#/components/catalog/shared/real-icons.js';
 
 export function ComposerToolButtonDemo() {
     return (

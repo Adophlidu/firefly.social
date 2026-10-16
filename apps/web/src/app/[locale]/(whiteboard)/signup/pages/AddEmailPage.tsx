@@ -1,7 +1,7 @@
 'use client';
 
+import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import { SignupStep, Source } from '@dimensiondev/enums';
-import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -47,7 +47,7 @@ export function AddEmailPage({ busy, onBack, onNext }: AddEmailPageProps) {
                     <div className="h-6 shrink-0 bg-white">
                         {onBack ? (
                             <motion.button whileTap={{ scale: 0.8 }} onClick={onBack} aria-label="Back">
-                                <ArrowLeftIcon width={24} height={24} />
+                                <ShadowLeftArrow width={24} height={24} />
                             </motion.button>
                         ) : null}
                     </div>

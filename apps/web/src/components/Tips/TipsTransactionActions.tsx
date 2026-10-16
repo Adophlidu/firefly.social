@@ -1,10 +1,10 @@
 'use client';
 
+import ImageDownloadIcon from '@dimensiondev/assets/image-download.svg';
+import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { ExtraLikeType, Source, TipsDetailViewType, TipsNotificationType, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
-import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -189,7 +189,7 @@ export function TipsTransactionActions({
                     {loading || isLoading ? (
                         <LoadingIcon size={16} />
                     ) : (
-                        <RepostIcon className={repostedStatus ? 'text-secondarySuccess' : ''} width={16} height={16} />
+                        <MirrorIcon className={repostedStatus ? 'text-secondarySuccess' : ''} width={16} height={16} />
                     )}
                 </motion.button>
                 <LikeButton type={ExtraLikeType.Tips} data={likeStatusData} />
@@ -229,7 +229,7 @@ export function TipsTransactionActions({
                                         });
                                     }}
                                 >
-                                    <ImageIcon width={16} height={16} />
+                                    <ImageDownloadIcon width={16} height={16} />
                                     <span className="font-bold leading-[22px] text-main">
                                         <Trans>Share image</Trans>
                                     </span>

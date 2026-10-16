@@ -2,7 +2,7 @@
 
 import 'plyr-react/plyr.css';
 
-import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
+import Music from '@dimensiondev/assets/music.svg';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -36,7 +36,7 @@ export const Audio = memo<AudioProps>(function Audio({ poster, src, title, artis
                 ) : (
                     <div className="box-content flex w-20 flex-col items-center justify-center space-y-2 rounded-xl bg-secondaryMain px-[7.5px] py-4">
                         <span className="text-primaryBottom opacity-50">
-                            <MusicIcon width={24} height={24} />
+                            <Music width={24} height={24} />
                         </span>
                         <span className="break-keep text-[11px] font-medium leading-[16px] text-secondary">
                             <Trans>Audio Cover</Trans>

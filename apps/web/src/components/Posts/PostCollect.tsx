@@ -1,8 +1,8 @@
 'use client';
 
+import LinkIcon from '@dimensiondev/assets/link.svg';
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { EthExplorerResolver } from '@dimensiondev/web3/resolvers/eth';
 import { Trans } from '@lingui/react/macro';
@@ -110,7 +110,7 @@ export const PostCollect = memo<PostCollectProps>(function PostCollect({ post, o
                     <Trans>Collected</Trans>
                     {contractExploreUrl ? (
                         <Link className="ml-1" href={contractExploreUrl} target="_blank" rel="noreferrer noopener">
-                            <ExternalLinkIcon width={18} height={18} />
+                            <LinkIcon width={18} height={18} />
                         </Link>
                     ) : null}
                 </>
@@ -123,7 +123,7 @@ export const PostCollect = memo<PostCollectProps>(function PostCollect({ post, o
                     <Trans>Sold Out</Trans>
                     {contractExploreUrl ? (
                         <Link className="ml-1" href={contractExploreUrl} target="_blank" rel="noreferrer noopener">
-                            <ExternalLinkIcon width={18} height={18} />
+                            <LinkIcon width={18} height={18} />
                         </Link>
                     ) : null}
                 </>
@@ -135,7 +135,7 @@ export const PostCollect = memo<PostCollectProps>(function PostCollect({ post, o
                     <Trans>Time Out</Trans>
                     {contractExploreUrl ? (
                         <Link href={contractExploreUrl} target="_blank" rel="noreferrer noopener">
-                            <ExternalLinkIcon width={18} height={18} />
+                            <LinkIcon width={18} height={18} />
                         </Link>
                     ) : null}
                 </>

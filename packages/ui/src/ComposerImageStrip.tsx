@@ -1,7 +1,7 @@
 'use client';
 
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -39,7 +39,7 @@ export const ComposerImageStrip = memo(function ComposerImageStrip({ attachments
                             className="bg-main text-primaryBottom absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full"
                             onClick={() => onRemove(attachment.id)}
                         >
-                            <CloseIcon width={12} height={12} strokeWidth={2.5} />
+                            <XMarkIcon width={12} height={12} strokeWidth={2.5} />
                         </button>
                     </Tooltip>
                 </div>

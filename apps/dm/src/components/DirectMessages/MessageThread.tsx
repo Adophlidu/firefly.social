@@ -1,5 +1,5 @@
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { Source } from '@dimensiondev/enums';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import type { UserMetadata } from '@dimensiondev/orb-chat';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
@@ -526,7 +526,7 @@ export const MessageThread = memo(function MessageThread({
                         aria-label={t`Back to latest message`}
                         onClick={() => scrollToLatest('smooth')}
                     >
-                        <CaretDownIcon width={18} height={18} />
+                        <ArrowDownIcon width={18} height={18} />
                         {newMessageCount ? (
                             <span className="text-xs font-bold">
                                 <Plural value={newMessageCount} one="# new message" other="# new messages" />

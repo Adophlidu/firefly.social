@@ -1,8 +1,8 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { Trans } from '@lingui/react/macro';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
+import { ChevronDown } from 'lucide-react';
 import { memo, type ReactNode, Suspense } from 'react';
 import type { Address } from 'viem';
 
@@ -34,7 +34,7 @@ function ShowAllButton({ onClick, children }: { onClick: () => void; children: R
             onClick={onClick}
         >
             {children}
-            <ChevronDownIcon width={14} height={14} />
+            <ChevronDown width={14} height={14} />
         </button>
     );
 }

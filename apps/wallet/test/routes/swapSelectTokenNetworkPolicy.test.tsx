@@ -50,6 +50,10 @@ const mocks = vi.hoisted(() => ({
     },
 }));
 
+vi.mock('@dimensiondev/assets/global.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/qrcode.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/search.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/selected.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/hooks/useDebouncedValue', () => ({ useDebouncedValue: (value: string) => value }));
 vi.mock('@tanstack/react-query', () => ({ useQuery: () => ({ data: undefined }) }));
 vi.mock('@tanstack/react-router', () => ({

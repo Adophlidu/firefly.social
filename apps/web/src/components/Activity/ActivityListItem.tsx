@@ -1,7 +1,7 @@
 'use client';
 
+import CalendarIcon from '@dimensiondev/assets/activity-calendar.svg';
 import { ActivityStatus } from '@dimensiondev/enums';
-import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { withLocationParams } from '@dimensiondev/utils/withLocationParams';

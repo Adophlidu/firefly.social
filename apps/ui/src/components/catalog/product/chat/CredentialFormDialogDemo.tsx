@@ -1,9 +1,10 @@
 'use client';
 
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { memo, useState } from 'react';
+
+import { CloseIcon } from '#/components/catalog/shared/real-icons.js';
 
 const FIELDS = ['Key', 'Secret', 'Passphrase'] as const;
 

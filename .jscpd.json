@@ -16,8 +16,7 @@
         "**/src/styled-system/**",
         "**/tests/**",
         "**/test/**",
-        "**/e2e/**",
-        "**/packages/icons/src/**"
+        "**/e2e/**"
     ],
     "reporters": ["console", "json"],
     "output": ".jscpd-report",

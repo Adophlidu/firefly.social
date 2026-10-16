@@ -42,7 +42,6 @@
         { "path": "../../packages/auth" },
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },
-        { "path": "../../packages/icons" },
         { "path": "../../packages/envs" },
         { "path": "../../packages/exception-tracker" },
         { "path": "../../packages/hooks" },

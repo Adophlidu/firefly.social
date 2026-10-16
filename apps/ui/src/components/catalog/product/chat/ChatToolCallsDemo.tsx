@@ -1,10 +1,5 @@
 'use client';
 
-import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { PauseIcon } from '@dimensiondev/icons/PauseIcon';
-import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
-import { StopIcon } from '@dimensiondev/icons/StopIcon';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent, ChatToolPart } from '@dimensiondev/ui/chatToolTypes';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
@@ -19,6 +14,7 @@ import {
     type WorkedItem,
 } from '@dimensiondev/ui/turnTimeline';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { CheckCircleIcon, PauseIcon, PlayIcon, StopIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -451,7 +447,7 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                         </IconButton>
                     ) : null}
                     <IconButton tooltip="Clear" aria-label="Clear" disabled={!canClear} onClick={handleClear}>
-                        <CloseIcon className="size-5 text-main" />
+                        <XMarkIcon className="size-5 text-main" />
                     </IconButton>
                 </div>
             </div>

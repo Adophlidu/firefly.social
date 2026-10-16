@@ -1,7 +1,7 @@
 'use client';
 
+import FlagIcon from '@dimensiondev/assets/flag.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { FlagIcon } from '@dimensiondev/icons/FlagIcon';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';

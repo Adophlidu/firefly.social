@@ -2,7 +2,6 @@ import { BET_DEPOSIT_MIN_USD } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
@@ -12,6 +11,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
@@ -196,7 +196,7 @@ function WithdrawClient() {
                         >
                             <div className="flex h-5 w-full items-center gap-1 truncate text-sm font-semibold">
                                 <Trans>Receive</Trans>
-                                <ChevronDownIcon width={16} height={16} />
+                                <ChevronDown width={16} height={16} />
                             </div>
                             <div className="w-full text-xs font-medium leading-3 text-second">
                                 <Trans>in your Firefly wallet</Trans>

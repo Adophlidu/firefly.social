@@ -1,10 +1,10 @@
 'use client';
 
+import AddIcon from '@dimensiondev/assets/add.svg';
+import CloseIcon from '@dimensiondev/assets/close.svg';
+import MinusIcon from '@dimensiondev/assets/minus.svg';
+import PollIcon from '@dimensiondev/assets/poll.svg';
 import { useMount } from '@dimensiondev/hooks/useMount';
-import { AddSquareIcon } from '@dimensiondev/icons/AddSquareIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { PollIcon } from '@dimensiondev/icons/PollIcon';
-import { SubtractSquareIcon } from '@dimensiondev/icons/SubtractSquareIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { t } from '@lingui/core/macro';
@@ -87,7 +87,7 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
                         {index >= POLL_OPTIONS_MIN_COUNT && (
                             <Tooltip content={<Trans>Remove Choice</Trans>} placement="top">
                                 <ClickableButton disabled={readonly}>
-                                    <SubtractSquareIcon width={20} height={20} onClick={() => removeOption(option)} />
+                                    <MinusIcon width={20} height={20} onClick={() => removeOption(option)} />
                                 </ClickableButton>
                             </Tooltip>
                         )}
@@ -100,7 +100,7 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
                     className="flex cursor-pointer items-center gap-2 text-lightMain"
                     onClick={addOption}
                 >
-                    <AddSquareIcon width={20} height={20} />
+                    <AddIcon width={20} height={20} />
                     <span className="text-medium">
                         <Trans>Add another option</Trans>
                     </span>

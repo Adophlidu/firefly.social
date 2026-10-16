@@ -1,4 +1,4 @@
-import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
+import PureLinkIcon from '@dimensiondev/assets/pure-link.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { ComponentType, MouseEvent, ReactNode } from 'react';
@@ -36,7 +36,7 @@ export const PureLink = memo<PureLinkProps>(function PureLink({ url, title, desc
             )}
         >
             <div className="bg-lightBg flex aspect-square h-full shrink-0 items-center justify-center">
-                <LinkIcon color="#4c4aa9" width={56} height={56} />
+                <PureLinkIcon width={56} height={56} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col items-start justify-center gap-1 pr-4">
                 {title ? (

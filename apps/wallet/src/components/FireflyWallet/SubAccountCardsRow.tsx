@@ -1,12 +1,12 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
-import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
+import { ChevronRight } from 'lucide-react';
 import { memo, type ReactNode, useCallback } from 'react';
 
+import AddCircleIcon from '#/assets/firefly-wallet/add-circle.svg';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { formatPortfolioUSDCompact } from '#/helpers/formatPortfolioUSD.js';
@@ -35,11 +35,11 @@ const SubAccountCard = memo(function SubAccountCard({ label, value, onClick }: S
             <span className="flex items-center justify-between gap-1">
                 <span className="truncate text-xs leading-[14px] text-second">{label}</span>
                 {value !== null && value !== undefined ? (
-                    <ChevronRightIcon width={14} height={14} className="shrink-0 text-third" />
+                    <ChevronRight size={14} className="shrink-0 text-third" />
                 ) : null}
             </span>
             {value === null ? (
-                <AddCircleIcon variant="filled" className="size-4 text-main" />
+                <AddCircleIcon className="size-4 text-main" />
             ) : value === undefined ? (
                 <span className="block h-4 w-14 animate-pulse rounded bg-ui-v2-surface-elevated" />
             ) : (

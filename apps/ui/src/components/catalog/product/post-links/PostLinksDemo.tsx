@@ -1,6 +1,6 @@
 'use client';
 
-import { SwapIcon } from '@dimensiondev/icons/SwapIcon';
+import SwapIcon from '@dimensiondev/assets/swap.svg';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import type { FootnoteLinkLinkProps } from '@dimensiondev/ui/FootnoteLink';
 import { FrameCard } from '@dimensiondev/ui/post-links/FrameCard';

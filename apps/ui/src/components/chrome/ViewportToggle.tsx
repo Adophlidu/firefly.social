@@ -1,7 +1,6 @@
 'use client';
 
-import { DesktopIcon } from '@dimensiondev/icons/DesktopIcon';
-import { MobileIcon } from '@dimensiondev/icons/MobileIcon';
+import { ComputerDesktopIcon, DevicePhoneMobileIcon } from '@heroicons/react/24/outline';
 import { memo, useEffect, useState } from 'react';
 
 import { readPreviewMobile, setPreviewMobile } from '#/helpers/previewViewport.js';
@@ -25,7 +24,11 @@ export const ViewportToggle = memo(function ViewportToggle() {
                 setMobile(next);
             }}
         >
-            {mobile ? <DesktopIcon className="size-5" aria-hidden /> : <MobileIcon className="size-5" aria-hidden />}
+            {mobile ? (
+                <ComputerDesktopIcon className="size-5" aria-hidden />
+            ) : (
+                <DevicePhoneMobileIcon className="size-5" aria-hidden />
+            )}
         </button>
     );
 });

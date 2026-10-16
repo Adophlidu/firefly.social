@@ -1,4 +1,4 @@
-import { ChartLineIcon } from '@dimensiondev/icons/ChartLineIcon';
+import ChartIcon from '@dimensiondev/assets/chart.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, use } from 'react';
@@ -27,7 +27,7 @@ export const ToggleChartTypeButtons = memo(function ToggleChartTypeButtons() {
                     chartType === PredictionChartType.RatioLine ? 'bg-highlight/10 text-highlight' : 'text-second',
                 )}
             >
-                <ChartLineIcon width={12} height={12} />
+                <ChartIcon />
             </ClickableButton>
             <CryptoIconButton
                 crypto={crypto}

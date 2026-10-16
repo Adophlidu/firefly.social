@@ -1,10 +1,10 @@
+import AddIcon from '@dimensiondev/assets/add-small.svg';
+import CameraIcon from '@dimensiondev/assets/camera.svg';
+import RefreshIcon from '@dimensiondev/assets/refresh.svg';
+import SwitchAvatar from '@dimensiondev/assets/switch-avatar.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
-import { CameraIcon } from '@dimensiondev/icons/CameraIcon';
-import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
-import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -42,7 +42,7 @@ interface AvatarSelectorProps {
 }
 
 const MenuIcon: Record<AvatarType, FunctionComponent<SVGAttributes<SVGElement>>> = {
-    pfp: TransferIcon,
+    pfp: SwitchAvatar,
     random: RefreshIcon,
     custom: CameraIcon,
 };
