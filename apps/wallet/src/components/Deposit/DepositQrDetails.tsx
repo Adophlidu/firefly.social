@@ -1,10 +1,11 @@
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { CircleAlert, Copy } from 'lucide-react';
 import { memo } from 'react';
 
 import { portfolioAccountLabel } from '#/components/AccountSelectorCard.js';
@@ -44,7 +45,7 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
                     )}
                     onClick={() => handleCopy()}
                 >
-                    <Copy size={20} strokeWidth={1.5} aria-hidden />
+                    <CopyIcon width={20} height={20} aria-hidden />
                 </button>
             </div>
         </div>
@@ -55,7 +56,7 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
 export const DepositAddressError = memo(function DepositAddressError({ onRetry }: { onRetry: () => void }) {
     return (
         <div className="flex w-full flex-col items-center gap-3 py-10 text-center">
-            <CircleAlert size={32} strokeWidth={1.25} className="text-ui-v2-text-tertiary" aria-hidden />
+            <AlertCircleIcon width={32} height={32} className="text-ui-v2-text-tertiary" aria-hidden />
             <p className="text-sm leading-5 text-ui-v2-text-secondary">
                 <Trans>Couldn't load the deposit address.</Trans>
             </p>
@@ -93,7 +94,7 @@ export const DepositMinRow = memo(function DepositMinRow({ usd }: { usd: number 
 export const DepositWarningBanner = memo(function DepositWarningBanner() {
     return (
         <div className="mt-2 flex w-full items-start gap-2 rounded-xl bg-[#f28f251f] p-2 text-[#f28f25]">
-            <CircleAlert size={16} strokeWidth={1.25} className="mt-0.5 shrink-0" aria-hidden />
+            <AlertCircleIcon width={16} height={16} className="mt-0.5 shrink-0" aria-hidden />
             <p className="min-w-0 text-[13px] leading-4">
                 <Trans>
                     Please avoid direct deposit from <span className="font-semibold">exchanges</span>. For a safer

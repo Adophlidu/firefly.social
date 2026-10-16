@@ -1,6 +1,6 @@
-import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { ActionType } from '@dimensiondev/enums';
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { FrameButton, FrameInput, FrameV1 } from '@dimensiondev/workers-frame';
 import { t } from '@lingui/core/macro';
@@ -46,7 +46,7 @@ function FrameCardButton({ button, disabled = false, onClick }: FrameCardButtonP
                 {button.text}
             </span>
             {[ActionType.PostRedirect, ActionType.Link].includes(button.action) ? (
-                <LinkIcon className="text-second ml-1 shrink-0" width={18} height={18} />
+                <ExternalLinkIcon className="text-second ml-1 shrink-0" width={18} height={18} />
             ) : null}
         </ClickableButton>
     );

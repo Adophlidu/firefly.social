@@ -1,7 +1,7 @@
-import SelectedIcon from '@dimensiondev/assets/selected.svg';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import QRCode from 'react-qr-code';
@@ -61,9 +61,9 @@ function SelectorCard({
                     {icon}
                     <span className="truncate text-sm font-bold leading-5 text-ui-v2-text-secondary">{title}</span>
                 </span>
-                <ChevronDown
-                    size={16}
-                    strokeWidth={1.25}
+                <ChevronDownIcon
+                    width={16}
+                    height={16}
                     className={classNames('shrink-0 text-ui-v2-text-tertiary transition-transform', {
                         'rotate-180': open,
                     })}
@@ -169,7 +169,7 @@ export const DepositQrPanel = memo(function DepositQrPanel({
                                 {token.symbol}
                             </span>
                             {token.address.toLowerCase() === (selectedTokenAddress ?? '').toLowerCase() ? (
-                                <SelectedIcon className="ml-auto size-5 text-ui-v2-text-primary" />
+                                <CheckCircleIcon variant="filled" className="ml-auto size-5 text-ui-v2-text-primary" />
                             ) : null}
                         </button>
                     ))}
@@ -199,7 +199,7 @@ export const DepositQrPanel = memo(function DepositQrPanel({
                             {chain.chainName}
                         </span>
                         {chain.chainId === selectedChainId ? (
-                            <SelectedIcon className="ml-auto size-5 text-ui-v2-text-primary" />
+                            <CheckCircleIcon variant="filled" className="ml-auto size-5 text-ui-v2-text-primary" />
                         ) : null}
                     </button>
                 ))}

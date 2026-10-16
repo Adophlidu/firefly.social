@@ -1,7 +1,7 @@
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { ChevronDown } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 
 import { StockTokenItem, type StockTokenItemData } from '#/components/SwapUI/TokenSelector/StockTokenItem.js';
@@ -58,7 +58,7 @@ function StockTokenSection({
                     className="mx-4 mt-2 flex h-9 items-center gap-1.5 self-start rounded-full bg-ui-v2-surface-elevated px-3 text-[15px] font-medium leading-[22px] text-ui-v2-text-secondary outline-none hover:bg-ui-v2-surface-base focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary"
                 >
                     {expanded ? <Trans>Show less</Trans> : <Trans>Show all</Trans>}
-                    <ChevronDown
+                    <ChevronDownIcon
                         width={14}
                         height={14}
                         aria-hidden

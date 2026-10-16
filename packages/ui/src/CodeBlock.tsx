@@ -3,10 +3,10 @@
 import '#/CodeBlock.css';
 import '#/Highlight.css';
 
-import CheckIcon from '@dimensiondev/assets/check.svg';
-import CopyIcon from '@dimensiondev/assets/copy.svg';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CodeIcon } from '@dimensiondev/icons/CodeIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { CodeBracketIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 export interface CodeBlockProps {
@@ -50,7 +50,7 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, copyLabel, copied
                     <div className="code-block__infostring">
                         {lang ? (
                             <>
-                                <CodeBracketIcon width={14} height={14} aria-hidden />
+                                <CodeIcon width={14} height={14} aria-hidden />
                                 <span>{lang}</span>
                             </>
                         ) : null}

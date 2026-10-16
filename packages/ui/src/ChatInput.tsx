@@ -1,8 +1,12 @@
 'use client';
 
-import AttachIcon from '@dimensiondev/assets/chat-attach.svg';
-import SendIcon from '@dimensiondev/assets/chat-send.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
+import { AttachmentIcon } from '@dimensiondev/icons/AttachmentIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { StopIcon } from '@dimensiondev/icons/StopIcon';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatModelMenu, type ChatModelMenuOption } from '@dimensiondev/ui/ChatModelMenu';
 import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
@@ -10,8 +14,6 @@ import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ComposerImageStrip, type ComposerImageStripItem } from '@dimensiondev/ui/ComposerImageStrip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronDownIcon, PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } from 'react';
 
@@ -260,7 +262,7 @@ export const ChatInput = memo(function ChatInput({
                                 className="bg-main text-primaryBottom absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full"
                                 onClick={onRemoveContextCard}
                             >
-                                <XMarkIcon width={12} height={12} strokeWidth={2.5} />
+                                <CloseIcon width={12} height={12} strokeWidth={2.5} />
                             </button>
                         ) : null}
                     </div>
@@ -341,7 +343,7 @@ export const ChatInput = memo(function ChatInput({
                                     className={classNames(composerActionClassName, 'disabled:opacity-40')}
                                     onClick={() => fileInputRef.current?.click()}
                                 >
-                                    <AttachIcon width={20} height={20} className="-rotate-45" />
+                                    <AttachmentIcon width={20} height={20} className="-rotate-45" />
                                 </button>
                             </Tooltip>
                         ) : null}
@@ -355,7 +357,7 @@ export const ChatInput = memo(function ChatInput({
                                         className={composerActionClassName}
                                         onClick={() => setIsCommandMenuOpen((current) => !current)}
                                     >
-                                        <PlusIcon width={20} height={20} />
+                                        <AddIcon width={20} height={20} />
                                     </button>
                                 </Tooltip>
                             </div>
@@ -404,7 +406,7 @@ export const ChatInput = memo(function ChatInput({
                                     className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full"
                                     onClick={onStop}
                                 >
-                                    <StopIcon width={18} height={18} />
+                                    <StopIcon variant="filled" width={18} height={18} />
                                 </button>
                             </Tooltip>
                         ) : (
@@ -416,7 +418,7 @@ export const ChatInput = memo(function ChatInput({
                                     className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
                                     onClick={handleSend}
                                 >
-                                    <SendIcon width={20} height={20} />
+                                    <ArrowUpIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                         )}

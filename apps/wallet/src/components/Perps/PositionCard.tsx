@@ -1,3 +1,8 @@
+import { ChevronDoubleDownIcon } from '@dimensiondev/icons/ChevronDoubleDownIcon';
+import { ChevronDoubleUpIcon } from '@dimensiondev/icons/ChevronDoubleUpIcon';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { EditIcon } from '@dimensiondev/icons/EditIcon';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import {
     formatPerpsPrice,
@@ -9,12 +14,8 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import BigNumber from 'bignumber.js';
-import { ChevronsDown, ChevronsUp } from 'lucide-react';
 import { memo, useState } from 'react';
 
-import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
-import EditIcon from '#/assets/perps-profile/edit.svg';
-import SwapIcon from '#/assets/perps-profile/swap.svg';
 import {
     formatPerpsFundingPaymentUsd,
     formatPerpsMarginUsd,
@@ -103,7 +104,7 @@ export const PositionCard = memo(function PositionCard({
                         onClick={() => void openPerpsMarketOnWeb(coin)}
                     >
                         {coinDisplayName}
-                        <CoinArrowIcon className="size-3" />
+                        <ChevronRightIcon className="size-3" />
                     </button>
                     <span className="text-xs text-ui-v2-text-tertiary">
                         <Trans>PnL</Trans>
@@ -153,7 +154,7 @@ export const PositionCard = memo(function PositionCard({
                                 onClick={() => setSizeInUsd((value) => !value)}
                             >
                                 <Trans>Size</Trans>({sizeInUsd ? 'USDC' : coinDisplayName})
-                                <SwapIcon className="size-4" />
+                                <TransferIcon className="size-4" />
                             </button>
                             <span className="font-mono text-sm font-semibold leading-5 text-ui-v2-text-primary">
                                 {sizeInUsd
@@ -168,7 +169,7 @@ export const PositionCard = memo(function PositionCard({
                             className="flex size-6 shrink-0 items-center justify-center"
                             onClick={() => setCollapsed(false)}
                         >
-                            <ChevronsDown className="size-6 text-ui-v2-text-primary" />
+                            <ChevronDoubleDownIcon className="size-6 text-ui-v2-text-primary" />
                         </button>
                     </div>
                     <PerpsIntentButton
@@ -190,7 +191,7 @@ export const PositionCard = memo(function PositionCard({
                                     onClick={() => setSizeInUsd((value) => !value)}
                                 >
                                     <Trans>Size</Trans>({sizeInUsd ? 'USDC' : coinDisplayName})
-                                    <SwapIcon className="size-4" />
+                                    <TransferIcon className="size-4" />
                                 </button>
                             }
                             value={
@@ -285,7 +286,7 @@ export const PositionCard = memo(function PositionCard({
                             className="ml-auto flex size-6 shrink-0 items-center justify-center"
                             onClick={() => setCollapsed(true)}
                         >
-                            <ChevronsUp className="size-6 text-ui-v2-text-primary" />
+                            <ChevronDoubleUpIcon className="size-6 text-ui-v2-text-primary" />
                         </button>
                     </div>
 

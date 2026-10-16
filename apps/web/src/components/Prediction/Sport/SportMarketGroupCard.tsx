@@ -1,10 +1,11 @@
 'use client';
 
 import { BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums';
+import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';

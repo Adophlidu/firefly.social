@@ -1,8 +1,8 @@
 'use client';
 
-import MoreIcon from '@dimensiondev/assets/more-fill.svg';
-import SecurityIcon from '@dimensiondev/assets/security2.svg';
-import WalletBoldIcon from '@dimensiondev/assets/wallet-bold2.svg';
+import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuItem } from '@headlessui/react';
@@ -45,7 +45,7 @@ export const FarcasterAccountActions = memo<Props>(function FarcasterAccountActi
                             }}
                         >
                             <span className="flex items-center gap-2 font-bold leading-[22px] text-main">
-                                <WalletBoldIcon className="size-[18px]" />
+                                <WalletIcon className="size-[18px]" />
                                 <Trans>Verified addresses</Trans>
                             </span>
                         </MenuButton>
@@ -63,7 +63,7 @@ export const FarcasterAccountActions = memo<Props>(function FarcasterAccountActi
                                 }}
                             >
                                 <span className="flex items-center gap-2 font-bold leading-[22px] text-main">
-                                    <SecurityIcon className="size-[18px]" />
+                                    <KeyIcon className="size-[18px]" />
                                     <Trans>Export recovery phrase</Trans>
                                 </span>
                             </MenuButton>

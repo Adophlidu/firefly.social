@@ -1,5 +1,5 @@
-import MinusIcon from '@dimensiondev/assets/snapshot/minus.svg';
-import PlusIcon from '@dimensiondev/assets/snapshot/plus.svg';
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
@@ -52,7 +52,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                             onChange(quantity - 1);
                         }}
                     >
-                        <MinusIcon />
+                        <SubtractIcon width={10} height={10} />
                     </div>
                     <span className="font-bold">{quantity}</span>
                     <div
@@ -64,7 +64,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                             onChange(quantity + 1);
                         }}
                     >
-                        <PlusIcon />
+                        <AddIcon width={10} height={10} />
                     </div>
                 </div>
                 <div className="w-10 text-right text-sm font-bold leading-[18px]">{Math.round(percentage)}%</div>

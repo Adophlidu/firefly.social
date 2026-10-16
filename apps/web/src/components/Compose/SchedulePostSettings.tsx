@@ -1,10 +1,10 @@
 'use client';
 
-import CalendarIcon from '@dimensiondev/assets/calendar.svg';
-import TimerIcon from '@dimensiondev/assets/timer.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
+import { TimerIcon } from '@dimensiondev/icons/TimerIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { DatePicker } from '@dimensiondev/ui/DatePicker';
 import { TimePicker } from '@dimensiondev/ui/TimePicker';
@@ -118,7 +118,7 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
                         className="flex w-full cursor-pointer gap-3 rounded-2xl bg-bg px-4 py-3 text-main"
                         onClick={() => setDatePickerOpen(!datePickerOpen)}
                     >
-                        <CalendarIcon />
+                        <CalendarIcon width={24} height={24} />
                         <span className="max-md:text-sm">{dayjs(value).format('MMM D')}</span>
                     </div>
                     <DatePicker
@@ -144,7 +144,7 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
                         className="flex w-full cursor-pointer gap-3 rounded-2xl bg-bg px-4 py-3 text-main"
                         onClick={() => setTimePickerOpen(!timePickerOpen)}
                     >
-                        <TimerIcon />
+                        <TimerIcon width={24} height={24} />
                         <span className="max-md:text-sm">{dayjs(value).format('hh:mm A')}</span>
                     </div>
                     <TimePicker open={timePickerOpen} onToggle={setTimePickerOpen} value={value} onChange={setValue} />

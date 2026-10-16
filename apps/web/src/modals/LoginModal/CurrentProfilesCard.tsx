@@ -1,11 +1,11 @@
 'use client';
 
-import AddSmallIcon from '@dimensiondev/assets/add-small.svg';
-import SwitchIcon from '@dimensiondev/assets/switch.svg';
 import { MAX_ACCOUNT_COUNT_PER_SOURCE } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { PageRoute } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -160,7 +160,7 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                     {loading ? (
                         <LoadingIcon size={20} />
                     ) : (
-                        <AddSmallIcon className={classNames('size-5', isExceed ? 'opacity-40' : '')} />
+                        <AddIcon className={classNames('size-5', isExceed ? 'opacity-40' : '')} />
                     )}
                 </Tooltip>
             </ClickableButton>
@@ -193,7 +193,7 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                                 }}
                                 aria-label={`Switch to ${account.profile.displayName || account.profile.handle}`}
                             >
-                                <SwitchIcon className="size-5" />
+                                <TransferIcon className="size-5" />
                             </ClickableButton>
                         )}
                     </div>

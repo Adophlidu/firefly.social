@@ -1,6 +1,6 @@
 'use client';
 
-import EmojiIcon from '@dimensiondev/assets/emoji.svg';
+import { FaceSmileIcon } from '@dimensiondev/icons/FaceSmileIcon';
 import { EmojiPicker } from '@dimensiondev/ui/EmojiPicker';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
@@ -41,7 +41,7 @@ export const EmojiAction = memo(function EmojiAction() {
             }}
         >
             <Tooltip content={<Trans>Emoji</Trans>} placement="top">
-                <EmojiIcon className="cursor-pointer text-main" width={24} height={24} />
+                <FaceSmileIcon className="cursor-pointer text-main" width={24} height={24} />
             </Tooltip>
         </EmojiPicker>
     );

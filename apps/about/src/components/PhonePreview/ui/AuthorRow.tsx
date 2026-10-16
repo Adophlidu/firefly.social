@@ -1,5 +1,7 @@
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+
 import { Avatar } from '#/components/PhonePreview/ui/Avatar.js';
-import { CheckIcon, MenuIcon } from '#/components/PhonePreview/ui/icons.js';
 import { PlatformBadge } from '#/components/PhonePreview/ui/PlatformBadge.js';
 import { type Author, C, type Platform } from '#/fixtures/phonePreview/shared.js';
 import { Flex } from '#/styled-system/jsx/index.js';
@@ -53,7 +55,7 @@ export function AuthorRow({
                                 flexShrink: 0,
                             }}
                         >
-                            <CheckIcon size={9} />
+                            <CheckIcon width={9} height={9} />
                         </span>
                     ) : null}
                     {author.crossPostPlatform ? <PlatformBadge platform={author.crossPostPlatform} size={12} /> : null}
@@ -73,11 +75,11 @@ export function AuthorRow({
                 <Flex align="center" gap="7px" alignSelf="flex-start" style={{ color: C.textFaint }}>
                     <span style={{ fontSize: 12.5 }}>{timestamp}</span>
                     <PlatformBadge platform={sourcePlatform} size={16} />
-                    <MenuIcon size={16} />
+                    <MoreIcon width={16} height={16} />
                 </Flex>
             ) : (
                 <span style={{ color: C.textFaint, alignSelf: 'flex-start', lineHeight: 0 }}>
-                    <MenuIcon size={18} />
+                    <MoreIcon width={18} height={18} />
                 </span>
             )}
         </Flex>

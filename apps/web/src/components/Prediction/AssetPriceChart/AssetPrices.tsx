@@ -1,7 +1,7 @@
-import PriceDownIcon from '@dimensiondev/assets/price-down.svg';
-import PriceUpIcon from '@dimensiondev/assets/price-up.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { TrendingDownIcon } from '@dimensiondev/icons/TrendingDownIcon';
+import { TrendingUpIcon } from '@dimensiondev/icons/TrendingUpIcon';
 import type { CryptoPrice, PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -157,7 +157,7 @@ function PriceDiffIndicator({ crypto, priceDiff, valueClassName }: PriceDiffIndi
     const isUp = priceDiff > 0;
     return (
         <>
-            {isUp ? <PriceUpIcon /> : <PriceDownIcon />}
+            {isUp ? <TrendingUpIcon width={12} height={12} /> : <TrendingDownIcon width={12} height={12} />}
             <span
                 className={valueClassName}
             >{`${isUp ? '+' : '-'}${formatCryptoPrice(crypto, Math.abs(priceDiff))}`}</span>

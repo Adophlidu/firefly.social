@@ -2,19 +2,21 @@
 
 import '@dimensiondev/ui/ThinkingIndicator.css';
 
+import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
+import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
+import { ScaleIcon } from '@dimensiondev/icons/ScaleIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { BoltIcon, LightBulbIcon, ScaleIcon } from '@heroicons/react/24/outline';
 import { memo, useEffect, useRef, useState } from 'react';
 
 const MODEL_OPTIONS = [
-    { id: 'terra', label: 'Smart', description: 'Most capable', icon: <LightBulbIcon width={16} height={16} /> },
+    { id: 'terra', label: 'Smart', description: 'Most capable', icon: <LightbulbIcon width={16} height={16} /> },
     { id: 'luna', label: 'Balanced', description: 'Speed and quality', icon: <ScaleIcon width={16} height={16} /> },
-    { id: 'flash', label: 'Flash', description: 'Fastest responses', icon: <BoltIcon width={16} height={16} /> },
+    { id: 'flash', label: 'Flash', description: 'Fastest responses', icon: <LightningIcon width={16} height={16} /> },
 ] as const;
 
 const COMMANDS: ChatCommand[] = [

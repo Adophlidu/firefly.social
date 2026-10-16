@@ -1,4 +1,4 @@
-import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
+import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { first } from 'lodash-es';
 
@@ -26,7 +26,7 @@ export function EventResult({ event, className }: EventResultProps) {
                 className,
             )}
         >
-            <ArrowDownIcon width={15} height={15} className={classNames(isUp ? 'rotate-180' : '')} />
+            <CaretDownIcon width={15} height={15} className={classNames(isUp ? 'rotate-180' : '')} />
         </div>
     );
 }

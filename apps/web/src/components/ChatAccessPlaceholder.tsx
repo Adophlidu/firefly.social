@@ -1,4 +1,5 @@
-import { ArrowUpIcon, PaperClipIcon } from '@heroicons/react/24/outline';
+import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
+import { AttachmentIcon } from '@dimensiondev/icons/AttachmentIcon';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -14,7 +15,7 @@ export const ChatAccessPlaceholder = memo(function ChatAccessPlaceholder() {
                 <Trans>Web3, answered.</Trans>
             </h1>
             <div className="flex h-[62px] w-full max-w-[760px] items-center gap-3 rounded-full bg-primaryBottom px-4 shadow-[0_4px_20px_0_rgba(0,0,0,0.06)]">
-                <PaperClipIcon width={20} height={20} className="text-second" />
+                <AttachmentIcon width={20} height={20} className="text-second" />
                 <span className="flex-1 text-sm text-third">
                     <Trans>Ask anything</Trans>
                 </span>

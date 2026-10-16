@@ -1,6 +1,8 @@
+import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
+
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
-import { HeartIcon, ShareIcon } from '#/components/PhonePreview/ui/icons.js';
 import type { PredictionMarket } from '#/fixtures/phonePreview/flowC.js';
 import { C } from '#/fixtures/phonePreview/shared.js';
 
@@ -82,8 +84,8 @@ export function PredictionCard({ market, dataDemo }: { market: PredictionMarket;
             <div
                 style={{ display: 'flex', gap: 8, alignItems: 'center', color: '#7f8a93', fontSize: 11, marginTop: 14 }}
             >
-                <HeartIcon size={17} /> 128 <span style={{ marginLeft: 18 }}>12 comments</span>
-                <ShareIcon size={17} style={{ marginLeft: 'auto' }} />
+                <HeartIcon width={17} height={17} /> 128 <span style={{ marginLeft: 18 }}>12 comments</span>
+                <ShareIcon width={17} height={17} style={{ marginLeft: 'auto' }} />
             </div>
         </article>
     );

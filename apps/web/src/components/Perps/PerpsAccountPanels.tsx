@@ -1,8 +1,8 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
-import EditIcon from '@dimensiondev/assets/edit-2.svg';
-import TrashIcon from '@dimensiondev/assets/trash.svg';
+import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
+import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import type { PerpsIntent, PerpsModifyOrderIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
@@ -338,7 +338,7 @@ const MobileAccountCard = memo(function MobileAccountCard({
                             className={styles.mobileCardToggle}
                             onClick={() => setIsExpanded((value) => !value)}
                         >
-                            <ArrowDownIcon
+                            <CaretDownIcon
                                 className={classNames('size-4 transition-transform motion-reduce:transition-none', {
                                     'rotate-180': isExpanded,
                                 })}
@@ -1327,7 +1327,7 @@ function AuthenticatedPanels({
                                                             })
                                                         }
                                                     >
-                                                        <TrashIcon className="ml-auto size-4 text-second" />
+                                                        <DeleteIcon className="ml-auto size-4 text-second" />
                                                     </button>
                                                 </td>
                                             </tr>

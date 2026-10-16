@@ -1,6 +1,6 @@
 'use client';
 
-import SendIcon from '@dimensiondev/assets/send.svg';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';

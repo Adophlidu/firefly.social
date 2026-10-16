@@ -1,3 +1,4 @@
+import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -5,7 +6,6 @@ import { Trans } from '@lingui/react/macro';
 import { useAtom } from 'jotai';
 import { memo, useState } from 'react';
 
-import FilterIcon from '#/assets/firefly-wallet/filter.svg';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,

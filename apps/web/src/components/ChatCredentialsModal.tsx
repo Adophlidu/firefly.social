@@ -1,9 +1,11 @@
 'use client';
 
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
+import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Dialog, Transition } from '@headlessui/react';
-import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Fragment, memo, useEffect, useState } from 'react';
 
@@ -125,7 +127,7 @@ export const ChatCredentialsModal = memo(function ChatCredentialsModal({
                                     aria-label={t`Close`}
                                     className="ml-auto text-main"
                                 >
-                                    <XMarkIcon width={20} height={20} />
+                                    <CloseIcon width={20} height={20} />
                                 </button>
                             </div>
 

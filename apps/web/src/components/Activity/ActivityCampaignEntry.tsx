@@ -1,7 +1,7 @@
 'use client';
 
-import ActivityIcon from '@dimensiondev/assets/activity.svg';
-import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { PuzzleIcon } from '@dimensiondev/icons/PuzzleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
@@ -28,11 +28,11 @@ export const ActivityCampaignEntry = memo(function ActivityCampaignEntry({ src }
                     setOpen(true);
                 }}
             >
-                <ActivityIcon className="size-5 shrink-0 text-main" />
+                <PuzzleIcon className="size-5 shrink-0 text-main" />
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold leading-5 text-main">
                     <Trans>Campaign Event</Trans>
                 </span>
-                <ArrowRightIcon className="size-4 shrink-0 text-second" />
+                <ChevronRightIcon className="size-4 shrink-0 text-second" />
             </ClickableButton>
             {open ? <ActivityIframeModal src={src} onClose={() => setOpen(false)} /> : null}
         </>

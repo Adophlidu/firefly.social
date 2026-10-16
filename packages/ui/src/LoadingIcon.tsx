@@ -1,4 +1,4 @@
-import Loading from '@dimensiondev/assets/loading.svg';
+import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, memo } from 'react';
 
@@ -14,7 +14,7 @@ export const LoadingIcon = memo(function LoadingIcon({
     ...rest
 }: LoadingIconProps) {
     return (
-        <Loading
+        <LoaderIcon
             {...rest}
             width={size}
             height={size}

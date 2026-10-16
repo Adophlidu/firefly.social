@@ -1,8 +1,8 @@
+import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { useEffect, useState } from 'react';
 
 import { type PhoneAppState, predictionProceeds, usePhoneApp } from '#/components/PhonePreview/state.js';
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
-import { HeartIcon } from '#/components/PhonePreview/ui/icons.js';
 import { CURRENT_USER } from '#/fixtures/phonePreview/shared.js';
 
 export function ShareCard({ kind, snapshot }: { kind: 'prediction' | 'swap'; snapshot?: PhoneAppState['sharedPost'] }) {
@@ -118,7 +118,7 @@ export function SharedPost({
                     }}
                 >
                     <span key={`${autoPulse}-${clickBump}`} className={showPulse ? 'heart-pulse' : undefined}>
-                        <HeartIcon size={17} />
+                        <HeartIcon width={17} height={17} />
                     </span>{' '}
                     {autoLikes + Number(liked)}
                 </button>

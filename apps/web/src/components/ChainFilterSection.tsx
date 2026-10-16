@@ -1,11 +1,11 @@
 'use client';
 
-import CheckIcon from '@dimensiondev/assets/check.svg';
 import EvmChainsIcon from '@dimensiondev/assets/evm-chains.svg';
 import type { NetworkType } from '@dimensiondev/enums';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 

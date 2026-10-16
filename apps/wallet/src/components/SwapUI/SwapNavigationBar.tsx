@@ -1,4 +1,4 @@
-import SettingIcon from '@dimensiondev/assets/setting.svg';
+import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue, useSetAtom } from 'jotai';
 
@@ -25,7 +25,7 @@ export function SwapNavigationBar() {
                 <SwapSettings
                     trigger={
                         <Button variant="ghost" size="icon" className="[&_svg]:size-6">
-                            <SettingIcon width={24} height={24} />
+                            <SettingsIcon width={24} height={24} />
                         </Button>
                     }
                 />

@@ -1,7 +1,7 @@
 'use client';
 
-import FollowIcon from '@dimensiondev/assets/follow-user.svg';
-import UnfollowIcon from '@dimensiondev/assets/unfollow-user.svg';
+import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
+import { UserRemoveIcon } from '@dimensiondev/icons/UserRemoveIcon';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -38,9 +38,9 @@ export function WatchWalletButton({ handleOrEnsOrAddress, address, isFollowing, 
             {isLoading ? (
                 <LoadingIcon size={18} />
             ) : following ? (
-                <UnfollowIcon width={18} height={18} />
+                <UserRemoveIcon width={18} height={18} />
             ) : (
-                <FollowIcon width={18} height={18} />
+                <UserAddIcon width={18} height={18} />
             )}
             <span className="font-bold leading-[22px] text-main">
                 {following ? (

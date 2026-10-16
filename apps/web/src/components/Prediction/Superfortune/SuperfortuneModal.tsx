@@ -1,9 +1,9 @@
 'use client';
 
-import DownloadIcon from '@dimensiondev/assets/download2.svg';
-import ExportIcon from '@dimensiondev/assets/export.svg';
-import SendIcon from '@dimensiondev/assets/send2.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -116,7 +116,7 @@ const SuperfortuneBody = memo(function SuperfortuneBody({
             </div>
             <div className="mt-4 flex items-center justify-between px-2">
                 <SuperfortuneAction
-                    icon={<ExportIcon width={20} height={20} />}
+                    icon={<ExternalLinkIcon width={20} height={20} />}
                     label={<Trans>Superfortune</Trans>}
                     onClick={onSuperfortune}
                 />

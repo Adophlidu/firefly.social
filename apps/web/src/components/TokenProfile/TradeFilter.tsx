@@ -1,7 +1,7 @@
 'use client';
 
-import CheckIcon from '@dimensiondev/assets/check.svg';
-import FilterIcon from '@dimensiondev/assets/filter.svg';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 

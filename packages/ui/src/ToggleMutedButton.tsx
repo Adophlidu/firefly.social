@@ -1,8 +1,8 @@
 'use client';
 
-import MuteIcon from '@dimensiondev/assets/mute.svg';
-import UnmuteIcon from '@dimensiondev/assets/unmute.svg';
 import { useHover } from '@dimensiondev/hooks/useHover';
+import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
+import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -34,8 +34,8 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
 
     const buttonText = useMemo(() => {
         if (variant === 'icon') {
-            if (isMuted) return <UnmuteIcon className="size-4 shrink-0" />;
-            return <MuteIcon className="size-4 shrink-0" />;
+            if (isMuted) return <VolumeIcon className="size-4 shrink-0" />;
+            return <VolumeOffIcon className="size-4 shrink-0" />;
         }
         if (isMuted) {
             if (loading) return <Trans>Unmuting...</Trans>;

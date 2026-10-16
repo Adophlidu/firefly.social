@@ -1,4 +1,4 @@
-import TransferDirectionIcon from '@dimensiondev/assets/transfer2.svg';
+import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
@@ -135,7 +135,7 @@ export const FromToAccountsCard = memo(function FromToAccountsCard({
                 )}
                 onClick={onSwapDirection}
             >
-                <TransferDirectionIcon className="size-6" aria-hidden />
+                <TransferVerticalIcon className="size-6" aria-hidden />
             </button>
 
             <AccountSelectorCard

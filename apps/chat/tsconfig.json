@@ -25,6 +25,7 @@
         { "path": "../../packages/auth" },
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },
+        { "path": "../../packages/icons" },
         { "path": "../../packages/hooks" },
         { "path": "../../packages/i18n" },
         { "path": "../../packages/iframe-bridge" },

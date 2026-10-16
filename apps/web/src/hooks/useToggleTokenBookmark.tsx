@@ -1,5 +1,5 @@
-import WarningFill from '@dimensiondev/assets/warning-fill.svg';
 import { FireflyPlatform } from '@dimensiondev/enums';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 
@@ -57,7 +57,7 @@ export function useToggleTokenBookmark(options: BookmarkTokenOptions, propBookma
                 ) : (
                     <Trans>Failed to add to Bookmarks. {error.message}</Trans>
                 ),
-                { icon: <WarningFill className="size-6 text-white" /> },
+                { icon: <AlertCircleIcon variant="filled" color="#ff3545" className="size-6 text-white" /> },
             );
         },
     });

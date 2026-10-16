@@ -1,8 +1,8 @@
 'use client';
 
-import InfoIcon from '@dimensiondev/assets/info.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -53,7 +53,7 @@ export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccou
                 className,
             )}
         >
-            <InfoIcon className="mt-0.5 size-5 shrink-0 text-white" />
+            <InfoCircleIcon variant="filled" className="mt-0.5 size-5 shrink-0 text-white" />
             <div>
                 <Trans>
                     Your X session needs to be refreshed. Please{' '}

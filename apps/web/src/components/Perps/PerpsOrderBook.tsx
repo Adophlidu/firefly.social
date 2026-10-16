@@ -1,6 +1,6 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
+import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
@@ -53,7 +53,7 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
                         className="flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                     >
                         <span>{selected?.label ?? '--'}</span>
-                        <ArrowDownIcon className={classNames('size-4 transition-transform', { 'rotate-180': open })} />
+                        <CaretDownIcon className={classNames('size-4 transition-transform', { 'rotate-180': open })} />
                     </PopoverButton>
                     <PopoverPanel
                         role="listbox"

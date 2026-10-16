@@ -1,6 +1,6 @@
 import ClaimIcon from '@dimensiondev/assets/claim-proceeds-success.svg';
-import CloseIcon from '@dimensiondev/assets/close.svg';
 import WarnIcon from '@dimensiondev/assets/warn.svg';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';

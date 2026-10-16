@@ -1,17 +1,17 @@
 'use client';
 
-import EngagementIcon from '@dimensiondev/assets/engagement.svg';
-import FollowUserIcon from '@dimensiondev/assets/follow-user.svg';
-import MessagesIcon from '@dimensiondev/assets/messages.svg';
-import MoreIcon from '@dimensiondev/assets/more.svg';
-import PendingIcon from '@dimensiondev/assets/pending.svg';
-import TrashIcon from '@dimensiondev/assets/trash.svg';
-import UnFollowUserIcon from '@dimensiondev/assets/unfollow-user.svg';
 import { ENABLED_BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
+import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
+import { MailIcon } from '@dimensiondev/icons/MailIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
+import { UserRemoveIcon } from '@dimensiondev/icons/UserRemoveIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -81,11 +81,11 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
             const icon = loading ? (
                 <LoadingIcon size={18} />
             ) : isPending ? (
-                <PendingIcon width={18} height={18} />
+                <ClockIcon width={18} height={18} />
             ) : isFollowing ? (
-                <UnFollowUserIcon width={18} height={18} />
+                <UserRemoveIcon width={18} height={18} />
             ) : (
-                <FollowUserIcon width={18} height={18} />
+                <UserAddIcon width={18} height={18} />
             );
             return (
                 <>
@@ -133,7 +133,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                 {deleting ? (
                                     <LoadingIcon size={18} className="text-danger" />
                                 ) : (
-                                    <TrashIcon width={18} height={18} className="text-danger" />
+                                    <DeleteIcon width={18} height={18} className="text-danger" />
                                 )}
                                 <span className="font-bold leading-[22px] text-danger">
                                     <Trans>Delete post</Trans>
@@ -163,7 +163,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                                 });
                                             }}
                                         >
-                                            <MessagesIcon width={18} height={18} />
+                                            <MailIcon width={18} height={18} />
                                             <span className="font-bold leading-[22px] text-main">
                                                 {author.handle ? (
                                                     <Trans>Message @{author.handle}</Trans>
@@ -181,7 +181,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                                 close();
                                             }}
                                         >
-                                            <MessagesIcon width={18} height={18} />
+                                            <MailIcon width={18} height={18} />
                                             <span className="font-bold leading-[22px] text-main">
                                                 {author.handle ? (
                                                     <Trans>Message @{author.handle}</Trans>
@@ -254,7 +254,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                             className="box-border flex h-8 cursor-pointer items-center space-x-2 px-3 py-1 hover:bg-bg"
                             onClick={stopPropagation}
                         >
-                            <EngagementIcon width={18} height={18} />
+                            <ChartBarIcon width={18} height={18} />
                             <span className="font-bold leading-[22px] text-main">
                                 <Trans>View engagements</Trans>
                             </span>

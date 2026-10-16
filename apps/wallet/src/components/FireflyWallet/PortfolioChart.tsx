@@ -1,7 +1,8 @@
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
+import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronUp, Loader2 } from 'lucide-react';
 import { type CSSProperties, memo, useId, useMemo, useState } from 'react';
 
 import {
@@ -219,7 +220,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                 </div>
                 {isFetching ? (
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                        <Loader2 className="size-6 animate-spin text-ui-v2-text-secondary" />
+                        <LoaderIcon className="size-6 animate-spin text-ui-v2-text-secondary" />
                     </div>
                 ) : null}
             </div>
@@ -247,7 +248,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                     className="flex h-10 items-center justify-center rounded-full bg-ui-v2-surface-elevated px-4 text-ui-v2-text-secondary"
                     onClick={onCollapse}
                 >
-                    <ChevronUp size={20} />
+                    <ChevronUpIcon width={20} height={20} />
                 </button>
             </div>
         </div>

@@ -1,11 +1,11 @@
 import { ENABLED_REPLY_SETTINGS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { RestrictionType } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { memo, useRef, useState } from 'react';
 
 import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';

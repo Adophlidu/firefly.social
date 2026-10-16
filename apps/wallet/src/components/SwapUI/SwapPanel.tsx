@@ -1,7 +1,6 @@
-import ArrowSwapHorizontalIcon from '@dimensiondev/assets/arrow-swap-horizontal.svg';
-import InfoCircleBoldIcon from '@dimensiondev/assets/info-circle-bold.svg';
-import SwapFlipIcon from '@dimensiondev/assets/swap-flip.svg';
-import SwapLoadingIcon from '@dimensiondev/assets/swap-loading.svg';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { isLessThan, minus, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -146,7 +145,7 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
         <div className={`flex flex-1 flex-col gap-3 ${className ?? ''}`}>
             {hasRiskToken && riskTokenSymbol ? (
                 <div className="flex h-7 items-center gap-1 rounded-xl bg-[rgba(238,131,4,0.1)] px-2 py-1">
-                    <InfoCircleBoldIcon className="size-4 shrink-0 text-[#FFB100]" />
+                    <AlertCircleIcon variant="filled" className="size-4 shrink-0 text-[#FFB100]" />
                     <span className="text-[13px] font-medium leading-[18px] text-[#FFB100]">
                         <Trans>{riskTokenSymbol} is a high-risk token</Trans>
                     </span>
@@ -178,7 +177,7 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
 
                     <div className="absolute left-1/2 top-0 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border-4 border-white bg-[#ebecff] dark:border-darkBottom">
                         {quoteLoading ? (
-                            <SwapLoadingIcon className="size-6 animate-spin text-highlight" />
+                            <LoaderIcon className="size-6 animate-spin text-highlight" />
                         ) : (
                             <button
                                 type="button"
@@ -186,7 +185,7 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
                                 onClick={() => swapTokens()}
                                 disabled={isLoading}
                             >
-                                <SwapFlipIcon className="size-6 -rotate-90 text-highlight" />
+                                <TransferIcon className="size-6 -rotate-90 text-highlight" />
                             </button>
                         )}
                     </div>
@@ -203,7 +202,7 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
                         onClick={() => setRateReversed((v) => !v)}
                     >
                         {quoteLoading ? '-' : formattedRate}
-                        <ArrowSwapHorizontalIcon className="size-3.5" />
+                        <TransferIcon className="size-3.5" />
                     </span>
                 </div>
             ) : null}

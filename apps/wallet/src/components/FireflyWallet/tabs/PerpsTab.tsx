@@ -1,3 +1,4 @@
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
 import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-core';
@@ -11,7 +12,6 @@ import {
 import { Trans } from '@lingui/react/macro';
 import { useQueries } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { ChevronDown } from 'lucide-react';
 import { memo, useMemo } from 'react';
 
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
@@ -120,7 +120,7 @@ export const PerpsTab = memo(function PerpsTab() {
                 onClick={() => navigate({ to: '/perps' })}
             >
                 <Trans>Show all</Trans>
-                <ChevronDown width={14} height={14} />
+                <ChevronDownIcon width={14} height={14} />
             </button>
         </div>
     );

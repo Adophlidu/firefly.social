@@ -1,8 +1,8 @@
 'use client';
 
-import PostedIcon from '@dimensiondev/assets/posted.svg';
-import RevisedIcon from '@dimensiondev/assets/revised.svg';
 import { ArticlePlatform, ArticleType } from '@dimensiondev/enums';
+import { DocumentAddIcon } from '@dimensiondev/icons/DocumentAddIcon';
+import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -36,7 +36,7 @@ export function ActivityCellArticleAction({ type, platform }: Props) {
         case ArticleType.Revise:
             action = (
                 <Trans>
-                    <ActivityCellActionTag icon={<RevisedIcon />}>Revised</ActivityCellActionTag>
+                    <ActivityCellActionTag icon={<EditIcon width={12} height={12} />}>Revised</ActivityCellActionTag>
                     <span>
                         an article on <ArticlePlatformName platform={platform} />
                     </span>
@@ -46,7 +46,9 @@ export function ActivityCellArticleAction({ type, platform }: Props) {
         case ArticleType.Post:
             action = (
                 <Trans>
-                    <ActivityCellActionTag icon={<PostedIcon />}>Posted</ActivityCellActionTag>
+                    <ActivityCellActionTag icon={<DocumentAddIcon width={12} height={12} />}>
+                        Posted
+                    </ActivityCellActionTag>
                     <span>
                         an article on <ArticlePlatformName platform={platform} />
                     </span>

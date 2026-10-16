@@ -1,6 +1,6 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import ClaimProceedsSuccessIcon from '@dimensiondev/assets/claim-proceeds-success.svg';
-import SendIcon from '@dimensiondev/assets/send.svg';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { formatPercentRateMin } from '@dimensiondev/utils/formatPercentRate';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';

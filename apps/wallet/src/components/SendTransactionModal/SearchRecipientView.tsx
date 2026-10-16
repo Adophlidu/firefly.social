@@ -1,5 +1,6 @@
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import type { ErrorPageProps } from '@dimensiondev/types';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQueries, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { Navigate, useLocation, useRouter } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
-import { Search } from 'lucide-react';
 import * as React from 'react';
 import { Suspense, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
@@ -246,7 +246,7 @@ function SearchRecipient({
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col">
             <div className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-ui-v2-surface-base px-2.5">
-                <Search size={20} strokeWidth={1.5} className="size-5 shrink-0 text-ui-v2-text-primary" aria-hidden />
+                <SearchIcon width={20} height={20} className="size-5 shrink-0 text-ui-v2-text-primary" aria-hidden />
                 <input
                     className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
                     type="search"

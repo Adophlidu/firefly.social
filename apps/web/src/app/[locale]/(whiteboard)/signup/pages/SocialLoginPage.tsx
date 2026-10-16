@@ -1,7 +1,7 @@
 'use client';
 
-import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import { SignupStep, Source } from '@dimensiondev/enums';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -112,7 +112,7 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                 <div className="flex h-full flex-col p-3 md:p-12">
                     <div className="h-6 shrink-0 bg-white">
                         <motion.button whileTap={{ scale: 0.8 }} onClick={onBack} aria-label="Back">
-                            <ShadowLeftArrow width={24} height={24} />
+                            <ArrowLeftIcon width={24} height={24} />
                         </motion.button>
                     </div>
                     {/* Figma: the title stays put; only the QR code and the options below it scroll */}

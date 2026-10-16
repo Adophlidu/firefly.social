@@ -1,7 +1,8 @@
 'use client';
 
-import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -10,7 +11,6 @@ import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice'
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
-import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -247,7 +247,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                 <div className="flex h-8 items-center gap-1 text-medium leading-[22px]">
                     {typeof changePercent === 'number' ? (
                         <>
-                            <PriceArrow
+                            <CaretUpIcon
                                 width={16}
                                 height={16}
                                 className={isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-fail'}

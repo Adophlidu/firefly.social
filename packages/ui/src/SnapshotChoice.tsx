@@ -1,4 +1,4 @@
-import SelectedIcon from '@dimensiondev/assets/selected.svg';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
@@ -33,7 +33,7 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
             }}
         >
             <span className="flex-1 truncate text-left text-sm font-bold leading-[18px]">{value}</span>
-            {selected ? <SelectedIcon width={24} height={24} className="ml-2 shrink-0" /> : null}
+            {selected ? <CheckCircleIcon variant="filled" width={24} height={24} className="ml-2 shrink-0" /> : null}
         </ClickableArea>
     );
 });

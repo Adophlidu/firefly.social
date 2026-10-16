@@ -1,9 +1,9 @@
 'use client';
 
-import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { WalletSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 
@@ -59,7 +59,7 @@ export function DisconnectBindAddressButton({ connection }: DisconnectBindAddres
             loading={loading || isLoading}
             className="size-5 shrink-0 cursor-pointer disabled:cursor-wait"
         >
-            <DisconnectIcon width={20} height={20} />
+            <UnlinkIcon width={20} height={20} />
         </ClickableButton>
     );
 }

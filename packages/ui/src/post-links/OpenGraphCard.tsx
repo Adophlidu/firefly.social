@@ -1,8 +1,8 @@
+import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isSelfReference } from '@dimensiondev/utils/isLinkMatchingHost';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { OpenGraph } from '@dimensiondev/workers-oembed';
-import { GlobeAltIcon } from '@heroicons/react/24/outline';
 import { type ComponentType, memo, type MouseEvent, type ReactNode } from 'react';
 
 import { PureLink, type PureLinkLinkProps } from '#/PureLink.js';
@@ -106,7 +106,7 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({
                                     <div className="text-second line-clamp-3 max-w-full text-sm">{og.description}</div>
                                 ) : null}
                                 <div className="text-highlight flex items-center gap-1">
-                                    <GlobeAltIcon className="size-4 shrink-0" aria-hidden="true" />
+                                    <GlobeIcon className="size-4 shrink-0" aria-hidden="true" />
                                     <span className="line-clamp-1 max-w-full text-sm font-medium">
                                         {parsed.hostname || og.url}
                                     </span>

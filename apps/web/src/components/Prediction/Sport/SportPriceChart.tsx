@@ -1,14 +1,14 @@
 'use client';
 
-import StreamIcon from '@dimensiondev/assets/live.svg';
-import LiveStatsIcon from '@dimensiondev/assets/live-stats.svg';
-import MarketChartIcon from '@dimensiondev/assets/market-chart.svg';
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
+import { ChartLineIcon } from '@dimensiondev/icons/ChartLineIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { LiveIcon } from '@dimensiondev/icons/LiveIcon';
 import { HlsPlayer } from '@dimensiondev/ui/HlsPlayer';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
@@ -116,7 +116,7 @@ function StreamToggle({
 }) {
     if (sources.length <= 1) {
         return (
-            <ToggleButton selected={selected} Icon={StreamIcon} onClick={onClick}>
+            <ToggleButton selected={selected} Icon={LiveIcon} onClick={onClick}>
                 {label}
             </ToggleButton>
         );
@@ -127,7 +127,7 @@ function StreamToggle({
             {({ close }) => (
                 <>
                     <PopoverButton onClick={onOpen} className={classNames(toggleButtonClassName(selected), 'pr-1.5')}>
-                        <StreamIcon width={14} height={14} />
+                        <LiveIcon width={14} height={14} />
                         <span>{label}</span>
                         <ChevronDownIcon width={12} height={12} />
                     </PopoverButton>
@@ -375,7 +375,7 @@ export const SportPriceChart = memo(function SportPriceChart({ event }: SportPri
                     <div className="flex shrink-0 items-center gap-2">
                         <ToggleButton
                             selected={effectiveTab === 'market'}
-                            Icon={MarketChartIcon}
+                            Icon={ChartLineIcon}
                             onClick={handleMarketClick}
                         >
                             <Trans>Market</Trans>
@@ -383,7 +383,7 @@ export const SportPriceChart = memo(function SportPriceChart({ event }: SportPri
                         {hasStats ? (
                             <ToggleButton
                                 selected={effectiveTab === 'stats'}
-                                Icon={LiveStatsIcon}
+                                Icon={ChartBarIcon}
                                 onClick={handleStatsClick}
                             >
                                 <Trans>Live Stats</Trans>

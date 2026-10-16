@@ -1,11 +1,11 @@
 'use client';
 
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type PropsWithChildren, type ReactNode, useEffect, useRef, useState } from 'react';
 

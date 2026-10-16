@@ -1,9 +1,9 @@
 'use client';
 
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { memo } from 'react';
-
-import { CloseIcon, LeftArrowIcon } from '#/components/catalog/shared/real-icons.js';
 
 // Tippy's internal implementation clones `children` to attach a ref, which requires a
 // real client-side element -- IconButton wraps its children in a Tooltip, so the trigger
@@ -12,7 +12,7 @@ export const IconButtonDemo = memo(function IconButtonDemo({ variant }: { varian
     if (variant === 'back') {
         return (
             <IconButton tooltip="Back" aria-label="Back">
-                <LeftArrowIcon className="size-6 text-main" />
+                <ArrowLeftIcon className="size-6 text-main" />
             </IconButton>
         );
     }

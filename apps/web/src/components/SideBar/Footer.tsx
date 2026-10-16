@@ -1,6 +1,6 @@
 'use client';
 
-import DoubleUser from '@dimensiondev/assets/double-user.svg';
+import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -66,7 +66,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                             }}
                             aria-label="Sign In"
                         >
-                            {isLoading ? <LoadingIcon size={20} /> : <DoubleUser className="size-5 shrink-0" />}
+                            {isLoading ? <LoadingIcon size={20} /> : <UsersIcon className="size-5 shrink-0" />}
                             <span className="sidebar-collapsible">
                                 <span className="sidebar-expanded-only">
                                     <Trans>Sign In</Trans>

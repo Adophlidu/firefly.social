@@ -1,7 +1,6 @@
 'use client';
 
-import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
-import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
+import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -48,7 +47,7 @@ export const Bookmark = memo<BookmarkProps>(function Bookmark({
                     {loading ? (
                         <LoadingIcon width={20} height={20} />
                     ) : hasBookmarked ? (
-                        <BookmarkActiveIcon width={20} height={20} className="text-warn" />
+                        <BookmarkIcon variant="filled" width={20} height={20} className="text-warn" />
                     ) : (
                         <BookmarkIcon width={20} height={20} />
                     )}

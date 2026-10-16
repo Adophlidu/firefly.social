@@ -2,9 +2,9 @@
 
 import '#/styles/notification.css';
 
-import NotificationSelectedIcon from '@dimensiondev/assets/notification.selected.svg';
-import NotificationDotIcon from '@dimensiondev/assets/notification-dot.svg';
 import { NotificationTab, PageRoute } from '@dimensiondev/enums';
+import { NotificationIcon } from '@dimensiondev/icons/NotificationIcon';
+import { NotificationUnreadIcon } from '@dimensiondev/icons/NotificationUnreadIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
@@ -53,12 +53,12 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
                 // never selected); the hover ring only plays on the plain outline bell.
                 hasNewNotification ? (
                     <span className="relative flex size-5 items-center justify-center">
-                        <NotificationDotIcon className="swing-animation" width={size} height={size} />
+                        <NotificationUnreadIcon className="swing-animation" width={size} height={size} />
                     </span>
                 ) : (
                     <MenuIcon
                         name="notifications"
-                        SelectedIcon={NotificationSelectedIcon}
+                        SelectedIcon={NotificationIcon}
                         isSelected={isSelected}
                         size={size}
                     />

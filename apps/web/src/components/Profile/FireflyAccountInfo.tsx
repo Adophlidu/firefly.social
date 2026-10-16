@@ -1,8 +1,8 @@
 'use client';
 
-import SettingIcon from '@dimensiondev/assets/setting.svg';
 import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
+import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import type {
     FireflyAccountProfile,
     FireflyIdentity,
@@ -219,7 +219,7 @@ function FireflyAccountInfoHeader({
                             href={PageRoute.SettingConnected}
                             className="inline-flex size-8 items-center justify-center rounded-lg bg-bg text-second active:opacity-50 md:hover:opacity-60"
                         >
-                            <SettingIcon />
+                            <SettingsIcon width={20} height={20} />
                         </Link>
                         {socialProfile ? <ShareButton profile={socialProfile} /> : null}
                     </>

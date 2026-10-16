@@ -1,6 +1,6 @@
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
-import { Wallet } from 'lucide-react';
 import { memo } from 'react';
 
 import type { RecentRecipient } from '#/store/send/recentRecipients.js';
@@ -38,7 +38,7 @@ export const RecentRecipientsList = memo(function RecentRecipientsList({
                                 className="size-full object-cover"
                             />
                         ) : (
-                            <Wallet size={20} strokeWidth={1.5} aria-hidden />
+                            <WalletIcon width={20} height={20} aria-hidden />
                         )}
                     </span>
                     <span className="min-w-0 flex-1">

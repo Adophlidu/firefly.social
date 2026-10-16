@@ -1,11 +1,11 @@
 'use client';
 
-import LinkIcon from '@dimensiondev/assets/link.svg';
-import Music from '@dimensiondev/assets/music.svg';
-import Play from '@dimensiondev/assets/play.svg';
 import { SUPPORTED_MULTIPLE_EMBED_SOURCES, SUPPORTED_PREVIEW_MEDIA_TYPES } from '@dimensiondev/constants/computed';
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { AttachmentType } from '@dimensiondev/enums';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
+import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
@@ -198,7 +198,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                 {asset.coverUri ? (
                     <div className="relative">
                         <div className="absolute left-[calc(50%-16px)] top-[calc(50%-16px)] flex items-center justify-center rounded-xl bg-third p-2 text-lightTextMain">
-                            <Play width={16} height={16} />
+                            <PlayIcon variant="filled" width={16} height={16} />
                         </div>
                         <Image
                             width={120}
@@ -211,7 +211,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                 ) : (
                     <div className="flex size-[120px] flex-col items-center justify-center space-y-2 rounded-xl bg-secondaryMain px-[7.5px] py-4">
                         <span className="text-primaryBottom opacity-50">
-                            <Music width={24} height={24} />
+                            <MusicIcon width={24} height={24} />
                         </span>
                         <span className="break-keep text-[11px] font-medium leading-[16px] text-secondary">
                             <Trans>Audio Cover</Trans>
@@ -306,7 +306,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                             target="_blank"
                             rel="noreferrer noopener"
                         >
-                            <LinkIcon />
+                            <ExternalLinkIcon width={16} height={16} />
                             <Trans>View Source</Trans>
                         </Link>
                     </div>

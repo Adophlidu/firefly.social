@@ -1,8 +1,8 @@
 'use client';
 
-import ExportIcon from '@dimensiondev/assets/export.svg';
-import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { Source } from '@dimensiondev/enums';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { Loading } from '@dimensiondev/ui/Loading';
@@ -192,7 +192,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                     </span>
                 </div>
                 <WalletBaseMoreAction
-                    icon={<MoreIcon width={24} height={24} className="text-main" />}
+                    icon={<MoreCircleIcon width={24} height={24} className="text-main" />}
                     address={activity.owner as Address}
                     ens={ensHandle}
                 />
@@ -263,7 +263,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                             </span>
 
                             <TxLink chainId={activity.chain_id} hash={activity.hash}>
-                                <ExportIcon className="size-4" />
+                                <ExternalLinkIcon className="size-4" />
                             </TxLink>
                         </div>
                     ) : null}

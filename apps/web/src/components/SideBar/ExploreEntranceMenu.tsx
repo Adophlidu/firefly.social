@@ -1,7 +1,7 @@
 'use client';
 
-import ExploreSelectedIcon from '@dimensiondev/assets/explore.selected.svg';
 import { DEFAULT_EXPLORE_TYPE } from '@dimensiondev/constants/computed';
+import { ExploreIcon } from '@dimensiondev/icons/ExploreIcon';
 import { BaseMenuItem, type BaseMenuItemLinkProps } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
@@ -43,7 +43,7 @@ export const ExploreEntranceMenu = memo<ExploreEntranceMenuProps>(function Explo
             isSelected={isSelected}
             collapsed={collapsed}
             menuName={<Trans>Explore</Trans>}
-            icon={<MenuIcon name="explore" SelectedIcon={ExploreSelectedIcon} isSelected={isSelected} size={size} />}
+            icon={<MenuIcon name="explore" SelectedIcon={ExploreIcon} isSelected={isSelected} size={size} />}
             LinkComponent={ExploreEntranceLink}
         />
     );

@@ -17,6 +17,7 @@
         "clean": "rm -rf .next .turbo src/styled-system"
     },
     "dependencies": {
+        "@dimensiondev/icons": "workspace:^",
         "@vercel/analytics": "^2",
         "@vercel/speed-insights": "^2",
         "next": "16.3.8",

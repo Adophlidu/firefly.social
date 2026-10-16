@@ -1,4 +1,5 @@
-import SuccessIcon from '@dimensiondev/assets/success.svg';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -6,7 +7,6 @@ import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorers
 import { Trans } from '@lingui/react/macro';
 import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { omit } from 'lodash-es';
-import { ChevronDown } from 'lucide-react';
 import { useRef } from 'react';
 
 import { ActionButton } from '#/components/ActionButton.js';
@@ -40,7 +40,7 @@ export function SuccessView() {
             </NavigationBar>
             <div className="my-auto flex size-full flex-col justify-between px-4 pb-4">
                 <div className="flex flex-col items-center space-y-4 pb-6">
-                    <SuccessIcon width={64} height={64} className="shrink-0" />
+                    <CheckCircleIcon variant="filled" color="#4c4aa9" width={64} height={64} className="shrink-0" />
                     <p className="text-2xl font-semibold text-main">
                         <Trans>Transaction completed!</Trans>
                     </p>
@@ -73,7 +73,7 @@ export function SuccessView() {
                         </div>
                     </div>
                     <div className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border-2 border-primaryBottom bg-bg dark:bg-[#222]">
-                        <ChevronDown className="text-main" width={24} height={24} />
+                        <ChevronDownIcon className="text-main" width={24} height={24} />
                     </div>
                     <div className="w-full rounded-2xl bg-bg px-4 py-6">
                         <RecipientItem

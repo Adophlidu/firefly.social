@@ -1,11 +1,11 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import type { Profile } from '@dimensiondev/types/firefly';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { compact, isEqual, values } from 'lodash-es';
 import { Fragment, type Ref, useMemo, useRef, useState } from 'react';

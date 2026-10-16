@@ -1,10 +1,10 @@
 'use client';
 
-import FollowIcon from '@dimensiondev/assets/follow-bold.svg';
-import FollowedIcon from '@dimensiondev/assets/followed.svg';
-import MutualFollowIcon from '@dimensiondev/assets/mutual-follow.svg';
 import { Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
+import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
+import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
@@ -73,9 +73,9 @@ export const FollowButton = memo(function FollowButton({
                     <Trans>Follow</Trans>
                 );
             }
-            if (isFollowing) return <FollowedIcon className="size-4 shrink-0" />;
-            if (isFollowedBy) return <MutualFollowIcon className="size-4 shrink-0" />;
-            return <FollowIcon className="size-4 shrink-0" />;
+            if (isFollowing) return <UserCheckIcon className="size-4 shrink-0" />;
+            if (isFollowedBy) return <UsersIcon className="size-4 shrink-0" />;
+            return <UserAddIcon className="size-4 shrink-0" />;
         },
         [hovering, isFollowing, isFollowedBy, variant],
     );

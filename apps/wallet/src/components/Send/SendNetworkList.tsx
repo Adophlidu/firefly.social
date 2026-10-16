@@ -1,8 +1,8 @@
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { Search } from 'lucide-react';
 import { memo, useState } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
@@ -36,7 +36,7 @@ export const SendNetworkList = memo(function SendNetworkList({
     return (
         <div className="flex flex-1 flex-col gap-3 overflow-hidden">
             <div className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-ui-v2-surface-base px-2.5">
-                <Search size={20} strokeWidth={1.5} className="size-5 shrink-0 text-ui-v2-text-primary" aria-hidden />
+                <SearchIcon width={20} height={20} className="size-5 shrink-0 text-ui-v2-text-primary" aria-hidden />
                 <input
                     type="search"
                     value={keyword}

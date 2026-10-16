@@ -1,9 +1,9 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
+import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo } from 'react';
@@ -139,7 +139,7 @@ function PastOutcomeIcon({ outcome, className }: { outcome: PastOutcome; classNa
                 className,
             )}
         >
-            <ArrowDownIcon width={15} height={15} className={classNames(isUp ? 'rotate-180' : '')} />
+            <CaretDownIcon width={15} height={15} className={classNames(isUp ? 'rotate-180' : '')} />
         </span>
     );
 }

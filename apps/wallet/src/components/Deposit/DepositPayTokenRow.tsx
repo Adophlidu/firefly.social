@@ -1,9 +1,9 @@
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
-import { ChevronDown } from 'lucide-react';
 
 import type { DepositPayTokenDisplay } from '#/components/Deposit/types.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
@@ -57,7 +57,7 @@ export function DepositPayTokenRow({
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1">
                     <span className="text-sm font-semibold text-main">{token.name}</span>
-                    {onSelect ? <ChevronDown width={16} height={16} /> : null}
+                    {onSelect ? <ChevronDownIcon width={16} height={16} /> : null}
                 </div>
                 {isBalanceLoading ? (
                     <div className="h-[14px] w-8 animate-pulse bg-lightBg" />

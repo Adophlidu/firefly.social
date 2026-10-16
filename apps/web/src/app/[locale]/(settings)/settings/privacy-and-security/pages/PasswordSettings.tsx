@@ -1,8 +1,8 @@
 'use client';
 
-import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { PasswordWorkflow } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { t } from '@lingui/core/macro';
@@ -124,7 +124,7 @@ export const PasswordSettings = memo(function PasswordSettings() {
                         <span>
                             <Trans>Change password</Trans>
                         </span>
-                        <RightArrowIcon width={24} height={24} />
+                        <ChevronRightIcon width={24} height={24} />
                     </ClickableButton>
                     <ClickableButton
                         className="-mx-3 mt-2 flex w-full items-center justify-between rounded-md px-3 py-1 text-base text-main transition-colors hover:bg-bg"
@@ -135,7 +135,7 @@ export const PasswordSettings = memo(function PasswordSettings() {
                         <span>
                             <Trans>Reset password</Trans>
                         </span>
-                        <RightArrowIcon width={24} height={24} />
+                        <ChevronRightIcon width={24} height={24} />
                     </ClickableButton>
                 </div>
             ) : null}

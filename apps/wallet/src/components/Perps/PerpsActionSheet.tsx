@@ -1,4 +1,5 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import type { PerpsIntent, PerpsOrderNotificationResult } from '@dimensiondev/iframe-bridge';
 import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import {
@@ -32,7 +33,6 @@ import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { useMutation } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
-import { ArrowLeftRight } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useConnectors, useWalletClient } from 'wagmi';
 
@@ -1324,7 +1324,7 @@ function TpslInputRow({
                     onClick={onToggleGainMethod}
                 >
                     {gainMethod === 'ratio' ? '%' : '$'}
-                    <ArrowLeftRight className="size-3 text-third" />
+                    <TransferIcon className="size-3 text-third" />
                 </button>
             </label>
         </div>

@@ -1,5 +1,5 @@
-import HistoryIcon from '@dimensiondev/assets/history.svg';
-import QuestionIcon from '@dimensiondev/assets/question.svg';
+import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
+import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -52,9 +52,14 @@ export function RootView() {
                     </div>
                     <div className="relative size-6">
                         {isMain ? (
-                            <HistoryIcon className="cursor-pointer" onClick={() => router.history.push('/history')} />
+                            <HistoryIcon
+                                width={24}
+                                height={24}
+                                className="cursor-pointer"
+                                onClick={() => router.history.push('/history')}
+                            />
                         ) : isRequirements ? (
-                            <QuestionIcon
+                            <QuestionCircleIcon
                                 className="size-6 cursor-pointer"
                                 onClick={() => router.history.push('/requirement-rules')}
                             />

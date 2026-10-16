@@ -1,8 +1,8 @@
 'use client';
 
-import ToggleIcon from '@dimensiondev/assets/toggle.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { ShuffleIcon } from '@dimensiondev/icons/ShuffleIcon';
 import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
@@ -164,7 +164,7 @@ export function PredictionMarketsPriceLineChart({
                                 setOutcomeId(nextOutcome.id);
                             }}
                         >
-                            <ToggleIcon width={16} height={16} />
+                            <ShuffleIcon width={16} height={16} />
                         </ClickableButton>
                     )}
                 </div>

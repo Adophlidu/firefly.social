@@ -1,7 +1,7 @@
-import CheckIcon from '@dimensiondev/assets/check.svg';
-import CopyIcon from '@dimensiondev/assets/copy-2.svg';
-import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -34,7 +34,7 @@ export function ReceiveChainItem({ chainId, name, address, onClickQrCodeButton, 
                     className="inline-flex size-8 items-center justify-center rounded-full bg-secondaryLine duration-100 hover:scale-105 active:scale-95"
                     onClick={onClickQrCodeButton}
                 >
-                    <QrCodeIcon width={18} height={18} className="size-[18px] shrink-0" />
+                    <QrcodeIcon width={18} height={18} className="size-[18px] shrink-0" />
                 </ClickableButton>
                 <ClickableButton
                     className={classNames(

@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckIcon } from '@heroicons/react/24/outline';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { memo, type ReactNode, type Ref } from 'react';
 
 export interface ChatModelMenuOption {

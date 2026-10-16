@@ -1,4 +1,4 @@
-import ReloadIcon from '@dimensiondev/assets/reload.svg';
+import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import QRCode from 'react-qr-code';
 

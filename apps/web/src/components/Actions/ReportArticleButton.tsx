@@ -1,6 +1,6 @@
 'use client';
 
-import FlagIcon from '@dimensiondev/assets/flag.svg';
+import { FlagIcon } from '@dimensiondev/icons/FlagIcon';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M4.375 7.438H19.625V16.562H4.375Z" stroke="currentColor" stroke-width="1.75"/>
+  <circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.75"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M4.375 7.435H7.005V10.065H4.375Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.995 7.435H19.625V10.065H16.995Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M4.375 13.935H7.005V16.565H4.375Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.995 13.935H19.625V16.565H16.995Z" fill="currentColor"/>
+</svg>

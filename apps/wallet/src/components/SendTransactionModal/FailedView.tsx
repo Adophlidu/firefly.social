@@ -1,6 +1,6 @@
-import ErrorIcon from '@dimensiondev/assets/error-circle.svg';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { Trans } from '@lingui/react/macro';
 import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { useRef, useState } from 'react';
@@ -44,7 +44,7 @@ export function FailedView() {
             </NavigationBar>
             <div className="my-auto flex size-full flex-col justify-between px-4">
                 <div className="flex flex-col items-center gap-4 pb-6">
-                    <ErrorIcon width={64} height={64} />
+                    <CloseCircleIcon variant="filled" color="#ff3545" width={64} height={64} />
                     <p className="text-2xl font-semibold text-main">
                         <Trans>Transaction failed</Trans>
                     </p>

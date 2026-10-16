@@ -1,10 +1,10 @@
 'use client';
 
-import InfoIcon from '@dimensiondev/assets/info.svg';
 import { ENABLED_REPLY_SETTINGS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { RestrictionType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -173,7 +173,12 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                     {isSameProfile(currentProfile, profile) ? (
                         disabled && reason ? (
                             <Tooltip placement="top" content={reason}>
-                                <InfoIcon width={22} height={22} className="cursor-pointer text-second" />
+                                <InfoCircleIcon
+                                    variant="filled"
+                                    width={22}
+                                    height={22}
+                                    className="cursor-pointer text-second"
+                                />
                             </Tooltip>
                         ) : (
                             <CircleCheckboxIcon size={18} checked={checked} />

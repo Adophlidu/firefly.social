@@ -1,8 +1,8 @@
 'use client';
 
-import TickSquareIcon from '@dimensiondev/assets/tick-square.svg';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
+import { CheckSquareIcon } from '@dimensiondev/icons/CheckSquareIcon';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -72,7 +72,8 @@ export const PredictionBookmarkContent = memo(function PredictionBookmarkContent
                     className="flex h-10 items-center gap-1.5 text-left"
                 >
                     {showResolved ? (
-                        <TickSquareIcon
+                        <CheckSquareIcon
+                            variant="filled"
                             width={16}
                             height={16}
                             viewBox="0 0 24 24"

@@ -1,30 +1,31 @@
 'use client';
 
-import ExploreSelectedIcon from '@dimensiondev/assets/explore.selected.svg';
-import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
-import MessagesSelectedIcon from '@dimensiondev/assets/messages.selected.svg';
-import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
+import type { IconComponent } from '@dimensiondev/icons/createIcon';
+import { ExploreIcon } from '@dimensiondev/icons/ExploreIcon';
+import { HomeIcon } from '@dimensiondev/icons/HomeIcon';
+import { MailIcon } from '@dimensiondev/icons/MailIcon';
+import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { SidebarMenuIcon, type SidebarMenuIconName } from '@dimensiondev/ui/SidebarMenuIcon';
-import { type ComponentType, type SVGProps, useState } from 'react';
+import { useState } from 'react';
 
 import { DemoAnchor } from '#/components/catalog/foundation/navigation/DemoAnchor.js';
 
 interface SidebarMenuItemConfig {
     key: SidebarMenuIconName;
     label: string;
-    SelectedIcon: ComponentType<SVGProps<SVGSVGElement>>;
+    SelectedIcon: IconComponent;
 }
 
 const ITEMS: SidebarMenuItemConfig[] = [
-    { key: 'home', label: 'Home', SelectedIcon: HomeSelectedIcon },
-    { key: 'explore', label: 'Explore', SelectedIcon: ExploreSelectedIcon },
-    { key: 'messages', label: 'Messages', SelectedIcon: MessagesSelectedIcon },
-    { key: 'settings', label: 'Settings', SelectedIcon: SettingsSelectedIcon },
+    { key: 'home', label: 'Home', SelectedIcon: HomeIcon },
+    { key: 'explore', label: 'Explore', SelectedIcon: ExploreIcon },
+    { key: 'messages', label: 'Messages', SelectedIcon: MailIcon },
+    { key: 'settings', label: 'Settings', SelectedIcon: SettingsIcon },
 ];
 
 /**
- * The active route shows the solid icon; every other row shows its SidebarMenuIcon outline, which
+ * The active route shows the icon's filled style; every other row shows its SidebarMenuIcon outline, which
  * plays its own one-shot motion when the row is hovered (BaseMenuItem drives the trigger). Click a
  * row to move the active state.
  */
@@ -44,7 +45,11 @@ export function SidebarMenuDemo() {
                         menuName={label}
                         icon={
                             <span className="relative flex size-5 items-center justify-center">
-                                {isSelected ? <SelectedIcon width={20} height={20} /> : <SidebarMenuIcon name={key} />}
+                                {isSelected ? (
+                                    <SelectedIcon variant="filled" width={20} height={20} />
+                                ) : (
+                                    <SidebarMenuIcon name={key} />
+                                )}
                             </span>
                         }
                         LinkComponent={DemoAnchor}

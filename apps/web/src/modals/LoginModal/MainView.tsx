@@ -1,13 +1,13 @@
 'use client';
 
-import AddSmallIcon from '@dimensiondev/assets/add-small.svg';
 import FireflyAvatar from '@dimensiondev/assets/firefly.round.svg';
-import ScanIcon from '@dimensiondev/assets/scan.svg';
 import { SORTED_LOGIN_SOCIAL_SOURCES, SORTED_THIRD_PARTY_SOURCES_IN_URL } from '@dimensiondev/constants/computed';
 import { MAX_ACCOUNT_COUNT_PER_SOURCE } from '@dimensiondev/constants/static';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { ScanIcon } from '@dimensiondev/icons/ScanIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
@@ -212,7 +212,7 @@ export function MainView() {
                                                 <span>{resolveSourceName(source)}</span>
                                             </div>
                                             {!loading && selectedSource !== source ? (
-                                                <AddSmallIcon className="size-5" />
+                                                <AddIcon className="size-5" />
                                             ) : null}
                                         </>
                                     )}

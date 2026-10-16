@@ -1,7 +1,7 @@
-import ConversationBoxIcon from '@dimensiondev/assets/conversation-box.svg';
-import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
+import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import type { ChatChannel, ChatMessage, UserMetadata } from '@dimensiondev/orb-chat';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -90,7 +90,7 @@ const SignedOutState = memo(function SignedOutState() {
     return (
         <div className="flex size-full flex-col items-center justify-center px-6 text-center">
             <div className="grid size-16 place-items-center rounded-full bg-lightBg text-main">
-                <MessagesIcon width={28} height={28} />
+                <MailIcon width={28} height={28} />
             </div>
             <h1 className="mt-5 text-xl font-extrabold text-main">
                 <Trans>Sign in to view messages</Trans>
@@ -444,7 +444,7 @@ export const DirectMessages = memo(function DirectMessages() {
                                 />
                             ) : null}
                             <div className="bg-fireflyBrand/10 grid size-16 place-items-center rounded-full text-fireflyBrand">
-                                <ConversationBoxIcon width={36} height={36} />
+                                <ChatIcon variant="filled" width={36} height={36} />
                             </div>
                             <h2 className="mt-4 text-2xl font-semibold leading-9 text-main">
                                 <Trans>Start Conversation</Trans>

@@ -1,6 +1,6 @@
 'use client';
 
-import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
+import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';

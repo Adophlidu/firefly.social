@@ -12,6 +12,7 @@ Layer 0 (base only):
   @dimensiondev/utils
   @dimensiondev/types
   @dimensiondev/assets
+  @dimensiondev/icons          — the Firefly icon set (React, no workspace imports); apps/ui › Iconography
   @dimensiondev/client-tools
   @dimensiondev/design         — design tokens
   @dimensiondev/md5

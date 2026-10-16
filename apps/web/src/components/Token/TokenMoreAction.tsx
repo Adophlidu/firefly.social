@@ -1,8 +1,8 @@
 'use client';
 
-import EyeIcon from '@dimensiondev/assets/eye.svg';
-import EyeSlashIcon from '@dimensiondev/assets/eye-slash.svg';
-import MoreIcon from '@dimensiondev/assets/more.svg';
+import { EyeIcon } from '@dimensiondev/icons/EyeIcon';
+import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -93,7 +93,7 @@ export const TokenMoreAction = memo<TokenMoreActionProps>(function TokenMoreActi
                                 {isPending ? (
                                     <LoadingIcon size={18} />
                                 ) : isHidden ? (
-                                    <EyeSlashIcon width={18} height={18} />
+                                    <EyeOffIcon width={18} height={18} />
                                 ) : (
                                     <EyeIcon width={18} height={18} />
                                 )}

@@ -1,11 +1,11 @@
 'use client';
 
-import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { TokenPlatformType } from '@dimensiondev/enums';
+import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
-import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { isNumber } from 'lodash-es';
 import { type HTMLProps, memo, useState } from 'react';
@@ -118,7 +118,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                                 </div>
                                 {isNumber(market_data?.price_change_percentage_24h) ? (
                                     <div className="flex items-center text-[13px] font-bold uppercase leading-4 text-secondary">
-                                        <PriceArrow
+                                        <CaretUpIcon
                                             width={16}
                                             height={16}
                                             className={isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-fail'}

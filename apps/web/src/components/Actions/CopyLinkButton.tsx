@@ -1,6 +1,6 @@
 'use client';
 
-import LinkIcon from '@dimensiondev/assets/small-link.svg';
+import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';

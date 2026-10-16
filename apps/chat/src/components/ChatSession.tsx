@@ -1,8 +1,13 @@
 'use client';
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
+import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
+import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
-import { ChatHistoryIcon } from '@dimensiondev/ui/ChatHistoryIcon';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
@@ -16,13 +21,6 @@ import {
     toUserClientToolInvocation,
 } from '@dimensiondev/ui/userClientTools';
 import { classNames } from '@dimensiondev/utils/classNames';
-import {
-    ArchiveBoxIcon,
-    ArrowDownIcon,
-    ArrowUpTrayIcon,
-    PaperAirplaneIcon,
-    PencilSquareIcon,
-} from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
 import { openConversationInputs, useEveAgent } from 'eve/react';
@@ -795,7 +793,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     className="rounded p-1 text-main hover:bg-lightBg"
                                     onClick={() => void handleShare()}
                                 >
-                                    <ArrowUpTrayIcon width={20} height={20} />
+                                    <ShareIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                             <Tooltip content={t`History`} placement="top">
@@ -805,7 +803,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     className="rounded p-1 text-main hover:bg-lightBg"
                                     onClick={openHistory}
                                 >
-                                    <ChatHistoryIcon width={20} height={20} />
+                                    <ClockIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                             <Tooltip content={t`New chat`} placement="top">
@@ -815,7 +813,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     className="rounded p-1 text-main hover:bg-lightBg"
                                     onClick={handleNewSession}
                                 >
-                                    <PencilSquareIcon width={20} height={20} />
+                                    <EditSquareIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                         </div>
@@ -825,7 +823,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[15px] font-bold leading-[22px] text-main hover:bg-lightBg"
                             onClick={openHistory}
                         >
-                            <ChatHistoryIcon width={20} height={20} />
+                            <ClockIcon width={20} height={20} />
                             <Trans>History</Trans>
                         </button>
                     )}
@@ -885,14 +883,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-secondaryLine bg-lightBg px-5 py-6 text-center">
                             {isArchived ? (
                                 <>
-                                    <ArchiveBoxIcon width={20} height={20} className="text-second" />
+                                    <ArchiveIcon width={20} height={20} className="text-second" />
                                     <p className="text-sm text-second">
                                         <Trans>This conversation is archived.</Trans>
                                     </p>
                                 </>
                             ) : (
                                 <>
-                                    <PaperAirplaneIcon width={20} height={20} className="text-second" />
+                                    <SendIcon width={20} height={20} className="text-second" />
                                     <p className="text-sm text-second">
                                         <Trans>This conversation is from Telegram. Continue it in Telegram.</Trans>
                                     </p>

@@ -1,6 +1,6 @@
 'use client';
 
-import ActiveIcon from '@dimensiondev/assets/snapshot-active.svg';
+import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import { SnapshotCard } from '@dimensiondev/ui/SnapshotCard';
 import { Trans } from '@lingui/react/macro';
 
@@ -13,7 +13,7 @@ export function SnapshotFallbackContent({ title, body }: { title: string; body: 
             <SnapshotCard
                 statusSlot={
                     <div className="flex items-center gap-1 self-start rounded-full bg-lightMain px-3 py-[2px] text-sm leading-[18px] text-lightBottom opacity-40">
-                        <ActiveIcon />
+                        <LightningIcon width={20} height={20} variant="filled" />
                         <span>
                             <Trans>Not Found</Trans>
                         </span>

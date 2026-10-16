@@ -1,10 +1,11 @@
 'use client';
 
-import CloseIcon from '@dimensiondev/assets/close.svg';
-import InfoIcon from '@dimensiondev/assets/info.svg';
+import { ClipboardCheckIcon } from '@dimensiondev/icons/ClipboardCheckIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { useSnackbar } from '@dimensiondev/ui/Snackbar';
-import { ClipboardDocumentCheckIcon, ClipboardDocumentIcon } from '@heroicons/react/24/solid';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
@@ -37,7 +38,7 @@ export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarPr
                     <div className="flex max-w-[400px] items-center text-white">
                         <div className="mr-auto flex grow cursor-pointer items-center" onClick={handleExpandClick}>
                             <div className="mr-1 inline-block p-2 text-white">
-                                <InfoIcon className="size-[20px] text-white" />
+                                <InfoCircleIcon variant="filled" className="size-[20px] text-white" />
                             </div>
                             <div
                                 className="break-word font-bold"
@@ -81,9 +82,9 @@ export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarPr
                                 aria-label={copied ? 'Copied' : 'Copy warning details'}
                             >
                                 {copied ? (
-                                    <ClipboardDocumentCheckIcon className="mr-1 size-3" />
+                                    <ClipboardCheckIcon variant="filled" className="mr-1 size-3" />
                                 ) : (
-                                    <ClipboardDocumentIcon className="mr-1 size-3" />
+                                    <CopyIcon variant="filled" className="mr-1 size-3" />
                                 )}
                                 {copied ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
                             </ClickableButton>

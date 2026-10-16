@@ -2,8 +2,8 @@
 
 import { useRouter } from '@bprogress/next';
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
-import TipIcon from '@dimensiondev/assets/tips.svg';
 import { Source, TipsDetailViewType, TipsNotificationType } from '@dimensiondev/enums';
+import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -108,7 +108,7 @@ export function TipsNotificationItem({ data }: TipsNotificationItemProps) {
             onClick={handleTipsClick}
         >
             <div className="flex w-full items-start gap-4">
-                <TipIcon className="shrink-0 text-secondary" width={24} height={24} />
+                <DollarCircleIcon className="shrink-0 text-secondary" width={24} height={24} />
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
                         {fromAccountInfo?.link ? (

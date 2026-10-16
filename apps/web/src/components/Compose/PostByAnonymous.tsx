@@ -1,10 +1,10 @@
 'use client';
 
 import AnonymousAvatar from '@dimensiondev/assets/anonymous-avatar.svg';
-import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import { ANONYMOUS_HANDLE_BY_SOURCE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { RestrictionType } from '@dimensiondev/enums';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -91,7 +91,7 @@ export const PostByAnonymous = memo<PostByAnonymousProps>(function PostByAnonymo
                         <span className="text-sm font-medium">
                             <Trans>Anonymous</Trans>
                         </span>
-                        <InfoIcon width={14} height={14} />
+                        <AlertCircleIcon width={14} height={14} />
                     </ClickableButton>
                 </Tooltip>
                 <span className="text-sm text-main">
@@ -149,7 +149,7 @@ export const PostByAnonymous = memo<PostByAnonymousProps>(function PostByAnonymo
                                     </p>
                                 }
                             >
-                                <InfoIcon className="cursor-pointer" width={18} height={18} />
+                                <AlertCircleIcon className="cursor-pointer" width={18} height={18} />
                             </Tooltip>
                         ) : (
                             <CircleCheckboxIcon className="shrink-0" size={18} checked={checked} />

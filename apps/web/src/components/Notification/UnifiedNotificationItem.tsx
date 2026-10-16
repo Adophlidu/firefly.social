@@ -2,9 +2,9 @@
 
 import { useRouter } from '@bprogress/next';
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
-import LikeIcon from '@dimensiondev/assets/like.svg';
 import { ARTICLE_LIKE_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import { NotificationType } from '@dimensiondev/enums';
+import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -86,7 +86,7 @@ export function UnifiedNotificationBase({
             <div className="flex justify-between">
                 <div className="flex max-w-full flex-1 items-start gap-4">
                     <div className="flex h-10 items-center">
-                        {icon ?? <LikeIcon className="text-secondary" width={24} height={24} />}
+                        {icon ?? <HeartIcon className="text-secondary" width={24} height={24} />}
                     </div>
                     <div className="max-w-[calc(100%-40px)] flex-1">
                         <div className="flex flex-1 items-center justify-between">

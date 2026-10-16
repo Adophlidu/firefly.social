@@ -1,9 +1,9 @@
 'use client';
 
-import CloudIcon from '@dimensiondev/assets/cloud.svg';
-import Trash from '@dimensiondev/assets/trash2.svg';
 import { DraftPostType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { CloudIcon } from '@dimensiondev/icons/CloudIcon';
+import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -189,7 +189,7 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
                             handleRemove();
                         }}
                     >
-                        <Trash className="size-5 cursor-pointer text-secondary" onClick={handleRemove} />
+                        <DeleteIcon className="size-5 cursor-pointer text-secondary" onClick={handleRemove} />
                     </IconButton>
                 )}
             </div>

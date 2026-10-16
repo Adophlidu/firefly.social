@@ -1,6 +1,6 @@
-import WalletIcon from '@dimensiondev/assets/wallet-circle.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import type { Profile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { classNames } from '@dimensiondev/utils/classNames';

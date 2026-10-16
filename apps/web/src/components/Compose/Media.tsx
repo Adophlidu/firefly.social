@@ -1,7 +1,5 @@
 'use client';
 
-import ImageIcon from '@dimensiondev/assets/image.svg';
-import VideoIcon from '@dimensiondev/assets/video.svg';
 import {
     ALLOWED_IMAGES_MIMES,
     ALLOWED_VIDEO_MIMES,
@@ -11,6 +9,8 @@ import {
 import { FileMimeType, MediaSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
+import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, Transition } from '@headlessui/react';

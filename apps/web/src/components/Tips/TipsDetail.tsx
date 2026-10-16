@@ -1,8 +1,8 @@
 'use client';
 
-import DownloadIcon from '@dimensiondev/assets/download-tip.svg';
-import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { TipsDetailViewType } from '@dimensiondev/enums';
+import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
+import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
@@ -63,7 +63,7 @@ export const TipsDetail = memo<TipsDetailProps>(function TipsDetail({ tipsData, 
                 </div>
                 <NoSSR>
                     <WalletBaseMoreAction
-                        icon={<MoreIcon width={24} height={24} className="text-main" />}
+                        icon={<MoreCircleIcon width={24} height={24} className="text-main" />}
                         autoQueryEns
                         address={maintainAccountInfo.address as Address}
                     />

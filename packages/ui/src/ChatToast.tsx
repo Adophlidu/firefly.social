@@ -1,8 +1,8 @@
 'use client';
 
-import CheckIcon from '@dimensiondev/assets/check.svg';
-import CloseIcon from '@dimensiondev/assets/close.svg';
-import InfoIcon from '@dimensiondev/assets/info-outline.svg';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { memo } from 'react';
 
 export interface ChatToastState {
@@ -20,7 +20,7 @@ function ToastIcon({ type }: { type: ChatToastState['type'] }) {
         case 'success':
             return <CheckIcon width={16} height={16} className="text-success shrink-0" />;
         case 'info':
-            return <InfoIcon width={16} height={16} className="text-link shrink-0" />;
+            return <AlertCircleIcon width={16} height={16} className="text-link shrink-0" />;
         case 'error':
             return <CloseIcon width={16} height={16} className="text-danger shrink-0" />;
     }

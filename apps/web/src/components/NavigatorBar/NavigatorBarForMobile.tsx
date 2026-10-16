@@ -2,9 +2,9 @@
 
 import { useRouter } from '@bprogress/next';
 import FireflyIcon from '@dimensiondev/assets/firefly.svg';
-import MagnifierIcon from '@dimensiondev/assets/magnifier.svg';
-import MenuIcon from '@dimensiondev/assets/menu.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
@@ -148,7 +148,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                                     </div>
                                 ))
                             ) : (
-                                <MenuIcon />
+                                <MenuIcon width={30} height={30} />
                             )}
                         </ClickableButton>
                     </div>
@@ -167,7 +167,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                                 });
                             }}
                         >
-                            <MagnifierIcon width={18} height={18} />
+                            <SearchIcon width={18} height={18} />
                             <SearchInput
                                 value={inputText}
                                 onChange={(ev) => setInputText(ev.currentTarget.value)}
@@ -204,7 +204,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                                 setSearchMode(true);
                             }}
                         >
-                            <MagnifierIcon />
+                            <SearchIcon width={24} height={24} />
                         </ClickableButton>
                     </div>
                 ) : null}

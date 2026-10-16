@@ -1,10 +1,10 @@
 'use client';
 
-import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
-import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { ProfileName } from '@dimensiondev/ui/ProfileName';
@@ -77,7 +77,7 @@ function DisconnectButton({ account, disabled }: { account: Pick<Account, 'profi
             tooltip={<Trans>Disconnect</Trans>}
             onClick={disabled ? undefined : disconnect}
         >
-            <DisconnectIcon width={20} height={20} className="size-5 shrink-0" />
+            <UnlinkIcon width={20} height={20} className="size-5 shrink-0" />
         </IconButton>
     );
 }
@@ -184,7 +184,7 @@ export function AccountCards() {
                                                         </Trans>
                                                     }
                                                 >
-                                                    <InfoIcon
+                                                    <AlertCircleIcon
                                                         width={20}
                                                         height={20}
                                                         className="size-5 shrink-0 text-second"

@@ -1,9 +1,9 @@
 'use client';
 
-import CollectFillIcon from '@dimensiondev/assets/collect-fill.svg';
-import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { ArticlePlatform, MintStatus } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -172,7 +172,15 @@ export function ArticleCollect({ article }: ArticleCollectProps) {
                         <span className="text-medium leading-6 text-second">
                             {article.author.handle ?? formatAddressEthereum(article.author.id, 4)}
                         </span>
-                        {isCollected ? <CollectFillIcon width={16} height={16} className="ml-auto mr-1.5" /> : null}
+                        {isCollected ? (
+                            <LayersIcon
+                                variant="filled"
+                                color="#18c37b"
+                                width={16}
+                                height={16}
+                                className="ml-auto mr-1.5"
+                            />
+                        ) : null}
                     </div>
                 ) : null}
                 <div className="mt-1.5 flex gap-2 text-center text-base">
@@ -214,7 +222,7 @@ export function ArticleCollect({ article }: ArticleCollectProps) {
                     }}
                 >
                     {buttonText}
-                    <LinkIcon
+                    <ExternalLinkIcon
                         width={18}
                         height={18}
                         className="cursor-pointer"

@@ -1,7 +1,6 @@
 'use client';
 
-import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
-import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
+import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -16,7 +15,7 @@ export const BookmarkMenuItem = memo<BookmarkMenuItemProps>(function BookmarkMen
     return (
         <MenuButton onClick={onClick}>
             {hasBookmarked ? (
-                <BookmarkActiveIcon width={18} height={18} className="text-warn" />
+                <BookmarkIcon variant="filled" width={18} height={18} className="text-warn" />
             ) : (
                 <BookmarkIcon width={18} height={18} />
             )}

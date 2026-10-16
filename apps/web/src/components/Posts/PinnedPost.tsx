@@ -1,8 +1,8 @@
 'use client';
 
-import PinnedIcon from '@dimensiondev/assets/pinned.svg';
 import { SUPPORTED_PINNED_POST_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
+import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
@@ -25,7 +25,7 @@ function PinnedPostContent({ source, profileId }: Props) {
             className="z-10"
             header={
                 <div className="mb-3 flex items-center text-medium font-bold text-second">
-                    <PinnedIcon width={16} height={16} className="mr-2" />
+                    <PinIcon variant="filled" width={16} height={16} className="mr-2" />
                     <Trans>Pinned</Trans>
                 </div>
             }

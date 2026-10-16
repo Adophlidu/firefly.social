@@ -1,7 +1,7 @@
 'use client';
 
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { Children, memo, type ReactNode, useEffect, useRef, useState } from 'react';
 

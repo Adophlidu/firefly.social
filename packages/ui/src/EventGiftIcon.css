@@ -1,5 +1,5 @@
 /**
- * EventGiftIcon — line-art gift that bursts open.
+ * EventGiftIcon — gift that bursts open.
  * Animation runs when the <svg> carries `egi-playing` (controlled) or when
  * `egi-hover` is present and the icon is hovered on a pointer device.
  */
@@ -31,7 +31,13 @@
 
 .event-gift-icon .egi-sparks {
     transform-box: view-box;
-    transform-origin: 10px 8.5px;
+    transform-origin: 12px 8.6px;
+}
+
+/* Confetti pixels are filled squares, not outlines. */
+.event-gift-icon .egi-confetti rect {
+    fill: #facc15;
+    stroke: none;
 }
 
 .event-gift-icon .egi-confetti {

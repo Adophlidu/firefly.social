@@ -1,7 +1,7 @@
 'use client';
 
-import MoreIcon from '@dimensiondev/assets/more.svg';
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';

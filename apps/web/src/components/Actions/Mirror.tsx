@@ -1,10 +1,9 @@
 'use client';
 
-import MirrorIcon from '@dimensiondev/assets/mirror.svg';
-import MirrorLargeIcon from '@dimensiondev/assets/mirror-large.svg';
-import QuoteDownIcon from '@dimensiondev/assets/quote-down.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { QuoteIcon } from '@dimensiondev/icons/QuoteIcon';
+import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -140,7 +139,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                             {mirrorLoading ? (
                                 <LoadingIcon className="text-second" size={16} />
                             ) : (
-                                <MirrorIcon
+                                <RepostIcon
                                     width={16}
                                     height={16}
                                     className={hasMirrored || hasQuoted ? 'text-secondarySuccess' : ''}
@@ -162,7 +161,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                                 handleMirror();
                             }}
                         >
-                            <MirrorLargeIcon
+                            <RepostIcon
                                 width={18}
                                 height={18}
                                 className={classNames({
@@ -191,7 +190,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                                     handleMirror(true);
                                 }}
                             >
-                                <MirrorLargeIcon width={18} height={18} className="text-danger" />
+                                <RepostIcon width={18} height={18} className="text-danger" />
                                 <span className="font-bold leading-[22px] text-danger">
                                     <Trans>Undo repost</Trans>
                                 </span>
@@ -210,7 +209,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                                 handleQuote();
                             }}
                         >
-                            <QuoteDownIcon width={17} height={17} />
+                            <QuoteIcon width={17} height={17} />
                             <span className="font-bold leading-[22px] text-main">
                                 {quoteDisabled ? <Trans>Quote posts disabled</Trans> : <Trans>Quote post</Trans>}
                             </span>
@@ -292,7 +291,7 @@ export const Mirror = memo<MirrorProps>(function Mirror({ shares = 0, source, di
                         enqueueWarningMessage(<Trans>Reposts are restricted for this post.</Trans>);
                     }}
                 >
-                    <MirrorIcon width={16} height={16} />
+                    <RepostIcon width={16} height={16} />
                 </button>
             </Tooltip>
         );

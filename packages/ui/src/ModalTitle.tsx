@@ -1,7 +1,7 @@
 'use client';
 
-import CloseIcon from '@dimensiondev/assets/close.svg';
-import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { DialogTitle } from '@headlessui/react';
@@ -58,7 +58,7 @@ export const ModalTitle = memo(function ModalTitle({
                     onClick={() => onBack?.()}
                     className="text-main cursor-pointer"
                 >
-                    <LeftArrowIcon
+                    <ArrowLeftIcon
                         width={24}
                         height={24}
                         className={classNames('text-main', { 'cursor-pointer': !buttonDisabled })}
