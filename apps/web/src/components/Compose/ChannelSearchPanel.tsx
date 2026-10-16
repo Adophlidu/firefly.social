@@ -1,10 +1,10 @@
 'use client';
 
-import AddIcon from '@dimensiondev/assets/add-circle-linear.svg';
-import SearchIcon from '@dimensiondev/assets/search.svg';
-import UserIcon from '@dimensiondev/assets/user.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -147,7 +147,7 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
                                     </div>
                                 </div>
                                 {isUnjoinedLensClub && canRequestLensClubMembership(channel) ? (
-                                    <AddIcon className="size-5 shrink-0 text-main" />
+                                    <AddCircleIcon className="size-5 shrink-0 text-main" />
                                 ) : (
                                     <CircleCheckboxIcon checked={isSelected} />
                                 )}

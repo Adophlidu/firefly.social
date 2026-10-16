@@ -1,7 +1,7 @@
 'use client';
 
-import CloseIcon from '@dimensiondev/assets/close.svg';
 import { useMount } from '@dimensiondev/hooks/useMount';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';

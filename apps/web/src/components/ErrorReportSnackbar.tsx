@@ -3,10 +3,12 @@
 import { envs } from '@dimensiondev/envs/web';
 import { ExceptionId } from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
+import { ClipboardCheckIcon } from '@dimensiondev/icons/ClipboardCheckIcon';
+import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { type SnackbarMessage, useSnackbar } from '@dimensiondev/ui/Snackbar';
-import { ClipboardDocumentCheckIcon, ClipboardDocumentIcon, XCircleIcon } from '@heroicons/react/24/solid';
 import { Trans } from '@lingui/react/macro';
 import { type ForwardedRef, type ReactNode, useCallback, useMemo, useState } from 'react';
 
@@ -72,7 +74,7 @@ export function ErrorReportSnackbar({ id, detail, noReport, icon, message, ref }
                     <div className="flex max-w-[400px] items-center text-white">
                         <div className="mr-auto flex grow cursor-pointer items-center" onClick={handleExpandClick}>
                             <div className="mr-1 inline-block p-2 text-white">
-                                {icon ?? <XCircleIcon className="size-[20px] text-white" />}
+                                {icon ?? <CloseCircleIcon variant="filled" className="size-[20px] text-white" />}
                             </div>
                             <div
                                 className="break-word"
@@ -111,9 +113,9 @@ export function ErrorReportSnackbar({ id, detail, noReport, icon, message, ref }
                                 aria-label={copied ? 'Copied' : 'Copy error details'}
                             >
                                 {copied ? (
-                                    <ClipboardDocumentCheckIcon className="mr-1 size-3" />
+                                    <ClipboardCheckIcon variant="filled" className="mr-1 size-3" />
                                 ) : (
-                                    <ClipboardDocumentIcon className="mr-1 size-3" />
+                                    <CopyIcon variant="filled" className="mr-1 size-3" />
                                 )}
                                 {copied ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
                             </ClickableButton>

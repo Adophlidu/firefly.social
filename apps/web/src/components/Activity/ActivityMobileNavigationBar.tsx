@@ -1,8 +1,8 @@
 'use client';
 
-import NavigationBarBackIcon from '@dimensiondev/assets/navigation-bar-back.svg';
-import ShareIcon from '@dimensiondev/assets/share-navbar.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { usePathname } from 'next/navigation.js';
@@ -62,7 +62,7 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
                             else comeback();
                         }}
                     >
-                        <NavigationBarBackIcon width={24} height={24} />
+                        <ChevronLeftIcon width={24} height={24} />
                     </button>
                     <p className="w-full min-w-0 truncate">{children}</p>
                     <button

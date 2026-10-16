@@ -1,4 +1,7 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
+import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { createPerpsClient } from '@dimensiondev/perps-core';
 import { formatPerpsDecimal } from '@dimensiondev/perps-core/utils';
 import { usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
@@ -11,9 +14,6 @@ import BigNumber from 'bignumber.js';
 import { useMemo, useState } from 'react';
 import { useConnectors, useWalletClient } from 'wagmi';
 
-import BackIcon from '#/assets/perps-profile/back.svg';
-import InfoIcon from '#/assets/perps-withdraw/info.svg';
-import ServiceInfoIcon from '#/assets/perps-withdraw/service-info.svg';
 import UsdcIcon from '#/assets/perps-withdraw/usdc.svg';
 import { Button } from '#/components/Button.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
@@ -149,7 +149,7 @@ function PerpsWithdrawPage() {
 
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-hidden bg-pageBg px-4 text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
-            <NavigationBar className="shrink-0 leading-6" backIcon={<BackIcon className="size-6" />}>
+            <NavigationBar className="shrink-0 leading-6" backIcon={<ChevronLeftIcon className="size-6" />}>
                 <Trans>Withdraw</Trans>
             </NavigationBar>
 
@@ -264,7 +264,7 @@ function PerpsWithdrawPage() {
                             <span>
                                 <Trans>Withdrawal fee:</Trans>${hasAmount ? EXECUTION_FEE : '0'}
                             </span>
-                            <InfoIcon className="size-3.5 text-second" />
+                            <AlertCircleIcon className="size-3.5 text-second" />
                         </button>
                     </div>
                 </div>
@@ -276,7 +276,7 @@ function PerpsWithdrawPage() {
                     bodyClassName="gap-6 overflow-visible px-6 pb-6 pt-6"
                 >
                     <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left text-xl font-semibold leading-6 text-main first:mr-0">
-                        <ServiceInfoIcon className="size-6" />
+                        <InfoCircleIcon className="size-6" />
                         <Trans>Withdrawal fee</Trans>
                     </DrawerTitle>
                     <DrawerDescription className="text-base font-medium leading-5 text-lightTextMain dark:text-neutral-50">

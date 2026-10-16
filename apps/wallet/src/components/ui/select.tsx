@@ -1,6 +1,7 @@
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import * as SelectPrimitive from '@radix-ui/react-select';
-import { Check, ChevronDown } from 'lucide-react';
 import * as React from 'react';
 
 /**
@@ -35,7 +36,7 @@ const SelectTrigger = React.forwardRef<
     >
         {children}
         <SelectPrimitive.Icon asChild>
-            <ChevronDown className="size-4 opacity-50" />
+            <ChevronDownIcon className="size-4 opacity-50" />
         </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
 ));
@@ -92,7 +93,7 @@ const SelectItem = React.forwardRef<
     >
         <span className="absolute right-2 flex size-3.5 items-center justify-center">
             <SelectPrimitive.ItemIndicator>
-                <Check className="size-4" />
+                <CheckIcon className="size-4" />
             </SelectPrimitive.ItemIndicator>
         </span>
         <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

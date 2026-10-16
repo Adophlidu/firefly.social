@@ -1,10 +1,10 @@
 import CoinbaseIcon from '@dimensiondev/assets/brands/coinbase.svg';
-import DollarFilledIcon from '@dimensiondev/assets/dollar-filled.svg';
-import WalletFilledIcon from '@dimensiondev/assets/wallet/filled.svg';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { ChevronRight } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 
 function MethodRow({
@@ -49,7 +49,7 @@ function MethodRow({
             {disabled ? (
                 <LoadingIcon size={18} />
             ) : (
-                <ChevronRight size={16} className="shrink-0 text-ui-v2-text-tertiary" />
+                <ChevronRightIcon width={16} height={16} className="shrink-0 text-ui-v2-text-tertiary" />
             )}
         </button>
     );
@@ -78,7 +78,7 @@ export const DepositMethodList = memo(function DepositMethodList({
     return (
         <div className="flex flex-col gap-3">
             <MethodRow
-                icon={<WalletFilledIcon className="size-6" aria-hidden />}
+                icon={<WalletIcon variant="filled" className="size-6" aria-hidden />}
                 iconClassName="bg-ui-v2-action-primary text-ui-v2-text-on-brand"
                 title={<Trans>Deposit via Crypto</Trans>}
                 subtitle={<Trans>Send from any wallet or exchange</Trans>}
@@ -93,7 +93,7 @@ export const DepositMethodList = memo(function DepositMethodList({
                 disabled={isCoinbasePending}
             />
             <MethodRow
-                icon={<DollarFilledIcon className="size-5" aria-hidden />}
+                icon={<DollarCircleIcon variant="filled" className="size-5" aria-hidden />}
                 iconClassName="bg-[linear-gradient(135deg,#10B981_0%,#059669_100%)] text-white"
                 title={<Trans>Fiat On-Ramp</Trans>}
                 subtitle={<Trans>Fiat deposit via bank, Apple Pay or card</Trans>}

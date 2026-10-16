@@ -1,8 +1,10 @@
 'use client';
 
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { WrapTextIcon } from '@dimensiondev/icons/WrapTextIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
-import { Bars3Icon, EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -13,31 +15,13 @@ interface ToolResultWrapModesProps {
     onWrapChange: (wrap: boolean) => void;
 }
 
-function WrapTextIcon() {
-    return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            width={14}
-            height={14}
-            aria-hidden
-        >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h12a3 3 0 0 1 0 6H8.25" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="m11.25 15.75-2.25 2.25 2.25 2.25" />
-        </svg>
-    );
-}
-
 export const ToolResultWrapModes = memo(function ToolResultWrapModes({ wrap, onWrapChange }: ToolResultWrapModesProps) {
     const { t } = useLingui();
 
     return (
         <Menu>
             <MenuButton className={css.wrapMenuButton} aria-label={t`Line wrap`}>
-                <EllipsisHorizontalIcon width={14} height={14} aria-hidden />
+                <MoreIcon width={14} height={14} aria-hidden />
             </MenuButton>
             <MenuItems anchor="bottom end" className={css.wrapMenu}>
                 <MenuItem>
@@ -46,7 +30,7 @@ export const ToolResultWrapModes = memo(function ToolResultWrapModes({ wrap, onW
                         className={classNames(css.wrapMenuItem, wrap ? css.wrapMenuItemActive : undefined)}
                         onClick={() => onWrapChange(true)}
                     >
-                        <WrapTextIcon />
+                        <WrapTextIcon width={14} height={14} aria-hidden />
                         <Trans>Wrap</Trans>
                     </button>
                 </MenuItem>
@@ -56,7 +40,7 @@ export const ToolResultWrapModes = memo(function ToolResultWrapModes({ wrap, onW
                         className={classNames(css.wrapMenuItem, !wrap ? css.wrapMenuItemActive : undefined)}
                         onClick={() => onWrapChange(false)}
                     >
-                        <Bars3Icon width={14} height={14} aria-hidden />
+                        <MenuIcon width={14} height={14} aria-hidden />
                         <Trans>Unwrap</Trans>
                     </button>
                 </MenuItem>

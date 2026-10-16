@@ -1,16 +1,13 @@
 'use client';
 
-import ArrowUpTrayIcon from '@dimensiondev/assets/arrow-up-tray.svg';
-import CheckIcon from '@dimensiondev/assets/check.svg';
-import CopyIcon from '@dimensiondev/assets/copy.svg';
-import ReloadIcon from '@dimensiondev/assets/reload.svg';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
+import { ThumbDownIcon } from '@dimensiondev/icons/ThumbDownIcon';
+import { ThumbUpIcon } from '@dimensiondev/icons/ThumbUpIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { HandThumbDownIcon, HandThumbUpIcon } from '@heroicons/react/24/outline';
-import {
-    HandThumbDownIcon as HandThumbDownSolidIcon,
-    HandThumbUpIcon as HandThumbUpSolidIcon,
-} from '@heroicons/react/24/solid';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 export type MessageFeedback = 'like' | 'dislike';
@@ -121,7 +118,7 @@ export const MessageActions = memo(function MessageActions({
             ) : null}
             {onShare && shareLabel ? (
                 <ActionIconButton label={shareLabel} onClick={onShare}>
-                    <ArrowUpTrayIcon width={16} height={16} />
+                    <ShareIcon width={16} height={16} />
                 </ActionIconButton>
             ) : null}
             {likeLabel && dislikeLabel && feedback !== 'dislike' ? (
@@ -131,9 +128,9 @@ export const MessageActions = memo(function MessageActions({
                     onClick={() => toggleFeedback('like')}
                 >
                     {feedback === 'like' ? (
-                        <HandThumbUpSolidIcon width={16} height={16} />
+                        <ThumbUpIcon variant="filled" width={16} height={16} />
                     ) : (
-                        <HandThumbUpIcon width={16} height={16} />
+                        <ThumbUpIcon width={16} height={16} />
                     )}
                 </ActionIconButton>
             ) : null}
@@ -144,9 +141,9 @@ export const MessageActions = memo(function MessageActions({
                     onClick={() => toggleFeedback('dislike')}
                 >
                     {feedback === 'dislike' ? (
-                        <HandThumbDownSolidIcon width={16} height={16} />
+                        <ThumbDownIcon variant="filled" width={16} height={16} />
                     ) : (
-                        <HandThumbDownIcon width={16} height={16} />
+                        <ThumbDownIcon width={16} height={16} />
                     )}
                 </ActionIconButton>
             ) : null}

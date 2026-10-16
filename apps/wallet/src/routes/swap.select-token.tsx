@@ -1,9 +1,11 @@
-import GlobeIcon from '@dimensiondev/assets/global.svg';
-import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
-import SearchIcon from '@dimensiondev/assets/search.svg';
-import SelectedIcon from '@dimensiondev/assets/selected.svg';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
+import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
+import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
@@ -13,7 +15,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useLocation, useNavigate, useSearch } from '@tanstack/react-router';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { ChevronDown, ChevronUp } from 'lucide-react';
 import { type CSSProperties, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
@@ -552,7 +553,7 @@ export function SelectTokenPage() {
                                     });
                                 }}
                             >
-                                <QrCodeIcon width={24} height={24} aria-hidden />
+                                <QrcodeIcon width={24} height={24} aria-hidden />
                             </button>
                         </NavigationBarRight>
                     ) : null}
@@ -605,7 +606,7 @@ export function SelectTokenPage() {
                                             <Trans>All networks</Trans>
                                         </span>
                                         {activeStockChainId === null ? (
-                                            <SelectedIcon className="ml-auto size-6" />
+                                            <CheckCircleIcon variant="filled" className="ml-auto size-6" />
                                         ) : null}
                                     </button>
                                     <div className="h-px bg-ui-v2-border-subtle" />
@@ -629,7 +630,7 @@ export function SelectTokenPage() {
                                             <span className="truncate text-sm font-semibold">{chain.chainName}</span>
                                             {activeStockChainId !== null &&
                                             isSameSwapChain(activeStockChainId, chain.chainId) ? (
-                                                <SelectedIcon className="ml-auto size-6" />
+                                                <CheckCircleIcon variant="filled" className="ml-auto size-6" />
                                             ) : null}
                                         </button>
                                     ))}
@@ -695,7 +696,7 @@ export function SelectTokenPage() {
                                                 <Trans>All networks</Trans>
                                             </span>
                                             {activeCryptoChainId === null ? (
-                                                <SelectedIcon className="ml-auto size-6" />
+                                                <CheckCircleIcon variant="filled" className="ml-auto size-6" />
                                             ) : null}
                                         </button>
                                         <div className="h-px bg-ui-v2-border-subtle" />
@@ -720,7 +721,7 @@ export function SelectTokenPage() {
                                                     {chain.chainName}
                                                 </span>
                                                 {activeCryptoChainId === chain.chainId ? (
-                                                    <SelectedIcon className="ml-auto size-6" />
+                                                    <CheckCircleIcon variant="filled" className="ml-auto size-6" />
                                                 ) : null}
                                             </button>
                                         ))}
@@ -809,7 +810,11 @@ export function SelectTokenPage() {
                                         <span className="text-[15px] font-medium leading-[22px]">
                                             {showFolded ? t`Hide assets < 1 USD` : t`Show assets < 1 USD`}
                                         </span>
-                                        {showFolded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                                        {showFolded ? (
+                                            <ChevronUpIcon width={14} height={14} />
+                                        ) : (
+                                            <ChevronDownIcon width={14} height={14} />
+                                        )}
                                     </button>
                                 ) : null}
                                 {showFolded

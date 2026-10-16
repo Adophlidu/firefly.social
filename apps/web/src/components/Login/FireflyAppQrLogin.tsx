@@ -2,10 +2,10 @@
 
 import { useRouter } from '@bprogress/next';
 import FireflyLogo from '@dimensiondev/assets/firefly-small.svg';
-import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import type { SignupStep } from '@dimensiondev/enums';
 import { useMount } from '@dimensiondev/hooks/useMount';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
+import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';

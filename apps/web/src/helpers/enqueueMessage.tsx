@@ -1,9 +1,9 @@
 import type { NODE_ENV } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import type { OptionsObject, SnackbarKey, SnackbarMessage } from '@dimensiondev/ui/Snackbar';
 import { getDetailedErrorMessage } from '@dimensiondev/utils/getDetailedErrorMessage';
-import { XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { omit } from 'lodash-es';
 
@@ -42,7 +42,7 @@ function snackbarAction(key: SnackbarKey) {
                 closeSnackbar({ key });
             }}
         >
-            <XMarkIcon width={20} height={20} />
+            <CloseIcon width={20} height={20} />
         </ClickableButton>
     );
 }

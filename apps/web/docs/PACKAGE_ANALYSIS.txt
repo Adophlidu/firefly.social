@@ -3,7 +3,7 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2184
+Total packages: 2182
 Packages with multiple versions: 241
 
 Legend:
@@ -517,7 +517,6 @@ Packages with Single Version
  @grpc/grpc-js@1.9.16
  @grpc/proto-loader@0.7.15
 *@headlessui/react@2.2.10
-*@heroicons/react@2.2.0
  @hono/zod-validator@0.7.6
  @humanfs/core@0.19.2
  @humanfs/node@0.16.8
@@ -1742,7 +1741,6 @@ Packages with Single Version
  loose-envify@1.4.0
  lower-case@2.0.2
  lowlight@3.3.0
- lucide-react@0.546.0
  lz-string@1.5.0
  magic-string@0.30.21
  markdown-table@3.0.4

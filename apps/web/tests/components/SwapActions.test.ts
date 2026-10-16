@@ -10,9 +10,6 @@ const { captureSwapProps } = vi.hoisted(() => ({
     captureSwapProps: vi.fn(),
 }));
 
-vi.mock('@dimensiondev/assets/lightning-sharp.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/mirror.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/share-image.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/hooks/useAsyncFn', () => ({
     useAsyncFn: () => [{ loading: false }, vi.fn()],
 }));

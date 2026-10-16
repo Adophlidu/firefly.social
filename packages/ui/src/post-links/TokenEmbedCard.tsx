@@ -1,4 +1,4 @@
-import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
+import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -115,7 +115,7 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                     ) : null}
                     <div className="text-medium flex items-center gap-1">
                         <Trans>
-                            <PriceArrow
+                            <CaretUpIcon
                                 width={16}
                                 height={16}
                                 className={isUp ? 'text-success shrink-0' : 'text-fail shrink-0 rotate-180'}

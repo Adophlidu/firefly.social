@@ -1,7 +1,7 @@
 'use client';
 
-import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { MuteType } from '@dimensiondev/enums';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -34,7 +34,7 @@ export const MutedContents = memo(function MutedContents() {
                         href={resolveMutedContentHref(menu)}
                     >
                         <span>{menu.name}</span>
-                        <RightArrowIcon width={24} height={24} />
+                        <ChevronRightIcon width={24} height={24} />
                     </Link>
                 ))}
             </div>

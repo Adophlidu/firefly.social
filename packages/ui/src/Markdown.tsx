@@ -1,8 +1,8 @@
 'use client';
 
+import { CornerDownLeftIcon } from '@dimensiondev/icons/CornerDownLeftIcon';
 import { CodeBlock } from '@dimensiondev/ui/CodeBlock';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ArrowTurnDownLeftIcon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
 import {
     Children,
@@ -113,7 +113,7 @@ function Anchor({ href, children, node: _node, title, className, ...props }: Mar
                 href={safeHref}
                 onClick={(event) => handleMarkdownFragmentClick(event, safeHref)}
             >
-                <ArrowTurnDownLeftIcon width={14} height={14} aria-hidden />
+                <CornerDownLeftIcon width={14} height={14} aria-hidden />
             </a>
         );
     }

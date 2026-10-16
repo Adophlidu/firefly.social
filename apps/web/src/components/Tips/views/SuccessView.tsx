@@ -1,13 +1,13 @@
 'use client';
 
-import SuccessIcon from '@dimensiondev/assets/success.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
@@ -85,7 +85,7 @@ export function SuccessView() {
 
     return (
         <div className="flex flex-col items-center pt-6">
-            <SuccessIcon width={64} height={64} className="shrink-0" />
+            <CheckCircleIcon variant="filled" color="#4c4aa9" width={64} height={64} className="shrink-0" />
             <p className="mt-4 text-2xl font-semibold text-main">
                 <Trans>Transaction completed!</Trans>
             </p>

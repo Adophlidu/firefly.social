@@ -1,8 +1,8 @@
 'use client';
 
-import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuItem, type MenuProps } from '@headlessui/react';

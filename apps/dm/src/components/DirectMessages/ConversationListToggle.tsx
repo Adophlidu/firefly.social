@@ -1,6 +1,7 @@
+import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Bars3Icon, ChevronDoubleLeftIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { memo } from 'react';
 
@@ -30,7 +31,7 @@ export const ConversationListToggle = memo(function ConversationListToggle({
                 aria-label={label}
                 onClick={onToggle}
             >
-                {isCollapsed ? <Bars3Icon width={18} height={18} /> : <ChevronDoubleLeftIcon width={17} height={17} />}
+                {isCollapsed ? <MenuIcon width={18} height={18} /> : <ChevronDoubleLeftIcon width={17} height={17} />}
             </button>
         </Tooltip>
     );

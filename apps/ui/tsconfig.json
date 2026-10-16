@@ -27,6 +27,7 @@
     "exclude": ["node_modules"],
     "references": [
         { "path": "../../packages/enums" },
+        { "path": "../../packages/icons" },
         { "path": "../../packages/markup" },
         { "path": "../../packages/ui" },
         { "path": "../../packages/utils" },

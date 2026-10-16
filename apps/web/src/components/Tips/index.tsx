@@ -1,9 +1,9 @@
 'use client';
 
-import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -146,7 +146,7 @@ export function Tips({
                         handleClick();
                     }}
                 >
-                    {loading ? <LoadingIcon size={18} /> : <TipsIcon width={18} height={18} />}
+                    {loading ? <LoadingIcon size={18} /> : <DollarCircleIcon width={18} height={18} />}
                     {label ? <span className="ml-2 font-bold">{label}</span> : null}
                 </motion.button>
             </Tooltip>

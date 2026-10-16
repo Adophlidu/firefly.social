@@ -1,9 +1,9 @@
 'use client';
 
-import FilterIcon from '@dimensiondev/assets/filter.svg';
 import { SORTED_NOTIFICATION_TABS, UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import { NotificationTab as Tab, NotificationType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';

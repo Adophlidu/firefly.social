@@ -1,4 +1,4 @@
-import PlayIcon from '@dimensiondev/assets/play.svg';
+import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { memo } from 'react';
@@ -75,7 +75,7 @@ export const MediaMessage = memo(function MediaMessage({ item }: { item: MediaMe
                             {attachment.type === 'video' ? (
                                 <span className="pointer-events-none absolute inset-0 grid place-items-center bg-black/10 text-white">
                                     <span className="grid size-10 place-items-center rounded-full bg-black/55 shadow-md">
-                                        <PlayIcon width={16} height={16} />
+                                        <PlayIcon variant="filled" width={16} height={16} />
                                     </span>
                                 </span>
                             ) : null}

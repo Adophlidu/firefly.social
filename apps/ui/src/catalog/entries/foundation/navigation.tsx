@@ -151,8 +151,8 @@ import { Link } from '#/components/Link.js';
             examples: [
                 {
                     render: <ExternalLinkDemo />,
-                    usage: `import { ExternalLink } from '@dimensiondev/ui/ExternalLink';
-import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
+                    usage: `import { ArrowUpRightIcon } from '@dimensiondev/icons/ArrowUpRightIcon';
+import { ExternalLink } from '@dimensiondev/ui/ExternalLink';
 import { Link } from '#/components/Link.js';
 
 <ExternalLink
@@ -336,13 +336,13 @@ import { Link } from '#/components/Link.js';
             slug: 'sidebar-menu',
             title: 'Sidebar Menu',
             description:
-                'A stack of @dimensiondev/ui/BaseMenuItem rows showing the pattern every sidebar entry follows: the active route shows the solid "selected" asset, every other row shows its @dimensiondev/ui/SidebarMenuIcon outline, and hovering a row plays that glyph\'s own one-shot motion (the bell rings, the gear turns a notch) on a shared duration and easing. BaseMenuItem drives the trigger. Click a row to move the active state.',
+                "A stack of @dimensiondev/ui/BaseMenuItem rows showing the pattern every sidebar entry follows: the active route shows the icon's filled style, every other row shows its @dimensiondev/ui/SidebarMenuIcon outline, and hovering a row plays that glyph's own one-shot motion (the bell rings, the gear turns a notch) on a shared duration and easing. BaseMenuItem drives the trigger. Click a row to move the active state.",
             examples: [
                 {
                     render: <SidebarMenuDemo />,
-                    usage: `import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+                    usage: `import { HomeIcon } from '@dimensiondev/icons/HomeIcon';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { SidebarMenuIcon } from '@dimensiondev/ui/SidebarMenuIcon';
-import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
 import { Link } from '#/components/Link.js';
 
 <BaseMenuItem
@@ -352,7 +352,7 @@ import { Link } from '#/components/Link.js';
   menuName={<Trans>Home</Trans>}
   icon={
     <span className="relative flex size-5 items-center justify-center">
-      {isSelected ? <HomeSelectedIcon width={20} height={20} /> : <SidebarMenuIcon name="home" />}
+      {isSelected ? <HomeIcon variant="filled" width={20} height={20} /> : <SidebarMenuIcon name="home" />}
     </span>
   }
   LinkComponent={Link}

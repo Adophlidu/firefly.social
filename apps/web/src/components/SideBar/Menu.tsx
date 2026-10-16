@@ -1,12 +1,12 @@
 'use client';
 
-import CircleShareIcon from '@dimensiondev/assets/circle-share.svg';
-import PerpetualsSelectedIcon from '@dimensiondev/assets/perpetuals.selected.svg';
-import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
 import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
+import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
@@ -82,7 +82,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       href: toPerpsMarketPath(DEFAULT_PERPS_MARKET),
                                       name: <Trans>Perpetuals</Trans>,
                                       iconName: 'perpetuals' as const,
-                                      selectedIcon: PerpetualsSelectedIcon,
+                                      selectedIcon: PerpetualsIcon,
                                       match: () => pathname.startsWith(PageRoute.Perpetuals),
                                   }
                                 : null,
@@ -140,7 +140,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                 href: settingsHref,
                                 name: <Trans>Settings</Trans>,
                                 iconName: 'settings' as const,
-                                selectedIcon: SettingsSelectedIcon,
+                                selectedIcon: SettingsIcon,
                                 match: () => isRoutePathname(pathname, PageRoute.Settings),
                             },
                         ]).map((item) => {
@@ -211,7 +211,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
 
                         <li className="md:hidden">
                             <OpenFireflyAppButton className="flex w-full items-center gap-x-3 p-2 text-fireflyBrand">
-                                <CircleShareIcon width={20} height={20} />
+                                <ExternalLinkIcon width={20} height={20} />
                                 <span className="text-lg font-bold leading-6">
                                     <Trans>Mobile App</Trans>
                                 </span>

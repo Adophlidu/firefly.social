@@ -1,7 +1,7 @@
-import CopyIcon from '@dimensiondev/assets/copy.svg';
-import MoreIcon from '@dimensiondev/assets/more.svg';
-import ReloadIcon from '@dimensiondev/assets/reload.svg';
-import WalletIcon from '@dimensiondev/assets/wallet.svg';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuItem } from '@headlessui/react';

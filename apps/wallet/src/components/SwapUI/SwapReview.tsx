@@ -1,4 +1,4 @@
-import ArrowSwapHorizontalIcon from '@dimensiondev/assets/arrow-swap-horizontal.svg';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -172,7 +172,7 @@ export const SwapReview = memo(function SwapReview({
                                             {rateReversed
                                                 ? formatRate(toToken.symbol, fromToken.symbol, 1 / rate)
                                                 : formatRate(fromToken.symbol, toToken.symbol, rate)}
-                                            <ArrowSwapHorizontalIcon className="size-3 text-main" />
+                                            <TransferIcon className="size-3 text-main" />
                                         </span>
                                     </div>
                                 ) : null}
@@ -217,7 +217,7 @@ export const SwapReview = memo(function SwapReview({
                                             trigger={
                                                 <span className="flex cursor-pointer items-center gap-1 font-medium">
                                                     {slippage === 'auto' ? t`Auto` : `${slippagePercent}%`}
-                                                    <ArrowSwapHorizontalIcon className="size-3 text-main" />
+                                                    <TransferIcon className="size-3 text-main" />
                                                 </span>
                                             }
                                         />

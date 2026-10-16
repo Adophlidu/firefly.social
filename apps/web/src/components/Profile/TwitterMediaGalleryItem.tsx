@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import Play from '@dimensiondev/assets/play.svg';
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { AttachmentType } from '@dimensiondev/enums';
+import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { memo } from 'react';
 
 import { WithPreviewLink } from '#/components/Posts/WithPreviewLink.js';
@@ -35,7 +35,7 @@ export const TwitterMediaGalleryItem = memo(function TwitterMediaGalleryItem({ p
                 {isPlayable ? (
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                         <div className="flex size-8 items-center justify-center rounded-full bg-black/60 text-white">
-                            <Play width={16} height={16} />
+                            <PlayIcon variant="filled" width={16} height={16} />
                         </div>
                     </div>
                 ) : null}

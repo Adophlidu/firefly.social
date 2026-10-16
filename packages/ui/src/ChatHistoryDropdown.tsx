@@ -1,6 +1,8 @@
 'use client';
 
-import { ArchiveBoxIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
+import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { Trans } from '@lingui/react/macro';
 import { memo, type Ref } from 'react';
 
@@ -27,7 +29,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
                 className="text-main hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
                 onClick={onRename}
             >
-                <PencilIcon width={15} height={15} />
+                <EditIcon width={15} height={15} />
                 <Trans>Rename</Trans>
             </button>
             <button
@@ -35,7 +37,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
                 className="text-main hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
                 onClick={onArchive}
             >
-                <ArchiveBoxIcon width={15} height={15} />
+                <ArchiveIcon width={15} height={15} />
                 <Trans>Archive</Trans>
             </button>
             <button
@@ -43,7 +45,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
                 className="text-danger hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
                 onClick={onDelete}
             >
-                <TrashIcon width={15} height={15} />
+                <DeleteIcon width={15} height={15} />
                 <Trans>Delete</Trans>
             </button>
         </div>

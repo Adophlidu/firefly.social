@@ -1,11 +1,11 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import MoreIcon from '@dimensiondev/assets/more-fill.svg';
-import SearchIcon from '@dimensiondev/assets/search.svg';
 import { SORTED_SEARCHABLE_POST_BY_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';

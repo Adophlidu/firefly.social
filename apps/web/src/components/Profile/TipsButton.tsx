@@ -1,8 +1,8 @@
 'use client';
 
-import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
@@ -48,7 +48,7 @@ export function TipsButton({ identity, handle, profiles }: Props) {
             loading={loading}
             onClick={handleClick}
         >
-            <TipsIcon />
+            <DollarCircleIcon width={18} height={18} />
         </ClickableButton>
     );
 }

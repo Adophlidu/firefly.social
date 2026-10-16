@@ -1,11 +1,11 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import LightningIcon from '@dimensiondev/assets/lightning-sharp.svg';
-import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { Source, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
+import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
@@ -73,7 +73,13 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
                 className="flex items-center gap-1 rounded-lg !text-[12px] !font-normal !leading-5 !text-commonWarn"
                 onClick={() => router.push(tradePath)}
             >
-                <LightningIcon width="28px" height="28px" className="rounded-full p-1 hover:bg-commonWarn/30" />
+                <LightningIcon
+                    variant="filled"
+                    color="#ffb100"
+                    width="28px"
+                    height="28px"
+                    className="rounded-full p-1 hover:bg-commonWarn/30"
+                />
                 <Trans>Trade</Trans>
             </ClickableButton>
             <div className="flex items-center gap-5">
@@ -88,7 +94,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
                             className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-secondarySuccess/[.20] hover:text-secondarySuccess"
                             onClick={handleMirror}
                         >
-                            <MirrorIcon
+                            <RepostIcon
                                 className={classNames('size-4', {
                                     'text-secondarySuccess': isReposted,
                                 })}

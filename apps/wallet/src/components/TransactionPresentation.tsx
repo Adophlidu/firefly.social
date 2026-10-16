@@ -1,10 +1,10 @@
-import ClipboardTextIcon from '@dimensiondev/assets/clipboard-text.svg';
-import Receive from '@dimensiondev/assets/download1.svg';
-import Interaction from '@dimensiondev/assets/interaction.svg';
-import Revoke from '@dimensiondev/assets/revoke.svg';
-import Send from '@dimensiondev/assets/send1.svg';
-import Approve from '@dimensiondev/assets/tick-circle.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
+import { ClipboardIcon } from '@dimensiondev/icons/ClipboardIcon';
+import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
+import { UndoIcon } from '@dimensiondev/icons/UndoIcon';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -652,20 +652,20 @@ function buildTransactionSubtitleTarget(
 export function TransactionCategoryIcon({ category }: { category: TransactionHistoryCategory }) {
     switch (category) {
         case TransactionHistoryCategory.TokenReceive:
-            return <Receive className="size-3" />;
+            return <DownloadIcon className="size-3" />;
         case TransactionHistoryCategory.TokenSend:
-            return <Send className="size-3" />;
+            return <SendIcon className="size-3" />;
         case TransactionHistoryCategory.TokenApprove:
-            return <Approve className="size-3" />;
+            return <CheckCircleIcon className="size-3" />;
         case TransactionHistoryCategory.TokenRevoke:
-            return <Revoke className="size-3" />;
+            return <UndoIcon className="size-3" />;
         case TransactionHistoryCategory.ContractInteraction:
         case TransactionHistoryCategory.TokenSwap:
         case TransactionHistoryCategory.TokenBridge:
-            return <Interaction className="size-3" />;
+            return <TransferIcon className="size-3" />;
         default:
             safeUnreachable(category);
-            return <Interaction className="size-3" />;
+            return <TransferIcon className="size-3" />;
     }
 }
 
@@ -775,7 +775,7 @@ export function TransactionAssetRowLabel({ label }: { label: TransactionAssetLab
 }
 
 export function TransactionContractFallbackIcon() {
-    return <ClipboardTextIcon className="size-3 text-secondary" />;
+    return <ClipboardIcon className="size-3 text-secondary" />;
 }
 
 export function TransactionProjectLogo({ src, alt }: { src: string; alt?: string }) {

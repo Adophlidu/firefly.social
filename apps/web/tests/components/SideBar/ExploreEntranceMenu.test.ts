@@ -10,14 +10,6 @@ const { linkProps } = vi.hoisted(() => ({
     linkProps: vi.fn(),
 }));
 
-vi.mock('@dimensiondev/assets/explore.selected.svg', () => ({
-    default: () => createElement('svg'),
-}));
-
-vi.mock('@dimensiondev/assets/explore.svg', () => ({
-    default: () => createElement('svg'),
-}));
-
 vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
     BaseMenuItem: ({ href, LinkComponent }: { href: string; LinkComponent: ComponentType<{ href: string }> }) =>
         createElement(LinkComponent, { href }),

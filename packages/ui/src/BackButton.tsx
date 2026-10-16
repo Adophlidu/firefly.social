@@ -1,6 +1,6 @@
 'use client';
 
-import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -15,7 +15,7 @@ export const BackButton = memo(function BackButton({ size = 24, tooltip, IconPro
 
     return (
         <IconButton size={size} tooltip={tooltip ?? <Trans>Back</Trans>} aria-label={t`Back`} {...rest}>
-            <LeftArrowIcon
+            <ArrowLeftIcon
                 {...IconProps}
                 className={classNames(
                     'text-main',

@@ -1,5 +1,5 @@
+import { ArrowUpRightIcon } from '@dimensiondev/icons/ArrowUpRightIcon';
 import { ExternalLink as GenericExternalLink, type ExternalLinkLinkProps } from '@dimensiondev/ui/ExternalLink';
-import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import { memo } from 'react';
 
 import { navigate, resolveHostPath } from '#/bridge/host.js';

@@ -1,7 +1,7 @@
 'use client';
 
-import PollIcon from '@dimensiondev/assets/poll.svg';
 import { SORTED_POLL_SOURCES } from '@dimensiondev/constants/computed';
+import { PollIcon } from '@dimensiondev/icons/PollIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';

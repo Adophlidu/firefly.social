@@ -1,7 +1,7 @@
 'use client';
 
+import { CornerDownRightIcon } from '@dimensiondev/icons/CornerDownRightIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ArrowTurnDownRightIcon } from '@heroicons/react/24/outline';
 import { memo } from 'react';
 
 export interface FollowupSuggestionsProps {
@@ -31,7 +31,7 @@ export const FollowupSuggestions = memo(function FollowupSuggestions({
                         onClick={() => onSelect(suggestion)}
                         className="text-second hover:text-main flex w-full items-start gap-2 py-1 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                        <ArrowTurnDownRightIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
+                        <CornerDownRightIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
                         <span className="min-w-0 flex-1 leading-5">{suggestion}</span>
                     </button>
                 </li>

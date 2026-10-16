@@ -1,18 +1,18 @@
 'use client';
 
-import MoreIcon from '@dimensiondev/assets/more-fill.svg';
-import SecurityIcon from '@dimensiondev/assets/security-solid.svg';
-import WalletOutlineIcon from '@dimensiondev/assets/wallet/outline.svg';
-import ReloadIcon from '@dimensiondev/assets/wallet/reload.svg';
 import { NetworkType, PageRoute, STATUS, WalletSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
+import { ShieldIcon } from '@dimensiondev/icons/ShieldIcon';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import {
@@ -414,7 +414,7 @@ export function FireflyWallet() {
                             className="absolute left-1/2 top-2 hidden h-1 w-10 -translate-x-1/2 rounded-full bg-secondaryLine max-md:block"
                         />
                         <div className="flex items-center text-medium font-medium">
-                            <WalletOutlineIcon width={18.375} height={15.75} className="mr-2" />
+                            <WalletIcon width={18.375} height={15.75} className="mr-2" />
                             <Trans>Firefly Wallets</Trans>
                         </div>
                         <div className="flex items-center gap-2">
@@ -464,7 +464,7 @@ export function FireflyWallet() {
                                                         );
                                                     }}
                                                 >
-                                                    <WalletOutlineIcon width={18.375} height={15.75} />
+                                                    <WalletIcon width={18.375} height={15.75} />
                                                     <span className="text-base font-bold">
                                                         <Trans>Connecting Wallets</Trans>
                                                     </span>
@@ -485,7 +485,12 @@ export function FireflyWallet() {
                                                             );
                                                         }}
                                                     >
-                                                        <SecurityIcon width={18} height={18} className="-scale-x-100" />
+                                                        <ShieldIcon
+                                                            variant="filled"
+                                                            width={18}
+                                                            height={18}
+                                                            className="-scale-x-100"
+                                                        />
                                                         <span className="text-base font-bold">
                                                             <Trans>Security & Privacy</Trans>
                                                         </span>
@@ -539,7 +544,7 @@ export function FireflyWallet() {
                     )}
                     onClick={() => void handleOpenWallet()}
                 >
-                    <WalletOutlineIcon width={24} height={20.6} />
+                    <WalletIcon width={24} height={20.6} />
                 </button>
             </div>
         </>

@@ -1,5 +1,5 @@
-import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';

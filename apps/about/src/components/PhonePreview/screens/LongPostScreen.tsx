@@ -1,5 +1,7 @@
+import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
+import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
+
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
-import { BookmarkIcon, HeartIcon } from '#/components/PhonePreview/ui/icons.js';
 import { Rise } from '#/components/PhonePreview/ui/Rise.js';
 import { LONG_POSTS } from '#/fixtures/phonePreview/longPost.js';
 import { C } from '#/fixtures/phonePreview/shared.js';
@@ -62,11 +64,11 @@ export function LongPostScreen() {
 
                             <Flex align="center" gap="18px" mt="12px" style={{ color: C.textFaint, fontSize: 12.5 }}>
                                 <Flex align="center" gap="6px">
-                                    <HeartIcon size={16} />
+                                    <HeartIcon width={16} height={16} />
                                     {post.likes.toLocaleString()}
                                 </Flex>
                                 <Flex align="center" gap="6px">
-                                    <BookmarkIcon size={16} />
+                                    <BookmarkIcon width={16} height={16} />
                                     {post.collects} collected
                                 </Flex>
                                 <span style={{ marginLeft: 'auto', color: '#6aa3ff', fontWeight: 700 }}>Read more</span>

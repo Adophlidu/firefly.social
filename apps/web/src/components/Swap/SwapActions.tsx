@@ -1,11 +1,11 @@
 'use client';
 
-import LightningIcon from '@dimensiondev/assets/lightning-sharp.svg';
-import MirrorIcon from '@dimensiondev/assets/mirror.svg';
-import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import { Source, SwapAccessPath, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
+import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
+import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -131,7 +131,13 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                         toChainId: shouldReverseSwap ? activity.chain_id : activity.to_chain_id,
                     }}
                 >
-                    <LightningIcon width="28px" height="28px" className="rounded-full p-1 hover:bg-commonWarn/30" />
+                    <LightningIcon
+                        variant="filled"
+                        color="#ffb100"
+                        width="28px"
+                        height="28px"
+                        className="rounded-full p-1 hover:bg-commonWarn/30"
+                    />
                     <Trans>Trade</Trans>
                 </SwapButton>
             ) : null}
@@ -148,7 +154,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                                 className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-secondarySuccess/[.20] hover:text-secondarySuccess"
                                 onClick={handleMirror}
                             >
-                                <MirrorIcon
+                                <RepostIcon
                                     className={classNames('size-4', {
                                         'text-secondarySuccess': !!data?.is_repost,
                                     })}
@@ -196,7 +202,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                                             });
                                         }}
                                     >
-                                        <ShareImageIcon width={18} height={18} className="text-main" />
+                                        <ImageIcon width={18} height={18} className="text-main" />
                                         <span className="font-bold leading-[22px] text-main">
                                             <Trans>Share Image</Trans>
                                         </span>

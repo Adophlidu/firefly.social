@@ -1,8 +1,8 @@
 'use client';
 
-import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { trimify } from '@dimensiondev/utils/trimify';
@@ -131,7 +131,7 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                             <div className="sticky top-0 z-1 flex h-9 items-center bg-white pt-3 md:h-[72px] md:pt-12">
                                 {onBack ? (
                                     <motion.button whileTap={{ scale: 0.8 }} onClick={onBack} aria-label="Back">
-                                        <ShadowLeftArrow width={24} height={24} />
+                                        <ArrowLeftIcon width={24} height={24} />
                                     </motion.button>
                                 ) : null}
                             </div>

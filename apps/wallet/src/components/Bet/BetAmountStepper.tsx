@@ -1,5 +1,6 @@
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Minus, Plus } from 'lucide-react';
 import type React from 'react';
 
 import { Button } from '#/components/Button.js';
@@ -40,7 +41,7 @@ export function BetAmountStepper({
                 onClick={onDecrease}
                 disabled={decreaseDisabled}
             >
-                <Minus />
+                <SubtractIcon width={24} height={24} />
             </Button>
             <div className="flex w-full flex-col items-center">
                 <input
@@ -63,7 +64,7 @@ export function BetAmountStepper({
                 onClick={onIncrease}
                 disabled={increaseDisabled}
             >
-                <Plus />
+                <AddIcon width={24} height={24} />
             </Button>
         </div>
     );

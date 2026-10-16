@@ -1,10 +1,10 @@
 'use client';
 
-import MoreIcon from '@dimensiondev/assets/more.svg';
-import PostIcon from '@dimensiondev/assets/post.svg';
-import ShareIcon from '@dimensiondev/assets/share.svg';
-import LinkIcon from '@dimensiondev/assets/small-link.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -70,7 +70,7 @@ export const PostMoreAction = memo<MoreProps>(function PostMoreAction({ post }) 
                                 });
                             }}
                         >
-                            <PostIcon width={18} height={18} />
+                            <SendIcon width={18} height={18} />
                             <span className="font-bold leading-[22px] text-main">
                                 <Trans>Post with link</Trans>
                             </span>

@@ -1,4 +1,4 @@
-import ReorderIcon from '@dimensiondev/assets/reorder.svg';
+import { EqualIcon } from '@dimensiondev/icons/EqualIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Reorder } from 'framer-motion';
 import { memo } from 'react';
@@ -47,7 +47,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                                     <span className="flex-1 truncate pr-2 text-sm font-bold leading-[18px]">
                                         #{index + 1} {choice}
                                     </span>
-                                    <ReorderIcon width={16} height={16} className="shrink-0" />
+                                    <EqualIcon width={16} height={16} className="shrink-0" />
                                 </div>
                             </Reorder.Item>
                         );

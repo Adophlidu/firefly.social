@@ -1,4 +1,4 @@
-import CloseIcon from '@dimensiondev/assets/close.svg';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import type { HTMLAttributes } from 'react';

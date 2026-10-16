@@ -9,7 +9,6 @@ import { captureGifClickEvent } from '#/providers/telemetry/captureClickEvent.js
 
 const { mountCount } = vi.hoisted(() => ({ mountCount: { current: 0 } }));
 
-vi.mock('@dimensiondev/assets/gif.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/ui/Tooltip', () => ({ Tooltip: ({ children }: { children: ReactNode }) => children }));
 vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureGifClickEvent: vi.fn() }));
 vi.mock('#/components/Gif/ComposeGifPicker.js', () => ({

@@ -1,8 +1,8 @@
 'use client';
 
-import BuyIcon from '@dimensiondev/assets/polymarket-bought.svg';
-import SellIcon from '@dimensiondev/assets/polymarket-sold.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
+import { SubtractCircleIcon } from '@dimensiondev/icons/SubtractCircleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { rightShift } from '@dimensiondev/web3/numbers';
@@ -40,8 +40,8 @@ interface BetsTradeTypeProps extends HTMLProps<HTMLDivElement> {
 
 function BetsTradeType({ type, onlyIcon = false, className }: BetsTradeTypeProps) {
     const Icon = {
-        buy: BuyIcon,
-        sell: SellIcon,
+        buy: AddCircleIcon,
+        sell: SubtractCircleIcon,
     }[type];
     const title = {
         buy: <Trans>Bought</Trans>,

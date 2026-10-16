@@ -1,7 +1,7 @@
 'use client';
 
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { uniq } from 'lodash-es';
 import type { HTMLProps } from 'react';

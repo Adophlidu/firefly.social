@@ -33,12 +33,6 @@ function sessionOnlyAttributes() {
     return accountMenuItems().map((item) => item?.getAttribute('data-session-only'));
 }
 
-vi.mock('@dimensiondev/assets/circle-share.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/perpetuals.selected.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/perpetuals.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/setting.selected.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/setting.svg', () => ({ default: () => null }));
-
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
 vi.mock('#/libs/ChatAccessApi.js', () => ({

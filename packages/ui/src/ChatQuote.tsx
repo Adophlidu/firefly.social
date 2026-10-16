@@ -1,7 +1,8 @@
 'use client';
 
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { CornerDownRightIcon } from '@dimensiondev/icons/CornerDownRightIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ArrowTurnDownRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -24,7 +25,7 @@ export const ChatQuote = memo(function ChatQuote({ text, onRemove, onClick, clas
 
     return (
         <div className={classNames('text-second flex min-w-0 items-start gap-2 text-sm leading-5', className)}>
-            <ArrowTurnDownRightIcon width={16} height={16} className="mt-0.5 shrink-0" aria-hidden />
+            <CornerDownRightIcon width={16} height={16} className="mt-0.5 shrink-0" aria-hidden />
             {onClick ? (
                 <button
                     type="button"
@@ -43,7 +44,7 @@ export const ChatQuote = memo(function ChatQuote({ text, onRemove, onClick, clas
                     className="text-second hover:text-main flex size-5 shrink-0 items-center justify-center rounded-full"
                     onClick={onRemove}
                 >
-                    <XMarkIcon width={14} height={14} strokeWidth={2} />
+                    <CloseIcon width={14} height={14} strokeWidth={2} />
                 </button>
             ) : null}
         </div>

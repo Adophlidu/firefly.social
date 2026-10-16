@@ -1,5 +1,5 @@
-import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
@@ -63,7 +63,7 @@ export function ReceiveModal({ open, items, loading, onClose }: Props) {
             <DialogOrDrawerContent className="md:h-[480px]">
                 <DialogOrDrawerHeader closeButton={!selected}>
                     {selected ? (
-                        <DialogOrDrawerTopButton Icon={LeftArrowIcon} alt="back" onClick={() => setChainId(null)} />
+                        <DialogOrDrawerTopButton Icon={ArrowLeftIcon} alt="back" onClick={() => setChainId(null)} />
                     ) : null}
                     <DialogOrDrawerTitle>
                         {selected ? <Trans>Your {selected.name} Address</Trans> : <Trans>Receive</Trans>}

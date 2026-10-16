@@ -1,8 +1,8 @@
 'use client';
 
-import CheckIcon from '@dimensiondev/assets/check.svg';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 

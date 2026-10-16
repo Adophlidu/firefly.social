@@ -1,4 +1,4 @@
-import RightAnswerIcon from '@dimensiondev/assets/right-answer.svg';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { motion } from 'framer-motion';
@@ -45,7 +45,7 @@ export function VoteResult({ option, totalVotes, maxPercent }: VoteResultProps) 
                     })}
                 >
                     <span className="overflow-hidden">{label}</span>
-                    {isUserVoted ? <RightAnswerIcon className="mr-2 shrink-0" width={20} height={20} /> : null}
+                    {isUserVoted ? <CheckCircleIcon className="mr-2 shrink-0" width={20} height={20} /> : null}
                 </span>
                 <span className={isMaxPercent ? 'text-lightMain' : 'text-third'}>
                     {removeTrailingZeros(currentRate.toFixed(2))}%

@@ -1,6 +1,6 @@
 'use client';
 
-import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { usePathname } from 'next/navigation.js';
 import type { ReactNode } from 'react';
@@ -29,7 +29,7 @@ export function TextLink({ name, link, relatedLinks }: TextLinkProps) {
             href={link}
         >
             {name}
-            <RightArrowIcon width={20} height={20} />
+            <ChevronRightIcon width={20} height={20} />
         </Link>
     );
 }

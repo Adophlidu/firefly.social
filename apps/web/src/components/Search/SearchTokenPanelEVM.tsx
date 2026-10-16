@@ -1,11 +1,11 @@
 'use client';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { chains, visibleChains } from '@dimensiondev/web3/chains/eth';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
-import { ChevronUpIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { orderBy, uniq } from 'lodash-es';

@@ -1,6 +1,6 @@
 'use client';
 
-import ComeBackIcon from '@dimensiondev/assets/comeback.svg';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
@@ -14,6 +14,6 @@ export const Comeback = memo<ComebackProps>(function Comeback({ className }) {
     const comeback = useComeBack();
 
     return (
-        <ComeBackIcon width={24} height={24} className={classNames('cursor-pointer', className)} onClick={comeback} />
+        <ArrowLeftIcon width={24} height={24} className={classNames('cursor-pointer', className)} onClick={comeback} />
     );
 });

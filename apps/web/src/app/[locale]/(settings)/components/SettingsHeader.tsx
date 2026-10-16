@@ -1,7 +1,7 @@
 'use client';
 
-import MenuIcon from '@dimensiondev/assets/menu.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
@@ -22,7 +22,7 @@ export function SettingsHeader() {
                         updateSidebarOpen(true);
                     }}
                 >
-                    <MenuIcon />
+                    <MenuIcon width={30} height={30} />
                 </ClickableButton>
             </div>
             <h1 className="flex h-10 flex-1 items-center justify-center">

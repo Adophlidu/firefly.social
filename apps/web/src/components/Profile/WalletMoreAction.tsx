@@ -1,7 +1,7 @@
 'use client';
 
-import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { Source } from '@dimensiondev/enums';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils/classNames';

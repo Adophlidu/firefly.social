@@ -1,9 +1,9 @@
 'use client';
 
-import QuestionIcon from '@dimensiondev/assets/question.svg';
 import RedPacketIcon from '@dimensiondev/assets/red-packet.svg';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
@@ -224,7 +224,7 @@ export default function MainView() {
                         }
                         placement="top"
                     >
-                        <QuestionIcon width={18} height={18} />
+                        <QuestionCircleIcon width={18} height={18} />
                     </Tooltip>
                 </span>
             );

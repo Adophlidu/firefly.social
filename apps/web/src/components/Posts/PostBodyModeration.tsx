@@ -1,8 +1,8 @@
 'use client';
 
-import WarnIcon from '@dimensiondev/assets/warning-circle.svg';
 import { Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -32,7 +32,7 @@ export const PostBodyModeration = memo(function PostBodyModeration(props: PostBo
             })}
         >
             <div className="mt-4 flex items-center gap-2 rounded-lg border border-line bg-bg p-3">
-                <WarnIcon width={24} height={24} className="shrink-0" />
+                <AlertCircleIcon width={24} height={24} className="shrink-0" />
                 <p className="text-left text-[13px] font-medium leading-5">
                     <ModerationDescription post={post} />
                 </p>

@@ -1,7 +1,7 @@
 'use client';
 
-import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Loading } from '@dimensiondev/ui/Loading';
@@ -112,7 +112,7 @@ export const DexCoinOverview = memo<DexCoinOverviewProps>(function DexCoinOvervi
                                 page.
                             </Trans>
                             <OriginalLink target="_blank" href={resolveAddressLink(chainId, address) || ''}>
-                                <LinkIcon width={14} height={14} className="inline-block text-second" />
+                                <ExternalLinkIcon width={14} height={14} className="inline-block text-second" />
                             </OriginalLink>
                         </>
                     }

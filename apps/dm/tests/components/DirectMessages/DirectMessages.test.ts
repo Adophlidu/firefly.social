@@ -22,8 +22,6 @@ const { enqueueMessageFromError, identity, mutateAsync, requestLogin, rerenderFr
 }));
 
 vi.mock('#/bridge/host.js', () => ({ enqueueMessageFromError, requestLogin }));
-vi.mock('@dimensiondev/assets/conversation-box.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/messages.svg', () => ({ default: () => null }));
 vi.mock('#/components/DirectMessages/ConversationList.js', () => ({ ConversationList: () => null }));
 vi.mock('#/components/DirectMessages/ConversationListToggle.js', () => ({ ConversationListToggle: () => null }));
 vi.mock('#/components/DirectMessages/MessageThread.js', () => ({ MessageThread: () => null }));

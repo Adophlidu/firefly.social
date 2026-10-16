@@ -1,8 +1,8 @@
-import TransferIcon from '@dimensiondev/assets/arrow-swap-horizontal.svg';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { Search } from 'lucide-react';
 import { memo, useCallback } from 'react';
 
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
@@ -41,7 +41,7 @@ export const TransferExploreButtons = memo(function TransferExploreButtons({ acc
                 className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#EAEDF0] text-main duration-100 active:scale-[0.98] dark:bg-lightBg"
                 onClick={openExplore}
             >
-                <Search size={14} />
+                <SearchIcon width={14} height={14} />
                 <span className="text-sm font-medium">
                     <Trans>Explore</Trans>
                 </span>

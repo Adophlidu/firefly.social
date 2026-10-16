@@ -1,9 +1,9 @@
 'use client';
 
-import CenterIcon from '@dimensiondev/assets/center.svg';
-import RefreshIcon from '@dimensiondev/assets/refresh.svg';
-import SwitchIcon from '@dimensiondev/assets/switch.svg';
-import ToggleIcon from '@dimensiondev/assets/toggle.svg';
+import { AlignMiddleIcon } from '@dimensiondev/icons/AlignMiddleIcon';
+import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
+import { ShuffleIcon } from '@dimensiondev/icons/ShuffleIcon';
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -60,10 +60,10 @@ export const OrderBookHeader = memo<OrderBookHeaderProps>(function OrderBookHead
                     <Trans>Trade {outcomeLabel || '-'}</Trans>
                 </span>
                 <IconButton disabled={loading} tooltip={<Trans>Toggle trade view</Trans>} onClick={onToggleOutcome}>
-                    <ToggleIcon width={18} height={18} />
+                    <ShuffleIcon width={18} height={18} />
                 </IconButton>
                 <IconButton disabled={loading} tooltip={<Trans>Scroll to center</Trans>} onClick={onScrollToCenter}>
-                    <CenterIcon width={18} height={18} />
+                    <AlignMiddleIcon width={18} height={18} />
                 </IconButton>
             </div>
             <div className="flex shrink-0 items-center justify-between gap-1">
@@ -83,7 +83,7 @@ export const OrderBookHeader = memo<OrderBookHeaderProps>(function OrderBookHead
                         <span className="text-xs font-medium text-second">
                             <Trans>Spread {spread}¢</Trans>
                         </span>
-                        <SwitchIcon width={12} height={12} className="text-main" />
+                        <TransferIcon width={12} height={12} className="text-main" />
                     </ClickableButton>
                 ) : null}
             </div>

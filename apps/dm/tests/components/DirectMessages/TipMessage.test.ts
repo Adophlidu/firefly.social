@@ -9,7 +9,6 @@ import { render } from '#tests/helpers/render.js';
 
 const { useDmInteractiveActionMock } = vi.hoisted(() => ({ useDmInteractiveActionMock: vi.fn() }));
 
-vi.mock('@dimensiondev/assets/dollar.svg', () => ({ default: () => null }));
 vi.mock('#/hooks/useDirectMessages.js', () => ({
     useDmInteractiveAction: (...args: unknown[]) => useDmInteractiveActionMock(...args),
 }));

@@ -1,8 +1,8 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
-import CloseIcon from '@dimensiondev/assets/close.svg';
-import SwapIcon from '@dimensiondev/assets/doube-arrow.svg';
 import RandomIcon from '@dimensiondev/assets/random-firefly.svg';
 import type { Locale } from '@dimensiondev/enums';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
 import {
     type FireflyWalletPositionOperationSellData,
     IframeBridgeMethod,
@@ -811,7 +811,7 @@ export default function BetEventClient({ id }: { id: string }) {
                             <Trans>Limit</Trans>
                         </span>
                     )}{' '}
-                    <SwapIcon width={14} height={14} />
+                    <TransferVerticalIcon width={14} height={14} />
                 </button>
             </div>
             <div className="grid w-full grid-cols-2 gap-3 px-4 pt-4">

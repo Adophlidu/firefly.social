@@ -1,6 +1,6 @@
 'use client';
 
-import { SparklesIcon } from '@heroicons/react/24/outline';
+import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
 import { Trans } from '@lingui/react/macro';
 import { memo, type RefObject, useEffect, useState } from 'react';
 
@@ -82,7 +82,7 @@ export const SelectionAskButton = memo(function SelectionAskButton({ containerRe
                 onAsk(anchor.text);
             }}
         >
-            <SparklesIcon width={16} height={16} className="shrink-0" />
+            <FireflyAiIcon width={16} height={16} className="shrink-0" />
             <Trans>Ask Firefly AI</Trans>
         </button>
     );

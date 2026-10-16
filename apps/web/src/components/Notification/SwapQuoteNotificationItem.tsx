@@ -1,8 +1,8 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import MessagesIcon from '@dimensiondev/assets/message2.svg';
 import { Source } from '@dimensiondev/enums';
+import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
@@ -62,7 +62,7 @@ export const SwapQuoteNotificationItem = memo<SwapQuoteNotificationItemProps>(fu
             user={user}
             userLink={getProfileUrl({ source: Source.Firefly, profileId: user.account_id })}
             timestamp={notification.timestamp}
-            icon={<MessagesIcon className="text-secondary" width={24} height={24} />}
+            icon={<ChatIcon className="text-secondary" width={24} height={24} />}
             title={
                 <Trans>
                     <span className="font-bold">{userName}</span> quoted your <strong>transaction</strong>

@@ -1,9 +1,9 @@
 'use client';
 
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { secondaryChipClassName } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Fragment, memo } from 'react';
 
 import { Link } from '#/components/Link.js';

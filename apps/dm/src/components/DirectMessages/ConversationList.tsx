@@ -1,8 +1,8 @@
-import MessageNotifIcon from '@dimensiondev/assets/message-notif.svg';
-import MuteIcon from '@dimensiondev/assets/mute.svg';
-import PinnedIcon from '@dimensiondev/assets/pinned.svg';
-import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
+import { ChatAddIcon } from '@dimensiondev/icons/ChatAddIcon';
+import { PinIcon } from '@dimensiondev/icons/PinIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
@@ -104,7 +104,7 @@ export const ConversationList = memo(function ConversationList({
                         aria-label={t`New message`}
                         onClick={onNewMessage}
                     >
-                        <MessageNotifIcon width={24} height={24} />
+                        <ChatAddIcon width={24} height={24} />
                     </button>
                 </div>
 
@@ -194,12 +194,21 @@ export const ConversationList = memo(function ConversationList({
                                                     {conversation.name}
                                                 </span>
                                                 {conversation.isMuted ? (
-                                                    <MuteIcon width={12} height={12} className="shrink-0 text-second" />
+                                                    <VolumeOffIcon
+                                                        width={12}
+                                                        height={12}
+                                                        className="shrink-0 text-second"
+                                                    />
                                                 ) : null}
                                             </span>
                                             <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-second">
                                                 {conversation.isPinned ? (
-                                                    <PinnedIcon width={12} height={12} className="shrink-0" />
+                                                    <PinIcon
+                                                        variant="filled"
+                                                        width={12}
+                                                        height={12}
+                                                        className="shrink-0"
+                                                    />
                                                 ) : null}
                                                 {formatConversationTime(conversation.lastMessageAt) ||
                                                     conversation.timestamp}

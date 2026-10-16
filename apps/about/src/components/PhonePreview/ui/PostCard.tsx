@@ -1,5 +1,9 @@
+import { CommentIcon } from '@dimensiondev/icons/CommentIcon';
+import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
+import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
+
 import { AuthorRow } from '#/components/PhonePreview/ui/AuthorRow.js';
-import { HeartIcon, ReplyIcon, RepostIcon, ShareIcon } from '#/components/PhonePreview/ui/icons.js';
 import { OgCard } from '#/components/PhonePreview/ui/OgCard.js';
 import { PostImages } from '#/components/PhonePreview/ui/PostImages.js';
 import type { FeedPost } from '#/fixtures/phonePreview/flowA.js';
@@ -72,10 +76,10 @@ export function PostCard({ post, onOpen, dataDemo }: { post: FeedPost; onOpen?: 
 
             {/* action row */}
             <Flex align="center" gap="26px" mt="4px" style={{ color: C.textFaint }}>
-                <Stat icon={<ReplyIcon size={17} />} count={post.replies} />
-                <Stat icon={<RepostIcon size={17} />} count={post.reposts} />
-                <Stat icon={<HeartIcon size={17} />} count={post.likes} />
-                <ShareIcon size={17} />
+                <Stat icon={<CommentIcon width={17} height={17} />} count={post.replies} />
+                <Stat icon={<RepostIcon width={17} height={17} />} count={post.reposts} />
+                <Stat icon={<HeartIcon width={17} height={17} />} count={post.likes} />
+                <ShareIcon width={17} height={17} />
             </Flex>
         </Box>
     );

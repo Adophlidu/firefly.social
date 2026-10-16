@@ -29,6 +29,7 @@
     "references": [
         { "path": "../constants" },
         { "path": "../enums" },
+        { "path": "../icons" },
         { "path": "../exception-tracker" },
         { "path": "../hooks" },
         { "path": "../markup" },

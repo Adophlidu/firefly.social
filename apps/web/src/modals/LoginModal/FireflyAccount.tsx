@@ -1,13 +1,13 @@
 'use client';
 
 import { useRouter as useNextRouter } from '@bprogress/next';
-import CloudIcon from '@dimensiondev/assets/cloud.svg';
-import EditIcon from '@dimensiondev/assets/edit.svg';
-import LogoutIcon from '@dimensiondev/assets/log-out.svg';
-import MoreIcon from '@dimensiondev/assets/more-fill.svg';
-import ScanIcon from '@dimensiondev/assets/scan.svg';
 import { PageRoute, PasswordWorkflow, SessionType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { CloudIcon } from '@dimensiondev/icons/CloudIcon';
+import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
+import { LogOutIcon } from '@dimensiondev/icons/LogOutIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { ScanIcon } from '@dimensiondev/icons/ScanIcon';
 import type { FireflyAccountProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -134,7 +134,7 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                                     captureEditProfileClickEvent();
                                 }}
                             >
-                                <EditIcon width={18} height={18} />
+                                <EditSquareIcon width={18} height={18} />
                                 <span className="font-bold leading-[22px] text-main">
                                     <Trans>Edit profile</Trans>
                                 </span>
@@ -199,7 +199,7 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                                     router.prefetch(PageRoute.Signup);
                                 }}
                             >
-                                <LogoutIcon width={18} height={18} className="text-danger" />
+                                <LogOutIcon width={18} height={18} className="text-danger" />
                                 <span className="font-bold leading-[22px] text-danger">
                                     <Trans>Log out</Trans>
                                 </span>

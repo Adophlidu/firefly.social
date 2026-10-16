@@ -1,9 +1,8 @@
 'use client';
 
-import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
-import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
-import MoreIcon from '@dimensiondev/assets/more.svg';
 import { Source } from '@dimensiondev/enums';
+import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -86,7 +85,7 @@ export const SnapshotMoreAction = memo<MoreProps>(function SnapshotMoreAction({ 
                             }}
                         >
                             {data.hasBookmarked ? (
-                                <BookmarkActiveIcon width={18} height={18} className="text-warn" />
+                                <BookmarkIcon variant="filled" width={18} height={18} className="text-warn" />
                             ) : (
                                 <BookmarkIcon width={18} height={18} />
                             )}

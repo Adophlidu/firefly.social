@@ -1,7 +1,7 @@
 'use client';
 
-import MuteIcon from '@dimensiondev/assets/mute.svg';
-import UnmuteIcon from '@dimensiondev/assets/unmute.svg';
+import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
+import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -72,9 +72,9 @@ export function MuteWalletButton({ handleOrEnsOrAddress, address, isMuted, ref, 
             {mutation.isPending ? (
                 <LoadingIcon size={18} className="mx-1" />
             ) : isMuted ? (
-                <UnmuteIcon width={18} height={18} />
+                <VolumeIcon width={18} height={18} />
             ) : (
-                <MuteIcon width={18} height={18} />
+                <VolumeOffIcon width={18} height={18} />
             )}
             <span className="font-bold leading-[22px] text-main">
                 {isMuted ? <Trans>Unmute {handleOrEnsOrAddress}</Trans> : <Trans>Mute {handleOrEnsOrAddress}</Trans>}

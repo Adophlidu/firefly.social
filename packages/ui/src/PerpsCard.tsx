@@ -1,7 +1,7 @@
 'use client';
 
-import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -186,7 +186,7 @@ export const PerpsCard = memo(function PerpsCard({
                             isUp ? 'text-success' : 'text-fail',
                         )}
                     >
-                        <PriceArrow width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
+                        <CaretUpIcon width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
                         {Math.abs(data.changePercent24h ?? 0).toFixed(2)}%
                     </span>
                 )}

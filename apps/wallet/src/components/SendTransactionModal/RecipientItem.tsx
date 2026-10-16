@@ -1,6 +1,6 @@
-import LinkIcon from '@dimensiondev/assets/link-square.svg';
-import WalletIcon from '@dimensiondev/assets/wallet.fill.svg';
 import type { SocialSource } from '@dimensiondev/enums';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
@@ -67,7 +67,7 @@ export function RecipientItem({
                     <Image src={avatar} alt={address} width={40} height={40} className="size-10 rounded-full" />
                 ) : (
                     <div className="flex size-10 items-center justify-center rounded-xl bg-ui-v2-action-primary text-white">
-                        <WalletIcon width={24} height={24} />
+                        <WalletIcon variant="filled" width={24} height={24} />
                     </div>
                 )}
                 {!forceAddress && source ? (
@@ -161,7 +161,7 @@ function ExplorerLink({ address }: { address: string }) {
     if (!link) return null;
     return (
         <a href={link} target="_blank" rel="noopener noreferrer" className="my-auto ml-auto text-ui-v2-text-tertiary">
-            <LinkIcon width={20} height={20} />
+            <ExternalLinkIcon width={20} height={20} />
         </a>
     );
 }

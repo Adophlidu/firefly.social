@@ -1,7 +1,7 @@
 'use client';
 
-import DoubleUser from '@dimensiondev/assets/double-user.svg';
-import ProfileIcon from '@dimensiondev/assets/profile.svg';
+import { UserIcon } from '@dimensiondev/icons/UserIcon';
+import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -52,14 +52,14 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({ 
                         <LoadingIcon size={20} />
                     ) : (
                         <>
-                            <ProfileIcon className="sidebar-compact-only absolute inset-0" width={20} height={20} />
+                            <UserIcon className="sidebar-compact-only absolute inset-0" width={20} height={20} />
                             {hasProfiles ? (
                                 <span
                                     aria-hidden
                                     className="sidebar-compact-only absolute -bottom-0.5 -right-0.5 size-2 rounded-full border border-lightBg bg-highlight"
                                 />
                             ) : (
-                                <DoubleUser className="sidebar-expanded-only absolute inset-0 size-5" />
+                                <UsersIcon className="sidebar-expanded-only absolute inset-0 size-5" />
                             )}
                         </>
                     )}

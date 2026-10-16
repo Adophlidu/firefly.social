@@ -1,54 +1,51 @@
 'use client';
 
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { ArrowRightIcon } from '@dimensiondev/icons/ArrowRightIcon';
+import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
+import { BanknoteIcon } from '@dimensiondev/icons/BanknoteIcon';
+import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
+import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
+import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
+import { ClipboardIcon } from '@dimensiondev/icons/ClipboardIcon';
+import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
+import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
+import { EditIcon } from '@dimensiondev/icons/EditIcon';
+import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { FireIcon } from '@dimensiondev/icons/FireIcon';
+import { GiftIcon } from '@dimensiondev/icons/GiftIcon';
+import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
+import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
+import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
+import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
+import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
+import { LockIcon } from '@dimensiondev/icons/LockIcon';
+import { NotificationIcon } from '@dimensiondev/icons/NotificationIcon';
+import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
+import { StarIcon } from '@dimensiondev/icons/StarIcon';
+import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
+import { ThumbDownIcon } from '@dimensiondev/icons/ThumbDownIcon';
+import { ThumbUpIcon } from '@dimensiondev/icons/ThumbUpIcon';
+import { TrophyIcon } from '@dimensiondev/icons/TrophyIcon';
+import { UnlockIcon } from '@dimensiondev/icons/UnlockIcon';
+import { UserIcon } from '@dimensiondev/icons/UserIcon';
+import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
+import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapIconProps } from '@dimensiondev/workers-snap';
-import {
-    ArrowDownIcon,
-    ArrowDownTrayIcon,
-    ArrowLeftIcon,
-    ArrowPathIcon,
-    ArrowRightIcon,
-    ArrowTopRightOnSquareIcon,
-    ArrowUpIcon,
-    ArrowUpTrayIcon,
-    BanknotesIcon,
-    BellIcon,
-    BoltIcon,
-    CalendarIcon,
-    ChartBarIcon,
-    ChatBubbleOvalLeftIcon,
-    CheckIcon,
-    ChevronDownIcon,
-    ChevronLeftIcon,
-    ChevronRightIcon,
-    ChevronUpIcon,
-    ClipboardIcon,
-    ClockIcon,
-    Cog6ToothIcon,
-    ExclamationTriangleIcon,
-    FireIcon,
-    GiftIcon,
-    GlobeAltIcon,
-    HandThumbDownIcon,
-    HandThumbUpIcon,
-    HeartIcon,
-    InformationCircleIcon,
-    LinkIcon,
-    LockClosedIcon,
-    LockOpenIcon,
-    MagnifyingGlassIcon,
-    MinusIcon,
-    PencilIcon,
-    PlusIcon,
-    ShareIcon,
-    StarIcon,
-    TrashIcon,
-    TrophyIcon,
-    UserIcon,
-    UsersIcon,
-    WalletIcon,
-    XMarkIcon,
-} from '@heroicons/react/24/outline';
 import type { ComponentType } from 'react';
 
 import { ACCENT_TEXT_MAP, useSnapContext } from '#/post-links/snap/SnapContext.js';
@@ -64,50 +61,50 @@ const SIZE_PX: Record<NonNullable<SnapIconProps['size']>, number> = { sm: 16, md
 
 type SvgIcon = ComponentType<{ width?: number; height?: number }>;
 
-// Curated icon name → Heroicon component. Resolved once at module load.
+// Curated icon name → Firefly icon component. Resolved once at module load.
 // The Farcaster snap icon set will be resolved by the client in native apps;
-// on web we render a matching Heroicon as a graceful fallback.
+// on web we render a matching Firefly icon as a graceful fallback.
 const ICON_MAP: Record<string, SvgIcon> = {
-    'thumbs-up': HandThumbUpIcon,
-    'thumbs-down': HandThumbDownIcon,
-    'refresh-cw': ArrowPathIcon,
-    'external-link': ArrowTopRightOnSquareIcon,
-    'message-circle': ChatBubbleOvalLeftIcon,
-    coins: BanknotesIcon,
+    'thumbs-up': ThumbUpIcon,
+    'thumbs-down': ThumbDownIcon,
+    'refresh-cw': RefreshIcon,
+    'external-link': ExternalLinkIcon,
+    'message-circle': ChatIcon,
+    coins: BanknoteIcon,
     star: StarIcon,
     heart: HeartIcon,
     fire: FireIcon,
     check: CheckIcon,
-    x: XMarkIcon,
-    plus: PlusIcon,
-    minus: MinusIcon,
+    x: CloseIcon,
+    plus: AddIcon,
+    minus: SubtractIcon,
     flame: FireIcon,
     trophy: TrophyIcon,
     clock: ClockIcon,
     calendar: CalendarIcon,
-    lock: LockClosedIcon,
-    unlock: LockOpenIcon,
+    lock: LockIcon,
+    unlock: UnlockIcon,
     wallet: WalletIcon,
     chart: ChartBarIcon,
     gift: GiftIcon,
-    bell: BellIcon,
-    info: InformationCircleIcon,
-    warning: ExclamationTriangleIcon,
-    error: XMarkIcon,
+    bell: NotificationIcon,
+    info: InfoCircleIcon,
+    warning: WarningTriangleIcon,
+    error: CloseIcon,
     success: CheckIcon,
     user: UserIcon,
     users: UsersIcon,
-    globe: GlobeAltIcon,
+    globe: GlobeIcon,
     link: LinkIcon,
     share: ShareIcon,
-    search: MagnifyingGlassIcon,
-    settings: Cog6ToothIcon,
-    edit: PencilIcon,
-    trash: TrashIcon,
+    search: SearchIcon,
+    settings: SettingsIcon,
+    edit: EditIcon,
+    trash: DeleteIcon,
     copy: ClipboardIcon,
-    download: ArrowDownTrayIcon,
-    upload: ArrowUpTrayIcon,
-    zap: BoltIcon,
+    download: DownloadIcon,
+    upload: ShareIcon,
+    zap: LightningIcon,
     'arrow-up': ArrowUpIcon,
     'arrow-down': ArrowDownIcon,
     'arrow-left': ArrowLeftIcon,

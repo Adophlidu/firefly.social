@@ -1,7 +1,7 @@
-import AddUser from '@dimensiondev/assets/add-user.svg';
-import Comment from '@dimensiondev/assets/comment-rp.svg';
-import Like from '@dimensiondev/assets/like.svg';
-import Repost from '@dimensiondev/assets/repost.svg';
+import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
+import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
+import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
+import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
@@ -15,8 +15,8 @@ export const REQUIREMENT_TITLE_MAP: Record<RequirementType, ReactNode> = {
 };
 
 export const REQUIREMENT_ICON_MAP: Record<RequirementType, React.FunctionComponent<React.SVGAttributes<SVGElement>>> = {
-    [RequirementType.Follow]: AddUser,
-    [RequirementType.Like]: Like,
-    [RequirementType.Repost]: Repost,
-    [RequirementType.Comment]: Comment,
+    [RequirementType.Follow]: UserAddIcon,
+    [RequirementType.Like]: HeartIcon,
+    [RequirementType.Repost]: RepostIcon,
+    [RequirementType.Comment]: ChatIcon,
 };

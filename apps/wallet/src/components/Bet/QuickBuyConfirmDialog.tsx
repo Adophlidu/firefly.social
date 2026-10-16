@@ -1,4 +1,4 @@
-import LightningIcon from '@dimensiondev/assets/lightning.svg';
+import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSDConditional } from '@dimensiondev/utils/formatTokenUSDConditional';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';

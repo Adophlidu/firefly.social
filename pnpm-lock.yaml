@@ -351,6 +351,9 @@ importers:
 
   apps/about:
     dependencies:
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
       '@vercel/analytics':
         specifier: ^2
         version: 2.0.1(next@16.3.8(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
@@ -409,6 +412,9 @@ importers:
       '@dimensiondev/i18n':
         specifier: workspace:^
         version: link:../../packages/i18n
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
@@ -418,9 +424,6 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
-      '@heroicons/react':
-        specifier: ^2.2.0
-        version: 2.2.0(react@19.2.8)
       eve:
         specifier: ^0.80.0
         version: 0.80.0(@opentelemetry/api@1.9.1)(ai@7.0.137(zod@4.6.5))
@@ -512,6 +515,9 @@ importers:
       '@dimensiondev/i18n':
         specifier: workspace:^
         version: link:../../packages/i18n
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
@@ -530,9 +536,6 @@ importers:
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@heroicons/react':
-        specifier: ^2.2.0
-        version: 2.2.0(react@19.2.8)
       '@supabase/realtime-js':
         specifier: ^2.110.9
         version: 2.110.9
@@ -733,6 +736,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
       '@dimensiondev/markup':
         specifier: workspace:^
         version: link:../../packages/markup
@@ -754,9 +760,6 @@ importers:
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@heroicons/react':
-        specifier: ^2.2.0
-        version: 2.2.0(react@19.2.8)
       '@lingui/core':
         specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(supports-color@10.2.2))(babel-plugin-macros@3.1.0)
@@ -848,6 +851,9 @@ importers:
       '@dimensiondev/hooks':
         specifier: workspace:^
         version: link:../../packages/hooks
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
@@ -959,9 +965,6 @@ importers:
       lodash-es:
         specifier: 4.18.1
         version: 4.18.1
-      lucide-react:
-        specifier: ^0.546.0
-        version: 0.546.0(react@19.2.8)
       motion:
         specifier: ^12.38.0
         version: 12.40.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1173,6 +1176,9 @@ importers:
       '@dimensiondev/i18n':
         specifier: workspace:^
         version: link:../../packages/i18n
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
@@ -1239,9 +1245,6 @@ importers:
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@heroicons/react':
-        specifier: ^2.2.0
-        version: 2.2.0(react@19.2.8)
       '@lens-chain/storage-client':
         specifier: ^1.0.6
         version: 1.0.6
@@ -1742,6 +1745,15 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@7.3.7(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.48.0)(yaml@2.9.0))
 
+  packages/icons:
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+
   packages/iframe-bridge:
     dependencies:
       '@dimensiondev/utils':
@@ -1833,20 +1845,20 @@ importers:
         version: link:../../workers/frame
       '@farcaster/miniapp-host':
         specifier: ^0.2.16
-        version: 0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.8)(zod@3.25.76)
+        version: 0.2.16(bufferutil@4.1.0)(react@19.2.8)(typescript@6.0.3)(zod@3.25.76)
       lodash-es:
         specifier: 4.18.1
         version: 4.18.1
       viem:
         specifier: ^2.56.9
-        version: 2.56.9(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(utf-8-validate@6.0.6)(zod@3.25.76)
+        version: 2.56.9(bufferutil@4.1.0)(typescript@6.0.3)(zod@3.25.76)
     devDependencies:
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
       tsdown:
         specifier: ^0.21.10
-        version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.24.2)(synckit@0.11.13)
+        version: 0.21.10(oxc-resolver@11.24.2)(synckit@0.11.13)(typescript@6.0.3)
 
   packages/orb-chat:
     dependencies:
@@ -1941,6 +1953,9 @@ importers:
       '@dimensiondev/hooks':
         specifier: workspace:^
         version: link:../hooks
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@dimensiondev/markup':
         specifier: workspace:^
         version: link:../markup
@@ -1962,9 +1977,6 @@ importers:
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@heroicons/react':
-        specifier: ^2.2.0
-        version: 2.2.0(react@19.2.8)
       '@lingui/core':
         specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(supports-color@10.2.2))(babel-plugin-macros@3.1.0)
@@ -4760,11 +4772,6 @@ packages:
     peerDependencies:
       react: 19.2.8
       react-dom: 19.2.8
-
-  '@heroicons/react@2.2.0':
-    resolution: {integrity: sha512-LMcepvRaS9LYHJGsF0zzmgKCUim/X3N/DQKc4jepAXJ7l8QxJ1PmxJzqplF2Z3FE4PqBAIGyJAQ/w4B5dsqbtQ==}
-    peerDependencies:
-      react: 19.2.8
 
   '@hono/zod-validator@0.7.6':
     resolution: {integrity: sha512-Io1B6d011Gj1KknV4rXYz4le5+5EubcWEU/speUjuw9XMMIaP3n78yXLhjd2A3PXaXaUwEAluOiAyLqhBEJgsw==}
@@ -12181,11 +12188,6 @@ packages:
     resolution: {integrity: sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==}
     engines: {node: '>=10'}
 
-  lucide-react@0.546.0:
-    resolution: {integrity: sha512-Z94u6fKT43lKeYHiVyvyR8fT7pwCzDu7RyMPpTvh054+xahSgj4HFQ+NmflvzdXsoAjYGdCguGaFKYuvq0ThCQ==}
-    peerDependencies:
-      react: 19.2.8
-
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
     hasBin: true
@@ -17214,10 +17216,33 @@ snapshots:
       - typescript
       - utf-8-validate
 
+  '@farcaster/miniapp-core@0.5.1(bufferutil@4.1.0)(typescript@6.0.3)':
+    dependencies:
+      '@solana/web3.js': 1.98.4(bufferutil@4.1.0)(typescript@6.0.3)
+      ox: 0.4.4(typescript@6.0.3)(zod@3.25.76)
+      zod: 3.25.76
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+
   '@farcaster/miniapp-host@0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.8)(zod@3.25.76)':
     dependencies:
       '@farcaster/miniapp-core': 0.5.1(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)
       ox: 0.4.4(@typescript/typescript6@6.0.2)(zod@3.25.76)
+      react: 19.2.8
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+      - zod
+
+  '@farcaster/miniapp-host@0.2.16(bufferutil@4.1.0)(react@19.2.8)(typescript@6.0.3)(zod@3.25.76)':
+    dependencies:
+      '@farcaster/miniapp-core': 0.5.1(bufferutil@4.1.0)(typescript@6.0.3)
+      ox: 0.4.4(typescript@6.0.3)(zod@3.25.76)
       react: 19.2.8
     transitivePeerDependencies:
       - bufferutil
@@ -17610,10 +17635,6 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
       use-sync-external-store: 1.5.0(react@19.2.8)
-
-  '@heroicons/react@2.2.0(react@19.2.8)':
-    dependencies:
-      react: 19.2.8
 
   '@hono/zod-validator@0.7.6(hono@4.13.13)(zod@4.4.3)':
     dependencies:
@@ -20844,6 +20865,11 @@ snapshots:
       '@solana/errors': 2.3.0(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
 
+  '@solana/codecs-core@2.3.0(typescript@6.0.3)':
+    dependencies:
+      '@solana/errors': 2.3.0(typescript@6.0.3)
+      typescript: 6.0.3
+
   '@solana/codecs-core@5.5.1(@typescript/typescript6@6.0.2)':
     dependencies:
       '@solana/errors': 5.5.1(@typescript/typescript6@6.0.2)
@@ -20878,6 +20904,12 @@ snapshots:
       '@solana/codecs-core': 2.3.0(@typescript/typescript6@6.0.2)
       '@solana/errors': 2.3.0(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
+
+  '@solana/codecs-numbers@2.3.0(typescript@6.0.3)':
+    dependencies:
+      '@solana/codecs-core': 2.3.0(typescript@6.0.3)
+      '@solana/errors': 2.3.0(typescript@6.0.3)
+      typescript: 6.0.3
 
   '@solana/codecs-numbers@5.5.1(@typescript/typescript6@6.0.2)':
     dependencies:
@@ -20940,6 +20972,12 @@ snapshots:
       chalk: 5.6.2
       commander: 14.0.3
       typescript: '@typescript/typescript6@6.0.2'
+
+  '@solana/errors@2.3.0(typescript@6.0.3)':
+    dependencies:
+      chalk: 5.6.2
+      commander: 14.0.3
+      typescript: 6.0.3
 
   '@solana/errors@5.5.1(@typescript/typescript6@6.0.2)':
     dependencies:
@@ -21416,6 +21454,29 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@solana/buffer-layout': 4.0.1
       '@solana/codecs-numbers': 2.3.0(@typescript/typescript6@6.0.2)
+      agentkeepalive: 4.6.0
+      bn.js: 5.2.3
+      borsh: 0.7.0
+      bs58: 4.0.1
+      buffer: 6.0.3
+      fast-stable-stringify: 1.0.0
+      jayson: 4.3.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
+      node-fetch: 2.7.0
+      rpc-websockets: 9.3.9
+      superstruct: 2.0.2
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - typescript
+      - utf-8-validate
+
+  '@solana/web3.js@1.98.4(bufferutil@4.1.0)(typescript@6.0.3)':
+    dependencies:
+      '@babel/runtime': 7.29.7
+      '@noble/curves': 1.9.2
+      '@noble/hashes': 1.8.0
+      '@solana/buffer-layout': 4.0.1
+      '@solana/codecs-numbers': 2.3.0(typescript@6.0.3)
       agentkeepalive: 4.6.0
       bn.js: 5.2.3
       borsh: 0.7.0
@@ -23944,6 +24005,11 @@ snapshots:
       typescript: '@typescript/typescript6@6.0.2'
       zod: 3.25.76
 
+  abitype@1.2.3(typescript@6.0.3)(zod@3.25.76):
+    optionalDependencies:
+      typescript: 6.0.3
+      zod: 3.25.76
+
   abitype@1.2.3(typescript@6.0.3)(zod@4.4.3):
     optionalDependencies:
       typescript: 6.0.3
@@ -23964,6 +24030,11 @@ snapshots:
       typescript: '@typescript/typescript6@6.0.2'
       zod: 4.6.5
 
+  abitype@1.2.4(typescript@6.0.3)(zod@3.25.76):
+    optionalDependencies:
+      typescript: 6.0.3
+      zod: 3.25.76
+
   abitype@1.3.0(@typescript/typescript6@6.0.2)(zod@3.22.4):
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
@@ -23972,6 +24043,11 @@ snapshots:
   abitype@1.3.0(@typescript/typescript6@6.0.2)(zod@3.25.76):
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
+      zod: 3.25.76
+
+  abitype@1.3.0(typescript@6.0.3)(zod@3.25.76):
+    optionalDependencies:
+      typescript: 6.0.3
       zod: 3.25.76
 
   abitype@1.3.0(typescript@6.0.3)(zod@4.4.3):
@@ -27035,10 +27111,6 @@ snapshots:
     dependencies:
       yallist: 4.0.0
 
-  lucide-react@0.546.0(react@19.2.8):
-    dependencies:
-      react: 19.2.8
-
   lz-string@1.5.0: {}
 
   magic-string@0.30.21:
@@ -27973,6 +28045,21 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
+  ox@0.14.45(typescript@6.0.3)(zod@3.25.76):
+    dependencies:
+      '@adraffy/ens-normalize': 1.11.1
+      '@noble/ciphers': 1.3.0
+      '@noble/curves': 1.9.2
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+      abitype: 1.3.0(typescript@6.0.3)(zod@3.25.76)
+      eventemitter3: 5.0.1
+    optionalDependencies:
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - zod
+
   ox@0.14.45(typescript@6.0.3)(zod@4.4.3):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
@@ -27999,6 +28086,20 @@ snapshots:
       eventemitter3: 5.0.1
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
+    transitivePeerDependencies:
+      - zod
+
+  ox@0.4.4(typescript@6.0.3)(zod@3.25.76):
+    dependencies:
+      '@adraffy/ens-normalize': 1.11.1
+      '@noble/curves': 1.9.2
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+      abitype: 1.2.4(typescript@6.0.3)(zod@3.25.76)
+      eventemitter3: 5.0.1
+    optionalDependencies:
+      typescript: 6.0.3
     transitivePeerDependencies:
       - zod
 
@@ -30119,6 +30220,23 @@ snapshots:
       - utf-8-validate
       - zod
 
+  viem@2.56.9(bufferutil@4.1.0)(typescript@6.0.3)(zod@3.25.76):
+    dependencies:
+      '@noble/curves': 1.9.2
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+      abitype: 1.2.3(typescript@6.0.3)(zod@3.25.76)
+      isows: 1.0.7(ws@8.21.3(bufferutil@4.1.0))
+      ox: 0.14.45(typescript@6.0.3)(zod@3.25.76)
+      ws: 8.21.3(bufferutil@4.1.0)(utf-8-validate@6.0.6)
+    optionalDependencies:
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+      - zod
+
   vite-plugin-node-polyfills@0.25.0(rollup@4.62.5)(vite@7.3.7(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.48.0)(yaml@2.9.0)):
     dependencies:
       '@rollup/plugin-inject': 5.0.5(rollup@4.62.5)
@@ -30624,7 +30742,6 @@ time:
   '@farcaster/core@0.18.11': '2026-05-06T18:59:46.209Z'
   '@farcaster/miniapp-host@0.2.16': '2026-02-05T00:52:21.049Z'
   '@headlessui/react@2.2.10': '2026-04-07T17:12:43.551Z'
-  '@heroicons/react@2.2.0': '2024-11-18T15:33:27.317Z'
   '@hono/zod-validator@0.7.6': '2025-12-18T08:42:56.289Z'
   '@lens-chain/storage-client@1.0.6': '2025-08-19T19:29:05.046Z'
   '@lens-protocol/client@0.0.0-canary-20250430134539': '2025-04-30T13:48:09.961Z'
@@ -30754,7 +30871,6 @@ time:
   liveline@0.0.7: '2026-03-12T17:27:02.046Z'
   localforage@1.10.0: '2021-08-18T21:22:08.980Z'
   lodash-es@4.18.1: '2026-04-01T21:04:15.518Z'
-  lucide-react@0.546.0: '2025-10-16T11:58:12.693Z'
   micromark-core-commonmark@2.0.4: '2026-09-26T15:42:42.893Z'
   micromark-util-character@2.1.1: '2024-11-12T11:17:13.750Z'
   micromark-util-classify-character@2.0.1: '2024-11-12T11:17:20.461Z'

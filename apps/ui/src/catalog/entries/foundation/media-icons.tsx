@@ -412,7 +412,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             slug: 'event-gift-icon',
             title: 'Event Gift Icon',
             description:
-                'Live @dimensiondev/ui/EventGiftIcon — the "Exclusive Events" sidebar glyph. A currentColor line-art gift drawn to the Heroicons `gift` construction that bursts open (lid pops, sparks + confetti) on a CSS transform timeline. Pass `playing` to drive it — the sidebar wires it to row hover; omit it and the icon self-triggers on its own hover (pointer devices). Honours prefers-reduced-motion.',
+                'Live @dimensiondev/ui/EventGiftIcon — the "Exclusive Events" sidebar glyph. The Firefly `gift` icon (currentColor) that bursts open (lid pops, sparks + confetti) on a CSS transform timeline. Pass `playing` to drive it — the sidebar wires it to row hover; omit it and the icon self-triggers on its own hover (pointer devices). Honours prefers-reduced-motion.',
             examples: [
                 {
                     render: (

@@ -1,4 +1,4 @@
-import MadeWithAIIcon from '@dimensiondev/assets/made-with-ai.svg';
+import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -15,7 +15,7 @@ export const MadeWithAITag = memo(function MadeWithAITag({ className }: MadeWith
                 className,
             )}
         >
-            <MadeWithAIIcon width={14} height={14} className="shrink-0" />
+            <FireflyAiIcon width={14} height={14} className="shrink-0" />
             <span>
                 <Trans>Made with AI</Trans>
             </span>

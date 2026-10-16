@@ -1,3 +1,5 @@
+import { ClearIcon } from '@dimensiondev/icons/ClearIcon';
+
 import { keypadDemo } from '#/components/PhonePreview/demo/targets.js';
 import { usePhoneApp } from '#/components/PhonePreview/state.js';
 import { C } from '#/fixtures/phonePreview/shared.js';
@@ -25,23 +27,7 @@ function Key({ label, onClick }: { label: string; onClick: () => void }) {
                 justifyContent: 'center',
             }}
         >
-            {label === 'back' ? (
-                <svg
-                    width={26}
-                    height={26}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.6}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                >
-                    <path d="M18.07 8 14.68 11.39M13.45 12.62 10.07 16M10.07 8 13.45 11.39M14.68 12.62 18.07 16M8.25 5 21.25 5 21.25 19 8.25 19 2.75 12Z" />
-                </svg>
-            ) : (
-                label
-            )}
+            {label === 'back' ? <ClearIcon width={26} height={26} /> : label}
         </styled.button>
     );
 }

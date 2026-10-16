@@ -1,7 +1,7 @@
 'use client';
 
+import { ArrowUpRightIcon } from '@dimensiondev/icons/ArrowUpRightIcon';
 import { ExternalLink } from '@dimensiondev/ui/ExternalLink';
-import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 import { DemoAnchor } from '#/components/catalog/foundation/navigation/DemoAnchor.js';
 

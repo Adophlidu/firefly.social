@@ -2,12 +2,12 @@
 
 import '#/Highlight.css';
 
-import CheckIcon from '@dimensiondev/assets/check.svg';
-import CloseIcon from '@dimensiondev/assets/close.svg';
 import { CHAIN_ICON_BASE_URL } from '@dimensiondev/constants/static';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { CubeIcon } from '@dimensiondev/icons/CubeIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { CubeTransparentIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
@@ -250,7 +250,7 @@ function TokenAmountHero({ view }: { view: WalletApprovalView }) {
 function DeployHero({ bytecodeBytes }: { bytecodeBytes?: number }) {
     return (
         <div className="border-line flex flex-col items-center gap-1.5 border-b p-3 text-center dark:border-b-0">
-            <CubeTransparentIcon width={32} height={32} className="text-main" />
+            <CubeIcon width={32} height={32} className="text-main" />
             <p className="text-main text-sm font-semibold">
                 <Trans>Deploy contract</Trans>
             </p>

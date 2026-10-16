@@ -1,9 +1,9 @@
 'use client';
 
-import SearchIcon from '@dimensiondev/assets/search.svg';
 import type { Source } from '@dimensiondev/enums';
 import { PageRoute, SearchType } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';

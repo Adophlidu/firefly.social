@@ -1,7 +1,7 @@
-import EditProfileIcon from '@dimensiondev/assets/edit-profile.svg';
 import { SORTED_CROSS_AT_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import type { Profile } from '@dimensiondev/types/firefly';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
@@ -126,7 +126,7 @@ export function MentionsMenu({ editor, text, isDarkMode, onEdit, ...props }: Men
                                                             @{handle}
                                                         </span>
                                                     </span>
-                                                    <EditProfileIcon className="cross-at-edit hidden size-4 text-main group-hover:block" />
+                                                    <EditIcon className="cross-at-edit hidden size-4 text-main group-hover:block" />
                                                 </span>
                                             </MenuItem>
                                         );

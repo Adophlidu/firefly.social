@@ -1,9 +1,8 @@
 'use client';
 
-import StarFilledIcon from '@dimensiondev/assets/star-filled.svg';
-import StarOutlineIcon from '@dimensiondev/assets/star-outline.svg';
 import type { ConnectionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { StarIcon } from '@dimensiondev/icons/StarIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -72,9 +71,9 @@ export function PrimaryButton({
                 {loading ? (
                     <LoadingIcon size={20} />
                 ) : isDefault ? (
-                    <StarFilledIcon width={20} height={20} className="shrink-0 text-warn" />
+                    <StarIcon variant="filled" width={20} height={20} className="shrink-0 text-warn" />
                 ) : (
-                    <StarOutlineIcon width={20} height={20} className="shrink-0 text-second" />
+                    <StarIcon width={20} height={20} className="shrink-0 text-second" />
                 )}
             </ClickableButton>
         </Tooltip>

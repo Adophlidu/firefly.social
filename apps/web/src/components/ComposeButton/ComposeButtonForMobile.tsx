@@ -1,8 +1,8 @@
 'use client';
 
-import ComposeAddIcon from '@dimensiondev/assets/compose-add.svg';
-import ReplyIcon from '@dimensiondev/assets/reply.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { CommentIcon } from '@dimensiondev/icons/CommentIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { usePathname } from 'next/navigation.js';
@@ -46,7 +46,7 @@ export function ComposeButtonForMobile() {
                 });
             }}
         >
-            {isPostPage ? <ReplyIcon width={24} height={24} /> : <ComposeAddIcon width={24} height={24} />}
+            {isPostPage ? <CommentIcon width={24} height={24} /> : <AddIcon width={24} height={24} />}
         </ClickableButton>
     );
 }

@@ -1,5 +1,7 @@
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
@@ -9,8 +11,6 @@ import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import InfoIcon from '#/assets/perps-withdraw/info.svg';
-import ServiceInfoIcon from '#/assets/perps-withdraw/service-info.svg';
 import { BetLoadFailed } from '#/components/Bet/BetLoadFailed.js';
 import { DepositAmountField } from '#/components/Deposit/DepositAmountField.js';
 import { DepositFormFooter } from '#/components/Deposit/DepositFormFooter.js';
@@ -262,7 +262,7 @@ function PerpsDepositClient() {
                                 onClick={() => setShowDepositEstimate(true)}
                             >
                                 <Trans>Estimated received</Trans>
-                                <InfoIcon className="size-3.5 text-second" />
+                                <AlertCircleIcon className="size-3.5 text-second" />
                             </button>
                         }
                         subtitle={<Trans>into your perps account</Trans>}
@@ -298,7 +298,7 @@ function PerpsDepositClient() {
                     bodyClassName="gap-6 overflow-visible px-6 pb-6 pt-6"
                 >
                     <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left text-xl font-semibold leading-6 text-main first:mr-0">
-                        <ServiceInfoIcon className="size-6" />
+                        <InfoCircleIcon className="size-6" />
                         <Trans>Estimated received</Trans>
                     </DrawerTitle>
                     <DrawerDescription className="space-y-3 text-base font-medium leading-5 text-lightTextMain dark:text-neutral-50">

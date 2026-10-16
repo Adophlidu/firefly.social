@@ -1,8 +1,8 @@
 'use client';
 
-import FollowIcon from '@dimensiondev/assets/follow-bold.svg';
-import FollowedIcon from '@dimensiondev/assets/followed.svg';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
+import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
+import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -58,7 +58,7 @@ export const WatchButton = memo(function WatchButton({
         ) : (
             <Trans>Follow</Trans>
         ),
-        icon: isFollowing ? <FollowedIcon className="size-4" /> : <FollowIcon className="size-4" />,
+        icon: isFollowing ? <UserCheckIcon className="size-4" /> : <UserAddIcon className="size-4" />,
     }[variant];
     const variantClassName = {
         text: 'min-w-[100px] px-2',

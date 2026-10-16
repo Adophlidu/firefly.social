@@ -1,7 +1,7 @@
 import FireflyRoundIcon from '@dimensiondev/assets/firefly.round.svg';
-import SelectedIcon from '@dimensiondev/assets/selected.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapAccessPath } from '@dimensiondev/enums';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
@@ -222,7 +222,7 @@ const WalletMenuItem = memo(function WalletMenuItem({
                         formatAddress(wallet.address, 4)}
                 </span>
             </div>
-            {isSelected ? <SelectedIcon className="size-6 shrink-0 text-main" /> : null}
+            {isSelected ? <CheckCircleIcon variant="filled" className="size-6 shrink-0 text-main" /> : null}
         </button>
     );
 });

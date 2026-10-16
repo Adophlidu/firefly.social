@@ -7,7 +7,7 @@ export type QuickActionName = 'deposit' | 'transfer' | 'send' | 'swap';
 
 interface QuickActionIconProps {
     name: QuickActionName;
-    /** Rendered box in CSS px; each glyph is drawn to its asset's own grid. */
+    /** Rendered box in CSS px; every glyph is drawn on the 24 grid of @dimensiondev/icons. */
     size?: number;
 }
 
@@ -18,7 +18,7 @@ const STROKE = {
 } as const;
 
 /**
- * The quick-action glyphs, redrawn from the wallet's svg assets with the parts that move on hover
+ * The quick-action glyphs, drawn from the @dimensiondev/icons paths with the parts that move on hover
  * split into named groups. `QuickActionButton` marks its button with `data-icon-playing` while the
  * one-shot hover animation runs; the motion itself lives in QuickActionIcon.css, where every glyph
  * has its own keyframes but shares one duration and easing.
@@ -48,24 +48,12 @@ export const QuickActionIcon = memo(function QuickActionIcon({ name, size = 24 }
             );
         case 'transfer':
             return (
-                <svg
-                    width={size}
-                    height={size}
-                    viewBox="0 0 14 14"
-                    className={className}
-                    {...STROKE}
-                    strokeWidth={1.16667}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeMiterlimit={10}
-                >
-                    <g className="qai-left">
-                        <path d="M11.9583 5.25583H2.04167" />
-                        <path d="M2.04167 5.25583L4.96417 2.3275" />
-                    </g>
+                <svg width={size} height={size} viewBox="0 0 24 24" className={className} {...STROKE}>
                     <g className="qai-right">
-                        <path d="M2.04167 8.74417H11.9583" />
-                        <path d="M11.9583 8.74417L9.03583 11.6725" />
+                        <path d="M20 8L4 8M16.4645 11.5355L20 8L16.4645 4.46448" />
+                    </g>
+                    <g className="qai-left">
+                        <path d="M20 16L4 16M7.53553 19.5356L4 16L7.53553 12.4645" />
                     </g>
                 </svg>
             );

@@ -1,9 +1,9 @@
 'use client';
 
-import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
-import MicrophoneIcon from '@dimensiondev/assets/microphone.svg';
 import { Source } from '@dimensiondev/enums';
+import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
+import { MicrophoneIcon } from '@dimensiondev/icons/MicrophoneIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { SpaceCard, SpaceCardLoading, SpaceCardShell, type SpaceCardTag } from '@dimensiondev/ui/post-links/SpaceCard';

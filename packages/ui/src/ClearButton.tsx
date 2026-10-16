@@ -1,6 +1,6 @@
 'use client';
 
-import CloseCircleIcon from '@dimensiondev/assets/close-circle.svg';
+import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -16,6 +16,7 @@ export const ClearButton = memo(function ClearButton({ size = 24, tooltip, IconP
     return (
         <IconButton size={size} tooltip={tooltip ?? <Trans>Clear</Trans>} aria-label={t`Clear`} {...rest}>
             <CloseCircleIcon
+                variant="filled"
                 {...IconProps}
                 className={classNames(
                     'text-main',

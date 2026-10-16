@@ -1,9 +1,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { memo, useRef, useState } from 'react';
 
 import { ChannelSearchPanel } from '#/components/Compose/ChannelSearchPanel.js';

@@ -1,7 +1,7 @@
 'use client';
 
-import FilterIcon from '@dimensiondev/assets/filter.svg';
 import { ActivitiesPlatform, Locale } from '@dimensiondev/enums';
+import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useMemo } from 'react';

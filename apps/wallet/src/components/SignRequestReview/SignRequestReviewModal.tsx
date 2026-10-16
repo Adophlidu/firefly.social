@@ -1,3 +1,8 @@
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
@@ -7,7 +12,6 @@ import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import { Check, ChevronDown, Copy, TriangleAlert, X } from 'lucide-react';
 import { type ReactNode, useCallback, useState } from 'react';
 import { createCallable } from 'react-call';
 
@@ -67,7 +71,7 @@ function CopyableAddress({ address }: { address: string }) {
                 }}
                 aria-label={t`Copy address`}
             >
-                {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
             </button>
         </span>
     );
@@ -90,7 +94,7 @@ function RawDetails({ label, children }: { label: string; children: ReactNode })
     return (
         <details className="group w-full">
             <summary className="flex cursor-pointer list-none items-center gap-1 text-[13px] leading-[18px] text-second">
-                <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+                <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" aria-hidden />
                 {label}
             </summary>
             <div className="mt-2">{children}</div>
@@ -270,7 +274,7 @@ export const SignRequestReviewModal = createCallable<SignRequestReviewModalProps
                                 }}
                                 aria-label={t`Close`}
                             >
-                                <X className="size-[15px]" />
+                                <CloseIcon className="size-[15px]" />
                             </button>
                         </div>
 
@@ -289,7 +293,7 @@ export const SignRequestReviewModal = createCallable<SignRequestReviewModalProps
 
                         {origin.isFirstParty ? null : (
                             <div className="flex items-start gap-2 rounded-2xl border border-current p-3 text-left text-[13px] font-medium leading-5 text-warn">
-                                <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+                                <WarningTriangleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
                                 <span>
                                     <Trans>
                                         This request does not come from Firefly. Only continue if you trust this site

@@ -1,6 +1,7 @@
 'use client';
 
-import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
+import { MoonIcon } from '@dimensiondev/icons/MoonIcon';
+import { SunIcon } from '@dimensiondev/icons/SunIcon';
 import { memo, useEffect, useState } from 'react';
 
 function readTheme(): 'light' | 'dark' {

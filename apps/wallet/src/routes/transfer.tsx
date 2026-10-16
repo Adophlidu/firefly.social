@@ -1,5 +1,5 @@
-import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
+import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
@@ -110,7 +110,7 @@ function TransferPage() {
                             className="flex items-center justify-center rounded-md p-1 text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
                             onClick={() => navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } })}
                         >
-                            <QrCodeIcon width={24} height={24} aria-hidden />
+                            <QrcodeIcon width={24} height={24} aria-hidden />
                         </button>
                     </NavigationBarRight>
                 )}

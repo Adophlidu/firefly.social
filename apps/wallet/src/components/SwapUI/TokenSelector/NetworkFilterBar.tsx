@@ -1,4 +1,4 @@
-import GlobeIcon from '@dimensiondev/assets/global.svg';
+import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';

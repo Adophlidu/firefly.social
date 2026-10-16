@@ -1,6 +1,6 @@
 'use client';
 
-import ReplyIcon from '@dimensiondev/assets/reply.svg';
+import { CommentIcon } from '@dimensiondev/icons/CommentIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -85,7 +85,7 @@ export const Comment = memo<CommentProps>(function Comment({
                         onComment();
                     }}
                 >
-                    <ReplyIcon width={16} height={16} />
+                    <CommentIcon width={16} height={16} />
                 </motion.button>
             </Tooltip>
             {!hiddenCount && count ? <span className="text-xs font-medium text-main">{nFormatter(count)}</span> : null}

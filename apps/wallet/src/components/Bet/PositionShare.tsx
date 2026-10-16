@@ -1,16 +1,15 @@
-import CheckIcon from '@dimensiondev/assets/check.svg';
-import CopyLinearIcon from '@dimensiondev/assets/copy-linear.svg';
-import Download2Icon from '@dimensiondev/assets/download2.svg';
-import SendIcon from '@dimensiondev/assets/send.svg';
-import Send2Icon from '@dimensiondev/assets/send2.svg';
-import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
+import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
+import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Loader2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
@@ -123,7 +122,11 @@ export function PositionShareSheet({ payload, open, onOpenChange }: PositionShar
                             disabled={isPending}
                             onClick={() => postWithImage()}
                         >
-                            {isPending ? <Loader2 className="size-5 animate-spin" /> : <SendIcon className="size-5" />}
+                            {isPending ? (
+                                <LoaderIcon className="size-5 animate-spin" />
+                            ) : (
+                                <SendIcon className="size-5" />
+                            )}
                             <span className="text-sm font-bold text-main">
                                 <Trans>Post with image</Trans>
                             </span>
@@ -136,7 +139,7 @@ export function PositionShareSheet({ payload, open, onOpenChange }: PositionShar
                                 setPreviewOpen(true);
                             }}
                         >
-                            <ShareImageIcon className="size-5" />
+                            <ImageIcon className="size-5" />
                             <span className="text-sm font-bold text-main">
                                 <Trans>Share image</Trans>
                             </span>
@@ -171,7 +174,7 @@ function ShareAction({ label, icon, disabled, loading, onClick }: ShareActionPro
                 disabled={disabled}
                 className="flex size-12 items-center justify-center rounded-full border border-secondaryLine text-main"
             >
-                {loading ? <Loader2 className="size-5 animate-spin" /> : icon}
+                {loading ? <LoaderIcon className="size-5 animate-spin" /> : icon}
             </button>
             <span className="w-full truncate text-center text-xs font-medium leading-[14px] text-main">{label}</span>
         </div>
@@ -235,7 +238,7 @@ function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSha
                                     <Trans>Failed to load image.</Trans>
                                 </span>
                             ) : (
-                                <Loader2 className="size-6 animate-spin text-main" />
+                                <LoaderIcon className="size-6 animate-spin text-main" />
                             )}
                         </div>
                     ) : null}
@@ -262,11 +265,7 @@ function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSha
                             disabled={!ready}
                             loading={isCopying}
                             icon={
-                                copied ? (
-                                    <CheckIcon className="size-5 text-success" />
-                                ) : (
-                                    <CopyLinearIcon className="size-5" />
-                                )
+                                copied ? <CheckIcon className="size-5 text-success" /> : <CopyIcon className="size-5" />
                             }
                             label={copied ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
                             onClick={() => copyImage()}
@@ -274,14 +273,14 @@ function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSha
                     ) : null}
                     <ShareAction
                         label={<Trans>Download</Trans>}
-                        icon={<Download2Icon className="size-5" />}
+                        icon={<DownloadIcon className="size-5" />}
                         disabled={!ready}
                         loading={isDownloading}
                         onClick={() => download()}
                     />
                     <ShareAction
                         label={<Trans>Post</Trans>}
-                        icon={<Send2Icon width={20} height={20} />}
+                        icon={<SendIcon width={20} height={20} />}
                         disabled={!ready}
                         loading={isPending}
                         onClick={() => postWithImage()}

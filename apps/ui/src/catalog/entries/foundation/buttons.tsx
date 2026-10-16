@@ -1,12 +1,15 @@
 import '@dimensiondev/ui/Tooltip.css';
 
+import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
+import { FlagIcon } from '@dimensiondev/icons/FlagIcon';
+import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
+import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { HackedButton } from '@dimensiondev/ui/HackedButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
 import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
-import { FlagIcon, LinkIcon, SpeakerXMarkIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ClickableAreaDemo } from '#/components/catalog/foundation/buttons/ClickableAreaDemo.js';
@@ -288,7 +291,7 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
                                 <span>Report @alice</span>
                             </MenuButton>
                             <MenuButton className="w-full gap-2">
-                                <SpeakerXMarkIcon className="size-4" />
+                                <VolumeOffIcon className="size-4" />
                                 <span>Mute @alice</span>
                             </MenuButton>
                             <MenuButton className="w-full gap-2">
@@ -296,7 +299,7 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
                                 <span>Copy link</span>
                             </MenuButton>
                             <MenuButton className="w-full gap-2 text-danger">
-                                <TrashIcon className="size-4" />
+                                <DeleteIcon className="size-4" />
                                 <span>Delete post</span>
                             </MenuButton>
                             <MenuButton className="w-full gap-2" disabled>
@@ -320,7 +323,7 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
   <span>Copy link</span>
 </MenuButton>
 <MenuButton onClick={onDelete} className="text-danger">
-  <TrashIcon className="size-4" />
+  <DeleteIcon className="size-4" />
   <span>Delete post</span>
 </MenuButton>`,
                 },

@@ -1,7 +1,7 @@
-import WalletIcon from '@dimensiondev/assets/wallet2.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { NetworkType } from '@dimensiondev/enums';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import type { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import type { FungibleToken } from '@dimensiondev/web3/types';

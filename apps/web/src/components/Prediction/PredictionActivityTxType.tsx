@@ -1,9 +1,9 @@
 'use client';
 
-import BuyIcon from '@dimensiondev/assets/bet-buy.svg';
-import SellIcon from '@dimensiondev/assets/bet-sell.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { PolymarketBetType } from '@dimensiondev/enums';
+import { DiceIcon } from '@dimensiondev/icons/DiceIcon';
+import { TagIcon } from '@dimensiondev/icons/TagIcon';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -24,7 +24,7 @@ export function PredictionActivityTxType({ type, platform, children, usdcSize }:
             return (
                 <div className="text-sm font-normal">
                     <Trans>
-                        <ActivityCellActionTag className="mr-1 !inline-flex" icon={<BuyIcon />}>
+                        <ActivityCellActionTag className="mr-1 !inline-flex" icon={<DiceIcon width={12} height={12} />}>
                             Made a prediction
                         </ActivityCellActionTag>
                         <span>
@@ -38,7 +38,7 @@ export function PredictionActivityTxType({ type, platform, children, usdcSize }:
             return (
                 <div className="text-sm font-normal">
                     <Trans>
-                        <ActivityCellActionTag className="mr-1 !inline-flex" icon={<SellIcon />}>
+                        <ActivityCellActionTag className="mr-1 !inline-flex" icon={<TagIcon width={12} height={12} />}>
                             Sold a position
                         </ActivityCellActionTag>
                         <span>
