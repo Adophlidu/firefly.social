@@ -3,8 +3,10 @@
 import { useRouter } from '@bprogress/next';
 import type { ActivitiesPlatform, SocialDiscoverSource } from '@dimensiondev/enums';
 import { HomeTab } from '@dimensiondev/enums';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { usePathname, useSearchParams } from 'next/navigation.js';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import {
     normalizeHomeActivityPlatformSearchParams,
@@ -20,20 +22,44 @@ function resolveHref(pathname: string, searchParams: URLSearchParams): string {
     return query ? `${pathname}?${query}` : pathname;
 }
 
-function useCanonicalSearchParams(isCanonical: boolean, canonicalSearchParams: URLSearchParams) {
+// The photo preview is an intercepted route: the feed stays mounted underneath but
+// would read the modal URL, lose its ?source filter and rebuild the list, resetting
+// the scroll position. Keep the last feed location while the preview is open.
+function useFeedLocation() {
     const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const isPhotoPreview = isRoutePathname(stripLocalePathname(pathname), '/post/:source/:id/photos/:index', true);
+    const [feedLocation, setFeedLocation] = useState({ pathname, searchParams });
+
+    if (
+        !isPhotoPreview &&
+        (feedLocation.pathname !== pathname || feedLocation.searchParams.toString() !== searchParams.toString())
+    ) {
+        setFeedLocation({ pathname, searchParams });
+        return { pathname, searchParams, isPhotoPreview };
+    }
+
+    return { ...feedLocation, isPhotoPreview };
+}
+
+function useCanonicalSearchParams(
+    pathname: string,
+    isPhotoPreview: boolean,
+    isCanonical: boolean,
+    canonicalSearchParams: URLSearchParams,
+) {
     const router = useRouter();
     const canonicalHref = resolveHref(pathname, canonicalSearchParams);
 
     useEffect(() => {
-        if (!isCanonical) router.replace(canonicalHref, { scroll: false });
-    }, [canonicalHref, isCanonical, router]);
+        if (!isCanonical && !isPhotoPreview) router.replace(canonicalHref, { scroll: false });
+    }, [canonicalHref, isCanonical, isPhotoPreview, router]);
 
     return { pathname, router };
 }
 
 export function useHomePostSourceParams(tab: HomeTab, availableSources: readonly SocialDiscoverSource[]) {
-    const searchParams = useSearchParams();
+    const { pathname: feedPathname, searchParams, isPhotoPreview } = useFeedLocation();
     const parsed = useMemo(() => {
         if (tab === HomeTab.Discover) {
             return normalizeHomePostSourceSearchParams(new URLSearchParams(searchParams.toString()));
@@ -43,7 +69,12 @@ export function useHomePostSourceParams(tab: HomeTab, availableSources: readonly
             availableSources,
         );
     }, [availableSources, searchParams, tab]);
-    const { pathname, router } = useCanonicalSearchParams(parsed.isCanonical, parsed.searchParams);
+    const { pathname, router } = useCanonicalSearchParams(
+        feedPathname,
+        isPhotoPreview,
+        parsed.isCanonical,
+        parsed.searchParams,
+    );
 
     const setSelectedSources = useCallback(
         (sources: SocialDiscoverSource[]) => {
@@ -65,13 +96,18 @@ export function useHomePostSourceParams(tab: HomeTab, availableSources: readonly
 }
 
 export function useHomeActivityPlatformParams(availablePlatforms: readonly ActivitiesPlatform[]) {
-    const searchParams = useSearchParams();
+    const { pathname: feedPathname, searchParams, isPhotoPreview } = useFeedLocation();
     const parsed = useMemo(
         () =>
             normalizeHomeActivityPlatformSearchParams(new URLSearchParams(searchParams.toString()), availablePlatforms),
         [availablePlatforms, searchParams],
     );
-    const { pathname, router } = useCanonicalSearchParams(parsed.isCanonical, parsed.searchParams);
+    const { pathname, router } = useCanonicalSearchParams(
+        feedPathname,
+        isPhotoPreview,
+        parsed.isCanonical,
+        parsed.searchParams,
+    );
 
     const setSelectedPlatforms = useCallback(
         (platforms: ActivitiesPlatform[]) => {
