@@ -2,16 +2,14 @@ import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import dayjs from 'dayjs';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
 import { getPostByTxHashWithPolling } from '#/providers/lens/getPostByTxHashWithPolling.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { getValidLensAccessToken } from '#/providers/lens/getValidLensAccessToken.js';
 import type { CreatePollResult } from '#/providers/orb/type.js';
 import type { CompositePoll } from '#/providers/types/Poll.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 export async function createPollPost(pollTitle: string, draftPoll: CompositePoll) {
-    const credentials = ensureLensResultSync(lensSessionClientHolder.sessionClient.getCredentials());
-    if (!credentials?.accessToken) throw new Error('No lens access token.');
+    const accessToken = await getValidLensAccessToken();
 
     const response = await fetchJson<ResponseJson<CreatePollResult>>('/api/orb/poll/create', {
         method: 'POST',
@@ -24,7 +22,7 @@ export async function createPollPost(pollTitle: string, draftPoll: CompositePoll
             },
         }),
         headers: {
-            'x-access-token': `Bearer ${credentials.accessToken}`,
+            'x-access-token': `Bearer ${accessToken}`,
         },
     });
     const { hash } = resolveResponseData(response, 'Failed to create poll.');

@@ -1,16 +1,12 @@
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { getValidLensAccessToken } from '#/providers/lens/getValidLensAccessToken.js';
 import type { VoteResult } from '#/providers/orb/type.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 export async function vote(postId: string, pollOptions: number[]) {
-    const credentials = ensureLensResultSync(lensSessionClientHolder.sessionClient.getCredentials());
-    if (!credentials?.accessToken) {
-        throw new Error('No lens access token.');
-    }
+    const accessToken = await getValidLensAccessToken();
 
     const response = await fetchJson<ResponseJson<VoteResult>>('/api/orb/poll/vote', {
         method: 'POST',
@@ -19,7 +15,7 @@ export async function vote(postId: string, pollOptions: number[]) {
             pollOptions,
         }),
         headers: {
-            'x-access-token': `Bearer ${credentials.accessToken}`,
+            'x-access-token': `Bearer ${accessToken}`,
         },
     });
     return resolveResponseData(response, 'Failed to get poll.');

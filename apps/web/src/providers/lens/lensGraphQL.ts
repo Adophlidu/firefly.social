@@ -49,7 +49,11 @@ async function executeLensGraphQL<TData, TVariables>(
 
 let refreshPromise: Promise<{ accessToken: string } | null> | null = null;
 
-async function refreshLensAccessToken() {
+/**
+ * Refresh the stored Lens session. Concurrent callers share one in-flight refresh instead of
+ * spending the same refresh token twice.
+ */
+export async function refreshLensAccessToken() {
     refreshPromise ??= import('#/providers/lens/createLensSessionClient.js')
         .then(({ retryOnAutoRefreshError }) => retryOnAutoRefreshError())
         .finally(() => {
