@@ -71,7 +71,7 @@ The rewrites that map those paths to the deployed apps per tier are in `apps/web
 
 ## 8. Feature flags and settings
 
-- `apps/web/src/constants/featureFlags.ts` has three flags: `messages` (`NEXT_PUBLIC_DM`), `perpetuals` (`NEXT_PUBLIC_PERPS_FEATURES`) and `farcasterRecoveryPhrase` (`NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE`, off by default).
+- `apps/web/src/constants/featureFlags.ts` has three flags: `messages` (`NEXT_PUBLIC_DM`), `perpetuals` (`NEXT_PUBLIC_PERPS_FEATURES`) and `farcasterRecoveryPhrase` (`NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE`).
 - Every other switch is a `NEXT_PUBLIC_*` in `packages/envs/src/web.ts` (`z.nativeEnum(STATUS)` with a default) read at the call site: `CHAT`, `NITTER`, `KOO_SOCIAL`, `FRAME*`, `SNAP`, `POLL`, `SCHEDULE_POST`, `SHORT_LINK`, `TELEMETRY`, `TIPS`, `PIN_CODE`, `WALLET_MIX`, `LENS_SIGNUP`, `FARCASTER_SIGNUP`, ... Wallet flags are in `packages/envs/src/wallet.ts`.
 - Runtime user settings: `usePreferenceStore`, `useThemeModeStore` (`light | dark | default`, mirrored to the `firefly_root_class` cookie for SSR), `useDeveloperSettingsStore` (`developmentAPI`).
 
