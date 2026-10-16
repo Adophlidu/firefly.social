@@ -1632,9 +1632,6 @@ msgstr "取消訂單"
 msgid "Deposit via QR code"
 msgstr "透過 QR code 入金"
 
-msgid "Settings"
-msgstr "設定"
-
 msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
 msgstr "Firefly 不支援該網路。請在錢包中切換網路後繼續。"
 

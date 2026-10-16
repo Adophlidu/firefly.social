@@ -34,7 +34,6 @@ import BigNumber from 'bignumber.js';
 import { X } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 
-import SettingIcon from '#/assets/firefly-wallet/settings.svg';
 import BackIcon from '#/assets/perps-profile/back.svg';
 import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
 import HistoryIcon from '#/assets/perps-profile/history-clock.svg';
@@ -43,7 +42,7 @@ import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExploreButtons.js';
-import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
 import { computeUnifiedAccountRisk } from '#/components/Perps/computeUnifiedAccountRisk.js';
 import { isClosePositionOpenOrder } from '#/components/Perps/openOrderPresentation.js';
 import { openPerpsMarketOnWeb, toPerpsMarketPath } from '#/components/Perps/openPerpsMarketOnWeb.js';
@@ -355,16 +354,6 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                 <h1 className="text-lg font-semibold">
                     <Trans>Perpetuals</Trans>
                 </h1>
-                <NavigationBarRight>
-                    <button
-                        type="button"
-                        aria-label={t`Settings`}
-                        className="flex size-6 cursor-pointer items-center justify-center"
-                        onClick={() => navigate({ to: '/security' })}
-                    >
-                        <SettingIcon className="size-6" />
-                    </button>
-                </NavigationBarRight>
             </NavigationBar>
 
             <main className="flex shrink-0 flex-col px-4 pb-6">

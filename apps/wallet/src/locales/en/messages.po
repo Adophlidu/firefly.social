@@ -1633,9 +1633,6 @@ msgstr "Cancel order"
 msgid "Deposit via QR code"
 msgstr "Deposit via QR code"
 
-msgid "Settings"
-msgstr "Settings"
-
 msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
 msgstr "Firefly doesn't support this network. Switch the network in your wallet to continue."
 
