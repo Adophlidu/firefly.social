@@ -5,12 +5,10 @@ import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
-import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
-import { Suspense, useMemo, useRef } from 'react';
+import { Suspense, useMemo } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { DiscoverFilter } from '#/components/HomeTab/DiscoverFilter.js';
@@ -25,6 +23,7 @@ import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveHomeUrl } from '#/helpers/resolveHomeUrl.js';
 import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { usePhotoPreviewAwarePathname } from '#/hooks/usePhotoPreviewAwareLocation.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { ActivitiesFilterNamespace } from '#/store/useActivitiesFilterStore.js';
@@ -79,14 +78,7 @@ export function HomeTabs({
     buttonClass?: string;
     containerClass?: string;
 }) {
-    const pathname = stripLocalePathname(usePathname());
-    const stablePathnameRef = useRef(
-        !isRoutePathname(pathname, '/post/:source/:id/photos/:index', true) ? pathname : '',
-    );
-    if (!isRoutePathname(pathname, '/post/:source/:id/photos/:index', true)) {
-        stablePathnameRef.current = pathname;
-    }
-    const stablePathname = stablePathnameRef.current;
+    const stablePathname = stripLocalePathname(usePhotoPreviewAwarePathname());
 
     const { hasOpenSwap, setHasOpenSwap } = useTransactionsStateStore(NetworkType.Ethereum);
     const { tab: currentTab, source } = useMemo(() => {

@@ -3,10 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import type { ActivitiesPlatform, SocialDiscoverSource } from '@dimensiondev/enums';
 import { HomeTab } from '@dimensiondev/enums';
-import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname, useSearchParams } from 'next/navigation.js';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 
 import {
     normalizeHomeActivityPlatformSearchParams,
@@ -16,30 +13,11 @@ import {
     setHomeFollowingPostSources,
     setHomePostSources,
 } from '#/helpers/homeFeedParams.js';
+import { usePhotoPreviewAwareLocation } from '#/hooks/usePhotoPreviewAwareLocation.js';
 
 function resolveHref(pathname: string, searchParams: URLSearchParams): string {
     const query = searchParams.toString();
     return query ? `${pathname}?${query}` : pathname;
-}
-
-// The photo preview is an intercepted route: the feed stays mounted underneath but
-// would read the modal URL, lose its ?source filter and rebuild the list, resetting
-// the scroll position. Keep the last feed location while the preview is open.
-function useFeedLocation() {
-    const pathname = usePathname();
-    const searchParams = useSearchParams();
-    const isPhotoPreview = isRoutePathname(stripLocalePathname(pathname), '/post/:source/:id/photos/:index', true);
-    const [feedLocation, setFeedLocation] = useState({ pathname, searchParams });
-
-    if (
-        !isPhotoPreview &&
-        (feedLocation.pathname !== pathname || feedLocation.searchParams.toString() !== searchParams.toString())
-    ) {
-        setFeedLocation({ pathname, searchParams });
-        return { pathname, searchParams, isPhotoPreview };
-    }
-
-    return { ...feedLocation, isPhotoPreview };
 }
 
 function useCanonicalSearchParams(
@@ -59,7 +37,7 @@ function useCanonicalSearchParams(
 }
 
 export function useHomePostSourceParams(tab: HomeTab, availableSources: readonly SocialDiscoverSource[]) {
-    const { pathname: feedPathname, searchParams, isPhotoPreview } = useFeedLocation();
+    const { pathname: feedPathname, searchParams, isPhotoPreview } = usePhotoPreviewAwareLocation();
     const parsed = useMemo(() => {
         if (tab === HomeTab.Discover) {
             return normalizeHomePostSourceSearchParams(new URLSearchParams(searchParams.toString()));
@@ -96,7 +74,7 @@ export function useHomePostSourceParams(tab: HomeTab, availableSources: readonly
 }
 
 export function useHomeActivityPlatformParams(availablePlatforms: readonly ActivitiesPlatform[]) {
-    const { pathname: feedPathname, searchParams, isPhotoPreview } = useFeedLocation();
+    const { pathname: feedPathname, searchParams, isPhotoPreview } = usePhotoPreviewAwareLocation();
     const parsed = useMemo(
         () =>
             normalizeHomeActivityPlatformSearchParams(new URLSearchParams(searchParams.toString()), availablePlatforms),

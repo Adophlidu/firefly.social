@@ -1,11 +1,11 @@
 'use client';
 
 import type { PageRoute } from '@dimensiondev/enums';
-import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname } from 'next/navigation.js';
-import { memo, type ReactNode, useState } from 'react';
+import { memo, type ReactNode } from 'react';
+
+import { usePhotoPreviewAwarePathname } from '#/hooks/usePhotoPreviewAwareLocation.js';
 
 interface RE {
     r: string;
@@ -27,22 +27,10 @@ export const IfPathname = memo(function IfPathname({
     children,
     otherwise = null,
 }: IfPathname) {
-    // normalize away the locale prefix so /en/signup matches the same routes as /signup
-    const pathname = stripLocalePathname(usePathname());
-    const isPhotoPreview = isRoutePathname(pathname, '/post/:source/:id/photos/:index', true);
-    const [lastPathname, setLastPathname] = useState(!isPhotoPreview ? pathname : '');
-
-    useUpdateEffect(() => {
-        if (isPhotoPreview) return;
-
-        setLastPathname(pathname);
-    }, [isPhotoPreview, pathname]);
-
-    // Normal navigations must match the new route in the same render. Delaying them
-    // until the effect above can reveal a parallel route outside its transition and
-    // make an unresolved slot suspend the whole app shell. Only photo previews retain
-    // the previous pathname so opening the modal does not switch the underlying tabs.
-    const pathnameToMatch = isPhotoPreview ? lastPathname : pathname;
+    // While the photo preview modal is open this is the page underneath it, so opening the
+    // modal does not switch the underlying tabs. Other navigations match in the same render.
+    // Normalize away the locale prefix so /en/signup matches the same routes as /signup.
+    const pathnameToMatch = stripLocalePathname(usePhotoPreviewAwarePathname());
 
     if (
         isOneOf?.some((includedPath) =>

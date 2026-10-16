@@ -14,12 +14,6 @@ vi.mock('next/navigation.js', () => ({
     usePathname: () => navigationState.pathname,
 }));
 
-// Keep the assertion on the render triggered by the pathname change. The bug was
-// that ordinary routes only matched after this passive effect ran.
-vi.mock('@dimensiondev/hooks/useUpdateEffect', () => ({
-    useUpdateEffect: () => undefined,
-}));
-
 afterEach(() => {
     cleanup();
     navigationState.pathname = '/';
