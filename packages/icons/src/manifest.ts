@@ -295,14 +295,7 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         keywords: ['cash', 'money', 'bills'],
     },
     { name: 'block', component: BlockIcon, source: 'firefly', category: 'status', keywords: ['ban', 'forbidden'] },
-    {
-        name: 'bookmark',
-        component: BookmarkIcon,
-        source: 'figma',
-        figma: 'icon/bookmark',
-        category: 'navigation',
-        keywords: [],
-    },
+    { name: 'bookmark', component: BookmarkIcon, source: 'firefly', category: 'navigation', keywords: [] },
     {
         name: 'browse',
         component: BrowseIcon,

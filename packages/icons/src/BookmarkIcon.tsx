@@ -3,6 +3,15 @@ import { createIcon } from '#/createIcon.js';
 
 export const BookmarkIcon = createIcon(
     'BookmarkIcon',
-    <path d="M5.875 3.87281V20.5L12 15.25L18.125 20.5V3H6.7515" stroke="currentColor" strokeWidth={1.75} />,
-    <path d="M19 2.125V22.4023L12 16.4014L5 22.4023V3.87305H6.75L6.75195 3.875V2.125H19Z" fill="currentColor" />,
+    <path
+        d="M5.875 3.875V20.125H7.625L12 15.75L16.375 20.125H18.125V3H6.75"
+        stroke="currentColor"
+        strokeWidth={1.75}
+    />,
+    <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M6.75 3.875L5 3.875L5 21L7.987 21L12 16.987L16.013 21L19 21L19 2.125L6.75 2.125Z"
+        fill="currentColor"
+    />,
 );

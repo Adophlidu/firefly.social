@@ -1,6 +1,6 @@
 'use client';
 
-import Warning2Icon from '@dimensiondev/assets/warning-2.svg';
+import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, memo, useState } from 'react';
@@ -50,7 +50,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 disabled={loading}
             />
             <div className="flex items-start gap-2">
-                <Warning2Icon width={16} height={16} className="mt-px shrink-0 text-danger" />
+                <WarningTriangleIcon width={16} height={16} className="mt-px shrink-0 text-danger" />
                 <p className="text-xs leading-4 text-danger">
                     <Trans>
                         Anyone with your recovery phrase can take over your Farcaster account. Only enter it on

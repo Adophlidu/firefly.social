@@ -59,7 +59,7 @@ interface Principle {
 const CONSTRUCTION: Principle[] = [
     {
         title: '1.75 stroke, square ends',
-        body: 'Every outline glyph is a single 1.75 stroke on the 24 grid with butt caps and mitre joins — no round caps, no round joins. The stroke scales with the box, which gives the 1 / 1.25 / 1.5 / 2 weights of the smaller and larger sizes.',
+        body: 'Every outline glyph is a single 1.75 stroke on the 24 grid with butt caps and mitre joins — no round caps, no round joins. No corner is sharper than about 84°: a sharper join is cut flat, or the side ends on a short square step. The stroke scales with the box, which gives the 1 / 1.25 / 1.5 / 2 weights of the smaller and larger sizes.',
         icons: [ArrowRightIcon, ChevronDownIcon, SearchIcon],
     },
     {

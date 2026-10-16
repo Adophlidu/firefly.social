@@ -41,12 +41,6 @@
         "category": "arrows",
         "keywords": ["send", "outgoing"]
     },
-    "bookmark": {
-        "source": "figma",
-        "figma": "icon/bookmark",
-        "category": "navigation",
-        "keywords": []
-    },
     "browse": {
         "source": "figma",
         "figma": "icon/browse",

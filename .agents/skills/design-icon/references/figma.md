@@ -21,6 +21,7 @@ Tell the user when one of these matters; design should fix them in Figma.
 - `icon/swap` filled is the unexpanded outline stroke; code uses the outline for both.
 - `icon/unread` outline is drawn with fills, not a stroke.
 - `icon/refresh` uses `black` and a clip path; code strips both.
+- `icon/bookmark` meets its V cut at 49°, so the mitre joins spike past the live area; code uses a code-drawn `bookmark` whose sides end on a square foot.
 
 ## Name mapping
 

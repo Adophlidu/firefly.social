@@ -15,6 +15,9 @@ from shapely.ops import unary_union
 
 SW = 1.75
 HALF = SW / 2
+# Joins sharper than ~84° are cut flat instead of drawn as a mitre spike (SVG bevels
+# them past stroke-miterlimit; GEOS clips the mitre at the same ratio).
+MITRE_LIMIT = 1.5
 
 
 def fmt(v):
@@ -202,15 +205,35 @@ def _stroke_geom(d):
     geoms = []
     for pts, closed in subpaths(d):
         if closed:
-            geoms.append(Polygon(pts).exterior.buffer(HALF, cap_style='flat', join_style='mitre', mitre_limit=4))
+            geoms.append(Polygon(pts).exterior.buffer(HALF, cap_style='flat', join_style='mitre', mitre_limit=MITRE_LIMIT))
         else:
-            geoms.append(LineString(pts).buffer(HALF, cap_style='flat', join_style='mitre', mitre_limit=4))
+            geoms.append(LineString(pts).buffer(HALF, cap_style='flat', join_style='mitre', mitre_limit=MITRE_LIMIT))
     return unary_union(geoms)
+
+
+def _has_sharp_join(d):
+    limit = 2 * math.degrees(math.asin(1 / MITRE_LIMIT))
+    for pts, closed in subpaths(d):
+        n = len(pts)
+        for i in range(0 if closed else 1, n if closed else n - 1):
+            a, b, c = pts[i - 1], pts[i], pts[(i + 1) % n]
+            v1, v2 = (a[0] - b[0], a[1] - b[1]), (c[0] - b[0], c[1] - b[1])
+            l1, l2 = math.hypot(*v1), math.hypot(*v2)
+            if l1 > 1e-6 and l2 > 1e-6:
+                cos = max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / (l1 * l2)))
+                if math.degrees(math.acos(cos)) < limit:
+                    return True
+    return False
+
+
+def _stroke_svg(d):
+    extra = f' stroke-miterlimit="{fmt(MITRE_LIMIT)}"' if _has_sharp_join(d) else ''
+    return f'<path d="{d}" stroke="currentColor" stroke-width="1.75"{extra}/>'
 
 
 def mark(d):
     """A stroked detail. Knocked out of solids in the filled style."""
-    return Part('mark', f'<path d="{d}" stroke="currentColor" stroke-width="1.75"/>', lambda: _stroke_geom(d))
+    return Part('mark', _stroke_svg(d), lambda: _stroke_geom(d))
 
 
 def shape(d):
@@ -218,10 +241,14 @@ def shape(d):
 
     def g():
         pts = [p for sp, _ in subpaths(d) for p in sp]
+        (x0, y0), (x1, y1) = pts[0], pts[-1]
+        if abs(abs(x1 - x0) - HALF) < 1e-3 and abs(abs(y1 - y0) - HALF) < 1e-3:
+            # Close a notched corner along the notch, not across it, so filled loses the whole square.
+            pts.append(next(c for c in ((x1, y0), (x0, y1)) if Polygon(pts).contains(Point(c))))
         poly = Polygon(pts)
         return unary_union([poly, _stroke_geom(d)]).buffer(0)
 
-    return Part('shape', f'<path d="{d}" stroke="currentColor" stroke-width="1.75"/>', g)
+    return Part('shape', _stroke_svg(d), g)
 
 
 def solid(d):

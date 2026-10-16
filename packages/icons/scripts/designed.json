@@ -144,6 +144,11 @@
         "category": "actions",
         "keywords": ["dismiss"]
     },
+    "bookmark": {
+        "source": "firefly",
+        "category": "navigation",
+        "keywords": []
+    },
     "archive": {
         "source": "firefly",
         "category": "actions",

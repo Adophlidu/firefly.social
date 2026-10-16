@@ -142,14 +142,15 @@ def _():
     ]
 
 
+# The base corners step down one unit so the 45° sides never meet the base at an acute angle.
 @icon('caret-down', 'arrows', ['dropdown', 'triangle'])
 def _():
-    return [solid('M5.5 8.75H18.5L12 15.25Z')]
+    return [solid('M5.5 8.25H18.5V9.25L12 15.75L5.5 9.25Z')]
 
 
 @icon('caret-up', 'arrows', ['triangle'])
 def _():
-    return [solid('M5.5 15.25H18.5L12 8.75Z')]
+    return [solid('M5.5 15.75H18.5V14.75L12 8.25L5.5 14.75Z')]
 
 
 # ------------------------------------------------------------ actions
@@ -218,6 +219,12 @@ def _():
 @icon('close-square', 'actions', ['dismiss'])
 def _():
     return [box(4, 4, 20, 20), x_mark(12, 12, 4)]
+
+
+# Figma's icon/bookmark meets its V cut at 49°, leaving mitre spikes; the sides end on a square foot instead.
+@icon('bookmark', 'navigation', [])
+def _():
+    return [shape('M5.875 3.875V20.125H7.625L12 15.75L16.375 20.125H18.125V3H6.75')]
 
 
 @icon('archive', 'actions', ['box', 'storage'])

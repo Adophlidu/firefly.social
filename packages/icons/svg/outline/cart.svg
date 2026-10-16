@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M2.5 3.875H5.1L6.1 7" stroke="currentColor" stroke-width="1.75"/>
-  <path d="M6.1 7H20.75L18.75 15.125H7.75Z" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M6.1 7H20.75L18.75 15.125H7.75Z" stroke="currentColor" stroke-width="1.75" stroke-miterlimit="1.5"/>
   <path fill-rule="evenodd" clip-rule="evenodd" d="M7.875 18.125H10.125V20.375H7.875Z" fill="currentColor"/>
   <path fill-rule="evenodd" clip-rule="evenodd" d="M15.875 18.125H18.125V20.375H15.875Z" fill="currentColor"/>
 </svg>

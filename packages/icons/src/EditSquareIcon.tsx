@@ -5,12 +5,17 @@ export const EditSquareIcon = createIcon(
     'EditSquareIcon',
     <>
         <path d="M11 4H4.875M4 4.875V20H19.125M20 19.125V13" stroke="currentColor" strokeWidth={1.75} />
-        <path d="M17.25 3.25L20.75 6.75L12.6 14.9L8.6 15.4L9.1 11.4Z" stroke="currentColor" strokeWidth={1.75} />
+        <path
+            d="M17.25 3.25L20.75 6.75L12.6 14.9L8.6 15.4L9.1 11.4Z"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeMiterlimit={1.5}
+        />
     </>,
     <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M4.875 4.875L11 4.875L11 3.125L4.875 3.125ZM21.987 6.75L17.25 2.013L8.269 10.994L7.592 16.408L13.006 15.731ZM19.125 20.875L19.125 19.125L4.875 19.125L4.875 4.875L3.125 4.875L3.125 20.875ZM20.875 19.125L20.875 13L19.125 13L19.125 19.125Z"
+        d="M4.875 4.875L11 4.875L11 3.125L4.875 3.125ZM13.006 15.731L21.987 6.75L17.25 2.013L8.269 10.994L7.61 16.266L7.734 16.39ZM19.125 20.875L19.125 19.125L4.875 19.125L4.875 4.875L3.125 4.875L3.125 20.875ZM20.875 19.125L20.875 13L19.125 13L19.125 19.125Z"
         fill="currentColor"
     />,
 );
