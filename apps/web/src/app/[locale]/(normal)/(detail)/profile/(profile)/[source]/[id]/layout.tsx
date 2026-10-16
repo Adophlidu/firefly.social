@@ -1,11 +1,11 @@
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { NotFoundError } from '@dimensiondev/utils/error';
 import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { ProfilePageLayout } from '#/components/Profile/ProfilePageLayout.js';
 import { createProfileJsonLd, serializeJsonLd } from '#/helpers/createProfileJsonLd.js';
+import { hasNotFoundError } from '#/helpers/hasNotFoundError.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
@@ -31,7 +31,8 @@ async function ProfileLayoutContent(props: Props) {
     try {
         pageData = await getProfilePageData(source, params.id, !requestedLoginSource);
     } catch (error) {
-        if (error instanceof NotFoundError || (error instanceof Error && error.name === 'NotFoundError')) notFound();
+        // X wraps a missing handle in an AggregateError (nitter + official API attempts).
+        if (hasNotFoundError(error)) notFound();
         throw error;
     }
 

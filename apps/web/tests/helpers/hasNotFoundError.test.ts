@@ -24,6 +24,12 @@ describe('hasNotFoundError', () => {
         expect(hasNotFoundError(error)).toBe(true);
     });
 
+    it('matches by name when the class was lost', () => {
+        const error = new Error('The twitter profile not found with handle: foo');
+        error.name = 'NotFoundError';
+        expect(hasNotFoundError(new AggregateError([error, new Error('Unauthorized')], 'all failed'))).toBe(true);
+    });
+
     it('does not match other errors', () => {
         expect(hasNotFoundError(new Error('Not implemented.'))).toBe(false);
         expect(hasNotFoundError(new AggregateError([new Error('No session found.')], 'all failed'))).toBe(false);
