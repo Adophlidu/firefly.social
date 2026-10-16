@@ -2549,6 +2549,9 @@ msgstr "🎭 已在 {0} 留言。"
 msgid "Failed to reconnect X"
 msgstr "重新連接 X 失敗"
 
+msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
+msgstr "任何取得你助記詞的人都可以接管你的 Farcaster 帳戶。請僅在 firefly.social 上輸入。"
+
 msgid "Unknown"
 msgstr "未知"
 
@@ -3073,6 +3076,9 @@ msgstr "此代幣合約包含不可出售條款，可能是有詐騙風險。"
 
 msgid "Change password"
 msgstr "變更密碼"
+
+msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
+msgstr "請輸入你的 Farcaster 帳戶助記詞，單字之間以空格分隔。"
 
 msgid "Search Posts"
 msgstr "搜尋貼文"
@@ -4007,6 +4013,9 @@ msgstr "合約持有者可能具備修改交易稅權限，若稅率超過 49% �
 
 msgid "All Wallets"
 msgstr "所有錢包"
+
+msgid "Recovery phrase"
+msgstr "助記詞"
 
 msgid "GIFs could not be loaded"
 msgstr "無法載入 GIF"

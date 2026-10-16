@@ -2564,6 +2564,9 @@ msgstr "🎭 Respondió en {0}."
 msgid "Failed to reconnect X"
 msgstr "No se pudo reconectar X"
 
+msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
+msgstr "Cualquiera que tenga tu frase de recuperación puede tomar el control de tu cuenta de Farcaster. Introdúcela solo en firefly.social."
+
 msgid "Unknown"
 msgstr "Desconocido"
 
@@ -3090,6 +3093,9 @@ msgstr "Este contrato de token tiene un código que indica que no se puede vende
 
 msgid "Change password"
 msgstr "Cambiar contraseña"
+
+msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
+msgstr "Introduce la frase de recuperación de tu cuenta de Farcaster, con las palabras separadas por espacios."
 
 msgid "Search Posts"
 msgstr "Buscar publicaciones"
@@ -4033,6 +4039,9 @@ msgstr "El propietario del contrato puede tener la autoridad para modificar el i
 
 msgid "All Wallets"
 msgstr "Todas las billeteras"
+
+msgid "Recovery phrase"
+msgstr "Frase de recuperación"
 
 msgid "GIFs could not be loaded"
 msgstr "No se pudieron cargar los GIF"

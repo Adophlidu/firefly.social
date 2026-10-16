@@ -19,6 +19,7 @@ import { ConnectorNotConnectedError } from '@wagmi/core';
 import { useEffect, useState } from 'react';
 import { UserRejectedRequestError } from 'viem';
 
+import { LoginFarcasterRecoveryPhrase } from '#/components/Login/LoginFarcasterRecoveryPhrase.js';
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import {
@@ -27,6 +28,7 @@ import {
     FireflyAlreadyBoundError,
     FireflyBindTimeoutError,
 } from '#/constants/error.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import {
@@ -45,6 +47,7 @@ import {
 import type { Account } from '#/providers/types/Account.js';
 import { createAccountByFireflySponsorship } from '#/providers/warpcast/createAccountByFireflySponsorship.js';
 import { createAccountByGrantPermission } from '#/providers/warpcast/createAccountByGrantPermission.js';
+import { createAccountByRecoveryPhrase } from '#/providers/warpcast/createAccountByRecoveryPhrase.js';
 import { createAccountByRelayService } from '#/providers/warpcast/createAccountByRelayService.js';
 import { type AccountOptions, addAccount } from '#/services/account.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -246,6 +249,23 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
         }
     }, [controller, resetCountdown, startCountdown, stopCountdown, setAsyncStatus]);
 
+    const [{ loading: loadingByRecoveryPhrase }, onLoginByRecoveryPhrase] = useAsyncFn(
+        async (mnemonic: string) => {
+            controller.current.renew();
+
+            try {
+                await loginFarcaster(() => createAccountByRecoveryPhrase(mnemonic, controller.current.signal), {
+                    setAsyncStatus,
+                    signal: controller.current.signal,
+                });
+            } catch (error) {
+                enqueueMessageFromError(error, <Trans>Failed to login.</Trans>);
+                throw error;
+            }
+        },
+        [controller, setAsyncStatus],
+    );
+
     const onClick = (signType: FarcasterSignType | null) => {
         if (!signType) return;
 
@@ -260,7 +280,9 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                 onLoginByFireflySponsorship();
                 break;
             case SignType.RecoveryPhrase:
-                throw new NotAllowedError();
+                // the form submits by itself
+                if (!FEATURE_FLAGS.farcasterRecoveryPhrase) throw new NotAllowedError();
+                break;
             default:
                 safeUnreachable(signType);
                 break;
@@ -306,6 +328,19 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                 <Trans>Reconnect</Trans>
                             </ClickableButton>
                         </div>
+                        {FEATURE_FLAGS.farcasterRecoveryPhrase ? (
+                            <div className="mt-4 text-center">
+                                <button
+                                    onClick={() => {
+                                        closeDraggablePopover();
+                                        history.replace(`/farcaster?signType=${SignType.RecoveryPhrase}`);
+                                    }}
+                                    className="text-xs text-highlight hover:underline"
+                                >
+                                    <Trans>Sign in with recovery phrase</Trans>
+                                </button>
+                            </div>
+                        ) : null}
                     </div>
                 ),
             });
@@ -319,6 +354,10 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
             if (IS_MOBILE_DEVICE) resetCountdown();
         };
     }, []);
+
+    if (signType === SignType.RecoveryPhrase && FEATURE_FLAGS.farcasterRecoveryPhrase) {
+        return <LoginFarcasterRecoveryPhrase loading={loadingByRecoveryPhrase} onSubmit={onLoginByRecoveryPhrase} />;
+    }
 
     return (
         <div className="box-border flex flex-col rounded-xl p-6 pt-0 md:w-[500px]">
@@ -411,6 +450,14 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                     </Trans>
                                 ) : null}
                             </div>
+                            {signType === SignType.RelayService && FEATURE_FLAGS.farcasterRecoveryPhrase ? (
+                                <button
+                                    onClick={() => history.replace(`/farcaster?signType=${SignType.RecoveryPhrase}`)}
+                                    className="text-center text-xs leading-4 text-highlight hover:underline"
+                                >
+                                    <Trans>Sign in with recovery phrase</Trans>
+                                </button>
+                            ) : null}
                         </>
                     ) : (
                         <div className="flex min-h-[200px] flex-col items-center justify-center">

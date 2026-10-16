@@ -2549,6 +2549,9 @@ msgstr "🎭 {0}에 답글을 남겼습니다."
 msgid "Failed to reconnect X"
 msgstr "X 재연결에 실패했습니다"
 
+msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
+msgstr "복구 문구를 가진 사람은 누구나 Farcaster 계정을 탈취할 수 있습니다. firefly.social에서만 입력하세요."
+
 msgid "Unknown"
 msgstr "알 수 없음"
 
@@ -3073,6 +3076,9 @@ msgstr "이 토큰 컨트랙트에는 판매할 수 없다는 코드가 있습�
 
 msgid "Change password"
 msgstr "비밀번호 변경"
+
+msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
+msgstr "Farcaster 계정의 복구 문구를 단어 사이에 공백을 넣어 입력하세요."
 
 msgid "Search Posts"
 msgstr "게시물 검색"
@@ -4007,6 +4013,9 @@ msgstr "컨트랙트 소유자가 거래 세금을 수정할 권한을 가질 �
 
 msgid "All Wallets"
 msgstr "모든 지갑"
+
+msgid "Recovery phrase"
+msgstr "복구 문구"
 
 msgid "GIFs could not be loaded"
 msgstr "GIF를 불러올 수 없습니다"

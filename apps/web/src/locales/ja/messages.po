@@ -2549,6 +2549,9 @@ msgstr "🎭 {0} で返信しました。"
 msgid "Failed to reconnect X"
 msgstr "X の再接続に失敗しました"
 
+msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
+msgstr "リカバリーフレーズを知っている人は誰でもあなたの Farcaster アカウントを乗っ取ることができます。firefly.social 以外では入力しないでください。"
+
 msgid "Unknown"
 msgstr "不明"
 
@@ -3073,6 +3076,9 @@ msgstr "このトークンコントラクトには売却できない旨のコー
 
 msgid "Change password"
 msgstr "パスワードを変更"
+
+msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
+msgstr "Farcaster アカウントのリカバリーフレーズを、単語をスペースで区切って入力してください。"
 
 msgid "Search Posts"
 msgstr "投稿を検索"
@@ -4007,6 +4013,9 @@ msgstr "コントラクトオーナーは取引税を変更する権限を持っ
 
 msgid "All Wallets"
 msgstr "全ウォレット"
+
+msgid "Recovery phrase"
+msgstr "リカバリーフレーズ"
 
 msgid "GIFs could not be loaded"
 msgstr "GIF を読み込めませんでした"

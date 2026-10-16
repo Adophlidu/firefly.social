@@ -2915,6 +2915,8 @@ export interface FarcasterHubMessage {
 
 export type CheckBatchCustodyWalletResponse = Response<{ [key: string]: boolean }>;
 export type GetMnemonicPhraseByFidResponse = Response<{ data: string }>;
+/** `data` is the AES-encrypted login payload. */
+export type FarcasterRecoveryPhraseLoginResponse = Response<string>;
 
 export interface BetsPosition {
     wallet: string;

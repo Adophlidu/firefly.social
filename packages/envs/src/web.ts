@@ -84,6 +84,7 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_WORLD_CUP: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_LENS_SIGNUP: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_FARCASTER_SIGNUP: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_X_WEBHOOK_RECEIVER_IDS: z.string().optional(), // comma separated client ids: id1,id2,...
     NEXT_PUBLIC_PERPS_FEATURES: z.nativeEnum(STATUS).default(STATUS.Enabled),
 
@@ -165,6 +166,7 @@ export const envs = {
         NEXT_PUBLIC_WORLD_CUP: process.env.NEXT_PUBLIC_WORLD_CUP,
         NEXT_PUBLIC_LENS_SIGNUP: process.env.NEXT_PUBLIC_LENS_SIGNUP,
         NEXT_PUBLIC_FARCASTER_SIGNUP: process.env.NEXT_PUBLIC_FARCASTER_SIGNUP,
+        NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE: process.env.NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE,
         NEXT_PUBLIC_X_WEBHOOK_RECEIVER_IDS: process.env.NEXT_PUBLIC_X_WEBHOOK_RECEIVER_IDS,
 
         // app scheme url

@@ -6,4 +6,6 @@ export const FEATURE_FLAGS = {
     // panel, and the entry points that open them.
     messages: envs.external.NEXT_PUBLIC_DM === STATUS.Enabled,
     perpetuals: envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled,
+    // Sign in or bind a Farcaster account by entering its recovery phrase.
+    farcasterRecoveryPhrase: envs.external.NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE === STATUS.Enabled,
 } as const;

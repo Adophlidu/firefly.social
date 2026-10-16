@@ -2549,6 +2549,9 @@ msgstr "🎭 已在 {0} 评论。"
 msgid "Failed to reconnect X"
 msgstr "重新连接 X 失败"
 
+msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
+msgstr "任何获得你助记词的人都可以接管你的 Farcaster 账户。请仅在 firefly.social 上输入。"
+
 msgid "Unknown"
 msgstr "未知"
 
@@ -3073,6 +3076,9 @@ msgstr "此代币合约包含不可出售条款，可能是有欺诈风险。"
 
 msgid "Change password"
 msgstr "修改密码"
+
+msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
+msgstr "请输入你的 Farcaster 账户助记词，单词之间用空格分隔。"
 
 msgid "Search Posts"
 msgstr "搜索帖子"
@@ -4007,6 +4013,9 @@ msgstr "合约所有人也许拥有修改交易费用的权力。如果交易费
 
 msgid "All Wallets"
 msgstr "所有钱包"
+
+msgid "Recovery phrase"
+msgstr "助记词"
 
 msgid "GIFs could not be loaded"
 msgstr "无法加载 GIF"
