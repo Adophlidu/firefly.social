@@ -7,6 +7,7 @@ import {
     hasVisibleText,
 } from '#/chatToolTypes.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
+import { canonicalToolName, SKILL_TOOL_NAME } from '#/skillTool.js';
 import { classifyTool } from '#/toolRowModel.js';
 
 export type ActivityKind =
@@ -154,7 +155,7 @@ export function classifyToolActivity(toolName: string): ActivityKind {
     if (toolName === 'write_file') return 'edit';
     if (toolName === 'bash') return 'run';
     if (toolName === 'todo') return 'todo';
-    if (toolName === 'load_skill') return 'skill';
+    if (canonicalToolName(toolName) === SKILL_TOOL_NAME) return 'skill';
     if (toolName === 'sandbox_preview') return 'preview';
     if (EXPLORE_TOOLS.has(toolName)) return 'explore';
     const variant = classifyTool(toolName);

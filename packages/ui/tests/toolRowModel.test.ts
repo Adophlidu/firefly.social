@@ -93,6 +93,14 @@ describe('toolRowModel', () => {
         expect(toolRowModel('load_skill', undefined, undefined, undefined).title).toBe('Load Skill');
     });
 
+    it('titles and summarizes a skill load under every name eve has used for it', () => {
+        for (const name of ['eve__skill', 'eve:load-skill']) {
+            const model = toolRowModel(name, { name: 'farcaster-and-lens' }, undefined, undefined);
+            expect(model.title).toBe('Load Skill');
+            expect(model.summary).toBe('farcaster-and-lens');
+        }
+    });
+
     it('uses a translated title for ask_question', () => {
         expect(toolRowModel('ask_question', undefined, undefined, undefined).title).toBe('Ask Question');
     });

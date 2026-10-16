@@ -64,6 +64,9 @@ describe('classifyToolActivity', () => {
         expect(classifyToolActivity('bash')).toBe('run');
         expect(classifyToolActivity('todo')).toBe('todo');
         expect(classifyToolActivity('sandbox_preview')).toBe('preview');
+        expect(classifyToolActivity('load_skill')).toBe('skill');
+        expect(classifyToolActivity('eve:load-skill')).toBe('skill');
+        expect(classifyToolActivity('eve__skill')).toBe('skill');
         expect(classifyToolActivity('firefly_wallet_list')).toBe('wallet');
     });
 });

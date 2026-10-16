@@ -164,6 +164,8 @@ minimumReleaseAgeExclude:
     - hono@4.13.13
     - vite@7.3.7
     - eve@0.71.2
+    - eve@0.80.0
+    - ai@7.0.137
     - postcss@8.5.29
     - '@radix-ui/react-arrow@1.1.16'
     - '@radix-ui/react-collection@1.1.16'

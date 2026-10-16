@@ -1,6 +1,7 @@
 import { plural, t } from '@lingui/core/macro';
 
 import { parseBashResult } from '#/parseBashResult.js';
+import { canonicalToolName, SKILL_TOOL_NAME } from '#/skillTool.js';
 
 /**
  * One-line detail for the tool-call row, derived from each tool's input/output
@@ -641,7 +642,7 @@ const SUMMARIZERS: Record<string, (input: unknown, output: unknown) => string | 
     web_fetch: summarizeWebFetch,
     web_search: summarizeWebSearch,
     todo: summarizeTodo,
-    load_skill: summarizeLoadSkill,
+    [SKILL_TOOL_NAME]: summarizeLoadSkill,
     sandbox_preview: summarizeSandboxPreview,
     search_identity: summarizeSearchIdentity,
     etherscan_request: summarizeEtherscan,
@@ -650,7 +651,7 @@ const SUMMARIZERS: Record<string, (input: unknown, output: unknown) => string | 
 };
 
 export function summarizeToolResult(toolName: string, input: unknown, output: unknown): string | null {
-    const specific = SUMMARIZERS[toolName];
+    const specific = SUMMARIZERS[canonicalToolName(toolName)];
     if (specific) return specific(input, output);
     if (toolName.startsWith('farcaster_') || toolName.startsWith('lens_') || toolName.startsWith('twitter_')) {
         return summarizeSocial(toolName, input, output);

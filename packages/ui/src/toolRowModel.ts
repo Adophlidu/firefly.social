@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
 
+import { canonicalToolName, SKILL_TOOL_NAME } from '#/skillTool.js';
 import { summarizeToolResult, toolResultHref } from '#/toolResultSummary.js';
 
 /**
@@ -19,7 +20,7 @@ export type ToolRowVariant = 'market' | 'chain' | 'trade' | 'social' | 'wallet' 
  */
 const TOOL_TITLES: Record<string, () => string> = {
     search_identity: () => t`Search Identity`,
-    load_skill: () => t`Load Skill`,
+    [SKILL_TOOL_NAME]: () => t`Load Skill`,
     ask_question: () => t`Ask Question`,
     etherscan_request: () => t`Etherscan Request`,
     okx_request: () => t`OKX Request`,
@@ -176,11 +177,12 @@ export function toolRowModel(
     output: unknown,
     errorText: string | undefined,
 ): ToolRowModel {
+    const name = canonicalToolName(toolName);
     return {
-        variant: classifyTool(toolName),
-        title: translateToolTitle(toolName, output),
-        summary: summarizeToolResult(toolName, input, output),
-        summaryHref: toolResultHref(toolName, input),
+        variant: classifyTool(name),
+        title: translateToolTitle(name, output),
+        summary: summarizeToolResult(name, input, output),
+        summaryHref: toolResultHref(name, input),
         errorSummary: errorText ? firstLine(errorText) : null,
     };
 }
