@@ -85,7 +85,7 @@ export const Comment = memo<CommentProps>(function Comment({
                         onComment();
                     }}
                 >
-                    <CommentIcon width={16} height={16} />
+                    <CommentIcon width={20} height={20} />
                 </motion.button>
             </Tooltip>
             {!hiddenCount && count ? <span className="text-xs font-medium text-main">{nFormatter(count)}</span> : null}

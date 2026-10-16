@@ -28,7 +28,7 @@ interface Particle {
 }
 
 export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
-    size = 16,
+    size = 20,
     isLiked,
     tooltip = true,
     disabled = false,

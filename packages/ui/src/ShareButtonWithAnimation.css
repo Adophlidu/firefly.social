@@ -1,34 +1,76 @@
-@keyframes airplane-r2-animation-keyframes {
-    0% {
-        transform: translate3d(-10.4px, 14.7px, 0px);
-        animation-timing-function: linear;
-    }
-    63.1579% {
-        transform: translate3d(-10.4px, 14.7px, 0px);
-        animation-timing-function: linear;
-    }
+/*
+ * The plane pulls back, takes off up and to the right through the edge of the hover
+ * circle, glides back in from the left and settles, then rests before the next loop.
+ */
+@keyframes share-plane-flight {
+    0%,
     100% {
-        transform: translate3d(0px, 0px, 0px);
-        animation-timing-function: linear;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    12% {
+        transform: translate(-2px, 1px) rotate(6deg) scale(0.9);
+    }
+    32% {
+        transform: translate(24px, -8px) rotate(-14deg) scale(1);
+    }
+    32.01% {
+        transform: translate(-24px, 6px) rotate(-8deg) scale(1);
+    }
+    54% {
+        transform: translate(1.5px, 0) rotate(0deg) scale(1);
+    }
+    62% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
     }
 }
-.airplane-r2-animation {
-    animation: airplane-r2-animation-keyframes 1.9s linear 0s infinite normal forwards running;
-}
-@keyframes airplane-r1-animation-keyframes {
-    0% {
-        transform: translate3d(0px, 0px, 0px);
-        animation-timing-function: linear;
+
+/* Two pixel dashes streak off the tail as the plane takes off. */
+@keyframes share-plane-trail {
+    0%,
+    12% {
+        transform: translateX(1px) scaleX(0);
+        opacity: 0;
     }
-    63.1684% {
-        transform: translate3d(0px, 0px, 0px);
-        animation-timing-function: linear;
+    20% {
+        transform: translateX(5px) scaleX(1);
+        opacity: 1;
     }
+    30%,
     100% {
-        transform: translate3d(10.6px, -12.2px, 0px);
-        animation-timing-function: linear;
+        transform: translateX(8px) scaleX(0.3);
+        opacity: 0;
     }
 }
-.airplane-r1-animation {
-    animation: airplane-r1-animation-keyframes 1.9s linear 0s infinite normal forwards running;
+
+.share-plane-flight {
+    transform-origin: 50% 50%;
+    animation: share-plane-flight 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.share-plane-trail {
+    position: absolute;
+    left: 2px;
+    height: 1.75px;
+    width: 5px;
+    background: #8e96ff;
+    transform-origin: 100% 50%;
+    opacity: 0;
+    animation: share-plane-trail 1.6s ease-out infinite;
+}
+
+.share-plane-trail-1 {
+    top: 9.5px;
+}
+
+.share-plane-trail-2 {
+    top: 16.5px;
+    left: 3px;
+    width: 3.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .share-plane-flight,
+    .share-plane-trail {
+        animation: none;
+    }
 }

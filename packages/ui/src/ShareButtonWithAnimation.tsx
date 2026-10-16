@@ -1,35 +1,29 @@
 import '#/ShareButtonWithAnimation.css';
 
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
-import { createContext, memo, use, useRef } from 'react';
+import { createContext, memo, use } from 'react';
 
 export const ShareButtonWithAnimationContext = createContext(false);
 export const ShareButtonWithAnimation = memo(function ShareButtonWithAnimation() {
-    const ref = useRef<HTMLElement>(null);
-    const hover = use(ShareButtonWithAnimationContext);
-    const animate = hover;
+    const animate = use(ShareButtonWithAnimationContext);
     return (
-        <span ref={ref} className={animate ? 'size-6' : 'size-6 pt-0.5'}>
-            {animate ? (
-                <span className="absolute -ml-4 -mt-0.5 size-6" style={{ clipPath: 'circle(40% at 50% 50%)' }}>
-                    <SendIcon
-                        variant="filled"
-                        color="#8e96ff"
-                        width={27}
-                        height={27}
-                        className="airplane-r1-animation"
-                    />
-                    <SendIcon
-                        variant="filled"
-                        color="#8e96ff"
-                        width={27}
-                        height={27}
-                        className="airplane-r2-animation absolute top-0"
-                    />
-                </span>
-            ) : (
-                <SendIcon width={20} height={20} />
-            )}
+        <span className="relative inline-flex size-5 items-center justify-center">
+            {/* Clipped to the 28px hover circle so the plane leaves and re-enters through its edge. */}
+            <span className="absolute -inset-1 flex items-center justify-center overflow-hidden rounded-full">
+                {animate ? (
+                    <>
+                        <span className="share-plane-trail share-plane-trail-1" />
+                        <span className="share-plane-trail share-plane-trail-2" />
+                    </>
+                ) : null}
+                <SendIcon
+                    variant={animate ? 'filled' : 'outline'}
+                    color={animate ? '#8e96ff' : undefined}
+                    width={20}
+                    height={20}
+                    className={animate ? 'share-plane-flight' : undefined}
+                />
+            </span>
         </span>
     );
 });

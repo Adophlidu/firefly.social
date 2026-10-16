@@ -137,11 +137,11 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                     >
                         <span className="inline-flex size-7 items-center justify-center rounded-full hover:bg-secondarySuccess/[.20]">
                             {mirrorLoading ? (
-                                <LoadingIcon className="text-second" size={16} />
+                                <LoadingIcon className="text-second" size={20} />
                             ) : (
                                 <RepostIcon
-                                    width={16}
-                                    height={16}
+                                    width={20}
+                                    height={20}
                                     className={hasMirrored || hasQuoted ? 'text-secondarySuccess' : ''}
                                 />
                             )}
@@ -291,7 +291,7 @@ export const Mirror = memo<MirrorProps>(function Mirror({ shares = 0, source, di
                         enqueueWarningMessage(<Trans>Reposts are restricted for this post.</Trans>);
                     }}
                 >
-                    <RepostIcon width={16} height={16} />
+                    <RepostIcon width={20} height={20} />
                 </button>
             </Tooltip>
         );

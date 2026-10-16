@@ -69,7 +69,7 @@ export const Collect = memo<CollectProps>(function Collect({
                         }
                     }}
                 >
-                    <LayersIcon width={17} height={16} className={collected ? 'text-collected' : ''} />
+                    <LayersIcon width={20} height={20} className={collected ? 'text-collected' : ''} />
                 </motion.button>
             </Tooltip>
             {!hiddenCount && count ? (
