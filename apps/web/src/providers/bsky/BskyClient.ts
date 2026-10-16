@@ -260,6 +260,7 @@ export class BskyClient {
                     ComAtprotoServerCreateSession.InputSchema,
                     ComAtprotoServerCreateSession.OutputSchema
                 >(BskyMethod.ServerCreateSession),
+                deleteSession: this.procedure<undefined, undefined>(BskyMethod.ServerDeleteSession),
                 refreshSession: this.procedure<
                     ComAtprotoServerRefreshSession.InputSchema,
                     ComAtprotoServerRefreshSession.OutputSchema

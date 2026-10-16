@@ -78,6 +78,7 @@ import type { Profile } from '#/providers/types/SocialMedia.js';
 import { ensureSessionIsValid } from '#/services/ensureSessionIsValid.js';
 import { downloadAccounts } from '#/services/metrics.js';
 import { restoreFireflySession } from '#/services/restoreFireflySession.js';
+import { revokeRemoteSession } from '#/services/revokeRemoteSession.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -1108,6 +1109,7 @@ async function removeAccount(account: Account, signal?: AbortSignal) {
     } else {
         state.removeAccount(account);
     }
+    revokeRemoteSession(account);
 
     // Stop rendering/querying private feeds immediately, but retain the Firefly
     // Bearer until the remote account metadata and metrics cleanup has finished.
@@ -1173,6 +1175,7 @@ export async function removeAccountsByProfiles(profiles: Profile[], signal?: Abo
         } else {
             state.removeAccount(account);
         }
+        revokeRemoteSession(account);
 
         await runInSafeAsync(async () => {
             const isNextAuthAccount = NEXT_AUTH_SOURCES.some((source) => account.profile.profileSource === source);

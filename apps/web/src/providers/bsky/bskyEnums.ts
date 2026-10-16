@@ -83,6 +83,7 @@ export enum BskyMethod {
     RepoPutRecord = 'com.atproto.repo.putRecord',
     RepoUploadBlob = 'com.atproto.repo.uploadBlob',
     ServerCreateSession = 'com.atproto.server.createSession',
+    ServerDeleteSession = 'com.atproto.server.deleteSession',
     ServerDescribeServer = 'com.atproto.server.describeServer',
     ServerGetServiceAuth = 'com.atproto.server.getServiceAuth',
     ServerGetSession = 'com.atproto.server.getSession',
