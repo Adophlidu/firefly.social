@@ -1,43 +1,44 @@
 /*
- * The plane pulls back, takes off up and to the right through the edge of the hover
- * circle, glides back in from the left and settles, then rests before the next loop.
+ * The plane turns to 45° while pulling back, takes off up and to the right through
+ * the edge of the hover circle, glides back in along the same diagonal, levels out
+ * and settles, then rests before the next loop.
  */
 @keyframes share-plane-flight {
     0%,
     100% {
         transform: translate(0, 0) rotate(0deg) scale(1);
     }
-    12% {
-        transform: translate(-2px, 1px) rotate(6deg) scale(0.9);
+    14% {
+        transform: translate(-1.5px, 1.5px) rotate(-45deg) scale(0.9);
     }
-    32% {
-        transform: translate(24px, -8px) rotate(-14deg) scale(1);
+    34% {
+        transform: translate(20px, -20px) rotate(-45deg) scale(1);
     }
-    32.01% {
-        transform: translate(-24px, 6px) rotate(-8deg) scale(1);
+    34.01% {
+        transform: translate(-20px, 20px) rotate(-45deg) scale(1);
     }
     54% {
-        transform: translate(1.5px, 0) rotate(0deg) scale(1);
+        transform: translate(0.5px, -0.5px) rotate(-20deg) scale(1);
     }
-    62% {
+    64% {
         transform: translate(0, 0) rotate(0deg) scale(1);
     }
 }
 
-/* Two pixel dashes streak off the tail as the plane takes off. */
+/* Two pixel dashes streak off the tail along the 45° flight path. */
 @keyframes share-plane-trail {
     0%,
-    12% {
-        transform: translateX(1px) scaleX(0);
+    16% {
+        transform: rotate(-45deg) translateX(0);
         opacity: 0;
     }
-    20% {
-        transform: translateX(5px) scaleX(1);
+    23% {
+        transform: rotate(-45deg) translateX(6px);
         opacity: 1;
     }
     30%,
     100% {
-        transform: translateX(8px) scaleX(0.3);
+        transform: rotate(-45deg) translateX(14px);
         opacity: 0;
     }
 }
@@ -47,25 +48,27 @@
     animation: share-plane-flight 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
 
+/* Each dash rotates about the centre of the 28px hover circle, so they sit behind the turned tail. */
 .share-plane-trail {
     position: absolute;
-    left: 2px;
     height: 1.75px;
-    width: 5px;
     background: #8e96ff;
-    transform-origin: 100% 50%;
     opacity: 0;
     animation: share-plane-trail 1.6s ease-out infinite;
 }
 
 .share-plane-trail-1 {
-    top: 9.5px;
+    top: 10.5px;
+    left: 3px;
+    width: 5px;
+    transform-origin: 11px 3.5px;
 }
 
 .share-plane-trail-2 {
-    top: 16.5px;
-    left: 3px;
+    top: 15.75px;
+    left: 4px;
     width: 3.5px;
+    transform-origin: 10px -1.75px;
 }
 
 @media (prefers-reduced-motion: reduce) {
