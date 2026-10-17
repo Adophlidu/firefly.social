@@ -21,7 +21,7 @@ export const ShareButtonWithAnimation = memo(function ShareButtonWithAnimation()
                     color={animate ? '#8e96ff' : undefined}
                     width={20}
                     height={20}
-                    className={animate ? 'share-plane-flight' : undefined}
+                    className={animate ? 'share-plane-flight' : '-rotate-45'}
                 />
             </span>
         </span>
