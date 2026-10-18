@@ -5,7 +5,7 @@ import type { NetworkType } from '@dimensiondev/enums';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
@@ -61,7 +61,7 @@ export const ChainFilterSection = memo(function ChainFilterSection({
                 )}
 
                 {!disableChainChange ? (
-                    <ChevronDownIcon className={classNames('ml-auto size-4', expanded ? 'rotate-180' : '')} />
+                    <ChevronDownIcon className={cn('ml-auto size-4', expanded ? 'rotate-180' : '')} />
                 ) : null}
             </div>
             {expanded ? (

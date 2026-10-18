@@ -6,7 +6,7 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, type PropsWithChildren } from 'react';
@@ -27,7 +27,7 @@ function ExcludeReplyUserListItem({
 }) {
     return (
         <ClickableArea
-            className={classNames('flex w-full cursor-pointer items-center py-1 text-sm leading-5', {
+            className={cn('flex w-full cursor-pointer items-center py-1 text-sm leading-5', {
                 'cursor-not-allowed': disabled,
             })}
             disabled={disabled}
@@ -41,7 +41,7 @@ function ExcludeReplyUserListItem({
             <span className="ml-1 mr-auto min-w-0 truncate text-second">@{profile.handle}</span>
             <CircleCheckboxIcon
                 checked={checked}
-                className={classNames('ml-1 shrink-0', {
+                className={cn('ml-1 shrink-0', {
                     'opacity-40': disabled,
                 })}
             />

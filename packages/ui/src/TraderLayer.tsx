@@ -1,7 +1,7 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { sortBy } from 'lodash-es';
 import { createContext, type CSSProperties, useContext, useLayoutEffect, useMemo, useRef } from 'react';
 
@@ -122,7 +122,7 @@ export function TraderLayer(props: TraderLayerChartProps) {
                 return (
                     <g
                         key={offset}
-                        className={classNames(
+                        className={cn(
                             'cursor-pointer transition-all duration-300 ease-in-out hover:scale-[1.4]',
                             pinned ? 'scale-[1.4]' : null,
                         )}

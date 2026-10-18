@@ -4,7 +4,7 @@ import { TokenPlatformType } from '@dimensiondev/enums';
 import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
 import { isNumber } from 'lodash-es';
@@ -49,7 +49,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
     return (
         <div
             {...rest}
-            className={classNames(
+            className={cn(
                 'flex cursor-default flex-col gap-2 rounded-2xl border border-line bg-primaryBottom px-3 py-[7px]',
                 rest.className,
             )}
@@ -68,7 +68,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                     return (
                         <span
                             key={tab.platformType}
-                            className={classNames(
+                            className={cn(
                                 'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
                                 platform === tab.platformType
                                     ? 'bg-highlight text-white'

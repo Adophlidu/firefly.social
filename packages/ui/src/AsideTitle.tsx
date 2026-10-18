@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
 export interface AsideTitleProps extends HTMLProps<HTMLHeadingElement> {
@@ -8,7 +8,7 @@ export interface AsideTitleProps extends HTMLProps<HTMLHeadingElement> {
 
 export const AsideTitle = memo(function AsideTitle({ className, ...props }: AsideTitleProps) {
     return (
-        <div className={classNames('flex items-center justify-between px-3 pb-4', className)}>
+        <div className={cn('flex items-center justify-between px-3 pb-4', className)}>
             <h2 className="text-xl font-bold leading-none">{props.caption}</h2>
             {props.more}
         </div>

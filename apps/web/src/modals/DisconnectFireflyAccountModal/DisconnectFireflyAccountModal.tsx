@@ -7,7 +7,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
@@ -118,7 +118,7 @@ export function DisconnectFireflyAccountModal({ ref }: Props) {
                         </menu>
                     </div>
                     <ClickableButton
-                        className={classNames(
+                        className={cn(
                             'mx-6 flex h-10 min-h-10 flex-1 items-center justify-center rounded-full bg-commonDanger py-2 font-bold text-white',
                         )}
                         disabled={loading}

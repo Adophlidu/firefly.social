@@ -1383,6 +1383,7 @@ Packages with Single Version
  cli-table@0.3.11
  client-only@0.0.1
  clone@1.0.4
+ cn@0.4.0
  code-block-writer@13.0.3
  collapse-white-space@2.1.0
  color-convert@2.0.1
@@ -2059,7 +2060,6 @@ Packages with Single Version
  synckit@0.11.13
  tabbable@6.4.0
  table@6.9.0
- tailwind-merge@3.6.0
  tailwindcss-animate@1.0.7
 *tailwindcss-safe-area@0.6.0
  tapable@2.3.3

@@ -3,7 +3,7 @@ import { FireflyPlatform, Source } from '@dimensiondev/enums';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import type { Profile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { resolveSourceFromFireflyPlatform } from '@dimensiondev/web3/resolvers/resolveSourceFromFireflyPlatform';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
@@ -92,7 +92,7 @@ export const SearchableProfileItem = memo<CrossProfileItemProps>(function Search
 
     return (
         <Link
-            className={classNames('flex items-center gap-x-2 border-b border-line p-3 hover:bg-bg', className)}
+            className={cn('flex items-center gap-x-2 border-b border-line p-3 hover:bg-bg', className)}
             href={getProfileUrlWithAccount(profile, related, source)}
             onClick={onClick}
             prefetch={false}

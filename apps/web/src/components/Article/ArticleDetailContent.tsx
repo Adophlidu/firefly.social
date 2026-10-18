@@ -6,7 +6,7 @@ import '#/styles/matters.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { useCallback } from 'react';
@@ -96,7 +96,7 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
                     <CollapsedContent className="mt-2" authorMuted isQuote={false} />
                 ) : article.platform !== ArticlePlatform.Mirror && htmlContent ? (
                     <div
-                        className={classNames({
+                        className={cn({
                             'limo-article': article.platform === ArticlePlatform.Limo,
                             'paragraph-article': article.platform === ArticlePlatform.Paragraph,
                             'matters-article': article.platform === ArticlePlatform.Matters,
@@ -104,7 +104,7 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
                     >
                         {/*  The content returned by limo, paragraph, and matters is html. */}
                         <SanitizerDiv
-                            className={classNames('markdown-body comment-enabled', {
+                            className={cn('markdown-body comment-enabled', {
                                 dark: isDarkMode,
                             })}
                             dangerouslySetInnerHTML={{

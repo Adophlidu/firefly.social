@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { computeSize } from '@dimensiondev/utils/computeSize';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { useQuery } from '@tanstack/react-query';
@@ -92,7 +92,7 @@ export const SingleImage = memo<SingleImageProps>(function SingleImage({
                         props.onError?.(event);
                         resource.onError();
                     }}
-                    className={classNames('size-full', props.className)}
+                    className={cn('size-full', props.className)}
                     alt={props.alt || ''}
                 />
             </div>

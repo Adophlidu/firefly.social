@@ -1,6 +1,6 @@
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 export interface SnapshotChoiceProps {
@@ -18,7 +18,7 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
 }) {
     return (
         <ClickableArea
-            className={classNames(
+            className={cn(
                 'bg-primaryBottom flex w-full cursor-pointer items-center justify-between rounded-[10px] border px-5 py-2.5',
                 {
                     'hover:border-lightHighlight hover:text-lightHighlight': !disabled,

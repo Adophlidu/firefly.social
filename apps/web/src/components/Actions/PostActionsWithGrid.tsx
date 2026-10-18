@@ -3,7 +3,7 @@
 import { ENABLED_BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import { PostType, Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
 import { type HTMLProps, memo } from 'react';
 
@@ -75,7 +75,7 @@ export const PostActionsWithGrid = memo<PostActionsWithGridProps>(function PostA
 
     return (
         <ClickableArea
-            className={classNames(
+            className={cn(
                 'mt-2 flex items-center justify-between text-second',
                 {
                     'pl-[52px]': !disablePadding,

@@ -1,7 +1,7 @@
 'use client';
 
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useRef } from 'react';
 
@@ -28,7 +28,7 @@ export const SearchInput = memo(function SearchInput({
                 spellCheck="false"
                 ref={inputRef}
                 {...rest}
-                className={classNames(
+                className={cn(
                     'placeholder:text-secondary dark:text-input w-full border-0 bg-transparent py-2 focus:border-0 focus:outline-0 focus:ring-0 sm:text-sm sm:leading-6',
                     rest.className,
                 )}

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ComponentType, memo, type MouseEvent, type ReactNode, type Ref } from 'react';
 
 export interface MentionLinkLinkProps {
@@ -33,7 +33,7 @@ export const MentionLink = memo<MentionLinkProps>(function MentionLink({
     return (
         <LinkComponent
             ref={ref}
-            className={classNames('text-highlight', className)}
+            className={cn('text-highlight', className)}
             href={href}
             onClick={(event) => event.stopPropagation()}
         >

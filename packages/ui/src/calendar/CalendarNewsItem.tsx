@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ComponentType, memo } from 'react';
 
 import type { CalendarItemLinkProps, ParsedEvent } from '#/calendar/calendarTypes.js';
@@ -22,7 +22,7 @@ export const CalendarNewsItem = memo(function CalendarNewsItem({
 }: CalendarNewsItemProps) {
     return (
         <LinkComponent
-            className={classNames(
+            className={cn(
                 'border-line flex cursor-pointer flex-col gap-2 border-b p-2 outline-none last:border-none hover:no-underline',
                 className,
             )}

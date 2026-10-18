@@ -12,7 +12,7 @@
     "proseWrap": "preserve",
     "endOfLine": "auto",
     "plugins": ["prettier-plugin-tailwindcss"],
-    "tailwindFunctions": ["classNames"],
+    "tailwindFunctions": ["cn"],
     "overrides": [
         {
             "files": "*.md",

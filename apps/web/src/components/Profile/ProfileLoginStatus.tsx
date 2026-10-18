@@ -2,7 +2,7 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 
@@ -20,7 +20,7 @@ interface ProfileLoginStatusProps extends HTMLProps<HTMLDivElement> {
 }
 
 function getButtonClassName(...rest: string[]) {
-    return classNames('h-8 rounded-lg px-5 text-medium font-bold leading-[30px]', ...rest);
+    return cn('h-8 rounded-lg px-5 text-medium font-bold leading-[30px]', ...rest);
 }
 
 export function ProfileLoginStatus({ profile, className = '' }: ProfileLoginStatusProps) {

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { MessageText } from '#/components/DirectMessages/MessageText.js';
@@ -15,7 +15,7 @@ export const MessageCaption = memo(function MessageCaption({ content, variant }:
 
     return (
         <p
-            className={classNames(
+            className={cn(
                 'max-w-full whitespace-pre-wrap break-words text-sm leading-5 text-main [overflow-wrap:anywhere]',
                 {
                     'px-3 py-2': variant === 'attached',

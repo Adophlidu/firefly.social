@@ -1,7 +1,7 @@
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useLocation, useRouter, useRouterState } from '@tanstack/react-router';
 
@@ -37,7 +37,7 @@ export function RootView() {
                 <span className="flex size-full items-center justify-center text-lg font-bold text-main">{title}</span>
             </h3>
             <div
-                className={classNames(
+                className={cn(
                     'no-scrollbar relative min-h-0 flex-1 overflow-y-auto pt-0 max-md:pt-2',
                     isAllWallets ? 'p-3' : 'p-6',
                 )}

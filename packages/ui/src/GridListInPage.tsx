@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
@@ -95,7 +95,7 @@ export function GridListInPage<T = unknown, C = unknown>({
                 {...VirtualGridListProps}
                 context={Context as C}
                 components={(VirtualGridListProps?.components ?? EMPTY_OBJECT) as GridComponents<C>}
-                className={classNames('max-md:no-scrollbar', VirtualGridListProps?.className)}
+                className={cn('max-md:no-scrollbar', VirtualGridListProps?.className)}
             />
             {hiddenFooter ? null : <VirtualListFooter context={Context} />}
         </div>

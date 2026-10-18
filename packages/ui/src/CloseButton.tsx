@@ -2,7 +2,7 @@
 
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
@@ -17,7 +17,7 @@ export const CloseButton = memo(function CloseButton({ size = 24, tooltip, IconP
         <IconButton size={size} tooltip={tooltip ?? <Trans>Close</Trans>} aria-label={t`Close`} {...rest}>
             <CloseIcon
                 {...IconProps}
-                className={classNames(
+                className={cn(
                     'text-main',
                     {
                         'cursor-pointer': !rest.disabled,

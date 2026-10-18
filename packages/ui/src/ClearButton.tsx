@@ -2,7 +2,7 @@
 
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
@@ -18,7 +18,7 @@ export const ClearButton = memo(function ClearButton({ size = 24, tooltip, IconP
             <CloseCircleIcon
                 variant="filled"
                 {...IconProps}
-                className={classNames(
+                className={cn(
                     'text-main',
                     {
                         'cursor-pointer': !rest.disabled,

@@ -5,7 +5,7 @@ import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -93,7 +93,7 @@ export function RelayServiceSignIn() {
     return (
         <div className="relative flex flex-col items-center justify-center gap-2 py-2">
             <ClickableArea
-                className={classNames('overflow-hidden rounded-2xl bg-white', {
+                className={cn('overflow-hidden rounded-2xl bg-white', {
                     'cursor-pointer': !isLoading,
                 })}
                 disabled={isLoading}

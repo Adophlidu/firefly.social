@@ -11,7 +11,7 @@ import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
 import { TableIcon } from '@dimensiondev/icons/TableIcon';
 import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -93,7 +93,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'border-line bg-lightBg relative w-full max-w-xs overflow-hidden rounded-2xl border transition-[border-color] duration-200',
                 expired ? 'opacity-70' : 'hover:border-main',
                 className,
@@ -122,7 +122,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                             disabled={busy || downloading}
                             aria-busy={downloading}
                             aria-label={downloadLabel}
-                            className={classNames(
+                            className={cn(
                                 'hover:bg-bg focus-visible:ring-main text-second relative z-10 flex size-8 shrink-0 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2',
                                 busy || downloading ? 'cursor-wait' : 'cursor-pointer',
                             )}
@@ -139,7 +139,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                     disabled={busy || downloading}
                     aria-busy={busy}
                     aria-label={viewLabel}
-                    className={classNames(
+                    className={cn(
                         'focus-visible:ring-main rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset',
                         showDownload ? 'absolute inset-y-0 left-0 right-11' : 'absolute inset-0',
                         busy || downloading ? 'cursor-wait' : 'cursor-pointer',

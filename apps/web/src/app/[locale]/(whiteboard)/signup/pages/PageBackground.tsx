@@ -10,7 +10,7 @@ import SmallLogo from '@dimensiondev/assets/logo-small.svg';
 import SignupBg from '@dimensiondev/assets/signup-bg.svg';
 import TwitterLogo from '@dimensiondev/assets/x-logo.svg';
 import { SignupStep, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { PropsWithChildren } from 'react';
 
@@ -83,7 +83,7 @@ export function PageBackground({ step, children }: PageBackgroundProps) {
 
     return (
         <div
-            className={classNames('no-scrollbar light relative h-screen w-screen overflow-hidden', bgClassNames[step])}
+            className={cn('no-scrollbar light relative h-screen w-screen overflow-hidden', bgClassNames[step])}
             style={bgStyles[step]}
         >
             {step !== SignupStep.Welcome ? <SmallLogo className="absolute left-[2.26%] top-[1.85%]" /> : null}

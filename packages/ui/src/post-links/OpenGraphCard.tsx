@@ -1,5 +1,5 @@
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isSelfReference } from '@dimensiondev/utils/isLinkMatchingHost';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { OpenGraph } from '@dimensiondev/workers-oembed';
@@ -58,7 +58,7 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({
                 url={og.url}
                 title={og.title || og.site}
                 description={og.description}
-                className={classNames('mt-2', className)}
+                className={cn('mt-2', className)}
                 LinkComponent={LinkComponent}
             />
         );
@@ -67,7 +67,7 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({
     const isMinimized = minimized === true && og.isLarge;
 
     return (
-        <article className={classNames('mt-4 max-w-full text-sm', className)}>
+        <article className={cn('mt-4 max-w-full text-sm', className)}>
             <LinkComponent
                 onClick={(event) => event.stopPropagation()}
                 href={og.url}

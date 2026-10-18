@@ -1,7 +1,7 @@
 import EvmDashIcon from '@dimensiondev/assets/evm-dash.svg';
 import { NetworkType } from '@dimensiondev/enums';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { memo } from 'react';
@@ -22,7 +22,7 @@ export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvat
     return (
         <div className="relative size-9">
             <div
-                className={classNames(
+                className={cn(
                     'flex size-full items-center justify-center rounded-full',
                     !ensAvatar ? 'bg-[#5E69FF] text-white' : '',
                 )}
@@ -44,7 +44,7 @@ export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvat
                 )}
             </div>
             <div
-                className={classNames(
+                className={cn(
                     'absolute -right-1 bottom-0 z-1 size-4 rounded-full border border-white',
                     isEvm ? 'bg-[#312B37]' : '',
                 )}

@@ -12,7 +12,7 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { multipliedBy, rightShift } from '@dimensiondev/web3/numbers';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
@@ -343,7 +343,7 @@ export default memo(function ConfirmView() {
                                 ) : (
                                     <div className="flex justify-center gap-3">
                                         <ChevronCircleLeftIcon
-                                            className={classNames('size-6', {
+                                            className={cn('size-6', {
                                                 'cursor-not-allowed text-third': themeIndex === 0,
                                                 'cursor-pointer text-second': themeIndex !== 0,
                                             })}
@@ -353,7 +353,7 @@ export default memo(function ConfirmView() {
                                             }}
                                         />
                                         <ChevronCircleRightIcon
-                                            className={classNames('size-6', {
+                                            className={cn('size-6', {
                                                 'cursor-not-allowed text-third': themeIndex === themes.length - 1,
                                                 'cursor-pointer text-second': themeIndex !== themes.length - 1,
                                             })}

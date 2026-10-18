@@ -1,7 +1,7 @@
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
@@ -25,7 +25,7 @@ export const TransferExploreButtons = memo(function TransferExploreButtons({ acc
     }, [explorePath]);
 
     return (
-        <div className={classNames('grid w-full grid-cols-2 gap-3', className)}>
+        <div className={cn('grid w-full grid-cols-2 gap-3', className)}>
             <button
                 type="button"
                 className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#14171A] text-[#EAEDF0] duration-100 active:scale-[0.98] dark:bg-main dark:text-primaryBottom"

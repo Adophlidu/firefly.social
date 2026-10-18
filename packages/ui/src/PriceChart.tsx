@@ -2,7 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { type CSSProperties, type HTMLAttributes, memo, type Ref, useMemo, useState } from 'react';
 import { Customized } from 'recharts';
@@ -24,7 +24,7 @@ function TradeTooltip({ x: _x, y: _y, trade, className, ...rest }: TradeTooltipP
     const value = removeTrailingZeros(trade.uiAmount || trade.amount);
     return (
         <div
-            className={classNames(
+            className={cn(
                 'h-[18px] rounded-[12px] px-2 font-mono text-sm font-bold leading-[18px] text-white',
                 className,
             )}
@@ -106,7 +106,7 @@ export const PriceChart = memo(function PriceChart({
         : undefined;
 
     return (
-        <div {...props} className={classNames('relative overflow-visible', className)}>
+        <div {...props} className={cn('relative overflow-visible', className)}>
             <TraderLayerContext value={traderLayerValue}>
                 <SimplePriceChart
                     records={records}

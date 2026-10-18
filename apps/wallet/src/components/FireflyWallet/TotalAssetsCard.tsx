@@ -1,5 +1,5 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -60,7 +60,7 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                             </MaskedValue>
                             {totalAssets ? (
                                 <MaskedValue
-                                    className={classNames(
+                                    className={cn(
                                         'mt-2 whitespace-nowrap font-mono text-sm font-medium leading-5',
                                         Number(totalAssets.pnl_24h) >= 0
                                             ? 'text-ui-v2-text-success'

@@ -2,7 +2,7 @@ import EthLinearIcon from '@dimensiondev/assets/eth-linear.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
@@ -43,7 +43,7 @@ const WalletRow = memo(function WalletRow({
                 </span>
             )}
             <div
-                className={classNames('min-w-0 flex-1 truncate text-sm font-medium leading-5 text-ui-v2-text-primary', {
+                className={cn('min-w-0 flex-1 truncate text-sm font-medium leading-5 text-ui-v2-text-primary', {
                     'font-mono': isAddress,
                 })}
             >
@@ -127,7 +127,7 @@ function ConnectingWalletsPage() {
                 <div className="sticky bottom-0 w-full bg-ui-v2-surface-background px-4 pb-6 pt-2">
                     <button
                         type="button"
-                        className={classNames(
+                        className={cn(
                             'flex h-[52px] w-full items-center justify-center gap-2 rounded-full',
                             'bg-ui-v2-action-neutral text-base font-medium text-ui-v2-text-on-primary',
                             'duration-100 active:scale-[0.98]',

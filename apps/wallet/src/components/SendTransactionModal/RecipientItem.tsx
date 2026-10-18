@@ -1,7 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import type { HTMLProps, ReactNode } from 'react';
@@ -61,7 +61,7 @@ export function RecipientItem({
     ...props
 }: RecipientItemProps) {
     return (
-        <div className={classNames('flex w-full flex-row text-left', className)} {...props}>
+        <div className={cn('flex w-full flex-row text-left', className)} {...props}>
             <div className="relative mr-2.5 size-10">
                 {(!forceAddress || ens) && avatar ? (
                     <Image src={avatar} alt={address} width={40} height={40} className="size-10 rounded-full" />
@@ -100,7 +100,7 @@ export function RecipientItem({
                         </>
                     ) : (
                         <div
-                            className={classNames(
+                            className={cn(
                                 'w-full break-all pr-3 text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary',
                                 tags?.length ? 'truncate' : 'line-clamp-2 whitespace-pre-wrap',
                             )}

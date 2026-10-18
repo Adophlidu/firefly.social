@@ -56,7 +56,7 @@ export const SuggestProfileList = memo<SuggestProfileListProps>(function Suggest
                 <div>
                     {profiles.map(({ profile, related }) => (
                         <SearchableProfileItem
-                            className="!border-0 !py-2"
+                            className="border-0 !py-2"
                             profile={profile}
                             related={related}
                             key={toFireflyPlatformId(profile)}

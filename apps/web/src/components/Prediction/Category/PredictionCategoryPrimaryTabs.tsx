@@ -2,7 +2,7 @@
 
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, useMemo } from 'react';
 
@@ -33,7 +33,7 @@ function PrimaryTab({ item, isActive }: { item: PolymarketEventSlugListData; isA
             href={buildPredictionCategoryHrefForPrimary(item)}
             onClick={() => capturePolymarketHomeCategoryClick(item.slug, item.label, 1)}
             {...{ [PREDICTION_CATEGORY_SCROLL_KEY_ATTR]: item.slug }}
-            className={classNames(
+            className={cn(
                 'flex h-12 shrink-0 items-center border-b-4 text-base font-bold transition-colors',
                 isActive ? 'border-highlight text-highlight' : 'border-transparent text-third hover:text-main',
             )}
@@ -60,7 +60,7 @@ export const PredictionCategoryPrimaryTabs = memo<Props>(function PredictionCate
                     href={buildPredictionCategoryHrefForPrimary({ slug: BOOKMARK_SLUG } as PolymarketEventSlugListData)}
                     aria-label={t`Bookmarks`}
                     {...{ [PREDICTION_CATEGORY_SCROLL_KEY_ATTR]: BOOKMARK_SLUG }}
-                    className={classNames(
+                    className={cn(
                         'flex h-12 shrink-0 items-center transition-colors',
                         isBookmarkActive ? 'text-warn' : 'text-third hover:text-main',
                     )}

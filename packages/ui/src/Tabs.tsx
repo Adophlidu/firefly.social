@@ -3,7 +3,7 @@
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import {
     createContext,
     type HTMLProps,
@@ -165,7 +165,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
             <div className="relative">
                 <button
                     type="button"
-                    className={classNames(
+                    className={cn(
                         'hover:text-highlight absolute left-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100',
                         hiddenLeft ? 'pointer-events-none opacity-0' : '',
                     )}
@@ -179,7 +179,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                 </button>
                 <button
                     type="button"
-                    className={classNames(
+                    className={cn(
                         'hover:text-highlight absolute right-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100',
                         hiddenRight ? 'pointer-events-none opacity-0' : '',
                     )}
@@ -192,7 +192,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     </span>
                 </button>
                 <nav
-                    className={classNames('no-scrollbar flex overflow-x-auto', variantClassName, props.className)}
+                    className={cn('no-scrollbar flex overflow-x-auto', variantClassName, props.className)}
                     aria-label="Tabs"
                     ref={navRef}
                     onScroll={(event) => throttledUpdateArrows(event.currentTarget)}
@@ -222,23 +222,23 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
     )[variant];
     const variantClassName = (
         {
-            default: classNames(
+            default: cn(
                 'hover:text-main h-[43px] border-b-2 px-4 text-center font-bold leading-[43px] hover:cursor-pointer md:h-[60px] md:py-[18px] md:leading-6',
                 currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
             ),
-            second: classNames(
+            second: cn(
                 'hover:text-main border-b-2 text-center font-bold hover:cursor-pointer sm:p-4 sm:pb-3 sm:leading-5',
                 currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
             ),
-            solid: classNames(
+            solid: cn(
                 'hover:text-highlight h-8 rounded-[4px] px-[12px] py-[6px] transition-colors',
                 currentTab === value ? 'bg-bg text-highlight' : 'text-second cursor-pointer',
             ),
-            subtle: classNames(
+            subtle: cn(
                 'text-main h-8 rounded-full border px-4 leading-8 duration-100',
                 currentTab === value ? 'border-secondaryLine bg-bg' : 'text-third border-transparent',
             ),
-            main: classNames(
+            main: cn(
                 'hover:text-highlight h-12 cursor-pointer border-b-4 text-base font-bold !leading-[48px] duration-100',
                 currentTab === value ? 'border-highlight text-highlight' : 'text-third border-transparent',
             ),
@@ -247,7 +247,7 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
 
     return (
         <li
-            className={classNames(
+            className={cn(
                 'flex list-none justify-center lg:flex-initial lg:justify-start',
                 {
                     'opacity-40': !!disabled,
@@ -258,7 +258,7 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
             {...props}
         >
             <a
-                className={classNames(variantClassName, 'whitespace-nowrap')}
+                className={cn(variantClassName, 'whitespace-nowrap')}
                 aria-current={currentTab === value ? 'page' : undefined}
                 onClick={() => {
                     if (disabled) return;

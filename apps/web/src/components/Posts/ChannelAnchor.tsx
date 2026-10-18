@@ -1,7 +1,7 @@
 'use client';
 
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
@@ -38,7 +38,7 @@ export const ChannelAnchor = memo<ChannelAnchorProps>(function ChannelAnchor({
     return (
         <div
             {...rest}
-            className={classNames('flex justify-end text-[12px] leading-[16px] text-main', rest.className)}
+            className={cn('flex justify-end text-[12px] leading-[16px] text-main', rest.className)}
             onClick={(event) => {
                 event.stopPropagation();
                 onClick?.(event);

@@ -2,7 +2,7 @@ import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatExpirationEtDate, resolveOpenOrderExpiresAt } from '@dimensiondev/utils/formatExpirationEt';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -216,7 +216,7 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
         <div className="w-full space-y-3 p-4">
             <button
                 type="button"
-                className={classNames('w-full space-y-3 text-left', { 'opacity-60': isExpired })}
+                className={cn('w-full space-y-3 text-left', { 'opacity-60': isExpired })}
                 onClick={navigateToDetail}
             >
                 <div className="flex w-full items-center gap-2">
@@ -236,9 +236,9 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                 <div className="w-full space-y-2">
                     <div className="grid w-full grid-cols-2 gap-2">
                         <div className="flex flex-col">
-                            <div className={classNames('font-bedstead text-sm font-bold leading-5')}>
+                            <div className={cn('font-bedstead text-sm font-bold leading-5')}>
                                 <span className="capitalize">{sideLabel}</span>-
-                                <span className={classNames(isSell ? 'text-danger' : 'text-success')}>{outcome}</span>
+                                <span className={cn(isSell ? 'text-danger' : 'text-success')}>{outcome}</span>
                             </div>
                             <div className="text-xs leading-4 text-second">
                                 <Trans>Outcome</Trans>
@@ -275,7 +275,7 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                     type="button"
                     variant="outline"
                     size="lg"
-                    className={classNames('h-10 w-full rounded-[10px] border-third text-main active:scale-[0.99]')}
+                    className={cn('h-10 w-full rounded-[10px] border-third text-main active:scale-[0.99]')}
                     onClick={() =>
                         captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_ORDER_CANCEL_CLICK, {
                             proxy_wallet_address: proxyAddress,

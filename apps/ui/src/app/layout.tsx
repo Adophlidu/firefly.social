@@ -1,6 +1,6 @@
 import '#/app/globals.css';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 />
                 {/* eslint-enable react/no-danger */}
             </head>
-            <body className={classNames(inter.variable, 'flex h-dvh flex-col overflow-hidden font-inter')}>
+            <body className={cn(inter.variable, 'flex h-dvh flex-col overflow-hidden font-inter')}>
                 <LinguiProvider>
                     <div className="mx-auto flex size-full max-w-[1440px] flex-col">
                         <div className="shrink-0">

@@ -5,7 +5,7 @@ import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { Trans } from '@lingui/react/macro';
@@ -166,7 +166,7 @@ function SelectWalletRowButton({
                     </span>
                 ) : (
                     <span
-                        className={classNames(
+                        className={cn(
                             'min-w-0 flex-1 font-mono text-sm font-medium leading-5 text-ui-v2-text-primary',
                             hasTags ? 'truncate' : 'break-all',
                         )}

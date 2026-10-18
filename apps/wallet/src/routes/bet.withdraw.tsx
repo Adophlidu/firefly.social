@@ -3,7 +3,7 @@ import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -155,7 +155,7 @@ function WithdrawClient() {
                         autoComplete="off"
                         ref={inputRef}
                         autoFocus
-                        className={classNames(
+                        className={cn(
                             'h-10 w-full border-none text-center text-[40px] font-bold leading-10 outline-none focus:outline-none focus:ring-0',
                             {
                                 'text-danger': isInsufficientBalance,
@@ -203,7 +203,7 @@ function WithdrawClient() {
                             </div>
                         </div>
                         <div
-                            className={classNames(
+                            className={cn(
                                 'ml-auto min-h-5 max-w-[50%] shrink-0 break-all rounded text-sm font-semibold',
                                 {
                                     'inline-block min-w-12 animate-pulse bg-lightBg text-transparent':

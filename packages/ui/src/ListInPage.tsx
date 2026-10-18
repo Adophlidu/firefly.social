@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
@@ -131,7 +131,7 @@ export function ListInPage<T = unknown, C = unknown>({
             key={VirtualListProps?.listKey}
             context={Context as C}
             components={Components}
-            className={classNames('max-md:no-scrollbar', className)}
+            className={cn('max-md:no-scrollbar', className)}
             isScrolling={isScrolling}
             restoreStateFrom={restoreStateFrom}
             virtuosoRef={virtuoso}

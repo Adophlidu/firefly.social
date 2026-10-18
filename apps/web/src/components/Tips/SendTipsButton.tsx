@@ -3,7 +3,7 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { trimify } from '@dimensiondev/utils/trimify';
 import { isZero, ZERO } from '@dimensiondev/web3/numbers';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -239,7 +239,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
         <>
             <EstimatedCost gas={value?.gas || ZERO} canFreeGas={value?.canFreeGas} />
             <motion.button
-                className={classNames(
+                className={cn(
                     'mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-lightMain font-bold text-lightBottom dark:text-darkBottom',
                     disabled ? 'cursor-not-allowed opacity-50' : '',
                 )}

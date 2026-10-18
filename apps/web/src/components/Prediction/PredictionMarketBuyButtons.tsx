@@ -3,7 +3,7 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { isUndefined, last } from 'lodash-es';
@@ -79,12 +79,12 @@ export const PredictionMarketBuyButtons = memo<PredictionMarketBuyButtonsProps>(
     const isLarge = size === 'large';
 
     return (
-        <div className={classNames('flex', isLarge ? 'gap-4' : 'gap-2', className)}>
+        <div className={cn('flex', isLarge ? 'gap-4' : 'gap-2', className)}>
             {outcomes.map((outcome, i) => {
                 return (
                     <ClickableButton
                         key={`${outcome.id}-${i}`}
-                        className={classNames(
+                        className={cn(
                             'flex min-w-0 flex-1 shrink-0 items-center justify-center gap-1 truncate px-3 font-bold hover:opacity-80',
                             isLarge ? 'h-12 rounded-full text-base text-white' : 'h-9 rounded-lg text-sm',
                             i === 0

@@ -119,7 +119,7 @@ scan_file() {
         apps/*) scan "(from|import|require[(])[[:space:]]*[(]?['\"][.][.]/" "$file" "relative-import" ;;
     esac
 
-    # 5. Class names in the apps: classNames from @dimensiondev/utils/classNames only.
+    # 5. Class names in the apps: cn from @dimensiondev/utils/cn only.
     #    `#/lib/utils.js` was apps/wallet's shadcn `cn`; it no longer exists in any app.
     case "$file" in
         apps/*/src/*)

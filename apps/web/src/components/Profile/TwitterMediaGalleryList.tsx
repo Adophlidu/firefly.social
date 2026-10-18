@@ -4,7 +4,7 @@ import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
@@ -20,7 +20,7 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 
 function GridList({ className, children, ...props }: GridListProps) {
     return (
-        <div {...props} className={classNames('grid grid-cols-3 gap-1', className)}>
+        <div {...props} className={cn('grid grid-cols-3 gap-1', className)}>
             {children}
         </div>
     );

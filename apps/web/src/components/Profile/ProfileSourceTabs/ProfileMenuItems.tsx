@@ -6,7 +6,7 @@ import { useMount } from '@dimensiondev/hooks/useMount';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -50,7 +50,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
             ? getProfileUrl({ source: Source.WalletMix, profileId: profile.identity.id })
             : getProfileUrl({ source, profileId: profile.identity.id, handle: profile.displayName });
 
-    const className = classNames('flex h-6 cursor-pointer flex-row items-center', {
+    const className = cn('flex h-6 cursor-pointer flex-row items-center', {
         'pointer-events-none': !isMounted || pathname === href,
     });
 
@@ -65,7 +65,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
                 }}
             >
                 <span
-                    className={classNames(
+                    className={cn(
                         'inline-flex size-3.5 shrink-0 items-center justify-center rounded bg-highlight text-white',
                         {
                             'outline outline-[0.5px] outline-current': isCurrentSource,
@@ -92,7 +92,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
             }}
         >
             <span
-                className={classNames('inline-flex size-3.5 shrink-0 items-center justify-center rounded', {
+                className={cn('inline-flex size-3.5 shrink-0 items-center justify-center rounded', {
                     'bg-farcasterPrimary text-white': source === Source.Farcaster,
                     'bg-lensPrimary text-lensText': source === Source.Lens,
                     'bg-mainLight text-white': source === Source.Twitter,

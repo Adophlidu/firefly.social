@@ -4,7 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { EventTime } from '@dimensiondev/ui/EventTime';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, use, useMemo } from 'react';
 
@@ -153,7 +153,7 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
         !currentEvent.markets[0].isClosed;
 
     return (
-        <div className={classNames('mt-3', className)}>
+        <div className={cn('mt-3', className)}>
             <div className="flex items-start gap-4 px-4">
                 <div className="flex flex-wrap gap-2">
                     <PastSeriesDropdown

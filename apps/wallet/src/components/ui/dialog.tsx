@@ -1,5 +1,5 @@
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import type { HTMLAttributes } from 'react';
 import * as React from 'react';
@@ -21,7 +21,7 @@ const DialogOverlay = React.forwardRef<
     <DialogPortal>
         <DialogPrimitive.Overlay
             ref={ref}
-            className={classNames(
+            className={cn(
                 'fixed inset-0 z-50 bg-main/25 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
                 className,
             )}
@@ -38,7 +38,7 @@ const DialogContent = React.forwardRef<
     <DialogPortal>
         <DialogPrimitive.Content
             ref={ref}
-            className={classNames(
+            className={cn(
                 'fixed left-[50%] top-[50%] z-50 flex max-h-svh w-full max-w-[480px] translate-x-[-50%] translate-y-[-50%] flex-col items-center rounded-md bg-lightBottom px-6 pb-6 shadow-lg outline-none duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] dark:bg-darkBottom sm:rounded-lg md:rounded-xl',
                 className,
             )}
@@ -72,7 +72,7 @@ function DialogHeader({
 }) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'sticky top-0 z-20 line-clamp-1 flex w-full shrink-0 flex-col bg-lightBottom px-8 py-6 text-center dark:bg-darkBottom sm:text-left',
                 className,
             )}
@@ -102,7 +102,7 @@ function DialogTopButton({
     return (
         <button
             {...props}
-            className={classNames(
+            className={cn(
                 'absolute left-0 top-6 cursor-pointer rounded p-1 text-main outline-none hover:bg-lightBg',
                 className,
             )}
@@ -117,10 +117,7 @@ DialogTopButton.displayName = 'DialogTopButton';
 
 function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
     return (
-        <div
-            className={classNames('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)}
-            {...props}
-        />
+        <div className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)} {...props} />
     );
 }
 
@@ -130,11 +127,7 @@ const DialogTitle = React.forwardRef<
     React.ElementRef<typeof DialogPrimitive.Title>,
     React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >(({ className, ...props }, ref) => (
-    <DialogPrimitive.Title
-        ref={ref}
-        className={classNames('text-center text-lg font-bold leading-8', className)}
-        {...props}
-    />
+    <DialogPrimitive.Title ref={ref} className={cn('text-center text-lg font-bold leading-8', className)} {...props} />
 ));
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
@@ -142,11 +135,7 @@ const DialogDescription = React.forwardRef<
     React.ElementRef<typeof DialogPrimitive.Description>,
     React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
 >(({ className, ...props }, ref) => (
-    <DialogPrimitive.Description
-        ref={ref}
-        className={classNames('text-muted-foreground text-sm', className)}
-        {...props}
-    />
+    <DialogPrimitive.Description ref={ref} className={cn('text-muted-foreground text-sm', className)} {...props} />
 ));
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 

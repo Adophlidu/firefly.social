@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { useSetAtom } from 'jotai';
@@ -100,7 +100,7 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
     ];
 
     return (
-        <div className={classNames('flex w-full items-start justify-between gap-2 px-4', className)}>
+        <div className={cn('flex w-full items-start justify-between gap-2 px-4', className)}>
             {actions.map(({ id, label }) => (
                 <QuickActionButton
                     key={id}

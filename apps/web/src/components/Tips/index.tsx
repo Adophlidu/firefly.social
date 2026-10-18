@@ -8,7 +8,7 @@ import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -109,7 +109,7 @@ export function Tips({
 
     return (
         <ClickableArea
-            className={classNames(
+            className={cn(
                 'flex cursor-pointer items-center text-second md:space-x-2',
                 {
                     'opacity-50': disabled,
@@ -126,7 +126,7 @@ export function Tips({
                 disabled={disabled || tooltipDisabled || loading}
             >
                 <motion.button
-                    className={classNames('inline-flex items-center', {
+                    className={cn('inline-flex items-center', {
                         'md:hover:bg-lightWarn/[.20]': !toolbar && !disabled && !label && !loading,
                         'max-md:active:bg-lightWarn/[.20]': !toolbar && !disabled && !label && !loading,
                         'size-8 justify-center rounded-md hover:bg-line': toolbar,

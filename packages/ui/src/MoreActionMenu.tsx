@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Menu, MenuButton, type MenuButtonProps, type MenuProps, Transition } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import { type ElementType, Fragment, type MouseEvent, type ReactNode, useEffect } from 'react';
@@ -93,7 +93,7 @@ export function MoreActionMenu({
 
     if (renderMenu) {
         return (
-            <Menu as={menuAs} className={classNames('relative', className, menuClassName)} onClick={menuOnClick}>
+            <Menu as={menuAs} className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
                 {({ open, close }) => (
                     <>
                         {onMenuOpenChange ? <MenuOpenSync open={open} onChange={onMenuOpenChange} /> : null}
@@ -110,7 +110,7 @@ export function MoreActionMenu({
         as: _as,
         ...restButtonProps
     } = buttonProps ?? {};
-    const mergedButtonClass = classNames(
+    const mergedButtonClass = cn(
         'text-lightMain flex shrink-0 items-center transition duration-100 active:scale-90',
         buttonClassFromProps,
         buttonClassName,
@@ -123,7 +123,7 @@ export function MoreActionMenu({
     };
 
     return (
-        <Menu as={menuAs} className={classNames('relative', className, menuClassName)} onClick={menuOnClick}>
+        <Menu as={menuAs} className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
             {({ open, close }) => {
                 const ctx: MoreActionMenuRenderContext = { open, close };
                 const panel = useTransition ? (

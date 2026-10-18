@@ -6,7 +6,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLProps, useCallback } from 'react';
@@ -54,14 +54,14 @@ export function SchedulePostEntryButton({ className, showText, disabled = false,
 
     const content = showText ? (
         <div
-            className={classNames(
+            className={cn(
                 'mb-3 flex items-center gap-2.5 text-[13px] text-second',
                 scheduleDisabled ? 'cursor-not-allowed opacity-50' : '',
             )}
             onClick={handleClick}
             ref={ref}
         >
-            <CalendarIcon className={classNames('size-6 cursor-pointer', className)} />
+            <CalendarIcon className={cn('size-6 cursor-pointer', className)} />
             <span>
                 <Trans>
                     Will send on{' '}
@@ -75,7 +75,7 @@ export function SchedulePostEntryButton({ className, showText, disabled = false,
     ) : (
         <div className="flex items-center gap-2.5 text-[13px] text-second" ref={ref}>
             <CalendarIcon
-                className={classNames(
+                className={cn(
                     scheduleDisabled ? 'size-6 cursor-not-allowed opacity-50' : 'size-6 cursor-pointer',
                     className,
                 )}

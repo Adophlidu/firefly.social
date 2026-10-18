@@ -10,7 +10,7 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem } from '@headlessui/react';
@@ -178,7 +178,7 @@ export function TipsTransactionActions({
     const repostedStatus = autoQuery && isLogin ? data?.has_reposted : reposted;
 
     return (
-        <div className={classNames('flex items-center justify-between', className)}>
+        <div className={cn('flex items-center justify-between', className)}>
             <div className="flex items-center gap-2 text-secondary">
                 <motion.button
                     disabled={loading || isLoading}

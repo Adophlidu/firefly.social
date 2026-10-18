@@ -101,7 +101,7 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'input',
             title: 'Input',
             description:
-                'Live @dimensiondev/ui/Input — a plain <input> that adds no class of its own and only defaults autoComplete to "off". The shadcn field skin ships beside it as the inputFieldClassName string, whose colour tokens (border-input, ring-ring, text-muted-foreground) come from the consuming app\'s Tailwind config; callers apply it — and merge their overrides into it — with their own tailwind-merge, since classNames() only concatenates.',
+                'Live @dimensiondev/ui/Input — a plain <input> that adds no class of its own and only defaults autoComplete to "off". The shadcn field skin ships beside it as the inputFieldClassName string, whose colour tokens (border-input, ring-ring, text-muted-foreground) come from the consuming app\'s Tailwind config; callers apply it — and merge their overrides into it — with a merge-capable helper like `cn` from `@dimensiondev/utils/cn`.',
             examples: [
                 {
                     render: (

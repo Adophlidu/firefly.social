@@ -2,7 +2,7 @@
 
 import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type Ref } from 'react';
 
 import pulseCss from '#/ToolCallCard.module.css';
@@ -39,13 +39,13 @@ export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClic
             className="flex w-full flex-col items-end gap-1.5"
         >
             {invocation ? (
-                <div className={classNames('w-[min(360px,82%)] [&>*]:!my-0', pending ? pulseCss.pulse : undefined)}>
+                <div className={cn('w-[min(360px,82%)] [&>*]:!my-0', pending ? pulseCss.pulse : undefined)}>
                     <ClientToolCard name={invocation.name} payload={invocation.payload} compact />
                 </div>
             ) : null}
             {images.length > 0 ? (
                 <div
-                    className={classNames(
+                    className={cn(
                         'flex max-w-[min(525px,82%)] flex-wrap justify-end gap-1.5',
                         pending ? pulseCss.pulse : undefined,
                     )}
@@ -66,12 +66,12 @@ export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClic
                 <ChatQuote
                     text={quote}
                     onClick={onQuoteClick ? () => onQuoteClick(message.id, quote) : undefined}
-                    className={classNames('max-w-[min(525px,82%)] px-1', pending ? pulseCss.pulse : undefined)}
+                    className={cn('max-w-[min(525px,82%)] px-1', pending ? pulseCss.pulse : undefined)}
                 />
             ) : null}
             {text ? (
                 <div
-                    className={classNames(
+                    className={cn(
                         'bg-lightBg text-main min-w-0 max-w-[min(525px,82%)] whitespace-pre-wrap break-words rounded-[22px] px-4 py-2.5 text-base leading-6 [overflow-wrap:anywhere]',
                         pending ? pulseCss.pulse : undefined,
                     )}

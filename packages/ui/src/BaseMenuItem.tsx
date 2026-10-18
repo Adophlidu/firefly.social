@@ -1,7 +1,7 @@
 import '#/SidebarMode.css';
 
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { AnimationEvent, ComponentType, HTMLProps, PointerEvent, ReactElement, ReactNode } from 'react';
 
 export interface BaseMenuItemLinkProps extends Omit<HTMLProps<HTMLAnchorElement>, 'href'> {
@@ -59,7 +59,7 @@ export function BaseMenuItem({
             data-sidebar-mode={collapsed ? 'compact' : 'expanded'}
             onPointerEnter={onPointerEnter}
             onAnimationEnd={onAnimationEnd}
-            className={classNames('sidebar-nav-link group flex w-full text-lg leading-6 outline-none md:pl-2', {
+            className={cn('sidebar-nav-link group flex w-full text-lg leading-6 outline-none md:pl-2', {
                 'font-bold': isSelected,
             })}
         >

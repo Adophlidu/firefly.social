@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Children, memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
@@ -175,7 +175,7 @@ function ActivityExpandChevron({ expanded }: { expanded: boolean }) {
         <ChevronRightIcon
             width={14}
             height={14}
-            className={classNames(
+            className={cn(
                 'text-second ml-1.5 size-3.5 shrink-0 transition',
                 expanded
                     ? 'rotate-90 opacity-100'
@@ -241,7 +241,7 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     const body =
         expanded && expandable ? (
             <div
-                className={classNames('flex flex-col', {
+                className={cn('flex flex-col', {
                     'mt-2 gap-2': kind === 'worked',
                     'mt-1': kind === 'run',
                 })}
@@ -256,14 +256,14 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                 <div className="flex min-w-0 flex-1 items-center">
                     <button
                         type="button"
-                        className={classNames('group flex h-6 min-w-0 items-center text-left', {
+                        className={cn('group flex h-6 min-w-0 items-center text-left', {
                             'cursor-default': !expandable,
                         })}
                         aria-expanded={expandable ? expanded : undefined}
                         data-expand-toggle={expandable ? '' : undefined}
                         onClick={() => expandable && setUserExpanded((current) => !(current ?? autoExpanded))}
                     >
-                        <span className={classNames('flex min-w-0 items-center', running ? css.pulse : undefined)}>
+                        <span className={cn('flex min-w-0 items-center', running ? css.pulse : undefined)}>
                             <span className="text-second shrink-0 text-xs">
                                 <ActivityLabel
                                     kind={kind}

@@ -1,7 +1,7 @@
 'use client';
 
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { ToolResultPanel, ToolResultPanelBody } from '#/ToolResultPanel.js';
@@ -39,7 +39,7 @@ export const ToolErrorResult = memo(function ToolErrorResult({
     detail,
     denied = false,
 }: ToolErrorResultProps) {
-    const lineClass = denied ? css.line : classNames(css.line, css.lineStderr);
+    const lineClass = denied ? css.line : cn(css.line, css.lineStderr);
 
     return (
         <ToolResultPanel

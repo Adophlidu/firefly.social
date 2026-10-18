@@ -2,7 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
@@ -76,10 +76,7 @@ export function PredictionTradeTimelineItem({ trade, platform, eventSlug }: Pred
                         </Link>{' '}
                         Bought{' '}
                         <span
-                            className={classNames(
-                                'font-semibold',
-                                trade.outcomeIndex === 0 ? 'text-success' : 'text-danger',
-                            )}
+                            className={cn('font-semibold', trade.outcomeIndex === 0 ? 'text-success' : 'text-danger')}
                         >{`${toFixedTrimmed(+trade.size, 2)} ${trade.outcome}`}</span>{' '}
                         for <span className="text-main">{marketTitle}</span> at{' '}
                         <span className="text-main">{`${toFixedTrimmed(+trade.price * 100, 1)}¢`}</span>{' '}
@@ -99,10 +96,7 @@ export function PredictionTradeTimelineItem({ trade, platform, eventSlug }: Pred
                         </Link>{' '}
                         Sold{' '}
                         <span
-                            className={classNames(
-                                'font-semibold',
-                                trade.outcomeIndex === 0 ? 'text-success' : 'text-danger',
-                            )}
+                            className={cn('font-semibold', trade.outcomeIndex === 0 ? 'text-success' : 'text-danger')}
                         >{`${toFixedTrimmed(+trade.size, 2)} ${trade.outcome}`}</span>{' '}
                         for <span className="text-main">{marketTitle}</span> at{' '}
                         <span className="text-main">{`${toFixedTrimmed(+trade.price * 100, 1)}¢`}</span>{' '}

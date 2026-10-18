@@ -2,7 +2,7 @@
 
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback } from 'react';
@@ -83,7 +83,7 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
         const target = first(images);
         if (!target) return null;
         return (
-            <div {...rest} className={classNames('relative', rest.className)}>
+            <div {...rest} className={cn('relative', rest.className)}>
                 <SingleImage
                     className="cursor-pointer rounded-lg object-cover"
                     width={target.width || 1000}
@@ -104,14 +104,14 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
     }
 
     return (
-        <div {...rest} className={classNames('grid gap-2', getClass(showSize).row, rest.className)}>
+        <div {...rest} className={cn('grid gap-2', getClass(showSize).row, rest.className)}>
             {images.map((image, index, list) => {
                 const uri = sanitizeDStorageUrl(resolveMediaObjectUrl(image));
                 const isLast = list.length === index;
                 return (
                     <div
                         key={image.id}
-                        className={classNames('relative flex items-center justify-center', getClass(showSize).aspect, {
+                        className={cn('relative flex items-center justify-center', getClass(showSize).aspect, {
                             'max-h-[288px]': size === 2 || showSize === 4,
                             'row-span-2 max-h-[288px]': size === 3 && index === 1,
                             'max-h-[138px]': size === 3 && index !== 1,

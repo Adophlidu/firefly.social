@@ -4,7 +4,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -33,7 +33,7 @@ export const Share = memo<ShareProps>(function Share({ post, disabled = false, c
 
     return (
         <MoreActionMenu
-            className={classNames('z-10', className)}
+            className={cn('z-10', className)}
             source={post.source}
             disabled={disabled}
             buttonClassName="!text-second"

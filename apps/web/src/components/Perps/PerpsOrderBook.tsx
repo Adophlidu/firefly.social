@@ -2,7 +2,7 @@
 
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -53,7 +53,7 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
                         className="flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                     >
                         <span>{selected?.label ?? '--'}</span>
-                        <CaretDownIcon className={classNames('size-4 transition-transform', { 'rotate-180': open })} />
+                        <CaretDownIcon className={cn('size-4 transition-transform', { 'rotate-180': open })} />
                     </PopoverButton>
                     <PopoverPanel
                         role="listbox"
@@ -95,10 +95,7 @@ interface BookRowsProps {
 const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelectPrice }: BookRowsProps) {
     return (
         <div
-            className={classNames(
-                'flex min-h-0 flex-1 flex-col',
-                side === 'ask' ? styles.orderBookAsks : styles.orderBookBids,
-            )}
+            className={cn('flex min-h-0 flex-1 flex-col', side === 'ask' ? styles.orderBookAsks : styles.orderBookBids)}
         >
             {rows.map((level, index) => {
                 const displayPrice = szDecimals === undefined ? level.px : formatPerpsPrice(level.px, szDecimals);
@@ -108,7 +105,7 @@ const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelect
                         key={`${side}-slot-${index}`}
                         type="button"
                         aria-label={side === 'ask' ? t`Buy at ${displayPrice}` : t`Sell at ${displayPrice}`}
-                        className={classNames(
+                        className={cn(
                             'relative grid min-h-4 flex-1 grid-cols-[minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,1.1fr)] items-center gap-2 border-0 bg-transparent p-0 text-left text-xs font-medium tabular-nums leading-[14px] outline-none focus-visible:ring-2 focus-visible:ring-highlight',
                             side === 'ask' ? 'hover:bg-fail/10' : 'hover:bg-success/10',
                         )}
@@ -116,14 +113,14 @@ const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelect
                     >
                         <span
                             aria-hidden
-                            className={classNames(
+                            className={cn(
                                 'absolute inset-y-0 left-0 transition-[width] duration-75 ease-linear motion-reduce:transition-none',
                                 side === 'ask' ? 'bg-[#ffe6e4] dark:bg-[#502829]' : 'bg-[#dcf1d9] dark:bg-[#284129]',
                             )}
                             style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
                         />
                         <span
-                            className={classNames(
+                            className={cn(
                                 'relative z-1 min-w-0 truncate',
                                 side === 'ask' ? 'text-fail' : 'text-success',
                             )}
@@ -211,9 +208,9 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
         <section
             data-testid="perps-order-book"
             aria-label={t`Order Book`}
-            className={classNames(styles.orderBook, 'flex shrink-0 flex-col border-y border-line bg-primaryBottom')}
+            className={cn(styles.orderBook, 'flex shrink-0 flex-col border-y border-line bg-primaryBottom')}
         >
-            <div className={classNames(styles.orderBookActions, 'shrink-0')}>
+            <div className={cn(styles.orderBookActions, 'shrink-0')}>
                 <button
                     type="button"
                     aria-label={t`Buy / Long`}
@@ -231,7 +228,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                     <Trans>Sell/Short</Trans>
                 </button>
             </div>
-            <div className={classNames(styles.orderBookBody, 'flex min-h-0 flex-1 flex-col')}>
+            <div className={cn(styles.orderBookBody, 'flex min-h-0 flex-1 flex-col')}>
                 <div className="flex h-6 gap-3">
                     <OrderBookSelect<number>
                         label={t`Select price aggregation`}

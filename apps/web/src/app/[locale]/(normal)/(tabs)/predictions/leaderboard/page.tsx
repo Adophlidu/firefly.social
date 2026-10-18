@@ -3,7 +3,7 @@
 import { BetsLeaderboardTab, PolymarketRankOrder, PolymarketRankPeriod } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Suspense, useCallback, useState } from 'react';
 
@@ -34,7 +34,7 @@ export default function BetsLeaderboardPage() {
                     <div className="flex flex-col">
                         <ClickableButton
                             onClick={() => handleTabChange(BetsLeaderboardTab.Global)}
-                            className={classNames(
+                            className={cn(
                                 'flex h-[45px] items-center whitespace-nowrap px-3 font-extrabold transition-all hover:text-highlight',
                                 tab === BetsLeaderboardTab.Global ? 'text-highlight' : 'text-third',
                             )}
@@ -48,7 +48,7 @@ export default function BetsLeaderboardPage() {
                     <div className="flex flex-col">
                         <ClickableButton
                             onClick={() => handleTabChange(BetsLeaderboardTab.Following)}
-                            className={classNames(
+                            className={cn(
                                 'flex h-[45px] items-center whitespace-nowrap px-3 font-extrabold transition-all hover:text-highlight',
                                 tab === BetsLeaderboardTab.Following ? 'text-highlight' : 'text-third',
                             )}

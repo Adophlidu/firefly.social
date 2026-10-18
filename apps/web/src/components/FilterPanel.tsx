@@ -5,7 +5,7 @@ import { TimeRangeFilter } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -46,7 +46,7 @@ export const FilterPanel = memo(function FilterPanel({
     }, [selectedChainId, iconSize, chainIconSize]);
 
     return (
-        <Popover className={classNames('relative flex items-center justify-center', className)}>
+        <Popover className={cn('relative flex items-center justify-center', className)}>
             <PopoverButton className="flex items-center gap-2 p-2 outline-none">
                 {selectedTimeRange && enableTimeRange ? (
                     <span className="flex items-center text-xs leading-[18px] text-main">
@@ -80,7 +80,7 @@ export const FilterPanel = memo(function FilterPanel({
                             >
                                 {resolveTimeRangeName(selectedTimeRange ?? TimeRangeFilter.OneHour)}
                                 <ChevronDownIcon
-                                    className={classNames('ml-auto size-4', timeRangeExpanded ? 'rotate-180' : '')}
+                                    className={cn('ml-auto size-4', timeRangeExpanded ? 'rotate-180' : '')}
                                 />
                             </div>
                             {timeRangeExpanded ? (

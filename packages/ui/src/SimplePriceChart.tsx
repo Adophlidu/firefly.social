@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLAttributes, memo, type ReactNode } from 'react';
 import { Area, AreaChart, Line, LineChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 import type { AxisDomain } from 'recharts/types/util/types.js';
@@ -63,7 +63,7 @@ export const SimplePriceChart = memo(function SimplePriceChart({
         : undefined;
 
     return (
-        <div {...rest} className={classNames('relative overflow-visible', className)}>
+        <div {...rest} className={cn('relative overflow-visible', className)}>
             <ResponsiveContainer width="100%" height="100%" onResize={onResize}>
                 {variant === 'line' ? (
                     <LineChart

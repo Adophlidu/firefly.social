@@ -1,5 +1,5 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
 import { type FieldPath, type FieldValues, useFormContext, useWatch } from 'react-hook-form';
 
@@ -22,7 +22,7 @@ export function FormInputContainer<
         control,
     });
     return (
-        <div className={classNames('relative', className)} {...props}>
+        <div className={cn('relative', className)} {...props}>
             {children}
             {isLoading ? <LoadingIcon className="absolute bottom-2 right-2" /> : null}
             {maxLength && value && value.length > maxLength ? (

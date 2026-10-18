@@ -2,7 +2,7 @@
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { secondaryChipClassName } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, memo } from 'react';
 
@@ -35,14 +35,14 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
             {({ open }) => (
                 <>
                     <PopoverButton
-                        className={classNames(secondaryChipClassName(isSecondaryActive || open), 'focus:outline-none')}
+                        className={cn(secondaryChipClassName(isSecondaryActive || open), 'focus:outline-none')}
                     >
                         <PredictionCategorySlugIcon item={item} />
                         <span className="whitespace-nowrap">{resolvePredictionCategoryLabel(locale, item.label)}</span>
                         <ChevronDownIcon
                             width={14}
                             height={14}
-                            className={classNames('shrink-0 transition-transform', open ? 'rotate-180' : '')}
+                            className={cn('shrink-0 transition-transform', open ? 'rotate-180' : '')}
                         />
                     </PopoverButton>
                     <Transition
@@ -70,7 +70,7 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
                                             onClick={() =>
                                                 capturePolymarketHomeCategoryClick(tertiary.slug, tertiary.label, 3)
                                             }
-                                            className={classNames(
+                                            className={cn(
                                                 'flex items-center gap-2 rounded-xl p-2 text-sm font-medium text-main transition-colors hover:bg-lightBg',
                                                 isActive ? 'bg-bg' : '',
                                             )}

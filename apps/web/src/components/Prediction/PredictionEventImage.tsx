@@ -2,7 +2,7 @@
 
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type SyntheticEvent, useCallback, useState } from 'react';
 
 import { Image, type ImageProps } from '#/components/Image.js';
@@ -42,7 +42,7 @@ export const PredictionEventImage = memo<PredictionEventImageProps>(function Pre
     if (useFireflyFallback) {
         return (
             <div
-                className={classNames('flex items-center justify-center rounded-lg bg-[#f2f2f2]', className)}
+                className={cn('flex items-center justify-center rounded-lg bg-[#f2f2f2]', className)}
                 style={{
                     width,
                     height,
@@ -55,7 +55,7 @@ export const PredictionEventImage = memo<PredictionEventImageProps>(function Pre
 
     return (
         <div
-            className={classNames('relative overflow-hidden rounded-lg', className)}
+            className={cn('relative overflow-hidden rounded-lg', className)}
             style={{
                 width,
                 height,

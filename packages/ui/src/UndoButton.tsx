@@ -2,7 +2,7 @@
 
 import { UndoIcon } from '@dimensiondev/icons/UndoIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
@@ -17,7 +17,7 @@ export const UndoButton = memo(function UndoButton({ size = 24, tooltip, IconPro
         <IconButton size={size} tooltip={tooltip ?? <Trans>Back</Trans>} aria-label={t`Back`} {...rest}>
             <UndoIcon
                 {...IconProps}
-                className={classNames(
+                className={cn(
                     'text-main',
                     {
                         'cursor-pointer': !rest.disabled,

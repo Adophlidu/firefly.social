@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -49,7 +49,7 @@ export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeInde
             tabIndex={0}
             aria-label={t`Jump to question`}
             aria-expanded={expanded}
-            className={classNames(
+            className={cn(
                 'absolute right-1 top-1/2 z-10 hidden max-h-[calc(100%-2rem)] -translate-y-1/2 flex-col outline-none md:right-2 md:flex',
                 {
                     'cursor-pointer': !expanded,
@@ -73,7 +73,7 @@ export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeInde
                         ref={index === activeIndex ? activeButtonRef : undefined}
                         type="button"
                         aria-current={index === activeIndex ? 'true' : undefined}
-                        className={classNames(
+                        className={cn(
                             'text-main w-full shrink-0 truncate rounded-xl px-3 py-2.5 text-left text-sm leading-5',
                             {
                                 'bg-line': index === activeIndex,
@@ -90,7 +90,7 @@ export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeInde
                     {Array.from({ length: tickCount }, (_, index) => (
                         <span
                             key={index}
-                            className={classNames('h-0.5 w-4 shrink-0 rounded-full', {
+                            className={cn('h-0.5 w-4 shrink-0 rounded-full', {
                                 'bg-main': index === activeTickIndex,
                                 'bg-main/35': index !== activeTickIndex,
                             })}

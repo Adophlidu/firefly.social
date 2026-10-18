@@ -4,7 +4,7 @@ import { SwapAccessPath } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { SwapIcon } from '@dimensiondev/icons/SwapIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
@@ -101,7 +101,7 @@ export function SwapButton({
 
     return (
         <ClickableButton
-            className={classNames(
+            className={cn(
                 'ml-auto gap-2.5 rounded-full bg-main px-5 py-2 text-medium leading-4 text-primaryBottom',
                 className,
             )}

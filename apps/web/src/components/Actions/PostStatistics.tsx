@@ -2,7 +2,7 @@
 
 import { EngagementType, PageRoute, Source } from '@dimensiondev/enums';
 import { Time } from '@dimensiondev/ui/Time';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
@@ -201,12 +201,7 @@ export const PostStatistics = memo<Props>(function PostStatistics({
     if (!statisticsItems.length) return null;
 
     return (
-        <div
-            className={classNames(
-                'flex min-h-6 w-full flex-wrap justify-between text-xs leading-6 text-second',
-                className,
-            )}
-        >
+        <div className={cn('flex min-h-6 w-full flex-wrap justify-between text-xs leading-6 text-second', className)}>
             <div className="flex flex-wrap items-center gap-1">
                 {statisticsItems.map((item, i) => {
                     return (

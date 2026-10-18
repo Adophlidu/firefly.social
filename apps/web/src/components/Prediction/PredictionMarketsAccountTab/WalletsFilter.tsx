@@ -2,7 +2,7 @@
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -57,7 +57,7 @@ export const WalletsFilter = memo<WalletsFilterProps>(function WalletsFilter({ w
                                     return (
                                         <ClickableButton
                                             key={wallet.proxy}
-                                            className={classNames(
+                                            className={cn(
                                                 'flex h-[34px] w-full items-center gap-3 truncate px-4 transition duration-150 ease-in hover:bg-lightBg',
                                                 isSelected ? 'bg-lightBg font-semibold' : '',
                                             )}

@@ -6,7 +6,7 @@ import { CameraIcon } from '@dimensiondev/icons/CameraIcon';
 import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { compact } from 'lodash-es';
 import {
@@ -177,7 +177,7 @@ export const AvatarSelector = memo<AvatarSelectorProps>(function AvatarSelector(
                     return item.type === 'custom' ? null : (
                         <ClickableButton
                             key={item.url}
-                            className={classNames(
+                            className={cn(
                                 'box-content size-16 overflow-hidden rounded-full border-2',
                                 selected ? 'border-[#5E69FF]' : 'border-transparent',
                             )}
@@ -195,7 +195,7 @@ export const AvatarSelector = memo<AvatarSelectorProps>(function AvatarSelector(
                     );
                 })}
                 <ClickableButton
-                    className={classNames(
+                    className={cn(
                         'box-content flex size-16 items-center justify-center overflow-hidden rounded-full border-2',
                         customSelected ? 'border-[#5E69FF]' : 'border-transparent',
                     )}

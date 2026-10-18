@@ -1,6 +1,6 @@
 import '#/EventGiftIcon.css';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 interface EventGiftIconProps {
@@ -29,7 +29,7 @@ export const EventGiftIcon = memo(function EventGiftIcon({ size = 20, className,
             fill="none"
             stroke="currentColor"
             strokeWidth={1.75}
-            className={classNames(
+            className={cn(
                 'event-gift-icon',
                 { 'egi-hover': playing === undefined, 'egi-playing': !!playing },
                 className,

@@ -1,6 +1,6 @@
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { CircleIcon } from '@dimensiondev/icons/CircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SVGProps } from 'react';
 
 export interface CircleCheckboxIconProps extends SVGProps<SVGSVGElement> {
@@ -16,13 +16,13 @@ export function CircleCheckboxIcon({ size = 20, checked, className, ...props }: 
                 width={size}
                 height={size}
                 {...props}
-                className={classNames('text-highlight', className)}
+                className={cn('text-highlight', className)}
             />
         );
 
     return (
         <div
-            className={classNames('flex items-center justify-center', className)}
+            className={cn('flex items-center justify-center', className)}
             style={{
                 width: size,
                 height: size,

@@ -1,5 +1,5 @@
 import { StarIcon } from '@dimensiondev/icons/StarIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ButtonHTMLAttributes, memo } from 'react';
 
 interface Props extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label' | 'children' | 'type'> {
@@ -13,7 +13,7 @@ export const PerpsFavoriteButton = memo(function PerpsFavoriteButton({ favorite,
             type="button"
             aria-label={label}
             aria-pressed={favorite}
-            className={classNames(
+            className={cn(
                 'focus-visible:ring-highlight flex shrink-0 items-center justify-center outline-none focus-visible:rounded focus-visible:ring-2 disabled:cursor-wait disabled:opacity-60',
                 favorite ? 'text-warn' : 'text-third',
                 className,

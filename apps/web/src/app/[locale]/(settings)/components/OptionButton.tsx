@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps, ReactNode } from 'react';
 
 interface OptionButtonProps extends Omit<HTMLProps<HTMLButtonElement>, 'label'> {
@@ -13,7 +13,7 @@ interface OptionButtonProps extends Omit<HTMLProps<HTMLButtonElement>, 'label'> 
 export function OptionButton({ darkMode = false, selected, label, onClick, ...props }: OptionButtonProps) {
     return (
         <ClickableButton
-            className={classNames(
+            className={cn(
                 `inline-flex h-[60px] w-[250px] items-center justify-center gap-5 rounded-lg px-3`,
                 darkMode
                     ? 'border border-line bg-darkBottom text-white'

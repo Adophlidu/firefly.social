@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
 import { type FieldPath, type FieldValues, type RegisterOptions, useFormContext, useFormState } from 'react-hook-form';
 
@@ -9,7 +9,7 @@ function inputClassName({
     error?: boolean;
     className?: string;
 } = {}) {
-    return classNames(
+    return cn(
         'bg-bg text-main leading-12 h-12 w-full rounded-2xl border-none !outline-offset-0 ring-0 duration-100 focus:bg-transparent focus:outline-1',
         error ? 'focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
         className,

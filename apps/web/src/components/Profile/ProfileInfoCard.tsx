@@ -3,7 +3,7 @@
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useContext } from 'react';
 
 import { SocialProfileInfo } from '#/components/Profile/SocialProfileInfo.js';
@@ -25,7 +25,7 @@ export function ProfileInfoCard({ walletProfile, source, hasFireflyAccount }: Pr
 
     return (
         <div
-            className={classNames('relative z-30 mx-4 mb-2 rounded-lg', {
+            className={cn('relative z-30 mx-4 mb-2 rounded-lg', {
                 'bg-farcasterBg': source === Source.Farcaster,
                 'bg-lensBg': source === Source.Lens,
                 'bg-xBg': source === Source.Twitter,

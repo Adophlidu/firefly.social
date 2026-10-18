@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode, useLayoutEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -105,9 +105,7 @@ const IframePreview = memo(function IframePreview({ className, children }: Previ
             />
             {targetDoc
                 ? createPortal(
-                      <div className={classNames('box-border min-h-full w-full min-w-0 p-4', className)}>
-                          {children}
-                      </div>,
+                      <div className={cn('box-border min-h-full w-full min-w-0 p-4', className)}>{children}</div>,
                       targetDoc.body,
                   )
                 : null}

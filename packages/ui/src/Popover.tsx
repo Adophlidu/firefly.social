@@ -1,7 +1,7 @@
 'use client';
 
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, type ReactNode } from 'react';
 
@@ -57,7 +57,7 @@ export function Popover({
                     leaveTo="translate-y-full"
                 >
                     <Dialog.Panel
-                        className={classNames(
+                        className={cn(
                             'border-line bg-primaryBottom fixed inset-x-6 bottom-3 top-auto z-40 mx-auto flex max-w-[800px] flex-col justify-center rounded-2xl border p-3 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.04)] dark:shadow-[0px_8px_20px_0px_rgba(255,255,255,0.04)]',
                             dialogPanelClassName,
                         )}

@@ -4,7 +4,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -105,7 +105,7 @@ export const SportBuyButtons = memo(function SportBuyButtons({
 
     return (
         <div
-            className={classNames('flex gap-2', {
+            className={cn('flex gap-2', {
                 'justify-center': compact,
                 'max-md:w-full': !!responsiveFullWidth,
             })}
@@ -183,10 +183,10 @@ const SportBuyButton = memo(function SportBuyButton({
         <TextOverflowTooltip content={<span className="text-sm font-bold uppercase">{label}</span>}>
             {(ref) => (
                 <ClickableButton
-                    className={classNames(
+                    className={cn(
                         'flex min-w-0 items-center justify-center gap-1 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6',
                         variant === 'solid'
-                            ? classNames(compact ? 'w-[120px] flex-none' : 'w-32 flex-none', {
+                            ? cn(compact ? 'w-[120px] flex-none' : 'w-32 flex-none', {
                                   'max-md:w-auto max-md:flex-1': !!responsiveFullWidth,
                               })
                             : '',
@@ -210,7 +210,7 @@ const SportBuyButton = memo(function SportBuyButton({
                         handleOpen();
                     }}
                 >
-                    <span className={classNames('min-w-0 truncate uppercase', isDraw ? 'shrink-0' : '')} ref={ref}>
+                    <span className={cn('min-w-0 truncate uppercase', isDraw ? 'shrink-0' : '')} ref={ref}>
                         {label}
                     </span>
                     {price ? (

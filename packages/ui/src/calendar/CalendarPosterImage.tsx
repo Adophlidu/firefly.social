@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useState } from 'react';
 
 import { LoadingIcon } from '#/LoadingIcon.js';
@@ -25,12 +25,7 @@ export const CalendarPosterImage = memo(function CalendarPosterImage({
     const [failed, setFailed] = useState(false);
 
     return (
-        <div
-            className={classNames(
-                'bg-bg relative flex h-[156px] w-full items-center justify-center rounded-md',
-                className,
-            )}
-        >
+        <div className={cn('bg-bg relative flex h-[156px] w-full items-center justify-center rounded-md', className)}>
             {!failed ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

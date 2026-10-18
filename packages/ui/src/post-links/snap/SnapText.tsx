@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapTextProps } from '@dimensiondev/workers-snap';
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 export function SnapText({ props: { content, size = 'md', weight = 'normal', align } }: Props) {
     return (
         <p
-            className={classNames('text-main break-words', {
+            className={cn('text-main break-words', {
                 'text-sm': size === 'sm',
                 'text-base': size === 'md',
                 'font-bold': weight === 'bold',

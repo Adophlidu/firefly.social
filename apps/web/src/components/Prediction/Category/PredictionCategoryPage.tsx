@@ -5,7 +5,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 import { useRouter } from '@bprogress/next';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
@@ -241,7 +241,7 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
     const isNotFeeds = tab === PREDICTION_CATEGORY_GROUPS_TAB || tab === PREDICTION_CATEGORY_BRACKET_TAB;
 
     return (
-        <div className={classNames('flex flex-col', isNotFeeds ? 'h-screen' : null)}>
+        <div className={cn('flex flex-col', isNotFeeds ? 'h-screen' : null)}>
             <PredictionCategoryStickyNav slugs={slugList} context={context} />
             {isCryptoPrimary ? (
                 <div className="flex items-center justify-between gap-3 px-4 py-3">
@@ -257,12 +257,7 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
                     categorySlug={context.activeItem.slug}
                 />
             ) : null}
-            <div
-                className={classNames(
-                    !hasHeader ? 'pt-3' : '',
-                    isNotFeeds ? 'no-scrollbar min-h-0 grow overflow-auto' : '',
-                )}
-            >
+            <div className={cn(!hasHeader ? 'pt-3' : '', isNotFeeds ? 'no-scrollbar min-h-0 grow overflow-auto' : '')}>
                 {isCryptoPrimary ? (
                     <ErrorBoundary>
                         <Suspense

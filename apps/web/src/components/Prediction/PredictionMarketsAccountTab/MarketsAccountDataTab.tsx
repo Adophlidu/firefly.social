@@ -2,7 +2,7 @@
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -36,7 +36,7 @@ export const MarketsAccountDataTab = memo<Props>(function MarketsAccountDataTab(
         <Tabs
             value={currentTab}
             onChange={onTabChange}
-            className={classNames(
+            className={cn(
                 'sticky z-30 mt-4 bg-primaryBottom px-4',
                 IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]',
             )}

@@ -18,7 +18,7 @@ import {
     type TimelineNode,
     type WorkedItem,
 } from '@dimensiondev/ui/turnTimeline';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -464,7 +464,7 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                             key={`${scenario.toolName}:${scenario.outcome}`}
                             type="button"
                             disabled={!canAddConfirm}
-                            className={classNames(
+                            className={cn(
                                 'rounded-full border px-2.5 py-1 text-xs font-medium',
                                 canAddConfirm
                                     ? 'border-secondaryLine text-main hover:bg-lightBg'
@@ -479,7 +479,7 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
             </div>
             <div
                 ref={scrollerRef}
-                className={classNames(
+                className={cn(
                     css.scroller,
                     'flex max-h-[32rem] w-full flex-col overflow-y-auto rounded-xl border border-secondaryLine bg-primaryBottom p-4',
                 )}

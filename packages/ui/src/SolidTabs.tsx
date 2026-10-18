@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ComponentType, ReactNode } from 'react';
 
 export interface SolidTabsLinkProps {
@@ -31,7 +31,7 @@ export function SolidTabs<T = unknown>({
             <ul className="no-scrollbar border-secondaryLine bg-thirdBottom relative inline-flex h-10 max-w-full items-center overflow-x-auto overflow-y-hidden rounded-md border px-[5px] py-1">
                 {data.map((value, index) => {
                     const isActive = isSelected(value);
-                    const className = classNames(
+                    const className = cn(
                         'hover:text-highlight inline-flex h-8 cursor-pointer items-center rounded px-3 text-sm font-medium transition-colors',
                         {
                             'text-second bg-transparent': !isActive,

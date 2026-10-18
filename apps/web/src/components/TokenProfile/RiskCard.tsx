@@ -1,5 +1,5 @@
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Fragment, type HTMLProps, memo } from 'react';
 
 import {
@@ -32,19 +32,19 @@ export const RiskCard = memo<RiskCardProps>(function RiskCard({ level, messages,
     return (
         <div
             {...rest}
-            className={classNames(
+            className={cn(
                 'box-border flex w-[568px] cursor-pointer flex-row gap-3 rounded-lg border border-line bg-primaryBottom p-4 text-main',
                 rest.className,
             )}
         >
-            <div className={classNames('inline-flex items-center justify-center self-start', textColor)}>{icon}</div>
+            <div className={cn('inline-flex items-center justify-center self-start', textColor)}>{icon}</div>
             <div className="flex flex-col gap-1">
                 {messages.map((message) => {
                     const title = message.title(security);
                     const description = message.message(security);
                     return (
                         <Fragment key={title}>
-                            <div className={classNames('font-bold', textColor)}>{title}</div>
+                            <div className={cn('font-bold', textColor)}>{title}</div>
                             {description ? <div className="text-sm text-secondary">{description}</div> : null}
                         </Fragment>
                     );

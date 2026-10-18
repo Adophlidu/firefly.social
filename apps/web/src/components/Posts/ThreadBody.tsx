@@ -4,7 +4,7 @@ import { useRouter } from '@bprogress/next';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
@@ -74,7 +74,7 @@ export const ThreadBody = memo(
                 initial={!disableAnimate ? { opacity: 0 } : false}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className={classNames('scroll-m-[75px] bg-bottom', {
+                className={cn('scroll-m-[75px] bg-bottom', {
                     'cursor-pointer': !isSamePost,
                 })}
                 onClick={() => {
@@ -109,7 +109,7 @@ export const ThreadBody = memo(
                     <div className="flex">
                         {isDetail && isLast ? null : (
                             <div
-                                className={classNames('ml-5 mr-8 border-[0.8px]', {
+                                className={cn('ml-5 mr-8 border-[0.8px]', {
                                     'border-transparent bg-transparent dark:border-transparent dark:bg-none': isLast,
                                     'border-gray-300 bg-gray-300 dark:border-gray-700 dark:bg-gray-700': !isLast,
                                 })}
@@ -117,7 +117,7 @@ export const ThreadBody = memo(
                         )}
 
                         <div
-                            className={classNames('w-full min-w-0 max-w-[calc(100%_-_53px)]', {
+                            className={cn('w-full min-w-0 max-w-[calc(100%_-_53px)]', {
                                 'pb-5': !isLast,
                                 'md:-mt-[14px]': !isDetailPage || !isLast,
                             })}
@@ -157,7 +157,7 @@ export const ThreadBody = memo(
                                     disablePadding
                                     post={post}
                                     disabled={post.isHidden}
-                                    className="!mt-0 border-y border-line py-3 pl-2.5 pr-4"
+                                    className="mt-0 border-y border-line py-3 pl-2.5 pr-4"
                                 />
                             </div>
                         ) : null}

@@ -1,7 +1,7 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
@@ -50,7 +50,7 @@ export function FireflyWalletHomePage({ children }: PropsWithChildren) {
                 }}
                 className="sticky top-0 z-10 mb-2 w-full border-b border-ui-v2-border-subtle/50 bg-ui-v2-surface-background px-4"
             >
-                <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}>
+                <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}>
                     {tabs.map(({ id, label }) => (
                         <TabBarItem value={id} key={id} className={WALLET_TAB_ITEM_CLASS_NAME}>
                             {label}

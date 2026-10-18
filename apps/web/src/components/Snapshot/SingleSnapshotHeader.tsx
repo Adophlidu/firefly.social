@@ -3,7 +3,7 @@
 import SnapshotIcon from '@dimensiondev/assets/snapshot.svg';
 import { SourceInURL } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
@@ -29,7 +29,7 @@ export const SingleSnapshotHeader = memo<SingleSnapshotHeaderProps>(function Sin
     const { data: ens } = useEnsName(data.author.id, !data.author.handle);
 
     return (
-        <header className={classNames('flex w-full items-start gap-3', className)}>
+        <header className={cn('flex w-full items-start gap-3', className)}>
             <Link href={authorUrl} className="z-1" onClick={(event) => event.stopPropagation()}>
                 <Avatar
                     className="size-10"

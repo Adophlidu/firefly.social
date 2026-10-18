@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { Image } from '#/esm/Image.js';
@@ -45,7 +45,7 @@ export const SportTeamDisplay = memo(function SportTeamDisplay({
     className,
 }: SportTeamDisplayProps) {
     return (
-        <div className={classNames('flex items-center justify-between gap-3', className)}>
+        <div className={cn('flex items-center justify-between gap-3', className)}>
             <div className="flex min-w-0 flex-1 items-center gap-2">
                 <TeamLogo team={homeTeam} />
                 <div className="min-w-0">

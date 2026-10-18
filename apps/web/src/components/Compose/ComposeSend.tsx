@@ -8,7 +8,7 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
@@ -159,7 +159,7 @@ export function ComposeSend(_props: ComposeSendProps) {
                         <LoadingIcon size={24} className="text-main" />
                     ) : (
                         <SendIcon
-                            className={classNames('text-tabLine', {
+                            className={cn('text-tabLine', {
                                 'text-commonDanger': hasError,
                                 'text-third': hasError,
                             })}
@@ -202,7 +202,7 @@ export function ComposeSend(_props: ComposeSendProps) {
             >
                 <ClickableButton
                     disabled={disabled}
-                    className={classNames(
+                    className={cn(
                         'relative flex min-w-[100px] items-center justify-center gap-1 overflow-hidden rounded-full px-1 py-2 text-medium font-bold leading-[18px]',
                         hasError ? 'bg-commonDanger text-white' : 'bg-black text-white dark:bg-white dark:text-black',
                     )}

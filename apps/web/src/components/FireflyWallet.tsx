@@ -10,7 +10,7 @@ import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ShieldIcon } from '@dimensiondev/icons/ShieldIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -374,7 +374,7 @@ export function FireflyWallet() {
                 />
             ) : null}
             <div
-                className={classNames(
+                className={cn(
                     'fixed bottom-0 left-1/2 h-0 w-full max-w-[1265px] -translate-x-1/2 duration-100',
                     isOpen ? 'z-50' : 'z-30',
                     {
@@ -389,7 +389,7 @@ export function FireflyWallet() {
                     aria-modal={isMobile || undefined}
                     aria-hidden={isMobile ? !isOpen : undefined}
                     onTransitionEnd={handleDrawerTransitionEnd}
-                    className={classNames(
+                    className={cn(
                         'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-primaryBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-[#14171A] max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
                         {
                             'pointer-events-none scale-0 opacity-0 max-md:translate-y-full max-md:scale-100':
@@ -516,7 +516,7 @@ export function FireflyWallet() {
                                 <ChevronDownIcon
                                     width={12}
                                     height={12}
-                                    className={classNames({
+                                    className={cn({
                                         'rotate-180': !isOpen,
                                     })}
                                 />
@@ -529,7 +529,7 @@ export function FireflyWallet() {
                         title="Firefly Wallet"
                         tabIndex={isOpen ? 0 : -1}
                         src={'/wallet-iframe'}
-                        className={classNames('size-full duration-100', {
+                        className={cn('size-full duration-100', {
                             'opacity-0': !isOpen,
                         })}
                     />
@@ -537,7 +537,7 @@ export function FireflyWallet() {
                 <button
                     type="button"
                     aria-label="Open Firefly Wallet"
-                    className={classNames(
+                    className={cn(
                         'absolute bottom-4 right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',
                         { 'lg:hidden': !isMiniWalletPath },

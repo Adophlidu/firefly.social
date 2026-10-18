@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -27,7 +27,7 @@ export const MessageBubbleShell = memo(function MessageBubbleShell({
 
     return (
         <div
-            className={classNames('flex w-full min-w-0', {
+            className={cn('flex w-full min-w-0', {
                 'justify-end': item.isSelf,
                 'justify-start': !item.isSelf,
                 'mt-1': isGroupedWithPrevious,
@@ -35,14 +35,14 @@ export const MessageBubbleShell = memo(function MessageBubbleShell({
             })}
         >
             <div
-                className={classNames('flex min-w-0 max-w-[82%] flex-col md:max-w-[72%]', {
+                className={cn('flex min-w-0 max-w-[82%] flex-col md:max-w-[72%]', {
                     'items-end': item.isSelf,
                 })}
             >
                 {children}
                 {shouldShowMetadata ? (
                     <div
-                        className={classNames('mt-1 flex items-center gap-2 px-1 text-[10px] text-second', {
+                        className={cn('mt-1 flex items-center gap-2 px-1 text-[10px] text-second', {
                             'justify-end': item.isSelf,
                         })}
                     >

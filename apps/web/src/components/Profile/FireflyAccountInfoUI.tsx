@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import type { FireflyAccountProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import type { HTMLProps } from 'react';
 
@@ -37,7 +37,7 @@ export function FireflyAccountInfoUI({
     const accountName = displayName || t`Firefly User`;
 
     return (
-        <div className={classNames('relative flex w-full flex-col items-center bg-primaryBottom pt-2.5', className)}>
+        <div className={cn('relative flex w-full flex-col items-center bg-primaryBottom pt-2.5', className)}>
             {banner ? (
                 <Image
                     src={banner}

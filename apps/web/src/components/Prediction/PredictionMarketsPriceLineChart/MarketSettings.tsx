@@ -1,5 +1,5 @@
 import { AdjustmentsIcon } from '@dimensiondev/icons/AdjustmentsIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, memo, useCallback } from 'react';
 
@@ -34,7 +34,7 @@ export const MarketSettings = memo<MarketSettingsProps>(function MarketSettings(
             {({ open }) => (
                 <>
                     <PopoverButton
-                        className={classNames(
+                        className={cn(
                             '-mt-1 flex size-6 items-center justify-center rounded hover:bg-bg',
                             open ? 'bg-bg' : '',
                         )}

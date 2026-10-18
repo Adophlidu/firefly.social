@@ -1,5 +1,5 @@
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -51,7 +51,7 @@ function TokensLayout() {
                 >
                     {tokensAccount ? (
                         <MaskedValue
-                            className={classNames(
+                            className={cn(
                                 'mt-1 whitespace-nowrap font-mono text-sm font-medium leading-5',
                                 Number(tokensAccount.pnl_24h) >= 0
                                     ? 'text-ui-v2-text-success'
@@ -68,7 +68,7 @@ function TokensLayout() {
                     onValueChange={(path) => navigate({ to: path, resetScroll: false })}
                     className="sticky top-11 z-10 mt-2 w-full border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4"
                 >
-                    <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'w-full gap-5')}>
+                    <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'w-full gap-5')}>
                         {tabs.map(({ path, label }) => (
                             <TabBarItem value={path} key={path} className={WALLET_TAB_ITEM_CLASS_NAME}>
                                 {label}

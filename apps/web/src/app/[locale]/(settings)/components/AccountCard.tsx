@@ -9,7 +9,7 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { ProfileName } from '@dimensiondev/ui/ProfileName';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -73,7 +73,7 @@ function DisconnectButton({ account, disabled }: { account: Pick<Account, 'profi
             aria-label="Disconnect"
             loading={loading}
             disabled={disabled}
-            className={classNames({ '!opacity-40': !!disabled })}
+            className={cn({ '!opacity-40': !!disabled })}
             tooltip={<Trans>Disconnect</Trans>}
             onClick={disabled ? undefined : disconnect}
         >
@@ -119,7 +119,7 @@ export function AccountCards() {
             return (
                 <div className="relative w-full">
                     {!isLoading && error ? (
-                        <ErrorHandler reset={refetch} error={error} className="absolute left-0 top-0 !h-full w-full" />
+                        <ErrorHandler reset={refetch} error={error} className="absolute left-0 top-0 size-full" />
                     ) : null}
                 </div>
             );

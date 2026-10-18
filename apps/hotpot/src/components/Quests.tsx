@@ -1,7 +1,7 @@
 'use client';
 
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -249,7 +249,7 @@ function QuestRow({
         <div className="bg-brand-cream comic-border-thick shadow-comic-sm flex flex-col items-center justify-between gap-3 rounded-[13px] p-[19px] transition hover:translate-x-0.5 sm:flex-row sm:gap-4 sm:rounded-2xl sm:p-5">
             <div className="flex w-full items-center space-x-3">
                 <div
-                    className={classNames(
+                    className={cn(
                         'border-brand-border flex size-10 flex-shrink-0 items-center justify-center rounded-[10px] border-2 sm:size-[33px] sm:rounded-xl',
                         meta.iconClass,
                     )}
@@ -262,7 +262,7 @@ function QuestRow({
                             {meta.title}
                         </h4>
                         <span
-                            className={classNames(
+                            className={cn(
                                 'ml-2 inline-block rounded px-1.5 py-0.5 align-middle font-mono text-[10px] font-bold',
                                 meta.badgeClass,
                             )}
@@ -283,7 +283,7 @@ function QuestRow({
                 </div>
             </div>
             <button
-                className={classNames(
+                className={cn(
                     'font-bungee comic-border-thick shadow-comic-sm flex-shrink-0 rounded-[10px] px-4 py-2 text-[10px] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-xl sm:text-xs',
                     buttonClass,
                     textClass,

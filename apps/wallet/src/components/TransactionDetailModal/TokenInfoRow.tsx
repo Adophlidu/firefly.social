@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isZero, multipliedBy } from '@dimensiondev/web3/numbers';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -71,7 +71,7 @@ export function TokenInfoRow({
         <div>
             {label ? (
                 <div
-                    className={classNames(
+                    className={cn(
                         'text-left text-sm font-medium text-secondary',
                         showLabelMarginTop ? 'mt-3' : undefined,
                     )}
@@ -79,12 +79,7 @@ export function TokenInfoRow({
                     {label}
                 </div>
             ) : null}
-            <div
-                className={classNames(
-                    'flex items-center justify-between gap-2 rounded-lg bg-bg p-3',
-                    containerClassName,
-                )}
-            >
+            <div className={cn('flex items-center justify-between gap-2 rounded-lg bg-bg p-3', containerClassName)}>
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                     <Link
                         className="shrink-0"
@@ -128,7 +123,7 @@ export function TokenInfoRow({
                 </div>
                 <div className="flex shrink-0 flex-col items-end">
                     {amountText ? (
-                        <span className={classNames('whitespace-nowrap text-sm font-medium', amountClassName)}>
+                        <span className={cn('whitespace-nowrap text-sm font-medium', amountClassName)}>
                             {amountPrefix ? (
                                 <>
                                     {`${amountPrefix} `}

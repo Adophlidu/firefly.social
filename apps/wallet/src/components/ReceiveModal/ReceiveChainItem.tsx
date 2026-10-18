@@ -3,7 +3,7 @@ import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import type { HTMLProps, ReactNode } from 'react';
 
@@ -19,7 +19,7 @@ export interface ReceiveChainItemProps extends Pick<HTMLProps<'div'>, 'className
 export function ReceiveChainItem({ chainId, name, address, onClickQrCodeButton, className }: ReceiveChainItemProps) {
     const [copied, handleCopy] = useCopyText(address);
     return (
-        <div className={classNames('flex w-full items-center justify-between rounded-2xl bg-bg p-3', className)}>
+        <div className={cn('flex w-full items-center justify-between rounded-2xl bg-bg p-3', className)}>
             <div className="flex space-x-2 text-left">
                 <ChainIcon chainId={chainId} className="size-10 shrink-0 !bg-transparent" size={40} />
                 <div>
@@ -37,7 +37,7 @@ export function ReceiveChainItem({ chainId, name, address, onClickQrCodeButton, 
                     <QrcodeIcon width={18} height={18} className="size-[18px] shrink-0" />
                 </ClickableButton>
                 <ClickableButton
-                    className={classNames(
+                    className={cn(
                         'inline-flex size-8 items-center justify-center rounded-full bg-secondaryLine duration-100 hover:scale-105 active:scale-95',
                         {
                             'text-success': copied,

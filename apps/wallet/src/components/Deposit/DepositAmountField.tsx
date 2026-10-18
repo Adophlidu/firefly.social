@@ -1,6 +1,6 @@
 import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ChangeEvent, FocusEvent, RefObject } from 'react';
 
 import { TokenIcon } from '#/components/TokenIcon.js';
@@ -54,7 +54,7 @@ export function DepositAmountField({
                 autoComplete="off"
                 ref={inputRef}
                 autoFocus
-                className={classNames(
+                className={cn(
                     'h-10 w-full border-none text-center text-[40px] font-bold leading-10 outline-none focus:outline-none focus:ring-0',
                     {
                         'text-danger': isInsufficientBalance,

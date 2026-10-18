@@ -5,7 +5,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { generateCryptoKey } from '@dimensiondev/utils/generateCryptoKey';
 import { t } from '@lingui/core/macro';
@@ -163,7 +163,7 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
                     <QRCode
                         value={schemaURL}
                         size={246}
-                        className={classNames({
+                        className={cn({
                             'blur-md': isInvalid,
                         })}
                     />

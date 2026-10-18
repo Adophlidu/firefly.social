@@ -2,7 +2,7 @@
 
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
@@ -65,11 +65,11 @@ export const TimeRangeSettings = memo<TimeRangeSettingsProps>(function TimeRange
     );
 
     return (
-        <div className={classNames('flex min-w-0 flex-1 flex-wrap items-center gap-1', className)}>
+        <div className={cn('flex min-w-0 flex-1 flex-wrap items-center gap-1', className)}>
             {timeRanges.map((range) => (
                 <ClickableButton
                     key={range}
-                    className={classNames(
+                    className={cn(
                         'h-[18px] rounded px-1.5 text-xs !leading-[18px] hover:text-highlight',
                         range === timeRange
                             ? 'bg-highlight/20 font-semibold text-highlight'

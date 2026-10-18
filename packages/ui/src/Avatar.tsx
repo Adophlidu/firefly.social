@@ -2,7 +2,7 @@
 
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { matchDomainSuffix } from '@dimensiondev/utils/matchDomainSuffix';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
@@ -87,7 +87,7 @@ export const Avatar = memo(function Avatar({
         return (
             <span
                 style={{ height: size, width: size }}
-                className={classNames('bg-secondary max-w-none rounded-full', className)}
+                className={cn('bg-secondary max-w-none rounded-full', className)}
             />
         );
     }
@@ -97,7 +97,7 @@ export const Avatar = memo(function Avatar({
         <img
             {...rest}
             loading="lazy"
-            className={classNames('bg-secondary max-w-none rounded-full object-cover', className)}
+            className={cn('bg-secondary max-w-none rounded-full object-cover', className)}
             style={{
                 height: size,
                 width: size,

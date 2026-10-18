@@ -7,7 +7,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -163,7 +163,7 @@ export function WalletMixInfo({ profiles = EMPTY_LIST, hasFireflyAccount = false
                 </div>
             </div>
             <div
-                className={classNames('h-6 text-2xl font-bold', {
+                className={cn('h-6 text-2xl font-bold', {
                     'w-[120px] animate-pulse bg-main/25': isLoading,
                 })}
             >

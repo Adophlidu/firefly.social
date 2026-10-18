@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -28,7 +28,7 @@ export const ChartLabels = memo<ChartLabelsProps>(function ChartLabels({ labels,
                             }}
                         />
                         <span
-                            className={classNames(
+                            className={cn(
                                 'text-main',
                                 isSingleMarket ? 'text-base' : 'text-xs',
                                 isSingleMarket && label.isResolved ? 'font-bold' : '',

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapAction, SnapButtonProps } from '@dimensiondev/workers-snap';
 
 import { ACCENT_BORDER_MAP, ACCENT_COLOR_MAP, ACCENT_TEXT_MAP } from '#/post-links/snap/SnapContext.js';
@@ -31,11 +31,11 @@ export function SnapButton({
                 e.stopPropagation();
                 if (action) onPress?.(action, elementId);
             }}
-            className={classNames(
+            className={cn(
                 'flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium transition-opacity',
                 variant === 'primary'
-                    ? classNames('text-white', ACCENT_COLOR_MAP[accent])
-                    : classNames('border bg-transparent', ACCENT_BORDER_MAP[accent], ACCENT_TEXT_MAP[accent]),
+                    ? cn('text-white', ACCENT_COLOR_MAP[accent])
+                    : cn('border bg-transparent', ACCENT_BORDER_MAP[accent], ACCENT_TEXT_MAP[accent]),
                 { 'cursor-not-allowed opacity-50': disabled, 'hover:opacity-90': !disabled },
             )}
         >

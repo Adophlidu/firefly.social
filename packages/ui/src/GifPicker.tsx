@@ -22,7 +22,7 @@ import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Popover } from '@dimensiondev/ui/Popover';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
@@ -41,7 +41,7 @@ function GifPickerCellInner<T>({ item, onSelect, className }: GifPickerCellProps
     return (
         <button
             type="button"
-            className={classNames('bg-lightBg w-full overflow-hidden rounded-xl', className ?? 'h-36')}
+            className={cn('bg-lightBg w-full overflow-hidden rounded-xl', className ?? 'h-36')}
             onClick={() => onSelect(item)}
         >
             {isBroken ? null : (
@@ -81,7 +81,7 @@ interface PillRowProps {
 function PillRow({ items, activeId, className, onSelect }: PillRowProps) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'no-scrollbar bg-lightBg w-fit max-w-full shrink-0 overflow-x-auto whitespace-nowrap rounded-3xl px-4 py-1',
                 className,
             )}
@@ -92,7 +92,7 @@ function PillRow({ items, activeId, className, onSelect }: PillRowProps) {
                     <ClickableButton
                         key={item.id}
                         aria-pressed={isActive}
-                        className={classNames(
+                        className={cn(
                             'rounded-full text-base font-bold leading-7',
                             item.icon
                                 ? 'mx-1 inline-flex size-7 items-center justify-center md:mx-0 md:w-auto md:px-4'
@@ -106,7 +106,7 @@ function PillRow({ items, activeId, className, onSelect }: PillRowProps) {
                     >
                         {item.icon ? <span className="md:hidden">{item.icon}</span> : null}
                         {/* Keeps the label as the accessible name even where the icon replaces it. */}
-                        <span className={classNames({ 'sr-only md:not-sr-only': !!item.icon })}>{item.label}</span>
+                        <span className={cn({ 'sr-only md:not-sr-only': !!item.icon })}>{item.label}</span>
                     </ClickableButton>
                 );
             })}
@@ -116,7 +116,7 @@ function PillRow({ items, activeId, className, onSelect }: PillRowProps) {
 
 function GifGridList({ className, children, ...rest }: GridListProps) {
     return (
-        <div {...rest} className={classNames('grid grid-cols-2 content-start gap-2 md:grid-cols-3', className)}>
+        <div {...rest} className={cn('grid grid-cols-2 content-start gap-2 md:grid-cols-3', className)}>
             {children}
         </div>
     );

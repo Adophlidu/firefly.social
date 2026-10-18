@@ -7,7 +7,7 @@ import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { ThumbDownIcon } from '@dimensiondev/icons/ThumbDownIcon';
 import { ThumbUpIcon } from '@dimensiondev/icons/ThumbUpIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 export type MessageFeedback = 'like' | 'dislike';
@@ -45,10 +45,7 @@ function ActionIconButton({
                 type="button"
                 aria-label={label}
                 aria-pressed={pressed}
-                className={classNames(
-                    'hover:bg-lightBg hover:text-main rounded p-1.5',
-                    pressed ? 'text-main' : 'text-second',
-                )}
+                className={cn('hover:bg-lightBg hover:text-main rounded p-1.5', pressed ? 'text-main' : 'text-second')}
                 onClick={onClick}
             >
                 {children}
@@ -105,7 +102,7 @@ export const MessageActions = memo(function MessageActions({
     const copyButtonLabel = copied ? copiedLabel : copyLabel;
 
     return (
-        <div className={classNames('flex items-center gap-1', className)}>
+        <div className={cn('flex items-center gap-1', className)}>
             {onReload && reloadLabel ? (
                 <ActionIconButton label={reloadLabel} onClick={onReload}>
                     <ReloadIcon width={17} height={17} />

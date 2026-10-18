@@ -30,7 +30,7 @@ import {
     usePerpsClient,
     usePerpsComputedAccountValue,
 } from '@dimensiondev/perps-react';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
@@ -563,7 +563,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         aria-label="Favorite market"
                         aria-pressed={isFavorite}
                         disabled={favoriteMutation.isPending}
-                        className={classNames(
+                        className={cn(
                             'flex size-[30px] items-center justify-center disabled:cursor-not-allowed disabled:opacity-50',
                             { 'text-warn': isFavorite },
                         )}
@@ -581,9 +581,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         <p className="text-[13px] font-medium leading-[17px] text-second">
                             {coinInfo ? formatPerpsPrice(markPrice, coinInfo.szDecimals) : '--'}{' '}
                             <span
-                                className={classNames(
-                                    new BigNumber(priceChange ?? '').gte(0) ? 'text-success' : 'text-danger',
-                                )}
+                                className={cn(new BigNumber(priceChange ?? '').gte(0) ? 'text-success' : 'text-danger')}
                             >
                                 {priceChange === undefined ? '--' : formatPerpsPercent(priceChange, { signed: true })}
                             </span>
@@ -806,7 +804,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 <button
                     type="button"
                     disabled={submitDisabled}
-                    className={classNames(
+                    className={cn(
                         'h-12 w-full rounded-full text-base font-bold text-white disabled:opacity-40',
                         direction === 'buy' ? 'bg-success' : 'bg-danger',
                     )}
@@ -883,7 +881,7 @@ function DirectionTab({
             type="button"
             role="tab"
             aria-selected={selected}
-            className={classNames(
+            className={cn(
                 'flex-1 rounded px-3 py-1.5 text-sm font-semibold',
                 selected ? (direction === 'buy' ? 'bg-success text-white' : 'bg-danger text-white') : 'text-second',
             )}
@@ -906,7 +904,7 @@ function SizeSlider({ value, onChange }: { value: number; onChange(value: number
             {steps.map((step) => (
                 <span
                     key={step}
-                    className={classNames(
+                    className={cn(
                         'pointer-events-none absolute top-1/2 z-10 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-primaryBottom',
                         step < value ? 'border-main' : 'border-third',
                     )}
@@ -946,7 +944,7 @@ function CheckboxRow({
                 type="button"
                 role="checkbox"
                 aria-checked={checked}
-                className={classNames(
+                className={cn(
                     'flex size-4 items-center justify-center rounded-[3px] border',
                     checked ? 'border-main bg-main text-primaryBottom' : 'border-third',
                 )}
@@ -1142,7 +1140,7 @@ function MarginOption({
         <button type="button" className="w-full text-left" onClick={onClick}>
             <span className="flex items-center gap-1.5 text-base font-medium">
                 <span
-                    className={classNames(
+                    className={cn(
                         'flex size-5 items-center justify-center rounded-[4px] border',
                         selected ? 'border-main bg-main text-primaryBottom' : 'border-main',
                     )}

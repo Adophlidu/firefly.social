@@ -3,7 +3,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
@@ -39,7 +39,7 @@ export const ChannelInfoUI = memo<Props>(function ChannelInfoUI({
     const name = <span className="text-lg font-black leading-6 text-lightMain">{channel.name}</span>;
 
     return (
-        <article {...rest} className={classNames('flex gap-2.5 p-3', rest.className)}>
+        <article {...rest} className={cn('flex gap-2.5 p-3', rest.className)}>
             {isChannelPage ? avatar : <Link href={url}>{avatar}</Link>}
 
             <div className="relative flex flex-1 flex-col gap-1">

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 export type ActiveTagVariant = 'warn' | 'danger';
 
@@ -16,11 +16,9 @@ export function ActiveTag({ className, variant = 'warn' }: ActiveTagProps) {
     const dotClass = variantDotClass[variant];
 
     return (
-        <div className={classNames('relative flex items-center justify-center overflow-visible', className)}>
-            <div className={classNames('relative z-10 size-[7px] rounded-full', dotClass)} />
-            <div
-                className={classNames('absolute -inset-px size-[9px] animate-ping rounded-full opacity-75', dotClass)}
-            />
+        <div className={cn('relative flex items-center justify-center overflow-visible', className)}>
+            <div className={cn('relative z-10 size-[7px] rounded-full', dotClass)} />
+            <div className={cn('absolute -inset-px size-[9px] animate-ping rounded-full opacity-75', dotClass)} />
         </div>
     );
 }

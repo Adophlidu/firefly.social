@@ -3,7 +3,7 @@
 import { useMount } from '@dimensiondev/hooks/useMount';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
 import { memo, Suspense, useState } from 'react';
@@ -38,7 +38,7 @@ export const DraftPage = memo(function DraftPage() {
                 ].map(({ type, title }) => (
                     <div key={type} className="flex flex-1 flex-col">
                         <ClickableButton
-                            className={classNames(
+                            className={cn(
                                 'flex h-[46px] items-center justify-center whitespace-nowrap px-[14px] font-extrabold transition-all',
                                 currentTab === type ? 'text-main' : 'text-third hover:text-main',
                             )}
@@ -52,7 +52,7 @@ export const DraftPage = memo(function DraftPage() {
                             {title}
                         </ClickableButton>
                         <span
-                            className={classNames(
+                            className={cn(
                                 'h-1 w-full rounded-full bg-fireflyBrand transition-all',
                                 currentTab !== type ? 'hidden' : '',
                             )}

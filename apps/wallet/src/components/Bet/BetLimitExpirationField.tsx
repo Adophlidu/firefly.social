@@ -1,6 +1,6 @@
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatExpirationEtDate } from '@dimensiondev/utils/formatExpirationEt';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
@@ -116,7 +116,7 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                                             </div>
                                         </div>
                                         <span
-                                            className={classNames(
+                                            className={cn(
                                                 'flex size-6 shrink-0 items-center justify-center rounded-full border',
                                                 isSelected
                                                     ? 'border-transparent bg-main text-primaryBottom'

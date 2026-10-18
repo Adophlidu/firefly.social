@@ -7,7 +7,7 @@ import { NotificationType } from '@dimensiondev/enums';
 import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -78,7 +78,7 @@ export function UnifiedNotificationBase({
             initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className={classNames('border-b border-secondaryLine px-4 py-3 dark:border-line', {
+            className={cn('border-b border-secondaryLine px-4 py-3 dark:border-line', {
                 'cursor-pointer hover:bg-bg': isClickable,
             })}
             onClick={isClickable ? onClick : undefined}

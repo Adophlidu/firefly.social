@@ -3,7 +3,7 @@ import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -26,16 +26,14 @@ function MethodRow({
         <button
             type="button"
             disabled={disabled}
-            className={classNames(
+            className={cn(
                 'flex w-full cursor-pointer items-center gap-3 rounded-xl bg-ui-v2-surface-base p-2 text-left',
                 'duration-100 active:scale-[0.99]',
                 { 'cursor-default opacity-60': !!disabled },
             )}
             onClick={onClick}
         >
-            <span
-                className={classNames('flex size-10 shrink-0 items-center justify-center rounded-full', iconClassName)}
-            >
+            <span className={cn('flex size-10 shrink-0 items-center justify-center rounded-full', iconClassName)}>
                 {icon}
             </span>
             <span className="min-w-0 flex-1">

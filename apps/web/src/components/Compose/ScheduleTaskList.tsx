@@ -10,7 +10,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
@@ -134,7 +134,7 @@ const ScheduleTaskItem = memo(function ScheduleTaskItem({ task }: { task: Schedu
         <div className="border-b border-line p-3">
             <div className="flex items-center justify-between">
                 <div
-                    className={classNames('text-[12px] font-bold', {
+                    className={cn('text-[12px] font-bold', {
                         'text-danger': isFailed,
                         'text-main': !isFailed,
                     })}

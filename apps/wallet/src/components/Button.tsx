@@ -1,6 +1,6 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ButtonHTMLAttributes, forwardRef } from 'react';
 
 // Not exported: nothing outside this file names them, and `ButtonVariantOptions` below
@@ -51,7 +51,7 @@ export interface ButtonVariantOptions {
  * with tailwind-merge so a later group still overrides an earlier conflicting one.
  */
 export function buttonVariants({ variant, size, colorPattern, rounded, className }: ButtonVariantOptions = {}) {
-    return classNames(
+    return cn(
         BASE_CLASS,
         VARIANT_CLASS[variant ?? 'default'],
         SIZE_CLASS[size ?? 'default'],

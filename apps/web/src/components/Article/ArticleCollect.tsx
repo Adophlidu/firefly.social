@@ -6,7 +6,7 @@ import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
@@ -235,7 +235,7 @@ export function ArticleCollect({ article }: ArticleCollectProps) {
             ) : (
                 <ChainGuardButton
                     targetChainId={collectParams?.chainId}
-                    className={classNames(
+                    className={cn(
                         'mt-6 inline-flex w-full gap-1 max-md:mt-4',
                         disabled ? 'cursor-not-allowed opacity-50' : '',
                     )}

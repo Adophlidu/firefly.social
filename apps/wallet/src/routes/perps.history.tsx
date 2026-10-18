@@ -12,7 +12,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
@@ -93,7 +93,7 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                 </div>
                 {pnl === null ? null : (
                     <strong
-                        className={classNames(
+                        className={cn(
                             'shrink-0 text-sm font-semibold leading-5',
                             { 'text-[#3dc233]': pnl.isPositive() },
                             { 'text-[#ff3545]': pnl.isNegative() },
@@ -146,7 +146,7 @@ const AccountActivityCard = memo(function AccountActivityCard({
                 </time>
             </div>
             <strong
-                className={classNames(
+                className={cn(
                     'shrink-0 text-sm font-semibold leading-5',
                     isWithdrawal ? 'text-[#ff3545]' : 'text-[#3dc233]',
                 )}
@@ -283,7 +283,7 @@ function HistoryMetric({
     align?: 'left' | 'right';
 }) {
     return (
-        <div className={classNames('min-w-0', { 'text-right': align === 'right' })}>
+        <div className={cn('min-w-0', { 'text-right': align === 'right' })}>
             <dd className="truncate text-sm font-semibold leading-5">{value}</dd>
             <dt className="truncate text-xs font-medium leading-[14px] text-[#767676]">{label}</dt>
         </div>

@@ -2,7 +2,7 @@
 
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ImageProps } from 'next/image.js';
 import { memo, useState } from 'react';
 
@@ -26,13 +26,13 @@ export const ImageWithLoading = memo<ImageWithLoadingProps>(function ImageWithLo
     }, [src]);
 
     return (
-        <div className={classNames('relative overflow-hidden', wrapperClassName)}>
+        <div className={cn('relative overflow-hidden', wrapperClassName)}>
             <Image
                 unoptimized
                 alt={alt || 'Firefly'}
                 src={src}
                 {...rest}
-                className={classNames('size-full', className)}
+                className={cn('size-full', className)}
                 onLoadStart={() => setLoading(true)}
                 onLoad={() => setLoading(false)}
                 onError={() => setLoading(false)}

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -35,13 +35,9 @@ function MultipleScores({ scores }: { scores: SportScore[] }) {
                 const away = set.score[1] ?? 0;
                 return (
                     <div key={i} className="flex items-center gap-2 text-xs">
-                        <span className={classNames(home > away ? 'text-lightMain font-bold' : 'text-third')}>
-                            {home}
-                        </span>
+                        <span className={cn(home > away ? 'text-lightMain font-bold' : 'text-third')}>{home}</span>
                         <span className="text-third">-</span>
-                        <span className={classNames(away > home ? 'text-lightMain font-bold' : 'text-third')}>
-                            {away}
-                        </span>
+                        <span className={cn(away > home ? 'text-lightMain font-bold' : 'text-third')}>{away}</span>
                     </div>
                 );
             })}
@@ -74,7 +70,7 @@ export const SportFinalScore = memo(function SportFinalScore({ scores, scoreType
             </span>
             <div className="flex items-center gap-2">
                 <span
-                    className={classNames('text-sm font-bold', {
+                    className={cn('text-sm font-bold', {
                         'text-lightMain': homeWins || winResult === undefined,
                         'opacity-40': !homeWins && winResult !== undefined,
                     })}
@@ -83,7 +79,7 @@ export const SportFinalScore = memo(function SportFinalScore({ scores, scoreType
                 </span>
                 <span className="text-third text-sm">-</span>
                 <span
-                    className={classNames('text-sm font-bold', {
+                    className={cn('text-sm font-bold', {
                         'text-lightMain': awayWins || winResult === undefined,
                         'opacity-40': !awayWins && winResult !== undefined,
                     })}

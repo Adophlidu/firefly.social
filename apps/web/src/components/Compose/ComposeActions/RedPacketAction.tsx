@@ -8,7 +8,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { fetchImageAsPNG } from '@dimensiondev/utils/fetchImageAsPNG';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -128,7 +128,7 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
     const content = (
         <ClickableButton
             aria-disabled={rpDisabled}
-            className={classNames('size-5', {
+            className={cn('size-5', {
                 'cursor-wait opacity-50': loading,
                 'cursor-not-allowed opacity-50': !loading && rpDisabled,
                 'cursor-pointer': !loading && !rpDisabled,

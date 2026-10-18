@@ -2,7 +2,7 @@
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLAttributes, memo, useEffect, useState } from 'react';
@@ -89,14 +89,14 @@ export const TransactionCard = memo(function TransactionCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = classNames(
+    const shellClass = cn(
         'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
         className,
     );
 
     if (pending) {
         return (
-            <div {...rest} className={classNames(shellClass, 'animate-pulse')}>
+            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
                 <span className="bg-bg block h-5 w-3/4 rounded" />
                 <span className="bg-bg mt-2 block h-3 w-1/3 rounded" />
             </div>
@@ -130,7 +130,7 @@ export const TransactionCard = memo(function TransactionCard({
             href={data.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={classNames(shellClass, 'hover:border-main transition-colors')}
+            className={cn(shellClass, 'hover:border-main transition-colors')}
         >
             <div className="flex items-center gap-2">
                 <TokenLeg token={data.fromToken} />

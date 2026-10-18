@@ -8,7 +8,7 @@ import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS, MAX_CHAT_MESSAGE_LENGT
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getVideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -315,7 +315,7 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
             ) : null}
             {content.length > MESSAGE_LENGTH_COUNTER_THRESHOLD ? (
                 <p
-                    className={classNames('mb-1 px-2 text-right text-[10px] font-medium', {
+                    className={cn('mb-1 px-2 text-right text-[10px] font-medium', {
                         'text-danger': content.length >= MAX_CHAT_MESSAGE_LENGTH,
                         'text-second': content.length < MAX_CHAT_MESSAGE_LENGTH,
                     })}
@@ -329,7 +329,7 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                     <MoreActionMenu
                         className="z-10 shrink-0"
                         buttonProps={{
-                            className: classNames(
+                            className: cn(
                                 'size-9 justify-center rounded-full bg-primaryBottom text-main transition-opacity',
                                 isAttachmentsFull ? 'cursor-not-allowed opacity-50' : 'hover:opacity-80',
                             ),
@@ -420,7 +420,7 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                 <button
                     type="button"
                     disabled={!canSend}
-                    className={classNames('grid size-9 shrink-0 place-items-center rounded-full transition-colors', {
+                    className={cn('grid size-9 shrink-0 place-items-center rounded-full transition-colors', {
                         'bg-fireflyBrand text-white hover:opacity-90': canSend,
                         'cursor-not-allowed bg-line text-second': !canSend,
                     })}

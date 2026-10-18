@@ -3,7 +3,7 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo } from 'react';
@@ -60,7 +60,7 @@ export const PredictionMarketFilter = memo<PredictionMarketFilterProps>(function
                                 {markets.map((market) => (
                                     <ClickableButton
                                         key={market.id}
-                                        className={classNames(
+                                        className={cn(
                                             'flex h-[34px] w-full items-center gap-3 truncate px-4 transition duration-150 ease-in hover:bg-lightBg',
                                             market.id === marketId ? 'font-semibold' : '',
                                         )}

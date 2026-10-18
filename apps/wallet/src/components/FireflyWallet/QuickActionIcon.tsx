@@ -1,6 +1,6 @@
 import '#/components/FireflyWallet/QuickActionIcon.css';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 export type QuickActionName = 'deposit' | 'transfer' | 'send' | 'swap';
@@ -24,7 +24,7 @@ const STROKE = {
  * has its own keyframes but shares one duration and easing.
  */
 export const QuickActionIcon = memo(function QuickActionIcon({ name, size = 24 }: QuickActionIconProps) {
-    const className = classNames('quick-action-icon', `qai-${name}`);
+    const className = cn('quick-action-icon', `qai-${name}`);
     switch (name) {
         case 'deposit':
             return (

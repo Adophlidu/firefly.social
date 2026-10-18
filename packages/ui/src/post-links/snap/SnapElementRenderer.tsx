@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAction, SnapUI } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 
@@ -120,7 +120,7 @@ export function SnapElementRenderer({ elementId, ui, onAction }: Props) {
             const { direction = 'vertical', gap = 'md', justify } = element.props;
             return (
                 <div
-                    className={classNames('flex w-full', GAP_MAP[gap], justify ? JUSTIFY_MAP[justify] : '', {
+                    className={cn('flex w-full', GAP_MAP[gap], justify ? JUSTIFY_MAP[justify] : '', {
                         'flex-col': direction === 'vertical',
                         'flex-row flex-wrap items-center': direction === 'horizontal',
                     })}

@@ -9,7 +9,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ScanIcon } from '@dimensiondev/icons/ScanIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch, useRouter } from '@tanstack/react-router';
@@ -126,7 +126,7 @@ export function MainView() {
     return (
         <div className="rounded-lg px-6 pb-6 max-md:max-h-[calc(100vh_-_64px)] max-md:overflow-auto md:w-[400px]">
             <div
-                className={classNames(
+                className={cn(
                     'no-scrollbar rounded-lg md:max-h-[492px]',
                     isOpenFireflyAccountMenu ? 'overflow-hidden' : 'overflow-auto',
                 )}
@@ -175,12 +175,9 @@ export function MainView() {
                         return (
                             <div className="overflow-hidden rounded-lg border border-secondaryLine" key={index}>
                                 <ClickableButton
-                                    className={classNames(
-                                        'flex w-full cursor-pointer items-center justify-between p-2',
-                                        {
-                                            'bg-bg': !profile || (index % 2 === 0 && !isLogin),
-                                        },
-                                    )}
+                                    className={cn('flex w-full cursor-pointer items-center justify-between p-2', {
+                                        'bg-bg': !profile || (index % 2 === 0 && !isLogin),
+                                    })}
                                     onClick={() => {
                                         if (profile) return;
                                         if (source !== Source.Email) {

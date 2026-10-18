@@ -2,7 +2,7 @@
 
 import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { HourglassIcon } from '@dimensiondev/icons/HourglassIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLProps, useState } from 'react';
@@ -29,7 +29,7 @@ export function Timer({ endTime, className, icon }: TimerProps) {
     if (isExpired || !timeLeft) return null;
     return (
         <div
-            className={classNames(
+            className={cn(
                 'flex items-center justify-center gap-[6px] text-nowrap rounded-full bg-[#E8E8FF] px-[13px] py-[7px] opacity-75 backdrop-blur-[5px]',
                 className,
             )}

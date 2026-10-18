@@ -13,7 +13,7 @@ import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { removeAtEnd } from '@dimensiondev/utils/removeAtEnd';
 import { trimify } from '@dimensiondev/utils/trimify';
@@ -176,7 +176,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
     if (post.isHidden || (muted && !isProfilePage)) {
         return (
             <CollapsedContent
-                className={classNames({
+                className={cn({
                     'mb-2': !isQuote,
                     'mt-2': !isQuote && noLeftPadding,
                     '-mt-3 pl-[52px]': !noLeftPadding,
@@ -204,12 +204,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
             <div className="mt-2 break-words text-base text-main" ref={mergedRef}>
                 <NakedMarkup
                     post={post}
-                    className={classNames(
-                        'line-clamp-5 w-full self-stretch break-words text-left text-medium opacity-75',
-                        {
-                            'max-h-[7.8rem]': mounted && IS_SAFARI && IS_APPLE,
-                        },
-                    )}
+                    className={cn('line-clamp-5 w-full self-stretch break-words text-left text-medium opacity-75', {
+                        'max-h-[7.8rem]': mounted && IS_SAFARI && IS_APPLE,
+                    })}
                 >
                     {liteRawContent}
                 </NakedMarkup>
@@ -230,7 +227,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
 
     return (
         <article
-            className={classNames('mb-1.5 overflow-hidden break-words text-base text-main', {
+            className={cn('mb-1.5 overflow-hidden break-words text-base text-main', {
                 '-mt-2 pl-[52px]': !noLeftPadding,
                 'mt-1.5': noLeftPadding,
             })}

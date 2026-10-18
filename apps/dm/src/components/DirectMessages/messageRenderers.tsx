@@ -1,5 +1,5 @@
 import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType } from 'react';
 
@@ -36,7 +36,7 @@ function defineRenderer<K extends DirectMessageItem['kind']>(
 function TextMessage({ item }: MessageContentProps<'text'>) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'max-w-full whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-[18px] [overflow-wrap:anywhere]',
                 {
                     'rounded-br-[4px] bg-main text-primaryBottom': item.isSelf,

@@ -3,7 +3,7 @@
 import { BlockIcon } from '@dimensiondev/icons/BlockIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useRef } from 'react';
 
@@ -35,7 +35,7 @@ export function TwitterFollowButton({
     return (
         <ClickableButton
             ref={hoverRef}
-            className={classNames(
+            className={cn(
                 'text-medium flex h-8 items-center justify-center rounded-full border font-semibold transition-all hover:cursor-default',
                 variantClassName,
                 {

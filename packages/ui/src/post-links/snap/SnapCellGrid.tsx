@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapCellGridProps } from '@dimensiondev/workers-snap';
 import type { CSSProperties } from 'react';
 
@@ -72,7 +72,7 @@ export function SnapCellGrid({
 
     return (
         <div
-            className={classNames('w-full overflow-hidden rounded-lg', CELL_GRID_GAP_MAP[gap])}
+            className={cn('w-full overflow-hidden rounded-lg', CELL_GRID_GAP_MAP[gap])}
             style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)` }}
         >
             {Array.from({ length: totalCells }).map((_, idx) => {
@@ -82,11 +82,11 @@ export function SnapCellGrid({
                 return (
                     <div
                         key={idx}
-                        className={classNames(
+                        className={cn(
                             'flex items-center justify-center overflow-hidden text-xs font-medium',
                             rowHeight ? '' : 'aspect-square',
                             cellBg.className,
-                            sel ? classNames('ring-2 ring-inset', ACCENT_RING_MAP[accent]) : null,
+                            sel ? cn('ring-2 ring-inset', ACCENT_RING_MAP[accent]) : null,
                             { 'cursor-pointer hover:opacity-80': isSelectable },
                         )}
                         style={{

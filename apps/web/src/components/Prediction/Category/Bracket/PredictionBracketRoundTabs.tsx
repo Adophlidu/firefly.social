@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
@@ -69,7 +69,7 @@ export const PredictionBracketRoundTabs = memo(function PredictionBracketRoundTa
                         key={roundId}
                         ref={active ? activePillRef : undefined}
                         onClick={() => onSelect(roundId)}
-                        className={classNames(
+                        className={cn(
                             'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold transition-colors',
                             active ? 'bg-highlight text-white' : 'bg-bg text-second',
                         )}

@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -25,7 +25,7 @@ export function DepositPayTokenRow({
 }: DepositPayTokenRowProps) {
     if (isLoading || !token) {
         return (
-            <div className={classNames('flex h-[60px] w-full items-center gap-3', className)}>
+            <div className={cn('flex h-[60px] w-full items-center gap-3', className)}>
                 <div className="size-9 rounded-full bg-lightBg" />
                 <div className="flex-1">
                     <div className="h-5 w-[50px] bg-lightBg" />
@@ -36,7 +36,7 @@ export function DepositPayTokenRow({
         );
     }
 
-    const rowClassName = classNames(
+    const rowClassName = cn(
         'flex h-[60px] w-full items-center gap-3',
         onSelect ? 'cursor-pointer' : undefined,
         className,

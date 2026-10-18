@@ -1,5 +1,5 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 interface SwiperIndicatorProps {
@@ -18,12 +18,7 @@ export const SwiperIndicator = memo<SwiperIndicatorProps>(function SwiperIndicat
     if (total <= 0) return null;
 
     return (
-        <div
-            className={classNames(
-                'no-scrollbar flex h-8 items-center justify-center gap-1.5 overflow-x-auto',
-                className,
-            )}
-        >
+        <div className={cn('no-scrollbar flex h-8 items-center justify-center gap-1.5 overflow-x-auto', className)}>
             {Array.from({ length: total }).map((_, index) => (
                 <ClickableButton
                     key={index}
@@ -33,7 +28,7 @@ export const SwiperIndicator = memo<SwiperIndicatorProps>(function SwiperIndicat
                     }}
                     aria-label={`Go to slide ${index + 1} of ${total}`}
                 >
-                    <span className={classNames('bg-highlight size-full', activeIndex === index ? '' : 'opacity-50')} />
+                    <span className={cn('bg-highlight size-full', activeIndex === index ? '' : 'opacity-50')} />
                 </ClickableButton>
             ))}
         </div>

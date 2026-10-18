@@ -1,6 +1,6 @@
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type CSSProperties, memo, useId, useMemo, useState } from 'react';
@@ -148,7 +148,7 @@ export const PortfolioChart = memo(function PortfolioChart({
         return (
             <button
                 type="button"
-                className={classNames('block h-16 w-[88px] shrink-0 cursor-pointer', className)}
+                className={cn('block h-16 w-[88px] shrink-0 cursor-pointer', className)}
                 aria-label={t`Expand chart`}
                 onClick={onExpand}
             >
@@ -163,7 +163,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                     <path
                         d={chart.line}
                         style={pathStyle(chart.line)}
-                        className={classNames(lineClass, PATH_TRANSITION_CLASS)}
+                        className={cn(lineClass, PATH_TRANSITION_CLASS)}
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={2}
@@ -177,9 +177,9 @@ export const PortfolioChart = memo(function PortfolioChart({
     }
 
     return (
-        <div className={classNames('w-full', className)}>
+        <div className={cn('w-full', className)}>
             <div className="relative">
-                <div className={classNames('transition-opacity duration-200', isFetching ? 'opacity-40' : undefined)}>
+                <div className={cn('transition-opacity duration-200', isFetching ? 'opacity-40' : undefined)}>
                     <svg
                         viewBox="0 0 335 180"
                         className="h-[180px] w-full cursor-pointer"
@@ -206,7 +206,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                                 <path
                                     d={chart.line}
                                     style={pathStyle(chart.line)}
-                                    className={classNames(lineClass, PATH_TRANSITION_CLASS)}
+                                    className={cn(lineClass, PATH_TRANSITION_CLASS)}
                                     fill="none"
                                     stroke="currentColor"
                                     strokeWidth={2}
@@ -230,7 +230,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                         <button
                             key={option}
                             type="button"
-                            className={classNames(
+                            className={cn(
                                 'rounded-full px-3 py-1.5 text-sm leading-5',
                                 option === range
                                     ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'

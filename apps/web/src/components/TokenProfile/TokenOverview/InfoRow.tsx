@@ -1,6 +1,6 @@
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { isNumber } from 'lodash-es';
 import type { HTMLProps, ReactNode } from 'react';
@@ -20,7 +20,7 @@ interface InfoRowProps extends Omit<HTMLProps<HTMLDivElement>, 'title'> {
 
 export function InfoRow({ title, description, amount, asInfinite, value, extra, className, ...rest }: InfoRowProps) {
     return (
-        <div className={classNames('flex items-center gap-2 text-medium', className)} {...rest}>
+        <div className={cn('flex items-center gap-2 text-medium', className)} {...rest}>
             <span className="whitespace-nowrap text-second">{title}</span>
             {description ? (
                 <Tooltip placement="top" content={description} touch>
@@ -31,7 +31,7 @@ export function InfoRow({ title, description, amount, asInfinite, value, extra, 
                 <div className="ml-auto min-w-0">{extra}</div>
             ) : (
                 <div
-                    className={classNames(
+                    className={cn(
                         'ml-auto min-w-0 truncate whitespace-nowrap font-inter font-bold text-main',
                         asInfinite ? 'text-2xl leading-[22.5px]' : 'text-medium',
                     )}

@@ -2,7 +2,7 @@
 
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
@@ -20,7 +20,7 @@ export const TruthSocialPostMarkup = memo<Props>(function TruthSocialPostMarkup(
 
     return (
         <>
-            <div ref={ref} className={classNames({ 'line-clamp-5': showMore })}>
+            <div ref={ref} className={cn({ 'line-clamp-5': showMore })}>
                 <PostMarkup post={post} canShowMore={false} content={postContent} />
             </div>
             {overflow || !showMore ? (

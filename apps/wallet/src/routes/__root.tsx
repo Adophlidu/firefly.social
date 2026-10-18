@@ -4,7 +4,7 @@ import '@dimensiondev/ui/Tooltip.css';
 import { STATUS } from '@dimensiondev/enums';
 import { APP_BASE_PATH, envs } from '@dimensiondev/envs/wallet';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { installFireflyDevKeyFetch } from '@dimensiondev/utils/fireflyDevKey';
 import { THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import {
@@ -83,7 +83,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     return (
         <html
             lang="en"
-            className={classNames(
+            className={cn(
                 // no-scrollbar: the w3m modal toggles body overflow on open/close;
                 // a visible document scrollbar would then flash and shift the layout
                 // width, so hide it app-wide like the native apps.
@@ -101,12 +101,12 @@ function RootDocument({ children }: { children: ReactNode }) {
             </head>
             <body
                 // Unified page background across the wallet (bg-pageBg, Figma #F6F8FA).
-                className={classNames('mx-auto flex min-h-screen flex-col items-center bg-pageBg text-main', {
+                className={cn('mx-auto flex min-h-screen flex-col items-center bg-pageBg text-main', {
                     'h-full min-h-0 overflow-hidden': isPerpsRoute,
                 })}
             >
                 <div
-                    className={classNames('flex w-full max-w-[800px] flex-1 flex-col items-center', {
+                    className={cn('flex w-full max-w-[800px] flex-1 flex-col items-center', {
                         'min-h-0 overflow-hidden': isPerpsRoute,
                     })}
                 >

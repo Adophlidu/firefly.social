@@ -20,7 +20,7 @@ import {
     splitUserMessageText,
     toUserClientToolInvocation,
 } from '@dimensiondev/ui/userClientTools';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
 import { openConversationInputs, useEveAgent } from 'eve/react';
@@ -779,7 +779,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     return (
         <>
             <div
-                className={classNames('flex size-full min-h-0 flex-col overflow-hidden', {
+                className={cn('flex size-full min-h-0 flex-col overflow-hidden', {
                     'md:border-r md:border-line': !embedded,
                 })}
             >
@@ -850,7 +850,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 ) : null}
 
                 <div
-                    className={classNames({
+                    className={cn({
                         'relative flex w-full flex-col items-center px-4 pb-4 md:px-6': hasMessages,
                         // Sit slightly above geometric center — true centering reads as too low.
                         'flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24': !hasMessages,

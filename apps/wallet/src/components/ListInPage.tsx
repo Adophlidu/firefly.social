@@ -1,5 +1,5 @@
 import { useWindowSize } from '@dimensiondev/hooks/useWindowSize';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Components, VirtuosoHandle } from 'react-virtuoso';
@@ -105,7 +105,7 @@ export function ListInPage<T = unknown, C = unknown>({
             key={VirtualListProps?.listKey}
             context={Context as C}
             components={Components}
-            className={classNames('max-md:no-scrollbar w-full min-w-0', className)}
+            className={cn('max-md:no-scrollbar w-full min-w-0', className)}
             virtuosoRef={virtuoso}
         />
     );

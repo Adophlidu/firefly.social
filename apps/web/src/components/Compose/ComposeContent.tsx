@@ -1,7 +1,7 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { AttachmentType, type SocialSource } from '@dimensiondev/enums';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { last } from 'lodash-es';
 
 import { ComposeImages } from '#/components/Compose/ComposeImages.js';
@@ -55,7 +55,7 @@ export function ComposeContent(props: ComposeContentProps) {
             {/* image */}
             {images.length > 0 ? (
                 <ComposeImages
-                    className={classNames('mt-2 grow overflow-hidden rounded-lg', {
+                    className={cn('mt-2 grow overflow-hidden rounded-lg', {
                         'max-h-[288px]': images.length > 1 || !images.some((image) => image.isRpPayloadImage),
                     })}
                     images={images}

@@ -2,7 +2,7 @@
 
 import { ArticlePlatform } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { memo, useCallback } from 'react';
 
@@ -57,7 +57,7 @@ export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function Singl
     );
 
     return (
-        <header className={classNames('flex w-full min-w-0 items-start gap-3', className)}>
+        <header className={cn('flex w-full min-w-0 items-start gap-3', className)}>
             <Link href={authorUrl} className="relative z-1" onClick={handleAvatarClick} target={target}>
                 <Avatar
                     className={avatarProps.className}

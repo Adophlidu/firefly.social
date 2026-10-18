@@ -8,7 +8,7 @@ import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
 import {
@@ -333,7 +333,7 @@ export const MessageList = memo(function MessageList({
     const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
 
     return (
-        <div className={classNames('relative min-h-0', className)}>
+        <div className={cn('relative min-h-0', className)}>
             <div ref={containerRef} className="overflow-anchor-none h-full overflow-y-auto">
                 <div ref={contentRef} className="relative mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4">
                     {messages.map((message, index) => {

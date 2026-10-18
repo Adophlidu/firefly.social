@@ -1,7 +1,7 @@
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 export interface SnapshotQuadraticChoiceProps {
@@ -23,7 +23,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
 
     return (
         <ClickableArea
-            className={classNames(
+            className={cn(
                 'bg-primaryBottom flex w-full cursor-pointer items-center justify-between rounded-[10px] border px-5 py-2',
                 {
                     'hover:border-lightHighlight': !disabled,
@@ -37,13 +37,13 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
 
             <div className="flex shrink-0 items-center gap-[6px]">
                 <div
-                    className={classNames('flex min-w-[100px] items-center justify-between rounded-full', {
+                    className={cn('flex min-w-[100px] items-center justify-between rounded-full', {
                         'bg-bg03': !quantity,
                         'bg-lightHighlight bg-opacity-20': !!quantity,
                     })}
                 >
                     <div
-                        className={classNames('flex size-6 items-center justify-center rounded-full', {
+                        className={cn('flex size-6 items-center justify-center rounded-full', {
                             'bg-[#acacae] opacity-40': !quantity,
                             'bg-lightHighlight bg-opacity-20': !!quantity,
                         })}
@@ -56,7 +56,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                     </div>
                     <span className="font-bold">{quantity}</span>
                     <div
-                        className={classNames('flex size-6 items-center justify-center rounded-full', {
+                        className={cn('flex size-6 items-center justify-center rounded-full', {
                             'bg-[#acacae]': !quantity,
                             'bg-lightHighlight bg-opacity-20': !!quantity,
                         })}

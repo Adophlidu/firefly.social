@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 interface ComposerToolButtonProps {
@@ -22,7 +22,7 @@ export const ComposerToolButton = memo(function ComposerToolButton({
         <button
             type="button"
             disabled={disabled}
-            className={classNames('hover:bg-line grid size-8 place-items-center rounded-md', {
+            className={cn('hover:bg-line grid size-8 place-items-center rounded-md', {
                 'cursor-not-allowed opacity-50': disabled,
             })}
             aria-label={label}

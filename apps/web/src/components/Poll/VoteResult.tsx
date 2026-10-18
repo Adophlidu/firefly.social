@@ -1,5 +1,5 @@
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { motion } from 'framer-motion';
 
@@ -38,7 +38,7 @@ export function VoteResult({ option, totalVotes, maxPercent }: VoteResultProps) 
             </div>
             <div className="absolute z-10 flex size-full items-center justify-between pl-5 text-base font-bold text-lightMain">
                 <span
-                    className={classNames('mr-2 flex items-center gap-2 truncate', {
+                    className={cn('mr-2 flex items-center gap-2 truncate', {
                         'text-highlight': isUserVoted,
                         'text-lightMain': !isUserVoted && isMaxPercent,
                         'text-second': !isUserVoted && !isMaxPercent,

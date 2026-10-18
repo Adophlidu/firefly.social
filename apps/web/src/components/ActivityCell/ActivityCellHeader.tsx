@@ -2,7 +2,7 @@ import { Source } from '@dimensiondev/enums';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Time } from '@dimensiondev/ui/Time';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import type { HTMLProps, ReactNode } from 'react';
 import type { Address } from 'viem';
@@ -43,7 +43,7 @@ export function ActivityCellHeader({
     const { data: defiUnitedTier } = useDefiUnitedBadge(address);
 
     return (
-        <div className={classNames('flex items-start gap-3', className)} {...rest}>
+        <div className={cn('flex items-start gap-3', className)} {...rest}>
             <div className="flex flex-1 grow flex-row items-center truncate text-[15px] leading-6 max-md:max-w-[calc(100%_-_56px)]">
                 <ConditionalLink
                     href={authorUrl}

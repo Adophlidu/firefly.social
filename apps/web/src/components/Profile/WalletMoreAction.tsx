@@ -4,7 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { MenuItem, type MenuProps } from '@headlessui/react';
@@ -44,7 +44,7 @@ export const WalletMoreAction = memo<MoreProps>(function WalletMoreAction({ prof
         <MoreActionMenu
             button={<MoreIcon width={22} height={22} className="shrink-0" />}
             className={className}
-            buttonClassName={classNames(
+            buttonClassName={cn(
                 'size-8 justify-center rounded-lg bg-primaryBottom !text-highlight dark:bg-white dark:bg-opacity-[0.08] dark:text-main',
                 buttonClassName,
             )}
@@ -114,7 +114,7 @@ function MuteAllByWalletMenuItem({
         <MenuItem>
             {({ close }) => (
                 <MuteAllByWallet
-                    className={classNames({ hidden: !noFireflyAccount || profileCount <= 1 })}
+                    className={cn({ hidden: !noFireflyAccount || profileCount <= 1 })}
                     address={address}
                     handle={ensOrAddress}
                     onClose={close}

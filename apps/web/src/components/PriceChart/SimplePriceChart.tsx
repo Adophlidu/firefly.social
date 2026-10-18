@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 import { Line, LineChart, ResponsiveContainer, YAxis } from 'recharts';
 
@@ -15,7 +15,7 @@ export const SimplePriceChart = memo<SimplePriceChartProps>(function SimplePrice
     const isUp = useIsPriceUp(records);
     const stroke = isUp ? 'rgb(var(--color-success))' : 'rgb(var(--color-danger))';
     return (
-        <div {...rest} className={classNames('relative overflow-visible', rest.className)}>
+        <div {...rest} className={cn('relative overflow-visible', rest.className)}>
             <ResponsiveContainer>
                 <LineChart data={records}>
                     <Line

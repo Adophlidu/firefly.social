@@ -1,7 +1,7 @@
 'use client';
 
 import type { SocialSource } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
@@ -22,7 +22,7 @@ function ThreadBodyLoading({ isLast = false }: { isLast?: boolean }) {
             </div>
             <div className="flex w-full">
                 <div
-                    className={classNames('ml-5 mr-8 border-[0.8px]', {
+                    className={cn('ml-5 mr-8 border-[0.8px]', {
                         'border-transparent bg-transparent dark:border-transparent dark:bg-none': isLast,
                         'border-gray-300 bg-gray-300 dark:border-gray-700 dark:bg-gray-700': !isLast,
                     })}

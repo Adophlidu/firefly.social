@@ -8,7 +8,7 @@ import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -82,7 +82,7 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
                     <span className="flex items-center text-base font-bold text-main">{connection.ens[0]}</span>
                 ) : null}
                 <div
-                    className={classNames(
+                    className={cn(
                         'flex items-center gap-1',
                         connection.ens?.[0] ? 'text-second' : 'font-semibold text-main',
                     )}

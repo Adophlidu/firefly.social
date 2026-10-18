@@ -4,7 +4,7 @@ import { SwapFromPage } from '@dimensiondev/enums';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isGreaterThan, isLessThan, minus, multipliedBy, plus, toFixed } from '@dimensiondev/web3/numbers';
@@ -293,10 +293,7 @@ export const TokenInput = memo(function TokenInput({
 
     return (
         <div
-            className={classNames(
-                'flex flex-col gap-2 rounded-2xl bg-primaryBottom px-3 pb-5 pt-3 dark:bg-lightBg',
-                className,
-            )}
+            className={cn('flex flex-col gap-2 rounded-2xl bg-primaryBottom px-3 pb-5 pt-3 dark:bg-lightBg', className)}
         >
             <div className="relative flex items-center justify-between">
                 <span className="text-[14px] font-medium leading-[14px] text-secondary">
@@ -350,7 +347,7 @@ export const TokenInput = memo(function TokenInput({
                     onChange={handleAmountChange}
                     autoFocus={autoFocus}
                     disabled={!isEditable}
-                    className={classNames(
+                    className={cn(
                         inputFieldClassName,
                         'flex-1 border-0 bg-transparent p-0 text-[32px] font-semibold leading-[32px] shadow-none placeholder:text-third focus-visible:ring-0',
                         { 'text-[#ff3545]': isInsufficient },

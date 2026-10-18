@@ -8,7 +8,7 @@ import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -161,7 +161,7 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
 
     return (
         <ClickableArea
-            className={classNames(
+            className={cn(
                 'border-b border-line py-3 last:border-b-0',
                 isApplying ? 'cursor-not-allowed' : 'cursor-pointer',
             )}
@@ -170,7 +170,7 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
         >
             <div className="flex h-7 items-center justify-between">
                 <div
-                    className={classNames('flex items-center gap-1 text-[12px] font-bold', {
+                    className={cn('flex items-center gap-1 text-[12px] font-bold', {
                         'text-danger': hasError,
                         'text-secondary': !hasError,
                     })}
@@ -194,7 +194,7 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
                 )}
             </div>
             <div
-                className={classNames('my-2 cursor-pointer text-fourMain', {
+                className={cn('my-2 cursor-pointer text-fourMain', {
                     'text-third': isDisabled || isApplying,
                 })}
             >

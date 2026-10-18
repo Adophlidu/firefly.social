@@ -1,7 +1,7 @@
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuButton } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -77,7 +77,7 @@ export function TriggerButton({
 
     if (!isProfilePageSource(source)) return null;
 
-    const triggerClassName = classNames(
+    const triggerClassName = cn(
         'group mr-2.5 flex h-6 max-w-[200px] flex-row items-center rounded-lg px-2 py-1 text-xs outline-none duration-100',
         isCurrentSource
             ? {

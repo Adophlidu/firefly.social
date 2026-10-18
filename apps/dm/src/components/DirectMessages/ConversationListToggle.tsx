@@ -1,7 +1,7 @@
 import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon';
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo } from 'react';
 
@@ -22,7 +22,7 @@ export const ConversationListToggle = memo(function ConversationListToggle({
         <Tooltip content={label} placement="bottom">
             <button
                 type="button"
-                className={classNames(
+                className={cn(
                     'hidden size-9 shrink-0 place-items-center rounded-md border border-line bg-lightBg text-second transition-colors hover:bg-primaryBottom hover:text-main md:grid',
                     className,
                 )}

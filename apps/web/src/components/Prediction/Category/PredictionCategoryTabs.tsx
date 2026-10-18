@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -37,7 +37,7 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
                         if (categorySlug) capturePolymarketHomeSportTypeClick('games', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_GAMES_TAB);
                     }}
-                    className={classNames(
+                    className={cn(
                         'flex h-full flex-1 items-center justify-center whitespace-nowrap rounded-md px-4 text-sm font-bold transition-colors',
                         tab === PREDICTION_CATEGORY_GAMES_TAB ? 'bg-primaryBottom text-main shadow-sm' : 'text-second',
                     )}
@@ -51,7 +51,7 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
                         if (categorySlug) capturePolymarketHomeSportTypeClick('props', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_PROPS_TAB);
                     }}
-                    className={classNames(
+                    className={cn(
                         'flex h-full flex-1 items-center justify-center whitespace-nowrap rounded-md px-4 text-sm font-bold transition-colors',
                         tab === PREDICTION_CATEGORY_PROPS_TAB ? 'bg-primaryBottom text-main shadow-sm' : 'text-second',
                     )}
@@ -65,7 +65,7 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
                         if (categorySlug) capturePolymarketHomeSportTypeClick('bracket', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_BRACKET_TAB);
                     }}
-                    className={classNames(
+                    className={cn(
                         'flex h-full flex-1 items-center justify-center whitespace-nowrap rounded-md px-4 text-sm font-bold transition-colors',
                         tab === PREDICTION_CATEGORY_BRACKET_TAB
                             ? 'bg-primaryBottom text-main shadow-sm'
@@ -81,7 +81,7 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
                         if (categorySlug) capturePolymarketHomeSportTypeClick('groups', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_GROUPS_TAB);
                     }}
-                    className={classNames(
+                    className={cn(
                         'flex h-full flex-1 items-center justify-center whitespace-nowrap rounded-md px-4 text-sm font-bold transition-colors',
                         tab === PREDICTION_CATEGORY_GROUPS_TAB ? 'bg-primaryBottom text-main shadow-sm' : 'text-second',
                     )}

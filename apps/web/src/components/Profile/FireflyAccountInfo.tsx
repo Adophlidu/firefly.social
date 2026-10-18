@@ -11,7 +11,7 @@ import type {
     WalletProfiles,
 } from '@dimensiondev/types/firefly';
 import { EnsName } from '@dimensiondev/ui/EnsName';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
@@ -279,7 +279,7 @@ function NavigationBar({
     return (
         <Title title={title} className="gap-3">
             <div
-                className={classNames('flex shrink-0 transform-gpu gap-2 duration-200', {
+                className={cn('flex shrink-0 transform-gpu gap-2 duration-200', {
                     'pointer-events-none opacity-0': !showProfileAction,
                 })}
             >

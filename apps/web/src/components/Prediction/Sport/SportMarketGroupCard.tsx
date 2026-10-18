@@ -4,7 +4,7 @@ import { BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
@@ -186,7 +186,7 @@ function SportLineSwitcher({
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 '-mx-4 mt-4 flex h-12 items-center justify-between border-t border-line px-3',
                 flushBottom ? '-mb-4' : '',
             )}
@@ -206,7 +206,7 @@ function SportLineSwitcher({
                             key={option.key}
                             type="button"
                             data-line-key={option.key}
-                            className={classNames(
+                            className={cn(
                                 'shrink-0 rounded-full px-2 py-1 text-sm leading-[18px]',
                                 option.key === selectedKey
                                     ? 'font-semibold text-main'
@@ -349,7 +349,7 @@ function SportMarketDetailsTabsContent({
                     <button
                         key={item}
                         type="button"
-                        className={classNames(
+                        className={cn(
                             'h-10 border-b-4 text-sm font-bold leading-6 transition-colors',
                             activeTab === item
                                 ? 'border-highlight text-highlight'

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -107,22 +107,21 @@ export const QuestionOptionList = memo(function QuestionOptionList({
                             type="button"
                             role="option"
                             aria-selected={highlighted}
-                            className={classNames(
-                                'flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left text-sm',
-                                { 'bg-lightBg': highlighted },
-                            )}
+                            className={cn('flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left text-sm', {
+                                'bg-lightBg': highlighted,
+                            })}
                             onMouseEnter={() => setHighlightedIndex(index)}
                             onClick={() => onSelect(option.id)}
                         >
                             <span
-                                className={classNames(
+                                className={cn(
                                     'flex size-4 shrink-0 items-center justify-center rounded-full border',
                                     highlighted ? 'border-main' : 'border-second',
                                 )}
                                 aria-hidden
                             />
                             <span
-                                className={classNames(
+                                className={cn(
                                     'min-w-0 flex-1 whitespace-pre-wrap leading-5',
                                     highlighted
                                         ? option.style === 'danger'

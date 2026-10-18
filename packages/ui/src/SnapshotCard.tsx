@@ -1,7 +1,7 @@
 'use client';
 
 import type { SnapshotState } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { type ReactNode, useState } from 'react';
@@ -53,14 +53,14 @@ export function SnapshotCard({
 
     return (
         <ClickableArea
-            className={classNames(
+            className={cn(
                 'border-line bg-bg text-main relative mt-[6px] flex flex-col gap-2 rounded-2xl border p-3 text-left',
                 className,
             )}
         >
             {statusSlot ?? (status ? <SnapshotStatus status={status} className="self-start" /> : null)}
             <h3
-                className={classNames('text-main line-clamp-2 text-left text-[20px] font-bold leading-[22px]', {
+                className={cn('text-main line-clamp-2 text-left text-[20px] font-bold leading-[22px]', {
                     'max-h-[40px]': clampHeightFallback,
                 })}
             >
@@ -73,7 +73,7 @@ export function SnapshotCard({
                     <TabList className="flex w-full rounded-t-xl bg-none">
                         {tabs.map((label, i) => (
                             <Tab
-                                className={classNames(
+                                className={cn(
                                     'flex-1 rounded-t-xl px-4 py-2 text-base font-bold leading-5 outline-none',
                                     {
                                         'text-secondary': currentTabIndex !== i,

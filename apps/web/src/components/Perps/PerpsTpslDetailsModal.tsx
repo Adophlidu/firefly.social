@@ -3,7 +3,7 @@
 import { formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { DialogTitle } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
@@ -167,7 +167,7 @@ export const PerpsTpslDetailsModal = memo(function PerpsTpslDetailsModal({
                 <div aria-hidden className="mx-auto h-8 w-px bg-line" />
 
                 <div
-                    className={classNames('mx-auto grid gap-4', {
+                    className={cn('mx-auto grid gap-4', {
                         'max-w-[360px] grid-cols-1': children.length === 1,
                         'grid-cols-1 md:grid-cols-2': children.length > 1,
                     })}

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
@@ -11,7 +11,7 @@ export interface NoResultsFallbackProps extends HTMLProps<HTMLDivElement> {
 
 export function NoResultsFallback({ icon, message, className, ...rest }: NoResultsFallbackProps) {
     return (
-        <div className={classNames('flex flex-col items-center py-12 text-secondary', className)} {...rest}>
+        <div className={cn('flex flex-col items-center py-12 text-secondary', className)} {...rest}>
             {icon ?? <NoDataIllustration className="size-[88px]" />}
             <div className="mt-3 break-words text-center text-medium font-bold">
                 {message ?? (

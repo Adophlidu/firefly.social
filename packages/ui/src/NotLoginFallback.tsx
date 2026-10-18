@@ -2,7 +2,7 @@
 
 import { type LoginFallbackSource, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
@@ -90,10 +90,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
     return (
         <div
             {...rest}
-            className={classNames(
-                'flex grow flex-col items-center justify-center space-y-9 pb-12 pt-[15vh]',
-                className,
-            )}
+            className={cn('flex grow flex-col items-center justify-center space-y-9 pb-12 pt-[15vh]', className)}
         >
             {/* Fallback illustration is a static app-served asset, no CDN optimization needed. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -116,7 +113,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
                     ))}
             </span>
             <ClickableButton
-                className={classNames(
+                className={cn(
                     'rounded-[10px] bg-transparent px-5 py-3.5 text-sm font-bold shadow-sm ring-1 ring-inset',
                     source ? resolveConnectButtonClass(source) : undefined,
                 )}

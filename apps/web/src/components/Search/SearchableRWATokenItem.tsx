@@ -1,7 +1,7 @@
 'use client';
 
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -68,7 +68,7 @@ export const SearchableRWATokenItem = memo<SearchableRWATokenItemProps>(function
                     <span className="shrink-0">{token.token_symbol}</span>
                     <span className="shrink-0 text-third">｜</span>
                     <span
-                        className={classNames('truncate text-third', bedStead.className)}
+                        className={cn('truncate text-third', bedStead.className)}
                         title={token.token_contract_address}
                     >
                         {formatTokenAddress(token.token_contract_address)}
@@ -94,7 +94,7 @@ export const SearchableRWATokenItem = memo<SearchableRWATokenItemProps>(function
                 ) : (
                     <data
                         value={priceChange}
-                        className={classNames('font-inter text-sm font-medium leading-5', {
+                        className={cn('font-inter text-sm font-medium leading-5', {
                             'text-success': priceChange >= 0,
                             'text-danger': priceChange < 0,
                         })}

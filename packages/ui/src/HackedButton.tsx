@@ -1,5 +1,5 @@
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -9,7 +9,7 @@ export const HackedButton = memo(function HackedButton({ className, ...rest }: H
     return (
         <ClickableButton
             {...rest}
-            className={classNames(
+            className={cn(
                 'border-danger bg-danger text-medium box-border flex h-8 min-w-[112px] cursor-default items-center justify-center whitespace-nowrap rounded-lg border px-5 font-semibold text-white outline-none transition-all',
                 className,
             )}

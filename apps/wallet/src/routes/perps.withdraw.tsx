@@ -5,7 +5,7 @@ import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { createPerpsClient } from '@dimensiondev/perps-core';
 import { formatPerpsDecimal } from '@dimensiondev/perps-core/utils';
 import { usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -171,7 +171,7 @@ function PerpsWithdrawPage() {
                         autoComplete="off"
                         autoFocus
                         placeholder="$0"
-                        className={classNames(
+                        className={cn(
                             'h-10 w-full appearance-none border-0 bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-lightTextMain shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0 dark:text-neutral-50',
                             { 'text-[#ff372b] dark:text-[#ff372b]': isInsufficient },
                         )}

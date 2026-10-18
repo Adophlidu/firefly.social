@@ -7,7 +7,7 @@ import type { Profile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { AutoLinkNode } from '@lexical/link';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext.js';
 import {
@@ -119,7 +119,7 @@ const MentionsTypeaheadMenuItem = memo<MentionsTypeaheadMenuItemProps>(function 
             tabIndex={-1}
         >
             <div
-                className={classNames(
+                className={cn(
                     { 'bg-gray-200 dark:bg-gray-800': isSelected },
                     'm-1.5 flex items-center space-x-2 rounded-xl px-3 py-1 hover:bg-gray-200 dark:text-white dark:hover:bg-gray-800',
                 )}
@@ -143,7 +143,7 @@ const MentionsTypeaheadMenuItem = memo<MentionsTypeaheadMenuItemProps>(function 
                                 >
                                     <span>
                                         <SocialSourceIcon
-                                            className={classNames('inline-flex items-center', {
+                                            className={cn('inline-flex items-center', {
                                                 '-ml-1': index > 0 && self.length > 1,
                                             })}
                                             source={resolveSocialSourceFromFireflyPlatform(profile.platform)}

@@ -5,7 +5,7 @@ import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
@@ -163,10 +163,7 @@ interface ShareActionProps {
 function ShareAction({ label, icon, disabled, loading, onClick }: ShareActionProps) {
     return (
         <div
-            className={classNames(
-                'flex shrink-0 flex-col items-center gap-1',
-                disabled ? 'cursor-not-allowed opacity-50' : '',
-            )}
+            className={cn('flex shrink-0 flex-col items-center gap-1', disabled ? 'cursor-not-allowed opacity-50' : '')}
         >
             <button
                 type="button"

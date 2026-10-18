@@ -1,7 +1,7 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { notFound } from 'next/navigation.js';
@@ -51,9 +51,7 @@ export default async function Layout(props: Props) {
                     <BookmarkSourceTabs source={source} />
                 </div>
             </SignedIn>
-            <div className={classNames('flex grow flex-col', source !== Source.Tokens ? 'px-4' : null)}>
-                {props.children}
-            </div>
+            <div className={cn('flex grow flex-col', source !== Source.Tokens ? 'px-4' : null)}>{props.children}</div>
         </div>
     );
 }

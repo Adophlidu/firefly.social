@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type ComponentType, memo, type ReactNode } from 'react';
 
@@ -51,7 +51,7 @@ export const SpaceCardShell = memo<{ className?: string; children: ReactNode }>(
 }) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'bg-purple mt-3 flex min-h-[128px] w-full flex-col items-center justify-center space-y-3 rounded-2xl p-4 text-white',
                 className,
             )}
@@ -84,12 +84,7 @@ export const SpaceCard = memo<SpaceCardProps>(function SpaceCard({
     LinkComponent,
 }) {
     return (
-        <LinkComponent
-            href={href}
-            target="_blank"
-            rel="noreferrer noopener"
-            className={classNames('mt-3', SURFACE, className)}
-        >
+        <LinkComponent href={href} target="_blank" rel="noreferrer noopener" className={cn('mt-3', SURFACE, className)}>
             {tags.length ? (
                 <div className="flex items-center space-x-1">
                     {tags.map((tag, index) => (

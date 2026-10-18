@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -197,7 +197,7 @@ export function PredictionPositionItem({
                                 </span>
                             ) : (
                                 <span
-                                    className={classNames(
+                                    className={cn(
                                         'flex h-5 shrink-0 items-center gap-0.5 rounded-[10px] pl-1 pr-1.5 text-xs font-medium leading-[14px]',
                                         isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
                                     )}
@@ -231,7 +231,7 @@ export function PredictionPositionItem({
                     ) : (
                         <div className="flex min-w-0 flex-1 flex-col">
                             <div
-                                className={classNames(
+                                className={cn(
                                     'truncate text-sm font-semibold leading-5',
                                     isWon ? 'text-success' : 'text-danger',
                                 )}
@@ -295,7 +295,7 @@ export function PredictionPositionItem({
                     </div>
                     <div className="flex items-center gap-2">
                         <div
-                            className={classNames(
+                            className={cn(
                                 'h-[22px] rounded text-xs font-semibold !leading-[22px]',
                                 isGreen ? 'text-success' : 'text-danger',
                             )}
@@ -324,12 +324,7 @@ export function PredictionPositionItem({
                         </span>
                     </div>
                     <div className="flex min-w-0 flex-1 shrink-0 flex-col items-start justify-center truncate">
-                        <span
-                            className={classNames(
-                                'text-xs font-medium',
-                                position.pnl < 0 ? 'text-danger' : 'text-success',
-                            )}
-                        >
+                        <span className={cn('text-xs font-medium', position.pnl < 0 ? 'text-danger' : 'text-success')}>
                             {formatPolymarketNumber(position.pnl, { sign: true })}
                             {`(${removeTrailingZeros(Math.abs(position.pnl_rate * 100).toFixed(2))}%)`}
                         </span>

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -49,7 +49,7 @@ export const TransferSubmitBar = memo(function TransferSubmitBar({
                     <button
                         key={percentage}
                         type="button"
-                        className={classNames(
+                        className={cn(
                             'h-11 flex-1 rounded-full bg-ui-v2-surface-base text-[15px] font-semibold text-ui-v2-text-primary',
                             'duration-75 active:scale-95 active:bg-ui-v2-surface-elevated',
                         )}

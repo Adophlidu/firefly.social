@@ -4,7 +4,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -80,7 +80,7 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
     const mainButton = (
         <motion.button
             whileTap={{ scale: 0.8 }}
-            className={classNames(
+            className={cn(
                 'group relative z-10 rounded-full transition-colors duration-300',
                 isLiked ? 'text-danger' : 'text-second hover:text-danger',
                 className,

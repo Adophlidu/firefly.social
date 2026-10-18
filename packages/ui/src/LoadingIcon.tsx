@@ -1,5 +1,5 @@
 import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
 export interface LoadingIconProps extends HTMLProps<SVGElement> {
@@ -18,7 +18,7 @@ export const LoadingIcon = memo(function LoadingIcon({
             {...rest}
             width={size}
             height={size}
-            className={classNames('shrink-0', animate ? 'animate-spin' : '', className)}
+            className={cn('shrink-0', animate ? 'animate-spin' : '', className)}
             role="status"
             aria-label="Loading"
         />

@@ -5,7 +5,7 @@ import { FollowCategory, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 
@@ -52,7 +52,7 @@ export function SocialProfileInfo(props: InfoProps) {
                 src={avatarSrc}
                 alt="avatar"
                 size={avatarSize}
-                className={classNames('size-10 rounded-full border', {
+                className={cn('size-10 rounded-full border', {
                     'border-farcasterPrimary': profile.source === Source.Farcaster,
                     'border-lensButton': profile.source === Source.Lens,
                     'border-bskyPrimary': profile.source === Source.Bsky,
@@ -99,7 +99,7 @@ export function SocialProfileInfo(props: InfoProps) {
                 <div className="flex gap-3 text-sm leading-[22px]">
                     <Link
                         href={getProfileUrl(profile, FollowCategory.Following)}
-                        className={classNames('gap-1 hover:underline', {
+                        className={cn('gap-1 hover:underline', {
                             'pointer-events-none': !ENABLED_FOLLOWING_LIST_SOURCES.includes(source),
                         })}
                     >
@@ -113,7 +113,7 @@ export function SocialProfileInfo(props: InfoProps) {
 
                     <Link
                         href={getProfileUrl(profile, FollowCategory.Followers)}
-                        className={classNames('gap-1 hover:underline', {
+                        className={cn('gap-1 hover:underline', {
                             'pointer-events-none': !ENABLED_FOLLOWING_LIST_SOURCES.includes(source),
                         })}
                     >

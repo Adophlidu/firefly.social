@@ -2,7 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type ReactNode, useMemo } from 'react';
@@ -37,7 +37,7 @@ function PercentBadge({ team, percent }: { team: FifaBracketTeam | null; percent
         : undefined;
     return (
         <span
-            className={classNames(
+            className={cn(
                 'flex h-6 w-12 shrink-0 items-center justify-center rounded-lg text-xs font-medium md:h-8 md:w-[66px] md:text-[13px]',
                 color ? '' : 'bg-highlight',
             )}
@@ -64,7 +64,7 @@ function TeamSide({
     localize: (name: string) => string;
 }) {
     return (
-        <div className={classNames('flex items-center justify-between', { 'opacity-40': dimmed })}>
+        <div className={cn('flex items-center justify-between', { 'opacity-40': dimmed })}>
             <div className="flex min-w-0 items-center gap-2 md:gap-3">
                 {team?.flagUrl ? (
                     <img
@@ -170,7 +170,7 @@ export const PredictionBracketMatchCard = memo<Props>(function PredictionBracket
 
     const header = (
         <div
-            className={classNames('flex h-7 items-center gap-2 md:h-8', {
+            className={cn('flex h-7 items-center gap-2 md:h-8', {
                 // Finished matches center the "Advances" indicator — keep that for every round
                 // except Final/3rd, where the trailing label needs left alignment.
                 'justify-center': isFinal && !hasRoundLabel,

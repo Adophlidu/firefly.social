@@ -44,7 +44,7 @@ import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapIconProps } from '@dimensiondev/workers-snap';
 import type { ComponentType } from 'react';
 
@@ -129,7 +129,7 @@ export function SnapIcon({ props: { name, size = 'md', color } }: Props) {
     const { accent } = useSnapContext();
     return (
         <span
-            className={classNames('inline-flex items-center justify-center text-base', iconTextClass(color, accent))}
+            className={cn('inline-flex items-center justify-center text-base', iconTextClass(color, accent))}
             aria-label={name}
         >
             <Icon name={name} px={SIZE_PX[size]} />

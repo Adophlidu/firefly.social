@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useSelectedLayoutSegments } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -97,7 +97,7 @@ export const AppShell = memo(function AppShell({ children }: AppShellProps) {
         <div
             data-app-shell={mode.sidebar}
             data-sidebar-motion={moving ? '' : undefined}
-            className={classNames(
+            className={cn(
                 'm-auto flex w-full [--sidebar-width:0px] md:min-h-screen md:[--sidebar-expanded-width:235px] lg:w-[1265px] lg:transition-[width] lg:duration-300 lg:ease-in-out lg:[--sidebar-expanded-width:289px] lg:[&:has([data-media-viewer])]:w-full',
                 SIDEBAR_WIDTH[mode.sidebar],
             )}

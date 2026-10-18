@@ -8,7 +8,7 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { first } from 'lodash-es';
@@ -188,7 +188,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                                 <span className="text-[18px] font-bold leading-6">{title}</span>
                             ) : (
                                 <FireflyIcon
-                                    className={classNames('relative', {
+                                    className={cn('relative', {
                                         '-left-2': profiles.length === 3,
                                     })}
                                 />

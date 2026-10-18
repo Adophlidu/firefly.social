@@ -1,7 +1,7 @@
 'use client';
 
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
@@ -33,7 +33,7 @@ export function SuccessPage({ outcome, onExplore }: SuccessPageProps) {
             <GamePlayer avatar={profile.avatar} nickname={profile.nickname} />
             <div className="flex flex-col">
                 {profile.nickname ? (
-                    <h1 className={classNames('text-[32px] text-white', bedStead.className)}>{profile.nickname}</h1>
+                    <h1 className={cn('text-[32px] text-white', bedStead.className)}>{profile.nickname}</h1>
                 ) : null}
                 <p className="text-lg font-bold text-white">
                     {outcome.kind === 'welcome_back' ? (

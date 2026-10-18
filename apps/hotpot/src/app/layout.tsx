@@ -1,6 +1,6 @@
 import '#/app/globals.css';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { Metadata } from 'next';
 // @ts-expect-error -- TS7's NodeNext resolution can't find next/font/google's types without an exports map (see apps/web/src/fonts/hotpot.ts).
 import { Chango, Fredoka, Noto_Sans_SC, Space_Mono } from 'next/font/google';
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     return (
         <html
             lang="en"
-            className={classNames(
+            className={cn(
                 'scroll-smooth',
                 bungee.variable,
                 chango.variable,

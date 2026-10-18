@@ -2,7 +2,7 @@
 
 import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
@@ -17,7 +17,7 @@ export const DraftButton = memo(function DraftButton({ size = 24, tooltip, IconP
         <IconButton size={size} tooltip={tooltip ?? <Trans>Draft</Trans>} aria-label={t`Draft`} {...rest}>
             <DocumentIcon
                 {...IconProps}
-                className={classNames(
+                className={cn(
                     'text-main',
                     {
                         'cursor-pointer': !rest.disabled,

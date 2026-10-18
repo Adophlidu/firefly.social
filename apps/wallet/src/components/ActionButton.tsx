@@ -1,5 +1,5 @@
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 export interface ActionButtonProps extends ClickableButtonProps {
@@ -16,7 +16,7 @@ export const ActionButton = memo<ActionButtonProps>(function ActionButton({
         <ClickableButton
             {...props}
             ref={ref}
-            className={classNames(
+            className={cn(
                 'flex w-full flex-1 items-center justify-center rounded-full py-2 font-bold',
                 {
                     'bg-main text-primaryBottom': variant === 'primary',

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
 
 interface HeadlineProps extends HTMLProps<HTMLDivElement> {
@@ -8,7 +8,7 @@ interface HeadlineProps extends HTMLProps<HTMLDivElement> {
 export function Headline({ className, hideInMobile = true, children }: HeadlineProps) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'w-full items-center justify-between gap-6',
                 hideInMobile ? 'hidden lg:flex' : 'flex',
                 className,

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { Image } from '#/esm/Image.js';
@@ -30,7 +30,7 @@ export const PredictionCategorySlugIcon = memo<Props>(function PredictionCategor
             alt=""
             width={size}
             height={size}
-            className={classNames('shrink-0 rounded-sm object-contain', className)}
+            className={cn('shrink-0 rounded-sm object-contain', className)}
         />
     );
 });

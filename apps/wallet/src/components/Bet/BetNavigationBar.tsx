@@ -1,7 +1,7 @@
 import { LeaderboardIcon } from '@dimensiondev/icons/LeaderboardIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from '@tanstack/react-router';
@@ -41,7 +41,7 @@ export function BetNavigationBar({ hideActions, hideExportKey, title, onBack, cl
 
     return (
         <NavigationBar
-            className={classNames(
+            className={cn(
                 // Opaque in dark mode (FW-8239): the legacy dark:bg-lightBg is a
                 // translucent glass color, so scrolling content bled through the
                 // sticky bar. Mirrors the tokens-page header treatment (z-20).

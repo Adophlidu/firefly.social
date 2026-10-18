@@ -5,7 +5,7 @@ import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -114,7 +114,7 @@ export function ProfileSourceTabs({
                                 <MenuItems
                                     transition
                                     anchor="bottom"
-                                    className={classNames(
+                                    className={cn(
                                         'z-[1000] max-h-[200px] max-w-[108px] -translate-y-6 cursor-default overflow-y-auto overflow-x-hidden rounded-lg bg-white text-xs text-white outline-none transition data-[closed]:opacity-0',
                                         {
                                             'text-farcasterPrimary': source === Source.Farcaster,
@@ -130,7 +130,7 @@ export function ProfileSourceTabs({
                                     }}
                                 >
                                     <div
-                                        className={classNames(
+                                        className={cn(
                                             'no-scrollbar max-h-[400px] w-full flex-col overflow-y-auto rounded-lg px-2',
                                             isCurrentSource
                                                 ? {

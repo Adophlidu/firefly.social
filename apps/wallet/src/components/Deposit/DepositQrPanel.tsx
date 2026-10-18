@@ -1,7 +1,7 @@
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { AnimatePresence, motion } from 'motion/react';
 import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import QRCode from 'react-qr-code';
@@ -64,7 +64,7 @@ function SelectorCard({
                 <ChevronDownIcon
                     width={16}
                     height={16}
-                    className={classNames('shrink-0 text-ui-v2-text-tertiary transition-transform', {
+                    className={cn('shrink-0 text-ui-v2-text-tertiary transition-transform', {
                         'rotate-180': open,
                     })}
                 />

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 import { DESIGN_NAV } from '#/catalog/design-nav.js';
 import { CATALOG, CATALOG_SECTIONS, countCategoryEntries, getCategoriesBySection } from '#/catalog/registry.js';
@@ -97,7 +97,7 @@ export default function HomePage() {
                         section.groups.map((group) => (
                             <div key={group.slug} className="mt-6">
                                 <h3 className="text-sm font-semibold text-main">{group.label}</h3>
-                                <ul className={classNames('mt-3', CARD_GRID)}>
+                                <ul className={cn('mt-3', CARD_GRID)}>
                                     {group.cards.map((card) => (
                                         <li key={card.name}>
                                             <CategoryCardLink card={card} />
@@ -107,7 +107,7 @@ export default function HomePage() {
                             </div>
                         ))
                     ) : (
-                        <ul className={classNames('mt-4', CARD_GRID)}>
+                        <ul className={cn('mt-4', CARD_GRID)}>
                             {section.cards.map((card) => (
                                 <li key={card.name}>
                                     <CategoryCardLink card={card} />

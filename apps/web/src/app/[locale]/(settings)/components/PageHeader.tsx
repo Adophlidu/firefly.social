@@ -3,7 +3,7 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { PropsWithChildren } from 'react';
 
 import { Headline } from '#/app/[locale]/(settings)/components/Headline.js';
@@ -21,7 +21,7 @@ export function PageHeader({ enableBack, hideHeadInMobile, children }: PageHeade
 
     return (
         <header
-            className={classNames(
+            className={cn(
                 'sticky top-0 z-10 w-full bg-primaryBottom pb-3 pt-6',
                 showBack ? 'flex items-center gap-6' : '',
             )}

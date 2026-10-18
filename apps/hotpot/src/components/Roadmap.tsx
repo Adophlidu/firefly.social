@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -72,7 +72,7 @@ export const Roadmap = memo(function Roadmap() {
             <div className="grid grid-cols-1 gap-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {/* Step 1 */}
                 <div
-                    className={classNames(
+                    className={cn(
                         'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 1
                             ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
@@ -86,7 +86,7 @@ export const Roadmap = memo(function Roadmap() {
                     ) : null}
                     <div className="flex items-center justify-between">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'rounded px-2 py-0.5 font-mono text-xs font-bold text-white',
                                 current === 1 ? 'bg-brand-deepred' : 'bg-brand-border',
                             )}
@@ -124,7 +124,7 @@ export const Roadmap = memo(function Roadmap() {
 
                 {/* Step 2 */}
                 <div
-                    className={classNames(
+                    className={cn(
                         'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 2
                             ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
@@ -138,7 +138,7 @@ export const Roadmap = memo(function Roadmap() {
                     ) : null}
                     <div className="flex items-center justify-between">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'rounded px-2 py-0.5 font-mono text-xs font-bold text-white',
                                 current === 2 ? 'bg-brand-deepred' : 'bg-brand-border',
                             )}
@@ -161,7 +161,7 @@ export const Roadmap = memo(function Roadmap() {
                         <Trans>Complete social quests</Trans>
                     </h3>
                     <p
-                        className={classNames(
+                        className={cn(
                             'font-fredoka text-[10px] leading-4 sm:text-xs sm:leading-relaxed',
                             current === 2 ? 'text-brand-border font-semibold' : 'text-gray-700',
                         )}
@@ -175,7 +175,7 @@ export const Roadmap = memo(function Roadmap() {
 
                 {/* Step 3 */}
                 <div
-                    className={classNames(
+                    className={cn(
                         'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 3
                             ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
@@ -189,7 +189,7 @@ export const Roadmap = memo(function Roadmap() {
                     ) : null}
                     <div className="flex items-center justify-between">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'rounded px-2 py-0.5 font-mono text-xs font-bold text-white',
                                 current === 3 ? 'bg-brand-deepred' : 'bg-brand-border',
                             )}
@@ -197,10 +197,7 @@ export const Roadmap = memo(function Roadmap() {
                             STEP 03
                         </span>
                         <span
-                            className={classNames(
-                                status === 'won' ? doneBadgeClass : pendingBadgeClass,
-                                'whitespace-nowrap',
-                            )}
+                            className={cn(status === 'won' ? doneBadgeClass : pendingBadgeClass, 'whitespace-nowrap')}
                         >
                             {status === 'won' ? (
                                 <Trans>Drawn ✓</Trans>
@@ -226,7 +223,7 @@ export const Roadmap = memo(function Roadmap() {
 
                 {/* Step 4 */}
                 <div
-                    className={classNames(
+                    className={cn(
                         'comic-border-thick mx-auto flex w-[264px] flex-col gap-2.5 rounded-[13px] p-5 sm:w-full sm:gap-3 sm:rounded-2xl',
                         current === 4 && status === 'won'
                             ? 'bg-brand-yellow shadow-comic-lg relative border-4 md:-translate-y-2'
@@ -240,19 +237,14 @@ export const Roadmap = memo(function Roadmap() {
                     ) : null}
                     <div className="flex items-center justify-between gap-2">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'rounded px-2 py-0.5 font-mono text-xs font-bold text-white',
                                 current === 4 && status === 'won' ? 'bg-brand-deepred' : 'bg-brand-border',
                             )}
                         >
                             STEP 04
                         </span>
-                        <span
-                            className={classNames(
-                                step4Redeemed ? doneBadgeClass : pendingBadgeClass,
-                                'whitespace-nowrap',
-                            )}
-                        >
+                        <span className={cn(step4Redeemed ? doneBadgeClass : pendingBadgeClass, 'whitespace-nowrap')}>
                             {step4Badge}
                         </span>
                     </div>

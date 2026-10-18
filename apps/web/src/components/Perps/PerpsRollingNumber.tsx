@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useEffect, useRef } from 'react';
 
 import styles from '#/components/Perps/PerpsResponsive.module.css';
@@ -35,7 +35,7 @@ export const PerpsRollingNumber = memo(function PerpsRollingNumber({ value, nume
     }, [numeric, value]);
 
     return (
-        <span className={classNames(styles.rollingNumber, className)}>
+        <span className={cn(styles.rollingNumber, className)}>
             {hasChanged ? (
                 <span
                     aria-hidden

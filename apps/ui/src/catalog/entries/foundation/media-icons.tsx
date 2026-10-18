@@ -14,7 +14,7 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { XIcon } from '@dimensiondev/ui/XIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { EventGiftIconDemo } from '#/components/catalog/foundation/media-icons/EventGiftIconDemo.js';
@@ -113,7 +113,7 @@ export const mediaIconsCategory: CatalogCategory = {
                                 <span
                                     key={i}
                                     style={{ zIndex: 3 - i }}
-                                    className={classNames(
+                                    className={cn(
                                         'size-10 rounded-full border-2 border-primaryBottom bg-secondary',
                                         i > 0 ? '-ml-2.5' : null,
                                     )}

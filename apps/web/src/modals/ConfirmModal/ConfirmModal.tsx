@@ -2,7 +2,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
@@ -45,7 +45,7 @@ export function ConfirmModal({ ref }: Props) {
             }}
         >
             <div
-                className={classNames(
+                className={cn(
                     'relative flex flex-col rounded-xl bg-bgModal shadow-popover transition-all dark:text-gray-950',
                     props.resetSize ? '' : 'w-[320px] max-w-[clamp(386px,90vw,95vw)] md:w-[355px]',
                     props.modalClass,
@@ -79,7 +79,7 @@ export function ConfirmModal({ ref }: Props) {
 
                 <div
                     style={props.contentStyle}
-                    className={classNames('flex flex-1 flex-col gap-6 p-6 pt-0', props.contentClass)}
+                    className={cn('flex flex-1 flex-col gap-6 p-6 pt-0', props.contentClass)}
                 >
                     {props.content}
                     {props.enableCancelButton || props.enableConfirmButton ? (
@@ -98,7 +98,7 @@ export function ConfirmModal({ ref }: Props) {
                                 ) : null}
                                 {props.enableConfirmButton ? (
                                     <ClickableButton
-                                        className={classNames(
+                                        className={cn(
                                             'flex flex-1 items-center justify-center rounded-full py-2 font-bold',
                                             {
                                                 'bg-main text-primaryBottom': props.variant === 'normal',

@@ -25,7 +25,7 @@ import {
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
@@ -869,7 +869,7 @@ function PositionSizeSlider({ value, onChange }: { value: number; onChange(value
             {steps.map((step) => (
                 <span
                     key={step}
-                    className={classNames(
+                    className={cn(
                         'pointer-events-none absolute top-1/2 z-10 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-primaryBottom',
                         step <= value ? 'border-main' : 'border-third',
                     )}
@@ -1060,7 +1060,7 @@ function MetaValueRow({
     return (
         <div className="flex items-center justify-between text-[13px] font-medium leading-[17px] text-second">
             <span>{label}</span>
-            <span className={classNames('text-sm leading-[18px] text-main', valueClassName)}>{value}</span>
+            <span className={cn('text-sm leading-[18px] text-main', valueClassName)}>{value}</span>
         </div>
     );
 }
@@ -1261,12 +1261,7 @@ function ExistingTpslRow({
                 </div>
             </div>
             {expectedPnl ? (
-                <p
-                    className={classNames(
-                        'text-right text-xs',
-                        expectedPnl.isNegative ? 'text-danger' : 'text-success',
-                    )}
-                >
+                <p className={cn('text-right text-xs', expectedPnl.isNegative ? 'text-danger' : 'text-success')}>
                     {expectedPnl.isNegative ? '-' : '+'}${expectedPnl.amountText}
                 </p>
             ) : null}
@@ -1314,7 +1309,7 @@ function TpslInputRow({
                     value={gain}
                     inputMode="decimal"
                     placeholder={percentPlaceholder}
-                    className={classNames(inputClassName, 'text-right')}
+                    className={cn(inputClassName, 'text-right')}
                     onChange={(event) => onGainChange(event.target.value)}
                 />
                 <button

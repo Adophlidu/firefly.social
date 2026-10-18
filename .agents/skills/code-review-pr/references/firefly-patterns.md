@@ -52,11 +52,11 @@ className={clsx('foo', isActive && 'active')};
 className={`foo ${isActive ? 'active' : ''}`};
 
 // Required
-import { classNames } from '@dimensiondev/utils/classNames';
-className={classNames('foo', isActive && 'active')};
+import { cn } from '@dimensiondev/utils/cn';
+className={cn('foo', { active: isActive })};
 ```
 
-This is the rule in every app, apps/wallet included. `classNames` accepts strings and `Record<string, boolean>`, so a boolean condition goes in the object form (`{ active: isActive }`).
+This is the rule in every app, apps/wallet included. `cn` accepts strings and `Record<string, boolean>`, so a boolean condition goes in the object form (`{ active: isActive }`).
 
 ## 5. Components
 
@@ -118,16 +118,16 @@ Every surface is a plain React web app. There is no React Native, `react-native-
 
 | Surface       | Framework                                                     | Styling and components                                                                                                   |
 | ------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `apps/web`    | Next.js 16 App Router                                         | Tailwind + `classNames` from `@dimensiondev/utils/classNames`; shared components from `@dimensiondev/ui`                  |
-| `apps/wallet` | TanStack Start (Vite 7 + nitro)                               | Tailwind + shadcn/ui primitives in `src/components/ui/` (Radix) + `classNames` from `@dimensiondev/utils/classNames`; `@dimensiondev/ui` (ADR 0009); perps UI in `src/components/Perps/` on `@dimensiondev/perps` + the published `perps-core` / `perps-react` / `kline-*` packages |
-| `apps/chat`   | Next.js                                                       | Tailwind + `classNames`; `@dimensiondev/orb-chat`; `@dimensiondev/ui` (ADR 0007)                                         |
-| `apps/dm`     | Vite SPA + TanStack Router (browser-only, iframe bridge)     | Tailwind + `classNames`; `@dimensiondev/ui` (ADR 0008)                                                                   |
-| `apps/ui`     | Next.js design catalog                                        | Tailwind + `classNames`; renders the `@dimensiondev/ui` catalog                                                          |
-| `packages/ui` | React library (Layer 1.5)                                     | Tailwind + `classNames`; the shared component source that the apps consume                                               |
+| `apps/web`    | Next.js 16 App Router                                         | Tailwind + `cn` from `@dimensiondev/utils/cn`; shared components from `@dimensiondev/ui`                  |
+| `apps/wallet` | TanStack Start (Vite 7 + nitro)                               | Tailwind + shadcn/ui primitives in `src/components/ui/` (Radix) + `cn` from `@dimensiondev/utils/cn`; `@dimensiondev/ui` (ADR 0009); perps UI in `src/components/Perps/` on `@dimensiondev/perps` + the published `perps-core` / `perps-react` / `kline-*` packages |
+| `apps/chat`   | Next.js                                                       | Tailwind + `cn`; `@dimensiondev/orb-chat`; `@dimensiondev/ui` (ADR 0007)                                         |
+| `apps/dm`     | Vite SPA + TanStack Router (browser-only, iframe bridge)     | Tailwind + `cn`; `@dimensiondev/ui` (ADR 0008)                                                                   |
+| `apps/ui`     | Next.js design catalog                                        | Tailwind + `cn`; renders the `@dimensiondev/ui` catalog                                                          |
+| `packages/ui` | React library (Layer 1.5)                                     | Tailwind + `cn`; the shared component source that the apps consume                                               |
 
 ### Common review flags
 
-- Using shadcn's `cn` anywhere. Every app uses `classNames` from `@dimensiondev/utils/classNames`; apps/wallet's `#/lib/utils.js` is gone.
+- A local `cn` wrapper, or `clsx` / `tailwind-merge` imported directly. Every app uses `cn` from `@dimensiondev/utils/cn`; apps/wallet's `#/lib/utils.js` is gone.
 - A component copied into an app when `packages/ui` already exports it. Search `packages/ui/src/` before accepting a new `components/` file that looks generic.
 - A raw `import('#/configs/wagmiClient.js')` (or `'#/configs/appkit.js'`) anywhere in apps/web other than `configs/wagmiClientLoader.ts`. `rules/eslint-wallet-stack-lazy-boundary.mjs` explains why: it re-inflates every page's client bundle.
 - An app importing another app's `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`). `rules/eslint-envs-app-boundaries.mjs` errors on it; the `./web` entry throws in the browser-only dm bundle.
@@ -154,7 +154,7 @@ If a PR changes `.github/workflows/*.yml`, review the change carefully for:
 ## 9. Common Anti-Patterns to Flag
 
 - Direct `next/image` / `next/link` / `next/dynamic` import → use ESM shim. `useRouter` from `next/navigation` → use `@bprogress/next` (other `next/navigation` exports go direct).
-- `clsx` / `cx` / template-literal `className` → use `classNames`.
+- `clsx` / `cx` / template-literal `className` → use `cn`.
 - Relative `../` imports → use `#/` alias with `.js`.
 - Missing `'use client'` directive in a file that uses hooks under `app/`.
 - `'use client'` not on the first line.

@@ -1,7 +1,7 @@
 'use client';
 
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useContext } from 'react';
 
@@ -70,7 +70,7 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
         <Tabs
             value={tab}
             onChange={handleTabChange}
-            className={classNames(
+            className={cn(
                 'sticky z-30 mt-4 bg-primaryBottom px-4',
                 IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]',
             )}

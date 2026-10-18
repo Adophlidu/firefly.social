@@ -4,7 +4,7 @@ import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -93,7 +93,7 @@ function TokenLogo({ src, ticker, pending = false }: { src?: string; ticker: str
                 <img
                     src={resource.src}
                     alt={ticker}
-                    className={classNames(
+                    className={cn(
                         'bg-secondary size-full rounded-full border object-cover',
                         loading ? 'opacity-0' : null,
                     )}
@@ -224,7 +224,7 @@ export const PriceChartCard = memo(function PriceChartCard({
     return (
         <div
             {...rest}
-            className={classNames(
+            className={cn(
                 bordered
                     ? 'border-line bg-lightBg my-4 w-full min-w-0 overflow-hidden rounded-2xl border p-3'
                     : 'flex w-full min-w-0 flex-col',
@@ -242,7 +242,7 @@ export const PriceChartCard = memo(function PriceChartCard({
             )}
             <div className="mt-[18px] flex flex-col gap-2 leading-[22px]">
                 <div
-                    className={classNames(
+                    className={cn(
                         'text-2xl font-bold transition-colors duration-300',
                         priceTrend ? 'animate-price-flash motion-reduce:animate-none' : null,
                         priceTrend === 'up' ? 'text-success' : priceTrend === 'down' ? 'text-fail' : null,
@@ -272,7 +272,7 @@ export const PriceChartCard = memo(function PriceChartCard({
             </div>
             {beforeChart}
             <div
-                className={classNames(
+                className={cn(
                     'no-scrollbar flex items-center justify-center overflow-auto',
                     pending ? 'animate-pulse' : null,
                 )}
@@ -312,12 +312,12 @@ export const PriceChartCard = memo(function PriceChartCard({
             </div>
             {afterChart}
             {showRanges ? (
-                <div className={classNames('flex', rangeTrailing ? 'gap-2.5' : 'mt-3 gap-2')}>
+                <div className={cn('flex', rangeTrailing ? 'gap-2.5' : 'mt-3 gap-2')}>
                     <div className="flex gap-2">
                         {ranges.map((next) => (
                             <ClickableButton
                                 key={next.id}
-                                className={classNames(
+                                className={cn(
                                     'h-6 min-w-10 rounded-lg px-2 outline-none',
                                     range === next.id
                                         ? 'bg-input text-main light rounded-[18px] font-bold'

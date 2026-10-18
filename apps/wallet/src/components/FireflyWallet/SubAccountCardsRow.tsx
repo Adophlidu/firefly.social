@@ -2,7 +2,7 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { memo, type ReactNode, useCallback } from 'react';
@@ -85,7 +85,7 @@ export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'grid w-full grid-cols-3 gap-2 px-4 pb-2 pt-4',
                 perpsEnabled ? null : 'grid-cols-2',
                 className,

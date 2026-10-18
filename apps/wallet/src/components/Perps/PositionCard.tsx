@@ -10,7 +10,7 @@ import {
     formatPerpsSize,
     formatPerpsUsd,
 } from '@dimensiondev/perps-core/utils';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import BigNumber from 'bignumber.js';
@@ -46,10 +46,10 @@ export function PositionMetric({
     align?: 'left' | 'right';
 }) {
     return (
-        <div className={classNames('min-w-0', { 'text-right': align === 'right' })}>
+        <div className={cn('min-w-0', { 'text-right': align === 'right' })}>
             <div className="text-xs text-ui-v2-text-tertiary">{label}</div>
             <div
-                className={classNames('mt-0.5 font-mono text-sm font-semibold leading-5 text-ui-v2-text-primary', {
+                className={cn('mt-0.5 font-mono text-sm font-semibold leading-5 text-ui-v2-text-primary', {
                     'flex justify-end': align === 'right',
                 })}
             >
@@ -113,7 +113,7 @@ export const PositionCard = memo(function PositionCard({
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'rounded-full px-1.5 py-0.5 text-xs font-medium leading-4',
                                 isLong
                                     ? 'bg-ui-v2-text-success/10 text-ui-v2-text-success'
@@ -130,7 +130,7 @@ export const PositionCard = memo(function PositionCard({
                         </span>
                     </div>
                     <strong
-                        className={classNames(
+                        className={cn(
                             'font-mono text-sm font-semibold leading-5',
                             pnl.gte(0) ? 'text-ui-v2-text-success' : 'text-ui-v2-text-danger',
                         )}
@@ -225,7 +225,7 @@ export const PositionCard = memo(function PositionCard({
                             label={<Trans>Funding</Trans>}
                             value={
                                 <span
-                                    className={classNames({
+                                    className={cn({
                                         'text-ui-v2-text-success': fundingPayment.direction === 'positive',
                                         'text-ui-v2-text-danger': fundingPayment.direction === 'negative',
                                     })}

@@ -1,7 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 
@@ -18,10 +18,10 @@ export function PredictionActivityResult({ activity }: ActivityResultProps) {
 
     return (
         <div className="mt-3 text-left">
-            <div className={classNames('text-sm font-semibold', isLeft ? 'text-success' : 'text-danger')}>
+            <div className={cn('text-sm font-semibold', isLeft ? 'text-success' : 'text-danger')}>
                 <Trans>Settled as {outcome}</Trans>
             </div>
-            <div className={classNames('mt-1 h-1', isLeft ? 'bg-success' : 'bg-danger')} />
+            <div className={cn('mt-1 h-1', isLeft ? 'bg-success' : 'bg-danger')} />
             <div className="mt-3 text-xs font-medium text-second">
                 $
                 {activity.platform === PredictionPlatform.Opinion

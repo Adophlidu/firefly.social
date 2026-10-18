@@ -17,7 +17,7 @@ import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -87,7 +87,7 @@ export function RequirementsModal({
     return (
         <Modal open={open} onClose={onClose}>
             <div
-                className={classNames(
+                className={cn(
                     'group flex min-h-[344px] transform-gpu flex-col bg-primaryBottom transition-all max-md:h-screen max-md:w-screen md:min-w-[476px] md:rounded-xl',
                     {
                         unclaimed: showResults,
@@ -114,7 +114,7 @@ export function RequirementsModal({
 
                             return (
                                 <div
-                                    className={classNames(
+                                    className={cn(
                                         'flex items-center gap-x-2.5 rounded-lg px-2 py-3 text-base leading-[18px]',
                                         !isVerifying && status.result
                                             ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
@@ -171,7 +171,7 @@ export function RequirementsModal({
 
                                     return (
                                         <div
-                                            className={classNames(
+                                            className={cn(
                                                 'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
                                                 !isVerifying && condition.value
                                                     ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
@@ -208,7 +208,7 @@ export function RequirementsModal({
                         if (status.type === StrategyType.tokens) {
                             return (
                                 <div
-                                    className={classNames(
+                                    className={cn(
                                         'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
                                         !isVerifying && status.result.hasPassed
                                             ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
@@ -288,7 +288,7 @@ export function RequirementsModal({
                             if (post.source === Source.Farcaster && status.payload.farcasterChannelId) {
                                 return (
                                     <div
-                                        className={classNames(
+                                        className={cn(
                                             'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
                                             !isVerifying && status.result
                                                 ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
@@ -326,7 +326,7 @@ export function RequirementsModal({
                             } else if (post.source === Source.Lens && status.payload.lensOrbClubHandle) {
                                 return (
                                     <div
-                                        className={classNames(
+                                        className={cn(
                                             'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
                                             !isVerifying && status.result
                                                 ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'

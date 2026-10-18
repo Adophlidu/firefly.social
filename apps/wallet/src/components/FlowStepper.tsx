@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 export interface FlowStepperStep {
@@ -33,7 +33,7 @@ export const FlowStepper = memo(function FlowStepper({
     className?: string;
 }) {
     return (
-        <div className={classNames('flex w-full items-start', className)}>
+        <div className={cn('flex w-full items-start', className)}>
             {steps.map((step, index) => {
                 const isDone = index < currentIndex;
                 const isCurrent = index === currentIndex;
@@ -43,7 +43,7 @@ export const FlowStepper = memo(function FlowStepper({
                         <div className="flex w-full items-center">
                             <span
                                 aria-hidden
-                                className={classNames(
+                                className={cn(
                                     'h-px flex-1 rounded-full',
                                     index > 0 && index - 1 < currentIndex
                                         ? 'bg-ui-v2-surface-neutral'
@@ -59,7 +59,7 @@ export const FlowStepper = memo(function FlowStepper({
                                 onClick={() => {
                                     if (canJumpBack) onStepClick?.(index);
                                 }}
-                                className={classNames(
+                                className={cn(
                                     'mx-1 flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-1 duration-100',
                                     isDone || isCurrent
                                         ? 'bg-ui-v2-surface-neutral text-ui-v2-text-inverse'
@@ -71,7 +71,7 @@ export const FlowStepper = memo(function FlowStepper({
                             </button>
                             <span
                                 aria-hidden
-                                className={classNames(
+                                className={cn(
                                     'h-px flex-1 rounded-full',
                                     isDone ? 'bg-ui-v2-surface-neutral' : 'bg-ui-v2-border-subtle',
                                     index === steps.length - 1 ? 'invisible' : null,
@@ -79,7 +79,7 @@ export const FlowStepper = memo(function FlowStepper({
                             />
                         </div>
                         <span
-                            className={classNames(
+                            className={cn(
                                 'max-w-full truncate text-[11px] leading-3',
                                 isDone ? 'font-medium text-ui-v2-text-primary' : 'text-ui-v2-text-tertiary',
                             )}

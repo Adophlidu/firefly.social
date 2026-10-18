@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type Ref } from 'react';
 
 export interface ChatCommand {
@@ -36,7 +36,7 @@ export const ChatCommandMenu = memo(function ChatCommandMenu({
                     <button
                         key={command.name}
                         type="button"
-                        className={classNames('flex items-baseline gap-2 whitespace-nowrap rounded-xl p-2 text-left', {
+                        className={cn('flex items-baseline gap-2 whitespace-nowrap rounded-xl p-2 text-left', {
                             'bg-lightBg': index === highlightedIndex,
                         })}
                         onMouseEnter={() => onHover(index)}

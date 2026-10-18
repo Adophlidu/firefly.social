@@ -3,7 +3,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover } from '@dimensiondev/ui/Popover';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { createContext, useContext } from 'react';
@@ -40,7 +40,7 @@ export function RootView() {
     const isListView = pathname === TipsRoutePath.SELECT_RECIPIENT || pathname === TipsRoutePath.SELECT_TOKEN;
     const content = (
         <div
-            className={classNames('flex w-full flex-col transition-all', {
+            className={cn('flex w-full flex-col transition-all', {
                 'h-[292px]': pathname === TipsRoutePath.TIPS && showLoadingView,
                 'h-[240px]': pathname === TipsRoutePath.TIPS && showFailedView,
                 'h-[311px]': pathname === TipsRoutePath.TIPS && !showLoadingView && !showFailedView,

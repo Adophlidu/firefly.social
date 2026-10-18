@@ -4,7 +4,7 @@ import { SORTED_POLL_SOURCES } from '@dimensiondev/constants/computed';
 import { PollIcon } from '@dimensiondev/icons/PollIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -36,7 +36,7 @@ export const PollButton = memo(function PollButton() {
             disabled={!isPollSupported ? false : hasConflictContent}
         >
             <ClickableButton
-                className={classNames('leading-4 text-main', disabled ? 'cursor-not-allowed opacity-50' : '')}
+                className={cn('leading-4 text-main', disabled ? 'cursor-not-allowed opacity-50' : '')}
                 onClick={() => {
                     if (disabled) return;
                     createPoll();

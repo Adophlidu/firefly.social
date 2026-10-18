@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapItemGroupProps } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 
@@ -17,7 +17,7 @@ interface Props {
 export function SnapItemGroup({ props: { border = false, separator = true, gap }, children }: Props) {
     return (
         <div
-            className={classNames('w-full', gap ? GAP_MAP[gap] : '', {
+            className={cn('w-full', gap ? GAP_MAP[gap] : '', {
                 'border-line1 rounded-xl border': border,
                 'divide-line divide-y': separator && !gap,
                 '[&>*]:p-3': separator && !gap,

@@ -3,7 +3,7 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatExpirationEtDate, resolveOpenOrderExpiresAt } from '@dimensiondev/utils/formatExpirationEt';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -57,7 +57,7 @@ export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ o
     return (
         <div className="flex flex-col items-center gap-3 rounded-xl border border-line p-3 md:flex-row">
             <div
-                className={classNames('flex w-full min-w-0 flex-1 flex-col gap-1', {
+                className={cn('flex w-full min-w-0 flex-1 flex-col gap-1', {
                     'opacity-60': isExpired,
                 })}
             >
@@ -67,7 +67,7 @@ export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ o
                 <div className="flex w-full items-center gap-1">
                     <div className="flex min-w-0 flex-1 flex-col">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'w-full truncate text-sm font-semibold',
                                 order.outcome_index === 1 ? 'text-danger' : 'text-success',
                             )}

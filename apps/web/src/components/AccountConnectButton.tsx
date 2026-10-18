@@ -5,7 +5,7 @@ import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -34,7 +34,7 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({ 
                 disabled={isLoading}
                 onClick={onClick}
                 data-sidebar-mode={iconOnly ? 'compact' : 'expanded'}
-                className={classNames(
+                className={cn(
                     'flex h-10 items-center whitespace-nowrap border bg-lightBg text-lg leading-6 text-main transition-[min-width,padding,border-radius,border-color,box-shadow,gap] duration-300 ease-in-out motion-reduce:transition-none',
                     iconOnly
                         ? 'min-w-10 gap-0 rounded-xl border-line px-[9px] shadow-sm hover:bg-bg focus-visible:bg-bg'
@@ -44,7 +44,7 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({ 
             >
                 {/* With connected sources the expanded label leads, so the glyph slot is compact-only. */}
                 <span
-                    className={classNames('relative flex size-5 shrink-0 items-center justify-center', {
+                    className={cn('relative flex size-5 shrink-0 items-center justify-center', {
                         'sidebar-compact-only': hasProfiles,
                     })}
                 >

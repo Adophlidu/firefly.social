@@ -3,7 +3,7 @@ import { useAsyncRetry } from '@dimensiondev/hooks/useAsyncRetry';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -133,7 +133,7 @@ export function AuthWalletSignIn() {
             ) : (
                 <>
                     <ClickableArea
-                        className={classNames('overflow-hidden rounded-2xl bg-white', {
+                        className={cn('overflow-hidden rounded-2xl bg-white', {
                             'cursor-pointer': !isLoading,
                         })}
                         disabled={isLoading}

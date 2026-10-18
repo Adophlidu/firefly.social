@@ -2,7 +2,7 @@
 
 import { PolymarketRankOrder, PolymarketRankPeriod } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
@@ -48,7 +48,7 @@ export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersPro
                         <ClickableButton
                             key={p.value}
                             onClick={() => onPeriodChange(p.value)}
-                            className={classNames('px-2 py-1.5 text-xs capitalize leading-4 transition-colors', {
+                            className={cn('px-2 py-1.5 text-xs capitalize leading-4 transition-colors', {
                                 'bg-lightBg py-[6px] font-semibold text-lightMain': period === p.value,
                                 'font-medium text-second': period !== p.value,
                                 'rounded-l-md': index === 0,
@@ -65,13 +65,13 @@ export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersPro
                     <ClickableButton
                         key={o.value}
                         onClick={() => onOrderChange(o.value)}
-                        className={classNames(
+                        className={cn(
                             'group flex shrink-0 items-center justify-end gap-1 px-0 py-1 text-xs font-semibold capitalize leading-4 text-second transition-colors',
                             o.width,
                         )}
                     >
                         <span
-                            className={classNames(
+                            className={cn(
                                 'overflow-hidden text-xs transition-opacity duration-200 group-hover:opacity-100',
                                 order === o.value ? 'opacity-100' : 'opacity-0',
                             )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useCallback, useState } from 'react';
 
@@ -58,7 +58,7 @@ export const ToggleMore = memo<Props>(function ToggleMore({ post, ...rest }) {
     return (
         <span
             {...rest}
-            className={classNames('cursor-pointer font-bold text-highlight hover:underline', rest.className)}
+            className={cn('cursor-pointer font-bold text-highlight hover:underline', rest.className)}
             onClick={async (e) => {
                 e.stopPropagation();
                 toggleQueryData(post, collapsed);

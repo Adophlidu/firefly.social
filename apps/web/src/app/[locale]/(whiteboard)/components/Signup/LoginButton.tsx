@@ -12,7 +12,7 @@ import { type LoginSource, type SignupStep, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { motion } from 'framer-motion';
@@ -82,9 +82,7 @@ function LoginChipIcon({ source }: { source: LoginSource }) {
 
 function LoginGlyphDisc({ className, glyph }: { className: string; glyph: ReactNode }) {
     return (
-        <span className={classNames('flex size-6 shrink-0 items-center justify-center rounded-full', className)}>
-            {glyph}
-        </span>
+        <span className={cn('flex size-6 shrink-0 items-center justify-center rounded-full', className)}>{glyph}</span>
     );
 }
 
@@ -157,7 +155,7 @@ export function LoginButton({ source, variant = 'chip', returnStep, signInWith }
     return (
         <motion.button
             whileTap={{ scale: 0.95 }}
-            className={classNames('flex items-center gap-4 rounded-3xl bg-[#F6F8FA] p-3', loading ? 'opacity-70' : '')}
+            className={cn('flex items-center gap-4 rounded-3xl bg-[#F6F8FA] p-3', loading ? 'opacity-70' : '')}
             disabled={loading}
             onClick={login}
             aria-label={`Add ${label}`}

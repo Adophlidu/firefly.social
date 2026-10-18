@@ -4,7 +4,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
@@ -104,7 +104,7 @@ export const VoteButtonPanel = memo<VoteButtonPanelProps>(function VoteButtonPan
                 <ClickableButton
                     key={`${option.id}-${index}`}
                     disabled={loading}
-                    className={classNames(
+                    className={cn(
                         'mt-3 flex h-10 w-full items-center justify-center rounded-[10px] border text-base font-bold leading-10 hover:border-lightHighlight hover:text-highlight disabled:!cursor-default disabled:!opacity-100',
                         selectedOptions.some((x) => x.id === option.id)
                             ? 'border-lightHighlight text-highlight'

@@ -4,7 +4,7 @@ import { ENABLED_BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import { PostType, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
 import { Collect } from '#/components/Actions/Collect.js';
@@ -67,7 +67,7 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
 
     return (
         <footer
-            className={classNames(
+            className={cn(
                 'mt-2 text-xs text-second',
                 {
                     'pl-[52px]': !noLeftPadding,

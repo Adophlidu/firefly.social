@@ -1,7 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
@@ -71,7 +71,7 @@ export const OrbPostBodyFooter = memo(function OrbPostBodyFooter({ post, fullWid
             ? RouteResolver.betsEventDetail(event.platform, eventDetailSlug)
             : undefined;
         return (
-            <div className={classNames(fullWidth ? '' : 'ml-[52px]')}>
+            <div className={cn(fullWidth ? '' : 'ml-[52px]')}>
                 {badge}
                 {activity ? (
                     <SportTimelineActivityCard activity={activity} href={eventDetailHref} />
@@ -84,7 +84,7 @@ export const OrbPostBodyFooter = memo(function OrbPostBodyFooter({ post, fullWid
 
     if (eventSlug) {
         return (
-            <div className={classNames(fullWidth ? '' : 'ml-[52px]')}>
+            <div className={cn(fullWidth ? '' : 'ml-[52px]')}>
                 {badge}
                 <Link
                     className="w-fit text-medium font-bold text-highlight"

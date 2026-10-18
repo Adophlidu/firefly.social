@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatUrl } from '@dimensiondev/utils/formatUrl';
 import { isSelfReference } from '@dimensiondev/utils/isLinkMatchingHost';
 import { isTopLevelDomain } from '@dimensiondev/utils/isTopLevelDomain';
@@ -41,7 +41,7 @@ export const ExternalLink = memo<ExternalLinkProps>(function ExternalLink({
             onClick={(event) => event.stopPropagation()}
             href={u.href}
             title={u.href}
-            className={classNames(
+            className={cn(
                 'text-highlight',
                 {
                     'hover:underline': !!u,

@@ -9,7 +9,7 @@ import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Popover } from '@dimensiondev/ui/Popover';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
@@ -29,7 +29,7 @@ const SuperfortuneAction = memo(function SuperfortuneAction({
     return (
         <div className="flex flex-col items-center gap-1">
             <ClickableButton
-                className={classNames(
+                className={cn(
                     'flex size-12 items-center justify-center rounded-full border border-line text-main',
                     loading ? 'cursor-wait opacity-50' : 'cursor-pointer',
                 )}
@@ -76,7 +76,7 @@ const SuperfortuneBody = memo(function SuperfortuneBody({
     return (
         <>
             <div
-                className={classNames(
+                className={cn(
                     'relative aspect-[260/406] overflow-hidden rounded-lg',
                     // desktop: fill the modal width; mobile sheet: cap height so the whole card stays visible
                     compact ? 'mx-auto h-[58vh] max-h-[460px]' : 'w-full',

@@ -1,8 +1,8 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
 
 function SkeletonLine({ className }: { className: string }) {
-    return <div className={classNames('animate-pulse rounded bg-lightBg', className)} />;
+    return <div className={cn('animate-pulse rounded bg-lightBg', className)} />;
 }
 
 /**
@@ -12,7 +12,7 @@ function SkeletonLine({ className }: { className: string }) {
  */
 export function HeaderLoading({ className }: HTMLProps<'div'>) {
     return (
-        <div className={classNames('mx-4 mt-2 space-y-4 rounded-2xl bg-primaryBottom p-3', className)}>
+        <div className={cn('mx-4 mt-2 space-y-4 rounded-2xl bg-primaryBottom p-3', className)}>
             <div className="flex items-center justify-between gap-2">
                 <SkeletonLine className="h-5 w-20" />
                 <SkeletonLine className="h-5 w-28" />

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -26,9 +26,9 @@ function formatMultipleScores(scores: SportScore[]) {
         const away = set.score[1] ?? 0;
         return (
             <div key={i} className="flex items-center gap-2 text-xs">
-                <span className={classNames(home > away ? 'text-lightMain font-bold' : 'text-third')}>{home}</span>
+                <span className={cn(home > away ? 'text-lightMain font-bold' : 'text-third')}>{home}</span>
                 <span className="text-third">-</span>
-                <span className={classNames(away > home ? 'text-lightMain font-bold' : 'text-third')}>{away}</span>
+                <span className={cn(away > home ? 'text-lightMain font-bold' : 'text-third')}>{away}</span>
             </div>
         );
     });

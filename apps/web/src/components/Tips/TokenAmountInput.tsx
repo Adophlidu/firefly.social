@@ -1,6 +1,6 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback } from 'react';
 
@@ -50,7 +50,7 @@ export const TokenAmountInput = memo(function TokenAmountInput() {
             {usdtValueConfigs.map((config) => (
                 <ClickableButton
                     key={config.usdt}
-                    className={classNames(
+                    className={cn(
                         'h-full w-10 shrink-0 rounded-xl border text-medium transition-colors hover:border-main md:w-[50px]',
                         !amount && selectedUsdtValue === config.usdt
                             ? 'border-main font-semibold text-main'
@@ -65,7 +65,7 @@ export const TokenAmountInput = memo(function TokenAmountInput() {
             ))}
             <div className="h-full min-w-0 flex-1">
                 <input
-                    className={classNames(
+                    className={cn(
                         'size-full rounded-xl border bg-transparent text-center outline-none transition-colors placeholder:text-[10px] focus:!border-highlight focus:outline-none focus:ring-0 disabled:cursor-not-allowed md:placeholder:text-[13px]',
                         amount ? 'border-main' : 'border-second',
                     )}

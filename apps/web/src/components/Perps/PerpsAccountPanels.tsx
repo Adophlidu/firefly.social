@@ -28,7 +28,7 @@ import {
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueries, useQuery } from '@tanstack/react-query';
@@ -76,7 +76,7 @@ interface OrderEditState {
 
 const webkitScrollbarClassName =
     '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-third [&::-webkit-scrollbar-track]:bg-lightBg [&::-webkit-scrollbar]:size-2';
-const visibleScrollbarClassName = classNames(
+const visibleScrollbarClassName = cn(
     '[scrollbar-color:var(--color-third)_var(--color-light-bg)] [scrollbar-width:thin]',
     webkitScrollbarClassName,
 );
@@ -189,7 +189,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         <div
             role="tablist"
             aria-label={t`Perpetuals account`}
-            className={classNames(styles.accountTabs, 'h-12 items-start border-b border-line')}
+            className={cn(styles.accountTabs, 'h-12 items-start border-b border-line')}
         >
             {tabs.map((item) => (
                 <button
@@ -197,7 +197,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
                     type="button"
                     role="tab"
                     aria-selected={tab === item.id}
-                    className={classNames(
+                    className={cn(
                         styles.accountTab,
                         'h-12 border-b-2 border-transparent font-bold leading-6 text-third outline-none focus-visible:ring-2 focus-visible:ring-highlight aria-selected:border-main aria-selected:text-main',
                     )}
@@ -282,9 +282,7 @@ function MobileField({
     return (
         <div className="min-w-0">
             <span className="block text-xs leading-4 text-third">{label}</span>
-            <span
-                className={classNames('mt-1 block min-w-0 break-words text-sm font-medium leading-5', valueClassName)}
-            >
+            <span className={cn('mt-1 block min-w-0 break-words text-sm font-medium leading-5', valueClassName)}>
                 {value}
             </span>
         </div>
@@ -339,7 +337,7 @@ const MobileAccountCard = memo(function MobileAccountCard({
                             onClick={() => setIsExpanded((value) => !value)}
                         >
                             <CaretDownIcon
-                                className={classNames('size-4 transition-transform motion-reduce:transition-none', {
+                                className={cn('size-4 transition-transform motion-reduce:transition-none', {
                                     'rotate-180': isExpanded,
                                 })}
                             />
@@ -420,7 +418,7 @@ const MobilePositionCards = memo(function MobilePositionCards({
                             <>
                                 <button
                                     type="button"
-                                    className={classNames(
+                                    className={cn(
                                         'block max-w-full truncate text-left text-base font-bold leading-5',
                                         isLong ? 'text-success' : 'text-fail',
                                     )}
@@ -627,7 +625,7 @@ const MobileOrderCards = memo(function MobileOrderCards({
                             <>
                                 <button
                                     type="button"
-                                    className={classNames(
+                                    className={cn(
                                         'block max-w-full truncate text-left text-base font-bold leading-5',
                                         isLong ? 'text-success' : 'text-fail',
                                     )}
@@ -828,7 +826,7 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
                             <>
                                 <button
                                     type="button"
-                                    className={classNames(
+                                    className={cn(
                                         'block max-w-full truncate text-left text-base font-bold leading-5',
                                         directionClassName,
                                     )}
@@ -836,7 +834,7 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
                                 >
                                     {coinDisplayName}
                                 </button>
-                                <span className={classNames('mt-1 block text-xs leading-4', directionClassName)}>
+                                <span className={cn('mt-1 block text-xs leading-4', directionClassName)}>
                                     <FillDirectionLabel direction={fill.dir} />
                                 </span>
                             </>
@@ -978,7 +976,7 @@ function AuthenticatedPanels({
         [markets.data],
     );
     const activeQuery = tab === 'positions' ? accountState : tab === 'orders' ? orderState : fills;
-    const tableContainerClassName = classNames(
+    const tableContainerClassName = cn(
         styles.accountTable,
         styles.hideVerticalScrollbar,
         'relative overflow-auto',
@@ -1028,7 +1026,7 @@ function AuthenticatedPanels({
     };
 
     return (
-        <section className={classNames(styles.accountPanel, 'bg-primaryBottom text-main')}>
+        <section className={cn(styles.accountPanel, 'bg-primaryBottom text-main')}>
             <AccountTabs tab={tab} counts={counts} onChange={onTabChange} />
             {activeQuery.isLoading ? (
                 <EmptyState>
@@ -1058,7 +1056,7 @@ function AuthenticatedPanels({
                         />
                         <div
                             ref={ordersTableContainerRef}
-                            className={classNames(styles.desktopAccountTable, tableContainerClassName)}
+                            className={cn(styles.desktopAccountTable, tableContainerClassName)}
                             onScroll={updateOrderActionShadow}
                         >
                             <table className="w-full min-w-[1080px] table-fixed text-left text-[13px]">
@@ -1091,12 +1089,7 @@ function AuthenticatedPanels({
                                         <th className="w-[8%] font-normal">
                                             <Trans>TP/SL</Trans>
                                         </th>
-                                        <th
-                                            className={classNames(
-                                                orderActionColumnClassName,
-                                                'z-30 w-[8%] font-normal',
-                                            )}
-                                        >
+                                        <th className={cn(orderActionColumnClassName, 'z-30 w-[8%] font-normal')}>
                                             {orderActionShadow}
                                             <button
                                                 type="button"
@@ -1138,7 +1131,7 @@ function AuthenticatedPanels({
                                                     <button
                                                         type="button"
                                                         title={coinDisplayName}
-                                                        className={classNames(
+                                                        className={cn(
                                                             'block max-w-full truncate font-bold',
                                                             isLong ? 'text-success' : 'text-fail',
                                                         )}
@@ -1314,7 +1307,7 @@ function AuthenticatedPanels({
                                                         '--'
                                                     )}
                                                 </td>
-                                                <td className={classNames(orderActionColumnClassName, 'z-10 w-[9%]')}>
+                                                <td className={cn(orderActionColumnClassName, 'z-10 w-[9%]')}>
                                                     {orderActionShadow}
                                                     <button
                                                         type="button"
@@ -1355,7 +1348,7 @@ function AuthenticatedPanels({
                             onTabChange={onTabChange}
                             onSelectMarket={onSelectMarket}
                         />
-                        <div className={classNames(styles.desktopAccountTable, tableContainerClassName)}>
+                        <div className={cn(styles.desktopAccountTable, tableContainerClassName)}>
                             <table className="w-full min-w-[920px] table-fixed text-left text-[13px]">
                                 <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
                                     <tr>
@@ -1445,7 +1438,7 @@ function AuthenticatedPanels({
                                                 <td className="relative px-4">
                                                     <span
                                                         aria-hidden
-                                                        className={classNames(
+                                                        className={cn(
                                                             'absolute inset-y-px left-0 w-1.5',
                                                             isLong ? 'bg-success' : 'bg-fail',
                                                         )}
@@ -1635,15 +1628,9 @@ function AuthenticatedPanels({
                             szDecimalsByCoin={szDecimalsByCoin}
                             onSelectMarket={onSelectMarket}
                         />
-                        <div
-                            className={classNames(
-                                styles.desktopAccountTable,
-                                'overflow-x-auto',
-                                visibleScrollbarClassName,
-                            )}
-                        >
+                        <div className={cn(styles.desktopAccountTable, 'overflow-x-auto', visibleScrollbarClassName)}>
                             <div
-                                className={classNames(
+                                className={cn(
                                     styles.accountTable,
                                     'no-scrollbar min-w-[860px] overflow-y-auto overflow-x-hidden',
                                 )}
@@ -1798,15 +1785,10 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
             />
         );
     return (
-        <section className={classNames(styles.accountPanel, 'h-[209px] overflow-hidden bg-primaryBottom text-main')}>
+        <section className={cn(styles.accountPanel, 'h-[209px] overflow-hidden bg-primaryBottom text-main')}>
             <AccountTabs tab={tab} counts={{ positions: 0, orders: 0, history: 0 }} onChange={onTabChange} />
-            <div className={classNames(styles.accountTable, 'overflow-auto')}>
-                <table
-                    className={classNames(
-                        styles.unauthenticatedAccountTable,
-                        'w-full table-fixed text-left text-[13px]',
-                    )}
-                >
+            <div className={cn(styles.accountTable, 'overflow-auto')}>
+                <table className={cn(styles.unauthenticatedAccountTable, 'w-full table-fixed text-left text-[13px]')}>
                     <thead className="h-[41px] border-b border-line text-second">
                         <tr>
                             <th className="px-4 font-normal">

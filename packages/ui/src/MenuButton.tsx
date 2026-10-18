@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
 export const MenuButton = memo(function MenuButton(props: HTMLProps<HTMLButtonElement>) {
@@ -8,7 +8,7 @@ export const MenuButton = memo(function MenuButton(props: HTMLProps<HTMLButtonEl
         <button
             {...props}
             type={props.type as 'button'}
-            className={classNames(
+            className={cn(
                 'flex h-8 items-center space-x-2 px-3 py-1',
                 props.disabled ? 'cursor-not-allowed opacity-50' : 'hover:bg-bg cursor-pointer',
                 props.className,

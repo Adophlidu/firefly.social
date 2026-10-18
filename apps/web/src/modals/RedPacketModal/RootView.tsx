@@ -2,7 +2,7 @@ import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useLocation, useRouter, useRouterState } from '@tanstack/react-router';
 
@@ -24,7 +24,7 @@ export function RootView() {
     return (
         <RedPacketProvider>
             <div
-                className={classNames(
+                className={cn(
                     'flex transform-gpu flex-col overflow-hidden rounded-xl bg-primaryBottom transition-all',
                     location.pathname === '/requirement-rules'
                         ? 'min-h-[400px] min-w-[400px]'

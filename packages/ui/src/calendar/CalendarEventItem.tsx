@@ -1,6 +1,6 @@
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { LocationIcon } from '@dimensiondev/icons/LocationIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { format } from 'date-fns';
 import { type ComponentType, memo } from 'react';
 
@@ -29,7 +29,7 @@ export const CalendarEventItem = memo(function CalendarEventItem({
 }: CalendarEventItemProps) {
     return (
         <LinkComponent
-            className={classNames(
+            className={cn(
                 'text-main border-line flex cursor-pointer flex-col gap-2 border-b p-2 outline-none last:border-none hover:no-underline',
                 className,
             )}

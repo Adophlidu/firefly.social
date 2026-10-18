@@ -1,5 +1,6 @@
-import type { ConfigExtension, DefaultClassGroupIds, DefaultThemeGroupIds } from 'tailwind-merge';
-import { extendTailwindMerge, validators } from 'tailwind-merge';
+import type { CnFunction } from 'cn';
+import type { ClassGroupDef, DefaultClassGroupIds } from 'cn/config';
+import { createCn, validators } from 'cn/config';
 
 const { isNumber, isArbitraryValue, isArbitraryLength, isArbitraryVariableLength, isTshirtSize } = validators;
 
@@ -27,12 +28,8 @@ const OPACITY_HELPER_IDS = [
 
 type OpacityHelperId = (typeof OPACITY_HELPER_IDS)[number];
 
-type FireflyConfigExtension = ConfigExtension<DefaultClassGroupIds | OpacityHelperId, DefaultThemeGroupIds>;
-
-type FireflyClassGroups = NonNullable<NonNullable<FireflyConfigExtension['extend']>['classGroups']>;
-
-/** `readonly ClassDefinition[]`; tailwind-merge does not export the alias itself. */
-type ClassGroup = NonNullable<FireflyClassGroups[DefaultClassGroupIds]>;
+/** A whole class-group definition list. */
+type ClassGroup = readonly ClassGroupDef[];
 
 /**
  * `theme.extend.boxShadow`, the union of every app's `tailwind.config.cjs`.
@@ -75,7 +72,7 @@ const BG_IMAGE = ['gradient-radial', 'gradient-conic', { 'gradient-to': ['t', 't
 /**
  * `tailwindcss-safe-area` emits `<util>-safe` and, for every spacing value,
  * `<util>-safe-offset-<n>` / `<util>-safe-or-<n>`. All of them are unknown to
- * tailwind-merge, so `pb-safe pb-4` does not merge today.
+ * the merge engine, so `pb-safe pb-4` does not merge.
  */
 const SAFE_AREA_SUFFIXES: ClassGroup = ['safe', { safe: [{ offset: [isNumber] }, { or: [isNumber] }] }];
 
@@ -135,11 +132,12 @@ const opacityHelperClassGroups: Partial<Record<OpacityHelperId, ClassGroup>> = {
 for (const id of OPACITY_HELPER_IDS) opacityHelperClassGroups[id] = [{ [id]: [isNumber, isArbitraryValue] }];
 
 /**
- * `twMerge` configured for this repository.
+ * `cn` configured for this repository, published as `@dimensiondev/utils/cn`.
  *
- * tailwind-merge v3 ships defaults written for Tailwind CSS **v4** while the repo
- * runs Tailwind CSS 3.4, so two independent classes of misclassification have to
- * be repaired:
+ * The engine is shadcn-ui's `cn` (the successor of `cnfast`, output-equivalent to
+ * clsx + tailwind-merge). Its defaults are written for Tailwind CSS **v4** while
+ * the repo runs Tailwind CSS 3.4, so two independent classes of
+ * misclassification have to be repaired:
  *
  * 1. the repo's own `theme.extend` values (fontSize `medium`, fontWeight
  *    `inherit`, fontFamily, zIndex names, backgroundImage, boxShadow names,
@@ -150,12 +148,10 @@ for (const id of OPACITY_HELPER_IDS) opacityHelperClassGroups[id] = [{ [id]: [is
  *    `overflow-ellipsis`, `max-w-screen-*`, `decoration-slice|clone`,
  *    `placeholder-<color>` — which the defaults either ignore or, worse, file
  *    into a permissive colour group and then silently drop.
- *
- * Exported so that `apps/wallet`'s `cn()` merges exactly like `classNames()`.
  */
-export const twMerge = extendTailwindMerge<OpacityHelperId>({
-    // The default is already 500; spell it out because twMerge's whole cost model
-    // in list rendering depends on this cache being hit.
+const mergeClasses: CnFunction = createCn({
+    // The default is already 500; spell it out because the merge cache's whole
+    // cost model in list rendering depends on this cache being hit.
     cacheSize: 500,
     override: {
         classGroups: {
@@ -209,3 +205,11 @@ export const twMerge = extendTailwindMerge<OpacityHelperId>({
         },
     },
 });
+
+/**
+ * Narrower than the engine's `ClassValue`: arrays, numbers and bare booleans are
+ * rejected, so a condition goes in the object form (`{ active: isActive }`).
+ */
+export function cn(...classes: Array<string | null | undefined | Record<string, boolean>>): string {
+    return mergeClasses(...classes);
+}

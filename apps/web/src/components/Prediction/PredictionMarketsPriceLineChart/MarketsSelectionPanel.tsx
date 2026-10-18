@@ -3,7 +3,7 @@
 import { useMount } from '@dimensiondev/hooks/useMount';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -48,7 +48,7 @@ export const MarketsSelectionPanel = memo<MarketsSelectionPanelProps>(function M
             {markets.map((market) => (
                 <ClickableButton
                     key={market.id}
-                    className={classNames(
+                    className={cn(
                         'flex h-9 w-full items-center gap-2 rounded border-l-4 px-3 transition duration-100',
                         !market.selected ? 'bg-bg' : '',
                         MARKET_ITEM_CLASSNAME,

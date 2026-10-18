@@ -1,6 +1,6 @@
 import '#/components/FireflyWallet/AccountIcon.css';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
@@ -102,7 +102,7 @@ export const AccountIcon = memo(function AccountIcon({
             height={size}
             viewBox="0 0 40 40"
             fill="none"
-            className={classNames('account-icon shrink-0', `aci-${account}`, className)}
+            className={cn('account-icon shrink-0', `aci-${account}`, className)}
         >
             {glyph}
         </svg>

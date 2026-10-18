@@ -1,6 +1,6 @@
 import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import type { PendingDmTip } from '@dimensiondev/orb-chat';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -86,7 +86,7 @@ export const TipMessage = memo(function TipMessage({
                             <p className="mt-0.5 text-sm text-second">{subtitle}</p>
                         </div>
                         <span
-                            className={classNames('grid size-10 place-items-center rounded-lg', {
+                            className={cn('grid size-10 place-items-center rounded-lg', {
                                 'bg-green-500/10 text-green-500': isCompleted && !isSelf,
                                 // `fireflyBrand` is a bare `var()` colour, so Tailwind cannot compile
                                 // `bg-fireflyBrand/10`; spell the 10% tint out instead.
@@ -100,7 +100,7 @@ export const TipMessage = memo(function TipMessage({
                         {hasAmount && typeof amount === 'number' ? (
                             <>
                                 <p
-                                    className={classNames('max-w-full truncate text-5xl font-bold tracking-tight', {
+                                    className={cn('max-w-full truncate text-5xl font-bold tracking-tight', {
                                         'text-green-500': isCompleted && !isSelf,
                                         'text-second': isInactive,
                                     })}

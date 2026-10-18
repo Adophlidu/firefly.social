@@ -8,7 +8,7 @@ import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
@@ -153,7 +153,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
 
                             return (
                                 <li
-                                    className={classNames('flex w-full rounded-lg text-main outline-none', {
+                                    className={cn('flex w-full rounded-lg text-main outline-none', {
                                         'pointer-events-none': isReserved,
                                     })}
                                     key={item.key ?? item.href}

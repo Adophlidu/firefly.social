@@ -4,7 +4,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
@@ -323,7 +323,7 @@ export const PredictionCategoryBracketList = memo(function PredictionCategoryBra
                             return (
                                 <div
                                     key="champion"
-                                    className={classNames(
+                                    className={cn(
                                         'relative z-10 flex h-full shrink-0 snap-start flex-col',
                                         finalCentered ? 'justify-center' : 'justify-start',
                                     )}
@@ -357,10 +357,7 @@ export const PredictionCategoryBracketList = memo(function PredictionCategoryBra
                         return (
                             <div
                                 key={roundId}
-                                className={classNames(
-                                    'relative z-10 flex h-full shrink-0 snap-start flex-col',
-                                    columnJustify,
-                                )}
+                                className={cn('relative z-10 flex h-full shrink-0 snap-start flex-col', columnJustify)}
                                 style={{ width: cardWidth || undefined }}
                             >
                                 {columnMatches.map((match, index) => {
@@ -374,10 +371,9 @@ export const PredictionCategoryBracketList = memo(function PredictionCategoryBra
                                             ref={(el) => {
                                                 if (el) cardEls.current.set(match.id, el);
                                             }}
-                                            className={classNames(
-                                                'overflow-hidden transition-[height] duration-300 ease-out',
-                                                { 'absolute inset-x-0': isHanging },
-                                            )}
+                                            className={cn('overflow-hidden transition-[height] duration-300 ease-out', {
+                                                'absolute inset-x-0': isHanging,
+                                            })}
                                             style={{
                                                 // Collapsed rounds (more matches than the focus) shrink to fit the
                                                 // canvas; the focused/later rounds keep full card height.

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 export type SearchBarSlot = 'header' | 'secondary';
 
@@ -28,7 +28,7 @@ interface SearchBarSkeletonProps {
 export function SearchBarSkeleton({ slot }: SearchBarSkeletonProps) {
     return (
         <div className={SEARCH_BAR_SLOT_CLASS_NAMES[slot]} aria-hidden>
-            <div className={classNames(SEARCH_BAR_FIELD_CLASS_NAME, 'animate-pulse bg-bg')}>
+            <div className={cn(SEARCH_BAR_FIELD_CLASS_NAME, 'animate-pulse bg-bg')}>
                 {/* Empty spacer: it only has to give the field the same height as the real input. */}
                 <div className={SEARCH_BAR_INPUT_CLASS_NAME} />
             </div>

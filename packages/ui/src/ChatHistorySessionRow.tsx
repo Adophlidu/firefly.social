@@ -7,7 +7,7 @@ import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
@@ -111,7 +111,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
             <div
                 role="button"
                 tabIndex={0}
-                className={classNames(
+                className={cn(
                     'group flex min-h-12 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 text-left',
                     {
                         'bg-lightBg': isActive,
@@ -131,7 +131,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                 <span className="text-main h-5 min-w-0 flex-1 truncate text-sm leading-5">{displayTitle}</span>
                 <div className="grid shrink-0 grid-cols-1 grid-rows-1 items-center justify-items-end">
                     <span
-                        className={classNames(
+                        className={cn(
                             'text-second col-start-1 row-start-1 flex items-center gap-1 whitespace-nowrap text-xs',
                             {
                                 invisible: menuOpen || (isActive && !isStreaming),
@@ -151,7 +151,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                         )}
                     </span>
                     <div
-                        className={classNames('col-start-1 row-start-1 flex items-center', {
+                        className={cn('col-start-1 row-start-1 flex items-center', {
                             'pointer-events-none opacity-0': isActive,
                             'opacity-100': !isActive && menuOpen,
                             'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100':
@@ -177,7 +177,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                             type="button"
                             aria-label={t`Session options`}
                             aria-expanded={menuOpen}
-                            className={classNames(
+                            className={cn(
                                 'hover:bg-line flex size-7 shrink-0 items-center justify-center rounded-full',
                                 {
                                     'bg-line': menuOpen,

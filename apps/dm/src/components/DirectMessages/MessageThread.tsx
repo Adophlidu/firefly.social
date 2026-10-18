@@ -4,7 +4,7 @@ import type { UserMetadata } from '@dimensiondev/orb-chat';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -310,7 +310,7 @@ export const MessageThread = memo(function MessageThread({
     return (
         <section className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-primaryBottom">
             <header
-                className={classNames(
+                className={cn(
                     'absolute inset-x-0 top-0 z-20 flex h-[calc(60px+env(safe-area-inset-top))] min-w-0 items-center justify-between border-b px-3 pt-[env(safe-area-inset-top)] transition-colors md:px-4',
                     {
                         'border-line bg-primaryBottom': !isHeaderElevated,
@@ -519,7 +519,7 @@ export const MessageThread = memo(function MessageThread({
                 {!isAtLatest ? (
                     <button
                         type="button"
-                        className={classNames(
+                        className={cn(
                             'absolute bottom-4 right-4 flex h-10 items-center justify-center gap-2 rounded-full border border-line bg-primaryBottom px-3 text-main shadow-lg transition-transform hover:scale-105 active:scale-95 md:bottom-5 md:right-6',
                             { 'w-10 px-0': newMessageCount === 0 },
                         )}

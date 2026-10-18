@@ -3,7 +3,7 @@
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { BlockIcon } from '@dimensiondev/icons/BlockIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useRef } from 'react';
 
@@ -29,7 +29,7 @@ export const ToggleBlockedProfileButton = memo(function ToggleBlockedProfileButt
         <ClickableButton
             {...rest}
             ref={hoverRef}
-            className={classNames(
+            className={cn(
                 'flex h-8 items-center justify-center rounded-full border text-medium font-semibold transition-all',
                 isHover ? 'border-danger border-opacity-50' : 'border-danger bg-danger text-white',
                 variant === 'text' ? 'min-w-[112px]' : 'size-8 shrink-0 !border-transparent',

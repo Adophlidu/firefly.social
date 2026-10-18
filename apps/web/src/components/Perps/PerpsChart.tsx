@@ -28,7 +28,7 @@ import {
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -293,7 +293,7 @@ export const PerpsChart = memo(function PerpsChart({
         <section
             data-testid="perps-chart"
             aria-label={t`${displayCoin} price chart`}
-            className={classNames(
+            className={cn(
                 styles.chart,
                 'min-w-0 overflow-hidden border-b border-r border-line bg-primaryBottom text-main',
             )}

@@ -2,7 +2,7 @@
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
@@ -37,7 +37,7 @@ function LeadCaret({ expanded, children }: { expanded: boolean; children: ReactN
         <span className={css.iconSlot}>
             <span className={css.leadIcon}>{children}</span>
             <ChevronRightIcon
-                className={classNames(css.expandCaret, expanded ? css.expandCaretExpanded : undefined)}
+                className={cn(css.expandCaret, expanded ? css.expandCaretExpanded : undefined)}
                 width={14}
                 height={14}
                 aria-hidden
@@ -86,16 +86,14 @@ export const ToolResultPanel = memo(function ToolResultPanel({
             </span>
             {trailing ? <span className={css.headerTools}>{trailing}</span> : null}
             {reason ? (
-                <span className={classNames(css.reason, reasonTone === 'danger' ? css.reasonDanger : undefined)}>
-                    {reason}
-                </span>
+                <span className={cn(css.reason, reasonTone === 'danger' ? css.reasonDanger : undefined)}>{reason}</span>
             ) : null}
         </span>
     );
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 css.terminal,
                 compact ? css.compact : undefined,
                 collapsible ? css.resultCollapsible : undefined,
@@ -104,11 +102,11 @@ export const ToolResultPanel = memo(function ToolResultPanel({
             )}
             data-state={running ? 'running' : undefined}
         >
-            <div className={classNames(css.header, css.fileHeader)}>
+            <div className={cn(css.header, css.fileHeader)}>
                 {collapsible ? (
                     <button
                         type="button"
-                        className={classNames(css.headerToggle, running ? pulseCss.pulse : undefined)}
+                        className={cn(css.headerToggle, running ? pulseCss.pulse : undefined)}
                         aria-expanded={expanded}
                         aria-label={expanded ? t`Collapse` : t`Expand`}
                         onClick={() => setExpanded((current) => !current)}
@@ -116,9 +114,9 @@ export const ToolResultPanel = memo(function ToolResultPanel({
                         {titleBlock}
                     </button>
                 ) : (
-                    <div className={classNames(css.headerMain, running ? pulseCss.pulse : undefined)}>{titleBlock}</div>
+                    <div className={cn(css.headerMain, running ? pulseCss.pulse : undefined)}>{titleBlock}</div>
                 )}
-                <span className={classNames(css.wrapSlot, showBody ? undefined : css.wrapSlotHidden)}>
+                <span className={cn(css.wrapSlot, showBody ? undefined : css.wrapSlotHidden)}>
                     <ToolResultWrapModes wrap={wrap} onWrapChange={setWrap} />
                 </span>
             </div>
@@ -187,7 +185,7 @@ export const ToolResultPanelBody = memo(function ToolResultPanelBody({
         <div className={css.bodyFrame}>
             <pre
                 ref={scrollerRef}
-                className={classNames(
+                className={cn(
                     css.body,
                     css.diffBody,
                     wrap ? css.diffWrap : css.diffNoWrap,

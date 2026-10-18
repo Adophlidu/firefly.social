@@ -87,7 +87,7 @@ export const ArticleMoreAction = memo<MoreProps>(function ArticleMoreAction({ ar
                         <MenuItem>
                             {({ close }) => (
                                 <Tips
-                                    className="px-3 py-1 !text-main hover:bg-bg"
+                                    className="px-3 py-1 text-main hover:bg-bg"
                                     identity={identity}
                                     handle={ens}
                                     tooltipDisabled

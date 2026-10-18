@@ -10,7 +10,7 @@ import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { t } from '@lingui/core/macro';
@@ -317,7 +317,7 @@ export function LoginBsky() {
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={DEFAULT_SERVICE_URL}
-                        className={classNames(
+                        className={cn(
                             'w-full border-0 bg-transparent py-2 pl-9 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6',
                             {
                                 'pointer-events-none opacity-0': !editServiceUrl,
@@ -335,7 +335,7 @@ export function LoginBsky() {
                         })}
                     />
                     <span
-                        className={classNames(
+                        className={cn(
                             'absolute w-full border-0 bg-transparent py-2 pl-9 text-left placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6',
                             {
                                 hidden: editServiceUrl,

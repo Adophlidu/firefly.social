@@ -2,7 +2,7 @@
 
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { SourceInURL } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import NextImage from 'next/image.js';
 import { memo, useMemo, useState } from 'react';
@@ -87,7 +87,7 @@ function WinnerRow({ winner, index }: { winner: HotpotWinner; index: number }) {
     if (!profileUrl) return <div className={rowClassName}>{row}</div>;
     return (
         <a
-            className={classNames(rowClassName, 'transition hover:brightness-105')}
+            className={cn(rowClassName, 'transition hover:brightness-105')}
             href={profileUrl}
             rel="noopener noreferrer"
             target="_blank"

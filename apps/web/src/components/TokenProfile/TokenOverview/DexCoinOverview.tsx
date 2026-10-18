@@ -6,7 +6,7 @@ import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -44,7 +44,7 @@ export const DexCoinOverview = memo<DexCoinOverviewProps>(function DexCoinOvervi
 
     if (!detail) {
         return (
-            <div {...rest} className={classNames('flex justify-center', className)}>
+            <div {...rest} className={cn('flex justify-center', className)}>
                 {isLoading ? <Loading /> : null}
             </div>
         );
@@ -75,7 +75,7 @@ export const DexCoinOverview = memo<DexCoinOverviewProps>(function DexCoinOvervi
         : EMPTY_LIST;
 
     return (
-        <div {...rest} className={classNames('space-y-3', className)}>
+        <div {...rest} className={cn('space-y-3', className)}>
             <h2 className="font-inter font-bold text-main">
                 <Trans>Statistic</Trans>
             </h2>

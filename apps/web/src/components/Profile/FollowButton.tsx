@@ -8,7 +8,7 @@ import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useState } from 'react';
 
@@ -84,7 +84,7 @@ export const FollowButton = memo(function FollowButton({
             <ToggleBlockedProfileButton
                 variant={variant}
                 profile={profile}
-                className={classNames('rounded-lg px-5', className)}
+                className={cn('rounded-lg px-5', className)}
                 {...rest}
             />
         );
@@ -92,12 +92,7 @@ export const FollowButton = memo(function FollowButton({
 
     if (profile.source === Source.Twitter && profile.viewerContext?.followPending) {
         return (
-            <TwitterFollowButton
-                isPending
-                variant={variant}
-                className={classNames('rounded-lg px-5', className)}
-                {...rest}
-            />
+            <TwitterFollowButton isPending variant={variant} className={cn('rounded-lg px-5', className)} {...rest} />
         );
     }
 
@@ -107,7 +102,7 @@ export const FollowButton = memo(function FollowButton({
                 variant={variant}
                 muted={muted}
                 profile={profile}
-                className={classNames('rounded-lg px-5', className)}
+                className={cn('rounded-lg px-5', className)}
                 {...rest}
             />
         );
@@ -130,7 +125,7 @@ export const FollowButton = memo(function FollowButton({
         <ToggleFollowButton
             watching={watching}
             profile={profile}
-            className={classNames(
+            className={cn(
                 'flex h-8 items-center justify-center rounded-lg text-medium font-semibold transition-all',
                 variantClassName,
                 {

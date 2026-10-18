@@ -2,7 +2,7 @@
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { eachDayOfInterval, endOfWeek, isSameDay, startOfWeek } from 'date-fns';
 import { memo, useMemo, useRef } from 'react';
 
@@ -32,7 +32,7 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
                 const allowed = allowedDates.includes(localeDateString);
                 return (
                     <div
-                        className={classNames(
+                        className={cn(
                             'border-secondary text-secondary flex size-[28px] cursor-pointer items-center justify-center rounded-full border text-center text-sm',
                             {
                                 // an unavailable day never renders as selected, even when the

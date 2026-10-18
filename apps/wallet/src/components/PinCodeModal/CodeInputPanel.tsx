@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { PIN_CODE_INPUT_ID, PIN_CODE_LENGTH } from '#/constants/pinCode.js';
@@ -112,7 +112,7 @@ export const CodeInputPanel = memo<CodeInputPanelProps>(function CodeInputPanel(
                         inputRef.current.focus();
                         inputRef.current.setSelectionRange(code.length, code.length);
                     }}
-                    className={classNames(
+                    className={cn(
                         'size-11 rounded-2xl border border-lightLineSecond bg-lightBg text-center text-base font-medium !leading-[44px] text-main',
                     )}
                 >

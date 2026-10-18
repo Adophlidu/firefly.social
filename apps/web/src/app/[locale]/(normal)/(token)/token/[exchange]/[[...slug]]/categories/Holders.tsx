@@ -2,7 +2,7 @@
 
 import { useRouter } from '@bprogress/next';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -109,18 +109,14 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
     }, [activeRange, data]);
 
     return (
-        <div
-            {...props}
-            onClickCapture={onClickCapture}
-            className={classNames('flex grow flex-col gap-2', props.className)}
-        >
+        <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
             <div className="flex shrink-0 gap-2">
                 {ranges.map((x) => {
                     const selected = x.value === active;
                     return (
                         <Link
                             key={x.value}
-                            className={classNames(
+                            className={cn(
                                 'flex cursor-pointer list-none items-center justify-center gap-1 rounded-[10px] bg-lightBg px-2 py-1.5 text-base font-semibold leading-6 lg:flex-initial lg:justify-start',
                                 selected ? 'text-lightMain' : 'text-third hover:text-lightMain',
                             )}

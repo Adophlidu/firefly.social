@@ -1,5 +1,5 @@
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback } from 'react';
 
@@ -68,7 +68,7 @@ export const StockTokenItem = memo(function StockTokenItem({
             aria-pressed={selected}
             aria-label={getStockTokenAccessibleName({ ...token, financialSummary })}
             onClick={handleSelect}
-            className={classNames(
+            className={cn(
                 'flex h-16 w-full items-center gap-2.5 px-4 text-left outline-none transition-colors hover:bg-ui-v2-surface-elevated focus-visible:bg-ui-v2-surface-elevated focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-v2-text-primary disabled:cursor-not-allowed disabled:opacity-40',
                 className,
             )}
@@ -133,7 +133,7 @@ export const StockTokenItem = memo(function StockTokenItem({
                         {formattedMarketCap}
                     </span>
                     <span
-                        className={classNames('text-right text-xs font-medium leading-4', {
+                        className={cn('text-right text-xs font-medium leading-4', {
                             'text-ui-v2-text-success': priceChangeState === 'positive',
                             'text-ui-v2-text-danger': priceChangeState === 'negative',
                             'text-ui-v2-text-tertiary': priceChangeState === 'unavailable',

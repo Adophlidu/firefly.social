@@ -6,7 +6,7 @@ import { ShuffleIcon } from '@dimensiondev/icons/ShuffleIcon';
 import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { first, isUndefined, sumBy } from 'lodash-es';
 import { useMemo, useState } from 'react';
 
@@ -127,7 +127,7 @@ export function PredictionMarketsPriceLineChart({
 
     return (
         <div>
-            <div className={classNames('p-4', className)}>
+            <div className={cn('p-4', className)}>
                 <ChartLabels labels={labels} isSingleMarket={markets.length === 1} />
                 <PriceHistoryChart
                     outcomeId={outcomeId}

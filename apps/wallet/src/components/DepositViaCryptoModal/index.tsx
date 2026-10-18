@@ -3,7 +3,7 @@ import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { splitAddressForHighlight } from '@dimensiondev/web3/utils/splitAddressForHighlight';
 import { t } from '@lingui/core/macro';
@@ -96,7 +96,7 @@ function SelectorCard({ icon, title, disabled, open, onToggle, children }: Selec
                 type="button"
                 disabled={disabled}
                 onClick={onToggle}
-                className={classNames(
+                className={cn(
                     'border-line2 flex w-full items-center justify-between rounded-2xl border px-3 py-2 text-left transition-colors',
                     disabled ? 'cursor-default' : 'hover:bg-lightBg',
                 )}
@@ -109,7 +109,7 @@ function SelectorCard({ icon, title, disabled, open, onToggle, children }: Selec
                     <ChevronDownIcon
                         width={12}
                         height={12}
-                        className={classNames('shrink-0 text-secondary transition-transform', { 'rotate-180': open })}
+                        className={cn('shrink-0 text-secondary transition-transform', { 'rotate-180': open })}
                     />
                 )}
             </button>
@@ -134,7 +134,7 @@ function OptionMenu({ children }: { children: React.ReactNode }) {
 
 function ModalHeader({ onClose, className }: { onClose: () => void; className?: string }) {
     return (
-        <div className={classNames('flex items-center', className)}>
+        <div className={cn('flex items-center', className)}>
             <DialogOrDrawerTitle className="flex-1 text-left text-[18px] font-bold leading-[22px] text-main">
                 <Trans>Deposit via Crypto Address</Trans>
             </DialogOrDrawerTitle>
@@ -287,7 +287,7 @@ export function DepositViaCryptoModal({
                                             chainId={selectedChain?.chainId}
                                             icon={selectedChain?.icon}
                                             size={24}
-                                            className="!rounded-none"
+                                            className="rounded-none"
                                         />
                                     </span>
                                 }
@@ -311,7 +311,7 @@ export function DepositViaCryptoModal({
                                                     chainId={chain.chainId}
                                                     icon={chain.icon}
                                                     size={20}
-                                                    className="!rounded-none"
+                                                    className="rounded-none"
                                                 />
                                             </span>
                                             <span className="truncate text-sm font-semibold text-main">

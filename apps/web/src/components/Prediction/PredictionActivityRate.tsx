@@ -3,7 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
@@ -61,7 +61,7 @@ export function PredictionActivityRate({ activity }: ActivityRateProps) {
                     return (
                         <div
                             key={outcomeData.outcome}
-                            className={classNames(
+                            className={cn(
                                 'flex min-w-0 flex-1 shrink-0 break-all text-sm',
                                 outcomeData.isLast ? 'justify-end text-right text-danger' : 'text-left text-success',
                             )}
@@ -82,7 +82,7 @@ export function PredictionActivityRate({ activity }: ActivityRateProps) {
                         return (
                             <div
                                 key={outcomeData.outcome}
-                                className={classNames('h-1 min-w-2', outcomeData.isLast ? 'bg-danger' : 'bg-success')}
+                                className={cn('h-1 min-w-2', outcomeData.isLast ? 'bg-danger' : 'bg-success')}
                                 style={{
                                     flex: outcomeData.rate,
                                 }}
@@ -95,7 +95,7 @@ export function PredictionActivityRate({ activity }: ActivityRateProps) {
                 <div className="mt-3 flex gap-2">
                     {firstOutcome ? (
                         <ClickableButton
-                            className={classNames(
+                            className={cn(
                                 'flex-1 rounded-lg px-4 py-2 text-sm font-bold leading-6',
                                 BUTTON_COLORS.success.bg,
                                 BUTTON_COLORS.success.text,
@@ -110,7 +110,7 @@ export function PredictionActivityRate({ activity }: ActivityRateProps) {
                     ) : null}
                     {secondOutcome ? (
                         <ClickableButton
-                            className={classNames(
+                            className={cn(
                                 'flex-1 rounded-lg px-4 py-2 text-sm font-bold leading-6',
                                 BUTTON_COLORS.danger.bg,
                                 BUTTON_COLORS.danger.text,
@@ -131,7 +131,7 @@ export function PredictionActivityRate({ activity }: ActivityRateProps) {
                     return (
                         <div
                             key={outcome}
-                            className={classNames('text-[13px] text-second', isLast ? 'text-right' : 'text-left')}
+                            className={cn('text-[13px] text-second', isLast ? 'text-right' : 'text-left')}
                         >
                             ${computeVolume(activity, index)}
                         </div>

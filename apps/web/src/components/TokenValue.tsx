@@ -1,5 +1,5 @@
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import type { FungibleToken } from '@dimensiondev/web3/types';
 import { BigNumber } from 'bignumber.js';
@@ -32,7 +32,7 @@ export function TokenValue({ className, token, amount, chainId: overrideChainId,
     }, [amount, tokenPrice]);
 
     return amount && token ? (
-        <div className={classNames('flex flex-col gap-1', className)} {...rest}>
+        <div className={cn('flex flex-col gap-1', className)} {...rest}>
             <div className="flex items-center justify-center gap-x-1">
                 <strong className="text-2xl font-bold">{amount}</strong>
                 <TokenIcon token={formatFungibleTokenToDebankToken(token)} tokenSize={24} disableChainIcon />

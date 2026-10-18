@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -46,7 +46,7 @@ export const PredictionCategoryCryptoPeriodSwitcher = memo<Props>(function Predi
                         key={period.slug}
                         href={buildPredictionCategoryHref(periodItem, [primary, quickBuy])}
                         onClick={() => capturePolymarketHomeCategoryClick(period.slug, period.label, 3)}
-                        className={classNames(
+                        className={cn(
                             'flex h-full flex-1 items-center justify-center whitespace-nowrap rounded-md px-4 text-sm font-bold transition-colors',
                             isActive ? 'bg-primaryBottom text-main shadow-sm' : 'text-second',
                         )}

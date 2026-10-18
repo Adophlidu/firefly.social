@@ -6,7 +6,7 @@ import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -69,7 +69,7 @@ function sortStockTokensByVolume(tokens: readonly SwapToken[]): SwapToken[] {
 }
 
 function getCryptoNetworkPillClassName(selected: boolean): string {
-    return classNames(
+    return cn(
         'h-8 shrink-0 rounded-full px-3 text-sm leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-v2-surface-background',
         selected
             ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'
@@ -1051,7 +1051,7 @@ const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick }: To
                     ) : null}
                     {priceChange ? (
                         <span
-                            className={classNames(
+                            className={cn(
                                 'text-right text-xs font-medium leading-4',
                                 isPriceDown ? 'text-ui-v2-text-danger' : 'text-ui-v2-text-success',
                             )}

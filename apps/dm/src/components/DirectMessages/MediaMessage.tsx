@@ -1,5 +1,5 @@
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo } from 'react';
 
@@ -17,7 +17,7 @@ export const MediaMessage = memo(function MediaMessage({ item }: { item: MediaMe
     return (
         <div className="overflow-hidden rounded-2xl border border-line bg-lightBg p-1">
             <div
-                className={classNames('grid max-w-[420px] gap-1 overflow-hidden rounded-xl', {
+                className={cn('grid max-w-[420px] gap-1 overflow-hidden rounded-xl', {
                     'grid-cols-2': item.attachments.length > 1,
                 })}
             >
@@ -28,13 +28,10 @@ export const MediaMessage = memo(function MediaMessage({ item }: { item: MediaMe
                         <button
                             key={`${item.id}-${index}`}
                             type="button"
-                            className={classNames(
-                                'relative flex items-center justify-center overflow-hidden bg-black/5',
-                                {
-                                    'size-36': !isSingle,
-                                    'max-h-[420px] max-w-[min(72vw,420px)]': isSingle,
-                                },
-                            )}
+                            className={cn('relative flex items-center justify-center overflow-hidden bg-black/5', {
+                                'size-36': !isSingle,
+                                'max-h-[420px] max-w-[min(72vw,420px)]': isSingle,
+                            })}
                             style={
                                 isSingle
                                     ? {
@@ -55,7 +52,7 @@ export const MediaMessage = memo(function MediaMessage({ item }: { item: MediaMe
                                     muted
                                     playsInline
                                     preload="metadata"
-                                    className={classNames('block object-contain', {
+                                    className={cn('block object-contain', {
                                         'size-36 object-cover': !isSingle,
                                         'size-full': isSingle,
                                     })}
@@ -66,7 +63,7 @@ export const MediaMessage = memo(function MediaMessage({ item }: { item: MediaMe
                                     alt=""
                                     width={attachment.width}
                                     height={attachment.height}
-                                    className={classNames('block object-contain', {
+                                    className={cn('block object-contain', {
                                         'size-36 object-cover': !isSingle,
                                         'size-full': isSingle,
                                     })}

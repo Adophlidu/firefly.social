@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { SubtractCircleIcon } from '@dimensiondev/icons/SubtractCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { rightShift } from '@dimensiondev/web3/numbers';
 import { Plural, Trans } from '@lingui/react/macro';
@@ -51,7 +51,7 @@ function BetsTradeType({ type, onlyIcon = false, className }: BetsTradeTypeProps
     if (!title || (onlyIcon && !Icon)) return null;
 
     return (
-        <div className={classNames('w-[130px] shrink-0 items-center gap-3', className)}>
+        <div className={cn('w-[130px] shrink-0 items-center gap-3', className)}>
             {!onlyIcon ? <span className="text-sm font-medium text-main">{title}</span> : null}
         </div>
     );
@@ -101,7 +101,7 @@ export function PredictionTradeItem({ trade, platform, className, targetProfileI
     };
 
     return (
-        <div className={classNames('flex items-center border-t border-line px-4 py-2', className)}>
+        <div className={cn('flex items-center border-t border-line px-4 py-2', className)}>
             <BetsTradeType className="hidden md:flex" type={trade.side} />
             <div className="flex min-w-0 flex-1 gap-3 md:items-center">
                 <div className="flex size-11 shrink-0 items-center overflow-hidden rounded">
@@ -126,7 +126,7 @@ export function PredictionTradeItem({ trade, platform, className, targetProfileI
                     <div className="flex items-center gap-1">
                         <BetsTradeType onlyIcon className="flex !w-auto md:hidden" type={trade.side} />
                         <div
-                            className={classNames(
+                            className={cn(
                                 'flex h-[18px] items-center gap-1 rounded-md px-1 py-0.5 text-xs font-semibold !leading-[18px]',
                                 isGreen ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
                             )}

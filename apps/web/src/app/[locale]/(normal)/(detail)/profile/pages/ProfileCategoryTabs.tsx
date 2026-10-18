@@ -14,7 +14,7 @@ import {
     Source,
     WalletProfileCategory,
 } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
@@ -188,7 +188,7 @@ export function ProfileCategoryTabs({
                             <Link
                                 href={profileUrl}
                                 replace
-                                className={classNames(
+                                className={cn(
                                     'flex h-[45px] items-center whitespace-nowrap px-3 font-extrabold transition-all hover:text-highlight',
                                     category === type ? 'text-highlight' : 'text-third',
                                 )}

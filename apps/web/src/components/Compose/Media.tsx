@@ -12,7 +12,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -92,7 +92,7 @@ export const Media = memo(function Media({ close }: MediaProps) {
         <div role="menu">
             <div>
                 <div
-                    className={classNames(
+                    className={cn(
                         'flex h-12 items-center gap-2 p-3',
                         disableImage ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-bg',
                     )}
@@ -122,7 +122,7 @@ export const Media = memo(function Media({ close }: MediaProps) {
             </div>
             <div>
                 <div
-                    className={classNames(
+                    className={cn(
                         'flex h-12 items-center gap-2 p-3',
                         disableVideo ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-bg',
                     )}

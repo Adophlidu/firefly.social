@@ -1,5 +1,5 @@
 import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import QRCode from 'react-qr-code';
 
 export interface ScannableQRCodeProps {
@@ -21,12 +21,7 @@ export function ScannableQRCode({
 }: ScannableQRCodeProps) {
     return (
         <div className="relative flex items-center justify-center">
-            <div
-                className={classNames(
-                    'rounded-2xl bg-white p-4',
-                    countdown === 0 || scanned || showReload ? 'blur-md' : '',
-                )}
-            >
+            <div className={cn('rounded-2xl bg-white p-4', countdown === 0 || scanned || showReload ? 'blur-md' : '')}>
                 <QRCode value={url} size={size} />
             </div>
             {countdown === 0 || showReload ? (

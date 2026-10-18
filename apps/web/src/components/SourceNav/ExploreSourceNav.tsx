@@ -3,7 +3,7 @@
 import { EXPLORE_SOURCES } from '@dimensiondev/constants/computed';
 import { type ExploreSource, type ExploreSourceInURL, ExploreType, Source, TrendingType } from '@dimensiondev/enums';
 import { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { resolveExploreSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { omit } from 'lodash-es';
@@ -74,7 +74,7 @@ export const ExploreSourceNav = memo<Props>(function ExploreSourceNav({ explore,
     if (!sources?.length) return null;
 
     return (
-        <div className={classNames('flex items-center justify-between', rest.className)}>
+        <div className={cn('flex items-center justify-between', rest.className)}>
             <SourceNav
                 source={resolveExploreSource(source)}
                 sources={sources}

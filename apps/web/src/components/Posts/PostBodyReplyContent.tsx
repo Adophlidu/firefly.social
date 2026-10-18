@@ -3,7 +3,7 @@
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Select, Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
@@ -33,7 +33,7 @@ export const PostBodyReplyContent = memo<PostBodyReplyContentProps>(function Pos
         <div>
             <div
                 ref={ref}
-                className={classNames('single-post line-clamp-4 w-full self-stretch break-words text-base text-main', {
+                className={cn('single-post line-clamp-4 w-full self-stretch break-words text-base text-main', {
                     'max-h-[7.8rem]': mounted && IS_SAFARI && IS_APPLE,
                 })}
                 style={{ WebkitLineClamp: multiple * 4 }}

@@ -7,7 +7,7 @@ import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { CubeIcon } from '@dimensiondev/icons/CubeIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
@@ -191,7 +191,7 @@ export const WalletToolResultStatus = memo(function WalletToolResultStatus({
 }: WalletToolResultStatusProps) {
     return (
         <span
-            className={classNames(
+            className={cn(
                 'inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold',
                 denied ? 'bg-danger text-primaryBottom' : 'bg-primaryBottom text-main',
             )}

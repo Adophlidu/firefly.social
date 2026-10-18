@@ -5,7 +5,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -96,18 +96,14 @@ export const Transactions = memo<Props>(function Transactions({
     };
 
     return (
-        <div
-            {...props}
-            onClickCapture={onClickCapture}
-            className={classNames('flex grow flex-col gap-2', props.className)}
-        >
+        <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
             <div className="flex shrink-0 gap-2">
                 {subcategories.map((x) => {
                     const selected = x.value === subcategory;
                     return (
                         <Link
                             key={x.value}
-                            className={classNames(
+                            className={cn(
                                 'flex h-6 cursor-pointer list-none items-center justify-center gap-1 rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
                                 selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
                             )}

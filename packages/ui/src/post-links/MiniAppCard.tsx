@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { FrameV2 } from '@dimensiondev/workers-frame';
 import { type ComponentType, memo, type SyntheticEvent } from 'react';
 
@@ -57,7 +57,7 @@ export const MiniAppCard = memo<MiniAppCardProps>(function MiniAppCard({
     };
 
     return (
-        <div className={classNames('flex flex-col', className)} data-prevent-progress="true">
+        <div className={cn('flex flex-col', className)} data-prevent-progress="true">
             <div className="flex flex-col overflow-hidden rounded-xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

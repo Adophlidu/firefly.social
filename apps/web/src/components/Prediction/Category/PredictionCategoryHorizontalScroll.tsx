@@ -3,7 +3,7 @@
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, type PropsWithChildren, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -129,7 +129,7 @@ export const PredictionCategoryHorizontalScroll = memo<Props>(function Predictio
         <div className="relative w-full">
             <button
                 type="button"
-                className={classNames(
+                className={cn(
                     'absolute left-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100 hover:text-highlight',
                     hiddenLeft ? 'pointer-events-none opacity-0' : '',
                 )}
@@ -143,7 +143,7 @@ export const PredictionCategoryHorizontalScroll = memo<Props>(function Predictio
             </button>
             <button
                 type="button"
-                className={classNames(
+                className={cn(
                     'absolute right-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100 hover:text-highlight',
                     hiddenRight ? 'pointer-events-none opacity-0' : '',
                 )}

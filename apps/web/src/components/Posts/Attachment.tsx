@@ -6,7 +6,7 @@ import { AttachmentType } from '@dimensiondev/enums';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, type SyntheticEvent, useCallback, useMemo } from 'react';
@@ -163,7 +163,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
         () =>
             asset?.type === AttachmentType.Image ? (
                 <div
-                    className={classNames({
+                    className={cn({
                         'w-full': !minimal,
                         'w-[120px]': minimal,
                     })}
@@ -181,7 +181,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                 </div>
             ) : asset ? (
                 <div
-                    className={classNames('overflow-hidden rounded-lg', {
+                    className={cn('overflow-hidden rounded-lg', {
                         'size-[120px] shrink-0 grow-0 basis-[120px]': minimal,
                         'w-full': !minimal,
                     })}
@@ -224,7 +224,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
 
     return (
         <div
-            className={classNames('flex flex-col gap-3 empty:hidden', {
+            className={cn('flex flex-col gap-3 empty:hidden', {
                 'w-[120px]': minimal,
                 'mt-3': !minimal && !isQuote,
                 'mt-2': isQuote,
@@ -242,7 +242,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
 
             {attachmentsSnapshot.length > 1 ? (
                 <div
-                    className={classNames(
+                    className={cn(
                         getClass(attachmentsSnapshot.length)?.row ?? '',
                         'grid',
                         minimal ? 'gap-1' : 'gap-2',
@@ -257,7 +257,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                         return (
                             <div
                                 key={index}
-                                className={classNames(getClass(attachmentsSnapshot.length).aspect, {
+                                className={cn(getClass(attachmentsSnapshot.length).aspect, {
                                     'max-h-[288px]':
                                         (attachmentsSnapshot.length === 2 || attachmentsSnapshot.length === 4) &&
                                         !minimal,
@@ -275,7 +275,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                                 />
                                 {isLast && moreImageCount > 0 ? (
                                     <div className="absolute right-0 top-0 flex size-full items-center justify-center rounded-lg bg-mainLight/50 text-white">
-                                        <div className={classNames('font-bold', minimal ? 'text-medium' : 'text-2xl')}>
+                                        <div className={cn('font-bold', minimal ? 'text-medium' : 'text-2xl')}>
                                             +{moreImageCount + 1}
                                         </div>
                                     </div>
@@ -289,9 +289,9 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                 <Audio src={asset.uri} poster={asset.coverUri} artist={asset.artist} title={asset.title} />
             ) : null}
             {asset?.type === AttachmentType.Unknown && !minimal ? (
-                <div className={classNames('my-2')}>
+                <div className={cn('my-2')}>
                     <div
-                        className={classNames(
+                        className={cn(
                             'flex items-center justify-between gap-1 rounded-lg border-primaryMain px-3 py-[6px] text-medium',
                             {
                                 border: !minimal,

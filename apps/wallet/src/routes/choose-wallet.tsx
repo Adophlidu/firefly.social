@@ -1,6 +1,6 @@
 import { envs } from '@dimensiondev/envs/wallet';
 import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { Connection } from '@reown/appkit/react';
 import {
@@ -319,7 +319,7 @@ function ChooseWalletPage() {
                 <div className="sticky bottom-0 w-full bg-ui-v2-surface-background px-4 pb-6 pt-2">
                     <button
                         type="button"
-                        className={classNames(
+                        className={cn(
                             'flex h-[52px] w-full items-center justify-center gap-2 rounded-full',
                             'bg-ui-v2-action-neutral text-base font-medium text-ui-v2-text-on-primary',
                             'duration-100 active:scale-[0.98] disabled:opacity-60',

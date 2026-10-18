@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -55,14 +55,14 @@ export function TokenItem({
     return (
         <ClickableButton
             key={token.id}
-            className={classNames(
+            className={cn(
                 'flex w-full items-center justify-between gap-2 rounded-lg py-3 font-bold text-lightMain',
                 className,
             )}
             enablePropagate
             {...props}
         >
-            <div className={classNames('flex min-w-0 flex-1 items-center', isPortfolio ? 'gap-x-3' : 'gap-x-4')}>
+            <div className={cn('flex min-w-0 flex-1 items-center', isPortfolio ? 'gap-x-3' : 'gap-x-4')}>
                 <TokenIcon
                     size={isPortfolio ? 40 : 36}
                     badgeSize={16}
@@ -76,13 +76,13 @@ export function TokenItem({
                 />
                 <div className="w-full min-w-0 text-left">
                     <div
-                        className={classNames(
+                        className={cn(
                             'flex w-full items-center justify-start truncate',
                             isPortfolio ? 'h-[22px] leading-[22px]' : 'h-5 leading-5',
                         )}
                     >
                         <span
-                            className={classNames(
+                            className={cn(
                                 'min-w-0 truncate font-semibold',
                                 isPortfolio ? 'h-[22px] text-[15px]' : 'h-5 text-sm',
                             )}
@@ -102,7 +102,7 @@ export function TokenItem({
                         {withArrow ? <ChevronDownIcon className="ml-1 shrink-0" width={16} height={16} /> : null}
                     </div>
                     <div
-                        className={classNames(
+                        className={cn(
                             'w-full font-medium text-second',
                             isPortfolio ? 'text-sm leading-5' : 'text-xs leading-3',
                         )}

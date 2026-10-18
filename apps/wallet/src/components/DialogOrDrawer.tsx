@@ -1,5 +1,5 @@
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import * as React from 'react';
 
 import {
@@ -167,7 +167,7 @@ function DialogOrDrawerTopButton({
     return (
         <button
             type="button"
-            className={classNames(
+            className={cn(
                 'dark:hover:bg-darkBg absolute left-0 top-6 cursor-pointer rounded p-1 text-main outline-none transition hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2',
                 className,
             )}

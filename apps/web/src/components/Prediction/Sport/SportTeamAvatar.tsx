@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useCallback, useEffect, useState } from 'react';
 
 import { Image } from '#/esm/Image.js';
@@ -42,7 +42,7 @@ export const SportTeamAvatar = memo<SportTeamAvatarProps>(function SportTeamAvat
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'relative shrink-0 overflow-hidden rounded-lg',
                 showPlaceholder && !color ? 'bg-bg' : '',
                 className,
@@ -55,7 +55,7 @@ export const SportTeamAvatar = memo<SportTeamAvatarProps>(function SportTeamAvat
         >
             {showPlaceholder ? (
                 <span
-                    className={classNames(
+                    className={cn(
                         'flex size-full items-center justify-center text-xs font-bold',
                         color ? 'text-white' : 'text-second',
                     )}

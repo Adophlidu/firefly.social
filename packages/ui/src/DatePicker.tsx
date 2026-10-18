@@ -2,7 +2,7 @@
 
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { addMonths, endOfMonth, format, startOfMonth } from 'date-fns';
 import { range } from 'lodash-es';
@@ -106,7 +106,7 @@ export function DatePicker({
                                         onClick={() => handleDateClick(currentDatePointer)}
                                     >
                                         <span
-                                            className={classNames(
+                                            className={cn(
                                                 'text-second flex size-[28px] items-center justify-center rounded-full text-sm leading-5',
                                                 {
                                                     'bg-fireflyBrand !border-none text-white':
@@ -132,7 +132,7 @@ export function DatePicker({
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'border-line bg-bgModal absolute right-[15px] top-12 z-50 flex w-[320px] flex-col gap-[6px] rounded-2xl border px-[6px] pt-[6px]',
                 className,
             )}

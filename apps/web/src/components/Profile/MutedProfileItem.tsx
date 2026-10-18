@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { ToggleMutedProfileButton } from '#/components/Actions/ToggleMutedProfileButton.js';
@@ -35,7 +35,7 @@ export const MutedProfileItem = memo<MutedProfileItemProps>(function MutedProfil
                     </Link>
                     <SocialSourceIcon
                         source={profile.source}
-                        className={classNames('shrink-0', {
+                        className={cn('shrink-0', {
                             'dark:opacity-70': profile.source === Source.Lens,
                         })}
                     />

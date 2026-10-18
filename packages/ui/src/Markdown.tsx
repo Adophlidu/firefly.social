@@ -2,7 +2,7 @@
 
 import { CornerDownLeftIcon } from '@dimensiondev/icons/CornerDownLeftIcon';
 import { CodeBlock } from '@dimensiondev/ui/CodeBlock';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import {
     Children,
@@ -109,7 +109,7 @@ function Anchor({ href, children, node: _node, title, className, ...props }: Mar
         return (
             <a
                 {...props}
-                className={classNames(css.footnoteBackref, className)}
+                className={cn(css.footnoteBackref, className)}
                 href={safeHref}
                 onClick={(event) => handleMarkdownFragmentClick(event, safeHref)}
             >
@@ -154,7 +154,7 @@ function Image({ src, alt, node: _node, ...props }: MarkdownElement<'img'>) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
             {...props}
-            className={classNames(css.image, props.className)}
+            className={cn(css.image, props.className)}
             src={imageSrc}
             alt={alt ?? ''}
             loading="lazy"

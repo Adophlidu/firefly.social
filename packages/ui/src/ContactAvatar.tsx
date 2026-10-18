@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 interface ContactAvatarProps {
@@ -28,7 +28,7 @@ export const ContactAvatar = memo(function ContactAvatar({
     return (
         <span className="relative inline-flex shrink-0" aria-label={name}>
             <span
-                className={classNames(
+                className={cn(
                     'border-line grid place-items-center overflow-hidden rounded-full border font-bold',
                     SIZE_CLASS_NAMES[size],
                     avatarClassName,

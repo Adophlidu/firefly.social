@@ -1,7 +1,7 @@
 import { ActionType } from '@dimensiondev/enums';
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { FrameButton, FrameInput, FrameV1 } from '@dimensiondev/workers-frame';
 import { t } from '@lingui/core/macro';
 import { type ComponentType, memo, type MouseEvent, type ReactNode, useRef } from 'react';
@@ -31,7 +31,7 @@ function FrameCardButton({ button, disabled = false, onClick }: FrameCardButtonP
 
     return (
         <ClickableButton
-            className={classNames(
+            className={cn(
                 'border-line text-main dark:bg-darkBottom box-border flex flex-1 items-center justify-center overflow-auto rounded-md border bg-white p-2 dark:text-white',
                 { 'hover:bg-bg hover:cursor-pointer': !disabled },
             )}
@@ -93,7 +93,7 @@ export const FrameCard = memo<FrameCardProps>(function FrameCard({
     if (frame.url) footnote = <FootnoteLink href={frame.url} LinkComponent={LinkComponent} />;
 
     return (
-        <div className={classNames('mt-4 flex flex-col', className)} data-prevent-progress="true">
+        <div className={cn('mt-4 flex flex-col', className)} data-prevent-progress="true">
             <div className="border-line bg-bg w-full rounded-xl border p-2 text-sm" onClick={stop}>
                 <div className="relative w-full">
                     {loading ? (

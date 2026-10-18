@@ -5,7 +5,7 @@ import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -35,10 +35,7 @@ export function TokenProfileCardSkeleton(props: HTMLProps<HTMLDivElement>) {
     return (
         <div
             {...props}
-            className={classNames(
-                'cursor-default rounded-2xl border border-line bg-primaryBottom p-3',
-                props.className,
-            )}
+            className={cn('cursor-default rounded-2xl border border-line bg-primaryBottom p-3', props.className)}
         >
             <div className="flex animate-pulse flex-col gap-3">
                 <div className="flex items-center">
@@ -168,7 +165,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
     return (
         <div
             {...rest}
-            className={classNames(
+            className={cn(
                 'flex cursor-default flex-col gap-3 rounded-2xl border border-line bg-primaryBottom p-3',
                 rest.className,
             )}
@@ -235,7 +232,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                     </Trans>
                 </div>
                 <div
-                    className={classNames(
+                    className={cn(
                         'ml-auto h-10 min-w-[150px] max-w-[170px] shrink-0 grow overflow-auto',
                         isPending ? 'animate-pulse rounded-lg bg-gray-100 dark:bg-gray-800' : null,
                     )}

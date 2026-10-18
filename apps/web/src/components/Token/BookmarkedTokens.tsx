@@ -3,7 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
@@ -43,7 +43,7 @@ export default memo(function BookmarkedTokens(props: HTMLProps<HTMLDivElement>) 
     if (!tokens.length) return null;
 
     return (
-        <div {...props} className={classNames('flex flex-col gap-2', props.className)}>
+        <div {...props} className={cn('flex flex-col gap-2', props.className)}>
             <AsideTitle
                 caption={<Trans>Bookmarked Token</Trans>}
                 more={

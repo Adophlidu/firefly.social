@@ -23,7 +23,7 @@ function linkifyMessageText(content: string, isSelf: boolean): ReactNode[] {
                 key={`${index}-${url}`}
                 title={url}
                 className={
-                    isSelf ? 'font-semibold !text-primaryBottom underline decoration-2 underline-offset-2' : undefined
+                    isSelf ? 'font-semibold text-primaryBottom underline decoration-2 underline-offset-2' : undefined
                 }
                 showExternalIcon={isSelf}
             />,

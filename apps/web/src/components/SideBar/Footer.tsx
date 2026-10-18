@@ -4,7 +4,7 @@ import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 
@@ -30,7 +30,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
     return (
         <footer
             data-sidebar-mode={collapsed ? 'compact' : 'expanded'}
-            className={classNames(
+            className={cn(
                 'absolute inset-x-0 bottom-20 transition-[padding-left] duration-300 ease-in-out pb-safe-or-10 motion-reduce:transition-none',
                 collapsed ? 'pl-2 md:pl-[14px]' : 'pl-2 md:pl-6',
             )}
@@ -53,7 +53,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                     <Tooltip content={<Trans>Sign In</Trans>} placement="right" disabled={!collapsed}>
                         <ClickableButton
                             disabled={isLoading}
-                            className={classNames(
+                            className={cn(
                                 'flex h-10 items-center justify-center whitespace-nowrap border text-lg leading-6 transition-[min-width,padding,border-radius,border-color,background-color,color,box-shadow] duration-300 ease-in-out motion-reduce:transition-none',
                                 collapsed
                                     ? 'min-w-10 rounded-xl border-line bg-lightBg px-[9px] text-main shadow-sm hover:bg-bg focus-visible:bg-bg'

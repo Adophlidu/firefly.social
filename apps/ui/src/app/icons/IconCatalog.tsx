@@ -3,7 +3,7 @@
 import type { IconVariant } from '@dimensiondev/icons/createIcon';
 import { ICON_MANIFEST, type IconManifestEntry } from '@dimensiondev/icons/manifest';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useMemo, useState } from 'react';
 
 const SIZES = [14, 16, 20, 24, 28] as const;
@@ -58,7 +58,7 @@ const IconCard = memo(function IconCard({ entry, variant, size, copied, onCopy }
             </span>
             <span className="w-full truncate text-center font-mono text-[11px]">{entry.name}</span>
             <span
-                className={classNames(
+                className={cn(
                     'rounded px-1.5 py-0.5 text-[10px] leading-none',
                     entry.source === 'figma'
                         ? 'border border-fireflyBrand text-fireflyBrand'
@@ -98,7 +98,7 @@ export const IconCatalog = memo(function IconCatalog() {
     };
 
     const toggle = (active: boolean) =>
-        classNames(
+        cn(
             'rounded-md px-2.5 py-1 text-xs transition-colors',
             active ? 'bg-fireflyBrand text-white' : 'text-second hover:text-main',
         );

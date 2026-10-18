@@ -7,7 +7,7 @@ import { useHover } from '@dimensiondev/hooks/useHover';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, useEffect, useRef, useState } from 'react';
 
@@ -103,7 +103,7 @@ function PostMediaSidebarContent({
                                             post={post}
                                             isDetail
                                             disabled={post.isHidden}
-                                            className="!mt-0 border-y border-line py-3 pl-2 pr-4"
+                                            className="mt-0 border-y border-line py-3 pl-2 pr-4"
                                         />
                                     ) : null}
                                 </ShareButtonWithAnimationContext>
@@ -149,7 +149,7 @@ export function PostMediaSidebar({ postId, source, onClose }: PostMediaSidebarPr
             // timeline/detail page), which breaks the `.dark` ancestor chain that the `dark:`
             // variant and the CSS-variable colors rely on. Apply the `dark` class here so all
             // descendants resolve the correct theme regardless of where the portal mounts.
-            className={classNames(
+            className={cn(
                 'flex h-full w-[400px] shrink-0 flex-col overflow-y-auto border-l border-line text-left',
                 isDarkMode ? 'dark bg-darkBottom' : 'bg-lightBottom',
             )}

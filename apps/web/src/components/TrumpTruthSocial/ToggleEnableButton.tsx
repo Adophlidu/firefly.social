@@ -6,7 +6,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useLayoutEffect, useRef } from 'react';
 
@@ -71,7 +71,7 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
     return (
         <span className="relative" ref={spanRef}>
             <SourceTab
-                className={classNames(
+                className={cn(
                     'relative block whitespace-nowrap text-base md:!h-[45px] md:!py-2.5',
                     inProfile ? '!px-3 font-extrabold' : 'md:!px-4',
                     className,

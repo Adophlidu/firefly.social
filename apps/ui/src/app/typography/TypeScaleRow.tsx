@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 interface TypeScaleRowProps {
     /** Tailwind utility, e.g. `text-3xl`. Applied verbatim so the sample is truthful. */
@@ -19,7 +19,7 @@ export function TypeScaleRow({ className, size, lineHeight, usage }: TypeScaleRo
                     {size} / {lineHeight}
                 </p>
             </div>
-            <p className={classNames('min-w-0 flex-1 truncate text-main', className)}>Aa The quick brown fox</p>
+            <p className={cn('min-w-0 flex-1 truncate text-main', className)}>Aa The quick brown fox</p>
             <p className="shrink-0 text-xs text-second sm:w-56 sm:text-right">{usage}</p>
         </div>
     );

@@ -5,7 +5,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, useMemo } from 'react';
 
@@ -49,14 +49,14 @@ export const ProfileAction = memo(function ProfileAction({
     const button = useMemo(() => {
         if (isEditableProfile)
             return <EditProfileButton className="z-1" profile={profile} variant={isMedium ? 'text' : 'icon'} />;
-        const socialThemeClassName = classNames({
+        const socialThemeClassName = cn({
             '!bg-farcasterPrimary !text-white': profile.source === Source.Farcaster,
             '!bg-lensButton !text-primaryBottom': profile.source === Source.Lens,
             '!bg-bskyPrimary !text-white': profile.source === Source.Bsky,
             '!bg-main !text-primaryBottom': profile.source === Source.Twitter,
         });
         if (isRelatedProfile)
-            return <ProfileLoginStatus profile={profile} className={classNames(socialThemeClassName, 'z-1')} />;
+            return <ProfileLoginStatus profile={profile} className={cn(socialThemeClassName, 'z-1')} />;
         return (
             <FollowButton
                 profile={profile}
@@ -64,7 +64,7 @@ export const ProfileAction = memo(function ProfileAction({
                 autoQueryMuted={profile.source !== Source.Twitter}
                 className="z-1 max-md:!w-[50px] max-md:!min-w-[50px] max-md:!max-w-[50px]"
                 followButtonClassName={socialThemeClassName}
-                followingButtonClassName={classNames({
+                followingButtonClassName={cn({
                     '!text-farcasterPrimary': profile.source === Source.Farcaster,
                     '!text-lensButton': profile.source === Source.Lens,
                     '!text-bskyPrimary': profile.source === Source.Bsky,

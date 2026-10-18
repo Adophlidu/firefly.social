@@ -3,7 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
@@ -241,10 +241,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
                             <ChevronDownIcon
                                 width={14}
                                 height={14}
-                                className={classNames(
-                                    'text-main transition-transform',
-                                    showClosed ? 'rotate-180' : null,
-                                )}
+                                className={cn('text-main transition-transform', showClosed ? 'rotate-180' : null)}
                             />
                         </button>
 

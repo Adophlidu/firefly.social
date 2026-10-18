@@ -3,7 +3,7 @@
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -94,7 +94,7 @@ export const PredictionTradeTimeline = memo<Props>(function PredictionTradeTimel
             {isLogin ? (
                 <div className="m-4 mb-0 inline-flex h-7 rounded-md border border-secondaryLine text-xs">
                     <ClickableButton
-                        className={classNames(
+                        className={cn(
                             'px-2',
                             !isFollowing ? 'bg-lightBg font-semibold text-main' : 'font-medium text-second',
                         )}
@@ -110,7 +110,7 @@ export const PredictionTradeTimeline = memo<Props>(function PredictionTradeTimel
                         </Trans>
                     </ClickableButton>
                     <ClickableButton
-                        className={classNames(
+                        className={cn(
                             'px-2',
                             isFollowing ? 'bg-lightBg font-semibold text-main' : 'font-medium text-second',
                         )}

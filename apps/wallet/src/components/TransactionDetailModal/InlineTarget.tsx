@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Link } from '@tanstack/react-router';
 import type { MouseEvent, ReactNode } from 'react';
 
@@ -26,7 +26,7 @@ export function InlineTarget({ href, logo, text, className, onClick, onNavigate 
     return (
         <Link
             to={href}
-            className={classNames('flex items-center gap-x-1', className)}
+            className={cn('flex items-center gap-x-1', className)}
             onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
                 onClick?.();
                 if (!onNavigate || !href || !shouldHandleNavigation(event)) return;

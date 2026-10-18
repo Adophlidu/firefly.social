@@ -1,7 +1,7 @@
 import ButtonBg from '@dimensiondev/assets/button-bg.svg';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { motion } from 'framer-motion';
 
 interface SquareButtonProps extends ClickableButtonProps {
@@ -18,11 +18,7 @@ export function SquareButton({
 }: SquareButtonProps) {
     return (
         <motion.button
-            className={classNames(
-                'relative h-12 w-60',
-                disabled || loading ? 'cursor-not-allowed opacity-50' : '',
-                className,
-            )}
+            className={cn('relative h-12 w-60', disabled || loading ? 'cursor-not-allowed opacity-50' : '', className)}
             onClick={(e) => {
                 if (disabled || loading) return;
                 onClick?.(e);

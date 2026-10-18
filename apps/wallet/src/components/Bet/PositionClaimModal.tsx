@@ -2,7 +2,7 @@ import ClaimIcon from '@dimensiondev/assets/claim-proceeds-success.svg';
 import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
@@ -161,7 +161,7 @@ export function PositionClaimModal({ position, children, open: controlledOpen, o
                             {isWin ? <Trans>You won</Trans> : <Trans>You lost</Trans>}
                         </div>
                         <div
-                            className={classNames(
+                            className={cn(
                                 'w-full text-center text-lg font-bold leading-6',
                                 isWin ? 'text-success' : 'text-main',
                             )}

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
 import { type PropsWithChildren, useMemo } from 'react';
@@ -19,7 +19,7 @@ export function TxLink({ chainId, hash, children }: TxLinkProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 href={txLink}
-                className={classNames('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}
+                className={cn('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}
             >
                 {hash.slice(0, 6)}...{hash.slice(-4)}
                 {children}
@@ -28,7 +28,7 @@ export function TxLink({ chainId, hash, children }: TxLinkProps) {
     }
 
     return (
-        <span className={classNames('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}>
+        <span className={cn('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}>
             {hash.slice(0, 6)}...{hash.slice(-4)}
             {children}
         </span>

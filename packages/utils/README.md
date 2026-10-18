@@ -11,7 +11,6 @@ pnpm add @dimensiondev/utils
 Import members by filename (there is no package root barrel):
 
 ```ts
-import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { createPageable } from '@dimensiondev/utils/pageable';
 ```
@@ -52,7 +51,7 @@ import { createPageable } from '@dimensiondev/utils/pageable';
 ### Utilities
 
 - [`bom`](./docs/bom.md) &mdash; SSR-safe accessors for browser globals (`window`, `document`, `location`, `navigator`, `localStorage`).
-- [`classNames`](./docs/classNames.md) &mdash; joins CSS class names conditionally.
+- [`cn`](./src/cn.ts) &mdash; joins CSS class names conditionally and resolves conflicting Tailwind utilities; [`cn`](https://github.com/shadcn-ui/cn) configured for this repo's Tailwind v3 setup.
 - [`hexToRGBA`](./docs/hexToRGBA.md) &mdash; converts a hex colour string to `rgba()`.
 - [`parseJson`](./docs/parseJson.md) &mdash; safely parses a JSON string, returning `undefined` on failure.
 - [`parseUrl`](./docs/parseUrl.md) / `fixUrlProtocol` &mdash; parses a URL string with optional automatic protocol injection.

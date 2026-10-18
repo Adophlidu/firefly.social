@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import dayjs from 'dayjs';
 import { first, isUndefined } from 'lodash-es';
 import type { TooltipProps } from 'recharts';
@@ -48,7 +48,7 @@ export function ChartTooltip(markets: ChartTooltipMarket[], outcomeId: string) {
             : null;
 
         return (
-            <div className={classNames(isVisible ? 'visible' : 'invisible')}>
+            <div className={cn(isVisible ? 'visible' : 'invisible')}>
                 {isVisible ? (
                     <div>
                         {time ? <span className="text-second text-xs">{time}</span> : null}
@@ -65,7 +65,7 @@ export function ChartTooltip(markets: ChartTooltipMarket[], outcomeId: string) {
                                 return (
                                     <div key={data.dataKey} className="">
                                         <div
-                                            className={classNames(
+                                            className={cn(
                                                 'inline-flex h-7 max-w-[80vw] items-center gap-1 rounded px-2 text-sm text-white md:max-w-[400px]',
                                             )}
                                             style={{

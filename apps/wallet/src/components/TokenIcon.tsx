@@ -1,5 +1,5 @@
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback, useState } from 'react';
 
@@ -47,7 +47,7 @@ export const TokenIcon = memo(function TokenIcon({
     }, []);
 
     return (
-        <span className={classNames('relative', className)} style={{ width: size, height: size, ...style }} {...rest}>
+        <span className={cn('relative', className)} style={{ width: size, height: size, ...style }} {...rest}>
             {icon && !hasError ? (
                 <Image
                     unoptimized
@@ -61,7 +61,7 @@ export const TokenIcon = memo(function TokenIcon({
                 />
             ) : (
                 <span
-                    className={classNames(
+                    className={cn(
                         'flex items-center justify-center rounded-full bg-main font-semibold text-primaryBottom',
                         size < 30 ? 'text-sm' : 'text-xl',
                     )}
@@ -75,7 +75,7 @@ export const TokenIcon = memo(function TokenIcon({
             )}
             {!disableBadge && (badgeIcon || chainId) ? (
                 <span
-                    className={classNames(
+                    className={cn(
                         'absolute -bottom-px overflow-hidden bg-white p-px empty:hidden',
                         badgeClassName,
                         roundedSquareBadge ? 'box-border rounded-[4px] border border-line' : 'rounded-full',

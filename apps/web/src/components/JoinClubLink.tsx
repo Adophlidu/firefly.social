@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -22,7 +22,7 @@ export const JoinClubLink = memo<JoinClubLinkProps>(function JoinClubLink({ club
     return (
         <ClickableButton
             disabled={loading}
-            className={classNames('cursor-pointer underline disabled:opacity-50', className)}
+            className={cn('cursor-pointer underline disabled:opacity-50', className)}
             onClick={() => joinClub()}
         >
             <Trans>Join now</Trans>

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
@@ -18,7 +18,7 @@ export function AddressLink({ chainId, address }: { chainId: number; address: st
                 href={addressLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={classNames('text-sm font-medium text-highlight', bedStead.className)}
+                className={cn('text-sm font-medium text-highlight', bedStead.className)}
             >
                 {formatAddress(address, 4)}
             </a>
@@ -26,7 +26,7 @@ export function AddressLink({ chainId, address }: { chainId: number; address: st
     }
 
     return (
-        <span className={classNames('text-sm font-medium text-highlight', bedStead.className)}>
+        <span className={cn('text-sm font-medium text-highlight', bedStead.className)}>
             {formatAddress(address, 4)}
         </span>
     );

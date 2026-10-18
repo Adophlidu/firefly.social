@@ -12,7 +12,7 @@ import {
 } from '@dimensiondev/markup';
 import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
 import { type MarkupServices, MarkupServicesProvider } from '@dimensiondev/ui/markupServices';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import {
@@ -39,7 +39,7 @@ const POST_FACETS: EntityFacets = {
 };
 
 const Frame = memo(function Frame({ className, children }: { className: string; children: ReactNode }) {
-    return <div className={classNames('w-full max-w-[560px] break-words text-medium', className)}>{children}</div>;
+    return <div className={cn('w-full max-w-[560px] break-words text-medium', className)}>{children}</div>;
 });
 
 export const MarkupRendererSnapshotDemo = memo(function MarkupRendererSnapshotDemo() {

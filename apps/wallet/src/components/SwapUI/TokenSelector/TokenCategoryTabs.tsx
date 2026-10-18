@@ -1,5 +1,5 @@
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
@@ -34,17 +34,17 @@ export const TokenCategoryTabs = memo(function TokenCategoryTabs({
     );
 
     return (
-        <TabBar value={value} onValueChange={handleValueChange} className={classNames('w-full', className)}>
+        <TabBar value={value} onValueChange={handleValueChange} className={cn('w-full', className)}>
             <TabBarList
                 aria-label={t`Token categories`}
-                className={classNames(
+                className={cn(
                     SECOND_TAB_LIST_CLASS_NAME,
                     'h-[38px] w-full gap-5 border-b border-ui-v2-border-subtle px-4',
                 )}
             >
                 <TabBarItem
                     value={TokenCategory.Crypto}
-                    className={classNames(
+                    className={cn(
                         SECOND_TAB_ITEM_CLASS_NAME,
                         'h-[38px] flex-none border-b-[3px] px-0 text-[15px] font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
                     )}
@@ -53,7 +53,7 @@ export const TokenCategoryTabs = memo(function TokenCategoryTabs({
                 </TabBarItem>
                 <TabBarItem
                     value={TokenCategory.TokenizedStock}
-                    className={classNames(
+                    className={cn(
                         SECOND_TAB_ITEM_CLASS_NAME,
                         'h-[38px] flex-none border-b-[3px] px-0 text-[15px] font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
                     )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { uniq } from 'lodash-es';
 import type { HTMLProps } from 'react';
@@ -19,12 +19,12 @@ export function ShowMoreComments(props: ShowMoreCommentsProps) {
     const avatarUrls = uniq(props.avatarUrls).slice(0, maxAvatarCount);
     return (
         <div
-            className={classNames('w-full', {
+            className={cn('w-full', {
                 'pb-5': !isOpen,
             })}
         >
             <div
-                className={classNames(
+                className={cn(
                     'flex w-full cursor-pointer items-center justify-center border-b border-b-line py-3 text-link',
                     className,
                 )}
@@ -48,7 +48,7 @@ export function ShowMoreComments(props: ShowMoreCommentsProps) {
                     {isOpen ? <Trans>Hide more comments</Trans> : <Trans>Show more comments</Trans>}
                 </div>
                 <ChevronUpIcon
-                    className={classNames('size-5 duration-100', {
+                    className={cn('size-5 duration-100', {
                         'rotate-180': !isOpen,
                     })}
                 />

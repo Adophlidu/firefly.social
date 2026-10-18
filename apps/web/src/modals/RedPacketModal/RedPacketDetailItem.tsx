@@ -3,7 +3,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, NetworkType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { resolveTokenLogoURL } from '@dimensiondev/utils/resolveTokenLogoURL';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { solana } from '@dimensiondev/web3/chains/sol';
@@ -139,7 +139,7 @@ export const RedPacketDetailItem = memo<Props>(function RedPacketDetailItem({
                             <div className="flex w-full">
                                 <TextOverflowTooltip content={message} className="break-all">
                                     <div
-                                        className={classNames(
+                                        className={cn(
                                             'break-all text-[14px] font-bold text-main',
                                             isDetail ? 'text-left' : 'truncate',
                                         )}
@@ -153,7 +153,7 @@ export const RedPacketDetailItem = memo<Props>(function RedPacketDetailItem({
                                     {create_time ? <Trans>Create time:</Trans> : <Trans>Received time:</Trans>}
                                 </div>
                                 <div
-                                    className={classNames('truncate text-main', {
+                                    className={cn('truncate text-main', {
                                         hidden: !redpacket_id,
                                     })}
                                 >

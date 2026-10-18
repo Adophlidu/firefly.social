@@ -1,6 +1,6 @@
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ReactNode } from 'react';
 
 interface InfoCardProps extends Omit<React.HTMLProps<HTMLDivElement>, 'title' | 'value'> {
@@ -12,10 +12,7 @@ interface InfoCardProps extends Omit<React.HTMLProps<HTMLDivElement>, 'title' | 
 export function InfoCard({ title, value, description, className }: InfoCardProps) {
     return (
         <div
-            className={classNames(
-                'flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl bg-lightBg px-3 py-4',
-                className,
-            )}
+            className={cn('flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl bg-lightBg px-3 py-4', className)}
         >
             <TextOverflowTooltip content={value}>
                 <div className="w-full truncate text-center text-base font-bold leading-5 text-main">

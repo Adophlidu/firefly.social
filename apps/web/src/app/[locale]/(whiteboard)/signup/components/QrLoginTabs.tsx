@@ -5,7 +5,7 @@ import OrbLogo from '@dimensiondev/assets/orb-mono.svg';
 import { SignupStep } from '@dimensiondev/enums';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
@@ -35,7 +35,7 @@ export const QrLoginTabs = memo(function QrLoginTabs() {
         <div className="flex w-full flex-col items-center gap-3">
             <div className="flex items-center gap-2">
                 <ClickableButton
-                    className={classNames(TAB_CLASS, tab === 'firefly' ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS)}
+                    className={cn(TAB_CLASS, tab === 'firefly' ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS)}
                     aria-label="Firefly App"
                     aria-pressed={tab === 'firefly'}
                     onClick={() => setTab('firefly')}
@@ -43,7 +43,7 @@ export const QrLoginTabs = memo(function QrLoginTabs() {
                     <FireflyLogo width={18} height={24} />
                 </ClickableButton>
                 <ClickableButton
-                    className={classNames(TAB_CLASS, tab === 'orb' ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS)}
+                    className={cn(TAB_CLASS, tab === 'orb' ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS)}
                     aria-label="Orb App"
                     aria-pressed={tab === 'orb'}
                     onClick={() => setTab('orb')}

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 const PRIMARY_TAB_SKELETONS = [
     { key: 'first', className: 'w-20' },
@@ -15,7 +15,7 @@ export function SubnavSkeleton() {
         <div className="animate-pulse overflow-hidden px-4" data-subnav-loading aria-hidden>
             <div className="flex h-[45px] items-center gap-5">
                 {PRIMARY_TAB_SKELETONS.map(({ key, className }) => (
-                    <div className={classNames('h-4 shrink-0 rounded bg-bg', className)} key={key} />
+                    <div className={cn('h-4 shrink-0 rounded bg-bg', className)} key={key} />
                 ))}
             </div>
             <div className="mb-2 mt-3 flex h-[30px] items-center justify-between gap-2">

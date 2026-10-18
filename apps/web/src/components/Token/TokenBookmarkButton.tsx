@@ -4,7 +4,7 @@ import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClickableArea, type ClickableAreaProps } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
@@ -38,7 +38,7 @@ export const TokenBookmarkButton = memo<Props>(function TokenBookmarkButton({
 
     return (
         <ClickableArea
-            className={classNames('flex cursor-pointer items-center space-x-1 text-second md:space-x-2', {
+            className={cn('flex cursor-pointer items-center space-x-1 text-second md:space-x-2', {
                 'cursor-not-allowed opacity-50': disabled,
             })}
             {...props}

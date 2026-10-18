@@ -4,7 +4,7 @@ import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import type { ErrorPageProps } from '@dimensiondev/types';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isZero } from '@dimensiondev/web3/numbers';
@@ -124,7 +124,7 @@ function TabNavigation() {
                 value={pathnameInTab}
                 onValueChange={(path) => navigate({ to: path, resetScroll: false })}
             >
-                <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
+                <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
                     {tabs.map(({ path, label }) => (
                         <TabBarItem key={path} value={path} className={WALLET_TAB_ITEM_CLASS_NAME}>
                             {label}
@@ -237,7 +237,7 @@ export function ClientLayout() {
             >
                 {pnlValue !== null && pnlRate !== null ? (
                     <MaskedValue
-                        className={classNames(
+                        className={cn(
                             'mt-1 whitespace-nowrap font-mono text-sm font-medium leading-5',
                             pnlValue >= 0 ? 'text-ui-v2-text-success' : 'text-ui-v2-text-accent',
                         )}

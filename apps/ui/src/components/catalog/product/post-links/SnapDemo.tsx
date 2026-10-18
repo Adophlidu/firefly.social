@@ -2,7 +2,7 @@
 
 import { SnapContextProvider } from '@dimensiondev/ui/post-links/snap/SnapContext';
 import { SnapElementRenderer } from '@dimensiondev/ui/post-links/snap/SnapElementRenderer';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapUI } from '@dimensiondev/workers-snap';
 import { memo, useState } from 'react';
 
@@ -103,7 +103,7 @@ export const SnapCardDemo = memo(function SnapCardDemo() {
                         key={color}
                         type="button"
                         onClick={() => setAccent(color)}
-                        className={classNames(
+                        className={cn(
                             'rounded-full px-2.5 py-1 text-xs font-medium capitalize transition-colors',
                             accent === color ? 'text-white' : 'border border-secondaryLine text-second',
                         )}
@@ -116,7 +116,7 @@ export const SnapCardDemo = memo(function SnapCardDemo() {
                     type="button"
                     onClick={() => setPending((value) => !value)}
                     aria-pressed={pending}
-                    className={classNames(
+                    className={cn(
                         'ml-auto rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
                         pending ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                     )}

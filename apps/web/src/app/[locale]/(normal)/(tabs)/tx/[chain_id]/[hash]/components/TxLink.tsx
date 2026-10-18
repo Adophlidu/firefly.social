@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isValidChainIdSolana } from '@dimensiondev/web3/chains/isValidChainIdSolana';
@@ -41,7 +41,7 @@ export function TxLink({ chainId, hash, children }: TxLinkProps) {
                 target="_blank"
                 rel="noreferrer"
                 href={txLink}
-                className={classNames('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}
+                className={cn('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}
             >
                 {hash.slice(0, 6)}...{hash.slice(-4)}
                 {children}
@@ -50,7 +50,7 @@ export function TxLink({ chainId, hash, children }: TxLinkProps) {
     }
 
     return (
-        <span className={classNames('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}>
+        <span className={cn('flex items-center gap-1 text-sm font-medium text-highlight', bedStead.className)}>
             {hash.slice(0, 6)}...{hash.slice(-4)}
             {children}
         </span>
@@ -79,7 +79,7 @@ export function AddressLink({ chainId, address }: AddressLinkProps) {
                 href={addressLink}
                 target="_blank"
                 rel="noreferrer"
-                className={classNames('text-sm font-medium text-highlight', bedStead.className)}
+                className={cn('text-sm font-medium text-highlight', bedStead.className)}
             >
                 {formatAddress(address, 4)}
             </Link>
@@ -87,7 +87,7 @@ export function AddressLink({ chainId, address }: AddressLinkProps) {
     }
 
     return (
-        <span className={classNames('text-sm font-medium text-highlight', bedStead.className)}>
+        <span className={cn('text-sm font-medium text-highlight', bedStead.className)}>
             {formatAddress(address, 4)}
         </span>
     );

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { ArticleActions } from '#/components/Article/ArticleActions.js';
@@ -16,7 +16,7 @@ interface ArticleHeaderProps {
 export const ArticleHeader = memo<ArticleHeaderProps>(function ArticleHeader({ article, className }) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'flex min-w-0 items-center justify-between border-b border-secondaryLine pb-[10px]',
                 className,
             )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -28,7 +28,7 @@ export function TokenTrendingListItem({ data, className }: { data: TokenTrending
 
     return (
         <Link
-            className={classNames('flex items-center gap-3 border-b border-line p-4 hover:bg-bg', className)}
+            className={cn('flex items-center gap-3 border-b border-line p-4 hover:bg-bg', className)}
             href={tokenPageUrl}
         >
             <TokenIcon
@@ -75,7 +75,7 @@ export function TokenTrendingListItem({ data, className }: { data: TokenTrending
                 </div>
                 {data.priceChange ? (
                     <data
-                        className={classNames(
+                        className={cn(
                             'flex h-5 shrink-0 items-center justify-end gap-1 text-right font-inter text-sm font-medium max-md:w-auto max-md:min-w-[60px]',
                             Number(data.priceChange) >= 0 ? 'text-success' : 'text-danger',
                         )}

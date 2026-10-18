@@ -2,7 +2,7 @@
 
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 
 import { openEditProfileModal } from '#/controllers/openEditProfileModal.js';
@@ -26,7 +26,7 @@ export function EditProfileButton({ profile, variant = 'text', className, ref, .
                 openEditProfileModal({ profile });
                 captureEditProfileClickEvent();
             }}
-            className={classNames(
+            className={cn(
                 'flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-lightMain px-5 text-medium font-bold leading-5 text-lightMain',
                 className,
             )}

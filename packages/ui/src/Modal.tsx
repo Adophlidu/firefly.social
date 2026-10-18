@@ -2,7 +2,7 @@
 
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, memo, type MouseEvent, type ReactNode, useEffect, useRef } from 'react';
 
@@ -74,13 +74,13 @@ export const Modal = memo(function Modal({
     return (
         <Transition appear show={open} as={Fragment}>
             <Dialog
-                className={classNames('z-modal relative', dialogClassName)}
+                className={cn('z-modal relative', dialogClassName)}
                 onClose={disableDialogClose ? () => {} : onClose}
                 tabIndex={-1}
             >
                 <div className="fixed inset-0">
                     <div
-                        className={classNames(
+                        className={cn(
                             'flex min-h-full items-center justify-center p-0 text-center md:p-4',
                             dialogPanelClassName,
                         )}
@@ -117,7 +117,7 @@ export const Modal = memo(function Modal({
                         >
                             {title ? (
                                 <div
-                                    className={classNames(
+                                    className={cn(
                                         'bg-lightBottom dark:bg-darkBottom relative z-10 flex flex-col rounded-md md:rounded-xl',
                                         {
                                             'w-[520px]': size === 'lg',

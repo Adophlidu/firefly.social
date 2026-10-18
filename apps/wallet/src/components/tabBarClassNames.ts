@@ -5,7 +5,7 @@
  *
  * The `tabsListVariants` / `tabsTriggerVariants` rows that survived the deletion of
  * `components/ui/tabs.tsx`: cva's base string followed by the `second`, `bold` and
- * `wallet` variants, in that order. Call sites keep passing them through `classNames()` together with
+ * `wallet` variants, in that order. Call sites keep passing them through `cn()` together with
  * their own overrides, so tailwind-merge sees the same single string it saw when cva
  * composed it — including the internal conflicts, such as the list base's
  * `justify-center` losing to `second`'s `justify-start`.

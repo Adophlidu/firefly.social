@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
@@ -93,7 +93,7 @@ export const PredictionMarketList = memo(function PredictionMarketList({
                 return (
                     <div key={market.id} className="space-y-3">
                         <ClickableButton
-                            className={classNames(
+                            className={cn(
                                 'flex w-full items-start gap-2',
                                 !disabled ? 'cursor-pointer' : 'cursor-text',
                             )}
@@ -120,7 +120,7 @@ export const PredictionMarketList = memo(function PredictionMarketList({
                             </div>
                             {market.isResolved ? (
                                 <span
-                                    className={classNames(
+                                    className={cn(
                                         'text-base font-bold',
                                         bedStead.className,
                                         isGreen ? 'text-success' : 'text-danger',
@@ -130,7 +130,7 @@ export const PredictionMarketList = memo(function PredictionMarketList({
                                 </span>
                             ) : (
                                 <span
-                                    className={classNames('text-2xl font-bold text-main', bedStead.className)}
+                                    className={cn('text-2xl font-bold text-main', bedStead.className)}
                                 >{`${yesPercent < 1 ? '<1' : Math.round(yesPercent)}%`}</span>
                             )}
                         </ClickableButton>
@@ -141,7 +141,7 @@ export const PredictionMarketList = memo(function PredictionMarketList({
                                         return (
                                             <span
                                                 key={outcome.id}
-                                                className={classNames(
+                                                className={cn(
                                                     'text-sm font-semibold',
                                                     i === 0 ? 'text-success' : 'text-danger',
                                                     bedStead.className,
@@ -157,7 +157,7 @@ export const PredictionMarketList = memo(function PredictionMarketList({
                                                 <div
                                                     key={outcome.id}
                                                     style={{ flex: outcome.price }}
-                                                    className={classNames('h-1', i === 0 ? 'bg-success' : 'bg-danger')}
+                                                    className={cn('h-1', i === 0 ? 'bg-success' : 'bg-danger')}
                                                 />
                                             );
                                         })}
@@ -202,7 +202,7 @@ export const PredictionMarketList = memo(function PredictionMarketList({
                             <Trans>Show More</Trans>
                         )}
                         <ChevronDownIcon
-                            className={classNames(
+                            className={cn(
                                 'size-3.5 transition-all duration-200 ease-in-out',
                                 showMore ? 'rotate-180' : '',
                             )}

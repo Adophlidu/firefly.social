@@ -3,7 +3,7 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import type { TokenAsset } from '@dimensiondev/types/firefly';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
@@ -357,7 +357,7 @@ export function BuyMarketForm({
                             inputProps={{
                                 placeholder: '$0',
                             }}
-                            inputClassName={classNames({
+                            inputClassName={cn({
                                 'text-danger': isOverTotalBalance || isLessThanMinimum,
                             })}
                         />
@@ -404,7 +404,7 @@ export function BuyMarketForm({
                     {[1, 20, 100, 'Max'].map((price) => (
                         <button
                             key={price}
-                            className={classNames(
+                            className={cn(
                                 'h-8 min-w-[70px] rounded-full bg-lightBg px-4 text-center font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10',
                                 {
                                     'text-highlight': price === 'Max',
@@ -732,7 +732,7 @@ export function BuyLimitForm({
                                 min={0}
                                 {...sharesRegister}
                                 autoComplete="off"
-                                className={classNames(
+                                className={cn(
                                     'ring-none w-full appearance-none border-none bg-transparent text-center text-lg font-bold tabular-nums leading-6 outline-none focus:ring-0',
                                     {
                                         'text-danger': isOverTotalBalance,
@@ -755,7 +755,7 @@ export function BuyLimitForm({
                         ].map((x) => (
                             <button
                                 key={x.delta}
-                                className={classNames(
+                                className={cn(
                                     'flex items-center justify-center gap-2.5 rounded-lg border border-line bg-transparent p-2 active:scale-95',
                                     x.delta === 'max' ? 'text-highlight' : 'text-main',
                                 )}
@@ -792,7 +792,7 @@ export function BuyLimitForm({
                         </div>
                         <Skeleton className="h-5 w-full max-w-24" isLoading={isLoadingWinAmount}>
                             <div
-                                className={classNames('text-center text-lg font-bold leading-6 text-success', {
+                                className={cn('text-center text-lg font-bold leading-6 text-success', {
                                     'text-second': !winAmount,
                                 })}
                             >

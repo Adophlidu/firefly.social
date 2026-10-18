@@ -1,5 +1,5 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type ComponentType, memo, type MouseEvent, type ReactNode } from 'react';
 
@@ -59,7 +59,7 @@ export const PredictionPortfolioCard = memo<PredictionPortfolioCardProps>(functi
 }) {
     return (
         <LinkComponent
-            className={classNames('bg-primaryBottom flex flex-col gap-3 rounded-xl p-3 md:flex-row', className)}
+            className={cn('bg-primaryBottom flex flex-col gap-3 rounded-xl p-3 md:flex-row', className)}
             href={href}
             onClick={onClick}
             data-disable-progress
@@ -97,12 +97,7 @@ export const PredictionPortfolioCard = memo<PredictionPortfolioCardProps>(functi
                         <Trans>PnL</Trans>
                     </div>
                     <div className="relative">
-                        <span
-                            className={classNames(
-                                'text-sm font-semibold',
-                                pnlNegative ? 'text-danger' : 'text-success',
-                            )}
-                        >
+                        <span className={cn('text-sm font-semibold', pnlNegative ? 'text-danger' : 'text-success')}>
                             {pnl}
                         </span>
                     </div>

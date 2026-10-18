@@ -7,7 +7,7 @@ import { NetworkType, Source } from '@dimensiondev/enums';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
@@ -84,7 +84,7 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
         <>
             <div
                 {...rest}
-                className={classNames(
+                className={cn(
                     'flex cursor-default items-center gap-1.5 rounded-2xl border border-line bg-lightBg p-3',
                     rest.className,
                 )}

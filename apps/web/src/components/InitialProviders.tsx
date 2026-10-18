@@ -5,7 +5,7 @@ import { clearChunkReloadGuard, initGlobalErrorHandlers } from '@dimensiondev/ex
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { bom } from '@dimensiondev/utils/bom';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import {
     applyDocumentThemeClass,
     readThemeSources,
@@ -146,7 +146,7 @@ export const InitialProviders = memo(function Providers(props: { children: React
             autoHideDuration={3000}
             classes={{
                 containerAnchorOriginTopCenter: isMedium ? undefined : 'px-2',
-                variantInfo: classNames('!bg-warn'),
+                variantInfo: cn('!bg-warn'),
             }}
         >
             {isLogin ? <PerpsNotifications /> : null}

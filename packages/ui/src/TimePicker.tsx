@@ -1,7 +1,7 @@
 'use client';
 
 import { useMount } from '@dimensiondev/hooks/useMount';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useRef } from 'react';
 
 export interface TimePickerProps {
@@ -47,7 +47,7 @@ const TimeColumn = memo(function TimeColumn({ value, onChange, min, max, classNa
     return (
         <div
             ref={containerRef}
-            className={classNames(
+            className={cn(
                 'no-scrollbar flex h-32 touch-pan-y flex-col overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]',
                 className,
             )}
@@ -59,7 +59,7 @@ const TimeColumn = memo(function TimeColumn({ value, onChange, min, max, classNa
                 <div
                     key={num}
                     ref={num === value ? selectedItemRef : null}
-                    className={classNames(
+                    className={cn(
                         'flex h-8 w-12 cursor-pointer items-center justify-center text-sm transition-all duration-200',
                         {
                             'bg-lightHighlight rounded text-white': num === value,

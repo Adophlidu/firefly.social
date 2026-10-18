@@ -4,7 +4,7 @@ import { useHover } from '@dimensiondev/hooks/useHover';
 import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useRef } from 'react';
 
@@ -52,7 +52,7 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
     return (
         <ClickableButton
             ref={hoverRef}
-            className={classNames(
+            className={cn(
                 'border-danger text-medium flex h-8 items-center justify-center rounded-full font-semibold transition-all',
                 buttonState === MuteLabel.Muted ? 'border' : '',
                 buttonState === MuteLabel.Unmute ? 'border-danger border border-opacity-50' : '',

@@ -1,17 +1,17 @@
 # Surfaces: where a Figma design lands in Firefly
 
-Companion to `implementing-figma-designs`. Repo-wide conventions (imports, ESM shims, `classNames`, `'use client'`, `memo()`) are in `AGENTS.md` and are not repeated here; the layer position of each package is in `docs/architecture.md`.
+Companion to `implementing-figma-designs`. Repo-wide conventions (imports, ESM shims, `cn`, `'use client'`, `memo()`) are in `AGENTS.md` and are not repeated here; the layer position of each package is in `docs/architecture.md`.
 
 ## Comparison
 
 | Surface                                    | When                                                                   | What you import                                                                                                                          | Styling                                                             |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `apps/web` (Next.js 16 App Router)         | Social pages, feeds, modals, profiles                                  | `@dimensiondev/ui/*`, local components in `apps/web/src/components/`, modals in `apps/web/src/modals/`                                   | Tailwind + `classNames` from `@dimensiondev/utils/classNames`       |
-| `apps/wallet` (TanStack Start + Vite 7)    | Wallet, send/receive, deposits, transaction flows, perps screens       | `@dimensiondev/ui/*`, shadcn/ui primitives in `apps/wallet/src/components/ui/` (Radix), feature composites in `apps/wallet/src/components/` | Tailwind + `classNames` from `@dimensiondev/utils/classNames`; `lucide-react` icons |
-| `apps/chat` (Next.js)                      | The chat app (`src/app/[sessionId]`), built on `@dimensiondev/orb-chat` | `@dimensiondev/ui/*`, local components                                                                                                   | Tailwind + `classNames`                                             |
-| `apps/dm` (Vite SPA, TanStack Router)      | Direct messages, rendered inside the host page through an iframe bridge | `@dimensiondev/ui/*`, local components; talks to the host via `src/bridge/host.ts`                                                       | Tailwind + `classNames`                                             |
-| `apps/ui` (Next.js catalog)                | The design-catalog site (`src/app/[category]`); renders live `@dimensiondev/ui` imports | `@dimensiondev/ui/*`                                                                                                                     | Tailwind + `classNames`                                             |
-| `packages/ui` (`@dimensiondev/ui`, Layer 1.5) | Presentational, prop-driven components shared by the apps above       | `@dimensiondev/hooks`, `@dimensiondev/assets`, Layer 0 packages                                                                          | Tailwind + `classNames`; no Lingui catalog, text comes through props |
+| `apps/web` (Next.js 16 App Router)         | Social pages, feeds, modals, profiles                                  | `@dimensiondev/ui/*`, local components in `apps/web/src/components/`, modals in `apps/web/src/modals/`                                   | Tailwind + `cn` from `@dimensiondev/utils/cn`       |
+| `apps/wallet` (TanStack Start + Vite 7)    | Wallet, send/receive, deposits, transaction flows, perps screens       | `@dimensiondev/ui/*`, shadcn/ui primitives in `apps/wallet/src/components/ui/` (Radix), feature composites in `apps/wallet/src/components/` | Tailwind + `cn` from `@dimensiondev/utils/cn`; `lucide-react` icons |
+| `apps/chat` (Next.js)                      | The chat app (`src/app/[sessionId]`), built on `@dimensiondev/orb-chat` | `@dimensiondev/ui/*`, local components                                                                                                   | Tailwind + `cn`                                             |
+| `apps/dm` (Vite SPA, TanStack Router)      | Direct messages, rendered inside the host page through an iframe bridge | `@dimensiondev/ui/*`, local components; talks to the host via `src/bridge/host.ts`                                                       | Tailwind + `cn`                                             |
+| `apps/ui` (Next.js catalog)                | The design-catalog site (`src/app/[category]`); renders live `@dimensiondev/ui` imports | `@dimensiondev/ui/*`                                                                                                                     | Tailwind + `cn`                                             |
+| `packages/ui` (`@dimensiondev/ui`, Layer 1.5) | Presentational, prop-driven components shared by the apps above       | `@dimensiondev/hooks`, `@dimensiondev/assets`, Layer 0 packages                                                                          | Tailwind + `cn`; no Lingui catalog, text comes through props |
 
 Every app is web. `apps/wallet` is a Vite + nitro app with SSR, not a native build: standard browser APIs and web storage apply.
 
@@ -32,7 +32,7 @@ grep -rln "from '@dimensiondev/ui/<Component>" apps/ packages/          # who us
 ```
 
 - Exists → import it: `import { ClickableButton } from '@dimensiondev/ui/ClickableButton';` (one file per export; CSS side files are exported by path, e.g. `@dimensiondev/ui/Tooltip.css`).
-- Doesn't exist and the design is a reusable atom or composite with no business logic → build it in `packages/ui/src/<Name>.tsx`. Text through props or children (the package has no Lingui config), icons through `@dimensiondev/assets`, `classNames` for classes.
+- Doesn't exist and the design is a reusable atom or composite with no business logic → build it in `packages/ui/src/<Name>.tsx`. Text through props or children (the package has no Lingui config), icons through `@dimensiondev/assets`, `cn` for classes.
 - Doesn't exist but needs a hook into a store, auth or a provider → build it in the app; if the presentational part is separable, split that part into `packages/ui` and keep the wiring in the app.
 - The package is private and workspace-only; nothing in Layer 0 or Layer 1 may import it.
 
@@ -66,13 +66,13 @@ Imports:
 ```tsx
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { ArrowRight } from 'lucide-react';
 
 import { Button } from '#/components/Button.js';
 import { Dialog, DialogContent, DialogTitle } from '#/components/ui/dialog.js';
 
-<Button variant="default" className={classNames('w-full', { 'opacity-50': isLoading })}>
+<Button variant="default" className={cn('w-full', { 'opacity-50': isLoading })}>
     Submit
 </Button>;
 ```
@@ -80,7 +80,7 @@ import { Dialog, DialogContent, DialogTitle } from '#/components/ui/dialog.js';
 Notes:
 
 - shadcn's `components.json` is at `apps/wallet/components.json` (style `new-york`, neutral base, lucide icons). New primitives come from `npx shadcn add <component>` and land in `src/components/ui/`.
-- `classNames` from `@dimensiondev/utils/classNames` is the class helper here as in every other app; there is no local `cn`. Conditional classes take its object form (`{ 'opacity-50': isLoading }`), not `isLoading && 'opacity-50'`.
+- `cn` from `@dimensiondev/utils/cn` is the class helper here as in every other app; there is no local `cn`. Conditional classes take its object form (`{ 'opacity-50': isLoading }`), not `isLoading && 'opacity-50'`.
 - Tailwind tokens follow `apps/wallet/tailwind.config.cjs` (neutral base, CSS variables, shared `@dimensiondev/design` colors). Use semantic tokens (`bg-background`, `text-foreground`, `border`) rather than raw colors.
 - State is jotai + TanStack Query; chains through wagmi/viem and `@solana/kit`; env values only via `@dimensiondev/envs/wallet`.
 - The `tailwindcss-safe-area` plugin provides `pt-safe`, `pb-safe-bottom` and similar classes for notched displays in PWA mode.
@@ -89,4 +89,4 @@ Notes:
 
 ### apps/chat, apps/dm, apps/ui
 
-Short rows: same conventions as apps/web (`classNames`, `#/` imports, Lingui through each app's own `lingui.config`). `apps/dm` is browser-only (no server runtime, `@dimensiondev/envs/dm` only); `apps/ui` is the live catalog for `packages/ui`, so a new shared component usually gets a catalog page there in the same PR.
+Short rows: same conventions as apps/web (`cn`, `#/` imports, Lingui through each app's own `lingui.config`). `apps/dm` is browser-only (no server runtime, `@dimensiondev/envs/dm` only); `apps/ui` is the live catalog for `packages/ui`, so a new shared component usually gets a catalog page there in the same PR.

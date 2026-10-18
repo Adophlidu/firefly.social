@@ -1,7 +1,7 @@
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -39,7 +39,7 @@ export const BookmarkedTokenItem = memo(function BookmarkedTokenItem({
     });
     const priceChange = token.market_data?.price_change_percentage_24h ?? 0;
     return (
-        <div className={classNames('flex items-center gap-3 px-2 py-3 hover:bg-bg', className)}>
+        <div className={cn('flex items-center gap-3 px-2 py-3 hover:bg-bg', className)}>
             <TokenBookmarkButton
                 coinId={token.id}
                 chainId={chainId}
@@ -94,7 +94,7 @@ export const BookmarkedTokenItem = memo(function BookmarkedTokenItem({
                         )}
                     </div>
                     <data
-                        className={classNames(
+                        className={cn(
                             'flex h-5 shrink-0 items-center justify-end gap-1 text-right font-inter text-sm font-medium max-md:w-auto max-md:min-w-[60px]',
                             priceChange >= 0 ? 'text-success' : 'text-danger',
                         )}

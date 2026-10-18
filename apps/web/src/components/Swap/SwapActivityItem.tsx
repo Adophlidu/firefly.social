@@ -10,7 +10,7 @@ import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -113,7 +113,7 @@ function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCar
             <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-center justify-between gap-2">
                     <span
-                        className={classNames('min-w-0 truncate text-base leading-5 text-lightMain', {
+                        className={cn('min-w-0 truncate text-base leading-5 text-lightMain', {
                             'font-semibold': isMarketCard,
                             'font-medium': !isMarketCard,
                         })}
@@ -126,7 +126,7 @@ function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCar
                         </span>
                     ) : token.amount_num ? (
                         <span
-                            className={classNames('shrink-0 text-base font-semibold leading-5', {
+                            className={cn('shrink-0 text-base font-semibold leading-5', {
                                 'text-success': mode === 'receive',
                             })}
                         >
@@ -140,7 +140,7 @@ function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCar
                     <span className="min-w-0 truncate">{symbol ?? '—'}</span>
                     {isMarketCard ? (
                         <span
-                            className={classNames('shrink-0 font-medium', {
+                            className={cn('shrink-0 font-medium', {
                                 'text-success': priceChange !== null && priceChange >= 0,
                                 'text-danger': priceChange !== null && priceChange < 0,
                             })}

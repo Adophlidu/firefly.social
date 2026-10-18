@@ -1,6 +1,6 @@
 import { CHAIN_ICON_BASE_URL } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isSameSolanaChainId } from '@dimensiondev/web3/chains/isSameSolanaChainId';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { type HTMLProps, memo } from 'react';
@@ -79,7 +79,7 @@ export const ChainIcon = memo(function ChainIcon({ chainId, icon, size = 22, cla
                 height: `${size}px`,
             }}
             alt={`Blockchain: ${chainId}`}
-            className={classNames(`shrink-0 rounded-full`, className)}
+            className={cn(`shrink-0 rounded-full`, className)}
         />
     );
 });

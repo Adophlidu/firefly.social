@@ -4,7 +4,7 @@ import { ErrorMessage, ValidationErrorCode } from '@dimensiondev/ui/ErrorMessage
 import { FormInput } from '@dimensiondev/ui/FormInput';
 import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
 import { autoWithSignal } from '@dimensiondev/utils/autoWithSignal';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -197,10 +197,7 @@ export const SignupFormFields = memo<SignupFormFieldsProps>(function SignupFormF
                             ) : field.type === 'textarea' ? (
                                 <FormTextarea
                                     {...inputOptions}
-                                    className={classNames(
-                                        'no-scrollbar h-[100px] resize-none',
-                                        field.prefix ? '!pl-8' : '',
-                                    )}
+                                    className={cn('no-scrollbar h-[100px] resize-none', field.prefix ? '!pl-8' : '')}
                                 />
                             ) : null}
                         </div>

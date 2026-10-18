@@ -1,6 +1,6 @@
 import '#/SidebarMenuIcon.css';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo } from 'react';
 
@@ -40,7 +40,7 @@ export const SidebarMenuIcon = memo(function SidebarMenuIcon({ name, size = 20, 
         width: size,
         height: size,
         viewBox: '0 0 24 24',
-        className: classNames('sidebar-menu-icon', `smi-${name}`, className),
+        className: cn('sidebar-menu-icon', `smi-${name}`, className),
         ...STROKE,
     };
     switch (name) {

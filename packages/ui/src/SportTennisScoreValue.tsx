@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 function formatScore(value: number | undefined) {
@@ -17,7 +17,7 @@ export const SportTennisScoreValue = memo(function SportTennisScoreValue({
     muted?: boolean;
 }) {
     return (
-        <span className={classNames('leading-6', muted ? 'text-third' : 'text-lightMain')}>
+        <span className={cn('leading-6', muted ? 'text-third' : 'text-lightMain')}>
             {formatScore(value)}
             {tieBreakScore === undefined ? null : (
                 <sup className="text-[10px] leading-none" aria-label={`Tie-break ${tieBreakScore}`}>

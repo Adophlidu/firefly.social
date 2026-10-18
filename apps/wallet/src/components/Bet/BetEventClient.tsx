@@ -13,7 +13,7 @@ import {
     MarketsWebSocketProvider,
 } from '@dimensiondev/polymarket/MarketsWebSocketProvider';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
@@ -838,7 +838,7 @@ export default function BetEventClient({ id }: { id: string }) {
                             key={tokenId ? `${tokenId}-${i}` : `${outcome}-${i}`}
                             variant="secondary"
                             onClick={() => setQueryParams({ outcome: i })}
-                            className={classNames('min-w-0 justify-start overflow-hidden', bgColor ? 'text-white' : '')}
+                            className={cn('min-w-0 justify-start overflow-hidden', bgColor ? 'text-white' : '')}
                             style={
                                 bgColor
                                     ? {

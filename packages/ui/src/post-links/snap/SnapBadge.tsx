@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapBadgeProps } from '@dimensiondev/workers-snap';
 
 import { ACCENT_BORDER_MAP, ACCENT_COLOR_MAP, ACCENT_TEXT_MAP } from '#/post-links/snap/SnapContext.js';
@@ -18,11 +18,11 @@ export function SnapBadge({ props: { label, color, icon, variant = 'default' }, 
     const palette = resolveBadgeColor(color, accent);
     return (
         <span
-            className={classNames(
+            className={cn(
                 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs',
                 variant === 'outline'
-                    ? classNames('border bg-transparent', ACCENT_BORDER_MAP[palette], ACCENT_TEXT_MAP[palette])
-                    : classNames('text-white', ACCENT_COLOR_MAP[palette]),
+                    ? cn('border bg-transparent', ACCENT_BORDER_MAP[palette], ACCENT_TEXT_MAP[palette])
+                    : cn('text-white', ACCENT_COLOR_MAP[palette]),
             )}
         >
             {icon ? <SnapIcon props={{ name: icon, size: 'sm', color: 'inherit' }} /> : null}

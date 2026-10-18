@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -39,13 +39,10 @@ export const AuthorizationCard = memo(function AuthorizationCard({ part, onBindC
         return (
             <div className="flex flex-col gap-1.5">
                 <div className="flex h-6 items-center gap-1.5">
-                    <span
-                        className={classNames('block size-2.5 shrink-0 rounded-full', statusDotClass(part))}
-                        aria-hidden
-                    />
+                    <span className={cn('block size-2.5 shrink-0 rounded-full', statusDotClass(part))} aria-hidden />
                     <span className="text-second text-xs">{part.displayName}</span>
                 </div>
-                <p className={classNames('ml-[21px] text-xs', failed ? 'text-danger' : 'text-second')}>
+                <p className={cn('ml-[21px] text-xs', failed ? 'text-danger' : 'text-second')}>
                     {authorizationOutcomeCopy(part.displayName, part.outcome)}
                 </p>
                 {part.reason ? <p className="text-second ml-[21px] text-xs">{part.reason}</p> : null}

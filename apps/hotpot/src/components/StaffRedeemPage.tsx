@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useState } from 'react';
 
@@ -220,7 +220,7 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { 
                         </label>
 
                         <button
-                            className={classNames(
+                            className={cn(
                                 'font-bungee comic-border-thick shadow-comic w-full rounded-2xl px-4 py-4 text-sm text-white',
                                 shop ? 'bg-brand-red hover:brightness-105' : 'cursor-not-allowed bg-gray-400',
                             )}
@@ -248,17 +248,12 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { 
                 {!scanning && !loading && lookup?.status === 'redeemed' ? (
                     <>
                         <div
-                            className={classNames(
+                            className={cn(
                                 'rounded-2xl border-2 px-4 py-3 text-center',
                                 justRedeemed ? 'border-green-700 bg-green-50' : 'border-red-700 bg-red-50',
                             )}
                         >
-                            <p
-                                className={classNames(
-                                    'font-chango text-sm',
-                                    justRedeemed ? 'text-green-800' : 'text-red-800',
-                                )}
-                            >
+                            <p className={cn('font-chango text-sm', justRedeemed ? 'text-green-800' : 'text-red-800')}>
                                 {justRedeemed ? <Trans>Redeemed successfully</Trans> : <Trans>Already Redeemed</Trans>}
                             </p>
                             {justRedeemed ? (

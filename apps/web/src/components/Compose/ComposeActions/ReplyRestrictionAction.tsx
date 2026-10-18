@@ -5,7 +5,7 @@ import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useRef, useState } from 'react';
 
 import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';
@@ -44,7 +44,7 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({
             </span>
             {!disabled ? (
                 <ChevronDownIcon
-                    className={classNames('size-4 text-secondary transition-transform', expanded ? '' : '-rotate-90')}
+                    className={cn('size-4 text-secondary transition-transform', expanded ? '' : '-rotate-90')}
                     aria-hidden="true"
                 />
             ) : null}

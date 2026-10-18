@@ -1,7 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { type CSSProperties, memo, type ReactNode } from 'react';
@@ -102,7 +102,7 @@ export const PredictionActivityBody = memo<PredictionActivityBodyProps>(function
                 </div>
                 <div className="mt-3 flex items-center gap-x-1 text-sm font-medium">
                     <span
-                        className={classNames('rounded-lg px-2 leading-6', {
+                        className={cn('rounded-lg px-2 leading-6', {
                             'bg-success/20 text-success': isLeft,
                             'bg-danger/20 text-danger': !isLeft,
                         })}
@@ -141,7 +141,7 @@ export const PredictionActivityBody = memo<PredictionActivityBodyProps>(function
         );
 
     return (
-        <div className={classNames('mt-2 block flex-1', className)} style={containerStyle}>
+        <div className={cn('mt-2 block flex-1', className)} style={containerStyle}>
             {wrapper ? wrapper(content) : content}
         </div>
     );

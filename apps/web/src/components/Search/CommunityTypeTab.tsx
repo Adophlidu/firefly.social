@@ -1,7 +1,7 @@
 'use client';
 
 import { ClubType, SearchType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
@@ -16,17 +16,13 @@ export function ClubTypeTab(props: HTMLProps<HTMLDivElement>) {
     if (searchType !== SearchType.Clubs) return null;
 
     return (
-        <nav
-            {...props}
-            className={classNames('flex gap-x-2 space-x-2 px-4 pb-1.5 pt-3', props.className)}
-            aria-label="Tabs"
-        >
+        <nav {...props} className={cn('flex gap-x-2 space-x-2 px-4 pb-1.5 pt-3', props.className)} aria-label="Tabs">
             {getEnumAsArray(ClubType).map(({ value }, index) => (
                 <Link
                     key={index}
                     href={resolveSearchUrl(searchKeyword, searchType, source, value)}
                     replace
-                    className={classNames(
+                    className={cn(
                         'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
                         value === clubType
                             ? 'bg-highlight text-white'

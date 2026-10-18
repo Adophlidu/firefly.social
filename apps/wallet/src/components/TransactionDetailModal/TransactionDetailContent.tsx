@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Select, Trans } from '@lingui/react/macro';
@@ -78,7 +78,7 @@ function WalletAvatar({ address, className, size = 40 }: { address?: string; cla
     if (!address) {
         return (
             <span
-                className={classNames('inline-block rounded-full bg-bg', className)}
+                className={cn('inline-block rounded-full bg-bg', className)}
                 style={{
                     width: size,
                     height: size,
@@ -93,7 +93,7 @@ function WalletAvatar({ address, className, size = 40 }: { address?: string; cla
             height={size}
             src={getStampAvatarByProfileId(Source.Wallet, address)}
             alt={formatAddress(address, 4).toLowerCase()}
-            className={classNames('rounded-full', className)}
+            className={cn('rounded-full', className)}
         />
     );
 }
@@ -387,13 +387,13 @@ export default memo(function TransactionDetailContent({ transaction, onClose }: 
                         <Trans>Status</Trans>
                     </span>
                     <span
-                        className={classNames('flex items-center gap-2 text-sm font-medium', {
+                        className={cn('flex items-center gap-2 text-sm font-medium', {
                             'text-success': transaction.tx_status === TransactionState.Success,
                             'text-danger': transaction.tx_status === TransactionState.Failed,
                         })}
                     >
                         <div
-                            className={classNames('size-1 rounded-full', {
+                            className={cn('size-1 rounded-full', {
                                 'bg-success': transaction.tx_status === TransactionState.Success,
                                 'bg-danger': transaction.tx_status === TransactionState.Failed,
                             })}

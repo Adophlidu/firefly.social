@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
 export interface LoadingProps extends HTMLProps<HTMLDivElement> {
@@ -11,7 +11,7 @@ export interface LoadingProps extends HTMLProps<HTMLDivElement> {
 export const Loading = memo(function Loading({ className, minHeight = 500 }: LoadingProps) {
     return (
         <div
-            className={classNames('text-main flex items-center justify-center', className)}
+            className={cn('text-main flex items-center justify-center', className)}
             style={{
                 minHeight,
             }}

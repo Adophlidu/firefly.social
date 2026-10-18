@@ -10,7 +10,7 @@ import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useRouteContext } from '@tanstack/react-router';
@@ -129,14 +129,14 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                 }}
             >
                 <div
-                    className={classNames(
+                    className={cn(
                         'box-content flex h-8 items-center justify-between px-3',
                         signInDisabled ? '' : 'hover:bg-bg',
                     )}
                 >
                     <div className="flex items-center gap-2 text-main">
                         <SocialSourceIcon size={24} source={source} />
-                        <span className={classNames('font-bold', signInDisabled ? 'text-secondary' : 'text-main')}>
+                        <span className={cn('font-bold', signInDisabled ? 'text-secondary' : 'text-main')}>
                             {resolveSourceName(source)}
                         </span>
                     </div>
@@ -154,7 +154,7 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
         return (
             <div className="shrink-0" key={profile.profileId} onClick={() => toggleSource(profile)}>
                 <div
-                    className={classNames('box-content flex h-8 items-center justify-between px-3', {
+                    className={cn('box-content flex h-8 items-center justify-between px-3', {
                         'cursor-pointer hover:bg-bg': !disabled,
                         'cursor-not-allowed opacity-50': disabled && !reason,
                     })}
@@ -168,7 +168,7 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                                 size={12}
                             />
                         </div>
-                        <span className={classNames(checked ? 'text-main' : 'text-secondary')}>@{profile.handle}</span>
+                        <span className={cn(checked ? 'text-main' : 'text-secondary')}>@{profile.handle}</span>
                     </div>
                     {isSameProfile(currentProfile, profile) ? (
                         disabled && reason ? (

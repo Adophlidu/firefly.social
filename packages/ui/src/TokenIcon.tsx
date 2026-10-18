@@ -1,7 +1,7 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { resolveTokenLogoURL } from '@dimensiondev/utils/resolveTokenLogoURL';
 import { first } from 'lodash-es';
@@ -57,7 +57,7 @@ export const TokenIcon = memo(function TokenIcon({
     const resource = useResourceFallback([resolvedIcon, tokenIcon]);
 
     return (
-        <span className={classNames('relative', className)} style={{ width: size, height: size, ...style }} {...rest}>
+        <span className={cn('relative', className)} style={{ width: size, height: size, ...style }} {...rest}>
             {!resource.failed ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -71,7 +71,7 @@ export const TokenIcon = memo(function TokenIcon({
                 />
             ) : (
                 <span
-                    className={classNames(
+                    className={cn(
                         'bg-main text-primaryBottom flex items-center justify-center rounded-full border font-semibold',
                         size < 30 ? 'text-sm' : 'text-xl',
                     )}
@@ -85,7 +85,7 @@ export const TokenIcon = memo(function TokenIcon({
             )}
             {!disableBadge && (badgeIcon || chainId || coingeckoChain) ? (
                 <span
-                    className={classNames(
+                    className={cn(
                         'absolute -bottom-px overflow-hidden rounded-full bg-white p-px empty:hidden',
                         badgeClassName,
                     )}

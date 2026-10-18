@@ -23,9 +23,6 @@ vi.mock('@dimensiondev/ui/EnsName', () => ({
     EnsName: ({ ens }: { ens: string }) => createElement('span', null, ens),
 }));
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => createElement('span', null, 'Loading') }));
-vi.mock('@dimensiondev/utils/classNames', () => ({
-    classNames: (...values: unknown[]) => values.filter((value) => typeof value === 'string').join(' '),
-}));
 vi.mock('@dimensiondev/utils/formatPrice', () => ({
     formatPrice: (value: string) => value,
     renderShrankPrice: (value: string) => value,

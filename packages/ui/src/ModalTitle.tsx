@@ -3,7 +3,7 @@
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { DialogTitle } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
@@ -34,7 +34,7 @@ export const ModalTitle = memo(function ModalTitle({
     return (
         <DialogTitle
             as="div"
-            className={classNames('flex w-full items-center justify-center gap-2 rounded-t-[12px] p-4', className)}
+            className={cn('flex w-full items-center justify-center gap-2 rounded-t-[12px] p-4', className)}
         >
             {enableClose ? (
                 <IconButton
@@ -47,7 +47,7 @@ export const ModalTitle = memo(function ModalTitle({
                     <CloseIcon
                         width={24}
                         height={24}
-                        className={classNames('text-main', { 'cursor-pointer': !buttonDisabled })}
+                        className={cn('text-main', { 'cursor-pointer': !buttonDisabled })}
                     />
                 </IconButton>
             ) : enableBack ? (
@@ -61,7 +61,7 @@ export const ModalTitle = memo(function ModalTitle({
                     <ArrowLeftIcon
                         width={24}
                         height={24}
-                        className={classNames('text-main', { 'cursor-pointer': !buttonDisabled })}
+                        className={cn('text-main', { 'cursor-pointer': !buttonDisabled })}
                     />
                 </IconButton>
             ) : null}

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { cloneElement, type HTMLProps, type PropsWithChildren, type ReactElement } from 'react';
 
 interface Props extends HTMLProps<'div'> {
@@ -10,7 +10,7 @@ interface Props extends HTMLProps<'div'> {
 export function ActivityCellActionTag({ icon, className, children }: PropsWithChildren<Props>) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'border-main flex h-[22px] items-center whitespace-nowrap rounded-lg border px-2 text-sm font-normal leading-[22px]',
                 className,
             )}

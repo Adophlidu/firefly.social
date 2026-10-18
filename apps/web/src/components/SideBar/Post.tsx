@@ -3,7 +3,7 @@
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useEffect } from 'react';
@@ -56,7 +56,7 @@ export function Post({ collapsed = false }: PostProps) {
         >
             <Tooltip content={<Trans>Post</Trans>} placement="right" disabled={!collapsed}>
                 <ClickableButton
-                    className={classNames(
+                    className={cn(
                         'flex h-10 items-center justify-center bg-main p-0 text-xl font-bold leading-6 text-primaryBottom transition-[width,margin-left,border-radius] duration-300 ease-in-out motion-reduce:transition-none max-md:hidden',
                         collapsed ? 'ml-1.5 w-10 rounded-full' : 'w-full rounded-2xl',
                     )}

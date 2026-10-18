@@ -17,7 +17,7 @@ import {
 } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { Fragment, memo, useState } from 'react';
 
@@ -135,7 +135,7 @@ export const ChatStateSnapshotDemo = memo(function ChatStateSnapshotDemo({
                             type="button"
                             role="radio"
                             aria-checked={active}
-                            className={classNames('rounded-full border px-2.5 py-1 text-xs font-medium', {
+                            className={cn('rounded-full border px-2.5 py-1 text-xs font-medium', {
                                 'border-main bg-lightBg text-main': active,
                                 'border-secondaryLine text-second hover:bg-lightBg': !active,
                             })}

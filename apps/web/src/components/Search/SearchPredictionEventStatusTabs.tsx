@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
@@ -28,14 +28,14 @@ export function SearchPredictionEventStatusTabs({ className, ...props }: HTMLPro
     const [selectedStatus, setEventStatus] = useSearchPredictionEventStatus();
 
     return (
-        <nav {...props} className={classNames('no-scrollbar flex gap-x-2 overflow-x-auto px-4 pb-2 pt-3', className)}>
+        <nav {...props} className={cn('no-scrollbar flex gap-x-2 overflow-x-auto px-4 pb-2 pt-3', className)}>
             {SEARCH_PREDICTION_EVENT_STATUS_OPTIONS.map((option) => {
                 const selected = selectedStatus === option.value;
 
                 return (
                     <ClickableButton
                         key={option.value}
-                        className={classNames(
+                        className={cn(
                             'flex h-8 shrink-0 items-center justify-center rounded-md px-3 text-base leading-8 transition-colors',
                             selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
                         )}

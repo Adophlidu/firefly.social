@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { formatPortfolioUSDCe } from '#/helpers/formatPortfolioUSDCe.js';
@@ -42,7 +42,7 @@ export const CurrencyAmount = memo(function CurrencyAmount({ amount, formatted, 
     const { prefix, currency, integer, decimal } = parseValue(formatted ?? formatPortfolioUSDCe(amount) ?? '');
 
     return (
-        <div className={classNames('flex items-end font-mono', className)}>
+        <div className={cn('flex items-end font-mono', className)}>
             {prefix ? <span className="text-5xl font-normal text-third">{prefix}</span> : null}
             {currency ? <span className="text-5xl font-normal text-third">{currency}</span> : null}
             <span className="ml-1 text-5xl font-semibold leading-none text-main">{integer}</span>

@@ -3,7 +3,7 @@
 import '#/Highlight.css';
 
 import { TerminalIcon } from '@dimensiondev/icons/TerminalIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo } from 'react';
 
@@ -90,9 +90,9 @@ export const BashToolResult = memo(function BashToolResult({
                         <code className={css.lineCode}>{renderHighlightNodes(highlighted)}</code>
                     </span>
                     {stdout ? renderPlainLines(stdout, 'out', css.line) : null}
-                    {stderr ? renderPlainLines(stderr, 'err', classNames(css.line, css.lineStderr)) : null}
+                    {stderr ? renderPlainLines(stderr, 'err', cn(css.line, css.lineStderr)) : null}
                     {!stdout && !stderr && failed ? (
-                        <span className={classNames(css.line, css.lineStderr)}>
+                        <span className={cn(css.line, css.lineStderr)}>
                             <span className={css.gutter} aria-hidden>
                                 {' '}
                             </span>

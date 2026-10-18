@@ -2,7 +2,7 @@ import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -38,7 +38,7 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
                 <button
                     type="button"
                     aria-label={copied ? t`Copied` : t`Copy address`}
-                    className={classNames(
+                    className={cn(
                         'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full',
                         'bg-ui-v2-surface-elevated text-ui-v2-text-primary duration-100 hover:opacity-80',
                         { 'text-ui-v2-text-success': copied },

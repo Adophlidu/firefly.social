@@ -3,7 +3,7 @@
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useEffect, useRef, useState } from 'react';
 
 export interface ReasoningRowProps {
@@ -60,7 +60,7 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                     <CaretDownIcon
                         width={14}
                         height={14}
-                        className={classNames(
+                        className={cn(
                             'text-second absolute inset-0 m-auto transition-opacity',
                             expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
                         )}
@@ -70,7 +70,7 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                 {running ? <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden /> : null}
                 <span
                     ref={summaryRef}
-                    className={classNames(
+                    className={cn(
                         'min-w-0 flex-1 overflow-hidden truncate whitespace-nowrap text-sm',
                         running ? 'text-second' : 'text-third ml-1.5',
                     )}

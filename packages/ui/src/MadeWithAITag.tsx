@@ -1,5 +1,5 @@
 import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -10,7 +10,7 @@ export interface MadeWithAITagProps {
 export const MadeWithAITag = memo(function MadeWithAITag({ className }: MadeWithAITagProps) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'bg-lightBg text-medium text-secondary mt-2 inline-flex w-fit items-center gap-1 rounded-full px-2 py-1 leading-4',
                 className,
             )}

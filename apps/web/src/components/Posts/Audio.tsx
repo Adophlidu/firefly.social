@@ -4,7 +4,7 @@ import 'plyr-react/plyr.css';
 
 import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -23,7 +23,7 @@ interface AudioProps {
 
 export const Audio = memo<AudioProps>(function Audio({ poster, src, title, artist, className }) {
     return (
-        <ClickableArea className={classNames('overflow-hidden rounded-2xl bg-thirdMain p-3', className ?? '')}>
+        <ClickableArea className={cn('overflow-hidden rounded-2xl bg-thirdMain p-3', className ?? '')}>
             <div className="flex space-x-2">
                 {poster ? (
                     <Image

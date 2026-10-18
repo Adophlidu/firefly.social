@@ -5,7 +5,7 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -28,7 +28,7 @@ export const QuickReply = memo<QuickReplyProps>(function QuickReply({ source, po
 
     return (
         <ClickableArea
-            className={classNames(
+            className={cn(
                 'flex items-center border-b border-line px-4 py-3',
                 commentDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
             )}

@@ -4,7 +4,7 @@ import { PageRoute } from '@dimensiondev/enums';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, useContext } from 'react';
 
@@ -28,17 +28,17 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
     return (
         <>
             <div
-                className={classNames('fixed bottom-[calc(100%-44px)] left-0 z-20 h-[700px] w-full bg-primaryBottom', {
+                className={cn('fixed bottom-[calc(100%-44px)] left-0 z-20 h-[700px] w-full bg-primaryBottom', {
                     'dark:bg-[#181a20]': IS_ANDROID,
                 })}
             />
             <div
-                className={classNames('sticky top-0 z-30 w-full overflow-x-hidden bg-primaryBottom pt-safe', {
+                className={cn('sticky top-0 z-30 w-full overflow-x-hidden bg-primaryBottom pt-safe', {
                     'dark:bg-[#181a20]': IS_ANDROID,
                 })}
             >
                 <div
-                    className={classNames(
+                    className={cn(
                         'grid h-[44px] w-full grid-cols-[24px_1fr_24px] items-center justify-between gap-2 bg-primaryBottom px-4 text-center text-lg font-bold',
                         {
                             'dark:bg-[#181a20]': IS_ANDROID,
@@ -47,7 +47,7 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
                     )}
                 >
                     <div
-                        className={classNames('absolute bottom-full left-0 h-[500px] w-full bg-primaryBottom', {
+                        className={cn('absolute bottom-full left-0 h-[500px] w-full bg-primaryBottom', {
                             'dark:bg-[#181a20]': IS_ANDROID,
                         })}
                     />

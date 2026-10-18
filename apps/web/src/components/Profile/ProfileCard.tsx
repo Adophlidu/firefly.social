@@ -5,7 +5,7 @@ import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -118,7 +118,7 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
                     <div className="flex gap-3 text-medium">
                         <Link
                             href={getProfileUrl(profile, FollowCategory.Following)}
-                            className={classNames('gap-1 leading-[22px] hover:underline', {
+                            className={cn('gap-1 leading-[22px] hover:underline', {
                                 'pointer-events-none':
                                     profile.source !== Source.Farcaster && profile.source !== Source.Lens,
                             })}

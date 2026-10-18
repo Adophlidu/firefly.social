@@ -1,5 +1,5 @@
 import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { groupAndSortByDate } from '@dimensiondev/utils/groupAndSortByDate';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
@@ -99,7 +99,7 @@ function TransactionHistoryItem({
             <div className="flex min-w-0 flex-1 items-start justify-between gap-2">
                 <div className="flex min-w-0 flex-col">
                     <div
-                        className={classNames('text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary', {
+                        className={cn('text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary', {
                             'text-fail': item.tx_status === TransactionState.Failed,
                         })}
                     >
@@ -134,7 +134,7 @@ function ItemEnd({ presentation }: { presentation: TransactionPresentation }) {
             {assetEffect.amounts.map((amount) => (
                 <div
                     key={amount.id}
-                    className={classNames(
+                    className={cn(
                         'flex items-baseline justify-end gap-1 whitespace-nowrap text-right',
                         amount.prefix === '+' ? 'text-ui-v2-text-success' : 'text-ui-v2-text-primary',
                         amount.compact ? 'text-xs font-normal' : null,

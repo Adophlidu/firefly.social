@@ -8,7 +8,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { humanize } from '@dimensiondev/utils/nFormatter';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
@@ -116,7 +116,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
             menuButton={
                 <HeadlessMenuButton
                     disabled={allDisabled}
-                    className={classNames(
+                    className={cn(
                         'relative flex w-min items-center text-second hover:text-secondarySuccess md:space-x-2',
                         !!disabled || allDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
                         {
@@ -164,12 +164,12 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                             <RepostIcon
                                 width={18}
                                 height={18}
-                                className={classNames({
+                                className={cn({
                                     'text-secondarySuccess': hasMirrored && !mirrorDisabled,
                                 })}
                             />
                             <span
-                                className={classNames(
+                                className={cn(
                                     'font-bold leading-[22px]',
                                     hasMirrored && !mirrorDisabled ? 'text-secondarySuccess' : 'text-main',
                                 )}

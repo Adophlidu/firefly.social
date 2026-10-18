@@ -1,7 +1,7 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ImageProps as NextImageProps } from 'next/image.js';
 import { memo, type SyntheticEvent } from 'react';
 
@@ -63,7 +63,7 @@ export const Image = memo(function Image({ onError, onLoad, fallback, fallbackCl
                 resource.onError();
                 onError?.(e);
             }}
-            className={classNames(
+            className={cn(
                 props.className,
                 isFailed ? fallbackClassName : undefined,
                 resource.loading ? 'animate-pulse bg-bg' : '',

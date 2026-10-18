@@ -6,7 +6,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Checkbox } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
@@ -75,13 +75,7 @@ export function NotificationConfigItem({
     const [{ loading }, onSwitch] = useToggleNotificationConfig(rest);
 
     return (
-        <div
-            className={classNames(
-                'flex items-center gap-2',
-                disabled ? 'cursor-not-allowed opacity-50' : '',
-                className,
-            )}
-        >
+        <div className={cn('flex items-center gap-2', disabled ? 'cursor-not-allowed opacity-50' : '', className)}>
             <div className="min-w-0 flex-1 truncate">
                 <p className="text-base font-bold text-main">
                     {typeof label === 'string' ? notificationLabelMap[label] || label : label}
@@ -101,7 +95,7 @@ export function NotificationConfigItem({
                     loading={loading}
                     checked={rest.value}
                     onChange={onSwitch}
-                    className={classNames(rest.unsupported ? 'opacity-50' : '')}
+                    className={cn(rest.unsupported ? 'opacity-50' : '')}
                 />
             </Tooltip>
         </div>

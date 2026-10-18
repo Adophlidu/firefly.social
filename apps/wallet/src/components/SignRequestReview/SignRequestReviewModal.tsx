@@ -4,7 +4,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { UserRejectionError } from '@dimensiondev/utils/error';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
@@ -80,7 +80,7 @@ function CopyableAddress({ address }: { address: string }) {
 function Monospace({ children, className }: { children: ReactNode; className?: string }) {
     return (
         <pre
-            className={classNames(
+            className={cn(
                 'max-h-[200px] w-full overflow-auto whitespace-pre-wrap break-all rounded-xl bg-lightBg p-3 text-left font-mono text-[12px] leading-[16px] text-main',
                 className,
             )}

@@ -2,7 +2,7 @@
 
 import { Empty } from '@dimensiondev/ui/Empty';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
@@ -32,7 +32,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 <button
                     type="button"
                     aria-pressed={category === 'rwa'}
-                    className={classNames('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
+                    className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
                         'bg-highlight text-white': category === 'rwa',
                         'bg-lightBg text-second': category !== 'rwa',
                     })}
@@ -43,7 +43,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 <button
                     type="button"
                     aria-pressed={category === 'coins'}
-                    className={classNames('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
+                    className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
                         'bg-highlight text-white': category === 'coins',
                         'bg-lightBg text-second': category !== 'coins',
                     })}
@@ -54,7 +54,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 <button
                     type="button"
                     aria-pressed={category === 'dex'}
-                    className={classNames('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
+                    className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
                         'bg-highlight text-white': category === 'dex',
                         'bg-lightBg text-second': category !== 'dex',
                     })}

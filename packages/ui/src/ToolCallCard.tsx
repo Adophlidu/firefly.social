@@ -2,7 +2,7 @@
 
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 
@@ -70,12 +70,12 @@ function ToolRowPhrase({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={classNames('min-w-0 truncate text-xs hover:underline', color)}
+            className={cn('min-w-0 truncate text-xs hover:underline', color)}
         >
             {children}
         </a>
     ) : (
-        <span className={classNames('min-w-0 truncate text-xs', color)}>{children}</span>
+        <span className={cn('min-w-0 truncate text-xs', color)}>{children}</span>
     );
 
     if (running) {
@@ -95,7 +95,7 @@ function ToolRowExpandChevron({ expanded }: { expanded: boolean }) {
         <ChevronRightIcon
             width={14}
             height={14}
-            className={classNames(
+            className={cn(
                 'text-second ml-1.5 size-3.5 shrink-0 transition',
                 expanded
                     ? 'rotate-90 opacity-100'
@@ -288,7 +288,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                     <button
                                         key={option.id}
                                         type="button"
-                                        className={classNames('rounded-xl px-3 py-2 text-sm font-bold', {
+                                        className={cn('rounded-xl px-3 py-2 text-sm font-bold', {
                                             'bg-danger text-primaryBottom': option.style === 'danger',
                                             'bg-main text-primaryBottom': option.style !== 'danger',
                                         })}
@@ -318,7 +318,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                     <button
                                         key={option.id}
                                         type="button"
-                                        className={classNames('rounded-full px-4 py-1.5 text-sm font-bold', {
+                                        className={cn('rounded-full px-4 py-1.5 text-sm font-bold', {
                                             'bg-danger text-primaryBottom': option.style === 'danger',
                                             'bg-main text-primaryBottom': option.style !== 'danger',
                                         })}
@@ -350,7 +350,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 <button
                                     type="submit"
                                     disabled={!freeformText.trim()}
-                                    className={classNames('rounded-full px-3 py-1.5 text-sm disabled:opacity-40', {
+                                    className={cn('rounded-full px-3 py-1.5 text-sm disabled:opacity-40', {
                                         'border-line text-main hover:bg-lightBg border font-medium disabled:hover:bg-transparent':
                                             isQuestion,
                                         'bg-lightBg text-main font-bold': !isQuestion,
@@ -428,7 +428,7 @@ export const ToolCallCard = memo(function ToolCallCard({
     const showFailureTone = paintFailure && !hideFailurePhrase;
     const summaryText = hideFailurePhrase ? model.summary : (failurePhrase ?? toolRowDetail(model));
     const summaryInner = (
-        <span className={classNames('flex min-w-0 max-w-full items-center', isRunning ? css.pulse : undefined)}>
+        <span className={cn('flex min-w-0 max-w-full items-center', isRunning ? css.pulse : undefined)}>
             <span className="text-second shrink-0 text-xs">{model.title}</span>
             {summaryText ? (
                 <ToolRowPhrase running={isRunning} href={summaryHref} danger={showFailureTone}>
@@ -444,7 +444,7 @@ export const ToolCallCard = memo(function ToolCallCard({
 
     return (
         <div
-            className={classNames('flex flex-col', bashView ? css.bashCard : undefined)}
+            className={cn('flex flex-col', bashView ? css.bashCard : undefined)}
             data-state={isRunning ? 'running' : undefined}
         >
             {hideSummaryRow ? null : (

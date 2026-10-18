@@ -1,7 +1,7 @@
 'use client';
 
 import { CharTag } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { ContentEditable } from '@lexical/react/LexicalContentEditable.js';
 import { HashtagPlugin } from '@lexical/react/LexicalHashtagPlugin.js';
 import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin.js';
@@ -148,7 +148,7 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
                 }
                 placeholder={
                     <div
-                        className={classNames(
+                        className={cn(
                             'pointer-events-none absolute left-0 top-0 text-medium leading-6 text-placeholder',
                             { 'top-2.5 pl-[52px]': replying },
                         )}

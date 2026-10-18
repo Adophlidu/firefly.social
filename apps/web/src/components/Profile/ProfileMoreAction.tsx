@@ -9,7 +9,7 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem, type MenuProps } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { compact, sum } from 'lodash-es';
@@ -71,7 +71,7 @@ export const ProfileMoreAction = memo<ProfileMoreActionProps>(function ProfileMo
             source={profile.source}
             button={<MoreIcon width={22} height={22} className="shrink-0" />}
             className={className}
-            buttonClassName={classNames(
+            buttonClassName={cn(
                 'size-8 justify-center rounded-lg bg-primaryBottom dark:bg-white dark:bg-opacity-[0.08]',
                 buttonClassName,
                 {
@@ -165,7 +165,7 @@ function MuteAllByProfileMenuItem({ profile, identity }: { profile: Profile; ide
         <MenuItem>
             {({ close }) => (
                 <MuteAllByProfile
-                    className={classNames({ hidden: !noFireflyAccount || profileCount <= 1 })}
+                    className={cn({ hidden: !noFireflyAccount || profileCount <= 1 })}
                     profile={profile}
                     onClose={close}
                 />

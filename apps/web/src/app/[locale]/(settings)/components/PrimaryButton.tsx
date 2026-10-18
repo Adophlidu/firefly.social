@@ -6,7 +6,7 @@ import { StarIcon } from '@dimensiondev/icons/StarIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
@@ -58,7 +58,7 @@ export function PrimaryButton({
     return (
         <Tooltip content={tooltipContent} placement="top">
             <ClickableButton
-                className={classNames('size-5 shrink-0', {
+                className={cn('size-5 shrink-0', {
                     'cursor-pointer': !isDefault && !disabled,
                     '!opacity-40': !!disabled,
                 })}

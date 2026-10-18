@@ -4,7 +4,7 @@ import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -132,7 +132,7 @@ export const ConversationList = memo(function ConversationList({
                                 type="button"
                                 role="tab"
                                 aria-selected={isSelected}
-                                className={classNames('shrink-0 rounded-full text-base font-medium transition-colors', {
+                                className={cn('shrink-0 rounded-full text-base font-medium transition-colors', {
                                     'bg-main px-4 py-1.5 text-primaryBottom': isSelected,
                                     'text-second hover:text-main': !isSelected,
                                 })}
@@ -177,7 +177,7 @@ export const ConversationList = memo(function ConversationList({
                                 <button
                                     key={conversation.id}
                                     type="button"
-                                    className={classNames(
+                                    className={cn(
                                         'flex w-full items-center gap-3 overflow-hidden px-4 py-3 text-left transition-colors',
                                         {
                                             'bg-lightBg': isActive,
@@ -216,7 +216,7 @@ export const ConversationList = memo(function ConversationList({
                                         </span>
                                         <span className="mt-0.5 flex items-center justify-between gap-2">
                                             <span
-                                                className={classNames('truncate text-sm leading-5', {
+                                                className={cn('truncate text-sm leading-5', {
                                                     'font-semibold text-main': conversation.unreadCount > 0,
                                                     'text-second': conversation.unreadCount === 0,
                                                 })}

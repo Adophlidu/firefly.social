@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ComponentPropsWithoutRef, memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -120,7 +120,7 @@ export const ReasoningMarkdown = memo(function ReasoningMarkdown({
         <div
             ref={scrollRef}
             data-reasoning=""
-            className={classNames(css.scroll, className)}
+            className={cn(css.scroll, className)}
             onScroll={follow ? handleScroll : undefined}
         >
             <div className={css.markdown}>

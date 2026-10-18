@@ -7,7 +7,7 @@ import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { SubtractSquareIcon } from '@dimensiondev/icons/SubtractSquareIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -62,7 +62,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
         <div className="pointer-events-none fixed bottom-0 left-1/2 z-50 h-0 w-full max-w-[1265px] -translate-x-1/2 max-md:hidden">
             <section
                 aria-label={t`Conversation with ${panelTitle}`}
-                className={classNames(
+                className={cn(
                     'pointer-events-auto absolute right-4 flex w-[385px] origin-bottom-right flex-col overflow-hidden rounded-xl border border-line bg-primaryBottom text-main shadow-lg transition-[height,bottom] duration-300 lg:right-0',
                     {
                         'bottom-16 h-[60px]': isMinimized,
@@ -71,7 +71,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                 )}
             >
                 <div
-                    className={classNames('flex shrink-0 items-center gap-3 bg-lightBg px-4', {
+                    className={cn('flex shrink-0 items-center gap-3 bg-lightBg px-4', {
                         'h-[60px]': isMinimized,
                         'h-10 justify-end border-b border-line px-2': !isMinimized,
                     })}

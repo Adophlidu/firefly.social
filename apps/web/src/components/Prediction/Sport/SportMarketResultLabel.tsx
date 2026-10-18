@@ -2,7 +2,7 @@
 
 import type { PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -105,7 +105,7 @@ export const SportMarketResultLabel = memo(function SportMarketResultLabel({
                 {(ref) => (
                     <span
                         ref={ref}
-                        className={classNames(
+                        className={cn(
                             'max-w-[160px] truncate text-base font-bold leading-6',
                             bedStead.className,
                             colorClassName,

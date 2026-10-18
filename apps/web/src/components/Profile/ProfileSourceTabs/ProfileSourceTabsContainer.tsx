@@ -1,7 +1,7 @@
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type PropsWithChildren, useCallback, useEffect, useRef, useState } from 'react';
 
 import { PROFILE_SOURCE_TABS_CONTAINER_ID, ScrollDirection } from '#/components/Profile/ProfileSourceTabs/constants.js';
@@ -43,7 +43,7 @@ export function ProfileSourceTabsContainer({ children }: PropsWithChildren) {
     return (
         <div className="align-center relative w-full px-4">
             <button
-                className={classNames(
+                className={cn(
                     'absolute left-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100 hover:text-highlight',
                     {
                         'pointer-events-none opacity-0': hiddenLeft,
@@ -57,7 +57,7 @@ export function ProfileSourceTabsContainer({ children }: PropsWithChildren) {
                 </span>
             </button>
             <button
-                className={classNames(
+                className={cn(
                     'absolute right-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100 hover:text-highlight',
                     {
                         'pointer-events-none opacity-0': hiddenRight,

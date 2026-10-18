@@ -3,7 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { trimify } from '@dimensiondev/utils/trimify';
 import { t } from '@lingui/core/macro';
@@ -160,7 +160,7 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                                 <input
                                     id="firefly-nickname"
                                     value={nickname}
-                                    className={classNames(
+                                    className={cn(
                                         'mt-2 h-12 w-full rounded-lg border border-transparent px-3 text-[#171717] outline-0 focus:outline-0 focus:ring-0',
                                         !nickname ? 'focus:border-danger' : 'focus:border-highlight',
                                     )}

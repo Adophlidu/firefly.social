@@ -1,6 +1,6 @@
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 import { Image } from '#/components/Image.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
@@ -28,7 +28,7 @@ export function ActivityHeader({
             <Image
                 src={data.cover_url || data.banner_url}
                 alt={data.title}
-                className={classNames('w-full object-cover')}
+                className={cn('w-full object-cover')}
                 width={343}
                 height={140}
             />

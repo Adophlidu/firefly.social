@@ -3,7 +3,7 @@
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -52,7 +52,7 @@ export const TodoToolResult = memo(function TodoToolResult({ items }: TodoToolRe
                             {statusIcon(item.status)}
                         </span>
                         <span
-                            className={classNames(
+                            className={cn(
                                 'text-second min-w-0 whitespace-pre-wrap break-words text-xs leading-5',
                                 done ? 'line-through' : undefined,
                             )}

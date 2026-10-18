@@ -1,5 +1,5 @@
 import { METRICS_PASSWORD_LENGTH, SESSION_PASSWORD_INPUT_ID } from '@dimensiondev/constants/static';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 
 interface PasswordInputPanelProps {
@@ -100,7 +100,7 @@ export const PasswordInputPanel = memo<PasswordInputPanelProps>(function Passwor
                         inputRef.current.focus();
                         inputRef.current.setSelectionRange(password.length, password.length);
                     }}
-                    className={classNames(
+                    className={cn(
                         'size-11 rounded-2xl border border-lightLineSecond bg-input text-center text-base font-medium !leading-[44px] text-main dark:bg-lightBg',
                     )}
                 >

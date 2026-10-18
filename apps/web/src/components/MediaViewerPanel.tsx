@@ -5,7 +5,7 @@ import { MaximizeIcon } from '@dimensiondev/icons/MaximizeIcon';
 import { MinimizeIcon } from '@dimensiondev/icons/MinimizeIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ResizableDivider } from '@dimensiondev/ui/ResizableDivider';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -94,7 +94,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
         <div
             ref={panelRef}
             data-media-viewer
-            className={classNames(
+            className={cn(
                 'flex shrink-0 overflow-hidden bg-primaryBottom transition-[width] duration-300 ease-in-out data-[resizing]:duration-0',
                 isFullscreen ? 'fixed inset-0 z-modal h-dvh w-full border-0 duration-0' : 'h-full',
                 isFullscreen

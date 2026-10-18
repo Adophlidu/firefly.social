@@ -26,7 +26,7 @@ export function DownloadMobileAppContent() {
             </div>
             <div className="mt-6 flex justify-center gap-6">
                 <SquareButton
-                    className="flex !h-8 !w-[110px] items-center gap-[3px]"
+                    className="flex h-8 !w-[110px] items-center gap-[3px]"
                     onClick={() => {
                         openWindow('https://apps.apple.com/us/app/firefly-web3-nft-explorer/id1640183078');
                     }}
@@ -37,7 +37,7 @@ export function DownloadMobileAppContent() {
                     </span>
                 </SquareButton>
                 <SquareButton
-                    className="flex !h-8 !w-[110px] items-center gap-[3px]"
+                    className="flex h-8 !w-[110px] items-center gap-[3px]"
                     onClick={() => {
                         openWindow('https://play.google.com/store/apps/details?id=io.dimension.firefly');
                     }}

@@ -3,7 +3,7 @@
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
@@ -106,7 +106,7 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
                                     <Link
                                         prefetch={false}
                                         href={getProfileUrl(profile, FollowCategory.Followers)}
-                                        className={classNames('gap-1 text-medium leading-[22px] hover:underline', {
+                                        className={cn('gap-1 text-medium leading-[22px] hover:underline', {
                                             'pointer-events-none':
                                                 source !== Source.Farcaster && source !== Source.Lens,
                                         })}

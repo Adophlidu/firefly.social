@@ -2086,9 +2086,9 @@ importers:
       bs58:
         specifier: ^6.0.0
         version: 6.0.0
-      clsx:
-        specifier: ^2.1.1
-        version: 2.1.1
+      cn:
+        specifier: ^0.4.0
+        version: 0.4.0
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
@@ -2098,9 +2098,6 @@ importers:
       react:
         specifier: 19.2.8
         version: 19.2.8
-      tailwind-merge:
-        specifier: ^3.5.0
-        version: 3.6.0
     devDependencies:
       '@types/lodash-es':
         specifier: ^4.17.12
@@ -10086,6 +10083,11 @@ packages:
   code-block-writer@13.0.3:
     resolution: {integrity: sha512-Oofo0pq3IKnsFtuHqSF7TqBfr71aeyZDVJ0HpmqB7FBM2qEigL0iPONSCZSO9pE9dZTAxANe5XHG9Uy0YMv8cg==}
 
+  cn@0.4.0:
+    resolution: {integrity: sha512-qOAeUhPwPzBxx6jaeQdo646XIKliKHc2j1ZF7Ngb1o0pJZKH5gq8FkA0aVdUdPFUDXNXyUCXpCtoJISo6dhizg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   collapse-white-space@2.1.0:
     resolution: {integrity: sha512-loKTxY1zCOuG4j9f6EPnuyyYkf58RnhhWTvRoZEokgB+WbdXehfjFviyOVYkqzEWz1Q5kRiZdBYS5SwxbQYwzw==}
 
@@ -14073,9 +14075,6 @@ packages:
   table@6.9.0:
     resolution: {integrity: sha512-9kY+CygyYM6j02t5YFHbNz2FN5QmYGv9zAjVp4lCDjlCw7amdckXlEt/bjMhUIfj4ThGRE4gCUH5+yGnNuPo5A==}
     engines: {node: '>=10.0.0'}
-
-  tailwind-merge@3.6.0:
-    resolution: {integrity: sha512-uxL7qAVQriqRQPAyK3pj66VqskWqoZ37PW94jwOTwNfq/z9oyu1V+eqrZqtR2+fCiXdYOZe/Modt8GtvqNzu+w==}
 
   tailwindcss-animate@1.0.7:
     resolution: {integrity: sha512-bl6mpH3T7I3UFxuvDEXLxy/VuFxBk5bbzplh7tXI68mwMokNYd1t9qPBHlnyTwfa4JGC4zP516I1hYYtQ/vspA==}
@@ -24839,6 +24838,8 @@ snapshots:
 
   code-block-writer@13.0.3: {}
 
+  cn@0.4.0: {}
+
   collapse-white-space@2.1.0: {}
 
   color-convert@2.0.1:
@@ -29686,8 +29687,6 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  tailwind-merge@3.6.0: {}
-
   tailwindcss-animate@1.0.7(tailwindcss@3.4.19(yaml@2.9.0)):
     dependencies:
       tailwindcss: 3.4.19(yaml@2.9.0)
@@ -30999,7 +30998,7 @@ time:
   bs58@6.0.0: '2024-06-24T10:53:43.455Z'
   buffer@6.0.3: '2020-11-23T02:51:27.107Z'
   canvas-confetti@1.9.4: '2025-10-25T05:15:41.929Z'
-  clsx@2.1.1: '2024-04-23T05:26:04.645Z'
+  cn@0.4.0: '2026-09-22T10:43:46.016Z'
   core-js-compat@3.49.0: '2026-03-16T21:13:10.304Z'
   core-js@3.49.0: '2026-03-16T21:13:03.395Z'
   d3-scale@4.0.2: '2021-09-24T17:43:03.930Z'
@@ -31083,7 +31082,6 @@ time:
   shiki@4.4.3: '2026-08-10T04:57:41.135Z'
   svgo-loader@4.0.0: '2023-01-21T06:39:04.523Z'
   swiper@12.2.0: '2026-05-27T16:56:51.208Z'
-  tailwind-merge@3.6.0: '2026-05-10T12:56:43.142Z'
   tailwindcss-animate@1.0.7: '2023-08-28T20:19:26.353Z'
   tailwindcss-safe-area@0.6.0: '2024-08-25T17:31:22.552Z'
   tailwindcss@3.4.19: '2025-12-10T18:40:42.410Z'

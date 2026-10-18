@@ -3,7 +3,7 @@ import { FireflyPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import type { Profile } from '@dimensiondev/types/firefly';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import type { LexicalEditor } from 'lexical';
 import { compact, first } from 'lodash-es';
@@ -83,7 +83,7 @@ export function MentionsMenu({ editor, text, isDarkMode, onEdit, ...props }: Men
                                 return platform === FireflyPlatform.Wallet ? null : (
                                     <span
                                         title={`@${handle}`}
-                                        className={classNames('inline-flex items-center', {
+                                        className={cn('inline-flex items-center', {
                                             '-ml-1': index > 0 && profiles.length > 1,
                                         })}
                                         key={index}

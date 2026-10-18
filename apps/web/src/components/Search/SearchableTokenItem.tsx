@@ -2,7 +2,7 @@
 
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -82,7 +82,7 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
 
     return (
         <Link
-            className={classNames('flex items-center gap-3 p-3 hover:bg-bg', className)}
+            className={cn('flex items-center gap-3 p-3 hover:bg-bg', className)}
             href={tokenPageUrl}
             onClick={onClick}
         >
@@ -111,10 +111,7 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
                     {token.address && !isCex ? (
                         <>
                             {showSymbol ? <span className="shrink-0 text-third">｜</span> : null}
-                            <span
-                                className={classNames('truncate text-third', bedStead.className)}
-                                title={token.address}
-                            >
+                            <span className={cn('truncate text-third', bedStead.className)} title={token.address}>
                                 {formatTokenAddress(token.address)}
                             </span>
                         </>
@@ -156,7 +153,7 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
                     hasPriceChange ? (
                         <data
                             value={priceChange}
-                            className={classNames('font-inter text-sm font-medium leading-5', {
+                            className={cn('font-inter text-sm font-medium leading-5', {
                                 'text-success': priceChange >= 0,
                                 'text-danger': priceChange < 0,
                             })}

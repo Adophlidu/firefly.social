@@ -1,7 +1,7 @@
 'use client';
 
 import { CornerDownRightIcon } from '@dimensiondev/icons/CornerDownRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 export interface FollowupSuggestionsProps {
@@ -22,7 +22,7 @@ export const FollowupSuggestions = memo(function FollowupSuggestions({
     if (suggestions.length === 0) return null;
 
     return (
-        <ul className={classNames('flex flex-col gap-1', className)}>
+        <ul className={cn('flex flex-col gap-1', className)}>
             {suggestions.map((suggestion) => (
                 <li key={suggestion}>
                     <button

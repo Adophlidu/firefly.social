@@ -1,7 +1,7 @@
 'use client';
 
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import TippyComponent, { type TippyProps } from '@tippyjs/react';
 import { cloneElement, type ForwardRefExoticComponent, memo, type ReactElement, type ReactNode } from 'react';
 
@@ -31,7 +31,7 @@ export const TextOverflowTooltip = memo(function TextOverflowTooltip({
     return (
         <Tippy
             content={rest.content}
-            className={classNames(
+            className={cn(
                 'hidden !rounded-lg !text-xs !leading-6 tracking-wide',
                 overflow ? 'sm:block' : 'hidden',
                 className,

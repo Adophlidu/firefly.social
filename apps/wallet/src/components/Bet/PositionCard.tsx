@@ -1,6 +1,6 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -149,7 +149,7 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
                         <div className="flex items-center gap-1">
                             <Skeleton className="h-5 w-10" isLoading={outcomeIndex === null}>
                                 <span
-                                    className={classNames(
+                                    className={cn(
                                         'rounded-[10px] px-2 py-0.5 text-xs font-medium leading-4',
                                         outcomeIndex === 0
                                             ? 'bg-ui-v2-text-success/10 text-ui-v2-text-success'
@@ -187,7 +187,7 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
                     </div>
                     <div className="flex min-w-0 flex-1 flex-col items-end">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'truncate font-semibold',
                                 position.pnl >= 0 ? 'text-ui-v2-text-success' : 'text-ui-v2-text-danger',
                             )}

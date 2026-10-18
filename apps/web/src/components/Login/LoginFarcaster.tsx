@@ -10,7 +10,7 @@ import { useMount } from '@dimensiondev/hooks/useMount';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { AbortError, ForbiddenError, NotAllowedError, TimeoutError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -405,7 +405,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                 ) : null}
                             </div>
                             <div
-                                className={classNames('relative flex items-center justify-center', {
+                                className={cn('relative flex items-center justify-center', {
                                     'cursor-pointer': !scanned,
                                 })}
                                 onClick={() => {

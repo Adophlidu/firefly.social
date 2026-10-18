@@ -2,7 +2,7 @@
 
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 
 export interface RemoveButtonProps extends Omit<IconButtonProps, 'tooltip' | 'children' | 'aria-label'> {
@@ -18,7 +18,7 @@ export function RemoveButton({ size = 24, className, ...props }: RemoveButtonPro
             size={size}
             tooltip={<Trans>Remove</Trans>}
             aria-label={t`Remove`}
-            className={classNames(
+            className={cn(
                 'inline-flex items-center justify-center !rounded-full bg-gray-500 hover:!bg-gray-500 md:group-hover:inline-flex',
                 className,
             )}

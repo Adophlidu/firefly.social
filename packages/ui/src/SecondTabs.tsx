@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ComponentType, ReactNode } from 'react';
 
 export interface SecondTabsLinkProps {
@@ -28,7 +28,7 @@ export function SecondTabs<T extends keyof any>({ items, current, LinkComponent 
                             <LinkComponent
                                 replace
                                 href={tab.link}
-                                className={classNames(
+                                className={cn(
                                     current === tab.value ? 'border-highlight text-highlight border-b-4' : 'text-third',
                                     'hover:text-highlight h-[45px] whitespace-nowrap px-4 text-center text-base font-bold leading-[45px] hover:cursor-pointer',
                                 )}

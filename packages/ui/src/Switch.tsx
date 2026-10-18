@@ -1,5 +1,5 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Switch as HeadlessSwitch, type SwitchProps as HeadlessSwitchProps } from '@headlessui/react';
 import { memo } from 'react';
 
@@ -11,7 +11,7 @@ export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
      * `'default'` keeps the built-in palette; `'none'` emits no background class at all,
      * leaving the whole track colour to `className`.
      *
-     * A separate prop is needed because `classNames()` only concatenates: a caller's
+     * A separate prop is needed because `cn()` only concatenates: a caller's
      * `bg-*` and the built-in `bg-second` would both apply, and which one wins would
      * depend on Tailwind's output order rather than on the call site. Defaults to
      * `'default'`, which renders as before.
@@ -32,7 +32,7 @@ export const Switch = memo<SwitchProps>(function Switch({
     return (
         <HeadlessSwitch
             {...rest}
-            className={classNames(
+            className={cn(
                 'group inline-flex shrink-0 items-center rounded-full transition',
                 tone === 'default'
                     ? 'bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight'
@@ -46,7 +46,7 @@ export const Switch = memo<SwitchProps>(function Switch({
             )}
         >
             <span
-                className={classNames(
+                className={cn(
                     'flex items-center justify-center rounded-full bg-white transition',
                     {
                         'size-[14px] translate-x-[2px] group-data-[checked]:translate-x-[16px]': size === 'small',

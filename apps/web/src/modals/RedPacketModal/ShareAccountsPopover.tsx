@@ -1,5 +1,5 @@
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
@@ -30,7 +30,7 @@ function ShareAccountsPopoverItem({
 
     return (
         <ClickableArea
-            className={classNames('shrink-0', {
+            className={cn('shrink-0', {
                 'cursor-pointer': !disabled,
                 'opacity-40': disabled,
             })}
@@ -61,7 +61,7 @@ export function ShareAccountsPopover({ accounts, children, onSelect, className, 
             {({ close }) => (
                 <>
                     <PopoverButton
-                        className={classNames(
+                        className={cn(
                             'flex cursor-pointer gap-1 text-main focus:outline-none disabled:cursor-default',
                             className,
                         )}

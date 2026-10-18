@@ -1,7 +1,7 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import TippyComponent, { type TippyProps } from '@tippyjs/react';
 import {
@@ -105,7 +105,7 @@ export const MarkdownLink = memo(function MarkdownLink({
     const anchor = (
         <a
             {...props}
-            className={classNames(preview?.cite ? css.cite : preview?.chip ? css.chip : css.link, className)}
+            className={cn(preview?.cite ? css.cite : preview?.chip ? css.chip : css.link, className)}
             href={href}
             onClick={handleClick}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}

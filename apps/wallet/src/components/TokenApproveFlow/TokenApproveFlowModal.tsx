@@ -2,7 +2,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { Switch } from '@dimensiondev/ui/Switch';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { getChainName } from '@dimensiondev/web3/chains/getChainName';
@@ -382,7 +382,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                                 placeholder="0"
                                                 inputMode="decimal"
                                                 autoComplete="off"
-                                                className={classNames(
+                                                className={cn(
                                                     inputFieldClassName,
                                                     'placeholder:text-second/60 min-w-0 flex-1 border-none bg-transparent text-right text-[20px] font-semibold leading-6 text-main caret-highlight outline-none focus:border-none focus:outline-none',
                                                 )}

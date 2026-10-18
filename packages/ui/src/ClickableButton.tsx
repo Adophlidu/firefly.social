@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type ButtonHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 
 export interface ClickableButtonProps extends DetailedHTMLProps<
@@ -33,7 +33,7 @@ export const ClickableButton = memo(function ClickableButton({
             role="button"
             {...props}
             disabled={props.disabled || loading}
-            className={classNames(
+            className={cn(
                 {
                     'outline-none': !enableOutline,
                     'disabled:cursor-not-allowed disabled:opacity-50': !!props.disabled || loading,

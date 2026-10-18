@@ -1,7 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -32,7 +32,7 @@ export const SportBetItem = memo(function SportBetItem({
 
     return (
         <Link
-            className={classNames(
+            className={cn(
                 'flex flex-col gap-3 rounded-2xl border border-line bg-primaryBottom p-4 hover:bg-bg',
                 className,
             )}

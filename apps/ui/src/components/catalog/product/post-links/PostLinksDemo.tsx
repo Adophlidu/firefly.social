@@ -14,7 +14,7 @@ import {
 } from '@dimensiondev/ui/post-links/SpaceCard';
 import { TokenEmbedCard, type TokenEmbedCardLinkProps } from '@dimensiondev/ui/post-links/TokenEmbedCard';
 import type { PureLinkLinkProps } from '@dimensiondev/ui/PureLink';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { memo, type ReactNode, useState } from 'react';
 
@@ -141,7 +141,7 @@ export const MiniAppCardDemo = memo(function MiniAppCardDemo() {
                     type="button"
                     onClick={() => setHidden((value) => !value)}
                     aria-pressed={hidden}
-                    className={classNames(
+                    className={cn(
                         'rounded-full px-2.5 py-1 font-medium transition-colors',
                         hidden ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                     )}
@@ -152,7 +152,7 @@ export const MiniAppCardDemo = memo(function MiniAppCardDemo() {
                     type="button"
                     onClick={() => setLoading((value) => !value)}
                     aria-pressed={loading}
-                    className={classNames(
+                    className={cn(
                         'rounded-full px-2.5 py-1 font-medium transition-colors',
                         loading ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                     )}
@@ -191,7 +191,7 @@ export const FrameCardDemo = memo(function FrameCardDemo() {
                 type="button"
                 onClick={() => setReadonly((value) => !value)}
                 aria-pressed={readonly}
-                className={classNames(
+                className={cn(
                     'mb-3 rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
                     readonly ? 'bg-main text-bg' : 'border border-secondaryLine text-second',
                 )}

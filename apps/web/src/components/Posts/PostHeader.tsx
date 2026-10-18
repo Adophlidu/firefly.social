@@ -4,7 +4,7 @@ import { VerifiedIcon } from '@dimensiondev/icons/VerifiedIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { Time } from '@dimensiondev/ui/Time';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { MoreAction } from '#/components/Actions/More.js';
@@ -71,7 +71,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
         <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
             <Link
                 href={profileLink}
-                className={classNames('shrink-0 truncate text-medium leading-5 text-secondary', className)}
+                className={cn('shrink-0 truncate text-medium leading-5 text-secondary', className)}
                 onClick={stopPropagation}
             >
                 @{author.handle}
@@ -80,7 +80,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     );
 
     return (
-        <header className={classNames('flex gap-3', isQuote ? 'items-center' : 'items-start')}>
+        <header className={cn('flex gap-3', isQuote ? 'items-center' : 'items-start')}>
             <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
                 <Link
                     href={profileLink}
@@ -91,7 +91,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                     }}
                 >
                     <Avatar
-                        className={classNames({
+                        className={cn({
                             'size-10': !isQuote,
                             'size-6': isQuote,
                         })}
@@ -103,7 +103,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
             </ProfileTippy>
 
             <address
-                className={classNames('min-w-0 not-italic', {
+                className={cn('min-w-0 not-italic', {
                     'w-[calc(100%-40px-20px-24px)]': !isQuote,
                     'w-[calc(100%-24px-24px)]': isQuote,
                 })}

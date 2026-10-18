@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ComponentType, HTMLProps, JSX, ReactNode } from 'react';
 
 export interface SourceNavLinkProps {
@@ -28,13 +28,13 @@ export function SourceNav<T>({
 }: SourceNavProps<T>) {
     if (!sources) return null;
     return (
-        <nav className={classNames('flex space-x-2 px-1.5 pb-1.5 pt-3', className)} aria-label="Tabs" {...rest}>
+        <nav className={cn('flex space-x-2 px-1.5 pb-1.5 pt-3', className)} aria-label="Tabs" {...rest}>
             {sources.map((x, index) => (
                 <LinkComponent
                     key={index}
                     href={urlResolver(x)}
                     replace
-                    className={classNames(
+                    className={cn(
                         'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
                         source === x ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
                     )}

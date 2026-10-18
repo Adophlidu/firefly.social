@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
@@ -52,7 +52,7 @@ function TypeFilter<T extends string = string>({
     const showIconColumn = options.some((o) => o.icon);
 
     return (
-        <div className={classNames('flex flex-col gap-4', className)} {...props}>
+        <div className={cn('flex flex-col gap-4', className)} {...props}>
             <div className="text-second text-sm font-normal">{title ?? <Trans>Type filter</Trans>}</div>
             <div className="flex flex-col gap-2">
                 {options.map((option) => {
@@ -65,7 +65,7 @@ function TypeFilter<T extends string = string>({
                     return (
                         <div
                             key={option.value}
-                            className={classNames(
+                            className={cn(
                                 'flex min-h-[22px] items-center gap-2',
                                 option.signInAction ? 'cursor-default' : 'cursor-pointer',
                             )}
@@ -89,7 +89,7 @@ function TypeFilter<T extends string = string>({
                         >
                             {showIconColumn ? (
                                 <span
-                                    className={classNames(
+                                    className={cn(
                                         'flex size-5 shrink-0 items-center justify-center [&_svg]:size-5',
                                         option.icon ? (inactive ? 'text-second' : 'text-main') : 'text-transparent',
                                     )}
@@ -97,7 +97,7 @@ function TypeFilter<T extends string = string>({
                                     {option.icon}
                                 </span>
                             ) : null}
-                            <div className={classNames('min-w-0 flex-1', labelClass)}>{option.label}</div>
+                            <div className={cn('min-w-0 flex-1', labelClass)}>{option.label}</div>
                             {option.signInAction ? (
                                 <button
                                     type="button"

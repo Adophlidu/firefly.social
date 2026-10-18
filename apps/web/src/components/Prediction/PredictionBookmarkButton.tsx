@@ -4,7 +4,7 @@ import { FireflyPlatform } from '@dimensiondev/enums';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -75,7 +75,7 @@ export const PredictionBookmarkButton = memo<Props>(function PredictionBookmarkB
         >
             <ClickableButton
                 disabled={disabled || isLoading}
-                className={classNames(
+                className={cn(
                     'inline-flex size-7 items-center justify-center rounded-full text-second hover:text-main',
                     className,
                 )}

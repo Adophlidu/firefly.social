@@ -10,7 +10,7 @@ import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useEffect, useRef, useState } from 'react';
 
 const MODEL_OPTIONS = [
@@ -166,7 +166,7 @@ const PreviewChatInput = memo(function PreviewChatInput({
             <div className="flex flex-wrap gap-1.5">
                 <button
                     type="button"
-                    className={classNames('rounded-full border px-2.5 py-1 text-xs font-medium', {
+                    className={cn('rounded-full border px-2.5 py-1 text-xs font-medium', {
                         'border-main bg-lightBg text-main': isBusy,
                         'border-secondaryLine text-second hover:bg-lightBg': !isBusy,
                     })}

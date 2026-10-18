@@ -6,7 +6,7 @@ import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo, useState } from 'react';
@@ -206,10 +206,7 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
                         <ChevronDownIcon
                             width={14}
                             height={14}
-                            className={classNames(
-                                'shrink-0 transition-transform',
-                                showFinishedClosed ? 'rotate-180' : '',
-                            )}
+                            className={cn('shrink-0 transition-transform', showFinishedClosed ? 'rotate-180' : '')}
                         />
                     </button>
                     {showFinishedClosed ? (

@@ -1,5 +1,5 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useAtom } from 'jotai';
@@ -54,7 +54,7 @@ export const PortfolioCard = memo(function PortfolioCard({
     const { ref, scale } = useShrinkToFit<HTMLDivElement>();
 
     return (
-        <section className={classNames('mx-4 mt-2 rounded-2xl bg-ui-v2-surface-base p-3', className)}>
+        <section className={cn('mx-4 mt-2 rounded-2xl bg-ui-v2-surface-base p-3', className)}>
             <div className="flex w-full items-center justify-between gap-2">
                 <div className="text-sm font-medium leading-5 text-second">{label ?? <Trans>Portfolio</Trans>}</div>
                 {labelExtra}

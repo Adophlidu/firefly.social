@@ -1,7 +1,7 @@
 'use client';
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
@@ -21,7 +21,7 @@ export const FollowersLink = memo<FollowersLinkProps>(function FollowersLink({ p
         <Link
             href={getProfileUrl(profile, FollowCategory.Followers)}
             prefetch={false}
-            className={classNames(
+            className={cn(
                 'gap-1 hover:underline',
                 {
                     'pointer-events-none': profile.source !== Source.Farcaster && profile.source !== Source.Lens,

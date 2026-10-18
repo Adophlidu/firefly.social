@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -59,7 +59,7 @@ export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({
 
     return (
         <Link
-            className={classNames(
+            className={cn(
                 'flex flex-col gap-3 rounded-2xl border border-line bg-primaryBottom p-4 hover:bg-bg',
                 className,
             )}
@@ -137,33 +137,27 @@ const SingleMarketBody = memo<{ body: PredictionCryptoCellSingleBody }>(function
         <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
                 <div className="flex flex-1 items-center gap-1">
-                    <span
-                        className={classNames('max-w-[64px] truncate text-sm font-bold leading-5', PRICE_GREEN_CLASS)}
-                    >
+                    <span className={cn('max-w-[64px] truncate text-sm font-bold leading-5', PRICE_GREEN_CLASS)}>
                         {o0.label}
                     </span>
-                    <span className={classNames('text-sm font-semibold leading-5', PRICE_GREEN_CLASS)}>
-                        {o0.priceCents}
-                    </span>
+                    <span className={cn('text-sm font-semibold leading-5', PRICE_GREEN_CLASS)}>{o0.priceCents}</span>
                 </div>
                 <div className="flex flex-1 items-center justify-end gap-1">
-                    <span className={classNames('max-w-[64px] truncate text-sm font-bold leading-5', PRICE_RED_CLASS)}>
+                    <span className={cn('max-w-[64px] truncate text-sm font-bold leading-5', PRICE_RED_CLASS)}>
                         {o1.label}
                     </span>
-                    <span className={classNames('text-sm font-semibold leading-5', PRICE_RED_CLASS)}>
-                        {o1.priceCents}
-                    </span>
+                    <span className={cn('text-sm font-semibold leading-5', PRICE_RED_CLASS)}>{o1.priceCents}</span>
                 </div>
             </div>
 
             <div className="flex h-1 overflow-hidden">
-                <div className={classNames('h-full', BAR_GREEN_CLASS)} style={{ width: `${o0.percent}%` }} />
-                <div className={classNames('h-full', BAR_RED_CLASS)} style={{ width: `${o1.percent}%` }} />
+                <div className={cn('h-full', BAR_GREEN_CLASS)} style={{ width: `${o0.percent}%` }} />
+                <div className={cn('h-full', BAR_RED_CLASS)} style={{ width: `${o1.percent}%` }} />
             </div>
 
             <div className="flex min-w-0 gap-2">
                 <CryptoOutcomeButton
-                    className={classNames(
+                    className={cn(
                         'flex h-9 min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg px-4 text-sm font-bold',
                         BUTTON_COLORS.success.bg,
                         BUTTON_COLORS.success.text,
@@ -174,7 +168,7 @@ const SingleMarketBody = memo<{ body: PredictionCryptoCellSingleBody }>(function
                     <span className="block truncate">{o0.label}</span>
                 </CryptoOutcomeButton>
                 <CryptoOutcomeButton
-                    className={classNames(
+                    className={cn(
                         'flex h-9 min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg px-4 text-sm font-bold',
                         BUTTON_COLORS.danger.bg,
                         BUTTON_COLORS.danger.text,
@@ -212,7 +206,7 @@ const MultiMarketBody = memo<{ body: PredictionCryptoCellMultiBody }>(function M
                     </div>
                     <div className="flex shrink-0 gap-2">
                         <CryptoOutcomeButton
-                            className={classNames(
+                            className={cn(
                                 'flex h-[30px] min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-lg px-3 text-sm font-bold sm:w-[100px] md:w-[120px]',
                                 BUTTON_COLORS.success.bg,
                                 BUTTON_COLORS.success.text,
@@ -223,7 +217,7 @@ const MultiMarketBody = memo<{ body: PredictionCryptoCellMultiBody }>(function M
                             <span className="block truncate">{row.outcomes[0]}</span>
                         </CryptoOutcomeButton>
                         <CryptoOutcomeButton
-                            className={classNames(
+                            className={cn(
                                 'flex h-[30px] min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-lg px-3 text-sm font-bold sm:w-[100px] md:w-[120px]',
                                 BUTTON_COLORS.danger.bg,
                                 BUTTON_COLORS.danger.text,

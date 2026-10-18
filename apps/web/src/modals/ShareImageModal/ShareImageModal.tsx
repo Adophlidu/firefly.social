@@ -2,7 +2,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover } from '@dimensiondev/ui/Popover';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type Ref, useState } from 'react';
 
 import { dynamic } from '#/esm/dynamic.js';
@@ -60,7 +60,7 @@ export function ShareImageModal({ ref }: Props) {
         return (
             <Modal open={open} onClose={onClose}>
                 <div
-                    className={classNames(
+                    className={cn(
                         'relative max-w-[90vw] rounded-2xl bg-primaryBottom shadow-popover transition-all',
                         isPortraitRatio(props.aspectRatio) ? 'w-[300px]' : 'w-[480px]',
                     )}

@@ -9,7 +9,7 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type HTMLProps, useState } from 'react';
@@ -64,7 +64,7 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
     };
 
     const ListBox = (
-        <div className={classNames('no-scrollbar overflow-auto', className)} {...rest}>
+        <div className={cn('no-scrollbar overflow-auto', className)} {...rest}>
             {isLoading ? (
                 <div className="m-auto flex h-[100px] items-center justify-center text-center text-sm text-main">
                     <LoadingIcon />
@@ -90,7 +90,7 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
                     return channel.unavailable || !channelName ? null : (
                         <Fragment key={channel.id}>
                             <div
-                                className={classNames(
+                                className={cn(
                                     'flex h-12 items-center justify-between px-3 transition duration-150 ease-in',
                                     isDisabledLensClub
                                         ? 'cursor-not-allowed opacity-60'
@@ -131,7 +131,7 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
                                         style={{ width: 'calc(100% - 34px)' }}
                                     >
                                         <span
-                                            className={classNames(
+                                            className={cn(
                                                 'max-w-[70%] truncate font-bold',
                                                 isSelected ? 'text-main' : '',
                                             )}

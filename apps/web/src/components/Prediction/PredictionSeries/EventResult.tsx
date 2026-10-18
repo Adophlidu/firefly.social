@@ -1,5 +1,5 @@
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { first } from 'lodash-es';
 
 import type { BetsEventDataForUI } from '#/types/prediction.js';
@@ -20,13 +20,13 @@ export function EventResult({ event, className }: EventResultProps) {
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'flex size-[15px] items-center justify-center rounded-full text-white',
                 isUp ? 'bg-success' : 'bg-danger',
                 className,
             )}
         >
-            <CaretDownIcon width={15} height={15} className={classNames(isUp ? 'rotate-180' : '')} />
+            <CaretDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
         </div>
     );
 }

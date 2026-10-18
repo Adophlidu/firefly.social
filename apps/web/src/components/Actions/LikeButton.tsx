@@ -1,6 +1,6 @@
 import { ExtraLikeType, Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo } from 'react';
 
@@ -44,7 +44,7 @@ export const LikeButton = memo<LikeButtonProps>(function LikeButton({
 
     return (
         <ClickableArea
-            className={classNames('flex w-min cursor-pointer items-center hover:text-danger', {
+            className={cn('flex w-min cursor-pointer items-center hover:text-danger', {
                 'opacity-50': isDisabled,
             })}
             disabled={isDisabled}
@@ -53,7 +53,7 @@ export const LikeButton = memo<LikeButtonProps>(function LikeButton({
                 isLiked={isLiked}
                 disabled={isDisabled}
                 likeCount={likeCount}
-                className={classNames(
+                className={cn(
                     'inline-flex h-7 items-center justify-center rounded-full transition-colors',
                     likeCount ? 'gap-1 px-1.5' : undefined,
                 )}

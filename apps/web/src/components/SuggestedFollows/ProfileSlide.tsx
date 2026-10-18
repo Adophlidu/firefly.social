@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -26,7 +26,7 @@ export const ProfileSlide = memo<ProfileSlideProps>(function ProfileSlide({ prof
         <div className="relative cursor-pointer">
             <div className="h-[184px] w-[164px] rounded-2xl bg-lightBottom px-3 py-6 shadow-primary backdrop-blur dark:bg-primaryBottom">
                 <div
-                    className={classNames('size-[56px] rounded-full border-2 p-0.5', {
+                    className={cn('size-[56px] rounded-full border-2 p-0.5', {
                         'border-farcasterPrimary': profile.source === Source.Farcaster,
                         'border-lensPrimary': profile.source === Source.Lens,
                     })}
@@ -50,7 +50,7 @@ export const ProfileSlide = memo<ProfileSlideProps>(function ProfileSlide({ prof
                 )}
                 {/* Inside the slide's link-overlay — keep the bio non-interactive. */}
                 <BioMarkup
-                    className={classNames('text-xs text-lightMain', hideFollowers ? 'line-clamp-4' : 'line-clamp-2')}
+                    className={cn('text-xs text-lightMain', hideFollowers ? 'line-clamp-4' : 'line-clamp-2')}
                     source={profile.source}
                     profile={profile}
                     plainLinks

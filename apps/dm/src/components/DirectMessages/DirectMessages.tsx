@@ -5,7 +5,7 @@ import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import type { ChatChannel, ChatMessage, UserMetadata } from '@dimensiondev/orb-chat';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -389,7 +389,7 @@ export const DirectMessages = memo(function DirectMessages() {
                         id="dm-conversation-list"
                         inert={isDesktop ? isConversationListCollapsed : false}
                         aria-hidden={isDesktop ? isConversationListCollapsed : false}
-                        className={classNames(
+                        className={cn(
                             'shrink-0 overflow-hidden transition-[width,opacity] duration-200 ease-out motion-reduce:transition-none',
                             isMobileThreadOpen ? 'hidden md:flex' : 'flex w-full',
                             {

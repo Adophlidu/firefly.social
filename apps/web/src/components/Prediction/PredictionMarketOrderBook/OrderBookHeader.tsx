@@ -6,7 +6,7 @@ import { ShuffleIcon } from '@dimensiondev/icons/ShuffleIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
@@ -68,11 +68,7 @@ export const OrderBookHeader = memo<OrderBookHeaderProps>(function OrderBookHead
             </div>
             <div className="flex shrink-0 items-center justify-between gap-1">
                 <IconButton disabled={loading} tooltip={<Trans>Refresh</Trans>} onClick={onRefresh}>
-                    <RefreshIcon
-                        width={18}
-                        height={18}
-                        className={classNames('text-second', loading ? 'animate-spin' : '')}
-                    />
+                    <RefreshIcon width={18} height={18} className={cn('text-second', loading ? 'animate-spin' : '')} />
                 </IconButton>
                 {showSpreadSetting ? (
                     <ClickableButton

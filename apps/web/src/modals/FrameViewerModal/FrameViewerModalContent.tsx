@@ -3,7 +3,7 @@ import { EIP6963_PROVIDER_DESCRIPTION } from '@dimensiondev/constants/static';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { useStateMachine } from '@dimensiondev/hooks/useStateMachine';
 import { type MiniAppEndpoint, useMiniAppEndpoint } from '@dimensiondev/miniapps/useMiniAppEndpoint';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { switchEthereumChain } from '@dimensiondev/web3/actions/switchEthereumChain';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
@@ -195,7 +195,7 @@ export default function FrameViewerModalContent({ open, props }: Props) {
         <>
             <RelayConfirmationPopover ref={RelayConfirmationPopoverRef.register} />
             <iframe
-                className={classNames('no-scrollbar size-full opacity-100', machine.is('blocking') ? 'hidden' : '')}
+                className={cn('no-scrollbar size-full opacity-100', machine.is('blocking') ? 'hidden' : '')}
                 ref={frameRef}
                 src={frame.button.action.url}
                 allow="clipboard-write 'src'"

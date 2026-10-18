@@ -1,5 +1,5 @@
 import { EventTime } from '@dimensiondev/ui/EventTime';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';
@@ -53,7 +53,7 @@ export const EventsPopover = memo<PropsWithChildren<EventsPopoverProps>>(functio
                                 {events.map((event) => {
                                     return (
                                         <Link
-                                            className={classNames(
+                                            className={cn(
                                                 'flex h-9 items-center px-3 text-xs font-medium hover:bg-lightBg',
                                                 event.slug === eventSlug ? 'pointer-events-none opacity-50' : '',
                                             )}

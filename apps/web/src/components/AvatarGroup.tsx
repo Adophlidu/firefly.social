@@ -2,7 +2,7 @@
 
 import type { FireflyProfile } from '@dimensiondev/types/firefly';
 import { Avatar, type AvatarProps } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import type { HTMLProps } from 'react';
 
@@ -38,7 +38,7 @@ export function AvatarGroup({ profiles, AvatarProps }: AvatarGroupProps) {
                     <ProfileTippy key={identity.id} identity={identity}>
                         {isFireflyProfile ? (
                             <span
-                                className={classNames('relative inline-flex items-center', {
+                                className={cn('relative inline-flex items-center', {
                                     '-ml-2.5': index > 0 && self.length > 1,
                                 })}
                             >
@@ -51,7 +51,7 @@ export function AvatarGroup({ profiles, AvatarProps }: AvatarGroupProps) {
                                         ? `/profile/${resolveSourceInUrl(identity.source)}/${identity.id}`
                                         : getProfileUrl(profile)
                                 }
-                                className={classNames('relative inline-flex items-center', {
+                                className={cn('relative inline-flex items-center', {
                                     '-ml-2.5': index > 0 && self.length > 1,
                                 })}
                                 style={{ zIndex: self.length - index }}

@@ -4,7 +4,7 @@ import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
@@ -72,7 +72,7 @@ export const WatchButton = memo(function WatchButton({
 
     return (
         <ClickableButton
-            className={classNames(
+            className={cn(
                 'flex h-8 items-center justify-center rounded-lg text-medium font-semibold transition-all',
                 variantClassName,
                 {

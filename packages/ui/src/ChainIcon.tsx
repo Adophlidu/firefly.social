@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { resolveDebankChain } from '@dimensiondev/web3/chains/resolveDebankChain';
 import type { HTMLProps } from 'react';
@@ -32,7 +32,7 @@ export function ChainIcon({ chainId, coingeckoChain, size = 22, className, allow
                 height: `${size}px`,
             }}
             alt={`Blockchain: ${chainId}`}
-            className={classNames(`rounded-full`, className)}
+            className={cn(`rounded-full`, className)}
         />
     );
 }

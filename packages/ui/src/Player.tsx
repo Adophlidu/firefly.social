@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { type IframeHTMLAttributes, memo, useMemo } from 'react';
 
@@ -88,7 +88,7 @@ export const Player = memo<PlayerProps>(function Player({ html, isSpotify = fals
 
     return (
         <div className="mt-4 w-full max-w-full text-sm">
-            <div className={classNames('oembed-player', { 'spotify-player': isSpotify })}>
+            <div className={cn('oembed-player', { 'spotify-player': isSpotify })}>
                 <iframe
                     src={iframe.src}
                     width="100%"

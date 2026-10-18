@@ -13,7 +13,7 @@ import {
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -381,11 +381,9 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
 
     return (
         <div className={styles.shell}>
-            <div
-                className={classNames(styles.page, 'min-h-screen w-full overflow-x-hidden bg-primaryBottom text-main')}
-            >
-                <header className={classNames(styles.pageHeader, 'flex items-center justify-between')}>
-                    <h1 className={classNames(styles.pageTitle, 'font-bold')}>
+            <div className={cn(styles.page, 'min-h-screen w-full overflow-x-hidden bg-primaryBottom text-main')}>
+                <header className={cn(styles.pageHeader, 'flex items-center justify-between')}>
+                    <h1 className={cn(styles.pageTitle, 'font-bold')}>
                         <Trans>Perpetuals</Trans>
                     </h1>
                     <AskChatButton
@@ -399,7 +397,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         onIntent={(intent) => void handleWalletIntent(intent)}
                     />
                 </header>
-                <div className={classNames(styles.marketBar, 'border-b border-line')}>
+                <div className={cn(styles.marketBar, 'border-b border-line')}>
                     <div className={styles.marketPrimary}>
                         <PerpsMarketSelector
                             markets={markets}
@@ -418,7 +416,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                                     />
                                 </span>
                                 <span
-                                    className={classNames(
+                                    className={cn(
                                         styles.mobileChange,
                                         change === undefined
                                             ? 'text-second'
@@ -436,7 +434,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         </div>
                     </div>
                     <div className={styles.metricRail}>
-                        <div className={classNames(styles.mobileDuplicateMetric, styles.markMetric)}>
+                        <div className={cn(styles.mobileDuplicateMetric, styles.markMetric)}>
                             <PerpsMetric
                                 label={<Trans>Mark</Trans>}
                                 value={
@@ -473,7 +471,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                                         numericValue={metricValues.changeNumeric}
                                     />
                                 }
-                                valueClassName={classNames(
+                                valueClassName={cn(
                                     'min-w-28',
                                     change === undefined ? 'text-main' : change >= 0 ? 'text-success' : 'text-fail',
                                 )}
@@ -551,14 +549,14 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     </button>
                 </div>
                 <div
-                    className={classNames(styles.workspace, {
+                    className={cn(styles.workspace, {
                         [styles.workspaceDetails]: workspaceTab === 'details',
                     })}
                 >
                     <div
                         id="perps-chart-panel"
                         role="tabpanel"
-                        className={classNames(styles.workspacePane, styles.chartPane, {
+                        className={cn(styles.workspacePane, styles.chartPane, {
                             [styles.workspacePaneActive]: workspaceTab === 'chart',
                         })}
                     >
@@ -574,7 +572,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     <div
                         id="perps-order-book-panel"
                         role="tabpanel"
-                        className={classNames(styles.workspacePane, styles.orderBookPane, {
+                        className={cn(styles.workspacePane, styles.orderBookPane, {
                             [styles.workspacePaneActive]: workspaceTab === 'order-book',
                         })}
                     >
@@ -590,11 +588,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <div
                             id="perps-details-panel"
                             role="tabpanel"
-                            className={classNames(
-                                styles.workspacePane,
-                                styles.marketDetailsPane,
-                                styles.workspacePaneActive,
-                            )}
+                            className={cn(styles.workspacePane, styles.marketDetailsPane, styles.workspacePaneActive)}
                         >
                             <PerpsMarketDetails
                                 mark={metricValues.mark}

@@ -2,7 +2,7 @@
 
 import '#/Tooltip.css';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import TippyComponent, { type TippyProps } from '@tippyjs/react';
 import { type ForwardRefExoticComponent, memo, type ReactElement, type ReactNode } from 'react';
@@ -61,7 +61,7 @@ export const Tooltip = memo<TooltipProps>(function Tooltip({
             content={<span>{content}</span>}
             trigger="mouseenter"
             {...props}
-            className={classNames(alwaysVisible ? undefined : DEFAULT_BOX_CLASS, props.className)}
+            className={cn(alwaysVisible ? undefined : DEFAULT_BOX_CLASS, props.className)}
         >
             {children}
         </Tippy>

@@ -1,6 +1,6 @@
 import FireflyCard from '@dimensiondev/assets/firefly-card.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { throttle } from 'lodash-es';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -59,7 +59,7 @@ export const GamePlayer = memo<GamePlayerProps>(function GamePlayer({ avatar, ni
                 </div>
             ) : null}
             <div
-                className={classNames(
+                className={cn(
                     'absolute inset-x-0 top-[54.2%] -translate-x-2 truncate px-6 text-center text-[29px] font-bold tracking-[0.07em] text-black md:text-[38px]',
                     bedStead.className,
                 )}

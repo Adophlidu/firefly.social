@@ -1,5 +1,5 @@
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
 
 // Not a <button>: it sits inside the card's own <button>, and HTML forbids
@@ -13,7 +13,7 @@ export function PositionShareEntrance({ className, onClick, ...rest }: PositionS
         <div
             role="button"
             tabIndex={0}
-            className={classNames(
+            className={cn(
                 'flex size-7 cursor-pointer items-center justify-center rounded-full hover:bg-link/[0.2]',
                 className,
             )}

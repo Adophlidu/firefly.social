@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItems, type MenuItemsProps } from '@headlessui/react';
 import type { MouseEvent } from 'react';
 
@@ -17,7 +17,7 @@ export function MenuGroup({ className, children, ref, onClick = stopEvent, ...re
     return (
         <MenuItems
             ref={ref}
-            className={classNames(
+            className={cn(
                 'z-menu border-line bg-primaryBottom text-main flex w-max flex-col gap-2 overflow-hidden whitespace-nowrap rounded-2xl border py-3 text-base outline-none',
                 typeof className === 'string' ? className : '',
             )}

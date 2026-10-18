@@ -5,7 +5,7 @@ import { TerminalIcon } from '@dimensiondev/icons/TerminalIcon';
 import { FileDiffStat } from '@dimensiondev/ui/CodeToolResult';
 import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
 import css from '@dimensiondev/ui/ToolResultPanel.module.css';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 function PanelLine({ gutter, children, className }: { gutter: string; children: ReactNode; className?: string }) {
@@ -50,10 +50,10 @@ export const ToolResultPanelOpenDemo = memo(function ToolResultPanelOpenDemo() {
             >
                 {(wrap) => (
                     <ToolResultPanelBody wrap={wrap}>
-                        <PanelLine gutter="+" className={classNames(css.line, css.lineAdd)}>
+                        <PanelLine gutter="+" className={cn(css.line, css.lineAdd)}>
                             first line
                         </PanelLine>
-                        <PanelLine gutter="+" className={classNames(css.line, css.lineAdd)}>
+                        <PanelLine gutter="+" className={cn(css.line, css.lineAdd)}>
                             second line
                         </PanelLine>
                     </ToolResultPanelBody>

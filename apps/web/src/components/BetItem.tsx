@@ -5,7 +5,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -247,7 +247,7 @@ export const BetItem = memo(function BetItem({
     return (
         <div className="relative">
             <Link
-                className={classNames(
+                className={cn(
                     'flex flex-col gap-3 rounded-2xl border border-line bg-primaryBottom p-4 hover:bg-bg',
                     className,
                 )}
@@ -320,7 +320,7 @@ export const BetItem = memo(function BetItem({
                                         {isMarketResolved && winningOutcome ? (
                                             <div className="flex w-full min-w-6 shrink-0 md:w-auto">
                                                 <span
-                                                    className={classNames(
+                                                    className={cn(
                                                         bedStead.className,
                                                         'text-sm font-semibold leading-5',
                                                         {
@@ -335,7 +335,7 @@ export const BetItem = memo(function BetItem({
                                         ) : platform !== PredictionPlatform.Opinion ? (
                                             <div className="flex w-full min-w-0 shrink-0 gap-2 md:w-auto">
                                                 <PredictionOutcomeButton
-                                                    className={classNames(
+                                                    className={cn(
                                                         'min-w-0 flex-1 overflow-hidden rounded-lg px-3 py-1.5 text-sm font-bold leading-6 sm:w-[100px] md:w-[120px]',
                                                         BUTTON_COLORS.success.bg,
                                                         BUTTON_COLORS.success.text,
@@ -347,7 +347,7 @@ export const BetItem = memo(function BetItem({
                                                 </PredictionOutcomeButton>
                                                 {secondOutcome ? (
                                                     <PredictionOutcomeButton
-                                                        className={classNames(
+                                                        className={cn(
                                                             'min-w-0 flex-1 overflow-hidden rounded-lg px-3 py-1.5 text-sm font-bold leading-6 sm:w-[100px] md:w-[120px]',
                                                             BUTTON_COLORS.danger.bg,
                                                             BUTTON_COLORS.danger.text,
@@ -375,7 +375,7 @@ export const BetItem = memo(function BetItem({
                         <>
                             {isResolved && resolvedOutcome ? (
                                 <div
-                                    className={classNames('flex items-center rounded-lg text-sm font-bold leading-6', {
+                                    className={cn('flex items-center rounded-lg text-sm font-bold leading-6', {
                                         'text-success': resolvedOutcome.isFirst,
                                         'text-danger': !resolvedOutcome.isFirst,
                                     })}
@@ -410,7 +410,7 @@ export const BetItem = memo(function BetItem({
                             {isResolved && resolvedOutcome ? (
                                 <div className="flex h-1 overflow-hidden">
                                     <div
-                                        className={classNames('size-full', {
+                                        className={cn('size-full', {
                                             'bg-success': resolvedOutcome.isFirst,
                                             'bg-danger': !resolvedOutcome.isFirst,
                                         })}
@@ -430,7 +430,7 @@ export const BetItem = memo(function BetItem({
                                     <div className="flex min-w-0 gap-2">
                                         {firstOutcome ? (
                                             <PredictionOutcomeButton
-                                                className={classNames(
+                                                className={cn(
                                                     'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
                                                     BUTTON_COLORS.success.bg,
                                                     BUTTON_COLORS.success.text,
@@ -445,7 +445,7 @@ export const BetItem = memo(function BetItem({
                                         ) : null}
                                         {secondOutcome ? (
                                             <PredictionOutcomeButton
-                                                className={classNames(
+                                                className={cn(
                                                     'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
                                                     BUTTON_COLORS.danger.bg,
                                                     BUTTON_COLORS.danger.text,
@@ -474,7 +474,7 @@ export const BetItem = memo(function BetItem({
                         {isNew ? (
                             <div className="flex justify-center rounded bg-[#ffedce] px-1.5 py-[2px]">
                                 <span
-                                    className={classNames(
+                                    className={cn(
                                         bedStead.className,
                                         'text-xs font-bold leading-[14px] text-[#d98c09]',
                                     )}

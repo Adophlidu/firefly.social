@@ -4,7 +4,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -34,7 +34,7 @@ export const Collect = memo<CollectProps>(function Collect({
 
     return (
         <ClickableArea
-            className={classNames('flex w-min items-center text-second hover:text-collected md:space-x-2', {
+            className={cn('flex w-min items-center text-second hover:text-collected md:space-x-2', {
                 'opacity-50': disabled,
             })}
         >
@@ -74,7 +74,7 @@ export const Collect = memo<CollectProps>(function Collect({
             </Tooltip>
             {!hiddenCount && count ? (
                 <span
-                    className={classNames('text-xs', {
+                    className={cn('text-xs', {
                         'font-medium': !collected,
                         'font-bold': !!collected,
                         'text-collected': !!collected,

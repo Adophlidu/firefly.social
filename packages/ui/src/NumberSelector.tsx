@@ -1,6 +1,6 @@
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, Transition } from '@headlessui/react';
 import { Fragment, useMemo, useRef } from 'react';
 
@@ -29,7 +29,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
     );
 
     return (
-        <Popover as="div" className={classNames('relative', className)}>
+        <Popover as="div" className={cn('relative', className)}>
             {({ open, close }) => {
                 if (open && panelRef.current) {
                     const selectedEl = panelRef.current.children[value - options[0]];
@@ -39,7 +39,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                     <>
                         <Popover.Button
                             disabled={disabled}
-                            className={classNames(
+                            className={cn(
                                 'bg-lightBg w-full rounded-md border border-transparent px-2 py-1.5 md:rounded-2xl md:px-3 md:py-2.5',
                                 disabled ? 'opacity-50' : '',
                                 open ? 'border-second' : '',
@@ -51,7 +51,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                                 <CaretDownIcon
                                     width={24}
                                     height={24}
-                                    className={classNames('text-second', open ? 'rotate-180' : '')}
+                                    className={cn('text-second', open ? 'rotate-180' : '')}
                                 />
                             </div>
                         </Popover.Button>
@@ -71,7 +71,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                                 {options.map((option) => (
                                     <ClickableButton
                                         key={option}
-                                        className={classNames(
+                                        className={cn(
                                             'text-lightMain h-6 cursor-pointer text-center text-base font-bold leading-6',
                                             value === option ? 'bg-lightBg' : '',
                                         )}

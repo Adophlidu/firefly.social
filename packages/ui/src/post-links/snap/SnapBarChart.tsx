@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapBarChartProps } from '@dimensiondev/workers-snap';
 
 import { ACCENT_COLOR_MAP, resolveSnapPaletteKey } from '#/post-links/snap/SnapContext.js';
@@ -22,7 +22,7 @@ export function SnapBarChart({ props: { bars, max: maxOverride, color }, accent 
                         <span className="text-secondary w-20 shrink-0 truncate text-right text-xs">{bar.label}</span>
                         <div className="bg-bg h-2 flex-1 overflow-hidden rounded-md">
                             <div
-                                className={classNames('h-full rounded-md transition-all', barColor)}
+                                className={cn('h-full rounded-md transition-all', barColor)}
                                 style={{ width: `${pct}%` }}
                             />
                         </div>

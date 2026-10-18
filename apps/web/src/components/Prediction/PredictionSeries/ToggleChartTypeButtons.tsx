@@ -1,6 +1,6 @@
 import { ChartLineIcon } from '@dimensiondev/icons/ChartLineIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, use } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
@@ -22,7 +22,7 @@ export const ToggleChartTypeButtons = memo(function ToggleChartTypeButtons() {
                     if (eventSlug) capturePolymarketEventChartChange(eventSlug, 'change');
                     setChartType(PredictionChartType.RatioLine);
                 }}
-                className={classNames(
+                className={cn(
                     'flex size-[30px] items-center justify-center rounded-md hover:bg-highlight/10 hover:text-highlight',
                     chartType === PredictionChartType.RatioLine ? 'bg-highlight/10 text-highlight' : 'text-second',
                 )}

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 import { Markup } from '#/components/Markup/Markup.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -13,7 +13,7 @@ export function PostMarkup({ post, content, canShowMore }: PostMarkupProps) {
     return (
         <Markup
             post={post}
-            className={classNames(
+            className={cn(
                 { 'line-clamp-5': canShowMore, 'single-post': canShowMore },
                 'markup break-words text-medium',
             )}

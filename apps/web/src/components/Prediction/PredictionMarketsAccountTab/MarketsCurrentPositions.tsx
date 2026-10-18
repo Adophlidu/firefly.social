@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -54,7 +54,7 @@ function PositionItemForSingleMarket({ position, platform }: PositionItemProps) 
             <div className="flex w-full min-w-0 flex-1 items-center justify-evenly gap-2">
                 <div className="flex min-w-0 flex-1 shrink-0 flex-col items-start gap-1 truncate">
                     <span
-                        className={classNames(
+                        className={cn(
                             'flex h-[22px] items-center rounded px-1.5 py-1 text-sm font-semibold',
                             position.outcomeIndex === 0 ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger',
                         )}
@@ -75,9 +75,7 @@ function PositionItemForSingleMarket({ position, platform }: PositionItemProps) 
                     <span className="text-sm font-medium leading-[21px] tracking-[0.15px] text-main">
                         {formatPolymarketNumber(position.total_buy)}
                     </span>
-                    <span
-                        className={classNames('text-xs font-medium', position.pnl < 0 ? 'text-danger' : 'text-success')}
-                    >
+                    <span className={cn('text-xs font-medium', position.pnl < 0 ? 'text-danger' : 'text-success')}>
                         {formatPolymarketNumber(position.pnl, { sign: true })}
                         {`(${removeTrailingZeros((Math.abs(position.pnl_rate) * 100).toFixed(2))}%)`}
                     </span>

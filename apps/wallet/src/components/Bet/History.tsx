@@ -13,7 +13,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import type { PolymarketV2PositionSortBy } from '@dimensiondev/types/firefly';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -98,7 +98,7 @@ export function History({ initialTab }: { initialTab?: 'closed-positions' | 'tra
         <div className="w-full">
             <div className="sticky top-11 z-10 mt-2 flex w-full items-center border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4">
                 <TabBar className="min-w-0 flex-1" value={tab} onValueChange={(value) => setTab(value as HistoryTab)}>
-                    <TabBarList className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
+                    <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
                         <TabBarItem value={HistoryTab.ClosedPositions} className={WALLET_TAB_ITEM_CLASS_NAME}>
                             <Trans>Closed Positions</Trans>
                         </TabBarItem>
@@ -411,7 +411,7 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                         </span>
                     ) : (
                         <span
-                            className={classNames(
+                            className={cn(
                                 'flex shrink-0 items-center gap-0.5 rounded-[10px] px-2 py-0.5 text-xs font-medium leading-4',
                                 isWon
                                     ? 'bg-ui-v2-text-success/10 text-ui-v2-text-success'
@@ -446,7 +446,7 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                 ) : (
                     <div className="flex min-w-0 flex-col">
                         <div
-                            className={classNames(
+                            className={cn(
                                 'truncate text-sm font-semibold leading-5',
                                 isWon ? 'text-ui-v2-text-success' : 'text-ui-v2-text-danger',
                             )}

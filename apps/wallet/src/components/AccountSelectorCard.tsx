@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -42,7 +42,7 @@ export const AccountSelectorCard = memo(function AccountSelectorCard({
 }) {
     return (
         <section
-            className={classNames(
+            className={cn(
                 'rounded-2xl bg-ui-v2-surface-base p-4 shadow-accountCardShadowLight dark:shadow-accountCardShadowDark',
                 className,
             )}

@@ -6,7 +6,7 @@ import HypeIcon from '@dimensiondev/assets/tokens/hype.svg';
 import SolIcon from '@dimensiondev/assets/tokens/sol.svg';
 import XrpIcon from '@dimensiondev/assets/tokens/xrp.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import type { HTMLProps } from 'react';
 
@@ -49,7 +49,7 @@ export function CryptoIconButton({ crypto, selected, onClick }: CryptoIconButton
     return (
         <ClickableButton
             onClick={onClick}
-            className={classNames(
+            className={cn(
                 'flex size-[30px] items-center justify-center rounded-md hover:bg-[--crypto-bg] hover:text-[--crypto-color]',
                 selected ? 'bg-[--crypto-bg] text-[--crypto-color]' : 'text-second',
             )}

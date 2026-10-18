@@ -1,7 +1,7 @@
 'use client';
 
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
@@ -19,7 +19,7 @@ export function PredictionProfileCategoryTabs() {
         <Tabs
             value={currentTab}
             onChange={setCurrentTab}
-            className={classNames('sticky z-30 bg-primaryBottom', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
+            className={cn('sticky z-30 bg-primaryBottom', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
             variant="default"
         >
             {categories.map((tab) => (

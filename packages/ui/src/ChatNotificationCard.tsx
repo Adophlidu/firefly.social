@@ -1,7 +1,7 @@
 'use client';
 
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 export interface ChatNotificationCardProps {
@@ -37,7 +37,7 @@ export const ChatNotificationCard = memo(function ChatNotificationCard({
         <div
             role="button"
             tabIndex={0}
-            className={classNames(
+            className={cn(
                 'border-line bg-primaryBottom text-main shadow-popover relative flex w-[343px] cursor-pointer items-start gap-3 rounded-2xl border p-4',
                 className,
             )}

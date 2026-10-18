@@ -1,6 +1,6 @@
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { memo } from 'react';
@@ -40,7 +40,7 @@ export const RedPacketAccountItem = memo(function RedPacketAccountItem({
 
     return (
         <div
-            className={classNames('flex items-center gap-1 text-[14px] leading-[18px]', {
+            className={cn('flex items-center gap-1 text-[14px] leading-[18px]', {
                 'text-lightTextMain': !!isDarkFont,
             })}
         >

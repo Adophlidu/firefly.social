@@ -2,7 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
@@ -117,7 +117,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
         <div className="mb-2 mt-3 flex w-full items-center gap-3 px-4">
             <div
                 ref={containerRef}
-                className={classNames(
+                className={cn(
                     'no-scrollbar flex min-w-0 flex-1 items-center justify-between overflow-x-auto',
                     className,
                 )}
@@ -133,7 +133,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                                 href={href}
                                 prefetch={slug.slug === 'trending' || slug.slug === 'new'}
                                 key={slug.slug}
-                                className={classNames(
+                                className={cn(
                                     'flex h-[30px] shrink-0 cursor-pointer list-none items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs lg:flex-initial lg:justify-start',
                                     isActive
                                         ? 'bg-highlight text-white'

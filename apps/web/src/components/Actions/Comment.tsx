@@ -3,7 +3,7 @@
 import { CommentIcon } from '@dimensiondev/icons/CommentIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -46,7 +46,7 @@ export const Comment = memo<CommentProps>(function Comment({
 
     if (showCommentOnXMenu) {
         return (
-            <ClickableArea className={classNames('flex w-min items-center space-x-1 md:space-x-2')}>
+            <ClickableArea className={cn('flex w-min items-center space-x-1 md:space-x-2')}>
                 <CommentOnXMenu post={post} count={count} />
                 {!hiddenCount && count ? (
                     <span className="text-xs font-medium text-main">{nFormatter(count)}</span>
@@ -56,7 +56,7 @@ export const Comment = memo<CommentProps>(function Comment({
     }
 
     return (
-        <ClickableArea className={classNames('flex w-min items-center space-x-1 md:space-x-2')}>
+        <ClickableArea className={cn('flex w-min items-center space-x-1 md:space-x-2')}>
             <Tooltip
                 placement="top"
                 disabled={disabled}
@@ -72,7 +72,7 @@ export const Comment = memo<CommentProps>(function Comment({
             >
                 <motion.button
                     whileTap={commentDisabled ? {} : { scale: 0.9 }}
-                    className={classNames(
+                    className={cn(
                         'inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link focus:outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
                         commentDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
                     )}

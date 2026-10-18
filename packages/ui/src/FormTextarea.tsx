@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps, ReactNode } from 'react';
 import {
     type FieldPath,
@@ -29,7 +29,7 @@ export function FormTextarea<
     return (
         <div className="relative w-full">
             <textarea
-                className={classNames(
+                className={cn(
                     'bg-bg text-main w-full rounded-2xl border-none !outline-offset-0 ring-0 duration-100 focus:bg-transparent focus:outline-1',
                     error ? 'focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
                     className,

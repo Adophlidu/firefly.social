@@ -1,6 +1,6 @@
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { BigNumber } from 'bignumber.js';
 import type React from 'react';
 
@@ -64,7 +64,7 @@ export function BetLimitPriceCentsInput({
                 value={value}
                 onChange={(e) => handleChange(e.target.value)}
                 onBlur={onBlur}
-                className={classNames(
+                className={cn(
                     'ring-none w-full appearance-none border-none bg-transparent text-center text-lg font-bold tabular-nums leading-6 text-main outline-none focus:ring-0',
                     inputClassName,
                 )}

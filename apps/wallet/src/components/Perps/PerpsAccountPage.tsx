@@ -28,7 +28,7 @@ import {
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -153,7 +153,7 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                     </div>
                     <div className="mt-0.5 flex items-center">
                         <span
-                            className={classNames(
+                            className={cn(
                                 'rounded-full px-1.5 py-0.5 text-xs font-medium leading-4',
                                 isLong
                                     ? 'bg-ui-v2-text-success/10 text-ui-v2-text-success'
@@ -378,7 +378,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                     >
                         {perpsAccount ? (
                             <MaskedValue
-                                className={classNames(
+                                className={cn(
                                     'mt-1 w-full whitespace-nowrap font-mono text-sm font-medium leading-5',
                                     Number(perpsAccount.pnl_24h) >= 0
                                         ? 'text-ui-v2-text-success'
@@ -407,7 +407,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                                     )}
                                 </dt>
                                 <dd
-                                    className={classNames(
+                                    className={cn(
                                         'mt-1 font-mono text-sm font-semibold leading-5',
                                         crossRatio.isFinite() && crossRatio.lt(0.8)
                                             ? 'text-ui-v2-text-success'
@@ -430,7 +430,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                         >
                             <TabBarList
                                 aria-label={t`Perpetuals account`}
-                                className={classNames(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}
+                                className={cn(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}
                             >
                                 <TabBarItem value="positions" className={WALLET_TAB_ITEM_CLASS_NAME}>
                                     <Trans>Positions</Trans>

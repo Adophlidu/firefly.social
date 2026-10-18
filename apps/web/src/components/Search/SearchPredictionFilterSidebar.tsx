@@ -3,7 +3,7 @@
 import { SearchType } from '@dimensiondev/enums';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
 import { memo, type PropsWithChildren } from 'react';
@@ -106,7 +106,7 @@ export const SearchPredictionFilterSidebar = memo(function SearchPredictionFilte
                         </div>
                     </section>
                 ) : null}
-                <section className={classNames({ 'mt-7': result.data.length > 0 })}>
+                <section className={cn({ 'mt-7': result.data.length > 0 })}>
                     <h2 className="text-base font-bold text-main">
                         <Trans>Event Status</Trans>
                     </h2>

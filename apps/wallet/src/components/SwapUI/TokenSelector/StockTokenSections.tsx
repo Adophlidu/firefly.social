@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
@@ -62,7 +62,7 @@ function StockTokenSection({
                         width={14}
                         height={14}
                         aria-hidden
-                        className={classNames('transition-transform', expanded ? 'rotate-180' : undefined)}
+                        className={cn('transition-transform', expanded ? 'rotate-180' : undefined)}
                     />
                 </button>
             ) : null}
@@ -96,7 +96,7 @@ export const StockTokenSections = memo(function StockTokenSections({
     const sameStockTitle = sameStockSymbol ? t`${sameStockSymbol} tokens` : t`Same-stock tokens`;
 
     return (
-        <div className={classNames('flex flex-col gap-2 pb-4', className)}>
+        <div className={cn('flex flex-col gap-2 pb-4', className)}>
             {sameStockTokens.length ? (
                 <StockTokenSection
                     title={sameStockTitle}

@@ -4,7 +4,7 @@ import FireflyAccountBg from '@dimensiondev/assets/firefly-account-bg.svg';
 import LensLogo from '@dimensiondev/assets/lens-logo.svg';
 import MessageLogo from '@dimensiondev/assets/message-logo.svg';
 import TwitterLogo from '@dimensiondev/assets/x-logo.svg';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { motion } from 'framer-motion';
 
 interface FireflyAccountSVGProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -15,7 +15,7 @@ interface FireflyAccountSVGProps extends React.HTMLAttributes<HTMLDivElement> {
 export function FireflyAccountSVG({ className, width, height }: FireflyAccountSVGProps) {
     return (
         <div
-            className={classNames('relative', className)}
+            className={cn('relative', className)}
             style={{
                 aspectRatio: '286 / 350',
                 width,

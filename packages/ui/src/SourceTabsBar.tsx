@@ -2,7 +2,7 @@
 
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { type HTMLProps, type PropsWithChildren, useEffect, useLayoutEffect, useRef } from 'react';
 
@@ -46,7 +46,7 @@ export function SourceTabsBar({ className, children, isStickyOffset }: SourceTab
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'no-scrollbar border-line bg-primaryBottom sticky top-[54px] z-30 flex w-full items-center overflow-x-auto overflow-y-hidden border-b px-3 md:top-0',
                 { 'top-[53px]': !!isStickyOffset },
                 className,
@@ -55,7 +55,7 @@ export function SourceTabsBar({ className, children, isStickyOffset }: SourceTab
             <div className="relative flex min-w-0 grow">
                 <button
                     type="button"
-                    className={classNames(
+                    className={cn(
                         'hover:text-highlight absolute left-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100',
                         hiddenLeft ? 'pointer-events-none opacity-0' : '',
                     )}
@@ -69,7 +69,7 @@ export function SourceTabsBar({ className, children, isStickyOffset }: SourceTab
                 </button>
                 <button
                     type="button"
-                    className={classNames(
+                    className={cn(
                         'hover:text-highlight absolute right-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100',
                         hiddenRight ? 'pointer-events-none opacity-0' : '',
                     )}

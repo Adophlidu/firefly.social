@@ -3,7 +3,7 @@
 import { TipsDetailViewType } from '@dimensiondev/enums';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
 import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
@@ -135,10 +135,7 @@ export const TipsDetail = memo<TipsDetailProps>(function TipsDetail({ tipsData, 
                         </Link>
                         <div className="flex flex-col text-right">
                             <span
-                                className={classNames(
-                                    'text-base font-semibold',
-                                    isSender ? 'text-main' : 'text-success',
-                                )}
+                                className={cn('text-base font-semibold', isSender ? 'text-main' : 'text-success')}
                             >{`${isSender ? '-' : '+'}${formatTokenAmount(tipsData.amount, { roundingMode: BigNumber.ROUND_HALF_UP })}`}</span>
                             {tipsData.token_price ? (
                                 <span>
@@ -192,7 +189,7 @@ export const TipsDetail = memo<TipsDetailProps>(function TipsDetail({ tipsData, 
                                 <Trans>Status</Trans>
                             </span>
                             <span
-                                className={classNames(
+                                className={cn(
                                     'text-sm font-medium',
                                     tipsData.status === 'success' ? 'text-success' : 'text-warn',
                                 )}

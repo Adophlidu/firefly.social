@@ -3,7 +3,7 @@
 import { ActivityStatus } from '@dimensiondev/enums';
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { withLocationParams } from '@dimensiondev/utils/withLocationParams';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
@@ -78,7 +78,7 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
                 <Image
                     src={data.cover_url || data.banner_url}
                     alt={data.title}
-                    className={classNames('aspect-[343/140] w-full rounded-t-2xl object-cover', {
+                    className={cn('aspect-[343/140] w-full rounded-t-2xl object-cover', {
                         'opacity-80': data.status === ActivityStatus.Ended,
                     })}
                     width={343}

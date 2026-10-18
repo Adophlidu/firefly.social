@@ -7,7 +7,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { t } from '@lingui/core/macro';
@@ -332,7 +332,7 @@ function TeamColumn({
     const resolveTeamName = useLocalizedSportsTeamName();
     return (
         <div
-            className={classNames('flex h-full min-w-0 flex-col items-center justify-center gap-2 text-center', {
+            className={cn('flex h-full min-w-0 flex-col items-center justify-center gap-2 text-center', {
                 'opacity-40': !!isLoser,
             })}
         >
@@ -398,9 +398,9 @@ function ScoreLine({
 
     return (
         <div className="flex h-6 items-center justify-center gap-1 text-base font-semibold leading-6 text-lightMain">
-            <span className={classNames({ 'opacity-40': winner === 'away' })}>{formatScore(homeScore)}</span>
+            <span className={cn({ 'opacity-40': winner === 'away' })}>{formatScore(homeScore)}</span>
             <span>-</span>
-            <span className={classNames({ 'opacity-40': winner === 'home' })}>{formatScore(awayScore)}</span>
+            <span className={cn({ 'opacity-40': winner === 'home' })}>{formatScore(awayScore)}</span>
         </div>
     );
 }
@@ -605,19 +605,14 @@ export const SportTimelineActivityCard = memo<SportTimelineActivityCardProps>(fu
     return (
         <div className="relative mt-2 rounded-2xl border border-line p-3 md:p-4">
             {href ? <Link href={href} className="absolute inset-0 z-0 rounded-2xl" aria-label={t`View match`} /> : null}
-            <div className={classNames('relative', href && 'pointer-events-none z-10')}>
+            <div className={cn('relative', href && 'pointer-events-none z-10')}>
                 <div className="grid w-full grid-cols-[minmax(84px,156px)_minmax(88px,1fr)_minmax(84px,156px)] items-center gap-2">
                     <TeamColumn team={homeTeam} isLoser={winner === 'away'} penaltyOutcomes={penaltyShootout?.home} />
                     <CenterColumn activity={activity} outcomes={outcomes} winner={winner} />
                     <TeamColumn team={awayTeam} isLoser={winner === 'home'} penaltyOutcomes={penaltyShootout?.away} />
                 </div>
                 {canShowButtons ? (
-                    <div
-                        className={classNames(
-                            'mt-2 grid grid-cols-3 gap-2',
-                            href && 'pointer-events-auto relative z-20',
-                        )}
-                    >
+                    <div className={cn('mt-2 grid grid-cols-3 gap-2', href && 'pointer-events-auto relative z-20')}>
                         <SportTimelineOutcomeButton slug={homeSlug} outcome={homeOutcome} />
                         {drawOutcome ? <SportTimelineOutcomeButton slug={drawSlug} outcome={drawOutcome} /> : <div />}
                         <SportTimelineOutcomeButton slug={awaySlug} outcome={awayOutcome} />

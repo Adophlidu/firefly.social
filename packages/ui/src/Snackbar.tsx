@@ -6,7 +6,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Transition } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
@@ -230,7 +230,7 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
             {children}
             <div
                 data-snackbar-container
-                className={classNames('fixed right-4 top-4 z-50 flex flex-col gap-2', containerClassName)}
+                className={cn('fixed right-4 top-4 z-50 flex flex-col gap-2', containerClassName)}
             >
                 {items.map((snack, index) => (
                     <Transition
@@ -323,7 +323,7 @@ export const SnackbarContent = forwardRef<
     return (
         <div
             ref={ref}
-            className={classNames(
+            className={cn(
                 'relative flex min-w-[300px] max-w-[560px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg',
                 variantClasses[variant],
                 className,

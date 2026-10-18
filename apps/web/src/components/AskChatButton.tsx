@@ -7,7 +7,7 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import type { ClientToolInvocation } from '@dimensiondev/ui/userClientTools';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -95,7 +95,7 @@ export const AskChatButton = memo(function AskChatButton({
                     <FireflyAiIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />
                 </Tooltip>
             }
-            buttonClassName={classNames('size-8 justify-center rounded-lg text-main', buttonClassName)}
+            buttonClassName={cn('size-8 justify-center rounded-lg text-main', buttonClassName)}
         >
             <MenuGroup>
                 {presets[kind].map((prompt, index) => (

@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { createElement, memo, type ReactNode } from 'react';
 
 export interface ArticleCardTitleProps {
@@ -21,7 +21,7 @@ export const ArticleCardTitle = memo(function ArticleCardTitle({
     return createElement(
         as,
         {
-            className: classNames(
+            className: cn(
                 'line-clamp-2 text-left font-bold leading-5',
                 clampHeightFallback ? 'max-h-[40px]' : undefined,
                 className,

@@ -13,7 +13,7 @@ import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ComposerImageStrip, type ComposerImageStripItem } from '@dimensiondev/ui/ComposerImageStrip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } from 'react';
 
@@ -182,9 +182,9 @@ export const ChatInput = memo(function ChatInput({
     };
 
     return (
-        <div className={classNames('w-full', className)}>
+        <div className={cn('w-full', className)}>
             <div
-                className={classNames(
+                className={cn(
                     'relative isolate flex w-full flex-col gap-3 border bg-white/[0.58] px-4 shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
                     isExpanded ? 'rounded-3xl py-4' : 'rounded-[36px] py-2.5',
                     isDraggingOver ? 'border-main' : 'dark:border-line border-white/85',
@@ -211,7 +211,7 @@ export const ChatInput = memo(function ChatInput({
             >
                 <div
                     aria-hidden
-                    className={classNames(
+                    className={cn(
                         'bg-lightBg pointer-events-none absolute inset-0 -z-10 rounded-[inherit] transition-opacity duration-500 ease-out motion-reduce:transition-none',
                         filled ? 'opacity-100' : 'opacity-0',
                     )}
@@ -272,12 +272,12 @@ export const ChatInput = memo(function ChatInput({
 
                 <ComposerImageStrip attachments={attachments} onRemove={onRemoveAttachment} />
 
-                <div className={classNames('flex flex-wrap items-center gap-x-2', { 'gap-y-3': isExpanded })}>
+                <div className={cn('flex flex-wrap items-center gap-x-2', { 'gap-y-3': isExpanded })}>
                     <textarea
                         ref={setTextareaNode}
                         autoFocus={autoFocus}
                         rows={1}
-                        className={classNames(
+                        className={cn(
                             'text-main placeholder:text-second max-h-[200px] min-h-6 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:outline-none focus:ring-0',
                             isExpanded ? 'order-first basis-full' : 'order-2',
                         )}
@@ -340,7 +340,7 @@ export const ChatInput = memo(function ChatInput({
                                     type="button"
                                     aria-label={t`Attach`}
                                     disabled={attachDisabled}
-                                    className={classNames(composerActionClassName, 'disabled:opacity-40')}
+                                    className={cn(composerActionClassName, 'disabled:opacity-40')}
                                     onClick={() => fileInputRef.current?.click()}
                                 >
                                     <AttachmentIcon width={20} height={20} className="-rotate-45" />
@@ -379,7 +379,7 @@ export const ChatInput = memo(function ChatInput({
                                         width={12}
                                         height={12}
                                         strokeWidth={2.5}
-                                        className={classNames('text-second transition-transform', {
+                                        className={cn('text-second transition-transform', {
                                             'rotate-180': isModelMenuOpen,
                                         })}
                                     />

@@ -4,7 +4,7 @@ import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
@@ -40,7 +40,7 @@ function TokenLogo({ src, symbol }: { src?: string; symbol: string }) {
                 <img
                     src={resource.src}
                     alt={symbol}
-                    className={classNames(
+                    className={cn(
                         'bg-secondary size-full rounded-full border object-cover',
                         loading ? 'opacity-0' : null,
                     )}
@@ -115,14 +115,14 @@ export const TokenCard = memo(function TokenCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = classNames(
+    const shellClass = cn(
         'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
         className,
     );
 
     if (pending) {
         return (
-            <div {...rest} className={classNames(shellClass, 'animate-pulse')}>
+            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
                 <div className="flex items-center gap-2">
                     <span className="bg-bg size-8 shrink-0 rounded-full" />
                     <span className="bg-bg h-4 w-24 rounded" />
@@ -163,7 +163,7 @@ export const TokenCard = memo(function TokenCard({
             href={data.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={classNames(shellClass, 'hover:border-main transition-colors')}
+            className={cn(shellClass, 'hover:border-main transition-colors')}
         >
             <div className="flex items-center gap-2">
                 <TokenLogo src={data.logo} symbol={data.symbol} />
@@ -185,12 +185,7 @@ export const TokenCard = memo(function TokenCard({
                     $<ShrankPrice shrank={price} />
                 </span>
                 {isUp === undefined ? null : (
-                    <span
-                        className={classNames(
-                            'flex items-center text-sm font-medium',
-                            isUp ? 'text-success' : 'text-fail',
-                        )}
-                    >
+                    <span className={cn('flex items-center text-sm font-medium', isUp ? 'text-success' : 'text-fail')}>
                         <CaretUpIcon width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
                         {Math.abs(data.changePercent24h ?? 0).toFixed(2)}%
                     </span>

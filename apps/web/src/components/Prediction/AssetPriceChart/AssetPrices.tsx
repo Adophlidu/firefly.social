@@ -4,7 +4,7 @@ import { TrendingDownIcon } from '@dimensiondev/icons/TrendingDownIcon';
 import { TrendingUpIcon } from '@dimensiondev/icons/TrendingUpIcon';
 import type { CryptoPrice, PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { isZero, minus } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
@@ -90,7 +90,7 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
                             </span>
                             {priceChanged ? (
                                 <span
-                                    className={classNames(
+                                    className={cn(
                                         'flex items-center gap-0.5',
                                         priceDiff > 0 ? 'text-success' : 'text-danger',
                                     )}
@@ -113,14 +113,12 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
                     </div>
                     <div className="flex flex-col gap-1 border-l border-lightLineSecond pl-5">
                         <div
-                            className={classNames(
+                            className={cn(
                                 'flex items-center gap-1',
                                 priceChanged ? (priceDiff > 0 ? 'text-success' : 'text-danger') : '',
                             )}
                         >
-                            <span
-                                className={classNames('text-[10px] font-bold', completed ? 'text-main' : 'text-warn')}
-                            >
+                            <span className={cn('text-[10px] font-bold', completed ? 'text-main' : 'text-warn')}>
                                 {completed ? <Trans>Final price</Trans> : <Trans>Current price</Trans>}
                             </span>
                             {priceChanged ? (
@@ -131,7 +129,7 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
                                 />
                             ) : null}
                         </div>
-                        <span className={classNames('text-base font-black', completed ? 'text-main' : 'text-warn')}>
+                        <span className={cn('text-base font-black', completed ? 'text-main' : 'text-warn')}>
                             {currentPrice !== null ? formatCryptoPrice(crypto, currentPrice) : 'N/A'}
                         </span>
                     </div>

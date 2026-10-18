@@ -2,7 +2,7 @@ import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useSizeStyle } from '@dimensiondev/hooks/useSizeStyle';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
@@ -65,7 +65,7 @@ export const ProfileAvatar = memo(function ProfileAvatar({
     if (linkable) {
         return (
             <Link
-                className={classNames('flex items-start justify-start md:mx-auto lg:m-0', {
+                className={cn('flex items-start justify-start md:mx-auto lg:m-0', {
                     'cursor-pointer': clickable,
                 })}
                 style={style}
@@ -79,7 +79,7 @@ export const ProfileAvatar = memo(function ProfileAvatar({
 
     return (
         <div
-            className={classNames('flex items-start justify-start md:mx-auto lg:m-0', {
+            className={cn('flex items-start justify-start md:mx-auto lg:m-0', {
                 'cursor-pointer': clickable,
             })}
             style={style}

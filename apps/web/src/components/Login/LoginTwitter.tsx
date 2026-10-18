@@ -3,7 +3,7 @@
 import { PageRoute, SessionType } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
@@ -64,7 +64,7 @@ export function LoginTwitter(props: Props) {
     return (
         <div
             {...props}
-            className={classNames(
+            className={cn(
                 'flex min-h-[200px] w-full flex-col items-center justify-center gap-4 md:w-[500px]',
                 props.className,
             )}

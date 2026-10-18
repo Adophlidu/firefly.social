@@ -4,7 +4,7 @@ import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 
@@ -59,7 +59,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
     return (
         <section
             aria-labelledby={headingId}
-            className={classNames('group flex w-full min-w-0 select-none flex-col gap-2', className)}
+            className={cn('group flex w-full min-w-0 select-none flex-col gap-2', className)}
         >
             <div className="flex items-center justify-between gap-2 ps-1">
                 <h2 id={headingId} className="flex min-w-0 items-center gap-1.5 text-sm text-second">
@@ -74,7 +74,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                         <button
                             type="button"
                             aria-label={t`Previous suggestions`}
-                            className={classNames(controlClassName, 'max-md:hidden')}
+                            className={cn(controlClassName, 'max-md:hidden')}
                             disabled={!canScrollPrev}
                             onClick={() => scrollPage(-1)}
                         >
@@ -85,7 +85,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                         <button
                             type="button"
                             aria-label={t`Next suggestions`}
-                            className={classNames(controlClassName, 'max-md:hidden')}
+                            className={cn(controlClassName, 'max-md:hidden')}
                             disabled={!canScrollNext}
                             onClick={() => scrollPage(1)}
                         >
@@ -103,7 +103,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                     <button
                         key={id}
                         type="button"
-                        className={classNames(
+                        className={cn(
                             cardClassName,
                             'text-left transition hover:bg-lightBg focus-visible:bg-lightBg active:scale-[0.98]',
                         )}
@@ -122,10 +122,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
 
 const StarterPromptsSkeleton = memo(function StarterPromptsSkeleton({ className }: { className?: string }) {
     return (
-        <div
-            aria-hidden
-            className={classNames('flex w-full min-w-0 animate-pulse select-none flex-col gap-2', className)}
-        >
+        <div aria-hidden className={cn('flex w-full min-w-0 animate-pulse select-none flex-col gap-2', className)}>
             <div className="flex h-6 items-center ps-1">
                 <span className="h-3.5 w-40 rounded-full bg-lightBg" />
             </div>

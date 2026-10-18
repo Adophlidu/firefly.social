@@ -5,7 +5,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -69,7 +69,7 @@ const AdvanceProbabilityButton = memo<{
     return (
         <ClickableButton
             type="button"
-            className={classNames(
+            className={cn(
                 'flex items-center justify-center text-white',
                 team.team_color?.trim() ? '' : 'bg-highlight',
                 className,
@@ -89,7 +89,7 @@ const AdvanceProbabilityButton = memo<{
 
 function MobileGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
     return (
-        <div className={classNames(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
+        <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
             <div className="flex min-w-0 items-center gap-1 pr-1">
                 <TeamFlag team={team} />
                 <span className="min-w-0 whitespace-normal break-words text-main">{team.country}</span>
@@ -109,7 +109,7 @@ function MobileGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
 
 function DesktopGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
     return (
-        <div className={classNames(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
+        <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
             <div className="flex min-w-0 items-center gap-1 pr-3">
                 <TeamFlag team={team} />
                 <span className="min-w-0 whitespace-normal break-words text-main">{team.country}</span>
@@ -131,7 +131,7 @@ function MobileGroupCard({ group }: { group: FifaGroupScoreGroup }) {
     return (
         <section className="overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-3 dark:bg-darkBottom md:hidden">
             <div className="flex w-full flex-col gap-3">
-                <div className={classNames(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
+                <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
                     <h2 className="text-[13px] font-semibold leading-[17px] text-main">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>
@@ -156,7 +156,7 @@ function DesktopGroupCard({ group }: { group: FifaGroupScoreGroup }) {
     return (
         <section className="hidden overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-4 dark:bg-darkBottom md:block">
             <div className="flex w-full flex-col gap-3">
-                <div className={classNames(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
+                <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
                     <h2 className="text-[13px] font-semibold leading-[17px] text-main">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>

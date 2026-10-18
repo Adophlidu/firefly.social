@@ -3,7 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
@@ -58,7 +58,7 @@ export const ChannelInList = memo(function ChannelInList({
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'flex cursor-pointer justify-start overflow-auto border-b-lightLineSecond hover:bg-bg dark:border-line',
                 {
                     'border-b p-3': !dense,

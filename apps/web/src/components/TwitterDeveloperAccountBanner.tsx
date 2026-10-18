@@ -4,7 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -48,7 +48,7 @@ export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccou
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'relative z-50 flex w-full items-start gap-3 rounded-2xl bg-warn p-4 text-sm font-bold text-white',
                 className,
             )}

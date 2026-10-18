@@ -3,7 +3,7 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
 import { plural } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -31,7 +31,7 @@ const UnreadBadge = memo(function UnreadBadge({ count, collapsed }: UnreadBadgeP
     return (
         <span
             aria-label={plural(count, { one: '# unread message', other: '# unread messages' })}
-            className={classNames(
+            className={cn(
                 'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-fireflyBrand px-1 text-[11px] font-bold leading-none text-white',
                 {
                     'sidebar-compact-only absolute -right-2 -top-2 ring-2 ring-primaryBottom': collapsed,

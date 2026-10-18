@@ -3,7 +3,7 @@
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useEffect, useState } from 'react';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
@@ -58,12 +58,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
                     aria-label="Close"
                 />
             </div>
-            <div
-                className={classNames(
-                    'relative flex-1 overflow-hidden md:rounded-t-[32px]',
-                    dark ? undefined : 'bg-white',
-                )}
-            >
+            <div className={cn('relative flex-1 overflow-hidden md:rounded-t-[32px]', dark ? undefined : 'bg-white')}>
                 {!isLoaded ? (
                     <div className="flex size-full items-center justify-center">
                         <LoadingIcon className={dark ? 'text-white' : 'text-main'} size={40} />

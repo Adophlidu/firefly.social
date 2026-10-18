@@ -1,5 +1,5 @@
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { ComponentType, MouseEvent, ReactNode } from 'react';
 import { memo } from 'react';
@@ -30,10 +30,7 @@ export const PureLink = memo<PureLinkProps>(function PureLink({ url, title, desc
             target="_blank"
             onClick={(event) => event.stopPropagation()}
             rel="nofollow noopener noreferrer"
-            className={classNames(
-                'border-secondaryLine flex h-[120px] gap-4 overflow-hidden rounded-2xl border',
-                className,
-            )}
+            className={cn('border-secondaryLine flex h-[120px] gap-4 overflow-hidden rounded-2xl border', className)}
         >
             <div className="bg-lightBg flex aspect-square h-full shrink-0 items-center justify-center">
                 <LinkIcon color="#4c4aa9" width={56} height={56} />

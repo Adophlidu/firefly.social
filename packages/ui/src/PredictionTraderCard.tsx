@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLAttributes, memo, type ReactNode, useEffect, useState } from 'react';
@@ -67,7 +67,7 @@ function Stat({ label, value, tone }: { label: ReactNode; value: string; tone?: 
         <div className="flex min-w-0 flex-col gap-0.5">
             <span className="text-second truncate text-xs leading-4">{label}</span>
             <span
-                className={classNames(
+                className={cn(
                     'truncate text-sm font-medium tabular-nums leading-5',
                     tone === 'up' ? 'text-success' : tone === 'down' ? 'text-fail' : 'text-main',
                 )}
@@ -117,14 +117,14 @@ export const PredictionTraderCard = memo(function PredictionTraderCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = classNames(
+    const shellClass = cn(
         'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
         className,
     );
 
     if (pending) {
         return (
-            <div {...rest} className={classNames(shellClass, 'animate-pulse')}>
+            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
                 <div className="flex items-center gap-2">
                     <span className="bg-bg size-10 shrink-0 rounded-full" />
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -166,7 +166,7 @@ export const PredictionTraderCard = memo(function PredictionTraderCard({
             href={data.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={classNames(shellClass, 'hover:border-main transition-colors')}
+            className={cn(shellClass, 'hover:border-main transition-colors')}
         >
             <div className="flex items-center gap-2">
                 <Avatar src={data.avatar} name={data.name} />

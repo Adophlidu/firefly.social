@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapSliderProps } from '@dimensiondev/workers-snap';
 import { useLayoutEffect } from 'react';
 
@@ -40,10 +40,7 @@ export function SnapSlider({
             ) : null}
             <div className="relative flex items-center">
                 <div className="bg-bg relative h-2 w-full overflow-hidden rounded-full">
-                    <div
-                        className={classNames('h-full rounded-full', ACCENT_COLOR_MAP[accent])}
-                        style={{ width: `${pct}%` }}
-                    />
+                    <div className={cn('h-full rounded-full', ACCENT_COLOR_MAP[accent])} style={{ width: `${pct}%` }} />
                 </div>
                 <input
                     type="range"

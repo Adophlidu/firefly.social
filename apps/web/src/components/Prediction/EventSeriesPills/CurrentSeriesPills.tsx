@@ -1,7 +1,7 @@
 'use client';
 
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { Link } from '#/esm/Link.js';
@@ -38,7 +38,7 @@ export const CurrentSeriesPills = memo<CurrentSeriesPillsProps>(function Current
                 return (
                     <Link
                         key={event.id}
-                        className={classNames(
+                        className={cn(
                             'flex h-[30px] items-center gap-1 rounded-full px-3 text-xs font-bold',
                             isSelected ? 'bg-main text-primaryBottom' : 'text-main hover:bg-lightBg',
                         )}

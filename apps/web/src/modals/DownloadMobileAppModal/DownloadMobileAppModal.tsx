@@ -18,7 +18,7 @@ export function DownloadMobileAppModal({ ref }: Props) {
             <div className="relative w-[420px] max-w-[90vw] rounded-3xl bg-primaryBottom transition-all">
                 <ModalTitle
                     enableClose
-                    className="!p-6"
+                    className="p-6"
                     onClose={() => dispatch?.close()}
                     title={<Trans>Scan and Get Firefly Mobile App</Trans>}
                 />

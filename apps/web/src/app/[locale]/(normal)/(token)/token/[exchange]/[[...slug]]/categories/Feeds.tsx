@@ -4,7 +4,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { Empty } from '@dimensiondev/ui/Empty';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
@@ -55,16 +55,12 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
     const router = useRouter();
 
     return (
-        <div
-            {...props}
-            onClickCapture={onClickCapture}
-            className={classNames('flex grow flex-col gap-2', props.className)}
-        >
+        <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
             <div className="flex shrink-0 gap-2">
                 {sources.map((x) => (
                     <Link
                         key={x}
-                        className={classNames(
+                        className={cn(
                             'flex h-6 min-w-10 cursor-pointer list-none items-center justify-center rounded-md px-1.5 text-xs leading-6',
                             source === x ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
                         )}

@@ -1,5 +1,5 @@
 import { Indicator, type IndicatorProps } from '@dimensiondev/ui/Indicator';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useLayoutEffect } from 'react';
@@ -24,7 +24,7 @@ export const AddressCard = memo<AddressCardProps>(function AddressCard(props) {
     switch (address_type) {
         case 'eoa':
         case 'soa':
-            return <WalletCard {...props} className={classNames('min-h-[76px]', props.className)} />;
+            return <WalletCard {...props} className={cn('min-h-[76px]', props.className)} />;
         case 'contract':
             if (detected.contract_type === 'program' || detected.contract_type === 'unknown') return null;
             return (
@@ -32,7 +32,7 @@ export const AddressCard = memo<AddressCardProps>(function AddressCard(props) {
                     contractType={detected.contract_type}
                     chainId={+detected.chain_id}
                     {...props}
-                    className={classNames('min-h-[109px]', props.className)}
+                    className={cn('min-h-[109px]', props.className)}
                 />
             );
         case 'unknown':

@@ -5,7 +5,7 @@ import MedalGoldIcon from '@dimensiondev/assets/medal-gold.svg';
 import MedalSilverIcon from '@dimensiondev/assets/medal-silver.svg';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { humanize } from '@dimensiondev/utils/nFormatter';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isNil } from 'lodash-es';
@@ -98,12 +98,7 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
                 </div>
                 {showPnLRate ? (
                     <div className="flex w-[80px] shrink-0 flex-col items-end">
-                        <span
-                            className={classNames(
-                                'whitespace-nowrap text-[13px] font-medium leading-5',
-                                pnlRateColorClass,
-                            )}
-                        >
+                        <span className={cn('whitespace-nowrap text-[13px] font-medium leading-5', pnlRateColorClass)}>
                             {pnlRateValue}
                         </span>
                     </div>

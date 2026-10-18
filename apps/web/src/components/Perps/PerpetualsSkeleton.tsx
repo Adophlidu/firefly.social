@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 
@@ -9,7 +9,7 @@ import styles from '#/components/Perps/PerpsResponsive.module.css';
  * back to client-side rendering for its subtree.
  */
 function Block({ className }: { className?: string }) {
-    return <div className={classNames('animate-pulse rounded bg-lightBg', className)} />;
+    return <div className={cn('animate-pulse rounded bg-lightBg', className)} />;
 }
 
 const METRIC_KEYS = ['leverage', 'mark', 'oracle', 'change', 'volume', 'interest'] as const;
@@ -22,9 +22,9 @@ export function PerpetualsSkeleton() {
             <div
                 aria-hidden
                 role="status"
-                className={classNames(styles.page, 'min-h-screen w-full overflow-x-hidden bg-primaryBottom')}
+                className={cn(styles.page, 'min-h-screen w-full overflow-x-hidden bg-primaryBottom')}
             >
-                <header className={classNames(styles.pageHeader, 'flex items-center justify-between')}>
+                <header className={cn(styles.pageHeader, 'flex items-center justify-between')}>
                     <Block className="h-6 w-28" />
                     <div className="flex items-center gap-2">
                         <Block className="h-9 w-16 max-sm:hidden" />
@@ -32,7 +32,7 @@ export function PerpetualsSkeleton() {
                     </div>
                 </header>
 
-                <div className={classNames(styles.marketBar, 'border-b border-line')}>
+                <div className={cn(styles.marketBar, 'border-b border-line')}>
                     <div className={styles.marketPrimary}>
                         <Block className="h-8 w-40 shrink-0" />
                         <Block className="h-8 w-20 shrink-0" />
@@ -53,9 +53,9 @@ export function PerpetualsSkeleton() {
                 </div>
 
                 <div className={styles.workspace}>
-                    <div className={classNames(styles.workspacePane, styles.workspacePaneActive)}>
+                    <div className={cn(styles.workspacePane, styles.workspacePaneActive)}>
                         <div
-                            className={classNames(
+                            className={cn(
                                 styles.chart,
                                 'flex min-w-0 flex-1 flex-col gap-3 border-b border-r border-line p-3',
                             )}
@@ -65,12 +65,12 @@ export function PerpetualsSkeleton() {
                         </div>
                     </div>
                     <div className={styles.workspacePane}>
-                        <div className={classNames(styles.orderBook, 'flex shrink-0 flex-col border-y border-line')}>
+                        <div className={cn(styles.orderBook, 'flex shrink-0 flex-col border-y border-line')}>
                             <div className={styles.orderBookActions}>
                                 <Block className="h-11 w-full bg-[#dcf1d9] dark:bg-[#284129]" />
                                 <Block className="h-11 w-full bg-[#ffe6e4] dark:bg-[#502829]" />
                             </div>
-                            <div className={classNames(styles.orderBookBody, 'flex flex-col gap-1.5')}>
+                            <div className={cn(styles.orderBookBody, 'flex flex-col gap-1.5')}>
                                 <Block className="mb-1 h-6 w-full" />
                                 <div className="flex flex-col gap-1.5">
                                     {BOOK_ROW_KEYS.map((key) => (
@@ -82,7 +82,7 @@ export function PerpetualsSkeleton() {
                     </div>
                 </div>
 
-                <div className={classNames(styles.accountPanel, 'px-4 pt-3')}>
+                <div className={cn(styles.accountPanel, 'px-4 pt-3')}>
                     <div className="flex gap-8 border-b border-line pb-3">
                         <Block className="h-5 w-20" />
                         <Block className="h-5 w-24" />

@@ -1,6 +1,6 @@
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { Switch } from '@dimensiondev/ui/Switch';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { memo, useCallback, useState } from 'react';
@@ -150,7 +150,7 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                                 value={customSlippage}
                                                 onChange={handleCustomChange}
                                                 onBlur={handleCustomBlur}
-                                                className={classNames(
+                                                className={cn(
                                                     inputFieldClassName,
                                                     'h-6 flex-1 border-0 bg-transparent p-0 text-base leading-6 shadow-none focus-visible:ring-0',
                                                 )}

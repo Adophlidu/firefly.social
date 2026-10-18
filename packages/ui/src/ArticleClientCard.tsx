@@ -2,7 +2,7 @@
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLAttributes, memo, useEffect, useState } from 'react';
@@ -100,14 +100,14 @@ export const ArticleClientCard = memo(function ArticleClientCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = classNames(
+    const shellClass = cn(
         'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
         className,
     );
 
     if (pending) {
         return (
-            <div {...rest} className={classNames(shellClass, 'animate-pulse')}>
+            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
                 <span className="bg-bg mb-2 block aspect-[2/1] w-full rounded-lg" />
                 <span className="bg-bg block h-4 w-3/4 rounded" />
                 <span className="bg-bg mt-2 block h-3 w-full rounded" />
@@ -146,7 +146,7 @@ export const ArticleClientCard = memo(function ArticleClientCard({
             href={data.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={classNames(shellClass, 'hover:border-main transition-colors')}
+            className={cn(shellClass, 'hover:border-main transition-colors')}
         >
             {data.cover ? <Cover src={data.cover} title={data.title} /> : null}
             <span className="text-main line-clamp-2 text-sm font-bold leading-5">{data.title}</span>

@@ -4,7 +4,7 @@ import PolymarketSquare from '@dimensiondev/assets/polymarket-square.svg';
 import PolymarketSquareWhite from '@dimensiondev/assets/polymarket-square-white.svg';
 import { Source } from '@dimensiondev/enums';
 import { VerifiedIcon } from '@dimensiondev/icons/VerifiedIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { type HTMLProps, useState } from 'react';
 
@@ -56,7 +56,7 @@ export function ProfileVerifyBadge({ profile, className }: Props) {
             <div className={className}>
                 <VerifiedIcon
                     variant="filled"
-                    className={classNames('size-4 shrink-0', {
+                    className={cn('size-4 shrink-0', {
                         'text-[#FB3E5D]': profile.source === Source.Lens,
                         'text-[#855DCD]': profile.source === Source.Farcaster,
                     })}
@@ -96,9 +96,7 @@ export function ProfileVerifyBadge({ profile, className }: Props) {
                         return null;
                     case Source.Twitter:
                         const color = (icon.color ? presetColors[icon.color] : undefined) ?? 'text-twitterVerified';
-                        return (
-                            <VerifiedIcon variant="filled" key={i} className={classNames('size-4 shrink-0', color)} />
-                        );
+                        return <VerifiedIcon variant="filled" key={i} className={cn('size-4 shrink-0', color)} />;
                     case Source.Bsky:
                         return null;
                     default:

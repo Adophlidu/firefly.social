@@ -1,6 +1,6 @@
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { Time } from '@dimensiondev/ui/Time';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import type { HTMLProps } from 'react';
@@ -35,7 +35,7 @@ export function ArticleAuthor({ article, ...props }: Props) {
             ? article.author.handle
             : ens || formatAddressEthereum(article.author.id, 4);
     return (
-        <div {...props} className={classNames('flex items-center gap-2', props.className)}>
+        <div {...props} className={cn('flex items-center gap-2', props.className)}>
             <ConditionalLink href={authorUrl} className="relative z-1" target={target}>
                 {avatar}
             </ConditionalLink>

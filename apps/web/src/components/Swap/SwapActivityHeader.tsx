@@ -3,7 +3,7 @@ import { SwapIcon } from '@dimensiondev/icons/SwapIcon';
 import { TagIcon } from '@dimensiondev/icons/TagIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
@@ -114,7 +114,7 @@ export function SwapActivityHeader({ activity, presentation, className }: SwapAc
         if (!platformName && !activity.router_address) return null;
 
         return (
-            <div className={classNames('flex flex-wrap items-center gap-2 text-sm text-lightMain', className)}>
+            <div className={cn('flex flex-wrap items-center gap-2 text-sm text-lightMain', className)}>
                 <SwapActionTag kind={presentation.kind} />
                 {platformName ? <SwapPlatformTag activity={activity} /> : null}
             </div>
@@ -127,7 +127,7 @@ export function SwapActivityHeader({ activity, presentation, className }: SwapAc
     const showPair = presentation.kind === 'swap' || presentation.kind === 'bridge';
 
     return (
-        <div className={classNames('flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-lightMain', className)}>
+        <div className={cn('flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-lightMain', className)}>
             <SwapActionTag kind={presentation.kind} />
             {historicalValue ? <span>{formatTokenUSD(historicalValue)}</span> : null}
 

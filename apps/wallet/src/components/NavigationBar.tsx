@@ -1,6 +1,6 @@
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
@@ -26,7 +26,7 @@ export function NavigationBar({
     const comeback = useComeback();
     return (
         <div
-            className={classNames(
+            className={cn(
                 'relative flex h-11 w-full items-center justify-center text-center text-lg font-semibold',
                 className,
             )}
@@ -58,7 +58,7 @@ export function NavigationBar({
 
 export function NavigationBarRight({ children, className }: HTMLProps<'div'>) {
     return (
-        <div className={classNames('absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-4', className)}>
+        <div className={cn('absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-4', className)}>
             {children}
         </div>
     );

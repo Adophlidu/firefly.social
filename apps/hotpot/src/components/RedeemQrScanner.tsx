@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -182,7 +182,7 @@ export const RedeemQrScanner = memo(function RedeemQrScanner({
             ) : null}
 
             <button
-                className={classNames(
+                className={cn(
                     'font-bungee comic-border-thick shadow-comic-sm text-brand-border w-full rounded-2xl bg-white px-4 py-3 text-xs',
                 )}
                 onClick={() => {

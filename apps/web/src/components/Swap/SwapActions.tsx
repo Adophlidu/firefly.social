@@ -11,7 +11,7 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -118,7 +118,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
     }, [isLogin, longShareUrl, activity, isIntent]);
 
     return (
-        <div className={classNames('mt-2 flex items-center justify-between gap-2')}>
+        <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             {showTrade ? (
                 <SwapButton
                     loginRequired
@@ -141,10 +141,10 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                     <Trans>Trade</Trans>
                 </SwapButton>
             ) : null}
-            <div className={classNames('flex items-center gap-5', { 'w-full justify-between': !showTrade })}>
+            <div className={cn('flex items-center gap-5', { 'w-full justify-between': !showTrade })}>
                 {!isIntent ? (
                     <div
-                        className={classNames('flex items-center gap-1 text-sm text-second', {
+                        className={cn('flex items-center gap-1 text-sm text-second', {
                             '!text-secondarySuccess': !!data?.is_repost,
                         })}
                     >
@@ -155,7 +155,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                                 onClick={handleMirror}
                             >
                                 <RepostIcon
-                                    className={classNames('size-5', {
+                                    className={cn('size-5', {
                                         'text-secondarySuccess': !!data?.is_repost,
                                     })}
                                 />

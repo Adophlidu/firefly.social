@@ -12,7 +12,7 @@ import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type MouseEvent, type ReactNode } from 'react';
@@ -53,7 +53,7 @@ export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'relative flex flex-col gap-3 rounded-2xl border border-line bg-lightBottom p-4 transition-colors hover:opacity-95 dark:bg-darkBottom',
                 className,
             )}
@@ -166,7 +166,7 @@ const HeaderMeta = memo<{
     const metaParts = [volumeLabel, leagueLabel].filter(Boolean);
     if (!metaParts.length) return null;
 
-    return <span className={classNames('truncate text-second', className)}>{metaParts.join(' · ')}</span>;
+    return <span className={cn('truncate text-second', className)}>{metaParts.join(' · ')}</span>;
 });
 
 const LivestreamButton = memo<{ eventSlug: string; isFifa: boolean }>(function LivestreamButton({ eventSlug, isFifa }) {
@@ -249,10 +249,10 @@ const TeamInfoRow = memo<{
     const penaltyScore = getPenaltyScore(penaltyOutcomes);
 
     return (
-        <div className={classNames('flex min-w-0 items-center gap-2', showLoserStyle ? 'opacity-40' : '')}>
+        <div className={cn('flex min-w-0 items-center gap-2', showLoserStyle ? 'opacity-40' : '')}>
             {typeof team.score === 'number' ? (
                 <span
-                    className={classNames(
+                    className={cn(
                         'flex h-9 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
                         team.isWinner ? 'bg-main text-white dark:bg-bg' : 'bg-bg text-main',
                     )}
@@ -288,7 +288,7 @@ const AnimatedPriceCents = memo<{ priceCents: string; className?: string }>(func
     const { amount, unit } = parseSportsPriceCentsLabel(priceCents);
 
     return (
-        <span className={classNames('inline-flex items-center leading-6', className)}>
+        <span className={cn('inline-flex items-center leading-6', className)}>
             <AnimatedText className="shrink-0" text={amount} />
             {unit ? <span className="shrink-0">{unit}</span> : null}
         </span>
@@ -319,7 +319,7 @@ const SportsOutcomePriceButton = memo<SportsOutcomePriceButtonProps>(function Sp
     return (
         <ClickableButton
             type="button"
-            className={classNames('pointer-events-auto relative z-20', className)}
+            className={cn('pointer-events-auto relative z-20', className)}
             style={style}
             data-prevent-progress
             loading={loading}
@@ -352,7 +352,7 @@ const DrawOutcomePriceButton = memo<{
                     <SportsOutcomePriceButton
                         marketSlug={draw.marketSlug}
                         outcomeIndex={draw.outcomeIndex}
-                        className={classNames(
+                        className={cn(
                             'flex items-center justify-center gap-1 rounded-lg bg-bg px-4 text-sm text-main',
                             className,
                         )}
@@ -384,7 +384,7 @@ const OutcomePriceButton = memo<{
                     <SportsOutcomePriceButton
                         marketSlug={team.marketSlug}
                         outcomeIndex={team.outcomeIndex}
-                        className={classNames(
+                        className={cn(
                             'flex items-center justify-center gap-1 rounded-lg px-2 text-sm text-white',
                             team.color ? '' : 'bg-highlight',
                             className,

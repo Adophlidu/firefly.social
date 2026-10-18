@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ReactNode } from 'react';
 
 interface SubtitleProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -7,7 +7,7 @@ interface SubtitleProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function Subtitle({ className, children }: SubtitleProps) {
     return (
-        <div className={classNames('flex w-full items-center justify-between leading-[18px]', className)}>
+        <div className={cn('flex w-full items-center justify-between leading-[18px]', className)}>
             <span className="text-[18px] font-bold text-main">{children}</span>
         </div>
     );

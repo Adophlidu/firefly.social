@@ -11,7 +11,7 @@ import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';
@@ -121,10 +121,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
 
     return (
         <div
-            className={classNames(
-                'ml-1 mr-auto flex h-6 flex-row items-center',
-                dynamicTagsCount >= 4 ? 'gap-0.5' : 'gap-1.5',
-            )}
+            className={cn('ml-1 mr-auto flex h-6 flex-row items-center', dynamicTagsCount >= 4 ? 'gap-0.5' : 'gap-1.5')}
         >
             {defiUnitedTier ? (
                 <DefiUnitedBadge
@@ -162,7 +159,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                     }
                 >
                     <span>
-                        <Icon width={13} height={13} className={classNames('cursor-pointer', className)} />
+                        <Icon width={13} height={13} className={cn('cursor-pointer', className)} />
                     </span>
                 </InteractiveTippy>
             ))}

@@ -3,7 +3,7 @@
 import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
@@ -121,21 +121,16 @@ export function HomeTabs({
                 </div>
             ) : null}
             <div
-                className={classNames(
+                className={cn(
                     'sticky top-[54px] z-30 flex w-full flex-col md:top-0',
                     onlyFilter ? 'bg-primaryBottom' : '',
                 )}
             >
-                {!onlyFilter ? (
-                    <div aria-hidden className={classNames(styles.layer, isStuck ? styles.stuck : '')} />
-                ) : null}
+                {!onlyFilter ? <div aria-hidden className={cn(styles.layer, isStuck ? styles.stuck : '')} /> : null}
                 <div className={!onlyFilter ? 'max-md:hidden' : ''}>
                     {onlyFilter ? (
                         <div
-                            className={classNames(
-                                'flex h-[60px] flex-col px-4 max-md:items-center md:pt-2.5',
-                                containerClass,
-                            )}
+                            className={cn('flex h-[60px] flex-col px-4 max-md:items-center md:pt-2.5', containerClass)}
                         >
                             <MoreActionMenu
                                 loginRequired={false}
@@ -143,7 +138,7 @@ export function HomeTabs({
                                 renderMenu={({ close }) => (
                                     <div>
                                         <MenuButton
-                                            className={classNames(
+                                            className={cn(
                                                 'mr-auto inline-flex h-full items-center text-xl font-bold',
                                                 buttonClass,
                                             )}
@@ -179,12 +174,9 @@ export function HomeTabs({
                                                             <MenuItem key={tab}>
                                                                 <TabLink
                                                                     href={resolveHomeUrl(tab, type)}
-                                                                    className={classNames(
-                                                                        'px-3 py-1 hover:opacity-100',
-                                                                        {
-                                                                            'opacity-60': currentTab !== tab,
-                                                                        },
-                                                                    )}
+                                                                    className={cn('px-3 py-1 hover:opacity-100', {
+                                                                        'opacity-60': currentTab !== tab,
+                                                                    })}
                                                                 >
                                                                     {tabLabels[tab]}
                                                                 </TabLink>
@@ -200,7 +192,7 @@ export function HomeTabs({
                         </div>
                     ) : (
                         <SourceTabs
-                            className={classNames(
+                            className={cn(
                                 '!static !z-auto !bg-transparent transition-colors duration-200',
                                 // The divider between the two tab rows is an opaque
                                 // near-white; left visible it reads as a hard bar
@@ -219,7 +211,7 @@ export function HomeTabs({
                                         key={tab}
                                         href={resolveHomeUrl(tab, nextSource)}
                                         aria-current={isActive ? 'page' : undefined}
-                                        className={classNames(
+                                        className={cn(
                                             'h-[43px] cursor-pointer whitespace-nowrap border-b-4 !px-2 text-center text-base font-bold leading-[43px] active:bg-main/10 md:!h-[45px] md:!px-4 md:!py-2.5 md:leading-6 md:hover:text-highlight',
                                             isActive
                                                 ? 'border-highlight text-highlight'
@@ -249,7 +241,7 @@ export function HomeTabs({
                                         key={x}
                                         href={resolveHomeUrl(currentTab, x)}
                                         aria-current={isActive ? 'page' : undefined}
-                                        className={classNames(
+                                        className={cn(
                                             'flex h-[30px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 text-xs transition-colors',
                                             isActive
                                                 ? 'bg-highlight text-white'

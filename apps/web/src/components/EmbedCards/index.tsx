@@ -2,7 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { useQueries } from '@tanstack/react-query';
 import { first, sortBy } from 'lodash-es';
@@ -82,7 +82,7 @@ const EmbedCardsInner = memo<EmbedCardsInnerProps>(function EmbedCardsInner({ em
     };
 
     return (
-        <div {...rest} className={classNames('mt-1 flex w-full flex-col gap-[6px]', rest.className)}>
+        <div {...rest} className={cn('mt-1 flex w-full flex-col gap-[6px]', rest.className)}>
             {renderCard()}
             {availableEmbeds.length > 1 ? (
                 <ClickableArea className="flex justify-center gap-[6px] py-2">

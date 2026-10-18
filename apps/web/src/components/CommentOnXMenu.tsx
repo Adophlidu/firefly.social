@@ -4,7 +4,7 @@ import { CommentIcon } from '@dimensiondev/icons/CommentIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { humanize } from '@dimensiondev/utils/nFormatter';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -79,7 +79,7 @@ export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu(
                 <MenuItem>
                     {({ close }) => (
                         <MenuButton
-                            className={classNames('w-full')}
+                            className={cn('w-full')}
                             onClick={() => {
                                 close();
                                 commentOnX(false);
@@ -96,7 +96,7 @@ export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu(
                 <MenuItem>
                     {({ close }) => (
                         <MenuButton
-                            className={classNames('w-full')}
+                            className={cn('w-full')}
                             onClick={() => {
                                 close();
                                 commentOnX(true);

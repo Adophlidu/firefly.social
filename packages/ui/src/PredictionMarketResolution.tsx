@@ -1,7 +1,7 @@
 'use client';
 
 import { BetsMarketResolveStatus } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { Fragment } from 'react';
@@ -55,7 +55,7 @@ export function PredictionMarketResolution({ market }: PredictionMarketResolutio
                 return (
                     <Fragment key={`${status}-${i}`}>
                         <div
-                            className={classNames(
+                            className={cn(
                                 'flex h-12 min-w-0 max-w-full items-center justify-center truncate rounded-2xl border-2 border-dashed px-4 text-sm font-semibold',
                                 isOdd
                                     ? 'border-[#8E96FF] bg-[rgba(142,150,255,0.10)] text-[#5E69FF]'

@@ -1,5 +1,5 @@
 import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -128,7 +128,7 @@ export const FromToAccountsCard = memo(function FromToAccountsCard({
                 type="button"
                 aria-label="Swap direction"
                 disabled={to === null}
-                className={classNames(
+                className={cn(
                     'absolute left-1/2 top-1/2 z-10 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-1',
                     'border-2 border-ui-v2-border-subtle bg-ui-v2-surface-base text-ui-v2-text-primary duration-100 active:scale-95',
                     to === null ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
@@ -154,7 +154,7 @@ export const FromToAccountsCard = memo(function FromToAccountsCard({
                         />
                     ) : null}
                     <span
-                        className={classNames(
+                        className={cn(
                             'min-w-0 flex-1 truncate text-right font-mono text-[40px] font-semibold leading-[48px]',
                             to === null || !receiveText ? 'text-ui-v2-text-disabled' : 'text-ui-v2-text-primary',
                         )}

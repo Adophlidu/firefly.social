@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { usePathname } from 'next/navigation.js';
@@ -111,7 +111,7 @@ export const AmbientBackground = memo(function AmbientBackground() {
 
     return (
         <div
-            className={classNames('ambient-background pointer-events-none fixed inset-0 -z-1 overflow-hidden', {
+            className={cn('ambient-background pointer-events-none fixed inset-0 -z-1 overflow-hidden', {
                 'ambient-background-leave': !isBareChatRoute,
             })}
             aria-hidden
@@ -129,7 +129,7 @@ export const AmbientBackground = memo(function AmbientBackground() {
                 return (
                     <span
                         key={`${spark.top}-${spark.left}`}
-                        className={classNames('chat-spark-drift', {
+                        className={cn('chat-spark-drift', {
                             'chat-spark-path-a': spark.path === 'a',
                             'chat-spark-path-b': spark.path === 'b',
                             'chat-spark-path-c': spark.path === 'c',
@@ -150,7 +150,7 @@ export const AmbientBackground = memo(function AmbientBackground() {
                             }}
                         >
                             <span
-                                className={classNames('chat-spark', {
+                                className={cn('chat-spark', {
                                     'chat-spark-pink': spark.tone === 'pink',
                                     'chat-spark-blush': spark.tone === 'blush',
                                     'chat-spark-purple': spark.tone === 'purple',

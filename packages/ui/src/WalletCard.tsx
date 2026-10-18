@@ -4,7 +4,7 @@ import { type SocialSource, Source } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLAttributes, memo, useEffect, useState } from 'react';
@@ -94,14 +94,14 @@ export const WalletCard = memo(function WalletCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = classNames(
+    const shellClass = cn(
         'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
         className,
     );
 
     if (pending) {
         return (
-            <div {...rest} className={classNames(shellClass, 'animate-pulse')}>
+            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
                 <div className="flex items-center gap-2">
                     <span className="bg-bg size-10 shrink-0 rounded-full" />
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -137,7 +137,7 @@ export const WalletCard = memo(function WalletCard({
             href={data.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={classNames(shellClass, 'hover:border-main transition-colors')}
+            className={cn(shellClass, 'hover:border-main transition-colors')}
         >
             <div className="flex items-center gap-2">
                 <Avatar src={data.avatar} name={data.name} />

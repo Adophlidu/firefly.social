@@ -26,7 +26,7 @@ Per-rule recipes are in [references/fix-lint.md](references/fix-lint.md). The co
 - Floating promise: `void fn()` for fire-and-forget, otherwise `await`.
 - Relative import: switch to `#/path/file.js`.
 - Tailwind class order and import sort: auto-fixable.
-- Conflicting Tailwind classes: `classNames` merges with tailwind-merge, so the later class wins. One call must not emit two classes for the same CSS property under conditions that can both be true. Make the conditions mutually exclusive, or pass the deliberate override as a separate later argument. Never rely on object-key order.
+- Conflicting Tailwind classes: `cn` merges conflicting Tailwind utilities, so the later class wins. One call must not emit two classes for the same CSS property under conditions that can both be true. Make the conditions mutually exclusive, or pass the deliberate override as a separate later argument. Never rely on object-key order.
 
 ## Comments
 

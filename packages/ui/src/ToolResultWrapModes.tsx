@@ -3,7 +3,7 @@
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { WrapTextIcon } from '@dimensiondev/icons/WrapTextIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -27,7 +27,7 @@ export const ToolResultWrapModes = memo(function ToolResultWrapModes({ wrap, onW
                 <MenuItem>
                     <button
                         type="button"
-                        className={classNames(css.wrapMenuItem, wrap ? css.wrapMenuItemActive : undefined)}
+                        className={cn(css.wrapMenuItem, wrap ? css.wrapMenuItemActive : undefined)}
                         onClick={() => onWrapChange(true)}
                     >
                         <WrapTextIcon width={14} height={14} aria-hidden />
@@ -37,7 +37,7 @@ export const ToolResultWrapModes = memo(function ToolResultWrapModes({ wrap, onW
                 <MenuItem>
                     <button
                         type="button"
-                        className={classNames(css.wrapMenuItem, !wrap ? css.wrapMenuItemActive : undefined)}
+                        className={cn(css.wrapMenuItem, !wrap ? css.wrapMenuItemActive : undefined)}
                         onClick={() => onWrapChange(false)}
                     >
                         <MenuIcon width={14} height={14} aria-hidden />

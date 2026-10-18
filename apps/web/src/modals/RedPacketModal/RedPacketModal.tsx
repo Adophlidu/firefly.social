@@ -2,7 +2,7 @@
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { createMemoryHistory, createRouter, RouterProvider, useRouterState } from '@tanstack/react-router';
 import { type Ref, useRef } from 'react';
 
@@ -15,7 +15,7 @@ function PendingComponent() {
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'flex min-w-[600px] transform-gpu items-center justify-center overflow-hidden rounded-xl bg-primaryBottom transition-all',
                 location.pathname === '/main' ? 'min-h-[563px]' : 'min-h-[620px]',
             )}

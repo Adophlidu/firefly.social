@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 import { TypeScaleRow } from '#/app/typography/TypeScaleRow.js';
 import { PageHeading } from '#/components/chrome/PageHeading.js';
@@ -46,7 +46,7 @@ export default function TypographyPage() {
             >
                 {WEIGHTS.map((weight) => (
                     <div key={weight.className} className="rounded-2xl border border-secondaryLine p-4">
-                        <p className={classNames('text-xl text-main', weight.className)}>The quick brown fox</p>
+                        <p className={cn('text-xl text-main', weight.className)}>The quick brown fox</p>
                         <div className="mt-2 flex items-baseline justify-between">
                             <p className="font-mono text-xs text-second">{weight.className}</p>
                             <span className="font-mono text-[10px] text-third">{weight.value}</span>

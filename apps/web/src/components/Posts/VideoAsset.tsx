@@ -1,6 +1,6 @@
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { computeSize } from '@dimensiondev/utils/computeSize';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { memo } from 'react';
@@ -66,7 +66,7 @@ export const VideoAsset = memo<VideoAssetProps>(function VideoAsset({
             }
         >
             <HlsPlayer
-                className={classNames('size-full rounded-lg object-cover', videoClassName)}
+                className={cn('size-full rounded-lg object-cover', videoClassName)}
                 autoPlay={autoPlay || isGif}
                 enableViewportAutoPlay={!isGif}
                 src={asset.uri}

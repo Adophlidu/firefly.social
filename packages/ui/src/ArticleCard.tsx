@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ComponentType, MouseEvent, ReactNode } from 'react';
 
 import { ARTICLE_COVER_FRAME_CLASSNAME } from '#/ArticleExcerptPreview.js';
@@ -61,7 +61,7 @@ export function ArticleCard({
 }: ArticleCardProps) {
     const body = (
         <>
-            {cover ? <div className={classNames('mb-3', ARTICLE_COVER_FRAME_CLASSNAME)}>{cover}</div> : null}
+            {cover ? <div className={cn('mb-3', ARTICLE_COVER_FRAME_CLASSNAME)}>{cover}</div> : null}
             {title}
             {cover ? null : excerpt}
             <div className="flex min-w-0 items-center justify-between">
@@ -73,14 +73,14 @@ export function ArticleCard({
 
     if (onClick) {
         return (
-            <ClickableArea as="article" onClick={onClick} className={classNames(CARD_CLASSNAME, className)}>
+            <ClickableArea as="article" onClick={onClick} className={cn(CARD_CLASSNAME, className)}>
                 {body}
             </ClickableArea>
         );
     }
 
     return (
-        <div className={classNames(CARD_CLASSNAME, className)}>
+        <div className={cn(CARD_CLASSNAME, className)}>
             {body}
             {href && LinkComponent ? (
                 <LinkComponent

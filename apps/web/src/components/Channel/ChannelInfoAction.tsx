@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { useQuery } from '@tanstack/react-query';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
@@ -43,7 +43,7 @@ export function ChannelInfoAction({
     });
 
     return (
-        <div className={classNames('flex items-center gap-2', className)}>
+        <div className={cn('flex items-center gap-2', className)}>
             <ToggleFollowChannelButton
                 needRefetch={!needRefetch}
                 loading={isLoading}

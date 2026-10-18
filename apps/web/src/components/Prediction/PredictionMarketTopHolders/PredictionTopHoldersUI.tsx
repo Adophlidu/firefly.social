@@ -2,7 +2,7 @@
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
@@ -27,7 +27,7 @@ export function PredictionTopHoldersUI({
     className,
 }: PredictionTopHoldersUIProps) {
     return (
-        <div className={classNames('w-full', className)}>
+        <div className={cn('w-full', className)}>
             <span className="pl-4 text-xs font-medium text-second">
                 <Trans>{outcomeLabel} Holders</Trans>
             </span>
@@ -47,7 +47,7 @@ export function PredictionTopHoldersUI({
                         <div className="truncate text-sm font-semibold text-main">
                             {holder.name || formatAddressEthereum(holder.wallet, 4)}
                         </div>
-                        <div className={classNames('text-sm font-semibold', isYes ? 'text-success' : 'text-danger')}>
+                        <div className={cn('text-sm font-semibold', isYes ? 'text-success' : 'text-danger')}>
                             <Trans>{toFixedTrimmed(holder.shares, 1)} Shares</Trans>
                         </div>
                     </div>

@@ -1,5 +1,5 @@
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
@@ -182,7 +182,7 @@ export const SwapReview = memo(function SwapReview({
                                         <Trans>Price Impact</Trans>
                                     </span>
                                     <span
-                                        className={classNames('font-medium', {
+                                        className={cn('font-medium', {
                                             'text-danger': isHighPriceImpact(priceImpact),
                                         })}
                                     >

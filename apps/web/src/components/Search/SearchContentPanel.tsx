@@ -4,7 +4,7 @@ import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type PropsWithChildren, type ReactNode, useEffect, useRef, useState } from 'react';
@@ -61,7 +61,7 @@ export function FilterPopover<F>({
                     onSelected(index === -1 ? undefined : item);
                     onClose();
                 }}
-                className={classNames('cursor-pointer px-3 py-1 text-left text-xs text-main hover:bg-lightBg', {
+                className={cn('cursor-pointer px-3 py-1 text-left text-xs text-main hover:bg-lightBg', {
                     'opacity-50': selected ? (isSelected?.(item, selected) ?? false) : index === -1,
                 })}
             >
@@ -77,7 +77,7 @@ export function FilterPopover<F>({
                     <PopoverButton className="flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-lightLineSecond px-2 text-xs text-main focus:outline-none disabled:cursor-default">
                         {selected ? itemRenderer?.(selected, true) : placeholder}
                         <ChevronUpIcon
-                            className={classNames('size-3 transition-all duration-200 ease-in-out', {
+                            className={cn('size-3 transition-all duration-200 ease-in-out', {
                                 'rotate-180': !open,
                             })}
                         />
@@ -92,7 +92,7 @@ export function FilterPopover<F>({
                         leaveTo="opacity-0 translate-y-1"
                     >
                         <PopoverPanel
-                            className={classNames(
+                            className={cn(
                                 'no-scrollbar absolute left-0 top-10 z-10 flex max-h-[275px] flex-col gap-2 overflow-y-auto rounded-lg bg-lightBottom py-3 text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none md:max-h-[370px]',
                                 popoverClassName,
                             )}

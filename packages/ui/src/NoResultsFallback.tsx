@@ -1,5 +1,5 @@
 import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps, ReactNode } from 'react';
 
 export interface NoResultsFallbackProps extends Omit<HTMLProps<HTMLDivElement>, 'size'> {
@@ -22,7 +22,7 @@ export function NoResultsFallback({
     const isSmall = size === 'sm';
     return (
         <div
-            className={classNames(
+            className={cn(
                 'flex flex-col items-center',
                 isSmall ? 'text-second justify-center gap-3' : 'text-secondary py-12',
                 {

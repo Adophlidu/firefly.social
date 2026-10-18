@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 export type PenaltyKickOutcome = 0 | 1 | 2;
@@ -52,9 +52,9 @@ export const PenaltyShootoutDots = memo(function PenaltyShootoutDots({
     if (!dots) return null;
 
     return (
-        <div className={classNames('flex items-center gap-1', className)} aria-hidden>
+        <div className={cn('flex items-center gap-1', className)} aria-hidden>
             {dots.map((dot) => (
-                <span key={dot.key} className={classNames('size-1 rounded-[2px]', DOT_VARIANT_CLASS[dot.variant])} />
+                <span key={dot.key} className={cn('size-1 rounded-[2px]', DOT_VARIANT_CLASS[dot.variant])} />
             ))}
         </div>
     );

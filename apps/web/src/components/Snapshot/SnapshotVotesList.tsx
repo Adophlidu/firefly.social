@@ -4,7 +4,7 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SnapshotVoteRow } from '@dimensiondev/ui/SnapshotVoteRow';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
@@ -127,7 +127,7 @@ export const SnapshotVotesList = memo<SnapshotVotesListProps>(function SnapshotV
                     if (!itemsRendered.current) itemsRendered.current = true;
                     return el.getBoundingClientRect().height;
                 }}
-                className={classNames('no-scrollbar h-full')}
+                className={cn('no-scrollbar h-full')}
                 listKey={`$${ScrollListKey.SnapshotVotes}`}
                 computeItemKey={(index, item) => item.ipfs}
                 itemContent={(index, vote) => getSnapshotVotesItemContent(vote)}

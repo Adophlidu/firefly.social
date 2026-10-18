@@ -1,6 +1,6 @@
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useAtom } from 'jotai';
@@ -59,7 +59,7 @@ export const ActivitySettingsPanel = memo(function ActivitySettingsPanel({ class
                 type="button"
                 aria-label={t`Activities Settings`}
                 aria-expanded={open}
-                className={classNames(
+                className={cn(
                     'flex size-9 cursor-pointer items-center justify-center rounded-full text-ui-v2-text-primary duration-100 hover:bg-ui-v2-surface-base',
                     className,
                 )}

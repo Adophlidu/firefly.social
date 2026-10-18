@@ -1,5 +1,5 @@
 import FootballIcon from '@dimensiondev/assets/football.svg';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
 export interface FootballLoadingProps extends HTMLProps<HTMLDivElement> {
@@ -15,7 +15,7 @@ export const FootballLoading = memo(function FootballLoading({
 }: FootballLoadingProps) {
     return (
         <div
-            className={classNames('text-main flex items-center justify-center', className)}
+            className={cn('text-main flex items-center justify-center', className)}
             style={{
                 minHeight,
             }}

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 export interface ResizableDividerProps {
@@ -92,7 +92,7 @@ export const ResizableDivider = memo(function ResizableDivider({
             />
             <span
                 aria-hidden
-                className={classNames(
+                className={cn(
                     'pointer-events-none relative h-8 w-1 rounded-full transition-[opacity,background-color] duration-150',
                     isDragging ? 'bg-main' : 'bg-third opacity-0 group-hover:opacity-100',
                 )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -37,7 +37,7 @@ export function TokenItem({ className, token, disableChainIcon, ...props }: Toke
     return (
         <ClickableButton
             key={token.id}
-            className={classNames(
+            className={cn(
                 'flex w-full items-center justify-between rounded-lg px-3 py-2 font-bold text-lightMain',
                 className,
             )}

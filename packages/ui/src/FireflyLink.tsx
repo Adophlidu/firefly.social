@@ -11,7 +11,7 @@ import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { useLingui } from '@lingui/react/macro';
 import { type AnchorHTMLAttributes, memo, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
@@ -150,7 +150,7 @@ function LinkIconBox({ target, image }: { target: FireflyLinkTarget; image?: str
                     ref={imageRef}
                     src={resource.src}
                     alt=""
-                    className={classNames(
+                    className={cn(
                         'absolute inset-0 size-full object-cover',
                         round ? 'rounded-full' : 'rounded-[3px]',
                         loaded ? null : 'opacity-0',
@@ -277,15 +277,13 @@ export const FireflyLink = memo(function FireflyLink({
             rel="noopener noreferrer"
             title={[primary, typeof secondary === 'string' ? secondary : undefined].filter(Boolean).join(' · ')}
             data-firefly-link={target.kind}
-            className={classNames(
+            className={cn(
                 'bg-lightBg hover:bg-line text-main mx-px inline-flex max-w-full items-center gap-[0.3em] whitespace-nowrap rounded-md px-[0.35em] align-bottom font-medium no-underline transition-colors',
                 className,
             )}
         >
             <LinkIconBox target={target} image={display?.image} />
-            <span className={classNames('min-w-0 max-w-[16em] truncate', pending ? 'animate-pulse' : null)}>
-                {primary}
-            </span>
+            <span className={cn('min-w-0 max-w-[16em] truncate', pending ? 'animate-pulse' : null)}>{primary}</span>
             {secondary ? (
                 <span className="text-second min-w-0 max-w-[12em] truncate font-normal">{secondary}</span>
             ) : null}

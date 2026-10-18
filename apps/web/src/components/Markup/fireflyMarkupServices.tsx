@@ -12,7 +12,7 @@ import type {
 } from '@dimensiondev/markup';
 import type { MarkupLinkComponentProps, MarkupServices } from '@dimensiondev/ui/markupServices';
 import { MentionLink } from '@dimensiondev/ui/MentionLink';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -43,7 +43,7 @@ function FireflyMarkupLink({ href, title, className, children }: MarkupLinkCompo
         <Link
             href={href}
             title={title ?? undefined}
-            className={classNames('text-highlight hover:underline', className)}
+            className={cn('text-highlight hover:underline', className)}
             target="_blank"
             rel="noreferrer noopener"
             onClick={stopPropagation}

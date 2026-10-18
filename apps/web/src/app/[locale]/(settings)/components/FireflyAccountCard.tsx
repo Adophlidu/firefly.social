@@ -8,7 +8,7 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 
@@ -32,7 +32,7 @@ export function FireflyAccountCard() {
     return (
         <>
             <div
-                className={classNames(
+                className={cn(
                     'flex w-full items-center rounded-lg border p-2',
                     isLoading ? 'animate-pulse border-transparent' : 'border-highlight',
                 )}
@@ -42,7 +42,7 @@ export function FireflyAccountCard() {
                 </div>
                 <div className="mr-2 flex h-10 flex-col items-start justify-evenly text-sm font-normal leading-5">
                     <div
-                        className={classNames('min-w-12', isLoading ? 'h-3' : 'h-5', {
+                        className={cn('min-w-12', isLoading ? 'h-3' : 'h-5', {
                             'animate-pulse bg-bg': isLoading,
                         })}
                     >
@@ -64,7 +64,7 @@ export function FireflyAccountCard() {
                             : null}
                     </div>
                     <div
-                        className={classNames('min-w-[120px] text-second', isLoading ? 'h-3' : 'h-5', {
+                        className={cn('min-w-[120px] text-second', isLoading ? 'h-3' : 'h-5', {
                             'animate-pulse bg-bg': isLoading,
                         })}
                     >

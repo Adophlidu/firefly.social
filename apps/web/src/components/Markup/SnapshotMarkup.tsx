@@ -4,7 +4,7 @@ import { SNAPSHOT_IPFS_GATEWAY_URL } from '@dimensiondev/constants/static';
 import { detectEntities, type EntityKind, parseMarkdown } from '@dimensiondev/markup';
 import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
 import { defaultMarkupServices, type MarkupServices, MarkupServicesProvider } from '@dimensiondev/ui/markupServices';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useMemo } from 'react';
 
 import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
@@ -31,7 +31,7 @@ export const SnapshotMarkup = memo<SnapshotMarkupProps>(function SnapshotMarkup(
 
     return (
         <MarkupServicesProvider value={SNAPSHOT_SERVICES}>
-            <MarkupRenderer document={document} className={classNames('snapshot-markup', className)} />
+            <MarkupRenderer document={document} className={cn('snapshot-markup', className)} />
         </MarkupServicesProvider>
     );
 });

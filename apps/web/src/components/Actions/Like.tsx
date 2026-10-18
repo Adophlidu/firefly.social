@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
@@ -67,7 +67,7 @@ export const Like = memo<LikeProps>(function Like({ post, disabled = false, hidd
 
     return (
         <ClickableArea
-            className={classNames('flex w-min cursor-pointer items-center text-second hover:text-danger md:space-x-2', {
+            className={cn('flex w-min cursor-pointer items-center text-second hover:text-danger md:space-x-2', {
                 'font-bold text-danger': !!hasLiked,
                 'opacity-50': disabled,
             })}

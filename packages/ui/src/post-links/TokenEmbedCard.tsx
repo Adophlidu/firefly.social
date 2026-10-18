@@ -1,5 +1,5 @@
 import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ComponentType, type HTMLAttributes, memo, type MouseEvent, type ReactNode } from 'react';
@@ -75,7 +75,7 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
     return (
         <div
             {...rest}
-            className={classNames(
+            className={cn(
                 'border-line bg-lightBg flex cursor-default flex-col rounded-2xl border px-3 py-[7px]',
                 className,
             )}
@@ -129,7 +129,7 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                     </div>
                 </div>
                 <div
-                    className={classNames(
+                    className={cn(
                         'ml-auto max-h-[48px] max-w-[180px] overflow-auto',
                         isChartLoading ? 'animate-pulse' : null,
                     )}

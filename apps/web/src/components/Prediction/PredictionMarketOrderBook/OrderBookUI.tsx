@@ -2,7 +2,7 @@
 
 import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode, useEffect, useRef } from 'react';
 
@@ -41,17 +41,17 @@ function OrderBookList({ data, emptyMessage, side, onPriceClick }: OrderBookList
             {data.map((item) => (
                 <li key={`${side}-${item.price}`} className="h-[22px]">
                     <ClickableButton
-                        className={classNames(
+                        className={cn(
                             'grid size-full items-center gap-1 text-left',
                             ORDER_BOOK_GRID_COLUMNS,
                             isAsk ? 'hover:bg-danger/10' : 'hover:bg-success/10',
                         )}
                         onClick={() => onPriceClick?.(item.price)}
                     >
-                        <div className={classNames('relative h-full min-w-0', isAsk ? 'text-danger' : 'text-success')}>
+                        <div className={cn('relative h-full min-w-0', isAsk ? 'text-danger' : 'text-success')}>
                             {(item.price * 100).toFixed(1)}¢
                             <div
-                                className={classNames(
+                                className={cn(
                                     'absolute inset-y-0 left-0 transition-all duration-300 ease-in-out',
                                     isAsk ? 'bg-danger/20' : 'bg-success/20',
                                 )}
@@ -86,12 +86,7 @@ export const OrderBookUI = memo<OrderBookUIProps>(function OrderBookUI({
 
     return (
         <div>
-            <div
-                className={classNames(
-                    'mb-2 grid items-center gap-1 text-left text-xs text-second',
-                    ORDER_BOOK_GRID_COLUMNS,
-                )}
-            >
+            <div className={cn('mb-2 grid items-center gap-1 text-left text-xs text-second', ORDER_BOOK_GRID_COLUMNS)}>
                 <span className="min-w-0">
                     <Trans>Price</Trans>
                 </span>

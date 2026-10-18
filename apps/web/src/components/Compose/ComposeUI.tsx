@@ -8,7 +8,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -89,7 +89,7 @@ export const ComposeUI = memo(function ComposeUI() {
     return (
         <>
             <div
-                className={classNames(
+                className={cn(
                     'no-scrollbar flex min-h-[318px] flex-col overflow-auto px-4 pb-4',
                     isMedium ? 'h-full' : available ? 'flex-1' : 'max-h-[300px] min-h-[300px]',
                     isFailedSchedulePost ? 'min-h-[398px]' : '',

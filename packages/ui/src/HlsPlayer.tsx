@@ -7,7 +7,7 @@ import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import Hls from 'hls.js';
 import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
@@ -512,7 +512,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
             />
 
             <div
-                className={classNames(
+                className={cn(
                     'z-1 absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-1 pb-1 pt-20 transition-opacity duration-500',
                     showControls || mode === 'gif' ? 'opacity-100' : 'opacity-0',
                 )}

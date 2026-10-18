@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { useComeBack } from '#/hooks/useComeback.js';
@@ -13,7 +13,5 @@ interface ComebackProps {
 export const Comeback = memo<ComebackProps>(function Comeback({ className }) {
     const comeback = useComeBack();
 
-    return (
-        <ArrowLeftIcon width={24} height={24} className={classNames('cursor-pointer', className)} onClick={comeback} />
-    );
+    return <ArrowLeftIcon width={24} height={24} className={cn('cursor-pointer', className)} onClick={comeback} />;
 });

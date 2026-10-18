@@ -3,7 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { isAllowedSandboxPreviewUrl } from '@dimensiondev/ui/sandboxPreview';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
@@ -302,7 +302,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     return (
         <>
             <div className="flex h-dvh w-full overflow-hidden md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0 [&:has([data-resizing])_iframe]:pointer-events-none">
-                <div className={classNames('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
+                <div className={cn('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
                     <iframe
                         ref={bridgeFrameRef}
                         key={iframeKey}

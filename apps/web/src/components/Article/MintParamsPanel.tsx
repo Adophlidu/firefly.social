@@ -1,5 +1,5 @@
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { chains } from '@dimensiondev/web3/chains/eth';
 import { isZero, leftShift, multipliedBy, plus } from '@dimensiondev/web3/numbers';
@@ -62,7 +62,7 @@ export const MintParamsPanel = memo<MintParamsPanelProps>(function MintParamsPan
     });
 
     return (
-        <ul className={classNames('flex w-full flex-col gap-3 text-base text-main', className)}>
+        <ul className={cn('flex w-full flex-col gap-3 text-base text-main', className)}>
             {chain ? (
                 <li className="flex w-full items-center justify-between">
                     <span>
@@ -90,7 +90,7 @@ export const MintParamsPanel = memo<MintParamsPanelProps>(function MintParamsPan
                 <span>
                     <Trans>Network cost</Trans>
                 </span>
-                <span className={classNames('text-secondary', isLoading ? 'h-6 w-24 animate-pulse bg-third' : '')}>
+                <span className={cn('text-secondary', isLoading ? 'h-6 w-24 animate-pulse bg-third' : '')}>
                     {isLoading ? '' : renderPrice(gasFee, decimals, symbol)}
                 </span>
             </li>
@@ -100,7 +100,7 @@ export const MintParamsPanel = memo<MintParamsPanelProps>(function MintParamsPan
                 </span>
                 <span className="flex items-center gap-3">
                     <span
-                        className={classNames('text-secondary', {
+                        className={cn('text-secondary', {
                             'line-through': isFree,
                             'h-6 w-24 animate-pulse bg-third': isLoading,
                         })}

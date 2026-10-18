@@ -8,7 +8,7 @@ import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { memo, useEffect, useState } from 'react';
@@ -154,7 +154,7 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
                 )
             ) : (
                 <ClickableButton
-                    className={classNames(
+                    className={cn(
                         'relative flex items-center justify-center',
                         bare ? '' : 'rounded-2xl bg-white shadow-primary',
                     )}
@@ -172,7 +172,7 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
                             size={size}
                             // the logo covers ~6% of the bare code; M-level correction tolerates 15%
                             level={bare ? 'M' : 'L'}
-                            className={classNames({
+                            className={cn({
                                 'blur-md': isInvalid,
                             })}
                         />

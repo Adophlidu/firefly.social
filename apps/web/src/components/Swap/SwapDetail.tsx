@@ -6,7 +6,7 @@ import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { chains } from '@dimensiondev/web3/chains/eth';
@@ -90,7 +90,7 @@ function SwapDetailTokenCard({ token, chainId, owner, traderName, direction }: S
                     </span>
                     {token.amount_num ? (
                         <span
-                            className={classNames('shrink-0 text-base leading-5', {
+                            className={cn('shrink-0 text-base leading-5', {
                                 'text-success': direction === 'receive',
                             })}
                         >
@@ -280,14 +280,14 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                             <Trans>Status</Trans>
                         </span>
                         <span
-                            className={classNames('flex items-center gap-2', {
+                            className={cn('flex items-center gap-2', {
                                 'text-success': txStatus === 'success',
                                 'text-warn': txStatus === 'pending',
                                 'text-danger': txStatus === 'fail',
                             })}
                         >
                             <div
-                                className={classNames('size-2 rounded-full', {
+                                className={cn('size-2 rounded-full', {
                                     'bg-success': txStatus === 'success',
                                     'bg-warn': txStatus === 'pending',
                                     'bg-danger': txStatus === 'fail',

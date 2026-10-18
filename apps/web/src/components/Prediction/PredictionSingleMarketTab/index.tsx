@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useState } from 'react';
@@ -93,7 +93,7 @@ export const PredictionSingleMarketTab = memo<Props>(function PredictionSingleMa
             <Tabs
                 value={activeTab}
                 onChange={setActiveTab}
-                className={classNames(
+                className={cn(
                     'sticky z-30 mt-4 bg-primaryBottom px-4',
                     IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]',
                 )}

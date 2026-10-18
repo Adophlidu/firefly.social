@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { ReactNode } from 'react';
 
 interface SwatchGridProps {
@@ -19,7 +19,7 @@ interface SwatchGridProps {
 export function SwatchGrid({ children, columns = 5, className }: SwatchGridProps) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 'grid w-full place-items-center gap-x-6 gap-y-8 text-center',
                 '[&>*>*:first-child]:justify-center [&>*>span]:whitespace-nowrap [&>*]:!items-center',
                 className,

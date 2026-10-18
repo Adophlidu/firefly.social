@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapSwitchProps } from '@dimensiondev/workers-snap';
 import { useLayoutEffect } from 'react';
 
@@ -31,13 +31,13 @@ export function SnapSwitch({ props: { name, label, value, defaultChecked }, acce
                 role="switch"
                 aria-checked={checked}
                 onClick={() => setSwitch(name, !checked)}
-                className={classNames(
+                className={cn(
                     'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none',
                     checked ? ACCENT_COLOR_MAP[accent] : 'bg-line',
                 )}
             >
                 <span
-                    className={classNames(
+                    className={cn(
                         'pointer-events-none inline-block size-5 rounded-full bg-white shadow ring-0 transition',
                         checked ? 'translate-x-5' : 'translate-x-0',
                     )}

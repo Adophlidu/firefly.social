@@ -2,7 +2,7 @@
 
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 
 import { ComposeContent } from '#/components/Compose/ComposeContent.js';
@@ -35,7 +35,7 @@ export function ComposeThreadContent(props: ComposeThreadContentProps) {
                 return (
                     <div
                         key={x.id}
-                        className={classNames(
+                        className={cn(
                             'ease relative my-3 flex gap-2 transition-opacity',
                             cursor === x.id ? 'min-h-[100px]' : 'min-h-0',
                             cursor !== x.id ? 'opacity-50' : 'opacity-100',

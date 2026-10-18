@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapToggleGroupProps } from '@dimensiondev/workers-snap';
 
 import { ACCENT_COLOR_MAP, useSnapContext } from '#/post-links/snap/SnapContext.js';
@@ -44,7 +44,7 @@ export function SnapToggleGroup({
     return (
         <div className="w-full" onClick={(e) => e.stopPropagation()}>
             {label ? <label className="text-secondary mb-1 block text-xs font-medium">{label}</label> : null}
-            <div className={classNames('flex w-full gap-1', { 'flex-col': orientation === 'vertical' })}>
+            <div className={cn('flex w-full gap-1', { 'flex-col': orientation === 'vertical' })}>
                 {options.map((opt) => {
                     const selected = isSelected(opt);
                     return (
@@ -52,19 +52,19 @@ export function SnapToggleGroup({
                             key={opt}
                             type="button"
                             onClick={() => handleSelect(opt)}
-                            className={classNames(
+                            className={cn(
                                 'flex-1 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors',
                                 variant === 'outline'
-                                    ? classNames(
+                                    ? cn(
                                           'border',
                                           selected
-                                              ? classNames(activeColor, 'border-transparent text-white')
+                                              ? cn(activeColor, 'border-transparent text-white')
                                               : 'border-line1 text-main hover:bg-bg bg-transparent',
                                       )
-                                    : classNames(
+                                    : cn(
                                           'border-line1 border',
                                           selected
-                                              ? classNames(activeColor, 'border-transparent text-white')
+                                              ? cn(activeColor, 'border-transparent text-white')
                                               : 'text-main hover:bg-bg bg-transparent',
                                       ),
                             )}

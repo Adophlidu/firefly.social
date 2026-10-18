@@ -2,7 +2,7 @@ import { SnapshotState } from '@dimensiondev/enums';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 
@@ -36,7 +36,7 @@ export function SnapshotStatus({ status, className }: SnapshotStatusProps) {
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'bg-lightMain text-lightBottom flex items-center gap-1 rounded-full px-3 py-[2px] text-sm leading-[18px] opacity-40',
                 {
                     '!bg-highlight !text-white !opacity-100': status === SnapshotState.Active,

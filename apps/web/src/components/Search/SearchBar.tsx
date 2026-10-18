@@ -7,7 +7,7 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Section } from '@dimensiondev/ui/Section';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
@@ -154,12 +154,12 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
     if (!isSearchBarVisible(slot, pathname)) return null;
 
     return (
-        <div className={classNames(SEARCH_BAR_SLOT_CLASS_NAMES[slot], className)} {...rest} ref={rootRef}>
+        <div className={cn(SEARCH_BAR_SLOT_CLASS_NAMES[slot], className)} {...rest} ref={rootRef}>
             {isSearchPage && slot === 'header' ? (
                 <BackButton className="mr-7 cursor-pointer" onClick={comeback} />
             ) : null}
             <div
-                className={classNames(
+                className={cn(
                     SEARCH_BAR_FIELD_CLASS_NAME,
                     'group bg-lightBg text-main focus-within:border-highlight focus-within:bg-primaryBottom',
                 )}
@@ -199,7 +199,7 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
                     }}
                 >
                     <SearchInput
-                        className={classNames(SEARCH_BAR_INPUT_CLASS_NAME, 'focus:text-main')}
+                        className={cn(SEARCH_BAR_INPUT_CLASS_NAME, 'focus:text-main')}
                         value={inputText}
                         onChange={(ev) => {
                             const newValue = ev.currentTarget.value;

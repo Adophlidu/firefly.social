@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -31,7 +31,7 @@ export const FeeRow = memo(function FeeRow({
 }) {
     if (centered) {
         return (
-            <p className={classNames('text-center text-sm text-ui-v2-text-tertiary', className)}>
+            <p className={cn('text-center text-sm text-ui-v2-text-tertiary', className)}>
                 {value === 'free' ? (
                     <Trans>No execution fee</Trans>
                 ) : (
@@ -44,7 +44,7 @@ export const FeeRow = memo(function FeeRow({
     }
 
     return (
-        <div className={classNames('flex items-center justify-between gap-2 text-sm', className)}>
+        <div className={cn('flex items-center justify-between gap-2 text-sm', className)}>
             <span className="text-ui-v2-text-tertiary">{label ?? <Trans>Execution fee</Trans>}</span>
             <span className="font-medium text-ui-v2-text-secondary">{resolveFeeValue(value)}</span>
         </div>

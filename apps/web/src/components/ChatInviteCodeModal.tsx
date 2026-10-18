@@ -6,7 +6,7 @@ import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, memo, useId, useState } from 'react';
 
@@ -117,7 +117,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                 <button
                     type="submit"
                     disabled={disabled}
-                    className={classNames(
+                    className={cn(
                         'flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium leading-5 text-white',
                         normalizedCode
                             ? 'bg-[linear-gradient(90deg,#9333ea,#4f46e5)] shadow-[0_4px_6px_-1px_rgba(168,85,247,0.25),0_2px_4px_-2px_rgba(168,85,247,0.25)]'

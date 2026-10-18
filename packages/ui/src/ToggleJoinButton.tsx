@@ -5,7 +5,7 @@ import { useHover } from '@dimensiondev/hooks/useHover';
 import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useRef } from 'react';
 
@@ -58,7 +58,7 @@ export const ToggleJoinButton = memo<ToggleJoinButtonProps>(function ToggleJoinB
 
     return (
         <ClickableButton
-            className={classNames(
+            className={cn(
                 'flex h-8 items-center justify-center',
                 {
                     'bg-main text-primaryBottom w-8 rounded-full': variant === 'icon',

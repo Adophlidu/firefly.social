@@ -1,6 +1,6 @@
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
@@ -17,7 +17,7 @@ export const CollapsedContent = memo<CollapsedContentProps>(function CollapsedCo
     return (
         <div {...rest}>
             <div
-                className={classNames(
+                className={cn(
                     'border-primaryMain text-medium flex items-center gap-1 rounded-lg py-[6px]',
                     isQuote ? '' : 'border px-3',
                 )}

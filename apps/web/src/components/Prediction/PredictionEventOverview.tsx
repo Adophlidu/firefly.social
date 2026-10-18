@@ -3,7 +3,7 @@
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { use } from 'react';
 
@@ -36,7 +36,7 @@ export function PredictionEventOverview() {
                     <PredictionPlatformIcon platform={detail.platform} size={20} />
                     {!isCrypto || isMultipleSeries ? (
                         <span
-                            className={classNames(
+                            className={cn(
                                 'h-5 rounded-full px-1.5 text-xs font-medium leading-5',
                                 isActive
                                     ? isMultipleSeries

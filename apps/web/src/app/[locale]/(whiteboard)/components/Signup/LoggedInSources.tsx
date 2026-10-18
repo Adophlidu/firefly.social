@@ -1,7 +1,7 @@
 import ColorfulLensIcon from '@dimensiondev/assets/lens-circle-small.svg';
 import XSquareLightIcon from '@dimensiondev/assets/x-square-light.svg';
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useMemo } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
@@ -23,7 +23,7 @@ export const LoggedInSources = memo(function LoggedInSources() {
                 <span
                     key={source}
                     style={{ zIndex: index }}
-                    className={classNames(
+                    className={cn(
                         'flex size-6 items-center justify-center rounded-md border border-white',
                         index > 0 && sources.length > 1 ? '-ml-1' : undefined,
                         source === Source.Lens ? 'bg-[#00B641]' : 'bg-white',

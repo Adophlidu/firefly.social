@@ -7,7 +7,7 @@ import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -49,7 +49,7 @@ function ThirdPartItem({
 
     return (
         <div className="inline-flex h-[63px] w-full items-center justify-start gap-3 rounded-lg border border-line bg-white bg-bottom px-3 py-2 backdrop-blur dark:bg-bg">
-            <div className={classNames('flex size-10 items-center justify-center rounded-full', iconClassName)}>
+            <div className={cn('flex size-10 items-center justify-center rounded-full', iconClassName)}>
                 <PlatformIcon width={iconWidth} height={iconHeight} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">

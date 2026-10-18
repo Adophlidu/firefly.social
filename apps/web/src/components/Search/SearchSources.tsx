@@ -6,7 +6,7 @@ import {
     SORTED_SOCIAL_SOURCES,
 } from '@dimensiondev/constants/computed';
 import { SearchType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useMemo } from 'react';
 
 import { SourceNav } from '#/components/SourceNav/SourceNav.js';
@@ -40,7 +40,7 @@ export const SearchSources = memo(function SearchSources({ className }: { classN
             sources={sources}
             urlResolver={(x) => resolveSearchUrl(searchKeyword, searchType, x)}
             nameResolver={(x) => resolveSourceName(x)}
-            className={classNames('flex gap-x-2 px-4', className)}
+            className={cn('flex gap-x-2 px-4', className)}
         />
     );
 });

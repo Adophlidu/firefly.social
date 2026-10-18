@@ -1,5 +1,5 @@
 import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSDConditional } from '@dimensiondev/utils/formatTokenUSDConditional';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
@@ -106,7 +106,7 @@ export function QuickBuyConfirmDialog({
                         </div>
                     </div>
 
-                    <DialogOrDrawerFooter className={classNames('grid w-full grid-cols-2 gap-4 pt-0', 'mt-0')}>
+                    <DialogOrDrawerFooter className={cn('grid w-full grid-cols-2 gap-4 pt-0', 'mt-0')}>
                         <Button
                             type="button"
                             variant="outline"

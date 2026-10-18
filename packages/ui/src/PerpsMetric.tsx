@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode, useState } from 'react';
 
 interface Props {
@@ -45,7 +45,7 @@ export const PerpsMetric = memo(function PerpsMetric({
             <span
                 data-testid="perps-market-metric-value"
                 title={valueTitle}
-                className={classNames(
+                className={cn(
                     'block whitespace-nowrap text-sm font-semibold tabular-nums leading-5',
                     valueClassName ?? 'text-main',
                 )}

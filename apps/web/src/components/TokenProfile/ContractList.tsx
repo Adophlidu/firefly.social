@@ -4,7 +4,7 @@ import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getChainInfo } from '@dimensiondev/web3/chains/getChainInfo';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem, MenuItems, type MenuItemsProps } from '@headlessui/react';
@@ -78,7 +78,7 @@ function ContractItem({ contract, ...rest }: ContractItemProps) {
     const icon = contract.icon_url || chain?.icon;
 
     return (
-        <div {...rest} className={classNames('flex items-center gap-2', rest.className)}>
+        <div {...rest} className={cn('flex items-center gap-2', rest.className)}>
             {icon ? (
                 <Image src={icon} className="shrink-0" alt={name || ''} width={16} height={16} />
             ) : (

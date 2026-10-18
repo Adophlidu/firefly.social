@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 /** "+2.5" / "-2.5" / "0" — the sign is omitted for zero, shown for everything else unless suppressed. */
@@ -29,7 +29,7 @@ export const SportLineSelector = memo(function SportLineSelector({
                 <button
                     key={line}
                     type="button"
-                    className={classNames(
+                    className={cn(
                         'rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
                         line === selectedLine
                             ? 'bg-lightMain text-primaryBottom'

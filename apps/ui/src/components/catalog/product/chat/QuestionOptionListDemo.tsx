@@ -1,7 +1,7 @@
 'use client';
 
 import { QuestionOptionList } from '@dimensiondev/ui/QuestionOptionList';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useState } from 'react';
 
 const VENUE_OPTIONS = [
@@ -28,7 +28,7 @@ export const QuestionOptionListDemo = memo(function QuestionOptionListDemo() {
             <div className="flex gap-2">
                 <button
                     type="button"
-                    className={classNames(
+                    className={cn(
                         'rounded-lg border px-3 py-1.5 text-sm',
                         mode === 'ask' ? 'border-main text-main' : 'border-secondaryLine text-second',
                     )}
@@ -41,7 +41,7 @@ export const QuestionOptionListDemo = memo(function QuestionOptionListDemo() {
                 </button>
                 <button
                     type="button"
-                    className={classNames(
+                    className={cn(
                         'rounded-lg border px-3 py-1.5 text-sm',
                         mode === 'approve' ? 'border-main text-main' : 'border-secondaryLine text-second',
                     )}

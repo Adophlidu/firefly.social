@@ -3,7 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
@@ -44,7 +44,7 @@ export function LogoutModal({ ref }: Props) {
                         </div>
                         {props?.account ? (
                             <menu
-                                className={classNames(
+                                className={cn(
                                     'flex max-h-[192px] flex-col gap-3 overflow-auto px-6 pt-2',
                                     accounts.length <= 1 ? 'pb-2' : 'pb-6',
                                 )}

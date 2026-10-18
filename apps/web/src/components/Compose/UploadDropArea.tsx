@@ -1,7 +1,7 @@
 import { SUPPORTED_VIDEO_SOURCES } from '@dimensiondev/constants/computed';
 import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
 import { type HTMLProps, useEffect, useRef, useState } from 'react';
 
@@ -78,7 +78,7 @@ export function UploadDropArea({ loading, children, ref, onDropFiles, ...props }
     return (
         <div
             {...props}
-            className={classNames(
+            className={cn(
                 'relative',
                 isDragging ? 'border-dashed border-highlight' : 'border-secondaryLine',
                 {

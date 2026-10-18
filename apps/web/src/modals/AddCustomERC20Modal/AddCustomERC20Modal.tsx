@@ -159,7 +159,7 @@ function AddCustomERC20ModalContent({
                     <div className="flex-1 rounded-lg !border border-transparent !bg-lightBg transition-all focus-within:border-highlight">
                         <SearchInput
                             placeholder={t`Contract address`}
-                            className="h-10 !py-1.5 px-3"
+                            className="h-10 px-3 py-1.5"
                             onChange={(e) => setContractAddress(e.currentTarget.value)}
                             value={contractAddress}
                             onClear={() => setContractAddress('')}

@@ -2,7 +2,7 @@
 
 import { SORTED_SEARCH_TYPE, SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { type ClubType, SearchType, type SocialSource, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
@@ -84,13 +84,10 @@ export const SearchTabs = memo(function SearchTabs() {
                 return (
                     <Link
                         key={tab.link}
-                        className={classNames(
-                            'h-[45px] whitespace-nowrap border-b-4 font-bold leading-[45px] transition-all',
-                            {
-                                'border-transparent text-third': !isActive,
-                                'border-highlight text-highlight': isActive,
-                            },
-                        )}
+                        className={cn('h-[45px] whitespace-nowrap border-b-4 font-bold leading-[45px] transition-all', {
+                            'border-transparent text-third': !isActive,
+                            'border-highlight text-highlight': isActive,
+                        })}
                         href={tab.link}
                         onClick={tab.onClick}
                     >

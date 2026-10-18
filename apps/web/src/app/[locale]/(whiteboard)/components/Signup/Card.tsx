@@ -1,12 +1,12 @@
 import CardBg from '@dimensiondev/assets/card-bg.svg';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 
 interface CardProps extends React.HTMLProps<HTMLDivElement> {}
 
 export function Card({ className, children }: CardProps) {
     return (
         <div
-            className={classNames(
+            className={cn(
                 // phones: a real height (the 544/680 ratio would clip the content at 90vw)
                 'relative h-[78dvh] max-h-[90%] w-[90vw] md:aspect-[544/680] md:h-[680px] md:w-[544px]',
                 className,
@@ -46,7 +46,7 @@ const CARD_CLIP_PATH = `polygon(${CARD_OUTLINE.map(([x, y]) => `${(x / 544) * 10
 
 export function CardOverlay({ className, children }: React.HTMLProps<HTMLDivElement>) {
     return (
-        <div className={classNames('absolute inset-0 z-10', className)} style={{ clipPath: CARD_CLIP_PATH }}>
+        <div className={cn('absolute inset-0 z-10', className)} style={{ clipPath: CARD_CLIP_PATH }}>
             {children}
         </div>
     );

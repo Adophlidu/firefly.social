@@ -1,7 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -24,7 +24,7 @@ export function ProfileCell({ profile, source, className, ref, ...rest }: Props)
     return (
         <Link
             href={getProfileUrl(profile)}
-            className={classNames('flex w-full px-4 py-2 hover:bg-bg', className)}
+            className={cn('flex w-full px-4 py-2 hover:bg-bg', className)}
             data-disable-progress
             {...rest}
         >

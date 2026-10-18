@@ -10,7 +10,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -68,7 +68,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
     }, [isLogin, longShareUrl, activity, coinName]);
 
     return (
-        <div className={classNames('mt-2 flex items-center justify-between gap-2')}>
+        <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             <ClickableButton
                 className="flex items-center gap-1 rounded-lg !text-[12px] !font-normal !leading-5 !text-commonWarn"
                 onClick={() => router.push(tradePath)}
@@ -84,7 +84,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
             </ClickableButton>
             <div className="flex items-center gap-5">
                 <div
-                    className={classNames('flex items-center gap-1 text-sm text-second', {
+                    className={cn('flex items-center gap-1 text-sm text-second', {
                         '!text-secondarySuccess': isReposted,
                     })}
                 >
@@ -95,7 +95,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
                             onClick={handleMirror}
                         >
                             <RepostIcon
-                                className={classNames('size-5', {
+                                className={cn('size-5', {
                                     'text-secondarySuccess': isReposted,
                                 })}
                             />

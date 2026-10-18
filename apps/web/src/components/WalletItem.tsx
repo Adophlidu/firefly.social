@@ -6,7 +6,7 @@ import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
@@ -80,7 +80,7 @@ export const WalletItem = memo<WalletItemProps>(function WalletItem({
                     </Link>
                 ) : null}
                 <div
-                    className={classNames(
+                    className={cn(
                         'flex items-center gap-1',
                         primary_ens ? 'text-second' : 'text-lg font-bold text-lightMain',
                     )}

@@ -4,7 +4,7 @@ import { useRouter } from '@bprogress/next';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect } from 'react';
 
@@ -29,7 +29,7 @@ const CountdownButton = memo(function CountdownButton() {
         <ClickableButton
             disabled={count > 0}
             onClick={() => closeConfirmModal(true)}
-            className={classNames(
+            className={cn(
                 'flex flex-1 items-center justify-center overflow-hidden rounded-full bg-commonDanger py-2 font-bold text-white',
             )}
         >

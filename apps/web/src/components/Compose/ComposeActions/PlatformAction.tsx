@@ -5,7 +5,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useRef, useState } from 'react';
 
@@ -54,7 +54,7 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
             </span>
             {!disabled ? (
                 <ChevronDownIcon
-                    className={classNames('size-4 text-secondary transition-transform', expanded ? '' : '-rotate-90')}
+                    className={cn('size-4 text-secondary transition-transform', expanded ? '' : '-rotate-90')}
                     aria-hidden="true"
                 />
             ) : null}

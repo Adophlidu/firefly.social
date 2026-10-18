@@ -11,7 +11,7 @@ import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
@@ -270,7 +270,7 @@ export const TokenMarketData = memo(function TokenMarketData({
         <PriceChartCard
             {...rest}
             bordered={false}
-            className={classNames('gap-1.5 p-3', rest.className)}
+            className={cn('gap-1.5 p-3', rest.className)}
             ticker={token.symbol}
             title={token.name}
             records={stats}
@@ -366,7 +366,7 @@ export const TokenMarketData = memo(function TokenMarketData({
                                         }}
                                     >
                                         <div
-                                            className={classNames(
+                                            className={cn(
                                                 'h-[2px] grow cursor-pointer rounded-[2px] group-hover:bg-third group-hover:dark:bg-secondary',
                                                 activeTradeHash === trade.hash || activeRecordIndex === i
                                                     ? 'bg-third dark:bg-secondary'

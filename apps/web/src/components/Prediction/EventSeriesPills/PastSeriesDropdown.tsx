@@ -2,7 +2,7 @@
 
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -86,7 +86,7 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
                                     return (
                                         <Link
                                             key={event.id}
-                                            className={classNames(
+                                            className={cn(
                                                 'flex h-9 items-center gap-1.5 px-3 text-xs font-medium hover:bg-lightBg',
                                                 event.slug === eventSlug ? 'pointer-events-none opacity-50' : '',
                                             )}
@@ -133,13 +133,13 @@ function PastOutcomeIcon({ outcome, className }: { outcome: PastOutcome; classNa
 
     return (
         <span
-            className={classNames(
+            className={cn(
                 'flex shrink-0 items-center justify-center rounded-full text-white',
                 isUp ? 'bg-success' : 'bg-danger',
                 className,
             )}
         >
-            <CaretDownIcon width={15} height={15} className={classNames(isUp ? 'rotate-180' : '')} />
+            <CaretDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
         </span>
     );
 }

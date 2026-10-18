@@ -2,7 +2,7 @@
 
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { memo, useState } from 'react';
@@ -52,7 +52,7 @@ export const ToggleMuteWalletButton = memo(function ToggleMuteWalletButton({
 
     return (
         <ClickableButton
-            className={classNames(
+            className={cn(
                 'flex h-8 min-w-[100px] items-center justify-center rounded-lg border-danger px-2 text-medium font-semibold transition-all',
                 buttonState === State.Muted ? 'border' : '',
                 buttonState === State.Unmute ? 'border border-danger border-opacity-50' : '',

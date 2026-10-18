@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { memo, type ReactNode } from 'react';
 
@@ -54,13 +54,13 @@ export const CalendarCard = memo(function CalendarCard({
     );
 
     return (
-        <div className={classNames('relative flex flex-col rounded-xl', className)}>
+        <div className={cn('relative flex flex-col rounded-xl', className)}>
             <TabGroup selectedIndex={activeIndex} onChange={(index) => onTabChange(tabs[index].id)}>
                 <TabList className="border-line flex rounded-t-xl border">
                     {tabs.map((tab, index) => (
                         <Tab
                             key={tab.id}
-                            className={classNames(
+                            className={cn(
                                 'hover:text-highlight flex h-11 flex-1 cursor-pointer items-center justify-center border-b-4 px-4 text-base font-bold leading-none outline-none',
                                 index === activeIndex
                                     ? 'border-highlight text-highlight'

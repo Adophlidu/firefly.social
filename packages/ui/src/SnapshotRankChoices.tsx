@@ -1,5 +1,5 @@
 import { EqualIcon } from '@dimensiondev/icons/EqualIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Reorder } from 'framer-motion';
 import { memo } from 'react';
 
@@ -37,7 +37,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                         return (
                             <Reorder.Item key={choice} value={choice}>
                                 <div
-                                    className={classNames(
+                                    className={cn(
                                         'border-lightHighlight text-lightHighlight bg-primaryBottom flex w-full items-center justify-between rounded-[10px] border px-5 py-2',
                                         {
                                             'opacity-40': disabled,
@@ -60,7 +60,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                     .map((choice) => (
                         <div
                             key={choice}
-                            className={classNames(
+                            className={cn(
                                 'text-main bg-primaryBottom flex w-full items-center justify-between rounded-[10px] border border-transparent px-5 py-2',
                                 {
                                     'hover:border-lightHighlight hover:text-lightHighlight': !disabled,

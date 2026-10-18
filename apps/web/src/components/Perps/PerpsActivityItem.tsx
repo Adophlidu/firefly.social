@@ -9,7 +9,7 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
@@ -158,7 +158,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                                     </span>
                                 </span>
                             ) : (
-                                <span className={classNames(isLong ? 'text-success' : 'text-fail')}>
+                                <span className={cn(isLong ? 'text-success' : 'text-fail')}>
                                     {leverage ? `${leverage}x ` : ''}
                                     {directionLabel}
                                 </span>

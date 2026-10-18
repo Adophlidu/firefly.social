@@ -5,7 +5,7 @@ import type { PenaltyKickOutcome, PenaltyShootout } from '@dimensiondev/polymark
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { getDayjsLocaleName } from '@dimensiondev/utils/dayjsLocale';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
@@ -51,7 +51,7 @@ function TeamColumn({
 
     return (
         <div
-            className={classNames(
+            className={cn(
                 'flex h-full min-w-0 flex-1 flex-col items-center justify-center md:w-[156px] md:flex-none md:shrink-0',
                 muted ? 'opacity-40' : '',
             )}
@@ -202,11 +202,11 @@ function ScoreRow({
     const awayPenaltyScore = getPenaltyScore(penaltyShootout?.away);
     return (
         <div className="flex w-full items-center justify-center gap-1 text-base font-semibold leading-6 text-lightMain">
-            <span className={classNames(loser === 'home' ? 'opacity-40' : '')}>
+            <span className={cn(loser === 'home' ? 'opacity-40' : '')}>
                 <SportScoreWithPenalty score={homeScore} penaltyScore={homePenaltyScore} />
             </span>
             <span>-</span>
-            <span className={classNames(loser === 'away' ? 'opacity-40' : '')}>
+            <span className={cn(loser === 'away' ? 'opacity-40' : '')}>
                 <SportScoreWithPenalty score={awayScore} penaltyScore={awayPenaltyScore} />
             </span>
         </div>

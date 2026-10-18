@@ -3,7 +3,7 @@
 import '#/Highlight.css';
 
 import { CodeIcon } from '@dimensiondev/icons/CodeIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { type HighlightNode, highlightSourceLines, highlightSourceTree } from '#/highlightCommand.js';
@@ -33,7 +33,7 @@ export const FileDiffStat = memo(function FileDiffStat({
     className?: string;
 }) {
     return (
-        <span className={classNames(css.diffStat, className)}>
+        <span className={cn(css.diffStat, className)}>
             {stat.additions > 0 ? <span className={css.diffStatAdd}>+{stat.additions}</span> : null}
             {stat.deletions > 0 ? <span className={css.diffStatDelete}>-{stat.deletions}</span> : null}
         </span>
@@ -100,13 +100,13 @@ export const CodeToolResult = memo(function CodeToolResult({ view, stat, running
                         ) : (
                             <span
                                 key={index}
-                                className={classNames(css.line, {
+                                className={cn(css.line, {
                                     [css.lineAdd]: line.kind === 'add',
                                     [css.lineDelete]: line.kind === 'delete',
                                 })}
                             >
                                 <span
-                                    className={classNames(css.gutter, {
+                                    className={cn(css.gutter, {
                                         [css.gutterAdd]: line.kind === 'add',
                                         [css.gutterDelete]: line.kind === 'delete',
                                     })}

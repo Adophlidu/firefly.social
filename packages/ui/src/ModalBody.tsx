@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type PropsWithChildren } from 'react';
 
 export interface ModalBodyProps extends PropsWithChildren {
@@ -6,5 +6,5 @@ export interface ModalBodyProps extends PropsWithChildren {
 }
 
 export const ModalBody = memo(function ModalBody({ children, className }: ModalBodyProps) {
-    return <div className={classNames('p-6 pt-0', className)}>{children}</div>;
+    return <div className={cn('p-6 pt-0', className)}>{children}</div>;
 });

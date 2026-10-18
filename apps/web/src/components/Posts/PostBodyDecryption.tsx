@@ -3,7 +3,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -20,7 +20,7 @@ export const PostBodyDecryption = memo(function PostBodyDecryption({ ref, ...pro
 
     return (
         <div
-            className={classNames({
+            className={cn({
                 'mb-2': !props.isQuote,
                 'mt-2': !props.isQuote && !!noLeftPadding,
                 '-mt-3 pl-[52px]': !noLeftPadding,
@@ -28,7 +28,7 @@ export const PostBodyDecryption = memo(function PostBodyDecryption({ ref, ...pro
             ref={ref}
         >
             <div
-                className={classNames(
+                className={cn(
                     'flex items-center justify-between rounded-lg border-primaryMain px-3 py-[6px] text-medium',
                     {
                         border: !props.isQuote,

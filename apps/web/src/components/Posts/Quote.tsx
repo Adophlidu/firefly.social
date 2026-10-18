@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
@@ -37,7 +37,7 @@ export const Quote = memo<QuoteProps>(function Quote({
             initial={!disableAnimate ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className={classNames('mt-3 cursor-pointer rounded-2xl border border-secondaryLine p-3', className)}
+            className={cn('mt-3 cursor-pointer rounded-2xl border border-secondaryLine p-3', className)}
             onClick={(event) => {
                 event.stopPropagation();
 

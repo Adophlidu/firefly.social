@@ -2,7 +2,7 @@
 
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -28,7 +28,7 @@ const NavLink = memo(function NavLink({ href, active, children, onNavigate, nest
         <Link
             href={href}
             onClick={onNavigate}
-            className={classNames(
+            className={cn(
                 'block truncate rounded-lg py-1.5 text-sm transition-colors',
                 nested ? 'pl-6 pr-3' : 'px-3',
                 active ? 'bg-lightBg font-medium text-fireflyBrand' : 'text-second hover:text-main',
@@ -165,7 +165,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
     };
 
     return (
-        <nav aria-label="Catalog" className={classNames('flex min-h-0 flex-col', className)}>
+        <nav aria-label="Catalog" className={cn('flex min-h-0 flex-col', className)}>
             <div className="shrink-0 px-6 pb-4 pt-8">
                 <div className="relative">
                     <SearchIcon
@@ -210,7 +210,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                                         >
                                             <span className="truncate">{group.label}</span>
                                             <ChevronRightIcon
-                                                className={classNames('size-3 shrink-0 transition-transform', {
+                                                className={cn('size-3 shrink-0 transition-transform', {
                                                     'rotate-90': isOpen,
                                                 })}
                                                 aria-hidden
@@ -246,7 +246,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                                         >
                                             <span className="truncate">{category.label}</span>
                                             <ChevronRightIcon
-                                                className={classNames('size-3 shrink-0 transition-transform', {
+                                                className={cn('size-3 shrink-0 transition-transform', {
                                                     'rotate-90': isOpen,
                                                 })}
                                                 aria-hidden
@@ -323,7 +323,7 @@ const SidebarGroup = memo(function SidebarGroup({
             >
                 <span className="truncate">{group.label}</span>
                 <ChevronRightIcon
-                    className={classNames('size-3 shrink-0 transition-transform', {
+                    className={cn('size-3 shrink-0 transition-transform', {
                         'rotate-90': expanded,
                     })}
                     aria-hidden

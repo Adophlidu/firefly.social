@@ -6,7 +6,7 @@ import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
@@ -40,7 +40,7 @@ export const MediaAction = memo(function MediaAction() {
     const buttonContent = (
         <Tooltip content={<Trans>Media</Trans>} placement="top" disabled={mediaDisabled}>
             <ImageIcon
-                className={classNames('text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
+                className={cn('text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
                 width={24}
                 height={24}
             />

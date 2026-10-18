@@ -54,7 +54,7 @@ export const ExploreSourceTabs = memo<ExploreSourceTabsProps>(function ExploreSo
                     </NoSSR>
                 ) : (
                     <SourceTab
-                        className="whitespace-nowrap !px-2 text-base md:!h-[45px] md:!px-4 md:!py-2.5"
+                        className="whitespace-nowrap px-2 text-base md:!h-[45px] md:!py-2.5 md:px-4"
                         key={id}
                         href={href}
                         isActive={isActive}

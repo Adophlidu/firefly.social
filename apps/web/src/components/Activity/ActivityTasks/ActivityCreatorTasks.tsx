@@ -3,7 +3,7 @@
 import { FIREFLY_TELEGRAM_URL } from '@dimensiondev/constants/static';
 import { Locale, Source } from '@dimensiondev/enums';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
@@ -94,7 +94,7 @@ export function ActivityCreatorTasks() {
                 </Trans>
             </div>
             <div
-                className={classNames(
+                className={cn(
                     nativeBridgeProvider.supported && IS_ANDROID ? 'pb-safe-or-8' : 'pb-safe-or-4 max-md:pb-safe-or-2',
                 )}
             />

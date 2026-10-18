@@ -7,7 +7,7 @@ import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { LiveIcon } from '@dimensiondev/icons/LiveIcon';
 import { HlsPlayer } from '@dimensiondev/ui/HlsPlayer';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -65,7 +65,7 @@ interface SportPriceChartProps {
 }
 
 function toggleButtonClassName(selected: boolean) {
-    return classNames(
+    return cn(
         'flex h-[22px] shrink-0 items-center justify-center gap-1 rounded-full border px-2 text-xs font-medium leading-[14px] transition-colors',
         selected
             ? 'border-highlight bg-highlight/10 text-highlight'
@@ -126,7 +126,7 @@ function StreamToggle({
         <Popover as="div" className="relative shrink-0">
             {({ close }) => (
                 <>
-                    <PopoverButton onClick={onOpen} className={classNames(toggleButtonClassName(selected), 'pr-1.5')}>
+                    <PopoverButton onClick={onOpen} className={cn(toggleButtonClassName(selected), 'pr-1.5')}>
                         <LiveIcon width={14} height={14} />
                         <span>{label}</span>
                         <ChevronDownIcon width={12} height={12} />
@@ -152,7 +152,7 @@ function StreamToggle({
                                         onSelectSource(index);
                                         close();
                                     }}
-                                    className={classNames(
+                                    className={cn(
                                         'flex h-8 items-center justify-start whitespace-nowrap rounded-md px-3 text-left text-xs font-medium transition-colors',
                                         index === selectedIndex
                                             ? 'bg-highlight/10 text-highlight'
@@ -342,7 +342,7 @@ export const SportPriceChart = memo(function SportPriceChart({ event }: SportPri
             {/* Live Stats stays mounted once opened; toggling visibility avoids reloading the iframe. */}
             {boardUrl && statsMounted ? (
                 <div
-                    className={classNames(
+                    className={cn(
                         'h-[630px] w-full overflow-hidden rounded-lg bg-bg',
                         effectiveTab === 'stats' ? '' : 'hidden',
                     )}

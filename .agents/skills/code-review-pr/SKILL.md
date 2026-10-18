@@ -33,7 +33,7 @@ Depth by risk: signer, wallet, session and `packages/web3` code line by line; au
 
 ## Findings
 
-Every finding names `file:line`, a priority, a confidence, what is wrong and why it matters, and a fix. Include a diff when the fix is mechanical: `console.*` to the project logger, missing `useEffect` cleanup, missing `.js` extension, `next/*` import to an ESM shim, `clsx` to `classNames`, unwrapped user-visible string, missing `memo`, misplaced `'use client'`. Don't draft diffs for changes that need business context or an architectural decision.
+Every finding names `file:line`, a priority, a confidence, what is wrong and why it matters, and a fix. Include a diff when the fix is mechanical: `console.*` to the project logger, missing `useEffect` cleanup, missing `.js` extension, `next/*` import to an ESM shim, `clsx` to `cn`, unwrapped user-visible string, missing `memo`, misplaced `'use client'`. Don't draft diffs for changes that need business context or an architectural decision.
 
 - Priority: High = build failure, security, data loss, crash (must fix before merge). Medium = runtime bug, wrong behavior, maintainability (should fix). Low = nice-to-have.
 - Confidence: High = verifiable from the code. Medium = likely, may be intentional. Low = heuristic, needs a human.
@@ -63,7 +63,7 @@ Read the code, not just the grep hits. Report only what you are confident about 
 
 - [references/security-and-supply-chain.md](references/security-and-supply-chain.md): PII leakage, AuthN/AuthZ, supply chain, manifest permissions
 - [references/code-quality-patterns.md](references/code-quality-patterns.md): hooks, race conditions, null safety, concurrent requests, error handling
-- [references/firefly-patterns.md](references/firefly-patterns.md): layer rules, ESM shims, classNames, Lingui, memo, `'use client'`, UI stacks, CI
+- [references/firefly-patterns.md](references/firefly-patterns.md): layer rules, ESM shims, `cn`, Lingui, memo, `'use client'`, UI stacks, CI
 - [references/quick-commands.md](references/quick-commands.md): one-liners for automated checks
 - `scripts/check-diff.sh`: report-only scan of the changed files for the mechanical convention rules
 - [references/pr-comments.md](references/pr-comments.md): fetching and evaluating existing PR comments

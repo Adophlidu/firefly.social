@@ -11,7 +11,7 @@ import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
@@ -132,7 +132,7 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
     return (
         <div className="overflow-hidden rounded-lg border border-secondaryLine" key={source}>
             <ClickableButton
-                className={classNames(
+                className={cn(
                     'flex w-full items-center justify-between p-2',
                     isExceed ? 'cursor-not-allowed' : 'cursor-pointer',
                     {
@@ -160,7 +160,7 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                     {loading ? (
                         <LoadingIcon size={20} />
                     ) : (
-                        <AddIcon className={classNames('size-5', isExceed ? 'opacity-40' : '')} />
+                        <AddIcon className={cn('size-5', isExceed ? 'opacity-40' : '')} />
                     )}
                 </Tooltip>
             </ClickableButton>

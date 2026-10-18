@@ -3,7 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -27,7 +27,7 @@ export const PostBodyModeration = memo(function PostBodyModeration(props: PostBo
 
     return (
         <div
-            className={classNames({
+            className={cn({
                 'pl-[52px]': !noLeftPadding,
             })}
         >

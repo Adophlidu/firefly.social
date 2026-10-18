@@ -8,7 +8,7 @@ import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
@@ -119,7 +119,7 @@ export const PostByAnonymous = memo<PostByAnonymousProps>(function PostByAnonymo
                             />
                         </div>
                         <span
-                            className={classNames(
+                            className={cn(
                                 'min-w-0 flex-1 truncate text-left',
                                 checked ? 'text-main' : 'text-secondary',
                             )}
