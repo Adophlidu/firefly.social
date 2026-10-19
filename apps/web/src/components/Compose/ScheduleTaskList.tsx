@@ -6,9 +6,9 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
@@ -131,61 +131,81 @@ const ScheduleTaskItem = memo(function ScheduleTaskItem({ task }: { task: Schedu
     ]);
 
     return (
-        <div className="border-b border-line py-3">
-            <div className="flex h-7 items-center justify-between">
-                <div
-                    className={cn('text-[12px] font-bold', {
-                        'text-danger': isFailed,
-                        'text-secondary': !isFailed,
-                    })}
-                >
-                    {isFailed ? <Trans>FAILED POST</Trans> : <Trans>POST</Trans>}
+        <div className="pt-3">
+            <div
+                className="group cursor-pointer rounded-xl border border-line p-3 transition-colors hover:border-secondaryLine hover:bg-bg"
+                onClick={handleUpdate}
+            >
+                <div className="flex h-6 items-center justify-between gap-2">
+                    <div
+                        className={cn('text-xs font-bold', {
+                            'text-danger': isFailed,
+                            'text-secondary': !isFailed,
+                        })}
+                    >
+                        {isFailed ? <Trans>FAILED POST</Trans> : <Trans>POST</Trans>}
+                    </div>
+                    {removeLoading ? (
+                        <LoadingIcon size={20} className="text-secondary" />
+                    ) : (
+                        <IconButton
+                            className="hover:bg-line"
+                            tooltip={<Trans>Delete</Trans>}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleRemove();
+                            }}
+                        >
+                            <DeleteIcon className="size-5 text-secondary group-hover:text-main" />
+                        </IconButton>
+                    )}
                 </div>
-                {removeLoading ? (
-                    <LoadingIcon size={20} className="cursor-pointer text-secondary" />
-                ) : (
-                    <Tooltip content={<Trans>Delete</Trans>}>
-                        <DeleteIcon className="size-5 cursor-pointer text-secondary" onClick={handleRemove} />
-                    </Tooltip>
-                )}
-            </div>
-            <div className="my-2 cursor-pointer text-fourMain" onClick={handleUpdate}>
-                <div className="line-clamp-5 min-h-[24px] break-words text-left text-medium leading-6">
+                <div className="mt-1 line-clamp-3 min-h-6 break-words text-left text-medium leading-6 text-main">
                     {content}
                     {mediaTypes?.length ? (
-                        <span>
+                        <span className="text-sm text-secondary">
                             <br /> {mediaTypes}
                         </span>
                     ) : null}
                 </div>
-            </div>
-            <div className="flex gap-x-1">
-                <span className="flex items-center gap-x-1 font-bold">
-                    {uniq(
-                        task.relation
-                            .filter((x) => (isFailed ? x.status === ScheduleTaskStatus.Failed : true))
-                            .map((x) => x.platform),
-                    ).map((platform, index) => (
-                        <SocialSourceIcon key={index} source={resolveSocialSource(platform)} size={20} />
-                    ))}
-                </span>
-                <span className="text-[13px] font-medium leading-6 text-secondary">
-                    {isFailed ? (
-                        <Trans>
-                            Saved on {dayjs(createdAt).format('ddd, MMM DD, YYYY')} at{' '}
-                            {dayjs(createdAt).format('hh:mm A')}
-                        </Trans>
-                    ) : (
-                        <Trans>
-                            will send on {dayjs(task.schedule_at).format('ddd, MMM DD, YYYY')} at{' '}
-                            {dayjs(task.schedule_at).format('hh:mm A')}
-                        </Trans>
-                    )}
-                </span>
+                <div className="mt-2 flex items-center gap-x-1.5">
+                    <span className="flex items-center gap-x-1">
+                        {uniq(
+                            task.relation
+                                .filter((x) => (isFailed ? x.status === ScheduleTaskStatus.Failed : true))
+                                .map((x) => x.platform),
+                        ).map((platform, index) => (
+                            <SocialSourceIcon key={index} source={resolveSocialSource(platform)} size={16} />
+                        ))}
+                    </span>
+                    <span className="truncate text-xs font-medium leading-5 text-secondary">
+                        {isFailed ? (
+                            <Trans>
+                                Saved on {dayjs(createdAt).format('ddd, MMM DD, YYYY')} at{' '}
+                                {dayjs(createdAt).format('hh:mm A')}
+                            </Trans>
+                        ) : (
+                            <Trans>
+                                will send on {dayjs(task.schedule_at).format('ddd, MMM DD, YYYY')} at{' '}
+                                {dayjs(task.schedule_at).format('hh:mm A')}
+                            </Trans>
+                        )}
+                    </span>
+                </div>
             </div>
         </div>
     );
 });
+
+// Muted end-of-list text sized for the compact modal list
+const footerContext = {
+    itemsRendered: false,
+    footerText: (
+        <span className="text-xs text-third">
+            <Trans>You&#39;ve hit rock bottom.</Trans>
+        </span>
+    ),
+};
 
 function getScheduleTaskItemContent(task: ScheduleTask) {
     return <ScheduleTaskItem key={task.task_uuid} task={task} />;
@@ -259,6 +279,7 @@ export function ScheduleTaskList() {
                 components={{
                     Footer: VirtualListFooter,
                 }}
+                context={footerContext}
                 className="no-scrollbar schedule-task-list box-border h-full min-h-0 flex-1"
                 listKey={`$${ScrollListKey.SchedulePosts}`}
                 computeItemKey={(index, item) => item.task_uuid}

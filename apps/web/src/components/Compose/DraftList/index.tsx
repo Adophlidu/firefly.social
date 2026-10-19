@@ -14,6 +14,16 @@ import { mergeDrafts } from '#/services/mergeDrafts.js';
 import { type Draft, useComposeDraftState } from '#/store/useComposeDraftStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
+// Muted end-of-list text sized for the compact modal list
+const footerContext = {
+    itemsRendered: false,
+    footerText: (
+        <span className="text-xs text-third">
+            <Trans>You&#39;ve hit rock bottom.</Trans>
+        </span>
+    ),
+};
+
 function getDraftListItemContent(draft: Draft) {
     return <DraftListItem draft={draft} key={`${draft.draftType}-${draft.draftId}`} />;
 }
@@ -68,6 +78,7 @@ export const DraftList = memo(function DraftList() {
                 components={{
                     Footer: VirtualListFooter,
                 }}
+                context={footerContext}
                 className="no-scrollbar schedule-task-list box-border h-full min-h-0 flex-1"
                 listKey={ScrollListKey.DraftList}
                 computeItemKey={(index, item) => `${item.draftType}-${item.draftId}`}

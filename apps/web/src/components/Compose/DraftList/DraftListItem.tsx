@@ -160,69 +160,72 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
     }, [draft, isDisabled, hasError, router.history, applyDraftPost]);
 
     return (
-        <ClickableArea
-            className={cn(
-                'border-b border-line py-3 last:border-b-0',
-                isApplying ? 'cursor-not-allowed' : 'cursor-pointer',
-            )}
-            disabled={isApplying}
-            onClick={handleApply}
-        >
-            <div className="flex h-7 items-center justify-between">
+        <div className="pt-3">
+            <ClickableArea
+                className={cn(
+                    'group rounded-xl border border-line p-3 transition-colors hover:border-secondaryLine hover:bg-bg',
+                    isApplying ? 'cursor-not-allowed' : 'cursor-pointer',
+                )}
+                disabled={isApplying}
+                onClick={handleApply}
+            >
+                <div className="flex h-6 items-center justify-between gap-2">
+                    <div
+                        className={cn('flex min-w-0 items-center gap-1 text-xs font-bold', {
+                            'text-danger': hasError,
+                            'text-secondary': !hasError,
+                        })}
+                    >
+                        {title}
+                        {isApplying ? <LoadingIcon size={16} className="text-secondary" /> : null}
+                    </div>
+                    {isRemoving ? (
+                        <LoadingIcon size={20} className="text-secondary" />
+                    ) : (
+                        <IconButton
+                            className="hover:bg-line"
+                            tooltip={<Trans>Remove</Trans>}
+                            disabled={isRemoving || isApplying}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleRemove();
+                            }}
+                        >
+                            <DeleteIcon className="size-5 text-secondary group-hover:text-main" />
+                        </IconButton>
+                    )}
+                </div>
                 <div
-                    className={cn('flex items-center gap-1 text-[12px] font-bold', {
-                        'text-danger': hasError,
-                        'text-secondary': !hasError,
+                    className={cn('mt-1 text-main', {
+                        'text-third': isDisabled || isApplying,
                     })}
                 >
-                    {title}
-                    {isApplying ? <LoadingIcon size={20} className="text-second" /> : null}
+                    <div className="line-clamp-3 min-h-6 break-words text-left text-medium leading-6">{content}</div>
+                    <div className="text-left text-sm text-secondary">
+                        {compact([
+                            post?.images.length ? t`[Photo]` : undefined,
+                            post?.videos.length ? t`[Video]` : undefined,
+                            post?.rpPayload ? t`[LuckyDrop]` : undefined,
+                            post?.poll ? t`[Poll]` : undefined,
+                        ]).join('')}
+                    </div>
                 </div>
-                {isRemoving ? (
-                    <LoadingIcon size={20} className="text-secondary" />
-                ) : (
-                    <IconButton
-                        tooltip={<Trans>Remove</Trans>}
-                        disabled={isRemoving || isApplying}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            handleRemove();
-                        }}
-                    >
-                        <DeleteIcon className="size-5 cursor-pointer text-secondary" onClick={handleRemove} />
-                    </IconButton>
-                )}
-            </div>
-            <div
-                className={cn('my-2 cursor-pointer text-fourMain', {
-                    'text-third': isDisabled || isApplying,
-                })}
-            >
-                <div className="line-clamp-5 min-h-[24px] break-words text-left text-medium leading-6">{content}</div>
-                <div className="text-left">
-                    {compact([
-                        post?.images.length ? t`[Photo]` : undefined,
-                        post?.videos.length ? t`[Video]` : undefined,
-                        post?.rpPayload ? t`[LuckyDrop]` : undefined,
-                        post?.poll ? t`[Poll]` : undefined,
-                    ]).join('')}
+                <div className="mt-2 flex items-center gap-x-1.5">
+                    <span className="flex items-center gap-x-1">
+                        {post?.availableSources.map((y) => (
+                            <SocialSourceIcon key={y} source={y} size={16} />
+                        ))}
+                    </span>
+                    <span className="truncate text-left text-xs font-medium leading-5 text-secondary">
+                        <Trans>Saved on {dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')}</Trans>
+                    </span>
+                    {draft.draftType === DraftPostType.Cloud ? (
+                        <Tooltip placement="top" content={<Trans>Cloud Draft</Trans>}>
+                            <CloudIcon className="shrink-0 text-secondary" width={14} height={14} />
+                        </Tooltip>
+                    ) : null}
                 </div>
-            </div>
-            <div className="flex items-center gap-x-1">
-                <span className="flex items-center gap-x-1 font-bold">
-                    {post?.availableSources.map((y) => (
-                        <SocialSourceIcon key={y} source={y} size={20} />
-                    ))}
-                </span>
-                <span className="text-left text-[13px] font-medium leading-6 text-secondary">
-                    <Trans>Saved on {dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')}</Trans>
-                </span>
-                {draft.draftType === DraftPostType.Cloud ? (
-                    <Tooltip placement="top" content={<Trans>Cloud Draft</Trans>}>
-                        <CloudIcon className="shrink-0 text-secondary" width={16} height={16} />
-                    </Tooltip>
-                ) : null}
-            </div>
-        </ClickableArea>
+            </ClickableArea>
+        </div>
     );
 });
