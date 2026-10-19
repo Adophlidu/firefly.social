@@ -20,7 +20,7 @@ import type { FireflySession } from '#/providers/firefly/Session.js';
 const MNEMONIC = Array.from({ length: 24 }, (_, i) => `word${i}`).join(' ');
 
 const LOGIN_DATA = {
-    fid: 123,
+    fid: '123',
     signerPublickey: '0xpub',
     signerPrivatekey: 'abcdef',
     accessToken: 'legacy-token',
@@ -44,7 +44,8 @@ describe('farcaster-recovery-phrase-login route', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         flags.farcasterRecoveryPhrase = true;
-        fetchJson.mockResolvedValue({ code: 0, data: JSON.stringify(LOGIN_DATA) });
+        // the backend omits `code` on success
+        fetchJson.mockResolvedValue({ data: JSON.stringify(LOGIN_DATA) });
     });
 
     test('returns 404 when the feature is disabled', async () => {
@@ -104,5 +105,15 @@ describe('farcaster-recovery-phrase-login route', () => {
 
         expect(response.status).toBe(409);
         expect(json.error.message).toContain('already bound');
+    });
+
+    test('surfaces the backend error when there is no data', async () => {
+        fetchJson.mockResolvedValue({ code: 107, error: ['wrong mnemonic'] });
+
+        const response = await POST(createRequest(MNEMONIC));
+        const json = await response.json();
+
+        expect(response.status).toBe(400);
+        expect(json.error.message).toBe('wrong mnemonic');
     });
 });

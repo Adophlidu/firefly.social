@@ -71,7 +71,8 @@ export const POST = compose(withRequestErrorHandler(), async (request: NextReque
     }
     if (response.code === 103) return createErrorResponseJson('Account does not exist.', { status: 404 });
     if (response.code === 403) return createErrorResponseJson('Forbidden.', { status: 403 });
-    if (response.code !== 0 || !response.data) {
+    // a successful login/fid response carries only `data`, without `code`
+    if (!response.data) {
         return createErrorResponseJson(first(response.error) ?? 'Failed to login with recovery phrase.', {
             status: 400,
         });
