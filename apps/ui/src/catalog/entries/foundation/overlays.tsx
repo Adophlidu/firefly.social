@@ -8,6 +8,7 @@ import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { EnsListHoverDemo } from '#/components/catalog/foundation/overlays/EnsListHoverDemo.js';
 import {
     ChannelHoverDemo,
     ProfileHoverDemo,
@@ -236,6 +237,16 @@ import { TokenCard } from '@dimensiondev/ui/TokenCard';
 
 <EntityHoverCard className="!max-w-none" content={<RiskCard level={level} security={security} messages={messages} />}>
   <AlertIcon />
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'ens',
+                    description: 'Hover a wallet name icon to open the list of ENS names.',
+                    render: <EnsListHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+
+<EntityHoverCard maxWidth={304} content={<EnsList names={names} />}>
+  <EnsIcon />
 </EntityHoverCard>`,
                 },
             ],

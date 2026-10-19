@@ -8,7 +8,7 @@ import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { NetworkType, RelatedWalletSource } from '@dimensiondev/enums';
 import type { VerifiedSource, WalletProfile } from '@dimensiondev/types/firefly';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -140,11 +140,9 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                 );
             })}
             {allEnsList.map(({ Icon, ensList, id, className, itemClassName }) => (
-                <InteractiveTippy
+                <EntityHoverCard
                     key={id}
                     maxWidth={304}
-                    className="tippy-card"
-                    placement="bottom"
                     content={
                         <div className="no-scrollbar flex max-h-[100px] flex-wrap gap-x-[15px] overflow-auto rounded-2xl border-[0.5px] border-secondaryLine bg-primaryBottom p-3">
                             {ensList.map((ens) => {
@@ -161,7 +159,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                     <span>
                         <Icon width={13} height={13} className={cn('cursor-pointer', className)} />
                     </span>
-                </InteractiveTippy>
+                </EntityHoverCard>
             ))}
         </div>
     );
