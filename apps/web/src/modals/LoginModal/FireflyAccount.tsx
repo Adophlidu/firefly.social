@@ -129,7 +129,6 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                                         profile,
                                         connections,
                                     });
-                                    closeLoginModal();
                                     close();
                                     captureEditProfileClickEvent();
                                 }}
@@ -153,7 +152,6 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                                         );
                                         return;
                                     }
-                                    closeLoginModal();
                                     openSignInToFireflyAppModal();
                                 }}
                             >

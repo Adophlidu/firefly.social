@@ -76,6 +76,10 @@
             "types": "./src/resolveInputAnswer.ts",
             "import": "./src/resolveInputAnswer.ts"
         },
+        "./modalStack": {
+            "types": "./src/modalStack.ts",
+            "import": "./src/modalStack.ts"
+        },
         "./inputResponseStore": {
             "types": "./src/inputResponseStore.ts",
             "import": "./src/inputResponseStore.ts"

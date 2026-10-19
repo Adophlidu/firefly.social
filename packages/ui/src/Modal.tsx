@@ -1,10 +1,11 @@
 'use client';
 
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
+import { getServerTopModal, getTopModal, pushModal, subscribeModalStack } from '@dimensiondev/ui/modalStack';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { cn } from '@dimensiondev/utils/cn';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, memo, type MouseEvent, type ReactNode, useEffect, useRef } from 'react';
+import { Fragment, memo, type MouseEvent, type ReactNode, useEffect, useId, useRef, useSyncExternalStore } from 'react';
 
 function stopPropagation(event: MouseEvent) {
     event.stopPropagation();
@@ -54,22 +55,16 @@ export const Modal = memo(function Modal({
 }: ModalProps) {
     const ref = useRef<HTMLDivElement>(null);
 
+    const id = useId();
+
     useEffect(() => {
         if (!open) return;
+        return pushModal(id);
+    }, [open, id]);
 
-        const scrollY = window.scrollY;
-
-        document.body.style.position = 'fixed';
-        document.body.style.top = `-${scrollY}px`;
-        document.body.style.width = '100%';
-
-        return () => {
-            document.body.style.position = '';
-            document.body.style.top = '';
-            document.body.style.width = '';
-            window.scrollTo(0, scrollY);
-        };
-    }, [open]);
+    // Covered by a modal opened above it: hide this one instead of stacking a second backdrop.
+    const topModal = useSyncExternalStore(subscribeModalStack, getTopModal, getServerTopModal);
+    const covered = open && topModal !== undefined && topModal !== id;
 
     return (
         <Transition appear show={open} as={Fragment}>
@@ -78,7 +73,11 @@ export const Modal = memo(function Modal({
                 onClose={disableDialogClose ? () => {} : onClose}
                 tabIndex={-1}
             >
-                <div className="fixed inset-0">
+                <div
+                    className={cn('fixed inset-0 transition-opacity duration-200', {
+                        'invisible opacity-0': covered,
+                    })}
+                >
                     <div
                         className={cn(
                             'flex min-h-full items-center justify-center p-0 text-center md:p-4',

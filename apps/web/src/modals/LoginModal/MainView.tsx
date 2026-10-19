@@ -17,7 +17,6 @@ import { useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
-import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
@@ -51,7 +50,6 @@ function FireflyLoginButton() {
         <button
             className="flex h-[56px] w-full items-center gap-2 rounded-lg border border-highlight bg-bg px-2 text-left text-sm text-main"
             onClick={() => {
-                closeLoginModal();
                 captureMobileQrLoginClickEvent();
                 openSignInWithFireflyAppModal();
             }}
