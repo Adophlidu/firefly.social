@@ -204,6 +204,7 @@ allowBuilds:
     '@napi-rs/image-linux-x64-musl': false
     '@napi-rs/image-win32-ia32-msvc': false
     '@napi-rs/image-win32-x64-msvc': false
+    '@parcel/watcher': false
     '@reown/appkit': false
     '@swc/core': true
     bufferutil: false

@@ -17,6 +17,11 @@
             "import": "./dist/hotpot.js",
             "require": "./dist/hotpot.cjs"
         },
+        "./lol-worlds-2026": {
+            "types": "./dist/lol-worlds-2026.d.ts",
+            "import": "./dist/lol-worlds-2026.js",
+            "require": "./dist/lol-worlds-2026.cjs"
+        },
         "./wallet": {
             "types": "./dist/wallet.d.ts",
             "import": "./dist/wallet.js",

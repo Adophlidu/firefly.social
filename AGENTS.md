@@ -6,17 +6,18 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in
 
 Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and EVM/Solana wallets. pnpm workspaces + Turbo, Node from `.node-version`, `pnpm@11.6.0` pinned via `packageManager` (no npm or yarn).
 
-| Directory              | What it is                                                                                                            | Nested guide            |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `apps/web`             | The main site: Next.js 16 App Router, Tailwind, ~3k source files                                                      | `apps/web/AGENTS.md`    |
-| `apps/wallet`          | Wallet and perps trading: TanStack Start on Vite, shadcn/ui + `@dimensiondev/ui`                                      | `apps/wallet/AGENTS.md` |
-| `apps/dm`              | Direct messages: browser-only Vite SPA embedded through an iframe bridge                                              | `apps/dm/AGENTS.md`     |
-| `apps/chat`, `apps/ui` | Small Next.js apps: AI chat on the `eve` agent backend; the design catalog                                            | their `AGENTS.md`       |
-| `apps/hotpot`          | Standalone promo microsite (Web3 Hotpot Giveaway), no shared deps                                                     | `apps/hotpot/AGENTS.md` |
-| `apps/about`           | Static marketing site at `/about`: Next.js + Panda CSS                                                                | `apps/about/AGENTS.md`  |
-| `packages/*`           | 25 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`    |
-| `workers/*`            | 20 Cloudflare Workers (bsky, farcaster, lens, x, ens, link-preview, og, ...) plus the `shared` and `client` libraries | `workers/AGENTS.md`     |
-| `e2e/`                 | Playwright: hermetic CI suite plus a CDP-attached local suite                                                         | `e2e/AGENTS.md`         |
+| Directory              | What it is                                                                                                            | Nested guide                     |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `apps/web`             | The main site: Next.js 16 App Router, Tailwind, ~3k source files                                                      | `apps/web/AGENTS.md`             |
+| `apps/wallet`          | Wallet and perps trading: TanStack Start on Vite, shadcn/ui + `@dimensiondev/ui`                                      | `apps/wallet/AGENTS.md`          |
+| `apps/dm`              | Direct messages: browser-only Vite SPA embedded through an iframe bridge                                              | `apps/dm/AGENTS.md`              |
+| `apps/chat`, `apps/ui` | Small Next.js apps: AI chat on the `eve` agent backend; the design catalog                                            | their `AGENTS.md`                |
+| `apps/hotpot`          | Standalone promo microsite (Web3 Hotpot Giveaway), no shared deps                                                     | `apps/hotpot/AGENTS.md`          |
+| `apps/lol-worlds-2026` | LoL Worlds 2026 prediction-campaign microsite, embedded via `/event/lol-worlds`                                       | `apps/lol-worlds-2026/AGENTS.md` |
+| `apps/about`           | Static marketing site at `/about`: Next.js + Panda CSS                                                                | `apps/about/AGENTS.md`           |
+| `packages/*`           | 25 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`             |
+| `workers/*`            | 20 Cloudflare Workers (bsky, farcaster, lens, x, ens, link-preview, og, ...) plus the `shared` and `client` libraries | `workers/AGENTS.md`              |
+| `e2e/`                 | Playwright: hermetic CI suite plus a CDP-attached local suite                                                         | `e2e/AGENTS.md`                  |
 
 ## Setup
 
@@ -38,7 +39,7 @@ pnpm test             # Vitest once per workspace (apps/web/tests, apps/wallet/t
 pnpm --filter @dimensiondev/firefly-web exec vitest run tests/<path>   # one test file
 pnpm test:e2e:ci      # hermetic Playwright suite (default e2e for agents; see e2e/AGENTS.md)
 pnpm code-health      # knip (unused files fail) + jscpd
-pnpm dev:apps         # dev servers: web :3000, wallet :3001, chat :3002, dm :3003 (ui has no fixed port and collides with web; run it alone with -p)
+pnpm dev:apps         # dev servers: web :3000, wallet :3001, chat :3002, dm :3003, lol-worlds-2026 :3006 (ui has no fixed port and collides with web; run it alone with -p)
 pnpm lingui           # extract/compile i18n catalogs for every app
 node .github/scripts/validate-agent-config.mjs   # after editing AGENTS.md, docs/ or .agents/
 ```
@@ -62,7 +63,7 @@ Read the one your task needs, not all of them.
 - In apps/web, `next/image`, `next/link` and `next/dynamic` are imported through `#/esm/Image.js`, `#/esm/Link.js` and `#/esm/dynamic.js`; `next/navigation.js` is imported directly except `useRouter`, which comes from `@bprogress/next`.
 - In-app layers in apps/web: `helpers → store → services/providers → hooks → components/modals/app` only import downward; React contexts live in `contexts/` and feature-bound hooks next to their feature (`components/<Feature>/hooks/`).
 - Cross-package layers: a package never imports a sibling of its own layer or anything above it (`enums` is the base everyone may import; `ui`, `auth`, `miniapps`, `web3` are Layer 1.5, may import each other, and only apps depend on them). Map in `docs/architecture.md`.
-- Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`, `hotpot`).
+- Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`, `hotpot`, `lol-worlds-2026`).
 - In apps/web, the wagmi/AppKit stack is reached only through `configs/wagmiClientLoader.ts`; a raw `import('#/configs/wagmiClient.js')` elsewhere adds ~540 KB to every page.
 
 ## Conventions ESLint does not enforce

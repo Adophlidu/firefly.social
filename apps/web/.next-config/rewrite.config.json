@@ -34,6 +34,11 @@
         "canary": "https://the-international-2026-staging.firefly.social/dota-iframe",
         "production": "https://the-international-2026.firefly.social/dota-iframe"
     },
+    "/lol-worlds-iframe": {
+        "staging": "https://lol-worlds-2026-staging.firefly.social/lol-worlds-iframe",
+        "canary": "https://lol-worlds-2026-staging.firefly.social/lol-worlds-iframe",
+        "production": "https://lol-worlds-2026.firefly.social/lol-worlds-iframe"
+    },
     "/about": {
         "staging": "https://firefly-social-about-git-main-dimension-dev.vercel.app/about",
         "canary": "https://firefly-social-about-git-main-dimension-dev.vercel.app/about",

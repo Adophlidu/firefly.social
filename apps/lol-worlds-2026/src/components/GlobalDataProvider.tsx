@@ -1,0 +1,71 @@
+'use client';
+
+import { useQuery } from '@tanstack/react-query';
+import type { PropsWithChildren } from 'react';
+import { useMemo } from 'react';
+
+import { LOL_EVENT_ENDS_AT, LOL_EVENT_STARTS_AT, LOL_MOCK_ACTIVITY_STATUS } from '#/constants/lolConfig.js';
+import { GlobalDataContext } from '#/contexts/GlobalDataContext.js';
+import { useLoginState } from '#/hooks/useLogin.js';
+import { useNow } from '#/hooks/useNow.js';
+import { fetchLolActivityInfo, normalizeIsoTime, resolveActivityStatus } from '#/services/activity/index.js';
+import { fetchPolymarketAccount } from '#/services/polymarket/index.js';
+
+type GlobalDataProviderProps = PropsWithChildren;
+
+/**
+ * Provides live global event data:
+ * - `activityId` / `activityStatus` / start+end times from `/v1/activity/info`
+ *   (unauthenticated, always fetched).
+ * - `polymarketAddress` from `/polymarket/v1/polymarket/getAccount`, resolved
+ *   only once the user is logged in (gates the private hooks).
+ *
+ * Until the info request resolves (or if it fails) the status/times fall back
+ * to the static constants so the preview still renders.
+ */
+export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
+    const infoQuery = useQuery({
+        queryKey: ['lol-worlds', 'activity-info'],
+        queryFn: ({ signal }) => fetchLolActivityInfo(signal),
+        staleTime: 1000 * 60,
+    });
+
+    // `token` is present only when logged in (getFireflyToken throws otherwise).
+    const loginState = useLoginState();
+    const token = loginState.data;
+
+    const accountQuery = useQuery({
+        queryKey: ['lol-worlds', 'polymarket-account'],
+        enabled: !!token,
+        queryFn: ({ signal }) => fetchPolymarketAccount(signal),
+    });
+
+    const info = infoQuery.data ?? null;
+
+    // Tick every second so the status can self-promote at the start/end boundary.
+    // `activityStatus` is a primitive string, so the context value keeps a stable
+    // reference unless the status actually flips.
+    const now = useNow();
+    const activityStatus = info ? resolveActivityStatus(info, now) : LOL_MOCK_ACTIVITY_STATUS;
+
+    // True only while the login token → getAccount chain is genuinely in flight;
+    // lets the hero CTA render a spinner instead of flashing the wrong state.
+    const isAccountResolving =
+        !accountQuery.data?.proxyAddress && (loginState.isLoading || (!!token && accountQuery.isLoading));
+
+    const value = useMemo(
+        () => ({
+            activityId: info?.id ?? null,
+            activityStatus,
+            activityStartsAt: normalizeIsoTime(info?.start_time) ?? LOL_EVENT_STARTS_AT,
+            activityEndsAt: normalizeIsoTime(info?.end_time) ?? LOL_EVENT_ENDS_AT,
+            polymarketAddress: accountQuery.data?.proxyAddress ?? null,
+            isActivityLoading: infoQuery.isLoading,
+            activityInfoResolved: !!info,
+            isAccountResolving,
+        }),
+        [info, activityStatus, accountQuery.data, infoQuery.isLoading, isAccountResolving],
+    );
+
+    return <GlobalDataContext.Provider value={value}>{children}</GlobalDataContext.Provider>;
+}

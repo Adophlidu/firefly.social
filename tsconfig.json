@@ -5,6 +5,7 @@
         { "path": "./apps/chat" },
         { "path": "./apps/dm" },
         { "path": "./apps/hotpot" },
+        { "path": "./apps/lol-worlds-2026" },
         { "path": "./apps/ui" },
         { "path": "./apps/wallet" },
         { "path": "./apps/web" }
