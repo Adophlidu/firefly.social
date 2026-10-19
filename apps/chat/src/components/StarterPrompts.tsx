@@ -63,7 +63,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
         >
             <div className="flex items-center justify-between gap-2 ps-1">
                 <h2 id={headingId} className="flex min-w-0 items-center gap-1.5 text-sm text-second">
-                    <LightbulbIcon variant="filled" className="size-4 shrink-0" aria-hidden />
+                    <LightbulbIcon className="size-4 shrink-0" aria-hidden />
                     <span className="truncate">
                         <Trans>See what Firefly AI can do</Trans>
                     </span>

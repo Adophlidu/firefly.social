@@ -3,5 +3,5 @@ import { createIcon } from '#/createIcon.js';
 
 export const ArrowUpIcon = createIcon(
     'ArrowUpIcon',
-    <path d="M12 21.5V2.5M6.343 8.157L12 2.5L17.657 8.157" stroke="currentColor" strokeWidth={1.75} />,
+    <path d="M12 19V5M5 12L12 5L19 12" stroke="currentColor" strokeWidth={1.75} />,
 );

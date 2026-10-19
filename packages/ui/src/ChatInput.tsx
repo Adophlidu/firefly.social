@@ -343,7 +343,7 @@ export const ChatInput = memo(function ChatInput({
                                     className={cn(composerActionClassName, 'disabled:opacity-40')}
                                     onClick={() => fileInputRef.current?.click()}
                                 >
-                                    <AttachmentIcon width={20} height={20} className="-rotate-45" />
+                                    <AttachmentIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                         ) : null}

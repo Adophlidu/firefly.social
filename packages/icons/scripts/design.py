@@ -59,12 +59,12 @@ def _():
 
 @icon('arrow-up', 'arrows', ['send', 'submit'])
 def _():
-    return [mark('M12 21.5V2.5M6.343 8.157L12 2.5L17.657 8.157')]
+    return [mark('M12 19V5M5 12L12 5L19 12')]
 
 
 @icon('arrow-down', 'arrows', [])
 def _():
-    return [mark('M12 2.5V21.5M6.343 15.843L12 21.5L17.657 15.843')]
+    return [mark('M12 5V19M5 12L12 19L19 12')]
 
 
 @icon('arrow-down-left', 'arrows', ['receive'])
@@ -441,7 +441,11 @@ def _():
 
 @icon('lightbulb', 'system', ['idea', 'tip', 'insight'])
 def _():
-    return [shape('M9 17V14.75A6.5 6.5 0 1 1 15 14.75V17Z'), mark('M9.5 20.125H14.5M12 11.5V17')]
+    # Squared top-right quadrant, like the head of `user`.
+    return [
+        shape('M18.25 3.875V9.25A6.25 6.25 0 0 1 14.75 14.86V16.25H9.25V14.86A6.25 6.25 0 0 1 12 3H17.375'),
+        mark('M9.75 19.5H14.25M12 12V16.25'),
+    ]
 
 
 @icon('cloud', 'system', ['weather'])
@@ -504,7 +508,7 @@ def _():
 
 @icon('attachment', 'media', ['paperclip', 'attach'])
 def _():
-    return [mark(rotate_path('M16 7.5L16 17A4 4 0 0 1 8 17L8 5A2.5 2.5 0 0 1 13 5L13 16', 45))]
+    return [mark('M16 7.5V16.75A4 4 0 0 1 8 16.75V5.5A2.5 2.5 0 0 1 13 5.5V16')]
 
 
 @icon('face-smile', 'media', ['emoji', 'happy'])
