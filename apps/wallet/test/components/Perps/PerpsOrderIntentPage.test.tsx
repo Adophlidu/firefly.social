@@ -46,7 +46,7 @@ vi.mock('@tanstack/react-query', () => ({
     },
 }));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
-vi.mock('wagmi', () => ({ useConnectors: () => [], useWalletClient: () => ({}) }));
+vi.mock('#/hooks/perps/usePerpsWalletClient.js', () => ({ usePerpsWalletClient: () => ({}) }));
 vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
     usePerpsMarketData: () => ({ rawCoin: 'BTC', dex: '', coinInfo: undefined }),
 }));

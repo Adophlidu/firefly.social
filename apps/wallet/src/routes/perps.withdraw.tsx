@@ -1,4 +1,3 @@
-import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
@@ -12,7 +11,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
 import { useMemo, useState } from 'react';
-import { useConnectors, useWalletClient } from 'wagmi';
 
 import UsdcIcon from '#/assets/perps-withdraw/usdc.svg';
 import { Button } from '#/components/Button.js';
@@ -27,6 +25,7 @@ import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
 import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
 
@@ -62,12 +61,9 @@ const publishResult = (status: 'success' | 'failed' | 'cancelled') => publishPer
 function PerpsWithdrawPage() {
     const [amount, setAmount] = useState('');
     const [showServiceFee, setShowServiceFee] = useState(false);
-    const connectors = useConnectors();
     const queryClient = useQueryClient();
     const { address, isLoading: isWalletLoading } = useEmbeddedEvmWalletContext();
-    const { data: walletClient } = useWalletClient({
-        connector: connectors.find((item) => item.id === PRIVY_CONNECTOR_ID),
-    });
+    const { data: walletClient } = usePerpsWalletClient();
     const { withdrawable, isQueryPending: isAccountLoading } = usePerpsComputedAccountValue(address ?? undefined);
     const { isBlocked, isLoading: isGeoblockLoading } = useIsPerpsBlocked();
     const validation = useMemo(() => {

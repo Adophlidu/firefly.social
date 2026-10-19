@@ -33,10 +33,7 @@ vi.mock('@dimensiondev/perps-react', () => ({
         staleTime: Infinity,
     }),
 }));
-vi.mock('wagmi', () => ({
-    useConnectors: () => [],
-    useWalletClient: () => ({ data: {} }),
-}));
+vi.mock('#/hooks/perps/usePerpsWalletClient.js', () => ({ usePerpsWalletClient: () => ({ data: {} }) }));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('sonner', () => ({ toast: { error: mocks.error, success: vi.fn() } }));
 vi.mock('#/components/Perps/usePerpsAccountValueStream.js', () => ({ usePerpsAccountValueStream: vi.fn() }));

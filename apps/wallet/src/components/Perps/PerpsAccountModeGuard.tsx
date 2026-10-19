@@ -1,4 +1,3 @@
-import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import {
     formatPerpsBuilderMaxFeeRate,
     isPerpsBuilderFeeApproved,
@@ -19,7 +18,6 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { memo, type PropsWithChildren, useCallback, useEffect, useRef } from 'react';
-import { useConnectors, useWalletClient } from 'wagmi';
 
 import { Button } from '#/components/Button.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
@@ -31,6 +29,7 @@ import { canBindPerpsReferral } from '#/helpers/perpsFeeConfig.js';
 import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import { perpsFeeConfigQueryOptions } from '#/queries/perpsFeeConfigQueryOptions.js';
 
@@ -49,12 +48,9 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     const client = usePerpsClient();
     const queryClient = useQueryClient();
     const navigate = useNavigate();
-    const connectors = useConnectors();
     const { address, isLoading: isWalletLoading } = useEmbeddedEvmWalletContext();
     const perpsAddress = address as PerpsAddress | null;
-    const { data: walletClient } = useWalletClient({
-        connector: connectors.find((connector) => connector.id === PRIVY_CONNECTOR_ID),
-    });
+    const { data: walletClient, error: walletClientError, refetch: refetchWalletClient } = usePerpsWalletClient();
     const queryAddress = perpsAddress ?? EMPTY_ADDRESS;
     const enabled = Boolean(perpsAddress);
     const abstraction = useQuery({ ...perpsUserAbstractionQueryOptions(client, queryAddress), enabled });
@@ -201,6 +197,18 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     }, [bindReferral, canBindReferral, isBuilderFeeApproved, perpsAddress, referralCode, requirement, walletClient]);
 
     if (allowAccessWithoutUnified) return children;
+
+    // Without this the guard would wait on `walletClient` forever.
+    if (walletClientError) {
+        return (
+            <AccountModeNotice
+                title={<Trans>Unable to verify account mode</Trans>}
+                description={<Trans>Check your connection and try again.</Trans>}
+                actionLabel={<Trans>Try again</Trans>}
+                onAction={() => void refetchWalletClient()}
+            />
+        );
+    }
 
     const isLoading =
         isWalletLoading ||

@@ -1,4 +1,3 @@
-import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import type { PerpsIntent, PerpsOrderNotificationResult } from '@dimensiondev/iframe-bridge';
 import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
@@ -35,7 +34,6 @@ import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nk
 import { useMutation, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useConnectors, useWalletClient } from 'wagmi';
 
 import { type AdjustMarginMode, getAdjustMarginInputState } from '#/components/Perps/adjustMarginInput.js';
 import { buildPerpsModifyOrder } from '#/components/Perps/buildPerpsModifyOrder.js';
@@ -59,6 +57,7 @@ import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMes
 import { publishPerpsMutation, publishPerpsMutationStarted } from '#/helpers/perpsMutation.js';
 import { capturePerpsActionConfirmAndWait, isPerpsActionIntent } from '#/helpers/perpsTelemetry.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { perpsFeeConfigQueryOptions } from '#/queries/perpsFeeConfigQueryOptions.js';
 
@@ -108,11 +107,8 @@ export function PerpsActionSheet({
     const client = usePerpsClient();
     const { data: feeConfig } = useQuery(perpsFeeConfigQueryOptions());
     const markets = usePerpsMarkets();
-    const connectors = useConnectors();
     const address = useCachedEvmAddress();
-    const { data: walletClient } = useWalletClient({
-        connector: connectors.find((connector) => connector.id === PRIVY_CONNECTOR_ID),
-    });
+    const { data: walletClient } = usePerpsWalletClient();
     const targetCoin = 'coin' in intent && intent.coin ? toRawPerpsCoin(intent.coin) : (positions[0]?.coin ?? 'BTC');
     const targetCoinDisplayName = toPerpsCoinDisplayName(targetCoin);
     const { coinInfo } = usePerpsMarketData(targetCoin);

@@ -1,4 +1,3 @@
-import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
@@ -40,7 +39,6 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
 import { memo, useEffect, useMemo, useState } from 'react';
-import { useConnectors, useWalletClient } from 'wagmi';
 
 import {
     getPerpsLeveragePositionLimit,
@@ -77,6 +75,7 @@ import {
 } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
 import { perpsFeeConfigQueryOptions } from '#/queries/perpsFeeConfigQueryOptions.js';
@@ -109,14 +108,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const client = usePerpsClient();
     const { data: feeConfig } = useQuery(perpsFeeConfigQueryOptions());
     const navigate = useNavigate();
-    const connectors = useConnectors();
     const address = useCachedEvmAddress();
     const perpsAddress = address as PerpsAddress | undefined;
     usePerpsAccountValueStream(perpsAddress);
     const computedAccount = usePerpsComputedAccountValue(perpsAddress);
-    const { data: walletClient } = useWalletClient({
-        connector: connectors.find((connector) => connector.id === PRIVY_CONNECTOR_ID),
-    });
+    const { data: walletClient } = usePerpsWalletClient();
     const { isBlocked, isLoading: isGeoblockLoading } = useIsPerpsBlocked();
     const { activeAssetData, coinInfo, dex, rawCoin } = usePerpsMarketData(coin, address ?? undefined);
     const coinDisplayName = toPerpsCoinDisplayName(rawCoin);
