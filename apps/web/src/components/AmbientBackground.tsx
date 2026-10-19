@@ -80,7 +80,7 @@ function useIsBareChatRoute() {
 
 /**
  * Atmosphere for the bare `/chat` route only (not `/chat/[sessionId]`).
- * Mounted from the persistent `chat/layout.tsx` so a Next navigation to
+ * Mounted by `ChatAccessGate` in the persistent `chat/layout.tsx` so a Next navigation to
  * `/chat/:id` can fade the layer out instead of tearing it down. ChatEmbed
  * also `replaceState`s to `/chat/:id` without a Next navigation (to keep the
  * iframe alive); that path is hidden via the address bar. `fixed` keeps the layer from being cropped at the sidebar edge and

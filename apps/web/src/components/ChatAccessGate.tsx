@@ -5,6 +5,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect } from 'react';
 
+import { AmbientBackground } from '#/components/AmbientBackground.js';
 import { ChatAccessPlaceholder } from '#/components/ChatAccessPlaceholder.js';
 import { ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
@@ -30,7 +31,16 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         );
     }
 
-    if (isWhitelisted) return children;
+    // Rendered here, under the persistent chat layout, so `/chat` <-> `/chat/[sessionId]`
+    // navigations can fade the ambient layer out; gated users get a still background.
+    if (isWhitelisted) {
+        return (
+            <>
+                <AmbientBackground />
+                {children}
+            </>
+        );
+    }
 
     return (
         <div className="relative h-dvh w-full overflow-hidden">
