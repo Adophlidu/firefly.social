@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { canBindPerpsReferral, PERPS_FEE_CONFIG_FALLBACK, resolvePerpsFeeConfig } from '#/helpers/perpsFeeConfig.js';
+import {
+    canBindPerpsReferral,
+    PERPS_FEE_CONFIG_FALLBACK,
+    resolvePerpsFeeConfig,
+    withPerpsFeeConfigFallback,
+} from '#/helpers/perpsFeeConfig.js';
 
 describe('resolvePerpsFeeConfig', () => {
     it('resolves the client fallback', () => {
@@ -41,5 +46,47 @@ describe('canBindPerpsReferral', () => {
         expect(canBindPerpsReferral({ referredBy: null, cumVlm: '10000' })).toBe(false);
         expect(canBindPerpsReferral({ referredBy: null, cumVlm: 'NaN' })).toBe(false);
         expect(canBindPerpsReferral(undefined)).toBe(false);
+    });
+});
+
+describe('withPerpsFeeConfigFallback', () => {
+    const REMOTE = {
+        builderAddress: '0x2222222222222222222222222222222222222222',
+        builderFee: 30,
+        referralCode: 'REMOTE',
+    };
+
+    it('keeps a complete backend config', () => {
+        expect(withPerpsFeeConfigFallback(REMOTE)).toEqual(REMOTE);
+    });
+
+    it('uses the fallback when the request failed', () => {
+        expect(withPerpsFeeConfigFallback(null)).toEqual(PERPS_FEE_CONFIG_FALLBACK);
+        expect(withPerpsFeeConfigFallback(undefined)).toEqual(PERPS_FEE_CONFIG_FALLBACK);
+    });
+
+    it('uses the fallback for the unset values the backend returns', () => {
+        expect(withPerpsFeeConfigFallback({ builderAddress: '', builderFee: 0, referralCode: '' })).toEqual(
+            PERPS_FEE_CONFIG_FALLBACK,
+        );
+        expect(withPerpsFeeConfigFallback({ ...REMOTE, referralCode: '  ' }).referralCode).toBe('FIREFLYAPP');
+    });
+
+    it('replaces the builder address and fee together', () => {
+        const fallbackBuilder = {
+            builderAddress: PERPS_FEE_CONFIG_FALLBACK.builderAddress,
+            builderFee: PERPS_FEE_CONFIG_FALLBACK.builderFee,
+        };
+        for (const builder of [
+            { builderFee: 0 },
+            { builderAddress: '' },
+            { builderAddress: '0x123' },
+            { builderFee: 101 },
+        ]) {
+            expect(withPerpsFeeConfigFallback({ ...REMOTE, ...builder })).toEqual({
+                ...fallbackBuilder,
+                referralCode: 'REMOTE',
+            });
+        }
     });
 });

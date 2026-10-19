@@ -37,6 +37,7 @@ import {
     type GetPolymarketHistoryResponse,
     type GetPolymarketToWinAmountResponse,
     type GetPolymarketV2PositionsResponse,
+    type PerpsConfigResponse,
     type PerpsWithdrawExecuteResponse,
     type PerpsWithdrawQuoteResponse,
     type PerpsWithdrawRequest,
@@ -98,6 +99,11 @@ export class FireflyEndpoint extends Fetch {
 
     async removePerpsFavorite(name: string) {
         const result = await this.post<Response<void>>('/v1/perps/favorites/remove', { name });
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async getPerpsConfig(signal?: AbortSignal) {
+        const result = await this.get<PerpsConfigResponse>('/v1/perps/config', { signal });
         return resolveFireflyResponseData(result.data);
     }
 

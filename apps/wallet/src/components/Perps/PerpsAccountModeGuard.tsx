@@ -22,7 +22,11 @@ import { memo, type PropsWithChildren, useCallback, useEffect, useRef } from 're
 import { Button } from '#/components/Button.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { getPerpsAccountModeRequirement } from '#/components/Perps/perpsAccountMode.js';
+import {
+    getPerpsAccountModeRequirement,
+    isAwaitingFreshPerpsState,
+    needsPerpsBalances,
+} from '#/components/Perps/perpsAccountMode.js';
 import { PerpsFundingGuide } from '#/components/Perps/PerpsFundingGuide.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { canBindPerpsReferral } from '#/helpers/perpsFeeConfig.js';
@@ -30,6 +34,7 @@ import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
+import { usePrefetchPerpsAccountGate } from '#/hooks/perps/usePrefetchPerpsAccountGate.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import { perpsFeeConfigQueryOptions } from '#/queries/perpsFeeConfigQueryOptions.js';
 
@@ -53,6 +58,8 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     const { data: walletClient, error: walletClientError, refetch: refetchWalletClient } = usePerpsWalletClient();
     const queryAddress = perpsAddress ?? EMPTY_ADDRESS;
     const enabled = Boolean(perpsAddress);
+    // Starts the builder approval request before the fee config resolves.
+    usePrefetchPerpsAccountGate(perpsAddress);
     const abstraction = useQuery({ ...perpsUserAbstractionQueryOptions(client, queryAddress), enabled });
     const defaultAccountRefetchInterval = abstraction.data === 'default' ? DEFAULT_ACCOUNT_REFETCH_INTERVAL : false;
     const account = useQuery({
@@ -91,6 +98,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         alreadyAttempted: false,
     });
     const requirement = getPerpsAccountModeRequirement(mode, isFunded);
+    const waitsOnBalances = needsPerpsBalances(mode);
 
     const switchMutation = useMutation({
         mutationFn: () =>
@@ -165,8 +173,10 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         }
     }, [navigate, perpsAddress]);
 
+    // A prefetched "default" may be outdated; switching on it would send a needless request.
+    const isModeUnconfirmed = isAwaitingFreshPerpsState(true, abstraction);
     useEffect(() => {
-        if (!perpsAddress || !walletClient) return;
+        if (!perpsAddress || !walletClient || isModeUnconfirmed) return;
         if (
             !shouldAutoSwitchToUnified({
                 enabled: true,
@@ -181,7 +191,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
 
         attemptedForAddressRef.current = perpsAddress;
         switchToUnified();
-    }, [mode, perpAccountValue, perpsAddress, spotUsdcTotal, switchToUnified, walletClient]);
+    }, [isModeUnconfirmed, mode, perpAccountValue, perpsAddress, spotUsdcTotal, switchToUnified, walletClient]);
 
     const isBuilderFeeApproved = !builder || isPerpsBuilderFeeApproved(builderApproval.data, builder);
     // The builder fee only matters once the account is unified; funding and switching never wait on it.
@@ -215,10 +225,13 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         !perpsAddress ||
         !walletClient ||
         abstraction.isPending ||
-        account.isPending ||
-        spotAccount.isPending ||
+        (waitsOnBalances && (account.isPending || spotAccount.isPending)) ||
         feeConfig.isPending ||
-        (checksBuilderFee && builderApproval.isPending);
+        (checksBuilderFee && builderApproval.isPending) ||
+        isAwaitingFreshPerpsState(mode !== 'UNIFIED_ACCOUNT', abstraction) ||
+        (waitsOnBalances &&
+            (isAwaitingFreshPerpsState(!isFunded, account) || isAwaitingFreshPerpsState(!isFunded, spotAccount))) ||
+        (checksBuilderFee && isAwaitingFreshPerpsState(!isBuilderFeeApproved, builderApproval));
     if (isLoading || isSwitching || (requirement === 'auto-switch' && !switchMutation.isError)) {
         return (
             <AccountModePage>
@@ -234,7 +247,9 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     }
 
     const queryError =
-        abstraction.error ?? account.error ?? spotAccount.error ?? (checksBuilderFee ? builderApproval.error : null);
+        abstraction.error ??
+        (waitsOnBalances ? (account.error ?? spotAccount.error) : null) ??
+        (checksBuilderFee ? builderApproval.error : null);
     if (queryError) {
         const handleRetry = () => {
             void Promise.all([

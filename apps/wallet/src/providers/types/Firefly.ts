@@ -883,6 +883,17 @@ export interface PerpsWithdrawStatus {
 }
 
 export type PerpsWithdrawQuoteResponse = Response<PerpsWithdrawQuote>;
+
+/** `GET /v1/perps/config` (MX-19209). Empty strings and `0` mean the backend has no value configured. */
+export interface PerpsConfig {
+    /** Hyperliquid builder address. */
+    builderCode: string;
+    /** Builder fee in Hyperliquid `f` units, tenths of a basis point (`50` = 0.05%), clamped to 0..100. */
+    rate: number;
+    referralCode: string;
+}
+
+export type PerpsConfigResponse = Response<PerpsConfig>;
 export type PerpsWithdrawExecuteResponse = Response<PerpsWithdrawExecuteResult>;
 export type PerpsWithdrawStatusResponse = Response<PerpsWithdrawStatus>;
 

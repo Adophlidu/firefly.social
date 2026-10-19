@@ -69,7 +69,10 @@ vi.mock('#/helpers/perpsTelemetry.js', () => ({
     formatPerpsTelemetryToken: () => 'BTC-USDC-20x',
 }));
 vi.mock('#/helpers/swap/swapAnalytics.js', () => ({ WalletTelemetryEventId: {} }));
-vi.mock('#/store/fireflyEndpoint.js', () => ({ getFireflyEndpoint: vi.fn() }));
+// No backend config in tests: the fee config query falls back to the client values.
+vi.mock('#/store/fireflyEndpoint.js', () => ({
+    getFireflyEndpoint: vi.fn(() => ({ getPerpsConfig: vi.fn().mockRejectedValue(new Error('offline')) })),
+}));
 
 let root: Root;
 let container: HTMLDivElement;
