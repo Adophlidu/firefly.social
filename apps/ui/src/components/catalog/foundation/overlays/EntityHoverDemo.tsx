@@ -5,6 +5,8 @@ import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
 import { memo, type ReactNode } from 'react';
 
+// Tippy clones `children` to attach a ref, so the trigger has to originate in a
+// client component rather than directly in the (server) overlays page.
 const PROFILE = {
     source: 'lens' as const,
     handle: 'stani',
@@ -35,9 +37,15 @@ const HoverName = memo(function HoverName({ children, card }: { children: string
 export const ProfileHoverDemo = memo(function ProfileHoverDemo() {
     return (
         <p className="text-sm leading-6">
-            Hover <HoverName card={<SocialProfileCard data={PROFILE} className="my-0 w-[300px]" />}>Stani</HoverName> or{' '}
-            <HoverName card={<ChannelClientCard data={CHANNEL} className="my-0 w-[300px]" />}>Base</HoverName>. The
-            first card waits a moment; the next name opens immediately.
+            Hover <HoverName card={<SocialProfileCard data={PROFILE} className="my-0 w-[300px]" />}>Stani</HoverName>.
+        </p>
+    );
+});
+
+export const ChannelHoverDemo = memo(function ChannelHoverDemo() {
+    return (
+        <p className="text-sm leading-6">
+            Hover <HoverName card={<ChannelClientCard data={CHANNEL} className="my-0 w-[300px]" />}>Base</HoverName>.
         </p>
     );
 });

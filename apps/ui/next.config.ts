@@ -87,6 +87,17 @@ const config: NextConfig = {
                 destination: '/client-tools/social-post',
                 permanent: true,
             },
+            {
+                // Entity Hover is a foundation overlay. Chat is one caller.
+                source: '/chat/profile-hover',
+                destination: '/overlays/entity-hover',
+                permanent: true,
+            },
+            {
+                source: '/overlays/profile-hover',
+                destination: '/overlays/entity-hover',
+                permanent: true,
+            },
         ];
     },
 };

@@ -45,7 +45,6 @@ import {
 } from '#/components/catalog/product/chat/FollowupSuggestionsDemo.js';
 import { MessageActionsDemo } from '#/components/catalog/product/chat/MessageActionsDemo.js';
 import { MessageQuickNavDemo } from '#/components/catalog/product/chat/MessageQuickNavDemo.js';
-import { ProfileHoverDemo } from '#/components/catalog/product/chat/ProfileHoverDemo.js';
 import { QuestionOptionListDemo } from '#/components/catalog/product/chat/QuestionOptionListDemo.js';
 import {
     ReasoningMarkdownBlocksDemo,
@@ -653,25 +652,6 @@ const target = parseFireflyLinkUrl('https://firefly.social/token/cex/ethereum');
                     render: <FireflyLinkStatesDemo />,
                     usage: `<FireflyLink target={target} label="Vitalik" display={{ primary: 'Vitalik Buterin', secondary: '@vitalik.eth', image }} />
 <FireflyLink target={target} label="Vitalik" display={null} pending />`,
-                },
-            ],
-        },
-        {
-            slug: 'profile-hover',
-            title: 'Profile Hover',
-            description:
-                'Live @dimensiondev/ui/EntityHoverCard — the card behind a profile or channel name. The first hover waits briefly, the card stays open long enough to move onto it, and the next name opens immediately while one card is warm. Chat profile and club chips use the same card.',
-            examples: [
-                {
-                    label: 'profile and channel',
-                    description: 'Hover a name. Moving to the other name replaces the open card.',
-                    render: <ProfileHoverDemo />,
-                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
-import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
-
-<EntityHoverCard content={<SocialProfileCard data={profile} className="my-0 w-[300px]" />}>
-  <span>Stani</span>
-</EntityHoverCard>`,
                 },
             ],
         },
