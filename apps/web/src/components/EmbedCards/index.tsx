@@ -11,14 +11,18 @@ import { type HTMLProps, memo, useCallback, useMemo, useState } from 'react';
 import { AddressCard, AddressCardIndicator } from '#/components/EmbedCards/AddressCard.js';
 import { DomainCard, DomainCardIndicator } from '#/components/EmbedCards/DomainCard.js';
 import { extractEmbedResources, isAvailableAddress } from '#/components/EmbedCards/helpers.js';
+import { TokenCard, TokenCardIndicator } from '#/components/EmbedCards/TokenCard.js';
 import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import { useEnsAddresses } from '#/hooks/useEnsAddress.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import { searchToken } from '#/providers/firefly/worker/searchToken.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface EmbedEntry {
-    type: 'address' | 'domain';
+    type: 'address' | 'domain' | 'token';
     value: string;
+    /** The smart-tag chain — set for `token` entries only. */
+    chainId?: number;
 }
 
 interface EmbedCardsInnerProps extends HTMLProps<HTMLDivElement> {
@@ -40,6 +44,21 @@ const EmbedCardsInner = memo<EmbedCardsInnerProps>(function EmbedCardsInner({ em
         },
     });
 
+    const tokens = embeds.filter((x) => x.type === 'token');
+    const tokenQueries = useQueries({
+        queries: tokens.map(({ value: address, chainId }) => ({
+            // Same key as useTokenInfo({ address, chain_id }) — shares its cache.
+            queryKey: ['token', { address, chain_id: chainId }],
+            queryFn: () => searchToken({ address, chain_id: chainId }),
+        })),
+        combine(result) {
+            return result.map((query) => !!query.data);
+        },
+    });
+
+    // Availability is tracked per entry with a type-prefixed key, so a token and a wallet
+    // card for the same address never toggle each other.
+    const entryKey = (x: EmbedEntry) => `${x.type}:${x.value}`;
     const [unavailableEmbeds, setUnavailableEmbeds] = useState<string[]>([]);
     const handleAvailableUpdate = useCallback((data: string, available: boolean) => {
         if (available) {
@@ -50,7 +69,7 @@ const EmbedCardsInner = memo<EmbedCardsInnerProps>(function EmbedCardsInner({ em
     }, []);
 
     const availableEmbeds = embeds.filter((x) => {
-        if (unavailableEmbeds.includes(x.value)) return false;
+        if (unavailableEmbeds.includes(entryKey(x))) return false;
 
         switch (x.type) {
             case 'domain':
@@ -58,6 +77,9 @@ const EmbedCardsInner = memo<EmbedCardsInnerProps>(function EmbedCardsInner({ em
             case 'address':
                 const addressQueryIndex = addresses.findIndex((y) => y.value === x.value);
                 return first(addressQueries[addressQueryIndex]);
+            case 'token':
+                const tokenQueryIndex = tokens.findIndex((y) => y.value === x.value);
+                return tokenQueries[tokenQueryIndex];
             default:
                 safeUnreachable(x.type);
                 return false;
@@ -72,9 +94,18 @@ const EmbedCardsInner = memo<EmbedCardsInnerProps>(function EmbedCardsInner({ em
     const renderCard = () => {
         switch (embed.type) {
             case 'address':
-                return <AddressCard key={embed.value} className="rounded-2xl !bg-lightBg" address={embed.value} />;
+                return <AddressCard key={entryKey(embed)} className="rounded-2xl !bg-lightBg" address={embed.value} />;
             case 'domain':
-                return <DomainCard key={embed.value} className="rounded-2xl bg-lightBg" domain={embed.value} />;
+                return <DomainCard key={entryKey(embed)} className="rounded-2xl bg-lightBg" domain={embed.value} />;
+            case 'token':
+                return (
+                    <TokenCard
+                        key={entryKey(embed)}
+                        className="rounded-2xl !bg-lightBg"
+                        address={embed.value}
+                        chainId={embed.chainId}
+                    />
+                );
             default:
                 safeUnreachable(embed.type);
                 return null;
@@ -93,22 +124,34 @@ const EmbedCardsInner = memo<EmbedCardsInnerProps>(function EmbedCardsInner({ em
                             case 'address':
                                 return (
                                     <AddressCardIndicator
-                                        key={item.value}
+                                        key={entryKey(item)}
                                         address={item.value}
                                         active={active}
                                         onClick={handleClick}
-                                        data={item.value}
+                                        data={entryKey(item)}
                                         onAvailableUpdate={handleAvailableUpdate}
                                     />
                                 );
                             case 'domain':
                                 return (
                                     <DomainCardIndicator
-                                        key={item.value}
+                                        key={entryKey(item)}
                                         domain={item.value}
                                         active={active}
                                         onClick={handleClick}
-                                        data={item.value}
+                                        data={entryKey(item)}
+                                        onAvailableUpdate={handleAvailableUpdate}
+                                    />
+                                );
+                            case 'token':
+                                return (
+                                    <TokenCardIndicator
+                                        key={entryKey(item)}
+                                        address={item.value}
+                                        chainId={item.chainId}
+                                        active={active}
+                                        onClick={handleClick}
+                                        data={entryKey(item)}
                                         onAvailableUpdate={handleAvailableUpdate}
                                     />
                                 );
@@ -131,15 +174,15 @@ export const EmbedCards = memo(function EmbedCards({ post, ...rest }: EmbedCards
     const content = post.metadata.content?.content;
     const oembedUrl = resolveOembedUrl(post);
 
-    // Extract links, addresses and domains
-    const { addresses, ignoredLinks, links, domains } = useMemo(
-        () => extractEmbedResources(content, oembedUrl),
-        [oembedUrl, content],
+    // Extract links, addresses, token refs and domains
+    const { addresses, ignoredLinks, links, domains, tokenRefs } = useMemo(
+        () => extractEmbedResources(content, oembedUrl, post.source),
+        [oembedUrl, content, post.source],
     );
 
     const domainResolveResults = useEnsAddresses(domains);
 
-    // Merge links, addresses and domains
+    // Merge links, addresses, token refs and domains
     const embeds = useMemo(() => {
         if (!content) return EMPTY_LIST;
 
@@ -158,6 +201,9 @@ export const EmbedCards = memo(function EmbedCards({ post, ...rest }: EmbedCards
                 .filter((x) => !lowerDomains.some((domain) => domain.includes(x.toLowerCase()))) // exclude addresses that are already in domains
                 .filter((address) => !lowerIgnoredLinks.some((link) => link.includes(address.toLowerCase())))
                 .map((address) => ({ type: 'address', value: address })),
+            ...tokenRefs
+                .filter((x) => !links.some((link) => link.toLowerCase().includes(x.address.toLowerCase()))) // exclude tokens that are already in links
+                .map((x) => ({ type: 'token', value: x.address, chainId: x.chainId })),
             ...availableDomains
                 .filter((domain) => !links.some((link) => link.includes(domain))) // exclude domains in links
                 .map((domain) => ({ type: 'domain', value: domain })),
@@ -165,7 +211,7 @@ export const EmbedCards = memo(function EmbedCards({ post, ...rest }: EmbedCards
 
         const lowercasePostContent = content.toLowerCase();
         return sortBy(embeds, (x) => lowercasePostContent.indexOf(x.value.toLowerCase()));
-    }, [addresses, ignoredLinks, domainResolveResults, domains, links, content]);
+    }, [addresses, ignoredLinks, domainResolveResults, domains, links, tokenRefs, content]);
 
     if (!embeds.length) return null;
 

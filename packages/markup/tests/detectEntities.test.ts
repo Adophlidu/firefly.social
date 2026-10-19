@@ -382,6 +382,16 @@ describe('detectEntities — mention boundary (CJK / punctuation before `@`)', (
         expect(detect('中文/abc 中文#tag 中文$OP', { source: Source.Farcaster, enabled: ALL_ENTITIES })).toEqual([]);
     });
 
+    it('requires whitespace before a Twitter smart tag too', () => {
+        const ents = detect('今天robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c', {
+            source: Source.Twitter,
+            enabled: ALL_ENTITIES,
+        });
+        expect(ents.filter((e) => e.type === 'tokenRef')).toHaveLength(0);
+        // the bare address inside still matches, as it always did
+        expect(ents).toEqual([expect.objectContaining({ type: 'address', chain: 'evm' })]);
+    });
+
     it('prefers a known mention over a longer regex match', () => {
         expect(
             mentions('找@dwr来帮你', {
@@ -389,5 +399,146 @@ describe('detectEntities — mention boundary (CJK / punctuation before `@`)', (
                 knownMentions: [{ handle: 'dwr', profileId: '3', source: Source.Farcaster }],
             }),
         ).toEqual(['@dwr']);
+    });
+});
+
+describe('detectEntities — Twitter `chain:address` smart tags (tokenRef)', () => {
+    const USER_POST = [
+        'test token',
+        '',
+        'solana:DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R',
+        'solana:6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump',
+        'solana:6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump',
+        'robinhood:0x3458e003f6ed93df0f537b8acac6fbe08e41247f',
+        'ethereum:0xb50721bcf8d664c30412cfbc6cf7a15145234ad1',
+        'ethereum:0x6ecf5fe60e27cd03abdba3a19af8dc6845a0da58',
+    ].join('\n');
+
+    const tokenRefs = (text: string, options: Parameters<typeof detectEntities>[1] = {}) =>
+        detect(text, { source: Source.Twitter, enabled: ALL_ENTITIES, ...options }).filter(
+            (e): e is Extract<EntityInline, { type: 'tokenRef' }> => e.type === 'tokenRef',
+        );
+
+    it('detects every smart tag in a multi-token post, splitting chain and value', () => {
+        const ents = detect(USER_POST, { source: Source.Twitter, enabled: ALL_ENTITIES });
+        expect(ents).toHaveLength(6);
+        expect(ents.map((e) => (e as { chain: string }).chain)).toEqual([
+            'solana',
+            'solana',
+            'solana',
+            'robinhood',
+            'ethereum',
+            'ethereum',
+        ]);
+        expect(ents.map((e) => (e as { value: string }).value)).toEqual([
+            'DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R',
+            '6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump',
+            '6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump',
+            '0x3458e003f6ed93df0f537b8acac6fbe08e41247f',
+            '0xb50721bcf8d664c30412cfbc6cf7a15145234ad1',
+            '0x6ecf5fe60e27cd03abdba3a19af8dc6845a0da58',
+        ]);
+    });
+
+    it('tokenRef wins the overlap against the inner bare address', () => {
+        const ents = detect('buy robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c now', {
+            source: Source.Twitter,
+            enabled: ALL_ENTITIES,
+        });
+        expect(ents).toHaveLength(1);
+        expect(ents[0]).toMatchObject({
+            type: 'tokenRef',
+            chain: 'robinhood',
+            value: '0x18e674231a58c239dc7daedcffe15ec3a24cff5c',
+            raw: 'robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c',
+        });
+    });
+
+    it('an unknown chain slug leaves the bare address as an address', () => {
+        const ents = detect('buy bsc:0x18e674231a58c239dc7daedcffe15ec3a24cff5c now', {
+            source: Source.Twitter,
+            enabled: ALL_ENTITIES,
+        });
+        expect(ents.filter((e) => e.type === 'tokenRef')).toHaveLength(0);
+        expect(ents).toEqual([expect.objectContaining({ type: 'address', chain: 'evm' })]);
+    });
+
+    it('is Twitter-only — other sources and sourceless docs never emit it', () => {
+        const text = 'buy robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c now';
+        expect(
+            detect(text, { source: Source.Farcaster, enabled: ALL_ENTITIES }).filter((e) => e.type === 'tokenRef'),
+        ).toHaveLength(0);
+        expect(detect(text).filter((e) => e.type === 'tokenRef')).toHaveLength(0);
+    });
+
+    it('keeps cashtags working next to a smart tag, and a URL swallows the pattern inside it', () => {
+        const ents = detect(
+            '$HOOKR and robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c see https://x.com/search?q=robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c',
+            { source: Source.Twitter, enabled: ALL_ENTITIES },
+        );
+        expect(ents).toEqual([
+            expect.objectContaining({ type: 'cashtag', symbol: 'HOOKR' }),
+            expect.objectContaining({ type: 'tokenRef', chain: 'robinhood' }),
+            expect.objectContaining({
+                type: 'url',
+                raw: 'https://x.com/search?q=robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c',
+            }),
+        ]);
+    });
+
+    it('detects a `base` smart tag too', () => {
+        expect(tokenRefs('mint base:0x18e674231a58c239dc7daedcffe15ec3a24cff5c now')).toMatchObject([
+            { chain: 'base', value: '0x18e674231a58c239dc7daedcffe15ec3a24cff5c' },
+        ]);
+    });
+
+    it('detects `<coin>:native` smart tags alongside contract ones', () => {
+        const ents = detect(
+            'near:native ethereum:0x6ecf5fe60e27cd03abdba3a19af8dc6845a0da58 optimism:native avalanche-2:native dogecoin:native',
+            { source: Source.Twitter, enabled: ALL_ENTITIES },
+        );
+        expect(ents.filter((e) => e.type === 'tokenRef')).toMatchObject([
+            { chain: 'near', value: 'native' },
+            { chain: 'ethereum', value: '0x6ecf5fe60e27cd03abdba3a19af8dc6845a0da58' },
+            { chain: 'optimism', value: 'native' },
+            { chain: 'avalanche-2', value: 'native' },
+            { chain: 'dogecoin', value: 'native' },
+        ]);
+    });
+
+    it('detects the bitcoin and TON native tags', () => {
+        const ents = detect('bitcoin:native the-open-network:native', {
+            source: Source.Twitter,
+            enabled: ALL_ENTITIES,
+        });
+        expect(ents).toMatchObject([
+            { type: 'tokenRef', chain: 'bitcoin', value: 'native' },
+            { type: 'tokenRef', chain: 'the-open-network', value: 'native' },
+        ]);
+    });
+
+    it('detects the same-chain native form next to contract refs', () => {
+        const ents = detect('ethereum:native base:0xba12bc7b210e61e5d3110b997a63ea216e0e18f7 solana:native', {
+            source: Source.Twitter,
+            enabled: ALL_ENTITIES,
+        });
+        expect(ents.filter((e) => e.type === 'tokenRef')).toMatchObject([
+            { chain: 'ethereum', value: 'native' },
+            { chain: 'base', value: '0xba12bc7b210e61e5d3110b997a63ea216e0e18f7' },
+            { chain: 'solana', value: 'native' },
+        ]);
+    });
+
+    it('chains without contract tags (near/optimism/avalanche-2) stay plain text with an address', () => {
+        const ents = detect(
+            'near:0x18e674231a58c239dc7daedcffe15ec3a24cff5c optimism:0x6ecf5fe60e27cd03abdba3a19af8dc6845a0da58 avalanche-2:0x3458e003f6ed93df0f537b8acac6fbe08e41247f',
+            { source: Source.Twitter, enabled: ALL_ENTITIES },
+        );
+        expect(ents.filter((e) => e.type === 'tokenRef')).toHaveLength(0);
+        expect(ents.filter((e) => e.type === 'address')).toHaveLength(3);
+    });
+
+    it('an unlisted native slug stays plain text', () => {
+        expect(detect('buy cardano:native now', { source: Source.Twitter, enabled: ALL_ENTITIES })).toHaveLength(0);
     });
 });

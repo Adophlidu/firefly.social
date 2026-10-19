@@ -1,3 +1,4 @@
+import { Source } from '@dimensiondev/enums';
 import { describe, expect, test, vi } from 'vitest';
 
 import { extractEmbedResources, isAvailableAddress } from '#/components/EmbedCards/helpers.js';
@@ -22,6 +23,7 @@ describe('extractEmbedResources', () => {
                 ignoredLinks: [],
                 links: [],
                 addresses: [],
+                tokenRefs: [],
                 domains: [],
             });
         });
@@ -32,6 +34,7 @@ describe('extractEmbedResources', () => {
                 ignoredLinks: [],
                 links: [],
                 addresses: [],
+                tokenRefs: [],
                 domains: [],
             });
         });
@@ -181,6 +184,105 @@ describe('extractEmbedResources', () => {
             const content = '0x742d35cc6634c0532925a3b844bc9e7595f6e123 and 0x742d35Cc6634C0532925a3b844Bc9e7595f6E123';
             const result = extractEmbedResources(content, undefined);
             expect(result.addresses).toEqual(['0x742d35cc6634c0532925a3b844bc9e7595f6e123']);
+        });
+
+        describe('Twitter smart tags', () => {
+            const hookr = 'robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c';
+            const pump = 'solana:6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump';
+
+            test('a smart-tag-only address yields no embed card (Twitter)', () => {
+                const result = extractEmbedResources(`check ${hookr} now`, undefined, Source.Twitter);
+                expect(result.addresses).toEqual([]);
+            });
+
+            test('a smart-tag-only Solana address yields no embed card (Twitter)', () => {
+                const result = extractEmbedResources(`check ${pump} now`, undefined, Source.Twitter);
+                expect(result.addresses).toEqual([]);
+            });
+
+            test('an address that also appears standalone keeps its embed card', () => {
+                const result = extractEmbedResources(
+                    `check ${hookr} and send to 0x18e674231a58c239dc7daedcffe15ec3a24cff5c`,
+                    undefined,
+                    Source.Twitter,
+                );
+                expect(result.addresses).toEqual(['0x18e674231a58c239dc7daedcffe15ec3a24cff5c']);
+            });
+
+            test('non-Twitter sources keep treating the address as standalone', () => {
+                expect(extractEmbedResources(`check ${hookr} now`, undefined, Source.Farcaster).addresses).toEqual([
+                    '0x18e674231a58c239dc7daedcffe15ec3a24cff5c',
+                ]);
+                // and so does a sourceless call (existing behavior)
+                expect(extractEmbedResources(`check ${hookr} now`, undefined).addresses).toEqual([
+                    '0x18e674231a58c239dc7daedcffe15ec3a24cff5c',
+                ]);
+            });
+
+            test('a CJK-adjacent tag is not a token tag, so its address stays', () => {
+                // the markup pass requires whitespace before the slug; parity here
+                const result = extractEmbedResources(`今天${hookr}涨了`, undefined, Source.Twitter);
+                expect(result.addresses).toEqual(['0x18e674231a58c239dc7daedcffe15ec3a24cff5c']);
+            });
+
+            test('an unknown chain slug leaves the address standalone', () => {
+                const result = extractEmbedResources(
+                    'check bsc:0x18e674231a58c239dc7daedcffe15ec3a24cff5c now',
+                    undefined,
+                    Source.Twitter,
+                );
+                expect(result.addresses).toEqual(['0x18e674231a58c239dc7daedcffe15ec3a24cff5c']);
+            });
+
+            test('smart tags become token refs with their chain id', () => {
+                const result = extractEmbedResources(
+                    'check robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c and solana:6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump now',
+                    undefined,
+                    Source.Twitter,
+                );
+                expect(result.tokenRefs).toEqual([
+                    { address: '0x18e674231a58c239dc7daedcffe15ec3a24cff5c', chainId: 4663 },
+                    { address: '6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump', chainId: 101 },
+                ]);
+            });
+
+            test('token refs are deduplicated case-insensitively', () => {
+                const result = extractEmbedResources(
+                    'robinhood:0x18E674231A58C239DC7DAEDCFFe15ec3a24cff5c and robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c',
+                    undefined,
+                    Source.Twitter,
+                );
+                expect(result.tokenRefs).toEqual([
+                    // keeps the first occurrence's casing, like the address path
+                    { address: '0x18E674231A58C239DC7DAEDCFFe15ec3a24cff5c', chainId: 4663 },
+                ]);
+            });
+
+            test('a CJK-adjacent tag yields neither a token ref nor a stripped address', () => {
+                const result = extractEmbedResources(
+                    `今天robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c涨了`,
+                    undefined,
+                    Source.Twitter,
+                );
+                expect(result.tokenRefs).toEqual([]);
+                expect(result.addresses).toEqual(['0x18e674231a58c239dc7daedcffe15ec3a24cff5c']);
+            });
+
+            test('non-Twitter sources and standalone tags yield no token refs', () => {
+                const tag = 'robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c';
+                expect(extractEmbedResources(`check ${tag} now`, undefined, Source.Farcaster).tokenRefs).toEqual([]);
+                expect(extractEmbedResources(`check ${tag} now`, undefined).tokenRefs).toEqual([]);
+            });
+
+            test('native smart tags yield neither a token ref nor an address', () => {
+                const result = extractEmbedResources(
+                    'stake near:native and optimism:native and avalanche-2:native and dogecoin:native and solana:native and ethereum:native and base:native today',
+                    undefined,
+                    Source.Twitter,
+                );
+                expect(result.tokenRefs).toEqual([]);
+                expect(result.addresses).toEqual([]);
+            });
         });
     });
 

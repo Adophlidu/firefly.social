@@ -6,6 +6,7 @@ import type {
     ChannelInline,
     HashtagInline,
     MentionInline,
+    TokenRefInline,
     UrlInline,
 } from '@dimensiondev/markup';
 import { type ComponentType, createContext, type ReactNode, useContext } from 'react';
@@ -34,6 +35,7 @@ export interface MarkupServices {
     renderHashtag?: (hashtag: HashtagInline) => ReactNode;
     renderChannel?: (channel: ChannelInline) => ReactNode;
     renderAddress?: (address: AddressInline) => ReactNode;
+    renderTokenRef?: (token: TokenRefInline) => ReactNode;
     /** Map a bare/`t.co` URL token to its final href (sync; async resolution belongs in LinkComponent). */
     resolveUrl?: (url: UrlInline) => string;
     /** Full override for a `url` token — e.g. a `t.co` component that resolves asynchronously. */

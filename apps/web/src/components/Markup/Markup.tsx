@@ -19,7 +19,7 @@ export interface MarkupProps {
 }
 
 /** Posts opt into the full entity set — mentions, `$symbols`, hashtags, URLs, addresses, emails. */
-const POST_ENTITIES: EntityKind[] = ['mention', 'cashtag', 'hashtag', 'url', 'address', 'email'];
+const POST_ENTITIES: EntityKind[] = ['mention', 'cashtag', 'hashtag', 'url', 'address', 'tokenRef', 'email'];
 
 /** Block markdown a post keeps. No `table` (posts never ran remark-gfm). */
 const POST_ALLOW = [

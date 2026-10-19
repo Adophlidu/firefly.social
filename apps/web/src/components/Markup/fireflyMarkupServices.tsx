@@ -8,6 +8,7 @@ import type {
     HashtagInline,
     KnownMention,
     MentionInline,
+    TokenRefInline,
     UrlInline,
 } from '@dimensiondev/markup';
 import type { MarkupLinkComponentProps, MarkupServices } from '@dimensiondev/ui/markupServices';
@@ -25,6 +26,7 @@ import { MentionLinkWithQueryProfile } from '#/components/Markup/MarkupLink/Ment
 import { SymbolTag } from '#/components/Markup/MarkupLink/SymbolTag.js';
 import { TcoLink } from '#/components/Markup/MarkupLink/TcoLink.js';
 import { ToggleMore } from '#/components/Markup/MarkupLink/ToggleMore.js';
+import { TokenRefTag } from '#/components/Markup/MarkupLink/TokenRefTag.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { BIO_TWITTER_PROFILE_REGEX, FULL_ENS_REGEXP, LENS_HANDLE_REGEXP } from '#/constants/regexp.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
@@ -139,6 +141,9 @@ export function makeFireflyMarkupServices({ post, source }: FireflyMarkupService
         renderCashtag: (cashtag: CashtagInline) => <SymbolTag title={cashtag.raw} source={source} />,
         renderAddress: (address: AddressInline) => (
             <AddressTag title={address.raw} address={address.value} source={source} />
+        ),
+        renderTokenRef: (token: TokenRefInline) => (
+            <TokenRefTag chain={token.chain} value={token.value} raw={token.raw} />
         ),
         renderUrl: (url: UrlInline) => {
             const withProtocol = /^https?:\/\//.test(url.raw) ? url.raw : `https://${url.raw}`;

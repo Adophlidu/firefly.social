@@ -25,6 +25,17 @@ export const CASHTAG_REGEX = /\$(?:[a-zA-Z0-9]|\p{Script=Han})+/gu;
 export const EVM_ADDRESS_REGEX = /0x[a-fA-F0-9]{40}/g;
 export const SOLANA_ADDRESS_REGEX = /[1-9A-HJ-NP-Za-km-z]{32,44}/g;
 
+/**
+ * Twitter smart-tag token references — `<chain>:<address>` (`robinhood:0x…`, `solana:<base58>`)
+ * and `<coin>:native` for a chain's native coin (`near:native`). Enumerated empirically from
+ * the FinanceSearchTags typeahead and CreateTweet smarttag entities (their web bundles ship
+ * no chain list): contract tags exist only on solana/ethereum/base/robinhood (a multi-chain
+ * token like USDC lists only those), native tags also on bitcoin/the-open-network/near/
+ * dogecoin/optimism/avalanche-2. Extend as Twitter adds chains.
+ */
+export const TWITTER_TOKEN_REF_REGEX =
+    /(?:solana|ethereum|base|robinhood):(?:0x[a-fA-F0-9]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})|(?:bitcoin|the-open-network|solana|ethereum|base|near|dogecoin|optimism|avalanche-2):native/g;
+
 /** `/channel-name` — leading boundary consumed by the pass. */
 export const CHANNEL_REGEX = /\/[a-z0-9][a-z0-9-]*/g;
 

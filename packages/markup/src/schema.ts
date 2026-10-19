@@ -154,6 +154,7 @@ export type EntityInline =
     | HashtagInline
     | UrlInline
     | AddressInline
+    | TokenRefInline
     | ChannelInline
     | EmailInline;
 
@@ -199,6 +200,16 @@ export interface AddressInline {
     raw: string;
 }
 
+/** A Twitter smart-tag token reference — `robinhood:0xabc…`, `solana:<base58>`, `near:native`. */
+export interface TokenRefInline {
+    type: 'tokenRef';
+    /** Twitter chain/coin slug (`solana` | `ethereum` | `base` | `robinhood` | `near` | …). */
+    chain: string;
+    /** The contract address, or `native` for a chain's own coin. */
+    value: string;
+    raw: string;
+}
+
 /** A Farcaster/Lens channel reference — `/channel-name`. */
 export interface ChannelInline {
     type: 'channel';
@@ -215,7 +226,16 @@ export interface EmailInline {
 
 // ── Guards ──────────────────────────────────────────────────────────────────
 
-const ENTITY_TYPES = new Set<InlineType>(['mention', 'cashtag', 'hashtag', 'url', 'address', 'channel', 'email']);
+const ENTITY_TYPES = new Set<InlineType>([
+    'mention',
+    'cashtag',
+    'hashtag',
+    'url',
+    'address',
+    'tokenRef',
+    'channel',
+    'email',
+]);
 
 export function isEntityInline(inline: Inline): inline is EntityInline {
     return ENTITY_TYPES.has(inline.type);

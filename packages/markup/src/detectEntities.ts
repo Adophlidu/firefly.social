@@ -1,4 +1,4 @@
-import type { SocialSource } from '@dimensiondev/enums';
+import { type SocialSource, Source } from '@dimensiondev/enums';
 
 import {
     CASHTAG_REGEX,
@@ -9,6 +9,7 @@ import {
     mentionRegex,
     SOLANA_ADDRESS_REGEX,
     TCO_URL_REGEX,
+    TWITTER_TOKEN_REF_REGEX,
     URL_REGEX,
 } from '#/regexps.js';
 import {
@@ -65,13 +66,14 @@ export interface DetectEntitiesOptions {
 /** The conservative default — safe for long-form prose (no address/cashtag guessing). */
 export const DEFAULT_ENABLED: readonly EntityKind[] = ['mention', 'url', 'hashtag', 'channel', 'email'];
 
-/** The full set — timeline posts opt into address + cashtag detection. */
+/** The full set — timeline posts opt into address + cashtag + Twitter smart-tag detection. */
 export const ALL_ENTITIES: readonly EntityKind[] = [
     'mention',
     'cashtag',
     'hashtag',
     'url',
     'address',
+    'tokenRef',
     'channel',
     'email',
 ];
@@ -81,7 +83,7 @@ export const ALL_ENTITIES: readonly EntityKind[] = [
  * apps/web's Markup.tsx — when two patterns match overlapping spans, the earlier
  * kind in this list wins.
  */
-const PRIORITY: EntityKind[] = ['mention', 'email', 'url', 'cashtag', 'channel', 'hashtag', 'address'];
+const PRIORITY: EntityKind[] = ['mention', 'email', 'url', 'cashtag', 'channel', 'hashtag', 'tokenRef', 'address'];
 
 interface DetectContext {
     source: SocialSource | null;
@@ -227,6 +229,19 @@ function collectMatches(text: string, ctx: DetectContext): RawMatch[] {
     );
     run(EVM_ADDRESS_REGEX, 'address', (raw) => ({ type: 'address', chain: 'evm', value: raw, raw }));
     run(SOLANA_ADDRESS_REGEX, 'address', (raw) => ({ type: 'address', chain: 'solana', value: raw, raw }));
+    // A Twitter `chain:address` smart tag spans the same text as the bare address match
+    // above; PRIORITY keeps the tokenRef. Twitter-only — other sources never emit it.
+    if (ctx.source === Source.Twitter) {
+        run(
+            TWITTER_TOKEN_REF_REGEX,
+            'tokenRef',
+            (raw) => {
+                const at = raw.indexOf(':');
+                return { type: 'tokenRef', chain: raw.slice(0, at), value: raw.slice(at + 1), raw };
+            },
+            { boundary: atBoundary },
+        );
+    }
 
     return matches;
 }
