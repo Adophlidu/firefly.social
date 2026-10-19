@@ -54,8 +54,10 @@ export const QrLoginTabs = memo(function QrLoginTabs() {
             <p className="text-sm font-medium text-[#6b6b6b]">
                 {isMobile ? (
                     <Trans>Open the app to access your account</Trans>
+                ) : tab === 'firefly' ? (
+                    <Trans>Scan QR code by Firefly app to access your account</Trans>
                 ) : (
-                    <Trans>Scan QR code to access your account</Trans>
+                    <Trans>Scan QR code by Orb app to access your account</Trans>
                 )}
             </p>
             {/* fixed to the Firefly layout (code + pair code line) so switching tabs does not move the rows below */}

@@ -4305,9 +4305,6 @@ msgstr "輸入獲獎人數"
 msgid "Please enter your 2FA confirmation code"
 msgstr "請輸入您的 2FA 確認碼"
 
-msgid "Connect your Web3 social graph or continue with your email."
-msgstr "連結你的 Web3 社交圖譜，或使用電子郵件繼續。"
-
 msgid "Summarize this article"
 msgstr "總結這篇文章"
 
@@ -5487,6 +5484,9 @@ msgstr "隱藏小額代幣"
 msgid "Welcome back to Firefly!"
 msgstr "歡迎回到 Firefly！"
 
+msgid "Scan QR code by Orb app to access your account"
+msgstr "使用 Orb App 掃碼登入帳戶"
+
 msgid "Read File"
 msgstr "讀取檔案"
 
@@ -5934,6 +5934,9 @@ msgstr "取消隱藏代幣失敗。{message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "網站不得超過 {maxWebsiteSize} 字元"
+
+msgid "Scan QR code by Firefly app to access your account"
+msgstr "使用 Firefly App 掃碼登入帳戶"
 
 msgctxt "GIF category"
 msgid "Sad"

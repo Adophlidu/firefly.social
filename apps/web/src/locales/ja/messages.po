@@ -4305,9 +4305,6 @@ msgstr "当選者数を入力"
 msgid "Please enter your 2FA confirmation code"
 msgstr "2FA 確認コードを入力してください"
 
-msgid "Connect your Web3 social graph or continue with your email."
-msgstr "Web3ソーシャルグラフを接続するか、メールアドレスで続行してください。"
-
 msgid "Summarize this article"
 msgstr "この記事を要約して"
 
@@ -5487,6 +5484,9 @@ msgstr "少額残高のトークンを非表示"
 msgid "Welcome back to Firefly!"
 msgstr "Firefly へようこそ！"
 
+msgid "Scan QR code by Orb app to access your account"
+msgstr "Orb アプリで QR コードをスキャンしてアカウントにアクセス"
+
 msgid "Read File"
 msgstr "ファイルを読み取り"
 
@@ -5934,6 +5934,9 @@ msgstr "トークンの非表示を解除できませんでした。{message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください"
+
+msgid "Scan QR code by Firefly app to access your account"
+msgstr "Firefly アプリで QR コードをスキャンしてアカウントにアクセス"
 
 msgctxt "GIF category"
 msgid "Sad"

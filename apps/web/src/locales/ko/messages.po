@@ -4305,9 +4305,6 @@ msgstr "수령자 수 입력"
 msgid "Please enter your 2FA confirmation code"
 msgstr "2FA 확인 코드를 입력하세요"
 
-msgid "Connect your Web3 social graph or continue with your email."
-msgstr "Web3 소셜 그래프를 연결하거나 이메일로 계속하세요."
-
 msgid "Summarize this article"
 msgstr "이 글을 요약해 주세요"
 
@@ -5487,6 +5484,9 @@ msgstr "소액 잔액 토큰 숨기기"
 msgid "Welcome back to Firefly!"
 msgstr "Firefly에 다시 오신 것을 환영합니다!"
 
+msgid "Scan QR code by Orb app to access your account"
+msgstr "Orb 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
+
 msgid "Read File"
 msgstr "파일 읽기"
 
@@ -5934,6 +5934,9 @@ msgstr "토큰 숨김을 해제하지 못했습니다. {message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "웹사이트는 {maxWebsiteSize}자를 초과할 수 없습니다"
+
+msgid "Scan QR code by Firefly app to access your account"
+msgstr "Firefly 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
 
 msgctxt "GIF category"
 msgid "Sad"

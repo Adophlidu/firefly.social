@@ -120,9 +120,6 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                         <h1 className="text-2xl font-semibold text-[#171717]">
                             <Trans>Pick a way to sign in</Trans>
                         </h1>
-                        <p className="text-sm font-medium text-[#6b6b6b]">
-                            <Trans>Connect your Web3 social graph or continue with your email.</Trans>
-                        </p>
                     </div>
                     <div className="no-scrollbar mt-6 min-h-0 w-full flex-1 overflow-y-auto">
                         <QrLoginTabs />

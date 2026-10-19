@@ -4332,9 +4332,6 @@ msgstr "Ingrese el número de ganadores"
 msgid "Please enter your 2FA confirmation code"
 msgstr "Por favor, introduzca su código de confirmación 2FA"
 
-msgid "Connect your Web3 social graph or continue with your email."
-msgstr "Conecta tu grafo social Web3 o continúa con tu correo electrónico."
-
 msgid "Summarize this article"
 msgstr "Resume este artículo"
 
@@ -5522,6 +5519,9 @@ msgstr "Ocultar tokens con saldos pequeños"
 msgid "Welcome back to Firefly!"
 msgstr "¡Bienvenido de nuevo a Firefly!"
 
+msgid "Scan QR code by Orb app to access your account"
+msgstr "Escanea el código QR con la app Orb para acceder a tu cuenta"
+
 msgid "Read File"
 msgstr "Leer archivo"
 
@@ -5970,6 +5970,9 @@ msgstr "No se pudo mostrar el token. {message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "El sitio web no debe exceder {maxWebsiteSize} caracteres"
+
+msgid "Scan QR code by Firefly app to access your account"
+msgstr "Escanea el código QR con la app Firefly para acceder a tu cuenta"
 
 msgctxt "GIF category"
 msgid "Sad"

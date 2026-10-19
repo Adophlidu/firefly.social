@@ -311,13 +311,20 @@ base.describe('signed out', () => {
         await page.goto('/signup?step=login_social_platform');
 
         await baseExpect(page.getByRole('heading', { name: 'Pick a way to sign in' })).toBeVisible();
-        await baseExpect(page.getByText('Connect your Web3 social graph or continue with your email.')).toBeVisible();
+        await baseExpect(page.getByText('Connect your Web3 social graph or continue with your email.')).toHaveCount(0);
+        await baseExpect(page.getByText('Scan QR code by Firefly app to access your account')).toBeVisible();
         await baseExpect(page.getByRole('button', { name: 'Firefly App' })).toBeVisible();
         await baseExpect(page.getByRole('button', { name: 'Orb App' })).toBeVisible();
         await baseExpect(page.getByText('Pair code')).toBeVisible();
         await baseExpect(page.getByRole('button', { name: 'Add Google Account' })).toBeVisible();
         await baseExpect(page.getByRole('button', { name: 'Add Email' })).toBeVisible();
         await baseExpect(page.getByRole('button', { name: 'Add X' })).toHaveCount(0);
+
+        // the caption names the app of the active QR tab
+        await page.getByRole('button', { name: 'Orb App' }).click();
+        await baseExpect(page.getByText('Scan QR code by Orb app to access your account')).toBeVisible();
+        await page.getByRole('button', { name: 'Firefly App' }).click();
+        await baseExpect(page.getByText('Scan QR code by Firefly app to access your account')).toBeVisible();
 
         await page.getByRole('button', { name: 'More social options' }).click();
 
