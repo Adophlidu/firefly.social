@@ -227,7 +227,7 @@ Here’s the piece it’s based on.
 
 Compact wallet identity card — avatar, name, address, net worth, and which social platforms the wallet is linked to, linking to the Firefly wallet profile. After a wallet lookup succeeds, copy `address` — a 0x EVM address (40 hex) or a base58 Solana address. **Resolve an ENS / SNS name to its address first.**
 
-The card fetches `/v2/wallet/profileinfo` (plus the DeBank net-worth proxy for EVM) itself — never put the name, socials, or balance in the payload.
+The card fetches `/v2/wallet/profileinfo` (plus `/v1/wallet/portfolio/summary` for EVM net worth) itself — never put the name, socials, or balance in the payload.
 
 ````markdown
 This wallet belongs to a well-known builder.

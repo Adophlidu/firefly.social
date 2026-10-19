@@ -2063,6 +2063,9 @@ export type PrivyWalletResponse = Response<PrivyWallet | null>;
 
 export type GetMultiChainTokenListResponse = Response<Response<{ tokenAssets: TokenAsset[] }>>; // double layers from server response
 
+/** `/v1/wallet/portfolio/summary` — only the field the profile Net Worth reads; the full shape lives in apps/wallet. */
+export type GetWalletPortfolioSummaryResponse = Response<{ total_assets: { usd_value: string } }>;
+
 export type PostByAnonymousRateLimitsResponse = Response<{
     anon_post_x_blue: boolean;
     can_post: boolean;

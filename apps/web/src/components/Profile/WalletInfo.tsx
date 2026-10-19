@@ -25,8 +25,8 @@ import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.j
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { useWalletRisk } from '#/hooks/useWalletRisk.js';
-import { getUserTotalBalance } from '#/providers/debank/getUserTotalBalance.js';
 import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
+import { getWalletPortfolioTotalValue } from '#/providers/firefly/endpoint/getWalletPortfolioTotalValue.js';
 import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
 
 interface WalletInfoProps {
@@ -77,13 +77,13 @@ export function WalletInfo({ profile }: WalletInfoProps) {
 
     const address = profile.address;
     const { data: totalBalance } = useQuery({
-        queryKey: ['wallet', 'total-balance', networkType, address.toLowerCase()],
+        queryKey: ['wallet', 'portfolio-total', networkType, address.toLowerCase()],
         queryFn: async () => {
             if (!networkType) return null;
 
             switch (networkType) {
                 case NetworkType.Ethereum:
-                    return getUserTotalBalance(address);
+                    return getWalletPortfolioTotalValue(address);
                 case NetworkType.Solana:
                     return getUserSolanaTotalValue(address);
                 default:

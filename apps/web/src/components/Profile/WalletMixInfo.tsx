@@ -23,7 +23,7 @@ import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet, isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
-import { getUserTotalBalance } from '#/providers/debank/getUserTotalBalance.js';
+import { getWalletPortfolioTotalValue } from '#/providers/firefly/endpoint/getWalletPortfolioTotalValue.js';
 import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
 
 interface Props {
@@ -57,13 +57,13 @@ export function WalletMixInfo({ profiles = EMPTY_LIST, hasFireflyAccount = false
             const address = profile.identity.id;
             const networkType = getAddressType(address)!;
             return {
-                queryKey: ['wallet', 'total-balance', networkType, address.toLowerCase()],
+                queryKey: ['wallet', 'portfolio-total', networkType, address.toLowerCase()],
                 async queryFn() {
                     if (!networkType) return null;
 
                     switch (networkType) {
                         case NetworkType.Ethereum:
-                            return getUserTotalBalance(address);
+                            return getWalletPortfolioTotalValue(address);
                         case NetworkType.Solana:
                             return getUserSolanaTotalValue(address);
                         default:

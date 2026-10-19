@@ -22,7 +22,6 @@ export const FIREFLY_WORKER_HOST = 'https://firefly.r2d2.to';
 export const HEY_IPFS_GW_URL = 'https://gw.ipfs-lens.dev/ipfs';
 export const COINGECKO_ROOT_URL = 'https://coingecko-agent.r2d2.to/api/v3';
 export const GO_PLUS_LABS_ROOT_URL = 'https://gopluslabs.r2d2.to';
-export const DEBANK_OPEN_API = 'https://debank-proxy.r2d2.to';
 export const TWITTER_UPLOAD_MEDIA_URL = 'https://upload.twitter.com/1.1/media/upload.json';
 export const SNAPSHOT_SEQ_URL = 'https://seq.snapshot.org';
 export const SNAPSHOT_RELAY_URL = 'https://relayer.snapshot.org';

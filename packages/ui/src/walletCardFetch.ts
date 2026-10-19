@@ -2,8 +2,6 @@ import { FIREFLY_ROOT_URL, SITE_URL_OFFICIAL } from '@dimensiondev/constants/sta
 
 import { parseWalletProfileInfo, toNetWorth, type WalletCardData, type WalletCardTarget } from '#/walletCardData.js';
 
-const DEBANK_PROXY_URL = 'https://debank-proxy.r2d2.to';
-
 /** Fetch the compact wallet identity card data from Firefly's public wallet API. */
 export async function fetchWalletCard(target: WalletCardTarget, signal?: AbortSignal): Promise<WalletCardData | null> {
     const url = new URL('/v2/wallet/profileinfo', FIREFLY_ROOT_URL);
@@ -16,13 +14,13 @@ export async function fetchWalletCard(target: WalletCardTarget, signal?: AbortSi
     if (!card) return null;
 
     if (target.kind === 'evm') {
-        // Net worth is best-effort — a DeBank hiccup must not drop the whole card.
+        // Net worth is best-effort — a backend hiccup must not drop the whole card.
         try {
-            const balanceUrl = new URL('/v1/user/total_balance', DEBANK_PROXY_URL);
-            balanceUrl.searchParams.set('id', target.address);
-            const balanceResponse = await fetch(balanceUrl, { signal });
-            if (balanceResponse.ok) {
-                const netWorthUsd = toNetWorth(await balanceResponse.json());
+            const summaryUrl = new URL('/v1/wallet/portfolio/summary', FIREFLY_ROOT_URL);
+            summaryUrl.searchParams.set('address', target.address.toLowerCase());
+            const summaryResponse = await fetch(summaryUrl, { signal });
+            if (summaryResponse.ok) {
+                const netWorthUsd = toNetWorth(await summaryResponse.json());
                 if (netWorthUsd !== undefined) return { ...card, netWorthUsd };
             }
         } catch (error) {

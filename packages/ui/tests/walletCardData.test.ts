@@ -29,10 +29,10 @@ describe('shortAddress', () => {
 });
 
 describe('toNetWorth', () => {
-    it('reads total_usd_value, wrapped or bare, positive only', () => {
-        expect(toNetWorth({ total_usd_value: 913912.32 })).toBe(913912.32);
-        expect(toNetWorth({ data: { total_usd_value: '42' } })).toBe(42);
-        expect(toNetWorth({ total_usd_value: 0 })).toBeUndefined();
+    it('reads total_assets.usd_value, wrapped or bare, positive only', () => {
+        expect(toNetWorth({ total_assets: { usd_value: 913912.32 } })).toBe(913912.32);
+        expect(toNetWorth({ data: { total_assets: { usd_value: '42' } } })).toBe(42);
+        expect(toNetWorth({ total_assets: { usd_value: 0 } })).toBeUndefined();
         expect(toNetWorth(null)).toBeUndefined();
     });
 });

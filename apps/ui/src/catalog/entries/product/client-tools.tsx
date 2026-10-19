@@ -437,7 +437,7 @@ send(composeUserMessageText({ name: '@firefly/social-post', payload }, 'Summariz
             slug: 'wallet-card',
             title: 'Wallet Card',
             description:
-                'Live @dimensiondev/ui/WalletCard — a compact wallet identity card (avatar, name, address, net worth, linked social platforms) that links to the Firefly wallet profile. The payload carries identity only: address (a 0x EVM address or a base58 Solana address — resolve ENS first). The card fetches /v2/wallet/profileinfo plus the DeBank net-worth proxy itself.',
+                'Live @dimensiondev/ui/WalletCard — a compact wallet identity card (avatar, name, address, net worth, linked social platforms) that links to the Firefly wallet profile. The payload carries identity only: address (a 0x EVM address or a base58 Solana address — resolve ENS first). The card fetches /v2/wallet/profileinfo plus /v1/wallet/portfolio/summary (EVM net worth) itself.',
             examples: [
                 {
                     label: 'html comment',

@@ -70,10 +70,11 @@ export function shortAddress(address: string): string {
     return address;
 }
 
-/** Read `total_usd_value` from the DeBank total-balance response. */
+/** Read `total_assets.usd_value` from the portfolio summary response. */
 export function toNetWorth(raw: unknown): number | undefined {
     const source = isPlainObject(raw) && isPlainObject(raw.data) ? raw.data : raw;
-    const value = isPlainObject(source) ? source.total_usd_value : undefined;
+    const value =
+        isPlainObject(source) && isPlainObject(source.total_assets) ? source.total_assets.usd_value : undefined;
     const n = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : Number.NaN;
     return Number.isFinite(n) && n > 0 ? n : undefined;
 }
