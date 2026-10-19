@@ -385,10 +385,16 @@ async function restoreProfileAccounts(
             }
             if (!state.currentProfile) state.updateCurrentAccount(account);
             if (twitterTransition !== undefined) {
-                const payload = await runTwitterAuthTransition(twitterTransition, (signal) =>
-                    TwitterAuthProvider.login(false, signal),
-                );
-                if (!payload) throw new Error('Failed to restore Twitter authentication.');
+                try {
+                    const payload = await runTwitterAuthTransition(twitterTransition, (signal) =>
+                        TwitterAuthProvider.login(false, signal),
+                    );
+                    if (!payload) throw new Error('Failed to restore Twitter authentication.');
+                } finally {
+                    // This transition supersedes the one that set the status (e.g. the
+                    // X login whose conflict prompt led here), so it must reset it.
+                    if (isTwitterAuthTransitionCurrent(twitterTransition)) state.__setStatus__(AsyncStatus.Idle);
+                }
             }
         }),
     );
@@ -674,6 +680,9 @@ export async function addAccount(account: Account, options?: AccountOptions) {
             // sign out tw from server if needed
             if (TwitterSession.isNextAuth(account.session)) {
                 await runTwitterAuthCleanup(() => signOut({ redirect: false }));
+                // The cleanup supersedes the X login that set the status, so that
+                // login can no longer reset it.
+                state.__setStatus__(AsyncStatus.Idle);
             }
 
             // the user rejected to store conflicting accounts

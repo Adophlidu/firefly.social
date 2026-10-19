@@ -17,6 +17,13 @@ let generation = 0;
 let activeLogin: { controller: AbortController; generation: number } | null = null;
 let mutationTail: Promise<void> = Promise.resolve();
 const blockedMutations = new Set<symbol>();
+const followUpControllers = new Set<AbortController>();
+
+function abortFollowUps(): void {
+    for (const controller of followUpControllers) controller.abort(new TwitterAuthTransitionSupersededError());
+
+    followUpControllers.clear();
+}
 
 function enqueueMutation<T>(mutation: () => Promise<T>): Promise<T> {
     const task = mutationTail.catch(() => undefined).then(mutation);
@@ -30,12 +37,14 @@ function enqueueMutation<T>(mutation: () => Promise<T>): Promise<T> {
 export function beginTwitterAuthTransition(): number {
     generation += 1;
     activeLogin?.controller.abort(new TwitterAuthTransitionSupersededError());
+    abortFollowUps();
     return generation;
 }
 
 export function invalidateTwitterAuthTransitions(): void {
     generation += 1;
     activeLogin?.controller.abort(new TwitterAuthTransitionSupersededError());
+    abortFollowUps();
 }
 
 export function isTwitterAuthTransitionCurrent(transition: number): boolean {
@@ -113,6 +122,34 @@ export function runTwitterAuthTransition<T>(
             if (activeLogin?.generation === transition) activeLogin = null;
         }
     });
+}
+
+/**
+ * Run the work that follows a cookie-setting login (publishing the account, the
+ * Firefly account conflict prompt, the Firefly session) outside the serialized,
+ * deadline-bounded queue. The deadline exists for stalled cookie requests: this
+ * work may wait on the user and on several slow requests, and it may start
+ * Twitter auth mutations of its own, which would deadlock behind a queued parent.
+ * The signal aborts only when a newer transition or a cleanup supersedes this one.
+ */
+export async function runTwitterAuthFollowUp<T>(
+    transition: number,
+    task: (signal: AbortSignal) => Promise<T>,
+): Promise<T> {
+    assertTwitterAuthTransition(transition);
+    const controller = new AbortController();
+    followUpControllers.add(controller);
+
+    try {
+        const result = await task(controller.signal);
+        assertTwitterAuthTransition(transition);
+        return result;
+    } catch (error) {
+        assertTwitterAuthTransition(transition);
+        throw error;
+    } finally {
+        followUpControllers.delete(controller);
+    }
 }
 
 /**

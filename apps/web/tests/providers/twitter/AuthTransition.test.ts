@@ -4,6 +4,7 @@ import {
     assertTwitterAuthTransition,
     beginTwitterAuthTransition,
     runTwitterAuthCleanup,
+    runTwitterAuthFollowUp,
     runTwitterAuthTransition,
     TwitterAuthBlockedError,
     TwitterAuthTransitionSupersededError,
@@ -134,5 +135,65 @@ describe('TwitterAuthTransition', () => {
         const retryTransition = beginTwitterAuthTransition();
         await runTwitterAuthTransition(retryTransition, retryMutation);
         expect(retryMutation).toHaveBeenCalledOnce();
+    });
+
+    test('a follow-up has no deadline and can run auth mutations of its own', async () => {
+        vi.useFakeTimers();
+        const order: string[] = [];
+        const transition = beginTwitterAuthTransition();
+        await runTwitterAuthTransition(transition, async () => {
+            order.push('login');
+        });
+
+        // Mirrors the X login: the user reads the conflict prompt for a while, then
+        // Continue signs X out and restores the account with a new transition.
+        const followUp = runTwitterAuthFollowUp(transition, async () => {
+            await new Promise<void>((resolve) => setTimeout(resolve, 30_000));
+            order.push('confirmed');
+            await runTwitterAuthCleanup(async () => {
+                order.push('cleanup');
+            });
+            const restore = beginTwitterAuthTransition();
+            await runTwitterAuthTransition(restore, async () => {
+                order.push('restore');
+            });
+        }).catch((error: unknown) => error);
+
+        await vi.advanceTimersByTimeAsync(30_000);
+        expect(await followUp).toBeInstanceOf(TwitterAuthTransitionSupersededError);
+        expect(order).toEqual(['login', 'confirmed', 'cleanup', 'restore']);
+        vi.useRealTimers();
+    });
+
+    test('a cleanup aborts a pending follow-up', async () => {
+        const transition = beginTwitterAuthTransition();
+        let followUpSignal!: AbortSignal;
+        let finishFollowUp!: () => void;
+        const followUp = runTwitterAuthFollowUp(transition, async (signal) => {
+            followUpSignal = signal;
+            await new Promise<void>((resolve) => {
+                finishFollowUp = resolve;
+            });
+            signal.throwIfAborted();
+        });
+        const outcome = followUp.catch((error: unknown) => error);
+        await vi.waitFor(() => expect(followUpSignal).toBeDefined());
+
+        await runTwitterAuthCleanup(async () => undefined);
+        expect(followUpSignal.aborted).toBe(true);
+
+        finishFollowUp();
+        expect(await outcome).toBeInstanceOf(TwitterAuthTransitionSupersededError);
+    });
+
+    test('a follow-up of a superseded transition does not start', async () => {
+        const transition = beginTwitterAuthTransition();
+        beginTwitterAuthTransition();
+        const task = vi.fn();
+
+        await expect(runTwitterAuthFollowUp(transition, task)).rejects.toBeInstanceOf(
+            TwitterAuthTransitionSupersededError,
+        );
+        expect(task).not.toHaveBeenCalled();
     });
 });

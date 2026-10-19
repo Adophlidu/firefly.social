@@ -13,11 +13,12 @@ import { getSession } from 'next-auth/react';
 import { FetchError, FireflyAlreadyBoundError } from '#/constants/error.js';
 import { createSelectors } from '#/helpers/createSelector.js';
 import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
-import { addTwitterAccount } from '#/providers/twitter/addTwitterAccount.js';
+import { addTwitterAccount, fetchTwitterAccountProfile } from '#/providers/twitter/addTwitterAccount.js';
 import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
 import {
     beginTwitterAuthTransition,
     isTwitterAuthTransitionCurrent,
+    runTwitterAuthFollowUp,
     runTwitterAuthTransition,
     TwitterAuthBlockedError,
     TwitterAuthTransitionSupersededError,
@@ -81,26 +82,32 @@ const state = createProfileState(
                     !state.accounts.some((x) => x.session.profileId === idFromSession) &&
                     dayjs().diff(createdAt, 'minute') < 5;
 
-                const sessionPayload = await runTwitterAuthTransition(transition, async (signal) => {
-                    // Resume and publish the account under the same serialized
-                    // mutation as the cookie-setting login, so logout or a newer
-                    // account switch can invalidate the entire sequence.
+                // The cookie-setting login and the first X call (the profile fetch, where a
+                // stale session stalls) run in the bounded mutation. Publishing the account
+                // can wait on the account conflict prompt and on several Firefly requests,
+                // so it runs as a follow-up that a logout or a newer account switch still
+                // invalidates, but no deadline does.
+                const loggedIn = await runTwitterAuthTransition(transition, async (signal) => {
                     if (session && !isNewLogin) await twitterSessionHolder.resumeSession(session);
                     signal.throwIfAborted();
-
                     const payload = await TwitterAuthProvider.login(isNewLogin, signal);
                     if (!payload) return null;
-
-                    await addTwitterAccount(payload, isNewLogin, signal);
-                    signal.throwIfAborted();
-                    await twitterSessionHolder.resumeSession(TwitterSession.from(payload.clientId, payload));
-                    return payload;
+                    return { payload, profile: await fetchTwitterAccountProfile(payload, signal) };
                 });
-                if (!sessionPayload) {
+                if (!loggedIn) {
                     state.clear();
                     twitterSessionHolder.removeSession();
                     return;
                 }
+
+                const { payload: sessionPayload, profile } = loggedIn;
+                await runTwitterAuthFollowUp(transition, async (signal) => {
+                    await addTwitterAccount(sessionPayload, profile, isNewLogin, signal);
+                    signal.throwIfAborted();
+                    await twitterSessionHolder.resumeSession(
+                        TwitterSession.from(sessionPayload.clientId, sessionPayload),
+                    );
+                });
             } catch (error) {
                 if (error instanceof TwitterAuthTransitionSupersededError) return;
                 if (error instanceof FetchError) return;

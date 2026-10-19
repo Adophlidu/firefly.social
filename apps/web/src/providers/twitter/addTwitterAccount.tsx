@@ -9,12 +9,17 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';
 import type { SessionPayload } from '#/providers/twitter/SessionPayload.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
 
-export async function addTwitterAccount(sessionPayload: SessionPayload, isNew = false, signal?: AbortSignal) {
+/**
+ * The first X API call after the cookie-setting login. A stale session stalls here,
+ * so callers keep it under the auth mutation deadline.
+ */
+export async function fetchTwitterAccountProfile(sessionPayload: SessionPayload, signal?: AbortSignal) {
     signal?.throwIfAborted();
-    const profile = sessionPayload ? await twitterSocialMediaProxy.getProfileById(sessionPayload.clientId) : null;
+    const profile = await twitterSocialMediaProxy.getProfileById(sessionPayload.clientId);
     signal?.throwIfAborted();
     if (!profile) throw new Error('Failed to fetch user profile');
 
@@ -27,7 +32,16 @@ export async function addTwitterAccount(sessionPayload: SessionPayload, isNew = 
         if (badges.length > 0) profile.verified = true;
     });
     signal?.throwIfAborted();
+    return profile;
+}
 
+export async function addTwitterAccount(
+    sessionPayload: SessionPayload,
+    profile: Profile,
+    isNew = false,
+    signal?: AbortSignal,
+) {
+    signal?.throwIfAborted();
     const session = TwitterSession.from(profile.profileId, sessionPayload);
     const fireflySession = isNew ? await bindOrRestoreFireflySession(session, signal) : undefined;
     signal?.throwIfAborted();
