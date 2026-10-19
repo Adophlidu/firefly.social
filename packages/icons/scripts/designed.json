@@ -394,6 +394,11 @@
         "category": "social",
         "keywords": ["post", "paper plane", "publish"]
     },
+    "send-up-right": {
+        "source": "firefly",
+        "category": "social",
+        "keywords": ["share", "post", "paper plane", "publish"]
+    },
     "at": {
         "source": "firefly",
         "category": "social",

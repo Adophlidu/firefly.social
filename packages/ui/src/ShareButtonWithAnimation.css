@@ -1,27 +1,27 @@
 /*
- * The plane rests at 45°, pulls back, takes off up and to the right through the
+ * The plane rests pointing up-right, pulls back, takes off up and to the right through the
  * edge of the hover circle, glides back in along the same diagonal and settles,
  * then rests before the next loop.
  */
 @keyframes share-plane-flight {
     0%,
     100% {
-        transform: translate(0, 0) rotate(-45deg) scale(1);
+        transform: translate(0, 0) scale(1);
     }
     14% {
-        transform: translate(-1.5px, 1.5px) rotate(-45deg) scale(0.9);
+        transform: translate(-1.5px, 1.5px) scale(0.9);
     }
     34% {
-        transform: translate(20px, -20px) rotate(-45deg) scale(1);
+        transform: translate(20px, -20px) scale(1);
     }
     34.01% {
-        transform: translate(-20px, 20px) rotate(-45deg) scale(1);
+        transform: translate(-20px, 20px) scale(1);
     }
     54% {
-        transform: translate(0.5px, -0.5px) rotate(-45deg) scale(1);
+        transform: translate(0.5px, -0.5px) scale(1);
     }
     64% {
-        transform: translate(0, 0) rotate(-45deg) scale(1);
+        transform: translate(0, 0) scale(1);
     }
 }
 
@@ -58,15 +58,15 @@
 }
 
 .share-plane-trail-1 {
-    top: 10.5px;
-    left: 3px;
+    top: 8.125px;
+    left: 5.375px;
     width: 5px;
     transform-origin: 11px 3.5px;
 }
 
 .share-plane-trail-2 {
-    top: 15.75px;
-    left: 4px;
+    top: 13.375px;
+    left: 6.375px;
     width: 3.5px;
     transform-origin: 10px -1.75px;
 }

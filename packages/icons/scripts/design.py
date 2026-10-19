@@ -535,6 +535,12 @@ def _():
     return [shape('M3 4L21.25 12L3 20L5.75 12Z'), mark('M5.75 12H11')]
 
 
+# Drawn on the diagonal rather than rotating `send`, which would overflow the 24 frame and sit off-centre.
+@icon('send-up-right', 'social', ['share', 'post', 'paper plane', 'publish'])
+def _():
+    return [shape('M21 3L14 21L10.5 13.5L3 10Z'), mark('M10.5 13.5L14.25 9.75')]
+
+
 @icon('at', 'social', ['mention', 'email'])
 def _():
     return [mark('M15.5 8.5V13.25A2.25 2.25 0 0 0 20 13.25V12A8 8 0 1 0 16 18.93'), circle(12, 12, 3.5, role='mark')]

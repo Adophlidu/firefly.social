@@ -1,6 +1,6 @@
 import '#/ShareButtonWithAnimation.css';
 
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { SendUpRightIcon } from '@dimensiondev/icons/SendUpRightIcon';
 import { createContext, memo, use } from 'react';
 
 export const ShareButtonWithAnimationContext = createContext(false);
@@ -16,12 +16,12 @@ export const ShareButtonWithAnimation = memo(function ShareButtonWithAnimation()
                         <span className="share-plane-trail share-plane-trail-2" />
                     </>
                 ) : null}
-                <SendIcon
+                <SendUpRightIcon
                     variant={animate ? 'filled' : 'outline'}
                     color={animate ? '#8e96ff' : undefined}
                     width={20}
                     height={20}
-                    className={animate ? 'share-plane-flight' : '-rotate-45'}
+                    className={animate ? 'share-plane-flight' : undefined}
                 />
             </span>
         </span>

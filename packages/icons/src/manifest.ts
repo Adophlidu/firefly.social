@@ -140,6 +140,7 @@ import { ScaleIcon } from '#/ScaleIcon.js';
 import { ScanIcon } from '#/ScanIcon.js';
 import { SearchIcon } from '#/SearchIcon.js';
 import { SendIcon } from '#/SendIcon.js';
+import { SendUpRightIcon } from '#/SendUpRightIcon.js';
 import { SettingsIcon } from '#/SettingsIcon.js';
 import { ShareIcon } from '#/ShareIcon.js';
 import { ShieldCheckIcon } from '#/ShieldCheckIcon.js';
@@ -997,6 +998,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         source: 'firefly',
         category: 'social',
         keywords: ['post', 'paper plane', 'publish'],
+    },
+    {
+        name: 'send-up-right',
+        component: SendUpRightIcon,
+        source: 'firefly',
+        category: 'social',
+        keywords: ['share', 'post', 'paper plane', 'publish'],
     },
     {
         name: 'settings',
