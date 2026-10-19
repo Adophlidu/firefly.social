@@ -8,6 +8,7 @@ import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ComposeErrorHoverDemo } from '#/components/catalog/foundation/overlays/ComposeErrorHoverDemo.js';
 import { EnsListHoverDemo } from '#/components/catalog/foundation/overlays/EnsListHoverDemo.js';
 import {
     ChannelHoverDemo,
@@ -258,6 +259,17 @@ import { TokenCard } from '@dimensiondev/ui/TokenCard';
 
 <EntityHoverCard maxWidth={360} content={<MarketDescription name={name} description={description} />}>
   <MarketIcon />
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'compose error',
+                    description:
+                        'Hover Retry when a multi-post send failed. It lists which platform failed on which post.',
+                    render: <ComposeErrorHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+
+<EntityHoverCard disabled={!hasError} content={<SendErrors posts={posts} />}>
+  <button type="button">Retry</button>
 </EntityHoverCard>`,
                 },
             ],

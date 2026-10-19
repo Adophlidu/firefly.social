@@ -6,7 +6,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
@@ -176,9 +176,7 @@ export function ComposeSend(_props: ComposeSendProps) {
         <div className="flex items-center justify-end gap-4">
             <AddThread />
 
-            <InteractiveTippy
-                className="tippy-card"
-                placement="bottom"
+            <EntityHoverCard
                 disabled={!hasError || posts.length === 1}
                 content={
                     <div className="flex flex-col rounded-lg bg-tooltipBg px-3 py-1 opacity-80">
@@ -241,7 +239,7 @@ export function ComposeSend(_props: ComposeSendProps) {
                         </>
                     )}
                 </ClickableButton>
-            </InteractiveTippy>
+            </EntityHoverCard>
         </div>
     );
 }
