@@ -1,4 +1,5 @@
 import type { CatalogNavCategory } from '#/catalog/types.js';
+import { IconGuidesToggle } from '#/components/chrome/IconGuidesToggle.js';
 import { MobileNav } from '#/components/chrome/MobileNav.js';
 import { ThemeToggle } from '#/components/chrome/ThemeToggle.js';
 import { ViewportToggle } from '#/components/chrome/ViewportToggle.js';
@@ -13,6 +14,7 @@ export function Header({ catalogNav }: { catalogNav: readonly CatalogNavCategory
                     <img src="/ui/logo.svg" alt="Firefly" height={28} className="h-7 w-auto" />
                 </Link>
                 <div className="flex items-center gap-3">
+                    <IconGuidesToggle />
                     <ViewportToggle />
                     <ThemeToggle />
                     <MobileNav catalogNav={catalogNav} />

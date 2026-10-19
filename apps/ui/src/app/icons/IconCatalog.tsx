@@ -6,10 +6,43 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, useMemo, useState } from 'react';
 
-const SIZES = [14, 16, 20, 24, 28] as const;
+const SIZES = [14, 16, 20, 24, 28, 48] as const;
 const SOURCES = ['all', 'figma', 'firefly'] as const;
 
 type Source = (typeof SOURCES)[number];
+
+// Keylines on the 24 grid: icon box, live area (2–22), square container (4–20) and centre.
+const GUIDES = [
+    { at: [0, 24], className: 'text-secondaryLine', dash: undefined },
+    { at: [2, 22], className: 'text-fireflyBrand', dash: '3 2' },
+    { at: [4, 20], className: 'text-third', dash: '1 2' },
+    { at: [12], className: 'text-third', dash: '1 2' },
+];
+
+const IconGuides = memo(function IconGuides({ size }: { size: number }) {
+    // Lines run far outside the box; the slot clips them so neighbouring cards line up.
+    const far = 1000;
+    return (
+        <svg
+            aria-hidden
+            width={size}
+            height={size}
+            viewBox="0 0 24 24"
+            overflow="visible"
+            data-icon-guides
+            className="pointer-events-none absolute"
+        >
+            {GUIDES.map(({ at, className, dash }) =>
+                at.map((value) => (
+                    <g key={value} className={className} stroke="currentColor" strokeDasharray={dash}>
+                        <line x1={-far} x2={far} y1={value} y2={value} vectorEffect="non-scaling-stroke" />
+                        <line y1={-far} y2={far} x1={value} x2={value} vectorEffect="non-scaling-stroke" />
+                    </g>
+                )),
+            )}
+        </svg>
+    );
+});
 
 const CATEGORY_ORDER = [
     'navigation',
@@ -53,8 +86,12 @@ const IconCard = memo(function IconCard({ entry, variant, size, copied, onCopy }
             onClick={() => onCopy(entry)}
             className="group flex flex-col items-center gap-2 rounded-xl border border-secondaryLine bg-primaryBottom p-3 text-main transition-colors hover:border-fireflyBrand"
         >
-            <span className="flex h-12 items-center justify-center">
-                <Icon variant={variant} width={size} height={size} />
+            <span
+                className="relative -mx-3 flex items-center justify-center self-stretch overflow-hidden"
+                style={{ height: Math.max(48, size + 16) }}
+            >
+                <IconGuides size={size} />
+                <Icon variant={variant} width={size} height={size} className="relative" />
             </span>
             <span className="w-full truncate text-center font-mono text-[11px]">{entry.name}</span>
             <span
@@ -152,6 +189,15 @@ export const IconCatalog = memo(function IconCatalog() {
                     ))}
                 </div>
                 <span className="text-xs text-third">{total} icons</span>
+                <p data-icon-guides className="flex w-full flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] text-third">
+                    <span>
+                        <span className="text-secondaryLine">━</span> box 0/24
+                    </span>
+                    <span>
+                        <span className="text-fireflyBrand">┅</span> live area 2/22
+                    </span>
+                    <span>┈ square container 4/20 · centre 12</span>
+                </p>
             </div>
 
             {groups.map((group) => (

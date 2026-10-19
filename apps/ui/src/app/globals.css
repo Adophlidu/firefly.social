@@ -14,6 +14,10 @@ body {
     color: rgb(var(--color-main));
 }
 
+html.icon-guides-off [data-icon-guides] {
+    display: none;
+}
+
 /*
  * Mobile preview: live example cards become an iPhone 14/15 CSS viewport
  * (390×844), below Firefly's `md` breakpoint (619px). Status bar + home
