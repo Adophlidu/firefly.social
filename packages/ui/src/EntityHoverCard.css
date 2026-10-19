@@ -1,0 +1,31 @@
+.tippy-box[data-animation='entity-hover'] {
+    background-color: transparent;
+    border-radius: 16px;
+    filter: drop-shadow(0 12px 28px rgb(0 0 0 / 0.18));
+    transition-property: transform, visibility, opacity;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tippy-box[data-animation='entity-hover'] > .tippy-content {
+    padding: 0;
+}
+
+.tippy-box[data-animation='entity-hover'][data-state='hidden'] {
+    opacity: 0;
+}
+
+.tippy-box[data-animation='entity-hover'][data-placement^='top'][data-state='hidden'] {
+    transform: translateY(4px);
+}
+
+.tippy-box[data-animation='entity-hover'][data-placement^='bottom'][data-state='hidden'] {
+    transform: translateY(-4px);
+}
+
+.tippy-box[data-animation='entity-hover'][data-placement^='left'][data-state='hidden'] {
+    transform: translateX(4px);
+}
+
+.tippy-box[data-animation='entity-hover'][data-placement^='right'][data-state='hidden'] {
+    transform: translateX(-4px);
+}

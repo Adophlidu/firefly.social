@@ -1,7 +1,7 @@
 /** firefly.social link recognition and URL building. Identity only: display data is fetched by the client. */
 
 export type FireflyLinkSocialSource = 'farcaster' | 'lens' | 'x' | 'bsky';
-type FireflyLinkClubSource = Exclude<FireflyLinkSocialSource, 'x'>;
+export type FireflyLinkClubSource = Exclude<FireflyLinkSocialSource, 'x'>;
 export type FireflyLinkPredictionPlatform = 'polymarket' | 'opinion';
 type FireflyLinkSearchType = 'users' | 'posts' | 'tokens' | 'prediction' | 'clubs';
 

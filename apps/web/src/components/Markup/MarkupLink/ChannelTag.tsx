@@ -3,10 +3,11 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { ChannelCard } from '#/components/Channel/ChannelCard.js';
 import { STALE_TIMES } from '#/constants/query.js';
@@ -87,17 +88,16 @@ export const ChannelTag = memo<ChannelTagProps>(function ChannelTag({ title, sou
 
     return (
         <TippyContext.Provider value>
-            <InteractiveTippy
+            <EntityHoverCard
                 maxWidth={350}
-                className="tippy-card"
-                placement="bottom"
-                onTrigger={() => {
-                    setEnabled(true);
+                onOpen={() => {
+                    // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
+                    flushSync(() => setEnabled(true));
                 }}
                 content={enabled ? <ChannelCard loading={isLoading} channel={data} /> : null}
             >
                 <span>{content}</span>
-            </InteractiveTippy>
+            </EntityHoverCard>
         </TippyContext.Provider>
     );
 });

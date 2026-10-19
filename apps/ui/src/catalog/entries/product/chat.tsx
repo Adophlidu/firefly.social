@@ -45,6 +45,7 @@ import {
 } from '#/components/catalog/product/chat/FollowupSuggestionsDemo.js';
 import { MessageActionsDemo } from '#/components/catalog/product/chat/MessageActionsDemo.js';
 import { MessageQuickNavDemo } from '#/components/catalog/product/chat/MessageQuickNavDemo.js';
+import { ProfileHoverDemo } from '#/components/catalog/product/chat/ProfileHoverDemo.js';
 import { QuestionOptionListDemo } from '#/components/catalog/product/chat/QuestionOptionListDemo.js';
 import {
     ReasoningMarkdownBlocksDemo,
@@ -614,7 +615,7 @@ import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
             slug: 'firefly-link',
             title: 'Firefly Link',
             description:
-                'Live @dimensiondev/ui/FireflyLink. The agent writes ordinary markdown links to firefly.social pages, so Telegram and other plain clients still show a working link. In Firefly chat (Markdown fireflyLinks, on in AssistantMessage), a link whose URL matches a Firefly page (post, profile, wallet, prediction event or trader, token, perps, tx, club, article, search, prediction category) becomes an inline chip: icon + the entity name fetched from Firefly once it scrolls into view, with the link text as the fallback. Other links stay normal. Route inventory: #10905.',
+                'Live @dimensiondev/ui/FireflyLink. The agent writes ordinary markdown links to firefly.social pages, so Telegram and other plain clients still show a working link. In Firefly chat (Markdown fireflyLinks, on in AssistantMessage), a link whose URL matches a Firefly page (post, profile, wallet, prediction event or trader, token, perps, tx, club, article, search, prediction category) becomes an inline chip: icon + the entity name fetched from Firefly once it scrolls into view, with the link text as the fallback. Hovering a profile or club chip opens the same card as a profile mention on the site; when the reply also includes that profile or channel card, the hover shows it. Other links stay normal. Route inventory: #10905.',
             examples: [
                 {
                     label: 'agent reply',
@@ -652,6 +653,25 @@ const target = parseFireflyLinkUrl('https://firefly.social/token/cex/ethereum');
                     render: <FireflyLinkStatesDemo />,
                     usage: `<FireflyLink target={target} label="Vitalik" display={{ primary: 'Vitalik Buterin', secondary: '@vitalik.eth', image }} />
 <FireflyLink target={target} label="Vitalik" display={null} pending />`,
+                },
+            ],
+        },
+        {
+            slug: 'profile-hover',
+            title: 'Profile Hover',
+            description:
+                'Live @dimensiondev/ui/EntityHoverCard — the card behind a profile or channel name. The first hover waits briefly, the card stays open long enough to move onto it, and the next name opens immediately while one card is warm. Chat profile and club chips use the same card.',
+            examples: [
+                {
+                    label: 'profile and channel',
+                    description: 'Hover a name. Moving to the other name replaces the open card.',
+                    render: <ProfileHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
+
+<EntityHoverCard content={<SocialProfileCard data={profile} className="my-0 w-[300px]" />}>
+  <span>Stani</span>
+</EntityHoverCard>`,
                 },
             ],
         },

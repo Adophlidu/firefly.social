@@ -3,10 +3,11 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import type { TippyProps } from '@tippyjs/react';
 import { memo, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { ProfileCard } from '#/components/Profile/ProfileCard.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -27,23 +28,17 @@ export const ProfileTippy = memo<ProfileTippyProps>(function ProfileTippy({ iden
 
     return (
         <TippyContext.Provider value>
-            <InteractiveTippy
+            <EntityHoverCard
                 maxWidth={350}
-                className="tippy-card"
-                placement="bottom"
-                // Snappier than the shared 1000ms default: show after a short intent delay,
-                // hide almost immediately. The small hide delay keeps the card reachable when
-                // moving the cursor from the trigger into the interactive popover.
-                delay={[300, 100]}
-                duration={200}
-                onTrigger={() => {
-                    setEnabled(true);
+                {...rest}
+                onOpen={() => {
+                    // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
+                    flushSync(() => setEnabled(true));
                 }}
                 content={enabled ? <ProfileCard identity={identity} defaultProfile={profile} /> : null}
-                {...rest}
             >
                 {children}
-            </InteractiveTippy>
+            </EntityHoverCard>
         </TippyContext.Provider>
     );
 });

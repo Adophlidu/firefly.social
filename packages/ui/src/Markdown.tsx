@@ -33,6 +33,8 @@ import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import { MarkdownLink, type MarkdownLinkProps } from '#/MarkdownLink.js';
 import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
 import { rewriteSearchCitations, type SearchCitationSource } from '#/searchCitations.js';
+import { SocialEntityHoverContext } from '#/SocialEntityHoverContext.js';
+import { EMPTY_SOCIAL_ENTITY_HOVER_INDEX, indexSocialEntityCards } from '#/socialEntityHoverIndex.js';
 import { remarkTimeTags } from '#/timeTags.js';
 
 export type { RenderClientTool } from '#/ClientToolCard.js';
@@ -350,6 +352,11 @@ export const Markdown = memo(function Markdown({
             citations: rewritten.citations,
         };
     }, [children, citationTurns]);
+    const hoverIndex = useMemo(
+        () =>
+            fireflyLinks ? indexSocialEntityCards(splitMarkdownWithClientTools(text)) : EMPTY_SOCIAL_ENTITY_HOVER_INDEX,
+        [fireflyLinks, text],
+    );
     const streamRef = useRef<StreamingMarkdownRenderer | null>(null);
     const content = useMemo(() => {
         if (!streaming) {
@@ -361,15 +368,17 @@ export const Markdown = memo(function Markdown({
     }, [text, streaming]);
 
     return (
-        <FireflyLinksContext.Provider value={fireflyLinks}>
-            <LinkComponentContext.Provider value={LinkComponent}>
-                <RenderClientToolContext.Provider value={renderClientTool}>
-                    <div className={css.markdown}>
-                        {content}
-                        {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
-                    </div>
-                </RenderClientToolContext.Provider>
-            </LinkComponentContext.Provider>
-        </FireflyLinksContext.Provider>
+        <SocialEntityHoverContext.Provider value={hoverIndex}>
+            <FireflyLinksContext.Provider value={fireflyLinks}>
+                <LinkComponentContext.Provider value={LinkComponent}>
+                    <RenderClientToolContext.Provider value={renderClientTool}>
+                        <div className={css.markdown}>
+                            {content}
+                            {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
+                        </div>
+                    </RenderClientToolContext.Provider>
+                </LinkComponentContext.Provider>
+            </FireflyLinksContext.Provider>
+        </SocialEntityHoverContext.Provider>
     );
 });

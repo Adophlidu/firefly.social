@@ -1,6 +1,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { type HTMLProps, memo, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { ChannelCard } from '#/components/Channel/ChannelCard.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
@@ -16,18 +17,15 @@ export const ChannelTippy = memo<ChannelTippyProps>(function ChannelTippy({ chan
     if (!isMedium) return rest.children;
 
     return (
-        <InteractiveTippy
-            appendTo={() => document.body}
-            offset={[100, 0]}
+        <EntityHoverCard
             maxWidth={350}
-            className="tippy-card"
-            placement="bottom-end"
-            onTrigger={() => {
-                setEnabled(true);
+            onOpen={() => {
+                // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
+                flushSync(() => setEnabled(true));
             }}
             content={enabled ? <ChannelCard channel={channel} /> : null}
         >
             <div {...rest} />
-        </InteractiveTippy>
+        </EntityHoverCard>
     );
 });

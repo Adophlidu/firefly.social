@@ -16,6 +16,7 @@ import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { useLingui } from '@lingui/react/macro';
 import { type AnchorHTMLAttributes, memo, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
 
+import { EntityHoverCard } from '#/EntityHoverCard.js';
 import {
     fireflyLinkPlatformName,
     type FireflyLinkPredictionPlatform,
@@ -25,6 +26,7 @@ import {
     resolveFireflyLinkPendingLabel,
 } from '#/fireflyLinkData.js';
 import { type FireflyLinkDisplay, isFireflyLinkStatic, loadFireflyLinkDisplay } from '#/fireflyLinkFetch.js';
+import { SocialEntityLinkHover } from '#/SocialEntityLinkHover.js';
 
 export type { FireflyLinkTarget } from '#/fireflyLinkData.js';
 export { parseFireflyLinkUrl } from '#/fireflyLinkData.js';
@@ -59,6 +61,7 @@ function derivedImage(target: FireflyLinkTarget): string | undefined {
 function AddressDisc({ address }: { address: string }) {
     let hash = 0;
     for (const char of address.toLowerCase()) hash = (hash * 31 + char.charCodeAt(0)) % 2 ** 32;
+
     const from = hash % 360;
     const to = (from + 40 + (Math.floor(hash / 512) % 120)) % 360;
     return (
@@ -268,7 +271,7 @@ export const FireflyLink = memo(function FireflyLink({
     const secondary: ReactNode = display ? display.secondary : label ? undefined : fallback?.secondary;
     const href = hrefProp ?? resolveFireflyLinkHref(target, SITE_URL_OFFICIAL);
 
-    return (
+    const anchor = (
         <a
             {...rest}
             ref={ref}
@@ -288,5 +291,13 @@ export const FireflyLink = memo(function FireflyLink({
                 <span className="text-second min-w-0 max-w-[12em] truncate font-normal">{secondary}</span>
             ) : null}
         </a>
+    );
+
+    if (target.kind !== 'profile' && target.kind !== 'club') return anchor;
+
+    return (
+        <EntityHoverCard content={<SocialEntityLinkHover target={target} label={primary} image={display?.image} />}>
+            <span className="inline-flex max-w-full align-bottom">{anchor}</span>
+        </EntityHoverCard>
     );
 });

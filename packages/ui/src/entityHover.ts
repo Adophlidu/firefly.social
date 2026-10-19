@@ -1,0 +1,44 @@
+/**
+ * Timings for profile and channel hover cards.
+ *
+ * The first card waits so a cursor crossing a name does not flash one.
+ * The hide delay is long enough to cross the gap onto the card.
+ * Once a card is open, the next name shows immediately, and that stays
+ * true for a short beat after the last card closes — the same rhythm as
+ * moving across names on X.
+ */
+export const ENTITY_HOVER_SHOW_DELAY = 400;
+export const ENTITY_HOVER_HIDE_DELAY = 300;
+export const ENTITY_HOVER_WARM_MS = 400;
+
+export function entityHoverDelays(isWarm: boolean): [number, number] {
+    return [isWarm ? 0 : ENTITY_HOVER_SHOW_DELAY, ENTITY_HOVER_HIDE_DELAY];
+}
+
+export interface EntityHoverInstance {
+    hide: () => void;
+}
+
+export function createEntityHoverSession() {
+    const open = new Set<EntityHoverInstance>();
+    let warmUntil = 0;
+
+    return {
+        isWarm(now: number): boolean {
+            return open.size > 0 || now < warmUntil;
+        },
+        show(instance: EntityHoverInstance): void {
+            for (const other of [...open]) {
+                if (other !== instance) other.hide();
+            }
+
+            open.add(instance);
+        },
+        hide(instance: EntityHoverInstance, now: number): void {
+            if (!open.delete(instance)) return;
+            if (open.size === 0) warmUntil = now + ENTITY_HOVER_WARM_MS;
+        },
+    };
+}
+
+export const entityHoverSession = createEntityHoverSession();
