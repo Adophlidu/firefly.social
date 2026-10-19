@@ -41,7 +41,12 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
     const { updateChannel } = useComposeStateStore();
     const { channel: selectedChannel, rpPayload } = useCompositePost();
 
-    const { data, isLoading, isError } = useSearchChannels(inputText, source, !!rpPayload, selectedChannel[source]);
+    const { data, isSearchPending, isError } = useSearchChannels(
+        inputText,
+        source,
+        !!rpPayload,
+        selectedChannel[source],
+    );
 
     const InputBox = (
         <div className="relative mx-0 flex h-10 grow items-center rounded-xl bg-lightBg px-3 text-main md:mx-3">
@@ -65,7 +70,7 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
 
     const ListBox = (
         <div className={cn('no-scrollbar overflow-auto', className)} {...rest}>
-            {isLoading ? (
+            {isSearchPending && !data?.length ? (
                 <div className="m-auto flex h-[100px] items-center justify-center text-center text-sm text-main">
                     <LoadingIcon />
                 </div>

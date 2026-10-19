@@ -10,6 +10,7 @@ import { uniqBy } from 'lodash-es';
 
 import { FF_GARDEN_CHANNEL, HOME_CHANNEL, HOME_CLUB } from '#/constants/channel.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
+import { getSearchPlaceholderData, isSearchKeywordContinuation } from '#/helpers/getSearchPlaceholderData.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
@@ -192,7 +193,10 @@ export function useSearchChannels(
     const currentLensSession = useLensProfileStore.use.currentProfileSession() as LensSession | null;
     const isOrb = currentLensSession?.refreshToken === FAKE_REFRESH_TOKEN;
 
-    return useQuery({
+    const query = useQuery({
+        meta: { search: debouncedKeyword },
+        placeholderData: (previousData, previousQuery) =>
+            getSearchPlaceholderData(debouncedKeyword, previousData, previousQuery),
         queryKey: ['search-channels', source, debouncedKeyword, profileIds, hasRedPacket, selectedChannel?.id, isOrb],
         queryFn: async () => {
             return searchChannels(source, debouncedKeyword, {
@@ -203,4 +207,12 @@ export function useSearchChannels(
             });
         },
     });
+
+    const canUseSearchData = keyword === debouncedKeyword || isSearchKeywordContinuation(keyword, debouncedKeyword);
+
+    return {
+        ...query,
+        data: canUseSearchData ? query.data : undefined,
+        isSearchPending: !canUseSearchData || query.isFetching,
+    };
 }

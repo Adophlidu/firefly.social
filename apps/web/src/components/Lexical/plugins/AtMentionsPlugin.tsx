@@ -24,6 +24,7 @@ import { createPortal } from 'react-dom';
 import { $createMentionNode, MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { getSafeMentionQueryText } from '#/helpers/getMentionOriginalText.js';
+import { getSearchPlaceholderData, isSearchKeywordContinuation } from '#/helpers/getSearchPlaceholderData.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
@@ -175,8 +176,11 @@ export function MentionsPlugin(): JSX.Element | null {
 
     const debounceQuery = useDebouncedValue(queryString, 250);
 
-    const { data, isLoading } = useQuery({
+    const { data, isFetching } = useQuery({
         enabled: !!debounceQuery,
+        meta: { search: debounceQuery ?? '' },
+        placeholderData: (previousData, previousQuery) =>
+            getSearchPlaceholderData(debounceQuery ?? '', previousData, previousQuery),
         queryKey: ['searchProfiles', availableSources, debounceQuery, profileIds],
         queryFn: async () => {
             if (!debounceQuery) return EMPTY_LIST;
@@ -199,10 +203,11 @@ export function MentionsPlugin(): JSX.Element | null {
     // typing — the request hasn't been issued yet in that window. Treat it as
     // loading so the picker shows immediate feedback instead of staying blank.
     const isPending = queryString !== null && queryString !== debounceQuery;
-    const isSearching = isPending || isLoading;
+    const isSearching = isPending || isFetching;
+    const canUseSearchData = queryString === debounceQuery || isSearchKeywordContinuation(queryString, debounceQuery);
 
     const options = useMemo(() => {
-        if (!data) return EMPTY_LIST;
+        if (!data || !canUseSearchData) return EMPTY_LIST;
 
         return data
             .map(({ profile, related }) => {
@@ -223,7 +228,7 @@ export function MentionsPlugin(): JSX.Element | null {
                 );
             })
             .slice(0, SUGGESTION_LIST_LENGTH_LIMIT);
-    }, [data, availableSources]);
+    }, [availableSources, canUseSearchData, data]);
 
     const checkForSlashTriggerMatch = useBasicTypeaheadTriggerMatch('/', {
         minLength: 0,
@@ -290,13 +295,15 @@ export function MentionsPlugin(): JSX.Element | null {
         <LexicalTypeaheadMenuPlugin<MentionTypeaheadOption>
             anchorClassName="z-50"
             menuRenderFn={(anchorElementRef, { selectedIndex, selectOptionAndCleanUp, setHighlightedIndex }) => {
+                const showLoading = options.length === 0 && isSearching;
+
                 return anchorElementRef.current && open && (options.length > 0 || isSearching)
                     ? createPortal(
                           <div
                               ref={ref}
                               className="bg-brand sticky z-50 mt-2 w-[300px] min-w-full rounded-xl border bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900"
                           >
-                              {isSearching ? (
+                              {showLoading ? (
                                   <div className="flex h-[260px] min-h-[260px] items-center justify-center">
                                       <LoadingIcon />
                                   </div>
