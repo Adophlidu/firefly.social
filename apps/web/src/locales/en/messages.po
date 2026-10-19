@@ -2566,9 +2566,6 @@ msgstr "🎭 Replied on {0}."
 msgid "Failed to reconnect X"
 msgstr "Failed to reconnect X"
 
-msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
-msgstr "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
-
 msgid "Unknown"
 msgstr "Unknown"
 
@@ -3086,6 +3083,9 @@ msgstr "In some cases, you can also find a more detailed breakdown of holders in
 
 msgid "Up or Down"
 msgstr "Up or Down"
+
+msgid "Anyone with your recovery phrase can take over your Farcaster account."
+msgstr "Anyone with your recovery phrase can take over your Farcaster account."
 
 msgid "Upload photo"
 msgstr "Upload photo"

@@ -2552,9 +2552,6 @@ msgstr "🎭 {0}에 답글을 남겼습니다."
 msgid "Failed to reconnect X"
 msgstr "X 재연결에 실패했습니다"
 
-msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
-msgstr "복구 문구를 가진 사람은 누구나 Farcaster 계정을 탈취할 수 있습니다. firefly.social에서만 입력하세요."
-
 msgid "Unknown"
 msgstr "알 수 없음"
 
@@ -3070,6 +3067,9 @@ msgstr "경우에 따라 익스플로러 페이지에서 보유자에 대한 더
 
 msgid "Up or Down"
 msgstr "오를까 내릴까"
+
+msgid "Anyone with your recovery phrase can take over your Farcaster account."
+msgstr "복구 문구를 가진 사람은 누구나 Farcaster 계정을 탈취할 수 있습니다."
 
 msgid "Upload photo"
 msgstr "사진 업로드"

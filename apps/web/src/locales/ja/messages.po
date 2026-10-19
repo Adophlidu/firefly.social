@@ -2552,9 +2552,6 @@ msgstr "🎭 {0} で返信しました。"
 msgid "Failed to reconnect X"
 msgstr "X の再接続に失敗しました"
 
-msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
-msgstr "リカバリーフレーズを知っている人は誰でもあなたの Farcaster アカウントを乗っ取ることができます。firefly.social 以外では入力しないでください。"
-
 msgid "Unknown"
 msgstr "不明"
 
@@ -3070,6 +3067,9 @@ msgstr "場合によっては、エクスプローラーページでホルダー
 
 msgid "Up or Down"
 msgstr "アップかダウンか"
+
+msgid "Anyone with your recovery phrase can take over your Farcaster account."
+msgstr "リカバリーフレーズを知っている人は誰でもあなたの Farcaster アカウントを乗っ取ることができます。"
 
 msgid "Upload photo"
 msgstr "写真をアップロード"

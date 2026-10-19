@@ -2552,9 +2552,6 @@ msgstr "🎭 已在 {0} 留言。"
 msgid "Failed to reconnect X"
 msgstr "重新連接 X 失敗"
 
-msgid "Anyone with your recovery phrase can take over your Farcaster account. Only enter it on firefly.social."
-msgstr "任何取得你助記詞的人都可以接管你的 Farcaster 帳戶。請僅在 firefly.social 上輸入。"
-
 msgid "Unknown"
 msgstr "未知"
 
@@ -3070,6 +3067,9 @@ msgstr "您也可以在區塊鏈瀏覽器頁面找到更詳細的持幣者分析
 
 msgid "Up or Down"
 msgstr "漲或跌"
+
+msgid "Anyone with your recovery phrase can take over your Farcaster account."
+msgstr "任何取得你助記詞的人都可以接管你的 Farcaster 帳戶。"
 
 msgid "Upload photo"
 msgstr "上傳照片"

@@ -51,10 +51,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
             />
             <p className="text-left text-xs leading-4 text-danger">
                 <AlertCircleIcon width={16} height={16} className="mr-1 inline-block align-[-4px]" />
-                <Trans>
-                    Anyone with your recovery phrase can take over your Farcaster account. Only enter it on
-                    firefly.social.
-                </Trans>
+                <Trans>Anyone with your recovery phrase can take over your Farcaster account.</Trans>
             </p>
             <ClickableButton
                 type="submit"
