@@ -109,7 +109,7 @@ export const SidebarMenuIcon = memo(function SidebarMenuIcon({ name, size = 20, 
         case 'bookmarks':
             return (
                 <svg {...svgProps}>
-                    <path d="M5.875 3.87281V20.5L12 15.25L18.125 20.5V3H6.7515" />
+                    <path d="M5.875 3.875V20.125H7.625L12 15.75L16.375 20.125H18.125V3H6.75" />
                 </svg>
             );
         case 'chat':

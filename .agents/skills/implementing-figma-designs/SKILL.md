@@ -25,7 +25,7 @@ Do these one at a time and land the UI before moving on. Doing all three at once
 Pick the surface from where the design will ship. Details, import examples and inventory commands are in `references/surfaces.md`.
 
 - Web page, feed, modal or profile UI → `apps/web` (Next.js 16): local components in `apps/web/src/components/`, modals in `apps/web/src/modals/`, Tailwind + `cn`.
-- Wallet UI, including the perps screens (`apps/wallet/src/routes/perps.*.tsx`, `apps/wallet/src/components/Perps/`) → `apps/wallet` (TanStack Start + Vite): shadcn/ui primitives in `apps/wallet/src/components/ui/`, shared components from `@dimensiondev/ui`, Tailwind + `cn`, `lucide-react` icons.
+- Wallet UI, including the perps screens (`apps/wallet/src/routes/perps.*.tsx`, `apps/wallet/src/components/Perps/`) → `apps/wallet` (TanStack Start + Vite): shadcn/ui primitives in `apps/wallet/src/components/ui/`, shared components from `@dimensiondev/ui`, Tailwind + `cn`, icons from `@dimensiondev/icons`.
 - Chat, DM or the design catalog → `apps/chat`, `apps/dm`, `apps/ui`: the same Tailwind + `cn` stack as apps/web.
 - A presentational, prop-driven component more than one app needs → `packages/ui` (`@dimensiondev/ui`), which every Tailwind app may import (`docs/adr/0004-shared-ui-component-package.md`, `docs/adr/0005-ui-package-layer-tier.md`).
 

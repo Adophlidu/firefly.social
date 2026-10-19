@@ -7,7 +7,7 @@ Companion to `implementing-figma-designs`. Repo-wide conventions (imports, ESM s
 | Surface                                    | When                                                                   | What you import                                                                                                                          | Styling                                                             |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `apps/web` (Next.js 16 App Router)         | Social pages, feeds, modals, profiles                                  | `@dimensiondev/ui/*`, local components in `apps/web/src/components/`, modals in `apps/web/src/modals/`                                   | Tailwind + `cn` from `@dimensiondev/utils/cn`       |
-| `apps/wallet` (TanStack Start + Vite 7)    | Wallet, send/receive, deposits, transaction flows, perps screens       | `@dimensiondev/ui/*`, shadcn/ui primitives in `apps/wallet/src/components/ui/` (Radix), feature composites in `apps/wallet/src/components/` | Tailwind + `cn` from `@dimensiondev/utils/cn`; `lucide-react` icons |
+| `apps/wallet` (TanStack Start + Vite 7)    | Wallet, send/receive, deposits, transaction flows, perps screens       | `@dimensiondev/ui/*`, shadcn/ui primitives in `apps/wallet/src/components/ui/` (Radix), feature composites in `apps/wallet/src/components/` | Tailwind + `cn` from `@dimensiondev/utils/cn`                       |
 | `apps/chat` (Next.js)                      | The chat app (`src/app/[sessionId]`), built on `@dimensiondev/orb-chat` | `@dimensiondev/ui/*`, local components                                                                                                   | Tailwind + `cn`                                             |
 | `apps/dm` (Vite SPA, TanStack Router)      | Direct messages, rendered inside the host page through an iframe bridge | `@dimensiondev/ui/*`, local components; talks to the host via `src/bridge/host.ts`                                                       | Tailwind + `cn`                                             |
 | `apps/ui` (Next.js catalog)                | The design-catalog site (`src/app/[category]`); renders live `@dimensiondev/ui` imports | `@dimensiondev/ui/*`                                                                                                                     | Tailwind + `cn`                                             |
@@ -66,8 +66,8 @@ Imports:
 ```tsx
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
+import { ArrowRightIcon } from '@dimensiondev/icons/ArrowRightIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { ArrowRight } from 'lucide-react';
 
 import { Button } from '#/components/Button.js';
 import { Dialog, DialogContent, DialogTitle } from '#/components/ui/dialog.js';
@@ -79,7 +79,7 @@ import { Dialog, DialogContent, DialogTitle } from '#/components/ui/dialog.js';
 
 Notes:
 
-- shadcn's `components.json` is at `apps/wallet/components.json` (style `new-york`, neutral base, lucide icons). New primitives come from `npx shadcn add <component>` and land in `src/components/ui/`.
+- shadcn's `components.json` is at `apps/wallet/components.json` (style `new-york`, neutral base). New primitives come from `npx shadcn add <component>` and land in `src/components/ui/`; swap the `lucide-react` imports it generates for `@dimensiondev/icons` before committing.
 - `cn` from `@dimensiondev/utils/cn` is the class helper here as in every other app; there is no local `cn`. Conditional classes take its object form (`{ 'opacity-50': isLoading }`), not `isLoading && 'opacity-50'`.
 - Tailwind tokens follow `apps/wallet/tailwind.config.cjs` (neutral base, CSS variables, shared `@dimensiondev/design` colors). Use semantic tokens (`bg-background`, `text-foreground`, `border`) rather than raw colors.
 - State is jotai + TanStack Query; chains through wagmi/viem and `@solana/kit`; env values only via `@dimensiondev/envs/wallet`.

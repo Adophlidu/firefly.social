@@ -7,7 +7,7 @@ Companion to `implementing-figma-designs`. Each entry is a mistake that has show
 - **Treating apps/wallet like a native app.** It is a TanStack Start + Vite web app with SSR: no iOS/Android build, no AsyncStorage. Use standard web storage and browser APIs.
 - **Looking for the perps UI outside `apps/wallet`.** The perps screens are shadcn + `@dimensiondev/ui` in `apps/wallet/src/components/Perps/` and `apps/wallet/src/routes/perps.*.tsx`; only the framework-agnostic logic lives in `packages/perps` and the published `@dimensiondev/perps-*` / `kline-*` packages. Style them like any other wallet screen.
 - **A local `cn` wrapper or `clsx`.** Every app, apps/wallet included, uses `cn` from `@dimensiondev/utils/cn`; `#/lib/utils.js` is gone. Its object form (`{ 'opacity-50': isLoading }`) is required for conditional classes -- a bare `isLoading && 'opacity-50'` does not type-check.
-- **Icons from the wrong library.** apps/wallet uses `lucide-react`; shared components and apps/web use SVGs from `@dimensiondev/assets`.
+- **Icons from the wrong library.** Every app uses `@dimensiondev/icons` (browse them at `/ui/icons`); `@dimensiondev/assets` holds only brand marks and illustrations, and `npx shadcn add` output still imports `lucide-react` until you swap it.
 - **Editing `apps/wallet/src/routeTree.gen.ts`.** It is generated from `src/routes/*.tsx`; add or rename the route file instead.
 - **Wrong `<Trans>` import path.** Use `@lingui/react/macro` (JSX) or `@lingui/core/macro` (JS). `@lingui/macro` silently breaks extraction.
 - **Strings in a directory Lingui does not scan.** See the scanned directory list in `docs/i18n.md`; strings elsewhere never reach the catalogs.
