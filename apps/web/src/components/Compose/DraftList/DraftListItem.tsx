@@ -163,7 +163,7 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
         <div className="pt-3">
             <ClickableArea
                 className={cn(
-                    'group rounded-xl border border-line p-3 transition-colors hover:border-secondaryLine hover:bg-bg',
+                    'group rounded-xl p-3 transition-colors hover:bg-bg',
                     isApplying ? 'cursor-not-allowed' : 'cursor-pointer',
                 )}
                 disabled={isApplying}

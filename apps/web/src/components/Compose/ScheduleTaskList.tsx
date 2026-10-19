@@ -133,7 +133,7 @@ const ScheduleTaskItem = memo(function ScheduleTaskItem({ task }: { task: Schedu
     return (
         <div className="pt-3">
             <div
-                className="group cursor-pointer rounded-xl border border-line p-3 transition-colors hover:border-secondaryLine hover:bg-bg"
+                className="group cursor-pointer rounded-xl p-3 transition-colors hover:bg-bg"
                 onClick={handleUpdate}
             >
                 <div className="flex h-6 items-center justify-between gap-2">
