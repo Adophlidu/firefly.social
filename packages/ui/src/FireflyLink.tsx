@@ -14,7 +14,7 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { useLingui } from '@lingui/react/macro';
-import { type AnchorHTMLAttributes, memo, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
+import { type AnchorHTMLAttributes, memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { EntityHoverCard } from '#/EntityHoverCard.js';
 import {
@@ -176,12 +176,14 @@ function LinkIconBox({ target, image }: { target: FireflyLinkTarget; image?: str
     );
 }
 
-/** True once the element has come near the viewport; stays true. */
-function useSeen(ref: RefObject<HTMLElement | null>, enabled: boolean): boolean {
+/**
+ * True once the element has come near the viewport; stays true.
+ * Takes the element itself, not a ref: the hover card re-mounts the anchor after hydration.
+ */
+function useSeen(element: HTMLElement | null, enabled: boolean): boolean {
     const [seen, setSeen] = useState(false);
 
     useEffect(() => {
-        const element = ref.current;
         if (!enabled || seen) return;
         if (!element) return;
         if (typeof IntersectionObserver === 'undefined') {
@@ -198,7 +200,7 @@ function useSeen(ref: RefObject<HTMLElement | null>, enabled: boolean): boolean 
         );
         observer.observe(element);
         return () => observer.disconnect();
-    }, [ref, enabled, seen]);
+    }, [element, enabled, seen]);
 
     return seen;
 }
@@ -258,8 +260,8 @@ export const FireflyLink = memo(function FireflyLink({
 }: FireflyLinkProps) {
     const { t } = useLingui();
     const shouldFetch = displayProp === undefined && !isFireflyLinkStatic(target);
-    const ref = useRef<HTMLAnchorElement>(null);
-    const seen = useSeen(ref, shouldFetch);
+    const [anchorElement, setAnchorElement] = useState<HTMLAnchorElement | null>(null);
+    const seen = useSeen(anchorElement, shouldFetch);
     const state = useFireflyLinkDisplay(target, shouldFetch, seen);
 
     const display = displayProp !== undefined ? displayProp : state.status === 'done' ? state.display : null;
@@ -274,7 +276,7 @@ export const FireflyLink = memo(function FireflyLink({
     const anchor = (
         <a
             {...rest}
-            ref={ref}
+            ref={setAnchorElement}
             href={href}
             target="_blank"
             rel="noopener noreferrer"

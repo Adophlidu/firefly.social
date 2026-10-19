@@ -8,7 +8,8 @@ import type { FireflyLinkTarget } from '#/fireflyLinkData.js';
 import { SocialEntityHoverContext } from '#/SocialEntityHoverContext.js';
 import { channelHoverCard, profileHoverCard } from '#/socialEntityHoverIndex.js';
 
-const CARD_CLASS = 'my-0 w-[300px]';
+// Opaque surface: the card's own bg-lightBg is translucent in dark mode.
+const CARD_CLASS = 'bg-primaryBottom my-0 w-[300px]';
 
 export const SocialEntityLinkHover = memo(function SocialEntityLinkHover({
     target,
