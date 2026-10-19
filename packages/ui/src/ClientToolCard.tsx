@@ -34,7 +34,11 @@ export interface ClientToolCardProps {
 }
 
 /** Return a node to replace the default card, `null` to hide, or `undefined` to fall through. */
-export type RenderClientTool = (name: string, payload: Record<string, unknown>) => ReactNode | undefined;
+export type RenderClientTool = (
+    name: string,
+    payload: Record<string, unknown>,
+    options?: { compact?: boolean },
+) => ReactNode | undefined;
 
 export const RenderClientToolContext = createContext<RenderClientTool | undefined>(undefined);
 
@@ -61,7 +65,7 @@ const SandboxPreviewClientCard = memo(function SandboxPreviewClientCard({
 
 export const ClientToolCard = memo(function ClientToolCard({ name, payload, compact }: ClientToolCardProps) {
     const renderClientTool = useContext(RenderClientToolContext);
-    const custom = renderClientTool?.(name, payload);
+    const custom = renderClientTool?.(name, payload, { compact });
     if (custom !== undefined) return custom;
 
     if (name === '@firefly/price-chart') {

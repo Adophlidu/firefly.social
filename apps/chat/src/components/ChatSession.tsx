@@ -10,7 +10,7 @@ import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
-import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
+import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
@@ -30,6 +30,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
+import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
@@ -777,7 +778,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     );
 
     return (
-        <>
+        <RenderClientToolContext.Provider value={renderSocialProfileClientCard}>
             <div
                 className={cn('flex size-full min-h-0 flex-col overflow-hidden', {
                     'md:border-r md:border-line': !embedded,
@@ -919,6 +920,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     }}
                 />
             )}
-        </>
+        </RenderClientToolContext.Provider>
     );
 }

@@ -277,7 +277,7 @@ Compact cards for a social post, a social profile, and a Farcaster channel / Len
 
 - `source` — `farcaster` | `lens` | `twitter` | `bsky`.
 - post: `id` (same as `/post/:source/:id`: cast hash, Lens slug, tweet id, Bluesky id), `author` `{ displayName, handle, avatar? }`, optional `text` (≤ 4000 chars), `media` (≤ 4 `{ url, kind }`), `createdAt` (ms), `stats` `{ replies, reposts, likes }`.
-- profile: `handle` (no `@`), `displayName`, optional `id`, `avatar`, `bio`, `followerCount`, `followingCount`, `verified`.
+- profile: `handle` (no `@`), `displayName`, optional `id`, `avatar`, `bio`, `verified`. Omit `followerCount` and `followingCount`; the chat client looks those up for Farcaster.
 - channel: `id` (same as `/club/:source/:id`), `name`, optional `image`, `description`, `followerCount`.
 
 All image URLs must be https.

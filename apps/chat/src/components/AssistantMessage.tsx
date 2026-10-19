@@ -8,6 +8,7 @@ import { memo, type ReactNode, useCallback } from 'react';
 
 import { MarkdownLink } from '#/components/MarkdownLink.js';
 import { SandboxPreviewCard } from '#/components/SandboxPreviewCard.js';
+import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { useFollowupSuggestions } from '#/hooks/useFollowupSuggestions.js';
 import { collectSandboxPreviews, latestSandboxPreview } from '#/lib/sandboxPreview.js';
 
@@ -79,7 +80,9 @@ export const AssistantMessage = memo(function AssistantMessage({
     );
 
     const renderClientTool = useCallback(
-        (name: string, payload: Record<string, unknown>) => {
+        (name: string, payload: Record<string, unknown>, options?: { compact?: boolean }) => {
+            const profile = renderSocialProfileClientCard(name, payload, options);
+            if (profile !== undefined) return profile;
             if (name !== '@firefly/sandbox-preview') return undefined;
             const parsed = parseSandboxPreviewPayload(payload);
             if (!parsed) return null;
