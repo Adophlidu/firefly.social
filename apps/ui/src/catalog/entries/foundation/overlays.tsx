@@ -19,6 +19,7 @@ import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTi
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
 import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
+import { TokenSecurityHoverDemo } from '#/components/catalog/foundation/overlays/TokenSecurityHoverDemo.js';
 import { TooltipDemo } from '#/components/catalog/foundation/overlays/TooltipDemo.js';
 import { UserListHoverDemo } from '#/components/catalog/foundation/overlays/UserListHoverDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
@@ -224,6 +225,17 @@ import { TokenCard } from '@dimensiondev/ui/TokenCard';
 
 <EntityHoverCard maxWidth={350} content={<UserList users={rest} />}>
   <span>{rest.length} others</span>
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'token security',
+                    description:
+                        'Hover a risk mark to open the security notes. A badge inside another card can stay non-interactive.',
+                    render: <TokenSecurityHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+
+<EntityHoverCard className="!max-w-none" content={<RiskCard level={level} security={security} messages={messages} />}>
+  <AlertIcon />
 </EntityHoverCard>`,
                 },
             ],

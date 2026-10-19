@@ -39,10 +39,11 @@ export const EntityHoverCard = memo(function EntityHoverCard({
         <Tippy
             placement="bottom-start"
             maxWidth={360}
+            // Before `rest` so a badge inside another card can pass interactive={false}.
+            interactive
             {...rest}
             appendTo={() => document.body}
             arrow={false}
-            interactive
             interactiveBorder={20}
             offset={[0, 8]}
             duration={[150, 100]}

@@ -1,4 +1,4 @@
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { first, groupBy } from 'lodash-es';
 import type { ReactElement } from 'react';
 
@@ -34,15 +34,8 @@ export function TokenSecurityTippy({ children, level, security, interactive }: P
         );
 
     return (
-        <InteractiveTippy
-            maxWidth={350}
-            delay={300}
-            className="tippy-card !max-w-none"
-            placement="bottom"
-            content={content}
-            interactive={interactive}
-        >
+        <EntityHoverCard maxWidth={350} className="!max-w-none" content={content} interactive={interactive ?? true}>
             {children}
-        </InteractiveTippy>
+        </EntityHoverCard>
     );
 }
