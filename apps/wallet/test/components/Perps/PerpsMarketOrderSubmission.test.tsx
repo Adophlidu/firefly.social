@@ -8,6 +8,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PerpsOrderIntentPage } from '#/components/Perps/PerpsOrderIntentPage.js';
+import { PERPS_FEE_CONFIG_FALLBACK } from '#/helpers/perpsFeeConfig.js';
 
 const mocks = vi.hoisted(() => {
     const order = vi.fn();
@@ -159,6 +160,7 @@ describe('Perpetuals market order submission', () => {
                     },
                 ],
                 grouping: 'na',
+                builder: { b: PERPS_FEE_CONFIG_FALLBACK.builderAddress, f: PERPS_FEE_CONFIG_FALLBACK.builderFee },
             });
             expect(mocks.error).not.toHaveBeenCalled();
         },

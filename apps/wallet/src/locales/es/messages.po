@@ -655,6 +655,9 @@ msgstr "Billetera de pago"
 msgid "Unable to load tokenized stocks"
 msgstr "No se pudieron cargar las acciones tokenizadas"
 
+msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
+msgstr "Firefly cobra una comisión de servicio del {feeRate} en cada orden de Perpetuos. Apruébala una vez para empezar a operar."
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "Controla el apalancamiento utilizado para las posiciones de {coin}. El apalancamiento máximo es {max}x."
 
@@ -1005,6 +1008,9 @@ msgstr "Error de red. Inténtelo nuevamente."
 
 msgid "Better luck on the next prediction."
 msgstr "Mejor suerte en la próxima predicción."
+
+msgid "Enabling…"
+msgstr "Activando…"
 
 msgid "No tokens found"
 msgstr "No se encontraron tokens"
@@ -1590,6 +1596,9 @@ msgstr "Quitar"
 msgid "Price Impact"
 msgstr "Impacto en el precio"
 
+msgid "Enable trading"
+msgstr "Activar trading"
+
 msgid "No history yet"
 msgstr "Aún no hay historial"
 
@@ -1885,6 +1894,9 @@ msgstr "El mercado está marcado como cerrado."
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "Establezca un PIN para proteger sus activos. Este código se usará para confirmar las transacciones."
+
+msgid "Unable to enable trading. Please try again."
+msgstr "No se pudo activar el trading. Inténtalo de nuevo."
 
 msgid "PIN is extremely strong."
 msgstr "El PIN es extremadamente seguro."

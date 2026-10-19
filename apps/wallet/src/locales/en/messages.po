@@ -655,6 +655,9 @@ msgstr "Pay Wallet"
 msgid "Unable to load tokenized stocks"
 msgstr "Unable to load tokenized stocks"
 
+msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
+msgstr "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 
@@ -1005,6 +1008,9 @@ msgstr "Network error. Please try again."
 
 msgid "Better luck on the next prediction."
 msgstr "Better luck on the next prediction."
+
+msgid "Enabling…"
+msgstr "Enabling…"
 
 msgid "No tokens found"
 msgstr "No tokens found"
@@ -1590,6 +1596,9 @@ msgstr "Remove"
 msgid "Price Impact"
 msgstr "Price Impact"
 
+msgid "Enable trading"
+msgstr "Enable trading"
+
 msgid "No history yet"
 msgstr "No history yet"
 
@@ -1885,6 +1894,9 @@ msgstr "The market is marked as closed."
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "Set a PIN to secure your assets. This code will be used to confirm transactions."
+
+msgid "Unable to enable trading. Please try again."
+msgstr "Unable to enable trading. Please try again."
 
 msgid "PIN is extremely strong."
 msgstr "PIN is extremely strong."

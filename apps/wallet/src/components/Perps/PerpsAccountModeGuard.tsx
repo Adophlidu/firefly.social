@@ -1,5 +1,7 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import {
+    formatPerpsBuilderMaxFeeRate,
+    isPerpsBuilderFeeApproved,
     normalizePerpsAbstractionMode,
     type PerpsWalletClient,
     shouldAutoSwitchToUnified,
@@ -7,6 +9,7 @@ import {
 import {
     perpsAccountQueryOptions,
     type PerpsAddress,
+    perpsMaxBuilderFeeQueryOptions,
     perpsQueryKeys,
     perpsSpotAccountQueryOptions,
     perpsUserAbstractionQueryOptions,
@@ -24,13 +27,16 @@ import { NavigationBar } from '#/components/NavigationBar.js';
 import { getPerpsAccountModeRequirement } from '#/components/Perps/perpsAccountMode.js';
 import { PerpsFundingGuide } from '#/components/Perps/PerpsFundingGuide.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
+import { canBindPerpsReferral } from '#/helpers/perpsFeeConfig.js';
 import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
+import { perpsFeeConfigQueryOptions } from '#/queries/perpsFeeConfigQueryOptions.js';
 
 const USDC_TOKEN_INDEX = 0;
 const DEFAULT_ACCOUNT_REFETCH_INTERVAL = 3000;
+const EMPTY_ADDRESS = '0x0000000000000000000000000000000000000000';
 
 interface Props extends PropsWithChildren {
     allowAccessWithoutUnified?: boolean;
@@ -49,7 +55,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     const { data: walletClient } = useWalletClient({
         connector: connectors.find((connector) => connector.id === PRIVY_CONNECTOR_ID),
     });
-    const queryAddress = perpsAddress ?? '0x0000000000000000000000000000000000000000';
+    const queryAddress = perpsAddress ?? EMPTY_ADDRESS;
     const enabled = Boolean(perpsAddress);
     const abstraction = useQuery({ ...perpsUserAbstractionQueryOptions(client, queryAddress), enabled });
     const defaultAccountRefetchInterval = abstraction.data === 'default' ? DEFAULT_ACCOUNT_REFETCH_INTERVAL : false;
@@ -63,7 +69,20 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         enabled,
         refetchInterval: defaultAccountRefetchInterval,
     });
+    const feeConfig = useQuery(perpsFeeConfigQueryOptions());
+    const builder = feeConfig.data?.builder;
+    const referralCode = feeConfig.data?.referralCode;
+    const builderApproval = useQuery({
+        ...perpsMaxBuilderFeeQueryOptions(client, queryAddress, builder?.address ?? EMPTY_ADDRESS),
+        enabled: enabled && Boolean(builder),
+    });
+    const referral = useQuery({
+        queryKey: [...perpsQueryKeys.all, 'referral', queryAddress] as const,
+        queryFn: ({ signal }) => client.info.referral({ user: queryAddress }, signal),
+        enabled: enabled && Boolean(referralCode),
+    });
     const attemptedForAddressRef = useRef<string | null>(null);
+    const referralAttemptedForAddressRef = useRef<string | null>(null);
 
     const mode = normalizePerpsAbstractionMode(abstraction.data);
     const perpAccountValue = account.data?.marginSummary?.accountValue;
@@ -93,6 +112,37 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         },
     });
     const { isPending: isSwitching, mutate: switchToUnified } = switchMutation;
+
+    const builderFeeMutation = useMutation({
+        mutationFn: () =>
+            withSkipPinCodeCheck(async () => {
+                if (!perpsAddress || !walletClient || !builder) throw new Error('Wallet is unavailable.');
+                await client.createExchangeClient(walletClient as PerpsWalletClient).approveBuilderFee({
+                    builder: builder.address,
+                    maxFeeRate: formatPerpsBuilderMaxFeeRate(builder.fee),
+                });
+                return { address: perpsAddress, builder };
+            }),
+        onSuccess({ address: approvedAddress, builder: approvedBuilder }) {
+            queryClient.setQueryData(
+                perpsQueryKeys.maxBuilderFee(approvedAddress, approvedBuilder.address),
+                approvedBuilder.fee,
+            );
+        },
+    });
+
+    // Binding the referral code never blocks trading: Hyperliquid rejects it once the user has a referrer
+    // or enough volume, and the code may not be registered yet, so a failure is only retried next session.
+    const { mutate: bindReferral } = useMutation({
+        mutationFn: (code: string) =>
+            withSkipPinCodeCheck(async () => {
+                if (!walletClient) throw new Error('Wallet is unavailable.');
+                await client.createExchangeClient(walletClient as PerpsWalletClient).setReferrer({ code });
+            }),
+        onSettled() {
+            void referral.refetch();
+        },
+    });
     const handleBackToWallet = useCallback(() => {
         navigate({ to: '/', replace: true });
     }, [navigate]);
@@ -137,6 +187,19 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         switchToUnified();
     }, [mode, perpAccountValue, perpsAddress, spotUsdcTotal, switchToUnified, walletClient]);
 
+    const isBuilderFeeApproved = !builder || isPerpsBuilderFeeApproved(builderApproval.data, builder);
+    // The builder fee only matters once the account is unified; funding and switching never wait on it.
+    const checksBuilderFee = requirement === 'allowed' && Boolean(builder);
+    const canBindReferral = canBindPerpsReferral(referral.data);
+    useEffect(() => {
+        if (!perpsAddress || !walletClient || !referralCode) return;
+        if (requirement !== 'allowed' || !isBuilderFeeApproved || !canBindReferral) return;
+        if (referralAttemptedForAddressRef.current === perpsAddress) return;
+
+        referralAttemptedForAddressRef.current = perpsAddress;
+        bindReferral(referralCode);
+    }, [bindReferral, canBindReferral, isBuilderFeeApproved, perpsAddress, referralCode, requirement, walletClient]);
+
     if (allowAccessWithoutUnified) return children;
 
     const isLoading =
@@ -145,7 +208,9 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         !walletClient ||
         abstraction.isPending ||
         account.isPending ||
-        spotAccount.isPending;
+        spotAccount.isPending ||
+        feeConfig.isPending ||
+        (checksBuilderFee && builderApproval.isPending);
     if (isLoading || isSwitching || (requirement === 'auto-switch' && !switchMutation.isError)) {
         return (
             <AccountModePage>
@@ -160,10 +225,16 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         );
     }
 
-    const queryError = abstraction.error ?? account.error ?? spotAccount.error;
+    const queryError =
+        abstraction.error ?? account.error ?? spotAccount.error ?? (checksBuilderFee ? builderApproval.error : null);
     if (queryError) {
         const handleRetry = () => {
-            void Promise.all([abstraction.refetch(), account.refetch(), spotAccount.refetch()]);
+            void Promise.all([
+                abstraction.refetch(),
+                account.refetch(),
+                spotAccount.refetch(),
+                checksBuilderFee ? builderApproval.refetch() : undefined,
+            ]);
         };
         return (
             <AccountModeNotice
@@ -175,7 +246,35 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         );
     }
 
-    if (requirement === 'allowed') return children;
+    if (requirement === 'allowed') {
+        if (!builder || isBuilderFeeApproved) return children;
+
+        const feeRate = formatPerpsBuilderMaxFeeRate(builder.fee);
+        const hasApproveError = builderFeeMutation.isError;
+        return (
+            <AccountModeNotice
+                title={<Trans>Enable trading</Trans>}
+                description={
+                    <Trans>
+                        Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start
+                        trading.
+                    </Trans>
+                }
+                error={hasApproveError ? <Trans>Unable to enable trading. Please try again.</Trans> : undefined}
+                actionLabel={
+                    builderFeeMutation.isPending ? (
+                        <Trans>Enabling…</Trans>
+                    ) : hasApproveError ? (
+                        <Trans>Try again</Trans>
+                    ) : (
+                        <Trans>Enable trading</Trans>
+                    )
+                }
+                actionDisabled={builderFeeMutation.isPending}
+                onAction={() => builderFeeMutation.mutate()}
+            />
+        );
+    }
 
     if (requirement === 'needs-funding') {
         return <PerpsFundingGuide onBack={handleBackToWallet} onFund={handleFundPerps} />;
@@ -215,6 +314,7 @@ interface AccountModeNoticeProps {
     title: React.ReactNode;
     description: React.ReactNode;
     actionLabel: React.ReactNode;
+    actionDisabled?: boolean;
     onAction: () => void;
     error?: React.ReactNode;
     secondaryActionLabel?: React.ReactNode;
@@ -225,6 +325,7 @@ function AccountModeNotice({
     title,
     description,
     actionLabel,
+    actionDisabled,
     onAction,
     error,
     secondaryActionLabel,
@@ -242,6 +343,7 @@ function AccountModeNotice({
                         variant="primary"
                         rounded
                         className="mt-8 h-12 w-full text-base font-bold"
+                        disabled={actionDisabled}
                         onClick={onAction}
                     >
                         {actionLabel}

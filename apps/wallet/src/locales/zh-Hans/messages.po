@@ -655,6 +655,9 @@ msgstr "支付钱包"
 msgid "Unable to load tokenized stocks"
 msgstr "无法加载代币化股票"
 
+msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
+msgstr "Firefly 对每笔永续合约订单收取 {feeRate} 的服务费。只需授权一次即可开始交易。"
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "控制用于 {coin} 仓位的杠杆。最大杠杆为 {max} 倍。"
 
@@ -1004,6 +1007,9 @@ msgstr "网络错误，请重试。"
 
 msgid "Better luck on the next prediction."
 msgstr "祝您下一次预测好运。"
+
+msgid "Enabling…"
+msgstr "正在开启…"
 
 msgid "No tokens found"
 msgstr "未找到代币"
@@ -1589,6 +1595,9 @@ msgstr "移除"
 msgid "Price Impact"
 msgstr "价格影响"
 
+msgid "Enable trading"
+msgstr "开启交易"
+
 msgid "No history yet"
 msgstr "暂无记录"
 
@@ -1884,6 +1893,9 @@ msgstr "该市场已关闭。"
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "设置 PIN 码以保护您的资产安全。此代码将用于确认交易。"
+
+msgid "Unable to enable trading. Please try again."
+msgstr "无法开启交易，请重试。"
 
 msgid "PIN is extremely strong."
 msgstr "PIN 码非常强。"

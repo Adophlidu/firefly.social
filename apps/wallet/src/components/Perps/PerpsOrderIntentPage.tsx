@@ -15,6 +15,7 @@ import {
     type PerpsWalletClient,
     resolveValidatedTpSlSubmitPrice,
     validatePerpsPriceInput,
+    withPerpsBuilderFee,
 } from '@dimensiondev/perps-core';
 import {
     canonicalizePerpsPrice,
@@ -78,6 +79,7 @@ import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
+import { perpsFeeConfigQueryOptions } from '#/queries/perpsFeeConfigQueryOptions.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 interface Props {
@@ -105,6 +107,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     openId,
 }: Props) {
     const client = usePerpsClient();
+    const { data: feeConfig } = useQuery(perpsFeeConfigQueryOptions());
     const navigate = useNavigate();
     const connectors = useConnectors();
     const address = useCachedEvmAddress();
@@ -411,18 +414,21 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
 
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
                 const response = await exchange.order(
-                    buildPerpsOrderRequest({
-                        asset: coinInfo.index,
-                        isLong,
-                        price: submitOrderPrice,
-                        size,
-                        szDecimals: coinInfo.szDecimals,
-                        orderType,
-                        safeType: hasTpSl ? 'tpSl' : reduceOnly ? 'reduceOnly' : 'none',
-                        tpPrice: tpResolution.status === 'valid' ? tpResolution.price : null,
-                        slPrice: slResolution.status === 'valid' ? slResolution.price : null,
-                        slippage: DEFAULT_SLIPPAGE,
-                    }),
+                    withPerpsBuilderFee(
+                        buildPerpsOrderRequest({
+                            asset: coinInfo.index,
+                            isLong,
+                            price: submitOrderPrice,
+                            size,
+                            szDecimals: coinInfo.szDecimals,
+                            orderType,
+                            safeType: hasTpSl ? 'tpSl' : reduceOnly ? 'reduceOnly' : 'none',
+                            tpPrice: tpResolution.status === 'valid' ? tpResolution.price : null,
+                            slPrice: slResolution.status === 'valid' ? slResolution.price : null,
+                            slippage: DEFAULT_SLIPPAGE,
+                        }),
+                        feeConfig?.builder,
+                    ),
                 );
                 return {
                     response,

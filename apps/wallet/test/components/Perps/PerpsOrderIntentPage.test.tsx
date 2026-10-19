@@ -38,6 +38,7 @@ vi.mock('@dimensiondev/perps-react', () => ({
     perpsAccountQueryOptions: () => ({}),
 }));
 vi.mock('@tanstack/react-query', () => ({
+    queryOptions: (options: unknown) => options,
     useQuery: () => ({ data: undefined }),
     useMutation: (options: MutationCallbacks) => {
         mocks.mutations.push(options);

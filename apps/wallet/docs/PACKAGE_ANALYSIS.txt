@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/wallet
 
 Total packages: 2182
-Packages with multiple versions: 249
+Packages with multiple versions: 251
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -18,6 +18,8 @@ Packages with Multiple Versions
  @babel/helper-validator-identifier@7.29.7,8.0.0-rc.3,8.0.4
  @babel/parser@7.29.8,8.0.0-rc.3,8.0.5
  @babel/types@7.29.8,8.0.0-rc.3,8.0.5
+*@dimensiondev/perps-core@1.4.6,1.4.7
+*@dimensiondev/perps-react@1.4.6,1.4.7
  @emnapi/core@1.10.0,1.11.2,1.11.3
  @emnapi/runtime@1.10.0,1.11.2,1.11.3
  @emnapi/wasi-threads@1.2.1,1.2.2,1.2.3
@@ -452,8 +454,6 @@ Packages with Single Version
  @csstools/selector-specificity@5.0.0
  @dimensiondev/kline-core@1.4.6
  @dimensiondev/kline-hyperliquid@1.4.6
-*@dimensiondev/perps-core@1.4.6
-*@dimensiondev/perps-react@1.4.6
  @discoveryjs/json-ext@0.5.7
  @discoveryjs/natural-compare@1.1.0
  @emotion/is-prop-valid@1.4.0

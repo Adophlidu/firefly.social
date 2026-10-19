@@ -655,6 +655,9 @@ msgstr "支払いウォレット"
 msgid "Unable to load tokenized stocks"
 msgstr "トークン化株式を読み込めませんでした"
 
+msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
+msgstr "Firefly は無期限契約の注文ごとに {feeRate} のサービス手数料をいただきます。一度承認すると取引を開始できます。"
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin}ポジションに使用するレバレッジを設定します。最大レバレッジは{max}倍です。"
 
@@ -1004,6 +1007,9 @@ msgstr "ネットワークエラーです。再試行してください。"
 
 msgid "Better luck on the next prediction."
 msgstr "次の予測ではよい結果を。"
+
+msgid "Enabling…"
+msgstr "有効化中…"
 
 msgid "No tokens found"
 msgstr "トークンが見つかりません"
@@ -1589,6 +1595,9 @@ msgstr "削除"
 msgid "Price Impact"
 msgstr "価格インパクト"
 
+msgid "Enable trading"
+msgstr "取引を有効にする"
+
 msgid "No history yet"
 msgstr "履歴はまだありません"
 
@@ -1884,6 +1893,9 @@ msgstr "このマーケットはクローズ済みとしてマークされてい
 
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "資産を保護するために PIN を設定してください。このコードはトランザクションの確認に使用されます。"
+
+msgid "Unable to enable trading. Please try again."
+msgstr "取引を有効にできませんでした。もう一度お試しください。"
 
 msgid "PIN is extremely strong."
 msgstr "PIN は非常に強固です。"

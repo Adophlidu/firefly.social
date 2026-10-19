@@ -13,6 +13,7 @@ import {
     type PerpsWalletClient,
     resolvePerpCoinIndex,
     validatePerpsPriceInput,
+    withPerpsBuilderFee,
 } from '@dimensiondev/perps-core';
 import {
     canonicalizePerpsPrice,
@@ -31,7 +32,7 @@ import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useConnectors, useWalletClient } from 'wagmi';
@@ -59,6 +60,7 @@ import { publishPerpsMutation, publishPerpsMutationStarted } from '#/helpers/per
 import { capturePerpsActionConfirmAndWait, isPerpsActionIntent } from '#/helpers/perpsTelemetry.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
+import { perpsFeeConfigQueryOptions } from '#/queries/perpsFeeConfigQueryOptions.js';
 
 type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdraw' | 'place-order' }>;
 type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
@@ -104,6 +106,7 @@ export function PerpsActionSheet({
     onClose,
 }: Props) {
     const client = usePerpsClient();
+    const { data: feeConfig } = useQuery(perpsFeeConfigQueryOptions());
     const markets = usePerpsMarkets();
     const connectors = useConnectors();
     const address = useCachedEvmAddress();
@@ -306,7 +309,9 @@ export function PerpsActionSheet({
                     if (!closeOrders.length) throw new Error('There are no positions to close.');
 
                     try {
-                        const response = await exchange.order({ grouping: 'na', orders: closeOrders });
+                        const response = await exchange.order(
+                            withPerpsBuilderFee({ grouping: 'na', orders: closeOrders }, feeConfig?.builder),
+                        );
                         return getPerpsOrderNotificationResults(response);
                     } catch (error) {
                         throw toPerpsBatchError(error);
@@ -358,14 +363,17 @@ export function PerpsActionSheet({
                         });
                     }
                     await exchange.order(
-                        buildPerpsPositionTpsl({
-                            asset: coinInfo.index,
-                            isLong,
-                            markPrice: markPrice ?? '0',
-                            szDecimals: coinInfo.szDecimals,
-                            tpPrice: tpslSubmission.tpPrice,
-                            slPrice: tpslSubmission.slPrice,
-                        }),
+                        withPerpsBuilderFee(
+                            buildPerpsPositionTpsl({
+                                asset: coinInfo.index,
+                                isLong,
+                                markPrice: markPrice ?? '0',
+                                szDecimals: coinInfo.szDecimals,
+                                tpPrice: tpslSubmission.tpPrice,
+                                slPrice: tpslSubmission.slPrice,
+                            }),
+                            feeConfig?.builder,
+                        ),
                     );
                     return;
                 }
@@ -379,17 +387,20 @@ export function PerpsActionSheet({
                 if (!size.isFinite() || size.lte(0) || size.gt(new BigNumber(targetPosition.szi).abs()))
                     throw new Error('Enter a valid close size.');
                 const response = await exchange.order(
-                    buildClosePositionOrder({
-                        asset: coinInfo.index,
-                        positionSize: targetPosition.szi,
-                        price:
-                            intent.kind === 'limit-close'
-                                ? canonicalizePerpsPrice(closePrice, coinInfo.szDecimals)
-                                : closePrice,
-                        size: canonicalizePerpsSize(size, coinInfo.szDecimals),
-                        szDecimals: coinInfo.szDecimals,
-                        orderType: intent.kind === 'market-close' ? 'market' : 'limit',
-                    }),
+                    withPerpsBuilderFee(
+                        buildClosePositionOrder({
+                            asset: coinInfo.index,
+                            positionSize: targetPosition.szi,
+                            price:
+                                intent.kind === 'limit-close'
+                                    ? canonicalizePerpsPrice(closePrice, coinInfo.szDecimals)
+                                    : closePrice,
+                            size: canonicalizePerpsSize(size, coinInfo.szDecimals),
+                            szDecimals: coinInfo.szDecimals,
+                            orderType: intent.kind === 'market-close' ? 'market' : 'limit',
+                        }),
+                        feeConfig?.builder,
+                    ),
                 );
                 return getPerpsOrderNotificationResults(response, false, [
                     {
