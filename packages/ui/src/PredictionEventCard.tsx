@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -110,14 +111,11 @@ export const PredictionEventCard = memo(function PredictionEventCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn(
-        'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
-        className,
-    );
+    const shellClass = cn('my-4 p-3', className);
 
     if (pending) {
         return (
-            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
+            <CardSurface {...rest} pending className={shellClass}>
                 <div className="flex gap-2">
                     <span className="bg-bg size-10 shrink-0 rounded-lg" />
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -129,13 +127,13 @@ export const PredictionEventCard = memo(function PredictionEventCard({
                     <span className="bg-bg h-3 w-full rounded" />
                     <span className="bg-bg h-3 w-full rounded" />
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
     if (error || !data) {
         return (
-            <div {...rest} className={shellClass}>
+            <CardSurface {...rest} className={shellClass}>
                 <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
                     <Trans>Couldn’t load this market</Trans>
                     {shouldFetch ? (
@@ -147,7 +145,7 @@ export const PredictionEventCard = memo(function PredictionEventCard({
                         </ClickableButton>
                     ) : null}
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
@@ -155,13 +153,7 @@ export const PredictionEventCard = memo(function PredictionEventCard({
     const volumeLabel = data.volumeUsd !== undefined ? formatMarketCap(data.volumeUsd, 1, '$') : undefined;
 
     return (
-        <a
-            {...rest}
-            href={data.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(shellClass, 'hover:border-main transition-colors')}
-        >
+        <CardSurface {...rest} href={data.href} className={shellClass}>
             <div className="flex gap-2">
                 <EventImage src={data.image} title={data.title} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -189,6 +181,6 @@ export const PredictionEventCard = memo(function PredictionEventCard({
                     ))}
                 </div>
             ) : null}
-        </a>
+        </CardSurface>
     );
 });

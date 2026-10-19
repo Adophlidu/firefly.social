@@ -1,6 +1,7 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -100,25 +101,22 @@ export const ArticleClientCard = memo(function ArticleClientCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn(
-        'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
-        className,
-    );
+    const shellClass = cn('my-4 p-3', className);
 
     if (pending) {
         return (
-            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
+            <CardSurface {...rest} pending className={shellClass}>
                 <span className="bg-bg mb-2 block aspect-[2/1] w-full rounded-lg" />
                 <span className="bg-bg block h-4 w-3/4 rounded" />
                 <span className="bg-bg mt-2 block h-3 w-full rounded" />
                 <span className="bg-bg mt-3 block h-3 w-1/3 rounded" />
-            </div>
+            </CardSurface>
         );
     }
 
     if (error || !data) {
         return (
-            <div {...rest} className={shellClass}>
+            <CardSurface {...rest} className={shellClass}>
                 <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
                     <Trans>Couldn’t load this article</Trans>
                     {shouldFetch ? (
@@ -130,7 +128,7 @@ export const ArticleClientCard = memo(function ArticleClientCard({
                         </ClickableButton>
                     ) : null}
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
@@ -141,13 +139,7 @@ export const ArticleClientCard = memo(function ArticleClientCard({
     ].filter(Boolean);
 
     return (
-        <a
-            {...rest}
-            href={data.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(shellClass, 'hover:border-main transition-colors')}
-        >
+        <CardSurface {...rest} href={data.href} className={shellClass}>
             {data.cover ? <Cover src={data.cover} title={data.title} /> : null}
             <span className="text-main line-clamp-2 text-sm font-bold leading-5">{data.title}</span>
             {data.excerpt ? (
@@ -157,6 +149,6 @@ export const ArticleClientCard = memo(function ArticleClientCard({
                 <AuthorAvatar src={data.authorAvatar} name={data.author} />
                 <span className="truncate">{metaParts.join(' · ')}</span>
             </span>
-        </a>
+        </CardSurface>
     );
 });

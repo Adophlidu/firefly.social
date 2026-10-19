@@ -2,6 +2,7 @@
 
 import { type SocialSource, Source } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -94,14 +95,11 @@ export const WalletCard = memo(function WalletCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn(
-        'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
-        className,
-    );
+    const shellClass = cn('my-4 p-3', className);
 
     if (pending) {
         return (
-            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
+            <CardSurface {...rest} pending className={shellClass}>
                 <div className="flex items-center gap-2">
                     <span className="bg-bg size-10 shrink-0 rounded-full" />
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -109,13 +107,13 @@ export const WalletCard = memo(function WalletCard({
                         <span className="bg-bg h-3 w-1/3 rounded" />
                     </div>
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
     if (error || !data) {
         return (
-            <div {...rest} className={shellClass}>
+            <CardSurface {...rest} className={shellClass}>
                 <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
                     <Trans>Couldn’t load this wallet</Trans>
                     {shouldFetch ? (
@@ -127,18 +125,12 @@ export const WalletCard = memo(function WalletCard({
                         </ClickableButton>
                     ) : null}
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
     return (
-        <a
-            {...rest}
-            href={data.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(shellClass, 'hover:border-main transition-colors')}
-        >
+        <CardSurface {...rest} href={data.href} className={shellClass}>
             <div className="flex items-center gap-2">
                 <Avatar src={data.avatar} name={data.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
@@ -167,6 +159,6 @@ export const WalletCard = memo(function WalletCard({
                     ))}
                 </div>
             ) : null}
-        </a>
+        </CardSurface>
     );
 });

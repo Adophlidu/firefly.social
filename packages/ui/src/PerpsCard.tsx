@@ -2,6 +2,7 @@
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { cn } from '@dimensiondev/utils/cn';
@@ -111,14 +112,11 @@ export const PerpsCard = memo(function PerpsCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn(
-        'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
-        className,
-    );
+    const shellClass = cn('my-4 p-3', className);
 
     if (pending) {
         return (
-            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
+            <CardSurface {...rest} pending className={shellClass}>
                 <div className="flex items-center gap-2">
                     <span className="bg-bg size-8 shrink-0 rounded-full" />
                     <span className="bg-bg h-4 w-24 rounded" />
@@ -129,13 +127,13 @@ export const PerpsCard = memo(function PerpsCard({
                     <span className="bg-bg h-8 w-20 rounded" />
                     <span className="bg-bg h-8 w-20 rounded" />
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
     if (error || !data) {
         return (
-            <div {...rest} className={shellClass}>
+            <CardSurface {...rest} className={shellClass}>
                 <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
                     <Trans>Couldn’t load this market</Trans>
                     {shouldFetch ? (
@@ -147,7 +145,7 @@ export const PerpsCard = memo(function PerpsCard({
                         </ClickableButton>
                     ) : null}
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
@@ -155,13 +153,7 @@ export const PerpsCard = memo(function PerpsCard({
     const price = data.markPriceUsd !== undefined ? (formatPrice(data.markPriceUsd) ?? '-') : '-';
 
     return (
-        <a
-            {...rest}
-            href={data.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(shellClass, 'hover:border-main transition-colors')}
-        >
+        <CardSurface {...rest} href={data.href} className={shellClass}>
             <div className="flex items-center gap-2">
                 <CoinIcon src={data.icon} name={data.name} />
                 <div className="flex min-w-0 items-baseline gap-1.5">
@@ -215,6 +207,6 @@ export const PerpsCard = memo(function PerpsCard({
                     ) : null}
                 </div>
             ) : null}
-        </a>
+        </CardSurface>
     );
 });

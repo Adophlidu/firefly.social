@@ -2,6 +2,7 @@
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { cn } from '@dimensiondev/utils/cn';
@@ -115,14 +116,11 @@ export const TokenCard = memo(function TokenCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn(
-        'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
-        className,
-    );
+    const shellClass = cn('my-4 p-3', className);
 
     if (pending) {
         return (
-            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
+            <CardSurface {...rest} pending className={shellClass}>
                 <div className="flex items-center gap-2">
                     <span className="bg-bg size-8 shrink-0 rounded-full" />
                     <span className="bg-bg h-4 w-24 rounded" />
@@ -132,13 +130,13 @@ export const TokenCard = memo(function TokenCard({
                     <span className="bg-bg h-8 w-20 rounded" />
                     <span className="bg-bg h-8 w-20 rounded" />
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
     if (error || !data) {
         return (
-            <div {...rest} className={shellClass}>
+            <CardSurface {...rest} className={shellClass}>
                 <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
                     <Trans>Couldn’t load this token</Trans>
                     {shouldFetch ? (
@@ -150,7 +148,7 @@ export const TokenCard = memo(function TokenCard({
                         </ClickableButton>
                     ) : null}
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
@@ -158,13 +156,7 @@ export const TokenCard = memo(function TokenCard({
     const price = data.priceUsd !== undefined ? (formatPrice(data.priceUsd) ?? '-') : '-';
 
     return (
-        <a
-            {...rest}
-            href={data.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(shellClass, 'hover:border-main transition-colors')}
-        >
+        <CardSurface {...rest} href={data.href} className={shellClass}>
             <div className="flex items-center gap-2">
                 <TokenLogo src={data.logo} symbol={data.symbol} />
                 <div className="flex min-w-0 items-baseline gap-1.5">
@@ -204,6 +196,6 @@ export const TokenCard = memo(function TokenCard({
                     ) : null}
                 </div>
             ) : null}
-        </a>
+        </CardSurface>
     );
 });

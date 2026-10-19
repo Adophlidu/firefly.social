@@ -1,6 +1,7 @@
 'use client';
 
 import { type SocialSource, Source } from '@dimensiondev/enums';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
@@ -24,19 +25,9 @@ export interface SocialEntityCardLinkProps extends Omit<AnchorHTMLAttributes<HTM
 /** Shared shell for the social entity cards: the whole card is one link to the Firefly page. */
 export function SocialEntityCardLink({ href, compact, className, children, ...rest }: SocialEntityCardLinkProps) {
     return (
-        <a
-            {...rest}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-                'border-line bg-lightBg hover:border-main block w-full min-w-0 max-w-md overflow-hidden rounded-2xl border transition-colors',
-                compact ? 'p-2.5' : 'my-4 p-3',
-                className,
-            )}
-        >
+        <CardSurface {...rest} href={href} className={cn('max-w-md', compact ? 'p-2.5' : 'my-4 p-3', className)}>
             {children}
-        </a>
+        </CardSurface>
     );
 }
 

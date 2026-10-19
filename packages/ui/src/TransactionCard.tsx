@@ -1,6 +1,7 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -89,23 +90,20 @@ export const TransactionCard = memo(function TransactionCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn(
-        'border-line bg-lightBg my-4 block w-full min-w-0 overflow-hidden rounded-2xl border p-3',
-        className,
-    );
+    const shellClass = cn('my-4 p-3', className);
 
     if (pending) {
         return (
-            <div {...rest} className={cn(shellClass, 'animate-pulse')}>
+            <CardSurface {...rest} pending className={shellClass}>
                 <span className="bg-bg block h-5 w-3/4 rounded" />
                 <span className="bg-bg mt-2 block h-3 w-1/3 rounded" />
-            </div>
+            </CardSurface>
         );
     }
 
     if (error || !data) {
         return (
-            <div {...rest} className={shellClass}>
+            <CardSurface {...rest} className={shellClass}>
                 <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
                     <Trans>Couldn’t load this transaction</Trans>
                     {shouldFetch ? (
@@ -117,7 +115,7 @@ export const TransactionCard = memo(function TransactionCard({
                         </ClickableButton>
                     ) : null}
                 </div>
-            </div>
+            </CardSurface>
         );
     }
 
@@ -125,13 +123,7 @@ export const TransactionCard = memo(function TransactionCard({
     const metaParts = [data.dexName, timeLabel].filter(Boolean);
 
     return (
-        <a
-            {...rest}
-            href={data.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(shellClass, 'hover:border-main transition-colors')}
-        >
+        <CardSurface {...rest} href={data.href} className={shellClass}>
             <div className="flex items-center gap-2">
                 <TokenLeg token={data.fromToken} />
                 <span className="text-second shrink-0 text-sm">→</span>
@@ -149,6 +141,6 @@ export const TransactionCard = memo(function TransactionCard({
                     </span>
                 ) : null}
             </div>
-        </a>
+        </CardSurface>
     );
 });

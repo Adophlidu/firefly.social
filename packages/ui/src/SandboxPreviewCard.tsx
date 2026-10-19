@@ -10,6 +10,7 @@ import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
 import { TableIcon } from '@dimensiondev/icons/TableIcon';
 import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
+import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -92,12 +93,9 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
     const showDownload = Boolean(onDownload) && !expired;
 
     return (
-        <div
-            className={cn(
-                'border-line bg-lightBg relative w-full max-w-xs overflow-hidden rounded-2xl border transition-[border-color] duration-200',
-                expired ? 'opacity-70' : 'hover:border-main',
-                className,
-            )}
+        <CardSurface
+            interactive={!expired}
+            className={cn('relative max-w-xs', { 'opacity-70': Boolean(expired) }, className)}
         >
             <div className="flex items-center gap-3 px-3 py-2.5">
                 <span className="bg-bg flex size-10 shrink-0 items-center justify-center rounded-xl">
@@ -147,6 +145,6 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                     onClick={onClick}
                 />
             )}
-        </div>
+        </CardSurface>
     );
 });
