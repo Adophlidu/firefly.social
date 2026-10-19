@@ -31,7 +31,7 @@ export function SchedulePostModal({ ref }: Props) {
     return (
         <Modal open={open} onClose={() => dispatch?.close()}>
             <div
-                className="relative w-[355px] max-w-[90vw] rounded-xl bg-primaryBottom shadow-popover transition-all dark:text-gray-950"
+                className="relative w-[355px] max-w-[90vw] rounded-xl bg-lightBottom shadow-popover transition-all dark:bg-darkBottom dark:text-gray-950"
                 onClick={stopEvent}
             >
                 <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-[12px] p-4">
