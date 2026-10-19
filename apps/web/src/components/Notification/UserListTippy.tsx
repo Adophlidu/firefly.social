@@ -1,7 +1,7 @@
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { memo, type PropsWithChildren } from 'react';
 
 import { ProfileCell } from '#/components/Profile/ProfileCell.js';
-import { Tippy } from '#/esm/Tippy.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props extends PropsWithChildren {
@@ -11,16 +11,8 @@ interface Props extends PropsWithChildren {
 
 export const UserListTippy = memo<Props>(function UserListTippy({ users, className, children }) {
     return (
-        <Tippy
-            appendTo={() => document.body}
+        <EntityHoverCard
             maxWidth={350}
-            className="tippy-card"
-            placement="bottom"
-            delay={[100, 0]}
-            duration={1000}
-            arrow={false}
-            hideOnClick
-            interactive
             content={
                 <div
                     className="max-h-[330px] w-[346px] overflow-auto rounded-2xl border border-secondaryLine bg-primaryBottom"
@@ -33,6 +25,6 @@ export const UserListTippy = memo<Props>(function UserListTippy({ users, classNa
             }
         >
             <span className={className}>{children}</span>
-        </Tippy>
+        </EntityHoverCard>
     );
 });

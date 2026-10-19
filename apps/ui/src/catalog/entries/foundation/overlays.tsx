@@ -20,6 +20,7 @@ import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/Mor
 import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
 import { TooltipDemo } from '#/components/catalog/foundation/overlays/TooltipDemo.js';
+import { UserListHoverDemo } from '#/components/catalog/foundation/overlays/UserListHoverDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const overlaysCategory: CatalogCategory = {
@@ -212,6 +213,17 @@ import { TokenCard } from '@dimensiondev/ui/TokenCard';
 
 <EntityHoverCard content={<TokenCard target={target} data={token} className="my-0 w-[320px]" />}>
   <span>$ETH</span>
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'user list',
+                    description:
+                        'Notification "N others" opens the remaining profiles. Each row can still open its own profile card.',
+                    render: <UserListHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+
+<EntityHoverCard maxWidth={350} content={<UserList users={rest} />}>
+  <span>{rest.length} others</span>
 </EntityHoverCard>`,
                 },
             ],
