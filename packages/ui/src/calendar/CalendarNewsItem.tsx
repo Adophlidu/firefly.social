@@ -23,33 +23,37 @@ export const CalendarNewsItem = memo(function CalendarNewsItem({
     return (
         <LinkComponent
             className={cn(
-                'border-line flex cursor-pointer flex-col gap-2 border-b p-2 outline-none last:border-none hover:no-underline',
+                'hover:bg-bg flex cursor-pointer flex-col gap-1.5 rounded-lg px-2.5 py-3 outline-none transition-colors hover:no-underline',
                 className,
             )}
             href={event.event_url}
             rel="noopener noreferrer"
             target="_blank"
         >
-            <div className="flex w-full justify-between">
+            <div className="flex w-full items-center justify-between gap-2">
                 {event.project ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 items-center gap-1.5">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                            className="overflow-hidden rounded-full"
+                            className="size-5 shrink-0 overflow-hidden rounded-full"
                             src={event.project.logo}
-                            width={24}
-                            height={24}
+                            width={20}
+                            height={20}
                             alt={event.project.name}
                         />
-                        <p className="text-main text-xs font-bold">{event.project.name}</p>
+                        <p className="text-main truncate text-[13px] font-bold leading-[18px]">{event.project.name}</p>
                     </div>
                 ) : null}
-                <p className="bg-bg text-main flex items-center justify-center rounded-md px-2 py-1 text-center text-xs">
-                    {event.event_type}
-                </p>
+                {event.event_type ? (
+                    <p className="bg-bg text-second ml-auto shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium leading-[14px]">
+                        {event.event_type}
+                    </p>
+                ) : null}
             </div>
-            <p className="text-main">{event.event_title}</p>
-            <p className="text-second text-xs">{event.event_description}</p>
+            <p className="text-main text-medium line-clamp-2 font-bold leading-5">{event.event_title}</p>
+            {event.event_description ? (
+                <p className="text-second line-clamp-3 text-[13px] leading-[18px]">{event.event_description}</p>
+            ) : null}
         </LinkComponent>
     );
 });

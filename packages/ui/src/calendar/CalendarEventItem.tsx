@@ -30,7 +30,7 @@ export const CalendarEventItem = memo(function CalendarEventItem({
     return (
         <LinkComponent
             className={cn(
-                'text-main border-line flex cursor-pointer flex-col gap-2 border-b p-2 outline-none last:border-none hover:no-underline',
+                'text-main hover:bg-bg flex cursor-pointer flex-col gap-2 rounded-lg px-2.5 py-3 outline-none transition-colors hover:no-underline',
                 className,
             )}
             href={event.event_url}
@@ -38,30 +38,34 @@ export const CalendarEventItem = memo(function CalendarEventItem({
             target="_blank"
         >
             {event.host_name && event.host_avatar ? (
-                <div className="flex w-full justify-between">
-                    <div className="flex items-center gap-2">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                            src={event.host_avatar}
-                            className="overflow-hidden rounded-full"
-                            width={24}
-                            height={24}
-                            alt={event.host_name}
-                        />
-                        <p className="text-xs font-bold leading-4">{event.host_name}</p>
-                    </div>
+                <div className="flex min-w-0 items-center gap-1.5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src={event.host_avatar}
+                        className="size-5 shrink-0 overflow-hidden rounded-full"
+                        width={20}
+                        height={20}
+                        alt={event.host_name}
+                    />
+                    <p className="truncate text-[13px] font-bold leading-[18px]">{event.host_name}</p>
                 </div>
             ) : null}
-            <p className="text-sm">{event.event_description || event.event_title}</p>
-            <p className="text-main flex items-center gap-3 text-[13px] leading-[18px]">
-                <LocationIcon width={18} height={18} className="shrink-0" />
-                {event.event_full_location}
+            <p className="text-medium line-clamp-3 font-bold leading-5">
+                {event.event_description || event.event_title}
             </p>
-            <p className="text-main flex items-center gap-3 text-[13px] leading-[18px]">
-                <CalendarIcon className="shrink-0" width={18} height={18} />
-                {format(event.event_date, 'MMM dd, yyyy HH:mm')}
-            </p>
-            <CalendarPosterImage src={event.poster_url} fallbackSrc={posterFallbackSrc} />
+            <div className="text-second flex flex-col gap-1 text-[13px] leading-[18px]">
+                <p className="flex items-center gap-1.5">
+                    <CalendarIcon className="shrink-0" width={16} height={16} />
+                    {format(event.event_date, 'MMM dd, yyyy HH:mm')}
+                </p>
+                {event.event_full_location ? (
+                    <p className="flex items-center gap-1.5">
+                        <LocationIcon className="shrink-0" width={16} height={16} />
+                        <span className="truncate">{event.event_full_location}</span>
+                    </p>
+                ) : null}
+            </div>
+            <CalendarPosterImage className="mt-1" src={event.poster_url} fallbackSrc={posterFallbackSrc} />
         </LinkComponent>
     );
 });

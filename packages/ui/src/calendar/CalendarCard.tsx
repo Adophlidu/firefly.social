@@ -54,17 +54,18 @@ export const CalendarCard = memo(function CalendarCard({
     );
 
     return (
-        <div className={cn('relative flex flex-col rounded-xl', className)}>
+        <div className={cn('border-line relative flex flex-col rounded-xl border', className)}>
             <TabGroup selectedIndex={activeIndex} onChange={(index) => onTabChange(tabs[index].id)}>
-                <TabList className="border-line flex rounded-t-xl border">
+                <TabList className="border-line flex border-b px-1">
                     {tabs.map((tab, index) => (
                         <Tab
                             key={tab.id}
                             className={cn(
-                                'hover:text-highlight flex h-11 flex-1 cursor-pointer items-center justify-center border-b-4 px-4 text-base font-bold leading-none outline-none',
-                                index === activeIndex
-                                    ? 'border-highlight text-highlight'
-                                    : 'text-third border-transparent',
+                                'text-second hover:text-main text-medium relative flex h-10 flex-1 cursor-pointer items-center justify-center px-4 font-bold leading-none outline-none transition-colors',
+                                {
+                                    'text-main after:bg-highlight after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-10 after:-translate-x-1/2 after:rounded-full':
+                                        index === activeIndex,
+                                },
                             )}
                         >
                             {tab.label}
@@ -80,7 +81,7 @@ export const CalendarCard = memo(function CalendarCard({
                     onChange={onDateChange}
                     onMonthChange={onMonthChange}
                 />
-                <TabPanels className="border-line rounded-b-xl border border-t-0 px-2">
+                <TabPanels className="border-line border-t px-1.5">
                     {tabs.map((tab) => (
                         <TabPanel key={tab.id}>{renderPanel(tab.id)}</TabPanel>
                     ))}

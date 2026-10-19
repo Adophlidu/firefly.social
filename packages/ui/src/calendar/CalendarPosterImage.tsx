@@ -25,7 +25,12 @@ export const CalendarPosterImage = memo(function CalendarPosterImage({
     const [failed, setFailed] = useState(false);
 
     return (
-        <div className={cn('bg-bg relative flex h-[156px] w-full items-center justify-center rounded-md', className)}>
+        <div
+            className={cn(
+                'bg-bg relative flex h-[156px] w-full items-center justify-center overflow-hidden rounded-lg',
+                className,
+            )}
+        >
             {!failed ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -33,7 +38,7 @@ export const CalendarPosterImage = memo(function CalendarPosterImage({
                     src={src}
                     width={450}
                     height={150}
-                    className="h-[156px] w-full rounded-md object-cover"
+                    className="h-[156px] w-full object-cover"
                     onLoad={() => setLoaded(true)}
                     onError={() => setFailed(true)}
                 />

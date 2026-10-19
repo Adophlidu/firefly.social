@@ -36,10 +36,12 @@ export const CalendarCardDemo = memo(function CalendarCardDemo() {
                 allowedDates={MOCK_ALLOWED_DATES}
                 onMonthChange={() => {}}
                 renderPanel={(tabId) => (
-                    <div className="no-scrollbar h-[506px] w-full overflow-y-scroll pt-3">
+                    <div className="no-scrollbar h-[451px] w-full overflow-y-scroll py-1.5">
                         {tabId === 'news' ? (
                             <>
-                                <p className="p-2 text-sm font-bold leading-none">{date.toLocaleDateString()}</p>
+                                <p className="z-1 sticky top-0 bg-primaryBottom px-2.5 pb-1 pt-3 text-[13px] font-bold leading-[18px] text-second">
+                                    {date.toLocaleDateString()}
+                                </p>
                                 {MOCK_NEWS.map((event) => (
                                     <CalendarNewsItem key={event.event_id} event={event} LinkComponent={DemoAnchor} />
                                 ))}

@@ -53,8 +53,8 @@ export function NewsList({ date }: NewsListProps) {
 
     if (isLoading && !groups.length) {
         return (
-            <div className="no-scrollbar relative h-[506px] w-full overflow-y-scroll">
-                <div className="flex flex-col gap-10 pt-10">
+            <div className="no-scrollbar relative h-[451px] w-full overflow-y-scroll">
+                <div className="flex flex-col gap-8 px-2.5 pt-4">
                     {Array.from({ length: 4 }).map((_, index) => {
                         return <EventSkeleton key={index} />;
                     })}
@@ -64,7 +64,7 @@ export function NewsList({ date }: NewsListProps) {
     }
     if (!groups.length) {
         return (
-            <div className="no-scrollbar relative h-[506px] w-full overflow-y-scroll">
+            <div className="no-scrollbar relative h-[451px] w-full overflow-y-scroll">
                 <NoResultsFallback
                     message={<Trans>No content for the last two weeks.</Trans>}
                     position="absolute"
@@ -76,13 +76,15 @@ export function NewsList({ date }: NewsListProps) {
 
     return (
         <div
-            className="no-scrollbar relative flex h-[506px] w-full flex-col gap-2.5 overflow-y-scroll overscroll-contain"
+            className="no-scrollbar relative flex h-[451px] w-full flex-col overflow-y-scroll overscroll-contain"
             ref={listRef}
         >
             {groups.map((group) => {
                 return (
-                    <div className="text-sm" key={group.label}>
-                        <p className="p-2 font-bold leading-none">{group.label}</p>
+                    <div key={group.label}>
+                        <p className="sticky top-0 z-1 bg-primaryBottom px-2.5 pb-1 pt-3 text-[13px] font-bold leading-[18px] text-second">
+                            {group.label}
+                        </p>
                         {group.events.map((event) => (
                             <CalendarNewsItem key={event.event_url} event={event} LinkComponent={Link} />
                         ))}
@@ -94,7 +96,7 @@ export function NewsList({ date }: NewsListProps) {
                     {isFetching ? <Loading className="text-main" /> : null}
                 </ElementAnchor>
             ) : (
-                <p className="py-2 text-center text-xs text-second">
+                <p className="py-3 text-center text-xs text-third">
                     <Trans>No more data available.</Trans>
                 </p>
             )}

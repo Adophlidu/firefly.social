@@ -61,19 +61,19 @@ export function DatePicker({
     const days = [t`Sun`, t`Mon`, t`Tue`, t`Wed`, t`Thu`, t`Fri`, t`Sat`];
 
     const table = (
-        <table>
+        <table className="w-full table-fixed border-collapse">
             <thead>
-                <tr className="text-third mb-6 text-sm font-bold">
+                <tr className="text-third text-[11px] font-medium leading-[14px]">
                     {days.map((day) => (
-                        <th key={day}>
-                            <p>{day}</p>
+                        <th key={day} className="pb-1 pt-2">
+                            {day}
                         </th>
                     ))}
                 </tr>
             </thead>
             <tbody>
                 {range(6).map((weekIndex) => (
-                    <tr key={weekIndex} className="mb-2">
+                    <tr key={weekIndex}>
                         {range(7).map((dayIndex) => {
                             const dayOfMonth = weekIndex * 7 + dayIndex - startingDayOfWeek + 1;
                             let currentDatePointer = new Date(
@@ -96,25 +96,27 @@ export function DatePicker({
                                 );
                             }
                             const localeDateString = currentDatePointer.toLocaleDateString();
+                            const allowed = allowedDates.includes(localeDateString);
+                            const selected =
+                                (!highlightAllowedOnly || allowed) &&
+                                date.toDateString() === currentDatePointer.toDateString();
+                            const outsideMonth = currentDatePointer.getMonth() !== currentDate.getMonth();
 
                             return (
-                                <td key={dayIndex}>
+                                <td key={dayIndex} className="text-center">
                                     <ClickableButton
-                                        className="border-none bg-none p-[5px] outline-none"
+                                        className="group inline-flex border-none bg-none p-[3px] outline-none"
                                         type="submit"
-                                        disabled={!allowedDates.includes(localeDateString)}
+                                        disabled={!allowed}
                                         onClick={() => handleDateClick(currentDatePointer)}
                                     >
                                         <span
                                             className={cn(
-                                                'text-second flex size-[28px] items-center justify-center rounded-full text-sm leading-5',
+                                                'text-third flex size-8 items-center justify-center rounded-full text-[13px] font-medium leading-none transition-colors',
                                                 {
-                                                    'bg-fireflyBrand !border-none text-white':
-                                                        (!highlightAllowedOnly ||
-                                                            allowedDates.includes(localeDateString)) &&
-                                                        date.toDateString() === currentDatePointer.toDateString(),
-                                                    'border-second cursor-pointer border':
-                                                        allowedDates.includes(localeDateString),
+                                                    'text-main group-hover:bg-bg cursor-pointer': allowed && !selected,
+                                                    'text-second': allowed && outsideMonth && !selected,
+                                                    'bg-fireflyBrand font-bold text-white': selected,
                                                 },
                                             )}
                                         >
@@ -133,18 +135,24 @@ export function DatePicker({
     return (
         <div
             className={cn(
-                'border-line bg-bgModal absolute right-[15px] top-12 z-50 flex w-[320px] flex-col gap-[6px] rounded-2xl border px-[6px] pt-[6px]',
+                'border-line bg-bgModal shadow-popover absolute right-[15px] top-12 z-50 flex w-[320px] flex-col rounded-2xl border p-3',
                 className,
             )}
         >
             <div className="flex items-center justify-between">
-                <p className="text-main pl-2 font-bold">{format(currentDate, 'MMMM yyyy')}</p>
-                <div className="flex items-center">
-                    <ClickableButton onClick={() => handleMonthClick(-1)}>
-                        <ChevronRightIcon className="rotate-180" width={24} height={24} />
+                <p className="text-main text-medium pl-1 font-bold">{format(currentDate, 'MMMM yyyy')}</p>
+                <div className="text-main flex items-center gap-1">
+                    <ClickableButton
+                        className="hover:bg-bg flex size-7 items-center justify-center rounded-full"
+                        onClick={() => handleMonthClick(-1)}
+                    >
+                        <ChevronRightIcon className="rotate-180" width={18} height={18} />
                     </ClickableButton>
-                    <ClickableButton onClick={() => handleMonthClick(1)}>
-                        <ChevronRightIcon width={24} height={24} />
+                    <ClickableButton
+                        className="hover:bg-bg flex size-7 items-center justify-center rounded-full"
+                        onClick={() => handleMonthClick(1)}
+                    >
+                        <ChevronRightIcon width={18} height={18} />
                     </ClickableButton>
                 </div>
             </div>

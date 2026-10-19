@@ -29,8 +29,8 @@ export function EventList({ date }: EventListProps) {
 
     if (isLoading) {
         return (
-            <div className="no-scrollbar relative h-[506px] w-full overflow-y-scroll">
-                <div className="flex flex-col gap-10 pt-10">
+            <div className="no-scrollbar relative h-[451px] w-full overflow-y-scroll">
+                <div className="flex flex-col gap-8 px-2.5 pt-4">
                     {Array.from({ length: 4 }).map((_, index) => {
                         return <EventSkeleton key={index} />;
                     })}
@@ -41,7 +41,7 @@ export function EventList({ date }: EventListProps) {
 
     if (!data.length) {
         return (
-            <div className="no-scrollbar relative h-[506px] w-full overflow-y-scroll">
+            <div className="no-scrollbar relative h-[451px] w-full overflow-y-scroll">
                 <NoResultsFallback
                     message={<Trans>No content for the last two weeks.</Trans>}
                     position="absolute"
@@ -53,10 +53,10 @@ export function EventList({ date }: EventListProps) {
 
     return (
         <div
-            className="no-scrollbar relative flex h-[506px] w-full flex-col gap-2.5 overflow-y-scroll overscroll-contain"
+            className="no-scrollbar relative flex h-[451px] w-full flex-col overflow-y-scroll overscroll-contain"
             ref={listRef}
         >
-            <div className="pt-3">
+            <div className="py-1.5">
                 {data.map((event) => (
                     <CalendarEventItem key={event.event_id} event={event} LinkComponent={Link} />
                 ))}
@@ -65,7 +65,7 @@ export function EventList({ date }: EventListProps) {
                         {isFetching ? <Loading className="text-main" /> : null}
                     </ElementAnchor>
                 ) : (
-                    <p className="py-2 text-center text-xs text-second">
+                    <p className="py-3 text-center text-xs text-third">
                         <Trans>No more data available.</Trans>
                     </p>
                 )}
