@@ -30,7 +30,7 @@ export function SocialEntityCardLink({ href, compact, className, children, ...re
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-                'border-line bg-lightBg hover:border-main block w-full min-w-0 overflow-hidden rounded-2xl border transition-colors',
+                'border-line bg-lightBg hover:border-main block w-full min-w-0 max-w-md overflow-hidden rounded-2xl border transition-colors',
                 compact ? 'p-2.5' : 'my-4 p-3',
                 className,
             )}
