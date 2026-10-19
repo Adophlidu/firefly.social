@@ -1,5 +1,5 @@
 import { SORTED_NOTIFICATION_TABS } from '@dimensiondev/constants/computed';
-import { NotificationSourceType, NotificationTab as Tab, Source } from '@dimensiondev/enums';
+import { NotificationSourceType, NotificationTab as Tab } from '@dimensiondev/enums';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { UnreachableError } from '@dimensiondev/utils/error';
 

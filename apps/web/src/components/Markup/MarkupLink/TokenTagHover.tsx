@@ -1,15 +1,15 @@
 'use client';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
-import { useTippyContext } from '@dimensiondev/ui/TippyContext';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { memo, type ReactElement, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { dynamic } from '#/esm/dynamic.js';
 
 // The token hover card pulls in the recharts-backed SimplePriceChart. It only renders on
-// hover (inside InteractiveTippy), so lazy-load it to keep recharts out of the feed's
-// initial JS.
+// hover, so lazy-load it to keep recharts out of the feed's initial JS.
 const TokenProfileCard = dynamic(
     () => import('#/components/Token/TokenProfileCard.js').then((m) => m.TokenProfileCard),
     { ssr: false },
@@ -24,25 +24,29 @@ export const TokenTagHover = memo<{ symbol: string; children: ReactElement }>(fu
     const isMedium = useIsMedium();
     const insideTippy = useTippyContext();
 
-    if (!isMedium || insideTippy) return <>{children}</>;
+    if (!isMedium || insideTippy) return children;
+
     return (
-        <InteractiveTippy
-            className="tippy-card symbol-tag-tippy !max-w-[415px]"
-            placement="bottom"
-            onShow={() => setShow(true)}
-            onHidden={() => setShow(false)}
-            delay={100}
-            offset={[0, 0]}
-            content={
-                show ? (
-                    <TokenProfileCard
-                        className="w-[415px] bg-primaryBottom p-4 text-main shadow-[0_8px_20px_0_rgba(0,0,0,0.04)]"
-                        symbol={symbol}
-                    />
-                ) : null
-            }
-        >
-            {children}
-        </InteractiveTippy>
+        <TippyContext.Provider value>
+            <EntityHoverCard
+                maxWidth={415}
+                className="symbol-tag-tippy"
+                onOpen={() => {
+                    // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
+                    flushSync(() => setShow(true));
+                }}
+                onHidden={() => setShow(false)}
+                content={
+                    show ? (
+                        <TokenProfileCard
+                            className="w-[415px] bg-primaryBottom p-4 text-main shadow-[0_8px_20px_0_rgba(0,0,0,0.04)]"
+                            symbol={symbol}
+                        />
+                    ) : null
+                }
+            >
+                {children}
+            </EntityHoverCard>
+        </TippyContext.Provider>
     );
 });

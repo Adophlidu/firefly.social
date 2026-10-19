@@ -8,7 +8,11 @@ import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { ChannelHoverDemo, ProfileHoverDemo } from '#/components/catalog/foundation/overlays/EntityHoverDemo.js';
+import {
+    ChannelHoverDemo,
+    ProfileHoverDemo,
+    TokenHoverDemo,
+} from '#/components/catalog/foundation/overlays/EntityHoverDemo.js';
 import { InteractiveTippyDemo } from '#/components/catalog/foundation/overlays/InteractiveTippyDemo.js';
 import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
@@ -175,7 +179,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
             slug: 'entity-hover',
             title: 'Entity Hover',
             description:
-                'Live @dimensiondev/ui/EntityHoverCard — hover a profile or channel name to open its card. The first hover waits briefly, the card stays open long enough to move onto it, and the next name opens immediately while one card is warm. Site mentions use it, and so do chat profile and club chips.',
+                'Live @dimensiondev/ui/EntityHoverCard — hover a profile, channel, or token name to open its card. The first hover waits briefly, the card stays open long enough to move onto it, and the next name opens immediately while one card is warm. Site mentions and cashtags use it, and so do chat profile and club chips.',
             examples: [
                 {
                     label: 'profile',
@@ -197,6 +201,17 @@ import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 
 <EntityHoverCard content={<ChannelClientCard data={channel} className="my-0 w-[300px]" />}>
   <span>Base</span>
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'token',
+                    description: 'Hover a cashtag. On the site this opens the token profile card.',
+                    render: <TokenHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { TokenCard } from '@dimensiondev/ui/TokenCard';
+
+<EntityHoverCard content={<TokenCard target={target} data={token} className="my-0 w-[320px]" />}>
+  <span>$ETH</span>
 </EntityHoverCard>`,
                 },
             ],

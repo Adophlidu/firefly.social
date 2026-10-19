@@ -3,6 +3,7 @@
 import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
+import { TokenCard, type TokenCardData } from '@dimensiondev/ui/TokenCard';
 import { memo, type ReactNode } from 'react';
 
 // Tippy clones `children` to attach a ref, so the trigger has to originate in a
@@ -26,6 +27,19 @@ const CHANNEL = {
     followerCount: 98_400,
 };
 
+const TOKEN: TokenCardData = {
+    name: 'Ethereum',
+    symbol: 'ETH',
+    logo: 'https://coin-images.coingecko.com/coins/images/279/small/ethereum.png',
+    priceUsd: 3421.55,
+    changePercent24h: 2.14,
+    marketCapUsd: 411_000_000_000,
+    volume24hUsd: 12_400_000_000,
+    fdvUsd: 411_000_000_000,
+    rank: 2,
+    href: 'https://firefly.social/token/cex/ethereum',
+};
+
 const HoverName = memo(function HoverName({ children, card }: { children: string; card: ReactNode }) {
     return (
         <EntityHoverCard content={card}>
@@ -46,6 +60,26 @@ export const ChannelHoverDemo = memo(function ChannelHoverDemo() {
     return (
         <p className="text-sm leading-6">
             Hover <HoverName card={<ChannelClientCard data={CHANNEL} className="my-0 w-[300px]" />}>Base</HoverName>.
+        </p>
+    );
+});
+
+export const TokenHoverDemo = memo(function TokenHoverDemo() {
+    return (
+        <p className="text-sm leading-6">
+            Hover{' '}
+            <HoverName
+                card={
+                    <TokenCard
+                        target={{ kind: 'cex', coingeckoId: 'ethereum' }}
+                        data={TOKEN}
+                        className="my-0 w-[320px]"
+                    />
+                }
+            >
+                $ETH
+            </HoverName>
+            .
         </p>
     );
 });
