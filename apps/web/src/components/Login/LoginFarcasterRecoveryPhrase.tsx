@@ -34,7 +34,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
             onSubmit={handleSubmit}
             autoComplete="off"
         >
-            <p className="text-center text-xs leading-4 text-second">
+            <p className="text-xs leading-4 text-second">
                 <Trans>Enter the recovery phrase of your Farcaster account, with words separated by spaces.</Trans>
             </p>
             <textarea
@@ -49,15 +49,13 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 spellCheck={false}
                 disabled={loading}
             />
-            <div className="flex items-start gap-2">
-                <WarningTriangleIcon width={16} height={16} className="mt-px shrink-0 text-danger" />
-                <p className="text-xs leading-4 text-danger">
-                    <Trans>
-                        Anyone with your recovery phrase can take over your Farcaster account. Only enter it on
-                        firefly.social.
-                    </Trans>
-                </p>
-            </div>
+            <p className="text-xs leading-4 text-danger">
+                <WarningTriangleIcon width={16} height={16} className="mr-1 inline-block align-[-4px]" />
+                <Trans>
+                    Anyone with your recovery phrase can take over your Farcaster account. Only enter it on
+                    firefly.social.
+                </Trans>
+            </p>
             <ClickableButton
                 type="submit"
                 className="flex h-[42px] w-full items-center justify-center rounded-full bg-lightMain font-bold text-primaryBottom"
