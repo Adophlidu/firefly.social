@@ -6,7 +6,6 @@ import {
     isSameSwapToken,
     isStockPairNetworkMismatch,
     isStockSwap,
-    resolveSwapRoute,
 } from '../../src/helpers/swap/swapPairPolicy.js';
 
 describe('swapPairPolicy', () => {
@@ -64,22 +63,5 @@ describe('swapPairPolicy', () => {
                 { chainId: 501, address: 'crypto' },
             ),
         ).toBe(false);
-    });
-
-    it('resolves stock before the existing aggregator and cross-chain routes', () => {
-        expect(
-            resolveSwapRoute(
-                { chainId: 1, address: '0xstock', isStockToken: true },
-                { chainId: 1, address: '0xcrypto' },
-            ),
-        ).toBe('stock');
-        expect(
-            resolveSwapRoute(
-                { chainId: 1, address: '0xstock', isStockToken: true },
-                { chainId: 56, address: '0xcrypto' },
-            ),
-        ).toBe('unsupported-stock');
-        expect(resolveSwapRoute({ chainId: 1, address: '0xa' }, { chainId: 1, address: '0xb' })).toBe('cross-chain');
-        expect(resolveSwapRoute({ chainId: 101, address: 'a' }, { chainId: 501, address: 'b' })).toBe('aggregator');
     });
 });

@@ -18,7 +18,6 @@ import {
     unmirrorBskyPost,
     unmuteBskyProfile,
 } from '#/providers/bsky/bskyActions.js';
-import { getBskyNotificationSettings } from '#/providers/bsky/getBskyNotificationSettings.js';
 import { joinBskyChannel } from '#/providers/bsky/joinBskyChannel.js';
 import { leaveBskyChannel } from '#/providers/bsky/leaveBskyChannel.js';
 import { setBskyNotificationSettings } from '#/providers/bsky/setBskyNotificationSettings.js';
@@ -130,14 +129,10 @@ describe('direct Bsky writes', () => {
         expect(requests).toHaveLength(2);
     });
     it('updates notification settings without a social-api round trip', async () => {
-        responses.push(json({ notifications: [], priority: false }), new Response(null));
-        expect(await getBskyNotificationSettings()).toEqual({ priority: false });
+        responses.push(new Response(null));
         expect(await setBskyNotificationSettings({ priority: true })).toBe(true);
-        expect(requests.map((x) => x.url)).toEqual([
-            'https://pds.example/xrpc/app.bsky.notification.listNotifications?limit=1',
-            'https://pds.example/xrpc/app.bsky.notification.putPreferences',
-        ]);
-        expect(await requests[1].json()).toEqual({ priority: true });
+        expect(requests.map((x) => x.url)).toEqual(['https://pds.example/xrpc/app.bsky.notification.putPreferences']);
+        expect(await requests[0].json()).toEqual({ priority: true });
     });
     it('preserves unrelated preferences while joining and leaving a feed', async () => {
         const other = { $type: 'app.bsky.actor.defs#interestsPref', tags: ['art'] };

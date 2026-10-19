@@ -15,32 +15,6 @@ import { matchesTeamLabel, normalizeLabel } from '#/helpers/prediction/sportScor
  */
 export type PolymarketShareIdentity = PolymarketShareBridgeIdentity;
 
-export interface PolymarketShareIdentityCandidates {
-    firefly?: PolymarketShareIdentity;
-    polymarket?: PolymarketShareIdentity;
-    twitter?: PolymarketShareIdentity;
-    lens?: PolymarketShareIdentity;
-    farcaster?: PolymarketShareIdentity;
-    bluesky?: PolymarketShareIdentity;
-}
-
-const IDENTITY_PRIORITY = ['firefly', 'polymarket', 'twitter', 'lens', 'farcaster', 'bluesky'] as const;
-
-/**
- * FW-7696 AC-14 — the avatar+name shown on the share image resolves by priority:
- * ff account > polymarket account > social (X > Lens > Farcaster > Bluesky).
- */
-export function resolvePolymarketShareIdentity(
-    candidates: PolymarketShareIdentityCandidates,
-): PolymarketShareIdentity | null {
-    for (const key of IDENTITY_PRIORITY) {
-        const identity = candidates[key];
-        if (identity) return identity;
-    }
-
-    return null;
-}
-
 /**
  * FW-7696 AC-18 — predictions-timeline PnL% = (currentPrice - averagePrice) / averagePrice,
  * expressed in percent.
@@ -48,25 +22,6 @@ export function resolvePolymarketShareIdentity(
 export function computeTimelinePnlRate(params: { averagePrice: number; currentPrice: number }): number {
     const { averagePrice, currentPrice } = params;
     return ((currentPrice - averagePrice) / averagePrice) * 100;
-}
-
-export interface SharePnlHeadline {
-    label: string;
-    positive: boolean;
-}
-
-/**
- * FW-7696 AC-18 — headline PnL formatting: explicit "+" for gains, 0 counts as positive (green),
- * exactly -100% becomes the red "Full Loss" headline.
- */
-export function formatSharePnlHeadline(pnlRate: number): SharePnlHeadline {
-    const rounded = Math.round(pnlRate * 100) / 100;
-    // a realized full loss from `computePositionShareMetrics` is exactly -100 (BigNumber cost math
-    // plus the -1 clamp), but the timeline rate is still floating point ((cur - avg) / avg * 100)
-    // and can arrive as -99.99999994 — compare at the displayed precision
-    if (rounded === -100) return { label: 'Full Loss', positive: false };
-    const sign = rounded >= 0 ? '+' : '';
-    return { label: `${sign}${rounded}%`, positive: rounded >= 0 };
 }
 
 /** FW-7696 — market detail link encoded into the single-position QR code. */

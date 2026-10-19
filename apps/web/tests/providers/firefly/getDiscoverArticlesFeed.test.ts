@@ -15,9 +15,9 @@ vi.mock('@dimensiondev/utils/resolveFireflyResponseData', () => ({
 vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: { fetch } }));
 vi.mock('#/settings/index.js', () => ({ settings: { FIREFLY_ROOT_URL: 'https://example.com' } }));
 
-import { discoverArticles } from '#/providers/firefly/article/discoverArticles.js';
+import { getDiscoverArticlesFeed } from '#/providers/firefly/feed/getDiscoverArticlesFeed.js';
 
-describe('discoverArticles', () => {
+describe('getDiscoverArticlesFeed', () => {
     beforeEach(() => {
         fetch.mockReset();
         fetch.mockResolvedValue({});
@@ -28,11 +28,11 @@ describe('discoverArticles', () => {
         const signal = new AbortController().signal;
         const indicator = createIndicator(undefined, 'cursor', 7);
 
-        await discoverArticles(indicator, undefined, signal, { language: 'cn', withSession: false });
+        await getDiscoverArticlesFeed(indicator, undefined, signal, { language: 'cn', withSession: false });
 
         expect(urlcat).toHaveBeenCalledWith(
             'https://example.com',
-            '/v2/discover/articles/timeline_v2',
+            '/v2/feed/discover/articles',
             expect.objectContaining({ cursor: 'cursor', language: 'cn', size: 7 }),
         );
         expect(fetch).toHaveBeenCalledWith('https://example.com/discover/articles', { signal }, { withSession: false });

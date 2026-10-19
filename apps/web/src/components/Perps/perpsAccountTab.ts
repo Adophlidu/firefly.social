@@ -10,10 +10,6 @@ export const perpsAccountTabParser = parseAsStringEnum<PerpsAccountTab>([...PERP
     .withDefault('orders')
     .withOptions({ history: 'replace', shallow: true });
 
-export function resolvePerpsAccountTab(value: string | null | undefined): PerpsAccountTab {
-    return perpsAccountTabParser.parseServerSide(value ?? undefined);
-}
-
 export function resolvePerpsMarketPath(
     coin: string,
     accountTab: PerpsAccountTab,

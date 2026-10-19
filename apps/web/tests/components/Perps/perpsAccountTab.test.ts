@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolvePerpsAccountTab, resolvePerpsMarketPath } from '#/components/Perps/perpsAccountTab.js';
+import { perpsAccountTabParser, resolvePerpsMarketPath } from '#/components/Perps/perpsAccountTab.js';
 
 describe('perps account tab routing', () => {
     it.each(['positions', 'orders', 'history'] as const)('restores the %s tab', (tab) => {
-        expect(resolvePerpsAccountTab(tab)).toBe(tab);
+        expect(perpsAccountTabParser.parseServerSide(tab)).toBe(tab);
     });
 
     it.each([null, undefined, '', 'invalid'])('falls back to orders for %s', (tab) => {
-        expect(resolvePerpsAccountTab(tab)).toBe('orders');
+        expect(perpsAccountTabParser.parseServerSide(tab ?? undefined)).toBe('orders');
     });
 
     it('preserves the tab while encoding the next market', () => {

@@ -46,11 +46,6 @@ export function isValidTransferPair(
     return isEnabledTransferAccount(from) && isEnabledTransferAccount(to) && from !== to && canPair(from, to);
 }
 
-/** Both sides must be picked before the direction can flip. */
-export function swapTransferPair(pair: { from: PortfolioAccount; to: PortfolioAccount }): TransferPair {
-    return { from: pair.to, to: pair.from };
-}
-
 /** localStorage key of a pair's remembered token. */
 export function transferPairStorageKey({ from, to }: { from: PortfolioAccount; to: PortfolioAccount }) {
     return `firefly-transfer-token:${from}:${to}`;

@@ -63,17 +63,6 @@ export function resolvePerpsMarketRouteParam(coin: string): string | null {
     return toDisplayPerpsMarketName(decodedCoin);
 }
 
-export function parsePerpsMarketFromUrl(url: URL): string {
-    const match = url.pathname.match(/\/perpetuals\/([^/]+)\/?$/);
-    if (!match) return DEFAULT_PERPS_MARKET;
-
-    return resolvePerpsMarketRouteParam(match[1]) ?? DEFAULT_PERPS_MARKET;
-}
-
-export function toPerpsMarketUrl(locale: string, coin: string): string {
-    return `/${locale}${toPerpsMarketPath(coin)}`;
-}
-
 export function toPerpsMarketPath(coin: string, source?: PerpsMarketSource): string {
     const path = `/perpetuals/${encodeURIComponent(toRawPerpsMarketName(coin))}`;
     return source ? `${path}?source=${encodeURIComponent(source)}` : path;

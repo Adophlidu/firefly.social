@@ -5,7 +5,3 @@ export function isStaleStreamEndPlaylist(playlist: string): boolean {
     if (!/#EXT-X-ENDLIST/i.test(playlist)) return false;
     return STALE_END_PLAYLIST_SEGMENT.test(playlist);
 }
-
-export function isStaleStreamEndSegmentUrl(url: string): boolean {
-    return STALE_END_PLAYLIST_SEGMENT.test(url);
-}

@@ -20,14 +20,6 @@ export function enqueueDraft(queue: readonly QueuedChatDraft[], draft: QueuedCha
     return [...queue, draft];
 }
 
-export function takeNextDraft(queue: readonly QueuedChatDraft[]): {
-    readonly next: QueuedChatDraft | null;
-    readonly remaining: readonly QueuedChatDraft[];
-} {
-    if (queue.length === 0) return { next: null, remaining: queue };
-    return { next: queue[0], remaining: queue.slice(1) };
-}
-
 export function hasDraftContent(text: string, attachments: readonly unknown[]): boolean {
     return Boolean(text.trim() || attachments.length);
 }

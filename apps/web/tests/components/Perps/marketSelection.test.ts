@@ -5,12 +5,10 @@ import {
     decodePerpsMarketRouteParam,
     DEFAULT_PERPS_MARKET,
     filterAndOrderPerpsMarkets,
-    parsePerpsMarketFromUrl,
     resolvePerpsMarketRouteParam,
     toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toPerpsMarketPath,
-    toPerpsMarketUrl,
 } from '#/components/Perps/marketSelection.js';
 
 interface MarketFixture {
@@ -33,11 +31,6 @@ describe('Perpetuals market selection contract', () => {
         expect(toPerpsCoinDisplayName('xyz:SNDK-USDC')).toBe('SNDK'); // ASSERTION (frozen)
         expect(toPerpsMarketDisplayName('xyz:SNDK')).toBe('SNDK-USDC'); // ASSERTION (frozen)
         expect(toPerpsMarketDisplayName('BTC-USDC')).toBe('BTC-USDC'); // ASSERTION (frozen)
-    });
-
-    it('uses BTC-USDC when the URL does not select a market', () => {
-        expect(DEFAULT_PERPS_MARKET).toBe('BTC-USDC'); // ASSERTION (frozen)
-        expect(parsePerpsMarketFromUrl(new URL('https://firefly.social/en/perpetuals'))).toBe('BTC-USDC'); // ASSERTION (frozen)
     });
 
     it('orders favorites oldest-first and preserves API order for every remaining market', () => {
@@ -99,20 +92,6 @@ describe('Perpetuals market selection contract', () => {
         expect(resolvePerpsMarketIconBackground('WLD-USDC')).toBe('white'); // ASSERTION (frozen)
         expect(resolvePerpsMarketIconBackground('FET-USDC')).toBe('#202944'); // ASSERTION (frozen)
         expect(resolvePerpsMarketIconBackground('BTC-USDC')).toBeUndefined(); // ASSERTION (frozen)
-    });
-
-    it('round-trips the selected coin through a locale-aware URL', () => {
-        const url = toPerpsMarketUrl('ja', 'ETH-USDC');
-
-        expect(url).toBe('/ja/perpetuals/ETH'); // ASSERTION (frozen)
-        expect(parsePerpsMarketFromUrl(new URL(url, 'https://firefly.social'))).toBe('ETH-USDC'); // ASSERTION (frozen)
-    });
-
-    it('encodes HIP-3 market names in the route', () => {
-        const url = toPerpsMarketUrl('en', 'xyz:TSLA-USDC');
-
-        expect(url).toBe('/en/perpetuals/xyz%3ATSLA'); // ASSERTION (frozen)
-        expect(parsePerpsMarketFromUrl(new URL(url, 'https://firefly.social'))).toBe('xyz:TSLA-USDC'); // ASSERTION (frozen)
     });
 
     it('decodes encoded dynamic route parameters before querying market data', () => {

@@ -1,9 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-    getSportRecommendations,
-    getSportRecommendationsResult,
-} from '#/providers/firefly/prediction/getSportRecommendations.js';
+import { getSportRecommendationsResult } from '#/providers/firefly/prediction/getSportRecommendations.js';
 import { getSportsEventList } from '#/providers/firefly/prediction/getSportsEventList.js';
 import type {
     PolymarketSportsEvent,
@@ -101,18 +98,6 @@ describe('getSportRecommendationsResult', () => {
         expect(result.categorySlug).toBe('mlb');
         expect(result.categoryTagType).toBe('league');
         expect(result.events.map((event) => event.slug)).toEqual(['league-game', 'other-live-game']);
-    });
-
-    it('keeps the existing array API for client consumers', async () => {
-        mockedGetSportsEventList.mockResolvedValueOnce(
-            createSportsListResponse({
-                live: [createSportsEvent({ id: 'live-game' })],
-            }),
-        );
-
-        await expect(getSportRecommendations(undefined, 'current-game')).resolves.toEqual([
-            expect.objectContaining({ slug: 'live-game' }),
-        ]);
     });
 
     it('filters live fallback events by sport tag when sportTagSlugs is provided', async () => {

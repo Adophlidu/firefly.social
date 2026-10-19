@@ -7,7 +7,7 @@ import { resolveApprovalAction } from '#/walletApproval.js';
  * host is the only thing the person can judge the call by.
  */
 
-export const SANDBOX_ALLOW_DOMAIN_TOOL = 'sandbox_allow_domain';
+const SANDBOX_ALLOW_DOMAIN_TOOL = 'sandbox_allow_domain';
 
 export interface SandboxDomainApproval {
     host: string;

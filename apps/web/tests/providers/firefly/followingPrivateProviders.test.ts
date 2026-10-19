@@ -19,11 +19,11 @@ vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: {
 vi.mock('#/providers/snapshot/getProposals.js', () => ({ getProposals }));
 vi.mock('#/settings/index.js', () => ({ settings: { FIREFLY_ROOT_URL: 'https://api.firefly.land' } }));
 
-import { getFollowingArticles } from '#/providers/firefly/article/getFollowingArticles.js';
 import { getFollowingSnapshotActivity } from '#/providers/firefly/endpoint/getFollowingSnapshotActivity.js';
-import { getFollowingSwapTimeline } from '#/providers/firefly/endpoint/getFollowingSwapTimeline.js';
-import { getFollowingPerpsTimeline } from '#/providers/firefly/perps/getFollowingPerpsTimeline.js';
-import { getFollowingPredictionList } from '#/providers/firefly/prediction/getFollowingPredictionList.js';
+import { getFollowingArticlesFeed } from '#/providers/firefly/feed/getFollowingArticlesFeed.js';
+import { getFollowingBetsFeed } from '#/providers/firefly/feed/getFollowingBetsFeed.js';
+import { getFollowingPerpsFeed } from '#/providers/firefly/feed/getFollowingPerpsFeed.js';
+import { getFollowingSwapsFeed } from '#/providers/firefly/feed/getFollowingSwapsFeed.js';
 
 describe('private Following providers', () => {
     beforeEach(() => {
@@ -33,14 +33,14 @@ describe('private Following providers', () => {
     });
 
     test.each([
-        ['articles', (signal: AbortSignal) => getFollowingArticles(createIndicator(), undefined, signal)],
+        ['articles', (signal: AbortSignal) => getFollowingArticlesFeed(createIndicator(), undefined, signal)],
         ['snapshot', (signal: AbortSignal) => getFollowingSnapshotActivity({ indicator: createIndicator(), signal })],
-        ['swaps', (signal: AbortSignal) => getFollowingSwapTimeline([], undefined, createIndicator(), 30, signal)],
-        ['perps', (signal: AbortSignal) => getFollowingPerpsTimeline(undefined, createIndicator(), 30, signal)],
+        ['swaps', (signal: AbortSignal) => getFollowingSwapsFeed([], undefined, createIndicator(), 30, signal)],
+        ['perps', (signal: AbortSignal) => getFollowingPerpsFeed(undefined, createIndicator(), 30, signal)],
         [
             'prediction',
             (signal: AbortSignal) =>
-                getFollowingPredictionList({
+                getFollowingBetsFeed({
                     indicator: createIndicator(),
                     platforms: [PredictionPlatform.Polymarket],
                     signal,

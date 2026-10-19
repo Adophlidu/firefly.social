@@ -6,9 +6,7 @@ import {
     BSKY_MENTION_REGEX,
     CHANNEL_REGEX,
     FARCASTER_MENTION_REGEX,
-    LENS_MENTION_REGEX,
     MENTION_REGEX,
-    SYMBOL_REGEX,
     URL_INPUT_REGEX,
     URL_REGEX,
 } from '#/constants/regexp.js';
@@ -283,25 +281,6 @@ describe('CHANNEL_REGEX', () => {
     });
 });
 
-describe('SYMBOL_REGEX', () => {
-    it('should match a symbol tag', () => {
-        const cases = [
-            ['$mask', '$mask'],
-            ['$;;,', null],
-            ['$@#', null],
-            ['$123', '$123'], // We can't exclude all-number tags, but they will be handle inside <SymbolTag />
-            ['$1inch', '$1inch'],
-            [' $1inch', ' $1inch'],
-            [' $大牛', ' $大牛'],
-        ] as Array<[string, string | null]>;
-
-        cases.forEach(([input, expectedOutput]) => {
-            const [matched] = input.match(SYMBOL_REGEX) ?? [null];
-            expect(matched).toBe(expectedOutput);
-        });
-    });
-});
-
 describe('URL_SINGLE_REGEX', () => {
     it('should match valid URLs', () => {
         [
@@ -373,49 +352,6 @@ describe('BSKY_MENTION_REGEX', () => {
             const [matched] = input.match(BSKY_MENTION_REGEX) ?? [null];
             expect(matched).toBe(expected);
         });
-    });
-});
-
-describe('LENS_MENTION_REGEX', () => {
-    it('should match lens mention', () => {
-        const cases = [
-            ['@lens/alice', '@lens/alice'],
-            ['@lens/bob123', '@lens/bob123'],
-            ['@lens/abc_def', '@lens/abc_def'],
-            ['@lens/abc-def', '@lens/abc-def'],
-            ['@alice.lens', '@alice.lens'],
-            ['@bob123.lens', '@bob123.lens'],
-            ['@abc_def.lens', '@abc_def.lens'],
-            ['@abc-def.lens', '@abc-def.lens'],
-            ['on @fireflyapp', '@fireflyapp'],
-            ['@fireflyapp.', '@fireflyapp'],
-            ['@lens/', null],
-            ['@.lens', null],
-            ['@lens/alice.lens', '@lens/alice.lens'],
-            ['@lens/alice.lens123', '@lens/alice.lens123'],
-            ['@notlens/abc', null],
-            ['@alice', '@alice'],
-            ['@Lens', '@Lens'],
-            ['@alice.xyz', null],
-            ['alice.lens', null],
-            ['@lens', '@lens'],
-            // FW-7952: a 3-char bare handle is a valid Lens local part and must be linked
-            ['@orb', '@orb'],
-            // 2-char handles and email-style text must NOT be tokenized
-            ['@ab', null],
-            ['me@orb.com', null],
-        ] as const;
-        cases.forEach(([input, expected]) => {
-            const [matched] = input.match(LENS_MENTION_REGEX) ?? [null];
-            expect(matched).toBe(expected);
-        });
-    });
-
-    // FW-7952: every @handle in a Lens bio must be highlighted, including a 3-char one
-    it('should match every handle in a lens bio', () => {
-        const bio = 'building a better future with you\n@masknetwork @lens and @orb';
-        const matches = bio.match(LENS_MENTION_REGEX);
-        expect(matches).toEqual(['@masknetwork', '@lens', '@orb']);
     });
 });
 

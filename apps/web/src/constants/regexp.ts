@@ -11,15 +11,9 @@ export const LITE_EMAIL_REGEX = /^[\w.-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i;
 export const MENTION_REGEX = /@[\w-]+(?:(?:\.[\w-]+)+|(?:\/[\w-]+)+|\.?)/g;
 export const TWITTER_MENTION_REGEX = /@([A-Za-z0-9_]{1,15})/g;
 export const BSKY_MENTION_REGEX = /@([a-zA-Z0-9.-]+)/g;
-export const LENS_MENTION_REGEX =
-    /@(?:lens\/[^\s/@]+|[^\s/@]+\.lens|[A-Za-z0-9_-]{3,26}(?=$|[\s,;:!?)}\]]|(?:\.(?=$|[\s,;:!?)}\]]))))/gi;
 export const FARCASTER_MENTION_REGEX = /@(([a-zA-Z0-9_-]{1,256}\.)+eth|[^\s()@:%+~#?&=,!?'.]+)/g;
 export const LENS_USERNAME_REGEXP = /^[\dA-Za-z]\w{4,25}$/g; // from hey
 export const FARCASTER_USERNAME_REGEXP = /^[a-z0-9][a-z0-9-]{0,15}$/; // same as signup on farcaster mobile app
-
-/** Financial symbol — `$SYMBOL`. Kept for its dedicated test suite; the live
- *  entity pass uses `@dimensiondev/markup`'s `CASHTAG_REGEX`. */
-export const SYMBOL_REGEX = /(^|\s)(\$([a-zA-Z0-9]|\p{Script=Han})+)/gu;
 
 export const EXIST_EVM_ADDRESS = /\b(0x[a-fA-F0-9]{40})\b/gu;
 export const EXIST_SOLANA_ADDRESS = /\b([1-9A-HJ-NP-Za-km-z]{32,44})\b/gu;

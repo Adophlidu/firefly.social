@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isStaleStreamEndPlaylist, isStaleStreamEndSegmentUrl } from '#/helpers/prediction/isStaleStreamEndPlaylist.js';
+import { isStaleStreamEndPlaylist } from '#/helpers/prediction/isStaleStreamEndPlaylist.js';
 
 const STALE_PLAYLIST = `#EXTM3U
 #EXT-X-VERSION:6
@@ -25,13 +25,5 @@ describe('isStaleStreamEndPlaylist', () => {
 
     it('ignores live CDN playlists', () => {
         expect(isStaleStreamEndPlaylist(LIVE_PLAYLIST)).toBe(false);
-    });
-});
-
-describe('isStaleStreamEndSegmentUrl', () => {
-    it('matches proxied end segment URLs', () => {
-        expect(isStaleStreamEndSegmentUrl('/api/stream?url=http%3A%2F%2F82.156.243.185%3A36888%2Fav3a%2Fend3.ts')).toBe(
-            true,
-        );
     });
 });

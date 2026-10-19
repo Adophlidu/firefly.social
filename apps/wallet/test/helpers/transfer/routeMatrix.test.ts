@@ -5,7 +5,6 @@ import {
     isEnabledTransferAccount,
     isTransferAccount,
     isValidTransferPair,
-    swapTransferPair,
     transferCandidates,
     transferPairStorageKey,
 } from '#/helpers/transfer/routeMatrix.js';
@@ -76,12 +75,6 @@ describe('isValidTransferPair', () => {
         expect(isValidTransferPair('tokens', 'perps')).toBe(false);
         expect(isValidTransferPair('perps', 'tokens')).toBe(false);
         expect(isValidTransferPair('tokens', 'predictions')).toBe(true);
-    });
-});
-
-describe('swapTransferPair', () => {
-    it('flips the direction', () => {
-        expect(swapTransferPair({ from: 'tokens', to: 'perps' })).toEqual({ from: 'perps', to: 'tokens' });
     });
 });
 

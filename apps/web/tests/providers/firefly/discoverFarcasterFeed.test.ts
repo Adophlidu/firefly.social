@@ -18,9 +18,9 @@ vi.mock('#/providers/farcaster/formatFarcasterPostFromFirefly.js', () => ({
 }));
 vi.mock('#/settings/index.js', () => ({ settings: { FIREFLY_ROOT_URL: 'https://example.com' } }));
 
-import { discoverPosts } from '#/providers/firefly/endpoint/discoverPosts.js';
+import { discoverFarcasterFeed } from '#/providers/firefly/feed/discoverFarcasterFeed.js';
 
-describe('discoverPosts', () => {
+describe('discoverFarcasterFeed', () => {
     beforeEach(() => {
         fetch.mockReset();
         fetch.mockResolvedValue({});
@@ -31,22 +31,22 @@ describe('discoverPosts', () => {
         const signal = new AbortController().signal;
         const indicator = createIndicator(undefined, 'cursor', 10);
 
-        await discoverPosts(indicator, signal);
+        await discoverFarcasterFeed(indicator, signal);
 
         expect(urlcat).toHaveBeenCalledWith(
             'https://example.com',
-            '/v2/discover/farcaster/timeline',
+            '/v2/feed/discover/farcaster',
             expect.objectContaining({ cursor: 'cursor', size: 10 }),
         );
         expect(fetch).toHaveBeenCalledWith('https://example.com/discover', { signal }, undefined);
     });
 
     test('does not include viewer identity or authorization in an anonymous request', async () => {
-        await discoverPosts(createIndicator(undefined, '', 10), undefined, { withSession: false });
+        await discoverFarcasterFeed(createIndicator(undefined, '', 10), undefined, { withSession: false });
 
         expect(urlcat).toHaveBeenCalledWith(
             'https://example.com',
-            '/v2/discover/farcaster/timeline',
+            '/v2/feed/discover/farcaster',
             expect.objectContaining({ size: 10, sourceFid: undefined }),
         );
         expect(fetch).toHaveBeenCalledWith(

@@ -34,10 +34,3 @@ export const resolveNotificationSourceTab = createLookupTableResolver<Notificati
         throw new UnreachableError('sourceType', sourceType);
     },
 );
-
-/** The social protocol behind a protocol tab, or null for behavior-based tabs. */
-export function resolveNotificationSocialSource(tab: RenderedNotificationTab): Source.Lens | Source.Farcaster | null {
-    if (tab === Tab.Lens) return Source.Lens;
-    if (tab === Tab.Farcaster) return Source.Farcaster;
-    return null;
-}

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-    highlightCommand,
     highlightCommandTree,
     highlightSource,
     highlightSourceTree,
@@ -11,13 +10,13 @@ import {
 
 describe('highlightCommand', () => {
     it('highlights python keywords in a python command', () => {
-        const html = highlightCommand("python3 - <<'PY'\nfor s in [1]:\n print(s)\nPY", 'python');
+        const html = highlightSource("python3 - <<'PY'\nfor s in [1]:\n print(s)\nPY", 'python');
         expect(html).toContain('hljs-keyword');
         expect(html).toContain('for');
     });
 
     it('escapes HTML in the command source', () => {
-        const html = highlightCommand('echo "<script>"', 'bash');
+        const html = highlightSource('echo "<script>"', 'bash');
         expect(html).not.toContain('<script>');
         expect(html).toContain('&lt;script&gt;');
     });

@@ -49,15 +49,6 @@ function isClosedSportsEvent(event: PolymarketSportsEvent) {
     return event.closed || event.game_status === 2 || event.game_status === '2' || event.game_status === 'finished';
 }
 
-export async function getSportRecommendations(
-    leagueSlug?: string,
-    excludeGameId?: number | string,
-    sportTagSlugs?: string[],
-): Promise<PolymarketSportsEvent[]> {
-    const result = await getSportRecommendationsResult(leagueSlug, excludeGameId, sportTagSlugs);
-    return result.events;
-}
-
 export async function getSportRecommendationsResult(
     leagueSlug?: string,
     excludeGameId?: number | string,

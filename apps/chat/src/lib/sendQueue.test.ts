@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { ImageAttachmentDraft } from '#/lib/imageAttachments.js';
-import {
-    createQueuedDraft,
-    draftToPendingUserMessage,
-    enqueueDraft,
-    hasDraftContent,
-    takeNextDraft,
-} from '#/lib/sendQueue.js';
+import { createQueuedDraft, draftToPendingUserMessage, enqueueDraft, hasDraftContent } from '#/lib/sendQueue.js';
 
 function attachment(id: string): ImageAttachmentDraft {
     return {
@@ -21,12 +15,12 @@ function attachment(id: string): ImageAttachmentDraft {
 }
 
 describe('sendQueue', () => {
-    it('appends drafts and takes the oldest first', () => {
+    it('appends drafts in order', () => {
         const first = createQueuedDraft('one', [], 'a');
         const second = createQueuedDraft('two', [attachment('img')], 'b');
         const queue = enqueueDraft(enqueueDraft([], first), second);
 
-        expect(takeNextDraft(queue)).toEqual({ next: first, remaining: [second] });
+        expect(queue).toEqual([first, second]);
     });
 
     it('treats whitespace-only text without attachments as empty', () => {

@@ -167,10 +167,6 @@ export function highlightSourceLines(source: string, language: string): Highligh
     return splitHighlightNodesByLine(highlightSourceTree(source, language));
 }
 
-export function highlightCommand(command: string, language: BashHighlightLanguage): string {
-    return highlightSource(command, language);
-}
-
 export function highlightCommandTree(command: string, language: BashHighlightLanguage): HighlightNode[] {
     return highlightSourceTree(command, language);
 }

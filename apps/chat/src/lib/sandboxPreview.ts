@@ -75,10 +75,6 @@ export function extractSandboxPreview(toolName: string, output: unknown): Sandbo
     return { url, expiresAt: parseExpiresAt(record.expiresAt ?? record.expires_at) };
 }
 
-export function extractSandboxPreviewUrl(toolName: string, output: unknown): string | null {
-    return extractSandboxPreview(toolName, output)?.url ?? null;
-}
-
 /** Last successful sandbox preview in stream order, if any. */
 export function latestSandboxPreview<T extends PreviewPart>(parts: Iterable<T>): SandboxPreview | null {
     let found: SandboxPreview | null = null;

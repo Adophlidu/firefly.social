@@ -42,18 +42,3 @@ export function isStockSwap(fromToken: StockAwareSwapToken | null, toToken: Stoc
 export function isStockPairNetworkMismatch(fromToken: StockAwareSwapToken | null, toToken: StockAwareSwapToken | null) {
     return isStockSwap(fromToken, toToken) && !isSameSwapChain(fromToken?.chainId, toToken?.chainId);
 }
-
-export type SwapRoute = 'aggregator' | 'cross-chain' | 'stock' | 'unsupported-stock';
-
-export function resolveSwapRoute(
-    fromToken: StockAwareSwapToken | null,
-    toToken: StockAwareSwapToken | null,
-): SwapRoute {
-    if (isStockPairNetworkMismatch(fromToken, toToken)) return 'unsupported-stock';
-    if (isStockSwap(fromToken, toToken)) return 'stock';
-    if (!fromToken || !toToken) return 'aggregator';
-    if (!isSameSwapChain(fromToken.chainId, toToken.chainId) || !isSolanaChain(fromToken.chainId)) {
-        return 'cross-chain';
-    }
-    return 'aggregator';
-}

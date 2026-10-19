@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { constructPastMarketSlug } from '#/helpers/prediction/polymarket/eventSeriesPills/constructPastMarketSlug.js';
 import { selectCurrentPills } from '#/helpers/prediction/polymarket/eventSeriesPills/selectCurrentPills.js';
 import { selectLiveSlugSet } from '#/helpers/prediction/polymarket/eventSeriesPills/selectLiveSlugs.js';
 import { selectMoreEvents } from '#/helpers/prediction/polymarket/eventSeriesPills/selectMoreEvents.js';
@@ -9,28 +8,6 @@ import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventS
 function event(slug: string, endDate: string, closed = false): SeriesEventForPills {
     return { slug, endDate, closed };
 }
-
-describe('constructPastMarketSlug', () => {
-    it('builds hourly slug in ET', () => {
-        const slug = constructPastMarketSlug(
-            'bitcoin-up-or-down-january-1-3pm-et',
-            '2025-01-15T20:00:00.000Z',
-            '2025-01-15T21:00:00.000Z',
-            'hourly',
-        );
-        expect(slug).toMatch(/^bitcoin-up-or-down-[a-z]+-\d+-\d+(am|pm)-et$/);
-    });
-
-    it('builds 5m slug from unix seconds', () => {
-        const slug = constructPastMarketSlug(
-            'btc-updown-5m-100',
-            '2025-01-15T12:00:00.000Z',
-            '2025-01-15T12:05:00.000Z',
-            'fiveminute',
-        );
-        expect(slug).toBe(`btc-updown-5m-${Math.floor(new Date('2025-01-15T12:00:00.000Z').getTime() / 1000)}`);
-    });
-});
 
 describe('selectCurrentPills', () => {
     it('returns first four open events when not hourly filtering', () => {

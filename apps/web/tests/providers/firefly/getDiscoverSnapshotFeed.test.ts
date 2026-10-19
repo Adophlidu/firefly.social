@@ -21,9 +21,9 @@ vi.mock('#/providers/firefly/SessionHolder.js', () => ({ fireflySessionHolder: {
 vi.mock('#/providers/snapshot/getProposals.js', () => ({ getProposals }));
 vi.mock('#/settings/index.js', () => ({ settings: { FIREFLY_ROOT_URL: 'https://example.com' } }));
 
-import { discoverSnapshotActivity } from '#/providers/firefly/endpoint/discoverSnapshotActivity.js';
+import { getDiscoverSnapshotFeed } from '#/providers/firefly/feed/getDiscoverSnapshotFeed.js';
 
-describe('discoverSnapshotActivity', () => {
+describe('getDiscoverSnapshotFeed', () => {
     beforeEach(() => {
         fetch.mockReset();
         fetch.mockResolvedValue({});
@@ -36,11 +36,11 @@ describe('discoverSnapshotActivity', () => {
         const signal = new AbortController().signal;
         const indicator = createIndicator(undefined, 'cursor', 5);
 
-        await discoverSnapshotActivity(indicator, signal, { withSession: false });
+        await getDiscoverSnapshotFeed(indicator, signal, { withSession: false });
 
         expect(urlcat).toHaveBeenCalledWith(
             'https://example.com',
-            '/v2/discover/snapshot/timeline',
+            '/v2/feed/discover/snapshot',
             expect.objectContaining({ cursor: 'cursor', size: 5 }),
         );
         expect(fetch).toHaveBeenCalledWith(
@@ -54,7 +54,7 @@ describe('discoverSnapshotActivity', () => {
     test('keeps the base activity when proposal enrichment fails', async () => {
         getProposals.mockRejectedValue(new Error('Snapshot unavailable'));
 
-        const result = await discoverSnapshotActivity();
+        const result = await getDiscoverSnapshotFeed();
 
         expect(result.data).toEqual([{ id: 'activity', proposal: undefined }]);
     });
@@ -67,6 +67,6 @@ describe('discoverSnapshotActivity', () => {
             throw error;
         });
 
-        await expect(discoverSnapshotActivity(undefined, controller.signal)).rejects.toBe(error);
+        await expect(getDiscoverSnapshotFeed(undefined, controller.signal)).rejects.toBe(error);
     });
 });

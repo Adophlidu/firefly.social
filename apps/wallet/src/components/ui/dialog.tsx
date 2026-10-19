@@ -147,8 +147,6 @@ export {
     DialogFooter,
     DialogHeader,
     DialogOverlay,
-    DialogPortal,
     DialogTitle,
-    DialogTopButton,
     DialogTrigger,
 };

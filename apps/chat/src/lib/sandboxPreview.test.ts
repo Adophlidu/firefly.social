@@ -4,7 +4,6 @@ import {
     collectFileWriteSignature,
     collectSandboxPreviews,
     extractSandboxPreview,
-    extractSandboxPreviewUrl,
     isAllowedSandboxPreviewUrl,
     isSandboxPreviewExpired,
     isSandboxPreviewGone,
@@ -18,37 +17,37 @@ import {
 import { downloadSandboxPreview } from '#/lib/sandboxPreviewDownload.js';
 import { fetchSandboxPreviewLiveness, resetSandboxPreviewLivenessCache } from '#/lib/sandboxPreviewLiveness.js';
 
-describe('extractSandboxPreviewUrl', () => {
+describe('extractSandboxPreview url parsing', () => {
     it('reads a bare URL string output', () => {
-        expect(extractSandboxPreviewUrl('sandbox_preview', 'https://sb-1uw01wtihd93.vercel.run')).toBe(
+        expect(extractSandboxPreview('sandbox_preview', 'https://sb-1uw01wtihd93.vercel.run')?.url).toBe(
             'https://sb-1uw01wtihd93.vercel.run',
         );
     });
 
     it('reads a url field off an object output', () => {
         expect(
-            extractSandboxPreviewUrl('sandbox_preview', {
+            extractSandboxPreview('sandbox_preview', {
                 url: 'https://sb-1uw01wtihd93.vercel.run/page',
                 path: '/page',
-            }),
+            })?.url,
         ).toBe('https://sb-1uw01wtihd93.vercel.run/page');
     });
 
     it('trims whitespace around the URL', () => {
-        expect(extractSandboxPreviewUrl('sandbox_preview', '  https://sb-1uw01wtihd93.vercel.run  ')).toBe(
+        expect(extractSandboxPreview('sandbox_preview', '  https://sb-1uw01wtihd93.vercel.run  ')?.url).toBe(
             'https://sb-1uw01wtihd93.vercel.run',
         );
     });
 
     it('ignores other tool names', () => {
-        expect(extractSandboxPreviewUrl('bash', 'https://sb-1uw01wtihd93.vercel.run')).toBeNull();
+        expect(extractSandboxPreview('bash', 'https://sb-1uw01wtihd93.vercel.run')).toBeNull();
     });
 
     it('ignores output with no usable url', () => {
-        expect(extractSandboxPreviewUrl('sandbox_preview', undefined)).toBeNull();
-        expect(extractSandboxPreviewUrl('sandbox_preview', { stdout: 'ok' })).toBeNull();
-        expect(extractSandboxPreviewUrl('sandbox_preview', 'not a url')).toBeNull();
-        expect(extractSandboxPreviewUrl('sandbox_preview', { url: 42 })).toBeNull();
+        expect(extractSandboxPreview('sandbox_preview', undefined)).toBeNull();
+        expect(extractSandboxPreview('sandbox_preview', { stdout: 'ok' })).toBeNull();
+        expect(extractSandboxPreview('sandbox_preview', 'not a url')).toBeNull();
+        expect(extractSandboxPreview('sandbox_preview', { url: 42 })).toBeNull();
     });
 });
 
