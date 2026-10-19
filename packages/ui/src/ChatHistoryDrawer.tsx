@@ -1,8 +1,9 @@
 'use client';
 
-import LoadFailedIcon from '@dimensiondev/assets/bet-load-failed.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -126,7 +127,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                             <div className="flex flex-1 flex-col overflow-y-auto">
                                 {sessions === undefined && error ? (
                                     <div className="flex flex-1 flex-col items-center justify-center gap-4">
-                                        <LoadFailedIcon width={160} height={128} className="text-third" />
+                                        <AlertCircleIcon width={40} height={40} className="text-third" />
                                         <p className="text-third text-sm font-semibold">
                                             <Trans>Failed to load history.</Trans>
                                         </p>
@@ -146,7 +147,10 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                     </div>
                                 ) : sessions.length === 0 ? (
                                     <div className="flex flex-1 items-center justify-center">
-                                        <NoResultsFallback message={t`There is no data available for display.`} />
+                                        <NoResultsFallback
+                                            icon={<ClockIcon width={40} height={40} className="text-third" />}
+                                            message={t`There is no data available for display.`}
+                                        />
                                     </div>
                                 ) : (
                                     <ul className="flex flex-col p-2">
