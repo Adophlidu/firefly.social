@@ -6409,6 +6409,9 @@ msgstr "Token visible de nuevo."
 msgid "Password updated successfully."
 msgstr "Contraseña actualizada correctamente."
 
+msgid "Joining the waitlist..."
+msgstr "Uniéndote a la lista de espera..."
+
 msgid "Profile"
 msgstr "Perfil"
 

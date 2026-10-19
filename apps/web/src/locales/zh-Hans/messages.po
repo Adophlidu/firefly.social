@@ -6372,6 +6372,9 @@ msgstr "已取消隐藏代币。"
 msgid "Password updated successfully."
 msgstr "密码修改成功。"
 
+msgid "Joining the waitlist..."
+msgstr "正在加入候补名单..."
+
 msgid "Profile"
 msgstr "个人资料"
 

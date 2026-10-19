@@ -6372,6 +6372,9 @@ msgstr "토큰 숨김이 해제되었습니다."
 msgid "Password updated successfully."
 msgstr "비밀번호가 업데이트되었습니다."
 
+msgid "Joining the waitlist..."
+msgstr "대기자 명단에 등록 중..."
+
 msgid "Profile"
 msgstr "프로필"
 

@@ -6408,6 +6408,9 @@ msgstr "Token unhidden."
 msgid "Password updated successfully."
 msgstr "Password updated successfully."
 
+msgid "Joining the waitlist..."
+msgstr "Joining the waitlist..."
+
 msgid "Profile"
 msgstr "Profile"
 

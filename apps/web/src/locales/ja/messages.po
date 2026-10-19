@@ -6372,6 +6372,9 @@ msgstr "トークンの非表示を解除しました。"
 msgid "Password updated successfully."
 msgstr "パスワードが正常に更新されました。"
 
+msgid "Joining the waitlist..."
+msgstr "ウェイトリストに登録中..."
+
 msgid "Profile"
 msgstr "プロフィール"
 

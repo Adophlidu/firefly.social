@@ -141,21 +141,33 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                 <button
                     type="button"
                     disabled={joining}
-                    className="flex items-center gap-1 text-xs font-medium leading-4 text-main disabled:opacity-50"
+                    className="flex items-center gap-1 text-xs font-medium leading-4 text-main"
                     onClick={() => void join()}
                 >
-                    <QuestionCircleIcon
-                        variant="filled"
-                        width={14}
-                        height={14}
-                        className="shrink-0 text-[#868f97]"
-                        aria-hidden
-                    />
-                    <span>
-                        <Trans>
-                            Don&apos;t have an invite code? <span className="text-[#9333ea]">Join the waitlist</span>
-                        </Trans>
-                    </span>
+                    {joining ? (
+                        <>
+                            <LoadingIcon size={14} className="text-[#9333ea]" />
+                            <span className="text-[#9333ea]">
+                                <Trans>Joining the waitlist...</Trans>
+                            </span>
+                        </>
+                    ) : (
+                        <>
+                            <QuestionCircleIcon
+                                variant="filled"
+                                width={14}
+                                height={14}
+                                className="shrink-0 text-[#868f97]"
+                                aria-hidden
+                            />
+                            <span>
+                                <Trans>
+                                    Don&apos;t have an invite code?{' '}
+                                    <span className="text-[#9333ea]">Join the waitlist</span>
+                                </Trans>
+                            </span>
+                        </>
+                    )}
                 </button>
                 <p className="text-[11px] font-medium leading-[16.5px] text-second">
                     <Trans>Each invite code can only be redeemed once.</Trans>
