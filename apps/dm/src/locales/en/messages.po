@@ -61,6 +61,9 @@ msgstr "Muted"
 msgid "Made {count} wallet lookups"
 msgstr "Made {count} wallet lookups"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+
 msgid "Thinking…"
 msgstr "Thinking…"
 

@@ -67,6 +67,9 @@ msgstr "ウォレット照会を {count} 件実行しました"
 msgid "Yesterday's Uniswap volume and the chains it came from."
 msgstr "昨日の Uniswap の取引高とチェーン別の内訳。"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "サンドボックスから <0>{sandboxHost}</0> へのアクセスを許可しますか？"
+
 msgid "Thinking…"
 msgstr "考え中…"
 

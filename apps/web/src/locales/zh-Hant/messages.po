@@ -283,6 +283,9 @@ msgstr "顯示少於 1 美元的資產"
 msgid "Connecting wallets"
 msgstr "連接中錢包"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "允許沙箱存取 <0>{sandboxHost}</0> 嗎？"
+
 msgid "Thinking…"
 msgstr "思考中…"
 

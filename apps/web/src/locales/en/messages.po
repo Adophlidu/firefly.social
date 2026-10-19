@@ -285,6 +285,9 @@ msgstr "Show assets < 1 USD"
 msgid "Connecting wallets"
 msgstr "Connecting wallets"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+
 msgid "Thinking…"
 msgstr "Thinking…"
 

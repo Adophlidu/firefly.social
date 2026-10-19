@@ -16,6 +16,7 @@ import { fileDiffStatFromLines, parseFileWrite } from '#/parseFileWrite.js';
 import { areTodosFinished, parseTodoResult } from '#/parseTodoResult.js';
 import { QuestionOptionList } from '#/QuestionOptionList.js';
 import { inputRequestId, isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/resolveInputAnswer.js';
+import { customApprovalPrompt, describeSandboxDomainApproval } from '#/sandboxDomainApproval.js';
 import { TodoToolResult } from '#/TodoToolResult.js';
 import css from '#/ToolCallCard.module.css';
 import { ToolErrorResult } from '#/ToolErrorResult.js';
@@ -161,9 +162,10 @@ function ChosenAnswer({ answer, layout }: { answer: string; layout: 'summary' | 
  * cards (`ask_question` / `kind: 'question'`) show `inputRequest.prompt`
  * as the question body. Wallet-approval cards read `inputRequest.action`
  * (falling back to the tool part when eve's projection dropped it) and
- * render the signature / typed data / transaction payload. Other
- * tool-approval cards skip the generic "Approve tool call: X" string and
- * only show the option buttons. Question cards render a radio list instead
+ * render the signature / typed data / transaction payload.
+ * `sandbox_allow_domain` cards name the host and the agent's reason. Other
+ * tool-approval cards show a backend-written prompt but skip eve's generic
+ * "Approve tool call: X" string. Question cards render a radio list instead
  * of chips; arrow keys move the highlight even while the composer is
  * focused. Once the user has replied, the card collapses to a one-line
  * summary of the answer; expand it to read the question and the choice.
@@ -203,6 +205,9 @@ export const ToolCallCard = memo(function ToolCallCard({
         const pending = part.state === 'approval-requested' && interactive && !inputAnswer;
         const questionPrompt = isQuestion ? resolveInputPrompt(part) : undefined;
         const options = inputRequest?.options ?? [];
+        const sandboxDomain = isQuestion || walletApproval ? null : describeSandboxDomainApproval(part);
+        const sandboxHost = sandboxDomain?.host;
+        const approvalPrompt = isQuestion || walletApproval || sandboxDomain ? null : customApprovalPrompt(part);
         const walletSettledDetail =
             inputAnswer ?? (part.state === 'output-denied' ? part.approval?.reason?.trim() || t`Denied` : undefined);
         const walletDenied = part.state === 'output-denied' || inputAnswer === 'Deny';
@@ -275,6 +280,20 @@ export const ToolCallCard = memo(function ToolCallCard({
                 </div>
                 {questionPrompt ? (
                     <p className="text-main whitespace-pre-wrap text-sm leading-5">{questionPrompt}</p>
+                ) : null}
+                {sandboxDomain ? (
+                    <div className="flex flex-col gap-1">
+                        <p className="text-main text-sm leading-5">
+                            <Trans>
+                                Allow the sandbox to reach <span className="break-all font-bold">{sandboxHost}</span>?
+                            </Trans>
+                        </p>
+                        {sandboxDomain.reason ? (
+                            <p className="text-second whitespace-pre-wrap text-xs leading-5">{sandboxDomain.reason}</p>
+                        ) : null}
+                    </div>
+                ) : approvalPrompt ? (
+                    <p className="text-main whitespace-pre-wrap text-sm leading-5">{approvalPrompt}</p>
                 ) : null}
                 {walletApproval ? (
                     <WalletToolResult

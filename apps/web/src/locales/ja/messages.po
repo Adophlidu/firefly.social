@@ -283,6 +283,9 @@ msgstr "1 USD 未満の資産を表示"
 msgid "Connecting wallets"
 msgstr "ウォレット接続中"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "サンドボックスから <0>{sandboxHost}</0> へのアクセスを許可しますか？"
+
 msgid "Thinking…"
 msgstr "考え中…"
 

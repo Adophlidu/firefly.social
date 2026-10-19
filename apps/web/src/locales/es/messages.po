@@ -286,6 +286,9 @@ msgstr "Mostrar activos < 1 USD"
 msgid "Connecting wallets"
 msgstr "Conectando billeteras"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "¿Permitir que el sandbox acceda a <0>{sandboxHost}</0>?"
+
 msgid "Thinking…"
 msgstr "Pensando…"
 

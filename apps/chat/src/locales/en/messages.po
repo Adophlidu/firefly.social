@@ -67,6 +67,9 @@ msgstr "Made {count} wallet lookups"
 msgid "Yesterday's Uniswap volume and the chains it came from."
 msgstr "Yesterday's Uniswap volume and the chains it came from."
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+
 msgid "Thinking…"
 msgstr "Thinking…"
 

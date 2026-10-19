@@ -67,6 +67,9 @@ msgstr "已查询 {count} 个钱包"
 msgid "Yesterday's Uniswap volume and the chains it came from."
 msgstr "Uniswap 昨天的交易量及其来自哪些链。"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "允许沙箱访问 <0>{sandboxHost}</0> 吗？"
+
 msgid "Thinking…"
 msgstr "思考中…"
 

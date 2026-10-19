@@ -61,6 +61,9 @@ msgstr "숨겨짐"
 msgid "Made {count} wallet lookups"
 msgstr "지갑 조회 {count}회를 완료함"
 
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "샌드박스가 <0>{sandboxHost}</0>에 접속하도록 허용할까요?"
+
 msgid "Thinking…"
 msgstr "생각 중…"
 
