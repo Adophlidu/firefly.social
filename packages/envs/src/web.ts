@@ -17,6 +17,9 @@ const InternalEnvSchema = z.object({
     SESSION_CIPHER_KEY: z.string(),
     SESSION_CIPHER_IV: z.string(),
 
+    /** Base64 PKCS#8 P-256 key that opens recovery phrases sealed by the browser. */
+    RECOVERY_PHRASE_PRIVATE_KEY: z.string(),
+
     FARCASTER_SIGNER_FID: z.string(),
     FARCASTER_SIGNER_MNEMONIC: z.string(),
 
@@ -111,6 +114,9 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_PASSCODE_PUBLIC_KEY: z.string().default('invalid_passcode_public_key'),
     NEXT_PUBLIC_PASSCODE_PUBLIC_KEY_STAGING: z.string().default('invalid_passcode_public_key_staging'),
     NEXT_PUBLIC_PASSCODE_IV: z.string().default('invalid_passcode_iv'),
+
+    // recovery phrase
+    NEXT_PUBLIC_RECOVERY_PHRASE_PUBLIC_KEY: z.string().default('invalid_recovery_phrase_public_key'),
 });
 
 export const envs = {
@@ -192,6 +198,9 @@ export const envs = {
         NEXT_PUBLIC_PASSCODE_PUBLIC_KEY: process.env.NEXT_PUBLIC_PASSCODE_PUBLIC_KEY,
         NEXT_PUBLIC_PASSCODE_PUBLIC_KEY_STAGING: process.env.NEXT_PUBLIC_PASSCODE_PUBLIC_KEY_STAGING,
         NEXT_PUBLIC_PASSCODE_IV: process.env.NEXT_PUBLIC_PASSCODE_IV,
+
+        // recovery phrase
+        NEXT_PUBLIC_RECOVERY_PHRASE_PUBLIC_KEY: process.env.NEXT_PUBLIC_RECOVERY_PHRASE_PUBLIC_KEY,
     }),
 };
 

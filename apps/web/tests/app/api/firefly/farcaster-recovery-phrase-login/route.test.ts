@@ -8,6 +8,13 @@ const { fetchJson, flags } = vi.hoisted(() => ({
 
 vi.mock('#/helpers/fetchJson.js', () => ({ fetchJson }));
 vi.mock('#/constants/featureFlags.js', () => ({ FEATURE_FLAGS: flags }));
+// the real cipher is covered by tests/helpers/recoveryPhraseCipher.test.ts
+vi.mock('#/helpers/recoveryPhraseCipher.js', () => ({
+    openRecoveryPhrase: async ({ ciphertext }: { ciphertext: string }) => {
+        if (ciphertext === 'tampered') throw new Error('OperationError');
+        return ciphertext;
+    },
+}));
 vi.mock('#/services/crypto.js', () => ({
     encryptAes256: (plaintext: string) => `encrypted(${plaintext})`,
     decryptAes256: (cipherText: string) => cipherText,
@@ -35,7 +42,7 @@ const LOGIN_DATA = {
 function createRequest(mnemonic: string, authorization?: string) {
     return new NextRequest('https://firefly.social/api/firefly/farcaster-recovery-phrase-login', {
         method: 'POST',
-        body: JSON.stringify({ mnemonic }),
+        body: JSON.stringify({ epk: 'epk', iv: 'iv', ciphertext: mnemonic }),
         headers: authorization ? { Authorization: authorization } : undefined,
     });
 }
@@ -54,6 +61,25 @@ describe('farcaster-recovery-phrase-login route', () => {
         const response = await POST(createRequest(MNEMONIC));
 
         expect(response.status).toBe(404);
+        expect(fetchJson).not.toHaveBeenCalled();
+    });
+
+    test('rejects a phrase that cannot be opened', async () => {
+        const response = await POST(createRequest('tampered'));
+
+        expect(response.status).toBe(400);
+        expect(fetchJson).not.toHaveBeenCalled();
+    });
+
+    test('rejects a plaintext phrase', async () => {
+        const response = await POST(
+            new NextRequest('https://firefly.social/api/firefly/farcaster-recovery-phrase-login', {
+                method: 'POST',
+                body: JSON.stringify({ mnemonic: MNEMONIC }),
+            }),
+        );
+
+        expect(response.ok).toBe(false);
         expect(fetchJson).not.toHaveBeenCalled();
     });
 

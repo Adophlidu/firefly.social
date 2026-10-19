@@ -13,6 +13,7 @@ import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
+import { openRecoveryPhrase } from '#/helpers/recoveryPhraseCipher.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { FAKE_SIGNER_REQUEST_TOKEN, FarcasterSession } from '#/providers/farcaster/Session.js';
 import { FireflySession } from '#/providers/firefly/Session.js';
@@ -27,12 +28,17 @@ const HeadersSchema = z.object({
     authorization: z.string().optional(),
 });
 
+// the browser seals the phrase with NEXT_PUBLIC_RECOVERY_PHRASE_PUBLIC_KEY
 const BodySchema = z.object({
-    mnemonic: z
-        .string()
-        .transform((value) => value.trim().toLowerCase().split(/\s+/).join(' '))
-        .refine((value) => MNEMONIC_WORD_COUNTS.includes(value.split(' ').length), 'Invalid recovery phrase.'),
+    epk: z.string(),
+    iv: z.string(),
+    ciphertext: z.string(),
 });
+
+const MnemonicSchema = z
+    .string()
+    .transform((value) => value.trim().toLowerCase().split(/\s+/).join(' '))
+    .refine((value) => MNEMONIC_WORD_COUNTS.includes(value.split(' ').length), 'Invalid recovery phrase.');
 
 type LoginData = NonNullable<LoginResponse['data']> & {
     signerPublickey?: string;
@@ -43,7 +49,10 @@ export const POST = compose(withRequestErrorHandler(), async (request: NextReque
     if (!FEATURE_FLAGS.farcasterRecoveryPhrase) return createErrorResponseJson('Not found.', { status: 404 });
 
     const { authorization } = getHeadersWithZodSchema(request, HeadersSchema);
-    const { mnemonic } = await getJsonBodyWithZodSchema(request, BodySchema);
+    const sealed = await getJsonBodyWithZodSchema(request, BodySchema);
+    const opened = await openRecoveryPhrase(sealed, envs.internal.RECOVERY_PHRASE_PRIVATE_KEY).catch(() => null);
+    if (opened === null) return createErrorResponseJson('Invalid recovery phrase.', { status: 400 });
+    const mnemonic = MnemonicSchema.parse(opened);
 
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/farcaster_account/login/fid');
     const response = await fetchJson<FarcasterRecoveryPhraseLoginResponse>(

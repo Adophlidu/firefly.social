@@ -18,6 +18,7 @@
         "NEXTAUTH_SECRET",
         "NPM_RC",
         "ORB_API_KEY",
+        "RECOVERY_PHRASE_PRIVATE_KEY",
         "SESSION_CIPHER_IV",
         "SESSION_CIPHER_KEY",
         "TWITTER_CLIENT_ID",

@@ -1,8 +1,10 @@
 import { Source } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
 import { ForbiddenError } from '@dimensiondev/utils/error';
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 
 import { FireflyAccountAbsentError, FireflyAlreadyBoundError } from '#/constants/error.js';
+import { sealRecoveryPhrase } from '#/helpers/recoveryPhraseCipher.js';
 import { SessionFactory } from '#/providers/base/SessionFactory.js';
 import type { FarcasterSession } from '#/providers/farcaster/Session.js';
 import { getFarcasterProfileById } from '#/providers/firefly/farcaster-hub-v3/getFarcasterProfileById.js';
@@ -22,7 +24,9 @@ async function loginByRecoveryPhrase(mnemonic: string, signal?: AbortSignal) {
         '/api/firefly/farcaster-recovery-phrase-login',
         {
             method: 'POST',
-            body: JSON.stringify({ mnemonic }),
+            body: JSON.stringify(
+                await sealRecoveryPhrase(mnemonic, envs.external.NEXT_PUBLIC_RECOVERY_PHRASE_PUBLIC_KEY),
+            ),
             signal,
         },
         { noStrictOK: true },
