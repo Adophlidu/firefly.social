@@ -1,4 +1,4 @@
-import { AttachmentType, FileMimeType, FireflyPlatform, PostType, Source } from '@dimensiondev/enums';
+import { AttachmentType, FileMimeType, FireflyPlatform, MediaSource, PostType, Source } from '@dimensiondev/enums';
 import { compressImage } from '@dimensiondev/utils/compressImage';
 import { getVideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
@@ -25,6 +25,12 @@ import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore
 import type { MediaObject, PostFunctionParams } from '#/types/compose.js';
 
 type PostMediaObject = NonNullable<Post['mediaObjects']>[number];
+
+const GIF_PICKER_SOURCES = [MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor];
+
+function isPickedGif(media: MediaObject) {
+    return GIF_PICKER_SOURCES.some((source) => !!media.urls?.[source]);
+}
 
 export async function postToBsky({
     type,
@@ -83,7 +89,8 @@ export async function postToBsky({
                         blobRef: media.blobRef,
                         url: resolveImageUrl(Source.Bsky, media),
                         mimeType: media.mimeType || media.file.type,
-                        title: media.file.name,
+                        // Bluesky publishes `title` as alt text; only picker GIFs carry a real title.
+                        title: isPickedGif(media) ? media.file.name : undefined,
                         type: AttachmentType.Image,
                         width: media.width,
                         height: media.height,
