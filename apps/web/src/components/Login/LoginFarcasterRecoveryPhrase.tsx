@@ -34,7 +34,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
             onSubmit={handleSubmit}
             autoComplete="off"
         >
-            <p className="text-xs leading-4 text-second">
+            <p className="text-left text-xs leading-4 text-second">
                 <Trans>Enter the recovery phrase of your Farcaster account, with words separated by spaces.</Trans>
             </p>
             <textarea
@@ -49,7 +49,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 spellCheck={false}
                 disabled={loading}
             />
-            <p className="text-xs leading-4 text-danger">
+            <p className="text-left text-xs leading-4 text-danger">
                 <AlertCircleIcon width={16} height={16} className="mr-1 inline-block align-[-4px]" />
                 <Trans>
                     Anyone with your recovery phrase can take over your Farcaster account. Only enter it on
