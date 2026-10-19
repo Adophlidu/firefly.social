@@ -53,21 +53,15 @@ export const DraftList = memo(function DraftList() {
 
     if (!mergedDrafts.length) {
         return (
-            <div className="flex min-h-[478px] flex-col justify-center">
-                <NoResultsFallback
-                    className="h-full"
-                    message={
-                        <p className="mt-10">
-                            <Trans>There is no data available for display.</Trans>
-                        </p>
-                    }
-                />
-            </div>
+            <NoResultsFallback
+                className="min-h-0 grow justify-center md:h-[478px] md:grow-0"
+                message={<Trans>There is no data available for display.</Trans>}
+            />
         );
     }
 
     return (
-        <div className="no-scrollbar h-[478px] overflow-auto px-6">
+        <div className="no-scrollbar flex min-h-0 grow flex-col overflow-auto px-4 md:h-[478px] md:grow-0">
             <VirtualList
                 data={mergedDrafts}
                 endReached={onEndReached}

@@ -25,7 +25,7 @@ export const DraftPage = memo(function DraftPage() {
 
     return (
         <div className="flex min-h-0 grow flex-col">
-            <div className="scrollable-tab flex shrink-0 gap-3 border-b border-line px-4">
+            <div className="flex shrink-0 border-b border-line px-4">
                 {[
                     {
                         type: DraftPageTab.Draft,
@@ -36,28 +36,27 @@ export const DraftPage = memo(function DraftPage() {
                         title: <Trans>Scheduled</Trans>,
                     },
                 ].map(({ type, title }) => (
-                    <div key={type} className="flex flex-1 flex-col">
-                        <ClickableButton
-                            className={cn(
-                                'flex h-[46px] items-center justify-center whitespace-nowrap px-[14px] font-extrabold transition-all',
-                                currentTab === type ? 'text-main' : 'text-third hover:text-main',
-                            )}
-                            onClick={() => {
-                                setCurrentTab(type);
-                                if (type === DraftPageTab.Scheduled) {
-                                    captureScheduleTabClickEvent();
-                                }
-                            }}
-                        >
+                    <ClickableButton
+                        key={type}
+                        className={cn(
+                            'flex h-12 flex-1 items-center justify-center whitespace-nowrap font-bold transition-colors',
+                            currentTab === type ? 'text-main' : 'text-third hover:text-main',
+                        )}
+                        onClick={() => {
+                            setCurrentTab(type);
+                            if (type === DraftPageTab.Scheduled) {
+                                captureScheduleTabClickEvent();
+                            }
+                        }}
+                    >
+                        {/* Indicator hugs the label instead of spanning half the modal */}
+                        <span className="relative flex h-full items-center">
                             {title}
-                        </ClickableButton>
-                        <span
-                            className={cn(
-                                'h-1 w-full rounded-full bg-fireflyBrand transition-all',
-                                currentTab !== type ? 'hidden' : '',
-                            )}
-                        />
-                    </div>
+                            {currentTab === type ? (
+                                <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-fireflyBrand" />
+                            ) : null}
+                        </span>
+                    </ClickableButton>
                 ))}
             </div>
             <Suspense fallback={<Loading minHeight={478} />}>

@@ -415,11 +415,6 @@ body {
     min-width: 28px;
 }
 
-.schedule-task-list [data-test-id='virtuoso-item-list'] {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-}
-
 .mini-video > div > div > div > div:last-of-type > div:first-of-type > span[aria-label] {
     display: none;
 }

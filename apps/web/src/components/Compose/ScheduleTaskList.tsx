@@ -131,12 +131,12 @@ const ScheduleTaskItem = memo(function ScheduleTaskItem({ task }: { task: Schedu
     ]);
 
     return (
-        <div className="border-b border-line p-3">
-            <div className="flex items-center justify-between">
+        <div className="border-b border-line py-3">
+            <div className="flex h-7 items-center justify-between">
                 <div
                     className={cn('text-[12px] font-bold', {
                         'text-danger': isFailed,
-                        'text-main': !isFailed,
+                        'text-secondary': !isFailed,
                     })}
                 >
                     {isFailed ? <Trans>FAILED POST</Trans> : <Trans>POST</Trans>}
@@ -226,20 +226,16 @@ export function ScheduleTaskList() {
     if (!data?.length) {
         return (
             <NoResultsFallback
-                className="h-[478px] justify-center"
-                message={
-                    <p className="mt-10">
-                        <Trans>There is no data available for display.</Trans>
-                    </p>
-                }
+                className="min-h-0 grow justify-center md:h-[478px] md:grow-0"
+                message={<Trans>There is no data available for display.</Trans>}
             />
         );
     }
 
     return (
-        <div className="no-scrollbar box-border flex min-h-[478px] grow flex-col gap-1 overflow-auto p-3">
+        <div className="no-scrollbar box-border flex min-h-0 grow flex-col overflow-auto px-4 md:h-[478px] md:grow-0">
             {preferences.SHOW_SCHEDULE_POST_TIP ? (
-                <div className="flex items-center gap-1.5 rounded-[4px] bg-bg p-3">
+                <div className="mt-3 flex items-center gap-1.5 rounded-lg bg-bg p-3">
                     <InfoCircleIcon variant="filled" width={20} height={20} className="shrink-0 text-main" />
                     <div className="min-w-0 flex-1 text-left text-xs leading-4 text-main">
                         <Trans>
