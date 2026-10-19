@@ -493,6 +493,9 @@ msgstr "该金额超过可用保证金。"
 msgid "Change Recovery Email"
 msgstr "更改恢复邮箱"
 
+msgid "Approving…"
+msgstr "正在授权…"
+
 msgid "Select Account"
 msgstr "选择账户"
 
@@ -1008,9 +1011,6 @@ msgstr "网络错误，请重试。"
 msgid "Better luck on the next prediction."
 msgstr "祝您下一次预测好运。"
 
-msgid "Enabling…"
-msgstr "正在开启…"
-
 msgid "No tokens found"
 msgstr "未找到代币"
 
@@ -1188,6 +1188,9 @@ msgstr "添加"
 
 msgid "Expired"
 msgstr "已过期"
+
+msgid "Approve and start trading"
+msgstr "授权并开始交易"
 
 msgid "Choose a network"
 msgstr "选择网络"
@@ -1595,9 +1598,6 @@ msgstr "移除"
 msgid "Price Impact"
 msgstr "价格影响"
 
-msgid "Enable trading"
-msgstr "开启交易"
-
 msgid "No history yet"
 msgstr "暂无记录"
 
@@ -1731,6 +1731,9 @@ msgstr "兑换"
 
 msgid "Connect wallet"
 msgstr "连接钱包"
+
+msgid "Approve service fee"
+msgstr "授权服务费"
 
 msgid "Keep it safe and do not share"
 msgstr "请妥善保管，切勿泄露"

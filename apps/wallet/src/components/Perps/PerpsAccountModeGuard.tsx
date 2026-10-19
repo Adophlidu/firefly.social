@@ -261,7 +261,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         const hasApproveError = builderFeeMutation.isError;
         return (
             <AccountModeNotice
-                title={<Trans>Enable trading</Trans>}
+                title={<Trans>Approve service fee</Trans>}
                 description={
                     <Trans>
                         Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start
@@ -271,11 +271,11 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
                 error={hasApproveError ? <Trans>Unable to enable trading. Please try again.</Trans> : undefined}
                 actionLabel={
                     builderFeeMutation.isPending ? (
-                        <Trans>Enabling…</Trans>
+                        <Trans>Approving…</Trans>
                     ) : hasApproveError ? (
                         <Trans>Try again</Trans>
                     ) : (
-                        <Trans>Enable trading</Trans>
+                        <Trans>Approve and start trading</Trans>
                     )
                 }
                 actionDisabled={builderFeeMutation.isPending}

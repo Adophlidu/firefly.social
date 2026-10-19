@@ -493,6 +493,9 @@ msgstr "La cantidad supera el margen disponible."
 msgid "Change Recovery Email"
 msgstr "Cambiar correo de recuperación"
 
+msgid "Approving…"
+msgstr "Aprobando…"
+
 msgid "Select Account"
 msgstr "Selecciona la cuenta"
 
@@ -1009,9 +1012,6 @@ msgstr "Error de red. Inténtelo nuevamente."
 msgid "Better luck on the next prediction."
 msgstr "Mejor suerte en la próxima predicción."
 
-msgid "Enabling…"
-msgstr "Activando…"
-
 msgid "No tokens found"
 msgstr "No se encontraron tokens"
 
@@ -1189,6 +1189,9 @@ msgstr "Agregar"
 
 msgid "Expired"
 msgstr "Caducado"
+
+msgid "Approve and start trading"
+msgstr "Aprobar y empezar a operar"
 
 msgid "Choose a network"
 msgstr "Elegir una red"
@@ -1596,9 +1599,6 @@ msgstr "Quitar"
 msgid "Price Impact"
 msgstr "Impacto en el precio"
 
-msgid "Enable trading"
-msgstr "Activar trading"
-
 msgid "No history yet"
 msgstr "Aún no hay historial"
 
@@ -1732,6 +1732,9 @@ msgstr "Intercambiar"
 
 msgid "Connect wallet"
 msgstr "Conectar billetera"
+
+msgid "Approve service fee"
+msgstr "Aprobar comisión de servicio"
 
 msgid "Keep it safe and do not share"
 msgstr "Guárdelo en un lugar seguro y no lo comparta"

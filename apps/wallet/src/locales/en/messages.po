@@ -493,6 +493,9 @@ msgstr "The amount exceeds the available margin."
 msgid "Change Recovery Email"
 msgstr "Change Recovery Email"
 
+msgid "Approving…"
+msgstr "Approving…"
+
 msgid "Select Account"
 msgstr "Select Account"
 
@@ -1009,9 +1012,6 @@ msgstr "Network error. Please try again."
 msgid "Better luck on the next prediction."
 msgstr "Better luck on the next prediction."
 
-msgid "Enabling…"
-msgstr "Enabling…"
-
 msgid "No tokens found"
 msgstr "No tokens found"
 
@@ -1189,6 +1189,9 @@ msgstr "Add"
 
 msgid "Expired"
 msgstr "Expired"
+
+msgid "Approve and start trading"
+msgstr "Approve and start trading"
 
 msgid "Choose a network"
 msgstr "Choose a network"
@@ -1596,9 +1599,6 @@ msgstr "Remove"
 msgid "Price Impact"
 msgstr "Price Impact"
 
-msgid "Enable trading"
-msgstr "Enable trading"
-
 msgid "No history yet"
 msgstr "No history yet"
 
@@ -1732,6 +1732,9 @@ msgstr "Swap"
 
 msgid "Connect wallet"
 msgstr "Connect wallet"
+
+msgid "Approve service fee"
+msgstr "Approve service fee"
 
 msgid "Keep it safe and do not share"
 msgstr "Keep it safe and do not share"

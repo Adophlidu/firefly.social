@@ -493,6 +493,9 @@ msgstr "金額が利用可能な証拠金を超えています。"
 msgid "Change Recovery Email"
 msgstr "リカバリーメールを変更"
 
+msgid "Approving…"
+msgstr "承認中…"
+
 msgid "Select Account"
 msgstr "アカウントを選択"
 
@@ -1008,9 +1011,6 @@ msgstr "ネットワークエラーです。再試行してください。"
 msgid "Better luck on the next prediction."
 msgstr "次の予測ではよい結果を。"
 
-msgid "Enabling…"
-msgstr "有効化中…"
-
 msgid "No tokens found"
 msgstr "トークンが見つかりません"
 
@@ -1188,6 +1188,9 @@ msgstr "追加"
 
 msgid "Expired"
 msgstr "期限切れ"
+
+msgid "Approve and start trading"
+msgstr "承認して取引を開始"
 
 msgid "Choose a network"
 msgstr "ネットワークを選択"
@@ -1595,9 +1598,6 @@ msgstr "削除"
 msgid "Price Impact"
 msgstr "価格インパクト"
 
-msgid "Enable trading"
-msgstr "取引を有効にする"
-
 msgid "No history yet"
 msgstr "履歴はまだありません"
 
@@ -1731,6 +1731,9 @@ msgstr "スワップ"
 
 msgid "Connect wallet"
 msgstr "ウォレット接続"
+
+msgid "Approve service fee"
+msgstr "サービス手数料を承認"
 
 msgid "Keep it safe and do not share"
 msgstr "安全に保管し、共有しないでください"
