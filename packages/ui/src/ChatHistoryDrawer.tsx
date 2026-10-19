@@ -1,10 +1,10 @@
 'use client';
 
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -111,17 +111,19 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                 <Dialog.Title className="text-main text-lg font-bold">
                                     <Trans>History</Trans>
                                 </Dialog.Title>
-                                <button
-                                    type="button"
-                                    className="bg-lightBg text-main ml-auto flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-bold"
-                                    onClick={() => {
-                                        onClose();
-                                        onNewChat();
-                                    }}
-                                >
-                                    <AddIcon width={16} height={16} />
-                                    <Trans>New chat</Trans>
-                                </button>
+                                <Tooltip content={t`New chat`} placement="bottom">
+                                    <button
+                                        type="button"
+                                        className="ml-auto"
+                                        aria-label={t`New chat`}
+                                        onClick={() => {
+                                            onClose();
+                                            onNewChat();
+                                        }}
+                                    >
+                                        <EditSquareIcon width={20} height={20} className="text-main" />
+                                    </button>
+                                </Tooltip>
                             </div>
 
                             <div className="flex flex-1 flex-col overflow-y-auto">
