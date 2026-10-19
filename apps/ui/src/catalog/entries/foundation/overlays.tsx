@@ -18,6 +18,7 @@ import { InteractiveTippyDemo } from '#/components/catalog/foundation/overlays/I
 import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
+import { PerpsMarketHoverDemo } from '#/components/catalog/foundation/overlays/PerpsMarketHoverDemo.js';
 import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
 import { TokenSecurityHoverDemo } from '#/components/catalog/foundation/overlays/TokenSecurityHoverDemo.js';
@@ -247,6 +248,16 @@ import { TokenCard } from '@dimensiondev/ui/TokenCard';
 
 <EntityHoverCard maxWidth={304} content={<EnsList names={names} />}>
   <EnsIcon />
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'perps market',
+                    description: 'Hover a perps market icon to open its description.',
+                    render: <PerpsMarketHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+
+<EntityHoverCard maxWidth={360} content={<MarketDescription name={name} description={description} />}>
+  <MarketIcon />
 </EntityHoverCard>`,
                 },
             ],

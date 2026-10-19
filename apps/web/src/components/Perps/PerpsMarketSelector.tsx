@@ -20,7 +20,7 @@ import {
     resolvePerpsMarketIconBackground,
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
-import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -275,11 +275,8 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                 );
                 const marketIconWithDescription =
                     description && !isMobile ? (
-                        <InteractiveTippy
-                            className="tippy-card !max-w-[360px]"
-                            placement="bottom-start"
-                            delay={[250, 100]}
-                            duration={150}
+                        <EntityHoverCard
+                            maxWidth={360}
                             content={
                                 <div className="max-h-60 w-[360px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-xl border border-line bg-primaryBottom p-4 text-main shadow-popover dark:shadow-none">
                                     <h2 className="text-base font-bold leading-6">{selectedMarketDisplayName}</h2>
@@ -301,7 +298,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                             }
                         >
                             <span className="inline-flex shrink-0">{marketIcon}</span>
-                        </InteractiveTippy>
+                        </EntityHoverCard>
                     ) : (
                         marketIcon
                     );
