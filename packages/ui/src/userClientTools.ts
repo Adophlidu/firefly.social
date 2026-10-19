@@ -10,7 +10,7 @@ export type { ClientToolInvocation } from '#/fireflyUi.js';
 export const USER_CLIENT_TOOLS: ReadonlySet<string> = new Set([
     '@firefly/social-post',
     '@firefly/social-profile',
-    '@firefly/channel-card',
+    '@firefly/social-channel',
     '@firefly/token-card',
     '@firefly/prediction-event',
     '@firefly/prediction-trader',
@@ -122,7 +122,7 @@ export function clientToolLabel({ name, payload }: ClientToolInvocation): string
         return [who, text].filter(Boolean).join(': ') || 'Post';
     }
     if (name === '@firefly/social-profile') return stringField(payload, 'displayName') ?? 'Profile';
-    if (name === '@firefly/channel-card') return stringField(payload, 'name') ?? 'Channel';
+    if (name === '@firefly/social-channel') return stringField(payload, 'name') ?? 'Channel';
     return (
         stringField(payload, 'symbol') ??
         stringField(payload, 'coin') ??

@@ -150,7 +150,7 @@ describe('parseFireflyUiComment', () => {
         expect(parseFireflyUiComment(comment('@firefly/article-card', '{}'))).toBeNull();
     });
 
-    it('parses social-post / social-profile / channel-card payloads', () => {
+    it('parses social-post / social-profile / social-channel payloads', () => {
         const post = '{"source":"lens","id":"slug","author":{"displayName":"A","handle":"a"},"text":"hi"}';
         expect(parseFireflyUiComment(comment('@firefly/social-post', post))?.name).toBe('@firefly/social-post');
         expect(
@@ -159,9 +159,10 @@ describe('parseFireflyUiComment', () => {
             )?.name,
         ).toBe('@firefly/social-profile');
         expect(
-            parseFireflyUiComment(comment('@firefly/channel-card', '{"source":"farcaster","id":"base","name":"Base"}'))
-                ?.name,
-        ).toBe('@firefly/channel-card');
+            parseFireflyUiComment(
+                comment('@firefly/social-channel', '{"source":"farcaster","id":"base","name":"Base"}'),
+            )?.name,
+        ).toBe('@firefly/social-channel');
     });
 
     it('rejects social entity payloads with unknown keys or missing fields', () => {
@@ -169,7 +170,7 @@ describe('parseFireflyUiComment', () => {
             parseFireflyUiComment(comment('@firefly/social-post', '{"source":"lens","id":"a","author":{},"url":"x"}')),
         ).toBeNull();
         expect(parseFireflyUiComment(comment('@firefly/social-profile', '{"source":"lens","handle":"a"}'))).toBeNull();
-        expect(parseFireflyUiComment(comment('@firefly/channel-card', '{"source":"lens","name":"A"}'))).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/social-channel', '{"source":"lens","name":"A"}'))).toBeNull();
     });
 
     it('parses a wallet-card payload', () => {

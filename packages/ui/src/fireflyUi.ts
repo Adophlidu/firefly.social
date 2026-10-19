@@ -1,10 +1,10 @@
 import articleCard from '@dimensiondev/client-tools/schemas/article-card.json' with { type: 'json' };
-import channelCard from '@dimensiondev/client-tools/schemas/channel-card.json' with { type: 'json' };
 import perpsCard from '@dimensiondev/client-tools/schemas/perps-card.json' with { type: 'json' };
 import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json' with { type: 'json' };
 import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json' with { type: 'json' };
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json' with { type: 'json' };
 import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json' with { type: 'json' };
+import socialChannel from '@dimensiondev/client-tools/schemas/social-channel.json' with { type: 'json' };
 import socialPost from '@dimensiondev/client-tools/schemas/social-post.json' with { type: 'json' };
 import socialProfile from '@dimensiondev/client-tools/schemas/social-profile.json' with { type: 'json' };
 import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json' with { type: 'json' };
@@ -52,7 +52,7 @@ const CATALOG: ReadonlyMap<string, ClientToolSchema> = new Map([
     catalogEntry(transactionCard),
     catalogEntry(socialPost),
     catalogEntry(socialProfile),
-    catalogEntry(channelCard),
+    catalogEntry(socialChannel),
     catalogEntry(perpsCard),
 ]);
 

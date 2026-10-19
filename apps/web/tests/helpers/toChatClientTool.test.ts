@@ -113,7 +113,7 @@ describe('profileToChatClientTool', () => {
 });
 
 describe('channelToChatClientTool', () => {
-    it('builds a channel-card payload the chat accepts', () => {
+    it('builds a social-channel payload the chat accepts', () => {
         const tool = channelToChatClientTool(CHANNEL);
         expect(tool.payload).toEqual({
             source: 'farcaster',

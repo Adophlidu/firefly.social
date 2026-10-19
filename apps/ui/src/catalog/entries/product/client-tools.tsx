@@ -403,7 +403,7 @@ send(composeUserMessageText({ name: '@firefly/social-post', payload }, 'Summariz
             slug: 'social-profile',
             title: 'Social Profile',
             description:
-                'Live @dimensiondev/ui/SocialProfileCard and ChannelClientCard — @firefly/social-profile and @firefly/channel-card. Like social-post, the payloads carry the rendered fields; the link is derived from source + handle / id. The same cards ride in a user message when someone asks the agent about a profile or channel from Firefly.',
+                'Live @dimensiondev/ui/SocialProfileCard and ChannelClientCard — @firefly/social-profile and @firefly/social-channel. Like social-post, the payloads carry the rendered fields; the link is derived from source + handle / id. The same cards ride in a user message when someone asks the agent about a profile or channel from Firefly.',
             examples: [
                 {
                     label: 'html comment',

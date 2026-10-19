@@ -1,6 +1,6 @@
 /**
  * Parsers for the social entity client tools (`@firefly/social-post`,
- * `@firefly/social-profile`, `@firefly/channel-card`). Unlike the other entity
+ * `@firefly/social-profile`, `@firefly/social-channel`). Unlike the other entity
  * cards these can't self-hydrate — X / Farcaster / Lens / Bluesky need a
  * signed-in SDK — so the payload carries the rendered fields and the card is
  * pure presentation. Everything is re-validated here: payloads come from the

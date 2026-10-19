@@ -28,7 +28,7 @@ describe('serializeClientToolInvocation', () => {
     });
 
     it('escapes runs of dashes', () => {
-        const invocation = { name: '@firefly/channel-card', payload: { source: 'lens', id: 'a', name: '-----' } };
+        const invocation = { name: '@firefly/social-channel', payload: { source: 'lens', id: 'a', name: '-----' } };
         const comment = serializeClientToolInvocation(invocation);
         expect(comment.slice(4, -3)).not.toContain('--');
         expect(parseFireflyUiComment(comment)).toEqual(invocation);
@@ -69,7 +69,7 @@ describe('splitUserMessageText', () => {
     });
 
     it('keeps only the first card', () => {
-        const channel = { name: '@firefly/channel-card', payload: { source: 'lens', id: 'a', name: 'A' } };
+        const channel = { name: '@firefly/social-channel', payload: { source: 'lens', id: 'a', name: 'A' } };
         const text = `${serializeClientToolInvocation(POST)}\n${serializeClientToolInvocation(channel)}\nhi`;
         expect(splitUserMessageText(text)).toEqual({ invocation: POST, quote: null, text: 'hi' });
     });
@@ -141,7 +141,7 @@ describe('toUserClientToolInvocation', () => {
 describe('clientToolLabel', () => {
     it('labels social cards by their content', () => {
         expect(clientToolLabel(POST)).toBe('A: wait -- what? <!-- nope --> ```\n```');
-        expect(clientToolLabel({ name: '@firefly/channel-card', payload: { name: 'Base' } })).toBe('Base');
+        expect(clientToolLabel({ name: '@firefly/social-channel', payload: { name: 'Base' } })).toBe('Base');
         expect(clientToolLabel({ name: '@firefly/token-card', payload: { coingecko_id: 'ethereum' } })).toBe(
             'ethereum',
         );

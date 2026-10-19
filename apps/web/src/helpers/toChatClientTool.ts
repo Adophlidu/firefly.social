@@ -103,7 +103,7 @@ export function profileToChatClientTool(profile: Profile): ClientToolInvocation 
 
 export function channelToChatClientTool(channel: Channel): ClientToolInvocation {
     return {
-        name: '@firefly/channel-card',
+        name: '@firefly/social-channel',
         payload: compactPayload({
             source: SOURCE_IN_PAYLOAD[channel.source],
             id: channel.id,

@@ -38,7 +38,7 @@ describe('getUserTurns', () => {
 
     it('labels a turn by its text, or by its attached card when there is no text', () => {
         const card = {
-            name: '@firefly/channel-card',
+            name: '@firefly/social-channel',
             payload: { source: 'farcaster', id: 'base', name: 'Base' },
         };
         const turns = getUserTurns([

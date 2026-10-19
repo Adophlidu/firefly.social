@@ -36,7 +36,7 @@ export function indexSocialEntityCards(segments: readonly MarkdownSegment[]): So
         if (segment.name === '@firefly/social-profile') {
             const data = parseSocialProfilePayload(segment.payload);
             if (data) profiles.set(entityKey(data.source, data.handle), data);
-        } else if (segment.name === '@firefly/channel-card') {
+        } else if (segment.name === '@firefly/social-channel') {
             const data = parseChannelCardPayload(segment.payload);
             if (data) channels.set(entityKey(data.source, data.id), data);
         }

@@ -25,7 +25,7 @@ const PROFILE = comment(
 );
 
 const CHANNEL = comment(
-    '@firefly/channel-card',
+    '@firefly/social-channel',
     JSON.stringify({
         source: 'farcaster',
         id: 'base',

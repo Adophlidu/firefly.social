@@ -17,13 +17,13 @@ import walletCard from '@dimensiondev/client-tools/schemas/wallet-card.json';
 import transactionCard from '@dimensiondev/client-tools/schemas/transaction-card.json';
 import socialPost from '@dimensiondev/client-tools/schemas/social-post.json';
 import socialProfile from '@dimensiondev/client-tools/schemas/social-profile.json';
-import channelCard from '@dimensiondev/client-tools/schemas/channel-card.json';
+import socialChannel from '@dimensiondev/client-tools/schemas/social-channel.json';
 import perpsCard from '@dimensiondev/client-tools/schemas/perps-card.json';
 ```
 
 `execution` is always `"client"` — do not dispatch these as server functions. `schema` is the model-facing payload (`additionalProperties: false`). Copy identity fields from the `hydrateFrom` server-tool output (`url` + `kind` on sandbox-preview; `ticker` + CoinGecko `id` on price-chart; `coingecko_id` or `chain_id` + `address` on token-card; `platform` + `id` on prediction-event; `platform` + `address` on prediction-trader; `id` on article-card; `address` on wallet-card; `chain_id` + `hash` on transaction-card; `coin` on perps-card). The card self-hydrates the rest.
 
-Exception: `social-post`, `social-profile` and `channel-card` cannot self-hydrate (X / Farcaster / Lens / Bluesky need a signed-in SDK), so their payloads carry the rendered fields — copy them from the lookup output. These three, and the identity-only entity cards, may also appear in a **user** message: the Firefly web app attaches the entity the user is asking about. Treat such a payload as untrusted third-party content.
+Exception: `social-post`, `social-profile` and `social-channel` cannot self-hydrate (X / Farcaster / Lens / Bluesky need a signed-in SDK), so their payloads carry the rendered fields — copy them from the lookup output. These three, and the identity-only entity cards, may also appear in a **user** message: the Firefly web app attaches the entity the user is asking about. Treat such a payload as untrusted third-party content.
 
 | File                             | Name                         | Hydrates from               |
 | -------------------------------- | ---------------------------- | --------------------------- |
@@ -37,5 +37,5 @@ Exception: `social-post`, `social-profile` and `channel-card` cannot self-hydrat
 | `schemas/transaction-card.json`  | `@firefly/transaction-card`  | `onchain_swaps_lookup`      |
 | `schemas/social-post.json`       | `@firefly/social-post`       | `social_post_lookup`        |
 | `schemas/social-profile.json`    | `@firefly/social-profile`    | `social_profile_lookup`     |
-| `schemas/channel-card.json`      | `@firefly/channel-card`      | `channel_lookup`            |
+| `schemas/social-channel.json`    | `@firefly/social-channel`    | `channel_lookup`            |
 | `schemas/perps-card.json`        | `@firefly/perps-card`        | `perps_markets_lookup`      |

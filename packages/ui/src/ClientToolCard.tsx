@@ -128,7 +128,7 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
         return <SocialProfileCard data={data} compact={compact} />;
     }
 
-    if (name === '@firefly/channel-card') {
+    if (name === '@firefly/social-channel') {
         const data = parseChannelCardPayload(payload);
         if (!data) return null;
         return <ChannelClientCard data={data} compact={compact} />;
