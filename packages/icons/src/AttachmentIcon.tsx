@@ -4,7 +4,7 @@ import { createIcon } from '#/createIcon.js';
 export const AttachmentIcon = createIcon(
     'AttachmentIcon',
     <path
-        d="M16.95 12L11.646 17.303A3.5 3.5 0 0 1 6.697 12.354L13.768 5.282A2.25 2.25 0 0 1 16.95 8.464L10.586 14.828"
+        d="M18.01 11.646L11.293 18.364A4 4 0 0 1 5.636 12.707L14.121 4.222A2.5 2.5 0 0 1 17.657 7.757L9.879 15.536"
         stroke="currentColor"
         strokeWidth={1.75}
     />,

@@ -159,18 +159,18 @@ def _():
 @icon('link', 'actions', ['url', 'chain'])
 def _():
     return [
-        mark(rotate_path('M10.25 8.75L7.25 8.75A3.25 3.25 0 0 0 7.25 15.25L10.25 15.25', -45)),
-        mark(rotate_path('M13.75 8.75L16.75 8.75A3.25 3.25 0 0 1 16.75 15.25L13.75 15.25', -45)),
-        mark(rotate_path('M8.75 12L15.25 12', -45)),
+        mark(rotate_path('M9.5 8L6 8A4 4 0 0 0 6 16L9.5 16', -45)),
+        mark(rotate_path('M14.5 8L18 8A4 4 0 0 1 18 16L14.5 16', -45)),
+        mark(rotate_path('M8 12L16 12', -45)),
     ]
 
 
 @icon('unlink', 'actions', ['disconnect'])
 def _():
     return [
-        mark(rotate_path('M9.25 8.75L6.25 8.75A3.25 3.25 0 0 0 6.25 15.25L9.25 15.25', -45)),
-        mark(rotate_path('M14.75 8.75L17.75 8.75A3.25 3.25 0 0 1 17.75 15.25L14.75 15.25', -45)),
-        mark(rotate_path('M12 7.5L12 9.25M12 14.75L12 16.5', -45)),
+        mark(rotate_path('M8.75 8L5.25 8A4 4 0 0 0 5.25 16L8.75 16', -45)),
+        mark(rotate_path('M15.25 8L18.75 8A4 4 0 0 1 18.75 16L15.25 16', -45)),
+        mark(rotate_path('M12 6.75L12 8.5M12 15.5L12 17.25', -45)),
     ]
 
 
@@ -504,7 +504,7 @@ def _():
 
 @icon('attachment', 'media', ['paperclip', 'attach'])
 def _():
-    return [mark(rotate_path('M15.5 8.5L15.5 16A3.5 3.5 0 0 1 8.5 16L8.5 6A2.25 2.25 0 0 1 13 6L13 15', 45))]
+    return [mark(rotate_path('M16 7.5L16 17A4 4 0 0 1 8 17L8 5A2.5 2.5 0 0 1 13 5L13 16', 45))]
 
 
 @icon('face-smile', 'media', ['emoji', 'happy'])

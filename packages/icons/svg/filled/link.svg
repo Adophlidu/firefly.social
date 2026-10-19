@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-  <path d="M8.464 10.939L6.343 13.061A3.25 3.25 0 0 0 10.939 17.657L13.061 15.536" stroke="currentColor" stroke-width="1.75"/>
-  <path d="M10.939 8.464L13.061 6.343A3.25 3.25 0 0 1 17.657 10.939L15.536 13.061" stroke="currentColor" stroke-width="1.75"/>
-  <path d="M9.702 14.298L14.298 9.702" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M7.404 10.939L4.929 13.414A4 4 0 0 0 10.586 19.071L13.061 16.596" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M10.939 7.404L13.414 4.929A4 4 0 0 1 19.071 10.586L16.596 13.061" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M9.172 14.828L14.828 9.172" stroke="currentColor" stroke-width="1.75"/>
 </svg>
