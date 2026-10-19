@@ -1,4 +1,4 @@
-/** Let asterisk strong emphasis close after punctuation when CJK prose continues without whitespace. */
+/** Let asterisk strong emphasis close after punctuation when CJK prose surrounds it without whitespace. */
 
 import { attention } from 'micromark-core-commonmark';
 import { unicodePunctuation } from 'micromark-util-character';
@@ -14,6 +14,8 @@ const CJK_CHARACTER = new RegExp(
         '\\p{Script_Extensions=Katakana}',
         '\\p{Script_Extensions=Hangul}',
         '\\p{Script_Extensions=Bopomofo}',
+        // Fullwidth punctuation such as ：！？） is Common script
+        '[\\u3000-\\u303f\\uff00-\\uffef]',
     ].join('|'),
     'u',
 );
@@ -58,7 +60,8 @@ const tokenizeCjkFriendlyAttention: Tokenizer = function (effects, ok, nok) {
             (before === constants.characterGroupPunctuation && Boolean(after)) ||
             attentionMarkers.includes(previous);
         const markerCount = token.end.offset - token.start.offset;
-        const cjkStrongClose = markerCount >= 2 && unicodePunctuation(previous) && isCjkCharacter(code);
+        const cjkStrongClose =
+            markerCount >= 2 && unicodePunctuation(previous) && (isCjkCharacter(previous) || isCjkCharacter(code));
         const close = commonMarkClose || cjkStrongClose;
 
         token._open = open;

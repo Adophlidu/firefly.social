@@ -36,6 +36,9 @@ describe('remarkCjkFriendlyStrong', () => {
             ['**Period.**后续', 'Period.'],
             ['**提醒！**继续', '提醒！'],
             ['**Warning!**继续', 'Warning!'],
+            ['**不是最初创建者。**Lens 是', '不是最初创建者。'],
+            ['**结论：**Lens', '结论：'],
+            ['**（注）**Lens', '（注）'],
         ] as const;
         const source = cases.map(([markdown]) => markdown).join('\n\n');
         expect(textsOfType(parse(source), 'strong')).toEqual(cases.map(([, strong]) => strong));
