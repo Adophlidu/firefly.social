@@ -41,6 +41,17 @@ const InternalEnvSchema = z.object({
     FIREFLY_DEV_KEY: z.string().optional(),
 });
 
+function parseEnv<T extends z.ZodTypeAny>(schema: T, value: unknown): z.infer<T> {
+    const result = schema.safeParse(value);
+    if (result.success) return result.data;
+
+    // ZodError.message is getter-only; Next's dev logger mutates message while reporting errors.
+    const issues = result.error.issues
+        .map(({ path, message }) => `${path.length > 0 ? path.join('.') : '(root)'}: ${message}`)
+        .join('\n');
+    throw new Error(`Invalid environment variables:\n${issues}`, { cause: result.error });
+}
+
 const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_VERCEL_ENV: z.nativeEnum(VERCEL_ENV).default(VERCEL_ENV.Development),
 
@@ -131,9 +142,9 @@ export const envs = {
     // (FW-8040: Twitter got an empty oauth_consumer_key → code 215). The browser
     // bundle still gets `{}` (no leak) since `window` is defined there.
     internal: (typeof window === 'undefined' && !process.env.GITHUB_ACTIONS && !process.env.VITEST
-        ? InternalEnvSchema.parse(process.env)
+        ? parseEnv(InternalEnvSchema, process.env)
         : {}) as z.infer<typeof InternalEnvSchema>,
-    external: ExternalEnvSchema.parse({
+    external: parseEnv(ExternalEnvSchema, {
         NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV,
 
         // urls

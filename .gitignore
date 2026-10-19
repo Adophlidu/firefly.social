@@ -96,3 +96,4 @@ workers/**/types/
 
 # jscpd duplication reports
 .jscpd-report/
+.env*
