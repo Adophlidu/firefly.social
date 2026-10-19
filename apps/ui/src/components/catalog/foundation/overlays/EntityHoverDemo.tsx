@@ -1,9 +1,10 @@
 'use client';
 
 import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
-import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { ENTITY_HOVER_CARD_CLASS, EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
 import { TokenCard, type TokenCardData } from '@dimensiondev/ui/TokenCard';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 // Tippy clones `children` to attach a ref, so the trigger has to originate in a
@@ -51,7 +52,11 @@ const HoverName = memo(function HoverName({ children, card }: { children: string
 export const ProfileHoverDemo = memo(function ProfileHoverDemo() {
     return (
         <p className="text-sm leading-6">
-            Hover <HoverName card={<SocialProfileCard data={PROFILE} className="my-0 w-[300px]" />}>Stani</HoverName>.
+            Hover{' '}
+            <HoverName card={<SocialProfileCard data={PROFILE} className={cn(ENTITY_HOVER_CARD_CLASS, 'w-[300px]')} />}>
+                Stani
+            </HoverName>
+            .
         </p>
     );
 });
@@ -59,7 +64,11 @@ export const ProfileHoverDemo = memo(function ProfileHoverDemo() {
 export const ChannelHoverDemo = memo(function ChannelHoverDemo() {
     return (
         <p className="text-sm leading-6">
-            Hover <HoverName card={<ChannelClientCard data={CHANNEL} className="my-0 w-[300px]" />}>Base</HoverName>.
+            Hover{' '}
+            <HoverName card={<ChannelClientCard data={CHANNEL} className={cn(ENTITY_HOVER_CARD_CLASS, 'w-[300px]')} />}>
+                Base
+            </HoverName>
+            .
         </p>
     );
 });
@@ -73,7 +82,7 @@ export const TokenHoverDemo = memo(function TokenHoverDemo() {
                     <TokenCard
                         target={{ kind: 'cex', coingeckoId: 'ethereum' }}
                         data={TOKEN}
-                        className="my-0 w-[320px]"
+                        className={cn(ENTITY_HOVER_CARD_CLASS, 'w-[320px]')}
                     />
                 }
             >

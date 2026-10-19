@@ -9,14 +9,14 @@ export const ComposeErrorHoverDemo = memo(function ComposeErrorHoverDemo() {
             Hover{' '}
             <EntityHoverCard
                 content={
-                    <div className="flex flex-col gap-1 rounded-lg bg-lightBg px-3 py-2">
-                        <div className="flex gap-x-1 text-xs">
-                            <span>Farcaster</span>
-                            <span className="text-danger">1 / 3</span>
+                    <div className="flex flex-col rounded-lg bg-tooltipBg px-3 py-1">
+                        <div className="flex gap-x-1">
+                            <span className="text-primaryBottom">Farcaster</span>
+                            <span className="text-commonDanger">1 / 3</span>
                         </div>
-                        <div className="flex gap-x-1 text-xs">
-                            <span>Lens</span>
-                            <span className="text-danger">2 / 3</span>
+                        <div className="flex gap-x-1">
+                            <span className="text-primaryBottom">Lens</span>
+                            <span className="text-commonDanger">2 / 3</span>
                         </div>
                     </div>
                 }

@@ -2,14 +2,13 @@
 
 import { useRouter } from '@bprogress/next';
 import { Source } from '@dimensiondev/enums';
-import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MouseEvent, useCallback } from 'react';
 
+import { ChannelFollowerCount } from '#/components/Channel/ChannelFollowerCount.js';
 import { ToggleFollowChannelButton } from '#/components/Channel/ToggleFollowChannelButton.js';
+import { EntityHoverCardSkeleton } from '#/components/EntityHoverCardSkeleton.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { getChannelUrl } from '#/helpers/getChannelUrl.js';
@@ -34,24 +33,7 @@ export const ChannelCard = memo<ChannelCardProps>(function ChannelCard({ channel
     );
 
     if (loading) {
-        return (
-            <div className="w-[350px] rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
-                <div className="animate-pulse">
-                    <div className="flex w-full gap-2.5">
-                        <div className="size-20 rounded-full bg-third" />
-                        <div className="flex flex-1 flex-col justify-between">
-                            <div className="h-3 w-[120px] rounded bg-third" />
-                            <div className="h-3 w-[120px] rounded bg-third" />
-                            <div className="h-3 w-[120px] rounded bg-third" />
-                        </div>
-                    </div>
-                    <div className="mt-3 space-y-4">
-                        <div className="h-3 w-full rounded bg-third" />
-                        <div className="h-3 w-full rounded bg-third" />
-                    </div>
-                </div>
-            </div>
-        );
+        return <EntityHoverCardSkeleton />;
     }
 
     if (!channel) return;
@@ -59,69 +41,44 @@ export const ChannelCard = memo<ChannelCardProps>(function ChannelCard({ channel
     const followerCount = channel.followerCount ?? 0;
     const isBsky = channel.source === Source.Bsky;
     const isLens = channel.source === Source.Lens;
+    const subtitle =
+        isBsky || isLens ? channel.lead?.handle ? <Trans>By @{channel.lead.handle}</Trans> : null : `/${channel.id}`;
 
     return (
-        <div className="w-[350px] rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
-            <div className="flex gap-2.5">
+        <div className="flex w-[350px] flex-col gap-3 rounded-2xl bg-primaryBottom p-4 dark:shadow-primaryDark">
+            <div className="flex cursor-pointer items-center gap-3" onClick={handleNavigateToDetail}>
                 {channel.imageUrl ? (
-                    <Avatar
-                        src={channel.imageUrl}
-                        alt="avatar"
-                        size={50}
-                        onClick={handleNavigateToDetail}
-                        className="size-[50px] cursor-pointer rounded-full"
-                    />
+                    <Avatar src={channel.imageUrl} alt="avatar" size={56} className="size-14 shrink-0 rounded-full" />
                 ) : (
-                    <SocialSourceIcon className="rounded-full" source={channel.source} size={50} />
+                    <SocialSourceIcon className="shrink-0 rounded-full" source={channel.source} size={56} />
                 )}
-
-                <div className="flex min-w-0 flex-1 flex-col justify-between">
-                    <div className="flex items-center gap-[6px] whitespace-nowrap">
-                        <span
-                            onClick={handleNavigateToDetail}
-                            className="cursor-pointer overflow-auto truncate text-lg font-bold text-lightMain hover:underline"
-                        >
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <div className="flex min-w-0 items-center gap-1">
+                        <span className="min-w-0 truncate text-base font-bold leading-6 text-lightMain hover:underline">
                             {channel.name}
                         </span>
-                        <SocialSourceIcon source={channel.source} className="shrink-0" size={18} />
+                        <SocialSourceIcon source={channel.source} className="shrink-0" size={16} />
                     </div>
-                    <div
-                        onClick={handleNavigateToDetail}
-                        className="flex cursor-pointer items-center gap-2 text-medium text-secondary"
-                    >
-                        {isBsky || isLens ? (
-                            channel.lead?.handle ? (
-                                <span className="min-w-0 truncate whitespace-nowrap">
-                                    <Trans>By @{channel.lead?.handle || '-'}</Trans>
-                                </span>
-                            ) : null
-                        ) : (
-                            <span className="min-w-0 truncate whitespace-nowrap">/{channel.id}</span>
-                        )}
-                        <div className="flex items-center gap-2">
-                            {!isBsky ? (
-                                <UserIcon width={18} height={18} />
-                            ) : (
-                                <HeartIcon width={16} height={16} variant="filled" className="text-secondary" />
-                            )}
-                            <data value={followerCount} className="text-medium leading-6 text-lightMain">
-                                {nFormatter(followerCount)}
-                            </data>
-                        </div>
-                    </div>
+                    {subtitle ? <span className="truncate text-sm leading-5 text-secondary">{subtitle}</span> : null}
                 </div>
             </div>
 
-            <div onClick={handleNavigateToDetail}>
-                <BioMarkup
-                    className="mt-3 line-clamp-2 text-medium leading-[22px] text-lightMain"
-                    source={channel.source}
-                >
-                    {channel.description ?? '-'}
-                </BioMarkup>
+            {channel.description ? (
+                <div className="cursor-pointer" onClick={handleNavigateToDetail}>
+                    <BioMarkup
+                        className="line-clamp-3 break-words text-sm leading-5 text-lightMain"
+                        source={channel.source}
+                    >
+                        {channel.description}
+                    </BioMarkup>
+                </div>
+            ) : null}
+
+            <div className="text-sm leading-5">
+                <ChannelFollowerCount channel={channel} followerCount={followerCount} countClassName="font-bold" />
             </div>
 
-            <ToggleFollowChannelButton needRefetch channel={channel} className="mt-3 w-full rounded-lg" />
+            <ToggleFollowChannelButton needRefetch channel={channel} className="h-9 min-h-9 w-full rounded-lg" />
         </div>
     );
 });

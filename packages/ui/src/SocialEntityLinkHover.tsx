@@ -2,14 +2,15 @@
 
 import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useContext } from 'react';
 
+import { ENTITY_HOVER_CARD_CLASS } from '#/EntityHoverCard.js';
 import type { FireflyLinkTarget } from '#/fireflyLinkData.js';
 import { SocialEntityHoverContext } from '#/SocialEntityHoverContext.js';
 import { channelHoverCard, profileHoverCard } from '#/socialEntityHoverIndex.js';
 
-// Opaque surface: the card's own bg-lightBg is translucent in dark mode.
-const CARD_CLASS = 'bg-primaryBottom my-0 w-[300px]';
+const CARD_CLASS = cn(ENTITY_HOVER_CARD_CLASS, 'w-[300px]');
 
 export const SocialEntityLinkHover = memo(function SocialEntityLinkHover({
     target,

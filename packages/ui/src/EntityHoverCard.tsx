@@ -16,6 +16,9 @@ const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
 const scrollHiders = new WeakMap<object, () => void>();
 
+/** Opaque surface for a CardSurface-based card shown in a hover card: its own bg-lightBg is translucent in dark mode. */
+export const ENTITY_HOVER_CARD_CLASS = 'bg-primaryBottom my-0';
+
 export interface EntityHoverCardProps extends TippyProps {
     /** Fired when the pointer enters the trigger, before the card is shown. */
     onOpen?: () => void;

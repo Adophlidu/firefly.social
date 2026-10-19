@@ -11,6 +11,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
+import { EntityHoverCardSkeleton } from '#/components/EntityHoverCardSkeleton.js';
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
@@ -56,25 +57,7 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
     const { data: defiUnitedTier } = useDefiUnitedBadgeByProfile(profile);
 
     if (isLoading) {
-        return (
-            <div className="w-[350px] rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
-                <div className="flex animate-pulse flex-col gap-3">
-                    <div className="flex items-center gap-3">
-                        <div className="size-14 shrink-0 rounded-full bg-third" />
-                        <div className="flex flex-1 flex-col gap-2">
-                            <div className="h-4 w-[140px] rounded bg-third" />
-                            <div className="h-3 w-[100px] rounded bg-third" />
-                        </div>
-                    </div>
-                    <div className="flex flex-col gap-2">
-                        <div className="h-3 w-full rounded bg-third" />
-                        <div className="h-3 w-2/3 rounded bg-third" />
-                    </div>
-                    <div className="h-3 w-[160px] rounded bg-third" />
-                    <div className="h-9 w-full rounded-xl bg-third" />
-                </div>
-            </div>
-        );
+        return <EntityHoverCardSkeleton />;
     }
 
     if (!profile) return null;
@@ -82,7 +65,7 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
     const url = getProfileUrl(profile);
 
     return (
-        <ClickableArea className="flex w-[350px] flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
+        <ClickableArea className="flex w-[350px] flex-col gap-3 rounded-2xl bg-primaryBottom p-4 dark:shadow-primaryDark">
             <div className="flex items-center gap-3">
                 <Link href={url} className="shrink-0">
                     <Avatar

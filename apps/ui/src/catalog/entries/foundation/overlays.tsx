@@ -190,10 +190,10 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
                     label: 'profile',
                     description: 'Hover the name to open the profile card.',
                     render: <ProfileHoverDemo />,
-                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+                    usage: `import { ENTITY_HOVER_CARD_CLASS, EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
 
-<EntityHoverCard content={<SocialProfileCard data={profile} className="my-0 w-[300px]" />}>
+<EntityHoverCard content={<SocialProfileCard data={profile} className={cn(ENTITY_HOVER_CARD_CLASS, 'w-[300px]')} />}>
   <span>Stani</span>
 </EntityHoverCard>`,
                 },
@@ -202,9 +202,9 @@ import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
                     description: 'Same card for a channel. Opening it while the profile card is up replaces that card.',
                     render: <ChannelHoverDemo />,
                     usage: `import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
-import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { ENTITY_HOVER_CARD_CLASS, EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 
-<EntityHoverCard content={<ChannelClientCard data={channel} className="my-0 w-[300px]" />}>
+<EntityHoverCard content={<ChannelClientCard data={channel} className={cn(ENTITY_HOVER_CARD_CLASS, 'w-[300px]')} />}>
   <span>Base</span>
 </EntityHoverCard>`,
                 },
@@ -212,10 +212,10 @@ import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
                     label: 'token',
                     description: 'Hover a cashtag. On the site this opens the token profile card.',
                     render: <TokenHoverDemo />,
-                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+                    usage: `import { ENTITY_HOVER_CARD_CLASS, EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { TokenCard } from '@dimensiondev/ui/TokenCard';
 
-<EntityHoverCard content={<TokenCard target={target} data={token} className="my-0 w-[320px]" />}>
+<EntityHoverCard content={<TokenCard target={target} data={token} className={cn(ENTITY_HOVER_CARD_CLASS, 'w-[320px]')} />}>
   <span>$ETH</span>
 </EntityHoverCard>`,
                 },
