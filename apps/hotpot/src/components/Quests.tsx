@@ -1,6 +1,7 @@
 'use client';
 
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { SunIcon } from '@dimensiondev/icons/SunIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
@@ -77,23 +78,6 @@ function XIcon() {
     );
 }
 
-function SunIcon() {
-    return (
-        <svg
-            fill="none"
-            height="17"
-            viewBox="0 0 17 17"
-            stroke="white"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.4"
-        >
-            <circle cx="8.3" cy="8.9" r="3.3" />
-            <path d="M8.3 1.4v1.7M8.3 13.9v1.6M3.4 3.4l1.2 1.2M12.2 12.2l1.2 1.2M1.4 8.3h1.7M13.9 8.3h1.6M4.6 12.2l-1.2 1.2M13.4 3.4l-1.2 1.2" />
-        </svg>
-    );
-}
-
 const TASK_META: Record<
     TaskName,
     {
@@ -123,7 +107,7 @@ const TASK_META: Record<
         badgeClass: 'bg-green-100 text-green-700',
         // Rendered by FollowHandlesDescription (linked handles + checkmarks).
         description: null,
-        icon: <SunIcon />,
+        icon: <SunIcon width={17} height={17} className="text-white" />,
         iconClass: 'bg-brand-purple',
         buttonClass: 'bg-[#16af4f]',
     },

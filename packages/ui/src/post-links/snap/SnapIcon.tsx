@@ -1,6 +1,7 @@
 'use client';
 
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { ArrowRightIcon } from '@dimensiondev/icons/ArrowRightIcon';
@@ -43,7 +44,6 @@ import { UnlockIcon } from '@dimensiondev/icons/UnlockIcon';
 import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapIconProps } from '@dimensiondev/workers-snap';
 import type { ComponentType } from 'react';
@@ -89,7 +89,7 @@ const ICON_MAP: Record<string, SvgIcon> = {
     gift: GiftIcon,
     bell: NotificationIcon,
     info: InfoCircleIcon,
-    warning: WarningTriangleIcon,
+    warning: AlertCircleIcon,
     error: CloseIcon,
     success: CheckIcon,
     user: UserIcon,

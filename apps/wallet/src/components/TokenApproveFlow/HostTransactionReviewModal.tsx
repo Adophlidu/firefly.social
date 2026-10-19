@@ -1,5 +1,5 @@
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { delay } from '@dimensiondev/utils/delay';
 import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 import { t } from '@lingui/core/macro';
@@ -201,7 +201,7 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
                                 role="alert"
                                 className="flex w-full items-start gap-2 rounded-2xl border border-current p-3 text-left text-[13px] font-medium leading-5 text-warn"
                             >
-                                <WarningTriangleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
+                                <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
                                 <span className="min-w-0 break-words">{redPacketSpend.warning}</span>
                             </div>
                         ) : null}

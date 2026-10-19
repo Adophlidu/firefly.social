@@ -1,11 +1,11 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
 import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -122,7 +122,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
 
                                     <div className="flex w-full items-center gap-2">
                                         <div className="flex size-6 shrink-0 items-center justify-center">
-                                            <WarningTriangleIcon width={24} height={24} className="text-danger" />
+                                            <AlertCircleIcon width={24} height={24} className="text-danger" />
                                         </div>
                                         <p className="flex-1 text-left text-sm font-semibold leading-5 text-main">
                                             <Trans>We do not recommend ever sharing it with any app or person.</Trans>
@@ -148,7 +148,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
                     <>
                         <div className="flex items-center justify-center gap-2">
                             <div className="flex size-6 shrink-0 items-center justify-center">
-                                <WarningTriangleIcon width={24} height={24} className="text-danger" />
+                                <AlertCircleIcon width={24} height={24} className="text-danger" />
                             </div>
                             <p className="text-sm font-semibold leading-5 text-danger">
                                 <Trans>Keep it safe and do not share</Trans>

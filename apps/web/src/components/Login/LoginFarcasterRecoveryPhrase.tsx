@@ -1,6 +1,6 @@
 'use client';
 
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, memo, useState } from 'react';
@@ -50,7 +50,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 disabled={loading}
             />
             <p className="text-xs leading-4 text-danger">
-                <WarningTriangleIcon width={16} height={16} className="mr-1 inline-block align-[-4px]" />
+                <AlertCircleIcon width={16} height={16} className="mr-1 inline-block align-[-4px]" />
                 <Trans>
                     Anyone with your recovery phrase can take over your Farcaster account. Only enter it on
                     firefly.social.

@@ -27,6 +27,7 @@
         { "path": "../../packages/enums" },
         { "path": "../../packages/envs" },
         { "path": "../../packages/i18n" },
+        { "path": "../../packages/icons" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/native-bridge" },
         { "path": "../../packages/utils" }

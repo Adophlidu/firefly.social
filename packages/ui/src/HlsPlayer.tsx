@@ -1,11 +1,11 @@
 'use client';
 
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { MaximizeIcon } from '@dimensiondev/icons/MaximizeIcon';
 import { PauseIcon } from '@dimensiondev/icons/PauseIcon';
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -460,7 +460,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/90 p-8 text-center backdrop-blur-xl">
                     <div className="max-w-xs">
                         <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-red-500/20">
-                            <WarningTriangleIcon className="size-8 text-red-500" />
+                            <AlertCircleIcon className="size-8 text-red-500" />
                         </div>
                         <p className="mb-2 text-lg font-semibold text-white">
                             <Trans>Streaming Error</Trans>

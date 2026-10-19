@@ -663,6 +663,9 @@ importers:
       '@dimensiondev/i18n':
         specifier: workspace:^
         version: link:../../packages/i18n
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../../packages/iframe-bridge

@@ -1,8 +1,8 @@
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
@@ -293,7 +293,7 @@ export const SignRequestReviewModal = createCallable<SignRequestReviewModalProps
 
                         {origin.isFirstParty ? null : (
                             <div className="flex items-start gap-2 rounded-2xl border border-current p-3 text-left text-[13px] font-medium leading-5 text-warn">
-                                <WarningTriangleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
+                                <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
                                 <span>
                                     <Trans>
                                         This request does not come from Firefly. Only continue if you trust this site

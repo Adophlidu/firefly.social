@@ -1,6 +1,7 @@
 'use client';
 
 import { Locale } from '@dimensiondev/enums';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { memo } from 'react';
 
 import { useLocale } from '#/components/LinguiClientProvider.js';
@@ -14,24 +15,6 @@ const LOCALE_LABELS: Record<Locale, string> = {
     [Locale.zhHans]: '简体中文',
     [Locale.zhHant]: '繁體中文',
 };
-
-// Heroicons 20/solid chevron-down.
-function ChevronDownIcon() {
-    return (
-        <svg
-            aria-hidden="true"
-            className="text-brand-border pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-        >
-            <path
-                clipRule="evenodd"
-                d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-                fillRule="evenodd"
-            />
-        </svg>
-    );
-}
 
 export const LanguageSwitcher = memo(function LanguageSwitcher() {
     const { locale, setLocale } = useLocale();
@@ -50,7 +33,10 @@ export const LanguageSwitcher = memo(function LanguageSwitcher() {
                     </option>
                 ))}
             </select>
-            <ChevronDownIcon />
+            <ChevronDownIcon
+                aria-hidden
+                className="text-brand-border pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
+            />
         </div>
     );
 });

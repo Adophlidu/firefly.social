@@ -1,10 +1,10 @@
 'use client';
 
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
-import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Transition } from '@headlessui/react';
@@ -297,7 +297,7 @@ function VariantIcon({ variant }: { variant: SnackbarVariant }) {
         case 'error':
             return <CloseCircleIcon variant="filled" className={common} />;
         case 'warning':
-            return <WarningTriangleIcon variant="filled" className={common} />;
+            return <AlertCircleIcon variant="filled" className={common} />;
         case 'info':
         case 'default':
         default:
