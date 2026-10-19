@@ -2,6 +2,7 @@
 
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { MaximizeIcon } from '@dimensiondev/icons/MaximizeIcon';
+import { MinimizeIcon } from '@dimensiondev/icons/MinimizeIcon';
 import { PauseIcon } from '@dimensiondev/icons/PauseIcon';
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
@@ -114,6 +115,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const [isBuffering, setIsBuffering] = useState(false);
     const [showControls, setShowControls] = useState(false);
     const [hasInteracted, setHasInteracted] = useState(false);
+    const [isFullscreen, setIsFullscreen] = useState(false);
     const controlsTimeoutRef = useRef<number | null>(null);
 
     const initPlayer = useCallback(() => {
@@ -352,6 +354,14 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         });
     }, [mode]);
 
+    useEffect(() => {
+        const handleFullscreenChange = () => {
+            setIsFullscreen(document.fullscreenElement === containerRef.current);
+        };
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    }, []);
+
     const togglePlay = () => {
         setHasInteracted(true);
         if (videoRef.current?.paused) {
@@ -542,11 +552,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     }}
                                     className="text-white transition-colors hover:scale-110 hover:text-blue-400 active:scale-95"
                                 >
-                                    {isPlaying ? (
-                                        <PauseIcon variant="filled" className="size-8" />
-                                    ) : (
-                                        <PlayIcon variant="filled" className="size-8" />
-                                    )}
+                                    {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
                                 </button>
 
                                 <div className="group/volume relative flex items-center gap-2">
@@ -559,8 +565,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     >
                                         {isMuted || volume === 0 ? (
                                             <VolumeOffIcon className="size-6" />
-                                        ) : volume < 0.5 ? (
-                                            <VolumeIcon className="size-6" />
                                         ) : (
                                             <VolumeIcon className="size-6" />
                                         )}
@@ -599,7 +603,11 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     }}
                                     className="p-1 text-white transition-colors hover:scale-110 hover:text-blue-400"
                                 >
-                                    <MaximizeIcon className="size-6" />
+                                    {isFullscreen ? (
+                                        <MinimizeIcon className="size-6" />
+                                    ) : (
+                                        <MaximizeIcon className="size-6" />
+                                    )}
                                 </button>
                             </div>
                         </div>
@@ -613,11 +621,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                             }}
                             className="text-white transition-colors hover:scale-110 hover:text-blue-400 active:scale-95"
                         >
-                            {isPlaying ? (
-                                <PauseIcon variant="filled" className="size-8" />
-                            ) : (
-                                <PlayIcon variant="filled" className="size-8" />
-                            )}
+                            {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
                         </button>
                         <span className="rounded border border-white/10 bg-white/20 px-1 py-0.5 text-[10px] font-bold uppercase leading-4 tracking-widest text-white">
                             <Trans>GIF</Trans>
