@@ -57,20 +57,21 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
 
     if (isLoading) {
         return (
-            <div className="h-[182px] w-[350px] rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
-                <div className="animate-pulse">
-                    <div className="flex w-full gap-2.5">
-                        <div className="size-20 rounded-full bg-third" />
-                        <div className="flex flex-1 flex-col justify-between">
-                            <div className="h-3 w-[120px] rounded bg-third" />
-                            <div className="h-3 w-[120px] rounded bg-third" />
-                            <div className="h-3 w-[120px] rounded bg-third" />
+            <div className="w-[350px] rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
+                <div className="flex animate-pulse flex-col gap-3">
+                    <div className="flex items-center gap-3">
+                        <div className="size-14 shrink-0 rounded-full bg-third" />
+                        <div className="flex flex-1 flex-col gap-2">
+                            <div className="h-4 w-[140px] rounded bg-third" />
+                            <div className="h-3 w-[100px] rounded bg-third" />
                         </div>
                     </div>
-                    <div className="mt-3 space-y-4">
+                    <div className="flex flex-col gap-2">
                         <div className="h-3 w-full rounded bg-third" />
-                        <div className="h-3 w-full rounded bg-third" />
+                        <div className="h-3 w-2/3 rounded bg-third" />
                     </div>
+                    <div className="h-3 w-[160px] rounded bg-third" />
+                    <div className="h-9 w-full rounded-xl bg-third" />
                 </div>
             </div>
         );
@@ -81,21 +82,21 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
     const url = getProfileUrl(profile);
 
     return (
-        <ClickableArea className="flex w-[350px] flex-col gap-y-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
-            <div className="flex gap-2.5">
-                <Link href={url}>
+        <ClickableArea className="flex w-[350px] flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4">
+            <div className="flex items-center gap-3">
+                <Link href={url} className="shrink-0">
                     <Avatar
                         src={profile.pfp || getStampAvatarByProfileId(profile.source, profile.profileId)}
                         alt="avatar"
-                        size={80}
-                        className="size-20 cursor-pointer rounded-full"
+                        size={56}
+                        className="size-14 cursor-pointer rounded-full"
                     />
                 </Link>
-                <div className="flex min-w-0 flex-1 grow flex-col gap-[6px]">
-                    <div className="flex items-center gap-2">
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <div className="flex min-w-0 items-center gap-1">
                         <Link
                             href={url}
-                            className="block min-w-0 cursor-pointer truncate text-xl leading-6 text-lightMain hover:underline"
+                            className="min-w-0 cursor-pointer truncate text-base font-bold leading-6 text-lightMain hover:underline"
                         >
                             {profile.displayName}
                         </Link>
@@ -108,43 +109,43 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
                                 className="shrink-0"
                             />
                         ) : null}
-                        <SocialSourceIcon source={profile.source} className="ml-auto shrink-0" size={18} />
+                        <SocialSourceIcon source={profile.source} className="shrink-0" size={16} />
                     </div>
-
-                    <Link href={url} className="cursor-pointer text-medium leading-6 text-secondary">
+                    <Link href={url} className="cursor-pointer truncate text-sm leading-5 text-secondary">
                         @{profile.handle}
                     </Link>
-
-                    <div className="flex gap-3 text-medium">
-                        <Link
-                            href={getProfileUrl(profile, FollowCategory.Following)}
-                            className={cn('gap-1 leading-[22px] hover:underline', {
-                                'pointer-events-none':
-                                    profile.source !== Source.Farcaster && profile.source !== Source.Lens,
-                            })}
-                        >
-                            <data value={profile.followingCount}>
-                                <span className="font-bold text-lightMain">{nFormatter(profile.followingCount)} </span>
-                                <span className="text-secondary">
-                                    <Trans>Following</Trans>
-                                </span>
-                            </data>
-                        </Link>
-                        <FollowersLink profile={profile} className="leading-[22px]" />
-                    </div>
                 </div>
             </div>
 
-            <BioMarkup
-                className="mt-3 line-clamp-2 text-medium leading-[22px] text-lightMain"
-                source={profile.source}
-                profile={profile}
-            >
-                {profile.bio ?? '-'}
-            </BioMarkup>
+            {profile.bio ? (
+                <BioMarkup
+                    className="line-clamp-3 break-words text-sm leading-5 text-lightMain"
+                    source={profile.source}
+                    profile={profile}
+                >
+                    {profile.bio}
+                </BioMarkup>
+            ) : null}
+
+            <div className="flex gap-4 text-sm leading-5">
+                <Link
+                    href={getProfileUrl(profile, FollowCategory.Following)}
+                    className={cn('hover:underline', {
+                        'pointer-events-none': profile.source !== Source.Farcaster && profile.source !== Source.Lens,
+                    })}
+                >
+                    <data value={profile.followingCount}>
+                        <span className="font-bold text-lightMain">{nFormatter(profile.followingCount)} </span>
+                        <span className="text-secondary">
+                            <Trans>Following</Trans>
+                        </span>
+                    </data>
+                </Link>
+                <FollowersLink profile={profile} />
+            </div>
 
             {!isSameProfile(myProfile, profile) ? (
-                <FollowButton style={{ height: 40 }} className="min-h-[40px] w-full" profile={profile} />
+                <FollowButton style={{ height: 36 }} className="min-h-9 w-full" profile={profile} />
             ) : null}
         </ClickableArea>
     );
