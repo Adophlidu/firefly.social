@@ -18,9 +18,9 @@ export interface HoverCardLinkProps {
 /** Injected so this package stays framework-agnostic; apps/web passes its Next `Link`. */
 export type HoverCardLinkComponent = ComponentType<HoverCardLinkProps>;
 
-// The tippy box draws the light-mode shadow; dark mode needs a glow to lift the card off a black page.
+// A border instead of a shadow separates the card from the page in both themes.
 export const HOVER_CARD_SHELL_CLASS =
-    'flex w-[350px] flex-col gap-3 rounded-2xl bg-primaryBottom p-4 dark:shadow-primaryDark';
+    'flex w-[350px] flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4';
 
 /** Clicks inside the card must not reach the post link that hosts the trigger. */
 export function HoverCardShell({ className, children }: { className?: string; children: ReactNode }) {

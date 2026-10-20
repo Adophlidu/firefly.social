@@ -1,7 +1,6 @@
 .tippy-box[data-animation='entity-hover'] {
     background-color: transparent;
     border-radius: 16px;
-    filter: drop-shadow(0 12px 28px rgb(0 0 0 / 0.18));
     transition-property: transform, visibility, opacity;
     transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

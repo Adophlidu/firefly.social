@@ -10,7 +10,7 @@ export const TokenSecurityHoverDemo = memo(function TokenSecurityHoverDemo() {
             Hover{' '}
             <EntityHoverCard
                 content={
-                    <div className="w-[320px] rounded-lg border border-line bg-primaryBottom p-4">
+                    <div className="w-[320px] rounded-lg border border-secondaryLine bg-primaryBottom p-4">
                         <div className="font-bold text-danger">Honeypot</div>
                         <p className="mt-1 text-sm text-second">This token cannot be sold.</p>
                     </div>
