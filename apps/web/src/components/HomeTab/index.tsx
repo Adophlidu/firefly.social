@@ -2,11 +2,13 @@
 
 import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Suspense, useMemo } from 'react';
 
@@ -135,60 +137,49 @@ export function HomeTabs({
                             <MoreActionMenu
                                 loginRequired={false}
                                 menuOnClick={stopPropagation}
-                                renderMenu={({ close }) => (
-                                    <div>
-                                        <MenuButton
-                                            className={cn(
-                                                'mr-auto inline-flex h-full items-center text-xl font-bold',
-                                                buttonClass,
-                                            )}
-                                            onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) =>
-                                                e.currentTarget.click()
-                                            }
-                                        >
-                                            {tabLabels[currentTab]}
-                                            <ChevronCircleDownIcon
-                                                width={24}
-                                                height={24}
-                                                className="ml-2 size-6 shrink-0"
-                                            />
-                                        </MenuButton>
-                                        <MenuItems
-                                            onMouseLeave={() => close()}
-                                            transition
-                                            anchor="bottom start"
-                                            className="z-50 w-[128px] origin-top-left !overflow-visible text-xl font-bold outline-none transition data-[closed]:scale-95 data-[closed]:opacity-0"
-                                        >
-                                            <div className="w-full translate-y-[-50px] pt-[50px]">
-                                                <div className="flex w-full flex-col gap-2 overflow-y-auto rounded-[8px] bg-primaryBottom py-3 shadow-messageShadow">
-                                                    {getEnumAsArray(HomeTab).map(({ value: tab }) => {
-                                                        const type =
-                                                            types[tab].includes(source) && tab !== currentTab
-                                                                ? source
-                                                                : types[tab][0];
-                                                        const TabLink =
-                                                            tab === HomeTab.Discover
-                                                                ? IntentPrefetchLink
-                                                                : NoPrefetchLink;
-                                                        return (
-                                                            <MenuItem key={tab}>
-                                                                <TabLink
-                                                                    href={resolveHomeUrl(tab, type)}
-                                                                    className={cn('px-3 py-1 hover:opacity-100', {
-                                                                        'opacity-60': currentTab !== tab,
-                                                                    })}
-                                                                >
-                                                                    {tabLabels[tab]}
-                                                                </TabLink>
-                                                            </MenuItem>
-                                                        );
-                                                    })}
-                                                </div>
-                                            </div>
-                                        </MenuItems>
-                                    </div>
-                                )}
-                            />
+                                menuButton={
+                                    <MenuButton
+                                        className={cn(
+                                            'mr-auto inline-flex h-full items-center text-xl font-bold',
+                                            buttonClass,
+                                        )}
+                                    >
+                                        {tabLabels[currentTab]}
+                                        <ChevronCircleDownIcon
+                                            width={24}
+                                            height={24}
+                                            className="ml-2 size-6 shrink-0"
+                                        />
+                                    </MenuButton>
+                                }
+                            >
+                                <MenuGroup anchor="bottom start" onClick={stopPropagation}>
+                                    {getEnumAsArray(HomeTab).map(({ value: tab }) => {
+                                        const type =
+                                            types[tab].includes(source) && tab !== currentTab ? source : types[tab][0];
+                                        const TabLink = tab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
+                                        return (
+                                            <MenuItem key={tab}>
+                                                <TabLink
+                                                    href={resolveHomeUrl(tab, type)}
+                                                    className="flex h-8 min-w-[160px] items-center px-3 py-1 hover:bg-bg"
+                                                >
+                                                    <span className="font-bold leading-[22px] text-main">
+                                                        {tabLabels[tab]}
+                                                    </span>
+                                                    {tab === currentTab ? (
+                                                        <CheckIcon
+                                                            width={18}
+                                                            height={18}
+                                                            className="ml-auto text-highlight"
+                                                        />
+                                                    ) : null}
+                                                </TabLink>
+                                            </MenuItem>
+                                        );
+                                    })}
+                                </MenuGroup>
+                            </MoreActionMenu>
                         </div>
                     ) : (
                         <SourceTabs
