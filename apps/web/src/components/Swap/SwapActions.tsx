@@ -123,6 +123,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                 <Tooltip placement="top" content={<Trans>Trade</Trans>}>
                     <SwapButton
                         loginRequired
+                        aria-label={t`Trade`}
                         className="!ml-0 flex items-center !rounded-lg bg-transparent !p-0"
                         swapProps={{
                             entry: SwapAccessPath.CopyTrade,

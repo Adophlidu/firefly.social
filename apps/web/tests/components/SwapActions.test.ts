@@ -19,9 +19,17 @@ vi.mock('@tanstack/react-query', () => ({
 vi.mock('#/components/Actions/LikeButton.js', () => ({ LikeButton: () => null }));
 vi.mock('#/components/MoreActionMenu.js', () => ({ MoreActionMenu: () => null }));
 vi.mock('#/components/TokenProfile/SwapButton.js', () => ({
-    SwapButton: ({ children, swapProps }: { children?: ReactNode; swapProps: unknown }) => {
+    SwapButton: ({
+        children,
+        swapProps,
+        'aria-label': ariaLabel,
+    }: {
+        children?: ReactNode;
+        swapProps: unknown;
+        'aria-label'?: string;
+    }) => {
         captureSwapProps(swapProps);
-        return createElement('button', null, children);
+        return createElement('button', { 'aria-label': ariaLabel }, children);
     },
 }));
 vi.mock('#/configs/queryClient.js', () => ({ queryClient: { setQueryData: vi.fn() } }));
