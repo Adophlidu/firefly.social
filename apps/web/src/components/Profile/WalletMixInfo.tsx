@@ -7,12 +7,13 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
-import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useQueries } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
@@ -118,41 +119,34 @@ export function WalletMixInfo({ profiles = EMPTY_LIST, hasFireflyAccount = false
                     ) : remaining.length > 0 ? (
                         <MoreActionMenu
                             loginRequired={false}
-                            useTransition={false}
                             menuButton={
                                 <MenuButton className="flex h-6 flex-row items-center rounded bg-primaryBottom px-2">
                                     {remaining.length}+
                                 </MenuButton>
                             }
                         >
-                            <MenuItems
-                                transition
-                                anchor="bottom end"
-                                className="z-[1000] w-max origin-top-right overflow-y-auto rounded-2xl border border-line bg-primaryBottom text-base text-main duration-100 data-[closed]:scale-95 data-[closed]:opacity-0"
-                            >
-                                <div className="flex max-h-[400px] flex-col gap-2 overflow-y-auto py-3">
-                                    {remaining.map((profile) => (
-                                        <MenuItem key={profile.identity.id}>
-                                            <Link
-                                                href={getProfileUrl({
-                                                    source: Source.Wallet,
-                                                    profileId: profile.identity.id,
-                                                })}
-                                                className="flex h-8 cursor-pointer items-center space-x-2 px-3 py-1 hover:bg-bg"
-                                            >
-                                                <Avatar
-                                                    size={18}
-                                                    alt={profile.identity.id}
-                                                    src={getStampAvatarByFireflyProfile(profile)}
-                                                />
-                                                <span className="font-bold leading-[22px] text-main">
-                                                    {profile.displayName}
-                                                </span>
-                                            </Link>
-                                        </MenuItem>
-                                    ))}
-                                </div>
-                            </MenuItems>
+                            <MenuGroup className="max-h-[400px] overflow-y-auto">
+                                {remaining.map((profile) => (
+                                    <MenuItem key={profile.identity.id}>
+                                        <Link
+                                            href={getProfileUrl({
+                                                source: Source.Wallet,
+                                                profileId: profile.identity.id,
+                                            })}
+                                            className="flex h-8 cursor-pointer items-center space-x-2 px-3 py-1 hover:bg-bg"
+                                        >
+                                            <Avatar
+                                                size={18}
+                                                alt={profile.identity.id}
+                                                src={getStampAvatarByFireflyProfile(profile)}
+                                            />
+                                            <span className="font-bold leading-[22px] text-main">
+                                                {profile.displayName}
+                                            </span>
+                                        </Link>
+                                    </MenuItem>
+                                ))}
+                            </MenuGroup>
                         </MoreActionMenu>
                     ) : null}
                 </div>
