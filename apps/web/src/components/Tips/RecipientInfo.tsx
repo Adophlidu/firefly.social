@@ -6,13 +6,15 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
+import { AddressLink } from '#/components/Tips/AddressLink.js';
 import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
 
 interface RecipientInfoProps {
     recipient: FireflyTipsProfile;
+    showAddressLink?: boolean;
 }
 
-export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ recipient }) {
+export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ recipient, showAddressLink = false }) {
     const origin = recipient.__origin__ as WalletProfile | null;
     const isPrimary = !!origin?.isDefault;
     const isFireflyWallet = origin?.dataSource === WalletProfileDataSource.Privy;
@@ -36,6 +38,11 @@ export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ r
                         aria-label={t`Firefly wallet`}
                         role="img"
                     />
+                ) : null}
+                {showAddressLink ? (
+                    <span className="flex shrink-0 text-second hover:text-main">
+                        <AddressLink size={14} address={recipient.address} networkType={recipient.networkType} />
+                    </span>
                 ) : null}
             </div>
             {recipient.ens ? (

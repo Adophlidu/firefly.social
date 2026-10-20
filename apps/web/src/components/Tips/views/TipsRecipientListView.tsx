@@ -8,7 +8,6 @@ import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 
-import { AddressLink } from '#/components/Tips/AddressLink.js';
 import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';
 import { RecipientInfo } from '#/components/Tips/RecipientInfo.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
@@ -53,16 +52,9 @@ export function TipsRecipientListView() {
                             onClick={() => handleSelectRecipient(recipient)}
                         >
                             <RecipientAvatar recipient={recipient} />
-                            <RecipientInfo recipient={recipient} />
-                            <span className="flex shrink-0 items-center gap-2 text-second">
-                                <AddressLink
-                                    size={18}
-                                    address={recipient.address}
-                                    networkType={recipient.networkType}
-                                />
-                                <span className="flex size-5 items-center justify-center">
-                                    {selected ? <CheckIcon width={20} height={20} className="text-highlight" /> : null}
-                                </span>
+                            <RecipientInfo recipient={recipient} showAddressLink />
+                            <span className="flex size-5 shrink-0 items-center justify-center">
+                                {selected ? <CheckIcon width={20} height={20} className="text-highlight" /> : null}
                             </span>
                         </ClickableButton>
                     );
