@@ -10,7 +10,7 @@ export const PerpsMarketHoverDemo = memo(function PerpsMarketHoverDemo() {
             <EntityHoverCard
                 maxWidth={360}
                 content={
-                    <div className="w-[320px] rounded-xl border border-line bg-primaryBottom p-4">
+                    <div className="w-[320px] rounded-xl border border-line bg-primaryBottom p-4 text-main">
                         <h2 className="text-base font-bold leading-6">Bitcoin</h2>
                         <p className="mt-2 text-sm leading-[22px] text-second">
                             The first decentralized cryptocurrency.

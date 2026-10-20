@@ -16,7 +16,7 @@ export const UserListHoverDemo = memo(function UserListHoverDemo() {
             <EntityHoverCard
                 maxWidth={350}
                 content={
-                    <div className="w-[320px] overflow-hidden rounded-2xl border border-secondaryLine bg-primaryBottom">
+                    <div className="w-[320px] overflow-hidden rounded-2xl border border-secondaryLine bg-primaryBottom text-main">
                         {USERS.map((user) => (
                             <div key={user.handle} className="flex items-center gap-3 px-4 py-2">
                                 <Avatar
