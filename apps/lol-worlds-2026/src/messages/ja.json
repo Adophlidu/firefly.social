@@ -40,11 +40,14 @@
             "pnlLabel": "現在の損益",
             "winRate": "勝率",
             "rankLabel": "現在の順位",
-            "rankGap": "{rank} 位まで あと {points} pt",
+            "rankGap": "+{gap}% で #{rank} 位へ",
             "rankTop": "頂点に立っています",
             "climb": "上を目指す",
             "eliminatedNote": "ポイントがゼロになり敗退しました",
-            "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。"
+            "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。",
+            "withdraw": "出金",
+            "statusPending": "保留",
+            "statusClosed": "終了"
         },
         "prize": {
             "title": "賞金",
@@ -116,7 +119,6 @@
             "colParticipant": "参加者",
             "colPoints": "ポイント",
             "colPnl": "損益(%)",
-            "colTrend": "推移",
             "youTag": "あなた",
             "eliminatedTag": "敗退",
             "winRateSuffix": "勝率",
@@ -125,7 +127,10 @@
             "openProfile": "参加者のプロフィールを開く",
             "totalPlayers": "{count} 人が参加",
             "empty": "まだランクインした参加者がいません。",
-            "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。"
+            "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。",
+            "loginTitle": "ライブルーダーボード",
+            "loginCopy": "Firefly アカウントでログインすると、ライブ順位と自分の順位を確認できます。",
+            "loginButton": "ログイン"
         },
         "rankBar": {
             "youTag": "あなた",

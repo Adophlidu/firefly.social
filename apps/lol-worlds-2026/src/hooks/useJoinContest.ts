@@ -2,18 +2,19 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { CONTEST_PROFILE_QUERY_KEY } from '#/hooks/useContestProfile.js';
-import { joinPointsContest } from '#/services/points/index.js';
+import { CONTEST_PROFILE_QUERY_KEY, LEADERBOARD_SELF_QUERY_KEY } from '#/hooks/useContestProfile.js';
+import { registerContest } from '#/services/points/index.js';
 
-/** Joins the contest with the chosen deposit, then refetches the profile. */
+/** Registers with the chosen deposit, then refetches the profile (active immediately). */
 export function useJoinContest() {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: (initialDeposit: number) => joinPointsContest(initialDeposit),
+        mutationFn: (initialDeposit: number) => registerContest(initialDeposit),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: CONTEST_PROFILE_QUERY_KEY });
-            queryClient.invalidateQueries({ queryKey: ['lol-worlds', 'points-rank'] });
+            void queryClient.invalidateQueries({ queryKey: CONTEST_PROFILE_QUERY_KEY });
+            void queryClient.invalidateQueries({ queryKey: LEADERBOARD_SELF_QUERY_KEY });
+            void queryClient.invalidateQueries({ queryKey: ['lol-worlds', 'points-rank'] });
         },
     });
 }

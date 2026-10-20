@@ -40,11 +40,14 @@
             "pnlLabel": "目前盈虧",
             "winRate": "勝率",
             "rankLabel": "目前排名",
-            "rankGap": "距離第 {rank} 名還差: {points} 分",
+            "rankGap": "再漲 {gap}% 收益率升到第 {rank} 名",
             "rankTop": "你已在榜首",
             "climb": "衝榜",
             "eliminatedNote": "積分歸零，已被淘汰",
-            "bridgeError": "請在 Firefly App 或 Firefly 網頁版開啟本頁面。"
+            "bridgeError": "請在 Firefly App 或 Firefly 網頁版開啟本頁面。",
+            "withdraw": "提領",
+            "statusPending": "待定",
+            "statusClosed": "已關閉"
         },
         "prize": {
             "title": "獎勵",
@@ -116,7 +119,6 @@
             "colParticipant": "參賽者",
             "colPoints": "積分",
             "colPnl": "盈虧(%)",
-            "colTrend": "走勢",
             "youTag": "我",
             "eliminatedTag": "淘汰",
             "winRateSuffix": "勝率",
@@ -125,7 +127,10 @@
             "openProfile": "查看參賽者主頁",
             "totalPlayers": "共 {count} 人參賽",
             "empty": "暫無上榜參賽者。",
-            "bridgeError": "請在 Firefly App 或 Firefly 網頁版開啟本頁面。"
+            "bridgeError": "請在 Firefly App 或 Firefly 網頁版開啟本頁面。",
+            "loginTitle": "即時排行榜",
+            "loginCopy": "登入 Firefly 帳號，查看即時排名和你自己的名次。",
+            "loginButton": "登入"
         },
         "rankBar": {
             "youTag": "我",

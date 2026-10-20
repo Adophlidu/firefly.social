@@ -5,14 +5,15 @@ import type { LolActivityStatus } from '#/services/activity/types.js';
 export interface GlobalDataContextType {
     /** Polymarket proxy address; null when logged out / unavailable. */
     polymarketAddress: string | null;
-    /** Numeric activity id from `/v1/activity/info` — threaded into every polymarket call. */
-    activityId: number | null;
     /** Derived activity status — drives the hero CTA states. */
     activityStatus: LolActivityStatus;
     /** ISO start time — countdown target while status is "not_started". */
     activityStartsAt: string | null;
     /** ISO end time — countdown target while status is "active" or "ended". */
     activityEndsAt: string | null;
+    /** Signup deposit bounds from `/v1/lol-worlds/deposit-rules`; null until loaded (constants apply). */
+    minDepositUsd: number | null;
+    maxDepositUsd: number | null;
     isActivityLoading: boolean;
     /**
      * True only once `/v1/activity/info` has actually returned a row — covers both
@@ -30,10 +31,11 @@ export interface GlobalDataContextType {
 
 export const GlobalDataContext = createContext<GlobalDataContextType>({
     polymarketAddress: null,
-    activityId: null,
     activityStatus: 'active',
     activityStartsAt: null,
     activityEndsAt: null,
+    minDepositUsd: null,
+    maxDepositUsd: null,
     isActivityLoading: false,
     activityInfoResolved: false,
     isAccountResolving: false,

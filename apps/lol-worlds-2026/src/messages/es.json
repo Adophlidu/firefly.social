@@ -40,11 +40,14 @@
             "pnlLabel": "PnL actual",
             "winRate": "Tasa de acierto",
             "rankLabel": "Puesto actual",
-            "rankGap": "{points} pts para el puesto {rank}",
+            "rankGap": "+{gap}% de rendimiento para llegar al #{rank}",
             "rankTop": "Estás en la cima",
             "climb": "Subir",
             "eliminatedNote": "Puntos a cero: eliminado",
-            "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly."
+            "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly.",
+            "withdraw": "Retirar",
+            "statusPending": "Pendiente",
+            "statusClosed": "Cerrado"
         },
         "prize": {
             "title": "Premios",
@@ -116,7 +119,6 @@
             "colParticipant": "Participante",
             "colPoints": "Puntos",
             "colPnl": "PnL(%)",
-            "colTrend": "Tendencia",
             "youTag": "Tú",
             "eliminatedTag": "Fuera",
             "winRateSuffix": "acierto",
@@ -125,7 +127,10 @@
             "openProfile": "Abrir perfil del participante",
             "totalPlayers": "{count} participantes",
             "empty": "Aún no hay participantes clasificados.",
-            "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly."
+            "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly.",
+            "loginTitle": "Clasificación en vivo",
+            "loginCopy": "Inicia sesión con tu cuenta de Firefly para ver la clasificación en vivo y tu propia posición.",
+            "loginButton": "Iniciar sesión"
         },
         "rankBar": {
             "youTag": "Tú",

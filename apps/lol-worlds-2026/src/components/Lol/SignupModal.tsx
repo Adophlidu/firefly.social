@@ -5,13 +5,9 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
-import {
-    INITIAL_POINTS,
-    SIGNUP_DEPOSIT_STEP,
-    SIGNUP_MIN_DEPOSIT,
-    SIGNUP_MIN_WALLET_CASH,
-} from '#/constants/lolConfig.js';
+import { INITIAL_POINTS, SIGNUP_DEPOSIT_STEP, SIGNUP_MIN_DEPOSIT } from '#/constants/lolConfig.js';
 import { formatAmount } from '#/helpers/formatAmount.js';
+import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useJoinContest } from '#/hooks/useJoinContest.js';
 import { useWalletCashBalance } from '#/hooks/useWalletCashBalance.js';
 import { captureJoinSuccess } from '#/providers/telemetry/captureLolEvent.js';
@@ -23,12 +19,17 @@ interface SignupModalProps {
 
 /**
  * Signup modal (design pending from PM — built to the requirements spec in the
- * page's visual theme): Predict-wallet USDC check (≥ $100), ±$100 stepper,
- * resulting ratio R = deposit / 100, rules summary, confirm → join.
+ * page's visual theme): Predict-wallet USDC check (≥ min deposit), ±$100
+ * stepper, resulting ratio R = deposit / 100, rules summary, confirm → join.
+ * Registering scores on the user's own Polymarket account — the deposit only
+ * locks the points ratio, nothing moves.
  */
 export function SignupModal({ open, onOpenChange }: SignupModalProps) {
     const t = useTranslations('lol.signup');
-    const [deposit, setDeposit] = useState<number>(SIGNUP_MIN_DEPOSIT);
+    const { minDepositUsd, maxDepositUsd } = useGlobalData();
+    // Backend `deposit-rules` is authoritative while loaded; constants are the fallback.
+    const minDeposit = minDepositUsd ?? SIGNUP_MIN_DEPOSIT;
+    const [deposit, setDeposit] = useState<number>(minDeposit);
 
     const balanceQuery = useWalletCashBalance(open);
     const joinMutation = useJoinContest();
@@ -37,25 +38,29 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
     const [wasOpen, setWasOpen] = useState(false);
     if (open && !wasOpen) {
         setWasOpen(true);
-        setDeposit(SIGNUP_MIN_DEPOSIT);
+        setDeposit(minDeposit);
     } else if (!open && wasOpen) {
         setWasOpen(false);
     }
 
     const cash = balanceQuery.data?.cash_balance ?? null;
     const balanceReady = !balanceQuery.isLoading && cash !== null;
-    const eligible = balanceReady && cash >= SIGNUP_MIN_WALLET_CASH;
+    // Backend rule: available pUSD balance must reach the minimum deposit.
+    const eligible = balanceReady && cash >= minDeposit;
 
     const maxDeposit = useMemo(() => {
-        if (!balanceReady) return SIGNUP_MIN_DEPOSIT;
-        // Step down from the wallet cash to the closest step boundary.
-        return Math.max(SIGNUP_MIN_DEPOSIT, Math.floor(cash / SIGNUP_DEPOSIT_STEP) * SIGNUP_DEPOSIT_STEP);
-    }, [balanceReady, cash]);
+        // Wallet cash ceiling, stepped down; clamped to the backend's bounds.
+        const cashCeiling = balanceReady
+            ? Math.max(minDeposit, Math.floor(cash / SIGNUP_DEPOSIT_STEP) * SIGNUP_DEPOSIT_STEP)
+            : minDeposit;
+        const boundsCeiling = maxDepositUsd ?? Number.POSITIVE_INFINITY;
+        return Math.max(minDeposit, Math.min(boundsCeiling, cashCeiling));
+    }, [balanceReady, cash, minDeposit, maxDepositUsd]);
 
     const ratio = deposit / INITIAL_POINTS;
 
     const step = (delta: number) => {
-        setDeposit((prev) => Math.min(maxDeposit, Math.max(SIGNUP_MIN_DEPOSIT, prev + delta)));
+        setDeposit((prev) => Math.min(maxDeposit, Math.max(minDeposit, prev + delta)));
     };
 
     const handleConfirm = async () => {
@@ -123,7 +128,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
 
                     {balanceReady && !eligible ? (
                         <div className="mt-2 rounded-[4px] border border-[rgba(147,0,10,0.6)] bg-[rgba(147,0,10,0.25)] px-3 py-2 text-[12px] leading-5 text-[#ffdad6]">
-                            {t('insufficient', { min: SIGNUP_MIN_WALLET_CASH })}
+                            {t('insufficient', { min: minDeposit })}
                         </div>
                     ) : null}
 
@@ -141,7 +146,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                             <button
                                 type="button"
                                 onClick={() => step(-SIGNUP_DEPOSIT_STEP)}
-                                disabled={deposit <= SIGNUP_MIN_DEPOSIT}
+                                disabled={deposit <= minDeposit}
                                 aria-label={t('decrease')}
                                 className="font-anton flex size-10 shrink-0 items-center justify-center rounded-[2px] bg-[#25293b] text-[18px] text-[#dee1fa] transition-colors hover:bg-[#2b3044] disabled:opacity-30"
                             >
@@ -165,7 +170,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                         </div>
                         <span className="text-[11px] leading-4 text-[#8b8fa8]">
                             {t('stepperHint', {
-                                min: SIGNUP_MIN_DEPOSIT,
+                                min: minDeposit,
                                 step: SIGNUP_DEPOSIT_STEP,
                                 points: INITIAL_POINTS,
                             })}
@@ -185,7 +190,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                     <button
                         type="button"
                         onClick={handleConfirm}
-                        disabled={!eligible || deposit < SIGNUP_MIN_DEPOSIT || joinMutation.isPending}
+                        disabled={!eligible || deposit < minDeposit || joinMutation.isPending}
                         className="mt-5 flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#2547ff] py-[10px] text-[15px] font-medium tracking-[1.1px] text-[#d9dcff] uppercase transition-all hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                         {joinMutation.isPending ? t('confirming') : t('confirm')}

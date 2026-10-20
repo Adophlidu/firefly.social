@@ -40,7 +40,7 @@ export const FloatingRankBar = memo(function FloatingRankBar() {
                             {t('pointsLabel', { points: formatAmount(profile.currentPoints, 0) })}
                         </span>
                         <span className="text-[11px] leading-4 text-[#8b8fa8]">
-                            {formatSignedUsd(profile.pnl, 2)} · {profile.pnlPercent >= 0 ? '+' : ''}
+                            {formatSignedUsd(profile.pnlUsd, 2)} · {profile.pnlPercent >= 0 ? '+' : ''}
                             {formatAmount(profile.pnlPercent, 1)}%
                         </span>
                     </span>

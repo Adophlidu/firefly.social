@@ -1,130 +1,175 @@
 /**
- * Points-contest client for the LoL Worlds 2026 campaign.
+ * LoL Worlds 2026 points-contest client (FW-8288 backend).
  *
- * PROPOSED CONTRACT for FW-8288 (junlin) — modelled on the existing
- * `/v1/polymarket/activity/*` family:
- *
- *   GET  /v1/polymarket/activity/points/profile?proxy_address=<addr>
- *        → PointsProfileDto | null          (null = not joined)
- *   GET  /v1/polymarket/activity/points/rank?cursor=<offset>&size=<n>
- *        → { total_page, total_count, items: PointsRankItemDto[] }
- *   POST /v1/polymarket/activity/points/join   { initial_deposit }
- *        → ok
- *
- * Align final paths/fields with the backend when it ships; the DTO mappers
- * below are the single place to adjust.
+ * Endpoints under `/v1/lol-worlds/*` (JWT-authed except `deposit-rules`); every
+ * decimal field arrives as an 8-dp string and is mapped to a number here. The
+ * DTO mappers below are the single place to adjust if the wire format changes.
+ * There is no separate activity wallet: the entry scores on the user's own
+ * Polymarket account and funds move through the regular Polymarket flows.
  */
 
-import { LEADERBOARD_PAGE_SIZE, POINTS_MOCK_ENABLED } from '#/constants/lolConfig.js';
+import {
+    LEADERBOARD_PAGE_SIZE,
+    POINTS_MOCK_ENABLED,
+    SIGNUP_MAX_DEPOSIT,
+    SIGNUP_MIN_DEPOSIT,
+} from '#/constants/lolConfig.js';
 import { delay } from '#/helpers/delay.js';
 import { requestFireflyApi } from '#/helpers/fireflyApi.js';
 import { mockContestProfile, mockLeaderboardPage } from '#/services/points/mock.js';
-import type { ContestProfile, LeaderboardEntry, LeaderboardPage } from '#/services/points/types.js';
+import type {
+    ContestProfile,
+    ContestStatus,
+    DepositRules,
+    LeaderboardEntry,
+    LeaderboardPage,
+} from '#/services/points/types.js';
 
-// --- DTOs (snake_case wire format) ---
+// --- DTOs (wire format: camelCase keys, 8-dp decimal strings) ---
 
-export interface PointsProfileDto {
-    status: 'active' | 'eliminated';
-    initial_deposit: number;
-    point_ratio: number;
-    current_points: number;
-    frozen_points: number;
-    pnl: number;
-    pnl_percent: number;
-    winning_percent: number;
-    rank?: number | null;
-    rank_gap?: number | null;
-    pnl_curve?: number[];
+export interface LolWorldsCardDto {
+    id: number;
+    /** '' while the entry is not scoring (legacy pending / eliminated / closed). */
+    depositAddress: string;
+    initialDeposit: string;
+    pointRatio: string;
+    currentPoints: string;
+    frozenPoints: string;
+    availablePoints: string;
+    pnl: string;
+    pnlPercent: string;
+    winningPercent: string;
+    status: ContestStatus;
+    startedAt: string;
 }
 
-export interface PointsRankDisplayInfoDto {
-    ensHandle?: string;
-    avatarUrl?: string;
-    fireflyName?: string;
-    fireflyAvatarUrl?: string;
+export interface LolWorldsSelfDto extends LolWorldsCardDto {
+    /** null while not active. */
+    rank: number | null;
+    /** PnL-rate gap to the rank above; null at #1 or unranked. */
+    gapToPrev: string | null;
 }
 
-export interface PointsRankItemDto {
-    rank: number;
-    proxy_address: string;
-    displayInfo?: PointsRankDisplayInfoDto;
-    current_points: number;
-    winning_percent: number;
-    pnl: number;
-    pnl_percent: number;
-    is_eliminated?: boolean;
-    pnl_curve?: number[];
-}
-
-export interface PointsRankRespDto {
-    total_page: number;
-    total_count: number;
-    items: PointsRankItemDto[];
+export interface LolWorldsLeaderboardDto {
+    /** Bare cards — rank is the offset within the ordering. */
+    list: LolWorldsCardDto[];
+    total: number;
+    page: number;
+    size: number;
+    self: LolWorldsSelfDto | null;
 }
 
 // --- mapping helpers ---
 
-function shortenWalletAddress(address: string): string {
-    const trimmed = address.trim();
-    if (trimmed.length < 10) return trimmed;
-    return `${trimmed.slice(0, 6)}...${trimmed.slice(-4)}`;
+function toNumber(value: string | null | undefined): number {
+    const parsed = Number(value ?? 0);
+    return Number.isFinite(parsed) ? parsed : 0;
 }
 
-export function mapProfileDto(dto: PointsProfileDto): ContestProfile {
+export function mapProfileDto(dto: LolWorldsCardDto, rank?: number | null, rankGap?: number | null): ContestProfile {
     return {
         joined: true,
-        status: dto.status === 'eliminated' ? 'eliminated' : 'active',
-        initialDeposit: dto.initial_deposit,
-        pointRatio: dto.point_ratio,
-        currentPoints: dto.current_points,
-        frozenPoints: dto.frozen_points,
-        pnl: dto.pnl,
-        pnlPercent: dto.pnl_percent,
-        winningPercent: dto.winning_percent,
-        rank: dto.rank ?? null,
-        rankGap: dto.rank_gap ?? null,
-        pnlCurve: dto.pnl_curve ?? [],
+        entryId: dto.id,
+        status: dto.status,
+        depositAddress: dto.depositAddress ?? '',
+        initialDeposit: toNumber(dto.initialDeposit),
+        pointRatio: toNumber(dto.pointRatio),
+        currentPoints: toNumber(dto.currentPoints),
+        frozenPoints: toNumber(dto.frozenPoints),
+        availablePoints: toNumber(dto.availablePoints),
+        pnl: toNumber(dto.pnl),
+        pnlUsd: toNumber(dto.pnl) * toNumber(dto.pointRatio),
+        pnlPercent: toNumber(dto.pnlPercent),
+        winningPercent: toNumber(dto.winningPercent),
+        rank: rank ?? null,
+        rankGap: rankGap ?? null,
+        startedAt: dto.startedAt ?? null,
     };
 }
 
-export function mapRankItemDto(dto: PointsRankItemDto): LeaderboardEntry {
-    const info = dto.displayInfo;
-    const fireflyName = info?.fireflyName?.trim();
-    const nickname = fireflyName || info?.ensHandle?.trim() || shortenWalletAddress(dto.proxy_address);
+export function mapLeaderboardItemDto(dto: LolWorldsCardDto, rank: number): LeaderboardEntry {
     return {
-        rank: dto.rank,
-        proxyAddress: dto.proxy_address,
-        nickname,
-        avatarUrl: info?.fireflyAvatarUrl?.trim() || info?.avatarUrl?.trim() || '',
-        currentPoints: dto.current_points,
-        winningPercent: dto.winning_percent,
-        pnl: dto.pnl,
-        pnlPercent: dto.pnl_percent,
-        isEliminated: !!dto.is_eliminated,
-        pnlCurve: dto.pnl_curve ?? [],
+        entryId: dto.id,
+        rank,
+        depositAddress: dto.depositAddress ?? '',
+        currentPoints: toNumber(dto.currentPoints),
+        winningPercent: toNumber(dto.winningPercent),
+        pnl: toNumber(dto.pnl),
+        pnlUsd: toNumber(dto.pnl) * toNumber(dto.pointRatio),
+        pnlPercent: toNumber(dto.pnlPercent),
     };
 }
 
 // --- API calls ---
 
-/** My contest profile; null payload means the address never joined. */
-export async function fetchPointsProfile(proxyAddress: string, signal?: AbortSignal): Promise<ContestProfile | null> {
+/**
+ * Signup bounds (public, no JWT). Rejects with 400 while the activity is not
+ * open — callers fall back to the static constants meanwhile.
+ */
+export async function fetchDepositRules(signal?: AbortSignal): Promise<DepositRules> {
+    if (POINTS_MOCK_ENABLED) {
+        await delay(150);
+        return { minDepositUsd: SIGNUP_MIN_DEPOSIT, maxDepositUsd: SIGNUP_MAX_DEPOSIT };
+    }
+
+    return requestFireflyApi<DepositRules>('/v1/lol-worlds/deposit-rules', {
+        auth: false,
+        signal,
+    });
+}
+
+/** Registers with the chosen initial deposit (USD) — returns the entry, active immediately. */
+export async function registerContest(initialDeposit: number, signal?: AbortSignal): Promise<ContestProfile> {
+    if (POINTS_MOCK_ENABLED) {
+        await delay(600);
+        return mockContestProfile(true);
+    }
+
+    const dto = await requestFireflyApi<LolWorldsCardDto>('/v1/lol-worlds/register', {
+        method: 'POST',
+        body: { initialDeposit },
+        signal,
+    });
+    return mapProfileDto(dto);
+}
+
+/**
+ * My latest entry. The backend answers `data: null` when the account never
+ * joined — `allowNullData` passes that through so callers get null (signup CTA)
+ * instead of an error. No rank — see fetchLeaderboardSelf.
+ */
+export async function fetchContestMe(signal?: AbortSignal): Promise<ContestProfile | null> {
     if (POINTS_MOCK_ENABLED) {
         await delay(300);
         // Mock: everyone is joined — flip to false to preview the signup CTA.
         return mockContestProfile(true);
     }
 
-    const dto = await requestFireflyApi<PointsProfileDto | null>('/v1/polymarket/activity/points/profile', {
-        auth: false,
-        query: { proxy_address: proxyAddress.trim() },
+    const dto = await requestFireflyApi<LolWorldsCardDto | null>('/v1/lol-worlds/me', {
+        allowNullData: true,
         signal,
     });
     return dto ? mapProfileDto(dto) : null;
 }
 
-/** One leaderboard page; `cursor` is a zero-based offset (rank offset). */
-export async function fetchPointsRankPage(
+/** My own rank + gap, from the leaderboard response's `self` (present on every page). */
+export async function fetchLeaderboardSelf(signal?: AbortSignal): Promise<ContestProfile | null> {
+    if (POINTS_MOCK_ENABLED) {
+        await delay(300);
+        return mockContestProfile(true);
+    }
+
+    const dto = await requestFireflyApi<LolWorldsLeaderboardDto>('/v1/lol-worlds/leaderboard', {
+        query: { page: 1, size: 20 },
+        signal,
+    });
+    return dto.self
+        ? mapProfileDto(dto.self, dto.self.rank, dto.self.gapToPrev === null ? null : toNumber(dto.self.gapToPrev))
+        : null;
+}
+
+/** One leaderboard page; ranks derive from the page offset (list items carry no rank). */
+export async function fetchLeaderboardPage(
     page: number,
     pageSize: number = LEADERBOARD_PAGE_SIZE,
     signal?: AbortSignal,
@@ -136,35 +181,20 @@ export async function fetchPointsRankPage(
         return mockLeaderboardPage(safePage);
     }
 
-    const dto = await requestFireflyApi<PointsRankRespDto>('/v1/polymarket/activity/points/rank', {
-        auth: false,
-        query: { cursor: (safePage - 1) * pageSize, size: pageSize },
+    const dto = await requestFireflyApi<LolWorldsLeaderboardDto>('/v1/lol-worlds/leaderboard', {
+        query: { page: safePage, size: pageSize },
         signal,
     });
 
-    const totalCount = dto.total_count ?? 0;
+    const totalCount = dto.total ?? 0;
+    const firstRank = ((dto.page ?? safePage) - 1) * (dto.size ?? pageSize) + 1;
     return {
-        items: (dto.items ?? []).map(mapRankItemDto),
+        items: (dto.list ?? []).map((item, index) => mapLeaderboardItemDto(item, firstRank + index)),
         totalCount,
         page: safePage,
         pageSize,
         totalPages: Math.max(1, Math.ceil(totalCount / pageSize)),
     };
-}
-
-/** Joins the contest with the chosen initial deposit — requires an auth token. */
-export async function joinPointsContest(initialDeposit: number, signal?: AbortSignal): Promise<void> {
-    if (POINTS_MOCK_ENABLED) {
-        await delay(600);
-        return;
-    }
-
-    await requestFireflyApi<unknown>('/v1/polymarket/activity/points/join', {
-        method: 'POST',
-        body: { initial_deposit: initialDeposit },
-        auth: true,
-        signal,
-    });
 }
 
 export { LEADERBOARD_PAGE_SIZE };

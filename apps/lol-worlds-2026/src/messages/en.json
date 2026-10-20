@@ -40,11 +40,14 @@
             "pnlLabel": "Current PnL",
             "winRate": "Win rate",
             "rankLabel": "Current Rank",
-            "rankGap": "{points} pts to #{rank}",
+            "rankGap": "+{gap}% ROE to #{rank}",
             "rankTop": "You're at the top",
             "climb": "Climb",
             "eliminatedNote": "Points hit zero — eliminated",
-            "bridgeError": "Please open this page in the Firefly app or Firefly web."
+            "bridgeError": "Please open this page in the Firefly app or Firefly web.",
+            "withdraw": "Withdraw",
+            "statusPending": "Pending",
+            "statusClosed": "Closed"
         },
         "prize": {
             "title": "Prize",
@@ -116,7 +119,6 @@
             "colParticipant": "Participant",
             "colPoints": "Points",
             "colPnl": "PnL(%)",
-            "colTrend": "Trend",
             "youTag": "You",
             "eliminatedTag": "Out",
             "winRateSuffix": "win rate",
@@ -125,7 +127,10 @@
             "openProfile": "Open participant profile",
             "totalPlayers": "{count} players",
             "empty": "No ranked participants yet.",
-            "bridgeError": "Please open this page in the Firefly app or Firefly web."
+            "bridgeError": "Please open this page in the Firefly app or Firefly web.",
+            "loginTitle": "Live leaderboard",
+            "loginCopy": "Sign in with your Firefly account to see the live standings and your own rank.",
+            "loginButton": "Log In"
         },
         "rankBar": {
             "youTag": "You",

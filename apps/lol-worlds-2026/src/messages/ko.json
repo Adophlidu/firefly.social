@@ -40,11 +40,14 @@
             "pnlLabel": "현재 손익",
             "winRate": "승률",
             "rankLabel": "현재 랭킹",
-            "rankGap": "{rank}위까지 {points}pt",
+            "rankGap": "+{gap}%면 #{rank}위로",
             "rankTop": "최상위입니다",
             "climb": "도전",
             "eliminatedNote": "포인트가 0이 되어 탈락했습니다",
-            "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요."
+            "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요.",
+            "withdraw": "출금",
+            "statusPending": "보류",
+            "statusClosed": "종료됨"
         },
         "prize": {
             "title": "상금",
@@ -116,7 +119,6 @@
             "colParticipant": "참가자",
             "colPoints": "포인트",
             "colPnl": "손익(%)",
-            "colTrend": "추이",
             "youTag": "나",
             "eliminatedTag": "탈락",
             "winRateSuffix": "승률",
@@ -125,7 +127,10 @@
             "openProfile": "참가자 프로필 열기",
             "totalPlayers": "{count}명 참가",
             "empty": "아직 랭킹된 참가자가 없습니다.",
-            "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요."
+            "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요.",
+            "loginTitle": "실시간 리더보드",
+            "loginCopy": "Firefly 계정에 로그인하면 실시간 순위와 내 순위를 확인할 수 있습니다.",
+            "loginButton": "로그인"
         },
         "rankBar": {
             "youTag": "나",

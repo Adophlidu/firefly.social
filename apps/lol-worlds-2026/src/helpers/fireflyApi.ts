@@ -1,12 +1,14 @@
-import { FIREFLY_API_URL } from '#/constants/index.js';
+import { FIREFLY_DEV_KEY_HEADER, isFireflyDevKeyOrigin, readFireflyDevKey } from '@dimensiondev/utils/fireflyDevKey';
+
+import { getFireflyApiUrl } from '#/constants/fireflyApiUrl.js';
 import { getFireflyToken } from '#/helpers/getFireflyToken.js';
 import type { FireflyApiResponse } from '#/types/fireflyApi.js';
 
-export function resolveFireflyApiData<T>(response: FireflyApiResponse<T>): T {
+export function resolveFireflyApiData<T>(response: FireflyApiResponse<T>, allowNullData = false): T {
     if (response.error?.length) {
         throw new Error(response.error[0] ?? 'Unknown error');
     }
-    if (response.data === undefined || response.data === null) {
+    if (response.data === undefined || (response.data === null && !allowNullData)) {
         throw new Error('Response data not found');
     }
     return response.data;
@@ -20,12 +22,14 @@ export interface RequestFireflyApiOptions {
     body?: unknown;
     /** Attach Authorization Bearer token. Default true. */
     auth?: boolean;
+    /** Pass a JSON `null` payload through instead of throwing (absent `data` still throws). */
+    allowNullData?: boolean;
     signal?: AbortSignal;
 }
 
 function buildFireflyUrl(path: string, query?: FireflyApiQuery): URL {
     const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-    const url = new URL(`${FIREFLY_API_URL}${normalizedPath}`);
+    const url = new URL(`${getFireflyApiUrl()}${normalizedPath}`);
 
     if (query) {
         for (const [key, value] of Object.entries(query)) {
@@ -40,7 +44,8 @@ function buildFireflyUrl(path: string, query?: FireflyApiQuery): URL {
 
 /** Authenticated Firefly API request with `{ code, data, error }` unwrap. */
 export async function requestFireflyApi<T>(path: string, options: RequestFireflyApiOptions = {}): Promise<T> {
-    const { method = 'GET', query, body, auth = true, signal } = options;
+    const { method = 'GET', query, body, auth = true, allowNullData = false, signal } = options;
+    const url = buildFireflyUrl(path, query);
     const headers: Record<string, string> = {};
 
     if (auth) {
@@ -48,11 +53,18 @@ export async function requestFireflyApi<T>(path: string, options: RequestFirefly
         headers.Authorization = `Bearer ${token}`;
     }
 
+    // The api-dev gateway rejects keyless requests; the key is shared through
+    // the host's dev-key cookie, readable here because the iframe is same-origin.
+    if (isFireflyDevKeyOrigin(url)) {
+        const devKey = readFireflyDevKey();
+        if (devKey) headers[FIREFLY_DEV_KEY_HEADER] = devKey;
+    }
+
     if (body !== undefined) {
         headers['Content-Type'] = 'application/json';
     }
 
-    const response = await fetch(buildFireflyUrl(path, query), {
+    const response = await fetch(url, {
         method,
         headers,
         body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -73,5 +85,5 @@ export async function requestFireflyApi<T>(path: string, options: RequestFirefly
     }
 
     const json = (await response.json()) as FireflyApiResponse<T>;
-    return resolveFireflyApiData(json);
+    return resolveFireflyApiData(json, allowNullData);
 }

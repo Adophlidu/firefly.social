@@ -9,14 +9,17 @@ import { GlobalDataContext } from '#/contexts/GlobalDataContext.js';
 import { useLoginState } from '#/hooks/useLogin.js';
 import { useNow } from '#/hooks/useNow.js';
 import { fetchLolActivityInfo, normalizeIsoTime, resolveActivityStatus } from '#/services/activity/index.js';
+import { fetchDepositRules } from '#/services/points/index.js';
 import { fetchPolymarketAccount } from '#/services/polymarket/index.js';
 
 type GlobalDataProviderProps = PropsWithChildren;
 
 /**
  * Provides live global event data:
- * - `activityId` / `activityStatus` / start+end times from `/v1/activity/info`
+ * - `activityStatus` / start+end times from `/v1/activity/info`
  *   (unauthenticated, always fetched).
+ * - signup deposit bounds from `/v1/lol-worlds/deposit-rules` (400 while the
+ *   activity is not open — bounds stay null and the constants apply).
  * - `polymarketAddress` from `/polymarket/v1/polymarket/getAccount`, resolved
  *   only once the user is logged in (gates the private hooks).
  *
@@ -28,6 +31,14 @@ export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
         queryKey: ['lol-worlds', 'activity-info'],
         queryFn: ({ signal }) => fetchLolActivityInfo(signal),
         staleTime: 1000 * 60,
+    });
+
+    const rulesQuery = useQuery({
+        queryKey: ['lol-worlds', 'deposit-rules'],
+        queryFn: ({ signal }) => fetchDepositRules(signal),
+        staleTime: 1000 * 60,
+        // 400 while the activity is not open — not worth retrying.
+        retry: false,
     });
 
     // `token` is present only when logged in (getFireflyToken throws otherwise).
@@ -47,6 +58,7 @@ export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
     // reference unless the status actually flips.
     const now = useNow();
     const activityStatus = info ? resolveActivityStatus(info, now) : LOL_MOCK_ACTIVITY_STATUS;
+    const depositRules = rulesQuery.data ?? null;
 
     // True only while the login token → getAccount chain is genuinely in flight;
     // lets the hero CTA render a spinner instead of flashing the wrong state.
@@ -55,16 +67,17 @@ export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
 
     const value = useMemo(
         () => ({
-            activityId: info?.id ?? null,
             activityStatus,
             activityStartsAt: normalizeIsoTime(info?.start_time) ?? LOL_EVENT_STARTS_AT,
             activityEndsAt: normalizeIsoTime(info?.end_time) ?? LOL_EVENT_ENDS_AT,
+            minDepositUsd: depositRules?.minDepositUsd ?? null,
+            maxDepositUsd: depositRules?.maxDepositUsd ?? null,
             polymarketAddress: accountQuery.data?.proxyAddress ?? null,
             isActivityLoading: infoQuery.isLoading,
             activityInfoResolved: !!info,
             isAccountResolving,
         }),
-        [info, activityStatus, accountQuery.data, infoQuery.isLoading, isAccountResolving],
+        [info, activityStatus, depositRules, accountQuery.data, infoQuery.isLoading, isAccountResolving],
     );
 
     return <GlobalDataContext.Provider value={value}>{children}</GlobalDataContext.Provider>;

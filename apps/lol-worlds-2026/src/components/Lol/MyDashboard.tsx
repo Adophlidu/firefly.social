@@ -6,8 +6,8 @@ import { toast } from 'sonner';
 
 import { LolAvatar } from '#/components/Lol/Avatar.js';
 import { SectionHeader } from '#/components/Lol/SectionHeader.js';
-import { Sparkline } from '#/components/Lol/Sparkline.js';
 import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
+import { openBetWithdraw } from '#/helpers/openBetWithdraw.js';
 import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openPredictionAccount } from '#/helpers/openPredictionAccount.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
@@ -68,31 +68,67 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
         }
     };
 
+    const handleWithdraw = async () => {
+        await captureRedirectClick('withdraw');
+
+        try {
+            await openBetWithdraw();
+        } catch {
+            toast.error(t('bridgeError'));
+        }
+    };
+
     const handleClimb = async () => {
         await captureClimbClick('dashboard');
         await openLolCategory();
     };
+
+    // Contest funds live in the user's own Polymarket account — withdrawing is
+    // the regular wallet flow, available to every joined entry.
+    const canWithdraw = isLoggedIn && !!profile?.joined;
 
     const header = (
         <SectionHeader
             title={t('title')}
             right={
                 isLoggedIn && profile?.joined ? (
-                    <button
-                        type="button"
-                        onClick={handleMyPositions}
-                        className="flex items-center gap-[6px] rounded-[2px] bg-[#2547ff] px-4 py-[6px] transition-transform hover:scale-[1.02] active:scale-[0.98]"
-                    >
-                        <svg width="12" height="13" viewBox="0 0 12 13" fill="none" aria-hidden>
-                            <rect x="0.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
-                            <rect x="7.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
-                            <rect x="0.5" y="7.5" width="4" height="4" stroke="#dee1fa" />
-                            <rect x="7.5" y="7.5" width="4" height="4" fill="#00dbe9" stroke="#00dbe9" />
-                        </svg>
-                        <span className="text-[12px] font-medium tracking-[0.65px] text-[#dee1fa] uppercase sm:text-[13px]">
-                            {t('myPositions')}
-                        </span>
-                    </button>
+                    <div className="flex items-center gap-2">
+                        {canWithdraw ? (
+                            <button
+                                type="button"
+                                onClick={handleWithdraw}
+                                className="flex items-center gap-[6px] rounded-[2px] bg-[#25293b] px-4 py-[6px] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                            >
+                                <svg width="12" height="13" viewBox="0 0 12 13" fill="none" aria-hidden>
+                                    <path
+                                        d="M6 1.5v7M6 1.5L3 4.5M6 1.5l3 3M1.5 8.5v2a1 1 0 001 1h7a1 1 0 001-1v-2"
+                                        stroke="#dee1fa"
+                                        strokeWidth="1.2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                </svg>
+                                <span className="text-[12px] font-medium tracking-[0.65px] text-[#dee1fa] uppercase sm:text-[13px]">
+                                    {t('withdraw')}
+                                </span>
+                            </button>
+                        ) : null}
+                        <button
+                            type="button"
+                            onClick={handleMyPositions}
+                            className="flex items-center gap-[6px] rounded-[2px] bg-[#2547ff] px-4 py-[6px] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                        >
+                            <svg width="12" height="13" viewBox="0 0 12 13" fill="none" aria-hidden>
+                                <rect x="0.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
+                                <rect x="7.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
+                                <rect x="0.5" y="7.5" width="4" height="4" stroke="#dee1fa" />
+                                <rect x="7.5" y="7.5" width="4" height="4" fill="#00dbe9" stroke="#00dbe9" />
+                            </svg>
+                            <span className="text-[12px] font-medium tracking-[0.65px] text-[#dee1fa] uppercase sm:text-[13px]">
+                                {t('myPositions')}
+                            </span>
+                        </button>
+                    </div>
                 ) : null
             }
         />
@@ -154,11 +190,13 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
 
     // Joined — the 4-card KPI bento.
     const eliminated = profile.status === 'eliminated';
-    const availablePoints = Math.max(0, Math.round((profile.currentPoints - profile.frozenPoints) * 100) / 100);
+    const closed = profile.status === 'closed' || profile.status === 'pending';
+    const availablePoints = profile.availablePoints;
     const availableRatio =
         profile.currentPoints > 0 ? Math.min(100, (availablePoints / profile.currentPoints) * 100) : 0;
     const nickname = accountProfile.data?.nickname ?? t('defaultNickname');
     const avatarFallback = accountProfile.data?.avatar.fallback ?? nickname.charAt(0).toUpperCase();
+    const walletLabel = profile.depositAddress || polymarketAddress;
 
     return (
         <section className="flex w-full flex-col gap-4">
@@ -173,6 +211,13 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
                                 <span className="size-[6px] rounded-full bg-[#ffb4ab]" />
                                 <span className="text-[10px] font-medium tracking-[1.4px] text-[#ffdad6] uppercase">
                                     {t('statusEliminated')}
+                                </span>
+                            </span>
+                        ) : closed ? (
+                            <span className="flex items-center gap-1 rounded-[2px] bg-[#303447] px-1 py-[2px]">
+                                <span className="size-[6px] rounded-full bg-[#8b8fa8]" />
+                                <span className="text-[10px] font-medium tracking-[1.4px] text-[#c4c5da] uppercase">
+                                    {profile.status === 'pending' ? t('statusPending') : t('statusClosed')}
                                 </span>
                             </span>
                         ) : (
@@ -196,7 +241,7 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
                                 {nickname}
                             </span>
                             <span className="font-space-grotesk text-[12px] leading-[18px] text-[#c4c5da]">
-                                {t('walletLabel')}: {polymarketAddress ? shortenAddress(polymarketAddress) : '—'}
+                                {t('walletLabel')}: {walletLabel ? shortenAddress(walletLabel) : '—'}
                             </span>
                         </div>
                     </div>
@@ -243,14 +288,13 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
                             {formatAmount(profile.pnlPercent, 1)}%
                         </span>
                     </div>
-                    <div className="flex h-[38px] w-full items-center justify-between">
+                    <div className="flex h-[38px] w-full items-center justify-start">
                         <p className="flex items-end gap-[5px]">
                             <span className="font-anton text-[32px] leading-9 tracking-[-0.8px] text-[#dee1fa]">
-                                {formatSignedUsd(profile.pnl, 2)}
+                                {formatSignedUsd(profile.pnlUsd, 2)}
                             </span>
                             <span className="pb-[3px] text-[14px] leading-[22px] text-[#00dbe9]">USDC</span>
                         </p>
-                        <Sparkline values={profile.pnlCurve} className="mr-1 text-[#00dbe9]" color="#00dbe9" />
                     </div>
                     <div className="w-full">
                         <span className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#c4c5da]">
@@ -278,7 +322,7 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
                                 {profile.rankGap !== null && profile.rank
                                     ? t('rankGap', {
                                           rank: formatAmount(profile.rank - 1, 0),
-                                          points: formatAmount(profile.rankGap, 0),
+                                          gap: formatAmount(profile.rankGap, 1),
                                       })
                                     : t('rankTop')}
                             </span>

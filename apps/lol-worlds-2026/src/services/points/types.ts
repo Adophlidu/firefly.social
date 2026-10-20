@@ -1,15 +1,22 @@
-/** Contest membership state reported by the backend. */
-export type ContestStatus = 'active' | 'eliminated';
+/**
+ * Contest membership state reported by the backend. Registration is instantly
+ * `active`; `pending`/`closed` only appear on legacy rows.
+ */
+export type ContestStatus = 'pending' | 'active' | 'eliminated' | 'closed';
 
 /**
- * My contest profile — everything the dashboard + floating rank bar render.
- * `null`-valued ranks mean "unranked" (eliminated rows show `-`).
+ * My contest entry — everything the dashboard + floating rank bar render.
+ * `null`-valued ranks mean "unranked" (pending / eliminated rows show `-`).
  */
 export interface ContestProfile {
-    /** false when the address never joined (signup CTA state). */
+    /** false when the account never joined (signup CTA state). */
     joined: boolean;
+    /** Backend entry id — also the withdraw `entryId` and the leaderboard identity. */
+    entryId: number | null;
     status: ContestStatus;
-    /** Signup deposit in USDC. */
+    /** The Polymarket trading address this entry scores on; '' once eliminated/closed. */
+    depositAddress: string;
+    /** Signup deposit in USD. */
     initialDeposit: number;
     /** USD per point at signup — R = initialDeposit / 100. */
     pointRatio: number;
@@ -17,30 +24,35 @@ export interface ContestProfile {
     currentPoints: number;
     /** Points locked in open positions. */
     frozenPoints: number;
+    /** currentPoints - frozenPoints, straight from the card. */
+    availablePoints: number;
+    /** Points PnL: currentPoints - 100. */
     pnl: number;
+    /** Contest-normalized USD PnL = points PnL × pointRatio — what the UI renders. */
+    pnlUsd: number;
     pnlPercent: number;
     /** 0–100. */
     winningPercent: number;
     rank: number | null;
-    /** Points needed to reach the rank above; null at #1 or unranked. */
+    /** PnL-rate gap to the rank above, in percentage points; null at #1 or unranked. */
     rankGap: number | null;
-    /** Recent points history, oldest first — sparkline source. */
-    pnlCurve: number[];
+    /** ISO timestamp of when the entry started scoring. */
+    startedAt: string | null;
 }
 
-/** One leaderboard row. */
+/** One leaderboard row. Active entries only — the backend drops eliminated ones. */
 export interface LeaderboardEntry {
+    entryId: number;
     rank: number;
-    proxyAddress: string;
-    nickname: string;
-    avatarUrl: string;
+    /** The participant's Polymarket deposit address — the only identity. */
+    depositAddress: string;
     currentPoints: number;
     winningPercent: number;
+    /** Points PnL: currentPoints - 100. */
     pnl: number;
+    /** Contest-normalized USD PnL = points PnL × pointRatio — what the UI renders. */
+    pnlUsd: number;
     pnlPercent: number;
-    isEliminated: boolean;
-    /** Recent points history, oldest first — sparkline source. */
-    pnlCurve: number[];
     /** Client-side decoration: true on the signed-in participant's row. */
     isMe?: boolean;
 }
@@ -51,4 +63,10 @@ export interface LeaderboardPage {
     page: number;
     pageSize: number;
     totalPages: number;
+}
+
+/** Signup bounds from `GET /v1/lol-worlds/deposit-rules` (public). */
+export interface DepositRules {
+    minDepositUsd: number;
+    maxDepositUsd: number;
 }
