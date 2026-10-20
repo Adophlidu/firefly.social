@@ -68,9 +68,6 @@ msgstr "압축에 실패했습니다."
 msgid "New conversation"
 msgstr "새 대화"
 
-msgid "Muted"
-msgstr "숨겨짐"
-
 msgid "Made {count} wallet lookups"
 msgstr "지갑 조회 {count}회를 완료함"
 
@@ -95,9 +92,6 @@ msgstr "수"
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "멤버 {0}명"
-
-msgid "Join"
-msgstr "참여"
 
 msgid "Expand"
 msgstr "펼치기"
@@ -135,9 +129,6 @@ msgstr "USDC가 있는데 Arbitrum에서 수익을 내고 싶어요. 무엇을 �
 msgid "More"
 msgstr "더 보기"
 
-msgid "Joined"
-msgstr "참여됨"
-
 msgid "Made {count} on-chain lookups"
 msgstr "온체인 조회 {count}회를 완료함"
 
@@ -158,9 +149,6 @@ msgstr "소셜 네트워크 1개 조회 중"
 
 msgid "{head} among {total} identities"
 msgstr "{head} 외 신원 {total}개"
-
-msgid "Blocked"
-msgstr "차단됨"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
 msgid "Member"
@@ -213,9 +201,6 @@ msgstr "TVL 순으로 정렬한 Base의 대출 프로토콜."
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
-
-msgid "Hack / Phish"
-msgstr "해킹/피싱 의심 주소"
 
 msgid "Jump to question"
 msgstr "질문으로 이동"
@@ -378,9 +363,6 @@ msgstr "호스트"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "\"uni\"의 TVL을 조회해 주세요."
-
-msgid "This feature is currently unavailable in your region."
-msgstr "이 기능은 현재 해당 지역에서 사용할 수 없습니다."
 
 msgid "Open in new tab"
 msgstr "새 탭에서 열기"
@@ -601,9 +583,6 @@ msgstr "거부됨"
 msgid "Sign Transaction"
 msgstr "트랜잭션 서명"
 
-msgid "Draft"
-msgstr "임시 저장"
-
 msgid "Domain"
 msgstr "도메인"
 
@@ -657,9 +636,6 @@ msgstr "LIVE"
 
 msgid "View {title}"
 msgstr "{title} 보기"
-
-msgid "Unmuting..."
-msgstr "숨김 해제 중..."
 
 msgid "User Name should be at least {extra} characters"
 msgstr "사용자 이름은 최소 {extra}자 이상이어야 합니다"
@@ -753,9 +729,6 @@ msgstr[0] "{query}의 결과 #개"
 
 msgid "High effort"
 msgstr "깊이 생각함"
-
-msgid "Added"
-msgstr "추가됨"
 
 msgid "See what Firefly AI can do"
 msgstr "Firefly AI로 할 수 있는 일"
@@ -883,9 +856,6 @@ msgstr "API 키 추가"
 msgid "Updated {name}"
 msgstr "{name}을(를) 업데이트함"
 
-msgid "Muting..."
-msgstr "숨기는 중..."
-
 msgid "Exchange Info"
 msgstr "거래소 정보"
 
@@ -991,9 +961,6 @@ msgstr "Firefly AI에게 묻기"
 msgid "Couldn’t load price data for this token"
 msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
 
-msgid "Add"
-msgstr "추가"
-
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "팔로워 {0}"
@@ -1019,9 +986,6 @@ msgstr "좋아요 {0}"
 msgid "Exploring {count} sources"
 msgstr "소스 {count}개 탐색 중"
 
-msgid "Follow"
-msgstr "팔로우"
-
 msgid "Remove attached card"
 msgstr "첨부된 카드 삭제"
 
@@ -1039,9 +1003,6 @@ msgstr "사이트 미리보기 1개 여는 중"
 
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "오늘의 암호화폐 시장을 브리핑해 주세요: BTC와 ETH의 움직임, 그리고 지난 24시간 동안 가장 많이 오르고 내린 코인."
-
-msgid "Leave"
-msgstr "나가기"
 
 msgid "This preview has expired"
 msgstr "이 미리보기는 만료되었습니다"
@@ -1121,9 +1082,6 @@ msgstr "맨 아래로 스크롤"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "현재 가장 많은 자산이 예치된 DeFi 프로토콜 10개."
 
-msgid "Unfollow"
-msgstr "팔로우 취소"
-
 msgid "No one can reply"
 msgstr "답글 불가"
 
@@ -1197,9 +1155,6 @@ msgstr "지난 30일"
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "지난 한 달간 스테이블코인 총 시가총액의 변화."
 
-msgid "Restricted Region"
-msgstr "제한 지역"
-
 msgid "Today's fastest-growing protocols"
 msgstr "오늘 가장 빠르게 성장한 프로토콜"
 
@@ -1224,9 +1179,6 @@ msgstr "파일 읽기"
 msgid "Unwrap"
 msgstr "줄 바꿈 해제"
 
-msgid "Mute"
-msgstr "숨기기"
-
 msgid "Get today's crypto market brief"
 msgstr "오늘의 암호화폐 시장 브리핑"
 
@@ -1244,9 +1196,6 @@ msgstr "지난 한 달간 stETH 풀 APY의 변화."
 
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI는 실수할 수 있습니다. 항상 직접 조사하세요."
-
-msgid "Unmute"
-msgstr "숨김 해제"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "최종 결과: {outcomeLabel}"

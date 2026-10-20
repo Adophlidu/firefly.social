@@ -67,9 +67,6 @@ msgstr "Thu"
 msgid "New conversation"
 msgstr "New conversation"
 
-msgid "Muted"
-msgstr "Muted"
-
 msgid "Made {count} wallet lookups"
 msgstr "Made {count} wallet lookups"
 
@@ -91,9 +88,6 @@ msgstr "Wed"
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "{0} members"
-
-msgid "Join"
-msgstr "Join"
 
 msgid "Expand"
 msgstr "Expand"
@@ -128,9 +122,6 @@ msgstr "More"
 msgid "Delete conversation"
 msgstr "Delete conversation"
 
-msgid "Joined"
-msgstr "Joined"
-
 msgid "Made {count} on-chain lookups"
 msgstr "Made {count} on-chain lookups"
 
@@ -151,9 +142,6 @@ msgstr "Querying 1 social network"
 
 msgid "{head} among {total} identities"
 msgstr "{head} among {total} identities"
-
-msgid "Blocked"
-msgstr "Blocked"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
 msgid "Member"
@@ -205,9 +193,6 @@ msgstr "No unread messages"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
-
-msgid "Hack / Phish"
-msgstr "Hack / Phish"
 
 msgid "Jump to question"
 msgstr "Jump to question"
@@ -373,9 +358,6 @@ msgstr "Payment requested"
 
 msgid "Host"
 msgstr "Host"
-
-msgid "This feature is currently unavailable in your region."
-msgstr "This feature is currently unavailable in your region."
 
 msgid "Open in new tab"
 msgstr "Open in new tab"
@@ -591,9 +573,6 @@ msgstr "Rejected"
 msgid "Sign Transaction"
 msgstr "Sign Transaction"
 
-msgid "Draft"
-msgstr "Draft"
-
 msgid "Domain"
 msgstr "Domain"
 
@@ -650,9 +629,6 @@ msgstr "LIVE"
 
 msgid "View {title}"
 msgstr "View {title}"
-
-msgid "Unmuting..."
-msgstr "Unmuting..."
 
 msgid "User Name should be at least {extra} characters"
 msgstr "User Name should be at least {extra} characters"
@@ -743,9 +719,6 @@ msgstr[1] "# results for {query}"
 
 msgid "High effort"
 msgstr "High effort"
-
-msgid "Added"
-msgstr "Added"
 
 msgid "Reload"
 msgstr "Reload"
@@ -869,9 +842,6 @@ msgstr "Add API key"
 msgid "Updated {name}"
 msgstr "Updated {name}"
 
-msgid "Muting..."
-msgstr "Muting..."
-
 msgid "Exchange Info"
 msgstr "Exchange Info"
 
@@ -965,9 +935,6 @@ msgstr "Couldn’t load this transaction"
 msgid "Couldn’t load price data for this token"
 msgstr "Couldn’t load price data for this token"
 
-msgid "Add"
-msgstr "Add"
-
 msgid "Expired"
 msgstr "Expired"
 
@@ -1003,9 +970,6 @@ msgstr "You can attach up to {MAX_CHAT_ATTACHMENTS} files."
 msgid "Check your connection and try again."
 msgstr "Check your connection and try again."
 
-msgid "Follow"
-msgstr "Follow"
-
 msgid "Remove attached card"
 msgstr "Remove attached card"
 
@@ -1023,9 +987,6 @@ msgstr "No messages yet. Say hello!"
 
 msgid "New message"
 msgstr "New message"
-
-msgid "Leave"
-msgstr "Leave"
 
 msgid "This preview has expired"
 msgstr "This preview has expired"
@@ -1097,9 +1058,6 @@ msgid_plural "# results"
 msgstr[0] "# result"
 msgstr[1] "# results"
 
-msgid "Unfollow"
-msgstr "Unfollow"
-
 msgid "Back to latest message"
 msgstr "Back to latest message"
 
@@ -1168,9 +1126,6 @@ msgstr "{0} following"
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
 
-msgid "Restricted Region"
-msgstr "Restricted Region"
-
 msgid "Loading 1 skill"
 msgstr "Loading 1 skill"
 
@@ -1189,9 +1144,6 @@ msgstr "Read File"
 msgid "Unwrap"
 msgstr "Unwrap"
 
-msgid "Mute"
-msgstr "Mute"
-
 msgid "Checking {count} markets"
 msgstr "Checking {count} markets"
 
@@ -1200,9 +1152,6 @@ msgstr "Preview"
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"
-
-msgid "Unmute"
-msgstr "Unmute"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"

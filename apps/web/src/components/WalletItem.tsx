@@ -5,7 +5,6 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
-import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
@@ -13,6 +12,7 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { memo } from 'react';
 
+import { ToggleMutedButton } from '#/components/Actions/ToggleMutedButton.js';
 import { Link } from '#/components/Link.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

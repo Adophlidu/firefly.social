@@ -70,9 +70,6 @@ msgstr "Compact failed."
 msgid "New conversation"
 msgstr "New conversation"
 
-msgid "Muted"
-msgstr "Muted"
-
 msgid "Made {count} wallet lookups"
 msgstr "Made {count} wallet lookups"
 
@@ -97,9 +94,6 @@ msgstr "Wed"
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "{0} members"
-
-msgid "Join"
-msgstr "Join"
 
 msgid "Expand"
 msgstr "Expand"
@@ -137,9 +131,6 @@ msgstr "I have USDC and want to earn some yield on Arbitrum. What do you recomme
 msgid "More"
 msgstr "More"
 
-msgid "Joined"
-msgstr "Joined"
-
 msgid "Made {count} on-chain lookups"
 msgstr "Made {count} on-chain lookups"
 
@@ -160,9 +151,6 @@ msgstr "Querying 1 social network"
 
 msgid "{head} among {total} identities"
 msgstr "{head} among {total} identities"
-
-msgid "Blocked"
-msgstr "Blocked"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
 msgid "Member"
@@ -217,9 +205,6 @@ msgstr "Lending protocols on Base ranked by TVL."
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
-
-msgid "Hack / Phish"
-msgstr "Hack / Phish"
 
 msgid "Jump to question"
 msgstr "Jump to question"
@@ -382,9 +367,6 @@ msgstr "Host"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "Look up the TVL of \"uni\"."
-
-msgid "This feature is currently unavailable in your region."
-msgstr "This feature is currently unavailable in your region."
 
 msgid "Open in new tab"
 msgstr "Open in new tab"
@@ -606,9 +588,6 @@ msgstr "Rejected"
 msgid "Sign Transaction"
 msgstr "Sign Transaction"
 
-msgid "Draft"
-msgstr "Draft"
-
 msgid "Domain"
 msgstr "Domain"
 
@@ -662,9 +641,6 @@ msgstr "LIVE"
 
 msgid "View {title}"
 msgstr "View {title}"
-
-msgid "Unmuting..."
-msgstr "Unmuting..."
 
 msgid "User Name should be at least {extra} characters"
 msgstr "User Name should be at least {extra} characters"
@@ -761,9 +737,6 @@ msgstr[1] "# results for {query}"
 
 msgid "High effort"
 msgstr "High effort"
-
-msgid "Added"
-msgstr "Added"
 
 msgid "See what Firefly AI can do"
 msgstr "See what Firefly AI can do"
@@ -893,9 +866,6 @@ msgstr "Add API key"
 msgid "Updated {name}"
 msgstr "Updated {name}"
 
-msgid "Muting..."
-msgstr "Muting..."
-
 msgid "Exchange Info"
 msgstr "Exchange Info"
 
@@ -1001,9 +971,6 @@ msgstr "Ask Firefly AI"
 msgid "Couldn’t load price data for this token"
 msgstr "Couldn’t load price data for this token"
 
-msgid "Add"
-msgstr "Add"
-
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} followers"
@@ -1030,9 +997,6 @@ msgstr "{0} likes"
 msgid "Exploring {count} sources"
 msgstr "Exploring {count} sources"
 
-msgid "Follow"
-msgstr "Follow"
-
 msgid "Remove attached card"
 msgstr "Remove attached card"
 
@@ -1050,9 +1014,6 @@ msgstr "Opening 1 site preview"
 
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
-
-msgid "Leave"
-msgstr "Leave"
 
 msgid "This preview has expired"
 msgstr "This preview has expired"
@@ -1133,9 +1094,6 @@ msgstr "Scroll to bottom"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "The 10 DeFi protocols holding the most value right now."
 
-msgid "Unfollow"
-msgstr "Unfollow"
-
 msgid "No one can reply"
 msgstr "No one can reply"
 
@@ -1210,9 +1168,6 @@ msgstr "Previous 30 Days"
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "How total stablecoin market cap changed over the past month."
 
-msgid "Restricted Region"
-msgstr "Restricted Region"
-
 msgid "Today's fastest-growing protocols"
 msgstr "Today's fastest-growing protocols"
 
@@ -1237,9 +1192,6 @@ msgstr "Read File"
 msgid "Unwrap"
 msgstr "Unwrap"
 
-msgid "Mute"
-msgstr "Mute"
-
 msgid "Get today's crypto market brief"
 msgstr "Get today's crypto market brief"
 
@@ -1257,9 +1209,6 @@ msgstr "How the stETH pool's APY moved over the past month."
 
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI can make mistakes. Always do your own research."
-
-msgid "Unmute"
-msgstr "Unmute"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"

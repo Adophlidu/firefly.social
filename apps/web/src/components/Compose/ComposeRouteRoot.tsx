@@ -2,9 +2,10 @@
 
 import { DraftPostType } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { DraftButton } from '@dimensiondev/ui/DraftButton';
+import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { isEqual } from 'lodash-es';
 import { useEffect } from 'react';
@@ -18,7 +19,9 @@ import { useComposeDraftState } from '#/store/useComposeDraftStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function ComposeRouteRoot() {
+    const { t } = useLingui();
     const isMedium = useIsMedium();
+    const draftIconSize = isMedium ? 24 : 18;
     const { history, state } = useRouter();
     const { location } = useRouterState();
     const { onClose } = useComposeModalContext();
@@ -35,14 +38,17 @@ export function ComposeRouteRoot() {
     const enableBack = isDraft;
 
     const draftButton = (
-        <DraftButton
-            size={isMedium ? 24 : 18}
+        <IconButton
+            tooltip={<Trans>Draft</Trans>}
+            aria-label={t`Draft`}
             className="cursor-pointer text-fourMain"
             onClick={() => {
                 history.push('/draft');
                 captureDraftClickEvent();
             }}
-        />
+        >
+            <DocumentIcon className="text-main" width={draftIconSize} height={draftIconSize} />
+        </IconButton>
     );
 
     useEffect(

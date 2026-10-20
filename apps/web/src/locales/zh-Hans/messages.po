@@ -1625,9 +1625,6 @@ msgstr "将隐藏 {handleOrEnsOrAddress} 的所有动态"
 msgid "Open Google Form"
 msgstr "打开 Google 表格"
 
-msgid "This feature is currently unavailable in your region."
-msgstr "此功能目前在您所在的地区不可用。"
-
 msgid "Received time:"
 msgstr "接收时间："
 
@@ -2877,9 +2874,6 @@ msgstr "收起社交登录方式"
 msgid "View {title}"
 msgstr "查看 {title}"
 
-msgid "Unmuting..."
-msgstr "正在取消隐藏…"
-
 msgid "Failed to sign in with Firefly Wallet."
 msgstr "通过Firefly钱包登录失败。"
 
@@ -3916,9 +3910,6 @@ msgstr "添加 API 密钥"
 
 msgid "Updated {name}"
 msgstr "已更新 {name}"
-
-msgid "Muting..."
-msgstr "隐藏中..."
 
 msgid "Exchange Info"
 msgstr "交易所信息"
@@ -5417,9 +5408,6 @@ msgstr "主账号"
 #. placeholder {0}: notification.post.type
 msgid "<0/> mentioned you in a <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/>在一个<1>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {帖子}}中提到了你</1>"
-
-msgid "Restricted Region"
-msgstr "受限地区"
 
 #. placeholder {0}: outcomeLabel || '-'
 msgid "Trade {0}"

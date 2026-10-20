@@ -2,12 +2,13 @@
 
 import { Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useState } from 'react';
@@ -92,7 +93,14 @@ export const FollowButton = memo(function FollowButton({
 
     if (profile.source === Source.Twitter && profile.viewerContext?.followPending) {
         return (
-            <TwitterFollowButton isPending variant={variant} className={cn('rounded-lg px-5', className)} {...rest} />
+            <ActionButton
+                variant="secondary"
+                size="sm"
+                className={cn('cursor-default', { 'w-8 min-w-0 px-0': variant === 'icon' }, className)}
+                {...rest}
+            >
+                {variant === 'icon' ? <ClockIcon className="size-4 shrink-0" /> : <Trans>Pending</Trans>}
+            </ActionButton>
         );
     }
 

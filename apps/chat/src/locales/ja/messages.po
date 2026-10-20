@@ -68,9 +68,6 @@ msgstr "圧縮に失敗しました。"
 msgid "New conversation"
 msgstr "新しい会話"
 
-msgid "Muted"
-msgstr "ミュート済み"
-
 msgid "Made {count} wallet lookups"
 msgstr "ウォレット照会を {count} 件実行しました"
 
@@ -95,9 +92,6 @@ msgstr "水"
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "{0} メンバー"
-
-msgid "Join"
-msgstr "参加"
 
 msgid "Expand"
 msgstr "展開"
@@ -135,9 +129,6 @@ msgstr "USDC を持っていて、Arbitrum で利回りを得たいです。お�
 msgid "More"
 msgstr "もっと見る"
 
-msgid "Joined"
-msgstr "参加済み"
-
 msgid "Made {count} on-chain lookups"
 msgstr "オンチェーン照会を {count} 件実行しました"
 
@@ -158,9 +149,6 @@ msgstr "ソーシャルネットワークを 1 件照会中"
 
 msgid "{head} among {total} identities"
 msgstr "{head} ほか全 {total} 件のアイデンティティ"
-
-msgid "Blocked"
-msgstr "ブロック済み"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
 msgid "Member"
@@ -213,9 +201,6 @@ msgstr "Base 上のレンディングプロトコルを TVL 順に。"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
-
-msgid "Hack / Phish"
-msgstr "不審なアドレス"
 
 msgid "Jump to question"
 msgstr "質問へ移動"
@@ -378,9 +363,6 @@ msgstr "ホスト"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "「uni」の TVL を調べてください。"
-
-msgid "This feature is currently unavailable in your region."
-msgstr "この機能は現在、お住まいの地域ではご利用いただけません。"
 
 msgid "Open in new tab"
 msgstr "新しいタブで開く"
@@ -601,9 +583,6 @@ msgstr "拒否済み"
 msgid "Sign Transaction"
 msgstr "トランザクションに署名"
 
-msgid "Draft"
-msgstr "下書き"
-
 msgid "Domain"
 msgstr "ドメイン"
 
@@ -657,9 +636,6 @@ msgstr "LIVE"
 
 msgid "View {title}"
 msgstr "{title} を表示"
-
-msgid "Unmuting..."
-msgstr "ミュート解除中..."
 
 msgid "User Name should be at least {extra} characters"
 msgstr "ユーザー名は {extra} 文字以上にしてください"
@@ -753,9 +729,6 @@ msgstr[0] "{query} の結果 # 件"
 
 msgid "High effort"
 msgstr "じっくり思考"
-
-msgid "Added"
-msgstr "追加済み"
 
 msgid "See what Firefly AI can do"
 msgstr "Firefly AI でできること"
@@ -883,9 +856,6 @@ msgstr "API キーを追加"
 msgid "Updated {name}"
 msgstr "{name} を更新しました"
 
-msgid "Muting..."
-msgstr "ミュート中..."
-
 msgid "Exchange Info"
 msgstr "取引所情報"
 
@@ -991,9 +961,6 @@ msgstr "Firefly AI に聞く"
 msgid "Couldn’t load price data for this token"
 msgstr "このトークンの価格データを読み込めませんでした"
 
-msgid "Add"
-msgstr "追加"
-
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} フォロワー"
@@ -1019,9 +986,6 @@ msgstr "{0} いいね"
 msgid "Exploring {count} sources"
 msgstr "{count} 件のソースを探索中"
 
-msgid "Follow"
-msgstr "フォロー"
-
 msgid "Remove attached card"
 msgstr "添付カードを削除"
 
@@ -1039,9 +1003,6 @@ msgstr "サイトプレビューを 1 件開いています"
 
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "今日の暗号資産マーケットの概況を教えてください：BTC と ETH の値動き、そして過去 24 時間で最も上昇・下落した銘柄。"
-
-msgid "Leave"
-msgstr "退出"
 
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
@@ -1121,9 +1082,6 @@ msgstr "一番下へスクロール"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "現在最も多くの資産がロックされている DeFi プロトコル トップ 10。"
 
-msgid "Unfollow"
-msgstr "フォロー解除"
-
 msgid "No one can reply"
 msgstr "誰も返信できません"
 
@@ -1197,9 +1155,6 @@ msgstr "過去30日間"
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "過去 1 か月のステーブルコイン総時価総額の変化。"
 
-msgid "Restricted Region"
-msgstr "制限地域"
-
 msgid "Today's fastest-growing protocols"
 msgstr "今日最も伸びているプロトコル"
 
@@ -1224,9 +1179,6 @@ msgstr "ファイルを読み取り"
 msgid "Unwrap"
 msgstr "折り返さない"
 
-msgid "Mute"
-msgstr "ミュート"
-
 msgid "Get today's crypto market brief"
 msgstr "今日の暗号資産マーケット概況"
 
@@ -1244,9 +1196,6 @@ msgstr "過去 1 か月の stETH プールの APY の推移。"
 
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI は間違えることがあります。必ずご自身で調べてください。"
-
-msgid "Unmute"
-msgstr "ミュート解除"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"

@@ -1,11 +1,11 @@
 'use client';
 
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
 import { Trans } from '@lingui/react/macro';
 import { produce } from 'immer';
 import { memo } from 'react';
 
+import { ToggleMutedButton } from '#/components/Actions/ToggleMutedButton.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { isSameChannel } from '#/helpers/isSameChannel.js';

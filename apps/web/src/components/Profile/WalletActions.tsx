@@ -5,7 +5,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { HackedButton } from '@dimensiondev/ui/HackedButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
@@ -55,7 +55,12 @@ export function WalletActions({ profile }: { profile: WalletProfile }) {
     }
     if (isMyWallets) return null;
 
-    if (profile.hacked) return <HackedButton className="ml-auto" />;
+    if (profile.hacked)
+        return (
+            <ActionButton variant="danger" size="sm" className="ml-auto cursor-default">
+                <Trans>Hack / Phish</Trans>
+            </ActionButton>
+        );
 
     return (
         <NoSSR>

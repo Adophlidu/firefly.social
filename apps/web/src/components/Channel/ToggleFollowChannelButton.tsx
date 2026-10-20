@@ -3,7 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { ToggleJoinButton } from '@dimensiondev/ui/ToggleJoinButton';
+import { ToggleButton } from '@dimensiondev/ui/ToggleButton';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -27,6 +27,18 @@ import type { Channel } from '#/providers/types/SocialMedia.js';
 interface ToggleFollowChannelButtonProps extends ClickableButtonProps {
     channel: Channel;
     needRefetch?: boolean;
+}
+
+function JoinLabel({ source, joined }: { source: Source; joined: boolean }) {
+    if (source === Source.Bsky) return joined ? <Trans>Added</Trans> : <Trans>Add</Trans>;
+    if (source === Source.Lens) return joined ? <Trans>Joined</Trans> : <Trans>Join</Trans>;
+    return joined ? <Trans>Following</Trans> : <Trans>Follow</Trans>;
+}
+
+function LeaveLabel({ source }: { source: Source }) {
+    if (source === Source.Bsky) return <Trans>Remove</Trans>;
+    if (source === Source.Lens) return <Trans>Leave</Trans>;
+    return <Trans>Unfollow</Trans>;
 }
 
 function getFollowSuccessMessage(channel: Channel, isFollowing: boolean) {
@@ -195,14 +207,18 @@ export const ToggleFollowChannelButton = memo<ToggleFollowChannelButtonProps>(fu
 
     if (!enabled || (!isLoading && isLens && membershipStatus === 'notEligible')) return null;
 
+    const pending = membershipStatus === 'pendingRequest';
+
     return (
-        <ToggleJoinButton
+        <ToggleButton
             {...rest}
             loading={loading || isLoading}
-            joined={!!channel.isMember}
-            pending={membershipStatus === 'pendingRequest'}
-            source={channel.source}
+            active={!!channel.isMember}
+            disabled={pending || rest.disabled}
+            hoverLabel={<LeaveLabel source={channel.source} />}
             onClick={toggleFollow}
-        />
+        >
+            {pending ? <Trans>Pending</Trans> : <JoinLabel source={channel.source} joined={!!channel.isMember} />}
+        </ToggleButton>
     );
 });

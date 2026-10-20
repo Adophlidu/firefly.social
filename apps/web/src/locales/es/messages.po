@@ -1635,9 +1635,6 @@ msgstr "Todas las actividades de {handleOrEnsOrAddress} se ocultarán para ti"
 msgid "Open Google Form"
 msgstr "Abrir Formulario de Google"
 
-msgid "This feature is currently unavailable in your region."
-msgstr "Esta función no está disponible actualmente en tu región."
-
 msgid "Received time:"
 msgstr "Hora de recepción:"
 
@@ -2893,9 +2890,6 @@ msgstr "Menos opciones sociales"
 msgid "View {title}"
 msgstr "Ver {title}"
 
-msgid "Unmuting..."
-msgstr "Dejando de silenciar..."
-
 msgid "Failed to sign in with Firefly Wallet."
 msgstr "No se pudo iniciar sesión con Firefly Wallet."
 
@@ -3941,9 +3935,6 @@ msgstr "Añadir clave de API"
 
 msgid "Updated {name}"
 msgstr "Se actualizó {name}"
-
-msgid "Muting..."
-msgstr "Silenciando..."
 
 msgid "Exchange Info"
 msgstr "Info de exchange"
@@ -5453,9 +5444,6 @@ msgstr "Cuenta principal"
 #. placeholder {0}: notification.post.type
 msgid "<0/> mentioned you in a <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> te mencionó en <1>{0, select, Post {una publicación {post}} Comment {un comentario {comment}} Quote {una cita {quote}} Mirror {una republicación {repost}} other {una publicación {post}}}</1>"
-
-msgid "Restricted Region"
-msgstr "Región restringida"
 
 #. placeholder {0}: outcomeLabel || '-'
 msgid "Trade {0}"

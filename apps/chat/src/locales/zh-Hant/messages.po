@@ -68,9 +68,6 @@ msgstr "壓縮失敗。"
 msgid "New conversation"
 msgstr "新對話"
 
-msgid "Muted"
-msgstr "已隱藏"
-
 msgid "Made {count} wallet lookups"
 msgstr "已查詢 {count} 個錢包"
 
@@ -95,9 +92,6 @@ msgstr "三"
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "{0} 位成員"
-
-msgid "Join"
-msgstr "加入"
 
 msgid "Expand"
 msgstr "展開"
@@ -135,9 +129,6 @@ msgstr "我有 USDC，想在 Arbitrum 上賺點收益，有什麼推薦？"
 msgid "More"
 msgstr "更多"
 
-msgid "Joined"
-msgstr "已加入"
-
 msgid "Made {count} on-chain lookups"
 msgstr "已查詢 {count} 次鏈上資料"
 
@@ -158,9 +149,6 @@ msgstr "正在查詢 1 個社交網路"
 
 msgid "{head} among {total} identities"
 msgstr "{head} 等 {total} 個身分"
-
-msgid "Blocked"
-msgstr "已封鎖"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
 msgid "Member"
@@ -213,9 +201,6 @@ msgstr "依 TVL 排序的 Base 鏈借貸協議。"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授權已被拒絕。"
-
-msgid "Hack / Phish"
-msgstr "駭客攻擊 / 釣魚詐騙"
 
 msgid "Jump to question"
 msgstr "跳轉到問題"
@@ -378,9 +363,6 @@ msgstr "主持人"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "查一下 \"uni\" 的 TVL"
-
-msgid "This feature is currently unavailable in your region."
-msgstr "此功能目前在您所在的地區無法使用。"
 
 msgid "Open in new tab"
 msgstr "在新分頁中開啟"
@@ -601,9 +583,6 @@ msgstr "已拒絕"
 msgid "Sign Transaction"
 msgstr "簽署交易"
 
-msgid "Draft"
-msgstr "草稿"
-
 msgid "Domain"
 msgstr "網域"
 
@@ -657,9 +636,6 @@ msgstr "進行中"
 
 msgid "View {title}"
 msgstr "檢視 {title}"
-
-msgid "Unmuting..."
-msgstr "正在取消隐藏……"
 
 msgid "User Name should be at least {extra} characters"
 msgstr "使用者名稱長度至少需為 {extra} 個字元"
@@ -753,9 +729,6 @@ msgstr[0] "# 則結果：{query}"
 
 msgid "High effort"
 msgstr "深度思考"
-
-msgid "Added"
-msgstr "已增加"
 
 msgid "See what Firefly AI can do"
 msgstr "看看 Firefly AI 能做什麼"
@@ -883,9 +856,6 @@ msgstr "新增 API 金鑰"
 msgid "Updated {name}"
 msgstr "已更新 {name}"
 
-msgid "Muting..."
-msgstr "隱藏中..."
-
 msgid "Exchange Info"
 msgstr "交易所資訊"
 
@@ -991,9 +961,6 @@ msgstr "問問 Firefly AI"
 msgid "Couldn’t load price data for this token"
 msgstr "無法載入此代幣的價格資料"
 
-msgid "Add"
-msgstr "新增"
-
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} 粉絲"
@@ -1019,9 +986,6 @@ msgstr "{0} 按讚"
 msgid "Exploring {count} sources"
 msgstr "正在探索 {count} 個來源"
 
-msgid "Follow"
-msgstr "追蹤"
-
 msgid "Remove attached card"
 msgstr "移除附加的卡片"
 
@@ -1039,9 +1003,6 @@ msgstr "正在開啟 1 個網站預覽"
 
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "給我一份今日加密市場簡報：BTC 和 ETH 的走勢如何，以及過去 24 小時漲幅和跌幅最大的幣種。"
-
-msgid "Leave"
-msgstr "離開"
 
 msgid "This preview has expired"
 msgstr "此預覽已過期"
@@ -1121,9 +1082,6 @@ msgstr "捲動到底部"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "目前鎖倉價值最高的 10 個 DeFi 協議。"
 
-msgid "Unfollow"
-msgstr "取消追蹤"
-
 msgid "No one can reply"
 msgstr "禁止留言"
 
@@ -1197,9 +1155,6 @@ msgstr "過去 30 天"
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "穩定幣總市值最近一個月的變化。"
 
-msgid "Restricted Region"
-msgstr "受限地區"
-
 msgid "Today's fastest-growing protocols"
 msgstr "今日成長最快的協議"
 
@@ -1224,9 +1179,6 @@ msgstr "讀取檔案"
 msgid "Unwrap"
 msgstr "不換行"
 
-msgid "Mute"
-msgstr "隱藏"
-
 msgid "Get today's crypto market brief"
 msgstr "取得今日加密市場簡報"
 
@@ -1244,9 +1196,6 @@ msgstr "stETH 池子最近一個月的 APY 變化。"
 
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI 可能會出錯，請務必自行研究。"
-
-msgid "Unmute"
-msgstr "取消隱藏"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果：{outcomeLabel}"

@@ -18,9 +18,9 @@ const mocks = vi.hoisted(() => ({
     leaveChannel: vi.fn(),
 }));
 
-vi.mock('@dimensiondev/ui/ToggleJoinButton', () => ({
-    ToggleJoinButton: ({ joined, onClick }: { joined: boolean; onClick?: () => void }) =>
-        createElement('button', { onClick, type: 'button' }, joined ? 'Following' : 'Follow'),
+vi.mock('@dimensiondev/ui/ToggleButton', () => ({
+    ToggleButton: ({ active, onClick }: { active: boolean; onClick?: () => void }) =>
+        createElement('button', { onClick, type: 'button' }, active ? 'Following' : 'Follow'),
 }));
 vi.mock('@tanstack/react-query', () => ({
     useQuery: () => ({ data: undefined, isLoading: false }),

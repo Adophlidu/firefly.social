@@ -6,10 +6,7 @@ import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { HackedButton } from '@dimensiondev/ui/HackedButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
-import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
-import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ClickableAreaDemo } from '#/components/catalog/foundation/buttons/ClickableAreaDemo.js';
@@ -18,21 +15,20 @@ import { IconButtonDemo } from '#/components/catalog/foundation/buttons/IconButt
 import { IconButtonPresetsDemo } from '#/components/catalog/foundation/buttons/IconButtonPresetsDemo.js';
 import { RemoveButtonDemo } from '#/components/catalog/foundation/buttons/RemoveButtonDemo.js';
 import { ShareButtonWithAnimationDemo } from '#/components/catalog/foundation/buttons/ShareButtonWithAnimationDemo.js';
-import { ToggleJoinButtonDemo } from '#/components/catalog/foundation/buttons/ToggleJoinButtonDemo.js';
-import { ToggleMutedButtonDemo } from '#/components/catalog/foundation/buttons/ToggleMutedButtonDemo.js';
+import { ToggleButtonDemo } from '#/components/catalog/foundation/buttons/ToggleButtonDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const buttonsCategory: CatalogCategory = {
     slug: 'buttons',
     section: 'foundation',
     label: 'Buttons & Actions',
-    description: 'Buttons, clickable areas, and copy/remove actions.',
+    description: 'Buttons, toggles, clickable areas, and copy/remove actions.',
     entries: [
         {
             slug: 'action-button',
             title: 'Action Button',
             description:
-                'Live @dimensiondev/ui/ActionButton — full-width buttons used for primary flows and confirmations.',
+                'Live @dimensiondev/ui/ActionButton — full-width buttons for primary flows and confirmations; size="sm" gives the 32px inline pill used for profile status labels.',
             examples: [
                 {
                     render: (
@@ -51,6 +47,16 @@ export const buttonsCategory: CatalogCategory = {
                                     Continue
                                 </ActionButton>
                             </Swatch>
+                            <Swatch label="size sm (inline status pills)" className="w-full">
+                                <div className="flex gap-2">
+                                    <ActionButton variant="danger" size="sm">
+                                        Hack / Phish
+                                    </ActionButton>
+                                    <ActionButton variant="secondary" size="sm">
+                                        Pending
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
                         </div>
                     ),
                     usage: `import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -60,7 +66,9 @@ export const buttonsCategory: CatalogCategory = {
 <ActionButton variant="danger">Delete</ActionButton>
 <ActionButton variant="primary" disabled>
   Continue
-</ActionButton>`,
+</ActionButton>
+<ActionButton variant="danger" size="sm">Hack / Phish</ActionButton>
+<ActionButton variant="secondary" size="sm">Pending</ActionButton>`,
                 },
             ],
         },
@@ -95,7 +103,7 @@ export const buttonsCategory: CatalogCategory = {
             slug: 'icon-button-presets',
             title: 'Icon Button Presets',
             description:
-                'Live CloseButton, BackButton, ClearButton, DraftButton, and UndoButton — IconButton presets with built-in icons and <Trans> tooltips.',
+                'Live CloseButton, BackButton, and ClearButton — IconButton presets with built-in icons and <Trans> tooltips. Any other icon goes straight into IconButton.',
             examples: [
                 {
                     render: (
@@ -109,25 +117,15 @@ export const buttonsCategory: CatalogCategory = {
                             <Swatch label="clear">
                                 <IconButtonPresetsDemo variant="clear" />
                             </Swatch>
-                            <Swatch label="draft">
-                                <IconButtonPresetsDemo variant="draft" />
-                            </Swatch>
-                            <Swatch label="undo">
-                                <IconButtonPresetsDemo variant="undo" />
-                            </Swatch>
                         </>
                     ),
                     usage: `import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
-import { DraftButton } from '@dimensiondev/ui/DraftButton';
-import { UndoButton } from '@dimensiondev/ui/UndoButton';
 
 <CloseButton onClick={onClose} />
 <BackButton onClick={onBack} />
-<ClearButton onClick={onClear} />
-<DraftButton onClick={onDraft} />
-<UndoButton onClick={onUndo} />`,
+<ClearButton onClick={onClear} />`,
                 },
             ],
         },
@@ -234,34 +232,6 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
             ],
         },
         {
-            slug: 'hacked-button',
-            title: 'Hacked Button',
-            description:
-                'Live @dimensiondev/ui/HackedButton — a fixed disabled danger-styled ClickableButton shown on flagged/hacked profiles. Label ("Hack / Phish") is built in via <Trans>.',
-            examples: [
-                {
-                    render: <HackedButton />,
-                    usage: `import { HackedButton } from '@dimensiondev/ui/HackedButton';
-
-<HackedButton />`,
-                },
-            ],
-        },
-        {
-            slug: 'restricted-region-button',
-            title: 'Restricted Region Button',
-            description:
-                'Live @dimensiondev/ui/RestrictedRegionButton — a disabled ClickableButton with a Tooltip explaining why. Copy is built in via <Trans>.',
-            examples: [
-                {
-                    render: <RestrictedRegionButton />,
-                    usage: `import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
-
-<RestrictedRegionButton />`,
-                },
-            ],
-        },
-        {
             slug: 'share-button-with-animation',
             title: 'Share Button With Animation',
             description:
@@ -330,57 +300,33 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
             ],
         },
         {
-            slug: 'toggle-join-button',
-            title: 'Toggle Join Button',
+            slug: 'toggle-button',
+            title: 'Toggle Button',
             description:
-                'Live @dimensiondev/ui/ToggleJoinButton — a follow/join toggle that shows a "leave" label on hover once joined. source controls the per-platform wording (Bsky: Add/Added/Remove, Lens: Join/Joined/Leave, everything else: Follow/Following/Unfollow), built in via <Trans>. Click to toggle, hover while joined to see the leave state.',
-            examples: [
-                {
-                    render: <ToggleJoinButtonDemo />,
-                    usage: `import { Source } from '@dimensiondev/enums';
-import { ToggleJoinButton } from '@dimensiondev/ui/ToggleJoinButton';
-
-<ToggleJoinButton joined={isJoined} pending={isPending} source={Source.Lens} onClick={toggleJoin} />`,
-                },
-            ],
-        },
-        {
-            slug: 'twitter-follow-button',
-            title: 'Twitter Follow Button',
-            description:
-                'Live @dimensiondev/ui/TwitterFollowButton — shows a fixed "Blocked" or "Pending" state (built in via <Trans>) for X/Twitter profiles you cannot normally follow-toggle. Renders null unless isBlocked or isPending.',
+                'Live @dimensiondev/ui/ToggleButton — an on/off button whose hoverLabel replaces the label while active, so hovering "Following" reads "Unfollow". tone="main" for follow/join, tone="danger" for mute/block; the caller supplies the wording. Click to toggle, then hover.',
             examples: [
                 {
                     render: (
                         <>
-                            <Swatch label="blocked">
-                                <TwitterFollowButton isBlocked />
+                            <Swatch label="main">
+                                <ToggleButtonDemo tone="main" />
                             </Swatch>
-                            <Swatch label="pending">
-                                <TwitterFollowButton isPending />
+                            <Swatch label="danger">
+                                <ToggleButtonDemo tone="danger" />
+                            </Swatch>
+                            <Swatch label="danger icon">
+                                <ToggleButtonDemo tone="danger" variant="icon" />
                             </Swatch>
                         </>
                     ),
-                    usage: `import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
+                    usage: `import { ToggleButton } from '@dimensiondev/ui/ToggleButton';
 
-<TwitterFollowButton
-  isBlocked={profile.viewerContext?.fullBlocking}
-  isPending={profile.viewerContext?.followPending}
-/>`,
-                },
-            ],
-        },
-        {
-            slug: 'toggle-muted-button',
-            title: 'Toggle Muted Button',
-            description:
-                'Live @dimensiondev/ui/ToggleMutedButton — a mute/unmute toggle that shows an "unmute" label on hover once muted, with all label text built in via <Trans>. Click to toggle, hover while muted to see the unmute state.',
-            examples: [
-                {
-                    render: <ToggleMutedButtonDemo />,
-                    usage: `import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
-
-<ToggleMutedButton isMuted={isMuted} loading={loading} onClick={toggleMuted} />`,
+<ToggleButton active={isFollowing} loading={loading} hoverLabel={<Trans>Unfollow</Trans>} onClick={toggle}>
+  {isFollowing ? <Trans>Following</Trans> : <Trans>Follow</Trans>}
+</ToggleButton>
+<ToggleButton active={isMuted} tone="danger" hoverLabel={<Trans>Unmute</Trans>} onClick={toggle}>
+  {isMuted ? <Trans>Muted</Trans> : <Trans>Mute</Trans>}
+</ToggleButton>`,
                 },
             ],
         },
