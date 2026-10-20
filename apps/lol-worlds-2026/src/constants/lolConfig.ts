@@ -38,6 +38,9 @@ export const SIGNUP_MIN_DEPOSIT = 100;
 export const SIGNUP_MAX_DEPOSIT = 1_000_000;
 export const SIGNUP_DEPOSIT_STEP = 100;
 
+/** Quick-pick deposit presets under the signup stepper. */
+export const SIGNUP_QUICK_DEPOSITS = [100, 200, 500, 1000];
+
 /**
  * Opt-in mock data for offline development (`NEXT_PUBLIC_POINTS_MOCK=1`):
  * deterministic points/leaderboard/account fixtures instead of the real
