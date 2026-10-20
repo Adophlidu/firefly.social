@@ -4,8 +4,9 @@ import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
-import { MenuItem, MenuItems } from '@headlessui/react';
+import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
@@ -51,18 +52,13 @@ export function FireflyAccountMoreButton({ profile, walletProfile, profiles = []
 
     return (
         <MoreActionMenu
-            useTransition={false}
             button={<MoreIcon width={22} height={22} className="shrink-0" />}
             buttonProps={{
                 className:
                     'bg-bg text-second inline-flex size-8 items-center justify-center rounded-lg active:opacity-50 md:hover:opacity-60',
             }}
         >
-            <MenuItems
-                anchor="bottom end"
-                transition
-                className="z-[1000] flex w-max flex-col gap-2 overflow-hidden rounded-2xl border border-line bg-primaryBottom py-3 text-base text-main duration-100 data-[closed]:scale-95 data-[closed]:opacity-0"
-            >
+            <MenuGroup>
                 {profile ? (
                     <>
                         <MenuItem>
@@ -89,7 +85,7 @@ export function FireflyAccountMoreButton({ profile, walletProfile, profiles = []
                         {profiles?.length > 1 ? <MuteAllByWalletProfileMenuItem profile={walletProfile} /> : null}
                     </>
                 ) : null}
-            </MenuItems>
+            </MenuGroup>
         </MoreActionMenu>
     );
 }
