@@ -4,6 +4,7 @@ import '@dimensiondev/ui/Tooltip.css';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import {
@@ -21,15 +22,16 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import {
     Dialog,
-    Menu,
-    MenuButton,
+    MenuButton as HeadlessMenuButton,
     MenuItem,
-    MenuItems,
     Popover,
     PopoverButton,
     PopoverPanel,
@@ -337,37 +339,45 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     </button>
                                 ))}
                                 {mobileMoreCategories.length ? (
-                                    <Menu as="div" className="relative min-w-0">
-                                        <MenuButton
-                                            className={cn(styles.mobileMarketCategoryButton, {
-                                                [styles.mobileMarketCategoryButtonActive]:
-                                                    Boolean(selectedMoreCategory),
-                                            })}
-                                        >
-                                            <span className="truncate">{selectedMoreCategory?.label ?? t`More`}</span>
-                                            <CaretDownIcon className="size-3 shrink-0" />
-                                        </MenuButton>
-                                        <MenuItems
-                                            transition
-                                            anchor="bottom end"
-                                            className="z-[60] mt-1 max-h-64 w-44 origin-top-right overflow-y-auto rounded-xl border border-line bg-primaryBottom p-1 text-main shadow-lg outline-none transition duration-100 ease-out data-[closed]:scale-95 data-[closed]:opacity-0"
-                                        >
+                                    <MoreActionMenu
+                                        className="min-w-0"
+                                        menuButton={
+                                            <HeadlessMenuButton
+                                                className={cn(styles.mobileMarketCategoryButton, {
+                                                    [styles.mobileMarketCategoryButtonActive]:
+                                                        Boolean(selectedMoreCategory),
+                                                })}
+                                            >
+                                                <span className="truncate">
+                                                    {selectedMoreCategory?.label ?? t`More`}
+                                                </span>
+                                                <CaretDownIcon className="size-3 shrink-0" />
+                                            </HeadlessMenuButton>
+                                        }
+                                    >
+                                        {/* z-[60] keeps the panel above the mobile market sheet (z-50) */}
+                                        <MenuGroup className="z-[60] max-h-64 overflow-y-auto">
                                             {mobileMoreCategories.map(({ value, label }) => (
                                                 <MenuItem key={value}>
-                                                    <button
-                                                        type="button"
-                                                        className={cn(
-                                                            'flex w-full rounded-lg px-3 py-2 text-left text-sm outline-none data-[focus]:bg-lightBg',
-                                                            category === value ? 'text-highlight' : 'text-main',
-                                                        )}
+                                                    <MenuButton
+                                                        className="min-w-[160px]"
                                                         onClick={() => setCategory(value)}
                                                     >
-                                                        {label}
-                                                    </button>
+                                                        <span className="font-bold leading-[22px] text-main">
+                                                            {label}
+                                                        </span>
+                                                        {category === value ? (
+                                                            <CheckIcon
+                                                                width={18}
+                                                                height={18}
+                                                                className="!ml-auto text-highlight"
+                                                            />
+                                                        ) : null}
+                                                    </MenuButton>
                                                 </MenuItem>
                                             ))}
-                                        </MenuItems>
-                                    </Menu>
+                                        </MenuGroup>
+                                    </MoreActionMenu>
                                 ) : null}
                             </div>
                         ) : (
