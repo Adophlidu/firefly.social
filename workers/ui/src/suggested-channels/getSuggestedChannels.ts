@@ -1,54 +1,47 @@
-import type { SocialSource } from '@dimensiondev/enums';
-import { Source } from '@dimensiondev/enums';
 import { mergeLists } from '@dimensiondev/utils/mergeLists';
-import { timeout } from '@dimensiondev/utils/timeout';
-import { resolveSocialSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
-import { compact } from '@dimensiondev/workers-shared/helpers/compact.js';
-import { fetchFireflyRpc } from '@dimensiondev/workers-shared/helpers/fetchFireflyRpc.js';
-import type { FireflyChannel } from '@dimensiondev/workers-shared/types/firefly.js';
-import type { Context } from 'hono';
 
+import { CURATED_SOURCES, type CuratedSource } from '#/suggested-channels/channels.js';
 import type { SuggestedChannel } from '#/suggested-channels/types.js';
 
-const suggestedLensGroups = [
-    { name: 'orb', id: '0xB49d9dBbaC3aCbd5C263f5C204Ad9CF859f54869' },
-    { name: 'defi', id: '0xEB8865c981F345c2F9E7d843b840ea2695cCC648' },
-    { name: 'lens', id: '0xb2953F8f18A6E58187F721D10244fdCa12E42415' },
-];
-// Lens has been flaky/slow lately; don't let it hold up the merged multi-platform list.
-const LENS_REQUEST_TIMEOUT = 3 * 1000;
-
-const fixedChannelConfig: Partial<Record<SocialSource, string[]>> = {
-    [Source.Farcaster]: ['firefly-garden'],
-    [Source.Lens]: suggestedLensGroups.map((x) => x.id),
-};
-
-async function getTrendingChannelsBySource(source: SocialSource, count: number, c: Context) {
-    const source_ = resolveSocialSourceInUrl(source);
-    const channelIds = fixedChannelConfig[source] || [];
-    const fixedChannels = channelIds.length
-        ? await fetchFireflyRpc<FireflyChannel[]>(source_, 'getChannelsByIds', { ids: channelIds }, c).catch(() => [])
-        : [];
-    const restCount = count - fixedChannels.length;
-    const restChannels =
-        restCount > 0
-            ? await fetchFireflyRpc<{ data: FireflyChannel[] }>(source_, 'discoverChannels', {}, c)
-                  .then((x) => x.data)
-                  .catch(() => [])
-            : [];
-    return [...fixedChannels, ...restChannels].slice(0, count).map((channel) => ({ ...channel, source }));
+// FNV-1a: turns the seed string into a 32-bit integer.
+function hashSeed(seed: string) {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < seed.length; i += 1) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 0x01000193);
+    }
+    return hash >>> 0;
 }
 
-export async function getTrendingChannels(
-    sources: SocialSource[],
-    count: number,
-    c: Context,
-): Promise<SuggestedChannel[]> {
-    const result = await Promise.allSettled(
-        sources.map((source) => {
-            const task = getTrendingChannelsBySource(source, count, c);
-            return source === Source.Lens ? timeout(task, LENS_REQUEST_TIMEOUT, 'Lens channels timeout') : task;
-        }),
-    );
-    return mergeLists(...compact(result.map((x) => (x.status === 'fulfilled' ? x.value : null))));
+// mulberry32: a small deterministic PRNG, so the same seed always yields the same picks.
+function createRandom(seed: number) {
+    let state = seed;
+    return () => {
+        state = (state + 0x6d2b79f5) | 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function shuffle<T>(list: T[], random: () => number) {
+    const result = [...list];
+    for (let i = result.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+}
+
+function pickChannels({ source, pinned, pool }: CuratedSource, count: number, random: () => number) {
+    return [...pinned, ...shuffle(pool, random)].slice(0, count).map((channel) => ({ ...channel, source }));
+}
+
+/**
+ * Picks `count` channels per network from the curated lists. The same seed always gives the same
+ * result, so callers vary it per viewer and per hour.
+ */
+export function getTrendingChannels(seed: string, count: number): SuggestedChannel[] {
+    const random = createRandom(hashSeed(seed));
+    return mergeLists(...CURATED_SOURCES.map((curated) => pickChannels(curated, count, random)));
 }

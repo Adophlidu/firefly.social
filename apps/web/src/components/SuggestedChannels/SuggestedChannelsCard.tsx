@@ -12,7 +12,9 @@ import { Link } from '#/components/Link.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getChannelUrl } from '#/helpers/getChannelUrl.js';
+import { getSuggestedChannelsSeed } from '#/helpers/getSuggestedChannelsSeed.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
 import { getTrendingChannels } from '#/providers/firefly/worker/getTrendingChannels.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
@@ -32,11 +34,12 @@ function SuggestedChannelItem({ channel }: { channel: Channel }) {
 }
 
 export function SuggestedChannelsCard() {
+    const seed = getSuggestedChannelsSeed(useFireflyAccountId());
     const { data, isLoading, isError } = useQuery({
-        queryKey: ['suggest-channels'],
+        queryKey: ['suggest-channels', seed],
         staleTime: STALE_TIMES.MINUTE_5,
 
-        queryFn: () => getTrendingChannels(),
+        queryFn: () => getTrendingChannels(seed),
     });
 
     if (isError) return null;

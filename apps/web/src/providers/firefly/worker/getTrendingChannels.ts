@@ -3,13 +3,9 @@ import type { SuggestedChannel } from '@dimensiondev/workers-ui';
 
 import { formatSuggestedChannel } from '#/helpers/formatSuggestedChannel.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
-import { settings } from '#/settings/index.js';
 
-export async function getTrendingChannels(): Promise<Channel[]> {
-    const res = await uiWorker.ui['suggested-channels'].$get(
-        { query: {} },
-        { headers: { 'X-DEVELOPMENT-API': settings.dev ? 'true' : 'false' } },
-    );
+export async function getTrendingChannels(seed: string): Promise<Channel[]> {
+    const res = await uiWorker.ui['suggested-channels'].$get({ query: { seed } });
     if (!res.ok) return [];
     const json = await res.json();
     if (!json.success) return [];
