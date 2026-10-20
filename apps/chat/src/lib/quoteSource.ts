@@ -1,4 +1,4 @@
-import { ASSISTANT_MESSAGE_ATTRIBUTE } from '#/lib/assistantSelection.js';
+import { ASSISTANT_MESSAGE_ATTRIBUTE, ASSISTANT_REPLY_ATTRIBUTE } from '#/lib/assistantSelection.js';
 
 export interface QuoteSpan {
     startIndex: number;
@@ -45,7 +45,10 @@ export function findQuoteSourceRange(userMessage: Element, container: Element, q
     for (const reply of replies) {
         const nodes: Text[] = [];
         const walker = document.createTreeWalker(reply, NodeFilter.SHOW_TEXT);
-        for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node as Text);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            // Quotes only come from the reply text, never the Worked fold or tool cards.
+            if (node.parentElement?.closest(`[${ASSISTANT_REPLY_ATTRIBUTE}]`)) nodes.push(node as Text);
+        }
 
         const span = locateQuote(
             nodes.map((node) => node.data),

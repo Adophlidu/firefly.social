@@ -142,17 +142,19 @@ export const AssistantMessage = memo(function AssistantMessage({
     const renderStandalone = (part: ChatMessagePart, index: number) => {
         switch (part.type) {
             case 'text':
+                // `data-assistant-reply` marks the reply text, the only part a host may quote.
                 return part.text ? (
-                    <Markdown
-                        key={index}
-                        streaming={part.state === 'streaming'}
-                        LinkComponent={LinkComponent}
-                        citationTurns={citationTurns}
-                        renderClientTool={renderClientTool}
-                        fireflyLinks
-                    >
-                        {part.text}
-                    </Markdown>
+                    <div key={index} data-assistant-reply="">
+                        <Markdown
+                            streaming={part.state === 'streaming'}
+                            LinkComponent={LinkComponent}
+                            citationTurns={citationTurns}
+                            renderClientTool={renderClientTool}
+                            fireflyLinks
+                        >
+                            {part.text}
+                        </Markdown>
+                    </div>
                 ) : null;
             case 'dynamic-tool':
                 return (
