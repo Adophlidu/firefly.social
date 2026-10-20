@@ -1,5 +1,6 @@
 'use client';
 
+import OrbLogo from '@dimensiondev/assets/orb.svg';
 import { ORB_REPLY_COUNTDOWN, SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
@@ -206,6 +207,7 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
                     scanned={scanned}
                     countdown={count}
                     showReload={!!pollError}
+                    logo={<OrbLogo width={size / 6} height={size / 6} />}
                 />
             )}
             {scanned ? (
