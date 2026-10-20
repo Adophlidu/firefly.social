@@ -120,26 +120,27 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
     return (
         <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             {showTrade ? (
-                <SwapButton
-                    loginRequired
-                    className="!ml-0 flex items-center !gap-1 !rounded-lg bg-transparent !p-0 !text-[12px] !font-normal !leading-5 !text-commonWarn"
-                    swapProps={{
-                        entry: SwapAccessPath.CopyTrade,
-                        chainId: shouldReverseSwap ? destinationChainId : activity.chain_id,
-                        fromToken: shouldReverseSwap ? activity.to_token?.address : activity.from_token?.address,
-                        toToken: shouldReverseSwap ? activity.from_token?.address : activity.to_token?.address,
-                        toChainId: shouldReverseSwap ? activity.chain_id : activity.to_chain_id,
-                    }}
-                >
-                    <LightningIcon
-                        variant="filled"
-                        color="#ffb100"
-                        width="28px"
-                        height="28px"
-                        className="rounded-full p-1 hover:bg-commonWarn/30"
-                    />
-                    <Trans>Trade</Trans>
-                </SwapButton>
+                <Tooltip placement="top" content={<Trans>Trade</Trans>}>
+                    <SwapButton
+                        loginRequired
+                        className="!ml-0 flex items-center !rounded-lg bg-transparent !p-0"
+                        swapProps={{
+                            entry: SwapAccessPath.CopyTrade,
+                            chainId: shouldReverseSwap ? destinationChainId : activity.chain_id,
+                            fromToken: shouldReverseSwap ? activity.to_token?.address : activity.from_token?.address,
+                            toToken: shouldReverseSwap ? activity.from_token?.address : activity.to_token?.address,
+                            toChainId: shouldReverseSwap ? activity.chain_id : activity.to_chain_id,
+                        }}
+                    >
+                        <LightningIcon
+                            variant="filled"
+                            color="#ffb100"
+                            width="28px"
+                            height="28px"
+                            className="rounded-full p-1 hover:bg-commonWarn/30"
+                        />
+                    </SwapButton>
+                </Tooltip>
             ) : null}
             <div className={cn('flex items-center gap-5', { 'w-full justify-between': !showTrade })}>
                 {!isIntent ? (
