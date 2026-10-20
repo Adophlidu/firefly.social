@@ -11,8 +11,13 @@ import { delay } from '#/helpers/delay.js';
 import { requestFireflyApi } from '#/helpers/fireflyApi.js';
 import type { LolMatch, LolMatchBucket } from '#/services/markets/types.js';
 
-/** Polymarket league tag for League of Legends esports. */
-export const LOL_LEAGUE_TAG_SLUG = 'league-of-legends';
+/**
+ * Polymarket league tag for League of Legends esports. The web category tree
+ * (`/v1/polymarket/slugs/list`) names the category `esports/lol` and the
+ * sports pipeline keys off `lol` — the long-form `league-of-legends` slug
+ * matches nothing.
+ */
+export const LOL_LEAGUE_TAG_SLUG = 'lol';
 
 interface RawMarket {
     id?: string;

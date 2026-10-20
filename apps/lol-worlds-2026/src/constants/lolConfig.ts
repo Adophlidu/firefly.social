@@ -25,7 +25,7 @@ export const LOL_EVENT_SHARE_URL = 'https://firefly.social/event/lol-worlds';
 export const LOL_EVENT_ACTIVITY_URL = 'https://firefly.social/event/lol-worlds';
 
 /** Firefly prediction category page for League of Legends (Climb / Keep climbing). */
-export const LOL_CATEGORY_PATH = '/predictions/category/esports/league-of-legends';
+export const LOL_CATEGORY_PATH = '/predictions/category/esports/lol';
 
 /** Rows per leaderboard page. */
 export const LEADERBOARD_PAGE_SIZE = 10;

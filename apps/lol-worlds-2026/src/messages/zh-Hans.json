@@ -10,23 +10,23 @@
             "dates": "2026 年 10 月 — 11 月",
             "titleLine1": "LoL Worlds 2026",
             "titleLine2": "Firefly 预测争霸赛",
-            "subtitle": "存入保证金即得 100 参赛积分。预测 30+ 场季后赛，向榜首发起冲击。",
-            "ctaLogin": "登录报名参赛",
-            "ctaJoin": "一键报名参赛",
-            "ctaJoined": "已报名 · 继续冲榜",
+            "subtitle": "报名即得 100 参赛积分。预测 30+ 场季后赛，向榜首发起冲击。",
             "stripSlogan": "This Is Our Moment",
             "stripSub": "October — November // LoL Esports Clash",
             "stripWorlds": "Worlds"
+        },
+        "cta": {
+            "login": "一键报名参赛",
+            "join": "立即参赛",
+            "joined": "已参赛"
         },
         "dashboard": {
             "title": "个人战绩看板",
             "myPositions": "我的持仓",
             "loginTitle": "登录后追踪你的战绩",
             "loginCopy": "登录 Firefly 账号即可报名参赛、追踪积分并查看实时排名。",
-            "loginButton": "立即登录",
             "signupTitle": "还未报名参赛",
             "signupCopy": "用一笔初始保证金锁定积分比例 —— 每人从 100 积分起步，预测 Worlds 赛事让积分增长。",
-            "signupButton": "报名参赛",
             "profileLabel": "我的资料",
             "statusActive": "参赛中",
             "statusEliminated": "已淘汰",
@@ -52,7 +52,8 @@
         "prize": {
             "title": "奖励",
             "poolLabel": "总保底奖池",
-            "poolAmount": "$20,000+ USDC",
+            "poolUnit": "USDC",
+            "poolAmount": "$20,000+",
             "first": {
                 "tier": "🥇 第一名",
                 "badge": "35% 总池占比",
@@ -100,15 +101,12 @@
         },
         "markets": {
             "title": "Active MARKETS",
-            "tabAll": "全部",
-            "tabLive": "进行中",
-            "tabUpcoming": "即将开始",
             "viewAll": "查看全部",
             "volumeShort": "量",
             "betNow": "立即下单",
             "view": "打开查看",
             "betOn": "下注",
-            "emptyTitle": "该标签下暂无比赛",
+            "emptyTitle": "暂无进行中的比赛",
             "emptyCopy": "Worlds 赛事市场开放后将显示在这里。可在 LoL 分类页查看完整赛程。",
             "bridgeError": "请在 Firefly App 或 Firefly 网页端打开本页面。"
         },
@@ -119,6 +117,7 @@
             "colParticipant": "参赛者",
             "colPoints": "积分",
             "colPnl": "盈亏(%)",
+            "colTrend": "趋势",
             "youTag": "我",
             "eliminatedTag": "淘汰",
             "winRateSuffix": "胜率",
@@ -129,8 +128,7 @@
             "empty": "暂无上榜参赛者。",
             "bridgeError": "请在 Firefly App 或 Firefly 网页端打开本页面。",
             "loginTitle": "实时排行榜",
-            "loginCopy": "登录 Firefly 账号，查看实时排名和你自己的名次。",
-            "loginButton": "登录"
+            "loginCopy": "登录 Firefly 账号，查看实时排名和你自己的名次。"
         },
         "rankBar": {
             "youTag": "我",
@@ -150,7 +148,7 @@
             "minThreshold": "最低门槛: ${min}",
             "decrease": "减少保证金",
             "increase": "增加保证金",
-            "creditsLabel": "兑换比赛筹码: <value>{credits}</value> CLASH CREDITS",
+            "creditsLabel": "兑换比赛筹码: <value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "赛事本金与下单守则",
             "rule1": "参赛初始本金最低入金门槛为 $100，需以整百进行增减。报名后根据本金锁定积分比例，每人只有100积分。",

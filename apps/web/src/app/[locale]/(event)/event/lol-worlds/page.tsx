@@ -12,6 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
     const title = 'LoL Worlds 2026 Prediction Campaign';
     const description =
         'Deposit to get 100 contest points, predict 30+ Worlds playoff matches and climb the dynamic-ratio leaderboard for a share of the $20,000+ prize pool.';
+    // Same share card the microsite serves (placeholder crop of the hero key art).
+    const ogImage = '/image/lol-worlds-og.jpg';
 
     return {
         metadataBase: 'https://firefly.social/',
@@ -26,11 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
             siteName: SITE_NAME,
             title,
             description,
+            images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description,
+            images: [ogImage],
         },
         manifest: '/site.webmanifest',
         alternates: {

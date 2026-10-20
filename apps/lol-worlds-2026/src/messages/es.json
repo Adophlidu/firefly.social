@@ -10,23 +10,23 @@
             "dates": "Octubre — Noviembre 2026",
             "titleLine1": "LoL Worlds 2026",
             "titleLine2": "Campaña de predicción de Firefly",
-            "subtitle": "Deposita para obtener 100 puntos de concurso. Predice más de 30 partidos de playoffs y llega a la cima.",
-            "ctaLogin": "Inicia sesión para participar",
-            "ctaJoin": "Participa con un clic",
-            "ctaJoined": "Ya participas · Sigue subiendo",
+            "subtitle": "Consigue tus 100 puntos de concurso. Predice más de 30 partidos de playoffs y llega a la cima.",
             "stripSlogan": "This Is Our Moment",
             "stripSub": "October — November // LoL Esports Clash",
             "stripWorlds": "Worlds"
+        },
+        "cta": {
+            "login": "Únete ahora",
+            "join": "Participa ahora",
+            "joined": "Ya participas"
         },
         "dashboard": {
             "title": "Mi panel de rendimiento",
             "myPositions": "Mis posiciones",
             "loginTitle": "Inicia sesión para seguir tu campaña",
             "loginCopy": "Inicia sesión con tu cuenta de Firefly para participar, seguir tus puntos y ver tu puesto en tiempo real.",
-            "loginButton": "Iniciar sesión",
             "signupTitle": "Aún no participas",
             "signupCopy": "Fija tu proporción de puntos con un depósito inicial — todo el mundo empieza con 100 puntos y los hace crecer prediciendo los partidos de Worlds.",
-            "signupButton": "Participar",
             "profileLabel": "Mi perfil",
             "statusActive": "Activo",
             "statusEliminated": "Eliminado",
@@ -52,7 +52,8 @@
         "prize": {
             "title": "Premios",
             "poolLabel": "Bote total garantizado",
-            "poolAmount": "$20,000+ USDC",
+            "poolUnit": "USDC",
+            "poolAmount": "$20,000+",
             "first": {
                 "tier": "🥇 1er puesto",
                 "badge": "35% del bote",
@@ -100,15 +101,12 @@
         },
         "markets": {
             "title": "Active MARKETS",
-            "tabAll": "Todos",
-            "tabLive": "En vivo",
-            "tabUpcoming": "Próximos",
             "viewAll": "Ver todos",
             "volumeShort": "vol.",
             "betNow": "Apostar",
             "view": "Ver",
             "betOn": "Apostar por",
-            "emptyTitle": "No hay partidos en esta pestaña",
+            "emptyTitle": "No hay partidos abiertos ahora mismo",
             "emptyCopy": "Los mercados de Worlds aparecerán aquí en cuanto se abran. Consulta la categoría de LoL para el calendario completo.",
             "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly."
         },
@@ -119,6 +117,7 @@
             "colParticipant": "Participante",
             "colPoints": "Puntos",
             "colPnl": "PnL(%)",
+            "colTrend": "Tendencia",
             "youTag": "Tú",
             "eliminatedTag": "Fuera",
             "winRateSuffix": "acierto",
@@ -129,8 +128,7 @@
             "empty": "Aún no hay participantes clasificados.",
             "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly.",
             "loginTitle": "Clasificación en vivo",
-            "loginCopy": "Inicia sesión con tu cuenta de Firefly para ver la clasificación en vivo y tu propia posición.",
-            "loginButton": "Iniciar sesión"
+            "loginCopy": "Inicia sesión con tu cuenta de Firefly para ver la clasificación en vivo y tu propia posición."
         },
         "rankBar": {
             "youTag": "Tú",
@@ -150,7 +148,7 @@
             "minThreshold": "Mínimo: ${min}",
             "decrease": "Reducir depósito",
             "increase": "Aumentar depósito",
-            "creditsLabel": "Canje por fichas: <value>{credits}</value> CLASH CREDITS",
+            "creditsLabel": "Canje por fichas: <value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "Normas de capital y apuestas",
             "rule1": "El capital inicial mínimo del concurso es de $100 y se ajusta en múltiplos de $100. Al inscribirte, tu proporción de puntos queda fijada al capital: todo el mundo empieza con solo 100 puntos.",

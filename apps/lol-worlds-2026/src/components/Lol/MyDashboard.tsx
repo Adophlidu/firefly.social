@@ -49,6 +49,7 @@ interface MyDashboardProps {
 
 export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardProps) {
     const t = useTranslations('lol.dashboard');
+    const tCta = useTranslations('lol.cta');
     const loginState = useLoginState();
     const [, triggerLogin] = useLogin();
     const { profile, isLoading } = useContestProfile();
@@ -149,7 +150,7 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
                     </span>
                     <span className="text-[15px] leading-6 text-[#dee1fa]">{t('loginCopy')}</span>
                     <span className="mt-1 rounded-[2px] bg-[#2547ff] px-4 py-[6px] text-[12px] font-medium tracking-[0.65px] text-[#d9dcff] uppercase">
-                        {t('loginButton')}
+                        {tCta('login')}
                     </span>
                 </button>
             </section>
@@ -181,7 +182,7 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
                     </span>
                     <span className="text-[15px] leading-6 text-[#dee1fa]">{t('signupCopy')}</span>
                     <span className="mt-1 rounded-[2px] bg-[#2547ff] px-4 py-[6px] text-[12px] font-medium tracking-[0.65px] text-[#d9dcff] uppercase">
-                        {t('signupButton')}
+                        {tCta('join')}
                     </span>
                 </button>
             </section>

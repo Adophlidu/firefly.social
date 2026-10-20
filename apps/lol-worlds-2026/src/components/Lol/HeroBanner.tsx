@@ -30,6 +30,7 @@ interface HeroBannerProps {
 
 export const HeroBanner = memo(function HeroBanner({ onSignup }: HeroBannerProps) {
     const t = useTranslations('lol.hero');
+    const tCta = useTranslations('lol.cta');
     const { activityStatus, activityStartsAt, activityEndsAt, activityInfoResolved } = useGlobalData();
     const loginState = useLoginState();
     const { profile } = useContestProfile();
@@ -50,7 +51,7 @@ export const HeroBanner = memo(function HeroBanner({ onSignup }: HeroBannerProps
         if (!joined) onSignup();
     };
 
-    const ctaLabel = !isLoggedIn ? t('ctaLogin') : !joined ? t('ctaJoin') : t('ctaJoined');
+    const ctaLabel = !isLoggedIn ? tCta('login') : !joined ? tCta('join') : tCta('joined');
 
     const units = [
         { value: pad(days), label: 'D' },
@@ -76,7 +77,7 @@ export const HeroBanner = memo(function HeroBanner({ onSignup }: HeroBannerProps
                 <div className="via-1/2 absolute inset-0 bg-gradient-to-r from-[rgba(9,13,30,0.95)] via-[rgba(9,13,30,0.8)] to-[rgba(9,13,30,0)]" />
 
                 <div className="absolute inset-0 py-8 sm:py-10">
-                    <div className="mx-auto flex h-full w-full max-w-[1184px] flex-col justify-between px-6 sm:px-12">
+                    <div className="mx-auto flex h-full w-full max-w-[1184px] flex-col justify-between px-4 sm:px-12">
                         {/* Status badges */}
                         <div className="flex flex-wrap items-center gap-2">
                             <div className="flex items-center gap-1 rounded-[2px] bg-[rgba(23,27,44,0.8)] px-2 py-1 backdrop-blur-[6px]">
@@ -130,7 +131,7 @@ export const HeroBanner = memo(function HeroBanner({ onSignup }: HeroBannerProps
                                     {activityInfoResolved ? (
                                         units.map((unit) => (
                                             <span key={unit.label} className="flex items-center gap-[3px]">
-                                                <span className="font-anton text-[22px] leading-[26px] tracking-[1.1px] text-[#dee1fa]">
+                                                <span className="font-anton text-[18px] leading-[26px] tracking-[1.1px] text-[#dee1fa] sm:text-[22px]">
                                                     {unit.value}
                                                 </span>
                                                 <span className="font-anton text-[10px] leading-[12px] tracking-[1.4px] text-[#00dbe9]">
@@ -139,7 +140,7 @@ export const HeroBanner = memo(function HeroBanner({ onSignup }: HeroBannerProps
                                             </span>
                                         ))
                                     ) : (
-                                        <span className="h-6 w-[228px] animate-pulse rounded-[2px] bg-white/10" />
+                                        <span className="h-6 w-[180px] animate-pulse rounded-[2px] bg-white/10 sm:w-[228px]" />
                                     )}
                                 </div>
                             </div>
@@ -148,9 +149,9 @@ export const HeroBanner = memo(function HeroBanner({ onSignup }: HeroBannerProps
                 </div>
             </div>
 
-            {/* Iconic tournament banner strip */}
+            {/* Iconic tournament banner strip — mobile keeps the slogan row only (PM direction) */}
             <div className="w-full overflow-clip bg-[#2547ff] py-2">
-                <div className="mx-auto flex w-full max-w-[1184px] items-center justify-between px-6 sm:px-12">
+                <div className="mx-auto flex w-full max-w-[1184px] items-center justify-between px-4 sm:px-12">
                     <div className="flex items-center gap-4">
                         <span className="font-anton text-[24px] leading-8 tracking-[-1.2px] text-[#d9dcff] uppercase sm:text-[48px] sm:leading-12 sm:tracking-[-2.4px]">
                             {t('stripSlogan')}
@@ -158,11 +159,11 @@ export const HeroBanner = memo(function HeroBanner({ onSignup }: HeroBannerProps
                         <span className="font-anton hidden text-[22px] leading-[26px] tracking-[1.1px] text-[rgba(217,220,255,0.6)] sm:block">
                             {'//'}
                         </span>
-                        <span className="font-space-grotesk text-[10px] font-bold tracking-[1.3px] text-[#d9dcff] uppercase opacity-90 sm:text-[13px] sm:leading-4">
+                        <span className="font-space-grotesk hidden text-[10px] font-bold tracking-[1.3px] text-[#d9dcff] uppercase opacity-90 sm:block sm:text-[13px] sm:leading-4">
                             {t('stripSub')}
                         </span>
                     </div>
-                    <div className="flex items-center gap-1">
+                    <div className="hidden items-center gap-1 sm:flex">
                         <span className="font-anton text-[20px] leading-9 tracking-[1.6px] text-[#d9dcff] uppercase sm:text-[32px]">
                             {t('stripWorlds')}
                         </span>

@@ -31,6 +31,10 @@ export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
         queryKey: ['lol-worlds', 'activity-info'],
         queryFn: ({ signal }) => fetchLolActivityInfo(signal),
         staleTime: 1000 * 60,
+        // The activity row may not be seeded yet (info returns null) — retrying
+        // keeps the hero pulsing a skeleton for minutes. Fall back to the
+        // static constants instead (see `activityInfoResolved`).
+        retry: false,
     });
 
     const rulesQuery = useQuery({
@@ -74,7 +78,10 @@ export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
             maxDepositUsd: depositRules?.maxDepositUsd ?? null,
             polymarketAddress: accountQuery.data?.proxyAddress ?? null,
             isActivityLoading: infoQuery.isLoading,
-            activityInfoResolved: !!info,
+            // `isLoading` turns false once the query settles even on error
+            // (`isPending` does not) — then the static fallbacks take over
+            // instead of a never-ending skeleton.
+            activityInfoResolved: !!info || !infoQuery.isLoading,
             isAccountResolving,
         }),
         [info, activityStatus, depositRules, accountQuery.data, infoQuery.isLoading, isAccountResolving],

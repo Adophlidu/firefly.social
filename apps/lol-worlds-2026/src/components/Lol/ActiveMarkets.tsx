@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { memo, useMemo, useState } from 'react';
+import { memo, useMemo } from 'react';
 import { toast } from 'sonner';
 
 import { formatAmount } from '#/helpers/formatAmount.js';
@@ -18,8 +18,6 @@ import {
     captureRedirectClick,
 } from '#/providers/telemetry/captureLolEvent.js';
 import type { LolMatch, LolTeam } from '#/services/markets/types.js';
-
-type MarketTab = 'all' | 'live' | 'upcoming';
 
 function formatVolume(volume: number): string {
     if (volume >= 1_000_000) return `$${formatAmount(volume / 1_000_000, 2)}M`;
@@ -247,23 +245,16 @@ interface ActiveMarketsProps {
 
 export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMarketsProps) {
     const t = useTranslations('lol.markets');
-    const [tab, setTab] = useState<MarketTab>('all');
     const matchesQuery = useLolMatches();
     const loginState = useLoginState();
     const [, triggerLogin] = useLogin();
     const { profile } = useContestProfile();
 
-    const matches = useMemo(() => {
-        const all = matchesQuery.data ?? [];
-        switch (tab) {
-            case 'live':
-                return all.filter((match) => match.isLive);
-            case 'upcoming':
-                return all.filter((match) => !match.isLive);
-            default:
-                return all;
-        }
-    }, [matchesQuery.data, tab]);
+    // Design: a flat list — every open fixture, live ones first.
+    const matches = useMemo(
+        () => (matchesQuery.data ?? []).slice().sort((a, b) => Number(b.isLive) - Number(a.isLive)),
+        [matchesQuery.data],
+    );
 
     const assetIds = useMemo(() => {
         const ids: string[] = [];
@@ -282,44 +273,19 @@ export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMar
         await openLolCategory();
     };
 
-    const tabs: Array<{ key: MarketTab; label: string }> = [
-        { key: 'all', label: t('tabAll') },
-        { key: 'live', label: t('tabLive') },
-        { key: 'upcoming', label: t('tabUpcoming') },
-    ];
-
     return (
         <section className="flex w-full flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <h2 className="font-anton text-[26px] leading-8 tracking-[1.04px] text-[#dee1fa] uppercase sm:text-[32px] sm:leading-9 sm:tracking-[1.28px]">
                     {t('title')}
                 </h2>
-                <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-1 rounded-[2px] bg-[#171b2c] p-1">
-                        {tabs.map((item) => (
-                            <button
-                                key={item.key}
-                                type="button"
-                                onClick={() => setTab(item.key)}
-                                aria-current={tab === item.key}
-                                className={`font-space-grotesk rounded-[2px] px-3 py-[5px] text-[11px] font-bold tracking-[1.4px] uppercase transition-colors ${
-                                    tab === item.key
-                                        ? 'bg-[#2547ff] text-[#d9dcff]'
-                                        : 'text-[#c4c5da] hover:text-[#dee1fa]'
-                                }`}
-                            >
-                                {item.label}
-                            </button>
-                        ))}
-                    </div>
-                    <button
-                        type="button"
-                        onClick={handleViewAll}
-                        className="font-space-grotesk rounded-[2px] border border-[rgba(68,70,87,0.6)] px-3 py-[6px] text-[11px] font-bold tracking-[1.4px] text-[#dee1fa] uppercase transition-colors hover:border-[#00dbe9] hover:text-[#00dbe9]"
-                    >
-                        {t('viewAll')}
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    onClick={handleViewAll}
+                    className="font-space-grotesk rounded-[2px] border border-[rgba(68,70,87,0.6)] px-3 py-[6px] text-[11px] font-bold tracking-[1.4px] text-[#dee1fa] uppercase transition-colors hover:border-[#00dbe9] hover:text-[#00dbe9]"
+                >
+                    {t('viewAll')}
+                </button>
             </div>
 
             {matchesQuery.isLoading ? (

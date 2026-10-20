@@ -55,6 +55,10 @@ export interface LeaderboardEntry {
     pnlPercent: number;
     /** Client-side decoration: true on the signed-in participant's row. */
     isMe?: boolean;
+    /** Social identity from profileinfo/list enrichment; absent → address identity. */
+    displayName?: string | null;
+    handle?: string | null;
+    avatar?: string | null;
 }
 
 export interface LeaderboardPage {

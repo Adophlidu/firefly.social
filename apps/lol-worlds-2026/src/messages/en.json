@@ -10,23 +10,23 @@
             "dates": "October — November 2026",
             "titleLine1": "LoL Worlds 2026",
             "titleLine2": "Firefly Prediction Campaign",
-            "subtitle": "Deposit to get 100 contest points. Predict 30+ playoff matches and rise to the top.",
-            "ctaLogin": "Log in to Join",
-            "ctaJoin": "Join Now",
-            "ctaJoined": "You're In — Keep Climbing",
+            "subtitle": "Get your 100 contest points. Predict 30+ playoff matches and rise to the top.",
             "stripSlogan": "This Is Our Moment",
             "stripSub": "October — November // LoL Esports Clash",
             "stripWorlds": "Worlds"
+        },
+        "cta": {
+            "login": "Join Now",
+            "join": "Join Now",
+            "joined": "Joined"
         },
         "dashboard": {
             "title": "My Dashboard",
             "myPositions": "My Positions",
             "loginTitle": "Log in to track your campaign",
             "loginCopy": "Sign in with your Firefly account to join the contest, track your points and watch your rank climb.",
-            "loginButton": "Log In",
             "signupTitle": "Not joined yet",
             "signupCopy": "Lock your points ratio with an initial deposit — everyone starts with 100 points. Predict Worlds matches to grow your balance.",
-            "signupButton": "Join the Contest",
             "profileLabel": "My Profile",
             "statusActive": "Active",
             "statusEliminated": "Eliminated",
@@ -52,7 +52,8 @@
         "prize": {
             "title": "Prize",
             "poolLabel": "Total guaranteed pool",
-            "poolAmount": "$20,000+ USDC",
+            "poolUnit": "USDC",
+            "poolAmount": "$20,000+",
             "first": {
                 "tier": "🥇 1st Place",
                 "badge": "35% of pool",
@@ -100,15 +101,12 @@
         },
         "markets": {
             "title": "Active Markets",
-            "tabAll": "All",
-            "tabLive": "Live",
-            "tabUpcoming": "Upcoming",
             "viewAll": "View All",
             "volumeShort": "vol.",
             "betNow": "Bet Now",
             "view": "View",
             "betOn": "Bet on",
-            "emptyTitle": "No matches in this tab",
+            "emptyTitle": "No open matches right now",
             "emptyCopy": "Worlds fixtures appear here as soon as markets open. Check the LoL category for the full schedule.",
             "bridgeError": "Please open this page in the Firefly app or Firefly web."
         },
@@ -119,6 +117,7 @@
             "colParticipant": "Participant",
             "colPoints": "Points",
             "colPnl": "PnL(%)",
+            "colTrend": "Trend",
             "youTag": "You",
             "eliminatedTag": "Out",
             "winRateSuffix": "win rate",
@@ -129,8 +128,7 @@
             "empty": "No ranked participants yet.",
             "bridgeError": "Please open this page in the Firefly app or Firefly web.",
             "loginTitle": "Live leaderboard",
-            "loginCopy": "Sign in with your Firefly account to see the live standings and your own rank.",
-            "loginButton": "Log In"
+            "loginCopy": "Sign in with your Firefly account to see the live standings and your own rank."
         },
         "rankBar": {
             "youTag": "You",
@@ -150,14 +148,14 @@
             "minThreshold": "Min threshold: ${min}",
             "decrease": "Decrease deposit",
             "increase": "Increase deposit",
-            "creditsLabel": "Redeems for <value>{credits}</value> CLASH CREDITS",
+            "creditsLabel": "Redeems for <value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "Contest Capital & Betting Rules",
             "rule1": "The minimum initial contest capital is $100 and moves in $100 steps. Signing up locks your points ratio to that capital — everyone starts with only 100 points.",
             "rule2": "Capital and points are staked proportionally — oversized bets automatically cap at your remaining points and settle at the same ratio. No buying extra points: pure competitive play.",
             "rule3": "Withdraw capital and profits anytime — deposits never buy points, withdrawals never deduct points, and zero points means elimination.",
             "later": "Sign Up Later",
-            "confirm": "Confirm Initial Capital & Complete Signup",
+            "confirm": "CONFIRM & JOIN",
             "confirming": "Joining…",
             "successToast": "You're in! 100 points locked — start predicting.",
             "errorToast": "Could not join. Please try again."

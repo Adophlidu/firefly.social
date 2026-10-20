@@ -10,23 +10,23 @@
             "dates": "2026年10月 — 11月",
             "titleLine1": "LoL Worlds 2026",
             "titleLine2": "Firefly 予想キャンペーン",
-            "subtitle": "デポジットでコンテストポイント100ptを獲得。プレーオフ30試合以上を予想して頂点へ。",
-            "ctaLogin": "ログインして参加",
-            "ctaJoin": "ワンクリックでエントリー",
-            "ctaJoined": "エントリー済み · 順位を上げよう",
+            "subtitle": "参加して100コンテストポイントを獲得。プレーオフ30試合以上を予想して、頂点を目指そう。",
             "stripSlogan": "This Is Our Moment",
             "stripSub": "October — November // LoL Esports Clash",
             "stripWorlds": "Worlds"
+        },
+        "cta": {
+            "login": "今すぐ参加",
+            "join": "今すぐエントリー",
+            "joined": "エントリー済み"
         },
         "dashboard": {
             "title": "マイダッシュボード",
             "myPositions": "ポジション",
             "loginTitle": "ログインして戦績をチェック",
             "loginCopy": "Firefly アカウントでログインすると、エントリー・ポイント追跡・順位確認ができます。",
-            "loginButton": "ログイン",
             "signupTitle": "まだエントリーしていません",
             "signupCopy": "初回デポジットでポイントレシオを確定 — 全員100ptからスタートし、Worlds の予想でポイントを育てましょう。",
-            "signupButton": "エントリーする",
             "profileLabel": "プロフィール",
             "statusActive": "参加中",
             "statusEliminated": "敗退",
@@ -52,7 +52,8 @@
         "prize": {
             "title": "賞金",
             "poolLabel": "総保証プール",
-            "poolAmount": "$20,000+ USDC",
+            "poolUnit": "USDC",
+            "poolAmount": "$20,000+",
             "first": {
                 "tier": "🥇 1位",
                 "badge": "プールの35%",
@@ -100,15 +101,12 @@
         },
         "markets": {
             "title": "Active MARKETS",
-            "tabAll": "すべて",
-            "tabLive": "ライブ",
-            "tabUpcoming": "開催予定",
             "viewAll": "すべて見る",
             "volumeShort": "量",
             "betNow": "今すぐベット",
             "view": "詳細を見る",
             "betOn": "ベット",
-            "emptyTitle": "このタブに試合がありません",
+            "emptyTitle": "現在開催中の試合はありません",
             "emptyCopy": "Worlds のマーケットが開くとここに表示されます。LoL カテゴリで全日程を確認できます。",
             "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。"
         },
@@ -119,6 +117,7 @@
             "colParticipant": "参加者",
             "colPoints": "ポイント",
             "colPnl": "損益(%)",
+            "colTrend": "トレンド",
             "youTag": "あなた",
             "eliminatedTag": "敗退",
             "winRateSuffix": "勝率",
@@ -129,8 +128,7 @@
             "empty": "まだランクインした参加者がいません。",
             "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。",
             "loginTitle": "ライブルーダーボード",
-            "loginCopy": "Firefly アカウントでログインすると、ライブ順位と自分の順位を確認できます。",
-            "loginButton": "ログイン"
+            "loginCopy": "Firefly アカウントでログインすると、ライブ順位と自分の順位を確認できます。"
         },
         "rankBar": {
             "youTag": "あなた",
@@ -150,7 +148,7 @@
             "minThreshold": "最低入金: ${min}",
             "decrease": "デポジットを減らす",
             "increase": "デポジットを増やす",
-            "creditsLabel": "コンテストチップに交換: <value>{credits}</value> CLASH CREDITS",
+            "creditsLabel": "コンテストチップに交換: <value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "資金とオーダーのルール",
             "rule1": "初期エントリー資金の最低入金額は $100、増減は $100 刻みです。エントリー後は資金に応じてポイント倍率が固定され、全員100ポイントで始まります。",

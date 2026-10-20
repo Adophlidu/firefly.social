@@ -32,7 +32,13 @@ export async function generateMetadata(): Promise<Metadata> {
         headersList.get('Accept-Language') ?? undefined,
     );
 
+    // Path includes the /lol-worlds-iframe basePath — public assets are served
+    // under it, and without an absolute URL scrapers resolve images relative to
+    // the page they crawled (which 404s on the embed wrapper).
+    const ogImage = '/lol-worlds-iframe/lol-assets/og.jpg';
+
     return {
+        metadataBase: new URL('https://firefly-lol-worlds-2026.firefly.social'),
         title: t('title'),
         description: t('description'),
         openGraph: {
@@ -40,6 +46,17 @@ export async function generateMetadata(): Promise<Metadata> {
             description: t('description'),
             locale: localeToOgLocale[locale],
             type: 'website',
+            images: [{ url: ogImage, width: 1200, height: 630, alt: t('title') }],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: t('title'),
+            description: t('description'),
+            images: [ogImage],
+        },
+        robots: {
+            index: true,
+            follow: true,
         },
     };
 }

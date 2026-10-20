@@ -1,6 +1,7 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
+import { isEmbedded } from '#/helpers/isEmbedded.js';
 import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 const FIREFLY_ORIGIN = 'https://firefly.social';
@@ -24,14 +25,15 @@ export function getPolymarketProfileUrl(address: string): string {
     return `${FIREFLY_ORIGIN}${getPolymarketProfilePath(address)}`;
 }
 
-/** Opens a participant's prediction profile (native tab or iframe navigate). */
+/**
+ * Opens a participant's prediction profile:
+ *  - native Firefly app → OPEN_URL deeplink
+ *  - firefly.social iframe embed → NAVIGATE (stays in shell)
+ *  - standalone browser → web profile page in a new tab
+ */
 export async function openPolymarketProfileDetail(address: string): Promise<void> {
     const trimmed = address.trim();
     if (!trimmed) throw new Error('PROFILE_ADDRESS_REQUIRED');
-
-    if (!nativeBridgeProvider.supported && !iframeBridgeProvider.supported) {
-        throw new Error('BRIDGE_NOT_SUPPORTED');
-    }
 
     if (nativeBridgeProvider.supported) {
         await requestNativeBridge(SupportedMethod.OPEN_URL, {
@@ -40,9 +42,17 @@ export async function openPolymarketProfileDetail(address: string): Promise<void
         return;
     }
 
-    await iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
-        path: getPolymarketProfilePath(trimmed),
-    });
+    if (isEmbedded()) {
+        await iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
+            path: getPolymarketProfilePath(trimmed),
+        });
+        return;
+    }
+
+    // Standalone site — the in-app /polymarket/profile page on firefly.social
+    // (mirrors web RouteResolver.betsProfile); swap for an external
+    // polymarket.com profile URL here if PM prefers linking out.
+    window.open(getPolymarketProfileUrl(trimmed), '_blank', 'noopener,noreferrer');
 }
 
 /** Opens a match/event detail page (native tab or iframe navigate). */

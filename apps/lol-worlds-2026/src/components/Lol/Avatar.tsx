@@ -5,6 +5,10 @@ interface LolAvatarProps {
     className?: string;
     /** Square tile look (leaderboard/dashboard rows); default is the square tile. */
     square?: boolean;
+    /** Fallback tile color override (leaderboard rank-tier tiles). */
+    tileBackground?: string;
+    /** Fallback letter color override (leaderboard rank-tier tiles). */
+    letterColor?: string;
 }
 
 const TILE_COLORS = ['#303447', '#3a3f55', '#343049', '#2f3a4d', '#3d3550'];
@@ -15,7 +19,15 @@ function pickTileColor(seed: string): string {
 }
 
 /** Letter-tile avatar per the Figma rows; renders the image when a url exists. */
-export function LolAvatar({ url, fallback, size = 36, className = '', square = true }: LolAvatarProps) {
+export function LolAvatar({
+    url,
+    fallback,
+    size = 36,
+    className = '',
+    square = true,
+    tileBackground,
+    letterColor,
+}: LolAvatarProps) {
     const radius = square ? 2 : 9999;
     const fontSize = Math.max(12, Math.round(size * 0.62));
 
@@ -40,7 +52,8 @@ export function LolAvatar({ url, fallback, size = 36, className = '', square = t
                 width: size,
                 height: size,
                 borderRadius: radius,
-                background: pickTileColor(fallback),
+                background: tileBackground ?? pickTileColor(fallback),
+                color: letterColor,
                 fontSize,
                 letterSpacing: '1.1px',
             }}

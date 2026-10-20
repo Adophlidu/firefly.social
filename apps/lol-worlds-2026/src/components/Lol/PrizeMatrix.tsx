@@ -142,8 +142,6 @@ interface PrizeCardData {
     bullets: PrizeBullet[];
     /** Full-width footer tag. */
     footer: string;
-    /** Champion gets the blue footer treatment. */
-    highlight?: boolean;
 }
 
 export const PrizeMatrix = memo(function PrizeMatrix() {
@@ -164,7 +162,6 @@ export const PrizeMatrix = memo(function PrizeMatrix() {
                 { icon: 'trophy', text: t('first.bullet3') },
             ],
             footer: t('first.footer'),
-            highlight: true,
         },
         {
             tier: t('second.tier'),
@@ -222,8 +219,9 @@ export const PrizeMatrix = memo(function PrizeMatrix() {
                         <span className="font-space-grotesk text-[10px] font-bold tracking-[1.3px] text-[#c4c5da] uppercase sm:text-[11px]">
                             {t('poolLabel')}
                         </span>
-                        <span className="font-space-grotesk text-[13px] font-bold tracking-[0.52px] text-[#00dbe9] sm:text-[15px]">
-                            {t('poolAmount')}
+                        {/* Design: the amount incl. unit is the display-size cyan anchor of the pill. */}
+                        <span className="font-anton text-[22px] leading-[26px] tracking-[1.1px] text-[#00dbe9] sm:text-[26px] sm:leading-[30px]">
+                            {t('poolAmount')} {t('poolUnit')}
                         </span>
                     </div>
                 }
@@ -272,16 +270,8 @@ export const PrizeMatrix = memo(function PrizeMatrix() {
                         </ul>
 
                         <div className="w-full pt-1">
-                            <div
-                                className={`flex w-full items-center justify-center rounded-[2px] py-[6px] ${
-                                    card.highlight ? 'bg-[#2547ff]' : 'bg-[#25293b]'
-                                }`}
-                            >
-                                <span
-                                    className={`font-space-grotesk text-[11px] font-bold tracking-[0.55px] uppercase ${
-                                        card.highlight ? 'text-[#d9dcff]' : 'text-[#dee1fa]'
-                                    }`}
-                                >
+                            <div className="flex w-full items-center justify-center rounded-[2px] bg-[#25293b] py-[6px]">
+                                <span className="font-space-grotesk text-[11px] font-bold tracking-[0.55px] text-[#dee1fa] uppercase">
                                     {card.footer}
                                 </span>
                             </div>

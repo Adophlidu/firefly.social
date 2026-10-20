@@ -10,23 +10,23 @@
             "dates": "2026 年 10 月 — 11 月",
             "titleLine1": "LoL Worlds 2026",
             "titleLine2": "Firefly 預測爭霸賽",
-            "subtitle": "存入保證金即得 100 參賽積分。預測 30+ 場季後賽，向榜首發起衝擊。",
-            "ctaLogin": "登入報名參賽",
-            "ctaJoin": "一鍵報名參賽",
-            "ctaJoined": "已報名 · 繼續衝榜",
+            "subtitle": "報名即得 100 參賽積分。預測 30+ 場季後賽，向榜首發起衝擊。",
             "stripSlogan": "This Is Our Moment",
             "stripSub": "October — November // LoL Esports Clash",
             "stripWorlds": "Worlds"
+        },
+        "cta": {
+            "login": "一鍵報名參賽",
+            "join": "立即參賽",
+            "joined": "已參賽"
         },
         "dashboard": {
             "title": "個人戰績看板",
             "myPositions": "我的持倉",
             "loginTitle": "登入後追蹤你的戰績",
             "loginCopy": "登入 Firefly 帳號即可報名參賽、追蹤積分並查看即時排名。",
-            "loginButton": "立即登入",
             "signupTitle": "尚未報名參賽",
             "signupCopy": "用一筆初始保證金鎖定積分比例 —— 每人從 100 積分起步，預測 Worlds 賽事讓積分增長。",
-            "signupButton": "報名參賽",
             "profileLabel": "我的資料",
             "statusActive": "參賽中",
             "statusEliminated": "已淘汰",
@@ -52,7 +52,8 @@
         "prize": {
             "title": "獎勵",
             "poolLabel": "總保底獎池",
-            "poolAmount": "$20,000+ USDC",
+            "poolUnit": "USDC",
+            "poolAmount": "$20,000+",
             "first": {
                 "tier": "🥇 第一名",
                 "badge": "35% 總池佔比",
@@ -100,15 +101,12 @@
         },
         "markets": {
             "title": "Active MARKETS",
-            "tabAll": "全部",
-            "tabLive": "進行中",
-            "tabUpcoming": "即將開始",
             "viewAll": "查看全部",
             "volumeShort": "量",
             "betNow": "立即下單",
             "view": "開啟查看",
             "betOn": "下注",
-            "emptyTitle": "此分頁暫無比賽",
+            "emptyTitle": "暫無進行中的比賽",
             "emptyCopy": "Worlds 賽事市場開放後將顯示在這裡。可在 LoL 分類頁查看完整賽程。",
             "bridgeError": "請在 Firefly App 或 Firefly 網頁版開啟本頁面。"
         },
@@ -119,6 +117,7 @@
             "colParticipant": "參賽者",
             "colPoints": "積分",
             "colPnl": "盈虧(%)",
+            "colTrend": "趨勢",
             "youTag": "我",
             "eliminatedTag": "淘汰",
             "winRateSuffix": "勝率",
@@ -129,8 +128,7 @@
             "empty": "暫無上榜參賽者。",
             "bridgeError": "請在 Firefly App 或 Firefly 網頁版開啟本頁面。",
             "loginTitle": "即時排行榜",
-            "loginCopy": "登入 Firefly 帳號，查看即時排名和你自己的名次。",
-            "loginButton": "登入"
+            "loginCopy": "登入 Firefly 帳號，查看即時排名和你自己的名次。"
         },
         "rankBar": {
             "youTag": "我",
@@ -150,7 +148,7 @@
             "minThreshold": "最低門檻: ${min}",
             "decrease": "減少保證金",
             "increase": "增加保證金",
-            "creditsLabel": "兌換比賽籌碼: <value>{credits}</value> CLASH CREDITS",
+            "creditsLabel": "兌換比賽籌碼: <value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "賽事本金與下單守則",
             "rule1": "參賽初始本金最低入金門檻為 $100，需以整百進行增減。報名後根據本金鎖定積分比例，每人只有100積分。",

@@ -33,6 +33,12 @@ function mockDepositAddress(seed: number): string {
     return `0x${hex}`;
 }
 
+/**
+ * Deterministic display names on odd ranks only, so QA sees both the named
+ * and the address-only row states in one mock page.
+ */
+const MOCK_NAMES = ['Faker', 'Ruler', 'Chovy', 'Zeus', 'Oner', 'Keria', 'Caps', 'Bin', 'Knight', 'Canyon'];
+
 function entryAt(rank: number): LeaderboardEntry {
     const random = seededRandom(rank * 977 + 13);
     const points = Math.max(0, Math.round(9000 * Math.pow(0.82, rank - 1) + random() * 60));
@@ -49,6 +55,7 @@ function entryAt(rank: number): LeaderboardEntry {
         pnl,
         pnlUsd: Math.round(pnl * pointRatio * 100) / 100,
         pnlPercent,
+        displayName: rank % 2 === 1 ? MOCK_NAMES[(rank - 1) % MOCK_NAMES.length] : null,
     };
 }
 

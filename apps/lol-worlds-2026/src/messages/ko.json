@@ -10,23 +10,23 @@
             "dates": "2026년 10월 — 11월",
             "titleLine1": "LoL Worlds 2026",
             "titleLine2": "Firefly 예측 캠페인",
-            "subtitle": "입금하면 참가 포인트 100pt를 받습니다. 플레이오프 30경기 이상을 예측하고 정상에 오르세요.",
-            "ctaLogin": "로그인하고 참가",
-            "ctaJoin": "원클릭 참가 신청",
-            "ctaJoined": "참가 완료 · 계속 도전",
+            "subtitle": "참가하면 100 참가 포인트를 받으세요. 플레이오프 30경기 이상을 예측하고 정상에 오르세요.",
             "stripSlogan": "This Is Our Moment",
             "stripSub": "October — November // LoL Esports Clash",
             "stripWorlds": "Worlds"
+        },
+        "cta": {
+            "login": "지금 참가",
+            "join": "지금 참가 신청",
+            "joined": "참가 완료"
         },
         "dashboard": {
             "title": "내 대시보드",
             "myPositions": "내 포지션",
             "loginTitle": "로그인하고 전적 확인",
             "loginCopy": "Firefly 계정으로 로그인하면 참가 신청, 포인트 추적, 실시간 랭킹 확인이 가능합니다.",
-            "loginButton": "로그인",
             "signupTitle": "아직 참가하지 않았습니다",
             "signupCopy": "초기 입금으로 포인트 비율을 고정하세요 — 모두 100pt로 시작해 Worlds 예측으로 포인트를 키웁니다.",
-            "signupButton": "참가 신청",
             "profileLabel": "내 프로필",
             "statusActive": "참가 중",
             "statusEliminated": "탈락",
@@ -52,7 +52,8 @@
         "prize": {
             "title": "상금",
             "poolLabel": "총 보장 풀",
-            "poolAmount": "$20,000+ USDC",
+            "poolUnit": "USDC",
+            "poolAmount": "$20,000+",
             "first": {
                 "tier": "🥇 1위",
                 "badge": "풀의 35%",
@@ -100,15 +101,12 @@
         },
         "markets": {
             "title": "Active MARKETS",
-            "tabAll": "전체",
-            "tabLive": "라이브",
-            "tabUpcoming": "예정",
             "viewAll": "전체 보기",
             "volumeShort": "거래량",
             "betNow": "지금 베팅",
             "view": "자세히 보기",
             "betOn": "베팅",
-            "emptyTitle": "이 탭에 경기가 없습니다",
+            "emptyTitle": "현재 진행 중인 경기가 없습니다",
             "emptyCopy": "Worlds 마켓이 열리면 여기에 표시됩니다. LoL 카테고리에서 전체 일정을 확인하세요.",
             "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요."
         },
@@ -119,6 +117,7 @@
             "colParticipant": "참가자",
             "colPoints": "포인트",
             "colPnl": "손익(%)",
+            "colTrend": "트렌드",
             "youTag": "나",
             "eliminatedTag": "탈락",
             "winRateSuffix": "승률",
@@ -129,8 +128,7 @@
             "empty": "아직 랭킹된 참가자가 없습니다.",
             "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요.",
             "loginTitle": "실시간 리더보드",
-            "loginCopy": "Firefly 계정에 로그인하면 실시간 순위와 내 순위를 확인할 수 있습니다.",
-            "loginButton": "로그인"
+            "loginCopy": "Firefly 계정에 로그인하면 실시간 순위와 내 순위를 확인할 수 있습니다."
         },
         "rankBar": {
             "youTag": "나",
@@ -150,7 +148,7 @@
             "minThreshold": "최소 한도: ${min}",
             "decrease": "입금액 감소",
             "increase": "입금액 증가",
-            "creditsLabel": "대회 칩으로 교환: <value>{credits}</value> CLASH CREDITS",
+            "creditsLabel": "대회 칩으로 교환: <value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "대회 자본금 및 주문 수칙",
             "rule1": "초기 참가 자본금의 최소 입금액은 $100이며 $100 단위로 조정됩니다. 신청 후 자본금에 따라 포인트 비율이 고정되고 모두 100포인트로 시작합니다.",
