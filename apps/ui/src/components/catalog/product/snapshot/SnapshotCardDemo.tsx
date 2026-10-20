@@ -20,21 +20,21 @@ const BODY_PARAGRAPHS = [
 
 function SpaceHeader({ time }: { time: string }) {
     return (
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 text-medium leading-5 text-secondary">
             <span className="size-[18px] shrink-0 rounded-full bg-gradient-to-br from-[#ff0420] to-[#ff8a8a]" />
-            <span className="min-w-0 truncate text-medium leading-5 text-secondary">
-                <strong className="font-bold">Optimism Collective</strong> by{' '}
-                <strong className="font-bold">vitalik.eth</strong>
+            <span className="min-w-0 truncate">
+                <strong className="text-main">Optimism Collective</strong> by vitalik.eth
             </span>
-            <span className="shrink-0 whitespace-nowrap text-medium leading-5 text-secondary">{time}</span>
+            <span className="shrink-0">·</span>
+            <span className="shrink-0 whitespace-nowrap">{time}</span>
         </div>
     );
 }
 
 function ProposalBody() {
     return (
-        <div className="no-scrollbar flex flex-col gap-3 overflow-auto text-sm leading-[18px] text-secondary max-md:h-[270px] md:h-[374px]">
-            <p className="text-base font-bold text-main">Summary</p>
+        <div className="flex flex-col gap-2">
+            <p className="font-semibold text-main">Summary</p>
             {BODY_PARAGRAPHS.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
             ))}
@@ -69,10 +69,9 @@ function DemoVotesList() {
     );
 }
 
-function DemoResults({ status }: { status: SnapshotState }) {
+function DemoResults() {
     return (
         <SnapshotResults
-            status={status}
             choices={CHOICES}
             scores={SCORES}
             symbol={SYMBOL}
@@ -111,7 +110,8 @@ export const SnapshotCardActiveDemo = memo(function SnapshotCardActiveDemo() {
                 title="FIP-42: Fund the next season of community grants with 3M OP"
                 spaceHeader={<SpaceHeader time="2h" />}
                 proposalBody={<ProposalBody />}
-                results={<DemoResults status={SnapshotState.Active} />}
+                results={<DemoResults />}
+                resultsCollapsed
                 votePanel={<VotePanel />}
             />
         </DemoFrame>
@@ -123,7 +123,7 @@ export const SnapshotCardNotFoundDemo = memo(function SnapshotCardNotFoundDemo()
         <DemoFrame>
             <SnapshotCard
                 statusSlot={
-                    <span className="self-start rounded-full bg-lightMain px-3 py-[2px] text-sm leading-[18px] text-lightBottom opacity-40">
+                    <span className="shrink-0 rounded-full bg-primaryBottom px-2 py-0.5 text-xs font-bold leading-4 text-secondary">
                         Not Found
                     </span>
                 }
@@ -150,7 +150,7 @@ export const SnapshotCardClosedDemo = memo(function SnapshotCardClosedDemo() {
                 title="FIP-38: Adjust sequencer fee split for Q2"
                 spaceHeader={<SpaceHeader time="12d" />}
                 proposalBody={<ProposalBody />}
-                results={<DemoResults status={SnapshotState.Closed} />}
+                results={<DemoResults />}
             />
         </DemoFrame>
     );

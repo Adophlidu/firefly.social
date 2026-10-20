@@ -13,6 +13,12 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# vote"
+msgstr[1] "# votes"
+
 msgid "Checking 1 market"
 msgstr "Checking 1 market"
 
@@ -128,6 +134,9 @@ msgstr "Joined"
 msgid "Made {count} on-chain lookups"
 msgstr "Made {count} on-chain lookups"
 
+msgid "View votes"
+msgstr "View votes"
+
 msgid "Opinion"
 msgstr "Opinion"
 
@@ -235,6 +244,9 @@ msgstr "Get Post"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
+
+msgid "Show less"
+msgstr "Show less"
 
 msgid "Remove quote"
 msgstr "Remove quote"
@@ -621,6 +633,9 @@ msgstr "Preview sticker"
 msgid "Failed to upload video. Please try again."
 msgstr "Failed to upload video. Please try again."
 
+msgid "Show more"
+msgstr "Show more"
+
 msgid "Funding (1h)"
 msgstr "Funding (1h)"
 
@@ -805,6 +820,9 @@ msgstr "Media post"
 msgid "Connecting..."
 msgstr "Connecting..."
 
+msgid "Hide votes"
+msgstr "Hide votes"
+
 msgid "Loading payment request"
 msgstr "Loading payment request"
 
@@ -890,9 +908,6 @@ msgstr "Explored 1 source"
 msgid "Wallet List"
 msgstr "Wallet List"
 
-msgid "Results"
-msgstr "Results"
-
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 Allowance"
 
@@ -904,6 +919,9 @@ msgstr "Executed"
 
 msgid "exit {exitCode}"
 msgstr "exit {exitCode}"
+
+msgid "Hide results"
+msgstr "Hide results"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
@@ -1027,9 +1045,6 @@ msgstr "Open {title}"
 msgid "Ask about this excerpt"
 msgstr "Ask about this excerpt"
 
-msgid "Current Results"
-msgstr "Current Results"
-
 msgid "Chain ID"
 msgstr "Chain ID"
 
@@ -1100,9 +1115,6 @@ msgstr "Edit {files} files"
 msgid "Bytecode"
 msgstr "Bytecode"
 
-msgid "Votes"
-msgstr "Votes"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1155,9 +1167,6 @@ msgstr "{0} following"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
-
-msgid "Proposal"
-msgstr "Proposal"
 
 msgid "Restricted Region"
 msgstr "Restricted Region"
@@ -1545,6 +1554,9 @@ msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"
 
 msgid "Share"
 msgstr "Share"
+
+msgid "Show results"
+msgstr "Show results"
 
 msgid "Unmute {displayHandle}"
 msgstr "Unmute {displayHandle}"

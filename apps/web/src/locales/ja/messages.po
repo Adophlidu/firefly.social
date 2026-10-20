@@ -22,6 +22,11 @@ msgstr "ミュート解除しました。"
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 票"
+
 msgid "Pair code"
 msgstr "ペアコード"
 
@@ -567,6 +572,9 @@ msgstr "{0} のログイントークンが期限切れです。再度ログイ�
 
 msgid "Made {count} on-chain lookups"
 msgstr "オンチェーン照会を {count} 件実行しました"
+
+msgid "View votes"
+msgstr "投票を表示"
 
 msgid "Free"
 msgstr "無料"
@@ -1474,11 +1482,6 @@ msgstr "パスワードのリセットに失敗しました。"
 
 msgid "Unhide token"
 msgstr "トークンの非表示を解除"
-
-#. placeholder {0}: space.name
-#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
-msgid "<0>{0}</0> by <1>{1}</1>"
-msgstr "<0>{0}</0>（<1>{1}</1> 作）"
 
 msgid "TOTAL"
 msgstr "合計"
@@ -3689,6 +3692,9 @@ msgstr "投稿は {0} {1} に送信されます <0>表示</0>"
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
 
+msgid "Hide votes"
+msgstr "投票を隠す"
+
 msgid "Unsaved draft found"
 msgstr "未保存の下書きが見つかりました"
 
@@ -4035,9 +4041,6 @@ msgstr "ウォレット一覧"
 msgid "Significant movements in token prices"
 msgstr "トークン価格の大幅な変動"
 
-msgid "Results"
-msgstr "結果"
-
 #. placeholder {0}: resolveSourceName(props.source)
 msgid "Create {0} Profile"
 msgstr "{0} プロフィールを作成"
@@ -4095,6 +4098,9 @@ msgstr "{formattedAddress} をプライマリ Solana ウォレットに設定"
 msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "リキャスト"
+
+msgid "Hide results"
+msgstr "結果を隠す"
 
 msgid "Failed to connect on {source}"
 msgstr "{source} での接続に失敗しました。"
@@ -4629,9 +4635,6 @@ msgstr "このトークンはまだ取引していません。"
 msgid "Non-sanctioned address."
 msgstr "制裁対象外のアドレスです。"
 
-msgid "Current Results"
-msgstr "現在の結果"
-
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "使い捨てメールアドレスはサポートされていません。別のメールアドレスをご利用ください。"
 
@@ -5059,9 +5062,6 @@ msgstr "インヒビターハンディキャップ"
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "申し訳ありません。入力したパスコードは無効です"
 
-msgid "Votes"
-msgstr "投票"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -5330,9 +5330,6 @@ msgstr "カバー背景"
 
 msgid "Handle a {method} request"
 msgstr "{method} リクエストを処理"
-
-msgid "Proposal"
-msgstr "提案"
 
 msgid "PENALTY"
 msgstr "PK"
@@ -5956,6 +5953,11 @@ msgstr "ハーフタイムの結果"
 
 msgid "Failed to remove favorite"
 msgstr "お気に入りの削除に失敗しました"
+
+#. placeholder {0}: space.name
+#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
+msgid "<0>{0}</0> by {1}"
+msgstr "<0>{0}</0>（{1} 作）"
 
 msgid "Post has been encrypted"
 msgstr "投稿は暗号化されました"
@@ -7303,6 +7305,9 @@ msgstr "リデュースオンリー注文がポジションを増加させてし
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "注文約定：{side} {amount} {coin}"
+
+msgid "Show results"
+msgstr "結果を表示"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

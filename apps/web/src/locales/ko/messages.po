@@ -22,6 +22,11 @@ msgstr "숨김 해제되었습니다."
 msgid "Copy to clipboard"
 msgstr "클립보드에 복사"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 표"
+
 msgid "Pair code"
 msgstr "페어링 코드"
 
@@ -567,6 +572,9 @@ msgstr "{0} 로그인 토큰이 만료되었습니다. 다시 로그인해 주�
 
 msgid "Made {count} on-chain lookups"
 msgstr "온체인 조회 {count}회를 완료함"
+
+msgid "View votes"
+msgstr "투표 보기"
 
 msgid "Free"
 msgstr "무료"
@@ -1474,11 +1482,6 @@ msgstr "비밀번호 재설정에 실패했습니다."
 
 msgid "Unhide token"
 msgstr "토큰 숨김 해제"
-
-#. placeholder {0}: space.name
-#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
-msgid "<0>{0}</0> by <1>{1}</1>"
-msgstr "<1>{1}</1>의 <0>{0}</0>"
 
 msgid "TOTAL"
 msgstr "합계"
@@ -3689,6 +3692,9 @@ msgstr "게시물이 {0} {1}에 전송됩니다 <0>보기</0>"
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
 
+msgid "Hide votes"
+msgstr "투표 숨기기"
+
 msgid "Unsaved draft found"
 msgstr "저장되지 않은 임시 저장을 찾았습니다"
 
@@ -4035,9 +4041,6 @@ msgstr "지갑 목록"
 msgid "Significant movements in token prices"
 msgstr "토큰 가격의 큰 변동"
 
-msgid "Results"
-msgstr "결과"
-
 #. placeholder {0}: resolveSourceName(props.source)
 msgid "Create {0} Profile"
 msgstr "{0} 프로필 만들기"
@@ -4095,6 +4098,9 @@ msgstr "{formattedAddress}을(를) 기본 Solana 지갑으로 설정"
 msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "재게시"
+
+msgid "Hide results"
+msgstr "결과 숨기기"
 
 msgid "Failed to connect on {source}"
 msgstr "{source}에서 연결에 실패했습니다"
@@ -4629,9 +4635,6 @@ msgstr "이 토큰을 거래한 적이 없습니다."
 msgid "Non-sanctioned address."
 msgstr "제재 대상이 아닌 주소입니다."
 
-msgid "Current Results"
-msgstr "현재 결과"
-
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "일회용 이메일 주소는 지원되지 않습니다. 다른 이메일 주소를 사용해 주세요."
 
@@ -5059,9 +5062,6 @@ msgstr "억제기 핸디캡"
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "죄송합니다. 입력한 인증 코드가 유효하지 않습니다"
 
-msgid "Votes"
-msgstr "투표"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -5330,9 +5330,6 @@ msgstr "커버 배경"
 
 msgid "Handle a {method} request"
 msgstr "{method} 요청 처리"
-
-msgid "Proposal"
-msgstr "제안"
 
 msgid "PENALTY"
 msgstr "승부차기"
@@ -5956,6 +5953,11 @@ msgstr "하프타임 결과"
 
 msgid "Failed to remove favorite"
 msgstr "즐겨찾기 삭제 실패"
+
+#. placeholder {0}: space.name
+#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
+msgid "<0>{0}</0> by {1}"
+msgstr "{1}의 <0>{0}</0>"
 
 msgid "Post has been encrypted"
 msgstr "게시물이 암호화되었습니다"
@@ -7303,6 +7305,9 @@ msgstr "리듀스온리 주문이 포지션을 증가시킵니다."
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "주문 체결: {side} {amount} {coin}"
+
+msgid "Show results"
+msgstr "결과 보기"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

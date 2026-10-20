@@ -13,6 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 표"
+
 msgid "Checking 1 market"
 msgstr "마켓 1개 확인 중"
 
@@ -136,6 +141,9 @@ msgstr "참여됨"
 msgid "Made {count} on-chain lookups"
 msgstr "온체인 조회 {count}회를 완료함"
 
+msgid "View votes"
+msgstr "투표 보기"
+
 msgid "Opinion"
 msgstr "의견"
 
@@ -238,6 +246,9 @@ msgstr "게시물 가져오기"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다.<0/>접근을 요청하려면 팔로우를 클릭하세요."
+
+msgid "Show less"
+msgstr "접기"
 
 msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
 msgstr "지갑 vitalik.eth를 분석해 주세요: 무엇을 보유하고 있고, 최근 온체인에서 무엇을 했나요?"
@@ -629,6 +640,9 @@ msgstr "최근 공격을 받은 BSC 프로토콜."
 msgid "Preview sticker"
 msgstr "스티커 미리보기"
 
+msgid "Show more"
+msgstr "더 보기"
+
 msgid "Funding (1h)"
 msgstr "펀딩 비율 (1h)"
 
@@ -811,6 +825,9 @@ msgstr "미디어 게시물"
 msgid "Connecting..."
 msgstr "연결 중..."
 
+msgid "Hide votes"
+msgstr "투표 숨기기"
+
 msgid "Explore prediction markets"
 msgstr "예측 시장 탐색"
 
@@ -914,9 +931,6 @@ msgstr "소스 1개를 탐색함"
 msgid "Wallet List"
 msgstr "지갑 목록"
 
-msgid "Results"
-msgstr "결과"
-
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 허용량"
 
@@ -925,6 +939,9 @@ msgstr "실행됨"
 
 msgid "exit {exitCode}"
 msgstr "종료 {exitCode}"
+
+msgid "Hide results"
+msgstr "결과 숨기기"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
@@ -1041,9 +1058,6 @@ msgstr "{title} 열기"
 msgid "Ask about this excerpt"
 msgstr "이 발췌문에 대해 질문하기"
 
-msgid "Current Results"
-msgstr "현재 결과"
-
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "수익이 가장 높은 프로토콜은 무엇인가요? 수수료(fees)가 아니라 수익(revenue) 기준이에요."
 
@@ -1122,9 +1136,6 @@ msgstr "파일 {files}개 편집"
 msgid "Bytecode"
 msgstr "바이트코드"
 
-msgid "Votes"
-msgstr "투표"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1182,9 +1193,6 @@ msgstr "Uniswap의 어제 거래량은 얼마였고, 어느 체인에서 가장 
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
-
-msgid "Proposal"
-msgstr "제안"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "지난 한 달간 스테이블코인 총 시가총액의 변화."
@@ -1621,6 +1629,9 @@ msgstr "DeFiUnited에 {formattedAmount} {symbol} 기부함"
 
 msgid "Share"
 msgstr "공유"
+
+msgid "Show results"
+msgstr "결과 보기"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

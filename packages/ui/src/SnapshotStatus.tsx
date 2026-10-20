@@ -37,22 +37,22 @@ export function SnapshotStatus({ status, className }: SnapshotStatusProps) {
     return (
         <div
             className={cn(
-                'bg-lightMain text-lightBottom flex items-center gap-1 rounded-full px-3 py-[2px] text-sm leading-[18px] opacity-40',
+                'bg-primaryBottom text-secondary flex shrink-0 items-center gap-0.5 rounded-full py-0.5 pl-1.5 pr-2 text-xs font-bold leading-4',
                 {
-                    '!bg-highlight !text-white !opacity-100': status === SnapshotState.Active,
-                    '!bg-highlight !bg-opacity-50 !text-white !opacity-50': status === SnapshotState.Pending,
-                    '!bg-success !text-white !opacity-100': status === SnapshotState.Passed,
-                    '!bg-danger !text-white !opacity-100': status === SnapshotState.Rejected,
+                    'bg-highlight/10 text-highlight': status === SnapshotState.Active,
+                    'bg-highlight/10 text-highlight/60': status === SnapshotState.Pending,
+                    'bg-success/10 text-success': status === SnapshotState.Passed,
+                    'bg-danger/10 text-danger': status === SnapshotState.Rejected,
                 },
                 className,
             )}
         >
             {isActiveOrPending ? (
-                <LightningIcon width={20} height={20} variant="filled" />
+                <LightningIcon width={14} height={14} variant="filled" />
             ) : status === SnapshotState.Rejected ? (
-                <CloseIcon width={20} height={20} />
+                <CloseIcon width={14} height={14} />
             ) : (
-                <CheckIcon width={20} height={20} />
+                <CheckIcon width={14} height={14} />
             )}
             <span>
                 <StatusTitle status={status} />

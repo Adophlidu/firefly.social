@@ -27,7 +27,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
             {selectedChoices.length ? (
                 <Reorder.Group
                     axis="y"
-                    className="mb-3 flex flex-col gap-3"
+                    className="mb-2 flex flex-col gap-2"
                     values={selectedChoices}
                     onReorder={(newOrder) => {
                         onChange?.(newOrder.map((x) => choices.indexOf(x) + 1));
@@ -38,7 +38,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                             <Reorder.Item key={choice} value={choice}>
                                 <div
                                     className={cn(
-                                        'border-lightHighlight text-lightHighlight bg-primaryBottom flex w-full items-center justify-between rounded-[10px] border px-5 py-2',
+                                        'border-lightHighlight bg-lightHighlight/10 text-lightHighlight flex min-h-9 w-full items-center justify-between rounded-lg border px-3 py-1.5',
                                         {
                                             'opacity-40': disabled,
                                         },
@@ -54,14 +54,14 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                     })}
                 </Reorder.Group>
             ) : null}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
                 {choices
                     .filter((x) => !selectedChoices.includes(x))
                     .map((choice) => (
                         <div
                             key={choice}
                             className={cn(
-                                'text-main bg-primaryBottom flex w-full items-center justify-between rounded-[10px] border border-transparent px-5 py-2',
+                                'text-main border-line flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 transition-colors',
                                 {
                                     'hover:border-lightHighlight hover:text-lightHighlight': !disabled,
                                     'opacity-40': disabled,

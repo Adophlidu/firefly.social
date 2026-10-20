@@ -18,7 +18,7 @@ export const SnapshotApprovalChoices = memo<SnapshotApprovalChoicesProps>(functi
     value = EMPTY_LIST,
 }) {
     return (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
             {choices.map((choice, index) => {
                 const optionIndex = index + 1;
                 return (

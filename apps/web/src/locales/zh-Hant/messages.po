@@ -22,6 +22,11 @@ msgstr "成功取消隱藏。"
 msgid "Copy to clipboard"
 msgstr "複製到剪貼簿"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 票"
+
 msgid "Pair code"
 msgstr "配對碼"
 
@@ -567,6 +572,9 @@ msgstr "您的 {0} 登入權杖已過期，請重新登入。"
 
 msgid "Made {count} on-chain lookups"
 msgstr "已查詢 {count} 次鏈上資料"
+
+msgid "View votes"
+msgstr "查看投票"
 
 msgid "Free"
 msgstr "免費"
@@ -1474,11 +1482,6 @@ msgstr "密碼重設失敗。"
 
 msgid "Unhide token"
 msgstr "取消隱藏代幣"
-
-#. placeholder {0}: space.name
-#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
-msgid "<0>{0}</0> by <1>{1}</1>"
-msgstr "<0>{0}</0> 由 <1>{1}</1> 建立"
 
 msgid "TOTAL"
 msgstr "總計"
@@ -3689,6 +3692,9 @@ msgstr "貼文將於 {0} {1} 發布 <0>查看</0>"
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
 
+msgid "Hide votes"
+msgstr "收起投票"
+
 msgid "Unsaved draft found"
 msgstr "發現未儲存的草稿"
 
@@ -4035,9 +4041,6 @@ msgstr "錢包列表"
 msgid "Significant movements in token prices"
 msgstr "代幣價格重大波動"
 
-msgid "Results"
-msgstr "結果"
-
 #. placeholder {0}: resolveSourceName(props.source)
 msgid "Create {0} Profile"
 msgstr "建立 {0} 個人檔案"
@@ -4095,6 +4098,9 @@ msgstr "將 {formattedAddress} 設為 Solana 主要錢包"
 msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "轉發"
+
+msgid "Hide results"
+msgstr "收起結果"
 
 msgid "Failed to connect on {source}"
 msgstr "在 {source} 上連接失敗"
@@ -4629,9 +4635,6 @@ msgstr "你尚未交易此代幣。"
 msgid "Non-sanctioned address."
 msgstr "未受制裁地址。"
 
-msgid "Current Results"
-msgstr "目前結果"
-
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "不支援拋棄式信箱地址，請更換其他信箱地址。"
 
@@ -5059,9 +5062,6 @@ msgstr "抑制器讓分"
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "抱歉，您輸入的驗證碼無效"
 
-msgid "Votes"
-msgstr "票數"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -5330,9 +5330,6 @@ msgstr "封面背景"
 
 msgid "Handle a {method} request"
 msgstr "處理 {method} 請求"
-
-msgid "Proposal"
-msgstr "提案"
 
 msgid "PENALTY"
 msgstr "PK"
@@ -5956,6 +5953,11 @@ msgstr "中場結果"
 
 msgid "Failed to remove favorite"
 msgstr "取消收藏失敗"
+
+#. placeholder {0}: space.name
+#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
+msgid "<0>{0}</0> by {1}"
+msgstr "<0>{0}</0> 由 {1} 建立"
 
 msgid "Post has been encrypted"
 msgstr "貼文已經被加密"
@@ -7303,6 +7305,9 @@ msgstr "只減倉委託會增加倉位。"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "訂單已成交：{side} {amount} {coin}"
+
+msgid "Show results"
+msgstr "查看結果"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

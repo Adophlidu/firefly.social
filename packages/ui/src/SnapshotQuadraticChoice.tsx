@@ -24,11 +24,11 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
     return (
         <ClickableArea
             className={cn(
-                'bg-primaryBottom flex w-full cursor-pointer items-center justify-between rounded-[10px] border px-5 py-2',
+                'flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 transition-colors',
                 {
                     'hover:border-lightHighlight': !disabled,
-                    'text-main border-transparent': !quantity,
-                    'border-lightHighlight text-lightHighlight border': !!quantity,
+                    'border-line text-main': !quantity,
+                    'border-lightHighlight bg-lightHighlight/10 text-lightHighlight': !!quantity,
                     'cursor-default opacity-40': disabled,
                 },
             )}

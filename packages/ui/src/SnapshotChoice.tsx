@@ -19,11 +19,11 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
     return (
         <ClickableArea
             className={cn(
-                'bg-primaryBottom flex w-full cursor-pointer items-center justify-between rounded-[10px] border px-5 py-2.5',
+                'flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 transition-colors',
                 {
                     'hover:border-lightHighlight hover:text-lightHighlight': !disabled,
-                    'text-main border-transparent': !selected,
-                    'border-lightHighlight text-lightHighlight border !py-[7px]': selected,
+                    'border-line text-main': !selected,
+                    'border-lightHighlight bg-lightHighlight/10 text-lightHighlight': selected,
                     'cursor-default opacity-40': disabled,
                 },
             )}
@@ -33,7 +33,7 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
             }}
         >
             <span className="flex-1 truncate text-left text-sm font-bold leading-[18px]">{value}</span>
-            {selected ? <CheckCircleIcon variant="filled" width={24} height={24} className="ml-2 shrink-0" /> : null}
+            {selected ? <CheckCircleIcon variant="filled" width={18} height={18} className="ml-2 shrink-0" /> : null}
         </ClickableArea>
     );
 });

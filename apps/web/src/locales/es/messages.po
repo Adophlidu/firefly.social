@@ -23,6 +23,12 @@ msgstr "Sonido activado con éxito."
 msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# voto"
+msgstr[1] "# votos"
+
 msgid "Pair code"
 msgstr "Código de emparejamiento"
 
@@ -571,6 +577,9 @@ msgstr "Su token de inicio de sesión de {0} ha caducado. Por favor, vuelva a in
 
 msgid "Made {count} on-chain lookups"
 msgstr "Consultó {count} datos on-chain"
+
+msgid "View votes"
+msgstr "Ver votos"
 
 msgid "Free"
 msgstr "Gratis"
@@ -1483,11 +1492,6 @@ msgstr "No se pudo restablecer la contraseña."
 
 msgid "Unhide token"
 msgstr "Mostrar token"
-
-#. placeholder {0}: space.name
-#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
-msgid "<0>{0}</0> by <1>{1}</1>"
-msgstr "<0>{0}</0> por <1>{1}</1>"
 
 msgid "TOTAL"
 msgstr "TOTAL"
@@ -3712,6 +3716,9 @@ msgstr "Tu publicación se enviará el {0} a las {1} <0>Ver</0>"
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
 
+msgid "Hide votes"
+msgstr "Ocultar votos"
+
 msgid "Unsaved draft found"
 msgstr "Borrador sin guardar encontrado"
 
@@ -4061,9 +4068,6 @@ msgstr "Lista de wallets"
 msgid "Significant movements in token prices"
 msgstr "Movimientos significativos en los precios de los tokens"
 
-msgid "Results"
-msgstr "Resultados"
-
 #. placeholder {0}: resolveSourceName(props.source)
 msgid "Create {0} Profile"
 msgstr "Crear perfil de {0}"
@@ -4122,6 +4126,9 @@ msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "reenvío"
 msgstr[1] "reenvíos"
+
+msgid "Hide results"
+msgstr "Ocultar resultados"
 
 msgid "Failed to connect on {source}"
 msgstr "No se pudo conectar en {source}"
@@ -4658,9 +4665,6 @@ msgstr "No has comerciado con este token."
 msgid "Non-sanctioned address."
 msgstr "Dirección no sancionada."
 
-msgid "Current Results"
-msgstr "Resultados Actuales"
-
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "Las direcciones de correo desechables no son compatibles. Utilice otra dirección de correo."
 
@@ -5091,9 +5095,6 @@ msgstr "Hándicap de inhibidores"
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "Lo sentimos, el código que ingresaste no es válido"
 
-msgid "Votes"
-msgstr "Votos"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -5365,9 +5366,6 @@ msgstr "Fondo de portada"
 
 msgid "Handle a {method} request"
 msgstr "Atender una solicitud {method}"
-
-msgid "Proposal"
-msgstr "Propuesta"
 
 msgid "PENALTY"
 msgstr "PENAL"
@@ -5992,6 +5990,11 @@ msgstr "Resultado al descanso"
 
 msgid "Failed to remove favorite"
 msgstr "Error al eliminar de favoritos"
+
+#. placeholder {0}: space.name
+#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
+msgid "<0>{0}</0> by {1}"
+msgstr "<0>{0}</0> por {1}"
 
 msgid "Post has been encrypted"
 msgstr "La publicación ha sido cifrada"
@@ -7343,6 +7346,9 @@ msgstr "La orden de solo reducción aumentaría la posición."
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "Orden ejecutada: {side} {amount} {coin}"
+
+msgid "Show results"
+msgstr "Ver resultados"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

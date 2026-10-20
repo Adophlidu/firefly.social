@@ -13,6 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 票"
+
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
@@ -136,6 +141,9 @@ msgstr "参加済み"
 msgid "Made {count} on-chain lookups"
 msgstr "オンチェーン照会を {count} 件実行しました"
 
+msgid "View votes"
+msgstr "投票を表示"
+
 msgid "Opinion"
 msgstr "意見"
 
@@ -238,6 +246,9 @@ msgstr "投稿を取得"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
+
+msgid "Show less"
+msgstr "表示を減らす"
 
 msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
 msgstr "ウォレット vitalik.eth を分析してください：何を保有していて、最近オンチェーンで何をしましたか？"
@@ -629,6 +640,9 @@ msgstr "最近攻撃を受けた BSC 上のプロトコル。"
 msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
 
+msgid "Show more"
+msgstr "もっと見る"
+
 msgid "Funding (1h)"
 msgstr "資金調達率 (1h)"
 
@@ -811,6 +825,9 @@ msgstr "メディア投稿"
 msgid "Connecting..."
 msgstr "接続中..."
 
+msgid "Hide votes"
+msgstr "投票を隠す"
+
 msgid "Explore prediction markets"
 msgstr "予測市場を探索"
 
@@ -914,9 +931,6 @@ msgstr "1 件のソースを探索しました"
 msgid "Wallet List"
 msgstr "ウォレット一覧"
 
-msgid "Results"
-msgstr "結果"
-
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
 
@@ -925,6 +939,9 @@ msgstr "実行済み"
 
 msgid "exit {exitCode}"
 msgstr "終了 {exitCode}"
+
+msgid "Hide results"
+msgstr "結果を隠す"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
@@ -1041,9 +1058,6 @@ msgstr "{title} を開く"
 msgid "Ask about this excerpt"
 msgstr "この抜粋について質問"
 
-msgid "Current Results"
-msgstr "現在の結果"
-
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "収益が最も高いプロトコルはどれですか？手数料（fees）ではなく収益（revenue）です。"
 
@@ -1122,9 +1136,6 @@ msgstr "{files} 件のファイルを編集"
 msgid "Bytecode"
 msgstr "バイトコード"
 
-msgid "Votes"
-msgstr "投票"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1182,9 +1193,6 @@ msgstr "Uniswap の昨日の取引高はいくらでしたか？どのチェー�
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
-
-msgid "Proposal"
-msgstr "提案"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "過去 1 か月のステーブルコイン総時価総額の変化。"
@@ -1621,6 +1629,9 @@ msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"
 
 msgid "Share"
 msgstr "共有"
+
+msgid "Show results"
+msgstr "結果を表示"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

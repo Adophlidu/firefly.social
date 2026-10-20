@@ -13,6 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 票"
+
 msgid "Checking 1 market"
 msgstr "正在查看 1 个市场"
 
@@ -136,6 +141,9 @@ msgstr "已加入"
 msgid "Made {count} on-chain lookups"
 msgstr "已查询 {count} 次链上数据"
 
+msgid "View votes"
+msgstr "查看投票"
+
 msgid "Opinion"
 msgstr "Opinion"
 
@@ -238,6 +246,9 @@ msgstr "获取帖子"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
+
+msgid "Show less"
+msgstr "收起"
 
 msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
 msgstr "分析钱包 vitalik.eth：它持有哪些资产，最近在链上做了什么？"
@@ -629,6 +640,9 @@ msgstr "BSC 上最近被攻击的协议。"
 msgid "Preview sticker"
 msgstr "预览贴纸"
 
+msgid "Show more"
+msgstr "显示更多"
+
 msgid "Funding (1h)"
 msgstr "资金费率 (1h)"
 
@@ -811,6 +825,9 @@ msgstr "媒体帖子"
 msgid "Connecting..."
 msgstr "正在连接…"
 
+msgid "Hide votes"
+msgstr "收起投票"
+
 msgid "Explore prediction markets"
 msgstr "探索预测市场"
 
@@ -914,9 +931,6 @@ msgstr "已探索 1 个来源"
 msgid "Wallet List"
 msgstr "钱包列表"
 
-msgid "Results"
-msgstr "结果"
-
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授权额度"
 
@@ -925,6 +939,9 @@ msgstr "已执行"
 
 msgid "exit {exitCode}"
 msgstr "退出 {exitCode}"
+
+msgid "Hide results"
+msgstr "收起结果"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
@@ -1041,9 +1058,6 @@ msgstr "打开 {title}"
 msgid "Ask about this excerpt"
 msgstr "就这段内容提问"
 
-msgid "Current Results"
-msgstr "当前结果"
-
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "哪些协议收入最高？注意是 revenue，不是 fees"
 
@@ -1122,9 +1136,6 @@ msgstr "编辑了 {files} 个文件"
 msgid "Bytecode"
 msgstr "字节码"
 
-msgid "Votes"
-msgstr "投票"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1182,9 +1193,6 @@ msgstr "Uniswap 昨天交易量多少？在哪些链上最多？"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
-
-msgid "Proposal"
-msgstr "提案"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "稳定币总市值最近一个月的变化。"
@@ -1621,6 +1629,9 @@ msgstr "向 DeFiUnited 捐赠了 {formattedAmount} {symbol}"
 
 msgid "Share"
 msgstr "分享"
+
+msgid "Show results"
+msgstr "查看结果"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

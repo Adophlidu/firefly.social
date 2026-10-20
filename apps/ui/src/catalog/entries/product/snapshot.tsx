@@ -26,12 +26,12 @@ export const snapshotCategory: CatalogCategory = {
             slug: 'snapshot-card',
             title: 'Snapshot Card',
             description:
-                'Live @dimensiondev/ui/SnapshotCard — the full proposal card shell: status pill, clamped title, a space/author row, and a Proposal / Votes tab group. Slots for the space header, markdown body, results panel, and the wallet-backed vote panel; apps/web wires the real proposal, ENS, markdown, and voting in components/Snapshot/SnapshotBody.tsx.',
+                'Live @dimensiondev/ui/SnapshotCard — the full proposal card shell: a space/author row with the status pill, a clamped title, a three-line proposal excerpt with Show more, the results, and the vote panel. Slots for the space header, markdown body, results panel, and the wallet-backed vote panel; apps/web wires the real proposal, ENS, markdown, and voting in components/Snapshot/SnapshotBody.tsx.',
             examples: [
                 {
                     label: 'active',
                     description:
-                        'Open proposal — the vote panel (SnapshotSingleChoices + submit) shows below the tabs. Switch to the Votes tab for the live SnapshotResults bars.',
+                        'Open proposal the viewer has not voted on — resultsCollapsed hides the SnapshotResults bars behind Show results so the vote panel (SnapshotSingleChoices + submit) leads.',
                     render: <SnapshotCardActiveDemo />,
                     usage: `import { SnapshotCard } from '@dimensiondev/ui/SnapshotCard';
 import { SnapshotResults } from '@dimensiondev/ui/SnapshotResults';
@@ -42,21 +42,22 @@ import { SnapshotResults } from '@dimensiondev/ui/SnapshotResults';
   clampHeightFallback={IS_SAFARI && IS_APPLE}
   spaceHeader={<SnapshotSpaceHeader snapshot={snapshot} />}
   proposalBody={<SnapshotMarkup>{snapshot.body}</SnapshotMarkup>}
-  results={<SnapshotResults status={state} choices={choices} scores={scores} symbol={symbol} scoreTotal={scores_total} id={snapshot.id} votes={votes} />}
-  votePanel={<SignedIn><SnapshotVote snapshot={snapshot} /></SignedIn>}
+  results={<SnapshotResults choices={choices} scores={scores} symbol={symbol} scoreTotal={scores_total} id={snapshot.id} votes={votes} />}
+  resultsCollapsed={canVote && isNil(currentUserChoice)}
+  votePanel={canVote ? <SnapshotVote snapshot={snapshot} /> : null}
 />`,
                 },
                 {
                     label: 'closed',
                     description:
-                        'Passed proposal rendered read-only — no votePanel, and the Votes tab shows final Results.',
+                        'Passed proposal rendered read-only — no votePanel, final results shown inline with the leading choice emphasised; View votes expands the voter list.',
                     render: <SnapshotCardClosedDemo />,
                     usage: `<SnapshotCard
   status={SnapshotState.Passed}
   title={snapshot.title}
   spaceHeader={<SnapshotSpaceHeader snapshot={snapshot} />}
   proposalBody={<SnapshotMarkup>{snapshot.body}</SnapshotMarkup>}
-  results={<SnapshotResults status={SnapshotState.Closed} /* … */ />}
+  results={<SnapshotResults /* … */ />}
 />`,
                 },
                 {

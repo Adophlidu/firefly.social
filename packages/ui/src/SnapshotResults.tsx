@@ -1,14 +1,14 @@
 'use client';
 
-import { SnapshotState } from '@dimensiondev/enums';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode } from 'react';
+import { Plural, Trans } from '@lingui/react/macro';
+import { memo, type ReactNode, useState } from 'react';
 
 import { TextOverflowTooltip } from '#/TextOverflowTooltip.js';
 
 export interface SnapshotResultsProps {
-    status: SnapshotState;
     choices: string[];
     scores: number[];
     symbol: string;
@@ -19,6 +19,10 @@ export interface SnapshotResultsProps {
      * data-fetching / virtualized list; see apps/web `Snapshot/SnapshotResults.tsx`.
      */
     votesList?: ReactNode;
+}
+
+function formatScore(score: number) {
+    return score > 1 ? nFormatter(score) : score.toFixed(2);
 }
 
 /** @param value 0-1 */
@@ -40,11 +44,11 @@ function formatBarWidth(value: number) {
 
 /**
  * Presentational results panel for a Snapshot proposal — per-choice score bars
- * plus a slot for the voter list. apps/web wraps it with the real proposal data
- * and the virtualized `SnapshotVotesList` in `Snapshot/SnapshotResults.tsx`.
+ * with the leading choice emphasised, a totals line, and a collapsible slot for
+ * the voter list. apps/web wraps it with the real proposal data and the
+ * virtualized `SnapshotVotesList` in `Snapshot/SnapshotResults.tsx`.
  */
 export const SnapshotResults = memo<SnapshotResultsProps>(function SnapshotResults({
-    status,
     choices,
     scores,
     symbol,
@@ -52,45 +56,69 @@ export const SnapshotResults = memo<SnapshotResultsProps>(function SnapshotResul
     votes,
     votesList,
 }) {
+    const [showVotes, setShowVotes] = useState(false);
+    const topScore = Math.max(0, ...scores);
+
     return (
-        <div className="no-scrollbar flex flex-col overflow-auto max-md:h-[270px] md:h-[374px]">
-            <div className="text-main text-base font-bold">
-                {status === SnapshotState.Closed ? <Trans>Results</Trans> : <Trans>Current Results</Trans>}
-            </div>
-            <div className="bg-farcasterBg mt-2 flex flex-col gap-2 rounded-lg p-4">
-                {choices.map((choice, index) => {
-                    const score = scores[index] || 0;
-                    return (
-                        <div key={index}>
-                            <div className="flex items-center justify-between">
-                                <TextOverflowTooltip className="max-sm:block" placement="top" content={choice}>
-                                    <div className="text-main truncate">{choice}</div>
-                                </TextOverflowTooltip>
-                                <div className="text-main flex gap-1 whitespace-nowrap">
-                                    <span>{score > 1 ? nFormatter(score) : score.toFixed(2)}</span>
-                                    <span>{symbol}</span>
-                                    <span>{scoreTotal ? formatPercent(score / scoreTotal) : '0%'}</span>
-                                </div>
-                            </div>
-                            <div className="bg-thirdMain mt-2 h-2 w-full rounded">
-                                <div
-                                    className="bg-lightHighlight h-full rounded"
-                                    style={{
-                                        width: `${scoreTotal ? formatBarWidth((score / scoreTotal) * 100) : 0}%`,
-                                    }}
-                                />
-                            </div>
+        <div className="flex flex-col gap-2.5">
+            {choices.map((choice, index) => {
+                const score = scores[index] || 0;
+                const leading = score > 0 && score === topScore;
+                return (
+                    <div key={index} className="flex flex-col gap-1">
+                        <div className="flex items-center justify-between gap-3 text-sm leading-[18px]">
+                            <TextOverflowTooltip className="max-sm:block" placement="top" content={choice}>
+                                <span className={cn('truncate', leading ? 'text-main font-bold' : 'text-secondary')}>
+                                    {choice}
+                                </span>
+                            </TextOverflowTooltip>
+                            <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap tabular-nums">
+                                <span className="text-secondary text-xs">
+                                    {formatScore(score)} {symbol}
+                                </span>
+                                <span className={cn(leading ? 'text-main font-bold' : 'text-secondary')}>
+                                    {scoreTotal ? formatPercent(score / scoreTotal) : '0%'}
+                                </span>
+                            </span>
                         </div>
-                    );
-                })}
+                        <div className="bg-line h-1 w-full overflow-hidden rounded-full">
+                            <div
+                                className={cn(
+                                    'h-full rounded-full',
+                                    leading ? 'bg-lightHighlight' : 'bg-lightHighlight/40',
+                                )}
+                                style={{
+                                    width: `${scoreTotal ? formatBarWidth((score / scoreTotal) * 100) : 0}%`,
+                                }}
+                            />
+                        </div>
+                    </div>
+                );
+            })}
+
+            <div className="text-secondary flex items-center justify-between gap-2 text-xs leading-4">
+                <span className="truncate">
+                    {formatScore(scoreTotal)} {symbol} · <Plural value={votes} one="# vote" other="# votes" />
+                </span>
+                {votesList && votes ? (
+                    <button
+                        type="button"
+                        className="text-lightHighlight flex shrink-0 items-center gap-0.5 font-bold hover:opacity-80"
+                        onClick={() => setShowVotes((value) => !value)}
+                    >
+                        {showVotes ? <Trans>Hide votes</Trans> : <Trans>View votes</Trans>}
+                        <ChevronDownIcon
+                            width={12}
+                            height={12}
+                            className={cn('transition-transform', { 'rotate-180': showVotes })}
+                        />
+                    </button>
+                ) : null}
             </div>
 
-            <div className="text-main mb-2 mt-4 flex gap-1 text-base font-bold">
-                <Trans>Votes</Trans>
-                <span className="text-secondary">({votes.toLocaleString('en-US')})</span>
-            </div>
-
-            {votesList}
+            {showVotes && votesList ? (
+                <div className="bg-primaryBottom flex h-[240px] flex-col rounded-xl px-3 pt-3">{votesList}</div>
+            ) : null}
         </div>
     );
 });

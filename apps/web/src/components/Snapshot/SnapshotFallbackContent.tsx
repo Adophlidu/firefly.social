@@ -12,8 +12,8 @@ export function SnapshotFallbackContent({ title, body }: { title: string; body: 
         <div>
             <SnapshotCard
                 statusSlot={
-                    <div className="flex items-center gap-1 self-start rounded-full bg-lightMain px-3 py-[2px] text-sm leading-[18px] text-lightBottom opacity-40">
-                        <LightningIcon width={20} height={20} variant="filled" />
+                    <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-primaryBottom py-0.5 pl-1.5 pr-2 text-xs font-bold leading-4 text-secondary">
+                        <LightningIcon width={14} height={14} variant="filled" />
                         <span>
                             <Trans>Not Found</Trans>
                         </span>
@@ -21,11 +21,7 @@ export function SnapshotFallbackContent({ title, body }: { title: string; body: 
                 }
                 title={title}
                 clampHeightFallback={Boolean(IS_SAFARI && IS_APPLE)}
-                proposalBody={
-                    <SnapshotMarkup className="no-scrollbar overflow-auto text-sm leading-[18px] text-secondary max-md:h-[270px] md:h-[374px]">
-                        {body}
-                    </SnapshotMarkup>
-                }
+                proposalBody={<SnapshotMarkup>{body}</SnapshotMarkup>}
             />
         </div>
     );

@@ -22,6 +22,12 @@ msgstr "Unmute successfully."
 msgid "Copy to clipboard"
 msgstr "Copy to clipboard"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# vote"
+msgstr[1] "# votes"
+
 msgid "Pair code"
 msgstr "Pair code"
 
@@ -570,6 +576,9 @@ msgstr "Your {0} login token has expired. Please sign in again."
 
 msgid "Made {count} on-chain lookups"
 msgstr "Made {count} on-chain lookups"
+
+msgid "View votes"
+msgstr "View votes"
 
 msgid "Free"
 msgstr "Free"
@@ -1482,11 +1491,6 @@ msgstr "Failed to reset password."
 
 msgid "Unhide token"
 msgstr "Unhide token"
-
-#. placeholder {0}: space.name
-#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
-msgid "<0>{0}</0> by <1>{1}</1>"
-msgstr "<0>{0}</0> by <1>{1}</1>"
 
 msgid "TOTAL"
 msgstr "TOTAL"
@@ -3711,6 +3715,9 @@ msgstr "Your post will be sent on {0} at {1} <0>View</0>"
 msgid "GIF count limit reached"
 msgstr "GIF count limit reached"
 
+msgid "Hide votes"
+msgstr "Hide votes"
+
 msgid "Unsaved draft found"
 msgstr "Unsaved draft found"
 
@@ -4060,9 +4067,6 @@ msgstr "Wallet List"
 msgid "Significant movements in token prices"
 msgstr "Significant movements in token prices"
 
-msgid "Results"
-msgstr "Results"
-
 #. placeholder {0}: resolveSourceName(props.source)
 msgid "Create {0} Profile"
 msgstr "Create {0} Profile"
@@ -4121,6 +4125,9 @@ msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "recast"
 msgstr[1] "recasts"
+
+msgid "Hide results"
+msgstr "Hide results"
 
 msgid "Failed to connect on {source}"
 msgstr "Failed to connect on {source}"
@@ -4657,9 +4664,6 @@ msgstr "You haven't traded this token."
 msgid "Non-sanctioned address."
 msgstr "Non-sanctioned address."
 
-msgid "Current Results"
-msgstr "Current Results"
-
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "Disposable email addresses are not supported. Please use a different email address."
 
@@ -5090,9 +5094,6 @@ msgstr "Inhibitor Handicap"
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "Sorry, the passcode you entered is invalid"
 
-msgid "Votes"
-msgstr "Votes"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -5364,9 +5365,6 @@ msgstr "Cover background"
 
 msgid "Handle a {method} request"
 msgstr "Handle a {method} request"
-
-msgid "Proposal"
-msgstr "Proposal"
 
 msgid "PENALTY"
 msgstr "PENALTY"
@@ -5991,6 +5989,11 @@ msgstr "Halftime Result"
 
 msgid "Failed to remove favorite"
 msgstr "Failed to remove favorite"
+
+#. placeholder {0}: space.name
+#. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
+msgid "<0>{0}</0> by {1}"
+msgstr "<0>{0}</0> by {1}"
 
 msgid "Post has been encrypted"
 msgstr "Post has been encrypted"
@@ -7342,6 +7345,9 @@ msgstr "The reduce-only order would increase the position."
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "Order Filled: {side} {amount} {coin}"
+
+msgid "Show results"
+msgstr "Show results"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

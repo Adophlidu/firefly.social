@@ -18,7 +18,7 @@ export const SnapshotQuadraticChoices = memo<SnapshotQuadraticChoicesProps>(func
     const total = value ? sum(values(value)) : 0;
 
     return (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
             {choices.map((choice, index) => {
                 const optionIndex = index + 1;
 

@@ -13,7 +13,7 @@ import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { isArray, isEqual, isNumber, isObject, isUndefined, last, sum, values } from 'lodash-es';
+import { isArray, isEqual, isNil, isNumber, isObject, isUndefined, last, sum, values } from 'lodash-es';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 import { getAddress } from 'viem';
@@ -22,7 +22,6 @@ import { useConnection } from 'wagmi';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { Link } from '#/components/Link.js';
 import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
-import { SignedIn } from '#/components/SignedIn.js';
 import { SnapshotResults } from '#/components/Snapshot/SnapshotResults.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { queryClient } from '#/configs/queryClient.js';
@@ -33,12 +32,14 @@ import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useEnsName } from '#/hooks/useEnsName.js';
+import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { getVotePower } from '#/providers/snapshot/getVotePower.js';
 import { pathQueryVoteResultsByVoter } from '#/providers/snapshot/pathQueryVoteResultsByVoter.js';
 import type { SnapshotActivity, SnapshotChoice, SnapshotProposal } from '#/providers/snapshot/type.js';
 import { vote } from '#/providers/snapshot/vote.js';
 import { captureSnapshotVoteEvent } from '#/providers/telemetry/captureSnapshotVoteEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface Props {
     activity?: SnapshotActivity;
@@ -56,109 +57,33 @@ function SnapshotSpaceHeader({ snapshot }: { snapshot: SnapshotProposal }) {
         source: SourceInURL.Wallet,
     });
 
-    const spaceAvatar = (
-        <Link href={authorUrl} className="z-1">
-            <Avatar
-                className="size-[18px]"
-                src={`https://cdn.stamp.fyi/space/s:${space.id}?s=40`}
-                size={18}
-                alt={space.name || space.id}
-            />
-        </Link>
-    );
-    const spaceLabel = (
-        <Trans>
-            <strong>{space.name}</strong> by{' '}
-            <strong>{ensHandle.data || formatAddressEthereum(snapshot.author, 4)}</strong>
-        </Trans>
-    );
-
     return (
-        <div>
-            <div className="flex items-center gap-2 max-md:flex md:hidden">
-                {spaceAvatar}
-                <Link
-                    href={authorUrl}
-                    onClick={stopPropagation}
-                    className="block truncate text-medium leading-5 text-secondary"
-                >
-                    {spaceLabel}
-                </Link>
-            </div>
-            <div className="flex items-center justify-between">
-                <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <div className="hidden min-w-0 items-center gap-2 md:flex">
-                        {spaceAvatar}
-                        <Link
-                            href={authorUrl}
-                            onClick={stopPropagation}
-                            className="block min-w-0 truncate text-medium leading-5 text-secondary"
-                        >
-                            {spaceLabel}
-                        </Link>
-                    </div>
-                    <Time
-                        dateTime={snapshot.created * 1000}
-                        className="shrink-0 whitespace-nowrap text-medium leading-5 text-secondary"
-                    >
-                        <TimestampFormatter time={snapshot.created * 1000} />
-                    </Time>
-                </div>
-            </div>
+        <div className="flex min-w-0 items-center gap-1.5 text-medium leading-5 text-secondary">
+            <Link href={authorUrl} className="z-1 shrink-0">
+                <Avatar
+                    className="size-[18px]"
+                    src={`https://cdn.stamp.fyi/space/s:${space.id}?s=40`}
+                    size={18}
+                    alt={space.name || space.id}
+                />
+            </Link>
+            <Link href={authorUrl} onClick={stopPropagation} className="block min-w-0 truncate">
+                <Trans>
+                    <strong className="text-main">{space.name}</strong> by{' '}
+                    {ensHandle.data || formatAddressEthereum(snapshot.author, 4)}
+                </Trans>
+            </Link>
+            <span className="shrink-0">·</span>
+            <Time dateTime={snapshot.created * 1000} className="shrink-0 whitespace-nowrap">
+                <TimestampFormatter time={snapshot.created * 1000} />
+            </Time>
         </div>
     );
 }
 
-export function SnapshotBody({ snapshot, link, postId, activity, showVote = true }: Props) {
-    const { choices, scores, symbol, scores_total, votes } = snapshot;
-
-    const state =
-        snapshot.state === SnapshotState.Closed
-            ? snapshot.type !== 'basic'
-                ? SnapshotState.Closed
-                : SnapshotState.Passed
-            : snapshot.state;
-
-    return (
-        <div>
-            <SnapshotCard
-                status={state}
-                title={snapshot.title}
-                clampHeightFallback={Boolean(IS_SAFARI && IS_APPLE)}
-                spaceHeader={<SnapshotSpaceHeader snapshot={snapshot} />}
-                proposalBody={
-                    <SnapshotMarkup className="no-scrollbar overflow-auto text-sm leading-[18px] text-secondary max-md:h-[270px] md:h-[374px]">
-                        {snapshot.body}
-                    </SnapshotMarkup>
-                }
-                results={
-                    <SnapshotResults
-                        status={state}
-                        choices={choices}
-                        scores={scores}
-                        symbol={symbol}
-                        scoreTotal={scores_total}
-                        id={snapshot.id}
-                        votes={votes}
-                    />
-                }
-                votePanel={
-                    showVote ? (
-                        <SignedIn>
-                            <SnapshotVote link={link} postId={postId} activity={activity} snapshot={snapshot} />
-                        </SignedIn>
-                    ) : null
-                }
-            />
-        </div>
-    );
-}
-
-function SnapshotVote({ link, postId, snapshot }: Props) {
-    const { choices, type, state } = snapshot;
-    const [selectedChoices, setSelectedChoices] = useState<SnapshotChoice | undefined>();
+function useCurrentUserChoice(snapshot: SnapshotProposal) {
     const account = useConnection();
-    const { data: currentUserChoice, isLoading: isLoadingCurrentUserChoice } = useQuery({
+    return useQuery({
         queryKey: ['snapshot-votes', snapshot.id, account.address?.toLowerCase()],
         async queryFn() {
             if (!account.address) return null;
@@ -173,6 +98,60 @@ function SnapshotVote({ link, postId, snapshot }: Props) {
         initialData: snapshot.currentUserChoice,
         enabled: !!account.address,
     });
+}
+
+export function SnapshotBody({ snapshot, link, postId, activity, showVote = true }: Props) {
+    const { choices, scores, symbol, scores_total, votes } = snapshot;
+
+    const state =
+        snapshot.state === SnapshotState.Closed
+            ? snapshot.type !== 'basic'
+                ? SnapshotState.Closed
+                : SnapshotState.Passed
+            : snapshot.state;
+
+    // Mirrors <SignedIn>: optimistic while the persisted session rehydrates.
+    const hydrated = usePersistHydrated(useFireflyProfileStore);
+    const session = useFireflyProfileStore.use.currentProfileSession();
+    const signedIn = !hydrated || !!session;
+    const { data: currentUserChoice } = useCurrentUserChoice(snapshot);
+    const canVote = showVote && signedIn && (state === SnapshotState.Active || state === SnapshotState.Pending);
+    const resultsCollapsed = canVote && isNil(currentUserChoice);
+
+    return (
+        <div>
+            <SnapshotCard
+                status={state}
+                title={snapshot.title}
+                clampHeightFallback={Boolean(IS_SAFARI && IS_APPLE)}
+                spaceHeader={<SnapshotSpaceHeader snapshot={snapshot} />}
+                proposalBody={<SnapshotMarkup>{snapshot.body}</SnapshotMarkup>}
+                results={
+                    <SnapshotResults
+                        choices={choices}
+                        scores={scores}
+                        symbol={symbol}
+                        scoreTotal={scores_total}
+                        id={snapshot.id}
+                        votes={votes}
+                    />
+                }
+                resultsCollapsed={resultsCollapsed}
+                votePanel={
+                    canVote ? (
+                        <SnapshotVote link={link} postId={postId} activity={activity} snapshot={snapshot} />
+                    ) : null
+                }
+            />
+        </div>
+    );
+}
+
+function SnapshotVote({ link, postId, snapshot }: Props) {
+    const { choices, type, state } = snapshot;
+    const [selectedChoices, setSelectedChoices] = useState<SnapshotChoice | undefined>();
+    const account = useConnection();
+    const { data: currentUserChoice, isLoading: isLoadingCurrentUserChoice } = useCurrentUserChoice(snapshot);
 
     const isVoted =
         !isUndefined(selectedChoices) && !isUndefined(currentUserChoice) && isEqual(currentUserChoice, selectedChoices);
