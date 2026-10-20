@@ -10,9 +10,11 @@ import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ShieldIcon } from '@dimensiondev/icons/ShieldIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import {
@@ -420,41 +422,35 @@ export function FireflyWallet() {
                         <div className="flex items-center gap-2">
                             {isOpen ? (
                                 <MoreActionMenu
-                                    useTransition={false}
                                     loginRequired={false}
                                     className="relative"
                                     menuOnClick={(e) => e.stopPropagation()}
                                     menuButton={
-                                        <MenuButton className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10">
+                                        <HeadlessMenuButton className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10">
                                             <MoreIcon width={12} height={12} />
-                                        </MenuButton>
+                                        </HeadlessMenuButton>
                                     }
                                 >
-                                    <MenuItems
-                                        portal
-                                        anchor="bottom end"
-                                        className="z-50 flex w-max min-w-[110px] flex-col overflow-hidden rounded-lg border border-line bg-primaryBottom py-3 text-base text-main shadow-lg dark:bg-[#14171A]"
-                                    >
+                                    {/* z-50 keeps the panel above the open wallet drawer (also z-50) */}
+                                    <MenuGroup className="z-50">
                                         <MenuItem>
                                             {({ close }) => (
-                                                <button
-                                                    className="flex cursor-pointer items-center gap-2 px-3 py-1 hover:bg-bg"
+                                                <MenuButton
                                                     onClick={() => {
                                                         close();
                                                         handleManualReload();
                                                     }}
                                                 >
                                                     <ReloadIcon width={15.75} height={18.783} />
-                                                    <span className="text-base font-bold">
+                                                    <span className="font-bold leading-[22px] text-main">
                                                         <Trans>Reload</Trans>
                                                     </span>
-                                                </button>
+                                                </MenuButton>
                                             )}
                                         </MenuItem>
                                         <MenuItem>
                                             {({ close }) => (
-                                                <button
-                                                    className="flex cursor-pointer items-center gap-2 px-3 py-1 hover:bg-bg"
+                                                <MenuButton
                                                     onClick={() => {
                                                         close();
                                                         iframeBridgeProvider.request(
@@ -465,17 +461,16 @@ export function FireflyWallet() {
                                                     }}
                                                 >
                                                     <WalletIcon width={18.375} height={15.75} />
-                                                    <span className="text-base font-bold">
+                                                    <span className="font-bold leading-[22px] text-main">
                                                         <Trans>Connecting Wallets</Trans>
                                                     </span>
-                                                </button>
+                                                </MenuButton>
                                             )}
                                         </MenuItem>
                                         {envs.external.NEXT_PUBLIC_PIN_CODE === STATUS.Enabled ? (
                                             <MenuItem>
                                                 {({ close }) => (
-                                                    <button
-                                                        className="flex cursor-pointer items-center gap-2 px-3 py-1 hover:bg-bg"
+                                                    <MenuButton
                                                         onClick={() => {
                                                             close();
                                                             iframeBridgeProvider.request(
@@ -491,14 +486,14 @@ export function FireflyWallet() {
                                                             height={18}
                                                             className="-scale-x-100"
                                                         />
-                                                        <span className="text-base font-bold">
+                                                        <span className="font-bold leading-[22px] text-main">
                                                             <Trans>Security & Privacy</Trans>
                                                         </span>
-                                                    </button>
+                                                    </MenuButton>
                                                 )}
                                             </MenuItem>
                                         ) : null}
-                                    </MenuItems>
+                                    </MenuGroup>
                                 </MoreActionMenu>
                             ) : null}
                             <button
