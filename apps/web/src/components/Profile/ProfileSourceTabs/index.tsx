@@ -5,8 +5,8 @@ import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
-import { cn } from '@dimensiondev/utils/cn';
-import { MenuItems } from '@headlessui/react';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
@@ -68,8 +68,6 @@ export function ProfileSourceTabs({
                     .sort((a, b) => sortFireflyProfiles(source, identity, a, b));
                 const defaultProfile = first(currentSourceProfiles);
                 if (!defaultProfile) return null;
-                const isCurrentSource =
-                    identity.source === source || (source === Source.Wallet && identity.source === Source.WalletMix);
                 const isWalletProfile = source === Source.Wallet;
                 const hasMPCWallet = isWalletProfile
                     ? currentSourceProfiles.some((profile) => {
@@ -108,82 +106,41 @@ export function ProfileSourceTabs({
                         key={source}
                         loginRequired={false}
                         menuOnClick={stopPropagation}
-                        renderMenu={({ close }) => (
-                            <div>
-                                <TriggerButton profile={topProfile} identity={identity} menu isLast={isLast} />
-                                <MenuItems
-                                    transition
-                                    anchor="bottom"
-                                    className={cn(
-                                        'z-[1000] max-h-[200px] max-w-[108px] -translate-y-6 cursor-default overflow-y-auto overflow-x-hidden rounded-lg bg-white text-xs text-white outline-none transition data-[closed]:opacity-0',
-                                        {
-                                            'text-farcasterPrimary': source === Source.Farcaster,
-                                            'text-lensPrimary': source === Source.Lens,
-                                            'text-mainLight': source === Source.Twitter,
-                                            'text-bskyPrimary': source === Source.Bsky,
-                                            'text-highlight dark:bg-walletBg dark:text-white': isWalletProfile,
-                                        },
-                                    )}
-                                    onMouseLeave={() => {
-                                        close();
-                                        if (isWalletProfile) setIsWalletProfilesExpanded(false);
-                                    }}
-                                >
-                                    <div
-                                        className={cn(
-                                            'no-scrollbar max-h-[400px] w-full flex-col overflow-y-auto rounded-lg px-2',
-                                            isCurrentSource
-                                                ? {
-                                                      'bg-farcasterPrimary text-white': source === Source.Farcaster,
-                                                      'bg-lensPrimary text-lensText': source === Source.Lens,
-                                                      'bg-lightMain text-primaryBottom': source === Source.Twitter,
-                                                      'bg-bskyPrimary text-white': source === Source.Bsky,
-                                                      'bg-highlight text-white dark:bg-walletBg dark:text-white':
-                                                          isWalletProfile,
-                                                  }
-                                                : {
-                                                      'bg-farcasterPrimary/10 text-farcasterPrimary':
-                                                          source === Source.Farcaster,
-                                                      'bg-lensPrimary/10 text-lensText': source === Source.Lens,
-                                                      'bg-mainLight/10 text-mainLight': source === Source.Twitter,
-                                                      'bg-bskyPrimary/10 text-bskyPrimary': source === Source.Bsky,
-                                                      'bg-highlight/10 text-highlight dark:bg-walletBg dark:text-white':
-                                                          isWalletProfile,
-                                                  },
-                                        )}
-                                    >
-                                        <TopProfileMenuItem profile={defaultProfile} identity={identity} />
-                                        {visibleProfiles.map((profile) => {
-                                            const isCurrentFireflyIdentity = isSameFireflyIdentity(
-                                                profile.identity,
-                                                defaultProfile.identity,
-                                            );
-                                            if (
-                                                isCurrentFireflyIdentity &&
-                                                envs.external.NEXT_PUBLIC_WALLET_MIX === STATUS.Disabled &&
-                                                source === Source.Wallet
-                                            )
-                                                return null;
-                                            if (!isWalletProfile && isCurrentFireflyIdentity) return null;
-                                            return <ProfileMenuItem profile={profile} key={profile.identity.id} />;
-                                        })}
-                                        {collapsedProfiles.length > 0 ? (
-                                            <button
-                                                type="button"
-                                                className="flex h-6 w-full items-center truncate leading-6 hover:opacity-60"
-                                                onClick={() => setIsWalletProfilesExpanded(true)}
-                                            >
-                                                <span className="inline-flex size-[14px] shrink-0" />
-                                                <span className="ml-1 min-w-0 truncate pr-4">
-                                                    <Trans>View all</Trans>
-                                                </span>
-                                            </button>
-                                        ) : null}
-                                    </div>
-                                </MenuItems>
-                            </div>
-                        )}
-                    />
+                        menuButton={<TriggerButton profile={topProfile} identity={identity} menu isLast={isLast} />}
+                        onMenuOpenChange={(open) => {
+                            if (!open && isWalletProfile) setIsWalletProfilesExpanded(false);
+                        }}
+                    >
+                        <MenuGroup
+                            anchor="bottom start"
+                            className="max-h-[400px] overflow-y-auto"
+                            onClick={stopPropagation}
+                        >
+                            <TopProfileMenuItem profile={defaultProfile} identity={identity} />
+                            {visibleProfiles.map((profile) => {
+                                const isCurrentFireflyIdentity = isSameFireflyIdentity(
+                                    profile.identity,
+                                    defaultProfile.identity,
+                                );
+                                if (
+                                    isCurrentFireflyIdentity &&
+                                    envs.external.NEXT_PUBLIC_WALLET_MIX === STATUS.Disabled &&
+                                    source === Source.Wallet
+                                )
+                                    return null;
+                                if (!isWalletProfile && isCurrentFireflyIdentity) return null;
+                                return <ProfileMenuItem profile={profile} key={profile.identity.id} />;
+                            })}
+                            {collapsedProfiles.length > 0 ? (
+                                // Not a MenuItem: expanding keeps the menu open.
+                                <MenuButton onClick={() => setIsWalletProfilesExpanded(true)}>
+                                    <span className="font-bold leading-[22px] text-second">
+                                        <Trans>View all</Trans>
+                                    </span>
+                                </MenuButton>
+                            ) : null}
+                        </MenuGroup>
+                    </MoreActionMenu>
                 );
             })}
         </ProfileSourceTabsContainer>

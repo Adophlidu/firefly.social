@@ -103,11 +103,7 @@ export function TriggerButton({
         const isNotWalletMixIdentity =
             identity.source !== Source.WalletMix && isSameFireflyIdentity(identity, profile.identity);
         return (
-            <MenuButton
-                ref={ref as Ref<HTMLButtonElement>}
-                className={triggerClassName}
-                onMouseEnter={(e) => e.currentTarget.click()}
-            >
+            <MenuButton ref={ref as Ref<HTMLButtonElement>} className={triggerClassName}>
                 <ProfileTriggerContent active={isCurrentSource} source={source} square arrow isMPC={isMPC}>
                     {envs.external.NEXT_PUBLIC_WALLET_MIX === STATUS.Disabled ||
                     source !== Source.Wallet ||
