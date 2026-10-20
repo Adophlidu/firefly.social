@@ -40,6 +40,11 @@ msgstr "進行中"
 msgid "Explored {count} sources"
 msgstr "{count} 件のソースを探索しました"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "フォロワー"
+
 msgid "No messages yet"
 msgstr "まだメッセージはありません"
 
@@ -139,6 +144,11 @@ msgstr "{head} ほか全 {total} 件のアイデンティティ"
 
 msgid "Blocked"
 msgstr "ブロック済み"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "メンバー"
 
 msgid "Scroll tabs right"
 msgstr "タブを右にスクロール"
@@ -1372,6 +1382,11 @@ msgstr "トークン"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "いいね"
 
 msgid "GIF"
 msgstr "GIF"

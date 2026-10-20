@@ -1,7 +1,12 @@
 'use client';
 
+import { Source } from '@dimensiondev/enums';
 import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 import { ENTITY_HOVER_CARD_CLASS, EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { ChannelHoverCard } from '@dimensiondev/ui/hover-card/ChannelHoverCard';
+import { EntityHoverCardSkeleton } from '@dimensiondev/ui/hover-card/EntityHoverCardSkeleton';
+import type { HoverCardLinkProps } from '@dimensiondev/ui/hover-card/HoverCardParts';
+import { ProfileHoverCard } from '@dimensiondev/ui/hover-card/ProfileHoverCard';
 import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
 import { TokenCard, type TokenCardData } from '@dimensiondev/ui/TokenCard';
 import { cn } from '@dimensiondev/utils/cn';
@@ -91,4 +96,77 @@ export const TokenHoverDemo = memo(function TokenHoverDemo() {
             .
         </p>
     );
+});
+
+// The site passes its Next Link; a plain anchor is enough for the catalog.
+function DemoLink({ href, className, children }: HoverCardLinkProps) {
+    return (
+        <a href={href} className={className}>
+            {children}
+        </a>
+    );
+}
+
+// Stands in for the site's follow / join buttons, which need a signed-in session.
+function DemoAction({ children }: { children: string }) {
+    return (
+        <button
+            type="button"
+            className="flex h-9 w-full items-center justify-center rounded-lg bg-main text-medium font-semibold text-primaryBottom"
+        >
+            {children}
+        </button>
+    );
+}
+
+const FEED_PROFILE_CARD = (
+    <ProfileHoverCard
+        source={Source.Farcaster}
+        displayName="dankshard"
+        handle="dankshard"
+        avatarUrl={PROFILE.avatar}
+        href="#"
+        followingCount={278}
+        followerCount={30_200}
+        followingHref="#"
+        followersHref="#"
+        bio="His will was set, and only death would break it."
+        action={<DemoAction>Follow</DemoAction>}
+        LinkComponent={DemoLink}
+    />
+);
+
+const FEED_CHANNEL_CARD = (
+    <ChannelHoverCard
+        source={Source.Farcaster}
+        name={CHANNEL.name}
+        href="#"
+        imageUrl={CHANNEL.image}
+        subtitle={`/${CHANNEL.id}`}
+        description={CHANNEL.description}
+        followerCount={CHANNEL.followerCount}
+        audience="followers"
+        action={<DemoAction>Join</DemoAction>}
+        LinkComponent={DemoLink}
+    />
+);
+
+export const FeedProfileHoverDemo = memo(function FeedProfileHoverDemo() {
+    return (
+        <p className="text-sm leading-6">
+            Hover <HoverName card={FEED_PROFILE_CARD}>dankshard</HoverName>.
+        </p>
+    );
+});
+
+export const FeedChannelHoverDemo = memo(function FeedChannelHoverDemo() {
+    return (
+        <p className="text-sm leading-6">
+            Hover <HoverName card={FEED_CHANNEL_CARD}>/base</HoverName>.
+        </p>
+    );
+});
+
+export const HoverCardSkeletonDemo = memo(function HoverCardSkeletonDemo() {
+    return <EntityHoverCardSkeleton />;
 });

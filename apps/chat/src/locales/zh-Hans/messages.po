@@ -43,6 +43,11 @@ msgstr "BTC、ETH 以及过去 24 小时涨跌幅最大的币种。"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "当下 Polymarket 上最热门的事件及其赔率。"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "关注者"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 授权失败。"
 
@@ -148,6 +153,11 @@ msgstr "{head} 等 {total} 个身份"
 
 msgid "Blocked"
 msgstr "被屏蔽"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "成员"
 
 msgid "Scroll tabs right"
 msgstr "向右滚动标签"
@@ -1457,6 +1467,11 @@ msgstr "代币"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "一个账户畅享帖子、代币、DAO 和预测"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "点赞"
 
 msgid "GIF"
 msgstr "GIF"

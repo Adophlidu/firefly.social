@@ -12,6 +12,9 @@ import { ComposeErrorHoverDemo } from '#/components/catalog/foundation/overlays/
 import { EnsListHoverDemo } from '#/components/catalog/foundation/overlays/EnsListHoverDemo.js';
 import {
     ChannelHoverDemo,
+    FeedChannelHoverDemo,
+    FeedProfileHoverDemo,
+    HoverCardSkeletonDemo,
     ProfileHoverDemo,
     TokenHoverDemo,
 } from '#/components/catalog/foundation/overlays/EntityHoverDemo.js';
@@ -188,7 +191,68 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
             examples: [
                 {
                     label: 'profile',
-                    description: 'Hover the name to open the profile card.',
+                    description:
+                        'The card a feed name or avatar opens. The site fills the bio, badges and follow button; the layout lives here.',
+                    render: <FeedProfileHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { ProfileHoverCard } from '@dimensiondev/ui/hover-card/ProfileHoverCard';
+
+<EntityHoverCard maxWidth={350} content={
+  <ProfileHoverCard
+    source={profile.source}
+    displayName={profile.displayName}
+    handle={profile.handle}
+    avatarUrl={profile.pfp}
+    href={profileUrl}
+    followingCount={profile.followingCount}
+    followerCount={profile.followerCount}
+    bio={<BioMarkup>{profile.bio}</BioMarkup>}
+    badges={<ProfileVerifyBadge profile={profile} />}
+    action={<FollowButton profile={profile} />}
+    LinkComponent={Link}
+  />
+}>
+  <span>dankshard</span>
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'channel',
+                    description:
+                        'The card a channel tag opens. Opening it while the profile card is up replaces that card.',
+                    render: <FeedChannelHoverDemo />,
+                    usage: `import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
+import { ChannelHoverCard } from '@dimensiondev/ui/hover-card/ChannelHoverCard';
+
+<EntityHoverCard maxWidth={350} content={
+  <ChannelHoverCard
+    source={channel.source}
+    name={channel.name}
+    href={channelUrl}
+    imageUrl={channel.imageUrl}
+    subtitle={\`/\${channel.id}\`}
+    description={<BioMarkup>{channel.description}</BioMarkup>}
+    followerCount={channel.followerCount}
+    audience="followers"
+    action={<ToggleFollowChannelButton channel={channel} />}
+    LinkComponent={Link}
+  />
+}>
+  <span>/base</span>
+</EntityHoverCard>`,
+                },
+                {
+                    label: 'loading',
+                    description:
+                        'Shown while the profile or channel loads. Its rows match the loaded card, so nothing shifts when data arrives.',
+                    render: <HoverCardSkeletonDemo />,
+                    usage: `import { EntityHoverCardSkeleton } from '@dimensiondev/ui/hover-card/EntityHoverCardSkeleton';
+
+<EntityHoverCardSkeleton />`,
+                },
+                {
+                    label: 'profile link preview',
+                    description:
+                        'The compact card a firefly.social profile link opens inside a post or a chat reply. Not the feed card above.',
                     render: <ProfileHoverDemo />,
                     usage: `import { ENTITY_HOVER_CARD_CLASS, EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
@@ -198,8 +262,8 @@ import { SocialProfileCard } from '@dimensiondev/ui/SocialProfileCard';
 </EntityHoverCard>`,
                 },
                 {
-                    label: 'channel',
-                    description: 'Same card for a channel. Opening it while the profile card is up replaces that card.',
+                    label: 'channel link preview',
+                    description: 'The compact card a firefly.social channel link opens inside a post or a chat reply.',
                     render: <ChannelHoverDemo />,
                     usage: `import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 import { ENTITY_HOVER_CARD_CLASS, EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';

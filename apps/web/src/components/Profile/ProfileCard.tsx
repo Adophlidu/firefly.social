@@ -2,22 +2,16 @@
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
-import { Avatar } from '@dimensiondev/ui/Avatar';
-import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
-import { cn } from '@dimensiondev/utils/cn';
-import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { Trans } from '@lingui/react/macro';
+import { EntityHoverCardSkeleton } from '@dimensiondev/ui/hover-card/EntityHoverCardSkeleton';
+import { ProfileHoverCard } from '@dimensiondev/ui/hover-card/ProfileHoverCard';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { EntityHoverCardSkeleton } from '#/components/EntityHoverCardSkeleton.js';
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
-import { FollowersLink } from '#/components/Profile/FollowersLink.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
-import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
@@ -26,6 +20,7 @@ import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileCardProps {
@@ -55,81 +50,52 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
         refetchOnReconnect: false,
     });
     const { data: defiUnitedTier } = useDefiUnitedBadgeByProfile(profile);
+    const isDarkMode = useIsDarkMode();
 
-    if (isLoading) {
-        return <EntityHoverCardSkeleton />;
-    }
-
+    if (isLoading) return <EntityHoverCardSkeleton />;
     if (!profile) return null;
 
-    const url = getProfileUrl(profile);
+    // Only Farcaster and Lens have follow-list pages.
+    const hasFollowLists = profile.source === Source.Farcaster || profile.source === Source.Lens;
 
     return (
-        <ClickableArea className="flex w-[350px] flex-col gap-3 rounded-2xl bg-primaryBottom p-4 dark:shadow-primaryDark">
-            <div className="flex items-center gap-3">
-                <Link href={url} className="shrink-0">
-                    <Avatar
-                        src={profile.pfp || getStampAvatarByProfileId(profile.source, profile.profileId)}
-                        alt="avatar"
-                        size={56}
-                        className="size-14 cursor-pointer rounded-full"
-                    />
-                </Link>
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <div className="flex min-w-0 items-center gap-1">
-                        <Link
-                            href={url}
-                            className="min-w-0 cursor-pointer truncate text-base font-bold leading-6 text-lightMain hover:underline"
-                        >
-                            {profile.displayName}
-                        </Link>
-                        <ProfileVerifyBadge profile={profile} className="flex shrink-0 items-center space-x-1" />
-                        {defiUnitedTier ? (
-                            <DefiUnitedBadge
-                                tier={defiUnitedTier.tier}
-                                symbol={defiUnitedTier.symbol}
-                                amount={defiUnitedTier.amount}
-                                className="shrink-0"
-                            />
-                        ) : null}
-                        <SocialSourceIcon source={profile.source} className="shrink-0" size={16} />
-                    </div>
-                    <Link href={url} className="cursor-pointer truncate text-sm leading-5 text-secondary">
-                        @{profile.handle}
-                    </Link>
-                </div>
-            </div>
-
-            {profile.bio ? (
-                <BioMarkup
-                    className="line-clamp-3 break-words text-sm leading-5 text-lightMain"
-                    source={profile.source}
-                    profile={profile}
-                >
-                    {profile.bio}
-                </BioMarkup>
-            ) : null}
-
-            <div className="flex gap-4 text-sm leading-5">
-                <Link
-                    href={getProfileUrl(profile, FollowCategory.Following)}
-                    className={cn('hover:underline', {
-                        'pointer-events-none': profile.source !== Source.Farcaster && profile.source !== Source.Lens,
-                    })}
-                >
-                    <data value={profile.followingCount}>
-                        <span className="font-bold text-lightMain">{nFormatter(profile.followingCount)} </span>
-                        <span className="text-secondary">
-                            <Trans>Following</Trans>
-                        </span>
-                    </data>
-                </Link>
-                <FollowersLink profile={profile} />
-            </div>
-
-            {!isSameProfile(myProfile, profile) ? (
-                <FollowButton style={{ height: 36 }} className="min-h-9 w-full" profile={profile} />
-            ) : null}
-        </ClickableArea>
+        <ProfileHoverCard
+            source={profile.source}
+            displayName={profile.displayName}
+            handle={profile.handle}
+            avatarUrl={profile.pfp || getStampAvatarByProfileId(profile.source, profile.profileId)}
+            href={getProfileUrl(profile)}
+            followingCount={profile.followingCount}
+            followerCount={profile.followerCount}
+            followingHref={hasFollowLists ? getProfileUrl(profile, FollowCategory.Following) : undefined}
+            followersHref={hasFollowLists ? getProfileUrl(profile, FollowCategory.Followers) : undefined}
+            bio={
+                profile.bio ? (
+                    <BioMarkup source={profile.source} profile={profile}>
+                        {profile.bio}
+                    </BioMarkup>
+                ) : null
+            }
+            badges={
+                <>
+                    <ProfileVerifyBadge profile={profile} className="flex shrink-0 items-center space-x-1" />
+                    {defiUnitedTier ? (
+                        <DefiUnitedBadge
+                            tier={defiUnitedTier.tier}
+                            symbol={defiUnitedTier.symbol}
+                            amount={defiUnitedTier.amount}
+                            className="shrink-0"
+                        />
+                    ) : null}
+                </>
+            }
+            action={
+                isSameProfile(myProfile, profile) ? null : (
+                    <FollowButton style={{ height: 36 }} className="min-h-9 w-full" profile={profile} />
+                )
+            }
+            isDark={isDarkMode}
+            LinkComponent={Link}
+        />
     );
 });

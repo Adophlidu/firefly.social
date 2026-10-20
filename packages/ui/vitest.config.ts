@@ -19,6 +19,7 @@ export default defineConfig({
         alias: {
             // @lingui/core/macro requires SWC/Babel transform; stub for tests.
             '@lingui/core/macro': resolve(__dirname, 'src/stubs/lingui-core-macro.ts'),
+            '@lingui/react/macro': resolve(__dirname, 'src/stubs/lingui-react-macro.ts'),
         },
     },
 });

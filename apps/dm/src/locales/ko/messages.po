@@ -40,6 +40,11 @@ msgstr "진행 중"
 msgid "Explored {count} sources"
 msgstr "소스 {count}개를 탐색함"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "팔로워"
+
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
 
@@ -139,6 +144,11 @@ msgstr "{head} 외 신원 {total}개"
 
 msgid "Blocked"
 msgstr "차단됨"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "멤버"
 
 msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
@@ -1372,6 +1382,11 @@ msgstr "토큰"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "게시물, 토큰, DAO, 예측을 하나의 계정으로"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "좋아요"
 
 msgid "GIF"
 msgstr "GIF"

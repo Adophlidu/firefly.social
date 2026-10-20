@@ -40,6 +40,11 @@ msgstr "进行中"
 msgid "Explored {count} sources"
 msgstr "已探索 {count} 个来源"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "关注者"
+
 msgid "No messages yet"
 msgstr "暂无消息"
 
@@ -139,6 +144,11 @@ msgstr "{head} 等 {total} 个身份"
 
 msgid "Blocked"
 msgstr "被屏蔽"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "成员"
 
 msgid "Scroll tabs right"
 msgstr "向右滚动标签"
@@ -1372,6 +1382,11 @@ msgstr "代币"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "一个账户畅享帖子、代币、DAO 和预测"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "点赞"
 
 msgid "GIF"
 msgstr "GIF"

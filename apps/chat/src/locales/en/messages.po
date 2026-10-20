@@ -43,6 +43,12 @@ msgstr "BTC, ETH and the biggest movers of the last 24 hours."
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "The hottest Polymarket events right now and their odds."
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "Follower"
+msgstr[1] "Followers"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} authorization failed."
 
@@ -148,6 +154,12 @@ msgstr "{head} among {total} identities"
 
 msgid "Blocked"
 msgstr "Blocked"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "Member"
+msgstr[1] "Members"
 
 msgid "Scroll tabs right"
 msgstr "Scroll tabs right"
@@ -1467,6 +1479,12 @@ msgstr "tokens"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "One account for posts, tokens, DAOs, and predictions"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "Like"
+msgstr[1] "Likes"
 
 msgid "GIF"
 msgstr "GIF"

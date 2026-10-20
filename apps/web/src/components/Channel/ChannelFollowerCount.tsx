@@ -1,7 +1,6 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
-import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural } from '@lingui/react/macro';
 
@@ -10,13 +9,12 @@ import type { Channel } from '#/providers/types/SocialMedia.js';
 interface ChannelFollowerCountProps {
     channel: Channel;
     followerCount: number;
-    countClassName?: string;
 }
 
-export function ChannelFollowerCount({ channel, followerCount, countClassName }: ChannelFollowerCountProps) {
+export function ChannelFollowerCount({ channel, followerCount }: ChannelFollowerCountProps) {
     return (
         <data value={followerCount} className="flex items-center gap-1">
-            <span className={cn('text-lightMain', countClassName)}>{nFormatter(followerCount)}</span>
+            <span className="text-lightMain">{nFormatter(followerCount)}</span>
             <span className="text-secondary">
                 {channel.source === Source.Bsky ? (
                     <Plural value={followerCount} one="Like" other="Likes" />
