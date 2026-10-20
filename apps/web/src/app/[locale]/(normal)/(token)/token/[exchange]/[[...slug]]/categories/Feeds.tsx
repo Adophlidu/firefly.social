@@ -9,6 +9,7 @@ import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
 
+import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { SearchPostList } from '#/components/Search/SearchPostList.js';
 import { Link } from '#/esm/Link.js';
@@ -60,10 +61,7 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                 {sources.map((x) => (
                     <Link
                         key={x}
-                        className={cn(
-                            'flex h-6 min-w-10 cursor-pointer list-none items-center justify-center rounded-md px-1.5 text-xs leading-6',
-                            source === x ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
-                        )}
+                        className={resolveFilterTabClassName(source === x)}
                         href={resolveTab(pathname, params, x)}
                         onClick={(e) => {
                             e.preventDefault();

@@ -1,6 +1,7 @@
 'use client';
 
 import { TokenCategory } from '@dimensiondev/enums';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
@@ -55,7 +56,7 @@ export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }
         <SourceTabs {...rest}>
             {categories.map((x) => (
                 <SourceTab
-                    className="whitespace-nowrap text-base md:!h-[45px] md:!px-4 md:!py-2.5"
+                    className="group flex !h-12 items-center whitespace-nowrap !px-0 !py-0 text-base !leading-6 active:!bg-transparent"
                     key={x}
                     href={resolveTab(pathname, x, search)}
                     isActive={x === category}
@@ -64,7 +65,15 @@ export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }
                     shallow
                     telemetryEventId={TAB_EVENT_IDS[x]}
                 >
-                    {labels[x]}
+                    {/* hover/press surface padded away from the label instead of hugging it */}
+                    <span
+                        className={cn(
+                            'rounded-lg px-3 py-1.5 transition-colors group-active:bg-main/10',
+                            x === category ? '' : 'group-hover:bg-main/5 group-hover:text-main',
+                        )}
+                    >
+                        {labels[x]}
+                    </span>
                 </SourceTab>
             ))}
         </SourceTabs>

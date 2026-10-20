@@ -15,6 +15,7 @@ import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useCallback, useContext, useMemo, useState, useTransition } from 'react';
 
+import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
@@ -103,10 +104,7 @@ export const Transactions = memo<Props>(function Transactions({
                     return (
                         <Link
                             key={x.value}
-                            className={cn(
-                                'flex h-6 cursor-pointer list-none items-center justify-center gap-1 rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
-                                selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
-                            )}
+                            className={resolveFilterTabClassName(selected)}
                             href={resolveTab(pathname, params, x.value)}
                             onClick={(e) => {
                                 e.preventDefault();

@@ -4836,6 +4836,9 @@ msgstr "已結算"
 msgid "Comment or mention"
 msgstr "留言或提及"
 
+msgid "Filter"
+msgstr "篩選"
+
 msgid "24H"
 msgstr "24小時"
 

@@ -4836,6 +4836,9 @@ msgstr "決議済み"
 msgid "Comment or mention"
 msgstr "コメントまたはメンション"
 
+msgid "Filter"
+msgstr "フィルター"
+
 msgid "24H"
 msgstr "24時間"
 

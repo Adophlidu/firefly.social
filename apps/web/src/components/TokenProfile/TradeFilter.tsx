@@ -2,7 +2,11 @@
 
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
-import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { MenuItem } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
@@ -34,45 +38,35 @@ const options = [
 export function TradeFilter({ value, onChange }: Props) {
     return (
         <MoreActionMenu
+            className="z-10"
             loginRequired={false}
-            useTransition={false}
-            renderMenu={({ close }) => (
-                <div>
-                    <MenuButton
-                        className="size-5 text-placeholder outline-none"
-                        onMouseEnter={(e) => e.currentTarget.click()}
-                    >
-                        <FilterIcon width={20} height={20} />
-                    </MenuButton>
-                    <MenuItems
-                        transition
-                        anchor="bottom end"
-                        className="z-50 origin-top-right !overflow-visible font-normal outline-none transition data-[closed]:scale-95 data-[closed]:opacity-0"
-                        onMouseLeave={() => close()}
-                    >
-                        <div className="flex translate-y-1 flex-col gap-2 overflow-y-auto rounded-2xl bg-primaryBottom p-3 shadow-messageShadow">
-                            {options.map((option) => (
-                                <MenuItem key={option.id}>
-                                    {({ close: itemClose }) => (
-                                        <div
-                                            className="box-border flex min-w-[235px] cursor-pointer flex-row items-center rounded-lg bg-clip-padding p-2 font-inter text-sm text-main hover:bg-bg"
-                                            onClick={() => {
-                                                onChange(option.value);
-                                                itemClose();
-                                            }}
-                                        >
-                                            {option.label}
-                                            {value === option.value ? (
-                                                <CheckIcon width={16} height={16} className="ml-auto text-highlight" />
-                                            ) : null}
-                                        </div>
-                                    )}
-                                </MenuItem>
-                            ))}
-                        </div>
-                    </MenuItems>
-                </div>
+            buttonProps={{ 'aria-label': t`Filter` }}
+            button={
+                <Tooltip content={<Trans>Filter</Trans>} placement="top">
+                    <FilterIcon width={20} height={20} className="text-secondary" />
+                </Tooltip>
+            }
+        >
+            {({ close }) => (
+                <MenuGroup>
+                    {options.map((option) => (
+                        <MenuItem key={option.id}>
+                            <MenuButton
+                                className="min-w-[160px]"
+                                onClick={() => {
+                                    onChange(option.value);
+                                    close();
+                                }}
+                            >
+                                <span className="font-bold leading-[22px] text-main">{option.label}</span>
+                                {value === option.value ? (
+                                    <CheckIcon width={18} height={18} className="!ml-auto text-highlight" />
+                                ) : null}
+                            </MenuButton>
+                        </MenuItem>
+                    ))}
+                </MenuGroup>
             )}
-        />
+        </MoreActionMenu>
     );
 }

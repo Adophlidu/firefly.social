@@ -4836,6 +4836,9 @@ msgstr "결산됨"
 msgid "Comment or mention"
 msgstr "댓글 또는 멘션"
 
+msgid "Filter"
+msgstr "필터"
+
 msgid "24H"
 msgstr "24시간"
 

@@ -9,6 +9,7 @@ import { Trans } from '@lingui/react/macro';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode, useMemo, useState, useTransition } from 'react';
 
+import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { TokenHolderRow } from '#/components/TokenProfile/Holders/TokenHolderRow.js';
 import { Link } from '#/esm/Link.js';
@@ -116,10 +117,7 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                     return (
                         <Link
                             key={x.value}
-                            className={cn(
-                                'flex cursor-pointer list-none items-center justify-center gap-1 rounded-[10px] bg-lightBg px-2 py-1.5 text-base font-semibold leading-6 lg:flex-initial lg:justify-start',
-                                selected ? 'text-lightMain' : 'text-third hover:text-lightMain',
-                            )}
+                            className={resolveFilterTabClassName(selected)}
                             href={resolveTab(pathname, params, x.value)}
                             onClick={(e) => {
                                 e.preventDefault();

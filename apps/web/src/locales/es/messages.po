@@ -4867,6 +4867,9 @@ msgstr "Resueltos"
 msgid "Comment or mention"
 msgstr "Comentar o Mencionar"
 
+msgid "Filter"
+msgstr "Filtrar"
+
 msgid "24H"
 msgstr "24H"
 
