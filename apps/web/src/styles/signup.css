@@ -27,3 +27,16 @@ html {
 html::-webkit-scrollbar {
     display: none; /* Chrome, Safari and Opera */
 }
+
+/* registered so the cloud shade eases between steps instead of jumping */
+@property --cloud-main-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #c0d3fa;
+}
+
+.signup-background {
+    transition:
+        color 0.8s ease-in-out,
+        --cloud-main-color 0.8s ease-in-out;
+}
