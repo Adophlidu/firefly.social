@@ -3,11 +3,11 @@ import { createIcon } from '#/createIcon.js';
 
 export const StopIcon = createIcon(
     'StopIcon',
-    <path d="M5.875 5H19V19H5V5.875" stroke="currentColor" strokeWidth={1.75} />,
+    <path d="M4.875 4H20V20H4V4.875" stroke="currentColor" strokeWidth={1.75} />,
     <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M4.125 19.875L19.875 19.875L19.875 4.125L5.875 4.125L5.875 5.875L4.125 5.875Z"
+        d="M3.125 20.875L20.875 20.875L20.875 3.125L4.875 3.125L4.875 4.875L3.125 4.875Z"
         fill="currentColor"
     />,
 );

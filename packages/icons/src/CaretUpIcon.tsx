@@ -3,5 +3,5 @@ import { createIcon } from '#/createIcon.js';
 
 export const CaretUpIcon = createIcon(
     'CaretUpIcon',
-    <path fillRule="evenodd" clipRule="evenodd" d="M5.5 15.75H18.5V14.75L12 8.25L5.5 14.75Z" fill="currentColor" />,
+    <path fillRule="evenodd" clipRule="evenodd" d="M4.2 16.5H19.8V15.3L12 7.5L4.2 15.3Z" fill="currentColor" />,
 );

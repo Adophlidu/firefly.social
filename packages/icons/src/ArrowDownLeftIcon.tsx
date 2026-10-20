@@ -3,5 +3,5 @@ import { createIcon } from '#/createIcon.js';
 
 export const ArrowDownLeftIcon = createIcon(
     'ArrowDownLeftIcon',
-    <path d="M5.57 7.93V18.43H16.07M5.57 18.43L18.43 5.57" stroke="currentColor" strokeWidth={1.75} />,
+    <path d="M4.284 7.116V19.716H16.884M4.284 19.716L19.716 4.284" stroke="currentColor" strokeWidth={1.75} />,
 );

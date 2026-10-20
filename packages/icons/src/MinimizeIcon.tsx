@@ -3,5 +3,9 @@ import { createIcon } from '#/createIcon.js';
 
 export const MinimizeIcon = createIcon(
     'MinimizeIcon',
-    <path d="M14 4V10H20M14 10L20 4M10 20V14H4M10 14L4 20" stroke="currentColor" strokeWidth={1.75} />,
+    <path
+        d="M14.08 3.68V9.92H20.32M14.08 9.92L20.32 3.68M9.92 20.32V14.08H3.68M9.92 14.08L3.68 20.32"
+        stroke="currentColor"
+        strokeWidth={1.75}
+    />,
 );

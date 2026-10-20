@@ -3,6 +3,5 @@ import { createIcon } from '#/createIcon.js';
 
 export const EqualIcon = createIcon(
     'EqualIcon',
-    <path d="M19 9H5M19 15H5" stroke="currentColor" strokeWidth={1.75} />,
-    <path d="M19 14.125V15.875H5V14.125H19ZM19 8.125V9.875H5V8.125H19Z" fill="currentColor" />,
+    <path d="M20 8.571H4M20 15.429H4" stroke="currentColor" strokeWidth={1.75} />,
 );

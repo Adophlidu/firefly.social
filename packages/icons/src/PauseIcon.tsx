@@ -4,13 +4,13 @@ import { createIcon } from '#/createIcon.js';
 export const PauseIcon = createIcon(
     'PauseIcon',
     <>
-        <path d="M6 4.5H9.5V19.5H6Z" stroke="currentColor" strokeWidth={1.75} />
-        <path d="M14.5 4.5H18V19.5H14.5Z" stroke="currentColor" strokeWidth={1.75} />
+        <path d="M5.22 3.525H9.175V20.475H5.22Z" stroke="currentColor" strokeWidth={1.75} />
+        <path d="M14.825 3.525H18.78V20.475H14.825Z" stroke="currentColor" strokeWidth={1.75} />
     </>,
     <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M5.125 20.375L10.375 20.375L10.375 3.625L5.125 3.625ZM13.625 20.375L18.875 20.375L18.875 3.625L13.625 3.625Z"
+        d="M4.345 21.35L10.05 21.35L10.05 2.65L4.345 2.65ZM13.95 21.35L19.655 21.35L19.655 2.65L13.95 2.65Z"
         fill="currentColor"
     />,
 );

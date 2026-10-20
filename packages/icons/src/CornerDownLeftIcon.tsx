@@ -3,5 +3,5 @@ import { createIcon } from '#/createIcon.js';
 
 export const CornerDownLeftIcon = createIcon(
     'CornerDownLeftIcon',
-    <path d="M19.5 4V14H5M9 10L5 14L9 18" stroke="currentColor" strokeWidth={1.75} />,
+    <path d="M20.1 3.36V14.16H4.44M8.76 9.84L4.44 14.16L8.76 18.48" stroke="currentColor" strokeWidth={1.75} />,
 );

@@ -59,17 +59,17 @@ def _():
 
 @icon('arrow-up', 'arrows', ['send', 'submit'])
 def _():
-    return [mark('M12 19V5M5 12L12 5L19 12')]
+    return [mark('M12 20.4V3.6M3.6 12L12 3.6L20.4 12')]
 
 
 @icon('arrow-down', 'arrows', [])
 def _():
-    return [mark('M12 5V19M5 12L12 19L19 12')]
+    return [mark('M12 3.6V20.4M3.6 12L12 20.4L20.4 12')]
 
 
 @icon('arrow-down-left', 'arrows', ['receive'])
 def _():
-    return [mark('M5.57 7.93V18.43H16.07M5.57 18.43L18.43 5.57')]
+    return [mark('M4.284 7.116V19.716H16.884M4.284 19.716L19.716 4.284')]
 
 
 @icon('chevron-double-left', 'arrows', [])
@@ -84,12 +84,12 @@ def _():
 
 @icon('corner-down-left', 'arrows', ['enter', 'return'])
 def _():
-    return [mark('M19.5 4V14H5M9 10L5 14L9 18')]
+    return [mark('M20.1 3.36V14.16H4.44M8.76 9.84L4.44 14.16L8.76 18.48')]
 
 
 @icon('corner-down-right', 'arrows', ['reply', 'thread'])
 def _():
-    return [mark('M4.5 4V14H19M15 10L19 14L15 18')]
+    return [mark('M3.9 3.36V14.16H19.56M15.24 9.84L19.56 14.16L15.24 18.48')]
 
 
 @icon('undo', 'arrows', ['revoke', 'back'])
@@ -114,7 +114,7 @@ def _():
 
 @icon('minimize', 'arrows', ['collapse', 'exit fullscreen'])
 def _():
-    return [mark('M14 4V10H20M14 10L20 4M10 20V14H4M10 14L4 20')]
+    return [mark('M14.08 3.68V9.92H20.32M14.08 9.92L20.32 3.68M9.92 20.32V14.08H3.68M9.92 14.08L3.68 20.32')]
 
 
 @icon('download', 'arrows', ['save', 'acquired'])
@@ -145,12 +145,12 @@ def _():
 # The base corners step down one unit so the 45° sides never meet the base at an acute angle.
 @icon('caret-down', 'arrows', ['dropdown', 'triangle'])
 def _():
-    return [solid('M5.5 8.25H18.5V9.25L12 15.75L5.5 9.25Z')]
+    return [solid('M4.2 7.5H19.8V8.7L12 16.5L4.2 8.7Z')]
 
 
 @icon('caret-up', 'arrows', ['triangle'])
 def _():
-    return [solid('M5.5 15.75H18.5V14.75L12 8.25L5.5 14.75Z')]
+    return [solid('M4.2 16.5H19.8V15.3L12 7.5L4.2 15.3Z')]
 
 
 # ------------------------------------------------------------ actions
@@ -293,7 +293,7 @@ def _():
 
 @icon('key', 'security', ['password', 'private key'])
 def _():
-    return [circle(8, 16, 4.25), mark('M11 13L19.5 4.5M16.75 7.25L19.25 9.75M14.25 9.75L16.25 11.75')]
+    return [circle(7.6, 16.4, 4.675), mark('M10.9 13.1L20.25 3.75M17.225 6.775L19.975 9.525M14.475 9.525L16.675 11.725')]
 
 
 @icon('shield', 'security', ['security', 'protection'])
@@ -468,17 +468,17 @@ def _():
 
 @icon('play', 'media', ['start'])
 def _():
-    return [shape('M7 4.5L19 12L7 19.5Z')]
+    return [shape('M6.35 3.525L19.91 12L6.35 20.475Z')]
 
 
 @icon('pause', 'media', [])
 def _():
-    return [box(6, 4.5, 9.5, 19.5, notch=None), box(14.5, 4.5, 18, 19.5, notch=None)]
+    return [box(5.22, 3.525, 9.175, 20.475, notch=None), box(14.825, 3.525, 18.78, 20.475, notch=None)]
 
 
 @icon('stop', 'media', [])
 def _():
-    return [box(5, 5, 19, 19)]
+    return [box(4, 4, 20, 20)]
 
 
 @icon('music', 'media', ['audio', 'song'])
@@ -606,12 +606,12 @@ def _():
 @icon('banknote', 'commerce', ['cash', 'money', 'bills'])
 def _():
     return [
-        box(4.375, 7.4375, 19.625, 16.5625, notch=None),
-        circle(12, 12, 2, role='mark'),
-        dot(5.69, 8.75, 2.63),
-        dot(18.31, 8.75, 2.63),
-        dot(5.69, 15.25, 2.63),
-        dot(18.31, 15.25, 2.63),
+        box(3.46, 6.89, 20.54, 17.11, notch=None),
+        circle(12, 12, 2.24, role='mark'),
+        dot(4.933, 8.36, 2.946),
+        dot(19.067, 8.36, 2.946),
+        dot(4.933, 15.64, 2.946),
+        dot(19.067, 15.64, 2.946),
     ]
 
 

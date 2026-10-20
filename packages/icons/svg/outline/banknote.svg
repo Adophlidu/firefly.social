@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-  <path d="M4.375 7.438H19.625V16.562H4.375Z" stroke="currentColor" stroke-width="1.75"/>
-  <circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.75"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M4.375 7.435H7.005V10.065H4.375Z" fill="currentColor"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.995 7.435H19.625V10.065H16.995Z" fill="currentColor"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M4.375 13.935H7.005V16.565H4.375Z" fill="currentColor"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.995 13.935H19.625V16.565H16.995Z" fill="currentColor"/>
+  <path d="M3.46 6.89H20.54V17.11H3.46Z" stroke="currentColor" stroke-width="1.75"/>
+  <circle cx="12" cy="12" r="2.24" stroke="currentColor" stroke-width="1.75"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.46 6.887H6.406V9.833H3.46Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M17.594 6.887H20.54V9.833H17.594Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.46 14.167H6.406V17.113H3.46Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M17.594 14.167H20.54V17.113H17.594Z" fill="currentColor"/>
 </svg>

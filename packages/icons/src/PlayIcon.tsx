@@ -3,11 +3,11 @@ import { createIcon } from '#/createIcon.js';
 
 export const PlayIcon = createIcon(
     'PlayIcon',
-    <path d="M7 4.5L19 12L7 19.5Z" stroke="currentColor" strokeWidth={1.75} strokeMiterlimit={1.5} />,
+    <path d="M6.35 3.525L19.91 12L6.35 20.475Z" stroke="currentColor" strokeWidth={1.75} strokeMiterlimit={1.5} />,
     <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M6.125 20.516L6.602 20.78L20.312 12.212L20.312 11.788L6.602 3.22L6.125 3.484Z"
+        d="M5.475 21.491L5.952 21.755L21.223 12.212L21.223 11.788L5.952 2.245L5.475 2.509Z"
         fill="currentColor"
     />,
 );
