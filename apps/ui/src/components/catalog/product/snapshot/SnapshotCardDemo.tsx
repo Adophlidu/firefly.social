@@ -46,6 +46,11 @@ const DEMO_VOTERS: Array<{ name: string; choice: string; vp: string }> = [
     { name: 'stani.eth', choice: 'For', vp: '128.4K' },
     { name: '0x8f3e…9c21', choice: 'For', vp: '54.9K' },
     { name: 'lefteris.eth', choice: 'Against', vp: '31.2K' },
+    {
+        name: '0x3e2a…f673',
+        choice: '20% for Foundation Campaigns, 20% for Growing Funding Pools on Gardens, 20% for Degen Dogs, 20% for Suno Project, 20% for Dankland',
+        vp: '708.6',
+    },
 ];
 
 function DemoVotesList() {
@@ -55,9 +60,9 @@ function DemoVotesList() {
                 <SnapshotVoteRow
                     key={voter.name}
                     voter={
-                        <div className="flex w-[120px] shrink-0 items-center gap-1 truncate">
+                        <div className="flex min-w-0 items-center gap-1">
                             <span className="size-[14px] shrink-0 rounded-full bg-gradient-to-br from-[#f97316] to-[#ec4899]" />
-                            <span className="truncate text-main">{voter.name}</span>
+                            <span className="truncate font-medium text-main">{voter.name}</span>
                         </div>
                     }
                     choiceLabel={voter.choice}

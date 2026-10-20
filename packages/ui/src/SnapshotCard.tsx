@@ -43,7 +43,7 @@ function ToggleButton({
     return (
         <button
             type="button"
-            className="text-lightHighlight flex items-center gap-0.5 self-start text-sm font-bold leading-[18px] hover:opacity-80"
+            className="text-highlight flex items-center gap-0.5 self-start text-sm font-medium leading-[18px] hover:opacity-80"
             onClick={onClick}
         >
             {children}
@@ -117,7 +117,7 @@ export function SnapshotCard({
     return (
         <ClickableArea
             className={cn(
-                'border-line bg-bg text-main relative mt-[6px] flex flex-col gap-3 rounded-2xl border p-3 text-left',
+                'border-secondaryLine bg-bg text-main relative mt-[6px] flex flex-col gap-3 rounded-2xl border p-3 text-left',
                 className,
             )}
         >
@@ -137,7 +137,7 @@ export function SnapshotCard({
             </div>
 
             {results ? (
-                <div className="border-line flex flex-col gap-2 border-t pt-3">
+                <div className="border-secondaryLine flex flex-col gap-2 border-t pt-3">
                     {resultsCollapsed ? (
                         <ToggleButton expanded={showResults} onClick={() => setShowResults((value) => !value)}>
                             {showResults ? <Trans>Hide results</Trans> : <Trans>Show results</Trans>}

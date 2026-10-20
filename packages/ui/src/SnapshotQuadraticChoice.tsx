@@ -26,9 +26,9 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
             className={cn(
                 'flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 transition-colors',
                 {
-                    'hover:border-lightHighlight': !disabled,
-                    'border-line text-main': !quantity,
-                    'border-lightHighlight bg-lightHighlight/10 text-lightHighlight': !!quantity,
+                    'hover:border-highlight': !disabled,
+                    'border-secondaryLine text-main': !quantity,
+                    'border-highlight bg-highlight/10 text-highlight': !!quantity,
                     'cursor-default opacity-40': disabled,
                 },
             )}
@@ -39,13 +39,13 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                 <div
                     className={cn('flex min-w-[100px] items-center justify-between rounded-full', {
                         'bg-bg03': !quantity,
-                        'bg-lightHighlight bg-opacity-20': !!quantity,
+                        'bg-highlight bg-opacity-20': !!quantity,
                     })}
                 >
                     <div
                         className={cn('flex size-6 items-center justify-center rounded-full', {
                             'bg-[#acacae] opacity-40': !quantity,
-                            'bg-lightHighlight bg-opacity-20': !!quantity,
+                            'bg-highlight bg-opacity-20': !!quantity,
                         })}
                         onClick={() => {
                             if (!quantity) return;
@@ -58,7 +58,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                     <div
                         className={cn('flex size-6 items-center justify-center rounded-full', {
                             'bg-[#acacae]': !quantity,
-                            'bg-lightHighlight bg-opacity-20': !!quantity,
+                            'bg-highlight bg-opacity-20': !!quantity,
                         })}
                         onClick={() => {
                             onChange(quantity + 1);

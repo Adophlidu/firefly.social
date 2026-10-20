@@ -40,9 +40,9 @@ const SnapshotVotesListItem = memo<SnapshotVotesListItemProps>(function Snapshot
     return (
         <SnapshotVoteRow
             voter={
-                <Link href={authorUrl} className="z-1 flex items-center gap-1 truncate max-md:w-1/4 md:w-[120px]">
+                <Link href={authorUrl} className="z-1 flex min-w-0 items-center gap-1">
                     <Avatar
-                        className="size-[14px]"
+                        className="size-[14px] shrink-0"
                         size={14}
                         src={
                             vote.voterDetail?.avatar
@@ -52,7 +52,7 @@ const SnapshotVotesListItem = memo<SnapshotVotesListItemProps>(function Snapshot
                         alt={voterLabel}
                     />
                     <TextOverflowTooltip className="max-sm:block" placement="top" content={voterLabel}>
-                        <div className="truncate text-main">{voterLabel}</div>
+                        <div className="truncate font-medium text-main">{voterLabel}</div>
                     </TextOverflowTooltip>
                 </Link>
             }

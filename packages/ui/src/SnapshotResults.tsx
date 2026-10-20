@@ -81,12 +81,9 @@ export const SnapshotResults = memo<SnapshotResultsProps>(function SnapshotResul
                                 </span>
                             </span>
                         </div>
-                        <div className="bg-line h-1 w-full overflow-hidden rounded-full">
+                        <div className="bg-main/10 h-1 w-full overflow-hidden rounded-full">
                             <div
-                                className={cn(
-                                    'h-full rounded-full',
-                                    leading ? 'bg-lightHighlight' : 'bg-lightHighlight/40',
-                                )}
+                                className={cn('h-full rounded-full', leading ? 'bg-highlight' : 'bg-highlight/40')}
                                 style={{
                                     width: `${scoreTotal ? formatBarWidth((score / scoreTotal) * 100) : 0}%`,
                                 }}
@@ -103,7 +100,7 @@ export const SnapshotResults = memo<SnapshotResultsProps>(function SnapshotResul
                 {votesList && votes ? (
                     <button
                         type="button"
-                        className="text-lightHighlight flex shrink-0 items-center gap-0.5 font-bold hover:opacity-80"
+                        className="text-highlight flex shrink-0 items-center gap-0.5 font-medium hover:opacity-80"
                         onClick={() => setShowVotes((value) => !value)}
                     >
                         {showVotes ? <Trans>Hide votes</Trans> : <Trans>View votes</Trans>}

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 export function VirtualListFooterBottomText({ text }: { text?: ReactNode }) {
     return (
-        <div className="flex items-center justify-center p-6 text-base text-secondary">
+        <div className="flex items-center justify-center p-6 text-xs text-third">
             {text ?? <Trans>You&#39;ve hit rock bottom.</Trans>}
         </div>
     );

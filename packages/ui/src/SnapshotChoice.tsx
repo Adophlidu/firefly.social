@@ -21,9 +21,9 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
             className={cn(
                 'flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 transition-colors',
                 {
-                    'hover:border-lightHighlight hover:text-lightHighlight': !disabled,
-                    'border-line text-main': !selected,
-                    'border-lightHighlight bg-lightHighlight/10 text-lightHighlight': selected,
+                    'hover:border-highlight hover:text-highlight': !disabled,
+                    'border-secondaryLine text-main': !selected,
+                    'border-highlight bg-highlight/10 text-highlight': selected,
                     'cursor-default opacity-40': disabled,
                 },
             )}
