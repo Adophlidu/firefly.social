@@ -5,49 +5,44 @@ import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
+import type { ReactNode } from 'react';
 
 import { SendWithEVM, SendWithSolana } from '#/components/Tips/SendTipsButton.js';
 import { TipsRecipient } from '#/components/Tips/TipsRecipient.js';
+import { TipsStatus } from '#/components/Tips/TipsStatus.js';
 import { TipsTokenInput } from '#/components/Tips/TipsTokenInput.js';
 import { TokenAmountInput } from '#/components/Tips/TokenAmountInput.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
-function LoadingView() {
+function TipsField({ label, children }: { label: ReactNode; children: ReactNode }) {
     return (
-        <div className="flex flex-col items-center gap-4 bg-lightBottom dark:bg-darkBottom">
-            <LoadingIcon size={54} className="text-highlight" />
-            <p className="text-2xl font-semibold text-main">
-                <Trans>Sending</Trans>
-            </p>
-            <p className="text-sm text-second">
-                <Trans>The transaction is in progress.</Trans>
-            </p>
-        </div>
+        <section className="text-left">
+            <h3 className="mb-2 text-[13px] font-medium leading-[18px] text-second">{label}</h3>
+            {children}
+        </section>
     );
 }
 
 function FailedView() {
     const { error, reset } = useTipsStore();
     return (
-        <>
-            <div className="flex flex-col items-center gap-4 bg-lightBottom dark:bg-darkBottom">
-                <CloseCircleIcon variant="filled" color="#ff3545" width={64} height={64} />
-                <p className="text-2xl font-semibold text-main">
-                    <Trans>Transaction failed</Trans>
-                </p>
-                <div className="mt-4 line-clamp-2 w-full break-all text-sm text-second">{error?.message}</div>
-            </div>
-            <div className="flex w-full items-center gap-2">
-                <ActionButton
-                    className="mt-12 h-10 w-full rounded-lg text-medium"
-                    onClick={() => {
-                        reset();
-                    }}
-                >
-                    <Trans>Try again</Trans>
-                </ActionButton>
-            </div>
-        </>
+        <div className="flex flex-col pt-2">
+            <TipsStatus
+                tone="danger"
+                icon={<CloseCircleIcon variant="filled" width={36} height={36} />}
+                title={<Trans>Transaction failed</Trans>}
+                description={
+                    error?.message ? (
+                        <p className="mt-2 line-clamp-3 break-words rounded-xl bg-bg px-3 py-2 text-left text-xs leading-[18px]">
+                            {error.message}
+                        </p>
+                    ) : null
+                }
+            />
+            <ActionButton className="mt-8 h-11 text-medium" onClick={reset}>
+                <Trans>Try again</Trans>
+            </ActionButton>
+        </div>
     );
 }
 
@@ -56,39 +51,36 @@ export function TipsMainView() {
 
     if (!recipient) return null;
 
-    const button = recipient ? (
-        recipient.networkType === NetworkType.Ethereum ? (
-            <SendWithEVM />
-        ) : (
-            <SendWithSolana />
-        )
-    ) : null;
+    const button = recipient.networkType === NetworkType.Ethereum ? <SendWithEVM /> : <SendWithSolana />;
 
     if (showLoadingView) {
         return (
-            <div className="flex size-full flex-col justify-between pt-6">
-                <LoadingView />
-                {button}
+            <div className="flex flex-col pt-2">
+                <TipsStatus
+                    tone="pending"
+                    icon={<LoadingIcon size={32} />}
+                    title={<Trans>Sending</Trans>}
+                    description={<Trans>The transaction is in progress.</Trans>}
+                />
+                <div className="mt-4">{button}</div>
             </div>
         );
     }
 
-    if (showFailedView) {
-        return (
-            <div className="flex size-full flex-col justify-between pt-6">
-                <FailedView />
-            </div>
-        );
-    }
+    if (showFailedView) return <FailedView />;
 
     return (
-        <>
-            <div className="relative h-full">
+        <div className="flex flex-col gap-5">
+            <TipsField label={<Trans>To</Trans>}>
                 <TipsRecipient />
-                <TokenAmountInput />
+            </TipsField>
+            <TipsField label={<Trans>Token</Trans>}>
                 <TipsTokenInput />
-                {button}
-            </div>
-        </>
+            </TipsField>
+            <TipsField label={<Trans>Amount</Trans>}>
+                <TokenAmountInput />
+            </TipsField>
+            <div>{button}</div>
+        </div>
     );
 }

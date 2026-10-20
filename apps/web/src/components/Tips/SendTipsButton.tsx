@@ -210,7 +210,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
     if (showLoadingView) {
         return (
             <motion.button
-                className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-lightMain font-bold text-lightBottom dark:text-darkBottom"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-main text-medium font-bold text-primaryBottom"
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                     context.onClose();
@@ -224,7 +224,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
     if (showFailedView) {
         return (
             <motion.button
-                className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-lightMain font-bold text-lightBottom dark:text-darkBottom"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-main text-medium font-bold text-primaryBottom"
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                     update({ hash: null, hasError: false });
@@ -240,7 +240,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
             <EstimatedCost gas={value?.gas || ZERO} canFreeGas={value?.canFreeGas} />
             <motion.button
                 className={cn(
-                    'mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-lightMain font-bold text-lightBottom dark:text-darkBottom',
+                    'mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-main text-medium font-bold text-primaryBottom',
                     disabled ? 'cursor-not-allowed opacity-50' : '',
                 )}
                 disabled={disabled}

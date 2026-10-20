@@ -58,7 +58,7 @@ export const TipsModelRouter = memo<{
             component: TipsMainView,
             beforeLoad: () => {
                 return {
-                    title: <Trans>Tip</Trans>,
+                    title: <Trans>Send a tip</Trans>,
                 };
             },
         });

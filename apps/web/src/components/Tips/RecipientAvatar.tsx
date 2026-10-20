@@ -20,32 +20,28 @@ export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvat
     const isEvm = recipient.networkType === NetworkType.Ethereum;
 
     return (
-        <div className="relative size-9">
+        <div className="relative size-10 shrink-0">
             <div
                 className={cn(
-                    'flex size-full items-center justify-center rounded-full',
-                    !ensAvatar ? 'bg-[#5E69FF] text-white' : '',
+                    'flex size-full items-center justify-center overflow-hidden rounded-full',
+                    !ensAvatar ? 'bg-highlight/10 text-highlight' : '',
                 )}
-                style={{
-                    boxShadow: '0px 8px 16px 0px rgba(28, 104, 243, 0.20)',
-                    backdropFilter: 'blur(11px)',
-                }}
             >
                 {ensAvatar ? (
                     <Image
-                        width={36}
-                        height={36}
+                        width={40}
+                        height={40}
                         alt={recipient.displayName || 'Tip'}
                         src={ensAvatar}
-                        className="size-full rounded-full object-cover"
+                        className="size-full object-cover"
                     />
                 ) : (
-                    <WalletIcon variant="filled" width={24} height={24} />
+                    <WalletIcon variant="filled" width={22} height={22} />
                 )}
             </div>
             <div
                 className={cn(
-                    'absolute -right-1 bottom-0 z-1 size-4 rounded-full border border-white',
+                    'absolute -bottom-0.5 -right-0.5 z-1 flex size-4 items-center justify-center overflow-hidden rounded-full border border-white',
                     isEvm ? 'bg-[#312B37]' : '',
                 )}
             >

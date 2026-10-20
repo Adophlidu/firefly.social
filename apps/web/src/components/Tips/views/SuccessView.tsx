@@ -2,18 +2,18 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
-import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 
-import { Image } from '#/components/Image.js';
 import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';
+import { RecipientInfo } from '#/components/Tips/RecipientInfo.js';
+import { TipsStatus } from '#/components/Tips/TipsStatus.js';
+import { TokenIcon } from '#/components/Tips/TokenIcon.js';
 import { FIREFLY_MENTION } from '#/constants/mentions.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
@@ -84,96 +84,41 @@ export function SuccessView() {
     const usdValue = token.price && tokenAmount ? multipliedBy(token.price, tokenAmount).toString() : '';
 
     return (
-        <div className="flex flex-col items-center pt-6">
-            <CheckCircleIcon variant="filled" color="#4c4aa9" width={64} height={64} className="shrink-0" />
-            <p className="mt-4 text-2xl font-semibold text-main">
-                <Trans>Transaction completed!</Trans>
-            </p>
-            <div className="relative mt-12 w-full">
-                <div className="flex h-[68px] items-center gap-3 rounded-xl bg-bg px-4">
-                    {token.logo_url ? (
-                        <div className="relative size-9">
-                            <div
-                                className="flex size-full items-center justify-center rounded-full"
-                                style={{
-                                    boxShadow: '0px 8px 16px 0px rgba(28, 104, 243, 0.20)',
-                                    backdropFilter: 'blur(11px)',
-                                }}
-                            >
-                                <Image
-                                    width={36}
-                                    height={36}
-                                    alt={token.name}
-                                    src={token.logo_url}
-                                    className="size-full rounded-full object-cover"
-                                />
-                            </div>
-                            {token.chainLogoUrl ? (
-                                <div className="absolute -right-1 bottom-0 z-1 size-[18px] rounded-full border-2 border-white bg-white">
-                                    <Image
-                                        width={14}
-                                        height={14}
-                                        className="size-full"
-                                        alt={token.chain}
-                                        src={token.chainLogoUrl}
-                                    />
-                                </div>
-                            ) : null}
-                        </div>
-                    ) : null}
+        <div className="flex flex-col pt-2">
+            <TipsStatus
+                tone="success"
+                icon={<CheckCircleIcon variant="filled" width={36} height={36} />}
+                title={<Trans>Transaction completed!</Trans>}
+            />
+            <div className="mt-6 rounded-2xl bg-input p-4 text-left dark:bg-lightBg">
+                <div className="flex items-center gap-3">
+                    <TokenIcon token={token} tokenSize={40} chainSize={16} className="shrink-0" />
                     <div className="min-w-0 flex-1">
-                        <div className="flex justify-between text-lg font-semibold text-main">
+                        <p className="truncate text-lg font-bold text-main">
+                            {formatTokenAmount(tokenAmount, { roundingMode: BigNumber.ROUND_HALF_UP })}{' '}
                             <span className="uppercase">{token.symbol}</span>
-                            <span>{formatTokenAmount(tokenAmount, { roundingMode: BigNumber.ROUND_HALF_UP })}</span>
-                        </div>
-                        <div className="mt-1 flex justify-between text-sm text-second">
-                            <span>
-                                <Trans>Send</Trans>
-                            </span>
-                            <span>{formatTokenUSD(usdValue)}</span>
-                        </div>
+                        </p>
+                        {usdValue ? (
+                            <p className="text-[13px] leading-[18px] text-second">≈ {formatTokenUSD(usdValue)}</p>
+                        ) : null}
                     </div>
                 </div>
-                <div className="mt-4 flex h-[68px] items-center gap-3 rounded-xl bg-bg px-4">
+                <div className="my-4 border-t border-secondaryLine" />
+                <p className="mb-2 text-[13px] font-medium leading-[18px] text-second">
+                    <Trans>To</Trans>
+                </p>
+                <div className="flex items-center gap-3">
                     <RecipientAvatar recipient={recipient} />
-                    <div className="min-w-0 flex-1">
-                        {!recipient.ens ? (
-                            <div className="break-all text-left text-medium font-medium text-main">
-                                {recipient.address}
-                                {recipient.isDefault ? (
-                                    <span className="ml-1 inline-flex h-4 -translate-y-0.5 items-center rounded bg-[#DDDFFF] px-2 text-[10px] font-medium text-highlight">
-                                        <Trans>Primary</Trans>
-                                    </span>
-                                ) : null}
-                            </div>
-                        ) : (
-                            <div className="flex flex-col items-start text-left">
-                                <span className="text-medium font-bold text-main">{recipient.ens}</span>
-                                <div className="flex items-center">
-                                    <span className="text-[13px] text-second">
-                                        {formatAddress(recipient.address, 4)}
-                                    </span>
-                                    {recipient.isDefault ? (
-                                        <span className="ml-1 inline-flex h-4 items-center rounded bg-[#DDDFFF] px-2 text-[10px] font-medium text-highlight">
-                                            <Trans>Primary</Trans>
-                                        </span>
-                                    ) : null}
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                </div>
-                <div className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border-2 border-bg bg-lightBottom">
-                    <ChevronDownIcon className="text-main" width={24} height={24} />
+                    <RecipientInfo recipient={recipient} />
                 </div>
             </div>
-            <div className="mt-12 flex w-full gap-4 text-medium font-bold">
+            <div className="mt-6 flex w-full gap-3 text-medium font-bold">
                 {hash && token.chainId ? (
                     <ClickableButton
                         onClick={() => {
                             openWindow(RouteResolver.tx(token.chainId, hash));
                         }}
-                        className="h-10 flex-1 rounded-lg bg-secondaryLine text-main"
+                        className="h-11 flex-1 rounded-full border border-secondaryLine text-main"
                     >
                         <Trans>Details</Trans>
                     </ClickableButton>
@@ -181,9 +126,9 @@ export function SuccessView() {
                 <ClickableButton
                     loading={loading}
                     onClick={sharePost}
-                    className="h-10 flex-1 rounded-lg bg-main text-primaryBottom"
+                    className="h-11 flex-1 rounded-full bg-main text-primaryBottom"
                 >
-                    <Trans>Done</Trans>
+                    {isLogin ? <Trans>Share</Trans> : <Trans>Done</Trans>}
                 </ClickableButton>
             </div>
         </div>

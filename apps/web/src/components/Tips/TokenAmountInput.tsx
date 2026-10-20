@@ -45,31 +45,41 @@ export const TokenAmountInput = memo(function TokenAmountInput() {
         [amount, latestCustomAmount, update],
     );
 
+    const presetsDisabled = !!token && !token.price;
+
     return (
-        <div className="mt-3 flex h-10 items-center gap-2 md:h-[50px] md:gap-4">
-            {usdtValueConfigs.map((config) => (
-                <ClickableButton
-                    key={config.usdt}
-                    className={cn(
-                        'h-full w-10 shrink-0 rounded-xl border text-medium transition-colors hover:border-main md:w-[50px]',
-                        !amount && selectedUsdtValue === config.usdt
-                            ? 'border-main font-semibold text-main'
-                            : 'border-second text-second',
-                    )}
-                    onClick={() => {
-                        update({ selectedUsdtValue: config.usdt, amount: '' });
-                    }}
-                >
-                    ${config.usdt}
-                </ClickableButton>
-            ))}
-            <div className="h-full min-w-0 flex-1">
+        <div>
+            <div className="grid grid-cols-4 gap-2">
+                {usdtValueConfigs.map((config) => {
+                    const selected = !presetsDisabled && !amount && selectedUsdtValue === config.usdt;
+                    return (
+                        <ClickableButton
+                            key={config.usdt}
+                            disabled={presetsDisabled}
+                            className={cn(
+                                'h-10 rounded-full border text-medium font-semibold transition-colors',
+                                selected
+                                    ? 'border-main bg-main text-primaryBottom'
+                                    : 'border-secondaryLine text-main hover:border-main',
+                            )}
+                            onClick={() => {
+                                update({ selectedUsdtValue: config.usdt, amount: '' });
+                            }}
+                        >
+                            ${config.usdt}
+                        </ClickableButton>
+                    );
+                })}
+            </div>
+            <label
+                className={cn(
+                    'mt-2 flex h-12 cursor-text items-center gap-2 rounded-2xl border bg-input px-4 transition-colors focus-within:border-highlight dark:bg-lightBg',
+                    amount ? 'border-main' : 'border-transparent',
+                )}
+            >
                 <input
-                    className={cn(
-                        'size-full rounded-xl border bg-transparent text-center outline-none transition-colors placeholder:text-[10px] focus:!border-highlight focus:outline-none focus:ring-0 disabled:cursor-not-allowed md:placeholder:text-[13px]',
-                        amount ? 'border-main' : 'border-second',
-                    )}
-                    placeholder={!isMedium ? t`Custom amount` : t`Custom token amount`}
+                    className="min-w-0 flex-1 border-none bg-transparent p-0 text-medium font-medium text-main outline-none placeholder:font-normal placeholder:text-second focus:outline-none focus:ring-0"
+                    placeholder={isMedium ? t`Custom token amount` : t`Custom amount`}
                     value={amount}
                     autoComplete="off"
                     autoCorrect="off"
@@ -79,7 +89,10 @@ export const TokenAmountInput = memo(function TokenAmountInput() {
                     onChange={handleAmountChange}
                     onFocus={handleInputFocus}
                 />
-            </div>
+                {token?.symbol ? (
+                    <span className="shrink-0 text-sm font-medium uppercase text-second">{token.symbol}</span>
+                ) : null}
+            </label>
         </div>
     );
 });
