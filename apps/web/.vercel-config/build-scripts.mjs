@@ -78,13 +78,17 @@ await writeFile(
 );
 
 // Sign in with Orb opt-in manifest: `origin` must equal the site's origin exactly.
-// Production serves firefly.social; staging.firefly.social is the preview build of main.
+// Production serves firefly.social; staging.firefly.social is the preview build of main and
+// canary.firefly.social the preview build of the current bump-version-* release branch.
+const gitBranch = process.env.VERCEL_GIT_COMMIT_REF ?? '';
 const orbSiwoOrigin =
     process.env.VERCEL_ENV === 'production'
         ? 'https://firefly.social'
-        : process.env.VERCEL_GIT_COMMIT_REF === 'main'
+        : gitBranch === 'main'
           ? 'https://staging.firefly.social'
-          : null;
+          : gitBranch.startsWith('bump-version-')
+            ? 'https://canary.firefly.social'
+            : null;
 if (orbSiwoOrigin) {
     await writeFile(
         join(webRoot, 'public/.well-known/orb-siwo.json'),
