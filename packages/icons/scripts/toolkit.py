@@ -196,7 +196,7 @@ def flip_y(d):
 
 class Part:
     def __init__(self, role, svg, geom):
-        self.role = role  # 'shape' | 'mark' | 'solid'
+        self.role = role  # 'shape' | 'mark' | 'solid' | 'cut'
         self.svg = svg  # outline-style SVG element
         self.geom = geom  # callable -> shapely geometry of the stroke / fill area
 
@@ -234,6 +234,11 @@ def _stroke_svg(d):
 def mark(d):
     """A stroked detail. Knocked out of solids in the filled style."""
     return Part('mark', _stroke_svg(d), lambda: _stroke_geom(d))
+
+
+def cut(d):
+    """A filled-style-only gap (1.75 wide) that separates two solids meeting along `d`. Not drawn in outline."""
+    return Part('cut', None, lambda: _stroke_geom(d))
 
 
 def shape(d):
@@ -327,7 +332,7 @@ def svg_doc(elements):
 
 def render(parts, filled_override=None):
     """Return (outline_svg, filled_svg)."""
-    outline = svg_doc([p.svg for p in parts])
+    outline = svg_doc([p.svg for p in parts if p.svg])
     if filled_override is not None:
         return outline, svg_doc(filled_override)
     shapes = [p for p in parts if p.role == 'shape']
@@ -346,4 +351,7 @@ def render(parts, filled_override=None):
         inside = solid_geom.intersection(body.buffer(-0.01))
         # A pixel dot inside a solid is knocked out; outside it stays solid.
         filled = unary_union([filled.difference(inside), solid_geom.difference(body.buffer(-0.01))])
+    cuts = [p for p in parts if p.role == 'cut']
+    if cuts:
+        filled = filled.difference(unary_union([p.geom() for p in cuts]))
     return outline, svg_doc([f'<path fill-rule="evenodd" clip-rule="evenodd" d="{geom_to_d(filled)}" fill="currentColor"/>'])

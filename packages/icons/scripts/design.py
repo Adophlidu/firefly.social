@@ -14,6 +14,7 @@ import os
 from toolkit import (
     box,
     circle,
+    cut,
     dot,
     flip_y,
     fmt,
@@ -229,7 +230,7 @@ def _():
 
 @icon('archive', 'actions', ['box', 'storage'])
 def _():
-    return [box(3, 4, 21, 8.5), shape('M4.75 8.5V20H19.25V8.5'), mark('M10 12.5H14')]
+    return [box(3, 4, 21, 8.5), shape('M4.75 8.5V20H19.25V8.5'), mark('M10 12.5H14'), cut('M2 8.5H22')]
 
 
 @icon('flag', 'actions', ['report'])
@@ -247,6 +248,7 @@ def _():
     return [
         shape('M8 10.25L11.25 3.5H12.5A2 2 0 0 1 14.5 5.5V9H20.5L18.5 20.5H8Z'),
         box(3.5, 10.25, 8, 20.5, notch=None),
+        cut('M8 2.5V21.5'),
     ]
 
 
@@ -255,6 +257,7 @@ def _():
     return [
         shape(flip_y('M8 10.25L11.25 3.5H12.5A2 2 0 0 1 14.5 5.5V9H20.5L18.5 20.5H8Z')),
         box(3.5, 3.5, 8, 13.75, notch=None),
+        cut('M8 2.5V21.5'),
     ]
 
 
