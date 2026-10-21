@@ -1,6 +1,6 @@
-export type Locale = 'en' | 'es' | 'ja' | 'ko' | 'zh-Hans' | 'zh-Hant';
+export type Locale = 'en' | 'zh-Hans' | 'zh-Hant';
 
-export const locales: Locale[] = ['en', 'es', 'ja', 'ko', 'zh-Hans', 'zh-Hant'];
+export const locales: Locale[] = ['en', 'zh-Hans', 'zh-Hant'];
 export const defaultLocale: Locale = 'en';
 
 /** Locales rendered on the World Cup activity. */
@@ -16,9 +16,6 @@ export function resolveLanguageLocale(language: string | undefined): Locale {
     const lang = language.toLowerCase();
 
     if (lang.startsWith('en')) return 'en';
-    if (lang.startsWith('es')) return 'es';
-    if (lang.startsWith('ja')) return 'ja';
-    if (lang.startsWith('ko')) return 'ko';
     if (lang.startsWith('zh')) {
         if (['zh-tw', 'zh-hk', 'zh-mo', 'zh-hant'].some((l) => lang.includes(l))) {
             return 'zh-Hant';
@@ -51,18 +48,12 @@ export function resolveActivityLocaleFromCookie(
 
 export const localeToHtmlLang: Record<Locale, string> = {
     en: 'en',
-    es: 'es',
-    ja: 'ja',
-    ko: 'ko',
     'zh-Hans': 'zh-CN',
     'zh-Hant': 'zh-TW',
 };
 
 export const localeToOgLocale: Record<Locale, string> = {
     en: 'en_US',
-    es: 'es_ES',
-    ja: 'ja_JP',
-    ko: 'ko_KR',
     'zh-Hans': 'zh_CN',
     'zh-Hant': 'zh_TW',
 };

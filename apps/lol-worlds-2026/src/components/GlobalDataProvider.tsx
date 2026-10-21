@@ -76,6 +76,7 @@ export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
             activityEndsAt: normalizeIsoTime(info?.end_time) ?? LOL_EVENT_ENDS_AT,
             minDepositUsd: depositRules?.minDepositUsd ?? null,
             maxDepositUsd: depositRules?.maxDepositUsd ?? null,
+            stepDepositUsd: depositRules?.stepUsd ?? null,
             polymarketAddress: accountQuery.data?.proxyAddress ?? null,
             isActivityLoading: infoQuery.isLoading,
             // `isLoading` turns false once the query settles even on error

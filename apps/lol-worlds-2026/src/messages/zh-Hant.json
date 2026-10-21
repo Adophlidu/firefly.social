@@ -105,7 +105,7 @@
             "comeback": {
                 "label": "逆襲",
                 "badge": "$1,000",
-                "title": "重生之我是賭王",
+                "title": "重生之王",
                 "subtitle": "限1人",
                 "bullet1": "領取積分補給後，再參與至少3個比賽日。",
                 "bullet2": "最終積分達到600分或以上。"
@@ -147,12 +147,11 @@
             "depositBadge": "Deposit",
             "balanceLabel": "Balance",
             "balanceUnavailable": "暫無法讀取",
-            "insufficient": "請先向預測錢包儲值至少 ${min} USDC —— 儲值在報名前於錢包內完成。",
             "capitalLabel": "參賽初始本金",
             "minThreshold": "最低門檻: ${min}",
             "decrease": "減少保證金",
             "increase": "增加保證金",
-            "creditsLabel": "兌換比賽籌碼: <value>{credits}</value> CONTEST POINTS",
+            "creditsLabel": "<value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "賽事本金與下單守則",
             "rule1": "參賽初始本金最低入金門檻為 $100，需以整百進行增減。報名後根據本金鎖定積分比例，每人只有100積分。",

@@ -6,20 +6,21 @@ import { LOL_CATEGORY_PATH } from '#/constants/lolConfig.js';
 import { isEmbedded } from '#/helpers/isEmbedded.js';
 import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
-// Native Firefly app — deeplink; the app routes to its native esports page.
-const LOL_CATEGORY_NATIVE_URL = 'https://firefly.social/polymarket/home?tab=esports';
-
 /**
  * Opens the League of Legends prediction category (Climb / Keep climbing):
- *  - native Firefly app → OPEN_URL deeplink to the native esports page
+ *  - native Firefly app → OPEN_URL with the web lol-category URL. The
+ *    `/polymarket/home?tab=` deeplink can only select a top-level tab and
+ *    esports defaults to its first child ("live"), so on native we open the
+ *    web page — unmatched URLs fall back to the app's in-app web view, the
+ *    same mechanism the bet page uses.
  *  - firefly.social iframe embed → NAVIGATE (stays in shell)
  *  - standalone browser → new tab
  */
 export async function openLolCategory(): Promise<void> {
+    const url = `${getFireflyWebOrigin()}${LOL_CATEGORY_PATH}`;
+
     if (nativeBridgeProvider.supported) {
-        await requestNativeBridge(SupportedMethod.OPEN_URL, {
-            url: LOL_CATEGORY_NATIVE_URL,
-        });
+        await requestNativeBridge(SupportedMethod.OPEN_URL, { url });
         return;
     }
 
@@ -30,5 +31,5 @@ export async function openLolCategory(): Promise<void> {
         return;
     }
 
-    window.open(`${getFireflyWebOrigin()}${LOL_CATEGORY_PATH}`, '_blank', 'noopener,noreferrer');
+    window.open(url, '_blank', 'noopener,noreferrer');
 }

@@ -12,6 +12,7 @@
 import {
     LEADERBOARD_PAGE_SIZE,
     POINTS_MOCK_ENABLED,
+    SIGNUP_DEPOSIT_STEP,
     SIGNUP_MAX_DEPOSIT,
     SIGNUP_MIN_DEPOSIT,
 } from '#/constants/lolConfig.js';
@@ -110,7 +111,7 @@ export function mapLeaderboardItemDto(dto: LolWorldsCardDto, rank: number): Lead
 export async function fetchDepositRules(signal?: AbortSignal): Promise<DepositRules> {
     if (POINTS_MOCK_ENABLED) {
         await delay(150);
-        return { minDepositUsd: SIGNUP_MIN_DEPOSIT, maxDepositUsd: SIGNUP_MAX_DEPOSIT };
+        return { minDepositUsd: SIGNUP_MIN_DEPOSIT, maxDepositUsd: SIGNUP_MAX_DEPOSIT, stepUsd: SIGNUP_DEPOSIT_STEP };
     }
 
     return requestFireflyApi<DepositRules>('/v1/lol-worlds/deposit-rules', {

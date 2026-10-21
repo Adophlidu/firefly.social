@@ -30,12 +30,13 @@ export const LOL_CATEGORY_PATH = '/predictions/category/esports/lol';
 /** Rows per leaderboard page. */
 export const LEADERBOARD_PAGE_SIZE = 10;
 
-/** Every participant starts with this many contest points. */
+/** Mock baseline: participants' starting points (live: the backend's minDepositUsd). */
 export const INITIAL_POINTS = 100;
 
-/** Signup deposit stepper — bounds match the backend `deposit-rules` defaults. */
+/** Signup deposit bounds — fallbacks while `deposit-rules` has not loaded (match the backend defaults). */
 export const SIGNUP_MIN_DEPOSIT = 100;
 export const SIGNUP_MAX_DEPOSIT = 1_000_000;
+/** Stepper increment fallback; the backend's configured `stepUsd` applies once rules load. */
 export const SIGNUP_DEPOSIT_STEP = 100;
 
 /** Quick-pick deposit presets under the signup stepper. */

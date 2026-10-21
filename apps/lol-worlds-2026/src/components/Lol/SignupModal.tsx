@@ -6,12 +6,7 @@ import { useTranslations } from 'next-intl';
 import { type ReactNode, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
-import {
-    INITIAL_POINTS,
-    SIGNUP_DEPOSIT_STEP,
-    SIGNUP_MIN_DEPOSIT,
-    SIGNUP_QUICK_DEPOSITS,
-} from '#/constants/lolConfig.js';
+import { SIGNUP_DEPOSIT_STEP, SIGNUP_MIN_DEPOSIT, SIGNUP_QUICK_DEPOSITS } from '#/constants/lolConfig.js';
 import { formatAmount } from '#/helpers/formatAmount.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
@@ -31,15 +26,17 @@ function renderCreditsValue(chunks: ReactNode) {
 
 /**
  * Signup modal (Figma 报名弹窗, node 88969:331693): Predict-wallet card with
- * cash balance, ±$100 stepper with quick presets, contest rules, confirm →
- * join. Registering scores on the user's own Polymarket account — the deposit
- * only locks the points ratio, nothing moves.
+ * cash balance, deposit stepper (backend min/step bounds) with quick presets,
+ * contest rules, confirm → join. Registering scores on the user's own
+ * Polymarket account — the deposit only locks the points ratio, nothing moves.
  */
 export function SignupModal({ open, onOpenChange }: SignupModalProps) {
     const t = useTranslations('lol.signup');
-    const { polymarketAddress, minDepositUsd, maxDepositUsd } = useGlobalData();
+    const { polymarketAddress, minDepositUsd, maxDepositUsd, stepDepositUsd } = useGlobalData();
     // Backend `deposit-rules` is authoritative while loaded; constants are the fallback.
     const minDeposit = minDepositUsd ?? SIGNUP_MIN_DEPOSIT;
+    // Valid amounts are min + n·step on the backend's grid.
+    const stepUsd = stepDepositUsd ?? SIGNUP_DEPOSIT_STEP;
     const [deposit, setDeposit] = useState<number>(minDeposit);
 
     const balanceQuery = useWalletCashBalance(open);
@@ -60,13 +57,13 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
     const eligible = balanceReady && cash >= minDeposit;
 
     const maxDeposit = useMemo(() => {
-        // Wallet cash ceiling, stepped down; clamped to the backend's bounds.
+        // Wallet cash ceiling, stepped down onto the backend's grid (anchored at min); clamped to its bounds.
         const cashCeiling = balanceReady
-            ? Math.max(minDeposit, Math.floor(cash / SIGNUP_DEPOSIT_STEP) * SIGNUP_DEPOSIT_STEP)
+            ? Math.max(minDeposit, minDeposit + Math.floor((cash - minDeposit) / stepUsd) * stepUsd)
             : minDeposit;
         const boundsCeiling = maxDepositUsd ?? Number.POSITIVE_INFINITY;
         return Math.max(minDeposit, Math.min(boundsCeiling, cashCeiling));
-    }, [balanceReady, cash, minDeposit, maxDepositUsd]);
+    }, [balanceReady, cash, minDeposit, stepUsd, maxDepositUsd]);
 
     const step = (delta: number) => {
         setDeposit((prev) => Math.min(maxDeposit, Math.max(minDeposit, prev + delta)));
@@ -168,12 +165,6 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                         </div>
                     </div>
 
-                    {balanceReady && !eligible ? (
-                        <div className="rounded-[4px] border border-[rgba(147,0,10,0.6)] bg-[rgba(147,0,10,0.25)] px-3 py-2 text-[12px] leading-5 text-[#ffdad6]">
-                            {t('insufficient', { min: minDeposit })}
-                        </div>
-                    ) : null}
-
                     {/* Initial capital */}
                     <div className="flex flex-col gap-2 rounded-[8px] border border-[rgba(68,70,87,0.2)] bg-[rgba(9,13,30,0.6)] p-[17px]">
                         <div className="flex items-center justify-between gap-4">
@@ -187,7 +178,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                         <div className="flex items-center justify-between gap-3 rounded-[4px] border border-[rgba(68,70,87,0.3)] bg-[rgba(37,41,59,0.6)] p-[9px]">
                             <button
                                 type="button"
-                                onClick={() => step(-SIGNUP_DEPOSIT_STEP)}
+                                onClick={() => step(-stepUsd)}
                                 disabled={deposit <= minDeposit}
                                 aria-label={t('decrease')}
                                 className="font-anton flex size-12 shrink-0 items-center justify-center rounded-[2px] bg-[#303447] text-[22px] leading-[26px] tracking-[1.1px] text-[#dee1fa] transition-colors hover:brightness-110 disabled:opacity-30"
@@ -212,7 +203,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                                     </svg>
                                     <span className="text-[10px] leading-[12px] font-medium tracking-[1.4px] text-[#7df4ff]">
                                         {t.rich('creditsLabel', {
-                                            credits: INITIAL_POINTS,
+                                            credits: minDeposit,
                                             value: renderCreditsValue,
                                         })}
                                     </span>
@@ -220,7 +211,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                             </div>
                             <button
                                 type="button"
-                                onClick={() => step(SIGNUP_DEPOSIT_STEP)}
+                                onClick={() => step(stepUsd)}
                                 disabled={deposit >= maxDeposit}
                                 aria-label={t('increase')}
                                 className="font-anton flex size-12 shrink-0 items-center justify-center rounded-[2px] bg-[#303447] text-[22px] leading-[26px] tracking-[1.1px] text-[#dee1fa] transition-colors hover:brightness-110 disabled:opacity-30"
@@ -238,7 +229,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                                         key={preset}
                                         type="button"
                                         onClick={() => setDeposit(preset)}
-                                        disabled={preset > maxDeposit}
+                                        disabled={preset > maxDeposit || (preset - minDeposit) % stepUsd !== 0}
                                         aria-pressed={selected}
                                         className={cn(
                                             'min-w-[130px] flex-1 rounded-[2px] border px-[5px] py-[9px] transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40',
@@ -258,7 +249,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                                             </span>
                                             <span className="text-[10px] leading-[12px] font-medium tracking-[1.4px] text-[#c4c5da] uppercase">
                                                 {t('presetCaption', {
-                                                    ratio: `$${formatAmount(preset / INITIAL_POINTS, 0)}`,
+                                                    ratio: `$${formatAmount(preset / minDeposit, 0)}`,
                                                 })}
                                             </span>
                                         </span>

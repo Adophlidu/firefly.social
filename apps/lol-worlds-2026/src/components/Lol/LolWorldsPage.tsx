@@ -19,6 +19,7 @@ export function LolWorldsPage() {
 
     return (
         <main className="flex min-h-svh w-full flex-col items-center bg-[#090d1e]">
+            <div aria-hidden className="h-[28px] w-full shrink-0 bg-[#2547ff]" />
             <div className="w-full">
                 <HeroBanner onSignup={openSignup} />
             </div>

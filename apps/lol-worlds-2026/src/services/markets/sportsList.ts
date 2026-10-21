@@ -1,23 +1,23 @@
-import { envs } from '@dimensiondev/envs/lol-worlds-2026';
-
 /**
- * LoL match list from the Firefly backend — same source as the in-app LoL
- * category page: POST /v1/polymarket/sports/list with the league slug. The
- * response buckets events by start time (live / today / tomorrow /
- * afterTomorrow) and each event carries gamma markets; the moneyline market
- * provides team names, prices and clob token ids.
+ * LoL Worlds match list from the Polymarket gamma API, proxied by the Firefly
+ * backend: GET /v2/polymarket/gamma/events keyed by the Worlds campaign tag.
+ * The sports/list league query can't be used here — Polymarket hasn't set
+ * leagueId on the Worlds events, so they never enter the sports pipeline
+ * (FW-8311). Gamma events carry prop markets too; the moneyline market
+ * provides team names, prices, colors and clob token ids.
  */
-import { delay } from '#/helpers/delay.js';
 import { requestFireflyApi } from '#/helpers/fireflyApi.js';
 import type { LolMatch, LolMatchBucket } from '#/services/markets/types.js';
 
-/**
- * Polymarket league tag for League of Legends esports. The web category tree
- * (`/v1/polymarket/slugs/list`) names the category `esports/lol` and the
- * sports pipeline keys off `lol` — the long-form `league-of-legends` slug
- * matches nothing.
- */
-export const LOL_LEAGUE_TAG_SLUG = 'lol';
+/** Polymarket tag for the LoL Worlds 2026 campaign. */
+const LOL_WORLDS_TAG_ID = '106330';
+/** Polymarket series for League of Legends esports. */
+const LOL_SERIES_ID = '10311';
+
+interface RawTeam {
+    name?: string;
+    color?: string;
+}
 
 interface RawMarket {
     id?: string;
@@ -30,39 +30,32 @@ interface RawMarket {
     closed?: boolean;
     active?: boolean;
     sportsMarketType?: string;
-    /** Moneyline markets from the sports pipeline carry groupItemTitle too. */
-    groupItemTitle?: string;
+    /** Team metadata; index-aligned with outcomes (teams[0] = home). */
+    teams?: RawTeam[] | null;
 }
 
-interface RawSportsEvent {
+interface RawGammaEvent {
     id: string;
     slug: string;
     title?: string;
     startDate?: string;
+    /** Real match time; gamma's startDate is the event's creation time. */
+    startTime?: string;
+    endDate?: string;
     volume?: number;
-    liquidity?: number;
     closed?: boolean;
     archived?: boolean;
     active?: boolean;
+    /** Set on series child events; only top-level events are matches. */
+    parentEventId?: string | null;
     markets?: RawMarket[] | null;
-    /** Sports-pipeline extras. */
-    game_status?: string | number;
-    period?: string;
-    period_show?: string;
-    elapsed?: string;
-    homeTeamName?: string;
 }
 
-interface SportsListResp {
-    timezone: string;
-    live: RawSportsEvent[];
-    today: RawSportsEvent[];
-    tomorrow: RawSportsEvent[];
-    afterTomorrow: RawSportsEvent[];
-    closed: RawSportsEvent[];
+interface GammaEventsResp {
+    events: RawGammaEvent[];
 }
 
-/** Gamma passes arrays through as JSON strings; the sports pipeline uses real arrays. */
+/** Gamma passes arrays through as JSON strings. */
 function parseStringArray(value: string | string[] | undefined | null): string[] {
     if (Array.isArray(value)) return value;
     if (typeof value === 'string') {
@@ -87,53 +80,67 @@ function teamInitial(name: string): string {
     return (letter || '?').toUpperCase();
 }
 
-function normalizeTeam(name: string, assetId: string | null, price: number | null) {
-    return { name, initial: teamInitial(name), assetId, price };
+function normalizeTeam(name: string, assetId: string | null, price: number | null, color: string | null) {
+    return { name, initial: teamInitial(name), assetId, price, color };
 }
 
-/** Picks the moneyline market: explicit sportsMarketType, else the first 2-outcome market. */
-function pickMoneylineMarket(event: RawSportsEvent): RawMarket | null {
-    const markets = event.markets ?? [];
-    const open = markets.filter((market) => !market.closed);
-    const pool = open.length ? open : markets;
-    return (
-        pool.find((market) => market.sportsMarketType === 'moneyline') ??
-        pool.find(
-            (market) =>
-                parseStringArray(market.outcomes).length === 2 && parseStringArray(market.clobTokenIds).length === 2,
-        ) ??
-        null
-    );
+/** Picks the explicit moneyline market — the event filter guarantees one exists. */
+function pickMoneylineMarket(event: RawGammaEvent): RawMarket | null {
+    const moneylines = (event.markets ?? []).filter((market) => market.sportsMarketType === 'moneyline');
+    return moneylines.find((market) => !market.closed) ?? moneylines[0] ?? null;
 }
 
-function normalizeMatch(event: RawSportsEvent, bucket: LolMatchBucket): LolMatch | null {
-    if (!event.slug || event.closed || event.archived) return null;
+/** Gamma has no game_status; a match is in play between its start and end times. */
+function isInPlay(startIso: string | null | undefined, endIso: string | null | undefined): boolean {
+    if (!startIso || !endIso) return false;
+    const now = Date.now();
+    const start = Date.parse(startIso);
+    const end = Date.parse(endIso);
+    return Number.isFinite(start) && Number.isFinite(end) && start <= now && now < end;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function bucketForStart(startIso: string | null, isLive: boolean): LolMatchBucket {
+    if (isLive) return 'live';
+    if (!startIso) return 'later';
+    const start = new Date(startIso);
+    const now = new Date();
+    const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate()).getTime();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    if (startDay === today) return 'today';
+    if (startDay === today + DAY_MS) return 'tomorrow';
+    return 'later';
+}
+
+function normalizeMatch(event: RawGammaEvent): LolMatch | null {
+    if (!event.slug || event.closed || event.archived || event.parentEventId) return null;
 
     const market = pickMoneylineMarket(event);
     const outcomes = parseStringArray(market?.outcomes);
     const tokenIds = parseStringArray(market?.clobTokenIds);
     const prices = parseStringArray(market?.outcomePrices);
-    if (outcomes.length < 2) return null;
+    // Drops prop-only events (first blood, total dragons, …).
+    if (!market || outcomes.length < 2) return null;
 
-    const homePrice = market ? parsePrice(prices[0]) : null;
-    const awayPrice = market ? parsePrice(prices[1]) : null;
+    const homePrice = parsePrice(prices[0]);
+    const awayPrice = parsePrice(prices[1]);
+    const teams = market.teams ?? [];
 
-    const period =
-        (typeof event.period_show === 'string' && event.period_show.trim()) ||
-        (typeof event.period === 'string' && event.period.trim()) ||
-        (typeof event.elapsed === 'string' && event.elapsed.trim()) ||
-        null;
+    const startDate = event.startTime ?? event.startDate ?? null;
+    const isLive = isInPlay(event.startTime ?? event.startDate, event.endDate);
 
     return {
         id: event.id,
         slug: event.slug,
-        bucket,
-        startDate: event.startDate ?? null,
-        volume: event.volume ?? market?.volumeClob ?? 0,
-        home: normalizeTeam(outcomes[0], tokenIds[0] ?? null, homePrice),
-        away: normalizeTeam(outcomes[1], tokenIds[1] ?? null, awayPrice),
-        period,
-        isLive: bucket === 'live',
+        bucket: bucketForStart(startDate, isLive),
+        startDate,
+        volume: event.volume ?? market.volumeClob ?? 0,
+        home: normalizeTeam(outcomes[0], tokenIds[0] ?? null, homePrice, teams[0]?.color ?? null),
+        away: normalizeTeam(outcomes[1], tokenIds[1] ?? null, awayPrice, teams[1]?.color ?? null),
+        // Gamma carries no in-play period data yet.
+        period: null,
+        isLive,
     };
 }
 
@@ -142,84 +149,31 @@ function normalizeMatch(event: RawSportsEvent, bucket: LolMatchBucket): LolMatch
  * failure / no fixtures today) renders the section's empty state.
  */
 export async function fetchLolMatches(signal?: AbortSignal): Promise<LolMatch[]> {
-    if (MARKETS_MOCK_ENABLED) {
-        await delay(250);
-        return MOCK_MATCHES;
-    }
-
-    let resp: SportsListResp;
+    let events: RawGammaEvent[];
     try {
-        resp = await requestFireflyApi<SportsListResp>('/v1/polymarket/sports/list', {
-            method: 'POST',
+        const resp = await requestFireflyApi<GammaEventsResp>('/v2/polymarket/gamma/events', {
             auth: false,
-            body: {
-                children_tag_slug: LOL_LEAGUE_TAG_SLUG,
-                children_tag_slug_type: 'league',
-                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            query: {
+                limit: 100,
+                order: 'startTime',
+                ascending: true,
+                series_id: LOL_SERIES_ID,
+                tag_id: LOL_WORLDS_TAG_ID,
+                closed: false,
             },
             signal,
         });
+        events = resp.events ?? [];
     } catch {
         return [];
     }
 
-    const buckets: Array<[RawSportsEvent[], LolMatchBucket]> = [
-        [resp.live ?? [], 'live'],
-        [resp.today ?? [], 'today'],
-        [resp.tomorrow ?? [], 'tomorrow'],
-        [resp.afterTomorrow ?? [], 'later'],
-    ];
-
+    // Already startTime-ascending from the API; ActiveMarkets re-sorts live-first.
     const matches: LolMatch[] = [];
-    for (const [events, bucket] of buckets) {
-        for (const event of events) {
-            const match = normalizeMatch(event, bucket);
-            if (match) matches.push(match);
-        }
+    for (const event of events) {
+        const match = normalizeMatch(event);
+        if (match) matches.push(match);
     }
 
     return matches;
 }
-
-// ---------------------------------------------------------------------------
-// Dev-only fixture — NEXT_PUBLIC_MARKETS_MOCK=1 (default off; set in .env.local
-// when api-dev is unreachable, e.g. behind a Cloudflare challenge).
-// ---------------------------------------------------------------------------
-
-const MOCK_MATCHES: LolMatch[] = [
-    {
-        id: 'mock-1',
-        slug: 'lol-worlds-2026-semifinal-1-gen-g-vs-t1',
-        bucket: 'live',
-        startDate: new Date(Date.now() - 26 * 60 * 1000).toISOString(),
-        volume: 234_560_000,
-        home: { name: 'Gen.G Esports', code: 'GEN', initial: 'G', assetId: null, price: 0.9 },
-        away: { name: 'T1 Telecom', code: 'T1', initial: 'T', assetId: null, price: 0.12 },
-        period: 'Q4',
-        isLive: true,
-    },
-    {
-        id: 'mock-2',
-        slug: 'lol-worlds-2026-quarterfinal-blg-vs-hle',
-        bucket: 'today',
-        startDate: new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString(),
-        volume: 122_340_000,
-        home: { name: 'Bilibili Gaming', code: 'BLG', initial: 'B', assetId: null, price: 0.65 },
-        away: { name: 'Hanwha Life', code: 'HLE', initial: 'H', assetId: null, price: 0.35 },
-        period: null,
-        isLive: false,
-    },
-    {
-        id: 'mock-3',
-        slug: 'lol-worlds-2026-quarterfinal-wbg-vs-tes',
-        bucket: 'tomorrow',
-        startDate: new Date(Date.now() + 26 * 60 * 60 * 1000).toISOString(),
-        volume: 89_120_000,
-        home: { name: 'Weibo Gaming', code: 'WBG', initial: 'W', assetId: null, price: 0.42 },
-        away: { name: 'Top Esports', code: 'TES', initial: 'T', assetId: null, price: 0.58 },
-        period: null,
-        isLive: false,
-    },
-];
-
-export const MARKETS_MOCK_ENABLED = envs.external.NEXT_PUBLIC_MARKETS_MOCK === '1';

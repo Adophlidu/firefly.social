@@ -25,12 +25,12 @@ function formatVolume(volume: number): string {
     return `$${formatAmount(volume, 0)}`;
 }
 
-/** Price chip: live leader = purple, live underdog = teal, otherwise dark. */
-function priceChipClass(isLive: boolean, isLeader: boolean): string {
-    if (isLive && isLeader) return 'bg-[#9903e5] text-[#f3d7ff]';
-    if (isLive) return 'bg-[#006d74] text-[#5df2ff]';
-    return 'bg-[#090d1e] text-[#dee1fa]';
-}
+/**
+ * Option-chip fallbacks when gamma carries no team color — the same
+ * green/red side defaults the bet detail page shows (BetEventClient).
+ */
+const HOME_CHIP_FALLBACK = '#48AD3C';
+const AWAY_CHIP_FALLBACK = '#FF564D';
 
 function cents(price: number | null): string {
     if (price === null) return '--¢';
@@ -55,15 +55,14 @@ function teamCode(team: LolTeam): string {
 function TeamButton({
     team,
     short,
-    isLive,
-    isLeader,
+    color,
     onClick,
     label,
 }: {
     team: LolTeam;
     short: string;
-    isLive: boolean;
-    isLeader: boolean;
+    /** Team brand color — keeps the option chip in sync with the bet detail page. */
+    color: string;
     onClick: () => void;
     label: string;
 }) {
@@ -83,10 +82,8 @@ function TeamButton({
                 </span>
             </span>
             <span
-                className={`font-anton shrink-0 rounded-[2px] px-2 py-1 text-[20px] leading-[26px] tracking-[1.1px] sm:text-[22px] ${priceChipClass(
-                    isLive,
-                    isLeader,
-                )}`}
+                className="font-anton shrink-0 rounded-[2px] px-2 py-1 text-[20px] leading-[26px] tracking-[1.1px] text-white sm:text-[22px]"
+                style={{ backgroundColor: color }}
             >
                 {short} {cents(team.price)}
             </span>
@@ -139,9 +136,6 @@ const MatchCard = memo(function MatchCard({ match, prices, joined, isLoggedIn, o
                 hour12: false,
             })
           : '—';
-
-    // Design: the favorite shows the accent chip on live rows.
-    const leaderIsHome = (home.price ?? 0) >= (away.price ?? 0);
 
     const handleBet = async (outcome: number) => {
         await captureBetClick(match.slug, outcome, match.isLive);
@@ -200,16 +194,14 @@ const MatchCard = memo(function MatchCard({ match, prices, joined, isLoggedIn, o
                 <TeamButton
                     team={home}
                     short={teamCode(home)}
-                    isLive={match.isLive}
-                    isLeader={leaderIsHome}
+                    color={home.color ?? HOME_CHIP_FALLBACK}
                     onClick={() => void handleBet(0)}
                     label={`${t('betOn')} ${home.name}`}
                 />
                 <TeamButton
                     team={away}
                     short={teamCode(away)}
-                    isLive={match.isLive}
-                    isLeader={!leaderIsHome}
+                    color={away.color ?? AWAY_CHIP_FALLBACK}
                     onClick={() => void handleBet(1)}
                     label={`${t('betOn')} ${away.name}`}
                 />

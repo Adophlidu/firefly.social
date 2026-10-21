@@ -14,6 +14,7 @@ export interface GlobalDataContextType {
     /** Signup deposit bounds from `/v1/lol-worlds/deposit-rules`; null until loaded (constants apply). */
     minDepositUsd: number | null;
     maxDepositUsd: number | null;
+    stepDepositUsd: number | null;
     isActivityLoading: boolean;
     /**
      * True only once `/v1/activity/info` has actually returned a row — covers both
@@ -36,6 +37,7 @@ export const GlobalDataContext = createContext<GlobalDataContextType>({
     activityEndsAt: null,
     minDepositUsd: null,
     maxDepositUsd: null,
+    stepDepositUsd: null,
     isActivityLoading: false,
     activityInfoResolved: false,
     isAccountResolving: false,

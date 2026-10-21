@@ -105,7 +105,7 @@
             "comeback": {
                 "label": "逆袭",
                 "badge": "$1,000",
-                "title": "重生之我是赌王",
+                "title": "重生之王",
                 "subtitle": "限1人",
                 "bullet1": "领取积分补给后，再参与至少3个比赛日。",
                 "bullet2": "最终积分达到600分或以上。"
@@ -147,12 +147,11 @@
             "depositBadge": "Deposit",
             "balanceLabel": "Balance",
             "balanceUnavailable": "暂无法读取",
-            "insufficient": "请先向预测钱包充值至少 ${min} USDC —— 充值在报名前于钱包内完成。",
             "capitalLabel": "参赛初始本金",
             "minThreshold": "最低门槛: ${min}",
             "decrease": "减少保证金",
             "increase": "增加保证金",
-            "creditsLabel": "兑换比赛筹码: <value>{credits}</value> CONTEST POINTS",
+            "creditsLabel": "<value>{credits}</value> CONTEST POINTS",
             "presetCaption": "{ratio} = 1 POINT",
             "rulesTitle": "赛事本金与下单守则",
             "rule1": "参赛初始本金最低入金门槛为 $100，需以整百进行增减。报名后根据本金锁定积分比例，每人只有100积分。",

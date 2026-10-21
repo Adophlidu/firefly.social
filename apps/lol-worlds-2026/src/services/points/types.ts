@@ -18,7 +18,7 @@ export interface ContestProfile {
     depositAddress: string;
     /** Signup deposit in USD. */
     initialDeposit: number;
-    /** USD per point at signup — R = initialDeposit / 100. */
+    /** USD per point at signup — initialDeposit / minDepositUsd. */
     pointRatio: number;
     /** Total points right now (available + in-play). */
     currentPoints: number;
@@ -26,7 +26,7 @@ export interface ContestProfile {
     frozenPoints: number;
     /** currentPoints - frozenPoints, straight from the card. */
     availablePoints: number;
-    /** Points PnL: currentPoints - 100. */
+    /** Points PnL vs the signup baseline (minDepositUsd). */
     pnl: number;
     /** Contest-normalized USD PnL = points PnL × pointRatio — what the UI renders. */
     pnlUsd: number;
@@ -48,7 +48,7 @@ export interface LeaderboardEntry {
     depositAddress: string;
     currentPoints: number;
     winningPercent: number;
-    /** Points PnL: currentPoints - 100. */
+    /** Points PnL vs the signup baseline (minDepositUsd). */
     pnl: number;
     /** Contest-normalized USD PnL = points PnL × pointRatio — what the UI renders. */
     pnlUsd: number;
@@ -73,4 +73,6 @@ export interface LeaderboardPage {
 export interface DepositRules {
     minDepositUsd: number;
     maxDepositUsd: number;
+    /** Valid amounts step from the minimum in this many USD: min + n·step. */
+    stepUsd: number;
 }

@@ -10,6 +10,8 @@ export interface LolTeam {
     assetId: string | null;
     /** Moneyline price 0–1 (from gamma or the CLOB socket). */
     price: number | null;
+    /** Team brand color from the moneyline market's teams[] — same source as the bet detail page. */
+    color: string | null;
 }
 
 export type LolMatchBucket = 'live' | 'today' | 'tomorrow' | 'later';
