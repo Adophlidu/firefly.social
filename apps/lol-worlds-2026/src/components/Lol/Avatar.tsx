@@ -1,3 +1,5 @@
+import { cn } from '@dimensiondev/utils/cn';
+
 interface LolAvatarProps {
     url?: string | null;
     fallback: string;
@@ -39,7 +41,7 @@ export function LolAvatar({
                 alt={fallback}
                 width={size}
                 height={size}
-                className={`object-cover ${className}`}
+                className={cn('object-cover', className)}
                 style={{ width: size, height: size, borderRadius: radius }}
             />
         );
@@ -47,7 +49,7 @@ export function LolAvatar({
 
     return (
         <div
-            className={`font-anton flex items-center justify-center select-none ${className}`}
+            className={cn('font-anton flex items-center justify-center select-none', className)}
             style={{
                 width: size,
                 height: size,

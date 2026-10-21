@@ -1,12 +1,13 @@
 'use client';
 
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
+import { ACCOUNT_QUERY_KEY } from '#/hooks/useAccountQuerySync.js';
 import { useLoginState } from '#/hooks/useLogin.js';
 import { fetchContestMe, fetchLeaderboardSelf } from '#/services/points/index.js';
 
-export const CONTEST_PROFILE_QUERY_KEY = ['lol-worlds', 'contest-me'];
-export const LEADERBOARD_SELF_QUERY_KEY = ['lol-worlds', 'leaderboard-self'];
+export const CONTEST_PROFILE_QUERY_KEY = [...ACCOUNT_QUERY_KEY, 'contest-me'];
+export const LEADERBOARD_SELF_QUERY_KEY = [...ACCOUNT_QUERY_KEY, 'leaderboard-self'];
 
 /**
  * My contest entry: `/v1/lol-worlds/me` for status + stats, with rank + gap
@@ -49,14 +50,5 @@ export function useContestProfile() {
         profile: isLoggedIn ? merged : null,
         isLoading: isLoggedIn ? meQuery.isLoading : loginState.isLoading,
         refetch: meQuery.refetch,
-    };
-}
-
-/** Invalidates the profile after join / balance-affecting actions. */
-export function useInvalidateContestProfile() {
-    const queryClient = useQueryClient();
-    return () => {
-        void queryClient.invalidateQueries({ queryKey: CONTEST_PROFILE_QUERY_KEY });
-        void queryClient.invalidateQueries({ queryKey: LEADERBOARD_SELF_QUERY_KEY });
     };
 }

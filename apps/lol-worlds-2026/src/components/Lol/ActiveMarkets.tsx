@@ -262,7 +262,12 @@ export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMar
 
     const handleViewAll = async () => {
         await captureRedirectClick('view_all_markets');
-        await openLolCategory();
+
+        try {
+            await openLolCategory();
+        } catch {
+            toast.error(t('bridgeError'));
+        }
     };
 
     return (

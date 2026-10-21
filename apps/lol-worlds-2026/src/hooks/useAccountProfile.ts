@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import { ACCOUNT_QUERY_KEY } from '#/hooks/useAccountQuerySync.js';
 import { useLoginState } from '#/hooks/useLogin.js';
 import { fetchAccountConnectionProfile } from '#/services/account/index.js';
 
@@ -9,7 +10,7 @@ import { fetchAccountConnectionProfile } from '#/services/account/index.js';
 export function useAccountProfile() {
     const loginState = useLoginState();
     return useQuery({
-        queryKey: ['lol-worlds', 'account-profile'],
+        queryKey: [...ACCOUNT_QUERY_KEY, 'account-profile'],
         enabled: !!loginState.data,
         queryFn: ({ signal }) => fetchAccountConnectionProfile(signal),
         staleTime: 1000 * 60 * 5,

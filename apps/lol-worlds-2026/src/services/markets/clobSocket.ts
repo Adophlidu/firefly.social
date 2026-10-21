@@ -42,7 +42,9 @@ export class ClobMarketSocket {
         this.listeners.add(listener);
         if (this.ws?.readyState === WebSocket.OPEN) {
             this.sendSubscription();
-        } else if (!this.ws) {
+        } else if (this.isIdle()) {
+            // No socket yet, or the last one gave up after MAX_RETRY_ATTEMPTS.
+            this.reconnectAttempts = 0;
             this.connect();
         }
         return () => {
@@ -82,7 +84,7 @@ export class ClobMarketSocket {
             this.ws = new WebSocket(CLOB_WS_URL);
             this.ws.onopen = this.handleOpen.bind(this);
             this.ws.onmessage = this.handleMessage.bind(this);
-            this.ws.onerror = () => this.scheduleReconnect();
+            // No onerror retry: an error is always followed by this close event.
             this.ws.onclose = (event) => {
                 this.stopPing();
                 if (!event.wasClean && event.code !== 1000) this.scheduleReconnect();
@@ -90,6 +92,10 @@ export class ClobMarketSocket {
         } catch {
             this.scheduleReconnect();
         }
+    }
+
+    private isIdle(): boolean {
+        return this.reconnectTimer === null && (!this.ws || this.ws.readyState === WebSocket.CLOSED);
     }
 
     private handleOpen(): void {

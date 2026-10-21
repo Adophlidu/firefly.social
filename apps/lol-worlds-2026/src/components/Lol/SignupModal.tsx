@@ -37,7 +37,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
     const minDeposit = minDepositUsd ?? SIGNUP_MIN_DEPOSIT;
     // Valid amounts are min + n·step on the backend's grid.
     const stepUsd = stepDepositUsd ?? SIGNUP_DEPOSIT_STEP;
-    const [deposit, setDeposit] = useState<number>(minDeposit);
+    const [requestedDeposit, setRequestedDeposit] = useState<number>(minDeposit);
 
     const balanceQuery = useWalletCashBalance(open);
     const joinMutation = useJoinContest();
@@ -46,7 +46,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
     const [wasOpen, setWasOpen] = useState(false);
     if (open && !wasOpen) {
         setWasOpen(true);
-        setDeposit(minDeposit);
+        setRequestedDeposit(minDeposit);
     } else if (!open && wasOpen) {
         setWasOpen(false);
     }
@@ -65,8 +65,12 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
         return Math.max(minDeposit, Math.min(boundsCeiling, cashCeiling));
     }, [balanceReady, cash, minDeposit, stepUsd, maxDepositUsd]);
 
+    // The bounds can move after a pick (deposit rules or the balance load late), so the amount
+    // shown and sent is always clamped to the current ones.
+    const deposit = Math.min(maxDeposit, Math.max(minDeposit, requestedDeposit));
+
     const step = (delta: number) => {
-        setDeposit((prev) => Math.min(maxDeposit, Math.max(minDeposit, prev + delta)));
+        setRequestedDeposit(Math.min(maxDeposit, Math.max(minDeposit, deposit + delta)));
     };
 
     const handleConfirm = async () => {
@@ -228,8 +232,12 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                                     <button
                                         key={preset}
                                         type="button"
-                                        onClick={() => setDeposit(preset)}
-                                        disabled={preset > maxDeposit || (preset - minDeposit) % stepUsd !== 0}
+                                        onClick={() => setRequestedDeposit(preset)}
+                                        disabled={
+                                            preset < minDeposit ||
+                                            preset > maxDeposit ||
+                                            (preset - minDeposit) % stepUsd !== 0
+                                        }
                                         aria-pressed={selected}
                                         className={cn(
                                             'min-w-[130px] flex-1 rounded-[2px] border px-[5px] py-[9px] transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40',

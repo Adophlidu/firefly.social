@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo, useState } from 'react';
 import { toast } from 'sonner';
@@ -150,16 +151,22 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
 
     const handleClimb = async () => {
         await captureClimbClick('leaderboard');
-        await openLolCategory();
+
+        try {
+            await openLolCategory();
+        } catch {
+            toast.error(t('bridgeError'));
+        }
     };
 
     const theme = rowTheme(entry.rank, !!entry.isMe);
 
     return (
         <div
-            className={`flex w-full items-center ${
-                entry.isMe ? 'bg-[rgba(37,71,255,0.2)]' : 'odd:bg-[rgba(23,27,44,0.4)]'
-            }`}
+            className={cn(
+                'flex w-full items-center',
+                entry.isMe ? 'bg-[rgba(37,71,255,0.2)]' : 'odd:bg-[rgba(23,27,44,0.4)]',
+            )}
         >
             {/* Rank */}
             <div className="flex w-[88px] shrink-0 items-center gap-1 px-4 pt-[13.5px] pb-[16.5px] sm:w-[120px]">
@@ -243,11 +250,12 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
                 <button
                     type="button"
                     onClick={entry.isMe ? handleClimb : handleOpenProfile}
-                    className={`font-space-grotesk rounded-[2px] px-[8px] py-[4px] text-[10px] tracking-[1.4px] uppercase ${
+                    className={cn(
+                        'font-space-grotesk rounded-[2px] px-[8px] py-[4px] text-[10px] tracking-[1.4px] uppercase',
                         entry.isMe
                             ? 'bg-[#2547ff] font-bold text-[#d9dcff] transition-transform hover:scale-[1.03] active:scale-[0.97]'
-                            : 'bg-[#25293b] font-medium text-[#dee1fa] transition-colors hover:bg-[#303447]'
-                    }`}
+                            : 'bg-[#25293b] font-medium text-[#dee1fa] transition-colors hover:bg-[#303447]',
+                    )}
                 >
                     {entry.isMe ? t('keepClimbing') : t('viewPosition')}
                 </button>
@@ -303,9 +311,10 @@ export const Leaderboard = memo(function Leaderboard() {
                                 {Array.from({ length: 5 }, (_, i) => (
                                     <div
                                         key={i}
-                                        className={`h-[58px] animate-pulse ${
-                                            i % 2 === 0 ? 'bg-[rgba(23,27,44,0.4)]' : ''
-                                        }`}
+                                        className={cn(
+                                            'h-[58px] animate-pulse',
+                                            i % 2 === 0 ? 'bg-[rgba(23,27,44,0.4)]' : undefined,
+                                        )}
                                     />
                                 ))}
                             </div>

@@ -3,21 +3,27 @@ import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { fetchFireflyAccountId } from '#/services/account/index.js';
 
-const accountIdCache = new Map<string, string | undefined>();
+// Best-effort lookup, cached (failures included) until the signed-in account changes.
+let accountIdPromise: Promise<string | undefined> | null = null;
 
-/** Resolves + caches the firefly account id (best-effort, per token). */
+function resolveAccountId() {
+    accountIdPromise ??= fetchFireflyAccountId(AbortSignal.timeout(1500)).catch(() => undefined);
+    return accountIdPromise;
+}
+
+/**
+ * Drops the cached id after a login change. Signed in, the new id is fetched right away so a
+ * click event never waits on the network — a wait that would cost a later `window.open` its
+ * user activation.
+ */
+export function resetTelemetryAccountId(signedIn: boolean) {
+    accountIdPromise = null;
+    if (signedIn) void resolveAccountId();
+}
+
 async function withOptionalAccountId(firefly_account_id?: string): Promise<{ firefly_account_id?: string }> {
     if (firefly_account_id) return { firefly_account_id };
-    if (!accountIdCache.has('id')) {
-        try {
-            // Best-effort lookup: never let a slow/failing API block the UX path —
-            // the result is cached (including the failure) for later events.
-            accountIdCache.set('id', await fetchFireflyAccountId(AbortSignal.timeout(1500)));
-        } catch {
-            accountIdCache.set('id', undefined);
-        }
-    }
-    const resolved = accountIdCache.get('id');
+    const resolved = await resolveAccountId();
     return resolved ? { firefly_account_id: resolved } : {};
 }
 

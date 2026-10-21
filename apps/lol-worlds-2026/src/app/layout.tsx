@@ -2,6 +2,7 @@ import '#/app/globals.css';
 
 import { VERCEL_ENV } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/lol-worlds-2026';
+import { cn } from '@dimensiondev/utils/cn';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import type { Metadata } from 'next';
 // @ts-expect-error -- TS7's NodeNext resolution can't find next/headers's types without an exports map (see apps/hotpot/src/app/layout.tsx for the same issue with next/font/google).
@@ -77,7 +78,7 @@ export default async function RootLayout({
 
     return (
         <html lang={htmlLang}>
-            <body className={`${lolFontClassName} antialiased`}>
+            <body className={cn(lolFontClassName, 'antialiased')}>
                 {telemetryEnabled && gaId ? <GoogleAnalytics gaId={gaId} /> : null}
                 <LanguageSync />
                 {envs.external.NEXT_PUBLIC_VERCEL_ENV !== VERCEL_ENV.Production && <Eruda />}

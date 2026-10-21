@@ -12,9 +12,15 @@ export const FIREFLY_DEV_API_URL = 'https://api-dev.firefly.land';
  */
 const PROD_API_HOSTNAMES = new Set(['firefly.social', 'www.firefly.social', 'firefly-lol-worlds-2026.firefly.social']);
 
-/** QA override: `?api=prod` / `?api=dev` on the standalone domain. */
+/** Production hosts that share the firefly.social session (the standalone domain has none). */
+const PROD_SESSION_HOSTNAMES = new Set(['firefly.social', 'www.firefly.social']);
+
+/**
+ * QA override: `?api=prod` / `?api=dev` on the standalone domain. Ignored where the page reads
+ * the production session, or `?api=dev` would send that token to api-dev.
+ */
 function queryOverrideApiUrl(): string | null {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined' || PROD_SESSION_HOSTNAMES.has(window.location.hostname)) return null;
     const override = new URLSearchParams(window.location.search).get('api');
     if (override === 'prod') return FIREFLY_PROD_API_URL;
     if (override === 'dev') return FIREFLY_DEV_API_URL;

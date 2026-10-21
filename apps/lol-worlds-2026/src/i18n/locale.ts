@@ -30,7 +30,7 @@ export function isValidLocale(value: string | undefined): value is Locale {
     return !!value && locales.includes(value as Locale);
 }
 
-export function resolveActivityLocale(language: string | undefined): Locale {
+function resolveActivityLocale(language: string | undefined): Locale {
     return toActivityLocale(resolveLanguageLocale(language));
 }
 

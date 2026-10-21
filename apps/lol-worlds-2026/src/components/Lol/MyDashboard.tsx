@@ -51,7 +51,6 @@ export const MyDashboard = memo(function MyDashboard() {
     const { polymarketAddress } = useGlobalData();
 
     const isLoggedIn = !!loginState.data;
-    const isResolving = isLoading || (isLoggedIn && profile === undefined && isLoading);
 
     const handleMyPositions = async () => {
         await captureRedirectClick('my_positions');
@@ -65,7 +64,12 @@ export const MyDashboard = memo(function MyDashboard() {
 
     const handleClimb = async () => {
         await captureClimbClick('dashboard');
-        await openLolCategory();
+
+        try {
+            await openLolCategory();
+        } catch {
+            toast.error(t('bridgeError'));
+        }
     };
 
     const header = (
@@ -97,7 +101,7 @@ export const MyDashboard = memo(function MyDashboard() {
     if (!isLoggedIn) return null;
 
     // Joined-but-resolving (or logged-in skeleton) state.
-    if (isResolving) {
+    if (isLoading) {
         return (
             <section className="flex w-full flex-col gap-4">
                 {header}

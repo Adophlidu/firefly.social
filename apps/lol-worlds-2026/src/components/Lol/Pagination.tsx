@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@dimensiondev/utils/cn';
 import { useState } from 'react';
 
 import { getPaginationPages } from '#/helpers/getPaginationPages.js';
@@ -81,11 +82,12 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
                         type="button"
                         onClick={() => onChange(p)}
                         aria-current={p === page ? 'page' : undefined}
-                        className={`flex h-6 min-w-[24px] cursor-pointer items-center justify-center rounded px-1 text-[13px] font-medium transition-colors ${
+                        className={cn(
+                            'flex h-6 min-w-[24px] cursor-pointer items-center justify-center rounded px-1 text-[13px] font-medium transition-colors',
                             p === page
                                 ? 'bg-[#2547ff] text-[#d9dcff]'
-                                : 'text-[#8b8fa8] hover:bg-white/10 hover:text-[#dee1fa]'
-                        }`}
+                                : 'text-[#8b8fa8] hover:bg-white/10 hover:text-[#dee1fa]',
+                        )}
                     >
                         {p}
                     </button>
