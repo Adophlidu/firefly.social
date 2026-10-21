@@ -179,7 +179,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         textareaRef.current?.focus();
 
         const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin) return;
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
             if (!isHostFocusComposerMessage(event.data)) return;
             textareaRef.current?.focus();
         };
@@ -201,7 +201,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     useEffect(() => {
         const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin) return;
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
             if (!isHostSessionArchivedMessage(event.data)) return;
             if (event.data.sessionId !== effectiveSessionId) return;
             setIsArchived(true);

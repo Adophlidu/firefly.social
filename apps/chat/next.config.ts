@@ -33,6 +33,22 @@ const config: NextConfig = {
     basePath: '/chat-iframe',
     reactStrictMode: true,
     productionBrowserSourceMaps: false,
+    // Only same-origin hosts (apps/web /chat, apps/wallet) may frame the chat. Production only:
+    // local dev embeds it cross-port, which 'self' would block.
+    async headers() {
+        if (process.env.NODE_ENV !== 'production') return [];
+        const headers = [
+            { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+            { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+            { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ];
+        // Pages only: API routes set their own CSP (sandbox-preview downloads). The bare basePath
+        // root needs its own entry; `/:path(...)` requires the slash after it.
+        return [
+            { source: '/', headers },
+            { source: '/:path((?!api/).*)', headers },
+        ];
+    },
     // Type-checking is `pnpm typecheck` (tsgo) at the repo root, not this build — same
     // as apps/web (see its next.config.ts typescript.ignoreBuildErrors).
     typescript: {
