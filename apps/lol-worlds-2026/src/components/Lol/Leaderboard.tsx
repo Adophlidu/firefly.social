@@ -14,7 +14,6 @@ import { shortenAddress } from '#/helpers/shortenAddress.js';
 import { trendlinePath } from '#/helpers/trendline.js';
 import { useLeaderboardPage } from '#/hooks/useLeaderboard.js';
 import { useLeaderboardProfiles } from '#/hooks/useLeaderboardProfiles.js';
-import { useLogin, useLoginState } from '#/hooks/useLogin.js';
 import { captureClimbClick, captureProfileClick } from '#/providers/telemetry/captureLolEvent.js';
 import type { LeaderboardEntry } from '#/services/points/types.js';
 
@@ -259,11 +258,7 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
 
 export const Leaderboard = memo(function Leaderboard() {
     const t = useTranslations('lol.leaderboard');
-    const tCta = useTranslations('lol.cta');
     const [page, setPage] = useState(1);
-    const loginState = useLoginState();
-    const [, triggerLogin] = useLogin();
-    const isLoggedIn = !!loginState.data;
     const { items: pageItems, totalCount, totalPages, isLoading } = useLeaderboardPage(page);
     const items = useLeaderboardProfiles(pageItems);
 
@@ -279,81 +274,60 @@ export const Leaderboard = memo(function Leaderboard() {
                 }
             />
 
-            {/* The live leaderboard requires a Firefly session (JWT-gated API). */}
-            {!isLoggedIn ? (
-                <button
-                    type="button"
-                    onClick={() => void triggerLogin()}
-                    className="flex flex-col items-start gap-2 rounded-[8px] bg-[#1b1f30] p-6 text-left transition-colors hover:bg-[#20243a]"
-                >
-                    <span className="font-space-grotesk text-[13px] font-bold tracking-[1.4px] text-[#c4c5da] uppercase">
-                        {t('loginTitle')}
-                    </span>
-                    <span className="text-[15px] leading-6 text-[#dee1fa]">{t('loginCopy')}</span>
-                    <span className="mt-1 rounded-[2px] bg-[#2547ff] px-4 py-[6px] text-[12px] font-medium tracking-[0.65px] text-[#d9dcff] uppercase">
-                        {tCta('login')}
-                    </span>
-                </button>
-            ) : null}
-
-            {isLoggedIn ? (
-                <div className="w-full overflow-hidden rounded-[8px] bg-[#1b1f30] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)]">
-                    <div className="lol-scroll-x overflow-x-auto">
-                        <div className="min-w-[760px]">
-                            {/* Header row */}
-                            <div className="flex items-center bg-[#171b2c]">
-                                <span className="font-space-grotesk w-[120px] px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
-                                    {t('colRank')}
-                                </span>
-                                <span className="font-space-grotesk w-[320px] px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
-                                    {t('colParticipant')}
-                                </span>
-                                <span className="font-space-grotesk w-[212px] px-8 py-2 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
-                                    {t('colPoints')}
-                                </span>
-                                <span className="font-space-grotesk w-[241px] px-8 py-2 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
-                                    {t('colPnl')}
-                                </span>
-                                <span className="font-space-grotesk w-[156px] py-2 text-center text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
-                                    {t('colTrend')}
-                                </span>
-                                <span className="w-[134px]" />
-                            </div>
-
-                            {/* Body */}
-                            {isLoading && !items ? (
-                                <div className="flex flex-col">
-                                    {Array.from({ length: 5 }, (_, i) => (
-                                        <div
-                                            key={i}
-                                            className={`h-[58px] animate-pulse ${
-                                                i % 2 === 0 ? 'bg-[rgba(23,27,44,0.4)]' : ''
-                                            }`}
-                                        />
-                                    ))}
-                                </div>
-                            ) : items?.length ? (
-                                <div className="flex flex-col">
-                                    {items.map((entry) => (
-                                        <LeaderboardRow key={`${entry.rank}-${entry.depositAddress}`} entry={entry} />
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className="px-6 py-12 text-center text-[13px] text-[#8b8fa8]">{t('empty')}</div>
-                            )}
+            <div className="w-full overflow-hidden rounded-[8px] bg-[#1b1f30] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)]">
+                <div className="lol-scroll-x overflow-x-auto">
+                    <div className="min-w-[760px]">
+                        {/* Header row */}
+                        <div className="flex items-center bg-[#171b2c]">
+                            <span className="font-space-grotesk w-[120px] px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                                {t('colRank')}
+                            </span>
+                            <span className="font-space-grotesk w-[320px] px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                                {t('colParticipant')}
+                            </span>
+                            <span className="font-space-grotesk w-[212px] px-8 py-2 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                                {t('colPoints')}
+                            </span>
+                            <span className="font-space-grotesk w-[241px] px-8 py-2 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                                {t('colPnl')}
+                            </span>
+                            <span className="font-space-grotesk w-[156px] py-2 text-center text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                                {t('colTrend')}
+                            </span>
+                            <span className="w-[134px]" />
                         </div>
+
+                        {/* Body */}
+                        {isLoading && !items ? (
+                            <div className="flex flex-col">
+                                {Array.from({ length: 5 }, (_, i) => (
+                                    <div
+                                        key={i}
+                                        className={`h-[58px] animate-pulse ${
+                                            i % 2 === 0 ? 'bg-[rgba(23,27,44,0.4)]' : ''
+                                        }`}
+                                    />
+                                ))}
+                            </div>
+                        ) : items?.length ? (
+                            <div className="flex flex-col">
+                                {items.map((entry) => (
+                                    <LeaderboardRow key={`${entry.rank}-${entry.depositAddress}`} entry={entry} />
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="px-6 py-12 text-center text-[13px] text-[#8b8fa8]">{t('empty')}</div>
+                        )}
                     </div>
                 </div>
-            ) : null}
+            </div>
 
-            {isLoggedIn ? (
-                <div className="flex items-center justify-between">
-                    <span className="text-[12px] text-[#8b8fa8]">
-                        {t('totalPlayers', { count: formatAmount(totalCount, 0) })}
-                    </span>
-                    <Pagination page={page} totalPages={totalPages} onChange={setPage} />
-                </div>
-            ) : null}
+            <div className="flex items-center justify-between">
+                <span className="text-[12px] text-[#8b8fa8]">
+                    {t('totalPlayers', { count: formatAmount(totalCount, 0) })}
+                </span>
+                <Pagination page={page} totalPages={totalPages} onChange={setPage} />
+            </div>
         </section>
     );
 });

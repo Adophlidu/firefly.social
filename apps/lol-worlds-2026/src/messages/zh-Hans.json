@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "个人战绩看板",
             "myPositions": "我的持仓",
-            "signupTitle": "还未报名参赛",
-            "signupCopy": "用一笔初始保证金锁定积分比例 —— 每人从 100 积分起步，预测 Worlds 赛事让积分增长。",
             "profileLabel": "我的资料",
             "statusActive": "参赛中",
             "statusEliminated": "已淘汰",
@@ -43,58 +41,74 @@
             "climb": "冲榜",
             "eliminatedNote": "积分归零，已被淘汰",
             "bridgeError": "请在 Firefly App 或 Firefly 网页端打开本页面。",
-            "withdraw": "提现",
             "statusPending": "待定",
             "statusClosed": "已关闭"
         },
         "prize": {
-            "title": "奖励",
-            "poolLabel": "总保底奖池",
-            "poolUnit": "USDC",
-            "poolAmount": "$20,000+",
-            "first": {
-                "tier": "🥇 第一名",
-                "badge": "35% 总池占比",
-                "title": "冠军至尊奖",
-                "guaranteePrefix": "保底 ",
-                "guaranteeSuffix": " USDC 现金额",
-                "bullet1": "S16 先知 NFT 档案框",
-                "bullet2": "链上永久“先知”纪念 SBT 勋章",
-                "bullet3": "官方限量 WORLDS 2026 周边典藏礼盒",
-                "footer": "Supreme Glory"
+            "title": "PRIZE",
+            "poolLabel": "TOTAL GUARANTEED POOL:",
+            "poolAmount": "$7,000+",
+            "grandPrize": {
+                "label": "大奖",
+                "badge": "限1人",
+                "title": "十倍传奇",
+                "subtitle": "iPhone Duo ×1",
+                "bullet1": "达到1,000积分即可获得评选资格。",
+                "bullet2": "达标者中，最终积分最高者获奖。",
+                "bullet3": "不可与排行榜奖励叠加。"
             },
-            "second": {
-                "tier": "🥈 第二名",
-                "badge": "20% 总池占比",
-                "title": "亚军荣誉奖",
-                "guaranteePrefix": "保底 ",
-                "guaranteeSuffix": " USDC 现金额",
-                "bullet1": "链上永久“峡谷智者”纪念 SBT 勋章",
-                "bullet2": "官方限量 WORLDS 2026 周边典藏礼盒",
-                "bullet3": "预测平台永久手续费 50% 减免权益",
-                "footer": "Elite Tactician"
+            "leaderboard": {
+                "label": "排行榜",
+                "badge": "$600",
+                "title": "前三名",
+                "subtitle": "$300 / $200 / $100",
+                "bullet1": "第一名 $300，第二名 $200，第三名 $100。",
+                "bullet2": "按最终积分排名。",
+                "bullet3": "同分者平分对应名次的奖金。"
             },
-            "third": {
-                "tier": "🥉 第三名",
-                "badge": "10% 总池占比",
-                "title": "季军战术奖",
-                "guaranteePrefix": "保底 ",
-                "guaranteeSuffix": " USDC 现金额",
-                "bullet1": "“战术先驱”专属链上成就 SBT",
-                "bullet2": "英雄联盟 S16 专属皮肤豪华大礼包",
-                "bullet3": "赛事数据高级分析终端季度访问权",
-                "footer": "Vanguard Caller"
+            "lifeline": {
+                "label": "重生卡",
+                "badge": "500 pts",
+                "title": "积分补给",
+                "subtitle": "10个名额",
+                "bullet1": "获得50积分，继续参赛。",
+                "bullet2": "需要结算后积分低于10分，交易量更高者优先。",
+                "bullet3": "每人仅一次机会。"
             },
-            "fourth": {
-                "tier": "🎖️ 第四至第十名",
-                "badge": "特别赏金池",
-                "title": "殿堂战队与特别奖",
-                "guaranteePrefix": "各保底 ",
-                "guaranteeSuffix": " USDC 现金额",
-                "bullet1": "全场战神奖：总交易量冠军独享 $500 赏金",
-                "bullet2": "百发百中奖：最高胜率（≥15 笔预测）独享 $300",
-                "bullet3": "邀请赏金：邀请新用户参赛同享奖励",
-                "footer": "Hall of Fame"
+            "winStreak": {
+                "label": "连胜",
+                "badge": "$1,000",
+                "title": "完美十连",
+                "subtitle": "限1人",
+                "bullet1": "连续押中10场胜负盘，横跨至少5个比赛日。",
+                "bullet2": "入场价低于 $0.40／份，每笔订单至少占用10积分。",
+                "bullet3": "持有至结算，不得对冲或提前卖出。"
+            },
+            "dailyDraw": {
+                "label": "每日福利",
+                "badge": "$900",
+                "title": "比赛日空投",
+                "subtitle": "每人每次 $10",
+                "bullet1": "15个比赛日，每天抽取6人，共90个中奖名额。",
+                "bullet2": "当天完成有效交易，或在TG群发布符合要求的分析／复盘。",
+                "bullet3": "每个比赛日都有机会中奖。"
+            },
+            "cantStopWinning": {
+                "label": "赢上加赢",
+                "badge": "$1,000",
+                "title": "赢麻了",
+                "subtitle": "每人 $100",
+                "bullet1": "参与全部15个比赛日。",
+                "bullet2": "每个比赛日平均净增至少15积分，且未被淘汰。",
+                "bullet3": "最多10人获奖，最终积分更高者优先。"
+            },
+            "comeback": {
+                "label": "逆袭",
+                "badge": "$1,000",
+                "title": "重生之我是赌王",
+                "subtitle": "限1人",
+                "bullet1": "领取积分补给后，再参与至少3个比赛日。",
+                "bullet2": "最终积分达到600分或以上。"
             }
         },
         "markets": {
@@ -124,15 +138,7 @@
             "openProfile": "查看参赛者主页",
             "totalPlayers": "共 {count} 人参赛",
             "empty": "暂无上榜参赛者。",
-            "bridgeError": "请在 Firefly App 或 Firefly 网页端打开本页面。",
-            "loginTitle": "实时排行榜",
-            "loginCopy": "登录 Firefly 账号，查看实时排名和你自己的名次。"
-        },
-        "rankBar": {
-            "youTag": "我",
-            "pointsLabel": "{points} 分",
-            "keepClimbing": "继续冲榜",
-            "eliminated": "已淘汰"
+            "bridgeError": "请在 Firefly App 或 Firefly 网页端打开本页面。"
         },
         "signup": {
             "title": "参赛报名",

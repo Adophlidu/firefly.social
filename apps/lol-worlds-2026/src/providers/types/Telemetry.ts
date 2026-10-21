@@ -56,7 +56,7 @@ export interface Events {
     [EventId.EVENT_CLIMB_CLICK]: {
         parameters: {
             activity: string;
-            source: 'dashboard' | 'floating_bar' | 'leaderboard';
+            source: 'dashboard' | 'leaderboard';
             firefly_account_id?: string;
         };
     };

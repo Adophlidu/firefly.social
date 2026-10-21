@@ -8,7 +8,6 @@ import { toast } from 'sonner';
 import { LolAvatar } from '#/components/Lol/Avatar.js';
 import { SectionHeader } from '#/components/Lol/SectionHeader.js';
 import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
-import { openBetWithdraw } from '#/helpers/openBetWithdraw.js';
 import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openPredictionAccount } from '#/helpers/openPredictionAccount.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
@@ -44,13 +43,8 @@ function DashboardSkeleton() {
     );
 }
 
-interface MyDashboardProps {
-    onSignup: () => void;
-}
-
-export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardProps) {
+export const MyDashboard = memo(function MyDashboard() {
     const t = useTranslations('lol.dashboard');
-    const tCta = useTranslations('lol.cta');
     const loginState = useLoginState();
     const { profile, isLoading } = useContestProfile();
     const accountProfile = useAccountProfile();
@@ -69,67 +63,31 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
         }
     };
 
-    const handleWithdraw = async () => {
-        await captureRedirectClick('withdraw');
-
-        try {
-            await openBetWithdraw();
-        } catch {
-            toast.error(t('bridgeError'));
-        }
-    };
-
     const handleClimb = async () => {
         await captureClimbClick('dashboard');
         await openLolCategory();
     };
-
-    // Contest funds live in the user's own Polymarket account — withdrawing is
-    // the regular wallet flow, available to every joined entry.
-    const canWithdraw = isLoggedIn && !!profile?.joined;
 
     const header = (
         <SectionHeader
             title={t('title')}
             right={
                 isLoggedIn && profile?.joined ? (
-                    <div className="flex items-center gap-2">
-                        {canWithdraw ? (
-                            <button
-                                type="button"
-                                onClick={handleWithdraw}
-                                className="flex items-center gap-[6px] rounded-[2px] bg-[#25293b] px-4 py-[6px] transition-transform hover:scale-[1.02] active:scale-[0.98]"
-                            >
-                                <svg width="12" height="13" viewBox="0 0 12 13" fill="none" aria-hidden>
-                                    <path
-                                        d="M6 1.5v7M6 1.5L3 4.5M6 1.5l3 3M1.5 8.5v2a1 1 0 001 1h7a1 1 0 001-1v-2"
-                                        stroke="#dee1fa"
-                                        strokeWidth="1.2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                                <span className="text-[12px] font-medium tracking-[0.65px] text-[#dee1fa] uppercase sm:text-[13px]">
-                                    {t('withdraw')}
-                                </span>
-                            </button>
-                        ) : null}
-                        <button
-                            type="button"
-                            onClick={handleMyPositions}
-                            className="flex items-center gap-[6px] rounded-[2px] bg-[#2547ff] px-4 py-[6px] transition-transform hover:scale-[1.02] active:scale-[0.98]"
-                        >
-                            <svg width="12" height="13" viewBox="0 0 12 13" fill="none" aria-hidden>
-                                <rect x="0.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
-                                <rect x="7.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
-                                <rect x="0.5" y="7.5" width="4" height="4" stroke="#dee1fa" />
-                                <rect x="7.5" y="7.5" width="4" height="4" fill="#00dbe9" stroke="#00dbe9" />
-                            </svg>
-                            <span className="text-[12px] font-medium tracking-[0.65px] text-[#dee1fa] uppercase sm:text-[13px]">
-                                {t('myPositions')}
-                            </span>
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={handleMyPositions}
+                        className="flex items-center gap-[6px] rounded-[2px] bg-[#2547ff] px-4 py-[6px] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                    >
+                        <svg width="12" height="13" viewBox="0 0 12 13" fill="none" aria-hidden>
+                            <rect x="0.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
+                            <rect x="7.5" y="0.5" width="4" height="4" stroke="#dee1fa" />
+                            <rect x="0.5" y="7.5" width="4" height="4" stroke="#dee1fa" />
+                            <rect x="7.5" y="7.5" width="4" height="4" fill="#00dbe9" stroke="#00dbe9" />
+                        </svg>
+                        <span className="text-[12px] font-medium tracking-[0.65px] text-[#dee1fa] uppercase sm:text-[13px]">
+                            {t('myPositions')}
+                        </span>
+                    </button>
                 ) : null
             }
         />
@@ -148,27 +106,9 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
         );
     }
 
-    // Resolved, not joined — one wide signup CTA card.
-    if (!profile?.joined) {
-        return (
-            <section className="flex w-full flex-col gap-4">
-                {header}
-                <button
-                    type="button"
-                    onClick={onSignup}
-                    className="flex flex-col items-start gap-2 rounded-[4px] bg-[#1b1f30] p-6 text-left transition-colors hover:bg-[#20243a]"
-                >
-                    <span className="font-space-grotesk text-[13px] font-bold tracking-[1.4px] text-[#c4c5da] uppercase">
-                        {t('signupTitle')}
-                    </span>
-                    <span className="text-[15px] leading-6 text-[#dee1fa]">{t('signupCopy')}</span>
-                    <span className="mt-1 rounded-[2px] bg-[#2547ff] px-4 py-[6px] text-[12px] font-medium tracking-[0.65px] text-[#d9dcff] uppercase">
-                        {tCta('join')}
-                    </span>
-                </button>
-            </section>
-        );
-    }
+    // Resolved, not joined — no personal section (signup stays reachable via
+    // the hero and markets CTAs).
+    if (!profile?.joined) return null;
 
     // Joined — the 4-card KPI bento.
     const eliminated = profile.status === 'eliminated';
@@ -275,7 +215,6 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
                             <span className="font-anton text-[32px] leading-9 tracking-[-0.8px] text-[#dee1fa]">
                                 {formatSignedUsd(profile.pnlUsd, 2)}
                             </span>
-                            <span className="pb-[3px] text-[14px] leading-[22px] text-[#00dbe9]">USDC</span>
                         </p>
                     </div>
                     <div className="w-full">

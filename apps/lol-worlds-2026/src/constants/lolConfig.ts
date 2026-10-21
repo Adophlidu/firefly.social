@@ -9,7 +9,7 @@ import { envs } from '@dimensiondev/envs/lol-worlds-2026';
  */
 
 /** Activity `name` slug — resolves the campaign row in `/v1/activity/info`. */
-export const LOL_ACTIVITY_NAME = 'lol_worlds';
+export const LOL_ACTIVITY_NAME = 'lol-worlds';
 
 /** Countdown target while the event has not started yet (counts down to start). */
 export const LOL_EVENT_STARTS_AT = '2026-10-20T10:00:00.000Z';

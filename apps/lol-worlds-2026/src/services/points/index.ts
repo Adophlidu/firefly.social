@@ -1,7 +1,8 @@
 /**
  * LoL Worlds 2026 points-contest client (FW-8288 backend).
  *
- * Endpoints under `/v1/lol-worlds/*` (JWT-authed except `deposit-rules`); every
+ * Endpoints under `/v1/lol-worlds/*` (public except `register`/`me`/`ledger`; the
+ * leaderboard list is anonymous-readable, its `self` needs the JWT); every
  * decimal field arrives as an 8-dp string and is mapped to a number here. The
  * DTO mappers below are the single place to adjust if the wire format changes.
  * There is no separate activity wallet: the entry scores on the user's own
@@ -181,8 +182,10 @@ export async function fetchLeaderboardPage(
         return mockLeaderboardPage(safePage);
     }
 
+    // auth: false — the list is public; fetchLeaderboardSelf keeps the JWT for `self`.
     const dto = await requestFireflyApi<LolWorldsLeaderboardDto>('/v1/lol-worlds/leaderboard', {
         query: { page: safePage, size: pageSize },
+        auth: false,
         signal,
     });
 

@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "내 대시보드",
             "myPositions": "내 포지션",
-            "signupTitle": "아직 참가하지 않았습니다",
-            "signupCopy": "초기 입금으로 포인트 비율을 고정하세요 — 모두 100pt로 시작해 Worlds 예측으로 포인트를 키웁니다.",
             "profileLabel": "내 프로필",
             "statusActive": "참가 중",
             "statusEliminated": "탈락",
@@ -43,58 +41,74 @@
             "climb": "도전",
             "eliminatedNote": "포인트가 0이 되어 탈락했습니다",
             "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요.",
-            "withdraw": "출금",
             "statusPending": "보류",
             "statusClosed": "종료됨"
         },
         "prize": {
             "title": "상금",
-            "poolLabel": "총 보장 풀",
-            "poolUnit": "USDC",
-            "poolAmount": "$20,000+",
-            "first": {
-                "tier": "🥇 1위",
-                "badge": "풀의 35%",
-                "title": "챔피언 최고상",
-                "guaranteePrefix": "최소 ",
-                "guaranteeSuffix": " USDC 현금",
-                "bullet1": "S16 예언자 NFT 프로필 프레임",
-                "bullet2": "온체인 영구 '예언자' 기념 SBT 메달",
-                "bullet3": "공식 한정 Worlds 2026 컬렉터스 박스",
-                "footer": "Supreme Glory"
+            "poolLabel": "총 보장 풀:",
+            "poolAmount": "$7,000+",
+            "grandPrize": {
+                "label": "그랜드 프라이즈",
+                "badge": "1명 한정",
+                "title": "10배 레전드",
+                "subtitle": "iPhone Duo ×1",
+                "bullet1": "1,000포인트를 달성하면 심사 자격 획득",
+                "bullet2": "자격자 중 최종 포인트가 가장 높은 참가자가 수상",
+                "bullet3": "리더보드 보상과 중복 수령 불가."
             },
-            "second": {
-                "tier": "🥈 2위",
-                "badge": "풀의 20%",
-                "title": "준우승 명예상",
-                "guaranteePrefix": "최소 ",
-                "guaranteeSuffix": " USDC 현금",
-                "bullet1": "온체인 영구 '협곡의 현자' 기념 SBT 메달",
-                "bullet2": "공식 한정 Worlds 2026 컬렉터스 박스",
-                "bullet3": "예측 플랫폼 영구 수수료 50% 할인",
-                "footer": "Elite Tactician"
+            "leaderboard": {
+                "label": "리더보드",
+                "badge": "$600",
+                "title": "상위 3명",
+                "subtitle": "$300 / $200 / $100",
+                "bullet1": "1위: $300 · 2위: $200 · 3위: $100",
+                "bullet2": "최종 포인트 순으로 결정",
+                "bullet3": "동점자는 해당 순위의 상금을 나눠 가짐"
             },
-            "third": {
-                "tier": "🥉 3위",
-                "badge": "풀의 10%",
-                "title": "3위 전술상",
-                "guaranteePrefix": "최소 ",
-                "guaranteeSuffix": " USDC 현금",
-                "bullet1": "'전술 개척자' 온체인 업적 SBT",
-                "bullet2": "LoL S16 한정 스킨 디럭스 패키지",
-                "bullet3": "경기 데이터 고급 분석 터미널 3개월 이용권",
-                "footer": "Vanguard Caller"
+            "lifeline": {
+                "label": "리라이프 카드",
+                "badge": "500 pts",
+                "title": "포인트 보충",
+                "subtitle": "10명",
+                "bullet1": "50포인트를 받아 계속 참가",
+                "bullet2": "정산 후 포인트가 10 미만인 경우, 거래량이 많은 참가자 우선",
+                "bullet3": "참가자당 1회만 가능"
             },
-            "fourth": {
-                "tier": "🎖️ 4위~10위",
-                "badge": "특별 현상금 풀",
-                "title": "명예의 전당 & 특별상",
-                "guaranteePrefix": "각 ",
-                "guaranteeSuffix": " USDC 현금 보장",
-                "bullet1": "거래량 킹: 총 거래량 1위에게 $500",
-                "bullet2": "백발백중상: 최고 승률(15예측 이상)에게 $300",
-                "bullet3": "추천 현상금: 신규 예측자 초청 시 보상 공유",
-                "footer": "Hall of Fame"
+            "winStreak": {
+                "label": "연승",
+                "badge": "$1,000",
+                "title": "퍼펙트 10연승",
+                "subtitle": "1명 한정",
+                "bullet1": "5개 이상의 경기일에 걸쳐 승패 예측 10연속 적중",
+                "bullet2": "진입 가격은 $0.4/주 미만, 주문당 최소 10포인트 사용",
+                "bullet3": "정산까지 보유, 헤지 및 조기 매도 불가"
+            },
+            "dailyDraw": {
+                "label": "데일리 추첨",
+                "badge": "$900",
+                "title": "경기일 드롭",
+                "subtitle": "당첨자당 $10",
+                "bullet1": "15개 경기일, 매일 6명, 총 90명 당첨.",
+                "bullet2": "당일 유효한 거래를 하거나 TG에 조건에 맞는 분석/리뷰 게시",
+                "bullet3": "모든 경기일마다 당첨 기회"
+            },
+            "cantStopWinning": {
+                "label": "계속 승리",
+                "badge": "$1,000",
+                "title": "너무 쉽네",
+                "subtitle": "당첨자당 $100",
+                "bullet1": "15개 경기일 모두 참가",
+                "bullet2": "경기일당 평균 순증 15포인트 이상, 탈락 없음",
+                "bullet3": "최대 10명 당첨, 각 $100, 최종 포인트 순"
+            },
+            "comeback": {
+                "label": "역습",
+                "badge": "$1,000",
+                "title": "역습의 왕",
+                "subtitle": "1명 한정",
+                "bullet1": "포인트 보충을 받은 후 이후 3개 이상의 경기일 참가",
+                "bullet2": "최종 포인트 600점 이상 달성"
             }
         },
         "markets": {
@@ -124,15 +138,7 @@
             "openProfile": "참가자 프로필 열기",
             "totalPlayers": "{count}명 참가",
             "empty": "아직 랭킹된 참가자가 없습니다.",
-            "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요.",
-            "loginTitle": "실시간 리더보드",
-            "loginCopy": "Firefly 계정에 로그인하면 실시간 순위와 내 순위를 확인할 수 있습니다."
-        },
-        "rankBar": {
-            "youTag": "나",
-            "pointsLabel": "{points}pt",
-            "keepClimbing": "계속 도전",
-            "eliminated": "탈락"
+            "bridgeError": "Firefly 앱 또는 Firefly 웹에서 이 페이지를 열어주세요."
         },
         "signup": {
             "title": "참가 신청",

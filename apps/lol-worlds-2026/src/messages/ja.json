@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "マイダッシュボード",
             "myPositions": "ポジション",
-            "signupTitle": "まだエントリーしていません",
-            "signupCopy": "初回デポジットでポイントレシオを確定 — 全員100ptからスタートし、Worlds の予想でポイントを育てましょう。",
             "profileLabel": "プロフィール",
             "statusActive": "参加中",
             "statusEliminated": "敗退",
@@ -43,58 +41,74 @@
             "climb": "上を目指す",
             "eliminatedNote": "ポイントがゼロになり敗退しました",
             "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。",
-            "withdraw": "出金",
             "statusPending": "保留",
             "statusClosed": "終了"
         },
         "prize": {
             "title": "賞金",
-            "poolLabel": "総保証プール",
-            "poolUnit": "USDC",
-            "poolAmount": "$20,000+",
-            "first": {
-                "tier": "🥇 1位",
-                "badge": "プールの35%",
-                "title": "チャンピオン賞",
-                "guaranteePrefix": "最低 ",
-                "guaranteeSuffix": " USDC 現金",
-                "bullet1": "S16 予言者 NFT プロフィールフレーム",
-                "bullet2": "永久保持型「予言者」記念 SBT メダル",
-                "bullet3": "公式限定 Worlds 2026 コレクターズボックス",
-                "footer": "Supreme Glory"
+            "poolLabel": "総保証プール:",
+            "poolAmount": "$7,000+",
+            "grandPrize": {
+                "label": "グランド賞",
+                "badge": "限定1名",
+                "title": "10倍レジェンド",
+                "subtitle": "iPhone Duo ×1",
+                "bullet1": "1,000ポイント到達で選考資格を獲得",
+                "bullet2": "資格者の中で最終ポイントが最も高いプレイヤーが勝者",
+                "bullet3": "ランキング報酬との併用は不可。"
             },
-            "second": {
-                "tier": "🥈 2位",
-                "badge": "プールの20%",
-                "title": "準優勝賞",
-                "guaranteePrefix": "最低 ",
-                "guaranteeSuffix": " USDC 現金",
-                "bullet1": "永久保持型「峡谷の賢者」記念 SBT メダル",
-                "bullet2": "公式限定 Worlds 2026 コレクターズボックス",
-                "bullet3": "予想プラットフォームの手数料永久50%オフ",
-                "footer": "Elite Tactician"
+            "leaderboard": {
+                "label": "ランキング",
+                "badge": "$600",
+                "title": "トップ3",
+                "subtitle": "$300 / $200 / $100",
+                "bullet1": "1位：$300・2位：$200・3位：$100",
+                "bullet2": "最終ポイント順で決定",
+                "bullet3": "同点は該当順位の賞金を分割"
             },
-            "third": {
-                "tier": "🥉 3位",
-                "badge": "プールの10%",
-                "title": "3位タクティクス賞",
-                "guaranteePrefix": "最低 ",
-                "guaranteeSuffix": " USDC 現金",
-                "bullet1": "「戦術の先駆者」オンチェーン実績 SBT",
-                "bullet2": "LoL S16 限定スキン豪華セット",
-                "bullet3": "試合データ高度分析ターミナルの3ヶ月アクセス権",
-                "footer": "Vanguard Caller"
+            "lifeline": {
+                "label": "リバイバルカード",
+                "badge": "500 pts",
+                "title": "ポイント補給",
+                "subtitle": "10名",
+                "bullet1": "50ポイントを受け取って勝負を続行",
+                "bullet2": "決済後のポイントが10未満の場合、取引量が多いプレイヤーを優先",
+                "bullet3": "1人1回のみ"
             },
-            "fourth": {
-                "tier": "🎖️ 4位〜10位",
-                "badge": "特別報奨プール",
-                "title": "殿堂 & 特別賞",
-                "guaranteePrefix": "各 ",
-                "guaranteeSuffix": " USDC 現金を保証",
-                "bullet1": "取引量キング：合計取引量1位に $500",
-                "bullet2": "百発百中賞：最高勝率（15予想以上）に $300",
-                "bullet3": "紹介報奨：新しい予想者を招待して報酬を共有",
-                "footer": "Hall of Fame"
+            "winStreak": {
+                "label": "連勝",
+                "badge": "$1,000",
+                "title": "パーフェクト10",
+                "subtitle": "限定1名",
+                "bullet1": "5試合日以上にわたって勝敗予想を10連続で的中",
+                "bullet2": "エントリー価格は$0.4/口未満、1注文につき最低10ポイント",
+                "bullet3": "決済まで保持。ヘッジや早期売却は不可"
+            },
+            "dailyDraw": {
+                "label": "デイリー抽選",
+                "badge": "$900",
+                "title": "試合日ドロップ",
+                "subtitle": "当選者1人につき$10",
+                "bullet1": "15試合日、毎日6名、合計90名が当選。",
+                "bullet2": "当日に有効な取引を行うか、TGで条件を満たす分析・レビューを投稿",
+                "bullet3": "すべての試合日で当選のチャンス"
+            },
+            "cantStopWinning": {
+                "label": "勝ちまくり",
+                "badge": "$1,000",
+                "title": "楽勝",
+                "subtitle": "当選者1人につき$100",
+                "bullet1": "15試合日すべてに参加",
+                "bullet2": "各試合日の平均純増が15ポイント以上で、敗退していないこと",
+                "bullet3": "最大10名、各$100、最終ポイント順"
+            },
+            "comeback": {
+                "label": "カムバック",
+                "badge": "$1,000",
+                "title": "カムバック王",
+                "subtitle": "限定1名",
+                "bullet1": "ポイント補給を受け取った後、続く3試合日以上に参加",
+                "bullet2": "最終ポイントが600以上に到達"
             }
         },
         "markets": {
@@ -124,15 +138,7 @@
             "openProfile": "参加者のプロフィールを開く",
             "totalPlayers": "{count} 人が参加",
             "empty": "まだランクインした参加者がいません。",
-            "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。",
-            "loginTitle": "ライブルーダーボード",
-            "loginCopy": "Firefly アカウントでログインすると、ライブ順位と自分の順位を確認できます。"
-        },
-        "rankBar": {
-            "youTag": "あなた",
-            "pointsLabel": "{points} pt",
-            "keepClimbing": "順位を上げる",
-            "eliminated": "敗退"
+            "bridgeError": "Firefly アプリまたは Firefly ウェブでこのページを開いてください。"
         },
         "signup": {
             "title": "エントリー登録",

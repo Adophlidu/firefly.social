@@ -68,7 +68,7 @@ export async function captureProfileClick(address: string) {
     });
 }
 
-export async function captureClimbClick(source: 'dashboard' | 'floating_bar' | 'leaderboard') {
+export async function captureClimbClick(source: 'dashboard' | 'leaderboard') {
     const account = await withOptionalAccountId();
     return TelemetryProvider.captureEventInSafe(EventId.EVENT_CLIMB_CLICK, {
         activity: LOL_EVENT_ACTIVITY_URL,

@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "My Dashboard",
             "myPositions": "My Positions",
-            "signupTitle": "Not joined yet",
-            "signupCopy": "Lock your points ratio with an initial deposit — everyone starts with 100 points. Predict Worlds matches to grow your balance.",
             "profileLabel": "My Profile",
             "statusActive": "Active",
             "statusEliminated": "Eliminated",
@@ -43,58 +41,74 @@
             "climb": "Climb",
             "eliminatedNote": "Points hit zero — eliminated",
             "bridgeError": "Please open this page in the Firefly app or Firefly web.",
-            "withdraw": "Withdraw",
             "statusPending": "Pending",
             "statusClosed": "Closed"
         },
         "prize": {
             "title": "Prize",
-            "poolLabel": "Total guaranteed pool",
-            "poolUnit": "USDC",
-            "poolAmount": "$20,000+",
-            "first": {
-                "tier": "🥇 1st Place",
-                "badge": "35% of pool",
-                "title": "Champion's Supremacy",
-                "guaranteePrefix": "Minimum ",
-                "guaranteeSuffix": " USDC cash",
-                "bullet1": "S16 Prophet NFT profile frame",
-                "bullet2": "On-chain permanent “Prophet” commemorative SBT medal",
-                "bullet3": "Official limited Worlds 2026 collector's box",
-                "footer": "Supreme Glory"
+            "poolLabel": "Total guaranteed pool:",
+            "poolAmount": "$7,000+",
+            "grandPrize": {
+                "label": "GRAND PRIZE",
+                "badge": "ONLY 1",
+                "title": "10x Legend",
+                "subtitle": "iPhone Duo ×1",
+                "bullet1": "Reach 1,000 points to qualify",
+                "bullet2": "The qualified player with the highest final points wins",
+                "bullet3": "Cannot be claimed alongside leaderboard rewards."
             },
-            "second": {
-                "tier": "🥈 2nd Place",
-                "badge": "20% of pool",
-                "title": "Runner-up Honor",
-                "guaranteePrefix": "Minimum ",
-                "guaranteeSuffix": " USDC cash",
-                "bullet1": "On-chain permanent “Rift Sage” commemorative SBT medal",
-                "bullet2": "Official limited Worlds 2026 collector's box",
-                "bullet3": "Permanent 50% trading-fee discount on the prediction platform",
-                "footer": "Elite Tactician"
+            "leaderboard": {
+                "label": "LEADERBOARD",
+                "badge": "$600",
+                "title": "Top 3",
+                "subtitle": "$300 / $200 / $100",
+                "bullet1": "1st: $300 · 2nd: $200 · 3rd: $100",
+                "bullet2": "Ranked by final points",
+                "bullet3": "Rank ties split the corresponding prizes"
             },
-            "third": {
-                "tier": "🥉 3rd Place",
-                "badge": "10% of pool",
-                "title": "Third-Place Tactics",
-                "guaranteePrefix": "Minimum ",
-                "guaranteeSuffix": " USDC cash",
-                "bullet1": "“Tactics Pioneer” on-chain achievement SBT",
-                "bullet2": "LoL S16 exclusive skin deluxe bundle",
-                "bullet3": "Quarter of premium match-analytics terminal access",
-                "footer": "Vanguard Caller"
+            "lifeline": {
+                "label": "LIFELINE",
+                "badge": "500 pts",
+                "title": "Points Boost",
+                "subtitle": "10 winners",
+                "bullet1": "Receive 50 points to keep playing",
+                "bullet2": "Points lower than 10 after settlement, higher volume traders take priority",
+                "bullet3": "Only one chance per player"
             },
-            "fourth": {
-                "tier": "🎖️ 4th–10th",
-                "badge": "Bounty pool",
-                "title": "Hall of Legends",
-                "guaranteePrefix": "Each guaranteed ",
-                "guaranteeSuffix": " USDC cash",
-                "bullet1": "Volume King: highest total volume wins $500",
-                "bullet2": "Sharpshooter: highest win rate (15+ bets) wins $300",
-                "bullet3": "Referral bounty for inviting new predictors",
-                "footer": "Hall of Fame"
+            "winStreak": {
+                "label": "WIN STREAK",
+                "badge": "$1,000",
+                "title": "Flawless 10",
+                "subtitle": "Only 1 winner",
+                "bullet1": "Win 10 consecutive moneyline picks across 5+ match days",
+                "bullet2": "Entry price less than $0.4/share; Minimum 10 points per order",
+                "bullet3": "Hold until settlement; no hedging or early exits allowed"
+            },
+            "dailyDraw": {
+                "label": "DAILY DRAW",
+                "badge": "$900",
+                "title": "Matchday Drops",
+                "subtitle": "$10 per winner",
+                "bullet1": "15 match days, 6 winners daily, 90 winners in total.",
+                "bullet2": "Make an eligible trade or post qualifying TG analysis/review in the same day",
+                "bullet3": "Chances to win every match day"
+            },
+            "cantStopWinning": {
+                "label": "CAN'T STOP WINNING",
+                "badge": "$1,000",
+                "title": "Too Easy",
+                "subtitle": "$100 per winner",
+                "bullet1": "Participate on all 15 matchdays",
+                "bullet2": "Average at least 15 net points per matchday; no elimination",
+                "bullet3": "Up to 10 winners, $100 each, ranked by final points"
+            },
+            "comeback": {
+                "label": "COMEBACK",
+                "badge": "$1,000",
+                "title": "Comeback King",
+                "subtitle": "Only 1 winner",
+                "bullet1": "Receive the Points Boost and participate in at least 3 following match days",
+                "bullet2": "Finish with ≥ 600 points"
             }
         },
         "markets": {
@@ -124,15 +138,7 @@
             "openProfile": "Open participant profile",
             "totalPlayers": "{count} players",
             "empty": "No ranked participants yet.",
-            "bridgeError": "Please open this page in the Firefly app or Firefly web.",
-            "loginTitle": "Live leaderboard",
-            "loginCopy": "Sign in with your Firefly account to see the live standings and your own rank."
-        },
-        "rankBar": {
-            "youTag": "You",
-            "pointsLabel": "{points} pts",
-            "keepClimbing": "Keep Climbing",
-            "eliminated": "Eliminated"
+            "bridgeError": "Please open this page in the Firefly app or Firefly web."
         },
         "signup": {
             "title": "Contest Signup",

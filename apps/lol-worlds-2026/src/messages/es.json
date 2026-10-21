@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "Mi panel de rendimiento",
             "myPositions": "Mis posiciones",
-            "signupTitle": "Aún no participas",
-            "signupCopy": "Fija tu proporción de puntos con un depósito inicial — todo el mundo empieza con 100 puntos y los hace crecer prediciendo los partidos de Worlds.",
             "profileLabel": "Mi perfil",
             "statusActive": "Activo",
             "statusEliminated": "Eliminado",
@@ -43,58 +41,74 @@
             "climb": "Subir",
             "eliminatedNote": "Puntos a cero: eliminado",
             "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly.",
-            "withdraw": "Retirar",
             "statusPending": "Pendiente",
             "statusClosed": "Cerrado"
         },
         "prize": {
             "title": "Premios",
-            "poolLabel": "Bote total garantizado",
-            "poolUnit": "USDC",
-            "poolAmount": "$20,000+",
-            "first": {
-                "tier": "🥇 1er puesto",
-                "badge": "35% del bote",
-                "title": "Supremacía del campeón",
-                "guaranteePrefix": "Mínimo ",
-                "guaranteeSuffix": " USDC en efectivo",
-                "bullet1": "Marco de perfil NFT Profeta S16",
-                "bullet2": "Medalla SBT conmemorativa permanente on-chain «Profeta»",
-                "bullet3": "Caja de colección oficial limitada de Worlds 2026",
-                "footer": "Supreme Glory"
+            "poolLabel": "Bote total garantizado:",
+            "poolAmount": "$7,000+",
+            "grandPrize": {
+                "label": "GRAN PREMIO",
+                "badge": "SOLO 1",
+                "title": "Leyenda 10x",
+                "subtitle": "iPhone Duo ×1",
+                "bullet1": "Alcanza 1,000 puntos para clasificarte",
+                "bullet2": "De los clasificados, gana quien tenga más puntos finales",
+                "bullet3": "No se puede reclamar junto con los premios del ranking."
             },
-            "second": {
-                "tier": "🥈 2º puesto",
-                "badge": "20% del bote",
-                "title": "Honor de subcampeón",
-                "guaranteePrefix": "Mínimo ",
-                "guaranteeSuffix": " USDC en efectivo",
-                "bullet1": "Medalla SBT conmemorativa permanente on-chain «Sabio del Rift»",
-                "bullet2": "Caja de colección oficial limitada de Worlds 2026",
-                "bullet3": "Descuento permanente del 50% en comisiones de la plataforma",
-                "footer": "Elite Tactician"
+            "leaderboard": {
+                "label": "RANKING",
+                "badge": "$600",
+                "title": "Top 3",
+                "subtitle": "$300 / $200 / $100",
+                "bullet1": "1.º: $300 · 2.º: $200 · 3.º: $100",
+                "bullet2": "Ordenado por puntos finales",
+                "bullet3": "Los empates reparten el premio correspondiente"
             },
-            "third": {
-                "tier": "🥉 3er puesto",
-                "badge": "10% del bote",
-                "title": "Táctica de tercer puesto",
-                "guaranteePrefix": "Mínimo ",
-                "guaranteeSuffix": " USDC en efectivo",
-                "bullet1": "SBT de logro on-chain «Pionero táctico»",
-                "bullet2": "Lote exclusivo de skins de LoL S16",
-                "bullet3": "Un trimestre de acceso al terminal premium de análisis",
-                "footer": "Vanguard Caller"
+            "lifeline": {
+                "label": "COMODÍN",
+                "badge": "500 pts",
+                "title": "Impulso de puntos",
+                "subtitle": "10 ganadores",
+                "bullet1": "Recibe 50 puntos para seguir jugando",
+                "bullet2": "Puntos menores de 10 tras la liquidación; prioridad para quienes operen mayor volumen",
+                "bullet3": "Solo una oportunidad por jugador"
             },
-            "fourth": {
-                "tier": "🎖️ 4º–10º puesto",
-                "badge": "Bote de recompensas",
-                "title": "Salón de leyendas",
-                "guaranteePrefix": "Cada uno con ",
-                "guaranteeSuffix": " USDC en efectivo garantizados",
-                "bullet1": "Rey del volumen: el mayor volumen total gana $500",
-                "bullet2": "Puntería perfecta: mejor tasa de acierto (15+ apuestas) gana $300",
-                "bullet3": "Recompensa por referidos al invitar nuevos usuarios",
-                "footer": "Hall of Fame"
+            "winStreak": {
+                "label": "RACHA GANADORA",
+                "badge": "$1,000",
+                "title": "10 perfectas",
+                "subtitle": "Solo 1 ganador",
+                "bullet1": "Gana 10 apuestas al ganador de forma consecutiva en 5+ jornadas",
+                "bullet2": "Precio de entrada inferior a $0.4/acción; mínimo 10 puntos por orden",
+                "bullet3": "Mantén la posición hasta la liquidación; sin cobertura ni salidas anticipadas"
+            },
+            "dailyDraw": {
+                "label": "SORTEO DIARIO",
+                "badge": "$900",
+                "title": "Drops de jornada",
+                "subtitle": "$10 por ganador",
+                "bullet1": "15 jornadas, 6 ganadores al día, 90 ganadores en total.",
+                "bullet2": "Realiza una operación elegible o publica en TG un análisis o reseña que cumpla los requisitos ese mismo día",
+                "bullet3": "Oportunidades de ganar en cada jornada"
+            },
+            "cantStopWinning": {
+                "label": "NO DEJO DE GANAR",
+                "badge": "$1,000",
+                "title": "Demasiado fácil",
+                "subtitle": "$100 por ganador",
+                "bullet1": "Participa en las 15 jornadas",
+                "bullet2": "Promedia al menos 15 puntos netos por jornada, sin quedar eliminado",
+                "bullet3": "Hasta 10 ganadores, $100 cada uno, ordenados por puntos finales"
+            },
+            "comeback": {
+                "label": "REMONTADA",
+                "badge": "$1,000",
+                "title": "Rey de la remontada",
+                "subtitle": "Solo 1 ganador",
+                "bullet1": "Recibe el Impulso de puntos y participa en al menos 3 jornadas posteriores",
+                "bullet2": "Termina con ≥ 600 puntos"
             }
         },
         "markets": {
@@ -124,15 +138,7 @@
             "openProfile": "Abrir perfil del participante",
             "totalPlayers": "{count} participantes",
             "empty": "Aún no hay participantes clasificados.",
-            "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly.",
-            "loginTitle": "Clasificación en vivo",
-            "loginCopy": "Inicia sesión con tu cuenta de Firefly para ver la clasificación en vivo y tu propia posición."
-        },
-        "rankBar": {
-            "youTag": "Tú",
-            "pointsLabel": "{points} pts",
-            "keepClimbing": "Sigue subiendo",
-            "eliminated": "Eliminado"
+            "bridgeError": "Abre esta página en la app de Firefly o en la web de Firefly."
         },
         "signup": {
             "title": "Inscripción al concurso",
