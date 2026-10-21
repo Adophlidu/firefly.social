@@ -2,15 +2,14 @@ import { Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
-    createMemorySessionClient: vi.fn(),
-    logout: vi.fn(),
+    revokeLensAuthentication: vi.fn(),
     createBskyPublicAgent: vi.fn(),
     deleteSession: vi.fn(),
     warn: vi.fn(),
 }));
 
-vi.mock('#/providers/lens/createMemorySessionClient.js', () => ({
-    createMemorySessionClient: mocks.createMemorySessionClient,
+vi.mock('#/providers/lens/lensAuthenticationApi.js', () => ({
+    revokeLensAuthentication: mocks.revokeLensAuthentication,
 }));
 vi.mock('#/providers/bsky/createBskyAgent.js', () => ({ createBskyPublicAgent: mocks.createBskyPublicAgent }));
 vi.mock('#/libs/Logger.js', () => ({ logger: { warn: mocks.warn } }));
@@ -40,8 +39,7 @@ function flush() {
 describe('revokeRemoteSession', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        mocks.logout.mockResolvedValue({ isOk: () => true, value: undefined });
-        mocks.createMemorySessionClient.mockResolvedValue({ logout: mocks.logout });
+        mocks.revokeLensAuthentication.mockResolvedValue(undefined);
         mocks.deleteSession.mockResolvedValue({ success: true });
         mocks.createBskyPublicAgent.mockReturnValue({
             com: { atproto: { server: { deleteSession: mocks.deleteSession } } },
@@ -50,18 +48,17 @@ describe('revokeRemoteSession', () => {
 
     it('returns before any revocation work starts', async () => {
         expect(revokeRemoteSession(createAccount(Source.Lens, lensSession))).toBeUndefined();
-        expect(mocks.createMemorySessionClient).not.toHaveBeenCalled();
+        expect(mocks.revokeLensAuthentication).not.toHaveBeenCalled();
 
         await flush();
-        expect(mocks.logout).toHaveBeenCalledTimes(1);
+        expect(mocks.revokeLensAuthentication).toHaveBeenCalledTimes(1);
     });
 
-    it('logs out the Lens authentication with a standalone client', async () => {
+    it('revokes the Lens authentication directly with the removed session', async () => {
         revokeRemoteSession(createAccount(Source.Lens, lensSession));
         await flush();
 
-        expect(mocks.createMemorySessionClient).toHaveBeenCalledWith(lensSession);
-        expect(mocks.logout).toHaveBeenCalledTimes(1);
+        expect(mocks.revokeLensAuthentication).toHaveBeenCalledWith(lensSession);
     });
 
     it('deletes the Bluesky session with its refresh JWT', async () => {
@@ -74,7 +71,7 @@ describe('revokeRemoteSession', () => {
     });
 
     it('swallows and logs a failed revocation', async () => {
-        mocks.createMemorySessionClient.mockRejectedValue(new Error('network down'));
+        mocks.revokeLensAuthentication.mockRejectedValue(new Error('network down'));
 
         expect(() => revokeRemoteSession(createAccount(Source.Lens, lensSession))).not.toThrow();
         await flush();
@@ -86,7 +83,7 @@ describe('revokeRemoteSession', () => {
         revokeRemoteSession(createAccount(Source.Farcaster, { type: 'Farcaster' }));
         await flush();
 
-        expect(mocks.createMemorySessionClient).not.toHaveBeenCalled();
+        expect(mocks.revokeLensAuthentication).not.toHaveBeenCalled();
         expect(mocks.deleteSession).not.toHaveBeenCalled();
         expect(mocks.warn).not.toHaveBeenCalled();
     });

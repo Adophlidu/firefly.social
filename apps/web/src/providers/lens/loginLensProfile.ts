@@ -1,9 +1,14 @@
 import { envs } from '@dimensiondev/envs/web';
 import { SeverityError } from '@dimensiondev/utils/error';
-import type { ChallengeRequest, SignMessage } from '@lens-protocol/client';
+import type { SignMessage } from '@lens-protocol/client';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
-import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
+import {
+    authenticateLens,
+    getLensAuthenticatedAddress,
+    type LensAuthenticationTokens,
+    type LensChallengeRequest,
+} from '#/providers/lens/lensAuthenticationApi.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface LoginOptions {
@@ -12,11 +17,13 @@ interface LoginOptions {
     signMessage: SignMessage;
 }
 
-export async function loginLensProfile(profile: Profile, options: LoginOptions) {
-    const client = createLensPublicClient();
+export interface LoginReturn extends LensAuthenticationTokens {
+    address: string;
+}
 
+export async function loginLensProfile(profile: Profile, options: LoginOptions): Promise<LoginReturn> {
     const address = safeEvmAddress(options.ownerOrManager);
-    const requestOptions: ChallengeRequest =
+    const request: LensChallengeRequest =
         profile.profileType === 'AccountManaged'
             ? {
                   accountManager: {
@@ -32,13 +39,13 @@ export async function loginLensProfile(profile: Profile, options: LoginOptions) 
                       app: envs.external.NEXT_PUBLIC_LENS_APP_ADDRESS,
                   },
               };
-    const loginRes = await client.login({
-        signMessage: options.signMessage,
-        ...requestOptions,
-    });
-    if (!loginRes.isOk()) {
+    try {
+        const tokens = await authenticateLens(request, options.signMessage);
+        return {
+            ...tokens,
+            address: getLensAuthenticatedAddress(tokens.idToken),
+        };
+    } catch {
         throw new SeverityError(`Failed to login on Lens`);
     }
-
-    return loginRes.value;
 }

@@ -62,7 +62,7 @@ describe('Firefly Lens post actions', () => {
         expect(mocks.handleOperationWithLensChain).toHaveBeenCalledWith(
             { __typename: 'PostResponse', hash: '0xpost' },
             true,
-            { name: 'firefly-session-client' },
+            expect.any(Function),
         );
 
         const [indexOperationName, indexQuery, indexVariables] = getRequest(

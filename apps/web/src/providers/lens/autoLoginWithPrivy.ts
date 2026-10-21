@@ -4,7 +4,7 @@ import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
 import { signMessageWithPrivy } from '#/providers/firefly/endpoint/signMessageWithPrivy.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import { createLensSession } from '#/providers/lens/createLensSession.js';
+import { createLensSessionFromCredentials } from '#/providers/lens/createLensSession.js';
 import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
 import { loginLensProfile } from '#/providers/lens/loginLensProfile.js';
 import type { Account } from '#/providers/types/Account.js';
@@ -29,7 +29,7 @@ async function getProfileNeedToLogin(profileId: string) {
 
 export async function autoLoginProfileWithPrivy(profile: Profile, address: string) {
     // 1. login lens
-    const sessionClient = await loginLensProfile(profile, {
+    const credentials = await loginLensProfile(profile, {
         ownerOrManager: address,
         signMessage: async (message) => {
             const result = await signMessageWithPrivy(message);
@@ -38,7 +38,7 @@ export async function autoLoginProfileWithPrivy(profile: Profile, address: strin
     });
 
     // 2. create new account
-    const lensSession = createLensSession(profile.profileId, sessionClient);
+    const lensSession = createLensSessionFromCredentials(profile.profileId, credentials);
     const account = {
         profile,
         session: lensSession,
@@ -46,7 +46,7 @@ export async function autoLoginProfileWithPrivy(profile: Profile, address: strin
         fireflySession: fireflySessionHolder.session ?? undefined,
     } satisfies Account;
 
-    return { account, sessionClient } as const;
+    return { account } as const;
 }
 
 export async function autoLoginWithPrivy(profileId: string) {

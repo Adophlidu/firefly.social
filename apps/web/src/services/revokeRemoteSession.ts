@@ -2,16 +2,12 @@ import { logger } from '#/libs/Logger.js';
 import { createBskyPublicAgent } from '#/providers/bsky/createBskyAgent.js';
 import { getPdsServiceUrlFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
 import { BskySession } from '#/providers/bsky/Session.js';
-import { createMemorySessionClient } from '#/providers/lens/createMemorySessionClient.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { revokeLensAuthentication } from '#/providers/lens/lensAuthenticationApi.js';
 import { LensSession } from '#/providers/lens/Session.js';
 import type { Account } from '#/providers/types/Account.js';
 
 async function revokeLensSession(session: LensSession) {
-    // A standalone client: the account is already gone from the Lens store, and
-    // the SDK's `logout()` resets only this client's in-memory storage.
-    const sessionClient = await createMemorySessionClient(session);
-    await ensureLensResult(sessionClient.logout());
+    await revokeLensAuthentication(session);
 }
 
 async function revokeBskySession(session: BskySession) {

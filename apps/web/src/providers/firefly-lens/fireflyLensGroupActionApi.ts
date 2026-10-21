@@ -2,6 +2,7 @@ import type { JoinGroupResult } from '@lens-protocol/client';
 
 import { queryFireflyLensGraphQL } from '#/providers/firefly-lens/fireflyLensGraphQL.js';
 import { FIREFLY_LENS_TRANSACTION_RESULT_FIELDS } from '#/providers/firefly-lens/fireflyLensOperationFields.js';
+import { waitForFireflyLensTransaction } from '#/providers/firefly-lens/fireflyLensTransactionApi.js';
 import { fireflyLensSessionClientHolder } from '#/providers/firefly-lens/LensSessionClientHolder.js';
 import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
 
@@ -60,5 +61,5 @@ export async function joinFireflyLensGroupDirect(group: `0x${string}`, signal?: 
     >('FireflyLensJoinGroup', FIREFLY_LENS_JOIN_GROUP_MUTATION, { request: { group } }, signal, sessionClient);
     if (!value) throw new Error('Firefly Lens join group returned no operation result');
 
-    await handleOperationWithLensChain(value, true, sessionClient);
+    await handleOperationWithLensChain(value, true, waitForFireflyLensTransaction);
 }

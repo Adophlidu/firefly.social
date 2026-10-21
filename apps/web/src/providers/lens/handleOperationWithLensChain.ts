@@ -4,7 +4,7 @@ import {
     ValidationError,
 } from '@lens-protocol/client';
 
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { type LensTransactionWaiter, waitForLensTransaction } from '#/providers/lens/lensTransactionApi.js';
 import { sendSelfFundedTransaction } from '#/providers/lens/sendSelfFundedTransaction.js';
 import { sendSponsoredTransaction } from '#/providers/lens/sendSponsoredTransaction.js';
 import type { OperationResult } from '#/providers/types/Lens.js';
@@ -20,7 +20,7 @@ function isSponsoredTransactionRequest(x: { __typename: string }): x is Sponsore
 export async function handleOperationWithLensChain<T extends string, E extends string>(
     result: OperationResult<T, E>,
     waitForTransaction = true,
-    sessionClient = lensSessionClientHolder.sessionClient,
+    waitForTransactionFn: LensTransactionWaiter = waitForLensTransaction,
 ) {
     if ('hash' in result) {
         return result.hash;
@@ -29,7 +29,7 @@ export async function handleOperationWithLensChain<T extends string, E extends s
     if (isSelfFundedTransactionRequest(result)) {
         const hash = await sendSelfFundedTransaction(result.raw);
         if (waitForTransaction) {
-            await sessionClient.waitForTransaction(hash);
+            await waitForTransactionFn(hash);
         }
         return hash;
     }
@@ -37,7 +37,7 @@ export async function handleOperationWithLensChain<T extends string, E extends s
     if (isSponsoredTransactionRequest(result)) {
         const hash = await sendSponsoredTransaction(result.raw);
         if (waitForTransaction) {
-            await sessionClient.waitForTransaction(hash);
+            await waitForTransactionFn(hash);
         }
         return hash;
     }

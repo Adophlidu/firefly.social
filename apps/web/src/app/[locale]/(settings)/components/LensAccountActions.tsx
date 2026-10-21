@@ -94,6 +94,7 @@ export const LensAccountActions = memo<Props>(function LensAccountActions({ prof
             const result = await openAndWaitForCloseAddLensManagerModal({
                 manager: privyEvm,
                 sessionClient,
+                session: isCurrentProfile ? undefined : lastSession,
                 profile,
             });
             if (result) {

@@ -5,6 +5,7 @@ import type { PostResult, SessionClient } from '@lens-protocol/client';
 import { LensClubGatedError } from '#/constants/error.js';
 import { queryFireflyLensGraphQL } from '#/providers/firefly-lens/fireflyLensGraphQL.js';
 import { FIREFLY_LENS_TRANSACTION_RESULT_FIELDS } from '#/providers/firefly-lens/fireflyLensOperationFields.js';
+import { waitForFireflyLensTransaction } from '#/providers/firefly-lens/fireflyLensTransactionApi.js';
 import { fireflyLensSessionClientHolder } from '#/providers/firefly-lens/LensSessionClientHolder.js';
 import type { LensPostRules } from '#/providers/lens/formatLensPostRules.js';
 import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
@@ -102,7 +103,7 @@ async function completePostOperation(result: PostResult | null, sessionClient: S
         if (clubAddress) throw new LensClubGatedError(clubAddress, { cause: result.reason });
     }
 
-    const txHash = await handleOperationWithLensChain(result, true, sessionClient);
+    const txHash = await handleOperationWithLensChain(result, true, waitForFireflyLensTransaction);
     const postId = await retry((retrySignal) => fetchPostIdByTransaction(txHash, retrySignal), { signal });
     return { postId };
 }

@@ -15,6 +15,7 @@ import { reportLensAccount } from '#/providers/firefly/report/reportLensAccount.
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
 import { getWalletClientForLensChain } from '#/providers/lens/getWalletClientForLensChain.js';
+import { authenticateLens, type LensAuthenticationTokens } from '#/providers/lens/lensAuthenticationApi.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 import { fetchLensAccount } from '#/providers/lens/lensProfileApi.js';
 import {
@@ -27,39 +28,6 @@ import { LensSession } from '#/providers/lens/Session.js';
 import { uploadLensMetadataToS3 } from '#/providers/lens/uploadLensMetadataToS3.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { Profile, ProfileForSignup } from '#/providers/types/SocialMedia.js';
-
-// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts#L19-L27
-const LENS_CHALLENGE_MUTATION = `
-    mutation FireflyLensChallenge($request: ChallengeRequest!) {
-        value: challenge(request: $request) {
-            id
-            text
-        }
-    }
-`;
-
-// https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts#L91-L99
-const LENS_AUTHENTICATE_MUTATION = `
-    mutation FireflyLensAuthenticate($request: SignedAuthChallenge!) {
-        value: authenticate(request: $request) {
-            __typename
-            ... on AuthenticationTokens {
-                accessToken
-                refreshToken
-                idToken
-            }
-            ... on ExpiredChallengeError {
-                reason
-            }
-            ... on ForbiddenError {
-                reason
-            }
-            ... on WrongSignerError {
-                reason
-            }
-        }
-    }
-`;
 
 // https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/username.ts#L210-L218
 const LENS_CAN_CREATE_USERNAME_QUERY = `
@@ -109,52 +77,19 @@ const LENS_SWITCH_ACCOUNT_MUTATION = `
     }
 `;
 
-type LensAuthenticationResult =
-    | { __typename: 'AuthenticationTokens'; accessToken: string; refreshToken: string; idToken: string }
-    | { __typename: 'ExpiredChallengeError' | 'ForbiddenError' | 'WrongSignerError'; reason: string };
-
-interface LensAuthenticationTokens {
-    accessToken: string;
-    refreshToken: string;
-    idToken: string;
-}
-
 const loginOnboardingUser = memoizePromise(
     async (address: string) => {
         const { wagmiConfig } = await loadWagmiClient();
         const walletClient = await getWalletClientRequired(wagmiConfig, { chainId: mainnet.id });
-        const { value: challenge } = await queryLensGraphQL<
-            { value: { id: string; text: string } },
-            { request: { onboardingUser: { wallet: string; app?: string } } }
-        >(
-            'FireflyLensChallenge',
-            LENS_CHALLENGE_MUTATION,
+        return authenticateLens(
             {
-                request: {
-                    onboardingUser: {
-                        wallet: address,
-                        app: envs.external.NEXT_PUBLIC_LENS_APP_ADDRESS,
-                    },
+                onboardingUser: {
+                    wallet: address,
+                    app: envs.external.NEXT_PUBLIC_LENS_APP_ADDRESS,
                 },
             },
-            undefined,
-            { withSession: false },
+            (message) => walletClient.signMessage({ message }),
         );
-        const signature = await walletClient.signMessage({ message: challenge.text });
-        const { value: authentication } = await queryLensGraphQL<
-            { value: LensAuthenticationResult },
-            { request: { id: string; signature: string } }
-        >(
-            'FireflyLensAuthenticate',
-            LENS_AUTHENTICATE_MUTATION,
-            { request: { id: challenge.id, signature } },
-            undefined,
-            { withSession: false },
-        );
-        if (authentication.__typename !== 'AuthenticationTokens') {
-            throw new Error(authentication.reason || `Lens authentication failed: ${authentication.__typename}`);
-        }
-        return authentication;
     },
     (address: string) => `loginOnboardingUser-${address}`,
 );

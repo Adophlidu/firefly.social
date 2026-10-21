@@ -2,8 +2,6 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
-import type { SessionClient } from '@lens-protocol/client';
-import { addAccountManager } from '@lens-protocol/client/actions';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useConnection } from 'wagmi';
@@ -11,16 +9,17 @@ import { useConnection } from 'wagmi';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { addLensAccountManager } from '#/providers/lens/lensAccountManagerApi.js';
+import { createLensTransactionWaiter } from '#/providers/lens/lensTransactionApi.js';
+import type { LensSession } from '#/providers/lens/Session.js';
 import { captureLensBindManagerEvent } from '#/providers/telemetry/captureLensEvent.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     manager: string;
     profile: Profile;
-    sessionClient?: SessionClient;
+    session?: LensSession;
     onFinished?: (status: boolean) => void;
     onLoadingChange?: (loading: boolean) => void;
 }
@@ -28,7 +27,7 @@ interface Props {
 export const AddLensManagerModalContent = memo<Props>(function AddLensManagerModalContent({
     manager,
     profile,
-    sessionClient = lensSessionClientHolder.sessionClient,
+    session,
     onFinished,
     onLoadingChange,
 }) {
@@ -47,8 +46,8 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
             onLoadingChange?.(true);
 
             // bind manager
-            const txData = await ensureLensResult(
-                addAccountManager(sessionClient, {
+            const txData = await addLensAccountManager(
+                {
                     address: safeEvmAddress(manager),
                     permissions: {
                         canSetMetadataUri: true,
@@ -56,9 +55,15 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
                         canTransferTokens: true,
                         canExecuteTransactions: true,
                     },
-                }),
+                },
+                undefined,
+                session,
             );
-            await handleOperationWithLensChain(txData);
+            await handleOperationWithLensChain(
+                txData,
+                true,
+                session ? createLensTransactionWaiter(session) : undefined,
+            );
 
             // capture event
             captureLensBindManagerEvent(profile);
@@ -70,7 +75,7 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
         } finally {
             onLoadingChange?.(false);
         }
-    }, [profile, manager, sessionClient, isOwnerConnected, onFinished, onLoadingChange]);
+    }, [profile, manager, session, isOwnerConnected, onFinished, onLoadingChange]);
 
     return (
         <div>

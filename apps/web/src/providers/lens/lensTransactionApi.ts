@@ -3,8 +3,10 @@ import { retry } from '@dimensiondev/utils/retry';
 import type { SelfFundedTransactionRequest, SponsoredTransactionRequest, TxHash } from '@lens-protocol/client';
 
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
+import { refreshLensSession } from '#/providers/lens/refreshLensSession.js';
 import { sendSelfFundedTransaction } from '#/providers/lens/sendSelfFundedTransaction.js';
 import { sendSponsoredTransaction } from '#/providers/lens/sendSponsoredTransaction.js';
+import type { LensSession } from '#/providers/lens/Session.js';
 
 // https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/fragments/transactions.ts
 export const LENS_TRANSACTION_RESULT_FIELDS = `
@@ -73,19 +75,53 @@ export type LensTransactionOperation =
     | SelfFundedTransactionRequest
     | { __typename: string; reason: string };
 
-interface LensTransactionStatus {
+export interface LensTransactionStatus {
     __typename: string;
     reason?: string;
 }
 
-async function waitForLensTransaction(
+export type LensTransactionQuery = (
+    operationName: string,
+    query: string,
+    variables: { request: { txHash: string } },
+    signal?: AbortSignal,
+) => Promise<{ value: LensTransactionStatus }>;
+
+const queryLensTransaction: LensTransactionQuery = (operationName, query, variables, signal) =>
+    queryLensGraphQL<{ value: LensTransactionStatus }, { request: { txHash: string } }>(
+        operationName,
+        query,
+        variables,
+        signal,
+    );
+
+export type LensTransactionWaiter = (txHash: TxHash, signal?: AbortSignal) => Promise<void>;
+
+export function createLensTransactionWaiter(session: LensSession): LensTransactionWaiter {
+    let activeSession = session;
+    const query: LensTransactionQuery = (operationName, queryText, variables, signal) =>
+        queryLensGraphQL(operationName, queryText, variables, signal, {
+            accessToken: activeSession.token,
+            refreshAccessToken: async () => {
+                const currentSession = activeSession;
+                const refreshedSession = await refreshLensSession(currentSession);
+                activeSession = refreshedSession;
+                return { accessToken: refreshedSession.token };
+            },
+        });
+
+    return (txHash, signal) => waitForLensTransaction(txHash, signal, undefined, query);
+}
+
+export async function waitForLensTransaction(
     txHash: TxHash,
     signal?: AbortSignal,
     operationName = 'FireflyLensTransactionStatus',
+    query: LensTransactionQuery = queryLensTransaction,
 ) {
     await retry(
         async () => {
-            const { value } = await queryLensGraphQL<{ value: LensTransactionStatus }, { request: { txHash: string } }>(
+            const { value } = await query(
                 operationName,
                 LENS_TRANSACTION_STATUS_QUERY,
                 { request: { txHash } },
@@ -105,9 +141,10 @@ export async function completeLensTransaction(
     result: LensTransactionOperation,
     signal?: AbortSignal,
     operationName?: string,
+    query?: LensTransactionQuery,
 ) {
     if ('hash' in result) {
-        await waitForLensTransaction(result.hash, signal, operationName);
+        await waitForLensTransaction(result.hash, signal, operationName, query);
         return result.hash;
     }
 
@@ -122,6 +159,6 @@ export async function completeLensTransaction(
         throw new Error('Lens operation failed');
     }
 
-    await waitForLensTransaction(txHash, signal, operationName);
+    await waitForLensTransaction(txHash, signal, operationName, query);
     return txHash;
 }

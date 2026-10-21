@@ -45,7 +45,7 @@ describe('Firefly Lens group actions', () => {
         expect(mocks.handleOperationWithLensChain).toHaveBeenCalledWith(
             { __typename: 'JoinGroupResponse', hash: '0xjoin' },
             true,
-            { name: 'firefly-session-client' },
+            expect.any(Function),
         );
     });
 
@@ -82,7 +82,7 @@ describe('Firefly Lens group actions', () => {
                 raw,
             },
             true,
-            { name: 'firefly-session-client' },
+            expect.any(Function),
         );
     });
 });
