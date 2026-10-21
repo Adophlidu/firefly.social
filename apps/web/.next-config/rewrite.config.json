@@ -35,8 +35,8 @@
         "production": "https://the-international-2026.firefly.social/dota-iframe"
     },
     "/lol-worlds-iframe": {
-        "staging": "https://firefly-lol-worlds-2026.firefly.social/lol-worlds-iframe",
-        "canary": "https://firefly-lol-worlds-2026.firefly.social/lol-worlds-iframe",
+        "staging": "https://firefly-social-lol-worlds-2026.vercel.app/lol-worlds-iframe",
+        "canary": "https://firefly-social-lol-worlds-2026.vercel.app/lol-worlds-iframe",
         "production": "https://firefly-lol-worlds-2026.firefly.social/lol-worlds-iframe"
     },
     "/about": {
