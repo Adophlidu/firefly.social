@@ -1541,6 +1541,9 @@ msgstr "Withdrawal submitted."
 msgid "Current Positions"
 msgstr "Current Positions"
 
+msgid "Choose how Firefly looks to you."
+msgstr "Choose how Firefly looks to you."
+
 msgid "Game N Winner"
 msgstr "Game N Winner"
 
@@ -1932,9 +1935,6 @@ msgstr "Connect Ethereum Wallet"
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
-
-msgid "<0/>EVM wallets"
-msgstr "<0/>EVM wallets"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} is already connected."
@@ -3309,6 +3309,9 @@ msgstr "PASTE"
 msgid "Failed to add favorite"
 msgstr "Failed to add favorite"
 
+msgid "Search connected accounts"
+msgstr "Search connected accounts"
+
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
 msgstr "Connection failed. {0}"
@@ -3446,6 +3449,9 @@ msgstr "Non-contract address found."
 
 msgid "Home"
 msgstr "Home"
+
+msgid "No wallets match “{query}”"
+msgstr "No wallets match “{query}”"
 
 msgid "Used 1 tool"
 msgstr "Used 1 tool"
@@ -3595,6 +3601,9 @@ msgstr "Blacklist function"
 msgid "Order canceled"
 msgstr "Order canceled"
 
+msgid "Show {hiddenCount} more"
+msgstr "Show {hiddenCount} more"
+
 msgid "Article collected successfully!"
 msgstr "Article collected successfully!"
 
@@ -3614,9 +3623,6 @@ msgstr "Order update submitted."
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 Your post was sent to {0}."
-
-msgid "Add an existing account"
-msgstr "Add an existing account"
 
 msgid "Volume(24h) · Market Cap"
 msgstr "Volume(24h) · Market Cap"
@@ -3680,6 +3686,9 @@ msgstr "No profile found"
 
 msgid "Refund"
 msgstr "Refund"
+
+msgid "Search wallets"
+msgstr "Search wallets"
 
 msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
 msgstr "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
@@ -4508,6 +4517,9 @@ msgstr "Add a network"
 msgid "Disconnecting…"
 msgstr "Disconnecting…"
 
+msgid "Add account"
+msgstr "Add account"
+
 msgid "Portfolio"
 msgstr "Portfolio"
 
@@ -4724,6 +4736,9 @@ msgstr "Wallet Balance"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "Saved on {0}"
+
+msgid "Choose the language used across Firefly."
+msgstr "Choose the language used across Firefly."
 
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
@@ -5591,6 +5606,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "Post collected successfully!"
 
+msgid "Filter by platform"
+msgstr "Filter by platform"
+
 msgid "Invalid price increment."
 msgstr "Invalid price increment."
 
@@ -5605,6 +5623,9 @@ msgstr "Tip"
 
 msgid "Unmute"
 msgstr "Unmute"
+
+msgid "Filter by chain"
+msgstr "Filter by chain"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"
@@ -6080,6 +6101,9 @@ msgstr "Articles"
 
 msgid "Quote posts disabled"
 msgstr "Quote posts disabled"
+
+msgid "No accounts match “{query}”"
+msgstr "No accounts match “{query}”"
 
 msgid "How to do?"
 msgstr "How to do?"

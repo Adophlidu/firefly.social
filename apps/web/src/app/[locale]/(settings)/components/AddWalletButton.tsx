@@ -1,11 +1,13 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
+import { toolbarActionClassName } from '#/app/[locale]/(settings)/components/ConnectionListToolbar.js';
 import { openAndWaitForCloseAddWalletModal } from '#/controllers/openAddWalletModal.js';
 import { openAndWaitForCloseWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { useVerifyAndBindWallet } from '#/hooks/useVerifyAndBindWallet.js';
@@ -45,10 +47,11 @@ export const AddWalletButton = memo<AddWalletButtonProps>(function AddWalletButt
     return (
         <ClickableButton
             {...rest}
-            className="h-10 w-full max-w-[200px] rounded-lg border border-current bg-bottom px-[18px] text-medium font-bold leading-10 text-main"
+            className={toolbarActionClassName}
             onClick={handleAddWallet}
             disabled={loading || disabled}
         >
+            <AddIcon width={18} height={18} className="shrink-0" />
             {loading ? <Trans>Adding...</Trans> : <Trans>Add Wallet</Trans>}
         </ClickableButton>
     );

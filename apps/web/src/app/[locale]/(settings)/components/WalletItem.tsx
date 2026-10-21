@@ -40,10 +40,9 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
           : WalletIcon;
 
     return (
-        <motion.div
-            key={`${connection.platform}-${connection.address}`}
+        <motion.li
             layoutId={`${connection.platform}-${connection.address}`}
-            className="inline-flex h-[63px] w-full items-center justify-start gap-2 rounded-lg border border-line bg-white bg-bottom px-3 py-2 text-medium backdrop-blur dark:bg-bg"
+            className="flex h-[60px] w-full items-center gap-3 px-3 text-medium"
         >
             {!noAction ? (
                 <>
@@ -110,6 +109,6 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
                     )}
                 </>
             )}
-        </motion.div>
+        </motion.li>
     );
 }

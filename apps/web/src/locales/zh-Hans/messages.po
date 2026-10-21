@@ -1532,6 +1532,9 @@ msgstr "提现已提交。"
 msgid "Current Positions"
 msgstr "当前持仓"
 
+msgid "Choose how Firefly looks to you."
+msgstr "选择 Firefly 的显示外观。"
+
 msgid "Game N Winner"
 msgstr "第 N 局胜者"
 
@@ -1921,9 +1924,6 @@ msgstr "连接 EVM 兼容钱包"
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {添加评论} reply {发布你的评论} other {{1}}}"
-
-msgid "<0/>EVM wallets"
-msgstr "<0/>EVM 钱包"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} 已经绑定了。"
@@ -3290,6 +3290,9 @@ msgstr "粘贴"
 msgid "Failed to add favorite"
 msgstr "添加收藏失败"
 
+msgid "Search connected accounts"
+msgstr "搜索已连接的账号"
+
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
 msgstr "连接失败。{0}"
@@ -3425,6 +3428,9 @@ msgstr "发现非合约地址。"
 
 msgid "Home"
 msgstr "首页"
+
+msgid "No wallets match “{query}”"
+msgstr "没有与“{query}”匹配的钱包"
 
 msgid "Used 1 tool"
 msgstr "已使用 1 个工具"
@@ -3572,6 +3578,9 @@ msgstr "黑名单功能"
 msgid "Order canceled"
 msgstr "订单已取消"
 
+msgid "Show {hiddenCount} more"
+msgstr "再显示 {hiddenCount} 个"
+
 msgid "Article collected successfully!"
 msgstr "文章铸造收集成功！"
 
@@ -3591,9 +3600,6 @@ msgstr "订单更新已提交。"
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 你的帖子已发布至 {0}。"
-
-msgid "Add an existing account"
-msgstr "添加已有的账号"
 
 msgid "Volume(24h) · Market Cap"
 msgstr "市值"
@@ -3657,6 +3663,9 @@ msgstr "找不到任何账户"
 
 msgid "Refund"
 msgstr "退款"
+
+msgid "Search wallets"
+msgstr "搜索钱包"
 
 msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
 msgstr "目前访问受限。输入邀请码即可解锁 Web3 AI 搜索和链上分析。"
@@ -4479,6 +4488,9 @@ msgstr "添加网络"
 msgid "Disconnecting…"
 msgstr "断开连接中…"
 
+msgid "Add account"
+msgstr "添加账号"
+
 msgid "Portfolio"
 msgstr "资产组合"
 
@@ -4695,6 +4707,9 @@ msgstr "钱包余额"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "已保存在 {0}"
+
+msgid "Choose the language used across Firefly."
+msgstr "选择 Firefly 使用的语言。"
 
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
@@ -5555,6 +5570,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "帖子铸造收集成功！"
 
+msgid "Filter by platform"
+msgstr "按平台筛选"
+
 msgid "Invalid price increment."
 msgstr "价格精度无效。"
 
@@ -5569,6 +5587,9 @@ msgstr "打赏"
 
 msgid "Unmute"
 msgstr "取消隐藏"
+
+msgid "Filter by chain"
+msgstr "按链筛选"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最终结果：{outcomeLabel}"
@@ -6043,6 +6064,9 @@ msgstr "文章"
 
 msgid "Quote posts disabled"
 msgstr "不可转发"
+
+msgid "No accounts match “{query}”"
+msgstr "没有与“{query}”匹配的账号"
 
 msgid "How to do?"
 msgstr "该怎么做？"

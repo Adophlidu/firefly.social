@@ -1542,6 +1542,9 @@ msgstr "Retiro enviado."
 msgid "Current Positions"
 msgstr "Posiciones Actuales"
 
+msgid "Choose how Firefly looks to you."
+msgstr "Elige cómo se ve Firefly."
+
 msgid "Game N Winner"
 msgstr "Ganador del Juego N"
 
@@ -1933,9 +1936,6 @@ msgstr "Conectar cartera de Ethereum"
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {Añadir un comentario} reply {Publicar tu respuesta} other {{1}}}"
-
-msgid "<0/>EVM wallets"
-msgstr "<0/>Carteras EVM"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} ya está conectado."
@@ -3310,6 +3310,9 @@ msgstr "PEGAR"
 msgid "Failed to add favorite"
 msgstr "Error al añadir a favoritos"
 
+msgid "Search connected accounts"
+msgstr "Buscar cuentas conectadas"
+
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
 msgstr "Conexión fallida. {0}"
@@ -3447,6 +3450,9 @@ msgstr "Dirección no contractual encontrada."
 
 msgid "Home"
 msgstr "Inicio"
+
+msgid "No wallets match “{query}”"
+msgstr "Ninguna billetera coincide con “{query}”"
 
 msgid "Used 1 tool"
 msgstr "Usó 1 herramienta"
@@ -3596,6 +3602,9 @@ msgstr "Función de la lista negra"
 msgid "Order canceled"
 msgstr "Orden cancelada"
 
+msgid "Show {hiddenCount} more"
+msgstr "Mostrar {hiddenCount} más"
+
 msgid "Article collected successfully!"
 msgstr "¡Artículo recogido con éxito!"
 
@@ -3615,9 +3624,6 @@ msgstr "Actualización de la orden enviada."
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 Tu publicación fue enviada a {0}."
-
-msgid "Add an existing account"
-msgstr "Agregar una cuenta existente"
 
 msgid "Volume(24h) · Market Cap"
 msgstr "Volumen(24h) · Capitalización de mercado"
@@ -3681,6 +3687,9 @@ msgstr "No se encontró perfil"
 
 msgid "Refund"
 msgstr "Reembolso"
+
+msgid "Search wallets"
+msgstr "Buscar billeteras"
 
 msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
 msgstr "El acceso es limitado por ahora. Introduce tu código de invitación para desbloquear la búsqueda con IA de Web3 y el análisis on-chain."
@@ -4509,6 +4518,9 @@ msgstr "Añadir una red"
 msgid "Disconnecting…"
 msgstr "Desconectando…"
 
+msgid "Add account"
+msgstr "Añadir cuenta"
+
 msgid "Portfolio"
 msgstr "Portafolio"
 
@@ -4725,6 +4737,9 @@ msgstr "Saldo de wallet"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "Guardado el {0}"
+
+msgid "Choose the language used across Firefly."
+msgstr "Elige el idioma de Firefly."
 
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
@@ -5592,6 +5607,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "¡Publicación recogida con éxito!"
 
+msgid "Filter by platform"
+msgstr "Filtrar por plataforma"
+
 msgid "Invalid price increment."
 msgstr "Incremento de precio no válido."
 
@@ -5606,6 +5624,9 @@ msgstr "Propina"
 
 msgid "Unmute"
 msgstr "Dejar de silenciar"
+
+msgid "Filter by chain"
+msgstr "Filtrar por cadena"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
@@ -6081,6 +6102,9 @@ msgstr "Artículos"
 
 msgid "Quote posts disabled"
 msgstr "Citar publicaciones deshabilitadas"
+
+msgid "No accounts match “{query}”"
+msgstr "Ninguna cuenta coincide con “{query}”"
 
 msgid "How to do?"
 msgstr "¿Cómo hacerlo?"

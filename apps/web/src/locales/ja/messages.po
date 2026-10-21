@@ -1532,6 +1532,9 @@ msgstr "出金を送信しました。"
 msgid "Current Positions"
 msgstr "現在のポジション"
 
+msgid "Choose how Firefly looks to you."
+msgstr "Fireflyの表示方法を選択します。"
+
 msgid "Game N Winner"
 msgstr "ゲームNの勝者"
 
@@ -1921,9 +1924,6 @@ msgstr "Ethereum ウォレットを接続"
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {コメントを追加} reply {返信を投稿} other {{1}}}"
-
-msgid "<0/>EVM wallets"
-msgstr "<0/>EVM ウォレット"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} は既に接続されています。"
@@ -3290,6 +3290,9 @@ msgstr "貼り付け"
 msgid "Failed to add favorite"
 msgstr "お気に入りの追加に失敗しました"
 
+msgid "Search connected accounts"
+msgstr "接続済みアカウントを検索"
+
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
 msgstr "接続に失敗しました。{0}"
@@ -3425,6 +3428,9 @@ msgstr "非コントラクトアドレスが検出されました。"
 
 msgid "Home"
 msgstr "ホーム"
+
+msgid "No wallets match “{query}”"
+msgstr "「{query}」に一致するウォレットはありません"
 
 msgid "Used 1 tool"
 msgstr "ツールを 1 件使用しました"
@@ -3572,6 +3578,9 @@ msgstr "ブラックリスト機能"
 msgid "Order canceled"
 msgstr "注文をキャンセルしました"
 
+msgid "Show {hiddenCount} more"
+msgstr "さらに{hiddenCount}件を表示"
+
 msgid "Article collected successfully!"
 msgstr "記事のコレクトに成功しました！"
 
@@ -3591,9 +3600,6 @@ msgstr "注文の更新を送信しました。"
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 あなたの投稿が {0} に送信されました。"
-
-msgid "Add an existing account"
-msgstr "既存のアカウントを追加"
 
 msgid "Volume(24h) · Market Cap"
 msgstr "取引量(24h) · 時価総額"
@@ -3657,6 +3663,9 @@ msgstr "プロフィールが見つかりません"
 
 msgid "Refund"
 msgstr "返金"
+
+msgid "Search wallets"
+msgstr "ウォレットを検索"
 
 msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
 msgstr "現在アクセスは限定されています。招待コードを入力すると、Web3 AI 検索とオンチェーン分析が利用できます。"
@@ -4479,6 +4488,9 @@ msgstr "ネットワークを追加"
 msgid "Disconnecting…"
 msgstr "切断中…"
 
+msgid "Add account"
+msgstr "アカウントを追加"
+
 msgid "Portfolio"
 msgstr "ポートフォリオ"
 
@@ -4695,6 +4707,9 @@ msgstr "ウォレット残高"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "{0} に保存"
+
+msgid "Choose the language used across Firefly."
+msgstr "Fireflyで使用する言語を選択します。"
 
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
@@ -5555,6 +5570,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "投稿のコレクトに成功しました！"
 
+msgid "Filter by platform"
+msgstr "プラットフォームで絞り込む"
+
 msgid "Invalid price increment."
 msgstr "価格の刻み幅が無効です。"
 
@@ -5569,6 +5587,9 @@ msgstr "チップ"
 
 msgid "Unmute"
 msgstr "ミュート解除"
+
+msgid "Filter by chain"
+msgstr "チェーンで絞り込む"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
@@ -6043,6 +6064,9 @@ msgstr "記事"
 
 msgid "Quote posts disabled"
 msgstr "引用投稿は無効です"
+
+msgid "No accounts match “{query}”"
+msgstr "「{query}」に一致するアカウントはありません"
 
 msgid "How to do?"
 msgstr "どうすればいいですか？"

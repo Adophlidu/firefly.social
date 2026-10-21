@@ -1532,6 +1532,9 @@ msgstr "提現已提交。"
 msgid "Current Positions"
 msgstr "目前倉位"
 
+msgid "Choose how Firefly looks to you."
+msgstr "選擇 Firefly 的顯示外觀。"
+
 msgid "Game N Winner"
 msgstr "第 N 局勝者"
 
@@ -1921,9 +1924,6 @@ msgstr "連接 EVM 相容錢包"
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {新增留言} reply {發佈你的留言} other {{1}}}"
-
-msgid "<0/>EVM wallets"
-msgstr "<0/>EVM 錢包"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} 已經綁定了。"
@@ -3290,6 +3290,9 @@ msgstr "貼上"
 msgid "Failed to add favorite"
 msgstr "加入收藏失敗"
 
+msgid "Search connected accounts"
+msgstr "搜尋已連接的帳號"
+
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
 msgstr "連接失敗。{0}"
@@ -3425,6 +3428,9 @@ msgstr "檢測到非合約地址。"
 
 msgid "Home"
 msgstr "主頁"
+
+msgid "No wallets match “{query}”"
+msgstr "沒有與「{query}」相符的錢包"
 
 msgid "Used 1 tool"
 msgstr "已使用 1 個工具"
@@ -3572,6 +3578,9 @@ msgstr "黑名單功能"
 msgid "Order canceled"
 msgstr "訂單已取消"
 
+msgid "Show {hiddenCount} more"
+msgstr "再顯示 {hiddenCount} 個"
+
 msgid "Article collected successfully!"
 msgstr "文章鑄造收集成功！"
 
@@ -3591,9 +3600,6 @@ msgstr "訂單更新已提交。"
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 你的貼文已發布至 {0}。"
-
-msgid "Add an existing account"
-msgstr "新增現有帳號"
 
 msgid "Volume(24h) · Market Cap"
 msgstr "24小時交易量 · 市值"
@@ -3657,6 +3663,9 @@ msgstr "找不到個人檔案"
 
 msgid "Refund"
 msgstr "退款"
+
+msgid "Search wallets"
+msgstr "搜尋錢包"
 
 msgid "Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics."
 msgstr "目前存取受限。輸入邀請碼即可解鎖 Web3 AI 搜尋與鏈上分析。"
@@ -4479,6 +4488,9 @@ msgstr "新增網路"
 msgid "Disconnecting…"
 msgstr "中斷連線中…"
 
+msgid "Add account"
+msgstr "新增帳號"
+
 msgid "Portfolio"
 msgstr "投資組合"
 
@@ -4695,6 +4707,9 @@ msgstr "錢包餘額"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "保存於 {0}"
+
+msgid "Choose the language used across Firefly."
+msgstr "選擇 Firefly 使用的語言。"
 
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
@@ -5555,6 +5570,9 @@ msgstr "Superfortune"
 msgid "Post collected successfully!"
 msgstr "貼文鑄造收集成功！"
 
+msgid "Filter by platform"
+msgstr "依平台篩選"
+
 msgid "Invalid price increment."
 msgstr "價格精度無效。"
 
@@ -5569,6 +5587,9 @@ msgstr "打賞"
 
 msgid "Unmute"
 msgstr "取消隱藏"
+
+msgid "Filter by chain"
+msgstr "依鏈篩選"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果：{outcomeLabel}"
@@ -6043,6 +6064,9 @@ msgstr "文章"
 
 msgid "Quote posts disabled"
 msgstr "無法轉發"
+
+msgid "No accounts match “{query}”"
+msgstr "沒有與「{query}」相符的帳號"
 
 msgid "How to do?"
 msgstr "該怎麼做？"
