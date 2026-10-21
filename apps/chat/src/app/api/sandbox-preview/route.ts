@@ -3,6 +3,7 @@ import {
     isSandboxPreviewGone,
     sandboxPreviewContentType,
     sandboxPreviewFileName,
+    sandboxPreviewKind,
 } from '#/lib/sandboxPreview.js';
 
 export async function GET(request: Request) {
@@ -13,7 +14,11 @@ export async function GET(request: Request) {
     }
 
     if (params.get('download') === '1') return proxy(url, 'attachment');
-    if (params.get('inline') === '1') return proxy(url, 'inline');
+    if (params.get('inline') === '1') {
+        // Inline responses render on our origin, so only PDFs (forced type, no scripts) qualify.
+        if (sandboxPreviewKind(url) !== 'pdf') return Response.json({ expired: false }, { status: 400 });
+        return proxy(url, 'inline');
+    }
 
     try {
         const response = await probe(url);
@@ -47,6 +52,9 @@ async function proxy(url: string, disposition: 'attachment' | 'inline') {
                 'Content-Type': sandboxPreviewContentType(url, response.headers.get('content-type')),
                 'Content-Disposition': `${disposition}; filename="${fileName}"`,
                 'Cache-Control': 'no-store',
+                'X-Content-Type-Options': 'nosniff',
+                // Chrome's PDF viewer does not render under a CSP sandbox; downloads never render.
+                ...(disposition === 'attachment' ? { 'Content-Security-Policy': 'sandbox' } : {}),
             },
         });
     } catch {
