@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "个人战绩看板",
             "myPositions": "我的持仓",
-            "loginTitle": "登录后追踪你的战绩",
-            "loginCopy": "登录 Firefly 账号即可报名参赛、追踪积分并查看实时排名。",
             "signupTitle": "还未报名参赛",
             "signupCopy": "用一笔初始保证金锁定积分比例 —— 每人从 100 积分起步，预测 Worlds 赛事让积分增长。",
             "profileLabel": "我的资料",

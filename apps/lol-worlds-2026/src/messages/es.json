@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "Mi panel de rendimiento",
             "myPositions": "Mis posiciones",
-            "loginTitle": "Inicia sesión para seguir tu campaña",
-            "loginCopy": "Inicia sesión con tu cuenta de Firefly para participar, seguir tus puntos y ver tu puesto en tiempo real.",
             "signupTitle": "Aún no participas",
             "signupCopy": "Fija tu proporción de puntos con un depósito inicial — todo el mundo empieza con 100 puntos y los hace crecer prediciendo los partidos de Worlds.",
             "profileLabel": "Mi perfil",

@@ -4,8 +4,8 @@ import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enum
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';

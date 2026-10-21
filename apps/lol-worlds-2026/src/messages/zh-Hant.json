@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "個人戰績看板",
             "myPositions": "我的持倉",
-            "loginTitle": "登入後追蹤你的戰績",
-            "loginCopy": "登入 Firefly 帳號即可報名參賽、追蹤積分並查看即時排名。",
             "signupTitle": "尚未報名參賽",
             "signupCopy": "用一筆初始保證金鎖定積分比例 —— 每人從 100 積分起步，預測 Worlds 賽事讓積分增長。",
             "profileLabel": "我的資料",

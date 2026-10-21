@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "My Dashboard",
             "myPositions": "My Positions",
-            "loginTitle": "Log in to track your campaign",
-            "loginCopy": "Sign in with your Firefly account to join the contest, track your points and watch your rank climb.",
             "signupTitle": "Not joined yet",
             "signupCopy": "Lock your points ratio with an initial deposit — everyone starts with 100 points. Predict Worlds matches to grow your balance.",
             "profileLabel": "My Profile",

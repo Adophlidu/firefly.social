@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "マイダッシュボード",
             "myPositions": "ポジション",
-            "loginTitle": "ログインして戦績をチェック",
-            "loginCopy": "Firefly アカウントでログインすると、エントリー・ポイント追跡・順位確認ができます。",
             "signupTitle": "まだエントリーしていません",
             "signupCopy": "初回デポジットでポイントレシオを確定 — 全員100ptからスタートし、Worlds の予想でポイントを育てましょう。",
             "profileLabel": "プロフィール",

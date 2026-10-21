@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo, type ReactNode } from 'react';
 import { toast } from 'sonner';
@@ -14,12 +15,12 @@ import { shortenAddress } from '#/helpers/shortenAddress.js';
 import { useAccountProfile } from '#/hooks/useAccountProfile.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
-import { useLogin, useLoginState } from '#/hooks/useLogin.js';
+import { useLoginState } from '#/hooks/useLogin.js';
 import { captureClimbClick, captureRedirectClick } from '#/providers/telemetry/captureLolEvent.js';
 
 function KpiCard({ children, className = '' }: { children: ReactNode; className?: string }) {
     return (
-        <div className={`flex flex-col gap-2 overflow-hidden rounded-[4px] bg-[#1b1f30] p-4 ${className}`}>
+        <div className={cn('flex flex-col gap-2 overflow-hidden rounded-[4px] bg-[#1b1f30] p-4', className)}>
             {children}
         </div>
     );
@@ -51,7 +52,6 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
     const t = useTranslations('lol.dashboard');
     const tCta = useTranslations('lol.cta');
     const loginState = useLoginState();
-    const [, triggerLogin] = useLogin();
     const { profile, isLoading } = useContestProfile();
     const accountProfile = useAccountProfile();
     const { polymarketAddress } = useGlobalData();
@@ -135,27 +135,8 @@ export const MyDashboard = memo(function MyDashboard({ onSignup }: MyDashboardPr
         />
     );
 
-    // Logged out — one wide login CTA card.
-    if (!isLoggedIn) {
-        return (
-            <section className="flex w-full flex-col gap-4">
-                {header}
-                <button
-                    type="button"
-                    onClick={() => void triggerLogin()}
-                    className="flex flex-col items-start gap-2 rounded-[4px] bg-[#1b1f30] p-6 text-left transition-colors hover:bg-[#20243a]"
-                >
-                    <span className="font-space-grotesk text-[13px] font-bold tracking-[1.4px] text-[#c4c5da] uppercase">
-                        {t('loginTitle')}
-                    </span>
-                    <span className="text-[15px] leading-6 text-[#dee1fa]">{t('loginCopy')}</span>
-                    <span className="mt-1 rounded-[2px] bg-[#2547ff] px-4 py-[6px] text-[12px] font-medium tracking-[0.65px] text-[#d9dcff] uppercase">
-                        {tCta('login')}
-                    </span>
-                </button>
-            </section>
-        );
-    }
+    // Logged out — the whole dashboard section stays hidden.
+    if (!isLoggedIn) return null;
 
     // Joined-but-resolving (or logged-in skeleton) state.
     if (isResolving) {

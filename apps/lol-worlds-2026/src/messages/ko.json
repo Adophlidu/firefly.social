@@ -23,8 +23,6 @@
         "dashboard": {
             "title": "내 대시보드",
             "myPositions": "내 포지션",
-            "loginTitle": "로그인하고 전적 확인",
-            "loginCopy": "Firefly 계정으로 로그인하면 참가 신청, 포인트 추적, 실시간 랭킹 확인이 가능합니다.",
             "signupTitle": "아직 참가하지 않았습니다",
             "signupCopy": "초기 입금으로 포인트 비율을 고정하세요 — 모두 100pt로 시작해 Worlds 예측으로 포인트를 키웁니다.",
             "profileLabel": "내 프로필",
