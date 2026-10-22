@@ -1,8 +1,8 @@
 import { VERCEL_ENV } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/lol-worlds-2026';
 
-export const FIREFLY_PROD_API_URL = 'https://api.firefly.land';
-export const FIREFLY_DEV_API_URL = 'https://api-dev.firefly.land';
+const FIREFLY_PROD_API_URL = 'https://api.firefly.land';
+const FIREFLY_DEV_API_URL = 'https://api-dev.firefly.land';
 
 /**
  * Hostnames served by the production backend. Every environment embeds the

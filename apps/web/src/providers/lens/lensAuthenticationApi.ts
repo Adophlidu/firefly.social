@@ -4,7 +4,7 @@ import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 import type { LensSession } from '#/providers/lens/Session.js';
 
 // https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts#L19-L27
-export const LENS_CHALLENGE_MUTATION = `
+const LENS_CHALLENGE_MUTATION = `
     mutation FireflyLensChallenge($request: ChallengeRequest!) {
         value: challenge(request: $request) {
             id
@@ -14,7 +14,7 @@ export const LENS_CHALLENGE_MUTATION = `
 `;
 
 // https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts#L91-L99
-export const LENS_AUTHENTICATE_MUTATION = `
+const LENS_AUTHENTICATE_MUTATION = `
     mutation FireflyLensAuthenticate($request: SignedAuthChallenge!) {
         value: authenticate(request: $request) {
             __typename
@@ -37,7 +37,7 @@ export const LENS_AUTHENTICATE_MUTATION = `
 `;
 
 // https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts
-export const LENS_REVOKE_AUTHENTICATION_MUTATION = `
+const LENS_REVOKE_AUTHENTICATION_MUTATION = `
     mutation FireflyLensRevokeAuthentication($request: RevokeAuthenticationRequest!) {
         value: revokeAuthentication(request: $request)
     }

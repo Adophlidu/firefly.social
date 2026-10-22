@@ -1,7 +1,7 @@
 import { LOL_EVENT_ACTIVITY_URL } from '#/constants/lolConfig.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
-import { fetchFireflyAccountId } from '#/services/account/index.js';
+import { fetchFireflyAccountId } from '#/services/account/connection.js';
 
 // Best-effort lookup, cached (failures included) until the signed-in account changes.
 let accountIdPromise: Promise<string | undefined> | null = null;

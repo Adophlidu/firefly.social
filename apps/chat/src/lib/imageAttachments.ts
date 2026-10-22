@@ -38,20 +38,6 @@ export function isAcceptedImageType(type: string): boolean {
     return ACCEPTED_IMAGE_TYPES.has(type) || isHeicImageType(type);
 }
 
-export function filesFromDataTransfer(data: DataTransfer | null): File[] {
-    if (!data) return [];
-    if (data.files.length > 0) return Array.from(data.files);
-
-    const files: File[] = [];
-    for (const item of data.items) {
-        if (item.kind !== 'file') continue;
-        const file = item.getAsFile();
-        if (file) files.push(file);
-    }
-
-    return files;
-}
-
 export function buildImageUserContent(
     text: string,
     files: ReadonlyArray<Pick<ImageAttachmentDraft, 'bytes' | 'mediaType' | 'filename'>>,

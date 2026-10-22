@@ -11,9 +11,3 @@ export function formatSignedUsd(value: number, fractionDigits = 1): string {
     const sign = value >= 0 ? '+' : '-';
     return `${sign}$${formatAmount(Math.abs(value), fractionDigits)}`;
 }
-
-export function formatRewardAmount(value: number): string {
-    const abs = Math.abs(value);
-    if (abs >= 1000) return formatSignedUsd(value, 0);
-    return formatSignedUsd(value, 1);
-}

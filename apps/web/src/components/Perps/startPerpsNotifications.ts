@@ -19,7 +19,6 @@ import {
 } from '#/components/Perps/getPerpsMutationSuccessMessage.js';
 import { getPerpsNotificationMessage } from '#/components/Perps/getPerpsNotificationMessage.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
-import { setPerpsNotificationsActive } from '#/components/Perps/perpsNotificationSession.js';
 import { PerpsNotificationState } from '#/components/Perps/PerpsNotificationState.js';
 import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { logger } from '#/libs/Logger.js';
@@ -49,7 +48,6 @@ export function startPerpsNotifications(user: `0x${string}`) {
     let flushing = false;
     let reconciling = false;
     let reconcileAgain = false;
-    let orderSubscriptionReady = false;
 
     const schedule = (callback: () => void, delay: number) => {
         const timer = setTimeout(() => {
@@ -292,36 +290,28 @@ export function startPerpsNotifications(user: `0x${string}`) {
         }
     };
 
-    const subscribe = (factory: () => Promise<ISubscription>, onReady?: () => void) => {
+    const subscribe = (factory: () => Promise<ISubscription>) => {
         void factory()
             .then((handle) => {
                 if (disposed) void handle.unsubscribe().catch(() => {});
-                else {
-                    handles.add(handle);
-                    onReady?.();
-                }
+                else handles.add(handle);
             })
             .catch((error) => {
                 if (disposed) return;
                 logger.error('Failed to subscribe to perpetual notifications', error);
-                schedule(() => subscribe(factory, onReady), RETRY_DELAY);
+                schedule(() => subscribe(factory), RETRY_DELAY);
             });
     };
 
-    subscribe(
-        () =>
-            subscriptions.orderUpdates({ user }, (updates) => {
-                if (disposed) return;
+    subscribe(() =>
+        subscriptions.orderUpdates({ user }, (updates) => {
+            if (disposed) return;
 
-                for (const update of updates) {
-                    const oid = state.updateOrder(update);
-                    if (oid !== undefined) queue(oid);
-                }
-            }),
-        () => {
-            orderSubscriptionReady = true;
-            setPerpsNotificationsActive(user, transport.socket.readyState === WebSocket.OPEN);
-        },
+            for (const update of updates) {
+                const oid = state.updateOrder(update);
+                if (oid !== undefined) queue(oid);
+            }
+        }),
     );
     subscribe(() =>
         subscriptions.userFills({ user, aggregateByTime: false }, (event) => {
@@ -337,11 +327,7 @@ export function startPerpsNotifications(user: `0x${string}`) {
         }),
     );
 
-    const onOpen = () => {
-        setPerpsNotificationsActive(user, orderSubscriptionReady);
-        void reconcile();
-    };
-    const onClose = () => setPerpsNotificationsActive(user, false);
+    const onOpen = () => void reconcile();
     const onVisible = () => {
         if (document.visibilityState !== 'visible') return;
         pendingAcknowledgements.forEach((deliver) => deliver());
@@ -349,7 +335,6 @@ export function startPerpsNotifications(user: `0x${string}`) {
         void reconcile();
     };
     transport.socket.addEventListener('open', onOpen);
-    transport.socket.addEventListener('close', onClose);
     document.addEventListener('visibilitychange', onVisible);
 
     return () => {
@@ -357,10 +342,8 @@ export function startPerpsNotifications(user: `0x${string}`) {
         unsubscribeMutations();
         unsubscribeOperations();
         abort.abort();
-        setPerpsNotificationsActive(user, false);
         timers.forEach(clearTimeout);
         transport.socket.removeEventListener('open', onOpen);
-        transport.socket.removeEventListener('close', onClose);
         document.removeEventListener('visibilitychange', onVisible);
         handles.forEach((handle) => void handle.unsubscribe().catch(() => {}));
         void transport.close().catch((error) => logger.error('Failed to close perpetual notifications', error));

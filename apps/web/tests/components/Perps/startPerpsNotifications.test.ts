@@ -8,10 +8,6 @@ import type {
 } from '@nktkas/hyperliquid/api/subscription';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-    arePerpsNotificationsActive,
-    setPerpsNotificationsActive,
-} from '#/components/Perps/perpsNotificationSession.js';
 import { startPerpsNotifications } from '#/components/Perps/startPerpsNotifications.js';
 
 const mocks = vi.hoisted(() => ({
@@ -238,7 +234,6 @@ describe('global perpetual notifications', () => {
         async (operation) => {
             stop = startPerpsNotifications(user);
             await vi.advanceTimersByTimeAsync(0);
-            setPerpsNotificationsActive(user, true);
             mocks.mutation?.({
                 type: 'PERPS_MUTATION_SETTLED',
                 operation,
@@ -319,7 +314,6 @@ describe('global perpetual notifications', () => {
     it('confirms an operation without waiting for an active stream', async () => {
         stop = startPerpsNotifications(user);
         await vi.advanceTimersByTimeAsync(0);
-        setPerpsNotificationsActive(user, true);
         mocks.mutation?.({
             type: 'PERPS_MUTATION_SETTLED',
             operation: 'market-close',
@@ -591,7 +585,6 @@ describe('global perpetual notifications', () => {
         stop = startPerpsNotifications(user);
         Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
         await vi.advanceTimersByTimeAsync(0);
-        setPerpsNotificationsActive(user, true);
         mocks.mutation?.({
             type: 'PERPS_MUTATION_SETTLED',
             operation: 'place-order',
@@ -901,7 +894,6 @@ describe('global perpetual notifications', () => {
         oldCallback?.({ user, fills: [fill] });
         await vi.advanceTimersByTimeAsync(4000);
         expect(mocks.success).not.toHaveBeenCalled();
-        expect(arePerpsNotificationsActive(user)).toBe(false);
         expect(mocks.close).toHaveBeenCalled();
     });
 

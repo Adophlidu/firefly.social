@@ -6,22 +6,22 @@ import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 const FIREFLY_ORIGIN = 'https://firefly.social';
 
-export function getPolymarketEventDetailPath(eventSlug: string): string {
+function getPolymarketEventDetailPath(eventSlug: string): string {
     const slug = eventSlug.trim();
     return `/polymarket/event/${encodeURIComponent(slug)}`;
 }
 
-export function getPolymarketEventDetailUrl(eventSlug: string): string {
+function getPolymarketEventDetailUrl(eventSlug: string): string {
     return `${FIREFLY_ORIGIN}${getPolymarketEventDetailPath(eventSlug)}`;
 }
 
 /** In-app prediction profile — mirrors web RouteResolver.betsProfile (platform=polymarket). */
-export function getPolymarketProfilePath(address: string): string {
+function getPolymarketProfilePath(address: string): string {
     const trimmed = address.trim();
     return `/polymarket/profile/${encodeURIComponent(trimmed)}`;
 }
 
-export function getPolymarketProfileUrl(address: string): string {
+function getPolymarketProfileUrl(address: string): string {
     return `${FIREFLY_ORIGIN}${getPolymarketProfilePath(address)}`;
 }
 

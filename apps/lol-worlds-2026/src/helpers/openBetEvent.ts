@@ -16,7 +16,7 @@ export interface BetEventQuery {
 }
 
 /** Mirrors apps/web createBetEventPath — the wallet bet-page deep-link path. */
-export function createBetEventPath(eventIdOrSlug: string, query: BetEventQuery = {}): string {
+function createBetEventPath(eventIdOrSlug: string, query: BetEventQuery = {}): string {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(query)) {
         if (value !== undefined && value !== null) params.set(key, String(value));

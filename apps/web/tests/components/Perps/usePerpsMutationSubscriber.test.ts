@@ -5,7 +5,6 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { createElement, type PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setPerpsNotificationsActive } from '#/components/Perps/perpsNotificationSession.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -71,22 +70,17 @@ describe('usePerpsMutationSubscriber', () => {
 
     it('leaves cancellation notifications to the active account stream while still closing the wallet', () => {
         const address = '0x1111111111111111111111111111111111111111';
-        setPerpsNotificationsActive(address, true);
-        try {
-            renderHook(() => usePerpsMutationSubscriber(address), { wrapper });
-            act(() => {
-                useGlobalState.getState().publishWalletEvent('PERPS_MUTATION_SETTLED', {
-                    type: 'PERPS_MUTATION_SETTLED',
-                    operation: 'cancel-order',
-                    status: 'success',
-                    orderId: '1',
-                });
+        renderHook(() => usePerpsMutationSubscriber(address), { wrapper });
+        act(() => {
+            useGlobalState.getState().publishWalletEvent('PERPS_MUTATION_SETTLED', {
+                type: 'PERPS_MUTATION_SETTLED',
+                operation: 'cancel-order',
+                status: 'success',
+                orderId: '1',
             });
-            expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(false);
-            expect(mocks.enqueueSuccessMessage).not.toHaveBeenCalled();
-        } finally {
-            setPerpsNotificationsActive(address, false);
-        }
+        });
+        expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(false);
+        expect(mocks.enqueueSuccessMessage).not.toHaveBeenCalled();
     });
 
     it('leaves cancellation feedback to the global listener even when the stream is unavailable', () => {

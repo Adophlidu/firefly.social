@@ -6,7 +6,7 @@ import {
 } from 'next/font/google';
 
 /** Figma display face — hero H1 line 1 ("LOL Worlds 2026"). */
-export const bungee = Bungee({
+const bungee = Bungee({
     subsets: ['latin'],
     weight: '400',
     variable: '--font-bungee',
@@ -14,7 +14,7 @@ export const bungee = Bungee({
 });
 
 /** Figma condensed display face — headings, big numbers, countdown, prices. */
-export const anton = Anton({
+const anton = Anton({
     subsets: ['latin'],
     weight: '400',
     variable: '--font-anton',
@@ -22,7 +22,7 @@ export const anton = Anton({
 });
 
 /** Figma UI face — labels, numbers, table text. */
-export const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = Space_Grotesk({
     subsets: ['latin'],
     weight: ['300', '400', '500', '600', '700'],
     variable: '--font-space-grotesk',
@@ -30,7 +30,7 @@ export const spaceGrotesk = Space_Grotesk({
 });
 
 /** Figma body face. */
-export const inter = Inter({
+const inter = Inter({
     subsets: ['latin'],
     variable: '--font-inter',
     display: 'swap',

@@ -7,7 +7,7 @@ export type { Locale } from '#/i18n/locale.js';
 
 let pendingLocalePromise: Promise<Locale> | null = null;
 
-export function getLocale(): Locale {
+function getLocale(): Locale {
     return getLocaleFromCookie() ?? defaultLocale;
 }
 

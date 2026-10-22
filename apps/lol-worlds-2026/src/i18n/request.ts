@@ -4,9 +4,6 @@ import { getRequestConfig } from 'next-intl/server';
 
 import { resolveActivityLocaleFromCookie } from '#/i18n/locale.js';
 
-export type { Locale } from '#/i18n/locale.js';
-export { activityLocales, defaultLocale, locales, toActivityLocale } from '#/i18n/locale.js';
-
 export default getRequestConfig(async () => {
     const cookieStore = await cookies();
     const headersList = await headers();

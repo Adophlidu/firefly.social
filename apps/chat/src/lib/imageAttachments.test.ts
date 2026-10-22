@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
     buildImageUserContent,
-    filesFromDataTransfer,
     isAcceptedImageType,
     isHeicImageType,
     MAX_CHAT_IMAGES,
@@ -39,12 +38,6 @@ describe('buildImageUserContent', () => {
         expect(parts).toHaveLength(3);
         expect(parts[1]).toMatchObject({ type: 'file', filename: 'a.jpg' });
         expect(parts[2]).toMatchObject({ type: 'file', filename: 'b.png' });
-    });
-});
-
-describe('filesFromDataTransfer', () => {
-    it('returns an empty list when the transfer is missing', () => {
-        expect(filesFromDataTransfer(null)).toEqual([]);
     });
 });
 

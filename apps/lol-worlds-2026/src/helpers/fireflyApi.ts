@@ -4,7 +4,7 @@ import { getFireflyApiUrl } from '#/constants/fireflyApiUrl.js';
 import { getFireflyToken } from '#/helpers/getFireflyToken.js';
 import type { FireflyApiResponse } from '#/types/fireflyApi.js';
 
-export function resolveFireflyApiData<T>(response: FireflyApiResponse<T>, allowNullData = false): T {
+function resolveFireflyApiData<T>(response: FireflyApiResponse<T>, allowNullData = false): T {
     if (response.error?.length) {
         throw new Error(response.error[0] ?? 'Unknown error');
     }

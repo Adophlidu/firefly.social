@@ -6,14 +6,14 @@ export interface Avatar {
     fallback: string;
 }
 
-export interface FireflyAccountConnectionItem {
+interface FireflyAccountConnectionItem {
     connected?: boolean;
     uid?: string;
     displayName?: string | null;
     avatar?: string | null;
 }
 
-export interface AccountConnectionDto {
+interface AccountConnectionDto {
     account?: FireflyAccountConnectionItem[];
 }
 
@@ -29,7 +29,7 @@ function pickConnectedAccount(
     return account.find((item) => item.connected && item.uid) ?? account.find((item) => item.connected);
 }
 
-export function mapAccountConnectionToProfile(data: AccountConnectionDto): AccountConnectionProfile {
+function mapAccountConnectionToProfile(data: AccountConnectionDto): AccountConnectionProfile {
     const connected = pickConnectedAccount(data.account);
     const nicknameRaw = connected?.displayName;
     const nickname = typeof nicknameRaw === 'string' && nicknameRaw.trim().length > 0 ? nicknameRaw.trim() : null;

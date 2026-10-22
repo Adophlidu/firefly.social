@@ -20,8 +20,7 @@ export const LOL_EVENT_ENDS_AT = '2026-11-15T20:00:00.000Z';
 /** Fallback activity status until `/v1/activity/info` resolves. */
 export const LOL_MOCK_ACTIVITY_STATUS: 'not_started' | 'active' | 'ended' = 'active';
 
-/** Activity + share URL used in compose copy and telemetry. */
-export const LOL_EVENT_SHARE_URL = 'https://firefly.social/event/lol-worlds';
+/** Activity URL used in compose copy and telemetry. */
 export const LOL_EVENT_ACTIVITY_URL = 'https://firefly.social/event/lol-worlds';
 
 /** Firefly prediction category page for League of Legends (Climb / Keep climbing). */

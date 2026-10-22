@@ -1,10 +1,7 @@
 export type Locale = 'en' | 'zh-Hans' | 'zh-Hant';
 
-export const locales: Locale[] = ['en', 'zh-Hans', 'zh-Hant'];
+const locales: Locale[] = ['en', 'zh-Hans', 'zh-Hant'];
 export const defaultLocale: Locale = 'en';
-
-/** Locales rendered on the World Cup activity. */
-export const activityLocales: Locale[] = locales;
 
 /** Resolve locale for this embedded activity (pass-through). */
 export function toActivityLocale(locale: Locale): Locale {

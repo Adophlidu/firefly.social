@@ -24,7 +24,7 @@ export function renderSocialProfileClientCard(
     return <SocialProfileClientCard data={data} compact={options?.compact} />;
 }
 
-export const SocialProfileClientCard = memo(function SocialProfileClientCard({
+const SocialProfileClientCard = memo(function SocialProfileClientCard({
     data,
     compact,
 }: {

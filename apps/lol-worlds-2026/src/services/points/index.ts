@@ -29,7 +29,7 @@ import type {
 
 // --- DTOs (wire format: camelCase keys, 8-dp decimal strings) ---
 
-export interface LolWorldsCardDto {
+interface LolWorldsCardDto {
     id: number;
     /** '' while the entry is not scoring (legacy pending / eliminated / closed). */
     depositAddress: string;
@@ -45,14 +45,14 @@ export interface LolWorldsCardDto {
     startedAt: string;
 }
 
-export interface LolWorldsSelfDto extends LolWorldsCardDto {
+interface LolWorldsSelfDto extends LolWorldsCardDto {
     /** null while not active. */
     rank: number | null;
     /** PnL-rate gap to the rank above; null at #1 or unranked. */
     gapToPrev: string | null;
 }
 
-export interface LolWorldsLeaderboardDto {
+interface LolWorldsLeaderboardDto {
     /** Bare cards — rank is the offset within the ordering. */
     list: LolWorldsCardDto[];
     total: number;
@@ -68,7 +68,7 @@ function toNumber(value: string | null | undefined): number {
     return Number.isFinite(parsed) ? parsed : 0;
 }
 
-export function mapProfileDto(dto: LolWorldsCardDto, rank?: number | null, rankGap?: number | null): ContestProfile {
+function mapProfileDto(dto: LolWorldsCardDto, rank?: number | null, rankGap?: number | null): ContestProfile {
     return {
         joined: true,
         entryId: dto.id,
@@ -89,7 +89,7 @@ export function mapProfileDto(dto: LolWorldsCardDto, rank?: number | null, rankG
     };
 }
 
-export function mapLeaderboardItemDto(dto: LolWorldsCardDto, rank: number): LeaderboardEntry {
+function mapLeaderboardItemDto(dto: LolWorldsCardDto, rank: number): LeaderboardEntry {
     return {
         entryId: dto.id,
         rank,
