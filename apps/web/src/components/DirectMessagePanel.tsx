@@ -69,7 +69,8 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                 )}
             >
                 {isMinimized ? (
-                    <div className="flex h-[60px] shrink-0 items-center gap-3 bg-lightBg px-4">
+                    // Same inset and button treatment as the expanded header's collapse arrow below.
+                    <div className="flex h-[60px] shrink-0 items-center gap-3 bg-lightBg px-5">
                         <button
                             type="button"
                             className="flex min-w-0 flex-1 items-center gap-3 text-left"
@@ -83,11 +84,18 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                             />
                             <span className="min-w-0 flex-1 truncate text-sm font-bold">{panelTitle}</span>
                         </button>
-                        <IconButton icon={CloseIcon} label={t`Close`} onClick={onClose} />
+                        <IconButton
+                            icon={CloseIcon}
+                            label={t`Close`}
+                            size="md"
+                            shape="circle"
+                            className="border border-secondaryLine bg-bg"
+                            onClick={onClose}
+                        />
                     </div>
                 ) : (
                     // Mirrors the Firefly Wallet drawer header: app title on the left, collapse arrow on the right.
-                    <div className="flex h-14 shrink-0 items-center justify-between whitespace-nowrap border-b border-line bg-primaryBottom px-5">
+                    <div className="flex h-14 shrink-0 items-center justify-between whitespace-nowrap border-b border-line bg-primaryBottom px-5 dark:bg-[#14171A]">
                         <div className="flex items-center text-medium font-medium">
                             <MailIcon width={20} height={20} className="mr-2" />
                             <Trans>Firefly Message</Trans>
