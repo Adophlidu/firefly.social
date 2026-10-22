@@ -418,7 +418,7 @@ export function FireflyWallet() {
                             className="absolute left-1/2 top-2 hidden h-1 w-10 -translate-x-1/2 rounded-full bg-secondaryLine max-md:block"
                         />
                         <div className="flex items-center text-medium font-medium">
-                            <WalletIcon width={18.375} height={15.75} className="mr-2" />
+                            <WalletIcon width={21} height={18} className="mr-2" />
                             <Trans>Firefly Wallets</Trans>
                         </div>
                         <div className="flex items-center gap-2">
@@ -428,8 +428,8 @@ export function FireflyWallet() {
                                     className="relative"
                                     menuOnClick={(e) => e.stopPropagation()}
                                     menuButton={
-                                        <HeadlessMenuButton className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10">
-                                            <MoreIcon width={12} height={12} />
+                                        <HeadlessMenuButton className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10">
+                                            <MoreIcon width={20} height={20} />
                                         </HeadlessMenuButton>
                                     }
                                 >
@@ -503,7 +503,7 @@ export function FireflyWallet() {
                             <IconButton
                                 icon={ChevronDownIcon}
                                 label={isOpen ? t`Close Firefly Wallet` : t`Open Firefly Wallet`}
-                                size="sm"
+                                size="md"
                                 shape="circle"
                                 iconProps={{ className: cn({ 'rotate-180': !isOpen }) }}
                                 className="border border-secondaryLine bg-bg max-md:size-10"

@@ -784,6 +784,9 @@ msgstr "보유자 ({0})"
 msgid "Minimize"
 msgstr "최소화"
 
+msgid "Firefly Message"
+msgstr "Firefly 메시지"
+
 msgid "Trending"
 msgstr "트렌딩"
 
@@ -3016,9 +3019,6 @@ msgstr "다시 연결"
 
 msgid "No suspected malicious behavior found."
 msgstr "악성 행위가 의심되지 않습니다."
-
-msgid "Open in Messages"
-msgstr "메시지에서 열기"
 
 msgid "Failed to load history."
 msgstr "기록을 불러오지 못했습니다."

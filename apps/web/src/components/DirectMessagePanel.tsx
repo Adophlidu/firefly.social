@@ -1,15 +1,14 @@
 'use client';
 
-import { useRouter } from '@bprogress/next';
-import { PageRoute } from '@dimensiondev/enums';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
-import { SubtractSquareIcon } from '@dimensiondev/icons/SubtractSquareIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef } from 'react';
 
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
@@ -25,15 +24,16 @@ interface DirectMessagePanelProps {
 }
 
 /**
- * Floating DM window: host-side chrome (position, size, minimize/close/expand) around the
- * standalone DM app, embedded same-origin through the `/dm-iframe` rewrite.
+ * Floating DM window: host-side chrome (position, size, minimize/close) around the standalone
+ * DM app, embedded same-origin through the `/dm-iframe` rewrite.
  *
- * The peer's avatar and name live inside the iframe's own thread header, so the chrome only
- * carries the window controls — and shows the identity in the minimized bar, which is all that
- * is left of the window then. Minimizing collapses the frame's height rather than unmounting the
- * iframe: an unmount would drop the loaded conversation and reload the whole app on restore. The
- * app is told about that instead, since a collapsed frame still renders and would otherwise keep
- * marking the conversation read behind the user's back.
+ * The peer's avatar and name live inside the iframe's own thread header, so the expanded chrome
+ * is the same app-title bar as the Firefly Wallet drawer with a collapse arrow — and shows the
+ * identity (plus Close) in the minimized bar, which is all that is left of the window then.
+ * Minimizing collapses the frame's height rather than unmounting the iframe: an unmount would
+ * drop the loaded conversation and reload the whole app on restore. The app is told about that
+ * instead, since a collapsed frame still renders and would otherwise keep marking the
+ * conversation read behind the user's back.
  */
 export const DirectMessagePanel = memo(function DirectMessagePanel({
     openRequestId,
@@ -42,7 +42,6 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
     onMinimizedChange,
     onClose,
 }: DirectMessagePanelProps) {
-    const router = useRouter();
     const frameRef = useRef<HTMLIFrameElement>(null);
     const bridgeFrameRef = useBridgeFrameRef('dm', frameRef);
     const src = resolveDmPanelIframeSrc(target.targetUserId);
@@ -69,13 +68,8 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                     },
                 )}
             >
-                <div
-                    className={cn('flex shrink-0 items-center gap-3 bg-lightBg px-4', {
-                        'h-[60px]': isMinimized,
-                        'h-10 justify-end border-b border-line px-2': !isMinimized,
-                    })}
-                >
-                    {isMinimized ? (
+                {isMinimized ? (
+                    <div className="flex h-[60px] shrink-0 items-center gap-3 bg-lightBg px-4">
                         <button
                             type="button"
                             className="flex min-w-0 flex-1 items-center gap-3 text-left"
@@ -89,25 +83,25 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                             />
                             <span className="min-w-0 flex-1 truncate text-sm font-bold">{panelTitle}</span>
                         </button>
-                    ) : (
-                        <>
-                            <IconButton
-                                icon={MailIcon}
-                                label={t`Open in Messages`}
-                                onClick={() => {
-                                    onClose();
-                                    router.push(`${PageRoute.Messages}?to=${encodeURIComponent(target.targetUserId)}`);
-                                }}
-                            />
-                            <IconButton
-                                icon={SubtractSquareIcon}
-                                label={t`Minimize`}
-                                onClick={() => onMinimizedChange(true)}
-                            />
-                        </>
-                    )}
-                    <IconButton icon={CloseIcon} label={t`Close`} onClick={onClose} />
-                </div>
+                        <IconButton icon={CloseIcon} label={t`Close`} onClick={onClose} />
+                    </div>
+                ) : (
+                    // Mirrors the Firefly Wallet drawer header: app title on the left, collapse arrow on the right.
+                    <div className="flex h-14 shrink-0 items-center justify-between whitespace-nowrap border-b border-line bg-primaryBottom px-5">
+                        <div className="flex items-center text-medium font-medium">
+                            <MailIcon width={20} height={20} className="mr-2" />
+                            <Trans>Firefly Message</Trans>
+                        </div>
+                        <IconButton
+                            icon={ChevronDownIcon}
+                            label={t`Minimize`}
+                            size="md"
+                            shape="circle"
+                            className="border border-secondaryLine bg-bg"
+                            onClick={() => onMinimizedChange(true)}
+                        />
+                    </div>
+                )}
 
                 {/* Frame titles name the embedded app, matching DmEmbed's "Firefly Messages". */}
                 <iframe

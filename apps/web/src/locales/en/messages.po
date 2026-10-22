@@ -790,6 +790,9 @@ msgstr "Holders ({0})"
 msgid "Minimize"
 msgstr "Minimize"
 
+msgid "Firefly Message"
+msgstr "Firefly Message"
+
 msgid "Trending"
 msgstr "Trending"
 
@@ -3032,9 +3035,6 @@ msgstr "Reconnect"
 
 msgid "No suspected malicious behavior found."
 msgstr "No suspected malicious behavior found."
-
-msgid "Open in Messages"
-msgstr "Open in Messages"
 
 msgid "Failed to load history."
 msgstr "Failed to load history."

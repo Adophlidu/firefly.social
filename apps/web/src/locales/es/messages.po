@@ -791,6 +791,9 @@ msgstr "Titulares ({0})"
 msgid "Minimize"
 msgstr "Minimizar"
 
+msgid "Firefly Message"
+msgstr "Mensaje Firefly"
+
 msgid "Trending"
 msgstr "Tendencias"
 
@@ -3033,9 +3036,6 @@ msgstr "Reconectar"
 
 msgid "No suspected malicious behavior found."
 msgstr "No se ha detectado comportamiento posiblemente malicioso."
-
-msgid "Open in Messages"
-msgstr "Abrir en Mensajes"
 
 msgid "Failed to load history."
 msgstr "No se pudo cargar el historial."

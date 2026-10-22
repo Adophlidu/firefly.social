@@ -784,6 +784,9 @@ msgstr "持有者 ({0})"
 msgid "Minimize"
 msgstr "最小化"
 
+msgid "Firefly Message"
+msgstr "Firefly 消息"
+
 msgid "Trending"
 msgstr "热门"
 
@@ -3016,9 +3019,6 @@ msgstr "重新连接"
 
 msgid "No suspected malicious behavior found."
 msgstr "未发现疑似恶意行为。"
-
-msgid "Open in Messages"
-msgstr "在消息中打开"
 
 msgid "Failed to load history."
 msgstr "加载历史记录失败。"

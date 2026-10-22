@@ -6,9 +6,6 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
 
-const { push } = vi.hoisted(() => ({ push: vi.fn() }));
-
-vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
     Tooltip: ({ children }: { children: ReactNode }) => children,
 }));
@@ -59,7 +56,6 @@ function spyOnFramePostMessage() {
 
 afterEach(() => {
     cleanup();
-    push.mockReset();
     vi.restoreAllMocks();
 });
 
@@ -126,19 +122,16 @@ describe('DirectMessagePanel', () => {
         expect(onMinimizedChange).toHaveBeenCalledWith(false);
     });
 
-    test('closes the window and navigates to the full page when opening in Messages', () => {
-        const onClose = vi.fn();
-        render(panel({ onClose }));
+    test('names the embedded app in the expanded header, like the wallet drawer', () => {
+        render(panel());
 
-        fireEvent.click(screen.getByRole('button', { name: 'Open in Messages' }));
-
-        expect(onClose).toHaveBeenCalledOnce();
-        expect(push).toHaveBeenCalledWith('/messages?to=0xa11ce');
+        expect(screen.getByText('Firefly Message')).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
     });
 
-    test('closes the window from the close button', () => {
+    test('closes the window from the minimized bar', () => {
         const onClose = vi.fn();
-        render(panel({ onClose }));
+        render(panel({ isMinimized: true, onClose }));
 
         fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
