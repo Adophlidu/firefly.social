@@ -21,6 +21,7 @@ import type { CatalogCategory } from '#/catalog/types.js';
 import { EventGiftIconDemo } from '#/components/catalog/foundation/media-icons/EventGiftIconDemo.js';
 import { HlsPlayerDemo } from '#/components/catalog/foundation/media-icons/HlsPlayerDemo.js';
 import { SidebarMotionIconGallery } from '#/components/catalog/foundation/media-icons/SidebarMotionIconGallery.js';
+import { SquareChainIconGallery } from '#/components/catalog/foundation/media-icons/SquareChainIconGallery.js';
 import { SwiperIndicatorDemo } from '#/components/catalog/foundation/media-icons/SwiperIndicatorDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
@@ -132,12 +133,15 @@ export const mediaIconsCategory: CatalogCategory = {
             ],
         },
         {
-            slug: 'token-icon',
-            title: 'Token Icon',
+            slug: 'icons',
+            title: 'Icons',
             description:
-                "Live @dimensiondev/ui/TokenIcon — a token logo with a chain badge in the bottom-right corner. Resolves the logo from chainId + address (or takes an explicit icon url), tries a CDN-optimized variant first, and on failure falls back to a bg-main circle showing the token's first letter.",
+                'Brand and source marks from @dimensiondev/ui — token and chain logos, social / profile / related-source badges, the X mark and the Superfortune spinner. These carry their own colours and assets; the currentColor glyph set (@dimensiondev/icons) is documented under Design › Icons, and the animated sidebar glyphs under Sidebar Motion Icons.',
             examples: [
                 {
+                    label: 'Token Icon',
+                    description:
+                        "TokenIcon — a token logo with a chain badge in the bottom-right corner. Resolves the logo from chainId + address (or an explicit icon url), tries a CDN-optimized variant first, and falls back to a bg-main circle with the token's first letter.",
                     render: (
                         <SwatchGrid>
                             <Swatch label="icon + chain badge">
@@ -166,15 +170,10 @@ export const mediaIconsCategory: CatalogCategory = {
 <TokenIcon chainId={1} address={tokenAddress} name={tokenName} size={36} />
 <TokenIcon icon={logoUrl} name={tokenName} disableBadge />`,
                 },
-            ],
-        },
-        {
-            slug: 'chain-icon',
-            title: 'Chain Icon',
-            description:
-                'Live @dimensiondev/ui/ChainIcon — a rounded chain logo resolved from a numeric chainId (with a CoinGecko network-slug fallback and a DeBank fallback). Renders nothing when the chain is unknown and allowEmpty is set.',
-            examples: [
                 {
+                    label: 'Chain Icon',
+                    description:
+                        'ChainIcon — a rounded chain logo resolved from a numeric chainId (with a CoinGecko network-slug fallback and a DeBank fallback). Renders nothing when the chain is unknown and allowEmpty is set.',
                     render: (
                         <SwatchGrid>
                             <Swatch label="Ethereum">
@@ -198,6 +197,8 @@ export const mediaIconsCategory: CatalogCategory = {
 <ChainIcon chainId={unknownId} allowEmpty />`,
                 },
                 {
+                    label: 'Chain Icon · every chain',
+                    description: 'The full set ChainIcon resolves an icon for, served from firefly.social.',
                     render: (
                         <SwatchGrid>
                             {CHAIN_ICON_GALLERY.map((chain) => (
@@ -212,14 +213,26 @@ export const mediaIconsCategory: CatalogCategory = {
     <ChainIcon key={chain.chainId} chainId={chain.chainId} size={28} />
 ))}`,
                 },
-            ],
-        },
-        {
-            slug: 'social-source-icon',
-            title: 'Social Source Icon',
-            description: 'Live @dimensiondev/ui/SocialSourceIcon — real per-platform SVG marks from packages/assets.',
-            examples: [
                 {
+                    label: 'Chain Icon · square tiles',
+                    description:
+                        'Squircle tiles from the Foundations _Chains_Networks set, as theme-aware SVGs in @dimensiondev/assets/chains — light: brand tile + white glyph; dark: dark tile + brand glyph. apps/wallet uses them in ChainIcon and the TokenIcon badge for these 19 chains; Gnosis, Plasma and Robinhood keep the round icon.',
+                    render: <SquareChainIconGallery />,
+                    usage: `// The tiles live in @dimensiondev/assets, one pair per chain.
+import EthereumDarkIcon from '@dimensiondev/assets/chains/ethereum.dark.svg';
+import EthereumLightIcon from '@dimensiondev/assets/chains/ethereum.light.svg';
+
+const Tile = isDarkMode ? EthereumDarkIcon : EthereumLightIcon;
+<Tile role="img" aria-label="Blockchain: 1" width={24} height={24} />
+
+// apps/wallet resolves the pair by chain id and falls back to the round icon.
+import { ChainIcon } from '#/components/ChainIcon.js';
+
+<ChainIcon chainId={1} size={24} />`,
+                },
+                {
+                    label: 'Social Source Icon',
+                    description: 'SocialSourceIcon — real per-platform SVG marks from packages/assets.',
                     render: (
                         <SwatchGrid>
                             <Swatch label="Lens">
@@ -250,15 +263,10 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 <SocialSourceIcon source={Source.Twitter} size={24} />
 <SocialSourceIcon source={Source.Bsky} size={24} />`,
                 },
-            ],
-        },
-        {
-            slug: 'profile-source-icon',
-            title: 'Profile Source Icon',
-            description:
-                'Live @dimensiondev/ui/ProfileSourceIcon — social sources plus Firefly / Google / Apple / Email / Telegram. Apple and Email swap assets via isDark; apps/web still wraps this with useIsDarkMode so callers can omit isDark.',
-            examples: [
                 {
+                    label: 'Profile Source Icon',
+                    description:
+                        'ProfileSourceIcon — social sources plus Firefly / Google / Apple / Email / Telegram. Apple and Email swap assets via isDark; apps/web wraps this with useIsDarkMode so callers can omit isDark.',
                     render: (
                         <SwatchGrid>
                             <Swatch label="Firefly">
@@ -290,15 +298,10 @@ import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
 <ProfileSourceIcon source={Source.Email} size={24} />
 <ProfileSourceIcon source={Source.Telegram} size={24} />`,
                 },
-            ],
-        },
-        {
-            slug: 'x-icon',
-            title: 'X Icon',
-            description:
-                'Live @dimensiondev/ui/XIcon — Twitter/X mark with circle/square shapes and light/dark assets, selected via the isDark prop. apps/web still wraps this with useIsDarkMode so callers can omit isDark; that wrapper is app coupling and is not extracted.',
-            examples: [
                 {
+                    label: 'X Icon',
+                    description:
+                        'XIcon — Twitter/X mark with circle/square shapes and light/dark assets, selected via the isDark prop. apps/web wraps this with useIsDarkMode so callers can omit isDark; that wrapper is app coupling and is not extracted.',
                     render: (
                         <SwatchGrid>
                             <Swatch label="circle · light">
@@ -322,15 +325,10 @@ import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
 <XIcon width={24} height={24} square />
 <XIcon width={24} height={24} square isDark />`,
                 },
-            ],
-        },
-        {
-            slug: 'related-source-icon',
-            title: 'Related Source Icon',
-            description:
-                'Live @dimensiondev/ui/RelatedSourceIcon — solid-fill marks for wallet-related-account badges (renders null for sources with no icon).',
-            examples: [
                 {
+                    label: 'Related Source Icon',
+                    description:
+                        'RelatedSourceIcon — solid-fill marks for wallet-related-account badges (renders null for sources with no icon).',
                     render: (
                         <SwatchGrid>
                             <Swatch label="Lens">
@@ -350,6 +348,25 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 <RelatedSourceIcon source={RelatedWalletSource.lens} size={20} />
 <RelatedSourceIcon source={RelatedWalletSource.farcaster} size={20} />
 <RelatedSourceIcon source={RelatedWalletSource.twitter} size={20} />`,
+                },
+                {
+                    label: 'Superfortune Spinning Icon',
+                    description:
+                        'SuperfortuneSpinningIcon — the Superfortune entry logo with a rotating inner emblem (honours prefers-reduced-motion). durationSeconds controls rotation speed.',
+                    render: (
+                        <SwatchGrid>
+                            <Swatch label="default (8s)">
+                                <SuperfortuneSpinningIcon size={24} />
+                            </Swatch>
+                            <Swatch label="fast loader (1.6s)">
+                                <SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />
+                            </Swatch>
+                        </SwatchGrid>
+                    ),
+                    usage: `import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
+
+<SuperfortuneSpinningIcon size={24} />
+<SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />`,
                 },
             ],
         },
@@ -383,30 +400,6 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
                     usage: `import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 
 <ScannableQRCode url="https://firefly.social" size={160} scanned={false} countdown={30} />`,
-                },
-            ],
-        },
-        {
-            slug: 'superfortune-spinning-icon',
-            title: 'Superfortune Spinning Icon',
-            description:
-                'Live @dimensiondev/ui/SuperfortuneSpinningIcon — the Superfortune entry logo, with a rotating inner emblem (honours prefers-reduced-motion). durationSeconds controls rotation speed.',
-            examples: [
-                {
-                    render: (
-                        <SwatchGrid>
-                            <Swatch label="default (8s)">
-                                <SuperfortuneSpinningIcon size={24} />
-                            </Swatch>
-                            <Swatch label="fast loader (1.6s)">
-                                <SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />
-                            </Swatch>
-                        </SwatchGrid>
-                    ),
-                    usage: `import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
-
-<SuperfortuneSpinningIcon size={24} />
-<SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />`,
                 },
             ],
         },

@@ -16,7 +16,7 @@ export function ExampleCard({ label, description, render, usageCode, usageHtml }
         <div className="mt-10 first:mt-0">
             {label ? (
                 <div className="mb-3 flex items-baseline gap-2">
-                    <h3 className="text-base font-semibold text-main">{label}</h3>
+                    <h3 className="shrink-0 text-base font-semibold text-main">{label}</h3>
                     {description ? <p className="text-sm text-second">{description}</p> : null}
                 </div>
             ) : null}
