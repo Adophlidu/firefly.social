@@ -3,8 +3,8 @@ import MaskRoundIcon from '@dimensiondev/assets/mask.round.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { FIREFLY_TELEGRAM_URL } from '@dimensiondev/constants/static';
 import { PageRoute } from '@dimensiondev/enums';
-import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
-import { ShieldIcon } from '@dimensiondev/icons/ShieldIcon';
+import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
+import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
 import { Trans } from '@lingui/react/macro';
 
 import { DocumentCard } from '#/app/[locale]/(settings)/components/DocumentCard.js';
@@ -29,12 +29,12 @@ export default function More() {
                     {
                         href: PageRoute.PrivacyPolicy,
                         title: <Trans>Privacy Policy</Trans>,
-                        icon: <ShieldIcon color="#ff3545" width={24} height={24} />,
+                        icon: <ShieldCheckIcon width={24} height={24} className="shrink-0 text-main" />,
                     },
                     {
                         href: PageRoute.TermsOfService,
                         title: <Trans>Terms of Service</Trans>,
-                        icon: <DocumentIcon variant="filled" color="#fbb03b" width={24} height={24} />,
+                        icon: <DocumentTextIcon width={24} height={24} className="shrink-0 text-main" />,
                     },
                 ].map((document) => (
                     <DocumentCard key={document.href} {...document} />
