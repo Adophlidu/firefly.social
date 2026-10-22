@@ -9,7 +9,7 @@ import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { cn } from '@dimensiondev/utils/cn';
@@ -195,9 +195,7 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
                     {loading ? (
                         <LoadingIcon size="lg" />
                     ) : (
-                        <ClickableButton onClick={retrySignIn} aria-label="Retry sign in">
-                            <ReloadIcon width={36} height={36} />
-                        </ClickableButton>
+                        <IconButton icon={ReloadIcon} label={t`Retry sign in`} size="lg" onClick={retrySignIn} />
                     )}
                 </div>
             ) : (

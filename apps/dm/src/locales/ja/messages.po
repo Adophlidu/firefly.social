@@ -99,6 +99,9 @@ msgstr "このトレーダーを読み込めませんでした"
 msgid "Previous 7 Days"
 msgstr "過去7日間"
 
+msgid "Previous month"
+msgstr "前の月"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -630,6 +633,9 @@ msgstr "応答中…"
 
 msgid "Exploring 1 source"
 msgstr "1 件のソースを探索中"
+
+msgid "Next month"
+msgstr "次の月"
 
 msgid "Worked"
 msgstr "作業済み"

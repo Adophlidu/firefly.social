@@ -282,6 +282,9 @@ msgstr "복사됨"
 msgid "Action failed."
 msgstr "작업이 실패했습니다."
 
+msgid "Close order form"
+msgstr "주문 양식 닫기"
+
 msgid "Total"
 msgstr "합계"
 
@@ -1544,6 +1547,9 @@ msgstr "취소됨."
 msgid "Modify Order"
 msgstr "주문 수정"
 
+msgid "Favorite market"
+msgstr "즐겨찾는 마켓"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "To <0>{0}</0>"
 msgstr "<0>{0}</0>에게"
@@ -1580,6 +1586,9 @@ msgstr "자산 보호를 위해 복구 이메일 {0}로 전송된 인증 코드�
 msgid "Close losses"
 msgstr "손실 포지션 종료"
 
+msgid "Switch tokens"
+msgstr "토큰 전환"
+
 msgid "Filter out unusual transfers to wallet"
 msgstr "지갑으로의 비정상 전송 필터링"
 
@@ -1610,6 +1619,9 @@ msgstr "저장"
 msgid "TP/SL canceled."
 msgstr "TP/SL이 취소되었습니다."
 
+msgid "Leaderboard"
+msgstr "리더보드"
+
 msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
 msgstr "예측하고 거래하세요. Firefly 예측 지갑에 자금을 추가하면 시작할 수 있습니다."
 
@@ -1637,6 +1649,9 @@ msgstr "주문 취소"
 
 msgid "Deposit via QR code"
 msgstr "QR 코드로 입금"
+
+msgid "Settings"
+msgstr "설정"
 
 msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
 msgstr "Firefly는 이 네트워크를 지원하지 않습니다. 계속하려면 지갑에서 네트워크를 전환하세요."
@@ -1906,8 +1921,14 @@ msgstr "자금 추가"
 msgid "Expand chart"
 msgstr "차트 펼치기"
 
+msgid "Collapse position"
+msgstr "포지션 접기"
+
 msgid "Post"
 msgstr "게시"
+
+msgid "Increase limit price"
+msgstr "지정가 올리기"
 
 msgid "Switch between USD and token amount"
 msgstr "USD와 토큰 금액 전환"
@@ -1926,6 +1947,9 @@ msgstr "함수"
 
 msgid "Failed to search. Please try again."
 msgstr "검색 실패. 다시 시도해 주세요."
+
+msgid "Decrease limit price"
+msgstr "지정가 내리기"
 
 msgid "Reduce Only order is too large."
 msgstr "축소 전용 주문 수량이 너무 큽니다."
@@ -1999,8 +2023,14 @@ msgstr "이체"
 msgid "Failed to cancel order"
 msgstr "주문 취소 실패"
 
+msgid "Expand position"
+msgstr "포지션 펼치기"
+
 msgid "This wallet address is invalid"
 msgstr "유효하지 않은 지갑 주소입니다"
+
+msgid "Show QR code"
+msgstr "QR 코드 표시"
 
 msgid "Search network"
 msgstr "네트워크 검색"

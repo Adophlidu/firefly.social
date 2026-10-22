@@ -30,6 +30,7 @@ import {
     usePerpsClient,
     usePerpsComputedAccountValue,
 } from '@dimensiondev/perps-react';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
@@ -560,19 +561,16 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-primaryBottom text-main">
             <header className="flex shrink-0 items-start gap-4 p-4">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <button
-                        type="button"
-                        aria-label="Favorite market"
+                    <IconButton
+                        icon={StarIcon}
+                        label={t`Favorite market`}
                         aria-pressed={isFavorite}
+                        size="lg"
                         disabled={favoriteMutation.isPending}
-                        className={cn(
-                            'flex size-[30px] items-center justify-center disabled:cursor-not-allowed disabled:opacity-50',
-                            { 'text-warn': isFavorite },
-                        )}
+                        iconProps={{ variant: isFavorite ? 'filled' : 'outline' }}
+                        className={cn({ 'text-warn': isFavorite })}
                         onClick={() => favoriteMutation.mutate(!isFavorite)}
-                    >
-                        <StarIcon className="size-[30px] stroke-[1.5]" fill={isFavorite ? 'currentColor' : 'none'} />
-                    </button>
+                    />
                     <div className="flex h-10 flex-col justify-center">
                         <div className="flex h-5 items-center gap-0.5">
                             <h1 className="text-lg font-semibold leading-none">{toPerpsMarketDisplayName(rawCoin)}</h1>
@@ -590,14 +588,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         </p>
                     </div>
                 </div>
-                <button
-                    type="button"
-                    aria-label="Close order form"
-                    className="flex size-6 items-center justify-center"
-                    onClick={handleClose}
-                >
-                    <CloseIcon className="size-6 stroke-[1.5]" />
-                </button>
+                <IconButton icon={CloseIcon} label={t`Close order form`} size="lg" onClick={handleClose} />
             </header>
 
             <main className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-4 [&>*]:shrink-0">

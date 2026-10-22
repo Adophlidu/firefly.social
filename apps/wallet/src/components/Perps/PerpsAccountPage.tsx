@@ -27,6 +27,7 @@ import {
     usePerpsComputedAccountValue,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
@@ -438,14 +439,13 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                                 <TabBarItem value="orders" className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                                     <Trans>Open Orders</Trans>
                                 </TabBarItem>
-                                <button
-                                    type="button"
-                                    aria-label={t`Trading history`}
-                                    className="!ml-auto flex size-6 shrink-0 items-center justify-center text-second"
+                                <IconButton
+                                    icon={HistoryIcon}
+                                    label={t`Trading history`}
+                                    size="lg"
+                                    className="!ml-auto text-second"
                                     onClick={() => navigate({ to: '/perps/history' })}
-                                >
-                                    <HistoryIcon className="size-6" />
-                                </button>
+                                />
                             </TabBarList>
                         </TabBar>
                     </div>

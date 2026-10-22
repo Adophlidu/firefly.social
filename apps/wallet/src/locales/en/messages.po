@@ -282,6 +282,9 @@ msgstr "Copied"
 msgid "Action failed."
 msgstr "Action failed."
 
+msgid "Close order form"
+msgstr "Close order form"
+
 msgid "Total"
 msgstr "Total"
 
@@ -1545,6 +1548,9 @@ msgstr "Cancelled."
 msgid "Modify Order"
 msgstr "Modify Order"
 
+msgid "Favorite market"
+msgstr "Favorite market"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "To <0>{0}</0>"
 msgstr "To <0>{0}</0>"
@@ -1581,6 +1587,9 @@ msgstr "To secure your assets, please enter the verification code sent to your r
 msgid "Close losses"
 msgstr "Close losses"
 
+msgid "Switch tokens"
+msgstr "Switch tokens"
+
 msgid "Filter out unusual transfers to wallet"
 msgstr "Filter out unusual transfers to wallet"
 
@@ -1611,6 +1620,9 @@ msgstr "Save"
 msgid "TP/SL canceled."
 msgstr "TP/SL canceled."
 
+msgid "Leaderboard"
+msgstr "Leaderboard"
+
 msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
 msgstr "Predict. Trade. Simply fund your Firefly predict wallet to begin."
 
@@ -1638,6 +1650,9 @@ msgstr "Cancel order"
 
 msgid "Deposit via QR code"
 msgstr "Deposit via QR code"
+
+msgid "Settings"
+msgstr "Settings"
 
 msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
 msgstr "Firefly doesn't support this network. Switch the network in your wallet to continue."
@@ -1907,8 +1922,14 @@ msgstr "Add Funds"
 msgid "Expand chart"
 msgstr "Expand chart"
 
+msgid "Collapse position"
+msgstr "Collapse position"
+
 msgid "Post"
 msgstr "Post"
+
+msgid "Increase limit price"
+msgstr "Increase limit price"
 
 msgid "Switch between USD and token amount"
 msgstr "Switch between USD and token amount"
@@ -1927,6 +1948,9 @@ msgstr "Function"
 
 msgid "Failed to search. Please try again."
 msgstr "Failed to search. Please try again."
+
+msgid "Decrease limit price"
+msgstr "Decrease limit price"
 
 msgid "Reduce Only order is too large."
 msgstr "Reduce Only order is too large."
@@ -2000,8 +2024,14 @@ msgstr "Transfer"
 msgid "Failed to cancel order"
 msgstr "Failed to cancel order"
 
+msgid "Expand position"
+msgstr "Expand position"
+
 msgid "This wallet address is invalid"
 msgstr "This wallet address is invalid"
+
+msgid "Show QR code"
+msgstr "Show QR code"
 
 msgid "Search network"
 msgstr "Search network"

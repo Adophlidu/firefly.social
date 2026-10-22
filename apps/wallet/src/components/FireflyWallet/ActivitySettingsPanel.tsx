@@ -1,4 +1,5 @@
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
@@ -55,18 +56,18 @@ export const ActivitySettingsPanel = memo(function ActivitySettingsPanel({ class
 
     return (
         <>
-            <button
-                type="button"
-                aria-label={t`Activities Settings`}
+            <IconButton
+                icon={FilterIcon}
+                label={t`Activities Settings`}
                 aria-expanded={open}
+                size="lg"
+                shape="circle"
                 className={cn(
-                    'flex size-9 cursor-pointer items-center justify-center rounded-full text-ui-v2-text-primary duration-100 hover:bg-ui-v2-surface-base',
+                    'text-ui-v2-text-primary hover:bg-ui-v2-surface-base active:bg-ui-v2-surface-base',
                     className,
                 )}
                 onClick={() => setOpen(true)}
-            >
-                <FilterIcon width={24} height={24} />
-            </button>
+            />
             <DialogOrDrawer
                 open={open}
                 onOpenChange={(isOpen) => {

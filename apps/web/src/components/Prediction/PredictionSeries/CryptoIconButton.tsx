@@ -50,7 +50,7 @@ export function CryptoIconButton({ crypto, selected, onClick }: CryptoIconButton
         <ClickableButton
             onClick={onClick}
             className={cn(
-                'flex size-[30px] items-center justify-center rounded-md hover:bg-[--crypto-bg] hover:text-[--crypto-color]',
+                'flex size-7 items-center justify-center rounded-md hover:bg-[--crypto-bg] hover:text-[--crypto-color]',
                 selected ? 'bg-[--crypto-bg] text-[--crypto-color]' : 'text-second',
             )}
             style={

@@ -6,6 +6,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { PollIcon } from '@dimensiondev/icons/PollIcon';
 import { SubtractSquareIcon } from '@dimensiondev/icons/SubtractSquareIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -73,7 +74,7 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
                         className="mt-4 flex h-12 items-center rounded-2xl bg-lightBg px-3.5 text-medium text-lightMain"
                         key={option.id}
                     >
-                        <div className="h-full w-[calc(100%_-_20px)]">
+                        <div className="h-full w-[calc(100%_-_22px)]">
                             <input
                                 className="size-full border-0 bg-transparent placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
                                 value={option.label}
@@ -85,11 +86,14 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
                             />
                         </div>
                         {index >= POLL_OPTIONS_MIN_COUNT && (
-                            <Tooltip content={<Trans>Remove Choice</Trans>} placement="top">
-                                <ClickableButton disabled={readonly}>
-                                    <SubtractSquareIcon width={20} height={20} onClick={() => removeOption(option)} />
-                                </ClickableButton>
-                            </Tooltip>
+                            <IconButton
+                                icon={SubtractSquareIcon}
+                                label={t`Remove Choice`}
+                                size="sm"
+                                className="-mr-1.5"
+                                disabled={readonly}
+                                onClick={() => removeOption(option)}
+                            />
                         )}
                     </div>
                 ))}

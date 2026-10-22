@@ -108,6 +108,9 @@ msgstr "이 대화는 Telegram에서 시작되었습니다. Telegram에서 계�
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "오늘의 주요 Web3 및 암호화폐 뉴스는 무엇이며, 왜 중요한가요?"
 
+msgid "Previous month"
+msgstr "이전 달"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -636,6 +639,9 @@ msgstr "소스 1개 탐색 중"
 
 msgid "Conversation not found."
 msgstr "대화를 찾을 수 없습니다."
+
+msgid "Next month"
+msgstr "다음 달"
 
 msgid "Worked"
 msgstr "작업함"

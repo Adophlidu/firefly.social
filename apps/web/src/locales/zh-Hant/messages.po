@@ -490,6 +490,9 @@ msgstr "批次發送 {0} 個呼叫"
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "無法關閉多裝置登入功能，請稍後重試。"
 
+msgid "Previous month"
+msgstr "上個月"
+
 msgid "You have exceeded the maximum number of attempts. Please try again later."
 msgstr "您已超過最大嘗試次數，請稍後再試。"
 
@@ -675,6 +678,9 @@ msgstr "活動"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "已建立 {0} 個人檔案。"
+
+msgid "Open Firefly Wallet"
+msgstr "開啟 Firefly 錢包"
 
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 授權已完成。"
@@ -1440,6 +1446,9 @@ msgstr "編輯個人檔案"
 
 msgid "Functions with retrievable ownership"
 msgstr "具有可回收所有權的函式"
+
+msgid "Previous line"
+msgstr "上一條盤口"
 
 msgid "Wallet request"
 msgstr "錢包請求"
@@ -2464,6 +2473,9 @@ msgstr "無法為 {1} 上的 @{0} 恢復工作階段，您可以重新整理頁�
 msgid "Follow more friends to continue exploring on {0}."
 msgstr "追蹤更多朋友以繼續探索{0}。"
 
+msgid "Close Firefly Wallet"
+msgstr "關閉 Firefly 錢包"
+
 msgid "Seems like this feature is not supported!"
 msgstr "此功能未獲支援！"
 
@@ -2542,6 +2554,9 @@ msgstr "重新連接 X 失敗"
 
 msgid "Unknown"
 msgstr "未知"
+
+msgid "Switch to {name}"
+msgstr "切換到 {name}"
 
 msgid "Connect your wallet to view positions"
 msgstr "連接錢包以查看持倉"
@@ -2735,6 +2750,9 @@ msgstr "需要你的批准"
 
 msgid "Thought"
 msgstr "思考過程"
+
+msgid "Probability chart"
+msgstr "機率圖表"
 
 msgid "Translated from {contentLanguage}"
 msgstr "翻譯自{contentLanguage}"
@@ -2969,6 +2987,9 @@ msgstr "永續合約帳戶"
 msgid "Apple ID"
 msgstr "Apple ID"
 
+msgid "Next month"
+msgstr "下個月"
+
 msgid "Worked"
 msgstr "已完成工作"
 
@@ -3067,6 +3088,9 @@ msgstr "變更密碼"
 
 msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
 msgstr "請輸入你的 Farcaster 帳戶助記詞，單字之間以空格分隔。"
+
+msgid "Next media"
+msgstr "下一個媒體"
 
 msgid "Search Posts"
 msgstr "搜尋貼文"
@@ -3512,6 +3536,9 @@ msgstr "新增附件"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Next line"
+msgstr "下一條盤口"
 
 msgid "Display Name should not exceed 20 characters"
 msgstr "名稱不得超過 20 字元"
@@ -5806,8 +5833,14 @@ msgstr "合約介紹"
 msgid "Halftime"
 msgstr "中場"
 
+msgid "Add custom token"
+msgstr "新增自訂代幣"
+
 msgid "Your Telegram account is now connected"
 msgstr "您的 Telegram 帳戶已綁定"
+
+msgid "Retry sign in"
+msgstr "重試登入"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "止盈或止損價格無效。"
@@ -6435,6 +6468,9 @@ msgstr "部分成交：{amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "正在回覆"
 
+msgid "Switch outcome"
+msgstr "切換結果"
+
 msgid "Invalid or expired invite code. Please try again."
 msgstr "邀請碼無效或已過期，請重試。"
 
@@ -6818,6 +6854,9 @@ msgstr "合約擁有者沒有購買限制。"
 
 msgid "Tips"
 msgstr "打賞"
+
+msgid "Previous media"
+msgstr "上一個媒體"
 
 msgid "Back to home"
 msgstr "返回首頁"
@@ -7406,6 +7445,9 @@ msgstr "已發起 {etherscanCount} 次 Etherscan 請求"
 
 msgid "This token link is not supported."
 msgstr "不支援此代幣連結。"
+
+msgid "Menu"
+msgstr "選單"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

@@ -1,7 +1,9 @@
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { isLessThan, minus, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -179,14 +181,14 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
                         {quoteLoading ? (
                             <LoadingIcon size="lg" className="text-highlight" />
                         ) : (
-                            <button
-                                type="button"
-                                className="flex size-8 items-center justify-center"
+                            <IconButton
+                                icon={TransferIcon}
+                                label={t`Switch tokens`}
+                                shape="circle"
+                                iconProps={{ className: '-rotate-90 text-highlight' }}
                                 onClick={() => swapTokens()}
                                 disabled={isLoading}
-                            >
-                                <TransferIcon className="size-6 -rotate-90 text-highlight" />
-                            </button>
+                            />
                         )}
                     </div>
                 </div>

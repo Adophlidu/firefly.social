@@ -490,6 +490,9 @@ msgstr "{0}개의 호출을 한 번에 전송"
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "다중 기기 로그인을 비활성화하는 데 실패했습니다. 나중에 다시 시도해 주세요."
 
+msgid "Previous month"
+msgstr "이전 달"
+
 msgid "You have exceeded the maximum number of attempts. Please try again later."
 msgstr "최대 시도 횟수를 초과했습니다. 나중에 다시 시도해 주세요."
 
@@ -675,6 +678,9 @@ msgstr "활동"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} 프로필이 생성되었습니다."
+
+msgid "Open Firefly Wallet"
+msgstr "Firefly 지갑 열기"
 
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 인증이 완료되었습니다."
@@ -1440,6 +1446,9 @@ msgstr "프로필 편집"
 
 msgid "Functions with retrievable ownership"
 msgstr "소유권 회수 가능한 기능"
+
+msgid "Previous line"
+msgstr "이전 라인"
 
 msgid "Wallet request"
 msgstr "지갑 요청"
@@ -2464,6 +2473,9 @@ msgstr "{1}에서 @{0} 세션을 복구하지 못했습니다. 페이지를 새�
 msgid "Follow more friends to continue exploring on {0}."
 msgstr "{0}에서 계속 탐색하려면 더 많은 친구를 팔로우하세요."
 
+msgid "Close Firefly Wallet"
+msgstr "Firefly 지갑 닫기"
+
 msgid "Seems like this feature is not supported!"
 msgstr "이 기능은 아직 지원되지 않는 것 같습니다!"
 
@@ -2542,6 +2554,9 @@ msgstr "X 재연결에 실패했습니다"
 
 msgid "Unknown"
 msgstr "알 수 없음"
+
+msgid "Switch to {name}"
+msgstr "{name}(으)로 전환"
 
 msgid "Connect your wallet to view positions"
 msgstr "포지션을 보려면 지갑을 연결하세요"
@@ -2735,6 +2750,9 @@ msgstr "승인이 필요합니다"
 
 msgid "Thought"
 msgstr "생각"
+
+msgid "Probability chart"
+msgstr "확률 차트"
 
 msgid "Translated from {contentLanguage}"
 msgstr "{contentLanguage}에서 번역됨"
@@ -2969,6 +2987,9 @@ msgstr "무기한 계약 계정"
 msgid "Apple ID"
 msgstr "Apple ID"
 
+msgid "Next month"
+msgstr "다음 달"
+
 msgid "Worked"
 msgstr "작업함"
 
@@ -3067,6 +3088,9 @@ msgstr "비밀번호 변경"
 
 msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
 msgstr "Farcaster 계정의 복구 문구를 단어 사이에 공백을 넣어 입력하세요."
+
+msgid "Next media"
+msgstr "다음 미디어"
 
 msgid "Search Posts"
 msgstr "게시물 검색"
@@ -3512,6 +3536,9 @@ msgstr "첨부"
 
 msgid "Back"
 msgstr "뒤로"
+
+msgid "Next line"
+msgstr "다음 라인"
 
 msgid "Display Name should not exceed 20 characters"
 msgstr "표시 이름은 20자를 초과할 수 없습니다"
@@ -5806,8 +5833,14 @@ msgstr "계약 개요"
 msgid "Halftime"
 msgstr "하프타임"
 
+msgid "Add custom token"
+msgstr "사용자 지정 토큰 추가"
+
 msgid "Your Telegram account is now connected"
 msgstr "Telegram 계정이 연결되었습니다"
+
+msgid "Retry sign in"
+msgstr "로그인 다시 시도"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "익절 또는 손절 가격이 잘못되었습니다."
@@ -6435,6 +6468,9 @@ msgstr "부분 체결: {amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "답글 대상"
 
+msgid "Switch outcome"
+msgstr "결과 전환"
+
 msgid "Invalid or expired invite code. Please try again."
 msgstr "유효하지 않거나 만료된 초대 코드입니다. 다시 시도해 주세요."
 
@@ -6818,6 +6854,9 @@ msgstr "컨트랙트 소유자는 구매에 제한이 없습니다."
 
 msgid "Tips"
 msgstr "팁"
+
+msgid "Previous media"
+msgstr "이전 미디어"
 
 msgid "Back to home"
 msgstr "홈으로 돌아가기"
@@ -7406,6 +7445,9 @@ msgstr "Etherscan 요청 {etherscanCount}회를 완료함"
 
 msgid "This token link is not supported."
 msgstr "이 토큰 링크는 지원되지 않습니다."
+
+msgid "Menu"
+msgstr "메뉴"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

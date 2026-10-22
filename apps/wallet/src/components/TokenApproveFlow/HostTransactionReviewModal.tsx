@@ -1,5 +1,6 @@
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { delay } from '@dimensiondev/utils/delay';
 import { getChainName } from '@dimensiondev/web3/chains/getChainName';
@@ -142,16 +143,14 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
                     <div className="flex flex-col gap-6">
                         <div className="flex w-full items-center justify-between gap-2">
                             <h2 className="flex-1 text-[18px] font-bold leading-[22px] text-main">{title}</h2>
-                            <button
-                                type="button"
-                                className="flex size-6 shrink-0 items-center justify-center text-main"
+                            <IconButton
+                                icon={CloseIcon}
+                                label={t`Close`}
+                                className="text-main"
                                 onClick={() => {
                                     void finish(false);
                                 }}
-                                aria-label={t`Close`}
-                            >
-                                <CloseIcon className="size-[15px]" />
-                            </button>
+                            />
                         </div>
 
                         <div className="flex w-full flex-col gap-3 rounded-2xl border border-secondaryLine p-3">

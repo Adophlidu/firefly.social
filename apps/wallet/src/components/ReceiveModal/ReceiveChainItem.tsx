@@ -3,8 +3,10 @@ import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { t } from '@lingui/core/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
@@ -30,12 +32,13 @@ export function ReceiveChainItem({ chainId, name, address, onClickQrCodeButton, 
                 </div>
             </div>
             <div className="flex space-x-2">
-                <ClickableButton
-                    className="inline-flex size-8 items-center justify-center rounded-full bg-secondaryLine duration-100 hover:scale-105 active:scale-95"
+                <IconButton
+                    icon={QrcodeIcon}
+                    label={t`Show QR code`}
+                    shape="circle"
+                    className="bg-secondaryLine hover:bg-line active:bg-line"
                     onClick={onClickQrCodeButton}
-                >
-                    <QrcodeIcon width={18} height={18} className="size-[18px] shrink-0" />
-                </ClickableButton>
+                />
                 <ClickableButton
                     className={cn(
                         'inline-flex size-8 items-center justify-center rounded-full bg-secondaryLine duration-100 hover:scale-105 active:scale-95',

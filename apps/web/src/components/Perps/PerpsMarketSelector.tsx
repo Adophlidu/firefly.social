@@ -5,7 +5,6 @@ import '@dimensiondev/ui/Tooltip.css';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import {
     decodePerpsFavoriteChanged,
@@ -21,6 +20,7 @@ import {
     resolvePerpsMarketIconBackground,
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -619,14 +619,11 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                                     <Dialog.Title as="h2" className="text-lg font-bold text-main">
                                                         <Trans>Select Market</Trans>
                                                     </Dialog.Title>
-                                                    <button
-                                                        type="button"
-                                                        aria-label={t`Close`}
-                                                        className="flex size-9 items-center justify-center rounded-full bg-lightBg text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+                                                    <CloseButton
+                                                        shape="circle"
+                                                        className="bg-lightBg hover:bg-line active:bg-line"
                                                         onClick={close}
-                                                    >
-                                                        <CloseIcon className="size-5" />
-                                                    </button>
+                                                    />
                                                 </div>
                                             </div>
                                             {panelContent}

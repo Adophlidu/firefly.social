@@ -108,6 +108,9 @@ msgstr "この会話は Telegram からのものです。Telegram で続けて�
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今日の Web3 と暗号資産のトップニュースは何ですか？なぜ重要なのですか？"
 
+msgid "Previous month"
+msgstr "前の月"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -636,6 +639,9 @@ msgstr "1 件のソースを探索中"
 
 msgid "Conversation not found."
 msgstr "会話が見つかりません。"
+
+msgid "Next month"
+msgstr "次の月"
 
 msgid "Worked"
 msgstr "作業済み"

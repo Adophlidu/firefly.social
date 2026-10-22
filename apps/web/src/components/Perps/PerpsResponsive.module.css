@@ -468,26 +468,6 @@
     box-shadow: 0 0 0 2px rgb(var(--color-highlight));
 }
 
-.mobileCardToggle {
-    display: flex;
-    width: 2.5rem;
-    height: 2.5rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.625rem;
-    color: rgb(var(--color-main));
-    outline: none;
-}
-
-.mobileCardToggle:hover {
-    background: rgb(var(--color-bottom));
-}
-
-.mobileCardToggle:focus-visible {
-    box-shadow: 0 0 0 2px rgb(var(--color-highlight));
-}
-
 .mobileCardSummary,
 .mobileCardDetailGrid {
     display: grid;

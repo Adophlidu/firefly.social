@@ -7,8 +7,8 @@ import { t } from '@lingui/core/macro';
 import { eachDayOfInterval, endOfWeek, format, isSameDay, isToday, startOfWeek } from 'date-fns';
 import { memo, useMemo, useRef } from 'react';
 
-import { ClickableButton } from '#/ClickableButton.js';
 import { DatePicker, type DatePickerProps } from '#/DatePicker.js';
+import { IconButton } from '#/IconButton.js';
 
 export type CalendarWeekStripProps = DatePickerProps;
 
@@ -32,14 +32,14 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
             <div className="flex items-center justify-between pl-1">
                 <p className="text-main text-small font-bold leading-[18px]">{format(date, 'MMMM yyyy')}</p>
                 <div ref={clickAwayListenerRef} className="flex items-center">
-                    <ClickableButton
-                        className={cn('text-main hover:bg-bg flex size-7 items-center justify-center rounded-full', {
-                            'bg-bg': open,
-                        })}
+                    <IconButton
+                        icon={CalendarIcon}
+                        label={open ? t`Collapse` : t`Expand`}
+                        size="sm"
+                        shape="circle"
+                        className={cn('text-main', { 'bg-lightBg': open })}
                         onClick={() => onToggle(!open)}
-                    >
-                        <CalendarIcon width={16} height={16} />
-                    </ClickableButton>
+                    />
                     <DatePicker {...props} className="right-3 top-11" />
                 </div>
             </div>

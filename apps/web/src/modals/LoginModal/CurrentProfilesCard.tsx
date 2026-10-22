@@ -9,12 +9,14 @@ import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { usePathname } from 'next/navigation.js';
@@ -166,6 +168,7 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
             </ClickableButton>
             {accounts.map((account, index) => {
                 const isCurrent = isSameProfile(profileStore[source].currentProfile, account.profile);
+                const name = account.profile.displayName || account.profile.handle;
                 return (
                     <div className="flex min-w-0 items-center justify-between p-2" key={index}>
                         <div className="mr-2 flex min-w-0 items-center gap-2">
@@ -183,18 +186,17 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                         {isCurrent ? (
                             <CircleCheckboxIcon className="shrink-0" checked />
                         ) : (
-                            <ClickableButton
-                                className="size-5"
+                            <IconButton
+                                icon={TransferIcon}
+                                label={t`Switch to ${name}`}
+                                className="-mr-1.5"
                                 disabled={switchLoading}
                                 loading={switchLoading ? isSameAccount(selectedAccount, account) : false}
                                 onClick={() => {
                                     setSelectedAccount(account);
                                     onSwitchAccount(account);
                                 }}
-                                aria-label={`Switch to ${account.profile.displayName || account.profile.handle}`}
-                            >
-                                <TransferIcon className="size-5" />
-                            </ClickableButton>
+                            />
                         )}
                     </div>
                 );

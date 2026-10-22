@@ -3,15 +3,14 @@
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { useStarterPrompts } from '#/hooks/useStarterPrompts.js';
 
-const controlClassName =
-    'flex size-6 items-center justify-center rounded-full text-second transition hover:bg-lightBg hover:text-main disabled:pointer-events-none disabled:opacity-30';
+const controlClassName = 'text-second hover:text-main disabled:pointer-events-none disabled:opacity-30 max-md:hidden';
 const cardClassName =
     'flex w-[calc((100%-8px)/1.2)] shrink-0 snap-start flex-col gap-2 rounded-2xl border border-white/75 bg-white/[0.42] px-4 py-3 backdrop-blur-[6px] dark:border-line dark:bg-transparent md:w-[calc((100%-16px)/3)]';
 
@@ -70,28 +69,26 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                 </h2>
                 {/* Hover-capable devices reveal the controls on hover or keyboard focus; touch keeps them visible. */}
                 <div className="flex shrink-0 items-center gap-1 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0">
-                    <Tooltip content={t`Previous suggestions`} placement="top">
-                        <button
-                            type="button"
-                            aria-label={t`Previous suggestions`}
-                            className={cn(controlClassName, 'max-md:hidden')}
-                            disabled={!canScrollPrev}
-                            onClick={() => scrollPage(-1)}
-                        >
-                            <ChevronLeftIcon variant="filled" className="size-3.5" aria-hidden />
-                        </button>
-                    </Tooltip>
-                    <Tooltip content={t`Next suggestions`} placement="top">
-                        <button
-                            type="button"
-                            aria-label={t`Next suggestions`}
-                            className={cn(controlClassName, 'max-md:hidden')}
-                            disabled={!canScrollNext}
-                            onClick={() => scrollPage(1)}
-                        >
-                            <ChevronRightIcon variant="filled" className="size-3.5" aria-hidden />
-                        </button>
-                    </Tooltip>
+                    <IconButton
+                        icon={ChevronLeftIcon}
+                        label={t`Previous suggestions`}
+                        size="sm"
+                        shape="circle"
+                        iconProps={{ variant: 'filled' }}
+                        className={controlClassName}
+                        disabled={!canScrollPrev}
+                        onClick={() => scrollPage(-1)}
+                    />
+                    <IconButton
+                        icon={ChevronRightIcon}
+                        label={t`Next suggestions`}
+                        size="sm"
+                        shape="circle"
+                        iconProps={{ variant: 'filled' }}
+                        className={controlClassName}
+                        disabled={!canScrollNext}
+                        onClick={() => scrollPage(1)}
+                    />
                 </div>
             </div>
             <div

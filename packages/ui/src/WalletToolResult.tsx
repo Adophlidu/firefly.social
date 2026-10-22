@@ -14,6 +14,7 @@ import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { CopyTextButton } from '#/CopyTextButton.js';
 import { type HighlightNode, highlightSourceTree } from '#/highlightCommand.js';
+import { IconButton } from '#/IconButton.js';
 import { LoadingIcon } from '#/LoadingIcon.js';
 import {
     applyWalletRisk,
@@ -99,16 +100,15 @@ function WarningList({ warnings }: { warnings: readonly string[] }) {
                     className="bg-warn/15 text-warn relative rounded-xl py-2 pl-3 pr-7 text-xs leading-4"
                 >
                     <p>{warning}</p>
-                    <button
-                        type="button"
-                        aria-label={t`Close`}
-                        className="absolute right-1 top-1 flex size-5 items-center justify-center rounded-md"
+                    <IconButton
+                        icon={CloseIcon}
+                        label={t`Close`}
+                        size="sm"
+                        className="absolute right-0.5 top-0.5"
                         onClick={() => {
                             setDismissed((current) => new Set(current).add(warning));
                         }}
-                    >
-                        <CloseIcon width={12} height={12} />
-                    </button>
+                    />
                 </div>
             ))}
         </div>

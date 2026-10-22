@@ -3,7 +3,8 @@
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Dialog, Transition } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -109,26 +110,17 @@ export const ChatCredentialsModal = memo(function ChatCredentialsModal({
                         <Dialog.Panel className="flex max-h-[80vh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-primaryBottom md:w-[420px]">
                             <div className="flex items-center gap-3 border-b border-line p-4 md:px-5">
                                 {detailProvider ? (
-                                    <button
-                                        type="button"
+                                    <IconButton
+                                        icon={ChevronLeftIcon}
+                                        label={t`Back`}
+                                        className="-ml-1.5 text-main"
                                         onClick={() => setDetailProvider(null)}
-                                        aria-label={t`Back`}
-                                        className="-ml-1 text-main"
-                                    >
-                                        <ChevronLeftIcon width={20} height={20} />
-                                    </button>
+                                    />
                                 ) : null}
                                 <Dialog.Title className="text-lg font-bold text-main">
                                     {detailInfo ? detailInfo.label : <Trans>API keys</Trans>}
                                 </Dialog.Title>
-                                <button
-                                    type="button"
-                                    onClick={onClose}
-                                    aria-label={t`Close`}
-                                    className="ml-auto text-main"
-                                >
-                                    <CloseIcon width={20} height={20} />
-                                </button>
+                                <CloseButton size="md" className="-mr-1.5 ml-auto" onClick={onClose} />
                             </div>
 
                             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:px-5">

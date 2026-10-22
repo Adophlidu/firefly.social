@@ -3,9 +3,11 @@
 import { BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';
@@ -191,14 +193,14 @@ function SportLineSwitcher({
                 flushBottom ? '-mb-4' : '',
             )}
         >
-            <button
-                type="button"
-                className="flex size-8 items-center justify-center text-third hover:text-main disabled:opacity-40"
+            <IconButton
+                icon={ChevronLeftIcon}
+                label={t`Previous line`}
+                size="sm"
+                className="text-third hover:text-main"
                 disabled={currentIndex <= 0}
                 onClick={() => setLineByOffset(-1)}
-            >
-                <ChevronLeftIcon className="size-4" />
-            </button>
+            />
             <div ref={scrollRef} className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto px-1">
                 <div className="mx-auto flex items-center gap-2">
                     {options.map((option) => (
@@ -219,14 +221,14 @@ function SportLineSwitcher({
                     ))}
                 </div>
             </div>
-            <button
-                type="button"
-                className="flex size-8 items-center justify-center text-main hover:text-highlight disabled:text-third disabled:opacity-40"
+            <IconButton
+                icon={ChevronRightIcon}
+                label={t`Next line`}
+                size="sm"
+                className="text-main hover:text-highlight disabled:text-third"
                 disabled={currentIndex >= options.length - 1}
                 onClick={() => setLineByOffset(1)}
-            >
-                <ChevronRightIcon className="size-4" />
-            </button>
+            />
         </div>
     );
 }

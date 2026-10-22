@@ -6,6 +6,7 @@ import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
@@ -537,10 +538,11 @@ export function SelectTokenPage() {
                     {isBetDeposit ? <Trans>Fund via Firefly Wallet</Trans> : <Trans>Select Token</Trans>}
                     {isBetDeposit ? (
                         <NavigationBarRight>
-                            <button
-                                type="button"
-                                aria-label={t`Deposit via QR code`}
-                                className="flex items-center justify-center rounded-md p-1 text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
+                            <IconButton
+                                icon={QrcodeIcon}
+                                label={t`Deposit via QR code`}
+                                size="lg"
+                                className="text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
                                 onClick={() => {
                                     captureWalletTelemetryEvent(
                                         WalletTelemetryEventId.BETS_DEPOSIT_VIA_CRYPTO_CLICK,
@@ -552,9 +554,7 @@ export function SelectTokenPage() {
                                         replace: true,
                                     });
                                 }}
-                            >
-                                <QrcodeIcon width={24} height={24} aria-hidden />
-                            </button>
+                            />
                         </NavigationBarRight>
                     ) : null}
                 </NavigationBar>
@@ -663,15 +663,13 @@ export function SelectTokenPage() {
                                 </div>
                             </div>
                             <div ref={chainMenuRef} className="relative shrink-0">
-                                <button
-                                    type="button"
-                                    aria-label={t`Choose a network`}
+                                <IconButton
+                                    icon={GlobeIcon}
+                                    label={t`Choose a network`}
                                     aria-expanded={showChainMenu}
-                                    className="relative z-10 flex size-8 items-center justify-center rounded-lg bg-ui-v2-surface-background text-ui-v2-text-primary shadow-[-4px_0_4px_rgba(0,0,0,0.08)] outline-none hover:bg-ui-v2-surface-elevated focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary"
+                                    className="relative z-10 bg-ui-v2-surface-background text-ui-v2-text-primary shadow-[-4px_0_4px_rgba(0,0,0,0.08)] hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
                                     onClick={() => setShowChainMenu(!showChainMenu)}
-                                >
-                                    <GlobeIcon className="size-5" aria-hidden />
-                                </button>
+                                />
                                 {showChainMenu ? (
                                     <div
                                         className="no-scrollbar absolute right-0 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]"

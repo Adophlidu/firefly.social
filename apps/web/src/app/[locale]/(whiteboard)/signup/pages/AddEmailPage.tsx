@@ -1,10 +1,9 @@
 'use client';
 
 import { SignupStep, Source } from '@dimensiondev/enums';
-import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { BackButton } from '@dimensiondev/ui/BackButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
-import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 
 import { Card, CardOverlay } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
@@ -44,11 +43,13 @@ export function AddEmailPage({ busy, onBack, onNext }: AddEmailPageProps) {
                     </CardOverlay>
                 ) : null}
                 <div className="flex h-full flex-col p-3 md:p-12">
-                    <div className="h-6 shrink-0 bg-white">
+                    <div className="flex h-6 shrink-0 items-center bg-white">
                         {onBack ? (
-                            <motion.button whileTap={{ scale: 0.8 }} onClick={onBack} aria-label="Back">
-                                <ArrowLeftIcon width={24} height={24} />
-                            </motion.button>
+                            <BackButton
+                                className="-m-1.5 hover:bg-black/5 active:bg-black/5"
+                                IconProps={{ className: 'text-[#171717]' }}
+                                onClick={onBack}
+                            />
                         ) : null}
                     </div>
                     <div className="no-scrollbar min-h-0 w-full flex-1 overflow-y-auto">

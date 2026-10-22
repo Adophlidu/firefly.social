@@ -1,7 +1,9 @@
 import { LeaderboardIcon } from '@dimensiondev/icons/LeaderboardIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from '@tanstack/react-router';
@@ -53,20 +55,18 @@ export function BetNavigationBar({ hideActions, hideExportKey, title, onBack, cl
             {title ?? <Trans>Predictions</Trans>}
             {!hideActions ? (
                 <NavigationBarRight className="gap-2">
-                    <button
-                        type="button"
+                    <IconButton
+                        icon={LeaderboardIcon}
+                        label={t`Leaderboard`}
+                        size="lg"
                         onClick={() => {
                             iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
                                 path: '/prediction/leaderboard',
                             });
                         }}
-                    >
-                        <LeaderboardIcon width={24} height={24} />
-                    </button>
+                    />
                     {showExportKey ? (
-                        <button type="button" onClick={openExportKeyModal}>
-                            <SettingsIcon width={24} height={24} />
-                        </button>
+                        <IconButton icon={SettingsIcon} label={t`Settings`} size="lg" onClick={openExportKeyModal} />
                     ) : null}
                 </NavigationBarRight>
             ) : null}

@@ -27,6 +27,7 @@ import {
     usePerpsClient,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
@@ -328,20 +329,20 @@ const MobileAccountCard = memo(function MobileAccountCard({
                 <div className="flex shrink-0 items-center gap-1 text-right">
                     {primary}
                     {details ? (
-                        <button
-                            type="button"
-                            aria-label={isExpanded ? t`Hide details` : t`Show details`}
+                        <IconButton
+                            icon={CaretDownIcon}
+                            label={isExpanded ? t`Hide details` : t`Show details`}
+                            size="sm"
                             aria-expanded={isExpanded}
                             aria-controls={detailsId}
-                            className={styles.mobileCardToggle}
-                            onClick={() => setIsExpanded((value) => !value)}
-                        >
-                            <CaretDownIcon
-                                className={cn('size-4 transition-transform motion-reduce:transition-none', {
+                            iconProps={{
+                                className: cn('transition-transform motion-reduce:transition-none', {
                                     'rotate-180': isExpanded,
-                                })}
-                            />
-                        </button>
+                                }),
+                            }}
+                            className="text-main"
+                            onClick={() => setIsExpanded((value) => !value)}
+                        />
                     ) : null}
                 </div>
             </div>
@@ -1184,11 +1185,12 @@ function AuthenticatedPanels({
                                                                     : formatPerpsSize(order.sz, szDecimals)}
                                                             </span>
                                                             {presentation.canEditSize && szDecimals !== undefined ? (
-                                                                <button
-                                                                    type="button"
+                                                                <IconButton
+                                                                    icon={EditIcon}
+                                                                    label={t`Edit order size`}
+                                                                    size="sm"
+                                                                    className="-my-1.5"
                                                                     disabled={modifyOrderMutation.isPending}
-                                                                    aria-label={t`Edit order size`}
-                                                                    className="flex size-5 items-center justify-center disabled:opacity-40"
                                                                     onClick={() =>
                                                                         setOrderEdit({
                                                                             orderId: order.oid,
@@ -1200,9 +1202,7 @@ function AuthenticatedPanels({
                                                                             ),
                                                                         })
                                                                     }
-                                                                >
-                                                                    <EditIcon className="size-4" />
-                                                                </button>
+                                                                />
                                                             ) : null}
                                                         </div>
                                                     )}
@@ -1268,11 +1268,12 @@ function AuthenticatedPanels({
                                                             </span>
                                                             {presentation.price === undefined ||
                                                             szDecimals === undefined ? null : (
-                                                                <button
-                                                                    type="button"
+                                                                <IconButton
+                                                                    icon={EditIcon}
+                                                                    label={t`Edit order price`}
+                                                                    size="sm"
+                                                                    className="-my-1.5"
                                                                     disabled={modifyOrderMutation.isPending}
-                                                                    aria-label={t`Edit order price`}
-                                                                    className="flex size-5 items-center justify-center disabled:opacity-40"
                                                                     onClick={() =>
                                                                         setOrderEdit({
                                                                             orderId: order.oid,
@@ -1284,9 +1285,7 @@ function AuthenticatedPanels({
                                                                             ),
                                                                         })
                                                                     }
-                                                                >
-                                                                    <EditIcon className="size-4" />
-                                                                </button>
+                                                                />
                                                             )}
                                                         </div>
                                                     )}
@@ -1309,9 +1308,11 @@ function AuthenticatedPanels({
                                                 </td>
                                                 <td className={cn(orderActionColumnClassName, 'z-10 w-[9%]')}>
                                                     {orderActionShadow}
-                                                    <button
-                                                        type="button"
-                                                        aria-label={t`Cancel order`}
+                                                    <IconButton
+                                                        icon={DeleteIcon}
+                                                        label={t`Cancel order`}
+                                                        size="sm"
+                                                        className="-my-1.5 ml-auto text-second"
                                                         onClick={() =>
                                                             onIntent({
                                                                 kind: 'cancel-order',
@@ -1319,9 +1320,7 @@ function AuthenticatedPanels({
                                                                 orderId: String(order.oid),
                                                             })
                                                         }
-                                                    >
-                                                        <DeleteIcon className="ml-auto size-4 text-second" />
-                                                    </button>
+                                                    />
                                                 </td>
                                             </tr>
                                         );
@@ -1516,19 +1515,18 @@ function AuthenticatedPanels({
                                                             <MarginModeLabel type={position.leverage.type} />
                                                         </span>
                                                         {position.leverage.type === 'isolated' ? (
-                                                            <button
-                                                                type="button"
-                                                                aria-label={t`Edit margin`}
-                                                                className="flex size-4 shrink-0 items-center justify-center text-main"
+                                                            <IconButton
+                                                                icon={EditIcon}
+                                                                label={t`Edit margin`}
+                                                                size="sm"
+                                                                className="-my-1.5 text-main"
                                                                 onClick={() =>
                                                                     onIntent({
                                                                         kind: 'add-margin',
                                                                         ...positionIntent,
                                                                     })
                                                                 }
-                                                            >
-                                                                <EditIcon className="size-4" />
-                                                            </button>
+                                                            />
                                                         ) : null}
                                                     </div>
                                                 </td>
@@ -1575,16 +1573,15 @@ function AuthenticatedPanels({
                                                                 </span>
                                                             </div>
                                                         )}
-                                                        <button
-                                                            type="button"
-                                                            aria-label={t`Edit TP/SL`}
-                                                            className="flex size-4 items-center justify-center"
+                                                        <IconButton
+                                                            icon={EditIcon}
+                                                            label={t`Edit TP/SL`}
+                                                            size="sm"
+                                                            className="-my-1.5"
                                                             onClick={() =>
                                                                 onIntent({ kind: 'edit-tpsl', ...positionIntent })
                                                             }
-                                                        >
-                                                            <EditIcon className="size-4" />
-                                                        </button>
+                                                        />
                                                     </div>
                                                 </td>
                                                 <td className="sticky right-0 z-10 bg-primaryBottom px-4 text-right">

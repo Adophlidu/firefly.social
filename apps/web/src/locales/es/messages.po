@@ -494,6 +494,9 @@ msgstr "Enviar {0} llamadas en un solo lote"
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "No se pudo deshabilitar el inicio de sesión multidispositivo. Por favor, inténtelo de nuevo más tarde."
 
+msgid "Previous month"
+msgstr "Mes anterior"
+
 msgid "You have exceeded the maximum number of attempts. Please try again later."
 msgstr "Ha superado el número máximo de intentos. Por favor, inténtelo de nuevo más tarde."
 
@@ -681,6 +684,9 @@ msgstr "Actividades"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "Perfil de {0} creado."
+
+msgid "Open Firefly Wallet"
+msgstr "Abrir Cartera Firefly"
 
 msgid "{displayName} authorization completed."
 msgstr "Autorización de {displayName} completada."
@@ -1450,6 +1456,9 @@ msgstr "Editar perfil"
 
 msgid "Functions with retrievable ownership"
 msgstr "Funciones con propiedad recuperable"
+
+msgid "Previous line"
+msgstr "Línea anterior"
 
 msgid "Wallet request"
 msgstr "Solicitud de la billetera"
@@ -2478,6 +2487,9 @@ msgstr "No se pudo reanudar la sesión para @{0} en {1}, puedes actualizar la p�
 msgid "Follow more friends to continue exploring on {0}."
 msgstr "Sigue a más amigos para continuar explorando en {0}."
 
+msgid "Close Firefly Wallet"
+msgstr "Cerrar Cartera Firefly"
+
 msgid "Seems like this feature is not supported!"
 msgstr "¡Parece que esta función no es compatible!"
 
@@ -2558,6 +2570,9 @@ msgstr "No se pudo reconectar X"
 
 msgid "Unknown"
 msgstr "Desconocido"
+
+msgid "Switch to {name}"
+msgstr "Cambiar a {name}"
 
 msgid "Connect your wallet to view positions"
 msgstr "Conecta tu monedero para ver las posiciones"
@@ -2751,6 +2766,9 @@ msgstr "Requiere tu aprobación"
 
 msgid "Thought"
 msgstr "Pensamiento"
+
+msgid "Probability chart"
+msgstr "Gráfico de probabilidad"
 
 msgid "Translated from {contentLanguage}"
 msgstr "Traducido de {contentLanguage}"
@@ -2986,6 +3004,9 @@ msgstr "Cuenta de perpetuos"
 msgid "Apple ID"
 msgstr "Apple ID"
 
+msgid "Next month"
+msgstr "Mes siguiente"
+
 msgid "Worked"
 msgstr "Trabajó"
 
@@ -3085,6 +3106,9 @@ msgstr "Cambiar contraseña"
 
 msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
 msgstr "Introduce la frase de recuperación de tu cuenta de Farcaster, con las palabras separadas por espacios."
+
+msgid "Next media"
+msgstr "Contenido siguiente"
 
 msgid "Search Posts"
 msgstr "Buscar publicaciones"
@@ -3535,6 +3559,9 @@ msgstr "Adjuntar"
 
 msgid "Back"
 msgstr "Atrás"
+
+msgid "Next line"
+msgstr "Línea siguiente"
 
 msgid "Display Name should not exceed 20 characters"
 msgstr "El nombre para mostrar no debe exceder 20 caracteres"
@@ -5843,8 +5870,14 @@ msgstr "Descripción del contrato"
 msgid "Halftime"
 msgstr "Descanso"
 
+msgid "Add custom token"
+msgstr "Añadir token personalizado"
+
 msgid "Your Telegram account is now connected"
 msgstr "Tu cuenta de Telegram ahora está conectada"
+
+msgid "Retry sign in"
+msgstr "Reintentar inicio de sesión"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "Precio de toma de ganancias o límite de pérdidas no válido."
@@ -6473,6 +6506,9 @@ msgstr "Ejecutado parcialmente: {amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "Respondiendo a"
 
+msgid "Switch outcome"
+msgstr "Cambiar resultado"
+
 msgid "Invalid or expired invite code. Please try again."
 msgstr "Código de invitación no válido o caducado. Inténtalo de nuevo."
 
@@ -6858,6 +6894,9 @@ msgstr "El propietario del contrato no tiene restricciones sobre la compra."
 
 msgid "Tips"
 msgstr "Propinas"
+
+msgid "Previous media"
+msgstr "Contenido anterior"
 
 msgid "Back to home"
 msgstr "Volver al inicio"
@@ -7448,6 +7487,9 @@ msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
 
 msgid "This token link is not supported."
 msgstr "Este enlace de token no es compatible."
+
+msgid "Menu"
+msgstr "Menú"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

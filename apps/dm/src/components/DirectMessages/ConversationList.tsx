@@ -4,6 +4,7 @@ import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
 import { t } from '@lingui/core/macro';
@@ -98,14 +99,13 @@ export const ConversationList = memo(function ConversationList({
                             />
                         ) : null}
                     </div>
-                    <button
-                        type="button"
-                        className="shrink-0 text-main transition-opacity hover:opacity-70"
-                        aria-label={t`New message`}
+                    <IconButton
+                        icon={ChatAddIcon}
+                        label={t`New message`}
+                        size="lg"
+                        className="text-main"
                         onClick={onNewMessage}
-                    >
-                        <ChatAddIcon width={24} height={24} />
-                    </button>
+                    />
                 </div>
 
                 <div className="px-4 pt-4">

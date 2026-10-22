@@ -2,9 +2,9 @@
 
 import { SORTED_POLL_SOURCES } from '@dimensiondev/constants/computed';
 import { PollIcon } from '@dimensiondev/icons/PollIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -21,30 +21,25 @@ export const PollButton = memo(function PollButton() {
     const hasConflictContent = videos.length > 0 || images.length > 0 || !!poll || !!rpPayload;
     const disabled = !isPollSupported || hasConflictContent;
 
+    // -m-1.5: the toolbar lays out 24px glyphs, so the lg box must not add to the row.
     return (
-        <Tooltip
-            content={
+        <IconButton
+            icon={PollIcon}
+            label={t`Poll`}
+            size="lg"
+            tooltip={
                 !isPollSupported && invalidSources.length > 0 ? (
                     <Trans>
                         Polls are only available on {resolveSourcesName(SORTED_POLL_SOURCES, undefined, true)}
                     </Trans>
-                ) : (
-                    <Trans>Poll</Trans>
-                )
+                ) : undefined
             }
-            placement="top"
-            disabled={!isPollSupported ? false : hasConflictContent}
-        >
-            <ClickableButton
-                className={cn('leading-4 text-main', disabled ? 'cursor-not-allowed opacity-50' : '')}
-                onClick={() => {
-                    if (disabled) return;
-                    createPoll();
-                }}
-                aria-label="Create poll"
-            >
-                <PollIcon width={24} height={24} />
-            </ClickableButton>
-        </Tooltip>
+            tooltipProps={{ disabled: !isPollSupported ? false : hasConflictContent }}
+            className={cn('-m-1.5 text-main', disabled ? 'cursor-not-allowed opacity-50' : '')}
+            onClick={() => {
+                if (disabled) return;
+                createPoll();
+            }}
+        />
     );
 });

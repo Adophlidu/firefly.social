@@ -1,9 +1,8 @@
 'use client';
 
 import { GifIcon } from '@dimensiondev/icons/GifIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { Trans } from '@lingui/react/macro';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { t } from '@lingui/core/macro';
 import { memo, useState } from 'react';
 
 import { ComposeGifPicker } from '#/components/Gif/ComposeGifPicker.js';
@@ -20,18 +19,18 @@ export const GifEntryButton = memo(function GifEntryButton({ disabled = false }:
 
     return (
         <>
-            <Tooltip content={<Trans>GIF</Trans>} placement="top" disabled={disabled}>
-                <ClickableButton
-                    className="flex cursor-pointer gap-1 text-main focus:outline-none"
-                    disabled={disabled}
-                    onClick={() => {
-                        setOpen(true);
-                        captureGifClickEvent();
-                    }}
-                >
-                    <GifIcon width={24} height={24} />
-                </ClickableButton>
-            </Tooltip>
+            {/* -m-1.5: the toolbar lays out 24px glyphs, so the lg box must not add to the row. */}
+            <IconButton
+                icon={GifIcon}
+                label={t`GIF`}
+                size="lg"
+                className="-m-1.5 text-main"
+                disabled={disabled}
+                onClick={() => {
+                    setOpen(true);
+                    captureGifClickEvent();
+                }}
+            />
             {/* Mounted only while open: nothing subscribes to the compose store between
                 pickings, and every open starts on a fresh search and tab. */}
             {open ? <ComposeGifPicker open onClose={() => setOpen(false)} /> : null}

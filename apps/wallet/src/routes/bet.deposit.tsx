@@ -2,11 +2,13 @@ import { BET_DEPOSIT_MIN_USD } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isLessThan, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useLocation, useNavigate } from '@tanstack/react-router';
@@ -77,13 +79,13 @@ function DepositPage() {
             <NavigationBar>
                 <Trans>Fund via Firefly Wallet</Trans>
                 <NavigationBarRight>
-                    <button
-                        type="button"
-                        className="flex items-center justify-center rounded-md p-1 text-main hover:bg-lightBg"
+                    <IconButton
+                        icon={QrcodeIcon}
+                        label={t`Deposit via QR code`}
+                        size="lg"
+                        className="text-main"
                         onClick={openDepositViaCrypto}
-                    >
-                        <QrcodeIcon width={24} height={24} />
-                    </button>
+                    />
                 </NavigationBarRight>
             </NavigationBar>
             <DepositClient />

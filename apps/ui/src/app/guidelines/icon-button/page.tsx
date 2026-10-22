@@ -64,6 +64,18 @@ const RULES: readonly GuidelineRule[] = [
             </>
         ),
     },
+    {
+        title: 'What stays hand-rolled',
+        detail: (
+            <>
+                Post actions (collect, comment, repost) with their brand-tinted press animation; filled primary send and
+                stop buttons in composers; overlay badges pinned to a corner of a card, avatar or tab; logo tabs and
+                token or crypto selectors whose glyph is a brand mark or an illustration from{' '}
+                <code>@dimensiondev/assets</code>; and the wallet&apos;s large pill controls (send, chart collapse, the
+                44px deposit copy button, swap direction). Everything else is an <code>IconButton</code>.
+            </>
+        ),
+    },
 ];
 
 export default function IconButtonGuidelinePage() {

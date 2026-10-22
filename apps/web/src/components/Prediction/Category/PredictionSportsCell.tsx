@@ -8,10 +8,10 @@ import type { PenaltyKickOutcome } from '@dimensiondev/polymarket/types';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -183,23 +183,13 @@ const LivestreamButton = memo<{ eventSlug: string; isFifa: boolean }>(function L
         );
     };
 
-    const button = (
-        <button
-            type="button"
-            className="pointer-events-auto relative z-20 flex size-5 shrink-0 items-center justify-center text-second hover:text-main"
-            onClick={handleClick}
-            aria-label={isFifa ? t`Watch Stream` : t`Open livestream`}
-        >
-            <LiveIcon width={20} height={20} />
-        </button>
-    );
-
-    if (!isFifa) return button;
-
     return (
-        <Tooltip content={t`Watch Stream`} placement="top">
-            {button}
-        </Tooltip>
+        <IconButton
+            icon={LiveIcon}
+            label={isFifa ? t`Watch Stream` : t`Open livestream`}
+            className="pointer-events-auto relative z-20 text-second hover:text-main"
+            onClick={handleClick}
+        />
     );
 });
 

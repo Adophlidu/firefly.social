@@ -1,6 +1,8 @@
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { BigNumber } from 'bignumber.js';
 import type React from 'react';
 
@@ -45,15 +47,14 @@ export function BetLimitPriceCentsInput({
     };
     return (
         <div className="flex h-12 w-[180px] items-center justify-between rounded-lg border border-line bg-transparent px-2 py-2.5">
-            <button
-                type="button"
-                className="flex size-6 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50"
+            <IconButton
+                icon={SubtractIcon}
+                label={t`Decrease limit price`}
+                size="sm"
+                className="text-main"
                 onClick={() => applyDelta(-1)}
                 disabled={!canDecrease}
-                aria-label="Decrease limit price"
-            >
-                <SubtractIcon className="size-4 text-main" />
-            </button>
+            />
             <input
                 type="number"
                 inputMode="decimal"
@@ -70,14 +71,13 @@ export function BetLimitPriceCentsInput({
                 )}
             />
             <div className="text-lg font-bold leading-6 text-main">¢</div>
-            <button
-                type="button"
-                className="flex size-6 items-center justify-center"
+            <IconButton
+                icon={AddIcon}
+                label={t`Increase limit price`}
+                size="sm"
+                className="text-main"
                 onClick={() => applyDelta(1)}
-                aria-label="Increase limit price"
-            >
-                <AddIcon className="size-4 text-main" />
-            </button>
+            />
         </div>
     );
 }

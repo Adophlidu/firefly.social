@@ -282,6 +282,9 @@ msgstr "已複製"
 msgid "Action failed."
 msgstr "操作失敗。"
 
+msgid "Close order form"
+msgstr "關閉下單面板"
+
 msgid "Total"
 msgstr "總計"
 
@@ -1544,6 +1547,9 @@ msgstr "已取消。"
 msgid "Modify Order"
 msgstr "修改訂單"
 
+msgid "Favorite market"
+msgstr "收藏市場"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "To <0>{0}</0>"
 msgstr "至 <0>{0}</0>"
@@ -1580,6 +1586,9 @@ msgstr "為了保護您的資產安全，請輸入發送到您的備援信箱 {0
 msgid "Close losses"
 msgstr "平掉虧損"
 
+msgid "Switch tokens"
+msgstr "切換代幣"
+
 msgid "Filter out unusual transfers to wallet"
 msgstr "過濾向錢包的異常轉帳"
 
@@ -1610,6 +1619,9 @@ msgstr "儲存"
 msgid "TP/SL canceled."
 msgstr "TP/SL 已取消。"
 
+msgid "Leaderboard"
+msgstr "排行榜"
+
 msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
 msgstr "預測、交易。只需為 Firefly 預測錢包充值即可開始。"
 
@@ -1637,6 +1649,9 @@ msgstr "取消訂單"
 
 msgid "Deposit via QR code"
 msgstr "透過 QR code 入金"
+
+msgid "Settings"
+msgstr "設定"
 
 msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
 msgstr "Firefly 不支援該網路。請在錢包中切換網路後繼續。"
@@ -1906,8 +1921,14 @@ msgstr "充值"
 msgid "Expand chart"
 msgstr "展開圖表"
 
+msgid "Collapse position"
+msgstr "收起倉位"
+
 msgid "Post"
 msgstr "發佈"
+
+msgid "Increase limit price"
+msgstr "提高限價"
 
 msgid "Switch between USD and token amount"
 msgstr "在美元與代幣金額之間切換"
@@ -1926,6 +1947,9 @@ msgstr "函式"
 
 msgid "Failed to search. Please try again."
 msgstr "搜尋失敗，請重試。"
+
+msgid "Decrease limit price"
+msgstr "降低限價"
 
 msgid "Reduce Only order is too large."
 msgstr "僅減倉訂單數量過大。"
@@ -1999,8 +2023,14 @@ msgstr "轉帳"
 msgid "Failed to cancel order"
 msgstr "取消訂單失敗"
 
+msgid "Expand position"
+msgstr "展開倉位"
+
 msgid "This wallet address is invalid"
 msgstr "錢包地址無效"
+
+msgid "Show QR code"
+msgstr "顯示 QR Code"
 
 msgid "Search network"
 msgstr "搜尋網路"

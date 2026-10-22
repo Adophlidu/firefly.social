@@ -111,6 +111,9 @@ msgstr "Esta conversación viene de Telegram. Continúala en Telegram."
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "¿Cuáles son las noticias más importantes de hoy sobre Web3 y cripto, y por qué importan?"
 
+msgid "Previous month"
+msgstr "Mes anterior"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -642,6 +645,9 @@ msgstr "Explorando 1 fuente"
 
 msgid "Conversation not found."
 msgstr "Conversación no encontrada."
+
+msgid "Next month"
+msgstr "Mes siguiente"
 
 msgid "Worked"
 msgstr "Trabajó"

@@ -10,11 +10,13 @@ import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ShieldIcon } from '@dimensiondev/icons/ShieldIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import {
@@ -496,26 +498,20 @@ export function FireflyWallet() {
                                     </MenuGroup>
                                 </MoreActionMenu>
                             ) : null}
-                            <button
-                                type="button"
-                                aria-label={isOpen ? 'Close Firefly Wallet' : 'Open Firefly Wallet'}
-                                className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg max-md:size-10"
-                                onClick={(event) => {
-                                    // stopPropagation: the peek header's onClick is also an open
-                                    // trigger — without this one click would navigate twice.
-                                    event.stopPropagation();
+                            {/* ClickableButton stops propagation: the peek header's onClick is also an
+                                open trigger, so one click would otherwise navigate twice. */}
+                            <IconButton
+                                icon={ChevronDownIcon}
+                                label={isOpen ? t`Close Firefly Wallet` : t`Open Firefly Wallet`}
+                                size="sm"
+                                shape="circle"
+                                iconProps={{ className: cn({ 'rotate-180': !isOpen }) }}
+                                className="border border-secondaryLine bg-bg max-md:size-10"
+                                onClick={() => {
                                     if (isOpen) updateFireflyWalletIsOpen(false);
                                     else void handleOpenWallet();
                                 }}
-                            >
-                                <ChevronDownIcon
-                                    width={12}
-                                    height={12}
-                                    className={cn({
-                                        'rotate-180': !isOpen,
-                                    })}
-                                />
-                            </button>
+                            />
                         </div>
                     </div>
                     <iframe

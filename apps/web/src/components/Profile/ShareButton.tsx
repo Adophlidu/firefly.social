@@ -2,7 +2,8 @@
 
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { t } from '@lingui/core/macro';
 import urlcat from 'urlcat';
 
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
@@ -17,17 +18,15 @@ export function ShareButton({ profile }: { profile: Profile }) {
     const { isPending, register } = useShortShareUrl(longUrl);
     const [, handleCopy] = useCopyText(longUrl);
     return (
-        <ClickableButton
+        <IconButton
+            icon={ShareIcon}
+            label={t`Share`}
             loading={isPending}
-            onlyLoading
-            loadingSize="sm"
-            className="inline-flex size-8 items-center justify-center rounded-lg bg-lightBg text-second active:opacity-50 md:hover:opacity-60"
+            className="bg-lightBg text-second hover:bg-bg active:bg-bg active:opacity-50 md:hover:opacity-60"
             onClick={async () => {
                 const resolvedUrl = await register();
                 handleCopy(resolvedUrl);
             }}
-        >
-            <ShareIcon width={16} height={16} />
-        </ClickableButton>
+        />
     );
 }

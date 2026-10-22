@@ -1,5 +1,6 @@
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Switch } from '@dimensiondev/ui/Switch';
@@ -278,16 +279,14 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                             <h2 className="flex-1 font-['Helvetica_Neue',Helvetica,Arial,sans-serif] text-[18px] font-bold leading-[22px] text-main">
                                 {headerTitle}
                             </h2>
-                            <button
-                                type="button"
-                                className="flex size-6 shrink-0 items-center justify-center text-main"
+                            <IconButton
+                                icon={CloseIcon}
+                                label={t`Close`}
+                                className="text-main"
                                 onClick={() => {
                                     void onHeaderClose();
                                 }}
-                                aria-label={t`Close`}
-                            >
-                                <CloseIcon className="size-[15px]" />
-                            </button>
+                            />
                         </div>
 
                         {view === 'summary' ? (

@@ -1,7 +1,7 @@
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { t } from '@lingui/core/macro';
 
 import { openAndWaitForCloseDisconnectFireflyAccountModal } from '#/controllers/openDisconnectFireflyAccountModal.js';
 import type { Account } from '#/providers/types/Account.js';
@@ -19,13 +19,13 @@ export function ThirdPartDisconnectButton({ account, onSucceed }: Props) {
         onSucceed?.();
     }, [account, onSucceed]);
 
-    if (loading) {
-        return <LoadingIcon className="text-lightMain" />;
-    }
-
     return (
-        <ClickableButton className="text-lightMain" disabled={loading} onClick={handleDisconnect}>
-            <UnlinkIcon width={24} height={24} />
-        </ClickableButton>
+        <IconButton
+            icon={UnlinkIcon}
+            label={t`Disconnect`}
+            loading={loading}
+            className="text-lightMain"
+            onClick={handleDisconnect}
+        />
     );
 }

@@ -1,6 +1,7 @@
 import { ChartLineIcon } from '@dimensiondev/icons/ChartLineIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { memo, use } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
@@ -17,18 +18,20 @@ export const ToggleChartTypeButtons = memo(function ToggleChartTypeButtons() {
 
     return (
         <div className="flex shrink-0 items-center gap-1">
-            <ClickableButton
+            <IconButton
+                icon={ChartLineIcon}
+                label={t`Probability chart`}
+                size="sm"
+                aria-pressed={chartType === PredictionChartType.RatioLine}
+                className={cn(
+                    'hover:bg-highlight/10 hover:text-highlight active:bg-highlight/10',
+                    chartType === PredictionChartType.RatioLine ? 'bg-highlight/10 text-highlight' : 'text-second',
+                )}
                 onClick={() => {
                     if (eventSlug) capturePolymarketEventChartChange(eventSlug, 'change');
                     setChartType(PredictionChartType.RatioLine);
                 }}
-                className={cn(
-                    'flex size-[30px] items-center justify-center rounded-md hover:bg-highlight/10 hover:text-highlight',
-                    chartType === PredictionChartType.RatioLine ? 'bg-highlight/10 text-highlight' : 'text-second',
-                )}
-            >
-                <ChartLineIcon width={12} height={12} />
-            </ClickableButton>
+            />
             <CryptoIconButton
                 crypto={crypto}
                 selected={chartType === PredictionChartType.PriceLine}

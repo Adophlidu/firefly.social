@@ -6,6 +6,8 @@ import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
+import { IconButton } from '#/IconButton.js';
+
 interface ChatQuoteProps {
     text: string;
     /** Shows a remove button; the composer passes it, a sent message does not. */
@@ -38,14 +40,13 @@ export const ChatQuote = memo(function ChatQuote({ text, onRemove, onClick, clas
                 <p className={cn(textClassName, 'flex-1')}>{text}</p>
             )}
             {onRemove ? (
-                <button
-                    type="button"
-                    aria-label={t`Remove quote`}
-                    className="text-second hover:text-main flex size-5 shrink-0 items-center justify-center rounded-full"
+                <IconButton
+                    icon={CloseIcon}
+                    label={t`Remove quote`}
+                    size="sm"
+                    className="text-second hover:text-main"
                     onClick={onRemove}
-                >
-                    <CloseIcon width={14} height={14} strokeWidth={2} />
-                </button>
+                />
             ) : null}
         </div>
     );

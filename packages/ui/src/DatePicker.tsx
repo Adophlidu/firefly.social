@@ -2,6 +2,7 @@
 
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { addMonths, endOfMonth, format, startOfMonth } from 'date-fns';
@@ -142,18 +143,21 @@ export function DatePicker({
             <div className="flex items-center justify-between">
                 <p className="text-main text-medium pl-1 font-bold">{format(currentDate, 'MMMM yyyy')}</p>
                 <div className="text-main flex items-center gap-1">
-                    <ClickableButton
-                        className="hover:bg-bg flex size-7 items-center justify-center rounded-full"
+                    <IconButton
+                        icon={ChevronRightIcon}
+                        label={t`Previous month`}
+                        size="sm"
+                        shape="circle"
+                        iconProps={{ className: 'rotate-180' }}
                         onClick={() => handleMonthClick(-1)}
-                    >
-                        <ChevronRightIcon className="rotate-180" width={18} height={18} />
-                    </ClickableButton>
-                    <ClickableButton
-                        className="hover:bg-bg flex size-7 items-center justify-center rounded-full"
+                    />
+                    <IconButton
+                        icon={ChevronRightIcon}
+                        label={t`Next month`}
+                        size="sm"
+                        shape="circle"
                         onClick={() => handleMonthClick(1)}
-                    >
-                        <ChevronRightIcon width={18} height={18} />
-                    </ClickableButton>
+                    />
                 </div>
             </div>
             {table}

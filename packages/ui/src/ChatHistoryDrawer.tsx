@@ -14,6 +14,8 @@ import { Dialog, Transition } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Fragment, memo } from 'react';
 
+import { IconButton } from '#/IconButton.js';
+
 function ChatHistoryGroupLabel({ group }: { group: ChatHistoryTimeGroup }) {
     switch (group) {
         case 'pinned':
@@ -104,25 +106,26 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                         <Dialog.Panel className="border-line bg-primaryBottom flex h-full w-[420px] flex-col border-l md:min-w-[420px]">
                             <div className="border-line flex items-center gap-4 border-b p-4 md:px-6">
                                 <Tooltip content={t`Close`} placement="bottom">
-                                    <button type="button" onClick={onClose} aria-label={t`Close`}>
-                                        <CloseIcon width={20} height={20} className="text-main" />
-                                    </button>
+                                    <IconButton
+                                        icon={CloseIcon}
+                                        label={t`Close`}
+                                        className="text-main"
+                                        onClick={onClose}
+                                    />
                                 </Tooltip>
                                 <Dialog.Title className="text-main text-lg font-bold">
                                     <Trans>History</Trans>
                                 </Dialog.Title>
                                 <Tooltip content={t`New chat`} placement="bottom">
-                                    <button
-                                        type="button"
-                                        className="ml-auto"
-                                        aria-label={t`New chat`}
+                                    <IconButton
+                                        icon={EditSquareIcon}
+                                        label={t`New chat`}
+                                        className="text-main ml-auto"
                                         onClick={() => {
                                             onClose();
                                             onNewChat();
                                         }}
-                                    >
-                                        <EditSquareIcon width={20} height={20} className="text-main" />
-                                    </button>
+                                    />
                                 </Tooltip>
                             </div>
 

@@ -12,6 +12,8 @@ import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
+import { IconButton } from '#/IconButton.js';
+
 export interface ChatHistorySession {
     sessionId: string;
     /** Where the thread came from; `"telegram"` gets a badge, anything else is this app. */
@@ -159,37 +161,30 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                         })}
                     >
                         <Tooltip content={session.isPinned ? t`Unpin` : t`Pin`} placement="top">
-                            <button
-                                type="button"
-                                aria-label={session.isPinned ? t`Unpin` : t`Pin`}
-                                className="hover:bg-line flex size-7 shrink-0 items-center justify-center rounded-full"
-                                onClick={(event) => {
-                                    event.stopPropagation();
+                            <IconButton
+                                icon={PinIcon}
+                                label={session.isPinned ? t`Unpin` : t`Pin`}
+                                size="sm"
+                                shape="circle"
+                                iconProps={{ variant: 'filled', className: 'text-second' }}
+                                className="hover:bg-line active:bg-line"
+                                onClick={() => {
                                     setMenuOpen(false);
                                     onPin(session.sessionId, !session.isPinned);
                                 }}
-                            >
-                                <PinIcon variant="filled" width={16} height={16} className="text-second" />
-                            </button>
+                            />
                         </Tooltip>
-                        <button
+                        <IconButton
                             ref={menuButtonRef}
-                            type="button"
-                            aria-label={t`Session options`}
+                            icon={MoreIcon}
+                            label={t`Session options`}
                             aria-expanded={menuOpen}
-                            className={cn(
-                                'hover:bg-line flex size-7 shrink-0 items-center justify-center rounded-full',
-                                {
-                                    'bg-line': menuOpen,
-                                },
-                            )}
-                            onClick={(event) => {
-                                event.stopPropagation();
-                                setMenuOpen((current) => !current);
-                            }}
-                        >
-                            <MoreIcon width={20} height={20} className="text-second" />
-                        </button>
+                            size="sm"
+                            shape="circle"
+                            iconProps={{ className: 'text-second' }}
+                            className={cn('hover:bg-line active:bg-line', { 'bg-line': menuOpen })}
+                            onClick={() => setMenuOpen((current) => !current)}
+                        />
                     </div>
                 </div>
             </div>

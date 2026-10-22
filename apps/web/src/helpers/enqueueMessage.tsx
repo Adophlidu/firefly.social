@@ -1,7 +1,5 @@
 import type { NODE_ENV } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import type { OptionsObject, SnackbarKey, SnackbarMessage } from '@dimensiondev/ui/Snackbar';
 import { getDetailedErrorMessage } from '@dimensiondev/utils/getDetailedErrorMessage';
 import { Trans } from '@lingui/react/macro';
@@ -9,7 +7,7 @@ import { omit } from 'lodash-es';
 
 import { ErrorReportSnackbar, type ErrorReportSnackbarProps } from '#/components/ErrorReportSnackbar.js';
 import { WarnSnackbar } from '#/components/WarnSnackbar.js';
-import { closeSnackbar, openSnackbar } from '#/controllers/openSnackbar.js';
+import { openSnackbar } from '#/controllers/openSnackbar.js';
 import { getErrorMessageFromError, getWarningMessageFromError } from '#/helpers/getSnackbarMessageFromError.js';
 
 export enum MessageKey {
@@ -32,19 +30,6 @@ interface ErrorsOptions extends OptionsObject, Pick<ErrorReportSnackbarProps, 'n
     errors?: unknown[];
     /** If you don't want to display error stack */
     description?: string;
-}
-
-function snackbarAction(key: SnackbarKey) {
-    return (
-        <ClickableButton
-            className="flex size-6 items-center justify-center"
-            onClick={() => {
-                closeSnackbar({ key });
-            }}
-        >
-            <CloseIcon width={20} height={20} />
-        </ClickableButton>
-    );
 }
 
 function versionFilter(message: SnackbarMessage, options?: MessageOptions) {
@@ -71,7 +56,6 @@ export function enqueueInfoMessage(message: SnackbarMessage, options?: MessageOp
         message,
         options: {
             variant: 'info',
-            action: snackbarAction,
             ...options,
         },
     });
@@ -84,7 +68,6 @@ export function enqueueSuccessMessage(message: SnackbarMessage, options?: Messag
         message,
         options: {
             variant: 'success',
-            action: snackbarAction,
             ...options,
         },
     });

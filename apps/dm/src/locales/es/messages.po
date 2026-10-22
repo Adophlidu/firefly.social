@@ -101,6 +101,9 @@ msgstr "No se pudo cargar este trader"
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
+msgid "Previous month"
+msgstr "Mes anterior"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -635,6 +638,9 @@ msgstr "Generando…"
 
 msgid "Exploring 1 source"
 msgstr "Explorando 1 fuente"
+
+msgid "Next month"
+msgstr "Mes siguiente"
 
 msgid "Worked"
 msgstr "Trabajó"

@@ -2,8 +2,10 @@ import ClaimIcon from '@dimensiondev/assets/claim-proceeds-success.svg';
 import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { type PropsWithChildren, type ReactNode, useCallback, useState } from 'react';
@@ -141,9 +143,8 @@ export function PositionClaimModal({ position, children, open: controlledOpen, o
                 <div className="flex w-full items-center justify-between py-6">
                     <div className="flex-1 text-left text-lg font-bold leading-[22px] text-main">{title}</div>
                     <DialogOrDrawerClose asChild>
-                        <button type="button" className="shrink-0 text-second" aria-label="Close">
-                            <CloseIcon width={24} height={24} />
-                        </button>
+                        {/* enableDefault: the Radix close handler skips events that were default-prevented. */}
+                        <IconButton icon={CloseIcon} label={t`Close`} size="lg" className="text-second" enableDefault />
                     </DialogOrDrawerClose>
                 </div>
 

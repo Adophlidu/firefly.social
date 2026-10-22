@@ -3,6 +3,7 @@ import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -138,14 +139,7 @@ function ModalHeader({ onClose, className }: { onClose: () => void; className?: 
             <DialogOrDrawerTitle className="flex-1 text-left text-[18px] font-bold leading-[22px] text-main">
                 <Trans>Deposit via Crypto Address</Trans>
             </DialogOrDrawerTitle>
-            <button
-                type="button"
-                onClick={onClose}
-                className="-mr-1 flex size-6 items-center justify-center rounded text-main outline-none hover:bg-lightBg"
-                aria-label={t`Close`}
-            >
-                <CloseIcon className="size-6" />
-            </button>
+            <IconButton icon={CloseIcon} label={t`Close`} size="lg" className="-mr-2 text-main" onClick={onClose} />
         </div>
     );
 }

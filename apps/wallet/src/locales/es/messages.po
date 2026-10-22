@@ -282,6 +282,9 @@ msgstr "Copiado"
 msgid "Action failed."
 msgstr "La acción ha fallado."
 
+msgid "Close order form"
+msgstr "Cerrar formulario de orden"
+
 msgid "Total"
 msgstr "Total"
 
@@ -1545,6 +1548,9 @@ msgstr "Cancelado."
 msgid "Modify Order"
 msgstr "Modificar orden"
 
+msgid "Favorite market"
+msgstr "Mercado favorito"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "To <0>{0}</0>"
 msgstr "Para <0>{0}</0>"
@@ -1581,6 +1587,9 @@ msgstr "Para proteger sus activos, ingrese el código de verificación enviado a
 msgid "Close losses"
 msgstr "Cerrar posiciones con pérdida"
 
+msgid "Switch tokens"
+msgstr "Intercambiar tokens"
+
 msgid "Filter out unusual transfers to wallet"
 msgstr "Filtrar transferencias inusuales a la billetera"
 
@@ -1611,6 +1620,9 @@ msgstr "Guardar"
 msgid "TP/SL canceled."
 msgstr "TP/SL cancelado."
 
+msgid "Leaderboard"
+msgstr "Clasificación"
+
 msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
 msgstr "Predice. Opera. Solo cargue fondos en su billetera de predicciones de Firefly para comenzar."
 
@@ -1638,6 +1650,9 @@ msgstr "Cancelar orden"
 
 msgid "Deposit via QR code"
 msgstr "Depositar mediante código QR"
+
+msgid "Settings"
+msgstr "Configuración"
 
 msgid "Firefly doesn't support this network. Switch the network in your wallet to continue."
 msgstr "Firefly no admite esta red. Cambia la red en tu wallet para continuar."
@@ -1907,8 +1922,14 @@ msgstr "Agregar fondos"
 msgid "Expand chart"
 msgstr "Expandir gráfico"
 
+msgid "Collapse position"
+msgstr "Contraer posición"
+
 msgid "Post"
 msgstr "Publicar"
+
+msgid "Increase limit price"
+msgstr "Aumentar precio límite"
 
 msgid "Switch between USD and token amount"
 msgstr "Alternar entre USD y tokens"
@@ -1927,6 +1948,9 @@ msgstr "Función"
 
 msgid "Failed to search. Please try again."
 msgstr "Error al buscar. Inténtelo nuevamente."
+
+msgid "Decrease limit price"
+msgstr "Reducir precio límite"
 
 msgid "Reduce Only order is too large."
 msgstr "La orden «Solo reducir» es demasiado grande."
@@ -2000,8 +2024,14 @@ msgstr "Transferir"
 msgid "Failed to cancel order"
 msgstr "Error al cancelar la orden"
 
+msgid "Expand position"
+msgstr "Expandir posición"
+
 msgid "This wallet address is invalid"
 msgstr "Esta dirección de billetera no es válida"
+
+msgid "Show QR code"
+msgstr "Mostrar código QR"
 
 msgid "Search network"
 msgstr "Buscar red"

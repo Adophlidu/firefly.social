@@ -4,7 +4,9 @@ import { PageRoute } from '@dimensiondev/enums';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, useContext } from 'react';
 
@@ -39,7 +41,7 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
             >
                 <div
                     className={cn(
-                        'grid h-[44px] w-full grid-cols-[24px_1fr_24px] items-center justify-between gap-2 bg-primaryBottom px-4 text-center text-lg font-bold',
+                        'grid h-[44px] w-full grid-cols-[36px_1fr_36px] items-center justify-between gap-2 bg-primaryBottom px-2.5 text-center text-lg font-bold',
                         {
                             'dark:bg-[#181a20]': IS_ANDROID,
                         },
@@ -51,8 +53,10 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
                             'dark:bg-[#181a20]': IS_ANDROID,
                         })}
                     />
-                    <button
-                        className="size-6 cursor-pointer"
+                    <IconButton
+                        icon={ChevronLeftIcon}
+                        label={t`Back`}
+                        size="lg"
                         onClick={() => {
                             if (pathname !== PageRoute.Events && routeChanged) {
                                 comeback();
@@ -61,12 +65,12 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
                             if (nativeBridgeProvider.supported) nativeBridgeProvider.request(SupportedMethod.BACK, {});
                             else comeback();
                         }}
-                    >
-                        <ChevronLeftIcon width={24} height={24} />
-                    </button>
+                    />
                     <p className="w-full min-w-0 truncate">{children}</p>
-                    <button
-                        className="size-6 cursor-pointer"
+                    <IconButton
+                        icon={ShareIcon}
+                        label={t`Share`}
+                        size="lg"
                         onClick={() => {
                             captureActivityEvent(EventId.EVENT_SHARE_CLICK, {});
                             if (pathname === PageRoute.Events) {
@@ -75,9 +79,7 @@ export function ActivityMobileNavigationBar({ children, className }: Props) {
                             }
                             nativeBridgeProvider.request(SupportedMethod.SHARE, { text: shareUrl });
                         }}
-                    >
-                        <ShareIcon width={24} height={24} />
-                    </button>
+                    />
                     <div className="absolute bottom-full h-[200px] w-full bg-primaryBottom dark:bg-[#262a34]" />
                 </div>
             </div>

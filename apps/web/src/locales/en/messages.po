@@ -493,6 +493,9 @@ msgstr "Send {0} calls in one batch"
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "Failed to disable Multi-device login. Please try again later."
 
+msgid "Previous month"
+msgstr "Previous month"
+
 msgid "You have exceeded the maximum number of attempts. Please try again later."
 msgstr "You have exceeded the maximum number of attempts. Please try again later."
 
@@ -680,6 +683,9 @@ msgstr "Activities"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} profile created."
+
+msgid "Open Firefly Wallet"
+msgstr "Open Firefly Wallet"
 
 msgid "{displayName} authorization completed."
 msgstr "{displayName} authorization completed."
@@ -1449,6 +1455,9 @@ msgstr "Edit profile"
 
 msgid "Functions with retrievable ownership"
 msgstr "Functions with retrievable ownership"
+
+msgid "Previous line"
+msgstr "Previous line"
 
 msgid "Wallet request"
 msgstr "Wallet request"
@@ -2477,6 +2486,9 @@ msgstr "Failed to resume session for @{0} on {1}, you can refresh the page to tr
 msgid "Follow more friends to continue exploring on {0}."
 msgstr "Follow more friends to continue exploring on {0}."
 
+msgid "Close Firefly Wallet"
+msgstr "Close Firefly Wallet"
+
 msgid "Seems like this feature is not supported!"
 msgstr "Seems like this feature is not supported!"
 
@@ -2557,6 +2569,9 @@ msgstr "Failed to reconnect X"
 
 msgid "Unknown"
 msgstr "Unknown"
+
+msgid "Switch to {name}"
+msgstr "Switch to {name}"
 
 msgid "Connect your wallet to view positions"
 msgstr "Connect your wallet to view positions"
@@ -2750,6 +2765,9 @@ msgstr "Needs your approval"
 
 msgid "Thought"
 msgstr "Thought"
+
+msgid "Probability chart"
+msgstr "Probability chart"
 
 msgid "Translated from {contentLanguage}"
 msgstr "Translated from {contentLanguage}"
@@ -2985,6 +3003,9 @@ msgstr "Perpetuals account"
 msgid "Apple ID"
 msgstr "Apple ID"
 
+msgid "Next month"
+msgstr "Next month"
+
 msgid "Worked"
 msgstr "Worked"
 
@@ -3084,6 +3105,9 @@ msgstr "Change password"
 
 msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
 msgstr "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
+
+msgid "Next media"
+msgstr "Next media"
 
 msgid "Search Posts"
 msgstr "Search Posts"
@@ -3534,6 +3558,9 @@ msgstr "Attach"
 
 msgid "Back"
 msgstr "Back"
+
+msgid "Next line"
+msgstr "Next line"
 
 msgid "Display Name should not exceed 20 characters"
 msgstr "Display Name should not exceed 20 characters"
@@ -5842,8 +5869,14 @@ msgstr "Contract Overview"
 msgid "Halftime"
 msgstr "Halftime"
 
+msgid "Add custom token"
+msgstr "Add custom token"
+
 msgid "Your Telegram account is now connected"
 msgstr "Your Telegram account is now connected"
+
+msgid "Retry sign in"
+msgstr "Retry sign in"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "Invalid take-profit or stop-loss price."
@@ -6472,6 +6505,9 @@ msgstr "Partially filled: {amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "Replying to"
 
+msgid "Switch outcome"
+msgstr "Switch outcome"
+
 msgid "Invalid or expired invite code. Please try again."
 msgstr "Invalid or expired invite code. Please try again."
 
@@ -6857,6 +6893,9 @@ msgstr "The contract owner has no restrictions on buying."
 
 msgid "Tips"
 msgstr "Tips"
+
+msgid "Previous media"
+msgstr "Previous media"
 
 msgid "Back to home"
 msgstr "Back to home"
@@ -7447,6 +7486,9 @@ msgstr "Made {etherscanCount} Etherscan requests"
 
 msgid "This token link is not supported."
 msgstr "This token link is not supported."
+
+msgid "Menu"
+msgstr "Menu"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

@@ -1,4 +1,5 @@
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -85,15 +86,13 @@ export const NetworkFilterBar = memo(function NetworkFilterBar({
                     })}
                 </div>
             </div>
-            <button
-                type="button"
-                aria-label={t`Choose a network`}
+            <IconButton
+                icon={GlobeIcon}
+                label={t`Choose a network`}
                 aria-expanded={networkMenuOpen}
+                className="relative z-10 bg-ui-v2-surface-background text-ui-v2-text-primary shadow-[-4px_0_4px_rgba(0,0,0,0.08)] hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
                 onClick={onOpenNetworkMenu}
-                className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-lg bg-ui-v2-surface-background text-ui-v2-text-primary shadow-[-4px_0_4px_rgba(0,0,0,0.08)] outline-none hover:bg-ui-v2-surface-elevated focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary"
-            >
-                <GlobeIcon className="size-5" aria-hidden />
-            </button>
+            />
         </div>
     );
 });

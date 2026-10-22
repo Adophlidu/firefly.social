@@ -2,13 +2,12 @@
 
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { BackButton } from '@dimensiondev/ui/BackButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { trimify } from '@dimensiondev/utils/trimify';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { motion } from 'framer-motion';
 import { compact, first } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
 
@@ -130,9 +129,11 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                         <div className="w-full">
                             <div className="sticky top-0 z-1 flex h-9 items-center bg-white pt-3 md:h-[72px] md:pt-12">
                                 {onBack ? (
-                                    <motion.button whileTap={{ scale: 0.8 }} onClick={onBack} aria-label="Back">
-                                        <ArrowLeftIcon width={24} height={24} />
-                                    </motion.button>
+                                    <BackButton
+                                        className="-m-1.5 hover:bg-black/5 active:bg-black/5"
+                                        IconProps={{ className: 'text-[#171717]' }}
+                                        onClick={onBack}
+                                    />
                                 ) : null}
                             </div>
                             <div className="mt-6 text-center">

@@ -108,6 +108,9 @@ msgstr "此对话来自 Telegram，请在 Telegram 中继续。"
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今天有哪些重要的 Web3 和加密新闻？它们为什么重要？"
 
+msgid "Previous month"
+msgstr "上个月"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -636,6 +639,9 @@ msgstr "正在探索 1 个来源"
 
 msgid "Conversation not found."
 msgstr "未找到该对话。"
+
+msgid "Next month"
+msgstr "下个月"
 
 msgid "Worked"
 msgstr "已完成工作"

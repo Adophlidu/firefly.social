@@ -4,6 +4,7 @@ import { PageRoute, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
@@ -93,24 +94,22 @@ export const ProfileAction = memo(function ProfileAction({
             !isEditableProfile &&
             !isRelatedProfile &&
             !isCurrentDmAccount ? (
-                <Tooltip content={t`Message`} placement="top">
-                    {isMedium ? (
-                        <button
-                            type="button"
-                            aria-label={t`Message`}
-                            className="grid size-8 place-items-center rounded-lg bg-primaryBottom text-lensButton dark:bg-white dark:bg-opacity-[0.08]"
-                            onClick={() =>
-                                openDirectMessagePanel({
-                                    targetUserId: profile.address as string,
-                                    name: profile.displayName || profile.handle,
-                                    handle: profile.handle,
-                                    avatarUrl: profile.pfp ?? undefined,
-                                })
-                            }
-                        >
-                            <MailIcon width={19} height={19} />
-                        </button>
-                    ) : (
+                isMedium ? (
+                    <IconButton
+                        icon={MailIcon}
+                        label={t`Message`}
+                        className="bg-primaryBottom text-lensButton dark:bg-white dark:bg-opacity-[0.08]"
+                        onClick={() =>
+                            openDirectMessagePanel({
+                                targetUserId: profile.address as string,
+                                name: profile.displayName || profile.handle,
+                                handle: profile.handle,
+                                avatarUrl: profile.pfp ?? undefined,
+                            })
+                        }
+                    />
+                ) : (
+                    <Tooltip content={t`Message`} placement="top">
                         <Link
                             href={`${PageRoute.Messages}?to=${encodeURIComponent(profile.address)}`}
                             aria-label={t`Message`}
@@ -118,8 +117,8 @@ export const ProfileAction = memo(function ProfileAction({
                         >
                             <MailIcon width={19} height={19} />
                         </Link>
-                    )}
-                </Tooltip>
+                    </Tooltip>
+                )
             ) : null}
             <ProfileMoreAction {...ProfileMoreActionProps} profile={profile} />
         </>

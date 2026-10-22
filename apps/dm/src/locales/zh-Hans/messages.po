@@ -99,6 +99,9 @@ msgstr "无法加载此交易者"
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
 
+msgid "Previous month"
+msgstr "上个月"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -630,6 +633,9 @@ msgstr "正在回复…"
 
 msgid "Exploring 1 source"
 msgstr "正在探索 1 个来源"
+
+msgid "Next month"
+msgstr "下个月"
 
 msgid "Worked"
 msgstr "已完成工作"

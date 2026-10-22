@@ -4,7 +4,8 @@ import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
@@ -43,12 +44,12 @@ export function TipsButton({ identity, handle, profiles }: Props) {
         }
     }, [isLogin, handle, profiles, identity]);
     return (
-        <ClickableButton
-            className="inline-flex size-8 items-center justify-center rounded-lg bg-bg text-second active:opacity-50 md:hover:opacity-60"
+        <IconButton
+            icon={DollarCircleIcon}
+            label={t`Tips`}
             loading={loading}
+            className="bg-bg text-second active:opacity-50 md:hover:opacity-60"
             onClick={handleClick}
-        >
-            <DollarCircleIcon width={18} height={18} />
-        </ClickableButton>
+        />
     );
 }

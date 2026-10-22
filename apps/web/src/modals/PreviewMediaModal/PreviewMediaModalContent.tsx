@@ -11,6 +11,7 @@ import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { t } from '@lingui/core/macro';
 import { useMemo, useState } from 'react';
@@ -109,36 +110,26 @@ export function PreviewMediaModalContent({ onClose, post, source, medias, index 
                     </Swiper>
                 </div>
                 {assets.length > 1 && activeIndex > 0 ? (
-                    <ClickableButton
-                        className="absolute left-[50px] top-1/2 z-50 -translate-y-1/2 max-md:hidden"
-                        aria-label="Previous media"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            swiper?.slidePrev();
-                        }}
-                    >
-                        <ArrowLeftIcon
-                            width={36}
-                            height={36}
-                            className="rounded-full p-1.5 !text-white hover:bg-white/20"
-                        />
-                    </ClickableButton>
+                    <IconButton
+                        icon={ArrowLeftIcon}
+                        label={t`Previous media`}
+                        size="lg"
+                        shape="circle"
+                        iconProps={{ className: '!text-white' }}
+                        className="absolute left-[50px] top-1/2 z-50 -translate-y-1/2 hover:bg-white/20 active:bg-white/20 max-md:hidden"
+                        onClick={() => swiper?.slidePrev()}
+                    />
                 ) : null}
                 {assets.length > 1 && activeIndex < assets.length - 1 ? (
-                    <ClickableButton
-                        className="absolute right-[50px] top-1/2 z-50 -translate-y-1/2 max-md:hidden"
-                        aria-label="Next media"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            swiper?.slideNext();
-                        }}
-                    >
-                        <ArrowRightIcon
-                            width={36}
-                            height={36}
-                            className="rounded-full p-1.5 !text-white hover:bg-white/20"
-                        />
-                    </ClickableButton>
+                    <IconButton
+                        icon={ArrowRightIcon}
+                        label={t`Next media`}
+                        size="lg"
+                        shape="circle"
+                        iconProps={{ className: '!text-white' }}
+                        className="absolute right-[50px] top-1/2 z-50 -translate-y-1/2 hover:bg-white/20 active:bg-white/20 max-md:hidden"
+                        onClick={() => swiper?.slideNext()}
+                    />
                 ) : null}
             </div>
 

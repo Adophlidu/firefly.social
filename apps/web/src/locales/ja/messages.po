@@ -490,6 +490,9 @@ msgstr "{0} 件の呼び出しを一括送信"
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "マルチデバイスログインの無効化に失敗しました。後でもう一度お試しください。"
 
+msgid "Previous month"
+msgstr "前の月"
+
 msgid "You have exceeded the maximum number of attempts. Please try again later."
 msgstr "最大試行回数を超えました。後でもう一度お試しください。"
 
@@ -675,6 +678,9 @@ msgstr "アクティビティ"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} のプロフィールが作成されました。"
+
+msgid "Open Firefly Wallet"
+msgstr "Firefly ウォレットを開く"
 
 msgid "{displayName} authorization completed."
 msgstr "{displayName} の認証が完了しました。"
@@ -1440,6 +1446,9 @@ msgstr "プロフィールを編集"
 
 msgid "Functions with retrievable ownership"
 msgstr "所有権を回復できる機能"
+
+msgid "Previous line"
+msgstr "前のライン"
 
 msgid "Wallet request"
 msgstr "ウォレットリクエスト"
@@ -2464,6 +2473,9 @@ msgstr "{1} で @{0} のセッション再開に失敗しました。ページ�
 msgid "Follow more friends to continue exploring on {0}."
 msgstr "{0} で探索を続けるには、もっと友達をフォローしてください。"
 
+msgid "Close Firefly Wallet"
+msgstr "Firefly ウォレットを閉じる"
+
 msgid "Seems like this feature is not supported!"
 msgstr "この機能はサポートされていないようです！"
 
@@ -2542,6 +2554,9 @@ msgstr "X の再接続に失敗しました"
 
 msgid "Unknown"
 msgstr "不明"
+
+msgid "Switch to {name}"
+msgstr "{name}に切り替える"
 
 msgid "Connect your wallet to view positions"
 msgstr "ポジションを表示するにはウォレットを接続してください"
@@ -2735,6 +2750,9 @@ msgstr "承認が必要です"
 
 msgid "Thought"
 msgstr "思考"
+
+msgid "Probability chart"
+msgstr "確率チャート"
 
 msgid "Translated from {contentLanguage}"
 msgstr "{contentLanguage} から翻訳"
@@ -2969,6 +2987,9 @@ msgstr "無期限契約アカウント"
 msgid "Apple ID"
 msgstr "Apple ID"
 
+msgid "Next month"
+msgstr "次の月"
+
 msgid "Worked"
 msgstr "作業済み"
 
@@ -3067,6 +3088,9 @@ msgstr "パスワードを変更"
 
 msgid "Enter the recovery phrase of your Farcaster account, with words separated by spaces."
 msgstr "Farcaster アカウントのリカバリーフレーズを、単語をスペースで区切って入力してください。"
+
+msgid "Next media"
+msgstr "次のメディア"
 
 msgid "Search Posts"
 msgstr "投稿を検索"
@@ -3512,6 +3536,9 @@ msgstr "添付"
 
 msgid "Back"
 msgstr "戻る"
+
+msgid "Next line"
+msgstr "次のライン"
 
 msgid "Display Name should not exceed 20 characters"
 msgstr "表示名は 20 文字以内にしてください"
@@ -5806,8 +5833,14 @@ msgstr "コントラクト概要"
 msgid "Halftime"
 msgstr "ハーフタイム"
 
+msgid "Add custom token"
+msgstr "カスタムトークンを追加"
+
 msgid "Your Telegram account is now connected"
 msgstr "あなたの Telegram アカウントが接続されました"
+
+msgid "Retry sign in"
+msgstr "サインインを再試行"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "利確または損切り価格が無効です。"
@@ -6435,6 +6468,9 @@ msgstr "一部約定：{amount}/{total} {coin}"
 msgid "Replying to"
 msgstr "返信先"
 
+msgid "Switch outcome"
+msgstr "結果を切り替える"
+
 msgid "Invalid or expired invite code. Please try again."
 msgstr "招待コードが無効か期限切れです。もう一度お試しください。"
 
@@ -6818,6 +6854,9 @@ msgstr "コントラクトオーナーは購入に制限がありません。"
 
 msgid "Tips"
 msgstr "チップ"
+
+msgid "Previous media"
+msgstr "前のメディア"
 
 msgid "Back to home"
 msgstr "ホームに戻る"
@@ -7406,6 +7445,9 @@ msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
 
 msgid "This token link is not supported."
 msgstr "このトークンリンクはサポートされていません。"
+
+msgid "Menu"
+msgstr "メニュー"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

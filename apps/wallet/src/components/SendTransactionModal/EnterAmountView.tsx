@@ -6,6 +6,7 @@ import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -473,14 +474,13 @@ function AmountForm() {
                             <Trans>Send Amount</Trans>
                         </span>
                         {hasPrice ? (
-                            <ClickableButton
-                                type="button"
-                                aria-label={t`Switch between USD and token amount`}
-                                className="flex size-8 items-center justify-center rounded-full text-ui-v2-text-secondary duration-75 active:scale-95"
+                            <IconButton
+                                icon={TransferVerticalIcon}
+                                label={t`Switch between USD and token amount`}
+                                shape="circle"
+                                className="text-ui-v2-text-secondary"
                                 onClick={toggleDenomination}
-                            >
-                                <TransferVerticalIcon width={16} height={16} />
-                            </ClickableButton>
+                            />
                         ) : null}
                     </div>
                     <label htmlFor="send-amount-input" className="flex w-full cursor-text flex-col items-center py-3">

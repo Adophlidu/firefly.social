@@ -2,10 +2,9 @@
 
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { t } from '@lingui/core/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { useHasBookmarked } from '#/hooks/useHasBookmarked.js';
@@ -68,29 +67,16 @@ export const PredictionBookmarkButton = memo<Props>(function PredictionBookmarkB
     const isLoading = queryStatus && !hasProp && queryLoading;
 
     return (
-        <Tooltip
-            disabled={disabled}
-            placement="top"
-            content={bookmarked ? <Trans>Remove from Bookmarks</Trans> : <Trans>Bookmark</Trans>}
-        >
-            <ClickableButton
-                disabled={disabled || isLoading}
-                className={cn(
-                    'inline-flex size-7 items-center justify-center rounded-full text-second hover:text-main',
-                    className,
-                )}
-                data-prevent-progress
-                aria-label="Bookmark"
-                onClick={onToggle}
-                loading={isLoading}
-                onlyLoading
-            >
-                {bookmarked ? (
-                    <BookmarkIcon variant="filled" width={20} height={20} className="text-warn" />
-                ) : (
-                    <BookmarkIcon width={20} height={20} />
-                )}
-            </ClickableButton>
-        </Tooltip>
+        <IconButton
+            icon={BookmarkIcon}
+            label={bookmarked ? t`Remove from Bookmarks` : t`Bookmark`}
+            iconProps={bookmarked ? { variant: 'filled', className: 'text-warn' } : undefined}
+            tooltipProps={{ disabled }}
+            disabled={disabled || isLoading}
+            loading={isLoading}
+            className={cn('text-second hover:text-main', className)}
+            data-prevent-progress
+            onClick={onToggle}
+        />
     );
 });

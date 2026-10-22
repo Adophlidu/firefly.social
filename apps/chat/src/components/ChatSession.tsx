@@ -10,9 +10,9 @@ import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { useSnackbar } from '@dimensiondev/ui/Snackbar';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
     type ClientToolInvocation,
@@ -775,36 +775,24 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 <div className="flex items-center justify-end gap-3 p-4 md:px-6">
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
-                            <Tooltip content={t`Share`} placement="top">
-                                <button
-                                    type="button"
-                                    aria-label={t`Share`}
-                                    className="rounded p-1 text-main hover:bg-lightBg"
-                                    onClick={() => void handleShare()}
-                                >
-                                    <ShareIcon width={20} height={20} />
-                                </button>
-                            </Tooltip>
-                            <Tooltip content={t`History`} placement="top">
-                                <button
-                                    type="button"
-                                    aria-label={t`History`}
-                                    className="rounded p-1 text-main hover:bg-lightBg"
-                                    onClick={openHistory}
-                                >
-                                    <ClockIcon width={20} height={20} />
-                                </button>
-                            </Tooltip>
-                            <Tooltip content={t`New chat`} placement="top">
-                                <button
-                                    type="button"
-                                    aria-label={t`New chat`}
-                                    className="rounded p-1 text-main hover:bg-lightBg"
-                                    onClick={handleNewSession}
-                                >
-                                    <EditSquareIcon width={20} height={20} />
-                                </button>
-                            </Tooltip>
+                            <IconButton
+                                icon={ShareIcon}
+                                label={t`Share`}
+                                className="text-main"
+                                onClick={() => void handleShare()}
+                            />
+                            <IconButton
+                                icon={ClockIcon}
+                                label={t`History`}
+                                className="text-main"
+                                onClick={openHistory}
+                            />
+                            <IconButton
+                                icon={EditSquareIcon}
+                                label={t`New chat`}
+                                className="text-main"
+                                onClick={handleNewSession}
+                            />
                         </div>
                     ) : (
                         <button
@@ -848,16 +836,13 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 >
                     {hasMessages ? (
                         !isReadOnly && !isFollowingBottom ? (
-                            <Tooltip content={t`Scroll to bottom`} placement="top">
-                                <button
-                                    type="button"
-                                    aria-label={t`Scroll to bottom`}
-                                    className="absolute bottom-full left-1/2 z-10 mb-3 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-primaryBottom text-main shadow-popover transition-transform hover:scale-105 active:scale-95"
-                                    onClick={() => messageListRef.current?.scrollToBottom()}
-                                >
-                                    <ArrowDownIcon width={16} height={16} strokeWidth={2} />
-                                </button>
-                            </Tooltip>
+                            <IconButton
+                                icon={ArrowDownIcon}
+                                label={t`Scroll to bottom`}
+                                shape="circle"
+                                className="absolute bottom-full left-1/2 z-10 mb-3 -translate-x-1/2 border border-line bg-primaryBottom text-main shadow-popover"
+                                onClick={() => messageListRef.current?.scrollToBottom()}
+                            />
                         ) : null
                     ) : (
                         <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-[1.25] tracking-[-0.025em] text-main md:text-[44px]">

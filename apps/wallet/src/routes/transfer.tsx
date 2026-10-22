@@ -1,5 +1,6 @@
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
@@ -104,14 +105,13 @@ function TransferPage() {
                     (FW-8271), so the deposit shortcut would round-trip back here (FW-8280). */}
                 {flow.to !== 'perps' && (
                     <NavigationBarRight>
-                        <button
-                            type="button"
-                            aria-label={t`Deposit`}
-                            className="flex items-center justify-center rounded-md p-1 text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
+                        <IconButton
+                            icon={QrcodeIcon}
+                            label={t`Deposit`}
+                            size="lg"
+                            className="text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
                             onClick={() => navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } })}
-                        >
-                            <QrcodeIcon width={24} height={24} aria-hidden />
-                        </button>
+                        />
                     </NavigationBarRight>
                 )}
             </NavigationBar>

@@ -4,9 +4,10 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
 import { ShuffleIcon } from '@dimensiondev/icons/ShuffleIcon';
 import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { first, isUndefined, sumBy } from 'lodash-es';
 import { useMemo, useState } from 'react';
 
@@ -150,8 +151,11 @@ export function PredictionMarketsPriceLineChart({
                             eventSlug={eventSlug}
                         />
                     ) : (
-                        <ClickableButton
-                            className="-mt-1 flex size-6 items-center justify-center rounded hover:bg-bg"
+                        <IconButton
+                            icon={ShuffleIcon}
+                            label={t`Switch outcome`}
+                            size="sm"
+                            className="-mt-1.5"
                             onClick={() => {
                                 const firstMarket = first(markets);
                                 if (!firstMarket) return;
@@ -163,9 +167,7 @@ export function PredictionMarketsPriceLineChart({
                                     firstMarket.outcomes[(outcomeIndex + 1) % firstMarket.outcomes.length];
                                 setOutcomeId(nextOutcome.id);
                             }}
-                        >
-                            <ShuffleIcon width={16} height={16} />
-                        </ClickableButton>
+                        />
                     )}
                 </div>
                 {markets.length === 1 &&

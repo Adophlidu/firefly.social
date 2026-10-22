@@ -4,6 +4,8 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
+import { IconButton } from '#/IconButton.js';
+
 export interface ChatNotificationCardProps {
     /** Conversation name. */
     title: string;
@@ -53,17 +55,13 @@ export const ChatNotificationCard = memo(function ChatNotificationCard({
                 <p className="truncate text-sm font-bold">{title}</p>
                 <p className="text-second mt-1 line-clamp-2 text-sm">{body}</p>
             </div>
-            <button
-                type="button"
-                aria-label={dismissLabel}
-                className="hover:bg-line absolute right-3 top-3 shrink-0 rounded p-0.5"
-                onClick={(event) => {
-                    event.stopPropagation();
-                    onClose();
-                }}
-            >
-                <CloseIcon width={16} height={16} />
-            </button>
+            <IconButton
+                icon={CloseIcon}
+                label={dismissLabel}
+                size="sm"
+                className="hover:bg-line active:bg-line absolute right-2 top-2"
+                onClick={onClose}
+            />
         </div>
     );
 });

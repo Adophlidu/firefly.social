@@ -7,10 +7,12 @@ import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
+import { t } from '@lingui/core/macro';
 import { first } from 'lodash-es';
 import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -122,7 +124,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
         <>
             <header className="flex w-full items-center gap-4 px-4 py-[7px] text-main">
                 {searchMode || enableFixedBack || isSearchPage ? (
-                    <div className="flex size-[30px] shrink-0 justify-center">
+                    <div className="flex size-[30px] shrink-0 items-center justify-center">
                         <BackButton
                             size="lg"
                             onClick={() => {
@@ -197,15 +199,16 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                     )}
                 </h1>
                 {enableSearch && !searchMode ? (
-                    <div className="flex size-[30px] justify-center">
-                        <ClickableButton
+                    <div className="flex size-[30px] shrink-0 items-center justify-center">
+                        <IconButton
+                            icon={SearchIcon}
+                            label={t`Search`}
+                            size="lg"
                             onClick={() => {
                                 inputRef.current?.focus();
                                 setSearchMode(true);
                             }}
-                        >
-                            <SearchIcon width={24} height={24} />
-                        </ClickableButton>
+                        />
                     </div>
                 ) : null}
             </header>

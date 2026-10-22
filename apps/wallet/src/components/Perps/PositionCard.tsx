@@ -10,7 +10,9 @@ import {
     formatPerpsSize,
     formatPerpsUsd,
 } from '@dimensiondev/perps-core/utils';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import BigNumber from 'bignumber.js';
@@ -162,15 +164,14 @@ export const PositionCard = memo(function PositionCard({
                                     : formatPerpsSize(new BigNumber(position.szi).abs(), szDecimals)}
                             </span>
                         </div>
-                        <button
-                            type="button"
-                            aria-label="Expand position"
+                        <IconButton
+                            icon={ChevronDoubleDownIcon}
+                            label={t`Expand position`}
                             aria-expanded={false}
-                            className="flex size-6 shrink-0 items-center justify-center"
+                            size="lg"
+                            className="text-ui-v2-text-primary"
                             onClick={() => setCollapsed(false)}
-                        >
-                            <ChevronDoubleDownIcon className="size-6 text-ui-v2-text-primary" />
-                        </button>
+                        />
                     </div>
                     <PerpsIntentButton
                         className="mt-3 h-11 w-full rounded-full bg-ui-v2-action-primary text-sm font-medium text-ui-v2-text-on-brand"
@@ -279,15 +280,14 @@ export const PositionCard = memo(function PositionCard({
                         ) : (
                             <strong className="text-sm font-semibold text-main">--/--</strong>
                         )}
-                        <button
-                            type="button"
-                            aria-label="Collapse position"
+                        <IconButton
+                            icon={ChevronDoubleUpIcon}
+                            label={t`Collapse position`}
                             aria-expanded
-                            className="ml-auto flex size-6 shrink-0 items-center justify-center"
+                            size="lg"
+                            className="ml-auto text-ui-v2-text-primary"
                             onClick={() => setCollapsed(true)}
-                        >
-                            <ChevronDoubleUpIcon className="size-6 text-ui-v2-text-primary" />
-                        </button>
+                        />
                     </div>
 
                     <div className="mt-3 grid grid-cols-3 gap-3">

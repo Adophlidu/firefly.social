@@ -2,9 +2,11 @@ import { NetworkType } from '@dimensiondev/enums';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { DialogTitle } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 import { useChainId } from 'wagmi';
@@ -60,22 +62,19 @@ export function TokenSelectorModal({ ref }: Props) {
                         <Trans>Select Token</Trans>
                     </span>
                     {[NetworkType.Ethereum].includes(props.networkType) ? (
-                        <ClickableButton
-                            className="absolute right-0 top-1/2 flex -translate-y-1/2 cursor-pointer items-center space-x-2 text-main"
+                        <IconButton
+                            icon={AddCircleIcon}
+                            label={t`Add custom token`}
+                            size="lg"
+                            iconProps={{ variant: 'filled', className: 'text-highlight' }}
+                            className="absolute right-0 top-1/2 -translate-y-1/2"
                             onClick={() => {
                                 openAddCustomERC20Modal({
                                     validChainIds: props.validChainIds,
                                     initialChainId: props.initialAddTokenChainId ?? chainId,
                                 });
                             }}
-                        >
-                            <AddCircleIcon
-                                variant="filled"
-                                width={24}
-                                height={24}
-                                className="size-6 shrink-0 text-highlight"
-                            />
-                        </ClickableButton>
+                        />
                     ) : null}
                 </DialogTitle>
                 <div className="min-h-0 flex-1">
