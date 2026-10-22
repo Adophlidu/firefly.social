@@ -36,8 +36,11 @@ function optimisticUserMessageId(submissionId: string): string {
     return `optimistic:${submissionId}:user`;
 }
 
-function withOptimisticFileParts(data: EveMessageData, submissionId: string): EveMessageData {
-    const pending = pendingOptimisticUserTurn;
+function withOptimisticFileParts(
+    data: EveMessageData,
+    submissionId: string,
+    pending: PendingOptimisticUserTurn | null,
+): EveMessageData {
     if (!pending?.files.length) return data;
 
     const id = optimisticUserMessageId(submissionId);
@@ -71,6 +74,7 @@ function withReceivedFileUrls(
     messageId: string,
     files: readonly OptimisticUserFilePart[],
 ): EveMessageData {
+    if (files.length === 0) return data;
     const received = data.messages.find((message) => message.id === messageId);
     if (!received) return data;
 
@@ -104,6 +108,14 @@ function isManualCompactionTurn(messages: EveMessageData['messages'], turnId: st
  */
 export function createChatReducer(): EveAgentReducer<EveMessageData> {
     const inner = defaultMessageReducer();
+    // eve rebuilds its projection from scratch whenever it withdraws an
+    // optimistic row (every confirmed send), replaying every event through
+    // this reducer with the pending slot already consumed. Remember which files
+    // each row took the first time so a replay reproduces the same thumbnails
+    // instead of dropping them or stealing the next send's files.
+    const submittedFiles = new Map<string, PendingOptimisticUserTurn | null>();
+    const receivedFiles = new Map<string, readonly OptimisticUserFilePart[]>();
+
     return {
         initial: () => inner.initial(),
         reduce(data: EveMessageData, event: EveAgentReducerEvent): EveMessageData {
@@ -123,18 +135,28 @@ export function createChatReducer(): EveAgentReducer<EveMessageData> {
 
             const next = inner.reduce(data, event);
             if (event.type === 'message.received') {
-                const files = pendingOptimisticUserTurn?.files;
-                pendingOptimisticUserTurn = null;
-                if (!files?.length) return next;
                 // Mirrors eve's received-row id.
                 const id = `${event.meta.id ?? `${event.data.turnId}:${event.data.sequence}`}:user`;
+                let files = receivedFiles.get(id);
+                if (!files) {
+                    // First time this echo is seen: it confirms the pending send.
+                    files = pendingOptimisticUserTurn?.files ?? [];
+                    pendingOptimisticUserTurn = null;
+                    receivedFiles.set(id, files);
+                }
                 return withReceivedFileUrls(next, id, files);
             }
             if (event.type !== 'client.message.submitted' && event.type !== 'client.message.failed') {
                 return next;
             }
 
-            const patched = withOptimisticFileParts(next, event.data.submissionId);
+            const { submissionId } = event.data;
+            let pending = submittedFiles.get(submissionId);
+            if (pending === undefined) {
+                pending = pendingOptimisticUserTurn;
+                submittedFiles.set(submissionId, pending);
+            }
+            const patched = withOptimisticFileParts(next, submissionId, pending);
 
             if (event.type === 'client.message.failed') pendingOptimisticUserTurn = null;
 

@@ -198,4 +198,99 @@ describe('createChatReducer', () => {
             { type: 'file', mediaType: 'application/pdf', filename: 'doc.pdf', url: 'blob:doc', size: undefined },
         ]);
     });
+
+    it('keeps earlier thumbnails when eve replays the events for the next send', () => {
+        const reducer = createChatReducer();
+        const receivedImage = {
+            type: 'message.received',
+            data: {
+                message: '[file: shot.png (image/png)]',
+                sequence: 0,
+                turnId: 'turn-1',
+                parts: [{ type: 'file', mediaType: 'image/png', filename: 'shot.png' }],
+            },
+            meta,
+        } as const;
+        const imageUrl = (data: ReturnType<typeof reducer.initial>, id: string) =>
+            data.messages.find((message) => message.id === id)?.parts.find((part) => part.type === 'file')?.url;
+
+        setPendingOptimisticUserTurn({
+            text: '',
+            files: [{ mediaType: 'image/png', url: 'blob:first', filename: 'shot.png' }],
+        });
+        let data = reducer.reduce(reducer.initial(), {
+            type: 'client.message.submitted',
+            data: { createdAt: 1, message: '[file: shot.png]', submissionId: 'sub-1' },
+        });
+        data = reducer.reduce(data, receivedImage);
+        expect(imageUrl(data, 'evt-1:user')).toBe('blob:first');
+
+        // Second send, with its own image. eve withdraws the optimistic row by
+        // rebuilding the projection from scratch, replaying every earlier event.
+        setPendingOptimisticUserTurn({
+            text: '',
+            files: [{ mediaType: 'image/png', url: 'blob:second', filename: 'other.png' }],
+        });
+        data = reducer.reduce(data, {
+            type: 'client.message.submitted',
+            data: { createdAt: 2, message: '[file: other.png]', submissionId: 'sub-2' },
+        });
+        data = reducer.reduce(reducer.initial(), receivedImage);
+        expect(imageUrl(data, 'evt-1:user')).toBe('blob:first');
+
+        data = reducer.reduce(data, {
+            type: 'message.received',
+            data: {
+                message: '[file: other.png (image/png)]',
+                sequence: 2,
+                turnId: 'turn-2',
+                parts: [{ type: 'file', mediaType: 'image/png', filename: 'other.png' }],
+            },
+            meta: { ...meta, id: 'evt-2' },
+        });
+        expect(imageUrl(data, 'evt-1:user')).toBe('blob:first');
+        expect(imageUrl(data, 'evt-2:user')).toBe('blob:second');
+
+        // A later replay (text-only send) reproduces both.
+        data = reducer.reduce(reducer.initial(), receivedImage);
+        data = reducer.reduce(data, {
+            type: 'message.received',
+            data: {
+                message: '[file: other.png (image/png)]',
+                sequence: 2,
+                turnId: 'turn-2',
+                parts: [{ type: 'file', mediaType: 'image/png', filename: 'other.png' }],
+            },
+            meta: { ...meta, id: 'evt-2' },
+        });
+        expect(imageUrl(data, 'evt-1:user')).toBe('blob:first');
+        expect(imageUrl(data, 'evt-2:user')).toBe('blob:second');
+    });
+
+    it('keeps file parts on a failed row across a replay', () => {
+        const reducer = createChatReducer();
+        setPendingOptimisticUserTurn({
+            text: 'what is this?',
+            files: [{ mediaType: 'image/png', url: 'blob:preview', filename: 'shot.png' }],
+        });
+        reducer.reduce(reducer.initial(), {
+            type: 'client.message.submitted',
+            data: { createdAt: 1, message: 'what is this?\n[file: shot.png]', submissionId: 'sub-1' },
+        });
+        setPendingOptimisticUserTurn(null);
+
+        const failed = reducer.reduce(reducer.initial(), {
+            type: 'client.message.failed',
+            data: {
+                createdAt: 1,
+                error: { message: 'offline' },
+                message: 'what is this?\n[file: shot.png]',
+                submissionId: 'sub-1',
+            },
+        });
+        expect(failed.messages[0]?.parts).toEqual([
+            { type: 'text', text: 'what is this?' },
+            { type: 'file', mediaType: 'image/png', url: 'blob:preview', filename: 'shot.png', size: undefined },
+        ]);
+    });
 });
