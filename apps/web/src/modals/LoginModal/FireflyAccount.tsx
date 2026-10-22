@@ -14,7 +14,9 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -114,9 +116,11 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                 loginRequired={false}
                 onMenuOpenChange={onChangeMenuOpenStatus}
                 menuButton={
-                    <HeadlessMenuButton className="flex size-5 items-center justify-center rounded-lg">
-                        <MoreIcon className="size-5 shrink-0" />
-                    </HeadlessMenuButton>
+                    <Tooltip content={<Trans>More</Trans>} placement="top">
+                        <HeadlessMenuButton aria-label={t`More`} className="rounded p-1 outline-none hover:bg-lightBg">
+                            <MoreIcon width={20} height={20} className="size-5 shrink-0" />
+                        </HeadlessMenuButton>
+                    </Tooltip>
                 }
             >
                 <MenuGroup>

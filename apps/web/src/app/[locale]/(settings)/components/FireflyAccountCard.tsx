@@ -6,10 +6,13 @@ import { LogOutIcon } from '@dimensiondev/icons/LogOutIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
@@ -75,23 +78,30 @@ export function FireflyAccountCard() {
                     {isLoading ? (
                         <>
                             {new Array(2).fill(0).map((_, i) => (
-                                <div key={i} className="size-5 rounded-lg bg-bg" />
+                                <div key={i} className="size-7 rounded bg-bg" />
                             ))}
                         </>
                     ) : (
                         <>
-                            <ClickableButton
-                                className="flex size-5 items-center justify-center rounded-lg text-danger"
+                            <IconButton
+                                aria-label={t`Log out`}
+                                className="text-danger"
+                                tooltip={<Trans>Log out</Trans>}
                                 onClick={() => openLogoutModal()}
                             >
-                                <LogOutIcon className="size-5 shrink-0" />
-                            </ClickableButton>
+                                <LogOutIcon width={20} height={20} className="size-5 shrink-0" />
+                            </IconButton>
                             <MoreActionMenu
                                 className="z-10"
                                 menuButton={
-                                    <HeadlessMenuButton className="flex size-5 items-center justify-center rounded-lg">
-                                        <MoreIcon className="size-5 shrink-0" />
-                                    </HeadlessMenuButton>
+                                    <Tooltip content={<Trans>More</Trans>} placement="top">
+                                        <HeadlessMenuButton
+                                            aria-label={t`More`}
+                                            className="rounded p-1 outline-none hover:bg-lightBg"
+                                        >
+                                            <MoreIcon width={20} height={20} className="size-5 shrink-0" />
+                                        </HeadlessMenuButton>
+                                    </Tooltip>
                                 }
                             >
                                 <MenuGroup className="min-w-[220px]">
