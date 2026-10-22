@@ -166,6 +166,9 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
     };
 
     const theme = rowTheme(entry.rank ?? 0, !!entry.isMe);
+    // The pinned self row is the only unranked isMe entry (eliminated entries
+    // drop out of the ranking) — climbing is over, so it acts like any other row.
+    const canClimb = entry.isMe && entry.rank !== null;
 
     return (
         <div
@@ -264,15 +267,15 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
             <div className="flex w-[144px] shrink-0 justify-end px-3 py-4 sm:w-[160px] sm:px-4">
                 <button
                     type="button"
-                    onClick={entry.isMe ? handleClimb : handleOpenProfile}
+                    onClick={canClimb ? handleClimb : handleOpenProfile}
                     className={cn(
                         'font-space-grotesk shrink-0 rounded-[2px] px-[8px] py-[4px] text-[10px] tracking-[1.4px] whitespace-nowrap uppercase',
-                        entry.isMe
+                        canClimb
                             ? 'bg-[#2547ff] font-bold text-[#d9dcff] transition-transform hover:scale-[1.03] active:scale-[0.97]'
                             : 'bg-[#25293b] font-medium text-[#dee1fa] transition-colors hover:bg-[#303447]',
                     )}
                 >
-                    {entry.isMe ? t('keepClimbing') : t('viewPosition')}
+                    {canClimb ? t('keepClimbing') : t('viewPosition')}
                 </button>
             </div>
         </div>

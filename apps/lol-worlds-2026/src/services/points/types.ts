@@ -34,7 +34,7 @@ export interface ContestProfile {
     /** 0–100. */
     winningPercent: number;
     rank: number | null;
-    /** PnL-rate gap to the rank above, in percentage points; null at #1 or unranked. */
+    /** Points gap to the rank above; null at #1 or unranked. */
     rankGap: number | null;
     /** ISO timestamp of when the entry started scoring. */
     startedAt: string | null;

@@ -36,7 +36,7 @@
             "pnlLabel": "Current PnL",
             "winRate": "Win rate",
             "rankLabel": "Current Rank",
-            "rankGap": "+{gap}% ROE to #{rank}",
+            "rankGap": "{gap} pts behind #{rank}",
             "rankTop": "You're at the top",
             "climb": "Climb",
             "bridgeError": "Please open this page in the Firefly app or Firefly web.",

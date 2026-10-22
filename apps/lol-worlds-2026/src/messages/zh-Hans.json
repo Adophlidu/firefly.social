@@ -36,7 +36,7 @@
             "pnlLabel": "当前盈亏",
             "winRate": "胜率",
             "rankLabel": "天梯当前排名（RANK）",
-            "rankGap": "再涨 {gap}% 收益率升到第 {rank} 名",
+            "rankGap": "距离第 {rank} 名还差: {gap} pts",
             "rankTop": "你已在榜首",
             "climb": "冲榜",
             "bridgeError": "请在 Firefly App 或 Firefly 网页端打开本页面。",

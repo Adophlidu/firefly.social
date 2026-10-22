@@ -261,7 +261,7 @@ export const MyDashboard = memo(function MyDashboard() {
                                     {profile.rankGap !== null && profile.rank
                                         ? t('rankGap', {
                                               rank: formatAmount(profile.rank - 1, 0),
-                                              gap: formatAmount(profile.rankGap, 1),
+                                              gap: formatAmount(profile.rankGap, 0),
                                           })
                                         : t('rankTop')}
                                 </span>

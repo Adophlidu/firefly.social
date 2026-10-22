@@ -48,7 +48,7 @@ interface LolWorldsCardDto {
 interface LolWorldsSelfDto extends LolWorldsCardDto {
     /** null while not active. */
     rank: number | null;
-    /** PnL-rate gap to the rank above; null at #1 or unranked. */
+    /** Points gap to the rank above; null at #1 or unranked. */
     gapToPrev: string | null;
 }
 
