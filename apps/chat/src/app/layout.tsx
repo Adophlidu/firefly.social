@@ -2,6 +2,7 @@ import '#/app/globals.css';
 
 import { SiteCookies } from '@dimensiondev/enums';
 import { LangSetter } from '@dimensiondev/ui/LangSetter';
+import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { normalizeLocale } from '@dimensiondev/utils/readCookie';
 import { EMBEDDED_THEME_INIT_SCRIPT, normalizeRootClass } from '@dimensiondev/utils/resolveIsDarkMode';
 import type { Metadata } from 'next';
@@ -42,7 +43,17 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                     {/* Client cookie can differ from the SSR-resolved locale above only in the
                         cross-origin-dev edge case; LangSetter keeps <html lang> in sync either way. */}
                     <LangSetter locale={localeCookie} />
-                    {children}
+                    <SnackbarProvider
+                        maxSnack={3}
+                        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+                        autoHideDuration={4000}
+                        classes={{}}
+                        // Same setup as apps/wallet: span the iframe width at the top and let
+                        // clicks pass through the container itself.
+                        containerClassName="pointer-events-none inset-x-4 !z-toast [&>*]:pointer-events-auto"
+                    >
+                        {children}
+                    </SnackbarProvider>
                 </LinguiClientProvider>
                 {/* eslint-disable-next-line react/no-danger -- must run during parse, before the JS bundles load */}
                 <script dangerouslySetInnerHTML={{ __html: HOST_PAINTED_SCRIPT }} />

@@ -16,6 +16,14 @@
     --foreground-rgb: 0 0 0; /* #000000 */
     /* Snackbar close button hover; same in both themes (colored bg + white icon). */
     --color-snackbar-close-hover: rgba(255, 255, 255, 0.08); /* #ffffff14 */
+    /* Snackbar fills: calmer than the semantic colours, same in both themes, all with white text.
+       default / success / error / info keep white text at AA (4.5:1 or more); warning is an amber
+       that keeps white text at 3.3:1 (AA for the bold title) without turning brown. */
+    --color-snackbar-default: 75 82 96; /* #4b5260 */
+    --color-snackbar-success: 45 132 84; /* #2d8454 */
+    --color-snackbar-error: 201 69 79; /* #c9454f */
+    --color-snackbar-warning: 204 123 12; /* #cc7b0c */
+    --color-snackbar-info: 60 111 203; /* #3c6fcb */
     --background-start-rgb: 214, 219, 220; /* #d6dbdc */
     --background-end-rgb: 255, 255, 255; /* #ffffff */
     --color-main: 7 16 27; /* #07101b */

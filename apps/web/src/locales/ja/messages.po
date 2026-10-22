@@ -462,9 +462,6 @@ msgstr "過去7日間"
 msgid "Malicious mining activities found."
 msgstr "悪意のあるマイニング行為が検出されました。"
 
-msgid "Dismiss"
-msgstr "閉じる"
-
 msgid "Collecting"
 msgstr "収集中"
 

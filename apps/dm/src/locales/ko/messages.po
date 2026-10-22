@@ -99,9 +99,6 @@ msgstr "이 트레이더를 불러올 수 없습니다"
 msgid "Previous 7 Days"
 msgstr "지난 7일"
 
-msgid "Dismiss"
-msgstr "닫기"
-
 msgid "FDV"
 msgstr "FDV"
 

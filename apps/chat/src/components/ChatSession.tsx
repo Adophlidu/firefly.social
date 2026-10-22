@@ -9,9 +9,9 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
-import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
+import { useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
@@ -85,7 +85,6 @@ import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 
-const TOAST_DURATION_MS = 4000;
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
 const chatReducer = createChatReducer();
 
@@ -103,6 +102,7 @@ interface ChatSessionProps {
  */
 export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSessionProps) {
     const { t } = useLingui();
+    const { enqueueSnackbar } = useSnackbar();
     const router = useRouter();
     const COMMANDS: ChatCommand[] = [
         { name: 'compact', description: t`Compact older conversation history` },
@@ -118,7 +118,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // Text selected in an assistant reply ("Ask Firefly AI"), sent as a quote
     // ahead of the typed question.
     const [quote, setQuote] = useState<string | null>(null);
-    const [toast, setToast] = useState<ChatToastState | null>(null);
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
     const [streamError, setStreamError] = useState<Error | null>(null);
@@ -158,12 +157,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     useEffect(() => {
         setEmbedded(isEmbedded());
     }, []);
-
-    useEffect(() => {
-        if (!toast) return;
-        const timer = setTimeout(() => setToast(null), TOAST_DURATION_MS);
-        return () => clearTimeout(timer);
-    }, [toast]);
 
     useEffect(
         () => () => {
@@ -214,11 +207,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         (error: Error) => {
             setStreamError(error);
             if (error instanceof ClientError && error.status === 401) {
-                setToast({ type: 'error', message: t`Sign in to continue.` });
+                enqueueSnackbar(t`Sign in to continue.`, { variant: 'error' });
                 requestHostLogin();
             }
         },
-        [t],
+        [enqueueSnackbar, t],
     );
 
     // The model rides on a per-request header, and eve re-resolves a headers
@@ -419,7 +412,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         async (incoming: readonly File[]) => {
             for (const file of incoming) {
                 if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
-                    setToast({ type: 'info', message: t`You can attach up to 4 files.` });
+                    enqueueSnackbar(t`You can attach up to 4 files.`, { variant: 'info' });
                     break;
                 }
                 const result = await prepareChatAttachment(file);
@@ -427,7 +420,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     let message = t`Could not attach that file.`;
                     if (result.error.kind === 'empty') message = t`That file is empty.`;
                     else if (result.error.kind === 'too-large') message = t`File is too large. The limit is 10 MB.`;
-                    setToast({ type: 'error', message });
+                    enqueueSnackbar(message, { variant: 'error' });
                     continue;
                 }
                 createdUrlsRef.current.add(result.draft.previewUrl);
@@ -436,7 +429,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 setAttachments(next);
             }
         },
-        [t],
+        [enqueueSnackbar, t],
     );
 
     const handleRemoveAttachment = useCallback((id: string) => {
@@ -454,7 +447,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         (text: string, files: readonly ChatAttachmentDraft[]) => {
             outgoingRef.current = true;
             isBusyRef.current = true;
-            setToast(null);
             setStreamError(null);
             setPendingOptimisticUserTurn(
                 files.length
@@ -580,8 +572,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     );
 
     const handleShareMessage = useCallback(() => {
-        setToast({ type: 'info', message: t`Share is coming soon.` });
-    }, [t]);
+        enqueueSnackbar(t`Share is coming soon.`, { variant: 'info' });
+    }, [enqueueSnackbar, t]);
 
     // Only the latest reply offers this, so it resends the user turn behind it
     // as a new turn; the earlier answer stays in the thread.
@@ -591,7 +583,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         if (!turn) return;
         outgoingRef.current = true;
         isBusyRef.current = true;
-        setToast(null);
         setStreamError(null);
         setPendingOptimisticUserTurn(turn.files.length ? { text: turn.text, files: turn.files } : null);
         void send(turn.message, { turnPolicy: 'queue' }).catch(() => {
@@ -646,9 +637,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             : window.location.href;
         try {
             await navigator.clipboard.writeText(shareUrl);
-            setToast({ type: 'success', message: t`Link copied.` });
+            enqueueSnackbar(t`Link copied.`, { variant: 'success' });
         } catch {
-            setToast({ type: 'error', message: t`Could not copy the link.` });
+            enqueueSnackbar(t`Could not copy the link.`, { variant: 'error' });
         }
     };
 
@@ -684,7 +675,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 message: createCompactCommandMessage(localCompactCommandMessageId()),
             });
         } catch (error) {
-            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Compact failed.` });
+            enqueueSnackbar(error instanceof Error ? error.message : t`Compact failed.`, { variant: 'error' });
         }
     };
 
@@ -709,7 +700,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
             clearSendQueue();
         } catch (error) {
-            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Clear failed.` });
+            enqueueSnackbar(error instanceof Error ? error.message : t`Clear failed.`, { variant: 'error' });
         }
     };
 
@@ -722,7 +713,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         // assistant message. Nothing to do before the first turn has an id.
         if (!agent.session?.sessionId) return;
         void agent.cancel().catch((error: unknown) => {
-            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Cancel failed.` });
+            enqueueSnackbar(error instanceof Error ? error.message : t`Cancel failed.`, { variant: 'error' });
         });
     };
 
@@ -763,8 +754,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                       }
                     : undefined
             }
-            toast={toast}
-            onDismissToast={() => setToast(null)}
             contextCard={
                 contextCard ? (
                     <ClientToolCard name={contextCard.name} payload={contextCard.payload} compact />

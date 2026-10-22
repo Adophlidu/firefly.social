@@ -105,9 +105,6 @@ msgstr "지난 7일"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "이 대화는 Telegram에서 시작되었습니다. Telegram에서 계속하세요."
 
-msgid "Dismiss"
-msgstr "닫기"
-
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "오늘의 주요 Web3 및 암호화폐 뉴스는 무엇이며, 왜 중요한가요?"
 

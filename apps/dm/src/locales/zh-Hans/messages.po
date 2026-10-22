@@ -99,9 +99,6 @@ msgstr "无法加载此交易者"
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
 
-msgid "Dismiss"
-msgstr "关闭"
-
 msgid "FDV"
 msgstr "FDV"
 

@@ -116,9 +116,6 @@ msgstr "검토 건너뛰기"
 msgid "Est. Liq. Price(USDC)"
 msgstr "예상 청산가(USDC)"
 
-msgid "Dismiss"
-msgstr "닫기"
-
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "복구 구문은 비밀번호와 같으니 절대 공유하지 마세요."
 

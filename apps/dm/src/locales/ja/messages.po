@@ -99,9 +99,6 @@ msgstr "このトレーダーを読み込めませんでした"
 msgid "Previous 7 Days"
 msgstr "過去7日間"
 
-msgid "Dismiss"
-msgstr "閉じる"
-
 msgid "FDV"
 msgstr "FDV"
 

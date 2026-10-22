@@ -105,9 +105,6 @@ msgstr "過去7日間"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "この会話は Telegram からのものです。Telegram で続けてください。"
 
-msgid "Dismiss"
-msgstr "閉じる"
-
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今日の Web3 と暗号資産のトップニュースは何ですか？なぜ重要なのですか？"
 

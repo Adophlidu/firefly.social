@@ -466,9 +466,6 @@ msgstr "Últimos 7 días"
 msgid "Malicious mining activities found."
 msgstr "Se detectaron actividades de minería maliciosas."
 
-msgid "Dismiss"
-msgstr "Descartar"
-
 msgid "Collecting"
 msgstr "Coleccionando"
 

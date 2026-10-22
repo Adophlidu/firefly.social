@@ -116,9 +116,6 @@ msgstr "確認をスキップ"
 msgid "Est. Liq. Price(USDC)"
 msgstr "推定強制決済価格(USDC)"
 
-msgid "Dismiss"
-msgstr "閉じる"
-
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "リカバリーフレーズはパスワードと同じです。絶対に秘密にしてください。"
 

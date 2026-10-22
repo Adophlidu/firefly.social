@@ -10,7 +10,6 @@ import { StopIcon } from '@dimensiondev/icons/StopIcon';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatModelMenu, type ChatModelMenuOption } from '@dimensiondev/ui/ChatModelMenu';
 import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
-import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ComposerImageStrip, type ComposerImageStripItem } from '@dimensiondev/ui/ComposerImageStrip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -73,9 +72,6 @@ export interface ChatInputProps {
     /** Omit to hide the model selector. */
     modelSelector?: ChatInputModelSelector;
 
-    toast?: ChatToastState | null;
-    onDismissToast?: () => void;
-
     /** Fade in the light fill. Off keeps the empty-state composer transparent. */
     filled?: boolean;
 
@@ -111,8 +107,6 @@ export const ChatInput = memo(function ChatInput({
     commands = [],
     onSelectCommand,
     modelSelector,
-    toast = null,
-    onDismissToast,
     filled = true,
     contextCard,
     onRemoveContextCard,
@@ -233,16 +227,6 @@ export const ChatInput = memo(function ChatInput({
                             handleAddDroppedFiles(files);
                         }}
                     />
-                ) : null}
-                {toast ? (
-                    <div className="absolute inset-x-0 bottom-full z-20 mb-2">
-                        <ChatToast
-                            type={toast.type}
-                            message={toast.message}
-                            dismissLabel={t`Dismiss`}
-                            onClose={() => onDismissToast?.()}
-                        />
-                    </div>
                 ) : null}
                 {showCommandMenu ? (
                     <ChatCommandMenu

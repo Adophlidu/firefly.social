@@ -281,12 +281,13 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
     );
 }
 
+// The snackbar* tokens are calmer than the semantic colours; every fill takes white text.
 const variantClasses: Record<SnackbarVariant, string> = {
-    default: 'bg-gray-600 text-white',
-    success: 'bg-success text-white shadow-lg',
-    error: 'bg-commonDanger text-white',
-    warning: 'bg-commonWarn text-white',
-    info: 'bg-blue-500 text-white',
+    default: 'bg-snackbarDefault text-white',
+    success: 'bg-snackbarSuccess text-white',
+    error: 'bg-snackbarError text-white',
+    warning: 'bg-snackbarWarning text-white',
+    info: 'bg-snackbarInfo text-white',
 };
 
 function VariantIcon({ variant }: { variant: SnackbarVariant }) {
@@ -310,12 +311,29 @@ export const SnackbarContent = forwardRef<
     HTMLAttributes<HTMLDivElement> & {
         children: SnackbarMessage;
         variant?: SnackbarVariant;
+        /** A second, regular-weight line under the message. */
+        description?: ReactNode;
+        /** A trailing control, such as an Undo button. */
+        action?: ReactNode;
+        /** Replaces the variant icon, for example with a spinner while something is pending. */
+        icon?: ReactNode;
         onClose?: () => void;
         onMouseEnter?: () => void;
         onMouseLeave?: () => void;
     }
 >(function SnackbarContent(
-    { children, variant = 'default', onClose, onMouseEnter, onMouseLeave, className, ...props },
+    {
+        children,
+        variant = 'default',
+        description,
+        action,
+        icon,
+        onClose,
+        onMouseEnter,
+        onMouseLeave,
+        className,
+        ...props
+    },
     ref,
 ) {
     const { t } = useLingui();
@@ -332,21 +350,25 @@ export const SnackbarContent = forwardRef<
             onMouseLeave={onMouseLeave}
             {...props}
         >
-            <div className="flex flex-1 items-center gap-3">
-                <div className="flex size-6 items-center justify-center rounded-full">
-                    <VariantIcon variant={variant} />
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="flex size-6 shrink-0 items-center justify-center rounded-full">
+                    {icon ?? <VariantIcon variant={variant} />}
                 </div>
-                <div className="flex-1">{children}</div>
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <div className={cn({ 'font-medium': !!description })}>{children}</div>
+                    {description ? <div className="opacity-85">{description}</div> : null}
+                </div>
             </div>
+            {action ? <div className="ml-3 shrink-0">{action}</div> : null}
             {onClose ? (
                 <IconButton
-                    className="hover:bg-snackbarCloseHover ml-4 p-2"
+                    className="hover:bg-snackbarCloseHover ml-2 p-2"
                     size={16}
                     onClick={onClose}
                     tooltip={<Trans>Close</Trans>}
                     aria-label={t`Close`}
                 >
-                    <CloseIcon width={16} height={16} className="!text-white" />
+                    <CloseIcon width={16} height={16} className="!text-current" />
                 </IconButton>
             ) : null}
         </div>

@@ -107,9 +107,6 @@ msgstr "Previous 7 Days"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "This conversation is from Telegram. Continue it in Telegram."
 
-msgid "Dismiss"
-msgstr "Dismiss"
-
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "What are today's top Web3 and crypto news stories, and why do they matter?"
 

@@ -101,9 +101,6 @@ msgstr "No se pudo cargar este trader"
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
-msgid "Dismiss"
-msgstr "Descartar"
-
 msgid "FDV"
 msgstr "FDV"
 

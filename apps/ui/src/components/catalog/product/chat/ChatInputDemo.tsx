@@ -7,7 +7,6 @@ import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import { ScaleIcon } from '@dimensiondev/icons/ScaleIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
-import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { cn } from '@dimensiondev/utils/cn';
@@ -98,7 +97,6 @@ const PreviewChatInput = memo(function PreviewChatInput({
     const [attachments, setAttachments] = useState<Array<Draft['attachments'][number]>>([]);
     const [isBusy, setIsBusy] = useState(initialBusy);
     const [selectedModelId, setSelectedModelId] = useState('terra');
-    const [toast, setToast] = useState<ChatToastState | null>(null);
     const [log, setLog] = useState<string | null>(null);
     const [thread, setThread] = useState<readonly ThreadMessage[]>(initialThread);
     const createdUrlsRef = useRef(new Set<string>());
@@ -149,7 +147,7 @@ const PreviewChatInput = memo(function PreviewChatInput({
             for (const file of files) {
                 if (!file.type.startsWith('image/')) continue;
                 if (next.length >= 4) {
-                    setToast({ type: 'info', message: 'You can attach up to 4 images.' });
+                    setLog('You can attach up to 4 images.');
                     break;
                 }
                 const previewUrl = URL.createObjectURL(file);
@@ -182,7 +180,6 @@ const PreviewChatInput = memo(function PreviewChatInput({
                         setAttachments([]);
                         setIsBusy(initialBusy);
                         setLog(null);
-                        setToast(null);
                         setThread(initialThread);
                     }}
                 >
@@ -233,8 +230,6 @@ const PreviewChatInput = memo(function PreviewChatInput({
                             selectedLabel: selectedModel.label,
                             onSelect: setSelectedModelId,
                         }}
-                        toast={toast}
-                        onDismissToast={() => setToast(null)}
                     />
                 </div>
             </div>

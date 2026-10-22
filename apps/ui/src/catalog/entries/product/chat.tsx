@@ -14,7 +14,6 @@ import { ChatHistorySessionRowDemo } from '#/components/catalog/product/chat/Cha
 import { ChatInputDemo, ChatInputEmptyDemo } from '#/components/catalog/product/chat/ChatInputDemo.js';
 import { ChatModelMenuDemo } from '#/components/catalog/product/chat/ChatModelMenuDemo.js';
 import { ChatNotificationCardDemo } from '#/components/catalog/product/chat/ChatNotificationCardDemo.js';
-import { ChatToastDemo } from '#/components/catalog/product/chat/ChatToastDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/product/chat/ChatToolCallsDemo.js';
 import {
     BashToolResultErrorDemo,
@@ -1313,25 +1312,6 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                     usage: `import { ComposerToolButton } from '@dimensiondev/ui/ComposerToolButton';
 
 <ComposerToolButton icon={<GalleryIcon className="size-5" />} label="Attach media" onClick={openMediaPicker} />`,
-                },
-            ],
-        },
-        {
-            slug: 'chat-toast',
-            title: 'Chat Toast',
-            description:
-                'Live @dimensiondev/ui/ChatToast — inline success/info/error toast for the chat composer, with a dismiss control.',
-            examples: [
-                {
-                    render: <ChatToastDemo />,
-                    usage: `import { ChatToast } from '@dimensiondev/ui/ChatToast';
-
-<ChatToast
-  type="success"
-  message="Session compacted."
-  dismissLabel="Dismiss"
-  onClose={() => setToast(null)}
-/>`,
                 },
             ],
         },

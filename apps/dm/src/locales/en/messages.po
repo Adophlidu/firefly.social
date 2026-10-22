@@ -101,9 +101,6 @@ msgstr "Couldn’t load this trader"
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
 
-msgid "Dismiss"
-msgstr "Dismiss"
-
 msgid "FDV"
 msgstr "FDV"
 

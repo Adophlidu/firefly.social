@@ -105,9 +105,6 @@ msgstr "过去 7 天"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "此对话来自 Telegram，请在 Telegram 中继续。"
 
-msgid "Dismiss"
-msgstr "关闭"
-
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今天有哪些重要的 Web3 和加密新闻？它们为什么重要？"
 

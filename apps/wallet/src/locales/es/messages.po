@@ -116,9 +116,6 @@ msgstr "Omitir revisión"
 msgid "Est. Liq. Price(USDC)"
 msgstr "Precio Liq. est.(USDC)"
 
-msgid "Dismiss"
-msgstr "Descartar"
-
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Su frase de recuperación es como una contraseña, manténgala en secreto."
 

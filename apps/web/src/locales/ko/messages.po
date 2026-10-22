@@ -462,9 +462,6 @@ msgstr "지난 7일"
 msgid "Malicious mining activities found."
 msgstr "악성 채굴 행위가 발견되었습니다."
 
-msgid "Dismiss"
-msgstr "닫기"
-
 msgid "Collecting"
 msgstr "수집 중"
 

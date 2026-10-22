@@ -465,9 +465,6 @@ msgstr "Previous 7 Days"
 msgid "Malicious mining activities found."
 msgstr "Malicious mining activities found."
 
-msgid "Dismiss"
-msgstr "Dismiss"
-
 msgid "Collecting"
 msgstr "Collecting"
 

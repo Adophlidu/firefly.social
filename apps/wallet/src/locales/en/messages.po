@@ -116,9 +116,6 @@ msgstr "Skip reviews"
 msgid "Est. Liq. Price(USDC)"
 msgstr "Est. Liq. Price(USDC)"
 
-msgid "Dismiss"
-msgstr "Dismiss"
-
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Your recovery phrase is like a password, keep it secret."
 

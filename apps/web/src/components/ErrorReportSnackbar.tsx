@@ -68,7 +68,7 @@ export function ErrorReportSnackbar({ id, detail, noReport, icon, message, ref }
     });
 
     return (
-        <div ref={ref} className="rounded bg-danger">
+        <div ref={ref} className="rounded-lg bg-snackbarError shadow-lg">
             <div className="w-full text-sm">
                 <div className="p-2 pl-3">
                     <div className="flex max-w-[400px] items-center text-white">

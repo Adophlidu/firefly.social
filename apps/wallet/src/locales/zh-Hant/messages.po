@@ -116,9 +116,6 @@ msgstr "跳過預覽"
 msgid "Est. Liq. Price(USDC)"
 msgstr "預計強平價格(USDC)"
 
-msgid "Dismiss"
-msgstr "關閉"
-
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "助記詞等同於最高控制權限，請嚴格保密。"
 
