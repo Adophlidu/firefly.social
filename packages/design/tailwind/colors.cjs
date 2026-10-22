@@ -50,7 +50,7 @@ module.exports = {
     darkBottom: 'var(--color-dark-bottom)',
     thirdBottom: 'var(--color-third-bottom)',
     tooltipBg: 'var(--color-tooltip-bg)',
-    fireflyBrand: 'var(--color-firefly-brand)',
+    fireflyBrand: 'rgb(var(--color-firefly-brand-rgb) / <alpha-value>)',
     success: 'rgb(var(--color-success) / <alpha-value>)',
     successSolid: 'rgb(var(--color-success-solid) / <alpha-value>)',
     fail: 'rgb(var(--color-fail) / <alpha-value>)',
