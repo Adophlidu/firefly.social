@@ -64,8 +64,8 @@ function shortAddress(addr: string): string {
 function SummaryRow({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="flex w-full items-center justify-between gap-2">
-            <span className="shrink-0 text-[13px] leading-[18px] text-second">{label}</span>
-            <div className="min-w-0 text-right text-[13px] font-medium leading-[18px] text-main">{children}</div>
+            <span className="shrink-0 text-small leading-[18px] text-second">{label}</span>
+            <div className="min-w-0 text-right text-small font-medium leading-[18px] text-main">{children}</div>
         </div>
     );
 }
@@ -264,7 +264,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                 }}
             >
                 <DialogOrDrawerContent
-                    className="z-[999999998] !m-0 max-h-[90vh] w-full max-w-md overflow-y-auto"
+                    className="z-overlay !m-0 max-h-[90vh] w-full max-w-md overflow-y-auto"
                     bodyClassName="!p-6"
                 >
                     <VisuallyHidden asChild>
@@ -390,7 +390,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                         )}
                                     </div>
                                     <div className="flex items-center justify-between gap-3">
-                                        <span className="text-[13px] leading-6 text-second">
+                                        <span className="text-small leading-6 text-second">
                                             <Trans>Unlimited Amount</Trans>
                                         </span>
                                         <Switch

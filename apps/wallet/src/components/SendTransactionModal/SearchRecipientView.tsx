@@ -248,7 +248,7 @@ function SearchRecipient({
             <div className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-ui-v2-surface-base px-2.5">
                 <SearchIcon width={20} height={20} className="size-5 shrink-0 text-ui-v2-text-primary" aria-hidden />
                 <input
-                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
+                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-medium font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
                     type="search"
                     autoComplete="off"
                     placeholder={
@@ -261,7 +261,7 @@ function SearchRecipient({
                 />
                 <button
                     type="button"
-                    className="shrink-0 cursor-pointer text-[15px] font-medium text-ui-v2-action-primary"
+                    className="shrink-0 cursor-pointer text-medium font-medium text-ui-v2-action-primary"
                     onClick={handlePaste}
                 >
                     <Trans>Paste</Trans>

@@ -337,7 +337,7 @@ function TeamColumn({
             })}
         >
             <TeamLogo team={team} />
-            <p className="line-clamp-2 min-h-4 w-full break-words text-[10px] font-semibold leading-4 text-lightMain md:text-[13px]">
+            <p className="line-clamp-2 min-h-4 w-full break-words text-micro font-semibold leading-4 text-lightMain md:text-small">
                 {resolveTeamName(team.name)}
             </p>
             {penaltyOutcomes?.length ? <PenaltyShootoutDots outcomes={penaltyOutcomes} /> : null}
@@ -356,7 +356,7 @@ function ProbabilityBar({ outcomes }: { outcomes: OutcomeViewModel[] }) {
 
     return (
         <div className="flex h-6 max-w-full items-center justify-center gap-1">
-            <span className="shrink-0 text-[13px] font-semibold leading-[17px] text-lightMain">
+            <span className="shrink-0 text-small font-semibold leading-[17px] text-lightMain">
                 {formatPercent(homePercent)}
             </span>
             <div className="flex h-1 w-[52px] shrink-0 gap-0.5 overflow-hidden">
@@ -378,7 +378,7 @@ function ProbabilityBar({ outcomes }: { outcomes: OutcomeViewModel[] }) {
                     );
                 })}
             </div>
-            <span className="shrink-0 text-[13px] font-semibold leading-[17px] text-lightMain">
+            <span className="shrink-0 text-small font-semibold leading-[17px] text-lightMain">
                 {formatPercent(awayPercent)}
             </span>
         </div>
@@ -462,7 +462,7 @@ function StatusLine({ activity }: { activity: SportTimelineActivityCardData }) {
 
     const startTime = formatStartTime(activity);
     return startTime ? (
-        <div className="flex h-6 items-center justify-center whitespace-nowrap text-[10px] font-medium leading-[14px] text-lightMain md:text-xs">
+        <div className="flex h-6 items-center justify-center whitespace-nowrap text-micro font-medium leading-[14px] text-lightMain md:text-xs">
             {startTime}
         </div>
     ) : null;
@@ -473,7 +473,7 @@ function MetaLine({ activity }: { activity: SportTimelineActivityCardData }) {
     const metaItems = [volumeLabel, activity.sportData?.leagueName].filter(Boolean);
     if (!metaItems.length) return null;
 
-    return <p className="truncate text-[13px] leading-[17px] text-second">{metaItems.join(' · ')}</p>;
+    return <p className="truncate text-small leading-[17px] text-second">{metaItems.join(' · ')}</p>;
 }
 
 function CenterColumn({

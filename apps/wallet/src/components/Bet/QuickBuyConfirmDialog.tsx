@@ -73,14 +73,14 @@ export function QuickBuyConfirmDialog({
                     <div className="border-line-2 w-full rounded-2xl border py-3">
                         <div className="w-full space-y-4 px-3">
                             <div className="flex w-full items-center justify-between gap-3">
-                                <div className="text-[13px] leading-6 text-second">
+                                <div className="text-small leading-6 text-second">
                                     <Trans>Predict Wallet Pay</Trans>
                                 </div>
                                 <div className="text-base font-semibold leading-5 text-main">{predictPayText}</div>
                             </div>
 
                             <div className="flex w-full items-center justify-between gap-3">
-                                <div className="text-[13px] leading-6 text-second">
+                                <div className="text-small leading-6 text-second">
                                     <Trans>Firefly Wallet Pay</Trans>
                                 </div>
                                 <div className="flex flex-col items-end gap-1">
@@ -99,7 +99,7 @@ export function QuickBuyConfirmDialog({
                         <div className="border-b-line-2 my-3 h-0 w-full border-b" />
 
                         <div className="flex w-full items-center justify-between gap-3 px-3">
-                            <div className="text-[13px] leading-6 text-second">
+                            <div className="text-small leading-6 text-second">
                                 <Trans>Amount</Trans>
                             </div>
                             <div className="text-base font-semibold leading-5 text-main">{totalText}</div>

@@ -17,9 +17,9 @@ export default memo(function RequirementsView() {
     return (
         <>
             <div className="flex flex-1 flex-col gap-y-4 bg-primaryBottom px-4 py-2">
-                <div className="flex gap-x-[6px] rounded-[4px] bg-bg p-3">
+                <div className="flex gap-x-[6px] rounded bg-bg p-3">
                     <InfoCircleIcon variant="filled" width={20} height={20} />
-                    <div className="flex flex-col gap-2.5 text-start text-[13px] leading-[18px]">
+                    <div className="flex flex-col gap-2.5 text-start text-small leading-[18px]">
                         <div>
                             <Trans>You can set one or multiple rules to be eligible to win a Lucky Drop.</Trans>
                         </div>
@@ -39,7 +39,7 @@ export default memo(function RequirementsView() {
                                 <input
                                     type="checkbox"
                                     checked={checked}
-                                    className="size-5 cursor-pointer rounded-[4px] text-highlight"
+                                    className="size-5 cursor-pointer rounded text-highlight"
                                     onChange={(event) => {
                                         const checked = event.currentTarget.checked;
                                         setRules(checked ? [...rules, value] : rules.filter((x) => x !== value));

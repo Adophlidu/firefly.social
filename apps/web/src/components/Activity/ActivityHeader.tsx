@@ -33,7 +33,7 @@ export function ActivityHeader({
                 height={140}
             />
             <div className="w-full overflow-hidden pb-2 pl-6 pt-4">
-                <div className="flex h-6 items-center space-x-1.5 whitespace-nowrap text-[13px] leading-6">
+                <div className="flex h-6 items-center space-x-1.5 whitespace-nowrap text-small leading-6">
                     <CalendarIcon className="size-4 shrink-0" />
                     <span>
                         {formatEventTimestamp(data.start_time)} - {formatEventTimestamp(data.end_time)} (UTC)

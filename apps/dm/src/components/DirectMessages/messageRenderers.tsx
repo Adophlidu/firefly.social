@@ -39,8 +39,8 @@ function TextMessage({ item }: MessageContentProps<'text'>) {
             className={cn(
                 'max-w-full whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-[18px] [overflow-wrap:anywhere]',
                 {
-                    'rounded-br-[4px] bg-main text-primaryBottom': item.isSelf,
-                    'rounded-bl-[4px] bg-lightBg text-main': !item.isSelf,
+                    'rounded-br bg-main text-primaryBottom': item.isSelf,
+                    'rounded-bl bg-lightBg text-main': !item.isSelf,
                 },
             )}
         >

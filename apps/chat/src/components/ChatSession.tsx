@@ -820,7 +820,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : (
                         <button
                             type="button"
-                            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[15px] font-bold leading-[22px] text-main hover:bg-lightBg"
+                            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg"
                             onClick={openHistory}
                         >
                             <ClockIcon width={20} height={20} />
@@ -876,7 +876,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         </h1>
                     )}
                     {hasMessages ? (
-                        <p className="mb-2 max-w-2xl text-center text-[11px] text-second">
+                        <p className="mb-2 max-w-2xl text-center text-caption text-second">
                             <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
                         </p>
                     ) : null}

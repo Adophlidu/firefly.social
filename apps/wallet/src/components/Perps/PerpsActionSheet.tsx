@@ -640,7 +640,7 @@ export function PerpsActionSheet({
                             {isCancelAll ? <Trans>Cancel all orders</Trans> : <Trans>Close all positions</Trans>}
                         </DrawerTitle>
                     </div>
-                    <DrawerDescription className="text-[13px] font-medium leading-[17px] text-second">
+                    <DrawerDescription className="text-small font-medium leading-[17px] text-second">
                         {isCancelAll ? (
                             <Trans>
                                 This will cancel all your open orders, including take-profit and stop-loss orders.
@@ -693,7 +693,7 @@ export function PerpsActionSheet({
                             <Trans>Cancel order</Trans>
                         </DrawerTitle>
                     </div>
-                    <DrawerDescription className="text-[13px] font-medium leading-[17px] text-second">
+                    <DrawerDescription className="text-small font-medium leading-[17px] text-second">
                         <Trans>This order will be submitted to Hyperliquid. Please confirm to continue.</Trans>
                     </DrawerDescription>
                     <div className="grid grid-cols-2 gap-4">
@@ -807,7 +807,7 @@ export function PerpsActionSheet({
                                 {intent.field === 'size' ? targetCoinDisplayName : 'USDC'}
                             </span>
                         </div>
-                        <p className="mt-3 text-[13px] leading-[17px] text-second">
+                        <p className="mt-3 text-small leading-[17px] text-second">
                             <Trans>This action will be submitted to Hyperliquid.</Trans>
                         </p>
                     </div>
@@ -1039,7 +1039,7 @@ function LabeledCompactInput({
     children?: React.ReactNode;
 }) {
     return (
-        <label className="flex items-center justify-between gap-2 text-[13px] font-medium leading-[17px] text-second">
+        <label className="flex items-center justify-between gap-2 text-small font-medium leading-[17px] text-second">
             <span>{label}</span>
             <span className="flex h-10 w-[203px] items-center gap-2 rounded-lg border border-secondaryLine px-2 text-sm leading-[18px] text-main focus-within:border-highlight">
                 <input
@@ -1065,7 +1065,7 @@ function MetaValueRow({
     valueClassName?: string;
 }) {
     return (
-        <div className="flex items-center justify-between text-[13px] font-medium leading-[17px] text-second">
+        <div className="flex items-center justify-between text-small font-medium leading-[17px] text-second">
             <span>{label}</span>
             <span className={cn('text-sm leading-[18px] text-main', valueClassName)}>{value}</span>
         </div>

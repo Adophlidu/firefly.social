@@ -42,7 +42,7 @@ export const RecentRecipientsList = memo(function RecentRecipientsList({
                         )}
                     </span>
                     <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                        <span className="block truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                             {recipient.label ?? formatTokenAddress(recipient.address)}
                         </span>
                         {recipient.label ? (

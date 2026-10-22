@@ -454,7 +454,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                         <div className="mt-4">
                             <PerpsIntentButton
                                 intent={{ kind: tab === 'positions' ? 'close-all' : 'cancel-all' }}
-                                className="flex h-9 items-center justify-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-[15px] font-medium text-ui-v2-text-secondary"
+                                className="flex h-9 items-center justify-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-medium font-medium text-ui-v2-text-secondary"
                             >
                                 {tab === 'positions' ? <Trans>Close all</Trans> : <Trans>Cancel all</Trans>}
                                 <CloseIcon className="size-3.5" />

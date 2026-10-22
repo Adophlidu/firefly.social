@@ -91,7 +91,7 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                 </span>
             </button>
             {value === BetLimitExpirationRule.DAY_ET && dayEtDateText !== null ? (
-                <div className="pt-1 text-[13px] leading-[18px] text-second">
+                <div className="pt-1 text-small leading-[18px] text-second">
                     <Trans>Expires {dayEtDateText} ET</Trans>
                 </div>
             ) : null}

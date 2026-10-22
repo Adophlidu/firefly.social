@@ -48,7 +48,7 @@ export const TipsTokenInput = memo(function TipsTokenInput() {
                     <TokenIcon token={token} tokenSize={40} chainSize={16} className="shrink-0" />
                     <div className="flex min-w-0 flex-1 flex-col items-start text-left">
                         <span className="w-full truncate text-medium font-bold text-main">{token.name}</span>
-                        <span className="mt-0.5 text-[13px] leading-[18px] text-second">
+                        <span className="mt-0.5 text-small leading-[18px] text-second">
                             <Trans>
                                 Balance:{' '}
                                 {`${token.amount ? formatTokenItemAmount(token.amount) : '-'} ${token.symbol?.toUpperCase()}`}

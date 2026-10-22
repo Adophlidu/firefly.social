@@ -21,10 +21,10 @@ export function InfoCard({ title, value, description, className }: InfoCardProps
             </TextOverflowTooltip>
             {description ? (
                 <Tooltip content={<div className="max-w-[260px]">{description}</div>} placement="bottom">
-                    <span className="cursor-help text-[13px] leading-[18px] text-second hover:underline">{title}</span>
+                    <span className="cursor-help text-small leading-[18px] text-second hover:underline">{title}</span>
                 </Tooltip>
             ) : (
-                <span className="text-[13px] leading-[18px] text-second">{title}</span>
+                <span className="text-small leading-[18px] text-second">{title}</span>
             )}
         </div>
     );

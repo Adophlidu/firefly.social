@@ -157,7 +157,7 @@ function SelectWalletRowButton({
             <span className="flex min-w-0 flex-1 items-center gap-1">
                 {row.ens ? (
                     <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                        <span className="block truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                             {row.ens}
                         </span>
                         <span className="block truncate font-mono text-xs font-medium leading-4 text-ui-v2-text-tertiary">

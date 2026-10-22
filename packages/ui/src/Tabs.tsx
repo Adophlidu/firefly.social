@@ -231,7 +231,7 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
                 currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
             ),
             solid: cn(
-                'hover:text-highlight h-8 rounded-[4px] px-[12px] py-[6px] transition-colors',
+                'hover:text-highlight h-8 rounded px-[12px] py-[6px] transition-colors',
                 currentTab === value ? 'bg-bg text-highlight' : 'text-second cursor-pointer',
             ),
             subtle: cn(

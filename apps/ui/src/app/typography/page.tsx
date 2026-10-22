@@ -16,20 +16,38 @@ export default function TypographyPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Typography"
-                description="The size / weight / leading scale used inside the Firefly product UI — the Tailwind default steps plus the one custom size (text-medium) added in apps/web/tailwind.config.cjs. Distinct from Fonts, which documents the .ttf faces bundled for Open Graph rendering. Firefly's UI itself runs on the system font stack + Inter (var(--font-inter))."
+                description="The size / weight / leading scale used inside the Firefly product UI — Tailwind's default steps plus the Firefly sizes in @dimensiondev/design (text-micro, text-caption, text-small, text-medium). Distinct from Fonts, which documents the .ttf faces bundled for Open Graph rendering. Firefly's UI itself runs on the system font stack + Inter (var(--font-inter))."
             />
 
             <Section
                 title="Type scale"
-                description="Tailwind's default font-size steps. text-medium (0.9375rem / 15px) is the only Firefly-specific addition — a half-step between text-sm and text-base for dense UI."
+                description="Tailwind's default font-size steps, plus four Firefly sizes from packages/design/tailwind/theme.cjs. Those tokens set font-size only, so line-height still comes from leading-* or the parent. text-micro (10px) and text-caption (11px) sit under text-xs; text-small (13px) sits between text-xs and text-sm; text-medium (15px) sits between text-sm and text-base."
                 contentClassName="flex flex-col"
             >
+                <TypeScaleRow
+                    className="text-micro"
+                    size="0.625rem"
+                    lineHeight="inherited"
+                    usage="Tiny meta, chart ticks, catalog labels."
+                />
+                <TypeScaleRow
+                    className="text-caption"
+                    size="0.6875rem"
+                    lineHeight="inherited"
+                    usage="Compact labels under text-xs."
+                />
                 <TypeScaleRow className="text-xs" size="0.75rem" lineHeight="1rem" usage="Meta, captions, badges." />
+                <TypeScaleRow
+                    className="text-small"
+                    size="0.8125rem"
+                    lineHeight="inherited"
+                    usage="Dense secondary text."
+                />
                 <TypeScaleRow className="text-sm" size="0.875rem" lineHeight="1.25rem" usage="Secondary body, nav." />
                 <TypeScaleRow
                     className="text-medium"
                     size="0.9375rem"
-                    lineHeight="1.5rem"
+                    lineHeight="inherited"
                     usage="Firefly custom — dense body."
                 />
                 <TypeScaleRow className="text-base" size="1rem" lineHeight="1.5rem" usage="Default body copy." />
@@ -49,7 +67,7 @@ export default function TypographyPage() {
                         <p className={cn('text-xl text-main', weight.className)}>The quick brown fox</p>
                         <div className="mt-2 flex items-baseline justify-between">
                             <p className="font-mono text-xs text-second">{weight.className}</p>
-                            <span className="font-mono text-[10px] text-third">{weight.value}</span>
+                            <span className="font-mono text-micro text-third">{weight.value}</span>
                         </div>
                         <p className="mt-1 text-xs text-second">{weight.usage}</p>
                     </div>

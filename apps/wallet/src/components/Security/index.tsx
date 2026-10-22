@@ -118,7 +118,7 @@ export function SecuritySettings() {
                     <span className="text-sm font-medium text-ui-v2-text-primary">
                         <Trans>Recovery Email</Trans>
                     </span>
-                    <span className="text-[13px] text-ui-v2-text-secondary">
+                    <span className="text-small text-ui-v2-text-secondary">
                         {data?.email ? desensitizeEmail(data.email) : ''}
                     </span>
                 </div>

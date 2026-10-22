@@ -118,7 +118,7 @@ export function WalletInfo({ profile }: WalletInfoProps) {
                                     </div>
                                     <div className="flex min-w-0 flex-row items-center">
                                         {profile.isDefault ? (
-                                            <div className="my-auto mr-1 h-6 shrink-0 rounded bg-highlight bg-opacity-[0.16] px-2 text-[13px] font-medium leading-6 text-highlight">
+                                            <div className="my-auto mr-1 h-6 shrink-0 rounded bg-highlight bg-opacity-[0.16] px-2 text-small font-medium leading-6 text-highlight">
                                                 <Trans>Primary</Trans>
                                             </div>
                                         ) : null}

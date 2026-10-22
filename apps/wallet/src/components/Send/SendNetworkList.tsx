@@ -41,7 +41,7 @@ export const SendNetworkList = memo(function SendNetworkList({
                     type="search"
                     value={keyword}
                     placeholder={t`Search network`}
-                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
+                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-medium font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
                     onChange={(event) => setKeyword(event.target.value)}
                 />
             </div>
@@ -55,15 +55,15 @@ export const SendNetworkList = memo(function SendNetworkList({
                             onClick={() => onSelect(variant)}
                         >
                             <ChainIcon chainId={variant.chainId} icon={variant.chainLogoUrl} size={40} />
-                            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                            <span className="min-w-0 flex-1 truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                                 {sendChainName(variant.chainId)}
                             </span>
                             {showBalances ? (
                                 <span className="flex shrink-0 flex-col items-end">
-                                    <span className="font-mono text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                                    <span className="font-mono text-medium font-medium leading-[22px] text-ui-v2-text-primary">
                                         {formatTokenItemAmount(variant.amount)}
                                     </span>
-                                    <span className="font-mono text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+                                    <span className="font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">
                                         ${renderShrankPrice(formatPrice(String(variant.usdValue)) ?? '-')}
                                     </span>
                                 </span>

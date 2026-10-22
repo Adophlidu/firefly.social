@@ -82,7 +82,7 @@ export function NewsList({ date }: NewsListProps) {
             {groups.map((group) => {
                 return (
                     <div key={group.label}>
-                        <p className="sticky top-0 z-1 bg-primaryBottom px-2.5 pb-1 pt-3 text-[13px] font-bold leading-[18px] text-second">
+                        <p className="sticky top-0 z-1 bg-primaryBottom px-2.5 pb-1 pt-3 text-small font-bold leading-[18px] text-second">
                             {group.label}
                         </p>
                         {group.events.map((event) => (

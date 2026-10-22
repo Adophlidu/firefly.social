@@ -21,10 +21,10 @@ function getTokenItemContent(token: Bookmarkable<TokenWithMarketData>) {
 function ListHeader() {
     return (
         <div className="mt-3 flex px-4">
-            <div className="font-inter text-[13px] leading-[17px] text-secondary">
+            <div className="font-inter text-small leading-[17px] text-secondary">
                 <Trans>Volume(24h) · Market Cap</Trans>
             </div>
-            <div className="ml-auto text-right font-inter text-[13px] leading-[17px] text-secondary">
+            <div className="ml-auto text-right font-inter text-small leading-[17px] text-secondary">
                 <Trans>Price · Change(24h)</Trans>
             </div>
         </div>

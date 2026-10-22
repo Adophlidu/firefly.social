@@ -84,14 +84,14 @@ const PostShell = memo(function PostShell({ post }: { post: DemoPost }) {
             <div className="flex gap-3">
                 <Avatar src={post.avatar} size={40} alt="" className="shrink-0" />
                 <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1 text-[15px] leading-5">
+                    <div className="flex items-center gap-1 text-medium leading-5">
                         <span className="truncate font-semibold text-main">{post.name}</span>
                         <span className="truncate text-second">@{post.handle}</span>
                         <span className="text-second">·</span>
                         <span className="shrink-0 text-second">{post.time}</span>
                     </div>
                     {post.text ? (
-                        <p className="mt-0.5 whitespace-pre-wrap text-[15px] leading-5 text-main">{post.text}</p>
+                        <p className="mt-0.5 whitespace-pre-wrap text-medium leading-5 text-main">{post.text}</p>
                     ) : null}
                     <div className="mt-1">{post.embed}</div>
                 </div>
@@ -246,7 +246,7 @@ export const SpaceCardDemo = memo(function SpaceCardDemo() {
             />
             <SpaceCardLoading />
             <SpaceCardShell>
-                <p className="text-[13px] font-semibold leading-6">This space does not exist.</p>
+                <p className="text-small font-semibold leading-6">This space does not exist.</p>
             </SpaceCardShell>
         </div>
     );

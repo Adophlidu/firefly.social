@@ -25,7 +25,7 @@ const GIPHY_TABS: GiphyTab[] = [
 
 /** Attribution is required by GIPHY's terms wherever their results are shown. */
 const GIPHY_FOOTER = (
-    <div className="flex items-center justify-end pr-1 text-[13px] font-bold text-second">
+    <div className="flex items-center justify-end pr-1 text-small font-bold text-second">
         <Trans>Powered by</Trans>
         <Image className="ml-2" alt="GIPHY" src="/image/giphy.png" width={12} height={12} />
         <span className="text-black dark:text-white">GIPHY</span>

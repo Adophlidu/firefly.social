@@ -53,7 +53,7 @@ function syncIframeDocument(target: Document) {
 const StatusBar = memo(function StatusBar() {
     return (
         <>
-            <span className="justify-self-start text-[15px] font-semibold tabular-nums leading-none text-main">
+            <span className="justify-self-start text-medium font-semibold tabular-nums leading-none text-main">
                 9:41
             </span>
             <span className="h-[22px] w-[90px] rounded-full bg-black" />

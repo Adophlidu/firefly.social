@@ -99,7 +99,7 @@ function TransactionHistoryItem({
             <div className="flex min-w-0 flex-1 items-start justify-between gap-2">
                 <div className="flex min-w-0 flex-col">
                     <div
-                        className={cn('text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary', {
+                        className={cn('text-medium font-semibold leading-[22px] text-ui-v2-text-primary', {
                             'text-fail': item.tx_status === TransactionState.Failed,
                         })}
                     >
@@ -149,7 +149,7 @@ function ItemEnd({ presentation }: { presentation: TransactionPresentation }) {
                         </>
                     ) : (
                         <>
-                            <span className="font-mono text-[15px] font-semibold leading-[22px]">
+                            <span className="font-mono text-medium font-semibold leading-[22px]">
                                 {amount.prefix}
                                 {amount.text}
                             </span>

@@ -14,7 +14,7 @@ export const TabEmptyState = memo(function TabEmptyState({ message, className }:
     return (
         <div className={cn('flex w-full flex-col items-center gap-2 px-4 pb-16 pt-20', className)}>
             <NoDataIllustration className="size-[88px]" />
-            <p className="text-[13px] uppercase leading-5 text-second">{message ?? <Trans>No data</Trans>}</p>
+            <p className="text-small uppercase leading-5 text-second">{message ?? <Trans>No data</Trans>}</p>
         </div>
     );
 });

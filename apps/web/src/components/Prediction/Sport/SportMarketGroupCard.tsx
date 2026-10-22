@@ -52,7 +52,7 @@ function MarketTitle({ title, markets }: { title: React.ReactNode; markets: Bets
     return (
         <div className="min-w-0 max-md:flex max-md:w-full max-md:items-start max-md:justify-between max-md:gap-3">
             <TextOverflowTooltip content={title}>
-                <h3 className="min-w-0 truncate text-[13px] font-semibold leading-[17px] text-lightMain">{title}</h3>
+                <h3 className="min-w-0 truncate text-small font-semibold leading-[17px] text-lightMain">{title}</h3>
             </TextOverflowTooltip>
             <p className="shrink-0 text-xs leading-4 text-second max-md:text-right">{vol}</p>
         </div>

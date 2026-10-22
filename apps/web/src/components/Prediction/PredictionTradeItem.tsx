@@ -118,7 +118,7 @@ export function PredictionTradeItem({ trade, platform, className, targetProfileI
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <Link
                         href={eventUrl}
-                        className="text-[13px] font-medium text-main hover:underline"
+                        className="text-small font-medium text-main hover:underline"
                         onClick={handleEventClick}
                     >
                         {displayTitle}

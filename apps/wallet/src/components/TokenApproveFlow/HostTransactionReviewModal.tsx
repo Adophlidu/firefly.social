@@ -45,8 +45,8 @@ function shortAddress(address: string): string {
 function Row({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="flex w-full items-center justify-between gap-2">
-            <span className="shrink-0 text-[13px] leading-[18px] text-second">{label}</span>
-            <div className="min-w-0 break-all text-right text-[13px] font-medium leading-[18px] text-main">
+            <span className="shrink-0 text-small leading-[18px] text-second">{label}</span>
+            <div className="min-w-0 break-all text-right text-small font-medium leading-[18px] text-main">
                 {children}
             </div>
         </div>
@@ -130,7 +130,7 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
                 }}
             >
                 <DialogOrDrawerContent
-                    className="z-[999999998] !m-0 max-h-[90vh] w-full max-w-md overflow-y-auto"
+                    className="z-overlay !m-0 max-h-[90vh] w-full max-w-md overflow-y-auto"
                     bodyClassName="!p-6"
                 >
                     <VisuallyHidden asChild>
@@ -199,7 +199,7 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
                         {redPacketSpend?.warning ? (
                             <div
                                 role="alert"
-                                className="flex w-full items-start gap-2 rounded-2xl border border-current p-3 text-left text-[13px] font-medium leading-5 text-warn"
+                                className="flex w-full items-start gap-2 rounded-2xl border border-current p-3 text-left text-small font-medium leading-5 text-warn"
                             >
                                 <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
                                 <span className="min-w-0 break-words">{redPacketSpend.warning}</span>

@@ -123,7 +123,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                                             // Span the iframe width at the top, and stay above the
                                             // portalled Radix dialogs / vaul drawers (both z-50).
                                             // The container itself must not swallow clicks.
-                                            containerClassName="pointer-events-none inset-x-4 !z-[999999] [&>*]:pointer-events-auto"
+                                            containerClassName="pointer-events-none inset-x-4 !z-toast [&>*]:pointer-events-auto"
                                         >
                                             <SnackbarBridge />
                                             <RouteChangedHandler />

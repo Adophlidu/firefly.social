@@ -194,7 +194,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                     if (sectionCategories.length === 0 && sectionDesignGroups.length === 0) return null;
                     return (
                         <div key={section.id} className="mb-4">
-                            <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-third">
+                            <p className="px-3 pb-1 pt-2 text-caption font-semibold uppercase tracking-wider text-third">
                                 {section.label}
                             </p>
                             {sectionDesignGroups.map((group) => {

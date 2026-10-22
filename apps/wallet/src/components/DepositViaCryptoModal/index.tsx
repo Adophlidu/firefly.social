@@ -50,7 +50,7 @@ interface Props {
 function CopyButton({ address }: { address: string }) {
     const [copied, handleCopy] = useCopyText(address);
     return (
-        <ActionButton onClick={() => handleCopy()} className="h-10 !rounded-lg text-[15px]">
+        <ActionButton onClick={() => handleCopy()} className="h-10 !rounded-lg text-medium">
             {copied ? <Trans>Copied</Trans> : <Trans>Copy address</Trans>}
         </ActionButton>
     );
@@ -62,7 +62,7 @@ function TokenLogo({ tokenIcon, symbol }: { tokenIcon?: string | null; symbol: s
             {tokenIcon ? (
                 <Image unoptimized src={tokenIcon} alt={symbol} className="size-full object-cover" />
             ) : (
-                <span className="text-[10px] font-bold text-main">{symbol.slice(0, 3)}</span>
+                <span className="text-micro font-bold text-main">{symbol.slice(0, 3)}</span>
             )}
         </span>
     );

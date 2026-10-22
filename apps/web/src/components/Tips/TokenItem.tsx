@@ -60,7 +60,7 @@ export function TokenItem({ className, token, disableChainIcon, ...props }: Toke
                             </span>
                         ) : null}
                     </div>
-                    <div className="w-full text-[13px] font-normal leading-[18px] text-second">
+                    <div className="w-full text-small font-normal leading-[18px] text-second">
                         {balance} {token.symbol || '-'}
                     </div>
                 </div>

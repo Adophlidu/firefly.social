@@ -41,18 +41,18 @@ export const CalendarNewsItem = memo(function CalendarNewsItem({
                             height={20}
                             alt={event.project.name}
                         />
-                        <p className="text-main truncate text-[13px] font-bold leading-[18px]">{event.project.name}</p>
+                        <p className="text-main text-small truncate font-bold leading-[18px]">{event.project.name}</p>
                     </div>
                 ) : null}
                 {event.event_type ? (
-                    <p className="bg-bg text-second ml-auto shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium leading-[14px]">
+                    <p className="bg-bg text-second text-caption ml-auto shrink-0 rounded px-1.5 py-0.5 font-medium leading-[14px]">
                         {event.event_type}
                     </p>
                 ) : null}
             </div>
             <p className="text-main text-medium line-clamp-2 font-bold leading-5">{event.event_title}</p>
             {event.event_description ? (
-                <p className="text-second line-clamp-3 text-[13px] leading-[18px]">{event.event_description}</p>
+                <p className="text-second text-small line-clamp-3 leading-[18px]">{event.event_description}</p>
             ) : null}
         </LinkComponent>
     );

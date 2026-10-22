@@ -315,7 +315,7 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
             ) : null}
             {content.length > MESSAGE_LENGTH_COUNTER_THRESHOLD ? (
                 <p
-                    className={cn('mb-1 px-2 text-right text-[10px] font-medium', {
+                    className={cn('mb-1 px-2 text-right text-micro font-medium', {
                         'text-danger': content.length >= MAX_CHAT_MESSAGE_LENGTH,
                         'text-second': content.length < MAX_CHAT_MESSAGE_LENGTH,
                     })}

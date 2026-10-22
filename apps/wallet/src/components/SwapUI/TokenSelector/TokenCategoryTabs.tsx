@@ -46,7 +46,7 @@ export const TokenCategoryTabs = memo(function TokenCategoryTabs({
                     value={TokenCategory.Crypto}
                     className={cn(
                         SECOND_TAB_ITEM_CLASS_NAME,
-                        'h-[38px] flex-none border-b-[3px] px-0 text-[15px] font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
+                        'h-[38px] flex-none border-b-[3px] px-0 text-medium font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
                     )}
                 >
                     <Trans>Crypto</Trans>
@@ -55,7 +55,7 @@ export const TokenCategoryTabs = memo(function TokenCategoryTabs({
                     value={TokenCategory.TokenizedStock}
                     className={cn(
                         SECOND_TAB_ITEM_CLASS_NAME,
-                        'h-[38px] flex-none border-b-[3px] px-0 text-[15px] font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
+                        'h-[38px] flex-none border-b-[3px] px-0 text-medium font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
                     )}
                 >
                     <Trans>Tokenized stock</Trans>

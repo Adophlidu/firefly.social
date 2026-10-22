@@ -84,7 +84,7 @@ export function ActivityCreatorTasks() {
                 </Link>
             </div>
 
-            <div className="w-full text-center text-[10px]">
+            <div className="w-full text-center text-micro">
                 <Trans>
                     For any inquiries, please{' '}
                     <Link href={FIREFLY_TELEGRAM_URL} target="_blank" className="inline text-highlight">

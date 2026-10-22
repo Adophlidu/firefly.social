@@ -27,7 +27,7 @@ export async function waitForDisconnectConfirmation(connection: FireflyWalletCon
         title: <Trans>Disconnect</Trans>,
         content: (
             <div className="-mb-2.5 -mt-4">
-                <p className="mb-3 text-[13px] text-lightMain">
+                <p className="mb-3 text-small text-lightMain">
                     {profiles.length ? (
                         <Trans>Confirm to disconnect this wallet and its associated account from Firefly?</Trans>
                     ) : (

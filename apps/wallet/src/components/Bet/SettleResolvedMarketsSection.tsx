@@ -60,7 +60,7 @@ export function SettleResolvedMarketsSection({ proxyAddress }: { proxyAddress: A
                             ))}
                         </span>
                         <span className="flex flex-col items-start justify-center">
-                            <span className="text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                            <span className="text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                                 {totalWonText}
                             </span>
                             <span className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">
@@ -68,7 +68,7 @@ export function SettleResolvedMarketsSection({ proxyAddress }: { proxyAddress: A
                             </span>
                         </span>
                     </span>
-                    <span className="flex h-9 shrink-0 items-center rounded-full bg-ui-v2-action-neutral px-3 text-[13px] font-medium leading-4 text-ui-v2-text-on-primary">
+                    <span className="flex h-9 shrink-0 items-center rounded-full bg-ui-v2-action-neutral px-3 text-small font-medium leading-4 text-ui-v2-text-on-primary">
                         <Trans>Claim</Trans>
                     </span>
                 </button>

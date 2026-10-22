@@ -61,13 +61,13 @@ function PositionItemForSingleMarket({ position, platform }: PositionItemProps) 
                     >
                         {position.vote_status} {formatBetsPrice(position.cur_price)}
                     </span>
-                    <span className="text-[11px] text-second">
+                    <span className="text-caption text-second">
                         <Trans>{formatPolymarketNumber(position.shares, { symbol: null })} shares</Trans>
                     </span>
                 </div>
                 <div className="flex min-w-0 flex-1 shrink-0 flex-col items-start gap-1 truncate">
                     <span className="text-sm font-medium text-main">{formatBetsPrice(position.cur_price)}</span>
-                    <span className="text-[11px] text-second">
+                    <span className="text-caption text-second">
                         <Trans>Current</Trans>
                     </span>
                 </div>

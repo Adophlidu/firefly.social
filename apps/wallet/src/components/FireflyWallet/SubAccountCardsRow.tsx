@@ -43,7 +43,7 @@ const SubAccountCard = memo(function SubAccountCard({ label, value, onClick }: S
             ) : value === undefined ? (
                 <span className="block h-4 w-14 animate-pulse rounded bg-ui-v2-surface-elevated" />
             ) : (
-                <MaskedValue className="truncate text-[15px] font-semibold leading-4 text-main">{value}</MaskedValue>
+                <MaskedValue className="truncate text-medium font-semibold leading-4 text-main">{value}</MaskedValue>
             )}
         </button>
     );

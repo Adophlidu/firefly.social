@@ -30,7 +30,7 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
     return (
         <div className="relative flex flex-col gap-2 px-3 py-3">
             <div className="flex items-center justify-between pl-1">
-                <p className="text-main text-[13px] font-bold leading-[18px]">{format(date, 'MMMM yyyy')}</p>
+                <p className="text-main text-small font-bold leading-[18px]">{format(date, 'MMMM yyyy')}</p>
                 <div ref={clickAwayListenerRef} className="flex items-center">
                     <ClickableButton
                         className={cn('text-main hover:bg-bg flex size-7 items-center justify-center rounded-full', {
@@ -57,10 +57,10 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
                             className="group flex flex-col items-center gap-1 outline-none disabled:cursor-not-allowed"
                             onClick={() => onChange(day)}
                         >
-                            <span className="text-third text-[11px] leading-[14px]">{weekdays[index]}</span>
+                            <span className="text-third text-caption leading-[14px]">{weekdays[index]}</span>
                             <span
                                 className={cn(
-                                    'text-main flex size-8 items-center justify-center rounded-full text-[13px] font-medium leading-none transition-colors',
+                                    'text-main text-small flex size-8 items-center justify-center rounded-full font-medium leading-none transition-colors',
                                     {
                                         'group-hover:bg-bg': allowed && !selected,
                                         'text-highlight font-bold': isToday(day) && !selected,

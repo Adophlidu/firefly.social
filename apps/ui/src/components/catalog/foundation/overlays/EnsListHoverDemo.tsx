@@ -14,7 +14,7 @@ export const EnsListHoverDemo = memo(function EnsListHoverDemo() {
                 content={
                     <div className="flex max-w-[280px] flex-wrap gap-x-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-3 text-main">
                         {NAMES.map((name) => (
-                            <span key={name} className="text-[10px] font-bold leading-4">
+                            <span key={name} className="text-micro font-bold leading-4">
                                 {name}
                             </span>
                         ))}

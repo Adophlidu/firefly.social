@@ -40,8 +40,8 @@ export interface SignRequestReviewModalProps {
 function SummaryRow({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="flex w-full items-start justify-between gap-3">
-            <span className="shrink-0 text-[13px] leading-[18px] text-second">{label}</span>
-            <div className="min-w-0 break-all text-right text-[13px] font-medium leading-[18px] text-main">
+            <span className="shrink-0 text-small leading-[18px] text-second">{label}</span>
+            <div className="min-w-0 break-all text-right text-small font-medium leading-[18px] text-main">
                 {children}
             </div>
         </div>
@@ -93,7 +93,7 @@ function Monospace({ children, className }: { children: ReactNode; className?: s
 function RawDetails({ label, children }: { label: string; children: ReactNode }) {
     return (
         <details className="group w-full">
-            <summary className="flex cursor-pointer list-none items-center gap-1 text-[13px] leading-[18px] text-second">
+            <summary className="flex cursor-pointer list-none items-center gap-1 text-small leading-[18px] text-second">
                 <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" aria-hidden />
                 {label}
             </summary>
@@ -254,7 +254,7 @@ export const SignRequestReviewModal = createCallable<SignRequestReviewModalProps
                 }}
             >
                 <DialogOrDrawerContent
-                    className="z-[999999998] !m-0 max-h-[90vh] w-full max-w-md overflow-y-auto"
+                    className="z-overlay !m-0 max-h-[90vh] w-full max-w-md overflow-y-auto"
                     bodyClassName="!p-6"
                 >
                     <VisuallyHidden asChild>
@@ -292,7 +292,7 @@ export const SignRequestReviewModal = createCallable<SignRequestReviewModalProps
                         </div>
 
                         {origin.isFirstParty ? null : (
-                            <div className="flex items-start gap-2 rounded-2xl border border-current p-3 text-left text-[13px] font-medium leading-5 text-warn">
+                            <div className="flex items-start gap-2 rounded-2xl border border-current p-3 text-left text-small font-medium leading-5 text-warn">
                                 <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
                                 <span>
                                     <Trans>

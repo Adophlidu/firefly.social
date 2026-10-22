@@ -106,7 +106,7 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                                     MC
                                 </span>
                                 {rank ? (
-                                    <span className="bg-highlight inline-flex h-[14px] items-center rounded px-1 py-0.5 text-[10px] text-white">
+                                    <span className="bg-highlight text-micro inline-flex h-[14px] items-center rounded px-1 py-0.5 text-white">
                                         Rank #{rank}
                                     </span>
                                 ) : null}

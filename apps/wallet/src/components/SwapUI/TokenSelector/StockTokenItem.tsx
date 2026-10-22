@@ -89,7 +89,7 @@ export const StockTokenItem = memo(function StockTokenItem({
 
             <span className="flex min-w-0 flex-1 flex-col">
                 <span className="flex min-w-0 items-center gap-1">
-                    <span className="truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                    <span className="truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                         {token.symbol}
                     </span>
                     {token.issuerLogoUrl ? (
@@ -102,7 +102,7 @@ export const StockTokenItem = memo(function StockTokenItem({
                             className="size-4 shrink-0 object-contain"
                         />
                     ) : token.issuer ? (
-                        <span className="max-w-20 truncate rounded bg-ui-v2-surface-elevated px-1 py-0.5 text-[10px] font-medium leading-3 text-ui-v2-text-secondary">
+                        <span className="max-w-20 truncate rounded bg-ui-v2-surface-elevated px-1 py-0.5 text-micro font-medium leading-3 text-ui-v2-text-secondary">
                             {token.issuer}
                         </span>
                     ) : null}
@@ -120,7 +120,7 @@ export const StockTokenItem = memo(function StockTokenItem({
 
             {token.isOwned ? (
                 <span className="flex shrink-0 flex-col items-end font-mono">
-                    <span className="text-right text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                    <span className="text-right text-medium font-medium leading-[22px] text-ui-v2-text-primary">
                         {formattedBalance}
                     </span>
                     <span className="text-right text-xs font-medium leading-4 text-ui-v2-text-tertiary">
@@ -129,7 +129,7 @@ export const StockTokenItem = memo(function StockTokenItem({
                 </span>
             ) : (
                 <span className="flex shrink-0 flex-col items-end font-mono">
-                    <span className="text-right text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                    <span className="text-right text-medium font-medium leading-[22px] text-ui-v2-text-primary">
                         {formattedMarketCap}
                     </span>
                     <span

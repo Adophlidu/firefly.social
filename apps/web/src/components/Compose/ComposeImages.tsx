@@ -60,7 +60,7 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                 const confirmed = await openAndWaitForCloseConfirmModal({
                     title: <Trans>Remove</Trans>,
                     content: (
-                        <span className="text-center text-[15px] leading-normal text-secondary">
+                        <span className="text-center text-medium leading-normal text-secondary">
                             <Trans>
                                 Confirm to remove this Lucky drop? You can request a refund from your history after 24
                                 hours.

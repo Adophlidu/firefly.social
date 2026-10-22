@@ -38,7 +38,7 @@ function PercentBadge({ team, percent }: { team: FifaBracketTeam | null; percent
     return (
         <span
             className={cn(
-                'flex h-6 w-12 shrink-0 items-center justify-center rounded-lg text-xs font-medium md:h-8 md:w-[66px] md:text-[13px]',
+                'flex h-6 w-12 shrink-0 items-center justify-center rounded-lg text-xs font-medium md:h-8 md:w-[66px] md:text-small',
                 color ? '' : 'bg-highlight',
             )}
             style={style}
@@ -142,7 +142,7 @@ export const PredictionBracketMatchCard = memo<Props>(function PredictionBracket
     let status: ReactNode;
     if (isLive) {
         status = (
-            <span className="flex items-center gap-2 text-xs font-medium md:text-[13px]" style={{ color: LIVE_COLOR }}>
+            <span className="flex items-center gap-2 text-xs font-medium md:text-small" style={{ color: LIVE_COLOR }}>
                 <Trans>LIVE</Trans>
                 <span aria-hidden>●</span>
             </span>
@@ -153,14 +153,14 @@ export const PredictionBracketMatchCard = memo<Props>(function PredictionBracket
                 {winnerTeam?.flagUrl ? (
                     <img src={winnerTeam.flagUrl} alt="" className="h-4 w-6 rounded object-cover md:h-5 md:w-[30px]" />
                 ) : null}
-                <span className="text-xs font-medium text-main md:text-[13px]">
+                <span className="text-xs font-medium text-main md:text-small">
                     <Trans>Advances</Trans>
                 </span>
             </>
         );
     } else {
         status = dateLabel ? (
-            <span className="flex h-6 items-center whitespace-nowrap rounded-lg bg-bg px-2 text-xs font-semibold text-main md:h-7 md:text-[13px]">
+            <span className="flex h-6 items-center whitespace-nowrap rounded-lg bg-bg px-2 text-xs font-semibold text-main md:h-7 md:text-small">
                 {dateLabel}
             </span>
         ) : (
@@ -177,9 +177,7 @@ export const PredictionBracketMatchCard = memo<Props>(function PredictionBracket
             })}
         >
             {status}
-            {hasRoundLabel ? (
-                <span className="text-xs font-medium text-second md:text-[13px]">{roundLabel}</span>
-            ) : null}
+            {hasRoundLabel ? <span className="text-xs font-medium text-second md:text-small">{roundLabel}</span> : null}
         </div>
     );
 

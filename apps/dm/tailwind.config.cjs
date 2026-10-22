@@ -1,4 +1,5 @@
 const sharedColors = require('@dimensiondev/design/tailwind/colors.cjs');
+const sharedTheme = require('@dimensiondev/design/tailwind/theme.cjs');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -13,9 +14,10 @@ module.exports = {
                 popover: '0px 0px 16px 0px #65778633',
             },
             fontSize: {
-                medium: '0.9375rem',
+                ...sharedTheme.fontSize,
             },
             zIndex: {
+                ...sharedTheme.zIndex,
                 modal: '40',
                 // Above `modal`, matching apps/web: MenuGroup's panel has to paint over the
                 // anchored GIF picker, which shares its rect.

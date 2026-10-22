@@ -25,33 +25,11 @@ const resolveFallbackImageUrl = createLookupTableResolver<LoginFallbackSource, s
     '',
 );
 
-const resolveConnectButtonClass = createLookupTableResolver<LoginFallbackSource, string>(
-    {
-        [Source.Lens]:
-            'text-lensPrimary ring-lensPrimary hover:bg-[rgba(154,227,42,0.20)] hover:shadow-[0_0_16px_0_rgba(101,119,134,0.20)]',
-        [Source.Farcaster]:
-            'text-farcasterPrimary ring-farcasterPrimary hover:bg-fireflyBrand/20 hover:shadow-[0_0_16px_0_rgba(101,119,134,0.20)]',
-        [Source.Twitter]: 'w-[203px] text-main ring-main hover:bg-main/20 hover:shadow-[rgba(101,119,134,0.20)]',
-        [Source.Wallet]: 'w-[203px] text-main ring-main hover:bg-main/20 hover:shadow-[rgba(101,119,134,0.20)]',
-        [Source.Bsky]:
-            'w-[203px] text-[#0A7AFF] ring-[#0A7AFF] hover:bg-[#1C68F333] hover:shadow-[0_0_16px_0_rgba(101,119,134,0.20)]',
-        [Source.Article]:
-            'w-[203px] text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF33]/20',
-        [Source.DAOs]:
-            'w-[203px] text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF33]/20',
-        [Source.Prediction]:
-            'w-[203px] text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF33]/20',
-        [Source.Posts]:
-            'w-[203px] text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF33]/20',
-        [Source.Notifications]:
-            'w-[203px] text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF33]/20',
-        [Source.Swap]:
-            'w-[203px] text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF33]/20',
-        [Source.Tokens]:
-            'w-[203px] text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF33]/20',
-    },
-    '',
-);
+const MAIN_CONNECT_BUTTON = 'text-main ring-main hover:bg-main/20 hover:shadow-[rgba(101,119,134,0.20)]';
+
+// `#AD7BFF33` is already ~20% alpha; a second `/20` dropped the hover to ~4%.
+const FIREFLY_CONNECT_BUTTON =
+    'text-[#AD7BFF] ring-[#AD7BFF] shadow-[0_0_16px_0_rgba(101,119,134,0.2)] hover:bg-[#AD7BFF]/20';
 
 const NOT_SOCIAL_SOURCES: LoginFallbackSource[] = [
     Source.Article,
@@ -62,6 +40,34 @@ const NOT_SOCIAL_SOURCES: LoginFallbackSource[] = [
     Source.Swap,
     Source.Tokens,
 ];
+
+const WIDE_CONNECT_SOURCES: readonly LoginFallbackSource[] = [
+    Source.Twitter,
+    Source.Wallet,
+    Source.Bsky,
+    ...NOT_SOCIAL_SOURCES,
+];
+
+const resolveConnectButtonClass = createLookupTableResolver<LoginFallbackSource, string>(
+    {
+        [Source.Lens]:
+            'text-lensPrimary ring-lensPrimary hover:bg-[rgba(154,227,42,0.20)] hover:shadow-[0_0_16px_0_rgba(101,119,134,0.20)]',
+        [Source.Farcaster]:
+            'text-farcasterPrimary ring-farcasterPrimary hover:bg-fireflyBrand/20 hover:shadow-[0_0_16px_0_rgba(101,119,134,0.20)]',
+        [Source.Twitter]: MAIN_CONNECT_BUTTON,
+        [Source.Wallet]: MAIN_CONNECT_BUTTON,
+        [Source.Bsky]:
+            'text-[#0A7AFF] ring-[#0A7AFF] hover:bg-[#1C68F333] hover:shadow-[0_0_16px_0_rgba(101,119,134,0.20)]',
+        [Source.Article]: FIREFLY_CONNECT_BUTTON,
+        [Source.DAOs]: FIREFLY_CONNECT_BUTTON,
+        [Source.Prediction]: FIREFLY_CONNECT_BUTTON,
+        [Source.Posts]: FIREFLY_CONNECT_BUTTON,
+        [Source.Notifications]: FIREFLY_CONNECT_BUTTON,
+        [Source.Swap]: FIREFLY_CONNECT_BUTTON,
+        [Source.Tokens]: FIREFLY_CONNECT_BUTTON,
+    },
+    '',
+);
 
 export interface NotLoginFallbackProps extends HTMLProps<HTMLDivElement> {
     source: LoginFallbackSource;
@@ -115,6 +121,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
             <ClickableButton
                 className={cn(
                     'rounded-[10px] bg-transparent px-5 py-3.5 text-sm font-bold shadow-sm ring-1 ring-inset',
+                    { 'w-[203px]': WIDE_CONNECT_SOURCES.includes(source) },
                     source ? resolveConnectButtonClass(source) : undefined,
                 )}
                 disabled={connecting}

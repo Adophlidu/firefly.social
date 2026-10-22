@@ -76,7 +76,7 @@ function TeamColumn({
                         <span className="text-xl font-bold text-white">{label[0] || '?'}</span>
                     )}
                 </div>
-                <p className="w-full max-w-[156px] truncate text-center text-[13px] font-semibold leading-4 text-lightMain">
+                <p className="w-full max-w-[156px] truncate text-center text-small font-semibold leading-4 text-lightMain">
                     {label}
                 </p>
                 {hasPenaltyDots ? <PenaltyShootoutDots outcomes={penaltyOutcomes} /> : null}
@@ -139,7 +139,7 @@ function UpcomingCenter({
     return (
         <>
             <div className="flex w-32 items-center justify-center gap-1">
-                <span className="shrink-0 text-[13px] font-semibold leading-[17px] text-lightMain">{homePct}%</span>
+                <span className="shrink-0 text-small font-semibold leading-[17px] text-lightMain">{homePct}%</span>
                 <ProbabilityBar
                     homeTeam={homeTeam}
                     awayTeam={awayTeam}
@@ -147,7 +147,7 @@ function UpcomingCenter({
                     awayPct={awayPct}
                     drawPct={drawPct}
                 />
-                <span className="shrink-0 text-[13px] font-semibold leading-[17px] text-lightMain">{awayPct}%</span>
+                <span className="shrink-0 text-small font-semibold leading-[17px] text-lightMain">{awayPct}%</span>
             </div>
             {formattedTime ? (
                 <div className="flex h-6 items-center justify-center">
@@ -340,7 +340,7 @@ export const SportTeamDataDisplay = memo(function SportTeamDataDisplay({
                         ) : null}
 
                         {formattedMeta ? (
-                            <span className="max-w-full truncate text-[13px] font-normal leading-[17px] text-second">
+                            <span className="max-w-full truncate text-small font-normal leading-[17px] text-second">
                                 {formattedMeta}
                             </span>
                         ) : null}

@@ -147,7 +147,7 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                 <>
                     {summary ? (
                         <div className="flex flex-col gap-1.5">
-                            <div className="text-[13px] font-medium leading-[17px] text-lightMain">{summary.label}</div>
+                            <div className="text-small font-medium leading-[17px] text-lightMain">{summary.label}</div>
                             <div className="h-[5px] w-full overflow-hidden rounded-md bg-lightBg">
                                 <div
                                     className="h-full rounded-l-md bg-lightMain"

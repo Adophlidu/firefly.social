@@ -20,7 +20,7 @@ export const SportTennisScoreValue = memo(function SportTennisScoreValue({
         <span className={cn('leading-6', muted ? 'text-third' : 'text-lightMain')}>
             {formatScore(value)}
             {tieBreakScore === undefined ? null : (
-                <sup className="text-[10px] leading-none" aria-label={`Tie-break ${tieBreakScore}`}>
+                <sup className="text-micro leading-none" aria-label={`Tie-break ${tieBreakScore}`}>
                     {tieBreakScore}
                 </sup>
             )}

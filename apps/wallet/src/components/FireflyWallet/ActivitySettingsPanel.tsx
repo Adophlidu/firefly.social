@@ -28,7 +28,7 @@ function SettingRow({
     return (
         <div className="flex items-center justify-between gap-3 py-2">
             <div className="min-w-0">
-                <div className="text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">{label}</div>
+                <div className="text-medium font-medium leading-[22px] text-ui-v2-text-primary">{label}</div>
                 <div className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">{description}</div>
             </div>
             <Switch

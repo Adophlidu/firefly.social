@@ -99,7 +99,7 @@ export const ComposeUI = memo(function ComposeUI() {
                 }}
             >
                 {isFailedSchedulePost ? (
-                    <div className="mb-6 flex items-center gap-1.5 rounded-[4px] bg-bg p-3">
+                    <div className="mb-6 flex items-center gap-1.5 rounded bg-bg p-3">
                         <InfoCircleIcon variant="filled" width={20} height={20} className="shrink-0 text-main" />
                         <div className="text-left text-xs leading-4 text-main">
                             <Trans>

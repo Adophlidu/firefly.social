@@ -39,7 +39,7 @@ export const DepositNetworkList = memo(function DepositNetworkList({
                     type="search"
                     value={keyword}
                     placeholder={t`Search network`}
-                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
+                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-medium font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
                     onChange={(event) => setKeyword(event.target.value)}
                 />
             </div>
@@ -53,7 +53,7 @@ export const DepositNetworkList = memo(function DepositNetworkList({
                             onClick={() => onSelect(network.chainId)}
                         >
                             <ChainIcon chainId={network.chainId} icon={network.icon} size={40} />
-                            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                            <span className="min-w-0 flex-1 truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                                 {network.chainName}
                             </span>
                         </button>

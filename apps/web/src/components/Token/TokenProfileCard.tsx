@@ -196,7 +196,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                     </div>
                     {chainCount === 1 ? (
                         <div className="flex items-center gap-1 leading-4">
-                            <span className="max-w-28 truncate font-inter text-[13px] font-bold leading-4 text-third">
+                            <span className="max-w-28 truncate font-inter text-small font-bold leading-4 text-third">
                                 {formatAddress(address, 4)}
                             </span>
                             {address ? <CopyTextButton text={address} className="leading-4 text-third" /> : null}
@@ -225,7 +225,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                             MC
                         </span>
                         {rank ? (
-                            <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-[10px] text-white">
+                            <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-micro text-white">
                                 Rank #{rank}
                             </span>
                         ) : null}

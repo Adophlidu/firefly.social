@@ -63,7 +63,7 @@ export function DatePicker({
     const table = (
         <table className="w-full table-fixed border-collapse">
             <thead>
-                <tr className="text-third text-[11px] font-medium leading-[14px]">
+                <tr className="text-third text-caption font-medium leading-[14px]">
                     {days.map((day) => (
                         <th key={day} className="pb-1 pt-2">
                             {day}
@@ -112,7 +112,7 @@ export function DatePicker({
                                     >
                                         <span
                                             className={cn(
-                                                'text-third flex size-8 items-center justify-center rounded-full text-[13px] font-medium leading-none transition-colors',
+                                                'text-third text-small flex size-8 items-center justify-center rounded-full font-medium leading-none transition-colors',
                                                 {
                                                     'text-main group-hover:bg-bg cursor-pointer': allowed && !selected,
                                                     'text-second': allowed && outsideMonth && !selected,

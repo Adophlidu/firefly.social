@@ -50,7 +50,7 @@ export const TransferSubmitBar = memo(function TransferSubmitBar({
                         key={percentage}
                         type="button"
                         className={cn(
-                            'h-11 flex-1 rounded-full bg-ui-v2-surface-base text-[15px] font-semibold text-ui-v2-text-primary',
+                            'h-11 flex-1 rounded-full bg-ui-v2-surface-base text-medium font-semibold text-ui-v2-text-primary',
                             'duration-75 active:scale-95 active:bg-ui-v2-surface-elevated',
                         )}
                         onClick={() => onPickPercentage(percentage / 100)}
@@ -60,7 +60,7 @@ export const TransferSubmitBar = memo(function TransferSubmitBar({
                 ))}
                 <button
                     type="button"
-                    className="h-11 flex-1 rounded-full bg-ui-v2-surface-base text-[15px] font-semibold text-ui-v2-text-primary duration-75 active:scale-95 active:bg-ui-v2-surface-elevated"
+                    className="h-11 flex-1 rounded-full bg-ui-v2-surface-base text-medium font-semibold text-ui-v2-text-primary duration-75 active:scale-95 active:bg-ui-v2-surface-elevated"
                     onClick={() => onPickPercentage(1)}
                 >
                     <Trans>Max</Trans>

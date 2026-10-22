@@ -80,7 +80,7 @@ export const FlowStepper = memo(function FlowStepper({
                         </div>
                         <span
                             className={cn(
-                                'max-w-full truncate text-[11px] leading-3',
+                                'max-w-full truncate text-caption leading-3',
                                 isDone ? 'font-medium text-ui-v2-text-primary' : 'text-ui-v2-text-tertiary',
                             )}
                         >

@@ -313,13 +313,13 @@ export function PredictionPositionItem({
                 <div className="flex w-full min-w-0 flex-1 items-center justify-evenly gap-2 md:w-auto">
                     <div className="flex min-w-0 flex-1 shrink-0 flex-col items-start truncate">
                         <span className="text-sm font-medium text-main">{formatBetsPrice(position.avg_price)}</span>
-                        <span className="text-[11px] text-second">
+                        <span className="text-caption text-second">
                             <Trans>Avg</Trans>
                         </span>
                     </div>
                     <div className="flex min-w-0 flex-1 shrink-0 flex-col items-start truncate">
                         <span className="text-sm font-medium text-main">{formatBetsPrice(position.cur_price)}</span>
-                        <span className="text-[11px] text-second">
+                        <span className="text-caption text-second">
                             <Trans>Current</Trans>
                         </span>
                     </div>

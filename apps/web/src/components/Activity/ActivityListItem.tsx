@@ -89,7 +89,7 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
                     {data.description ? (
                         <p className="line-clamp-2 text-sm leading-6">{data.description.replaceAll('\\n', ' ')}</p>
                     ) : null}
-                    <div className="flex h-6 items-center space-x-1.5 text-[13px] leading-6">
+                    <div className="flex h-6 items-center space-x-1.5 text-small leading-6">
                         <CalendarIcon className="size-4 shrink-0" />
                         <span>
                             {formatEventTimestamp(data.start_time)} - {formatEventTimestamp(data.end_time)} (UTC)

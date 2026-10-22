@@ -106,7 +106,7 @@ export default function MultipleChainView() {
                             ) : null}
                             <span className="group-hover:font-medium">{resolveAppKitNetworkName(connector.chain)}</span>
                             {isAlreadyConnected ? (
-                                <span className="ml-auto flex h-7 items-center rounded bg-success/20 px-1 text-[13px] text-success">
+                                <span className="ml-auto flex h-7 items-center rounded bg-success/20 px-1 text-small text-success">
                                     <Trans>Connected</Trans>
                                 </span>
                             ) : null}

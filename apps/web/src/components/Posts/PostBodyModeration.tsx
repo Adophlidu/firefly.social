@@ -33,12 +33,12 @@ export const PostBodyModeration = memo(function PostBodyModeration(props: PostBo
         >
             <div className="mt-4 flex items-center gap-2 rounded-lg border border-line bg-bg p-3">
                 <AlertCircleIcon width={24} height={24} className="shrink-0" />
-                <p className="text-left text-[13px] font-medium leading-5">
+                <p className="text-left text-small font-medium leading-5">
                     <ModerationDescription post={post} />
                 </p>
             </div>
             {post.moderator && post.source === Source.Bsky ? (
-                <div className="mt-2 text-[13px] font-medium leading-5 text-secondary">
+                <div className="mt-2 text-small font-medium leading-5 text-secondary">
                     <Trans>
                         Labeled by{' '}
                         {

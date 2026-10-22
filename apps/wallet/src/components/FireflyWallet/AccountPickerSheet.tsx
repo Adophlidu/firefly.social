@@ -68,10 +68,10 @@ export const AccountPickerSheet = memo(function AccountPickerSheet({
                         >
                             <AccountIcon account={option.account} />
                             <span className="min-w-0 flex-1">
-                                <span className="block truncate text-[15px] font-semibold leading-[22px] text-main">
+                                <span className="block truncate text-medium font-semibold leading-[22px] text-main">
                                     {option.label}
                                 </span>
-                                <span className="block truncate text-[13px] leading-[16px] text-second">
+                                <span className="block truncate text-small leading-[16px] text-second">
                                     {accountSubtitle(option.account)}
                                 </span>
                             </span>

@@ -90,7 +90,7 @@ export const CredentialFormDialogDemo = memo(function CredentialFormDialogDemo()
             </button>
             <div className="relative flex w-full items-center justify-center rounded-xl p-6">
                 <div className="relative flex w-full max-w-[420px] flex-col rounded-md bg-lightBottom text-left dark:bg-darkBottom md:rounded-xl">
-                    <div className="flex w-full items-center justify-center gap-2 rounded-t-[12px] p-4">
+                    <div className="flex w-full items-center justify-center gap-2 rounded-t-xl p-4">
                         <IconButton aria-label="Close" tooltip="Close" className="cursor-pointer text-main">
                             <CloseIcon width={24} height={24} className="text-main" />
                         </IconButton>

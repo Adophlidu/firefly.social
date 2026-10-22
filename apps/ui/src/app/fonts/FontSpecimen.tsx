@@ -25,12 +25,12 @@ export function FontSpecimen({ name, fontFamily, fallback, files, weights, usage
             <div className="p-4">
                 <div className="flex items-baseline justify-between gap-2">
                     <p className="font-medium text-main">{name}</p>
-                    <span className="font-mono text-[10px] text-third">{weights}</span>
+                    <span className="font-mono text-micro text-third">{weights}</span>
                 </div>
                 <p className="mt-1 text-xs text-second">{usage}</p>
                 <ul className="mt-2 space-y-0.5">
                     {files.map((file) => (
-                        <li key={file} className="font-mono text-[11px] text-third">
+                        <li key={file} className="font-mono text-caption text-third">
                             {file}
                         </li>
                     ))}

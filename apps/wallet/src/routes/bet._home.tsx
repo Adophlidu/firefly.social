@@ -253,11 +253,11 @@ export function ClientLayout() {
                         className="flex w-full items-center justify-between border-y border-line py-3"
                         onClick={handleRelease}
                     >
-                        <span className="flex items-center gap-1 text-[13px]">
+                        <span className="flex items-center gap-1 text-small">
                             <span className="mx-0.5 inline-block size-[5px] bg-[#ffb100] text-base leading-5" />
                             <Trans>
-                                <span className="text-[13px] font-semibold text-main">{releaseAmountText}</span>
-                                <span className="text-[13px] text-second">to release</span>
+                                <span className="text-small font-semibold text-main">{releaseAmountText}</span>
+                                <span className="text-small text-second">to release</span>
                             </Trans>
                         </span>
                         <ChevronRightIcon width={16} height={16} className="text-second" />

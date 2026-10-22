@@ -128,7 +128,7 @@ export function SellMarketForm({
                         <div className="text-lg font-bold text-main">
                             <Trans>Will receive</Trans>
                         </div>
-                        <div className="flex h-5 items-center gap-1 text-[13px] leading-5 text-second">
+                        <div className="flex h-5 items-center gap-1 text-small leading-5 text-second">
                             <span>
                                 <Trans>Avg. Price</Trans>
                             </span>
@@ -321,7 +321,7 @@ export function SellLimitForm({
                                 <Trans>Shares</Trans>
                             </div>
                             <Skeleton className="h-[17px] w-full max-w-[140px]" isLoading={isLoadingAvailableShares}>
-                                <div className="text-[13px] leading-[17px] text-second">
+                                <div className="text-small leading-[17px] text-second">
                                     <Trans>Available {formatTokenItemAmount(availableSharesBN, 2)}</Trans>
                                 </div>
                             </Skeleton>

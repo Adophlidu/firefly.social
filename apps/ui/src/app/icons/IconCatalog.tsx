@@ -93,10 +93,10 @@ const IconCard = memo(function IconCard({ entry, variant, size, copied, onCopy }
                 <IconGuides size={size} />
                 <Icon variant={variant} width={size} height={size} className="relative" />
             </span>
-            <span className="w-full truncate text-center font-mono text-[11px]">{entry.name}</span>
+            <span className="w-full truncate text-center font-mono text-caption">{entry.name}</span>
             <span
                 className={cn(
-                    'rounded px-1.5 py-0.5 text-[10px] leading-none',
+                    'rounded px-1.5 py-0.5 text-micro leading-none',
                     entry.source === 'figma'
                         ? 'border border-fireflyBrand text-fireflyBrand'
                         : 'border border-secondaryLine text-second',
@@ -189,7 +189,7 @@ export const IconCatalog = memo(function IconCatalog() {
                     ))}
                 </div>
                 <span className="text-xs text-third">{total} icons</span>
-                <p data-icon-guides className="flex w-full flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] text-third">
+                <p data-icon-guides className="flex w-full flex-wrap gap-x-4 gap-y-1 font-mono text-micro text-third">
                     <span>
                         <span className="text-secondaryLine">━</span> box 0/24
                     </span>

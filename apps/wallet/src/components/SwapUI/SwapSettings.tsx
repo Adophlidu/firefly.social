@@ -192,7 +192,7 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
 
                         <button
                             type="button"
-                            className="h-10 w-full rounded-full bg-main text-[15px] font-bold text-white dark:text-black"
+                            className="h-10 w-full rounded-full bg-main text-medium font-bold text-white dark:text-black"
                             onClick={() => setOpen(false)}
                         >
                             <Trans>Confirm</Trans>

@@ -44,7 +44,7 @@ export function ActivityCellHeader({
 
     return (
         <div className={cn('flex items-start gap-3', className)} {...rest}>
-            <div className="flex flex-1 grow flex-row items-center truncate text-[15px] leading-6 max-md:max-w-[calc(100%_-_56px)]">
+            <div className="flex flex-1 grow flex-row items-center truncate text-medium leading-6 max-md:max-w-[calc(100%_-_56px)]">
                 <ConditionalLink
                     href={authorUrl}
                     className="relative z-1 block max-w-full truncate font-bold text-main"

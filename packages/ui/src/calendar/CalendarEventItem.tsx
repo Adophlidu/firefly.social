@@ -47,13 +47,13 @@ export const CalendarEventItem = memo(function CalendarEventItem({
                         height={20}
                         alt={event.host_name}
                     />
-                    <p className="truncate text-[13px] font-bold leading-[18px]">{event.host_name}</p>
+                    <p className="text-small truncate font-bold leading-[18px]">{event.host_name}</p>
                 </div>
             ) : null}
             <p className="text-medium line-clamp-3 font-bold leading-5">
                 {event.event_description || event.event_title}
             </p>
-            <div className="text-second flex flex-col gap-1 text-[13px] leading-[18px]">
+            <div className="text-second text-small flex flex-col gap-1 leading-[18px]">
                 <p className="flex items-center gap-1.5">
                     <CalendarIcon className="shrink-0" width={16} height={16} />
                     {format(event.event_date, 'MMM dd, yyyy HH:mm')}

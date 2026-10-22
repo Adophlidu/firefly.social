@@ -104,7 +104,7 @@ export const SwapReview = memo(function SwapReview({
                                     <span className="max-w-full truncate text-[20px] font-semibold">
                                         -{formatTokenAmount(fromAmount)}
                                     </span>
-                                    <span className="text-[11px] text-secondary">
+                                    <span className="text-caption text-secondary">
                                         {formatTokenUSD(fromUsdValue, { minDisplay: 0.01 })}
                                     </span>
                                 </div>
@@ -133,7 +133,7 @@ export const SwapReview = memo(function SwapReview({
                                     >
                                         +{formatTokenAmount(toAmount)}
                                     </span>
-                                    <span className="text-[11px] text-secondary">
+                                    <span className="text-caption text-secondary">
                                         ≈{formatTokenUSD(toUsdValue, { minDisplay: 0.01 })}
                                     </span>
                                 </div>
@@ -143,7 +143,7 @@ export const SwapReview = memo(function SwapReview({
                         <div className="flex flex-col rounded-2xl border border-[rgba(34,33,47,0.15)]">
                             <div className="flex flex-col gap-3 p-3">
                                 {payWallet ? (
-                                    <div className="flex items-center justify-between text-[13px]">
+                                    <div className="flex items-center justify-between text-small">
                                         <span className="text-secondary">
                                             <Trans>Pay Wallet</Trans>
                                         </span>
@@ -152,7 +152,7 @@ export const SwapReview = memo(function SwapReview({
                                 ) : null}
 
                                 {receiveWallet ? (
-                                    <div className="flex items-center justify-between text-[13px]">
+                                    <div className="flex items-center justify-between text-small">
                                         <span className="text-secondary">
                                             <Trans>Receive Wallet</Trans>
                                         </span>
@@ -161,7 +161,7 @@ export const SwapReview = memo(function SwapReview({
                                 ) : null}
 
                                 {fromToken && toToken && rate > 0 ? (
-                                    <div className="flex items-center justify-between text-[13px]">
+                                    <div className="flex items-center justify-between text-small">
                                         <span className="text-secondary">
                                             <Trans>Rate</Trans>
                                         </span>
@@ -177,7 +177,7 @@ export const SwapReview = memo(function SwapReview({
                                     </div>
                                 ) : null}
 
-                                <div className="flex items-center justify-between text-[13px]">
+                                <div className="flex items-center justify-between text-small">
                                     <span className="text-secondary">
                                         <Trans>Price Impact</Trans>
                                     </span>
@@ -190,14 +190,14 @@ export const SwapReview = memo(function SwapReview({
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between text-[13px]">
+                                <div className="flex items-center justify-between text-small">
                                     <span className="text-secondary">
                                         <Trans>Network Fee</Trans>
                                     </span>
                                     <span className="font-medium">{formatGasEstimate(gasUsd)}</span>
                                 </div>
 
-                                <div className="flex items-center justify-between text-[13px]">
+                                <div className="flex items-center justify-between text-small">
                                     <span className="text-secondary">
                                         <Trans>Platform Fee</Trans>
                                     </span>
@@ -206,7 +206,7 @@ export const SwapReview = memo(function SwapReview({
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between text-[13px]">
+                                <div className="flex items-center justify-between text-small">
                                     <span className="text-secondary">
                                         <Trans>Slippage</Trans>
                                     </span>
@@ -228,7 +228,7 @@ export const SwapReview = memo(function SwapReview({
                             {minReceived && toToken ? (
                                 <>
                                     <div className="h-px bg-line" />
-                                    <div className="flex items-center justify-between p-3 text-[13px]">
+                                    <div className="flex items-center justify-between p-3 text-small">
                                         <span className="text-secondary">
                                             <Trans>Receive at least</Trans>
                                         </span>
@@ -237,7 +237,7 @@ export const SwapReview = memo(function SwapReview({
                                                 {formatTokenAmount(minReceived)} {toToken.symbol}
                                             </span>
                                             {toToken.price ? (
-                                                <span className="text-[11px] text-secondary">
+                                                <span className="text-caption text-secondary">
                                                     ≈
                                                     {formatTokenUSD(parseFloat(minReceived) * toToken.price, {
                                                         minDisplay: 0.01,
@@ -254,7 +254,7 @@ export const SwapReview = memo(function SwapReview({
 
                 <button
                     type="button"
-                    className="mt-6 h-10 w-full shrink-0 rounded-full bg-main text-[15px] font-bold text-white disabled:opacity-50 dark:text-black"
+                    className="mt-6 h-10 w-full shrink-0 rounded-full bg-main text-medium font-bold text-white disabled:opacity-50 dark:text-black"
                     onClick={onConfirm}
                     disabled={loading || fetching}
                 >

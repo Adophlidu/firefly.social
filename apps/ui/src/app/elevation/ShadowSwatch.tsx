@@ -13,7 +13,7 @@ export function ShadowSwatch({ name, value, usage }: ShadowSwatchProps) {
                 <div className="w-full rounded-lg bg-primaryBottom" style={{ boxShadow: value }} />
             </div>
             <p className="mt-4 font-mono text-xs text-main">shadow-{name}</p>
-            <p className="mt-1 break-all font-mono text-[10px] text-third">{value}</p>
+            <p className="mt-1 break-all font-mono text-micro text-third">{value}</p>
             <p className="mt-1 text-xs text-second">{usage}</p>
         </div>
     );

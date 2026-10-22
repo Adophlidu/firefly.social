@@ -92,6 +92,12 @@
     /* Above the widespread `sticky top-0 z-40` page headers (post/article/prediction detail, etc.) —
        a dropdown menu anchored near one of those headers must float above it, never get clipped by it. */
     --z-menu: 41;
+    /* Search suggestion panel. Above sticky headers and z-menu. */
+    --z-dropdown: 1000;
+    /* Snackbars. Above portaled dialogs and drawers (z-50). */
+    --z-toast: 999999;
+    /* Wallet review dialogs that must stay above the toast. */
+    --z-overlay: 999999998;
     /* Farcaster Snap palette (light) — https://docs.farcaster.xyz/snap/colors */
     --snap-palette-gray: #6e6a86;
     --snap-palette-blue: #286983;

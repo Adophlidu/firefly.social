@@ -3,12 +3,13 @@
 Shared design tokens for every Firefly app under `apps/` (`web`, `wallet`, `chat`, `dm`, `ui`).
 Internal only — never published.
 
-Two entry points, kept in lockstep:
+Three entry points, kept in lockstep:
 
-| Import                                     | What it is                                                                                                                                                |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@dimensiondev/design/styles/tokens.css`   | The `:root` / `@media (prefers-color-scheme: dark)` / `.light` / `.dark` CSS custom properties (`--color-*`, `--m-*`, `--plyr-*`, `--snap-palette-*`, …). |
-| `@dimensiondev/design/tailwind/colors.cjs` | The Tailwind-name → `var(--…)` map, spread into each app's `theme.extend.colors`.                                                                         |
+| Import                                     | What it is                                                                                                                                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@dimensiondev/design/styles/tokens.css`   | The `:root` / `@media (prefers-color-scheme: dark)` / `.light` / `.dark` CSS custom properties (`--color-*`, `--m-*`, `--z-*`, `--plyr-*`, `--snap-palette-*`, …).                     |
+| `@dimensiondev/design/tailwind/colors.cjs` | The Tailwind-name → `var(--…)` map, spread into each app's `theme.extend.colors`.                                                                                                      |
+| `@dimensiondev/design/tailwind/theme.cjs`  | Shared `fontSize` (`micro` 10px, `caption` 11px, `small` 13px, `medium` 15px) and `zIndex` (`dropdown`, `toast`, `overlay`). Navbar, banner, menu and modal stay in each app's config. |
 
 ## Usage
 
@@ -26,6 +27,7 @@ Two entry points, kept in lockstep:
 
 ```js
 const sharedColors = require('@dimensiondev/design/tailwind/colors.cjs');
+const sharedTheme = require('@dimensiondev/design/tailwind/theme.cjs');
 
 module.exports = {
     theme: {
@@ -33,6 +35,13 @@ module.exports = {
             colors: {
                 ...sharedColors,
                 // app-local only (e.g. shadcn HSL, wallet ui-v2-*)
+            },
+            fontSize: {
+                ...sharedTheme.fontSize,
+            },
+            zIndex: {
+                ...sharedTheme.zIndex,
+                // app-local layers (navbar, banner, menu, modal)
             },
         },
     },

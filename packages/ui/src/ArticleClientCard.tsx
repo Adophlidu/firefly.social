@@ -45,7 +45,7 @@ function AuthorAvatar({ src, name }: { src?: string; name: string }) {
     const resource = useResourceFallback([src]);
     if (!src || resource.failed) {
         return (
-            <span className="bg-bg text-second flex size-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-semibold">
+            <span className="bg-bg text-second text-micro flex size-5 shrink-0 items-center justify-center rounded-full border font-semibold">
                 {name.slice(0, 1).toUpperCase() || '?'}
             </span>
         );

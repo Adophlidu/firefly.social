@@ -567,7 +567,7 @@ export function SelectTokenPage() {
                             placeholder={t`Search symbol or contract`}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="h-full min-w-0 flex-1 border-none bg-transparent text-[15px] font-medium leading-[22px] text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
+                            className="h-full min-w-0 flex-1 border-none bg-transparent text-medium font-medium leading-[22px] text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
                         />
                     </div>
 
@@ -807,7 +807,7 @@ export function SelectTokenPage() {
                                         onClick={() => setShowFolded(!showFolded)}
                                         className="ml-4 flex h-9 items-center gap-1.5 self-start rounded-full bg-ui-v2-surface-elevated px-3 text-ui-v2-text-secondary outline-none hover:bg-ui-v2-surface-base focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary"
                                     >
-                                        <span className="text-[15px] font-medium leading-[22px]">
+                                        <span className="text-medium font-medium leading-[22px]">
                                             {showFolded ? t`Hide assets < 1 USD` : t`Show assets < 1 USD`}
                                         </span>
                                         {showFolded ? (
@@ -998,7 +998,7 @@ const TokenItemBase = memo(function TokenItemBase({ token, onClick, subtitle, ch
                 badgeClassName="ui-v2-token-badge !border-ui-v2-border-inverse"
             />
             <div className="flex min-w-0 flex-1 flex-col items-start">
-                <span className="truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                <span className="truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                     {token.name}
                 </span>
                 <span className="truncate font-mono text-xs font-medium leading-4 text-ui-v2-text-tertiary">
@@ -1022,7 +1022,7 @@ const MyTokenItem = memo(function MyTokenItem({ token, onClick }: TokenItemProps
     return (
         <TokenItemBase token={token} onClick={onClick} subtitle={subtitle}>
             {formattedUsdValue ? (
-                <span className="shrink-0 text-right font-mono text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                <span className="shrink-0 text-right font-mono text-medium font-medium leading-[22px] text-ui-v2-text-primary">
                     {formattedUsdValue}
                 </span>
             ) : null}
@@ -1045,7 +1045,7 @@ const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick }: To
             {marketCap || priceChange ? (
                 <div className="flex shrink-0 flex-col items-end font-mono">
                     {marketCap ? (
-                        <span className="text-right text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                        <span className="text-right text-medium font-medium leading-[22px] text-ui-v2-text-primary">
                             {marketCap}
                         </span>
                     ) : null}

@@ -99,12 +99,12 @@ export function SuccessView() {
                             <span className="uppercase">{token.symbol}</span>
                         </p>
                         {usdValue ? (
-                            <p className="text-[13px] leading-[18px] text-second">≈ {formatTokenUSD(usdValue)}</p>
+                            <p className="text-small leading-[18px] text-second">≈ {formatTokenUSD(usdValue)}</p>
                         ) : null}
                     </div>
                 </div>
                 <div className="my-4 border-t border-secondaryLine" />
-                <p className="mb-2 text-[13px] font-medium leading-[18px] text-second">
+                <p className="mb-2 text-small font-medium leading-[18px] text-second">
                     <Trans>To</Trans>
                 </p>
                 <div className="flex items-center gap-3">

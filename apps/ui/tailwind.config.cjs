@@ -1,4 +1,5 @@
 const sharedColors = require('@dimensiondev/design/tailwind/colors.cjs');
+const sharedTheme = require('@dimensiondev/design/tailwind/theme.cjs');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -25,7 +26,7 @@ module.exports = {
                 inter: ['var(--font-inter)'],
             },
             fontSize: {
-                medium: '0.9375rem',
+                ...sharedTheme.fontSize,
             },
             boxShadow: {
                 popover: '0px 0px 16px 0px #65778633',
@@ -33,6 +34,7 @@ module.exports = {
                 primaryDark: '0px 0px 20px rgba(255, 255, 255, 0.12)',
             },
             zIndex: {
+                ...sharedTheme.zIndex,
                 modal: '40',
             },
         },

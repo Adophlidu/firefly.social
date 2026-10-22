@@ -21,7 +21,7 @@ export function IconGridDemo({ label, children }: IconGridDemoProps) {
             >
                 {children}
             </div>
-            <p className="font-mono text-[10px] text-third">{label}</p>
+            <p className="font-mono text-micro text-third">{label}</p>
         </div>
     );
 }

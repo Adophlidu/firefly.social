@@ -84,7 +84,7 @@ export function TokenItem({
                         <span
                             className={cn(
                                 'min-w-0 truncate font-semibold',
-                                isPortfolio ? 'h-[22px] text-[15px]' : 'h-5 text-sm',
+                                isPortfolio ? 'h-[22px] text-medium' : 'h-5 text-sm',
                             )}
                         >
                             {token.name}
@@ -112,7 +112,7 @@ export function TokenItem({
                 </div>
             </div>
             <div className="flex flex-col items-end justify-center font-medium">
-                <span className={isPortfolio ? 'text-[15px] font-semibold leading-[22px] text-main' : undefined}>
+                <span className={isPortfolio ? 'text-medium font-semibold leading-[22px] text-main' : undefined}>
                     {usd ? <>${renderShrankPrice(usd)}</> : '-'}
                 </span>
             </div>

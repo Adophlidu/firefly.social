@@ -623,7 +623,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                         >
                             {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
                         </button>
-                        <span className="rounded border border-white/10 bg-white/20 px-1 py-0.5 text-[10px] font-bold uppercase leading-4 tracking-widest text-white">
+                        <span className="text-micro rounded border border-white/10 bg-white/20 px-1 py-0.5 font-bold uppercase leading-4 tracking-widest text-white">
                             <Trans>GIF</Trans>
                         </span>
                     </div>

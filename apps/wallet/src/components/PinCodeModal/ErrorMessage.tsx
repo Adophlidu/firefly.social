@@ -43,7 +43,7 @@ export const ErrorMessage = memo(function ErrorMessage() {
     if (workflow && step && stepErrorRecord[step]) {
         return (
             <div className="px-8 text-center">
-                <p className="rounded-md bg-danger px-2.5 text-[10px] font-bold leading-6 text-white">
+                <p className="rounded-md bg-danger px-2.5 text-micro font-bold leading-6 text-white">
                     {stepErrorRecord[step]}
                 </p>
                 {[PinCodeWorkflow.Authenticate, PinCodeWorkflow.ResetEmail].includes(workflow) &&

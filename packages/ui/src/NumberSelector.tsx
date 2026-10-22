@@ -45,7 +45,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                                 open ? 'border-second' : '',
                             )}
                         >
-                            <div className="text-second text-left text-[13px]">{label}</div>
+                            <div className="text-second text-small text-left">{label}</div>
                             <div className="mt-1 flex items-center justify-between">
                                 <span className="text-lightMain text-base font-bold md:text-lg">{value}</span>
                                 <CaretDownIcon

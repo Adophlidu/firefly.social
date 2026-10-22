@@ -115,10 +115,10 @@ const CryptoCellHeader = memo<{ model: PredictionCryptoCellViewModel; collapsedT
 
 const LiveSubtitle = memo<{ model: PredictionCryptoCellViewModel }>(function LiveSubtitle({ model }) {
     if (!model.isLive) {
-        return <span className="text-[13px] leading-[17px] text-second">{model.coinLabel}</span>;
+        return <span className="text-small leading-[17px] text-second">{model.coinLabel}</span>;
     }
     return (
-        <div className="flex items-center gap-1 text-[13px] leading-[17px]">
+        <div className="flex items-center gap-1 text-small leading-[17px]">
             <span className="inline-flex overflow-visible p-px">
                 <ActiveTag variant="danger" />
             </span>

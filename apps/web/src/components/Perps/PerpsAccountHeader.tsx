@@ -47,7 +47,7 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                 </button>
                 <button
                     type="button"
-                    className="h-8 rounded-lg bg-main px-5 text-[15px] font-bold leading-5 text-primaryBottom outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="h-8 rounded-lg bg-main px-5 text-medium font-bold leading-5 text-primaryBottom outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'deposit' })}
                 >
                     <Trans>Deposit</Trans>
@@ -60,7 +60,7 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                     className={styles.mobileAccountButton}
                     onClick={() => onIntent({ kind: 'account' })}
                 >
-                    <span className="block truncate text-[11px] leading-[13px] text-third">
+                    <span className="block truncate text-caption leading-[13px] text-third">
                         <Trans>Portfolio</Trans>
                     </span>
                     <span className="block truncate text-sm font-semibold leading-5 text-highlight">
@@ -108,7 +108,7 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                 </button>
                 <button
                     type="button"
-                    className="h-8 rounded-lg bg-main px-5 text-[15px] font-bold leading-5 text-primaryBottom outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="h-8 rounded-lg bg-main px-5 text-medium font-bold leading-5 text-primaryBottom outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'deposit' })}
                 >
                     <Trans>Deposit</Trans>
@@ -121,7 +121,7 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                     className={styles.mobileAccountButton}
                     onClick={() => onIntent({ kind: 'account' })}
                 >
-                    <span className="block text-[11px] leading-[13px] text-third">
+                    <span className="block text-caption leading-[13px] text-third">
                         <Trans>Portfolio</Trans>
                     </span>
                     <span className="block text-sm font-semibold leading-5 text-highlight">$--</span>

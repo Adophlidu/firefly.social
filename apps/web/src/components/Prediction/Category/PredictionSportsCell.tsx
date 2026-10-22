@@ -107,7 +107,7 @@ const SportsCellHeaderInfo = memo<{ model: PredictionSportsCellViewModel }>(func
 const LiveSportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>(function LiveSportsCellHeader({ model }) {
     const isPenalty = isPenaltyPeriod(model.statusLabel) || !!model.penaltyShootout;
     return (
-        <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap text-[13px] leading-[17px]">
+        <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap text-small leading-[17px]">
             <div className="flex shrink-0 items-center gap-0.5">
                 <span className="inline-flex overflow-visible p-px">
                     <ActiveTag variant="danger" />
@@ -134,7 +134,7 @@ const ScheduledSportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>
     model,
 }) {
     return (
-        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap text-[13px] leading-[17px]">
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap text-small leading-[17px]">
             {model.scheduledTimeLabel ? (
                 <span className="flex h-7 shrink-0 items-center rounded-lg bg-bg px-2 font-semibold text-main">
                     {model.scheduledTimeLabel}
@@ -149,7 +149,7 @@ const FinishedSportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>(
     model,
 }) {
     return (
-        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap text-[13px] leading-[17px]">
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap text-small leading-[17px]">
             <span className="shrink-0 font-semibold text-main">
                 <Trans>FINAL</Trans>
             </span>

@@ -135,7 +135,7 @@ export function PerpsAdjustMarginDrawer({
                 <div className="overflow-hidden rounded-2xl border border-secondaryLine py-3">
                     <div className="space-y-1 px-3">
                         <div className="flex min-h-10 items-center justify-between gap-2">
-                            <span className="shrink-0 text-[13px] font-medium leading-[17px] text-second">
+                            <span className="shrink-0 text-small font-medium leading-[17px] text-second">
                                 <Trans>Amount</Trans>
                             </span>
                             <div className="flex h-10 w-[220px] min-w-0 items-center rounded-lg border border-secondaryLine px-2 focus-within:border-highlight">
@@ -232,7 +232,7 @@ export function PerpsAdjustMarginDrawer({
 function MarginValueRow({ label, value }: { label: React.ReactNode; value: string }) {
     return (
         <div className="flex min-h-10 items-center justify-between gap-4">
-            <span className="text-[13px] font-medium leading-[17px] text-second">{label}</span>
+            <span className="text-small font-medium leading-[17px] text-second">{label}</span>
             <span className="text-right text-sm font-medium leading-[18px] text-main">{value}</span>
         </div>
     );

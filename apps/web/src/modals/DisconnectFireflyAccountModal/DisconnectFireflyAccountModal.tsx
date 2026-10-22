@@ -80,7 +80,7 @@ export function DisconnectFireflyAccountModal({ ref }: Props) {
                 className="relative w-[320px] max-w-[clamp(386px,90vw,95vw)] rounded-xl bg-bgModal shadow-popover transition-all dark:text-gray-950 md:w-[355px]"
                 onClick={stopEvent}
             >
-                <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-[12px] p-4">
+                <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-xl p-4">
                     <CloseButton onClick={() => dispatch?.close()} />
                     <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
                         <Trans>Disconnect</Trans>

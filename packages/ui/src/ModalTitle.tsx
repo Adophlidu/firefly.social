@@ -34,7 +34,7 @@ export const ModalTitle = memo(function ModalTitle({
     return (
         <DialogTitle
             as="div"
-            className={cn('flex w-full items-center justify-center gap-2 rounded-t-[12px] p-4', className)}
+            className={cn('flex w-full items-center justify-center gap-2 rounded-t-xl p-4', className)}
         >
             {enableClose ? (
                 <IconButton

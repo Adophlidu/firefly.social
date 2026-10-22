@@ -149,7 +149,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                                 return (
                                     <div className="flex items-center gap-[5px]" key={`${id}-${ens}`}>
                                         <Icon width={13} height={13} className={itemClassName} />
-                                        <span className="text-[10px] font-bold leading-4 text-main">{ens}</span>
+                                        <span className="text-micro font-bold leading-4 text-main">{ens}</span>
                                     </div>
                                 );
                             })}

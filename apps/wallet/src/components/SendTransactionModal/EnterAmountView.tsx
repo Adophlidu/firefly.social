@@ -469,7 +469,7 @@ function AmountForm() {
             <div className="no-scrollbar -mx-px flex min-h-0 w-full grow flex-col gap-3 overflow-y-auto px-px">
                 <div className="flex w-full flex-col gap-1.5 rounded-2xl bg-ui-v2-surface-base px-4 pb-4 pt-3">
                     <div className="flex w-full items-center justify-between">
-                        <span className="text-[15px] font-semibold text-ui-v2-text-primary">
+                        <span className="text-medium font-semibold text-ui-v2-text-primary">
                             <Trans>Send Amount</Trans>
                         </span>
                         {hasPrice ? (
@@ -498,7 +498,7 @@ function AmountForm() {
                             placeholder={isUsd ? '$0' : '0'}
                         />
                     </label>
-                    <div className="min-h-5 text-[13px] leading-5 text-ui-v2-text-tertiary">
+                    <div className="min-h-5 text-small leading-5 text-ui-v2-text-tertiary">
                         {isLoadingAvailableBalance ? (
                             <span>
                                 <Trans>Available:</Trans> ...
@@ -566,7 +566,7 @@ function AmountForm() {
                             loading={isLoadingAvailableBalance}
                             onlyLoading
                             type="button"
-                            className="h-11 flex-1 rounded-full bg-ui-v2-surface-elevated text-[15px] font-semibold text-ui-v2-text-primary duration-75 active:scale-95"
+                            className="h-11 flex-1 rounded-full bg-ui-v2-surface-elevated text-medium font-semibold text-ui-v2-text-primary duration-75 active:scale-95"
                         >
                             {rate === 1 ? <Trans>Max</Trans> : `${rate * 100}%`}
                         </ClickableButton>

@@ -17,7 +17,7 @@ import { useTipsStore } from '#/store/useTipsStore.js';
 function TipsField({ label, children }: { label: ReactNode; children: ReactNode }) {
     return (
         <section className="text-left">
-            <h3 className="mb-2 text-[13px] font-medium leading-[18px] text-second">{label}</h3>
+            <h3 className="mb-2 text-small font-medium leading-[18px] text-second">{label}</h3>
             {children}
         </section>
     );

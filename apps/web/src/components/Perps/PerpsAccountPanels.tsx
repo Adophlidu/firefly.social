@@ -1059,7 +1059,7 @@ function AuthenticatedPanels({
                             className={cn(styles.desktopAccountTable, tableContainerClassName)}
                             onScroll={updateOrderActionShadow}
                         >
-                            <table className="w-full min-w-[1080px] table-fixed text-left text-[13px]">
+                            <table className="w-full min-w-[1080px] table-fixed text-left text-small">
                                 <thead className="sticky top-0 z-20 h-[41px] border-b border-line bg-primaryBottom text-second">
                                     <tr>
                                         <th className="w-[14%] pl-4 pr-1 font-normal">
@@ -1349,7 +1349,7 @@ function AuthenticatedPanels({
                             onSelectMarket={onSelectMarket}
                         />
                         <div className={cn(styles.desktopAccountTable, tableContainerClassName)}>
-                            <table className="w-full min-w-[920px] table-fixed text-left text-[13px]">
+                            <table className="w-full min-w-[920px] table-fixed text-left text-small">
                                 <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
                                     <tr>
                                         <th className="w-[10%] px-4 font-normal">
@@ -1635,7 +1635,7 @@ function AuthenticatedPanels({
                                     'no-scrollbar min-w-[860px] overflow-y-auto overflow-x-hidden',
                                 )}
                             >
-                                <table className="w-full table-fixed text-left text-[13px]">
+                                <table className="w-full table-fixed text-left text-small">
                                     <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
                                         <tr>
                                             <th className="w-[19%] px-4 font-normal">
@@ -1788,7 +1788,7 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
         <section className={cn(styles.accountPanel, 'h-[209px] overflow-hidden bg-primaryBottom text-main')}>
             <AccountTabs tab={tab} counts={{ positions: 0, orders: 0, history: 0 }} onChange={onTabChange} />
             <div className={cn(styles.accountTable, 'overflow-auto')}>
-                <table className={cn(styles.unauthenticatedAccountTable, 'w-full table-fixed text-left text-[13px]')}>
+                <table className={cn(styles.unauthenticatedAccountTable, 'w-full table-fixed text-left text-small')}>
                     <thead className="h-[41px] border-b border-line text-second">
                         <tr>
                             <th className="px-4 font-normal">

@@ -79,19 +79,19 @@ export function RecipientItem({
                 ) : null}
             </div>
             {addressPrimary ? (
-                <div className="flex w-full flex-1 flex-col items-center justify-center gap-0.5 text-[13px]">
-                    <div className="w-full truncate pr-3 font-mono text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                <div className="flex w-full flex-1 flex-col items-center justify-center gap-0.5 text-small">
+                    <div className="w-full truncate pr-3 font-mono text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                         {formatAddress(address, 6)}
                     </div>
-                    <div className="w-full truncate pr-3 text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+                    <div className="w-full truncate pr-3 text-small font-medium leading-4 text-ui-v2-text-tertiary">
                         {ens || username || (handle ? `@${handle}` : null)}
                     </div>
                 </div>
             ) : forceAddress || (!username && !ens) ? (
-                <div className="flex w-full flex-1 flex-col items-center justify-center gap-0.5 text-[13px]">
+                <div className="flex w-full flex-1 flex-col items-center justify-center gap-0.5 text-small">
                     {forceAddress && ens ? (
                         <>
-                            <div className="w-full truncate pr-3 text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                            <div className="w-full truncate pr-3 text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                                 {ens}
                             </div>
                             <div className="w-full truncate pr-3 font-mono text-xs font-medium leading-4 text-ui-v2-text-tertiary">
@@ -101,7 +101,7 @@ export function RecipientItem({
                     ) : (
                         <div
                             className={cn(
-                                'w-full break-all pr-3 text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary',
+                                'w-full break-all pr-3 text-medium font-semibold leading-[22px] text-ui-v2-text-primary',
                                 tags?.length ? 'truncate' : 'line-clamp-2 whitespace-pre-wrap',
                             )}
                         >
@@ -111,12 +111,12 @@ export function RecipientItem({
                 </div>
             ) : (
                 <div className="flex flex-1 flex-col items-start gap-0.5">
-                    <div className="h-[22px] truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                    <div className="h-[22px] truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                         {username || ens}
                     </div>
                     <div className="h-4 leading-4 text-ui-v2-text-tertiary">
                         {handle ? (
-                            <span className="text-[13px] font-medium">@{handle}</span>
+                            <span className="text-small font-medium">@{handle}</span>
                         ) : (
                             <span className="font-mono text-xs font-medium">{formatAddress(address, 4)}</span>
                         )}
@@ -129,7 +129,7 @@ export function RecipientItem({
                         {tags.map((tag, index) => (
                             <div
                                 key={index}
-                                className="flex h-6 items-center whitespace-nowrap rounded bg-walletBg px-2 text-[13px] font-medium leading-6 text-highlight"
+                                className="flex h-6 items-center whitespace-nowrap rounded bg-walletBg px-2 text-small font-medium leading-6 text-highlight"
                             >
                                 {tag}
                             </div>

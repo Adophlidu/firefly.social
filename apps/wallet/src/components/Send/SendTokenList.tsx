@@ -44,7 +44,7 @@ export const SendTokenList = memo(function SendTokenList({
                     type="search"
                     value={keyword}
                     placeholder={t`Search token or contract`}
-                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
+                    className="h-full min-w-0 flex-1 border-0 bg-transparent text-medium font-medium text-ui-v2-text-primary outline-none placeholder:text-ui-v2-text-disabled focus:ring-0"
                     onChange={(event) => setKeyword(event.target.value)}
                 />
             </div>
@@ -69,7 +69,7 @@ export const SendTokenList = memo(function SendTokenList({
                             />
                             <span className="min-w-0 flex-1">
                                 <span className="flex items-center gap-1">
-                                    <span className="truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                                    <span className="truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
                                         {token.symbol}
                                     </span>
                                     {token.variants.length > 1 ? (
@@ -78,16 +78,16 @@ export const SendTokenList = memo(function SendTokenList({
                                         </span>
                                     ) : null}
                                 </span>
-                                <span className="block truncate text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+                                <span className="block truncate text-small font-medium leading-4 text-ui-v2-text-tertiary">
                                     {token.name}
                                 </span>
                             </span>
                             {showBalances ? (
                                 <span className="flex shrink-0 flex-col items-end">
-                                    <span className="font-mono text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                                    <span className="font-mono text-medium font-medium leading-[22px] text-ui-v2-text-primary">
                                         {formatTokenItemAmount(token.amount)}
                                     </span>
-                                    <span className="font-mono text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+                                    <span className="font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">
                                         ${renderShrankPrice(formatPrice(String(token.usdValue)) ?? '-')}
                                     </span>
                                 </span>

@@ -43,7 +43,7 @@ function TweetSpaceContent({ spaceId }: Props) {
     if (error) {
         return (
             <SpaceCardShell>
-                <p className="text-[13px] font-semibold leading-6">
+                <p className="text-small font-semibold leading-6">
                     <Trans>Something went wrong</Trans>
                 </p>
                 <ClickableArea
@@ -62,7 +62,7 @@ function TweetSpaceContent({ spaceId }: Props) {
         return (
             <SpaceCardShell>
                 <EmptyStatusIcon className="h-[64px] w-[80px]" />
-                <p className="text-[13px] font-semibold leading-6">
+                <p className="text-small font-semibold leading-6">
                     <Trans>This space does not exist.</Trans>
                 </p>
             </SpaceCardShell>
@@ -143,7 +143,7 @@ export const TweetSpace = memo<Props>(function TweetSpace({ spaceId }) {
             source={Source.Twitter}
             fallback={
                 <SpaceCardShell>
-                    <p className="text-[13px] font-semibold leading-6">
+                    <p className="text-small font-semibold leading-6">
                         <Trans>Log in with your X account to view</Trans>
                     </p>
                     <ClickableArea

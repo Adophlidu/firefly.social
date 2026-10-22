@@ -320,7 +320,7 @@ function SideOddsLabel({
         >
             <div className="flex flex-col items-start gap-[3.3px]">
                 <span
-                    className="line-clamp-2 max-w-[7.5rem] break-words text-[13px] font-medium leading-[14px]"
+                    className="line-clamp-2 max-w-[7.5rem] break-words text-small font-medium leading-[14px]"
                     style={textStyle}
                 >
                     {name}
@@ -338,7 +338,7 @@ function HoverTimeLabel({ dataPoint, left }: { dataPoint: DataPoint; left: numbe
 
     return (
         <motion.div
-            className="pointer-events-none absolute z-10 whitespace-nowrap text-[13px] font-medium leading-[18px]"
+            className="pointer-events-none absolute z-10 whitespace-nowrap text-small font-medium leading-[18px]"
             initial={{ opacity: 0 }}
             animate={{
                 opacity: 1,

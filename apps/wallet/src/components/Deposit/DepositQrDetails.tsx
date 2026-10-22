@@ -22,7 +22,7 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
     const [copied, handleCopy] = useCopyText(address ?? '');
     return (
         <div className="flex w-full flex-col gap-2 border-b border-ui-v2-border-subtle py-2">
-            <p className="text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+            <p className="text-small font-medium leading-4 text-ui-v2-text-tertiary">
                 <Trans>Deposit address</Trans>
             </p>
             <div className="flex w-full items-start gap-2">
@@ -73,7 +73,7 @@ export const DepositAccountRow = memo(function DepositAccountRow({ account }: { 
             <span className="text-base font-semibold leading-6 text-ui-v2-text-secondary">
                 <Trans>Deposit Account</Trans>
             </span>
-            <span className="min-w-0 truncate font-mono text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
+            <span className="min-w-0 truncate font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">
                 {portfolioAccountLabel(account)}
             </span>
         </div>
@@ -86,7 +86,7 @@ export const DepositMinRow = memo(function DepositMinRow({ usd }: { usd: number 
             <span className="text-base font-semibold leading-6 text-ui-v2-text-secondary">
                 <Trans>Min</Trans>
             </span>
-            <span className="font-mono text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">${usd}</span>
+            <span className="font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">${usd}</span>
         </div>
     );
 });
@@ -95,7 +95,7 @@ export const DepositWarningBanner = memo(function DepositWarningBanner() {
     return (
         <div className="mt-2 flex w-full items-start gap-2 rounded-xl bg-[#f28f251f] p-2 text-[#f28f25]">
             <AlertCircleIcon width={16} height={16} className="mt-0.5 shrink-0" aria-hidden />
-            <p className="min-w-0 text-[13px] leading-4">
+            <p className="min-w-0 text-small leading-4">
                 <Trans>
                     Please avoid direct deposit from <span className="font-semibold">exchanges</span>. For a safer
                     deposit, transfer from your personal wallet instead.

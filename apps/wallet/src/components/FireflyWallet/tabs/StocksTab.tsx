@@ -39,7 +39,7 @@ const StockRow = memo(function StockRow({ token }: { token: SwapToken }) {
             />
             <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-base font-semibold leading-6 text-main">{token.name}</span>
-                <span className="truncate text-[13px] leading-4 text-second">
+                <span className="truncate text-small leading-4 text-second">
                     {formatStockTokenBalance(token.balance)} {token.symbol}
                 </span>
             </span>

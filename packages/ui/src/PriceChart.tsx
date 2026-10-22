@@ -24,10 +24,7 @@ function TradeTooltip({ x: _x, y: _y, trade, className, ...rest }: TradeTooltipP
     const value = removeTrailingZeros(trade.uiAmount || trade.amount);
     return (
         <div
-            className={cn(
-                'h-[18px] rounded-[12px] px-2 font-mono text-sm font-bold leading-[18px] text-white',
-                className,
-            )}
+            className={cn('h-[18px] rounded-xl px-2 font-mono text-sm font-bold leading-[18px] text-white', className)}
             {...rest}
         >
             {`${trade.type === 'buy' ? '+' : '-'}${value}`}

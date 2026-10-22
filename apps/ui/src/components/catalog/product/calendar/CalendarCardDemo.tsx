@@ -39,7 +39,7 @@ export const CalendarCardDemo = memo(function CalendarCardDemo() {
                     <div className="no-scrollbar h-[451px] w-full overflow-y-scroll py-1.5">
                         {tabId === 'news' ? (
                             <>
-                                <p className="z-1 sticky top-0 bg-primaryBottom px-2.5 pb-1 pt-3 text-[13px] font-bold leading-[18px] text-second">
+                                <p className="z-1 sticky top-0 bg-primaryBottom px-2.5 pb-1 pt-3 text-small font-bold leading-[18px] text-second">
                                     {date.toLocaleDateString()}
                                 </p>
                                 {MOCK_NEWS.map((event) => (

@@ -57,7 +57,7 @@ export function EditCrossAtModal({ ref }: Props) {
     return (
         <Modal onClose={() => dispatch?.close()} open={open}>
             <div className="relative z-10 mx-auto w-[300px] min-w-[300px] max-w-[95vw] rounded-2xl bg-primaryBottom shadow-popover transition-all">
-                <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-[12px] px-4 pt-4">
+                <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-xl px-4 pt-4">
                     <CloseButton
                         onClick={() => {
                             dispatch?.close();

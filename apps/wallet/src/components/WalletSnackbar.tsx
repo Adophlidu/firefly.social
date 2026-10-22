@@ -80,7 +80,7 @@ export const WalletSnackbar = memo(function WalletSnackbar({
     onDismiss,
 }: WalletSnackbarProps) {
     return (
-        <div className="flex w-full items-center gap-1.5 rounded-xl border border-transparent bg-primaryBottom p-4 text-[13px] text-main shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+        <div className="flex w-full items-center gap-1.5 rounded-xl border border-transparent bg-primaryBottom p-4 text-small text-main shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
             {/* The old icon slot: a 16px box with -3px / 4px side margins that the 20px icon overflows */}
             <span className="ml-[-3px] mr-1 flex size-4 shrink-0 items-center justify-start">
                 <VariantIcon variant={variant} />

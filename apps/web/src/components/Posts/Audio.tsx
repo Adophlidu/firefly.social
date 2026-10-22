@@ -38,7 +38,7 @@ export const Audio = memo<AudioProps>(function Audio({ poster, src, title, artis
                         <span className="text-primaryBottom opacity-50">
                             <MusicIcon width={24} height={24} />
                         </span>
-                        <span className="break-keep text-[11px] font-medium leading-[16px] text-secondary">
+                        <span className="break-keep text-caption font-medium leading-[16px] text-secondary">
                             <Trans>Audio Cover</Trans>
                         </span>
                     </div>

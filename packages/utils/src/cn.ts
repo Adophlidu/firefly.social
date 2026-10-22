@@ -60,7 +60,7 @@ const BOX_SHADOW = [
  * only the named layers have to be added — without them `z-navbar z-modal`
  * leaves two `z-index` declarations behind.
  */
-const Z_INDEX = ['navbar', 'banner', 'menu', 'modal'];
+const Z_INDEX = ['navbar', 'banner', 'menu', 'modal', 'dropdown', 'toast', 'overlay'];
 
 /**
  * `theme.extend.backgroundImage` plus Tailwind v3's `bg-gradient-to-*`, which v4
@@ -139,10 +139,11 @@ for (const id of OPACITY_HELPER_IDS) opacityHelperClassGroups[id] = [{ [id]: [is
  * the repo runs Tailwind CSS 3.4, so two independent classes of
  * misclassification have to be repaired:
  *
- * 1. the repo's own `theme.extend` values (fontSize `medium`, fontWeight
- *    `inherit`, fontFamily, zIndex names, backgroundImage, boxShadow names,
- *    animation) and its plugin utilities (`tailwindcss-safe-area`,
- *    `tailwindcss-animate`), which the defaults simply do not know;
+ * 1. the repo's own `theme.extend` values (fontSize `micro` / `caption` /
+ *    `small` / `medium`, fontWeight `inherit`, fontFamily, zIndex names,
+ *    backgroundImage, boxShadow names, animation) and its plugin utilities
+ *    (`tailwindcss-safe-area`, `tailwindcss-animate`), which the defaults
+ *    simply do not know;
  * 2. Tailwind v3 utilities that v4 removed or renamed — `*-opacity-*`,
  *    `bg-gradient-to-*`, a bare `outline`, `flex-grow` / `flex-shrink`,
  *    `overflow-ellipsis`, `max-w-screen-*`, `decoration-slice|clone`,
@@ -164,9 +165,9 @@ const mergeClasses: CnFunction = createCn({
     },
     extend: {
         theme: {
-            // theme.extend.fontSize.medium — otherwise `text-medium` is read as a
-            // text *colour* and `text-main` silently deletes the font size.
-            text: ['medium'],
+            // theme.extend.fontSize — otherwise `text-medium` is read as a text
+            // *colour* and `text-main` silently deletes the font size.
+            text: ['micro', 'caption', 'small', 'medium'],
             // theme.extend.fontWeight.inherit — otherwise `font-inherit` is read
             // as a font *family* and collides with `font-inter`.
             'font-weight': ['inherit'],

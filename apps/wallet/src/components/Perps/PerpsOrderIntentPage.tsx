@@ -580,7 +580,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                                 {maxLeverage}x
                             </span>
                         </div>
-                        <p className="text-[13px] font-medium leading-[17px] text-second">
+                        <p className="text-small font-medium leading-[17px] text-second">
                             {coinInfo ? formatPerpsPrice(markPrice, coinInfo.szDecimals) : '--'}{' '}
                             <span
                                 className={cn(new BigNumber(priceChange ?? '').gte(0) ? 'text-success' : 'text-danger')}
@@ -1143,7 +1143,7 @@ function MarginOption({
             <span className="flex items-center gap-1.5 text-base font-medium">
                 <span
                     className={cn(
-                        'flex size-5 items-center justify-center rounded-[4px] border',
+                        'flex size-5 items-center justify-center rounded border',
                         selected ? 'border-main bg-main text-primaryBottom' : 'border-main',
                     )}
                 >
@@ -1151,7 +1151,7 @@ function MarginOption({
                 </span>
                 {title}
             </span>
-            <span className="mt-2 block text-[13px] font-medium leading-[17px] text-second">{description}</span>
+            <span className="mt-2 block text-small font-medium leading-[17px] text-second">{description}</span>
         </button>
     );
 }
@@ -1197,7 +1197,7 @@ function LeverageContent({
                 </LeverageStepButton>
             </div>
             <LeverageSlider value={value} min={1} max={max} onChange={(next) => setValue(clamp(next))} />
-            <ul className="list-disc pl-[19.5px] text-[13px] font-medium leading-[17px] text-second">
+            <ul className="list-disc pl-[19.5px] text-small font-medium leading-[17px] text-second">
                 <li>
                     <Trans>
                         Control the leverage used for {coin} positions. The maximum leverage is {max}x.

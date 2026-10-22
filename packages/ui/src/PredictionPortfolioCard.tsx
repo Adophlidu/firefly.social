@@ -70,7 +70,7 @@ export const PredictionPortfolioCard = memo<PredictionPortfolioCardProps>(functi
                     <div className="w-full shrink-0 truncate text-sm font-semibold">
                         {platformName || <PredictionPlatformName platform={platform} />}
                     </div>
-                    <div className="text-second flex items-center text-[13px] font-medium">
+                    <div className="text-second text-small flex items-center font-medium">
                         {proxyLabel}
                         <CopyTextButton
                             className="text-second ml-2"

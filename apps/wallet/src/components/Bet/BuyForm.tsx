@@ -377,7 +377,7 @@ export function BuyMarketForm({
                         <div className="text-lg font-bold text-main">
                             <Trans>To win</Trans>
                         </div>
-                        <div className="flex h-5 items-center gap-1 text-[13px] leading-5 text-second">
+                        <div className="flex h-5 items-center gap-1 text-small leading-5 text-second">
                             <span>
                                 <Trans>Avg. Price</Trans>
                             </span>
@@ -393,7 +393,7 @@ export function BuyMarketForm({
                     </div>
                 </div>
                 {takerFeeUsd.gt(0) ? (
-                    <div className="flex justify-between px-2 text-[13px] text-second">
+                    <div className="flex justify-between px-2 text-small text-second">
                         <span>
                             <Trans>Est. fee</Trans>
                         </span>
@@ -696,7 +696,7 @@ export function BuyLimitForm({
                             <Trans>Limit Price</Trans>
                         </div>
                         <Skeleton className="h-[18px] w-full max-w-[100px]" isLoading={isLoadingAvailableAmount}>
-                            <div className="h-[18px] text-[13px] font-normal leading-[18px] text-second">
+                            <div className="h-[18px] text-small font-normal leading-[18px] text-second">
                                 {availableAmount ? (
                                     <Trans>Available {formatTokenUSD(availableAmount, { minDisplay: 0.01 })}</Trans>
                                 ) : null}

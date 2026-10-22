@@ -2,11 +2,12 @@
     "name": "@dimensiondev/design",
     "version": "0.0.1",
     "private": true,
-    "description": "Shared Firefly design tokens — CSS custom properties (styles/tokens.css) and the matching Tailwind color scale (tailwind/colors.cjs), consumed by every app under apps/. Internal only, never published.",
+    "description": "Shared Firefly design tokens — CSS custom properties (styles/tokens.css), the Tailwind color scale (tailwind/colors.cjs), and shared font-size / z-index steps (tailwind/theme.cjs), consumed by every app under apps/. Internal only, never published.",
     "type": "module",
     "exports": {
         "./styles/tokens.css": "./styles/tokens.css",
-        "./tailwind/colors.cjs": "./tailwind/colors.cjs"
+        "./tailwind/colors.cjs": "./tailwind/colors.cjs",
+        "./tailwind/theme.cjs": "./tailwind/theme.cjs"
     },
     "files": [
         "styles",

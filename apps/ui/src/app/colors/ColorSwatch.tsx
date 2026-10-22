@@ -14,7 +14,7 @@ export function ColorSwatch({ name, className, cssVar, usage, count }: ColorSwat
             <div className="p-3">
                 <div className="flex items-center justify-between">
                     <p className="font-medium">{name}</p>
-                    <span className="font-mono text-[10px] text-third">×{count}</span>
+                    <span className="font-mono text-micro text-third">×{count}</span>
                 </div>
                 <p className="mt-0.5 font-mono text-xs text-second">{cssVar}</p>
                 <p className="mt-1 text-xs text-second">{usage}</p>

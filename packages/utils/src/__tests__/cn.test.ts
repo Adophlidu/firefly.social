@@ -260,10 +260,16 @@ describe('cn', () => {
     // Each case fails with the stock tailwind-merge config.
     describe('tailwind conflict resolution', () => {
         describe('repo theme extensions (audit table 1.1)', () => {
-            test('theme.extend.fontSize.medium is a font size, not a color', () => {
+            test('theme.extend.fontSize names are font sizes, not colors', () => {
                 expect(cn('text-medium', 'text-main')).toBe('text-medium text-main');
                 expect(cn('text-medium', 'text-lg')).toBe('text-lg');
                 expect(cn('text-[15px]', 'text-medium')).toBe('text-medium');
+                expect(cn('text-small', 'text-main')).toBe('text-small text-main');
+                expect(cn('text-small', 'text-medium')).toBe('text-medium');
+                expect(cn('text-[13px]', 'text-small')).toBe('text-small');
+                expect(cn('text-micro', 'text-caption')).toBe('text-caption');
+                expect(cn('text-[10px]', 'text-micro')).toBe('text-micro');
+                expect(cn('text-[11px]', 'text-caption')).toBe('text-caption');
             });
 
             test('theme.extend.fontWeight.inherit is a font weight, not a family', () => {
@@ -280,6 +286,9 @@ describe('cn', () => {
                 expect(cn('z-1', 'z-navbar')).toBe('z-navbar');
                 expect(cn('z-modal', 'z-10')).toBe('z-10');
                 expect(cn('z-menu', 'z-banner')).toBe('z-banner');
+                expect(cn('z-dropdown', 'z-toast')).toBe('z-toast');
+                expect(cn('z-toast', 'z-overlay')).toBe('z-overlay');
+                expect(cn('z-overlay', 'z-50')).toBe('z-50');
             });
 
             test('theme.extend.backgroundImage gradients are images, not colors', () => {

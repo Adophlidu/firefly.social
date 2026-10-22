@@ -96,14 +96,14 @@ export const PositionBadge = memo(function PositionBadge({
         <span className="mb-1 mr-auto inline-flex max-w-full items-center gap-1">
             {marketTitle && !collapseToMarket ? (
                 <span
-                    className="inline-flex h-6 min-w-0 items-center truncate rounded-[8px] px-2 text-sm font-semibold"
+                    className="inline-flex h-6 min-w-0 items-center truncate rounded-lg px-2 text-sm font-semibold"
                     style={{ color: '#181818', backgroundColor: '#f5f5f9' }}
                 >
                     {marketTitle}
                 </span>
             ) : null}
             <span
-                className="inline-flex h-6 shrink-0 items-center rounded-[8px] px-2 text-sm font-medium"
+                className="inline-flex h-6 shrink-0 items-center rounded-lg px-2 text-sm font-medium"
                 style={{ color, backgroundColor }}
             >
                 {displayOutcome} - {formatUsdNoDecimals(position.shares * position.price)}

@@ -38,7 +38,7 @@ export function ConfirmSyncSessionModal({ ref }: Props) {
                 }
                 onClick={stopPropagation}
             >
-                <div className="inline-flex h-auto w-full items-center justify-center gap-4 rounded-t-[12px] p-4">
+                <div className="inline-flex h-auto w-full items-center justify-center gap-4 rounded-t-xl p-4">
                     <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
                         <Trans>Accounts Connected</Trans>
                     </div>

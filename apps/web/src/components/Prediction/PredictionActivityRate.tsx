@@ -131,7 +131,7 @@ export function PredictionActivityRate({ activity }: ActivityRateProps) {
                     return (
                         <div
                             key={outcome}
-                            className={cn('text-[13px] text-second', isLast ? 'text-right' : 'text-left')}
+                            className={cn('text-small text-second', isLast ? 'text-right' : 'text-left')}
                         >
                             ${computeVolume(activity, index)}
                         </div>

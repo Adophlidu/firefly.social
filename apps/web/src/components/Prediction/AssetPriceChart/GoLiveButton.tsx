@@ -62,7 +62,7 @@ export const GoLiveButton = memo<GoLiveButtonProps>(function GoLiveButton({ plat
             onClick={openLiveMarket}
         >
             {loading ? <LoadingIcon size={9} /> : <ActiveTag />}
-            <span className="text-[10px] font-bold text-second">
+            <span className="text-micro font-bold text-second">
                 {isMedium ? <Trans>Go to live market</Trans> : <Trans>Live</Trans>}
             </span>
         </ClickableButton>

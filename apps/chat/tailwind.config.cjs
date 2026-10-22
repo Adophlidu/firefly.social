@@ -1,4 +1,5 @@
 const sharedColors = require('@dimensiondev/design/tailwind/colors.cjs');
+const sharedTheme = require('@dimensiondev/design/tailwind/theme.cjs');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -20,9 +21,10 @@ module.exports = {
                 inter: ['var(--font-inter)', 'sans-serif'],
             },
             fontSize: {
-                medium: '0.9375rem',
+                ...sharedTheme.fontSize,
             },
             zIndex: {
+                ...sharedTheme.zIndex,
                 modal: '40',
             },
         },

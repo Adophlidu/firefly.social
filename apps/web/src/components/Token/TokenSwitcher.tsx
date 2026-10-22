@@ -108,7 +108,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                             />
                             <div className="flex flex-col">
                                 <div className="text-base font-bold leading-4 text-main">{tokenInfo.name}</div>
-                                <div className="text-[13px] font-bold uppercase leading-4 text-secondary">
+                                <div className="text-small font-bold uppercase leading-4 text-secondary">
                                     {tokenInfo.symbol}
                                 </div>
                             </div>
@@ -117,7 +117,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                                     ${renderShrankPrice(formatPrice(market_data?.token_price_usd) ?? '-')}
                                 </div>
                                 {isNumber(market_data?.price_change_percentage_24h) ? (
-                                    <div className="flex items-center text-[13px] font-bold uppercase leading-4 text-secondary">
+                                    <div className="flex items-center text-small font-bold uppercase leading-4 text-secondary">
                                         <CaretUpIcon
                                             width={16}
                                             height={16}
@@ -128,7 +128,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                                         </span>
                                     </div>
                                 ) : (
-                                    <div className="flex items-center text-[13px] font-bold uppercase leading-4 text-secondary">
+                                    <div className="flex items-center text-small font-bold uppercase leading-4 text-secondary">
                                         <span>-</span>
                                     </div>
                                 )}

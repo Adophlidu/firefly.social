@@ -42,7 +42,7 @@ export function WalletItem({ address, isDeleting, onDisconnect }: WalletItemProp
                 ) : null}
                 <div className="flex items-center gap-1">
                     <span
-                        className={`text-[15px] leading-[18.15px] ${ensName ? 'text-second' : 'font-bold text-main'}`}
+                        className={`text-medium leading-[18.15px] ${ensName ? 'text-second' : 'font-bold text-main'}`}
                     >
                         {formatAddress(address, 8)}
                     </span>

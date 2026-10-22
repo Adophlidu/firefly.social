@@ -68,7 +68,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
             <span className="text-danger text-base font-black leading-tight">
                 <SlideDigits value={value} />
             </span>
-            <span className="text-second text-[10px] font-bold uppercase tracking-wider">{label}</span>
+            <span className="text-second text-micro font-bold uppercase tracking-wider">{label}</span>
         </div>
     );
 }

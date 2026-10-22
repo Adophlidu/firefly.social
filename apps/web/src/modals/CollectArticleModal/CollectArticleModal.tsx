@@ -31,7 +31,7 @@ export function CollectArticleModal({ ref }: Props) {
                 className="relative w-[432px] max-w-[90vw] rounded-xl bg-lightBottom shadow-popover transition-all dark:bg-darkBottom dark:text-gray-950"
                 onClick={stopEvent}
             >
-                <div className="inline-flex w-full items-center justify-center gap-2 rounded-t-[12px] p-6">
+                <div className="inline-flex w-full items-center justify-center gap-2 rounded-t-xl p-6">
                     <CloseButton
                         onClick={() => {
                             dispatch?.close();

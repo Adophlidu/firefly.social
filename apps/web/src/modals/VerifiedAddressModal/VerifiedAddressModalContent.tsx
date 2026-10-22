@@ -256,7 +256,7 @@ export const VerifiedAddressModalContent = forwardRef<HTMLDivElement, VerifiedAd
                         <ClickableButton
                             type="button"
                             loading={handleVerifyAddress.isPending}
-                            className="flex h-11 min-h-11 w-[200px] items-center justify-center gap-2 rounded-lg border border-main bg-transparent px-[18px] py-[11px] text-[15px] font-bold leading-[20px] text-main transition-colors hover:bg-main hover:text-lightBottom"
+                            className="flex h-11 min-h-11 w-[200px] items-center justify-center gap-2 rounded-lg border border-main bg-transparent px-[18px] py-[11px] text-medium font-bold leading-[20px] text-main transition-colors hover:bg-main hover:text-lightBottom"
                             onClick={() => handleVerifyAddress.mutate()}
                         >
                             <Trans>Verify Address</Trans>

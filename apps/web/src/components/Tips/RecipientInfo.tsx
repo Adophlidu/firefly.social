@@ -26,7 +26,7 @@ export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ r
                     {recipient.ens || formatAddress(recipient.address, 6)}
                 </span>
                 {isPrimary ? (
-                    <span className="shrink-0 rounded bg-highlight/10 px-1.5 text-[10px] font-semibold leading-4 text-highlight">
+                    <span className="shrink-0 rounded bg-highlight/10 px-1.5 text-micro font-semibold leading-4 text-highlight">
                         <Trans>Primary</Trans>
                     </span>
                 ) : null}
@@ -46,7 +46,7 @@ export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ r
                 ) : null}
             </div>
             {recipient.ens ? (
-                <p className="mt-0.5 truncate text-[13px] leading-[18px] text-second">
+                <p className="mt-0.5 truncate text-small leading-[18px] text-second">
                     {formatAddress(recipient.address, 4)}
                 </p>
             ) : null}

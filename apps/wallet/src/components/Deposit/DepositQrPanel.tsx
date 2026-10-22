@@ -80,7 +80,7 @@ function TokenLogo({ icon, symbol }: { icon?: string; symbol: string }) {
             {icon ? (
                 <Image unoptimized src={icon} alt={symbol} className="size-full object-cover" />
             ) : (
-                <span className="text-[10px] font-bold text-ui-v2-text-primary">{symbol.slice(0, 3)}</span>
+                <span className="text-micro font-bold text-ui-v2-text-primary">{symbol.slice(0, 3)}</span>
             )}
         </span>
     );

@@ -32,7 +32,7 @@ export function DownloadMobileAppContent() {
                     }}
                 >
                     <AppleIcon className="text-white dark:text-black" width={19} height={19} />
-                    <span className="text-[11px] font-semibold text-white dark:text-black">
+                    <span className="text-caption font-semibold text-white dark:text-black">
                         <Trans>App Store</Trans>
                     </span>
                 </SquareButton>
@@ -43,7 +43,7 @@ export function DownloadMobileAppContent() {
                     }}
                 >
                     <GoogleStoreIcon width={19} height={19} />
-                    <span className="text-[11px] font-semibold text-white dark:text-black">
+                    <span className="text-caption font-semibold text-white dark:text-black">
                         <Trans>Google Play</Trans>
                     </span>
                 </SquareButton>

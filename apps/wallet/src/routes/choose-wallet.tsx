@@ -107,7 +107,7 @@ const WalletOptionRow = memo(function WalletOptionRow({
                     <img src={walletLogoUrl(wallet.logoId)} alt="" className="size-10" />
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="truncate text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
+                    <span className="truncate text-medium font-medium leading-[22px] text-ui-v2-text-primary">
                         {wallet.name}
                     </span>
                     <span className="text-xs font-medium leading-4 text-ui-v2-text-tertiary">
@@ -118,7 +118,7 @@ const WalletOptionRow = memo(function WalletOptionRow({
             {pending ? (
                 <LoaderIcon className="size-4 shrink-0 animate-spin text-ui-v2-text-tertiary" />
             ) : installed ? (
-                <span className="bg-ui-v2-text-success/16 shrink-0 rounded-full px-2 py-1 text-[13px] font-medium leading-4 text-ui-v2-text-success">
+                <span className="bg-ui-v2-text-success/16 shrink-0 rounded-full px-2 py-1 text-small font-medium leading-4 text-ui-v2-text-success">
                     <Trans>Installed</Trans>
                 </span>
             ) : null}

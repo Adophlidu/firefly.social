@@ -101,7 +101,7 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
                     <span className="inline-block truncate leading-6 text-lightMain">{token.name}</span>
                     {showSymbol && showSymbolInTitle ? <span className="whitespace-nowrap">{token.symbol}</span> : null}
                     {showRank && token.market_cap_rank && token.market_cap_rank <= MAX_TOP_TOKENS ? (
-                        <span className="whitespace-nowrap rounded bg-lightBg px-1 py-0.5 text-[10px]">
+                        <span className="whitespace-nowrap rounded bg-lightBg px-1 py-0.5 text-micro">
                             <Trans>Rank #{token.market_cap_rank}</Trans>
                         </span>
                     ) : null}

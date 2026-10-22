@@ -389,7 +389,7 @@ export const MessageThread = memo(function MessageThread({
                                             {conversation.name}
                                         </h3>
                                         {conversation.handle ? (
-                                            <p className="text-[15px] leading-[22px] text-second">
+                                            <p className="text-medium leading-[22px] text-second">
                                                 {formatDmHandle(conversation.handle)}
                                             </p>
                                         ) : null}

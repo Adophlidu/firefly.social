@@ -78,7 +78,7 @@ export const TokenIcon = memo(function TokenIcon({
                     className={cn(
                         'absolute -bottom-px overflow-hidden bg-white p-px empty:hidden',
                         badgeClassName,
-                        roundedSquareBadge ? 'box-border rounded-[4px] border border-line' : 'rounded-full',
+                        roundedSquareBadge ? 'box-border rounded border border-line' : 'rounded-full',
                     )}
                     style={{
                         right: -badgeSize / 2,

@@ -8,7 +8,8 @@ interface Layer {
     usage: string;
 }
 
-// theme.extend.zIndex in apps/web/tailwind.config.cjs, ordered by resolved value.
+// Ordered by resolved value. dropdown / toast / overlay come from
+// @dimensiondev/design; the rest are apps/web's theme.extend.zIndex.
 const LAYERS: readonly Layer[] = [
     { name: 'z-1', value: "'1'", resolved: 1, usage: 'Local stacking — lift a child above a sibling.' },
     { name: 'z-navbar', value: 'var(--z-navbar, 37)', resolved: 37, usage: 'Sticky top navigation bar.' },
@@ -25,6 +26,24 @@ const LAYERS: readonly Layer[] = [
         resolved: 41,
         usage: 'Dropdown / context menus — above modals on purpose.',
     },
+    {
+        name: 'z-dropdown',
+        value: 'var(--z-dropdown, 1000)',
+        resolved: 1000,
+        usage: 'Search suggestion panel. Above sticky headers and z-menu.',
+    },
+    {
+        name: 'z-toast',
+        value: 'var(--z-toast, 999999)',
+        resolved: 999999,
+        usage: 'Snackbars. Above portaled dialogs and drawers (z-50).',
+    },
+    {
+        name: 'z-overlay',
+        value: 'var(--z-overlay, 999999998)',
+        resolved: 999999998,
+        usage: 'Wallet review dialogs that must stay above the toast.',
+    },
 ];
 
 export default function LayeringPage() {
@@ -32,7 +51,7 @@ export default function LayeringPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Layering"
-                description="theme.extend.zIndex in apps/web/tailwind.config.cjs. Five named steps, not a dense scale. navbar / banner / menu each read from a CSS variable (--z-navbar, …) with the number as fallback, so a host page can retune them; z-modal is a hard 40. Note the ordering: menu (41) deliberately sits above modal (40) so a select opened inside a dialog isn't clipped."
+                description="Named z-index steps. navbar, banner, menu and modal stay in each app's Tailwind config (apps/web's menu is 41 so a select inside a dialog paints above z-modal). dropdown (1000), toast (999999) and overlay (999999998) are shared CSS variables in @dimensiondev/design and keep the values of the arbitrary utilities they replaced."
             />
 
             <Section
@@ -48,9 +67,9 @@ export default function LayeringPage() {
                     >
                         <div className="flex items-baseline justify-between gap-3">
                             <p className="font-mono text-sm text-main">{layer.name}</p>
-                            <span className="font-mono text-[10px] text-third">{layer.resolved}</span>
+                            <span className="font-mono text-micro text-third">{layer.resolved}</span>
                         </div>
-                        <p className="mt-0.5 font-mono text-[10px] text-third">{layer.value}</p>
+                        <p className="mt-0.5 font-mono text-micro text-third">{layer.value}</p>
                         <p className="mt-1 text-xs text-second">{layer.usage}</p>
                     </div>
                 ))}

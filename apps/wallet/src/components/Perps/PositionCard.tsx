@@ -292,19 +292,19 @@ export const PositionCard = memo(function PositionCard({
 
                     <div className="mt-3 grid grid-cols-3 gap-3">
                         <PerpsIntentButton
-                            className="h-8 rounded-full bg-ui-v2-surface-elevated text-[13px] font-medium text-ui-v2-text-primary"
+                            className="h-8 rounded-full bg-ui-v2-surface-elevated text-small font-medium text-ui-v2-text-primary"
                             intent={{ kind: 'edit-tpsl', coin, positionId }}
                         >
                             <Trans>TP/SL</Trans>
                         </PerpsIntentButton>
                         <PerpsIntentButton
-                            className="h-8 rounded-full bg-ui-v2-surface-elevated text-[13px] font-medium text-ui-v2-text-primary"
+                            className="h-8 rounded-full bg-ui-v2-surface-elevated text-small font-medium text-ui-v2-text-primary"
                             intent={{ kind: 'limit-close', coin, positionId }}
                         >
                             <Trans>Limit Close</Trans>
                         </PerpsIntentButton>
                         <PerpsIntentButton
-                            className="h-8 rounded-full bg-ui-v2-surface-elevated text-[13px] font-medium text-ui-v2-text-primary"
+                            className="h-8 rounded-full bg-ui-v2-surface-elevated text-small font-medium text-ui-v2-text-primary"
                             intent={{ kind: 'market-close', coin, positionId }}
                         >
                             <Trans>Market Close</Trans>

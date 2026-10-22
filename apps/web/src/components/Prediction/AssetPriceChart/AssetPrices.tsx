@@ -84,7 +84,7 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
                 <div className="flex flex-col gap-1">
                     <span className="text-base font-bold leading-none text-main">{resolveBinanceCrypto(crypto)}</span>
                     {!completed ? (
-                        <div className="flex items-center gap-1 text-[10px] font-semibold leading-none">
+                        <div className="flex items-center gap-1 text-micro font-semibold leading-none">
                             <span className="text-second">
                                 {currentPrice !== null ? formatCryptoPrice(crypto, currentPrice) : 'N/A'}
                             </span>
@@ -104,7 +104,7 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
             ) : (
                 <div className="flex gap-5">
                     <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-bold text-second">
+                        <span className="text-micro font-bold text-second">
                             <Trans>Price to beat</Trans>
                         </span>
                         <span className="text-base font-black text-second">
@@ -118,14 +118,14 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
                                 priceChanged ? (priceDiff > 0 ? 'text-success' : 'text-danger') : '',
                             )}
                         >
-                            <span className={cn('text-[10px] font-bold', completed ? 'text-main' : 'text-warn')}>
+                            <span className={cn('text-micro font-bold', completed ? 'text-main' : 'text-warn')}>
                                 {completed ? <Trans>Final price</Trans> : <Trans>Current price</Trans>}
                             </span>
                             {priceChanged ? (
                                 <PriceDiffIndicator
                                     crypto={crypto}
                                     priceDiff={priceDiff}
-                                    valueClassName="text-[10px] font-bold"
+                                    valueClassName="text-micro font-bold"
                                 />
                             ) : null}
                         </div>

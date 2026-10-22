@@ -104,7 +104,7 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
                                                 <span className="flex items-center gap-1 whitespace-nowrap">
                                                     <span>
                                                         {main}
-                                                        {period ? <span className="text-[10px]"> {period}</span> : null}
+                                                        {period ? <span className="text-micro"> {period}</span> : null}
                                                         {suffix}
                                                     </span>
                                                     <span className="text-second">· {dateText}</span>
@@ -112,7 +112,7 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
                                             ) : (
                                                 <span className="whitespace-nowrap">
                                                     {main}
-                                                    {period ? <span className="text-[10px]"> {period}</span> : null}
+                                                    {period ? <span className="text-micro"> {period}</span> : null}
                                                     {suffix}
                                                 </span>
                                             )}

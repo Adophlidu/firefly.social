@@ -35,7 +35,7 @@ export const TokenHolderRow = memo<TokenHolderRowProps>(function TokenHolderRow(
     return (
         <Link href={profileUrl} className="-mx-2 flex flex-col rounded-xl px-2 py-3 transition-colors hover:bg-bg">
             <div className="flex items-center gap-3">
-                <span className="w-[25px] shrink-0 text-[13px] font-medium leading-[17px] text-lightMain">
+                <span className="w-[25px] shrink-0 text-small font-medium leading-[17px] text-lightMain">
                     #{item.rank}
                 </span>
                 <div className="flex min-w-0 flex-1 items-center gap-2">

@@ -146,7 +146,7 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
             {hasRiskToken && riskTokenSymbol ? (
                 <div className="flex h-7 items-center gap-1 rounded-xl bg-[rgba(238,131,4,0.1)] px-2 py-1">
                     <AlertCircleIcon variant="filled" className="size-4 shrink-0 text-[#FFB100]" />
-                    <span className="text-[13px] font-medium leading-[18px] text-[#FFB100]">
+                    <span className="text-small font-medium leading-[18px] text-[#FFB100]">
                         <Trans>{riskTokenSymbol} is a high-risk token</Trans>
                     </span>
                 </div>

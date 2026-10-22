@@ -42,7 +42,7 @@ export const MessageBubbleShell = memo(function MessageBubbleShell({
                 {children}
                 {shouldShowMetadata ? (
                     <div
-                        className={cn('mt-1 flex items-center gap-2 px-1 text-[10px] text-second', {
+                        className={cn('mt-1 flex items-center gap-2 px-1 text-micro text-second', {
                             'justify-end': item.isSelf,
                         })}
                     >

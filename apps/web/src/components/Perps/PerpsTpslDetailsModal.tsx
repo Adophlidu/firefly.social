@@ -64,7 +64,7 @@ function DetailRow({ label, children }: { label: ReactNode; children: ReactNode 
 function OrderCard({ amount, coin, orderType, price, side, trigger }: OrderCardProps) {
     const isLong = side === 'B';
     return (
-        <div className="flex flex-col gap-2 rounded-lg border-2 border-line p-3 text-[13px]">
+        <div className="flex flex-col gap-2 rounded-lg border-2 border-line p-3 text-small">
             <DetailRow label={<Trans>Order Type</Trans>}>
                 <OrderTypeLabel orderType={orderType} />
             </DetailRow>
@@ -175,7 +175,7 @@ export const PerpsTpslDetailsModal = memo(function PerpsTpslDetailsModal({
                     {children.map((child, index) => (
                         <div key={child.oid ?? `${child.orderType}-${child.triggerPx}`}>
                             {hasPair ? (
-                                <p className="mb-3 text-center text-[13px] text-second">
+                                <p className="mb-3 text-center text-small text-second">
                                     {index === 0 ? (
                                         <Trans>If order B is filled, cancel order C</Trans>
                                     ) : (

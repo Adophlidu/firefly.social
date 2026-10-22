@@ -11,7 +11,7 @@ interface ContactAvatarProps {
 }
 
 const SIZE_CLASS_NAMES = {
-    sm: 'size-9 text-[11px]',
+    sm: 'size-9 text-caption',
     md: 'size-12 text-sm',
     lg: 'size-14 text-base',
     xl: 'size-20 text-lg',

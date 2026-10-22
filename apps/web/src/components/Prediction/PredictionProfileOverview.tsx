@@ -206,7 +206,7 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
                     >
                         {name || <PredictionPlatformName platform={platform} />}
                     </Link>
-                    <div className="ml-auto flex items-center text-[13px] font-medium text-second">
+                    <div className="ml-auto flex items-center text-small font-medium text-second">
                         {formatAddressEthereum(address, 4, 2)}
                         <CopyTextButton
                             className="ml-2 text-second"

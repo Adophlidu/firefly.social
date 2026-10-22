@@ -169,7 +169,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                         </>
                     )}
                 </button>
-                <p className="text-[11px] font-medium leading-[16.5px] text-second">
+                <p className="text-caption font-medium leading-[16.5px] text-second">
                     <Trans>Each invite code can only be redeemed once.</Trans>
                 </p>
             </div>

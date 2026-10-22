@@ -297,7 +297,7 @@ export const TokenMarketData = memo(function TokenMarketData({
                             </div>
                             <div className="flex items-center gap-1">
                                 {tokenRank ? (
-                                    <span className="inline-flex h-[14px] items-center whitespace-nowrap rounded bg-highlight px-1 py-0.5 text-[10px] text-white">
+                                    <span className="inline-flex h-[14px] items-center whitespace-nowrap rounded bg-highlight px-1 py-0.5 text-micro text-white">
                                         <Trans>Rank #{tokenRank}</Trans>
                                     </span>
                                 ) : null}

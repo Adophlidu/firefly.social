@@ -101,7 +101,7 @@ function MobileGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
             ))}
             <AdvanceProbabilityButton
                 team={team}
-                className="h-8 w-14 rounded-lg px-1 text-center text-[13px] font-medium leading-[17px]"
+                className="h-8 w-14 rounded-lg px-1 text-center text-small font-medium leading-[17px]"
             />
         </div>
     );
@@ -121,7 +121,7 @@ function DesktopGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
             ))}
             <AdvanceProbabilityButton
                 team={team}
-                className="h-8 w-[66px] rounded-lg px-2 text-center text-[13px] font-medium leading-[17px]"
+                className="h-8 w-[66px] rounded-lg px-2 text-center text-small font-medium leading-[17px]"
             />
         </div>
     );
@@ -132,7 +132,7 @@ function MobileGroupCard({ group }: { group: FifaGroupScoreGroup }) {
         <section className="overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-3 dark:bg-darkBottom md:hidden">
             <div className="flex w-full flex-col gap-3">
                 <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
-                    <h2 className="text-[13px] font-semibold leading-[17px] text-main">
+                    <h2 className="text-small font-semibold leading-[17px] text-main">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>
                     {MOBILE_STAT_COLUMNS.map(({ key, label }) => (
@@ -157,7 +157,7 @@ function DesktopGroupCard({ group }: { group: FifaGroupScoreGroup }) {
         <section className="hidden overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-4 dark:bg-darkBottom md:block">
             <div className="flex w-full flex-col gap-3">
                 <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
-                    <h2 className="text-[13px] font-semibold leading-[17px] text-main">
+                    <h2 className="text-small font-semibold leading-[17px] text-main">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>
                     {DESKTOP_STAT_COLUMNS.map(({ key, label }) => (

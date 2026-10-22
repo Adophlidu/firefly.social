@@ -32,7 +32,7 @@ const UnreadBadge = memo(function UnreadBadge({ count, collapsed }: UnreadBadgeP
         <span
             aria-label={plural(count, { one: '# unread message', other: '# unread messages' })}
             className={cn(
-                'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-fireflyBrand px-1 text-[11px] font-bold leading-none text-white',
+                'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-fireflyBrand px-1 text-caption font-bold leading-none text-white',
                 {
                     'sidebar-compact-only absolute -right-2 -top-2 ring-2 ring-primaryBottom': collapsed,
                     'ml-2 align-middle': !collapsed,
