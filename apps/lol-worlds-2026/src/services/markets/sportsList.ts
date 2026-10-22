@@ -16,6 +16,8 @@ const LOL_SERIES_ID = '10311';
 
 interface RawTeam {
     name?: string;
+    /** Polymarket's own team code, e.g. "gen" / "ig1" — the bet detail page's label. */
+    abbreviation?: string;
     color?: string;
 }
 
@@ -48,6 +50,8 @@ interface RawGammaEvent {
     active?: boolean;
     /** Set on series child events; only top-level events are matches. */
     parentEventId?: string | null;
+    /** Event-level team metadata; the moneyline's own teams take precedence. */
+    teams?: RawTeam[] | null;
     markets?: RawMarket[] | null;
 }
 
@@ -80,8 +84,15 @@ function teamInitial(name: string): string {
     return (letter || '?').toUpperCase();
 }
 
-function normalizeTeam(name: string, assetId: string | null, price: number | null, color: string | null) {
-    return { name, initial: teamInitial(name), assetId, price, color };
+function normalizeTeam(name: string, assetId: string | null, price: number | null, team: RawTeam | undefined) {
+    return {
+        name,
+        code: team?.abbreviation || undefined,
+        initial: teamInitial(name),
+        assetId,
+        price,
+        color: team?.color ?? null,
+    };
 }
 
 /** Picks the explicit moneyline market — the event filter guarantees one exists. */
@@ -125,7 +136,8 @@ function normalizeMatch(event: RawGammaEvent): LolMatch | null {
 
     const homePrice = parsePrice(prices[0]);
     const awayPrice = parsePrice(prices[1]);
-    const teams = market.teams ?? [];
+    // Same fallback order as the bet detail page (resolveSportData).
+    const teams = market.teams ?? event.teams ?? [];
 
     const startDate = event.startTime ?? event.startDate ?? null;
     const isLive = isInPlay(event.startTime ?? event.startDate, event.endDate);
@@ -136,8 +148,8 @@ function normalizeMatch(event: RawGammaEvent): LolMatch | null {
         bucket: bucketForStart(startDate, isLive),
         startDate,
         volume: event.volume ?? market.volumeClob ?? 0,
-        home: normalizeTeam(outcomes[0], tokenIds[0] ?? null, homePrice, teams[0]?.color ?? null),
-        away: normalizeTeam(outcomes[1], tokenIds[1] ?? null, awayPrice, teams[1]?.color ?? null),
+        home: normalizeTeam(outcomes[0], tokenIds[0] ?? null, homePrice, teams[0]),
+        away: normalizeTeam(outcomes[1], tokenIds[1] ?? null, awayPrice, teams[1]),
         // Gamma carries no in-play period data yet.
         period: null,
         isLive,

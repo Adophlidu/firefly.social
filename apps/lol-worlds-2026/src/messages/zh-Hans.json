@@ -114,7 +114,7 @@
         "markets": {
             "title": "Active MARKETS",
             "viewAll": "查看全部",
-            "volumeShort": "量",
+            "volumeShort": "交易量",
             "betNow": "立即下单",
             "view": "打开查看",
             "betOn": "下注",
@@ -128,7 +128,7 @@
             "colRank": "排名",
             "colParticipant": "参赛者",
             "colPoints": "积分",
-            "colPnl": "盈亏(%)",
+            "colPnl": "盈亏 & ROI",
             "colTrend": "趋势",
             "youTag": "我",
             "eliminatedTag": "淘汰",

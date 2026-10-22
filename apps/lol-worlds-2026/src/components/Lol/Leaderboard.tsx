@@ -13,6 +13,9 @@ import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openPolymarketProfileDetail } from '#/helpers/openPolymarketEvent.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
 import { trendlinePath } from '#/helpers/trendline.js';
+import { useAccountProfile } from '#/hooks/useAccountProfile.js';
+import { useContestProfile } from '#/hooks/useContestProfile.js';
+import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLeaderboardPage } from '#/hooks/useLeaderboard.js';
 import { useLeaderboardProfiles } from '#/hooks/useLeaderboardProfiles.js';
 import { captureClimbClick, captureProfileClick } from '#/providers/telemetry/captureLolEvent.js';
@@ -34,7 +37,7 @@ interface RowTheme {
  * periwinkle, #4+ gray — with lighter tints on the win-rate sub-line. The
  * signed-in row keeps its own cyan-on-blue theme.
  */
-function rowTheme(rank: number, isMe: boolean): RowTheme {
+function rowTheme(rank: number | null, isMe: boolean): RowTheme {
     if (isMe) {
         return {
             rank: '#00dbe9',
@@ -95,7 +98,7 @@ function rowTheme(rank: number, isMe: boolean): RowTheme {
     };
 }
 
-function rankMedal(rank: number): string {
+function rankMedal(rank: number | null): string {
     if (rank === 1) return ' 🥇';
     if (rank === 2) return ' 🥈';
     if (rank === 3) return ' 🥉';
@@ -140,6 +143,9 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
     const t = useTranslations('lol.leaderboard');
 
     const handleOpenProfile = async () => {
+        // Eliminated entries carry no deposit address — nothing to open.
+        if (!entry.depositAddress) return;
+
         await captureProfileClick(entry.depositAddress);
 
         try {
@@ -159,7 +165,7 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
         }
     };
 
-    const theme = rowTheme(entry.rank, !!entry.isMe);
+    const theme = rowTheme(entry.rank ?? 0, !!entry.isMe);
 
     return (
         <div
@@ -170,10 +176,17 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
         >
             {/* Rank */}
             <div className="flex w-[88px] shrink-0 items-center gap-1 px-4 pt-[13.5px] pb-[16.5px] sm:w-[120px]">
-                <span className="font-anton text-[22px] leading-[26px] tracking-[1.1px]" style={{ color: theme.rank }}>
-                    {String(entry.rank).padStart(2, '0')}
-                </span>
-                <span aria-hidden>{rankMedal(entry.rank)}</span>
+                {entry.rank !== null ? (
+                    <>
+                        <span
+                            className="font-anton text-[22px] leading-[26px] tracking-[1.1px]"
+                            style={{ color: theme.rank }}
+                        >
+                            {String(entry.rank).padStart(2, '0')}
+                        </span>
+                        <span aria-hidden>{rankMedal(entry.rank)}</span>
+                    </>
+                ) : null}
                 {entry.isMe ? (
                     <span className="font-space-grotesk rounded-[2px] bg-[#006d74] px-[6px] py-[2px] text-[10px] font-bold tracking-[1.4px] text-[#5df2ff] uppercase">
                         {t('youTag')}
@@ -204,12 +217,14 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
                             {entry.displayName}
                         </span>
                     ) : null}
-                    <span
-                        className="font-space-grotesk truncate text-[10px] leading-[14px] font-bold tracking-[1.4px] uppercase"
-                        style={{ color: theme.address }}
-                    >
-                        {shortenAddress(entry.depositAddress)}
-                    </span>
+                    {entry.depositAddress ? (
+                        <span
+                            className="font-space-grotesk truncate text-[10px] leading-[14px] font-bold tracking-[1.4px] uppercase"
+                            style={{ color: theme.address }}
+                        >
+                            {shortenAddress(entry.depositAddress)}
+                        </span>
+                    ) : null}
                 </span>
             </button>
 
@@ -246,12 +261,12 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
             </div>
 
             {/* Action */}
-            <div className="flex w-[104px] shrink-0 justify-end px-4 py-4 sm:w-[134px]">
+            <div className="flex w-[144px] shrink-0 justify-end px-3 py-4 sm:w-[160px] sm:px-4">
                 <button
                     type="button"
                     onClick={entry.isMe ? handleClimb : handleOpenProfile}
                     className={cn(
-                        'font-space-grotesk rounded-[2px] px-[8px] py-[4px] text-[10px] tracking-[1.4px] uppercase',
+                        'font-space-grotesk shrink-0 rounded-[2px] px-[8px] py-[4px] text-[10px] tracking-[1.4px] whitespace-nowrap uppercase',
                         entry.isMe
                             ? 'bg-[#2547ff] font-bold text-[#d9dcff] transition-transform hover:scale-[1.03] active:scale-[0.97]'
                             : 'bg-[#25293b] font-medium text-[#dee1fa] transition-colors hover:bg-[#303447]',
@@ -268,7 +283,37 @@ export const Leaderboard = memo(function Leaderboard() {
     const t = useTranslations('lol.leaderboard');
     const [page, setPage] = useState(1);
     const { items: pageItems, totalCount, totalPages, isLoading } = useLeaderboardPage(page);
-    const items = useLeaderboardProfiles(pageItems);
+    const enriched = useLeaderboardProfiles(pageItems);
+    const { profile } = useContestProfile();
+    const accountProfile = useAccountProfile();
+    const { polymarketAddress } = useGlobalData();
+
+    // Eliminated entries drop out of the active ranking, so pin the signed-in
+    // one as the last row on every page (design: YOU pill + Keep Climbing).
+    // Gate on the status, not a null rank: an active user is unranked until
+    // `self` resolves and would otherwise appear twice.
+    const selfEntry: LeaderboardEntry | null =
+        profile?.joined && profile.status === 'eliminated' && profile.entryId !== null
+            ? {
+                  entryId: profile.entryId,
+                  rank: null,
+                  depositAddress: profile.depositAddress || polymarketAddress || '',
+                  currentPoints: profile.currentPoints,
+                  winningPercent: profile.winningPercent,
+                  pnl: profile.pnl,
+                  pnlUsd: profile.pnlUsd,
+                  pnlPercent: profile.pnlPercent,
+                  isMe: true,
+                  displayName: accountProfile.data?.nickname ?? null,
+                  avatar: accountProfile.data?.avatar.url || null,
+              }
+            : null;
+    // The list and `/me` refetch independently — a just-eliminated entry can
+    // still sit in the cached list for a moment.
+    const rows =
+        enriched && selfEntry && !enriched.some((item) => item.entryId === selfEntry.entryId)
+            ? [...enriched, selfEntry]
+            : enriched;
 
     return (
         <section className="flex w-full flex-col gap-4">
@@ -302,11 +347,11 @@ export const Leaderboard = memo(function Leaderboard() {
                             <span className="font-space-grotesk w-[156px] py-2 text-center text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
                                 {t('colTrend')}
                             </span>
-                            <span className="w-[134px]" />
+                            <span className="w-[144px] shrink-0 px-3 sm:w-[160px] sm:px-4" />
                         </div>
 
                         {/* Body */}
-                        {isLoading && !items ? (
+                        {isLoading && !rows ? (
                             <div className="flex flex-col">
                                 {Array.from({ length: 5 }, (_, i) => (
                                     <div
@@ -318,10 +363,10 @@ export const Leaderboard = memo(function Leaderboard() {
                                     />
                                 ))}
                             </div>
-                        ) : items?.length ? (
+                        ) : rows?.length ? (
                             <div className="flex flex-col">
-                                {items.map((entry) => (
-                                    <LeaderboardRow key={`${entry.rank}-${entry.depositAddress}`} entry={entry} />
+                                {rows.map((entry) => (
+                                    <LeaderboardRow key={entry.entryId} entry={entry} />
                                 ))}
                             </div>
                         ) : (

@@ -40,10 +40,14 @@ export interface ContestProfile {
     startedAt: string | null;
 }
 
-/** One leaderboard row. Active entries only — the backend drops eliminated ones. */
+/**
+ * One leaderboard row. Server `list` rows are active entries only — the backend
+ * drops eliminated ones; the client appends the signed-in eliminated entry.
+ */
 export interface LeaderboardEntry {
     entryId: number;
-    rank: number;
+    /** null only on the synthesized non-active self row; server `list` rows are always ranked. */
+    rank: number | null;
     /** The participant's Polymarket deposit address — the only identity. */
     depositAddress: string;
     currentPoints: number;

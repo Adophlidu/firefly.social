@@ -37,9 +37,12 @@ function cents(price: number | null): string {
     return `${Math.round(price * 100)}¢`;
 }
 
-/** Compact team code: "Gen.G Esports" → GEN, "T1 Telecom" → T1, "Weibo Gaming" → WEI. */
+/**
+ * Compact team code matching the bet detail page: Polymarket's abbreviation
+ * ("gen" → GEN, "ig1" → IG1) when present; derived from the name otherwise.
+ */
 function teamCode(team: LolTeam): string {
-    if (team.code) return team.code;
+    if (team.code) return team.code.toUpperCase();
     const tokens = team.name.trim().split(/\s+/);
     const first = tokens[0].replace(/[^A-Za-z0-9]/g, '');
     if (first.length <= 3) return first.toUpperCase();

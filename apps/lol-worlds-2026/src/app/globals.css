@@ -41,6 +41,11 @@ body {
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Tailwind v4 preflight leaves buttons on the default cursor; every enabled control should look clickable. */
+button:not(:disabled) {
+    cursor: pointer;
+}
+
 .font-bungee {
     font-family: var(--font-bungee), sans-serif;
 }
