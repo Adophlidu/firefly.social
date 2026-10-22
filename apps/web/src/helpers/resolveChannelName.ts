@@ -10,10 +10,11 @@ function getChannelName(source: SocialSource, name: string, channelPrefix = true
     switch (source) {
         case Source.Lens:
         case Source.Bsky:
-            return `#${name}`;
+            return name.startsWith('#') ? name : `#${name}`;
         case Source.Farcaster:
         case Source.Twitter:
-            return `/${name}`;
+            // Some Farcaster channels already include the slash in their display name, e.g. "/replyguys"
+            return name.startsWith('/') ? name : `/${name}`;
         default:
             safeUnreachable(source);
             return name;
