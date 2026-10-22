@@ -37,7 +37,7 @@ export function FireflyWalletChainSelector<C extends string = string>({
                 position="popper"
                 side="bottom"
                 align="end"
-                className="z-50 w-[130px] origin-top-left !overflow-visible bg-ui-v2-surface-base text-xs outline-none transition data-[state=closed]:scale-95 data-[state=closed]:opacity-0"
+                className="ui-v2 z-50 w-[130px] origin-top-left !overflow-visible bg-ui-v2-surface-base text-xs outline-none transition data-[state=closed]:scale-95 data-[state=closed]:opacity-0"
                 viewPortClassName="py-3"
             >
                 {chains.map(({ value, label, icon }) => (
