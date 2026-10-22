@@ -16,7 +16,7 @@ export async function getRelatedProfiles({ identities }: FireflyWalletConnection
     const farcasterIds = identities.filter((x) => x.source === Source.Farcaster).map((x) => x.id);
     return [
         ...(lensIds.length ? await getProfilesByIds(SourceInURL.Lens, lensIds) : []),
-        ...(farcasterIds ? await getProfilesByIds(SourceInURL.Farcaster, farcasterIds) : []),
+        ...(farcasterIds.length ? await getProfilesByIds(SourceInURL.Farcaster, farcasterIds) : []),
     ];
 }
 

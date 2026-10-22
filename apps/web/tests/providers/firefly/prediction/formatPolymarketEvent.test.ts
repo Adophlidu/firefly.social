@@ -127,6 +127,20 @@ describe('formatPolymarketEvent — sub-market description plumbing (FW-7955)', 
     });
 });
 
+describe('formatPolymarketEvent — isSingleEvent', () => {
+    it('is true for an event with exactly one market', () => {
+        const result = formatPolymarketEvent(buildEvent([buildMarket('only-market', 'Only market.')]));
+        expect(result.isSingleEvent).toBe(true);
+    });
+
+    it('is false for an event with several markets', () => {
+        const result = formatPolymarketEvent(
+            buildEvent([buildMarket('market-a', 'Market A.'), buildMarket('market-b', 'Market B.')]),
+        );
+        expect(result.isSingleEvent).toBe(false);
+    });
+});
+
 describe('formatPolymarketEvent — long-period crypto series (FW-8147)', () => {
     it('gives monthly-series crypto events cryptoData with the daily variant and isLongPeriod', () => {
         const event = {

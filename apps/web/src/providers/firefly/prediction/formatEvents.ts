@@ -395,7 +395,7 @@ export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataFor
         status: detail.active ? 'active' : 'ended',
         platform: PredictionPlatform.Polymarket,
         description: detail.description,
-        isSingleEvent: detail.markets?.length === 0,
+        isSingleEvent: detail.markets?.length === 1,
         tags: detail.tags,
         endTime: new Date(detail.endDate).getTime(),
         volume: detail.volume,
