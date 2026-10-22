@@ -127,13 +127,13 @@ async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
                     </span>
                 </div>
                 <div className="ml-auto flex shrink-0 items-center gap-2">
+                    <MobileSwapButton className="flex !gap-2 whitespace-nowrap !px-4 font-bold" token={token} />
                     <TokenAskChatButton
                         coingeckoId={query.coingecko_id}
                         chainId={query.chain_id}
                         address={query.address}
                         symbol={token.symbol}
                     />
-                    <MobileSwapButton className="flex !gap-2 whitespace-nowrap !px-4 font-bold" token={token} />
                 </div>
             </div>
             <WrapTokenMarketData className="sticky" token={token} />

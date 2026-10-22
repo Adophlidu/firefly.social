@@ -13,6 +13,7 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
@@ -428,9 +429,14 @@ export function FireflyWallet() {
                                     className="relative"
                                     menuOnClick={(e) => e.stopPropagation()}
                                     menuButton={
-                                        <HeadlessMenuButton className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10">
-                                            <MoreIcon width={20} height={20} />
-                                        </HeadlessMenuButton>
+                                        <Tooltip content={<Trans>More</Trans>} placement="top">
+                                            <HeadlessMenuButton
+                                                aria-label={t`More`}
+                                                className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10"
+                                            >
+                                                <MoreIcon width={20} height={20} />
+                                            </HeadlessMenuButton>
+                                        </Tooltip>
                                     }
                                 >
                                     {/* z-50 keeps the panel above the open wallet drawer (also z-50) */}
