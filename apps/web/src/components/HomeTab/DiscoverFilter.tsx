@@ -4,7 +4,9 @@ import { SOCIAL_DISCOVER_SOURCE_LOGIN_REQUIRED, SORTED_SOCIAL_SOURCES } from '@d
 import type { SocialDiscoverSource, SocialSource } from '@dimensiondev/enums';
 import { HomeTab } from '@dimensiondev/enums';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
@@ -27,9 +29,11 @@ export function DiscoverFilter({ tab }: Props) {
 
     return (
         <Popover className="relative flex items-center justify-center">
-            <PopoverButton className="p-2 outline-none">
-                <FilterIcon width={24} height={24} />
-            </PopoverButton>
+            <Tooltip content={<Trans>Filter</Trans>} placement="top">
+                <PopoverButton aria-label={t`Filter`} className="p-2 outline-none">
+                    <FilterIcon width={24} height={24} />
+                </PopoverButton>
+            </Tooltip>
             <PopoverPanel
                 className="absolute right-0 top-10 z-50 flex min-w-[220px] flex-col gap-2 rounded-lg bg-lightBottom text-main shadow-lightS3 dark:bg-darkBottom"
                 transition

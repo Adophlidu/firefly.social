@@ -5,7 +5,9 @@ import { NotificationTab as Tab, NotificationType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useMemo } from 'react';
 
@@ -122,9 +124,11 @@ export function NotificationSettings({ tab }: { tab: NotificationSettingsTab }) 
 
     return (
         <Popover className="relative flex items-center justify-center">
-            <PopoverButton className="p-2 outline-none">
-                <FilterIcon className="size-6 shrink-0 text-secondary" width={24} height={24} />
-            </PopoverButton>
+            <Tooltip content={<Trans>Filter</Trans>} placement="top">
+                <PopoverButton aria-label={t`Filter`} className="p-2 outline-none">
+                    <FilterIcon className="size-6 shrink-0 text-secondary" width={24} height={24} />
+                </PopoverButton>
+            </Tooltip>
             <PopoverPanel className="absolute right-0 top-10 z-50 flex min-w-[320px] flex-col gap-2 rounded-lg bg-lightBottom text-main shadow-lightS3 dark:bg-darkBottom">
                 <div className={'flex flex-col gap-4 p-4'}>
                     <div className="flex justify-between">
