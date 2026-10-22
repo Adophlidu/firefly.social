@@ -7,7 +7,6 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -33,11 +32,8 @@ export const PostMoreAction = memo<MoreProps>(function PostMoreAction({ post }) 
     return (
         <MoreActionMenu
             className="z-10"
-            button={
-                <Tooltip content={<Trans>More</Trans>} placement="top">
-                    <MoreIcon width={20} height={20} className="text-secondary" />
-                </Tooltip>
-            }
+            tooltip={<Trans>More</Trans>}
+            button={<MoreIcon width={20} height={20} className="text-secondary" />}
         >
             <MenuGroup>
                 <MenuItem>

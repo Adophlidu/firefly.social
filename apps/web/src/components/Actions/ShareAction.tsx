@@ -2,7 +2,6 @@
 
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -41,23 +40,22 @@ export const ShareAction = memo(function ShareAction({
     return (
         <MoreActionMenu
             className="z-10"
+            tooltip={<Trans>Share</Trans>}
             button={
-                <Tooltip content={<Trans>Share</Trans>} placement="top">
-                    <motion.span
-                        data-testid={cellType === 'Prediction' ? 'prediction-activity-share' : undefined}
-                        onClick={() => {
-                            if (cellType) captureShareIconClickEvent(cellType);
-                            onIconClick?.();
-                        }}
-                        whileTap={{ scale: 0.9 }}
-                        className={cn(
-                            'inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link',
-                            buttonClassName,
-                        )}
-                    >
-                        <ShareButtonWithAnimation />
-                    </motion.span>
-                </Tooltip>
+                <motion.span
+                    data-testid={cellType === 'Prediction' ? 'prediction-activity-share' : undefined}
+                    onClick={() => {
+                        if (cellType) captureShareIconClickEvent(cellType);
+                        onIconClick?.();
+                    }}
+                    whileTap={{ scale: 0.9 }}
+                    className={cn(
+                        'inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link',
+                        buttonClassName,
+                    )}
+                >
+                    <ShareButtonWithAnimation />
+                </motion.span>
             }
         >
             <MenuGroup>

@@ -5,7 +5,6 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem, type MenuProps } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -36,17 +35,16 @@ export const ChannelMoreAction = memo<MoreProps>(function ChannelMoreAction({ ch
     return (
         <MoreActionMenu
             source={channel.source}
+            tooltip={channelBlocking ? undefined : <Trans>More</Trans>}
             button={
                 channelBlocking ? (
                     <span className="inline-flex size-8 items-center justify-center">
                         <LoadingIcon size="sm" />
                     </span>
                 ) : (
-                    <Tooltip content={<Trans>More</Trans>} placement="top">
-                        <span className="inline-flex size-8 items-center justify-center rounded-lg border border-lightLineSecond">
-                            <MoreIcon width={21} height={21} />
-                        </span>
-                    </Tooltip>
+                    <span className="inline-flex size-8 items-center justify-center rounded-lg border border-lightLineSecond">
+                        <MoreIcon width={21} height={21} />
+                    </span>
                 )
             }
         >

@@ -4,7 +4,6 @@ import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { getChainInfo } from '@dimensiondev/web3/chains/getChainInfo';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -33,13 +32,8 @@ export const ContractList = memo<Props>(function ContractList({
     return (
         <MoreActionMenu
             loginRequired={false}
-            button={
-                children ?? (
-                    <Tooltip content={<Trans>More</Trans>} placement="top">
-                        <MoreIcon className="text-secondary" width={16} height={16} />
-                    </Tooltip>
-                )
-            }
+            tooltip={children ? undefined : <Trans>More</Trans>}
+            button={children ?? <MoreIcon className="text-secondary" width={16} height={16} />}
             buttonProps={{ as: 'div', className: 'active:!scale-100' }}
         >
             <MenuGroup

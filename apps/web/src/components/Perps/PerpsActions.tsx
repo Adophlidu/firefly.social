@@ -106,16 +106,15 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
 
                 <MoreActionMenu
                     buttonClassName="!text-second"
+                    tooltip={<Trans>Share</Trans>}
                     button={
-                        <Tooltip placement="top" content={<Trans>Share</Trans>}>
-                            <motion.div
-                                onClick={() => captureShareIconClickEvent('Perps')}
-                                whileTap={{ scale: 0.9 }}
-                                className="inline-flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2] hover:text-link disabled:opacity-60"
-                            >
-                                <ShareButtonWithAnimation />
-                            </motion.div>
-                        </Tooltip>
+                        <motion.div
+                            onClick={() => captureShareIconClickEvent('Perps')}
+                            whileTap={{ scale: 0.9 }}
+                            className="inline-flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2] hover:text-link disabled:opacity-60"
+                        >
+                            <ShareButtonWithAnimation />
+                        </motion.div>
                     }
                 >
                     <MenuGroup>

@@ -5,7 +5,6 @@ import { PageRoute } from '@dimensiondev/enums';
 import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import type { ClientToolInvocation } from '@dimensiondev/ui/userClientTools';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
@@ -90,11 +89,8 @@ export const AskChatButton = memo(function AskChatButton({
         <MoreActionMenu
             loginRequired={false}
             className={className}
-            button={
-                <Tooltip content={t`Ask Firefly AI`} placement="top">
-                    <FireflyAiIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />
-                </Tooltip>
-            }
+            tooltip={t`Ask Firefly AI`}
+            button={<FireflyAiIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />}
             buttonClassName={cn('size-8 justify-center rounded-lg text-main', buttonClassName)}
         >
             <MenuGroup>

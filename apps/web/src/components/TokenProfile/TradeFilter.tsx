@@ -4,7 +4,6 @@ import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -41,11 +40,8 @@ export function TradeFilter({ value, onChange }: Props) {
             className="z-10"
             loginRequired={false}
             buttonProps={{ 'aria-label': t`Filter` }}
-            button={
-                <Tooltip content={<Trans>Filter</Trans>} placement="top">
-                    <FilterIcon width={20} height={20} className="text-secondary" />
-                </Tooltip>
-            }
+            tooltip={<Trans>Filter</Trans>}
+            button={<FilterIcon width={20} height={20} className="text-secondary" />}
         >
             {({ close }) => (
                 <MenuGroup>

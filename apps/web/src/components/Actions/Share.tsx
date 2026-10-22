@@ -3,7 +3,6 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -37,19 +36,19 @@ export const Share = memo<ShareProps>(function Share({ post, disabled = false, c
             source={post.source}
             disabled={disabled}
             buttonClassName="!text-second"
+            tooltip={<Trans>Share</Trans>}
+            tooltipProps={{ disabled }}
             button={
-                <Tooltip content={<Trans>Share</Trans>} placement="top" disabled={disabled}>
-                    <motion.div
-                        onClick={() => {
-                            captureShareIconClickEvent('Post');
-                            capturePostActionEvent('share', post);
-                        }}
-                        whileTap={{ scale: 0.9 }}
-                        className="group inline-flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2] hover:text-link disabled:opacity-60"
-                    >
-                        <ShareButtonWithAnimation />
-                    </motion.div>
-                </Tooltip>
+                <motion.div
+                    onClick={() => {
+                        captureShareIconClickEvent('Post');
+                        capturePostActionEvent('share', post);
+                    }}
+                    whileTap={{ scale: 0.9 }}
+                    className="group inline-flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2] hover:text-link disabled:opacity-60"
+                >
+                    <ShareButtonWithAnimation />
+                </motion.div>
             }
         >
             <MenuGroup>

@@ -4,7 +4,6 @@ import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -33,11 +32,8 @@ export const MoreAction = memo(function MoreAction({
     return (
         <MoreActionMenu
             loginRequired={false}
-            button={
-                <Tooltip content={<Trans>More</Trans>} placement="top">
-                    <MoreIcon width={24} height={24} className="text-main" />
-                </Tooltip>
-            }
+            tooltip={<Trans>More</Trans>}
+            button={<MoreIcon width={24} height={24} className="text-main" />}
         >
             <MenuGroup>
                 {frame?.x_url ? (

@@ -6,7 +6,6 @@ import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -39,15 +38,14 @@ export const SnapshotMoreAction = memo<MoreProps>(function SnapshotMoreAction({ 
     return (
         <MoreActionMenu
             className="z-10"
+            tooltip={isBusy ? undefined : <Trans>More</Trans>}
             button={
                 isBusy ? (
                     <span className="inline-flex size-6 items-center justify-center">
                         <LoadingIcon size="sm" className="text-secondary" />
                     </span>
                 ) : (
-                    <Tooltip content={<Trans>More</Trans>} placement="top">
-                        <MoreIcon className="text-secondary" width={24} height={24} />
-                    </Tooltip>
+                    <MoreIcon className="text-secondary" width={24} height={24} />
                 )
             }
         >

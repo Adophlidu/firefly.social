@@ -4,7 +4,6 @@ import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { MenuItem } from '@headlessui/react';
@@ -63,11 +62,8 @@ export function WalletBaseMoreAction({
     return (
         <SignedIn>
             <MoreActionMenu
-                button={
-                    <Tooltip content={<Trans>More</Trans>} placement="top">
-                        {icon ?? <MoreIcon width={24} height={24} className="text-secondary" />}
-                    </Tooltip>
-                }
+                tooltip={<Trans>More</Trans>}
+                button={icon ?? <MoreIcon width={24} height={24} className="text-secondary" />}
             >
                 <MenuGroup>
                     {!isMyProfile ? (

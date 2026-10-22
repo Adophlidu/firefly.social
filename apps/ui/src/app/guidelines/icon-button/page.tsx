@@ -45,6 +45,19 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'The tooltip wraps the button, not the icon',
+        detail: (
+            <>
+                A tooltip is positioned from the element it wraps, so <code>&lt;Tooltip&gt;</code> goes around the whole
+                control (the <code>&lt;button&gt;</code>, <code>MenuButton</code> or <code>PopoverButton</code>), never
+                around the glyph inside it. Wrapping the icon anchors the tooltip inside the button&apos;s padding, and
+                two neighbouring buttons end up with tooltips at different heights. <code>IconButton</code> does this
+                for you; for a hand-rolled trigger pass <code>tooltip</code> to <code>MoreActionMenu</code> instead of
+                nesting a <code>Tooltip</code> in <code>button</code>.
+            </>
+        ),
+    },
+    {
         title: 'Hover changes the background',
         detail: (
             <>

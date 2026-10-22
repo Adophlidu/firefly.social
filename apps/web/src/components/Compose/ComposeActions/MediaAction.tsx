@@ -37,23 +37,24 @@ export const MediaAction = memo(function MediaAction() {
         images.length >= maxImageCount ||
         images.filter((x) => x.file.type === FileMimeType.GIF).length >= maxGifCount;
 
-    const buttonContent = (
-        <Tooltip content={<Trans>Media</Trans>} placement="top" disabled={mediaDisabled}>
-            <ImageIcon
-                className={cn('text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
-                width={24}
-                height={24}
-            />
-        </Tooltip>
+    const tooltip = <Trans>Media</Trans>;
+    const icon = (
+        <ImageIcon
+            className={cn('text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
+            width={24}
+            height={24}
+        />
     );
     if (isMedium)
         return (
             <Popover as="div" className="relative">
                 {({ close }) => (
                     <>
-                        <Popover.Button className="flex cursor-pointer gap-1 text-main focus:outline-none">
-                            {buttonContent}
-                        </Popover.Button>
+                        <Tooltip content={tooltip} placement="top" disabled={mediaDisabled}>
+                            <Popover.Button className="flex cursor-pointer gap-1 text-main focus:outline-none">
+                                {icon}
+                            </Popover.Button>
+                        </Tooltip>
 
                         {!mediaDisabled ? <Media close={close} /> : null}
                     </>
@@ -62,7 +63,9 @@ export const MediaAction = memo(function MediaAction() {
         );
     return (
         <>
-            <ClickableButton onClick={() => setOpen(true)}>{buttonContent}</ClickableButton>
+            <Tooltip content={tooltip} placement="top" disabled={mediaDisabled}>
+                <ClickableButton onClick={() => setOpen(true)}>{icon}</ClickableButton>
+            </Tooltip>
             <PopoverModal open={open} onClose={() => setOpen(false)}>
                 {!mediaDisabled ? <Media close={() => setOpen(false)} /> : null}
             </PopoverModal>

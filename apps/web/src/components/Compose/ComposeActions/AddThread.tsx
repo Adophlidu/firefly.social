@@ -36,23 +36,23 @@ export const AddThread = memo(function AddThread() {
             ) : null}
 
             {hasThread ? (
-                <ClickableButton
-                    className="text-main"
+                <Tooltip
+                    content={<Trans>Add</Trans>}
+                    placement="top"
                     disabled={posts.length >= MAX_POST_SIZE_PER_THREAD}
-                    onClick={() => {
-                        addPostInThread();
-                        setEditorContent('');
-                        captureThreadClickEvent();
-                    }}
                 >
-                    {posts.length >= MAX_POST_SIZE_PER_THREAD ? (
+                    <ClickableButton
+                        className="text-main"
+                        disabled={posts.length >= MAX_POST_SIZE_PER_THREAD}
+                        onClick={() => {
+                            addPostInThread();
+                            setEditorContent('');
+                            captureThreadClickEvent();
+                        }}
+                    >
                         <AddCircleIcon width={24} height={24} className="text-highlight outline-none" />
-                    ) : (
-                        <Tooltip content={<Trans>Add</Trans>} placement="top">
-                            <AddCircleIcon width={24} height={24} className="text-highlight outline-none" />
-                        </Tooltip>
-                    )}
-                </ClickableButton>
+                    </ClickableButton>
+                </Tooltip>
             ) : null}
         </>
     );

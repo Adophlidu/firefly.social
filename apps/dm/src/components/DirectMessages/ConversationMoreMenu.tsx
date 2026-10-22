@@ -14,7 +14,6 @@ import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -226,11 +225,9 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
         <MoreActionMenu
             className="z-10"
             onMenuOpenChange={handleMenuOpenChange}
-            button={
-                <Tooltip content={<Trans>More</Trans>} placement="bottom">
-                    <MoreIcon width={24} height={24} className="text-main" />
-                </Tooltip>
-            }
+            tooltip={<Trans>More</Trans>}
+            tooltipProps={{ placement: 'bottom' }}
+            button={<MoreIcon width={24} height={24} className="text-main" />}
         >
             {({ close }) => (
                 <MenuGroup className="min-w-[200px]">

@@ -6,7 +6,6 @@ import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -51,11 +50,8 @@ export const TokenMoreAction = memo<TokenMoreActionProps>(function TokenMoreActi
         <MoreActionMenu
             className="z-10"
             loginRequired={false}
-            button={
-                <Tooltip content={<Trans>More</Trans>} placement="top">
-                    <MoreIcon width={20} height={20} className="text-secondary" />
-                </Tooltip>
-            }
+            tooltip={<Trans>More</Trans>}
+            button={<MoreIcon width={20} height={20} className="text-secondary" />}
         >
             {({ close }) => (
                 <MenuGroup>

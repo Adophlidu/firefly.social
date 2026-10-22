@@ -5,7 +5,6 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Popover } from '@dimensiondev/ui/Popover';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -33,15 +32,14 @@ export const PredictionPositionShareButton = memo(function PredictionPositionSha
     return (
         <MoreActionMenu
             className={className}
+            tooltip={<Trans>Share</Trans>}
             button={
-                <Tooltip content={<Trans>Share</Trans>} placement="top">
-                    <span
-                        data-testid="prediction-position-share"
-                        className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link"
-                    >
-                        <SendIcon variant="filled" width={16} height={16} className="text-[#8E96FF]" />
-                    </span>
-                </Tooltip>
+                <span
+                    data-testid="prediction-position-share"
+                    className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link"
+                >
+                    <SendIcon variant="filled" width={16} height={16} className="text-[#8E96FF]" />
+                </span>
             }
         >
             <MenuGroup>

@@ -16,7 +16,6 @@ import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
@@ -114,11 +113,8 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
         <MoreActionMenu
             className="z-10"
             source={source}
-            button={
-                <Tooltip content={<Trans>More</Trans>} placement="top">
-                    <MoreIcon width={20} height={20} className="text-secondary" />
-                </Tooltip>
-            }
+            tooltip={<Trans>More</Trans>}
+            button={<MoreIcon width={20} height={20} className="text-secondary" />}
         >
             <MenuGroup>
                 {isMyPost ? (

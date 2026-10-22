@@ -1,5 +1,6 @@
 'use client';
 
+import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Menu, MenuButton, type MenuButtonProps, type MenuProps, Transition } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
@@ -41,6 +42,15 @@ export interface MoreActionMenuProps extends Omit<MenuProps<'div' | 'span'>, 'ch
     menuButton?: ReactNode;
     buttonProps?: Omit<MenuButtonProps, 'as' | 'className'> & { as?: ElementType; className?: string };
     /**
+     * Tooltip anchored to the whole default `MenuButton` (its border box), so it sits at the
+     * same offset as the tooltips of neighbouring buttons. Wrapping the icon in `button` with
+     * a `Tooltip` instead anchors it to the icon, inside the button's padding. Ignored when
+     * `menuButton` or `renderMenu` is set.
+     */
+    tooltip?: ReactNode;
+    /** Passed to the tooltip; `placement` defaults to `top`. */
+    tooltipProps?: Partial<Omit<TooltipProps, 'content' | 'children'>>;
+    /**
      * `Menu` render-prop API: you render trigger + panel. `button` / `menuButton` / `useTransition` are not used.
      */
     renderMenu?: (ctx: MoreActionMenuRenderContext) => ReactNode;
@@ -80,6 +90,8 @@ export function MoreActionMenu({
     hidden = false,
     onTriggerClick,
     buttonProps,
+    tooltip,
+    tooltipProps,
     renderMenu,
     useTransition = true,
     menuAs = 'div',
@@ -142,21 +154,29 @@ export function MoreActionMenu({
                     renderPanelChildren(children, ctx)
                 );
 
+                const trigger = (
+                    <MenuButton
+                        disabled={disabled}
+                        className={mergedButtonClass}
+                        aria-label={t`More`}
+                        onClick={handleMenuButtonClick}
+                        {...restButtonProps}
+                    >
+                        {button}
+                    </MenuButton>
+                );
+
                 return (
                     <>
                         {onMenuOpenChange ? <MenuOpenSync open={open} onChange={onMenuOpenChange} /> : null}
                         {menuButton ? (
                             menuButton
+                        ) : tooltip ? (
+                            <Tooltip content={tooltip} placement="top" {...tooltipProps}>
+                                {trigger}
+                            </Tooltip>
                         ) : (
-                            <MenuButton
-                                disabled={disabled}
-                                className={mergedButtonClass}
-                                aria-label={t`More`}
-                                onClick={handleMenuButtonClick}
-                                {...restButtonProps}
-                            >
-                                {button}
-                            </MenuButton>
+                            trigger
                         )}
                         {panel}
                     </>

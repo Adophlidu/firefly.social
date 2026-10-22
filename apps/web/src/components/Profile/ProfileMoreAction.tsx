@@ -9,7 +9,6 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem, type MenuProps } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -70,11 +69,8 @@ export const ProfileMoreAction = memo<ProfileMoreActionProps>(function ProfileMo
     return (
         <MoreActionMenu
             source={profile.source}
-            button={
-                <Tooltip content={<Trans>More</Trans>} placement="top">
-                    <MoreIcon width={22} height={22} className="shrink-0" />
-                </Tooltip>
-            }
+            tooltip={<Trans>More</Trans>}
+            button={<MoreIcon width={22} height={22} className="shrink-0" />}
             className={className}
             buttonClassName={cn(
                 'size-8 justify-center rounded-lg bg-primaryBottom text-main dark:bg-white dark:bg-opacity-[0.08]',

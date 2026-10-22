@@ -4,6 +4,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { memo } from 'react';
 
 import { Specimen } from '#/app/guidelines/RuleList.js';
@@ -59,6 +60,34 @@ export const IconButtonDosAndDonts = memo(function IconButtonDosAndDonts() {
                     className="flex size-[30px] items-center justify-center rounded p-2 text-main hover:bg-lightBg"
                 >
                     <MoreIcon className="size-[22px]" />
+                </button>
+            </Specimen>
+            <Specimen
+                verdict="do"
+                caption="Tooltip around the whole button: it is anchored to the border box, level with its neighbours."
+            >
+                <Tooltip content="More" placement="top">
+                    <button
+                        type="button"
+                        aria-label="More"
+                        className="flex size-8 items-center justify-center rounded-lg border border-lightLineSecond text-main"
+                    >
+                        <MoreIcon className="size-5" />
+                    </button>
+                </Tooltip>
+            </Specimen>
+            <Specimen
+                verdict="dont"
+                caption="Tooltip around the icon inside the button: it is anchored to the glyph and sits lower than the one next to it."
+            >
+                <button
+                    type="button"
+                    aria-label="More"
+                    className="flex size-8 items-center justify-center rounded-lg border border-lightLineSecond text-main"
+                >
+                    <Tooltip content="More" placement="top">
+                        <MoreIcon className="size-5" />
+                    </Tooltip>
                 </button>
             </Specimen>
         </div>

@@ -9,7 +9,6 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -196,12 +195,11 @@ export function TipsTransactionActions({
             </div>
 
             <MoreActionMenu
+                tooltip={<Trans>Share</Trans>}
                 button={
-                    <Tooltip content={<Trans>Share</Trans>} placement="top">
-                        <span className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link">
-                            <ShareButtonWithAnimation />
-                        </span>
-                    </Tooltip>
+                    <span className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link">
+                        <ShareButtonWithAnimation />
+                    </span>
                 }
             >
                 <MenuGroup>
