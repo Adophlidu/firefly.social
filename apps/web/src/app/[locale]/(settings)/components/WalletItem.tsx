@@ -1,10 +1,9 @@
 'use client';
 
 import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
-import VerifiedDarkIcon from '@dimensiondev/assets/wallet-circle-verified.dark.svg';
-import VerifiedLightIcon from '@dimensiondev/assets/wallet-circle-verified.light.svg';
 import { WalletSource } from '@dimensiondev/enums';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { WalletCheckIcon } from '@dimensiondev/icons/WalletCheckIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -17,7 +16,6 @@ import { DisconnectBindAddressButton } from '#/app/[locale]/(settings)/component
 import { PrimaryButton } from '#/app/[locale]/(settings)/components/PrimaryButton.js';
 import { ReportButton } from '#/app/[locale]/(settings)/components/ReportButton.js';
 import { resolveConnectionPlatform } from '#/helpers/resolveConnectionPlatform.js';
-import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { FireflyWalletConnection } from '#/providers/types/Firefly.js';
 
 interface WalletItemProps {
@@ -26,18 +24,10 @@ interface WalletItemProps {
 }
 
 export function WalletItem({ connection, noAction = false }: WalletItemProps) {
-    const isDark = useIsDarkMode();
-
     const isMPCWallet = connection.source === WalletSource.Particle || connection.source === WalletSource.Privy;
     const isConnected = 'isDefault' in connection && connection.isConnected;
 
-    const Icon = isMPCWallet
-        ? FireflyLogo
-        : !connection.canReport
-          ? isDark
-              ? VerifiedDarkIcon
-              : VerifiedLightIcon
-          : WalletIcon;
+    const Icon = isMPCWallet ? FireflyLogo : !connection.canReport ? WalletCheckIcon : WalletIcon;
 
     return (
         <motion.li

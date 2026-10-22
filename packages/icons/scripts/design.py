@@ -779,6 +779,42 @@ def _():
     ]
 
 
+# Stroke paths of Figma's icon/wallet, reused so this variant lines up with WalletIcon.
+# The check sits in the empty body, left of the clasp (clipboard-check pattern).
+_WALLET_STROKES = (
+    'M4.56227 19H20.3125V8.5H3.6875',
+    'M3.6875 18.1187V8.5',
+    'M3.6875 8.5V5.87285',
+    'M4.56531 5H19.44',
+    'M16.81 12.875V14.625',
+)
+_WALLET_CHECK = 'M6.5 13L9.5 16L14 11.5'
+
+
+def _wallet_check_filled():
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import unary_union
+
+    from toolkit import geom_to_d, subpaths
+
+    def area(d):
+        return unary_union([Polygon(pts) for pts, _ in subpaths(d) if len(pts) >= 3])
+
+    body = area('M4.5625 7.625H21.1875V19.875H4.5625V18.1191H2.8125V5.87305H4.5625V7.625Z')
+    clasp = area('M15.9346 14.625H17.6846V12.875H15.9346V14.625Z')
+    card = area('M19.4404 5.875H4.56543V4.125H19.4404V5.875Z')
+    check = LineString([(6.5, 13), (9.5, 16), (14, 11.5)]).buffer(
+        0.875, cap_style='flat', join_style='mitre', mitre_limit=1.5
+    )
+    geom = unary_union([body.difference(clasp).difference(check), card])
+    return [f'<path fill-rule="evenodd" clip-rule="evenodd" d="{geom_to_d(geom)}" fill="currentColor"/>']
+
+
+@icon('wallet-check', 'commerce', ['verified', 'trusted', 'certified'], filled=_wallet_check_filled())
+def _():
+    return [mark(d) for d in _WALLET_STROKES] + [mark(_WALLET_CHECK)]
+
+
 def build():
     meta = {}
     for name, spec in ICONS.items():

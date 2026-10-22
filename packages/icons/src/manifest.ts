@@ -182,6 +182,7 @@ import { VerifiedIcon } from '#/VerifiedIcon.js';
 import { VideoIcon } from '#/VideoIcon.js';
 import { VolumeIcon } from '#/VolumeIcon.js';
 import { VolumeOffIcon } from '#/VolumeOffIcon.js';
+import { WalletCheckIcon } from '#/WalletCheckIcon.js';
 import { WalletIcon } from '#/WalletIcon.js';
 import { WarningTriangleIcon } from '#/WarningTriangleIcon.js';
 import { WrapTextIcon } from '#/WrapTextIcon.js';
@@ -1236,6 +1237,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         figma: 'icon/wallet',
         category: 'commerce',
         keywords: [],
+    },
+    {
+        name: 'wallet-check',
+        component: WalletCheckIcon,
+        source: 'firefly',
+        category: 'commerce',
+        keywords: ['verified', 'trusted', 'certified'],
     },
     {
         name: 'warning-triangle',

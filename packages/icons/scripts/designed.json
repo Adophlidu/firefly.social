@@ -528,5 +528,10 @@
         "source": "firefly",
         "category": "commerce",
         "keywords": ["hot", "trending", "burn"]
+    },
+    "wallet-check": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["verified", "trusted", "certified"]
     }
 }
