@@ -67,7 +67,7 @@ export function ConnectionListGroup<T>({
                     </ul>
                     {!searching && hiddenCount > 0 ? (
                         <ClickableButton
-                            className="self-start text-medium font-bold leading-[18px] text-highlight hover:underline"
+                            className="self-start text-medium font-normal leading-[18px] text-highlight hover:underline"
                             aria-controls={id}
                             onClick={() => setExpanded((x) => !x)}
                         >
