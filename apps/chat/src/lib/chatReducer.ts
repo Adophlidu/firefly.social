@@ -63,6 +63,31 @@ function withOptimisticFileParts(data: EveMessageData, submissionId: string): Ev
 }
 
 /**
+ * `message.received` drops `data:` URLs from file parts, so a just-sent image
+ * would fall back to a file chip. Reuse the local preview URLs, matched by order.
+ */
+function withReceivedFileUrls(
+    data: EveMessageData,
+    messageId: string,
+    files: readonly OptimisticUserFilePart[],
+): EveMessageData {
+    const received = data.messages.find((message) => message.id === messageId);
+    if (!received) return data;
+
+    let fileIndex = 0;
+    const parts = received.parts.map((part) => {
+        if (part.type !== 'file') return part;
+        const local = files[fileIndex++];
+        return part.url || !local ? part : { ...part, url: local.url };
+    });
+
+    return {
+        ...data,
+        messages: data.messages.map((message) => (message === received ? { ...message, parts } : message)),
+    };
+}
+
+/**
  * A manual `/compact` runs as its own turn and never receives a message.
  * Automatic compaction emits the same event inside a turn that already has
  * one; that turn must not grow a command row.
@@ -97,8 +122,12 @@ export function createChatReducer(): EveAgentReducer<EveMessageData> {
 
             const next = inner.reduce(data, event);
             if (event.type === 'message.received') {
+                const files = pendingOptimisticUserTurn?.files;
                 pendingOptimisticUserTurn = null;
-                return next;
+                if (!files?.length) return next;
+                // Mirrors eve's received-row id.
+                const id = `${event.meta.id ?? `${event.data.turnId}:${event.data.sequence}`}:user`;
+                return withReceivedFileUrls(next, id, files);
             }
             if (event.type !== 'client.message.submitted' && event.type !== 'client.message.failed') {
                 return next;

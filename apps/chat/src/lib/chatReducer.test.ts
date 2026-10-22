@@ -165,4 +165,37 @@ describe('createChatReducer', () => {
         });
         expect(next.messages[0]?.parts).toEqual([{ type: 'text', text: 'plain text' }]);
     });
+    it('keeps the local preview url when the received echo drops a data: url', () => {
+        setPendingOptimisticUserTurn({
+            text: '',
+            files: [
+                { mediaType: 'image/png', url: 'blob:shot', filename: 'shot.png' },
+                { mediaType: 'application/pdf', url: 'blob:doc', filename: 'doc.pdf' },
+            ],
+        });
+        const reducer = createChatReducer();
+        const submitted = reducer.reduce(reducer.initial(), {
+            type: 'client.message.submitted',
+            data: { createdAt: 1, message: '[file: shot.png]', submissionId: 'sub-1' },
+        });
+        const received = reducer.reduce(submitted, {
+            type: 'message.received',
+            data: {
+                message: '[file: shot.png (image/png)]',
+                sequence: 0,
+                turnId: 'turn-1',
+                parts: [
+                    { type: 'file', mediaType: 'image/png', filename: 'shot.png' },
+                    { type: 'file', mediaType: 'application/pdf', filename: 'doc.pdf' },
+                ],
+            },
+            meta,
+        });
+
+        const user = received.messages.find((message) => message.id === 'evt-1:user');
+        expect(user?.parts).toEqual([
+            { type: 'file', mediaType: 'image/png', filename: 'shot.png', url: 'blob:shot', size: undefined },
+            { type: 'file', mediaType: 'application/pdf', filename: 'doc.pdf', url: 'blob:doc', size: undefined },
+        ]);
+    });
 });
