@@ -34,14 +34,14 @@ interface Props {
 }
 
 /**
- * Figma 85151:45725 price-row + bar shades — distinct from the semantic `success`/`danger` tokens
+ * Figma 85151:45725 price-row + bar shades (`predictionSuccess` / `predictionFail`) — distinct from the semantic `success`/`danger` tokens
  * (which BetItem uses), so the periodic crypto cell reads as its own visual family. Buttons reuse
  * {@link BUTTON_COLORS} (the `successBg` / `failBg` Figma shades) for dark-mode parity with BetItem.
  */
-const PRICE_GREEN_CLASS = 'text-[#48ad3c]';
-const PRICE_RED_CLASS = 'text-[#ff564d]';
-const BAR_GREEN_CLASS = 'bg-[#48ad3c]';
-const BAR_RED_CLASS = 'bg-[#ff564d]';
+const PRICE_GREEN_CLASS = 'text-predictionSuccess';
+const PRICE_RED_CLASS = 'text-predictionFail';
+const BAR_GREEN_CLASS = 'bg-predictionSuccess';
+const BAR_RED_CLASS = 'bg-predictionFail';
 /** Mirrors BetItem — only render the green gradient when the win-rate clears 5%. */
 const MIN_RATIO_FOR_BACKGROUND = 5;
 

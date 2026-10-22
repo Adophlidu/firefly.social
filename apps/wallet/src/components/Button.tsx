@@ -31,8 +31,8 @@ const SIZE_CLASS: Record<ButtonSize, string> = {
 };
 
 const COLOR_PATTERN_CLASS: Record<ButtonColorPattern, string> = {
-    danger: 'bg-[#FF564D] hover:bg-[#FF564D] text-white',
-    success: 'bg-[#48AD3C] hover:bg-[#48AD3C] text-white',
+    danger: 'bg-predictionFail hover:bg-predictionFail text-white',
+    success: 'bg-predictionSuccess hover:bg-predictionSuccess text-white',
     purple: 'bg-highlight text-white',
 };
 

@@ -199,7 +199,9 @@ export function PredictionPositionItem({
                                 <span
                                     className={cn(
                                         'flex h-5 shrink-0 items-center gap-0.5 rounded-[10px] pl-1 pr-1.5 text-xs font-medium leading-[14px]',
-                                        isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
+                                        isWon
+                                            ? 'bg-[#DCF1D9] text-predictionSuccess'
+                                            : 'bg-[#FFE6E4] text-predictionFail',
                                     )}
                                 >
                                     {isWon ? (

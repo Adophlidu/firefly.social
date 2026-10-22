@@ -28,6 +28,9 @@
     --color-second: #767676;
     --color-danger: 255 53 69; /* #ff3545 */
     --color-warn: 255 177 0; /* #ffb100 */
+    /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
+    --color-prediction-success: 72 173 60; /* #48ad3c */
+    --color-prediction-fail: 255 86 77; /* #ff564d */
     --color-lens-primary: 154 227 42; /* #9ae32a */
     --color-farcaster-primary: 133 93 205; /* #855dcd */
     --color-twitter-primary: 29 161 243; /* #1da1f3 */
@@ -207,6 +210,9 @@
     --color-second: #767676;
     --color-danger: 255 53 69; /* #ff3545 */
     --color-warn: 255 177 0; /* #ffb100 */
+    /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
+    --color-prediction-success: 72 173 60; /* #48ad3c */
+    --color-prediction-fail: 255 86 77; /* #ff564d */
     --color-lens-primary: 154 227 42; /* #9ae32a */
     --color-farcaster-primary: 133 93 205; /* #855dcd */
     --color-twitter-primary: 29 161 243; /* #1da1f3 */

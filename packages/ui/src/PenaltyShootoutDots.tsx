@@ -29,7 +29,7 @@ export function buildPenaltyDots(outcomes: PenaltyKickOutcome[] | undefined | nu
 }
 
 const DOT_VARIANT_CLASS: Record<PenaltyDotVariant, string> = {
-    scored: 'bg-[#48ad3c]',
+    scored: 'bg-predictionSuccess',
     missed: 'bg-danger',
     pending: 'bg-[#d1d1d1]',
 };

@@ -176,6 +176,20 @@ export default function ColorsPage() {
                     count={12}
                 />
                 <ColorSwatch
+                    name="predictionSuccess"
+                    className="bg-predictionSuccess"
+                    cssVar="--color-prediction-success"
+                    usage="Prediction up / won / scored"
+                    count={5}
+                />
+                <ColorSwatch
+                    name="predictionFail"
+                    className="bg-predictionFail"
+                    cssVar="--color-prediction-fail"
+                    usage="Prediction down / lost"
+                    count={4}
+                />
+                <ColorSwatch
                     name="successBg"
                     className="bg-successBg"
                     cssVar="--color-success-bg"

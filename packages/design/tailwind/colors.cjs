@@ -16,6 +16,8 @@ module.exports = {
     secondarySuccess: 'rgb(var(--color-secondary-success) / <alpha-value>)',
     danger: 'rgb(var(--color-danger) / <alpha-value>)',
     warn: 'rgb(var(--color-warn) / <alpha-value>)',
+    predictionSuccess: 'rgb(var(--color-prediction-success) / <alpha-value>)',
+    predictionFail: 'rgb(var(--color-prediction-fail) / <alpha-value>)',
     lensPrimary: 'rgb(var(--color-lens-primary) / <alpha-value>)',
     farcasterPrimary: 'rgb(var(--color-farcaster-primary) / <alpha-value>)',
     twitterPrimary: 'rgb(var(--color-twitter-primary) / <alpha-value>)',
