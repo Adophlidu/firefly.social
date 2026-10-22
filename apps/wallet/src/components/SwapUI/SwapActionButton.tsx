@@ -1,10 +1,10 @@
 import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { isGreaterThan, isLessThan, minus } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo, type ReactNode, useMemo } from 'react';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { RestrictedRegionTooltip } from '#/components/Geoblock/RestrictedRegionTooltip.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';

@@ -1,11 +1,11 @@
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import QRCode from 'react-qr-code';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,

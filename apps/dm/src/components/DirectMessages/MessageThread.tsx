@@ -468,9 +468,9 @@ export const MessageThread = memo(function MessageThread({
                                                     ref={unreadDividerRef}
                                                     className="my-5 flex items-center gap-3 text-xs font-medium text-fireflyBrand"
                                                 >
-                                                    <span className="bg-fireflyBrand/30 h-px flex-1" />
+                                                    <span className="h-px flex-1 bg-fireflyBrand/30" />
                                                     <Trans>New messages</Trans>
-                                                    <span className="bg-fireflyBrand/30 h-px flex-1" />
+                                                    <span className="h-px flex-1 bg-fireflyBrand/30" />
                                                 </div>
                                             ) : null}
                                             <MessageBubble

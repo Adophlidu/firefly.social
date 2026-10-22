@@ -4,6 +4,7 @@ import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
@@ -28,7 +29,6 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { type Address, formatEther } from 'viem';
 import { useConnections } from 'wagmi';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { buildSendFlowSteps } from '#/components/Send/SendFlowSteps.js';

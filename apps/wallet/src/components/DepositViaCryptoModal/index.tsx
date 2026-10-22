@@ -2,6 +2,7 @@ import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -12,7 +13,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import QRCode from 'react-qr-code';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';

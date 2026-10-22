@@ -62,7 +62,7 @@ export const PredictionActivityAction = memo<PredictionActivityActionProps>(func
                 <Tips
                     identity={identity}
                     handle={activity.displayInfo?.handle}
-                    className="hover:bg-fireflyBrand/[.20] inline-flex size-7 items-center justify-center rounded-full"
+                    className="inline-flex size-7 items-center justify-center rounded-full hover:bg-fireflyBrand/[.20]"
                     pureWallet
                 />
                 <ShareAction cellType="Prediction" link={polymarketUrl} shareImage={shareImage} register={register} />

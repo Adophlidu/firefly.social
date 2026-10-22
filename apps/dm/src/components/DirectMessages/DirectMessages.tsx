@@ -443,7 +443,7 @@ export const DirectMessages = memo(function DirectMessages() {
                                     onToggle={conversationListToggle}
                                 />
                             ) : null}
-                            <div className="bg-fireflyBrand/10 grid size-16 place-items-center rounded-full text-fireflyBrand">
+                            <div className="grid size-16 place-items-center rounded-full bg-fireflyBrand/10 text-fireflyBrand">
                                 <ChatIcon variant="filled" width={36} height={36} />
                             </div>
                             <h2 className="mt-4 text-2xl font-semibold leading-9 text-main">

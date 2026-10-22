@@ -1,5 +1,6 @@
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -9,7 +10,6 @@ import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { omit } from 'lodash-es';
 import { useRef } from 'react';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { RecipientItem, type RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
 import {

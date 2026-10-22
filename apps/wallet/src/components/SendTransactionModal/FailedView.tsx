@@ -1,11 +1,11 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { useRef, useState } from 'react';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { RoutePath, useSendStepSearch, useSendToken } from '#/components/SendTransactionModal/types.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
