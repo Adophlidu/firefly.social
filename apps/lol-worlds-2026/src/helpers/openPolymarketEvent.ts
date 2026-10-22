@@ -11,7 +11,7 @@ function getPolymarketEventDetailPath(eventSlug: string): string {
     return `/polymarket/event/${encodeURIComponent(slug)}`;
 }
 
-function getPolymarketEventDetailUrl(eventSlug: string): string {
+export function getPolymarketEventDetailUrl(eventSlug: string): string {
     return `${FIREFLY_ORIGIN}${getPolymarketEventDetailPath(eventSlug)}`;
 }
 

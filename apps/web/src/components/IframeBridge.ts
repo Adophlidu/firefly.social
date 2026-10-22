@@ -52,6 +52,7 @@ import { isSocialSource } from '#/helpers/isSource.js';
 import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { transformComposeTextToChars } from '#/helpers/transformComposeTextToChars.js';
+import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { CHAT_SESSIONS_QUERY_KEY } from '#/hooks/useChatSessions.js';
 import { useWalletTelemetrySubscriber } from '#/hooks/useWalletTelemetrySubscriber.js';
 import type { ChatSessionRow } from '#/libs/ChatSessionsApi.js';
@@ -350,6 +351,11 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             // Open wallet panel and forward navigation to wallet iframe
             // (same pattern as useOpenFireflyWallet hook)
             useGlobalState.getState().updateFireflyWalletIsOpen(true);
+            // The wallet iframe may just have mounted; forwarding before its bridge is
+            // authorized drops the navigation (this method is fire-and-forget).
+            if (params.waitForAuthorization && !useFireflyWalletStore.getState().isAuthorized) {
+                await waitForAuthorization();
+            }
             iframeBridgeProvider.request(
                 IframeBridgeMethod.NAVIGATE,
                 {

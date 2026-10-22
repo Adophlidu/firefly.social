@@ -1,7 +1,8 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 
-import { openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
+import { isEmbedded } from '#/helpers/isEmbedded.js';
+import { getPolymarketEventDetailUrl, openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
 
 export interface BetEventQuery {
     /** Moneyline outcome index (0 = home, 1 = away). */
@@ -26,11 +27,11 @@ function createBetEventPath(eventIdOrSlug: string, query: BetEventQuery = {}): s
 }
 
 /**
- * Opens the wallet bet page for a match outcome — the same
- * FIREFLY_WALLET_NAVIGATE flow as web's openPredictionPage. The native apps
- * have no /wallet-iframe route (iOS would leave the app for Safari), so native
- * opens the event-detail screen instead; the preselected outcome query is
- * dropped there.
+ * Opens the bet page for a match outcome — the same FIREFLY_WALLET_NAVIGATE
+ * flow as web's openPredictionPage, with the outcome preselected. Native apps
+ * have no /wallet-iframe route (iOS would leave the app for Safari) and a
+ * standalone browser cannot run the wallet bet page top-level, so both fall
+ * back to the event detail; the preselected outcome query is dropped there.
  */
 export async function openBetEventPage(slug: string, query: BetEventQuery = {}): Promise<void> {
     const trimmed = slug.trim();
@@ -41,11 +42,14 @@ export async function openBetEventPage(slug: string, query: BetEventQuery = {}):
         return;
     }
 
-    if (!iframeBridgeProvider.supported) {
-        throw new Error('BRIDGE_NOT_SUPPORTED');
+    if (isEmbedded()) {
+        await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
+            path: createBetEventPath(trimmed, query),
+            // The wallet iframe may just have mounted on the host event page.
+            waitForAuthorization: true,
+        });
+        return;
     }
 
-    await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
-        path: createBetEventPath(trimmed, query),
-    });
+    window.open(getPolymarketEventDetailUrl(trimmed), '_blank', 'noopener,noreferrer');
 }

@@ -319,6 +319,12 @@ export interface IframeBridgeRequestArguments {
     [IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE]: {
         path: string;
         replace?: boolean;
+        /**
+         * Wait for the wallet iframe's bridge to be authorized before forwarding the
+         * navigation — needed when the sender can race a just-mounted wallet. Optional
+         * and additive: a host that predates it simply ignores it.
+         */
+        waitForAuthorization?: boolean;
     };
     [IframeBridgeMethod.FIREFLY_WALLET_OPEN]: {};
     [IframeBridgeMethod.FIREFLY_WALLET_CLOSE]: {};
