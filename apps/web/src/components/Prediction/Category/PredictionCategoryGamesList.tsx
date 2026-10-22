@@ -9,7 +9,6 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'next/navigation.js';
 import { memo, useMemo, useState } from 'react';
 
 import { PredictionSportsCell } from '#/components/Prediction/Category/PredictionSportsCell.js';
@@ -37,7 +36,6 @@ import { useLiveSportsMarketPrices } from '#/hooks/prediction/useLiveSportsMarke
 import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { getSportsEventList } from '#/providers/firefly/prediction/getSportsEventList.js';
-import { getTagScopedSportsList } from '#/providers/firefly/prediction/getTagScopedSportsList.js';
 import type {
     FifaMatchResultData,
     PolymarketSportsEvent,
@@ -81,19 +79,14 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
     const [showFinishedClosed, setShowFinishedClosed] = useState(false);
     const locale = useLocale();
     const fireflyAccountId = useFireflyAccountId();
-    // A campaign View All links here with ?tag_slug=… — scope the games to that
-    // gamma tag so the page shows the same match set as the campaign page.
-    const tagSlug = useSearchParams().get('tag_slug');
 
     const { data, isPending, isError } = useQuery({
-        queryKey: ['prediction', 'category', 'sports-list', sportsRequest, locale, fireflyAccountId, tagSlug],
+        queryKey: ['prediction', 'category', 'sports-list', sportsRequest, locale, fireflyAccountId],
         queryFn: () =>
-            tagSlug
-                ? getTagScopedSportsList({ tagSlug, locale })
-                : getSportsEventList({
-                      ...sportsRequest,
-                      locale,
-                  }),
+            getSportsEventList({
+                ...sportsRequest,
+                locale,
+            }),
         refetchInterval: (query) =>
             query.state.data && query.state.data.live.length > 0 ? LIVE_GAMES_REFETCH_INTERVAL_MS : false,
     });
