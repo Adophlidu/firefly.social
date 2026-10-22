@@ -432,7 +432,7 @@ export const DirectMessages = memo(function DirectMessages() {
                         // The panel always opens on a target: no conversation yet means the channel
                         // is still being resolved or created, and there is no list to fall back on.
                         <div className="grid flex-1 place-items-center">
-                            <LoadingIcon size={24} />
+                            <LoadingIcon size="lg" />
                         </div>
                     ) : (
                         <div className="relative flex flex-1 flex-col items-center justify-center px-6 text-center">

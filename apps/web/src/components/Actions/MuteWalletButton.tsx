@@ -70,7 +70,7 @@ export function MuteWalletButton({ handleOrEnsOrAddress, address, isMuted, ref, 
             ref={ref}
         >
             {mutation.isPending ? (
-                <LoadingIcon size={18} className="mx-1" />
+                <LoadingIcon size="md" className="mx-1" />
             ) : isMuted ? (
                 <VolumeIcon width={18} height={18} />
             ) : (

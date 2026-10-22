@@ -26,7 +26,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
     if (!hydrated || isLoading) {
         return (
             <div role="status" aria-busy className="flex h-dvh w-full items-center justify-center">
-                <LoadingIcon size={28} className="text-second" />
+                <LoadingIcon size="lg" className="text-second" />
             </div>
         );
     }

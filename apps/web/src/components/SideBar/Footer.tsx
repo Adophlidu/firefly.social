@@ -66,7 +66,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                             }}
                             aria-label="Sign In"
                         >
-                            {isLoading ? <LoadingIcon size={20} /> : <UsersIcon className="size-5 shrink-0" />}
+                            {isLoading ? <LoadingIcon size="md" /> : <UsersIcon className="size-5 shrink-0" />}
                             <span className="sidebar-collapsible">
                                 <span className="sidebar-expanded-only">
                                     <Trans>Sign In</Trans>

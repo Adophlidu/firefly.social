@@ -60,7 +60,7 @@ export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccou
                     <ClickableButton
                         className="underline disabled:cursor-wait"
                         loading={loading}
-                        loadingSize={14}
+                        loadingSize="sm"
                         onClick={reconnect}
                     >
                         reconnect

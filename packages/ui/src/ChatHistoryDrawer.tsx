@@ -145,7 +145,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                     </div>
                                 ) : sessions === undefined ? (
                                     <div className="flex flex-1 items-center justify-center">
-                                        <LoadingIcon size={24} className="text-second" />
+                                        <LoadingIcon size="lg" className="text-second" />
                                     </div>
                                 ) : sessions.length === 0 ? (
                                     <div className="flex flex-1 items-center justify-center">

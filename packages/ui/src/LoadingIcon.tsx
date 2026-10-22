@@ -2,23 +2,39 @@ import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
-export interface LoadingIconProps extends HTMLProps<SVGElement> {
-    size?: number;
+/** Spinner sizes, see docs/loading.md: sm inline and in buttons, md rows and inputs, lg cards and sections, xl full pages. */
+export type LoadingIconSize = 'sm' | 'md' | 'lg' | 'xl';
+
+const LOADING_ICON_SIZE: Record<LoadingIconSize, number> = {
+    sm: 16,
+    md: 20,
+    lg: 24,
+    xl: 32,
+};
+
+export interface LoadingIconProps extends Omit<HTMLProps<SVGElement>, 'size'> {
+    /** A step from the scale. A number only when the spinner must fill a fixed slot, such as an avatar overlay. */
+    size?: LoadingIconSize | number;
     animate?: boolean;
 }
 
+function resolveLoadingIconSize(size: LoadingIconSize | number) {
+    return typeof size === 'number' ? size : LOADING_ICON_SIZE[size];
+}
+
 export const LoadingIcon = memo(function LoadingIcon({
-    size = 24,
+    size = 'lg',
     animate = true,
     className,
     ...rest
 }: LoadingIconProps) {
+    const pixels = resolveLoadingIconSize(size);
     return (
         <LoaderIcon
             {...rest}
-            width={size}
-            height={size}
-            className={cn('shrink-0', animate ? 'animate-spin' : '', className)}
+            width={pixels}
+            height={pixels}
+            className={cn('shrink-0', animate ? 'animate-spin motion-reduce:animate-none' : '', className)}
             role="status"
             aria-label="Loading"
         />

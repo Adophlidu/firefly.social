@@ -36,8 +36,8 @@ export const ChannelMoreAction = memo<MoreProps>(function ChannelMoreAction({ ch
             source={channel.source}
             button={
                 channelBlocking ? (
-                    <span className="inline-flex size-8 animate-spin items-center justify-center">
-                        <LoadingIcon size={16} />
+                    <span className="inline-flex size-8 items-center justify-center">
+                        <LoadingIcon size="sm" />
                     </span>
                 ) : (
                     <span className="inline-flex size-8 items-center justify-center rounded-lg border border-lightLineSecond">

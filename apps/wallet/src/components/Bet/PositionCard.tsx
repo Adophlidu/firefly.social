@@ -1,5 +1,6 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
@@ -17,7 +18,6 @@ import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
 import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js';
 import { Button } from '#/components/Button.js';
 import { Image } from '#/components/Image.js';
-import { Skeleton } from '#/components/Skeleton.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js';
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';

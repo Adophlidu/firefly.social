@@ -41,8 +41,8 @@ export const SnapshotMoreAction = memo<MoreProps>(function SnapshotMoreAction({ 
             className="z-10"
             button={
                 isBusy ? (
-                    <span className="inline-flex size-6 animate-spin items-center justify-center">
-                        <LoadingIcon size={16} className="text-secondary" />
+                    <span className="inline-flex size-6 items-center justify-center">
+                        <LoadingIcon size="sm" className="text-secondary" />
                     </span>
                 ) : (
                     <Tooltip content={<Trans>More</Trans>} placement="top">

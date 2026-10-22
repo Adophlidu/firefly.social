@@ -208,7 +208,7 @@ export const VerifiedAddressModalContent = forwardRef<HTMLDivElement, VerifiedAd
                 <div className="flex flex-col gap-6 px-6 pb-6 pt-0">
                     {isLoading ? (
                         <div className="flex items-center justify-center py-8">
-                            <LoadingIcon size={24} />
+                            <LoadingIcon size="lg" />
                         </div>
                     ) : (
                         <div className="flex flex-col gap-6">

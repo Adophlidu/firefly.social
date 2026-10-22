@@ -177,10 +177,10 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
                         })}
                     >
                         {title}
-                        {isApplying ? <LoadingIcon size={16} className="text-secondary" /> : null}
+                        {isApplying ? <LoadingIcon size="sm" className="text-secondary" /> : null}
                     </div>
                     {isRemoving ? (
-                        <LoadingIcon size={20} className="text-secondary" />
+                        <LoadingIcon size="md" className="text-secondary" />
                     ) : (
                         <IconButton
                             className="hover:bg-line"

@@ -59,7 +59,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 disabled={disabled}
                 loading={loading}
                 onlyLoading
-                loadingSize={18}
+                loadingSize="md"
                 aria-label={t`Sign in`}
             >
                 <Trans>Sign in</Trans>

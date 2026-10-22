@@ -9,11 +9,11 @@ import { CheckSquareIcon } from '@dimensiondev/icons/CheckSquareIcon';
 import { CloseSquareIcon } from '@dimensiondev/icons/CloseSquareIcon';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
-import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
 import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
@@ -132,12 +132,7 @@ export function RequirementsModal({
 
                                     {showResults ? (
                                         isVerifying && !status.result ? (
-                                            <LoaderIcon
-                                                color="#9ea1b0"
-                                                className="animate-spin text-secondary"
-                                                width={24}
-                                                height={24}
-                                            />
+                                            <LoadingIcon size="lg" className="text-secondary" />
                                         ) : (
                                             <ResultIcon result={status.result} />
                                         )
@@ -190,12 +185,7 @@ export function RequirementsModal({
                                             </span>
                                             {showResults ? (
                                                 isVerifying && !condition.value ? (
-                                                    <LoaderIcon
-                                                        color="#9ea1b0"
-                                                        className="animate-spin text-secondary"
-                                                        width={24}
-                                                        height={24}
-                                                    />
+                                                    <LoadingIcon size="lg" className="text-secondary" />
                                                 ) : (
                                                     <ResultIcon result={condition.value} />
                                                 )
@@ -271,12 +261,7 @@ export function RequirementsModal({
                                     </div>
                                     {showResults ? (
                                         isVerifying && !status.result ? (
-                                            <LoaderIcon
-                                                color="#9ea1b0"
-                                                className="animate-spin text-secondary"
-                                                width={24}
-                                                height={24}
-                                            />
+                                            <LoadingIcon size="lg" className="text-secondary" />
                                         ) : (
                                             <ResultIcon result={status.result.hasPassed} />
                                         )
@@ -311,12 +296,7 @@ export function RequirementsModal({
                                         </div>
                                         {showResults ? (
                                             isVerifying && !status.result ? (
-                                                <LoaderIcon
-                                                    color="#9ea1b0"
-                                                    className="animate-spin text-secondary"
-                                                    width={24}
-                                                    height={24}
-                                                />
+                                                <LoadingIcon size="lg" className="text-secondary" />
                                             ) : (
                                                 <ResultIcon result={status.result} />
                                             )
@@ -349,12 +329,7 @@ export function RequirementsModal({
                                         </div>
                                         {showResults ? (
                                             isVerifying && !status.result ? (
-                                                <LoaderIcon
-                                                    color="#9ea1b0"
-                                                    className="animate-spin text-secondary"
-                                                    width={24}
-                                                    height={24}
-                                                />
+                                                <LoadingIcon size="lg" className="text-secondary" />
                                             ) : (
                                                 <ResultIcon result={status.result} />
                                             )

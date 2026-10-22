@@ -327,11 +327,11 @@ export const PerpsChart = memo(function PerpsChart({
                             type: 'y axis type',
                         })
                     }
-                    loadingFallback={<LoadingIcon size={24} />}
+                    loadingFallback={<LoadingIcon size="lg" />}
                 />
             ) : (
                 <div className="flex size-full items-center justify-center">
-                    <LoadingIcon size={24} />
+                    <LoadingIcon size="lg" />
                 </div>
             )}
         </section>

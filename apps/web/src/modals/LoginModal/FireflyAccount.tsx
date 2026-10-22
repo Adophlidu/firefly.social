@@ -179,7 +179,7 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                                 }}
                             >
                                 {queryMetricsStatusLoading ? (
-                                    <LoadingIcon size={18} className="shrink-0" />
+                                    <LoadingIcon size="md" className="shrink-0" />
                                 ) : (
                                     <CloudIcon width={18} height={18} />
                                 )}

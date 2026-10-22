@@ -79,7 +79,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
     const followButtonLabelRender = useCallback(
         (showSuperFollow: boolean, loading: boolean) => {
             const icon = loading ? (
-                <LoadingIcon size={18} />
+                <LoadingIcon size="md" />
             ) : isPending ? (
                 <ClockIcon width={18} height={18} />
             ) : isFollowing ? (
@@ -131,7 +131,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                 }}
                             >
                                 {deleting ? (
-                                    <LoadingIcon size={18} className="text-danger" />
+                                    <LoadingIcon size="md" className="text-danger" />
                                 ) : (
                                     <DeleteIcon width={18} height={18} className="text-danger" />
                                 )}

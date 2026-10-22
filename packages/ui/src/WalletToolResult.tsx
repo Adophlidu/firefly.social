@@ -266,7 +266,7 @@ function DeployHero({ bytecodeBytes }: { bytecodeBytes?: number }) {
 function LoadingBody({ token, risk }: { token: boolean; risk: boolean }) {
     return (
         <div className="flex flex-col items-center justify-center gap-2 px-3 py-8" role="status" aria-live="polite">
-            <LoadingIcon size={20} />
+            <LoadingIcon size="md" />
             <p className="text-second text-xs">
                 {token ? (
                     <Trans>Loading token details</Trans>

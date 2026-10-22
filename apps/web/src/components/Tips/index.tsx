@@ -146,7 +146,7 @@ export function Tips({
                         handleClick();
                     }}
                 >
-                    {loading ? <LoadingIcon size={20} /> : <DollarCircleIcon width={20} height={20} />}
+                    {loading ? <LoadingIcon size="md" /> : <DollarCircleIcon width={20} height={20} />}
                     {label ? <span className="ml-2 font-bold">{label}</span> : null}
                 </motion.button>
             </Tooltip>

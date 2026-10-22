@@ -29,7 +29,7 @@ export function PrivyReadyBanner({ children }: PropsWithChildren) {
             {!isPrivyReady && !isTimeout ? (
                 <div className="fixed left-1/2 top-4 z-50 -translate-x-1/2">
                     <div className="flex items-center gap-3 whitespace-nowrap rounded-lg bg-primaryBottom/95 px-4 py-2 shadow-lg backdrop-blur-sm">
-                        <LoadingIcon size={16} />
+                        <LoadingIcon size="sm" />
                         <span className="text-sm font-medium text-main">
                             <Trans>Signing In</Trans>
                         </span>

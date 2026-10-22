@@ -109,7 +109,7 @@ export const VirtualListFooter = memo<VirtualListFooterProps>(function VirtualLi
 
     return (
         <div className="flex items-center justify-center p-2" ref={observe}>
-            <LoadingIcon size={16} />
+            <LoadingIcon size="sm" />
         </div>
     );
 });

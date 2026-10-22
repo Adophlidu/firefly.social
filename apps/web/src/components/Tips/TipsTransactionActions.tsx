@@ -187,7 +187,7 @@ export function TipsTransactionActions({
                     className="flex size-7 items-center justify-center"
                 >
                     {loading || isLoading ? (
-                        <LoadingIcon size={20} />
+                        <LoadingIcon size="md" />
                     ) : (
                         <RepostIcon className={repostedStatus ? 'text-secondarySuccess' : ''} width={20} height={20} />
                     )}

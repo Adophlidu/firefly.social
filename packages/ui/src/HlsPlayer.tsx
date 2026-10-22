@@ -462,7 +462,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         >
             {(loading || isBuffering) && !error ? (
                 <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-black/40 backdrop-blur-sm">
-                    <LoadingIcon size={40} className="text-blue-500" />
+                    <LoadingIcon size="xl" className="text-blue-500" />
                 </div>
             ) : null}
 

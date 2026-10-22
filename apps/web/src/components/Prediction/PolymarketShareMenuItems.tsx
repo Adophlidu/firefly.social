@@ -53,7 +53,7 @@ export const PolymarketShareMenuItems = memo(function PolymarketShareMenuItems({
                             close();
                         }}
                     >
-                        {isPosting ? <LoadingIcon size={18} /> : <SendIcon width={18} height={18} />}
+                        {isPosting ? <LoadingIcon size="md" /> : <SendIcon width={18} height={18} />}
                         <span className="font-bold leading-[22px] text-main">
                             <Trans>Post with image</Trans>
                         </span>
@@ -76,7 +76,7 @@ export const PolymarketShareMenuItems = memo(function PolymarketShareMenuItems({
                             }
                         }}
                     >
-                        {isPreviewing ? <LoadingIcon size={18} /> : <ImageIcon width={18} height={18} />}
+                        {isPreviewing ? <LoadingIcon size="md" /> : <ImageIcon width={18} height={18} />}
                         <span className="font-bold leading-[22px] text-main">
                             <Trans>Share image</Trans>
                         </span>

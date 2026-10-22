@@ -37,7 +37,7 @@ const ContactListFooter = memo(function ContactListFooter({ context }: { context
 
     return (
         <div className="flex items-center justify-center p-2">
-            <LoadingIcon size={16} />
+            <LoadingIcon size="sm" />
         </div>
     );
 });

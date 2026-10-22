@@ -91,7 +91,7 @@ export function UploadDropArea({ loading, children, ref, onDropFiles, ...props }
             {children}
             {loading ? (
                 <div className="absolute inset-0 flex items-center justify-center bg-white/10 text-secondary">
-                    <LoadingIcon size={40} />
+                    <LoadingIcon size="xl" />
                 </div>
             ) : null}
         </div>

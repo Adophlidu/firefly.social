@@ -34,11 +34,7 @@ export interface SandboxPreviewCardProps {
 
 function KindIcon({ title, busy }: { title: string; busy: boolean }) {
     if (busy) {
-        return (
-            <span className="inline-flex size-5 shrink-0 animate-spin">
-                <LoadingIcon size={20} animate={false} />
-            </span>
-        );
+        return <LoadingIcon size="md" />;
     }
     const Icon = PREVIEW_FILE_ICON[previewFileIcon(title)];
     return <Icon width={20} height={20} className="text-second" />;
@@ -104,7 +100,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                             )}
                             onClick={onDownload}
                         >
-                            {downloading ? <LoadingIcon size={18} /> : <DownloadIcon width={18} height={18} />}
+                            {downloading ? <LoadingIcon size="md" /> : <DownloadIcon width={18} height={18} />}
                         </button>
                     </Tooltip>
                 ) : null}

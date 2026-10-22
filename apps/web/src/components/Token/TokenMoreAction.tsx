@@ -91,7 +91,7 @@ export const TokenMoreAction = memo<TokenMoreActionProps>(function TokenMoreActi
                                 }}
                             >
                                 {isPending ? (
-                                    <LoadingIcon size={18} />
+                                    <LoadingIcon size="md" />
                                 ) : isHidden ? (
                                     <EyeOffIcon width={18} height={18} />
                                 ) : (

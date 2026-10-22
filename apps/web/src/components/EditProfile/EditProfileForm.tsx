@@ -235,7 +235,7 @@ export const EditProfileForm = memo<EditProfileFormProps>(function EditProfileFo
                     disabled={!isDirty || !isValid || isSubmitting}
                     className="flex h-10 w-[120px] items-center justify-center rounded-full bg-main text-medium font-bold leading-10 text-primaryBottom"
                 >
-                    {isSubmitting ? <LoadingIcon size={16} /> : <Trans>Save</Trans>}
+                    {isSubmitting ? <LoadingIcon size="sm" /> : <Trans>Save</Trans>}
                 </ClickableButton>
             </div>
         </form>

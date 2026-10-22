@@ -55,7 +55,7 @@ export function WalletItem({ address, isDeleting, onDisconnect }: WalletItemProp
                 className="flex shrink-0 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={handleDisconnect}
             >
-                {isDeleting ? <LoadingIcon size={20} /> : <UnlinkIcon width={20} height={20} className="text-second" />}
+                {isDeleting ? <LoadingIcon size="md" /> : <UnlinkIcon width={20} height={20} className="text-second" />}
             </button>
         </div>
     );

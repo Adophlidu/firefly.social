@@ -1,4 +1,5 @@
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo } from 'react';
@@ -78,7 +79,7 @@ export const MediaMessage = memo(function MediaMessage({ item }: { item: MediaMe
                             ) : null}
                             {isPending ? (
                                 <span className="pointer-events-none absolute inset-0 grid place-items-center bg-black/20">
-                                    <span className="size-6 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                                    <LoadingIcon size="lg" className="text-white" />
                                 </span>
                             ) : null}
                         </button>

@@ -2,9 +2,9 @@ import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
 import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
-import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
@@ -122,11 +122,7 @@ export function PositionShareSheet({ payload, open, onOpenChange }: PositionShar
                             disabled={isPending}
                             onClick={() => postWithImage()}
                         >
-                            {isPending ? (
-                                <LoaderIcon className="size-5 animate-spin" />
-                            ) : (
-                                <SendIcon className="size-5" />
-                            )}
+                            {isPending ? <LoadingIcon size="md" /> : <SendIcon className="size-5" />}
                             <span className="text-sm font-bold text-main">
                                 <Trans>Post with image</Trans>
                             </span>
@@ -171,7 +167,7 @@ function ShareAction({ label, icon, disabled, loading, onClick }: ShareActionPro
                 disabled={disabled}
                 className="flex size-12 items-center justify-center rounded-full border border-secondaryLine text-main"
             >
-                {loading ? <LoaderIcon className="size-5 animate-spin" /> : icon}
+                {loading ? <LoadingIcon size="md" /> : icon}
             </button>
             <span className="w-full truncate text-center text-xs font-medium leading-[14px] text-main">{label}</span>
         </div>
@@ -235,7 +231,7 @@ function PositionSharePreviewDialog({ payload, open, onOpenChange }: PositionSha
                                     <Trans>Failed to load image.</Trans>
                                 </span>
                             ) : (
-                                <LoaderIcon className="size-6 animate-spin text-main" />
+                                <LoadingIcon size="lg" className="text-main" />
                             )}
                         </div>
                     ) : null}

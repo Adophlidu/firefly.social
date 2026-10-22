@@ -58,7 +58,7 @@ export const TipsTokenInput = memo(function TipsTokenInput() {
                 </>
             )}
             {loading ? (
-                <LoadingIcon size={18} className="shrink-0 text-second" />
+                <LoadingIcon size="md" className="shrink-0 text-second" />
             ) : (
                 <ChevronDownIcon width={18} height={18} className="shrink-0 text-second" />
             )}

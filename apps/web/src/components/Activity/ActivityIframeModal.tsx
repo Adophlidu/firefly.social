@@ -61,7 +61,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
             <div className={cn('relative flex-1 overflow-hidden md:rounded-t-[32px]', dark ? undefined : 'bg-white')}>
                 {!isLoaded ? (
                     <div className="flex size-full items-center justify-center">
-                        <LoadingIcon className={dark ? 'text-white' : 'text-main'} size={40} />
+                        <LoadingIcon className={dark ? 'text-white' : 'text-main'} size="xl" />
                     </div>
                 ) : null}
                 {showIframe ? (

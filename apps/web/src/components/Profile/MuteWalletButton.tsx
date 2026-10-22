@@ -67,7 +67,7 @@ export const ToggleMuteWalletButton = memo(function ToggleMuteWalletButton({
                 mutation.mutate();
             }}
         >
-            {loading ? <LoadingIcon size={16} className="mr-2" /> : null}
+            {loading ? <LoadingIcon size="sm" className="mr-2" /> : null}
             {buttonText}
         </ClickableButton>
     );

@@ -1,4 +1,4 @@
-import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { useQuery } from '@tanstack/react-query';
 
 import { Link } from '#/components/Link.js';
@@ -34,7 +34,7 @@ export function MentionLink({ platform, profileId, handle }: MentionLinkProps) {
         },
     });
 
-    if (isLoading) return <LoadingBase size={12} width={12} height={12} />;
+    if (isLoading) return <LoadingIcon size="sm" />;
 
     const screenName = isTwitter ? twitterHandle || handle : isLens && !handle ? lensHandle : handle;
     if (!screenName) return <span>the creator</span>;

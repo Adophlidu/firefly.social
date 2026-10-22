@@ -146,7 +146,7 @@ export function LoginButton({ source, variant = 'chip', returnStep, signInWith }
                 <LoginRowIcon source={source} />
                 <span className="flex-1 text-left text-base font-medium text-[#171717]">{label}</span>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#171717]">
-                    {loading ? <LoadingIcon size={20} /> : <AddIcon width={20} height={20} />}
+                    {loading ? <LoadingIcon size="md" /> : <AddIcon width={20} height={20} />}
                 </span>
             </motion.button>
         );
@@ -165,7 +165,7 @@ export function LoginButton({ source, variant = 'chip', returnStep, signInWith }
                 <span className="whitespace-nowrap text-base font-medium text-[#171717]">{label}</span>
             </span>
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-[#171717]">
-                {loading ? <LoadingIcon size={14} /> : <AddIcon width={14} height={14} />}
+                {loading ? <LoadingIcon size="sm" /> : <AddIcon width={14} height={14} />}
             </span>
         </motion.button>
     );

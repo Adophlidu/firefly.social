@@ -100,7 +100,7 @@ export function ConnectAccountsPage({ busy, onBack, onNext }: ConnectAccountsPag
             <Card>
                 {busy ? (
                     <CardOverlay className="flex items-center justify-center bg-white/80">
-                        <LoadingIcon size={32} className="text-[#171717]" />
+                        <LoadingIcon size="xl" className="text-[#171717]" />
                     </CardOverlay>
                 ) : null}
                 <div className="flex h-full flex-col p-3 md:p-12">

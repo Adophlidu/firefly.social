@@ -49,7 +49,7 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({ 
                     })}
                 >
                     {isLoading ? (
-                        <LoadingIcon size={20} />
+                        <LoadingIcon size="md" />
                     ) : (
                         <>
                             <UserIcon className="sidebar-compact-only absolute inset-0" width={20} height={20} />
@@ -69,7 +69,7 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({ 
                         <Trans>My Accounts</Trans>
                         {hasProfiles ? (
                             isLoading ? (
-                                <LoadingIcon size={20} />
+                                <LoadingIcon size="md" />
                             ) : (
                                 <span className="flex items-center">
                                     {profiles.map((profile, index, self) => {

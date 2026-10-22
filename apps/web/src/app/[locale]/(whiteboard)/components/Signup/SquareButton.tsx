@@ -35,7 +35,7 @@ export function SquareButton({
             <div className="absolute inset-0 z-1 flex items-center justify-center gap-3">
                 {loading ? (
                     <LoadingIcon
-                        size={24}
+                        size="lg"
                         className={
                             colorMode === 'auto'
                                 ? 'text-primaryBottom'

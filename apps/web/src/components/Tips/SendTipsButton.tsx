@@ -256,7 +256,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
                 ) : (
                     value?.label
                 )}
-                {isSending || isValidating ? <LoadingIcon size={20} /> : null}
+                {isSending || isValidating ? <LoadingIcon size="md" /> : null}
             </motion.button>
         </>
     );

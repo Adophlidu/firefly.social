@@ -143,7 +143,7 @@ const ScheduleTaskItem = memo(function ScheduleTaskItem({ task }: { task: Schedu
                         {isFailed ? <Trans>FAILED POST</Trans> : <Trans>POST</Trans>}
                     </div>
                     {removeLoading ? (
-                        <LoadingIcon size={20} className="text-secondary" />
+                        <LoadingIcon size="md" className="text-secondary" />
                     ) : (
                         <IconButton
                             className="hover:bg-line"

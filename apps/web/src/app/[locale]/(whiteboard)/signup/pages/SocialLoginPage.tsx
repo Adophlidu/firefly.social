@@ -92,7 +92,7 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                     // the post-login checks take well under a second: a quiet spinner, not the
                     // profile form's "Generating" progress bar
                     <CardOverlay className="flex flex-col items-center justify-center gap-3 bg-white/80">
-                        <LoadingIcon size={32} className="text-[#171717]" />
+                        <LoadingIcon size="xl" className="text-[#171717]" />
                         <span className="text-sm font-medium text-[#171717]">
                             <Trans>Signing in...</Trans>
                         </span>

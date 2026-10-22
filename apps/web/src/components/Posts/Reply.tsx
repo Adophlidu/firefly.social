@@ -119,7 +119,7 @@ export const Reply = memo<ReplyProps>(function Reply({ post, compositePost }) {
                         {isLoading ? (
                             <p className="mt-3 flex min-h-[20px] items-center text-medium text-placeholder">
                                 <Trans>
-                                    <LoadingIcon className="mr-1" size={16} /> Loading
+                                    <LoadingIcon className="mr-1" size="sm" /> Loading
                                 </Trans>
                             </p>
                         ) : ENABLED_REPLY_SOURCES.includes(post.source) ? (

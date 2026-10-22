@@ -1,6 +1,7 @@
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
@@ -25,7 +26,6 @@ import {
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
-import { Skeleton } from '#/components/Skeleton.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { config } from '#/configs/wagmiClient.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';

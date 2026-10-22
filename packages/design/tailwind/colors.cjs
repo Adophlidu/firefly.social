@@ -26,6 +26,7 @@ module.exports = {
     secondary: 'var(--color-secondary)',
     second: 'var(--color-second)',
     bg: 'var(--color-bg)',
+    skeleton: 'var(--color-skeleton)',
     bgModal: 'var(--color-bg-modal)',
     secondaryBottom: 'var(--color-bottom80)',
     primaryMain: 'var(--color-main1)',

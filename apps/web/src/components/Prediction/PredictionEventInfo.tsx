@@ -32,7 +32,7 @@ function InfoItem({ label, value, loading }: InfoItemProps) {
         <div className="flex h-[62px] min-w-0 flex-1 shrink-0 flex-col gap-1 rounded-xl bg-lightBg p-3">
             <span className="text-xs text-second">{label}</span>
             {loading ? (
-                <LoadingIcon size={18} />
+                <LoadingIcon size="md" />
             ) : (
                 <span className="truncate text-sm font-semibold text-main">{value ?? '-'}</span>
             )}

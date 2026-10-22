@@ -134,7 +134,7 @@ export const ChatCredentialsModal = memo(function ChatCredentialsModal({
                             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:px-5">
                                 {isLoading ? (
                                     <div className="flex flex-1 items-center justify-center py-10">
-                                        <LoadingIcon size={24} className="text-second" />
+                                        <LoadingIcon size="lg" className="text-second" />
                                     </div>
                                 ) : error ? (
                                     <p className="text-sm text-danger">
@@ -291,7 +291,7 @@ const CredentialDetail = memo(function CredentialDetail({
                     >
                         {busy ? (
                             <>
-                                <LoadingIcon size={14} />
+                                <LoadingIcon size="sm" />
                                 <Trans>Disconnecting…</Trans>
                             </>
                         ) : (
@@ -361,7 +361,7 @@ const CredentialDetail = memo(function CredentialDetail({
                     >
                         {busy ? (
                             <>
-                                <LoadingIcon size={14} />
+                                <LoadingIcon size="sm" />
                                 <Trans>Connecting…</Trans>
                             </>
                         ) : (

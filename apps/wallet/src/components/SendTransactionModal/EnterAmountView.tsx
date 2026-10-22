@@ -517,7 +517,7 @@ function AmountForm() {
                 <div className="flex w-full flex-col gap-2.5 px-1 pb-1">
                     <FeeLine label={<Trans>Network Fee</Trans>}>
                         {isEstimatingGas ? (
-                            <LoadingIcon size={14} />
+                            <LoadingIcon size="sm" />
                         ) : estimatedGas ? (
                             <>
                                 {renderShrankPrice(formatPrice(estimatedGas.amount) ?? '-')} ${estimatedGas.symbol} ≈ $

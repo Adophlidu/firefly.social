@@ -20,7 +20,7 @@ export function ShareButton({ profile }: { profile: Profile }) {
         <ClickableButton
             loading={isPending}
             onlyLoading
-            loadingSize={16}
+            loadingSize="sm"
             className="inline-flex size-8 items-center justify-center rounded-lg bg-lightBg text-second active:opacity-50 md:hover:opacity-60"
             onClick={async () => {
                 const resolvedUrl = await register();

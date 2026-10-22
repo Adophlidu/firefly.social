@@ -3,6 +3,7 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import type { TokenAsset } from '@dimensiondev/types/firefly';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -28,7 +29,6 @@ import { QuickBuyConfirmDialog } from '#/components/Bet/QuickBuyConfirmDialog.js
 import { useSyncLimitPriceCents } from '#/components/Bet/useSyncLimitPriceCents.js';
 import { Button } from '#/components/Button.js';
 import { RestrictedRegionButton } from '#/components/Geoblock/RestrictedRegionButton.js';
-import { Skeleton } from '#/components/Skeleton.js';
 import { InsufficientGasError } from '#/constants/error.js';
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
 import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';

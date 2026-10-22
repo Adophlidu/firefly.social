@@ -63,7 +63,7 @@ export const FollowButton = memo(function FollowButton({
 
     const buttonLabelRender = useCallback(
         (showSuperFollow: boolean, loading: boolean) => {
-            if (loading) return <LoadingIcon size={16} />;
+            if (loading) return <LoadingIcon size="sm" />;
             if (variant === 'text') {
                 if (isFollowing) return hovering && !loading ? <Trans>Unfollow</Trans> : <Trans>Following</Trans>;
                 return showSuperFollow ? (

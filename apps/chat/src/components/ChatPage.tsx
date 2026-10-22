@@ -82,7 +82,7 @@ export function ChatPage({ sessionId }: ChatPageProps) {
                 />
             ) : (
                 <div className="flex size-full items-center justify-center">
-                    <LoadingIcon size={28} className="text-second" />
+                    <LoadingIcon size="lg" className="text-second" />
                 </div>
             )}
         </div>

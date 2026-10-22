@@ -53,7 +53,7 @@ export const MediaViewerMarkdown = memo(function MediaViewerMarkdown({ url, refr
 
     return (
         <div className="flex size-full items-center justify-center gap-2 bg-primaryBottom px-4 text-sm text-second">
-            {state.status === 'loading' ? <LoadingIcon size={20} /> : null}
+            {state.status === 'loading' ? <LoadingIcon size="md" /> : null}
             {state.status === 'loading' ? <Trans>Loading preview</Trans> : null}
             {state.status === 'expired' ? <Trans>This preview has expired</Trans> : null}
             {state.status === 'error' ? <Trans>Failed to load preview</Trans> : null}

@@ -9,6 +9,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 
 import type { CatalogCategory } from '#/catalog/types.js';
@@ -31,25 +32,34 @@ export const feedbackCategory: CatalogCategory = {
             slug: 'loading',
             title: 'Loading',
             description:
-                'Live @dimensiondev/ui/LoadingIcon, Loading, and FootballLoading — the loading-indicator family, from bare spinner to full panel to FIFA-branded variant. All build on LoadingBase.',
+                'Live @dimensiondev/ui/LoadingIcon, Loading, and FootballLoading — the loading-indicator family, from bare spinner to full panel to FIFA-branded variant. The rules (spinner vs skeleton, which size where) are in docs/loading.md.',
             examples: [
                 {
                     label: 'LoadingIcon',
-                    description: 'A bare spinner, sized via the size prop.',
+                    description:
+                        'A bare spinner on a four-step scale. sm: inline text and buttons. md: list rows and inputs. lg (default): cards and sections. xl: full pages. A number is only for a spinner that must fill a fixed slot, such as an avatar overlay.',
                     render: (
                         <>
-                            <Swatch label="small">
-                                <LoadingIcon size={16} />
+                            <Swatch label="sm · 16px">
+                                <LoadingIcon size="sm" />
                             </Swatch>
-                            <Swatch label="default (24px)">
+                            <Swatch label="md · 20px">
+                                <LoadingIcon size="md" />
+                            </Swatch>
+                            <Swatch label="lg · 24px (default)">
                                 <LoadingIcon />
+                            </Swatch>
+                            <Swatch label="xl · 32px">
+                                <LoadingIcon size="xl" />
                             </Swatch>
                         </>
                     ),
                     usage: `import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 
-<LoadingIcon size={16} />
-<LoadingIcon />`,
+<LoadingIcon size="sm" /> // in a button
+<LoadingIcon size="md" /> // in a list row
+<LoadingIcon />           // in a card or section
+<LoadingIcon size="xl" /> // full page`,
                 },
                 {
                     label: 'Loading',
@@ -298,6 +308,31 @@ import { Trans } from '@lingui/react/macro';
             slug: 'skeletons',
             label: 'Skeletons',
             entries: [
+                {
+                    slug: 'skeleton',
+                    title: 'Skeleton',
+                    description:
+                        'Live @dimensiondev/ui/Skeleton — one pulsing block on the skeleton fill (#ececef light, 14% white dark), visible on both primaryBottom and bg surfaces. Compose placeholders from it, or use bg-skeleton animate-pulse directly. Pass isLoading to swap in the real content when it arrives.',
+                    examples: [
+                        {
+                            render: (
+                                <div className="flex w-72 items-center gap-3">
+                                    <Skeleton className="size-10 shrink-0 rounded-full" />
+                                    <div className="flex flex-1 flex-col gap-2">
+                                        <Skeleton className="h-4 w-3/4" />
+                                        <Skeleton className="h-4 w-1/2" />
+                                    </div>
+                                </div>
+                            ),
+                            usage: `import { Skeleton } from '@dimensiondev/ui/Skeleton';
+
+<Skeleton className="size-10 rounded-full" />
+<Skeleton isLoading={isLoading} className="h-4 w-24">
+  {value}
+</Skeleton>`,
+                        },
+                    ],
+                },
                 {
                     slug: 'card-skeleton',
                     title: 'Card Skeleton',

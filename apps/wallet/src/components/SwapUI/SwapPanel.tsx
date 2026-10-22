@@ -1,6 +1,6 @@
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { isLessThan, minus, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -177,7 +177,7 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
 
                     <div className="absolute left-1/2 top-0 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border-4 border-white bg-[#ebecff] dark:border-darkBottom">
                         {quoteLoading ? (
-                            <LoaderIcon className="size-6 animate-spin text-highlight" />
+                            <LoadingIcon size="lg" className="text-highlight" />
                         ) : (
                             <button
                                 type="button"

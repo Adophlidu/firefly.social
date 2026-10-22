@@ -174,7 +174,7 @@ export const ConnectedWallets = memo(function ConnectedWallets({ onOpenWallets }
                     <span className="min-w-0 flex-1 truncate text-left text-sm">
                         <Trans>Connecting wallets</Trans>
                     </span>
-                    {loading || isLoading ? <LoadingIcon size={20} /> : <AddIcon width={20} height={20} />}
+                    {loading || isLoading ? <LoadingIcon size="md" /> : <AddIcon width={20} height={20} />}
                 </ClickableButton>
                 {!allAccountsWithEns.length ? (
                     <div className="flex h-20 items-center justify-center text-sm text-secondary">

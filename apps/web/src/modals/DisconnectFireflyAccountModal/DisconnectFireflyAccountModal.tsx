@@ -124,7 +124,7 @@ export function DisconnectFireflyAccountModal({ ref }: Props) {
                         disabled={loading}
                         onClick={() => confirm()}
                     >
-                        {loading ? <LoadingIcon size={20} /> : <Trans>Confirm</Trans>}
+                        {loading ? <LoadingIcon size="md" /> : <Trans>Confirm</Trans>}
                     </ClickableButton>
                 </div>
             </div>

@@ -36,7 +36,7 @@ export function WatchWalletButton({ handleOrEnsOrAddress, address, isFollowing, 
             ref={ref}
         >
             {isLoading ? (
-                <LoadingIcon size={18} />
+                <LoadingIcon size="md" />
             ) : following ? (
                 <UserRemoveIcon width={18} height={18} />
             ) : (

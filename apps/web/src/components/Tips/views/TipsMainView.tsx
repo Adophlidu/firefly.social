@@ -58,7 +58,7 @@ export function TipsMainView() {
             <div className="flex flex-col pt-2">
                 <TipsStatus
                     tone="pending"
-                    icon={<LoadingIcon size={32} />}
+                    icon={<LoadingIcon size="xl" />}
                     title={<Trans>Sending</Trans>}
                     description={<Trans>The transaction is in progress.</Trans>}
                 />

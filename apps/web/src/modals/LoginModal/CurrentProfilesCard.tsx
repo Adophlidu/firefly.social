@@ -158,7 +158,7 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                     }
                 >
                     {loading ? (
-                        <LoadingIcon size={20} />
+                        <LoadingIcon size="md" />
                     ) : (
                         <AddIcon className={cn('size-5', isExceed ? 'opacity-40' : '')} />
                     )}

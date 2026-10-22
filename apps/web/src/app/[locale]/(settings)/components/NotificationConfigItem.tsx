@@ -116,7 +116,7 @@ export function NotificationChildConfigItem({ label, description, disabled, ...r
                 disabled={!rest.unsupported}
             >
                 <Checkbox aria-readonly checked={rest.value} className="mt-[3px]">
-                    {loading ? <LoadingIcon size={20} /> : <CircleCheckboxIcon size={20} checked={rest.value} />}
+                    {loading ? <LoadingIcon size="md" /> : <CircleCheckboxIcon size={20} checked={rest.value} />}
                 </Checkbox>
             </Tooltip>
             <div className="min-w-0 flex-1 truncate">

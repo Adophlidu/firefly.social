@@ -96,7 +96,7 @@ export const MediaViewerFile = memo(function MediaViewerFile({ url, title, kind 
         <div className="flex size-full items-center justify-center gap-2 bg-primaryBottom px-4 text-sm text-second">
             {state.status === 'loading' ? (
                 <>
-                    <LoadingIcon size={20} />
+                    <LoadingIcon size="md" />
                     <Trans>Loading preview</Trans>
                 </>
             ) : (

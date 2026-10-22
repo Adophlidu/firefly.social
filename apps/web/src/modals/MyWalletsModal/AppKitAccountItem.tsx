@@ -113,7 +113,7 @@ export function AppKitAccountItem({
             ) : null}
             <span className="min-w-0 flex-1 truncate text-left">{ensName || formatAddress(address, 4)}</span>
             {rest.isLoading || loading ? (
-                <LoadingIcon size={20} />
+                <LoadingIcon size="md" />
             ) : connected ? (
                 <CircleCheckboxIcon size={20} checked />
             ) : (

@@ -1,6 +1,6 @@
 'use client';
 
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { LoadingIcon, type LoadingIconSize } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { type ButtonHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 
@@ -13,7 +13,7 @@ export interface ClickableButtonProps extends DetailedHTMLProps<
     enableOutline?: boolean;
     loading?: boolean;
     onlyLoading?: boolean;
-    loadingSize?: number;
+    loadingSize?: LoadingIconSize;
 }
 
 export const ClickableButton = memo(function ClickableButton({
@@ -22,7 +22,7 @@ export const ClickableButton = memo(function ClickableButton({
     enableOutline = false,
     loading = false,
     onlyLoading = false,
-    loadingSize = 20,
+    loadingSize = 'md',
     children,
     ref,
     onClick,

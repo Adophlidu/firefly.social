@@ -78,7 +78,7 @@ export const PredictionPositionShareSheet = memo(function PredictionPositionShar
                         onClose();
                     }}
                 >
-                    {isPosting ? <LoadingIcon size={20} /> : <SendIcon width={20} height={20} />}
+                    {isPosting ? <LoadingIcon size="md" /> : <SendIcon width={20} height={20} />}
                     <span className="font-bold text-main">
                         <Trans>Post with image</Trans>
                     </span>

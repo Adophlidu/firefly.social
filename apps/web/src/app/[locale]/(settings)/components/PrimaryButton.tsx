@@ -69,7 +69,7 @@ export function PrimaryButton({
                 }}
             >
                 {loading ? (
-                    <LoadingIcon size={20} />
+                    <LoadingIcon size="md" />
                 ) : isDefault ? (
                     <StarIcon variant="filled" width={20} height={20} className="shrink-0 text-warn" />
                 ) : (

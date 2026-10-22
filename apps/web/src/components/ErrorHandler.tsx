@@ -33,7 +33,7 @@ export function ErrorHandler({ error, reset, className }: ErrorHandlerProps) {
                 className="mt-6 whitespace-nowrap rounded-2xl bg-main px-4 py-1 text-sm font-semibold leading-6 text-primaryBottom"
                 onClick={() => reset()}
             >
-                <LoadingIcon size={16} animate={false} className="mr-2 inline-block" />
+                <LoadingIcon size="sm" animate={false} className="mr-2 inline-block" />
                 <Trans>Refresh</Trans>
             </ClickableButton>
         </div>

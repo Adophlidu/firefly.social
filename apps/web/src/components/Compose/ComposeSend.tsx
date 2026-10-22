@@ -156,7 +156,7 @@ export function ComposeSend(_props: ComposeSendProps) {
                     aria-label={hasError ? 'Retry post' : 'Send post'}
                 >
                     {loading ? (
-                        <LoadingIcon size={24} className="text-main" />
+                        <LoadingIcon size="lg" className="text-main" />
                     ) : (
                         <SendIcon
                             className={cn('text-tabLine', {
@@ -220,7 +220,7 @@ export function ComposeSend(_props: ComposeSendProps) {
                     ) : null}
                     {loading ? (
                         <>
-                            <LoadingIcon size={16} className="animate-spin" />
+                            <LoadingIcon size="sm" />
                             <span>
                                 <Trans>Posting...</Trans>
                             </span>

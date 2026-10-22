@@ -345,7 +345,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                             aria-busy
                             className="pointer-events-none absolute inset-0 flex items-center justify-center"
                         >
-                            <LoadingIcon size={28} className="text-second" />
+                            <LoadingIcon size="lg" className="text-second" />
                         </div>
                     )}
                 </div>

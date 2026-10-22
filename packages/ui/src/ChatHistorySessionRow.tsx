@@ -142,7 +142,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                         {isStreaming ? (
                             <>
                                 <span aria-hidden="true">
-                                    <LoadingIcon size={14} className="text-second" />
+                                    <LoadingIcon size="sm" className="text-second" />
                                 </span>
                                 <Trans>Streaming…</Trans>
                             </>

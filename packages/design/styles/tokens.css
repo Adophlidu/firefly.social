@@ -39,6 +39,8 @@
     --color-collected: 24 195 123; /* #18c37b */
     --color-bottom80: rgba(255, 255, 255, 0.8); /* #ffffffcc */
     --color-bg: rgba(249, 249, 249, 1); /* #f9f9f9 */
+    /* Skeleton placeholder fill: visible on both primaryBottom and bg surfaces. */
+    --color-skeleton: #ececef;
     --color-bg-modal: rgba(249, 249, 249, 1); /* #f9f9f9 */
     --m-modal-title-bg:
         linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 100%),
@@ -146,6 +148,8 @@
         --color-third: rgba(255, 255, 255, 0.44); /* #ffffff70 */
         --color-secondary: rgba(255, 255, 255, 0.78); /* #ffffffc7 */
         --color-bg: rgba(255, 255, 255, 0.08); /* #ffffff14 */
+        /* Skeleton placeholder fill: visible on both primaryBottom and bg surfaces. */
+        --color-skeleton: rgba(255, 255, 255, 0.14); /* #ffffff24 */
         --color-bg-modal: rgba(0, 0, 0); /* #000000 */
         --m-modal-title-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.06) 100%);
         --color-input: rgba(255, 255, 255, 1); /* #ffffff */
@@ -221,6 +225,8 @@
     --color-collected: 24 195 123; /* #18c37b */
     --color-bottom80: rgba(255, 255, 255, 0.8); /* #ffffffcc */
     --color-bg: rgba(249, 249, 249, 1); /* #f9f9f9 */
+    /* Skeleton placeholder fill: visible on both primaryBottom and bg surfaces. */
+    --color-skeleton: #ececef;
     --color-bg-modal: rgba(249, 249, 249, 1); /* #f9f9f9 */
     --m-modal-title-bg:
         linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 100%),
@@ -316,6 +322,8 @@
     --color-third: rgba(255, 255, 255, 0.44); /* #ffffff70 */
     --color-secondary: rgba(255, 255, 255, 0.78); /* #ffffffc7 */
     --color-bg: rgba(255, 255, 255, 0.08); /* #ffffff14 */
+    /* Skeleton placeholder fill: visible on both primaryBottom and bg surfaces. */
+    --color-skeleton: rgba(255, 255, 255, 0.14); /* #ffffff24 */
     --color-bg-modal: rgba(0, 0, 0); /* #000000 */
     --m-modal-title-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.06) 100%);
     --color-input: rgba(255, 255, 255, 1); /* #ffffff */

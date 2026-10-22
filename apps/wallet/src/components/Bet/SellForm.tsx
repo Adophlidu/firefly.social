@@ -1,3 +1,4 @@
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { safe } from '@dimensiondev/web3/numbers';
@@ -14,7 +15,6 @@ import { BetLimitPriceCentsInput } from '#/components/Bet/BetLimitPriceCentsInpu
 import { useSyncLimitPriceCents } from '#/components/Bet/useSyncLimitPriceCents.js';
 import { Button } from '#/components/Button.js';
 import { RestrictedRegionButton } from '#/components/Geoblock/RestrictedRegionButton.js';
-import { Skeleton } from '#/components/Skeleton.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';

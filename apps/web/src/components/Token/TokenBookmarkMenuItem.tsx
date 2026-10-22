@@ -30,7 +30,7 @@ export const TokenBookmarkMenuItem = memo<TokenBookmarkMenuItemProps>(function T
                 onClick?.();
             }}
         >
-            {isPending ? <LoadingIcon size={18} /> : <BookmarkIcon width={18} height={18} />}
+            {isPending ? <LoadingIcon size="md" /> : <BookmarkIcon width={18} height={18} />}
             <span className="font-bold leading-[22px] text-main">
                 {bookmarked ? <Trans>Remove from Bookmarks</Trans> : <Trans>Bookmark</Trans>}
             </span>

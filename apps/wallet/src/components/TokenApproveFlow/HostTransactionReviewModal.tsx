@@ -1,5 +1,6 @@
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { delay } from '@dimensiondev/utils/delay';
 import { getChainName } from '@dimensiondev/web3/chains/getChainName';
 import { t } from '@lingui/core/macro';
@@ -19,7 +20,6 @@ import {
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
-import { Skeleton } from '#/components/Skeleton.js';
 import { config } from '#/configs/wagmiClient.js';
 import { describeRedPacketSpend } from '#/helpers/evm/describeRedPacketSpend.js';
 import { tryParseRedPacketCreateFromCalldata } from '#/helpers/evm/redPacketCalldata.js';

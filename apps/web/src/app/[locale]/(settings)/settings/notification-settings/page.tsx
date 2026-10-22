@@ -68,7 +68,7 @@ export default function NotificationPage() {
             <div className="relative w-full">
                 {isLoading || isRefetching ? (
                     <div className="absolute inset-0 flex justify-center bg-primaryBottom/50 pt-32">
-                        <LoadingIcon size={24} />
+                        <LoadingIcon size="lg" />
                     </div>
                 ) : null}
                 <div className="space-y-6">

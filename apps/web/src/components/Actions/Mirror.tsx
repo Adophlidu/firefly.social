@@ -137,7 +137,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                     >
                         <span className="inline-flex size-7 items-center justify-center rounded-full hover:bg-secondarySuccess/[.20]">
                             {mirrorLoading ? (
-                                <LoadingIcon className="text-second" size={20} />
+                                <LoadingIcon className="text-second" size="md" />
                             ) : (
                                 <RepostIcon
                                     width={20}

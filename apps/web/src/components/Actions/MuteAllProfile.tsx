@@ -82,7 +82,7 @@ function MuteAllProfileBase({ identity, onClose, className }: MuteAllProfileBase
 
     return (
         <MenuButton onClick={handleMuteAll} disabled={loading} className={className}>
-            {loading ? <LoadingIcon size={18} /> : <VolumeOffIcon width={18} height={18} />}
+            {loading ? <LoadingIcon size="md" /> : <VolumeOffIcon width={18} height={18} />}
             <span className="font-bold leading-[22px] text-main">
                 <Trans>Mute all</Trans>
             </span>

@@ -126,7 +126,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                 >
                     {verifying ? (
                         <>
-                            <LoadingIcon size={16} className="text-white" />
+                            <LoadingIcon size="sm" className="text-white" />
                             <Trans>Verifying...</Trans>
                         </>
                     ) : (
@@ -146,7 +146,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                 >
                     {joining ? (
                         <>
-                            <LoadingIcon size={14} className="text-[#9333ea]" />
+                            <LoadingIcon size="sm" className="text-[#9333ea]" />
                             <span className="text-[#9333ea]">
                                 <Trans>Joining the waitlist...</Trans>
                             </span>

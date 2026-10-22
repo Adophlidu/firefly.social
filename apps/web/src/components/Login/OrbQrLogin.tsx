@@ -193,7 +193,7 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
             {!qr ? (
                 <div className="flex items-center justify-center" style={{ width: size + 32, height: size + 32 }}>
                     {loading ? (
-                        <LoadingIcon size={26} />
+                        <LoadingIcon size="lg" />
                     ) : (
                         <ClickableButton onClick={retrySignIn} aria-label="Retry sign in">
                             <ReloadIcon width={36} height={36} />

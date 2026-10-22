@@ -45,7 +45,7 @@ function MethodRow({
                 </span>
             </span>
             {disabled ? (
-                <LoadingIcon size={18} />
+                <LoadingIcon size="md" />
             ) : (
                 <ChevronRightIcon width={16} height={16} className="shrink-0 text-ui-v2-text-tertiary" />
             )}

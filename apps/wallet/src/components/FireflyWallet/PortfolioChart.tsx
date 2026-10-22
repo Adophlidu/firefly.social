@@ -1,5 +1,5 @@
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
-import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -220,7 +220,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                 </div>
                 {isFetching ? (
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                        <LoaderIcon className="size-6 animate-spin text-ui-v2-text-secondary" />
+                        <LoadingIcon size="lg" className="text-ui-v2-text-secondary" />
                     </div>
                 ) : null}
             </div>
