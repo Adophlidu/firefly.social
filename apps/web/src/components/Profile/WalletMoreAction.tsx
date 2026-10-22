@@ -4,11 +4,13 @@ import { Source } from '@dimensiondev/enums';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { MenuItem, type MenuProps } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
 import { compact, sum } from 'lodash-es';
 import { memo } from 'react';
 import type { Address } from 'viem';
@@ -42,7 +44,11 @@ export const WalletMoreAction = memo<MoreProps>(function WalletMoreAction({ prof
 
     return (
         <MoreActionMenu
-            button={<MoreIcon width={22} height={22} className="shrink-0" />}
+            button={
+                <Tooltip content={<Trans>More</Trans>} placement="top">
+                    <MoreIcon width={22} height={22} className="shrink-0" />
+                </Tooltip>
+            }
             className={className}
             buttonClassName={cn(
                 'size-8 justify-center rounded-lg bg-primaryBottom text-main dark:bg-white dark:bg-opacity-[0.08]',

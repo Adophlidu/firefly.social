@@ -5,6 +5,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -52,7 +53,11 @@ export function FireflyAccountMoreButton({ profile, walletProfile, profiles = []
 
     return (
         <MoreActionMenu
-            button={<MoreIcon width={22} height={22} className="shrink-0" />}
+            button={
+                <Tooltip content={<Trans>More</Trans>} placement="top">
+                    <MoreIcon width={22} height={22} className="shrink-0" />
+                </Tooltip>
+            }
             buttonProps={{
                 className:
                     'bg-bg text-second inline-flex size-8 items-center justify-center rounded-lg active:opacity-50 md:hover:opacity-60',
