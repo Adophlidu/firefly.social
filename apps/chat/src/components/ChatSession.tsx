@@ -63,13 +63,11 @@ import {
     requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
 import {
-    buildImageUserContent,
-    CHAT_IMAGE_ACCEPT,
-    type ImageAttachmentDraft,
-    isAcceptedImageType,
-    MAX_CHAT_IMAGES,
-    prepareImageAttachment,
-} from '#/lib/imageAttachments.js';
+    buildAttachmentUserContent,
+    type ChatAttachmentDraft,
+    MAX_CHAT_ATTACHMENTS,
+    prepareChatAttachment,
+} from '#/lib/chatAttachments.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import {
     type ChatModelId,
@@ -111,7 +109,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const [embedded, setEmbedded] = useState(false);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
-    const [attachments, setAttachments] = useState<ImageAttachmentDraft[]>([]);
+    const [attachments, setAttachments] = useState<ChatAttachmentDraft[]>([]);
     // The entity card attached from a Firefly detail page, sent as a
     // firefly-ui comment ahead of the typed text.
     const [contextCard, setContextCard] = useState<ClientToolInvocation | null>(null);
@@ -417,15 +415,15 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const handleAddFiles = useCallback(
         async (incoming: readonly File[]) => {
             for (const file of incoming) {
-                if (attachmentsRef.current.length >= MAX_CHAT_IMAGES) {
-                    setToast({ type: 'info', message: t`You can attach up to 4 images.` });
+                if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
+                    setToast({ type: 'info', message: t`You can attach up to 4 files.` });
                     break;
                 }
-                const result = await prepareImageAttachment(file);
+                const result = await prepareChatAttachment(file);
                 if (!result.ok) {
-                    let message = t`Could not attach that image.`;
-                    if (result.error.kind === 'unsupported-type') message = t`That file type is not supported.`;
-                    else if (result.error.kind === 'too-large') message = t`Image is too large.`;
+                    let message = t`Could not attach that file.`;
+                    if (result.error.kind === 'empty') message = t`That file is empty.`;
+                    else if (result.error.kind === 'too-large') message = t`File is too large. The limit is 10 MB.`;
                     setToast({ type: 'error', message });
                     continue;
                 }
@@ -450,25 +448,25 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     }, []);
 
     const dispatchSend = useCallback(
-        (text: string, images: readonly ImageAttachmentDraft[]) => {
+        (text: string, files: readonly ChatAttachmentDraft[]) => {
             outgoingRef.current = true;
             isBusyRef.current = true;
             setToast(null);
             setStreamError(null);
             setPendingOptimisticUserTurn(
-                images.length
+                files.length
                     ? {
                           text,
-                          files: images.map((image) => ({
-                              mediaType: image.mediaType,
-                              url: image.previewUrl,
-                              filename: image.filename,
-                              size: image.size,
+                          files: files.map((file) => ({
+                              mediaType: file.mediaType,
+                              url: file.previewUrl,
+                              filename: file.filename,
+                              size: file.size,
                           })),
                       }
                     : null,
             );
-            const payload = images.length ? buildImageUserContent(text, images) : text;
+            const payload = files.length ? buildAttachmentUserContent(text, files) : text;
             // Queue, not steer: a follow-up waits for the running turn instead
             // of being folded into it. The local send queue already holds
             // messages until the turn settles; this keeps a send that races the
@@ -483,8 +481,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 setValue(restored.text);
                 setContextCard(restored.invocation);
                 setQuote(restored.quote);
-                attachmentsRef.current = [...images];
-                setAttachments([...images]);
+                attachmentsRef.current = [...files];
+                setAttachments([...files]);
             });
         },
         [send],
@@ -525,14 +523,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         // A quote only frames a question; it never goes out on its own.
         if (quote && !value.trim()) return;
         const message = composeUserMessageText(contextCard, value.trim(), quote);
-        const images = attachmentsRef.current;
-        if (!hasDraftContent(message, images)) return;
+        const files = attachmentsRef.current;
+        if (!hasDraftContent(message, files)) return;
         clearComposerDraft();
         if (isBusyRef.current) {
-            enqueue(message, images);
+            enqueue(message, files);
             return;
         }
-        dispatchSend(message, images);
+        dispatchSend(message, files);
     };
 
     // A card handed over by the host ("Ask Firefly AI" on a detail page): a
@@ -700,9 +698,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             });
 
             for (const draft of pending) {
-                for (const image of draft.attachments) {
-                    createdUrlsRef.current.delete(image.previewUrl);
-                    URL.revokeObjectURL(image.previewUrl);
+                for (const file of draft.attachments) {
+                    createdUrlsRef.current.delete(file.previewUrl);
+                    URL.revokeObjectURL(file.previewUrl);
                 }
             }
 
@@ -743,9 +741,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             attachments={attachments}
             onRemoveAttachment={handleRemoveAttachment}
             onAddFiles={handleAddFiles}
-            fileAccept={CHAT_IMAGE_ACCEPT}
-            acceptFile={(file) => isAcceptedImageType(file.type)}
-            attachDisabled={attachments.length >= MAX_CHAT_IMAGES}
+            attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
             isBusy={isBusy}
             onSend={handleSend}
             onStop={handleStop}

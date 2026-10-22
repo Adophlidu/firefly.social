@@ -217,6 +217,7 @@ const PreviewChatInput = memo(function PreviewChatInput({
                         }}
                         onAddFiles={handleAddFiles}
                         fileAccept="image/jpeg,image/png,image/webp,image/gif"
+                        acceptFile={(file) => file.type.startsWith('image/')}
                         attachDisabled={attachments.length >= 4}
                         isBusy={isBusy}
                         onSend={handleSend}

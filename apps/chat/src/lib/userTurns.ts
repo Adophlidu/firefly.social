@@ -34,17 +34,17 @@ export function getUserTurns(messages: readonly EveMessage[]): UserTurn[] {
             turns.push({ id: message.id, text: content.quote.replace(/\s+/g, ' ').trim() });
             continue;
         }
-        const imageLabel = imageTurnLabel(message);
-        if (imageLabel) turns.push({ id: message.id, text: imageLabel });
+        const attachmentLabel = attachmentTurnLabel(message);
+        if (attachmentLabel) turns.push({ id: message.id, text: attachmentLabel });
     }
 
     return turns;
 }
 
-function imageTurnLabel(message: EveMessage): string | null {
+function attachmentTurnLabel(message: EveMessage): string | null {
     const file = message.parts.find((part) => part.type === 'file');
     if (file?.type !== 'file') return null;
-    return file.filename || 'Image';
+    return file.filename || (file.mediaType.startsWith('image/') ? 'Image' : 'File');
 }
 
 /**

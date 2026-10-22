@@ -30,9 +30,6 @@ msgstr "할 일을 업데이트함"
 msgid "Older"
 msgstr "이전"
 
-msgid "That file type is not supported."
-msgstr "지원하지 않는 파일 형식입니다."
-
 msgid "To"
 msgstr "수신"
 
@@ -173,9 +170,6 @@ msgstr "스트림을 재생할 수 없습니다."
 msgid "native token"
 msgstr "네이티브 토큰"
 
-msgid "Attach images"
-msgstr "이미지 첨부"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
 
@@ -216,9 +210,6 @@ msgstr "시가총액"
 
 msgid "Search Users"
 msgstr "사용자 검색"
-
-msgid "Remove image"
-msgstr "이미지 제거"
 
 msgid "Made with AI"
 msgstr "AI로 제작됨"
@@ -507,9 +498,6 @@ msgstr "지갑 조회 {count}회 진행 중"
 
 msgid "Port {port}"
 msgstr "포트 {port}"
-
-msgid "You can attach up to 4 images."
-msgstr "이미지는 최대 4장까지 첨부할 수 있습니다."
 
 msgid "Send Transaction"
 msgstr "트랜잭션 전송"
@@ -883,9 +871,6 @@ msgstr "지우기에 실패했습니다."
 msgid "Pinned"
 msgstr "고정됨"
 
-msgid "Image is too large."
-msgstr "이미지가 너무 큽니다."
-
 msgid "OKX Request"
 msgstr "OKX 요청"
 
@@ -1016,6 +1001,9 @@ msgstr "로그인"
 msgid "Open {title}"
 msgstr "{title} 열기"
 
+msgid "Attach files"
+msgstr "파일 첨부"
+
 msgid "Ask about this excerpt"
 msgstr "이 발췌문에 대해 질문하기"
 
@@ -1036,6 +1024,9 @@ msgstr "사이트 미리보기 1개를 염"
 
 msgid "Wallet Balance"
 msgstr "지갑 잔액"
+
+msgid "File is too large. The limit is 10 MB."
+msgstr "파일이 너무 큽니다. 최대 10MB까지 가능합니다."
 
 msgid "Passed"
 msgstr "통과"
@@ -1297,6 +1288,9 @@ msgstr "마켓 검색"
 msgid "Load Skill"
 msgstr "스킬 불러오기"
 
+msgid "Could not attach that file."
+msgstr "이 파일을 첨부할 수 없습니다."
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1314,9 +1308,6 @@ msgstr "지금 Polymarket 상위 트레이더는 누구이며, 무엇에 베팅�
 
 msgid "Token"
 msgstr "토큰"
-
-msgid "Could not attach that image."
-msgstr "이미지를 첨부할 수 없습니다."
 
 msgid "Best ETH staking pools"
 msgstr "최고의 ETH 스테이킹 풀"
@@ -1350,6 +1341,9 @@ msgstr "미결제약정(OI) 기준 무기한 선물 DEX 순위."
 
 msgid "Check Aave's TVL"
 msgstr "Aave TVL 확인"
+
+msgid "Remove attachment"
+msgstr "첨부 파일 삭제"
 
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"
@@ -1460,6 +1454,9 @@ msgstr "지우기"
 
 msgid "Running command"
 msgstr "명령 실행 중"
+
+msgid "You can attach up to 4 files."
+msgstr "파일은 최대 4개까지 첨부할 수 있습니다."
 
 msgid "Continue"
 msgstr "계속"
@@ -1591,6 +1588,9 @@ msgstr "스마트"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회를 완료함"
+
+msgid "That file is empty."
+msgstr "빈 파일입니다."
 
 msgid "Highest-earning protocols"
 msgstr "수익 상위 프로토콜"

@@ -739,9 +739,6 @@ msgstr "精算までの時間"
 msgid "Most Inhibitors"
 msgstr "インヒビター最多"
 
-msgid "Attach images"
-msgstr "画像を添付"
-
 msgid "Avg"
 msgstr "平均"
 
@@ -977,9 +974,6 @@ msgstr "クローズドポジションを見る"
 
 msgid "Anti whale can be modified."
 msgstr "反クジラ機能は変更可能です。"
-
-msgid "Remove image"
-msgstr "画像を削除"
 
 msgid "Insufficient margin."
 msgstr "証拠金が不足しています。"
@@ -4614,6 +4608,9 @@ msgstr "すべて表示"
 msgid "This token contract has not been verified. We cannot check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud users of their assets."
 msgstr "このトークンコントラクトは検証されていません。コントラクトコードの詳細を確認できません。ソース不明のトークンコントラクトには、ユーザーの資産を詐取する悪意のある機能がある可能性があります。"
 
+msgid "Attach files"
+msgstr "ファイルを添付"
+
 msgid "Round of 32"
 msgstr "ベスト32"
 
@@ -6243,6 +6240,9 @@ msgstr "フォローしている人はこのトークンを取引していませ
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "探索 - Farcaster、Lens、Bluesky のトレンドクラブ - Firefly"
+
+msgid "Remove attachment"
+msgstr "添付ファイルを削除"
 
 msgid "Search clubs"
 msgstr "クラブを検索"

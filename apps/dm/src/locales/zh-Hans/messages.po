@@ -164,9 +164,6 @@ msgstr "视频流不可用。"
 msgid "native token"
 msgstr "原生代币"
 
-msgid "Attach images"
-msgstr "添加图片"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "用户名必须以字母或数字开头，中间只能包含下划线 (_)"
 
@@ -204,9 +201,6 @@ msgstr "市值"
 
 msgid "Search Users"
 msgstr "搜索用户"
-
-msgid "Remove image"
-msgstr "移除图片"
 
 msgid "Made with AI"
 msgstr "AI 创作"
@@ -991,6 +985,9 @@ msgstr "所有"
 
 msgid "Open {title}"
 msgstr "打开 {title}"
+
+msgid "Attach files"
+msgstr "添加文件"
 
 msgid "Ask about this excerpt"
 msgstr "就这段内容提问"

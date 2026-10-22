@@ -167,9 +167,6 @@ msgstr "Transmisión no disponible."
 msgid "native token"
 msgstr "token nativo"
 
-msgid "Attach images"
-msgstr "Adjuntar imágenes"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
 
@@ -208,9 +205,6 @@ msgstr "Capitalización de mercado"
 
 msgid "Search Users"
 msgstr "Buscar usuarios"
-
-msgid "Remove image"
-msgstr "Eliminar imagen"
 
 msgid "Made with AI"
 msgstr "Hecho con IA"
@@ -1002,6 +996,9 @@ msgstr "Todos"
 
 msgid "Open {title}"
 msgstr "Abrir {title}"
+
+msgid "Attach files"
+msgstr "Adjuntar archivos"
 
 msgid "Ask about this excerpt"
 msgstr "Pregunta sobre este fragmento"

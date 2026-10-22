@@ -739,9 +739,6 @@ msgstr "정산까지 남은 시간"
 msgid "Most Inhibitors"
 msgstr "최다 억제기"
 
-msgid "Attach images"
-msgstr "이미지 첨부"
-
 msgid "Avg"
 msgstr "평균"
 
@@ -977,9 +974,6 @@ msgstr "청산된 포지션 보기"
 
 msgid "Anti whale can be modified."
 msgstr "반고래 메커니즘을 수정할 수 있습니다."
-
-msgid "Remove image"
-msgstr "이미지 제거"
 
 msgid "Insufficient margin."
 msgstr "마진이 부족합니다."
@@ -4614,6 +4608,9 @@ msgstr "전체 보기"
 msgid "This token contract has not been verified. We cannot check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud users of their assets."
 msgstr "이 토큰 컨트랙트는 검증되지 않았습니다. 컨트랙트 코드를 확인할 수 없습니다. 출처가 불분명한 토큰 컨트랙트는 사용자 자산을 사취하는 악성 기능이 있을 수 있습니다."
 
+msgid "Attach files"
+msgstr "파일 첨부"
+
 msgid "Round of 32"
 msgstr "32강"
 
@@ -6243,6 +6240,9 @@ msgstr "팔로우한 사람 중 이 토큰을 거래한 사람이 없습니다."
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "탐색 - Farcaster, Lens, Bluesky 인기 클럽 - Firefly"
+
+msgid "Remove attachment"
+msgstr "첨부 파일 삭제"
 
 msgid "Search clubs"
 msgstr "클럽 검색"

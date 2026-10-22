@@ -164,9 +164,6 @@ msgstr "스트림을 재생할 수 없습니다."
 msgid "native token"
 msgstr "네이티브 토큰"
 
-msgid "Attach images"
-msgstr "이미지 첨부"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
 
@@ -204,9 +201,6 @@ msgstr "시가총액"
 
 msgid "Search Users"
 msgstr "사용자 검색"
-
-msgid "Remove image"
-msgstr "이미지 제거"
 
 msgid "Made with AI"
 msgstr "AI로 제작됨"
@@ -991,6 +985,9 @@ msgstr "전체"
 
 msgid "Open {title}"
 msgstr "{title} 열기"
+
+msgid "Attach files"
+msgstr "파일 첨부"
 
 msgid "Ask about this excerpt"
 msgstr "이 발췌문에 대해 질문하기"

@@ -1,3 +1,13 @@
+import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+import { CodeIcon } from '@dimensiondev/icons/CodeIcon';
+import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
+import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
+import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
+import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
+import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
+import { TableIcon } from '@dimensiondev/icons/TableIcon';
+import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
+
 export type PreviewFileIcon =
     | 'html'
     | 'pdf'
@@ -9,6 +19,19 @@ export type PreviewFileIcon =
     | 'table'
     | 'archive'
     | 'file';
+
+export const PREVIEW_FILE_ICON = {
+    html: GlobeIcon,
+    pdf: DocumentIcon,
+    markdown: DocumentTextIcon,
+    image: ImageIcon,
+    video: VideoIcon,
+    audio: MusicIcon,
+    code: CodeIcon,
+    table: TableIcon,
+    archive: ArchiveIcon,
+    file: DocumentIcon,
+} as const satisfies Record<PreviewFileIcon, typeof DocumentIcon>;
 
 const IMAGE = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'bmp', 'avif', 'tif', 'tiff']);
 const VIDEO = new Set(['mp4', 'webm', 'mov', 'mkv', 'avi']);

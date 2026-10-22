@@ -31,9 +31,6 @@ msgstr "Updated todos"
 msgid "Older"
 msgstr "Older"
 
-msgid "That file type is not supported."
-msgstr "That file type is not supported."
-
 msgid "To"
 msgstr "To"
 
@@ -176,9 +173,6 @@ msgstr "Stream unavailable."
 msgid "native token"
 msgstr "native token"
 
-msgid "Attach images"
-msgstr "Attach images"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
 
@@ -220,9 +214,6 @@ msgstr "Market Cap"
 
 msgid "Search Users"
 msgstr "Search Users"
-
-msgid "Remove image"
-msgstr "Remove image"
 
 msgid "Made with AI"
 msgstr "Made with AI"
@@ -511,9 +502,6 @@ msgstr "Making {count} wallet lookups"
 
 msgid "Port {port}"
 msgstr "Port {port}"
-
-msgid "You can attach up to 4 images."
-msgstr "You can attach up to 4 images."
 
 msgid "Send Transaction"
 msgstr "Send Transaction"
@@ -893,9 +881,6 @@ msgstr "Clear failed."
 msgid "Pinned"
 msgstr "Pinned"
 
-msgid "Image is too large."
-msgstr "Image is too large."
-
 msgid "OKX Request"
 msgstr "OKX Request"
 
@@ -1027,6 +1012,9 @@ msgstr "Sign In"
 msgid "Open {title}"
 msgstr "Open {title}"
 
+msgid "Attach files"
+msgstr "Attach files"
+
 msgid "Ask about this excerpt"
 msgstr "Ask about this excerpt"
 
@@ -1047,6 +1035,9 @@ msgstr "Opened 1 site preview"
 
 msgid "Wallet Balance"
 msgstr "Wallet Balance"
+
+msgid "File is too large. The limit is 10 MB."
+msgstr "File is too large. The limit is 10 MB."
 
 msgid "Passed"
 msgstr "Passed"
@@ -1310,6 +1301,9 @@ msgstr "Search Markets"
 msgid "Load Skill"
 msgstr "Load Skill"
 
+msgid "Could not attach that file."
+msgstr "Could not attach that file."
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1327,9 +1321,6 @@ msgstr "Who are the top traders on Polymarket right now, and what are they betti
 
 msgid "Token"
 msgstr "Token"
-
-msgid "Could not attach that image."
-msgstr "Could not attach that image."
 
 msgid "Best ETH staking pools"
 msgstr "Best ETH staking pools"
@@ -1363,6 +1354,9 @@ msgstr "Perpetual futures DEXs ranked by open interest."
 
 msgid "Check Aave's TVL"
 msgstr "Check Aave's TVL"
+
+msgid "Remove attachment"
+msgstr "Remove attachment"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"
@@ -1474,6 +1468,9 @@ msgstr "Clear"
 
 msgid "Running command"
 msgstr "Running command"
+
+msgid "You can attach up to 4 files."
+msgstr "You can attach up to 4 files."
 
 msgid "Continue"
 msgstr "Continue"
@@ -1606,6 +1603,9 @@ msgstr "Smart"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Made {etherscanCount} Etherscan requests"
+
+msgid "That file is empty."
+msgstr "That file is empty."
 
 msgid "Highest-earning protocols"
 msgstr "Highest-earning protocols"

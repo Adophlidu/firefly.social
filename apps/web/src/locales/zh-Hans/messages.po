@@ -739,9 +739,6 @@ msgstr "结算倒计时"
 msgid "Most Inhibitors"
 msgstr "最多抑制器"
 
-msgid "Attach images"
-msgstr "添加图片"
-
 msgid "Avg"
 msgstr "平均"
 
@@ -977,9 +974,6 @@ msgstr "查看已平仓位"
 
 msgid "Anti whale can be modified."
 msgstr "反鲸鱼机制可以被修改。"
-
-msgid "Remove image"
-msgstr "移除图片"
 
 msgid "Insufficient margin."
 msgstr "保证金不足。"
@@ -4614,6 +4608,9 @@ msgstr "查看全部"
 msgid "This token contract has not been verified. We cannot check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud users of their assets."
 msgstr "此代币合约尚未验证，无法检查合约代码。未验证的代币合约可能包含恶意功能。"
 
+msgid "Attach files"
+msgstr "添加文件"
+
 msgid "Round of 32"
 msgstr "32强"
 
@@ -6243,6 +6240,9 @@ msgstr "你关注的人没有交易过这个代币哦。"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "探索 - 来自 Farcaster、Lens 和 Bluesky 的热门圈子 - Firefly"
+
+msgid "Remove attachment"
+msgstr "移除附件"
 
 msgid "Search clubs"
 msgstr "搜索圈子"

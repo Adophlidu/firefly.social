@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 
-import type { ImageAttachmentDraft } from '#/lib/imageAttachments.js';
+import type { ChatAttachmentDraft } from '#/lib/chatAttachments.js';
 import { createQueuedDraft, enqueueDraft, type QueuedChatDraft } from '#/lib/sendQueue.js';
 
 export function useSendQueue() {
@@ -10,7 +10,7 @@ export function useSendQueue() {
     const pendingRef = useRef(pending);
     pendingRef.current = pending;
 
-    const enqueue = useCallback((text: string, attachments: readonly ImageAttachmentDraft[]) => {
+    const enqueue = useCallback((text: string, attachments: readonly ChatAttachmentDraft[]) => {
         const draft = createQueuedDraft(text, attachments);
         setPending((current) => enqueueDraft(current, draft));
         return draft;

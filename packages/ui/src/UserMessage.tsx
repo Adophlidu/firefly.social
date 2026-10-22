@@ -1,5 +1,6 @@
 'use client';
 
+import { ChatFileChip } from '@dimensiondev/ui/ChatFileChip';
 import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
 import { cn } from '@dimensiondev/utils/cn';
@@ -9,6 +10,7 @@ import pulseCss from '#/ToolCallCard.module.css';
 import { isUserMessagePending, type UserMessageMetadata } from '#/userMessagePending.js';
 import {
     getMessageText,
+    getUserFileParts,
     getUserImageParts,
     getUserMessageContent,
     userMessageElementId,
@@ -28,7 +30,8 @@ interface UserMessageProps {
 export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClick }: UserMessageProps) {
     const { text, invocation, quote } = getUserMessageContent(message);
     const images = getUserImageParts(message);
-    if (!text && !invocation && images.length === 0) return null;
+    const files = getUserFileParts(message);
+    if (!text && !invocation && images.length === 0 && files.length === 0) return null;
     const pending = isUserMessagePending(message);
 
     return (
@@ -59,6 +62,18 @@ export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClic
                             alt={image.filename ?? ''}
                             className="max-h-48 max-w-[min(240px,100%)] rounded-2xl object-cover"
                         />
+                    ))}
+                </div>
+            ) : null}
+            {files.length > 0 ? (
+                <div
+                    className={cn(
+                        'flex max-w-[min(525px,82%)] flex-wrap justify-end gap-1.5',
+                        pending ? pulseCss.pulse : undefined,
+                    )}
+                >
+                    {files.map((file, index) => (
+                        <ChatFileChip key={`${file.filename}-${index}`} filename={file.filename ?? ''} />
                     ))}
                 </div>
             ) : null}

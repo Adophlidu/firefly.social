@@ -745,9 +745,6 @@ msgstr "Cuenta atrás para la liquidación"
 msgid "Most Inhibitors"
 msgstr "Más Inhibidores"
 
-msgid "Attach images"
-msgstr "Adjuntar imágenes"
-
 msgid "Avg"
 msgstr "Prom"
 
@@ -984,9 +981,6 @@ msgstr "Ver posiciones cerradas"
 
 msgid "Anti whale can be modified."
 msgstr "El Anti whale se puede modificar."
-
-msgid "Remove image"
-msgstr "Eliminar imagen"
 
 msgid "Insufficient margin."
 msgstr "Margen insuficiente."
@@ -4644,6 +4638,9 @@ msgstr "Ver todo"
 msgid "This token contract has not been verified. We cannot check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud users of their assets."
 msgstr "Este contrato de token no ha sido verificado. No podemos consultar el código del contrato para más detalles. Los contratos de tokens sin código fuente probablemente tengan funciones maliciosas para defraudar a sus usuarios de sus activos."
 
+msgid "Attach files"
+msgstr "Adjuntar archivos"
+
 msgid "Round of 32"
 msgstr "Dieciseisavos de final"
 
@@ -6281,6 +6278,9 @@ msgstr "Nadie a quien sigues ha comerciado con este token."
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "Explorar - clubes en tendencia de Farcaster, Lens y Bluesky - Firefly"
+
+msgid "Remove attachment"
+msgstr "Eliminar adjunto"
 
 msgid "Search clubs"
 msgstr "Buscar clubes"

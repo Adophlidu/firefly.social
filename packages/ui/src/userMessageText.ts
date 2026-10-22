@@ -37,3 +37,10 @@ export function getUserImageParts(message: { parts: readonly UserMessageFilePart
         (part) => part.type === 'file' && Boolean(part.url) && (part.mediaType ?? '').startsWith('image/'),
     );
 }
+
+/** Attachments shown as file chips: everything getUserImageParts cannot render as a thumbnail. */
+export function getUserFileParts(message: { parts: readonly UserMessageFilePart[] }): UserMessageFilePart[] {
+    return message.parts.filter(
+        (part) => part.type === 'file' && (!part.url || !(part.mediaType ?? '').startsWith('image/')),
+    );
+}

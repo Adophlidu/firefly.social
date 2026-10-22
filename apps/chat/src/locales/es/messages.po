@@ -32,9 +32,6 @@ msgstr "Tareas actualizadas"
 msgid "Older"
 msgstr "Anteriores"
 
-msgid "That file type is not supported."
-msgstr "Ese tipo de archivo no es compatible."
-
 msgid "To"
 msgstr "Para"
 
@@ -177,9 +174,6 @@ msgstr "Transmisión no disponible."
 msgid "native token"
 msgstr "token nativo"
 
-msgid "Attach images"
-msgstr "Adjuntar imágenes"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
 
@@ -221,9 +215,6 @@ msgstr "Capitalización de mercado"
 
 msgid "Search Users"
 msgstr "Buscar usuarios"
-
-msgid "Remove image"
-msgstr "Eliminar imagen"
 
 msgid "Made with AI"
 msgstr "Hecho con IA"
@@ -512,9 +503,6 @@ msgstr "Consultando {count} wallets"
 
 msgid "Port {port}"
 msgstr "Puerto {port}"
-
-msgid "You can attach up to 4 images."
-msgstr "Puedes adjuntar hasta 4 imágenes."
 
 msgid "Send Transaction"
 msgstr "Enviar transacción"
@@ -894,9 +882,6 @@ msgstr "Error al borrar."
 msgid "Pinned"
 msgstr "Fijados"
 
-msgid "Image is too large."
-msgstr "La imagen es demasiado grande."
-
 msgid "OKX Request"
 msgstr "Solicitud de OKX"
 
@@ -1028,6 +1013,9 @@ msgstr "Iniciar sesión"
 msgid "Open {title}"
 msgstr "Abrir {title}"
 
+msgid "Attach files"
+msgstr "Adjuntar archivos"
+
 msgid "Ask about this excerpt"
 msgstr "Pregunta sobre este fragmento"
 
@@ -1048,6 +1036,9 @@ msgstr "Abrió 1 vista previa"
 
 msgid "Wallet Balance"
 msgstr "Saldo de wallet"
+
+msgid "File is too large. The limit is 10 MB."
+msgstr "El archivo es demasiado grande. El límite es de 10 MB."
 
 msgid "Passed"
 msgstr "Aprobado"
@@ -1311,6 +1302,9 @@ msgstr "Buscar mercados"
 msgid "Load Skill"
 msgstr "Cargar habilidad"
 
+msgid "Could not attach that file."
+msgstr "No se pudo adjuntar ese archivo."
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1328,9 +1322,6 @@ msgstr "¿Quiénes son los mejores traders de Polymarket ahora mismo y a qué es
 
 msgid "Token"
 msgstr "Token"
-
-msgid "Could not attach that image."
-msgstr "No se pudo adjuntar esa imagen."
 
 msgid "Best ETH staking pools"
 msgstr "Los mejores pools de staking de ETH"
@@ -1364,6 +1355,9 @@ msgstr "DEX de futuros perpetuos ordenados por interés abierto."
 
 msgid "Check Aave's TVL"
 msgstr "Consulta el TVL de Aave"
+
+msgid "Remove attachment"
+msgstr "Eliminar adjunto"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
@@ -1475,6 +1469,9 @@ msgstr "Borrar"
 
 msgid "Running command"
 msgstr "Ejecutando comando"
+
+msgid "You can attach up to 4 files."
+msgstr "Puedes adjuntar hasta 4 archivos."
 
 msgid "Continue"
 msgstr "Continuar"
@@ -1607,6 +1604,9 @@ msgstr "Inteligente"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
+
+msgid "That file is empty."
+msgstr "Ese archivo está vacío."
 
 msgid "Highest-earning protocols"
 msgstr "Protocolos con más ingresos"

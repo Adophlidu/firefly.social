@@ -164,9 +164,6 @@ msgstr "ストリームを再生できません。"
 msgid "native token"
 msgstr "ネイティブトークン"
 
-msgid "Attach images"
-msgstr "画像を添付"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
@@ -204,9 +201,6 @@ msgstr "時価総額"
 
 msgid "Search Users"
 msgstr "ユーザーを検索"
-
-msgid "Remove image"
-msgstr "画像を削除"
 
 msgid "Made with AI"
 msgstr "AIで作成"
@@ -991,6 +985,9 @@ msgstr "すべて"
 
 msgid "Open {title}"
 msgstr "{title} を開く"
+
+msgid "Attach files"
+msgstr "ファイルを添付"
 
 msgid "Ask about this excerpt"
 msgstr "この抜粋について質問"

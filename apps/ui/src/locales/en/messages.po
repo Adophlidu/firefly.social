@@ -152,9 +152,6 @@ msgstr "Stream unavailable."
 msgid "native token"
 msgstr "native token"
 
-msgid "Attach images"
-msgstr "Attach images"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
 
@@ -190,9 +187,6 @@ msgstr "Market Cap"
 
 msgid "Search Users"
 msgstr "Search Users"
-
-msgid "Remove image"
-msgstr "Remove image"
 
 msgid "Made with AI"
 msgstr "Made with AI"
@@ -823,6 +817,9 @@ msgstr "Sign In"
 msgid "Open {title}"
 msgstr "Open {title}"
 
+msgid "Attach files"
+msgstr "Attach files"
+
 msgid "Ask about this excerpt"
 msgstr "Ask about this excerpt"
 
@@ -1039,6 +1036,9 @@ msgstr "Made 1 trade lookup"
 
 msgid "Pending"
 msgstr "Pending"
+
+msgid "Remove attachment"
+msgstr "Remove attachment"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"

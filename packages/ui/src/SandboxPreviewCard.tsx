@@ -1,15 +1,6 @@
 'use client';
 
-import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
-import { CodeIcon } from '@dimensiondev/icons/CodeIcon';
-import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
-import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
-import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
-import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
-import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
-import { TableIcon } from '@dimensiondev/icons/TableIcon';
-import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -17,7 +8,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
 import { LoadingIcon } from '#/LoadingIcon.js';
-import { previewFileExtension, type PreviewFileIcon, previewFileIcon } from '#/previewFileIcon.js';
+import { PREVIEW_FILE_ICON, previewFileExtension, previewFileIcon } from '#/previewFileIcon.js';
 import type { SandboxPreviewKind } from '#/sandboxPreview.js';
 
 export type { SandboxPreviewKind, SandboxPreviewPayload } from '#/sandboxPreview.js';
@@ -41,19 +32,6 @@ export interface SandboxPreviewCardProps {
     className?: string;
 }
 
-const FILE_ICON = {
-    html: GlobeIcon,
-    pdf: DocumentIcon,
-    markdown: DocumentTextIcon,
-    image: ImageIcon,
-    video: VideoIcon,
-    audio: MusicIcon,
-    code: CodeIcon,
-    table: TableIcon,
-    archive: ArchiveIcon,
-    file: DocumentIcon,
-} as const satisfies Record<PreviewFileIcon, typeof DocumentIcon>;
-
 function KindIcon({ title, busy }: { title: string; busy: boolean }) {
     if (busy) {
         return (
@@ -62,7 +40,7 @@ function KindIcon({ title, busy }: { title: string; busy: boolean }) {
             </span>
         );
     }
-    const Icon = FILE_ICON[previewFileIcon(title)];
+    const Icon = PREVIEW_FILE_ICON[previewFileIcon(title)];
     return <Icon width={20} height={20} className="text-second" />;
 }
 

@@ -57,7 +57,9 @@ export interface ChatInputProps {
     attachments?: readonly ChatInputAttachment[];
     onRemoveAttachment?: (id: string) => void;
     onAddFiles?: (files: readonly File[]) => void | Promise<void>;
+    /** `accept` of the file picker. Omit to allow any file type. */
     fileAccept?: string;
+    /** Filters dropped, picked and pasted files. Omit to accept every file. */
     acceptFile?: (file: File) => boolean;
     attachDisabled?: boolean;
 
@@ -165,7 +167,8 @@ export const ChatInput = memo(function ChatInput({
     const showCommandMenu = visibleCommands.length > 0;
     const resolvedPlaceholder = placeholder ?? (quote ? t`Ask about this excerpt` : t`Ask anything`);
 
-    const handleAddDroppedFiles = (files: readonly File[]) => {
+    const handleAddDroppedFiles = (incoming: readonly File[]) => {
+        const files = acceptFile ? incoming.filter(acceptFile) : incoming;
         if (!onAddFiles || files.length === 0) return;
         void onAddFiles(files);
     };
@@ -223,7 +226,7 @@ export const ChatInput = memo(function ChatInput({
                         accept={fileAccept}
                         multiple
                         className="hidden"
-                        aria-label={t`Attach images`}
+                        aria-label={t`Attach files`}
                         onChange={(event) => {
                             const files = Array.from(event.target.files ?? []);
                             event.target.value = '';
@@ -286,10 +289,8 @@ export const ChatInput = memo(function ChatInput({
                         onChange={(event) => onChange(event.target.value)}
                         onPaste={(event) => {
                             if (!onAddFiles) return;
-                            const files = filesFromDataTransfer(event.clipboardData).filter((file) =>
-                                acceptFile ? acceptFile(file) : file.type.startsWith('image/'),
-                            );
-                            if (!files.length) return;
+                            const files = filesFromDataTransfer(event.clipboardData);
+                            if (!files.length || (acceptFile && !files.some(acceptFile))) return;
                             event.preventDefault();
                             handleAddDroppedFiles(files);
                         }}

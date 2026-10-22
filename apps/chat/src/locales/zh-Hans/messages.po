@@ -30,9 +30,6 @@ msgstr "已更新待办"
 msgid "Older"
 msgstr "更早"
 
-msgid "That file type is not supported."
-msgstr "不支持该文件类型。"
-
 msgid "To"
 msgstr "至"
 
@@ -173,9 +170,6 @@ msgstr "视频流不可用。"
 msgid "native token"
 msgstr "原生代币"
 
-msgid "Attach images"
-msgstr "添加图片"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "用户名必须以字母或数字开头，中间只能包含下划线 (_)"
 
@@ -216,9 +210,6 @@ msgstr "市值"
 
 msgid "Search Users"
 msgstr "搜索用户"
-
-msgid "Remove image"
-msgstr "移除图片"
 
 msgid "Made with AI"
 msgstr "AI 创作"
@@ -507,9 +498,6 @@ msgstr "正在查询 {count} 个钱包"
 
 msgid "Port {port}"
 msgstr "端口 {port}"
-
-msgid "You can attach up to 4 images."
-msgstr "最多可以添加 4 张图片。"
 
 msgid "Send Transaction"
 msgstr "发送交易"
@@ -883,9 +871,6 @@ msgstr "清除失败。"
 msgid "Pinned"
 msgstr "已置顶"
 
-msgid "Image is too large."
-msgstr "图片过大。"
-
 msgid "OKX Request"
 msgstr "OKX 请求"
 
@@ -1016,6 +1001,9 @@ msgstr "登录"
 msgid "Open {title}"
 msgstr "打开 {title}"
 
+msgid "Attach files"
+msgstr "添加文件"
+
 msgid "Ask about this excerpt"
 msgstr "就这段内容提问"
 
@@ -1036,6 +1024,9 @@ msgstr "已打开 1 个站点预览"
 
 msgid "Wallet Balance"
 msgstr "钱包余额"
+
+msgid "File is too large. The limit is 10 MB."
+msgstr "文件过大，上限为 10 MB。"
 
 msgid "Passed"
 msgstr "已通过"
@@ -1297,6 +1288,9 @@ msgstr "搜索市场"
 msgid "Load Skill"
 msgstr "加载技能"
 
+msgid "Could not attach that file."
+msgstr "无法添加该文件。"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1314,9 +1308,6 @@ msgstr "Polymarket 上目前排名靠前的交易者是谁？他们在押注什�
 
 msgid "Token"
 msgstr "代币"
-
-msgid "Could not attach that image."
-msgstr "无法添加该图片。"
 
 msgid "Best ETH staking pools"
 msgstr "最佳 ETH 质押池"
@@ -1350,6 +1341,9 @@ msgstr "按持仓量（OI）排序的永续合约 DEX。"
 
 msgid "Check Aave's TVL"
 msgstr "查看 Aave 的 TVL"
+
+msgid "Remove attachment"
+msgstr "移除附件"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查询 1 次链上数据"
@@ -1460,6 +1454,9 @@ msgstr "清空"
 
 msgid "Running command"
 msgstr "正在运行命令"
+
+msgid "You can attach up to 4 files."
+msgstr "最多可添加 4 个文件。"
 
 msgid "Continue"
 msgstr "继续"
@@ -1591,6 +1588,9 @@ msgstr "智能"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
+
+msgid "That file is empty."
+msgstr "该文件为空。"
 
 msgid "Highest-earning protocols"
 msgstr "收入最高的协议"

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ImageAttachmentDraft } from '#/lib/imageAttachments.js';
+import type { ChatAttachmentDraft } from '#/lib/chatAttachments.js';
 import { createQueuedDraft, draftToPendingUserMessage, enqueueDraft, hasDraftContent } from '#/lib/sendQueue.js';
 
-function attachment(id: string): ImageAttachmentDraft {
+function attachment(id: string): ChatAttachmentDraft {
     return {
         id,
         filename: `${id}.png`,

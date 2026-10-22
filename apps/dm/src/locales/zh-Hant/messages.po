@@ -164,9 +164,6 @@ msgstr "影片串流無法使用。"
 msgid "native token"
 msgstr "原生代幣"
 
-msgid "Attach images"
-msgstr "新增圖片"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
 
@@ -204,9 +201,6 @@ msgstr "市值"
 
 msgid "Search Users"
 msgstr "搜尋使用者"
-
-msgid "Remove image"
-msgstr "移除圖片"
 
 msgid "Made with AI"
 msgstr "AI 創作"
@@ -991,6 +985,9 @@ msgstr "全部"
 
 msgid "Open {title}"
 msgstr "開啟 {title}"
+
+msgid "Attach files"
+msgstr "新增檔案"
 
 msgid "Ask about this excerpt"
 msgstr "就這段內容提問"

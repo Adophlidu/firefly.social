@@ -1,16 +1,16 @@
 import type { EveMessage, EveMessageMetadata, EveMessagePart } from 'eve/client';
 
-import type { ImageAttachmentDraft } from '#/lib/imageAttachments.js';
+import type { ChatAttachmentDraft } from '#/lib/chatAttachments.js';
 
 export interface QueuedChatDraft {
     readonly id: string;
     readonly text: string;
-    readonly attachments: readonly ImageAttachmentDraft[];
+    readonly attachments: readonly ChatAttachmentDraft[];
 }
 
 export function createQueuedDraft(
     text: string,
-    attachments: readonly ImageAttachmentDraft[],
+    attachments: readonly ChatAttachmentDraft[],
     id = crypto.randomUUID(),
 ): QueuedChatDraft {
     return { id, text, attachments };

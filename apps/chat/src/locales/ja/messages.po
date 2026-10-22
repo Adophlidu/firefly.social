@@ -30,9 +30,6 @@ msgstr "To-do を更新しました"
 msgid "Older"
 msgstr "それ以前"
 
-msgid "That file type is not supported."
-msgstr "このファイル形式には対応していません。"
-
 msgid "To"
 msgstr "宛先"
 
@@ -173,9 +170,6 @@ msgstr "ストリームを再生できません。"
 msgid "native token"
 msgstr "ネイティブトークン"
 
-msgid "Attach images"
-msgstr "画像を添付"
-
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
@@ -216,9 +210,6 @@ msgstr "時価総額"
 
 msgid "Search Users"
 msgstr "ユーザーを検索"
-
-msgid "Remove image"
-msgstr "画像を削除"
 
 msgid "Made with AI"
 msgstr "AIで作成"
@@ -507,9 +498,6 @@ msgstr "ウォレット照会を {count} 件実行中"
 
 msgid "Port {port}"
 msgstr "ポート {port}"
-
-msgid "You can attach up to 4 images."
-msgstr "画像は最大4枚まで添付できます。"
 
 msgid "Send Transaction"
 msgstr "トランザクションを送信"
@@ -883,9 +871,6 @@ msgstr "消去に失敗しました。"
 msgid "Pinned"
 msgstr "ピン留め"
 
-msgid "Image is too large."
-msgstr "画像が大きすぎます。"
-
 msgid "OKX Request"
 msgstr "OKX リクエスト"
 
@@ -1016,6 +1001,9 @@ msgstr "ログイン"
 msgid "Open {title}"
 msgstr "{title} を開く"
 
+msgid "Attach files"
+msgstr "ファイルを添付"
+
 msgid "Ask about this excerpt"
 msgstr "この抜粋について質問"
 
@@ -1036,6 +1024,9 @@ msgstr "サイトプレビューを 1 件開きました"
 
 msgid "Wallet Balance"
 msgstr "ウォレット残高"
+
+msgid "File is too large. The limit is 10 MB."
+msgstr "ファイルが大きすぎます。上限は 10 MB です。"
 
 msgid "Passed"
 msgstr "可決"
@@ -1297,6 +1288,9 @@ msgstr "マーケットを検索"
 msgid "Load Skill"
 msgstr "スキルを読み込み"
 
+msgid "Could not attach that file."
+msgstr "このファイルを添付できませんでした。"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1314,9 +1308,6 @@ msgstr "今 Polymarket のトップトレーダーは誰で、何に賭けてい
 
 msgid "Token"
 msgstr "トークン"
-
-msgid "Could not attach that image."
-msgstr "画像を添付できませんでした。"
 
 msgid "Best ETH staking pools"
 msgstr "おすすめの ETH ステーキングプール"
@@ -1350,6 +1341,9 @@ msgstr "建玉（OI）順に並べたパーペチュアル先物 DEX。"
 
 msgid "Check Aave's TVL"
 msgstr "Aave の TVL を確認"
+
+msgid "Remove attachment"
+msgstr "添付ファイルを削除"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
@@ -1460,6 +1454,9 @@ msgstr "クリア"
 
 msgid "Running command"
 msgstr "コマンドを実行中"
+
+msgid "You can attach up to 4 files."
+msgstr "添付できるファイルは最大 4 個です。"
 
 msgid "Continue"
 msgstr "続ける"
@@ -1591,6 +1588,9 @@ msgstr "スマート"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
+
+msgid "That file is empty."
+msgstr "このファイルは空です。"
 
 msgid "Highest-earning protocols"
 msgstr "収益上位のプロトコル"
