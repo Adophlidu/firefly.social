@@ -4,7 +4,8 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { WalletSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import {
@@ -54,12 +55,14 @@ export function DisconnectBindAddressButton({ connection }: DisconnectBindAddres
     }, [connected, connection]);
 
     return (
-        <ClickableButton
-            onClick={disconnectWallet}
+        <IconButton
+            onlyLoading
+            aria-label={t`Disconnect`}
             loading={loading || isLoading}
-            className="size-5 shrink-0 cursor-pointer disabled:cursor-wait"
+            tooltip={<Trans>Disconnect</Trans>}
+            onClick={disconnectWallet}
         >
-            <UnlinkIcon width={20} height={20} />
-        </ClickableButton>
+            <UnlinkIcon width={20} height={20} className="size-5 shrink-0" />
+        </IconButton>
     );
 }

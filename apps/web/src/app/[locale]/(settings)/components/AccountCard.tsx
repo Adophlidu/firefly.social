@@ -6,7 +6,6 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { ProfileName } from '@dimensiondev/ui/ProfileName';
@@ -19,10 +18,7 @@ import { motion } from 'framer-motion';
 import { memo, useMemo } from 'react';
 
 import { ConnectionListGroup } from '#/app/[locale]/(settings)/components/ConnectionListGroup.js';
-import {
-    ConnectionListToolbar,
-    toolbarActionClassName,
-} from '#/app/[locale]/(settings)/components/ConnectionListToolbar.js';
+import { ConnectionListToolbar } from '#/app/[locale]/(settings)/components/ConnectionListToolbar.js';
 import { FarcasterAccountActions } from '#/app/[locale]/(settings)/components/FarcasterAccountActions.js';
 import { useConnectionListFilters } from '#/app/[locale]/(settings)/components/hooks/useConnectionListFilters.js';
 import { LensAccountActions } from '#/app/[locale]/(settings)/components/LensAccountActions.js';
@@ -220,10 +216,14 @@ export function AccountCards() {
                 query={query}
                 onQueryChange={setQuery}
                 action={
-                    <ClickableButton className={toolbarActionClassName} onClick={() => openLoginModalWithGuard()}>
+                    <IconButton
+                        className="shrink-0 text-main"
+                        tooltip={<Trans>Add account</Trans>}
+                        aria-label={t`Add account`}
+                        onClick={() => openLoginModalWithGuard()}
+                    >
                         <AddIcon width={18} height={18} className="shrink-0" />
-                        <Trans>Add account</Trans>
-                    </ClickableButton>
+                    </IconButton>
                 }
                 filterLabel={t`Filter by platform`}
                 filterOptions={groups.map(({ key, items }) => ({

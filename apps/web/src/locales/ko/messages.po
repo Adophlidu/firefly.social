@@ -909,9 +909,6 @@ msgstr "활동"
 msgid "Jump to question"
 msgstr "질문으로 이동"
 
-msgid "Adding..."
-msgstr "추가 중..."
-
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0>님이 리포스트했습니다"

@@ -2,7 +2,8 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import { waitForDisconnectConfirmation } from '#/app/[locale]/(settings)/components/waitForDisconnectConfirmation.js';
@@ -30,12 +31,14 @@ export function ReportButton({ connection }: ReportButtonProps) {
     }, [connection]);
 
     return (
-        <ClickableButton
-            onClick={handleReport}
+        <IconButton
+            onlyLoading
+            aria-label={t`Disconnect`}
             loading={loading}
-            className="size-5 shrink-0 cursor-pointer disabled:cursor-wait"
+            tooltip={<Trans>Disconnect</Trans>}
+            onClick={handleReport}
         >
-            <UnlinkIcon width={20} height={20} />
-        </ClickableButton>
+            <UnlinkIcon width={20} height={20} className="size-5 shrink-0" />
+        </IconButton>
     );
 }

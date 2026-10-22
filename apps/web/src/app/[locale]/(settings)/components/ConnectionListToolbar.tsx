@@ -95,6 +95,3 @@ export function ConnectionListToolbar<K extends string>({
         </div>
     );
 }
-
-export const toolbarActionClassName =
-    'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-main px-3 text-medium font-bold leading-[18px] text-main disabled:opacity-50';

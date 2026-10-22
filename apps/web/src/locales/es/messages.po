@@ -916,9 +916,6 @@ msgstr "ACTIVIDAD"
 msgid "Jump to question"
 msgstr "Ir a la pregunta"
 
-msgid "Adding..."
-msgstr "Agregando..."
-
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0> republicó"

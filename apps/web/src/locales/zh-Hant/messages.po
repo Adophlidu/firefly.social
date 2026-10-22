@@ -909,9 +909,6 @@ msgstr "活動"
 msgid "Jump to question"
 msgstr "跳轉到問題"
 
-msgid "Adding..."
-msgstr "新增中..."
-
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0> 轉發了"
