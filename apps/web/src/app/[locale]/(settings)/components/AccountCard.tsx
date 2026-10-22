@@ -217,12 +217,12 @@ export function AccountCards() {
                 onQueryChange={setQuery}
                 action={
                     <IconButton
-                        className="inline-flex size-7 shrink-0 items-center justify-center p-0 text-main"
+                        className="inline-flex size-7 shrink-0 items-center justify-center text-main"
                         tooltip={<Trans>Add account</Trans>}
                         aria-label={t`Add account`}
                         onClick={() => openLoginModalWithGuard()}
                     >
-                        <AddIcon width={28} height={28} className="size-7 shrink-0" />
+                        <AddIcon width={20} height={20} className="size-5 shrink-0" />
                     </IconButton>
                 }
                 filterLabel={t`Filter by platform`}

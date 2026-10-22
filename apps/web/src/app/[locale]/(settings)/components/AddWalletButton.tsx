@@ -48,16 +48,15 @@ export const AddWalletButton = memo<AddWalletButtonProps>(function AddWalletButt
         <IconButton
             {...rest}
             ref={ref}
-            className={cn('inline-flex size-7 shrink-0 items-center justify-center p-0 text-main', rest.className)}
+            className={cn('inline-flex size-7 shrink-0 items-center justify-center text-main', rest.className)}
             tooltip={<Trans>Add Wallet</Trans>}
             aria-label={t`Add Wallet`}
             onlyLoading
             loading={loading}
-            loadingSize={28}
             onClick={handleAddWallet}
             disabled={disabled}
         >
-            <AddIcon width={28} height={28} className="size-7 shrink-0" />
+            <AddIcon width={20} height={20} className="size-5 shrink-0" />
         </IconButton>
     );
 });
