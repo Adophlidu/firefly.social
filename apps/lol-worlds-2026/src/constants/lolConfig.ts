@@ -23,8 +23,12 @@ export const LOL_MOCK_ACTIVITY_STATUS: 'not_started' | 'active' | 'ended' = 'act
 /** Activity URL used in compose copy and telemetry. */
 export const LOL_EVENT_ACTIVITY_URL = 'https://firefly.social/event/lol-worlds';
 
-/** Firefly prediction category page for League of Legends (Climb / Keep climbing). */
-export const LOL_CATEGORY_PATH = '/predictions/category/esports/lol';
+/**
+ * Firefly prediction category page for League of Legends (Climb / Keep
+ * climbing). The tag scope keeps View All on the Worlds match set — without it
+ * the page lists every LoL league and its rows disagree with this campaign.
+ */
+export const LOL_CATEGORY_PATH = '/predictions/category/esports/lol?tag_slug=lol-worlds-2026';
 
 /** Rows per leaderboard page. */
 export const LEADERBOARD_PAGE_SIZE = 10;

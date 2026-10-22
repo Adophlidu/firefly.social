@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { memo, useMemo } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { formatAmount } from '#/helpers/formatAmount.js';
@@ -235,12 +235,19 @@ interface ActiveMarketsProps {
     onSignup: () => void;
 }
 
+/** The fade height (h-20); also the scroll runway it dims over. */
+const FADE_PX = 80;
+
 export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMarketsProps) {
     const t = useTranslations('lol.markets');
     const matchesQuery = useLolMatches();
     const loginState = useLoginState();
     const [, triggerLogin] = useLogin();
     const { profile } = useContestProfile();
+    const listRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    // 0 when there is nothing below the fold; rises with the remaining scroll.
+    const [fadeOpacity, setFadeOpacity] = useState(0);
 
     // Design: a flat list — every open fixture, live ones first.
     const matches = useMemo(
@@ -259,6 +266,25 @@ export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMar
     }, [matches]);
 
     const prices = useLiveMatchPrices(assetIds);
+
+    useEffect(() => {
+        const list = listRef.current;
+        const content = contentRef.current;
+        if (!list || !content) return;
+        // Dim the fade with the remaining scroll so it clears the last row at the bottom.
+        const measure = () => {
+            const remaining = list.scrollHeight - list.clientHeight - list.scrollTop;
+            setFadeOpacity(remaining <= 1 ? 0 : Math.min(1, remaining / FADE_PX));
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(content);
+        list.addEventListener('scroll', measure, { passive: true });
+        return () => {
+            observer.disconnect();
+            list.removeEventListener('scroll', measure);
+        };
+    }, [matches.length]);
 
     const handleViewAll = async () => {
         await captureRedirectClick('view_all_markets');
@@ -292,18 +318,29 @@ export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMar
                     ))}
                 </div>
             ) : matches.length ? (
-                <div className="flex flex-col gap-4">
-                    {matches.map((match) => (
-                        <MatchCard
-                            key={match.id}
-                            match={match}
-                            prices={prices}
-                            joined={!!profile?.joined}
-                            isLoggedIn={!!loginState.data}
-                            onSignup={onSignup}
-                            onLogin={() => void triggerLogin()}
-                        />
-                    ))}
+                // One content block with its own scroll (Figma): rows beyond the
+                // cap are clipped by the fade instead of stretching the page.
+                <div className="relative">
+                    <div ref={listRef} className="lol-scroll-y max-h-[440px] overflow-y-auto lg:max-h-[336px]">
+                        <div ref={contentRef} className="flex flex-col gap-4">
+                            {matches.map((match) => (
+                                <MatchCard
+                                    key={match.id}
+                                    match={match}
+                                    prices={prices}
+                                    joined={!!profile?.joined}
+                                    isLoggedIn={!!loginState.data}
+                                    onSignup={onSignup}
+                                    onLogin={() => void triggerLogin()}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                    <div
+                        aria-hidden
+                        style={{ height: FADE_PX, opacity: fadeOpacity }}
+                        className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent to-(--lol-bg)"
+                    />
                 </div>
             ) : (
                 <div className="flex flex-col items-center gap-2 rounded-[8px] bg-[#1b1f30] px-6 py-12 text-center">

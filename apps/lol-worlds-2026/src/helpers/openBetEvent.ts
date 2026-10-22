@@ -1,9 +1,7 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 
-import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
-
-const FIREFLY_ORIGIN = 'https://firefly.social';
+import { openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
 
 export interface BetEventQuery {
     /** Moneyline outcome index (0 = home, 1 = away). */
@@ -29,17 +27,17 @@ function createBetEventPath(eventIdOrSlug: string, query: BetEventQuery = {}): s
 
 /**
  * Opens the wallet bet page for a match outcome — the same
- * FIREFLY_WALLET_NAVIGATE flow as web's openPredictionPage (native falls back
- * to OPEN_URL with the wallet-iframe document URL).
+ * FIREFLY_WALLET_NAVIGATE flow as web's openPredictionPage. The native apps
+ * have no /wallet-iframe route (iOS would leave the app for Safari), so native
+ * opens the event-detail screen instead; the preselected outcome query is
+ * dropped there.
  */
 export async function openBetEventPage(slug: string, query: BetEventQuery = {}): Promise<void> {
     const trimmed = slug.trim();
     if (!trimmed) throw new Error('EVENT_SLUG_REQUIRED');
 
     if (nativeBridgeProvider.supported) {
-        await requestNativeBridge(SupportedMethod.OPEN_URL, {
-            url: `${FIREFLY_ORIGIN}/wallet-iframe${createBetEventPath(trimmed, query)}`,
-        });
+        await openPolymarketEventDetail(trimmed);
         return;
     }
 

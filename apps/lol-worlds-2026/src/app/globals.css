@@ -136,6 +136,16 @@ button:not(:disabled) {
     background: transparent;
 }
 
+/* Active Markets block — internal vertical scroll, no visible scrollbar (the fade hints at it) */
+.lol-scroll-y {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.lol-scroll-y::-webkit-scrollbar {
+    display: none;
+    width: 0;
+}
+
 @media (min-width: 639px) {
     html {
         height: 100%;
