@@ -1,8 +1,10 @@
 'use client';
 
+import { type ChatFilePreviewKind, isAllowedChatFileUrl } from '@dimensiondev/ui/chatFilePreview';
 import { isAllowedSandboxPreviewUrl } from '@dimensiondev/ui/sandboxPreview';
 import { memo } from 'react';
 
+import { MediaViewerFile } from '#/components/MediaViewerFile.js';
 import { MediaViewerMarkdown } from '#/components/MediaViewerMarkdown.js';
 import { mediaViewerDocumentKind, mediaViewerProxyUrl } from '#/helpers/mediaViewerDocumentKind.js';
 
@@ -13,10 +15,22 @@ const FRAME_SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox
 interface MediaViewerFrameProps {
     url: string;
     title: string;
+    fileKind?: ChatFilePreviewKind;
     refreshKey: number;
 }
 
-export const MediaViewerFrame = memo(function MediaViewerFrame({ url, title, refreshKey }: MediaViewerFrameProps) {
+export const MediaViewerFrame = memo(function MediaViewerFrame({
+    url,
+    title,
+    fileKind,
+    refreshKey,
+}: MediaViewerFrameProps) {
+    // A chat attachment is never framed as a page, only rendered by its checked kind.
+    if (fileKind) {
+        if (!isAllowedChatFileUrl(url, window.location.origin)) return null;
+        return <MediaViewerFile url={url} title={title} kind={fileKind} />;
+    }
+
     // The chat iframe already screens what it sends; this keeps the store from ever framing
     // anything but a sandbox preview page, whatever fills it in future.
     if (!isAllowedSandboxPreviewUrl(url)) return null;

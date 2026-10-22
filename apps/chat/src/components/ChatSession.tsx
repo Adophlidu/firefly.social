@@ -38,6 +38,12 @@ import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
 import { type ChatSessionHistory, clearSession, compactSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
+import {
+    buildAttachmentUserContent,
+    type ChatAttachmentDraft,
+    MAX_CHAT_ATTACHMENTS,
+    prepareChatAttachment,
+} from '#/lib/chatAttachments.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import { createClearCommandMessage, isClearCommandMessage, localClearCommandMessageId } from '#/lib/clearCommand.js';
 import {
@@ -56,18 +62,13 @@ import {
     requestHostLogin,
     requestHostNewChat,
     requestHostOpenCredentials,
+    requestHostOpenFilePreview,
     requestHostOpenHistory,
     requestHostRefreshMediaViewer,
     requestHostSessionSync,
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
-import {
-    buildAttachmentUserContent,
-    type ChatAttachmentDraft,
-    MAX_CHAT_ATTACHMENTS,
-    prepareChatAttachment,
-} from '#/lib/chatAttachments.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import {
     type ChatModelId,
@@ -841,6 +842,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         onBindCredential={embedded ? handleBindCredential : undefined}
                         onFollowingChange={setIsFollowingBottom}
                         onAskSelection={isReadOnly ? undefined : handleAskSelection}
+                        onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
                         readOnly={isTelegram}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />

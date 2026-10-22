@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+const { push, openMediaViewer } = vi.hoisted(() => ({ push: vi.fn(), openMediaViewer: vi.fn() }));
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }));
@@ -16,7 +16,7 @@ vi.mock('#/store/useMediaViewerStore.js', () => {
     return {
         useMediaViewerStore: {
             use: {
-                open: () => noop,
+                open: () => openMediaViewer,
                 close: () => noop,
                 reset: () => noop,
                 refresh: () => noop,
@@ -38,6 +38,7 @@ function renderEmbed(sessionId?: string) {
 afterEach(() => {
     cleanup();
     push.mockClear();
+    openMediaViewer.mockClear();
 });
 
 // apps/chat is a separate deployment behind the /chat-iframe proxy, so the
@@ -93,5 +94,52 @@ describe('ChatEmbed new chat', () => {
         expect(postMessage).toHaveBeenCalledWith({ source: 'firefly-web', type: 'reset-chat' }, window.location.origin);
         expect(frame.getAttribute('src')).toBe('/chat-iframe');
         expect(push).not.toHaveBeenCalled();
+    });
+});
+
+describe('ChatEmbed file preview', () => {
+    const blobUrl = `blob:${window.location.origin}/6f1c2b4e`;
+
+    function post(frame: HTMLIFrameElement, data: Record<string, unknown>, origin = window.location.origin) {
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', type: 'open-file-preview', ...data },
+                    origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
+    }
+
+    test('opens a same-origin blob attachment with its kind', () => {
+        const { frame } = renderEmbed();
+        post(frame, { url: blobUrl, title: 'report.pdf', kind: 'pdf' });
+        expect(openMediaViewer).toHaveBeenCalledWith({ url: blobUrl, title: 'report.pdf', fileKind: 'pdf' });
+    });
+
+    test('ignores foreign URLs, unknown kinds and other origins', () => {
+        const { frame } = renderEmbed();
+        post(frame, { url: 'blob:https://evil.example/6f1c', title: 'x', kind: 'pdf' });
+        post(frame, { url: 'https://sb-1.vercel.run/page', title: 'x', kind: 'pdf' });
+        post(frame, { url: 'data:text/html,<script>alert(1)</script>', title: 'x', kind: 'text' });
+        post(frame, { url: blobUrl, title: 'x', kind: 'html' });
+        post(frame, { url: { toString: () => blobUrl }, title: 'x', kind: 'pdf' });
+        post(frame, { url: blobUrl, title: 'x', kind: 'pdf' }, 'https://evil.example');
+        expect(openMediaViewer).not.toHaveBeenCalled();
+    });
+
+    test('keeps open-media-viewer limited to sandbox previews', () => {
+        const { frame } = renderEmbed();
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', type: 'open-media-viewer', url: blobUrl, title: 'x' },
+                    origin: window.location.origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
+        expect(openMediaViewer).not.toHaveBeenCalled();
     });
 });

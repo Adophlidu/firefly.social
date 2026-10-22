@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import { isAllowedChatFileUrl, isChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { isAllowedSandboxPreviewUrl } from '@dimensiondev/ui/sandboxPreview';
 import { cn } from '@dimensiondev/utils/cn';
@@ -42,6 +43,7 @@ interface ChatBridgeMessage {
         | 'painted'
         | 'streaming'
         | 'open-media-viewer'
+        | 'open-file-preview'
         | 'close-media-viewer'
         | 'refresh-media-viewer'
         | 'sync-media-viewer-entries';
@@ -50,6 +52,8 @@ interface ChatBridgeMessage {
     url?: string;
     title?: string;
     entries?: Array<{ url: string; title?: string }>;
+    /** open-file-preview: how to render the attachment; validated, never trusted as a type. */
+    kind?: unknown;
     /** open-credentials: the bind card's provider id and one-time resume callback. */
     provider?: string;
     resumeCallback?: string;
@@ -235,6 +239,13 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
             if (event.data.type === 'open-media-viewer' && event.data.url) {
                 if (!isAllowedSandboxPreviewUrl(event.data.url)) return;
                 openMediaViewer({ url: event.data.url, title: event.data.title });
+                return;
+            }
+            if (event.data.type === 'open-file-preview') {
+                const { url, title, kind } = event.data;
+                if (typeof url !== 'string' || !isAllowedChatFileUrl(url, window.location.origin)) return;
+                if (!isChatFilePreviewKind(kind)) return;
+                openMediaViewer({ url, title: typeof title === 'string' && title ? title : undefined, fileKind: kind });
                 return;
             }
             if (event.data.type === 'sync-media-viewer-entries') {

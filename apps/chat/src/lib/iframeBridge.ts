@@ -1,4 +1,5 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import type { ChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 
 /**
  * True when this app is mounted inside a same-origin iframe (embedded in
@@ -159,6 +160,19 @@ export function requestHostOpenMediaViewer(url: string, title?: string) {
     if (!isEmbedded()) return;
     window.parent.postMessage(
         { source: 'firefly-chat', type: 'open-media-viewer', url, title },
+        window.location.origin,
+    );
+}
+
+/**
+ * Ask the host Media Viewer to preview a file the user attached. `url` is the
+ * attachment's blob URL from this same-origin iframe; the host re-checks it and
+ * renders by `kind`, never as a page.
+ */
+export function requestHostOpenFilePreview(file: { url: string; filename: string; kind: ChatFilePreviewKind }) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage(
+        { source: 'firefly-chat', type: 'open-file-preview', url: file.url, title: file.filename, kind: file.kind },
         window.location.origin,
     );
 }

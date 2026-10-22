@@ -100,6 +100,21 @@ describe('useMediaViewerStore', () => {
         expect(useMediaViewerStore.getState()).toMatchObject({ isOpen: false, entries: [] });
     });
 
+    it('carries a chat attachment kind and drops it for a sandbox preview', () => {
+        const store = useMediaViewerStore.getState();
+        store.open({ url: 'blob:https://firefly.social/1', title: 'notes.md', fileKind: 'markdown' });
+        expect(useMediaViewerStore.getState()).toMatchObject({
+            url: 'blob:https://firefly.social/1',
+            fileKind: 'markdown',
+        });
+
+        store.open({ url: 'https://sb-1.vercel.run', title: 'Page' });
+        expect(useMediaViewerStore.getState().fileKind).toBeUndefined();
+
+        store.select('blob:https://firefly.social/1');
+        expect(useMediaViewerStore.getState()).toMatchObject({ title: 'notes.md', fileKind: 'markdown' });
+    });
+
     it('reset clears the viewer immediately', () => {
         useMediaViewerStore.getState().open({ url: 'https://sb-1.vercel.run', title: 'v1' });
         useMediaViewerStore.getState().reset();

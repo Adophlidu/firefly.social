@@ -12,6 +12,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
 import {
+    type ComponentProps,
     Fragment,
     memo,
     type Ref,
@@ -64,6 +65,8 @@ interface MessageListProps {
     onFollowingChange?: (following: boolean) => void;
     /** Quotes text selected in an assistant reply into the composer; omit to turn it off (e.g. an archived thread). */
     onAskSelection?: (text: string) => void;
+    /** Previews a file the user attached; omit to leave attachments inert (e.g. not embedded). */
+    onPreviewFile?: ComponentProps<typeof UserMessage>['onPreviewFile'];
     /** Hides regenerate and pending question/approval controls (e.g. a Telegram thread). */
     readOnly?: boolean;
     className?: string;
@@ -83,6 +86,7 @@ export const MessageList = memo(function MessageList({
     onBindCredential,
     onFollowingChange,
     onAskSelection,
+    onPreviewFile,
     readOnly = false,
     className,
     ref,
@@ -353,6 +357,7 @@ export const MessageList = memo(function MessageList({
                                             message={message}
                                             ref={messageRef}
                                             onQuoteClick={handleQuoteClick}
+                                            onPreviewFile={onPreviewFile}
                                         />
                                     )}
                                     {showThinkingAfter ? <ThinkingIndicator /> : null}

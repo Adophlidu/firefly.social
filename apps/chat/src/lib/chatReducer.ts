@@ -77,7 +77,8 @@ function withReceivedFileUrls(
     let fileIndex = 0;
     const parts = received.parts.map((part) => {
         if (part.type !== 'file') return part;
-        const local = files[fileIndex++];
+        const local = files[fileIndex];
+        fileIndex += 1;
         return part.url || !local ? part : { ...part, url: local.url };
     });
 

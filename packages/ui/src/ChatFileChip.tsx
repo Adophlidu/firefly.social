@@ -6,19 +6,28 @@ import { PREVIEW_FILE_ICON, previewFileExtension, previewFileIcon } from '#/prev
 
 export interface ChatFileChipProps {
     filename: string;
+    /** Opens a preview; omit when the file has none. */
+    onClick?: () => void;
     className?: string;
 }
 
 /** A non-image chat attachment: file-type icon, name and extension. */
-export const ChatFileChip = memo(function ChatFileChip({ filename, className }: ChatFileChipProps) {
+export const ChatFileChip = memo(function ChatFileChip({ filename, onClick, className }: ChatFileChipProps) {
     const extension = previewFileExtension(filename);
     // previewFileIcon reads a bare name as a sandbox HTML page; an attachment is just a file.
     const Icon = extension ? PREVIEW_FILE_ICON[previewFileIcon(filename)] : DocumentIcon;
 
+    const Root = onClick ? 'button' : 'div';
+
     return (
-        <div
+        <Root
+            type={onClick ? 'button' : undefined}
+            onClick={onClick}
             className={cn(
-                'flex h-16 w-[220px] max-w-full items-center gap-2.5 rounded-2xl bg-black/5 px-3 dark:bg-white/10',
+                'flex h-16 w-[220px] max-w-full items-center gap-2.5 rounded-2xl bg-black/5 px-3 text-left dark:bg-white/10',
+                onClick
+                    ? 'focus-visible:ring-main cursor-pointer hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 dark:hover:bg-white/15'
+                    : undefined,
                 className,
             )}
             title={filename}
@@ -30,6 +39,6 @@ export const ChatFileChip = memo(function ChatFileChip({ filename, className }: 
                 <span className="text-main truncate text-sm font-medium leading-5">{filename}</span>
                 {extension ? <span className="text-second text-xs uppercase leading-4">{extension}</span> : null}
             </span>
-        </div>
+        </Root>
     );
 });

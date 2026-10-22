@@ -32,6 +32,10 @@
             "types": "./src/cjkFriendlyStrong.ts",
             "import": "./src/cjkFriendlyStrong.ts"
         },
+        "./chatFilePreview": {
+            "types": "./src/chatFilePreview.ts",
+            "import": "./src/chatFilePreview.ts"
+        },
         "./calendar/calendarTypes": {
             "types": "./src/calendar/calendarTypes.ts",
             "import": "./src/calendar/calendarTypes.ts"

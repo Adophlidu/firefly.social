@@ -1,3 +1,4 @@
+import type { ChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
@@ -20,16 +21,24 @@ export function mediaViewerWidthAfterDelta(widthPercent: number, deltaPx: number
 export interface MediaViewerEntry {
     url: string;
     title: string;
+    /** Set for a file the user attached in chat; absent for sandbox previews. */
+    fileKind?: ChatFilePreviewKind;
 }
 
 interface MediaViewerState {
     isOpen: boolean;
     url: string;
     title: string;
+    fileKind: ChatFilePreviewKind | undefined;
     entries: MediaViewerEntry[];
     width: number;
     refreshKey: number;
-    open: (options: { url: string; title?: string; entries?: readonly MediaViewerEntry[] }) => void;
+    open: (options: {
+        url: string;
+        title?: string;
+        fileKind?: ChatFilePreviewKind;
+        entries?: readonly MediaViewerEntry[];
+    }) => void;
     select: (url: string) => void;
     setEntries: (entries: readonly MediaViewerEntry[]) => void;
     close: () => void;
@@ -64,18 +73,20 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
             isOpen: false,
             url: '',
             title: '',
+            fileKind: undefined,
             entries: [],
             width: DEFAULT_WIDTH_PERCENT,
             refreshKey: 0,
 
-            open: ({ url, title, entries }) =>
+            open: ({ url, title, fileKind, entries }) =>
                 set((state) => {
                     const nextTitle = title ?? url;
-                    const current = { url, title: nextTitle };
+                    const current = { url, title: nextTitle, fileKind };
                     return {
                         isOpen: true,
                         url,
                         title: nextTitle,
+                        fileKind,
                         entries: mergeMediaViewerEntries(entries ?? state.entries, [current]),
                     };
                 }),
@@ -84,7 +95,7 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
                 set((state) => {
                     const entry = state.entries.find((item) => item.url === url);
                     if (!entry || entry.url === state.url) return state;
-                    return { url: entry.url, title: entry.title };
+                    return { url: entry.url, title: entry.title, fileKind: entry.fileKind };
                 }),
 
             setEntries: (entries) =>
@@ -98,9 +109,10 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
             close: () => set({ isOpen: false }),
 
             // Skip if a new open raced the leave animation.
-            clear: () => set((state) => (state.isOpen ? state : { url: '', title: '', entries: [] })),
+            clear: () =>
+                set((state) => (state.isOpen ? state : { url: '', title: '', fileKind: undefined, entries: [] })),
 
-            reset: () => set({ isOpen: false, url: '', title: '', entries: [] }),
+            reset: () => set({ isOpen: false, url: '', title: '', fileKind: undefined, entries: [] }),
 
             setWidth: (width) => set({ width: clampMediaViewerWidth(width) }),
 
