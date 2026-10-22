@@ -1,9 +1,10 @@
 'use client';
 
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
+
+import { CircleCheckboxIcon } from '#/CircleCheckboxIcon.js';
 
 const EMPTY_OPTIONS: never[] = [];
 
@@ -11,7 +12,7 @@ export interface TypeFilterOption<T extends string> {
     value: T;
     label: string | ReactNode;
     icon?: ReactNode;
-    /** When true, show a Sign in control instead of the checkbox; the row does not toggle the filter. */
+    /** When true, show a Sign in label instead of the checkbox; clicking the row calls onSignIn instead of toggling. */
     signInAction?: boolean;
     onSignIn?: (event: React.MouseEvent) => void;
 }
@@ -52,25 +53,31 @@ function TypeFilter<T extends string = string>({
     const showIconColumn = options.some((o) => o.icon);
 
     return (
-        <div className={cn('flex flex-col gap-4', className)} {...props}>
+        <div className={cn('flex flex-col gap-2', className)} {...props}>
             <div className="text-second text-sm font-normal">{title ?? <Trans>Type filter</Trans>}</div>
-            <div className="flex flex-col gap-2">
+            {/* Rows bleed 8px into the container's padding so the hover surface wraps the
+                content while the icon, label and indicator stay aligned with the title. */}
+            <div role={multiple ? 'group' : 'radiogroup'} className="-mx-2 flex flex-col">
                 {options.map((option) => {
                     const selected = multiple
                         ? selectedOptions.includes(option.value)
                         : selectedOption === option.value;
-                    const inactive = option.signInAction || !selected;
-                    const labelClass = inactive ? 'text-second text-sm font-normal' : 'text-main text-sm font-semibold';
 
                     return (
-                        <div
+                        <button
                             key={option.value}
+                            type="button"
+                            role={option.signInAction ? undefined : multiple ? 'checkbox' : 'radio'}
+                            aria-checked={option.signInAction ? undefined : selected}
                             className={cn(
-                                'flex min-h-[22px] items-center gap-2',
-                                option.signInAction ? 'cursor-default' : 'cursor-pointer',
+                                'flex h-9 w-full items-center gap-2.5 rounded-lg px-2 text-left text-sm outline-none transition-colors',
+                                'hover:bg-bg active:bg-line focus-visible:ring-highlight/40 focus-visible:ring-2',
                             )}
-                            onClick={() => {
-                                if (option.signInAction) return;
+                            onClick={(event) => {
+                                if (option.signInAction) {
+                                    option.onSignIn?.(event);
+                                    return;
+                                }
                                 let newOptions: T[] = [];
                                 if (multiple) {
                                     newOptions = selected
@@ -91,36 +98,30 @@ function TypeFilter<T extends string = string>({
                                 <span
                                     className={cn(
                                         'flex size-5 shrink-0 items-center justify-center [&_svg]:size-5',
-                                        option.icon ? (inactive ? 'text-second' : 'text-main') : 'text-transparent',
+                                        option.signInAction ? 'text-third' : 'text-main',
                                     )}
+                                    aria-hidden
                                 >
                                     {option.icon}
                                 </span>
                             ) : null}
-                            <div className={cn('min-w-0 flex-1', labelClass)}>{option.label}</div>
+                            <span
+                                className={cn(
+                                    'min-w-0 flex-1 truncate',
+                                    option.signInAction ? 'text-second' : 'text-main',
+                                    selected ? 'font-semibold' : 'font-normal',
+                                )}
+                            >
+                                {option.label}
+                            </span>
                             {option.signInAction ? (
-                                <button
-                                    type="button"
-                                    className="text-highlight shrink-0 text-sm font-normal"
-                                    onClick={(event) => {
-                                        event.stopPropagation();
-                                        option.onSignIn?.(event);
-                                    }}
-                                >
+                                <span className="text-highlight shrink-0 font-medium">
                                     <Trans>Sign in</Trans>
-                                </button>
-                            ) : (
-                                <span className="flex size-5 shrink-0 items-center justify-center" aria-hidden>
-                                    {selected ? (
-                                        <span className="bg-highlight flex size-4 items-center justify-center rounded-full">
-                                            <CheckIcon className="size-2.5 text-white" width={10} height={10} />
-                                        </span>
-                                    ) : (
-                                        <span className="border-secondaryLine size-4 rounded-full border border-solid bg-transparent" />
-                                    )}
                                 </span>
+                            ) : (
+                                <CircleCheckboxIcon size={20} checked={selected} className="shrink-0" aria-hidden />
                             )}
-                        </div>
+                        </button>
                     );
                 })}
             </div>
