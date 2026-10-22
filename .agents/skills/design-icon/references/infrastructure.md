@@ -45,7 +45,7 @@ import type { IconComponent, IconProps } from '@dimensiondev/icons/createIcon';
 
 - `/ui/icons` (`apps/ui/src/app/icons/`): every glyph from `ICON_MANIFEST`, search by name/keyword/Figma frame, outline/filled, 14–28 px, Figma vs Firefly source, click to copy the import.
 - `/ui/iconography` (`apps/ui/src/app/iconography/page.tsx`): the guidelines with live examples. Update it when a construction rule changes.
-- Dev: `pnpm --filter @dimensiondev/firefly-ui dev -- -p 3004`, then open `localhost:3004/ui/icons` (basePath `/ui`).
+- Dev: `pnpm --filter @dimensiondev/firefly-ui dev -p 3004`, then open `localhost:3004/ui/icons` (basePath `/ui`).
 
 ## Animated icons
 
