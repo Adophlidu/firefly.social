@@ -29,7 +29,8 @@ describe('rewritesConfig PREVIEW_WALLET_ORIGIN', () => {
         expect(destinationOf(rewrites, '/wallet-iframe')).toBe(`${BRANCH_WALLET}/wallet-iframe/`);
         expect(destinationOf(rewrites, '/wallet-iframe/:path*')).toBe(`${BRANCH_WALLET}/wallet-iframe/:path*`);
         expect(destinationOf(rewrites, '/perp-kline-chart')).toBe(`${BRANCH_WALLET}/wallet-iframe/perp-kline-chart`);
-        expect(destinationOf(rewrites, '/dm-iframe')).toContain('-staging.firefly.social');
+        // Non-wallet paths are untouched by the override (the exact host may come from rewrite.config.dev.json).
+        expect(destinationOf(rewrites, '/dm-iframe')).not.toContain(BRANCH_WALLET);
     });
 
     test('uses the staging wallet when the override is not set', async () => {
