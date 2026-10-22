@@ -87,7 +87,7 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                         <span className="truncate">{coinDisplayName}USDC</span>
                         <ChevronRightIcon className="size-3 shrink-0" />
                     </button>
-                    <p className="text-xs leading-[14px] text-[#767676]">
+                    <p className="text-xs leading-[14px] text-second">
                         <FillDirectionLabel direction={fill.dir} />
                     </p>
                 </div>
@@ -113,7 +113,7 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                     value={formatPerpsUsd(new BigNumber(fill.px).multipliedBy(fill.sz))}
                 />
             </dl>
-            <time className="mt-3 block text-xs leading-[14px] text-[#767676]">
+            <time className="mt-3 block text-xs leading-[14px] text-second">
                 {formatTradingDate(fill.time, locale)}
             </time>
         </article>
@@ -141,7 +141,7 @@ const AccountActivityCard = memo(function AccountActivityCard({
                 <h2 className="truncate text-sm font-semibold leading-5">
                     {isWithdrawal ? <Trans>Withdraw</Trans> : <Trans>Add Funds</Trans>}
                 </h2>
-                <time className="block text-xs leading-[14px] text-[#767676]">
+                <time className="block text-xs leading-[14px] text-second">
                     {formatRelativeTime(update.time, { locale })}
                 </time>
             </div>
@@ -210,12 +210,12 @@ function PerpsHistory() {
 
                 <div className="mt-4 space-y-4">
                     {isLoading ? (
-                        <p className="py-12 text-center text-sm text-[#767676]">
+                        <p className="py-12 text-center text-sm text-second">
                             <Trans>Loading…</Trans>
                         </p>
                     ) : null}
                     {!isLoading && isEmpty ? (
-                        <p className="py-12 text-center text-sm text-[#767676]">
+                        <p className="py-12 text-center text-sm text-second">
                             <Trans>No history yet</Trans>
                         </p>
                     ) : null}
@@ -262,7 +262,7 @@ function HistoryTab({
             type="button"
             role="tab"
             aria-selected={selected}
-            className="h-9 flex-1 border-b-[2.5px] border-transparent px-1 text-base font-semibold leading-6 text-[#767676] aria-selected:border-lightTextMain aria-selected:text-lightTextMain dark:aria-selected:border-neutral-50 dark:aria-selected:text-neutral-50"
+            className="h-9 flex-1 border-b-[2.5px] border-transparent px-1 text-base font-semibold leading-6 text-second aria-selected:border-lightTextMain aria-selected:text-lightTextMain dark:aria-selected:border-neutral-50 dark:aria-selected:text-neutral-50"
             onClick={onClick}
         >
             {children}
@@ -282,7 +282,7 @@ function HistoryMetric({
     return (
         <div className={cn('min-w-0', { 'text-right': align === 'right' })}>
             <dd className="truncate text-sm font-semibold leading-5">{value}</dd>
-            <dt className="truncate text-xs font-medium leading-[14px] text-[#767676]">{label}</dt>
+            <dt className="truncate text-xs font-medium leading-[14px] text-second">{label}</dt>
         </div>
     );
 }

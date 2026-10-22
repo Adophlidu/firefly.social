@@ -169,7 +169,7 @@ function PerpsWithdrawPage() {
                         placeholder="$0"
                         className={cn(
                             'h-10 w-full appearance-none border-0 bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-lightTextMain shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0 dark:text-neutral-50',
-                            { 'text-[#ff372b] dark:text-[#ff372b]': isInsufficient },
+                            { 'text-danger dark:text-danger': isInsufficient },
                         )}
                         onChange={(event) => handleAmountChange(event.target.value)}
                         onBlur={() => {
@@ -178,7 +178,7 @@ function PerpsWithdrawPage() {
                             }
                         }}
                     />
-                    <p className="mt-2 text-xs font-medium leading-3 text-[#767676]">
+                    <p className="mt-2 text-xs font-medium leading-3 text-second">
                         {isAccountLoading ? '--' : formatAvailable(withdrawable)} <Trans>available</Trans>
                     </p>
                 </div>
@@ -198,7 +198,7 @@ function PerpsWithdrawPage() {
                                 <div className="text-sm font-semibold leading-[14px]">
                                     <Trans>Receive</Trans>
                                 </div>
-                                <span className="text-xs font-medium leading-3 text-[#767676]">
+                                <span className="text-xs font-medium leading-3 text-second">
                                     <Trans>in your Firefly wallet</Trans>
                                 </span>
                             </div>
@@ -254,7 +254,7 @@ function PerpsWithdrawPage() {
                         </Button>
                         <button
                             type="button"
-                            className="mx-auto flex items-center gap-1 text-xs font-medium leading-3 text-[#767676]"
+                            className="mx-auto flex items-center gap-1 text-xs font-medium leading-3 text-second"
                             onClick={() => setShowServiceFee(true)}
                         >
                             <span>

@@ -162,6 +162,13 @@ export default function ColorsPage() {
                     count={11}
                 />
                 <ColorSwatch
+                    name="successSolid"
+                    className="bg-successSolid"
+                    cssVar="--color-success-solid"
+                    usage="Solid success fill under white text"
+                    count={2}
+                />
+                <ColorSwatch
                     name="fail"
                     className="bg-fail"
                     cssVar="--color-fail"

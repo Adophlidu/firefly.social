@@ -52,6 +52,7 @@ module.exports = {
     tooltipBg: 'var(--color-tooltip-bg)',
     fireflyBrand: 'var(--color-firefly-brand)',
     success: 'rgb(var(--color-success) / <alpha-value>)',
+    successSolid: 'rgb(var(--color-success-solid) / <alpha-value>)',
     fail: 'rgb(var(--color-fail) / <alpha-value>)',
     lightWarn: 'rgb(var(--color-light-warn) / <alpha-value>)',
     lightHighlight: 'rgb(var(--color-light-highlight) / <alpha-value>)',

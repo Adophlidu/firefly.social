@@ -214,7 +214,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                 <button
                     type="button"
                     aria-label={t`Buy / Long`}
-                    className="h-11 rounded-lg bg-[#3fa336] text-sm font-bold leading-5 text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="h-11 rounded-lg bg-successSolid text-sm font-bold leading-5 text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={onBuy}
                 >
                     <Trans>Buy/Long</Trans>
@@ -222,7 +222,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                 <button
                     type="button"
                     aria-label={t`Sell / Short`}
-                    className="h-11 rounded-lg bg-[#ff372b] text-sm font-bold leading-5 text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="h-11 rounded-lg bg-fail text-sm font-bold leading-5 text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={onSell}
                 >
                     <Trans>Sell/Short</Trans>

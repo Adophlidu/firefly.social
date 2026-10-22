@@ -614,18 +614,12 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                 <div className={styles.mobileTradeBar} aria-label={t`Trade actions`}>
                     <button
                         type="button"
-                        className={styles.mobileTradeButton}
-                        style={{ backgroundColor: '#3fa336' }}
+                        className={cn(styles.mobileTradeButton, 'bg-successSolid')}
                         onClick={buyIntent}
                     >
                         <Trans>Buy/Long</Trans>
                     </button>
-                    <button
-                        type="button"
-                        className={styles.mobileTradeButton}
-                        style={{ backgroundColor: '#ff372b' }}
-                        onClick={sellIntent}
-                    >
+                    <button type="button" className={cn(styles.mobileTradeButton, 'bg-fail')} onClick={sellIntent}>
                         <Trans>Sell/Short</Trans>
                     </button>
                 </div>

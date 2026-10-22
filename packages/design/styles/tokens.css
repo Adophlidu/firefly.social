@@ -71,6 +71,8 @@
     --plyr-audio-progress-buffered-background: rgba(207, 207, 207, 1); /* #cfcfcf */
     --plyr-control-icon-size: 16px;
     --color-success: 61 194 51; /* #3dc233 */
+    /* Solid success fill under white text (perps Buy); 3.2:1 where `success` is 2.3:1. */
+    --color-success-solid: 63 163 54; /* #3fa336 */
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
@@ -244,6 +246,8 @@
     --plyr-audio-progress-buffered-background: rgba(207, 207, 207, 1); /* #cfcfcf */
     --plyr-control-icon-size: 16px;
     --color-success: 61 194 51; /* #3dc233 */
+    /* Solid success fill under white text (perps Buy); 3.2:1 where `success` is 2.3:1. */
+    --color-success-solid: 63 163 54; /* #3fa336 */
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
