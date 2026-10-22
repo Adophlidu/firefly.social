@@ -21,7 +21,8 @@ export const PredictionEventAskChatButton = memo(function PredictionEventAskChat
         <AskChatButton
             kind="predictionEvent"
             getTool={() => predictionEventToChatClientTool(platform, eventId, isMulti)}
-            buttonClassName="size-auto"
+            // Same box as the Bookmark IconButton next to it.
+            buttonClassName="text-second transition-colors hover:bg-lightBg hover:text-main active:scale-100 active:bg-lightBg"
         />
     );
 });

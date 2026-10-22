@@ -3,6 +3,7 @@
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -25,6 +26,8 @@ interface ShareActionProps {
     cellType?: ShareIconCellType;
     /** FW-7696 — renders "Post with image" / "Share image" above the link options. */
     shareImage?: PolymarketShareImagePayload | null;
+    /** Overrides the trigger box (size, radius, hover colors), e.g. to match an `IconButton` in a page header. */
+    buttonClassName?: string;
 }
 
 export const ShareAction = memo(function ShareAction({
@@ -33,6 +36,7 @@ export const ShareAction = memo(function ShareAction({
     onIconClick,
     cellType,
     shareImage,
+    buttonClassName,
 }: ShareActionProps) {
     return (
         <MoreActionMenu
@@ -46,7 +50,10 @@ export const ShareAction = memo(function ShareAction({
                             onIconClick?.();
                         }}
                         whileTap={{ scale: 0.9 }}
-                        className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link"
+                        className={cn(
+                            'inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link',
+                            buttonClassName,
+                        )}
                     >
                         <ShareButtonWithAnimation />
                     </motion.span>

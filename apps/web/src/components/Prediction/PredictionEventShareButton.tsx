@@ -24,5 +24,13 @@ export const PredictionEventShareButton = memo(function PredictionEventShareButt
     const longUrl = useShareUrl(baseUrl);
     const { register } = useShortShareUrl(longUrl);
 
-    return <ShareAction cellType="Prediction" link={longUrl} register={register} />;
+    return (
+        <ShareAction
+            cellType="Prediction"
+            link={longUrl}
+            register={register}
+            // Same box as the Bookmark IconButton next to it.
+            buttonClassName="size-8 rounded-lg hover:bg-lightBg hover:text-main"
+        />
+    );
 });
