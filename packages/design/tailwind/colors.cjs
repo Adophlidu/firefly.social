@@ -70,6 +70,8 @@ module.exports = {
     xBg: 'var(--color-x-bg)',
     walletBg: 'rgb(var(--color-wallet-bg) / <alpha-value>)',
     dangerBg: 'var(--color-danger-bg)',
+    successBg: 'var(--color-success-bg)',
+    failBg: 'var(--color-fail-bg)',
     lensButton: 'rgb(var(--color-lens-button) / <alpha-value>)',
     /** Farcaster Snap palette — https://docs.farcaster.xyz/snap/colors (light/dark via CSS vars) */
     'snap-gray': 'var(--snap-palette-gray)',

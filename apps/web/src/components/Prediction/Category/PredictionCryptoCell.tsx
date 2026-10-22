@@ -36,7 +36,7 @@ interface Props {
 /**
  * Figma 85151:45725 price-row + bar shades — distinct from the semantic `success`/`danger` tokens
  * (which BetItem uses), so the periodic crypto cell reads as its own visual family. Buttons reuse
- * {@link BUTTON_COLORS} (the `#dcf1d9` / `#ffe6e4` Figma shades) for dark-mode parity with BetItem.
+ * {@link BUTTON_COLORS} (the `successBg` / `failBg` Figma shades) for dark-mode parity with BetItem.
  */
 const PRICE_GREEN_CLASS = 'text-[#48ad3c]';
 const PRICE_RED_CLASS = 'text-[#ff564d]';

@@ -83,6 +83,9 @@
     --color-x-bg: var(--color-light-bg);
     --color-wallet-bg: 243 242 255; /* #f3f2ff */
     --color-danger-bg: #fff5f6;
+    /* Soft success / fail fills: order-book depth, yes/no rate pills. */
+    --color-success-bg: #dcf1d9;
+    --color-fail-bg: #ffe6e4;
     --polymarket-yes-background: #dcf1d9;
     --polymarket-yes-background-end: rgba(220, 241, 217, 0);
     --w3m-modal-width: 400px !important;
@@ -165,6 +168,9 @@
         --color-x-bg: var(--color-light-bg);
         --color-wallet-bg: 42 42 61; /* #2a2a3d */
         --color-danger-bg: rgba(255, 53, 69, 0.16); /* #ff354529 */
+        /* Soft success / fail fills: order-book depth, yes/no rate pills. */
+        --color-success-bg: #284129;
+        --color-fail-bg: #502829;
         --polymarket-yes-background: #284129;
         --polymarket-yes-background-end: rgba(40, 65, 41, 0.08);
         --color-lens-button: 171 254 44; /* #abfe2c */
@@ -250,6 +256,9 @@
     --color-x-bg: var(--color-light-bg);
     --color-wallet-bg: 243 242 255; /* #f3f2ff */
     --color-danger-bg: #fff5f6;
+    /* Soft success / fail fills: order-book depth, yes/no rate pills. */
+    --color-success-bg: #dcf1d9;
+    --color-fail-bg: #ffe6e4;
     --polymarket-yes-background: #dcf1d9;
     --polymarket-yes-background-end: rgba(220, 241, 217, 0);
     --w3m-modal-width: 400px !important;
@@ -320,6 +329,9 @@
     --color-x-bg: var(--color-light-bg);
     --color-wallet-bg: 42 42 61; /* #2a2a3d */
     --color-danger-bg: rgba(255, 53, 69, 0.16); /* #ff354529 */
+    /* Soft success / fail fills: order-book depth, yes/no rate pills. */
+    --color-success-bg: #284129;
+    --color-fail-bg: #502829;
     --polymarket-yes-background: #284129;
     --polymarket-yes-background-end: rgba(40, 65, 41, 0.08);
     --color-lens-button: 171 254 44; /* #abfe2c */

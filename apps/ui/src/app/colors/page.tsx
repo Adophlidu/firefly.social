@@ -168,6 +168,20 @@ export default function ColorsPage() {
                     usage="Form validation errors"
                     count={12}
                 />
+                <ColorSwatch
+                    name="successBg"
+                    className="bg-successBg"
+                    cssVar="--color-success-bg"
+                    usage="Soft success fill"
+                    count={3}
+                />
+                <ColorSwatch
+                    name="failBg"
+                    className="bg-failBg"
+                    cssVar="--color-fail-bg"
+                    usage="Soft fail fill"
+                    count={3}
+                />
             </Section>
 
             <Section

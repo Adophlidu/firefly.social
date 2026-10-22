@@ -95,8 +95,8 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                     <strong
                         className={cn(
                             'shrink-0 text-sm font-semibold leading-5',
-                            { 'text-[#3dc233]': pnl.isPositive() },
-                            { 'text-[#ff3545]': pnl.isNegative() },
+                            { 'text-success': pnl.isPositive() },
+                            { 'text-fail': pnl.isNegative() },
                         )}
                     >
                         {formatPerpsPnl(pnl)}
@@ -146,10 +146,7 @@ const AccountActivityCard = memo(function AccountActivityCard({
                 </time>
             </div>
             <strong
-                className={cn(
-                    'shrink-0 text-sm font-semibold leading-5',
-                    isWithdrawal ? 'text-[#ff3545]' : 'text-[#3dc233]',
-                )}
+                className={cn('shrink-0 text-sm font-semibold leading-5', isWithdrawal ? 'text-fail' : 'text-success')}
             >
                 {amount}
             </strong>

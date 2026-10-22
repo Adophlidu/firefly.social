@@ -115,7 +115,7 @@ const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelect
                             aria-hidden
                             className={cn(
                                 'absolute inset-y-0 left-0 transition-[width] duration-75 ease-linear motion-reduce:transition-none',
-                                side === 'ask' ? 'bg-[#ffe6e4] dark:bg-[#502829]' : 'bg-[#dcf1d9] dark:bg-[#284129]',
+                                side === 'ask' ? 'bg-failBg' : 'bg-successBg',
                             )}
                             style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
                         />

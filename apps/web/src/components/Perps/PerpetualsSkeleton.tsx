@@ -67,8 +67,8 @@ export function PerpetualsSkeleton() {
                     <div className={styles.workspacePane}>
                         <div className={cn(styles.orderBook, 'flex shrink-0 flex-col border-y border-line')}>
                             <div className={styles.orderBookActions}>
-                                <Block className="h-11 w-full bg-[#dcf1d9] dark:bg-[#284129]" />
-                                <Block className="h-11 w-full bg-[#ffe6e4] dark:bg-[#502829]" />
+                                <Block className="h-11 w-full bg-successBg" />
+                                <Block className="h-11 w-full bg-failBg" />
                             </div>
                             <div className={cn(styles.orderBookBody, 'flex flex-col gap-1.5')}>
                                 <Block className="mb-1 h-6 w-full" />

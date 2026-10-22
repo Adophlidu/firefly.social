@@ -15,11 +15,11 @@ import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 export const BUTTON_COLORS = {
     success: {
-        bg: 'bg-[#dcf1d9] dark:bg-[#284129]',
+        bg: 'bg-successBg',
         text: 'text-success',
     },
     danger: {
-        bg: 'bg-[#ffe6e4] dark:bg-[#502829]',
+        bg: 'bg-failBg',
         text: 'text-danger',
     },
 } as const;
