@@ -29,7 +29,7 @@ export const MutedContents = memo(function MutedContents() {
             <div className="w-full">
                 {menus.map((menu) => (
                     <Link
-                        className="-mx-3 mt-2 flex items-center justify-between rounded-md px-3 py-1 text-base text-main transition-colors hover:bg-bg"
+                        className="-mx-1 mt-2 flex items-center justify-between rounded-md px-2 py-1 text-base text-main transition-colors hover:bg-bg"
                         key={`${menu.source}-${menu.type}`}
                         href={resolveMutedContentHref(menu)}
                     >
