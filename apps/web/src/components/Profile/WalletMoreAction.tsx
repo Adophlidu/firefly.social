@@ -45,7 +45,7 @@ export const WalletMoreAction = memo<MoreProps>(function WalletMoreAction({ prof
             button={<MoreIcon width={22} height={22} className="shrink-0" />}
             className={className}
             buttonClassName={cn(
-                'size-8 justify-center rounded-lg bg-primaryBottom !text-highlight dark:bg-white dark:bg-opacity-[0.08] dark:text-main',
+                'size-8 justify-center rounded-lg bg-primaryBottom text-main dark:bg-white dark:bg-opacity-[0.08]',
                 buttonClassName,
             )}
         >
