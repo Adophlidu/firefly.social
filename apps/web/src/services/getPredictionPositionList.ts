@@ -42,8 +42,9 @@ export function computePositionConfirming(position: PolymarketPositionV2Data, is
 }
 
 export function mapV2ToUI(position: PolymarketPositionV2Data, isClosed: boolean): PredictionPositionDataForUI {
-    // current position
-    const isCurrent = 'redeemable' in position;
+    // Keyed on the caller's endpoint, not on field presence: the closed endpoint also returns
+    // `redeemable: false` and `cashPnl: 0`, and the realized PnL lives in `realizedPnl`.
+    const isCurrent = !isClosed;
     const curPrice = position.curPrice ?? 0;
     const size = (isClosed ? position.totalBought : position.size) ?? 0;
     const avgPrice = position.avgPrice ?? 0;

@@ -237,6 +237,16 @@ describe('mapV2ToUI — FW-8116 settlement confirming state', () => {
         expect(ui.isConfirming).toBe(false);
     });
 
+    test('closed row carrying redeemable/cashPnl keys still reads realizedPnl (FW-8328)', () => {
+        const ui = mapV2ToUI(
+            { ...closedBase, realizedPnl: 1.2, curPrice: 1, redeemable: false, cashPnl: 0, percentPnl: 0 },
+            true,
+        );
+        expect(ui.pnl).toBe(1.2);
+        expect(ui.isWin).toBe(true);
+        expect(ui.pnl_rate).toBeCloseTo(1);
+    });
+
     test('ordinary open position with a mid curPrice is NOT confirming (isCurrent misfire guard)', () => {
         // Every current-endpoint row carries the redeemable key; only redeemable === true may
         // enter the confirming branch, or all open positions would be flagged.

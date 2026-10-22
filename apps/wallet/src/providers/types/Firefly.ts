@@ -437,8 +437,9 @@ export interface PolymarketPositionV2 {
 
 /** Map v2 position to legacy PolymarketPosition for UI compatibility */
 export function mapPolymarketV2ToLegacy(pos: PolymarketPositionV2, isClosed: boolean): PolymarketPosition {
-    // current position
-    const isCurrent = 'redeemable' in pos;
+    // Keyed on the caller's endpoint, not on field presence: the closed endpoint also returns
+    // `redeemable: false` and `cashPnl: 0`, and the realized PnL lives in `realizedPnl`.
+    const isCurrent = !isClosed;
     const curPrice = pos.curPrice ?? 0;
     const size = (isClosed ? pos.totalBought : pos.size) ?? 0;
     const avgPrice = pos.avgPrice ?? 0;

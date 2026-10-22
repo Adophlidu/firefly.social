@@ -46,6 +46,16 @@ describe('mapPolymarketV2ToLegacy — FW-8116 settlement confirming state', () =
         );
     });
 
+    it('closed row carrying redeemable/cashPnl keys still reads realizedPnl (FW-8328)', () => {
+        const legacy = mapPolymarketV2ToLegacy(
+            { ...closedBase, realizedPnl: 1.2, curPrice: 1, redeemable: false, cashPnl: 0, percentPnl: 0 },
+            true,
+        );
+        expect(legacy.pnl).toBe(1.2);
+        expect(legacy.isWin).toBe(true);
+        expect(legacy.pnl_rate).toBeCloseTo(1);
+    });
+
     it('ordinary open position with a mid curPrice is NOT confirming (isCurrent misfire guard)', () => {
         // Every current-endpoint row carries the redeemable key; only redeemable === true may
         // enter the confirming branch, or all open positions would be flagged.
