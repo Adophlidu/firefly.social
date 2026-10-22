@@ -2,10 +2,11 @@ import { DollarIcon } from '@dimensiondev/icons/DollarIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { TargetIcon } from '@dimensiondev/icons/TargetIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
+import { getSquareChainIcon } from '@dimensiondev/ui/SquareChainIcon';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 
-import { ChainIcon, getSquareChainIcon } from '#/components/ChainIcon.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 
 /** Token identity the stepper renders on a completed Token step. */

@@ -2,12 +2,12 @@ import { envs } from '@dimensiondev/envs/wallet';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
+import type { Connection } from '@reown/appkit/react';
 import {
     ConnectionController as CoreConnectionController,
     ConnectionControllerUtil as CoreConnectionControllerUtil,
     ConnectorController as CoreConnectorController,
 } from '@reown/appkit-controllers';
-import type { Connection } from '@reown/appkit/react';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { mainnet } from 'viem/chains';

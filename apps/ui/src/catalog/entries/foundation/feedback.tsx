@@ -8,8 +8,8 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
-import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
+import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
 import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 
 import type { CatalogCategory } from '#/catalog/types.js';

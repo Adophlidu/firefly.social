@@ -12,6 +12,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { SidebarMenuIcon } from '@dimensiondev/ui/SidebarMenuIcon';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
+import { getSquareChainIcon, SquareChainIcon } from '@dimensiondev/ui/SquareChainIcon';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { XIcon } from '@dimensiondev/ui/XIcon';
@@ -21,7 +22,6 @@ import type { CatalogCategory } from '#/catalog/types.js';
 import { EventGiftIconDemo } from '#/components/catalog/foundation/media-icons/EventGiftIconDemo.js';
 import { HlsPlayerDemo } from '#/components/catalog/foundation/media-icons/HlsPlayerDemo.js';
 import { SidebarMotionIconGallery } from '#/components/catalog/foundation/media-icons/SidebarMotionIconGallery.js';
-import { SquareChainIconGallery } from '#/components/catalog/foundation/media-icons/SquareChainIconGallery.js';
 import { SwiperIndicatorDemo } from '#/components/catalog/foundation/media-icons/SwiperIndicatorDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
@@ -214,21 +214,28 @@ export const mediaIconsCategory: CatalogCategory = {
 ))}`,
                 },
                 {
-                    label: 'Chain Icon · square tiles',
+                    label: 'Square Chain Icon',
                     description:
-                        'Squircle tiles from the Foundations _Chains_Networks set, as theme-aware SVGs in @dimensiondev/assets/chains — light: brand tile + white glyph; dark: dark tile + brand glyph. apps/wallet uses them in ChainIcon and the TokenIcon badge for these 19 chains; Gnosis, Plasma and Robinhood keep the round icon.',
-                    render: <SquareChainIconGallery />,
-                    usage: `// The tiles live in @dimensiondev/assets, one pair per chain.
-import EthereumDarkIcon from '@dimensiondev/assets/chains/ethereum.dark.svg';
-import EthereumLightIcon from '@dimensiondev/assets/chains/ethereum.light.svg';
+                        'SquareChainIcon — the squircle tiles from the Foundations _Chains_Networks set, light (brand tile + white glyph) and dark (dark tile + brand glyph) via isDark. Renders nothing for chains without a tile (Gnosis, Plasma, Robinhood, …); getSquareChainIcon tells callers when to fall back to ChainIcon, as the wallet does for its chain lists and TokenIcon badge.',
+                    render: (
+                        <SwatchGrid>
+                            {CHAIN_ICON_GALLERY.filter((chain) => getSquareChainIcon(chain.chainId)).map((chain) => (
+                                <Swatch key={chain.chainId} label={chain.label}>
+                                    <span className="flex items-center gap-2">
+                                        <SquareChainIcon chainId={chain.chainId} size={24} />
+                                        <SquareChainIcon chainId={chain.chainId} size={24} isDark />
+                                    </span>
+                                </Swatch>
+                            ))}
+                        </SwatchGrid>
+                    ),
+                    usage: `import { getSquareChainIcon, SquareChainIcon } from '@dimensiondev/ui/SquareChainIcon';
 
-const Tile = isDarkMode ? EthereumDarkIcon : EthereumLightIcon;
-<Tile role="img" aria-label="Blockchain: 1" width={24} height={24} />
+<SquareChainIcon chainId={1} size={24} />
+<SquareChainIcon chainId={1} size={24} isDark={isDarkMode} />
 
-// apps/wallet resolves the pair by chain id and falls back to the round icon.
-import { ChainIcon } from '#/components/ChainIcon.js';
-
-<ChainIcon chainId={1} size={24} />`,
+// Fall back to the round icon for chains the set does not cover.
+{getSquareChainIcon(chainId) ? <SquareChainIcon chainId={chainId} isDark={isDarkMode} /> : <ChainIcon chainId={chainId} />}`,
                 },
                 {
                     label: 'Social Source Icon',

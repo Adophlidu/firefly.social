@@ -1,9 +1,10 @@
 import type { NetworkType } from '@dimensiondev/enums';
+import { getSquareChainIcon } from '@dimensiondev/ui/SquareChainIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback, useState } from 'react';
 
-import { ChainIcon, getSquareChainIcon } from '#/components/ChainIcon.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
 import { Image } from '#/components/Image.js';
 
 export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
