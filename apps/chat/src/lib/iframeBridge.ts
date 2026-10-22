@@ -1,4 +1,8 @@
-import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import {
+    IframeBridgeMethod,
+    iframeBridgeProvider,
+    type IframeBridgeRequestArguments,
+} from '@dimensiondev/iframe-bridge';
 import type { ChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 
 /**
@@ -18,6 +22,20 @@ export function isEmbedded(): boolean {
 export function requestHostLogin() {
     if (!isEmbedded()) return;
     void iframeBridgeProvider.request(IframeBridgeMethod.LOGIN, {});
+}
+
+export type HostSnackbarType = IframeBridgeRequestArguments[IframeBridgeMethod.ENQUEUE_MESSAGE]['type'];
+
+/**
+ * Ask the host to show a snackbar in ITS OWN document. A snackbar rendered
+ * inside this iframe is clipped to the iframe's box and sits wherever the host
+ * placed the frame; the host's lands at the real viewport corner like every
+ * other Firefly toast. No-op outside an iframe: `useEnqueueSnackbar` falls back
+ * to this app's own SnackbarProvider there.
+ */
+export function requestHostEnqueueMessage(type: HostSnackbarType, message: string) {
+    if (!isEmbedded()) return;
+    void iframeBridgeProvider.request(IframeBridgeMethod.ENQUEUE_MESSAGE, { type, message });
 }
 
 /**

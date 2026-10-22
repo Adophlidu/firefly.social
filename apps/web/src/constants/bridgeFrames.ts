@@ -34,7 +34,7 @@ export const BRIDGE_FRAME_PERMISSIONS: Readonly<Record<BridgeFrameKind, readonly
         IframeBridgeMethod.DM_TOGGLE_FOLLOW,
         IframeBridgeMethod.DM_TOGGLE_MUTE,
     ],
-    chat: [IframeBridgeMethod.LOGIN, IframeBridgeMethod.CHAT_NOTIFICATION],
+    chat: [IframeBridgeMethod.LOGIN, IframeBridgeMethod.ENQUEUE_MESSAGE, IframeBridgeMethod.CHAT_NOTIFICATION],
     // Campaign pages (hotpot, mystery box, prophet, world cup, dota) are separate deployments
     // behind rewrites. Hotpot and the mystery box are the callers we can read; the rest get the
     // same social-and-navigation set, never anything that signs or reports as the wallet.

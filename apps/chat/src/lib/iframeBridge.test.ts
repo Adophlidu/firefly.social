@@ -1,11 +1,54 @@
-import { describe, expect, it } from 'vitest';
+import type * as IframeBridge from '@dimensiondev/iframe-bridge';
+import { IframeBridgeMethod } from '@dimensiondev/iframe-bridge';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
+    requestHostEnqueueMessage,
 } from '#/lib/iframeBridge.js';
+
+const { request } = vi.hoisted(() => ({ request: vi.fn() }));
+
+vi.mock('@dimensiondev/iframe-bridge', async (importOriginal) => ({
+    ...(await importOriginal<typeof IframeBridge>()),
+    iframeBridgeProvider: { request },
+}));
+
+/** `isEmbedded` compares `window.self` with `window.top`; give it one or two distinct windows. */
+function stubWindow(embedded: boolean) {
+    const self = {};
+    vi.stubGlobal('window', { self, top: embedded ? {} : self });
+}
+
+afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+});
+
+describe('requestHostEnqueueMessage', () => {
+    it('asks the host to show the snackbar when embedded', () => {
+        stubWindow(true);
+        request.mockResolvedValue(undefined);
+
+        requestHostEnqueueMessage('error', 'Sign in to continue.');
+
+        expect(request).toHaveBeenCalledWith(IframeBridgeMethod.ENQUEUE_MESSAGE, {
+            type: 'error',
+            message: 'Sign in to continue.',
+        });
+    });
+
+    it('does nothing standalone, where the local SnackbarProvider shows it instead', () => {
+        stubWindow(false);
+
+        requestHostEnqueueMessage('info', 'Link copied.');
+
+        expect(request).not.toHaveBeenCalled();
+    });
+});
 
 describe('isHostFocusComposerMessage', () => {
     it('accepts the host focus-composer payload', () => {

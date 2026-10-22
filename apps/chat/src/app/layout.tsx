@@ -45,12 +45,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                     <LangSetter locale={localeCookie} />
                     <SnackbarProvider
                         maxSnack={3}
-                        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+                        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
                         autoHideDuration={4000}
                         classes={{}}
-                        // Same setup as apps/wallet: span the iframe width at the top and let
+                        // Only the standalone /chat load renders here; embedded, snackbars go to
+                        // the host (see hooks/useEnqueueSnackbar.ts). Top-right of the page, and
                         // clicks pass through the container itself.
-                        containerClassName="pointer-events-none inset-x-4 !z-toast [&>*]:pointer-events-auto"
+                        containerClassName="pointer-events-none !z-toast [&>*]:pointer-events-auto"
                     >
                         {children}
                     </SnackbarProvider>

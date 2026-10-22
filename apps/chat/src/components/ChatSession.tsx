@@ -12,7 +12,6 @@ import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
-import { useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
     type ClientToolInvocation,
@@ -33,6 +32,7 @@ import { MessageList, type MessageListHandle } from '#/components/MessageList.js
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { EVE_HOST } from '#/constants.js';
+import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
@@ -102,7 +102,7 @@ interface ChatSessionProps {
  */
 export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSessionProps) {
     const { t } = useLingui();
-    const { enqueueSnackbar } = useSnackbar();
+    const enqueueSnackbar = useEnqueueSnackbar();
     const router = useRouter();
     const COMMANDS: ChatCommand[] = [
         { name: 'compact', description: t`Compact older conversation history` },
