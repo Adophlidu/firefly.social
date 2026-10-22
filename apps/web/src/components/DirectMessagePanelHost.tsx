@@ -54,14 +54,14 @@ export const DirectMessagePanelHost = memo(function DirectMessagePanelHost() {
         // `/en/messages` is the same route as `/messages`: matching the raw pathname would leave
         // the panel open next to the full-page embed, i.e. two live DM apps.
         const isMessagesRoute = isRoutePathname(stripLocalePathname(pathname), PageRoute.Messages);
-        if (isWalletOpen || isMessagesRoute || !isWideEnough) setRequest(undefined);
-    }, [isWalletOpen, isWideEnough, pathname]);
+        if (isMessagesRoute || !isWideEnough) setRequest(undefined);
+    }, [isWideEnough, pathname]);
 
     useEffect(() => {
-        // A minimized window is not "open" as far as the badge is concerned: the user is not
-        // looking at the conversation, so unread counts must surface again.
-        updateDirectMessagePanelIsOpen(Boolean(request) && !isMinimized);
-    }, [isMinimized, request, updateDirectMessagePanelIsOpen]);
+        // A minimized or wallet-covered window is not "open" as far as the badge is concerned: the
+        // user is not looking at the conversation, so unread counts must surface again.
+        updateDirectMessagePanelIsOpen(Boolean(request) && !isMinimized && !isWalletOpen);
+    }, [isMinimized, isWalletOpen, request, updateDirectMessagePanelIsOpen]);
 
     useEffect(() => () => updateDirectMessagePanelIsOpen(false), [updateDirectMessagePanelIsOpen]);
 
@@ -80,10 +80,13 @@ export const DirectMessagePanelHost = memo(function DirectMessagePanelHost() {
 
     if (!request) return null;
 
+    // The wallet drawer takes the same bottom-right slot, so the window hides underneath it rather
+    // than closing: the conversation comes back as it was once the wallet is dismissed.
     return (
         <DirectMessagePanel
             openRequestId={request.id}
             target={request.target}
+            isHidden={isWalletOpen}
             isMinimized={isMinimized}
             onMinimizedChange={setIsMinimized}
             onClose={() => setRequest(undefined)}

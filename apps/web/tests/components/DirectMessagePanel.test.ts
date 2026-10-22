@@ -22,6 +22,7 @@ const bob: DirectMessagePanelTarget = { targetUserId: '0xb0b', name: 'Bob', hand
 interface PanelOverrides {
     openRequestId?: number;
     target?: DirectMessagePanelTarget;
+    isHidden?: boolean;
     isMinimized?: boolean;
     onMinimizedChange?: (isMinimized: boolean) => void;
     onClose?: () => void;
@@ -31,6 +32,7 @@ function panel(overrides: PanelOverrides = {}) {
     return createElement(DirectMessagePanel, {
         openRequestId: 1,
         target: alice,
+        isHidden: false,
         isMinimized: false,
         onMinimizedChange: vi.fn(),
         onClose: vi.fn(),
@@ -99,6 +101,25 @@ describe('DirectMessagePanel', () => {
 
         expect(visibilityMessages(target).map((message) => message.visible)).toEqual([false, true]);
         expect(visibilityMessages(target)[0]?.type).toBe('dm-panel-visibility');
+    });
+
+    // Covered by the wallet drawer: same deal as minimized, but the window itself is not shown.
+    test('hides under the wallet without unmounting, and tells the app it is not visible', () => {
+        const { rerender } = render(panel());
+        const before = frame();
+        const target = spyOnFramePostMessage();
+
+        rerender(panel({ isHidden: true }));
+
+        expect(frame()).toBe(before);
+        expect(screen.getByRole('region', { hidden: true }).classList.contains('hidden')).toBe(true);
+        expect(frame().tabIndex).toBe(-1);
+
+        rerender(panel({ isHidden: false }));
+
+        expect(screen.getByRole('region').classList.contains('hidden')).toBe(false);
+        expect(frame().tabIndex).toBe(0);
+        expect(visibilityMessages(target).map((message) => message.visible)).toEqual([false, true]);
     });
 
     test('repeats the current visibility once the frame has loaded', () => {

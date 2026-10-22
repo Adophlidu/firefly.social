@@ -18,6 +18,8 @@ import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 interface DirectMessagePanelProps {
     openRequestId: number;
     target: DirectMessagePanelTarget;
+    /** Covered by the wallet drawer: kept mounted but not shown, and the DM app is told so. */
+    isHidden: boolean;
     isMinimized: boolean;
     onMinimizedChange: (isMinimized: boolean) => void;
     onClose: () => void;
@@ -33,11 +35,13 @@ interface DirectMessagePanelProps {
  * Minimizing collapses the frame's height rather than unmounting the iframe: an unmount would
  * drop the loaded conversation and reload the whole app on restore. The app is told about that
  * instead, since a collapsed frame still renders and would otherwise keep marking the
- * conversation read behind the user's back.
+ * conversation read behind the user's back. Being covered by the wallet drawer (`isHidden`) works
+ * the same way: hidden, still mounted, and reported to the app as not visible.
  */
 export const DirectMessagePanel = memo(function DirectMessagePanel({
     openRequestId,
     target,
+    isHidden,
     isMinimized,
     onMinimizedChange,
     onClose,
@@ -46,6 +50,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
     const bridgeFrameRef = useBridgeFrameRef('dm', frameRef);
     const src = resolveDmPanelIframeSrc(target.targetUserId);
     const panelTitle = target.name || target.handle;
+    const isVisible = !isHidden && !isMinimized;
 
     const postVisibility = useCallback((visible: boolean) => {
         // Same-origin through the rewrite, so the frame's own origin is this one.
@@ -53,8 +58,8 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
     }, []);
 
     useEffect(() => {
-        postVisibility(!isMinimized);
-    }, [isMinimized, openRequestId, postVisibility]);
+        postVisibility(isVisible);
+    }, [isVisible, openRequestId, postVisibility]);
 
     return (
         <div className="pointer-events-none fixed bottom-0 left-1/2 z-50 h-0 w-full max-w-[1265px] -translate-x-1/2 max-md:hidden">
@@ -63,6 +68,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                 className={cn(
                     'pointer-events-auto absolute right-4 flex w-[385px] origin-bottom-right flex-col overflow-hidden rounded-xl border border-line bg-primaryBottom text-main shadow-lg transition-[height,bottom] duration-300 lg:right-0',
                     {
+                        hidden: isHidden,
                         'bottom-16 h-[60px]': isMinimized,
                         'bottom-0 h-[min(600px,calc(100dvh-32px))]': !isMinimized,
                     },
@@ -117,9 +123,9 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                     ref={bridgeFrameRef}
                     title="Firefly Messages"
                     src={src}
-                    tabIndex={isMinimized ? -1 : 0}
+                    tabIndex={isVisible ? 0 : -1}
                     className="min-h-0 w-full flex-1 border-0"
-                    onLoad={() => postVisibility(!isMinimized)}
+                    onLoad={() => postVisibility(isVisible)}
                 />
             </section>
         </div>

@@ -10,6 +10,7 @@ import { OPEN_DIRECT_MESSAGE_PANEL_EVENT } from '#/controllers/openDirectMessage
 interface PanelProps {
     openRequestId: number;
     target: DirectMessagePanelTarget;
+    isHidden: boolean;
     isMinimized: boolean;
     onMinimizedChange: (isMinimized: boolean) => void;
     onClose: () => void;
@@ -194,12 +195,35 @@ describe('DirectMessagePanelHost', () => {
         expect(invalidateDmCounters).toHaveBeenCalledOnce();
     });
 
-    test('closes the window when the wallet takes over', () => {
+    // The wallet drawer takes the same slot; the window hides underneath and returns as it was.
+    test('hides the window while the wallet is open and restores it afterwards', () => {
         renderHost();
         openPanel();
+        expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
 
         act(() => globalState.set(true));
 
-        expect(isPanelMounted()).toBe(false);
+        expect(isPanelMounted()).toBe(true);
+        expect(panelProps.current?.isHidden).toBe(true);
+        expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(false);
+        expect(invalidateDmCounters).not.toHaveBeenCalled();
+
+        act(() => globalState.set(false));
+
+        expect(panelProps.current?.isHidden).toBe(false);
+        expect(panelProps.current?.target).toEqual(alice);
+        expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
+    });
+
+    test('brings a minimized window back minimized after the wallet closes', () => {
+        renderHost();
+        openPanel();
+        act(() => panelProps.current?.onMinimizedChange(true));
+
+        act(() => globalState.set(true));
+        act(() => globalState.set(false));
+
+        expect(panelProps.current?.isHidden).toBe(false);
+        expect(panelProps.current?.isMinimized).toBe(true);
     });
 });
