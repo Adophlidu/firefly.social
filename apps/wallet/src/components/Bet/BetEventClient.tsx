@@ -725,7 +725,8 @@ export default function BetEventClient({ id }: { id: string }) {
     }
 
     return (
-        <div className="flex w-full flex-1 flex-col">
+        <div className="flex w-full flex-1 flex-col bg-primaryBottom">
+            {/* This page keeps the legacy bottom bg; the body went bg-pageBg in #10481. */}
             {submitDisabledReason ? (
                 <div className="w-full bg-warn px-3 py-2 text-center text-xs text-white">{submitDisabledReason}</div>
             ) : null}

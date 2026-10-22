@@ -19,7 +19,7 @@ export interface TotalPortfolioValue {
     };
     /** True while any account value is still loading. */
     isLoading: boolean;
-    /** Accounts with no activation/funds yet render a plus affordance instead of a value. */
+    /** Accounts not opened yet render a plus affordance instead of a value. */
     activated: {
         tokens: boolean;
         predictions: boolean;
@@ -64,11 +64,11 @@ export function useTotalPortfolioValue(): TotalPortfolioValue {
             isLoadingAddresses ||
             (perpsEnabled && Boolean(evmAddress) && isLoadingPerps),
         activated: {
-            // Jira: the plus affordance covers "not activated OR no funds", so
-            // every account is funds-aware, not just perps.
-            tokens: Boolean(evmAddress || solanaAddress) && Number(perAccount.tokens) > 0,
-            predictions: Boolean(proxyAddress) && Number(perAccount.predictions) > 0,
-            perps: perpsEnabled && Boolean(accountValue) && Number(accountValue) > 0,
+            // The plus affordance is only for accounts not opened yet —
+            // an opened account shows its value ($0) and opens its detail page.
+            tokens: Boolean(evmAddress || solanaAddress),
+            predictions: Boolean(proxyAddress),
+            perps: perpsEnabled && Boolean(accountValue),
         },
     };
 }
