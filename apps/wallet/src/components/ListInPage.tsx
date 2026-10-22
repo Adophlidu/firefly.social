@@ -1,11 +1,11 @@
 import { useWindowSize } from '@dimensiondev/hooks/useWindowSize';
+import { VirtualList, type VirtualListProps } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Components, VirtuosoHandle } from 'react-virtuoso';
 
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
-import { VirtualList, type VirtualListProps } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> {
