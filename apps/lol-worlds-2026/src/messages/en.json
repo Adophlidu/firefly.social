@@ -39,7 +39,6 @@
             "rankGap": "+{gap}% ROE to #{rank}",
             "rankTop": "You're at the top",
             "climb": "Climb",
-            "eliminatedNote": "Points hit zero — eliminated",
             "bridgeError": "Please open this page in the Firefly app or Firefly web.",
             "statusPending": "Pending",
             "statusClosed": "Closed"

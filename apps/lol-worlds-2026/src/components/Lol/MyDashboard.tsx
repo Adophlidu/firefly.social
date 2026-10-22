@@ -137,7 +137,7 @@ export const MyDashboard = memo(function MyDashboard() {
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {/* My Profile */}
                 <KpiCard>
-                    <div className="flex w-full items-center justify-between">
+                    <div className="flex w-full flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
                         <KpiLabel>{t('profileLabel')}</KpiLabel>
                         {eliminated ? (
                             <span className="rounded-[2px] bg-[#e5be24] px-2 py-[2px] text-[10px] font-bold tracking-[1.4px] text-[#171b2c] uppercase">
@@ -185,14 +185,14 @@ export const MyDashboard = memo(function MyDashboard() {
 
                 {/* Available points */}
                 <KpiCard>
-                    <div className="flex w-full items-center justify-between">
+                    <div className="flex w-full flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
                         <KpiLabel>{t('pointsLabel')}</KpiLabel>
                         <span className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#00dbe9]">
                             {t('ratioValue', { ratio: formatAmount(profile.pointRatio, 2) })}
                         </span>
                     </div>
                     <div className="flex w-full flex-col">
-                        <p className="flex items-end gap-[5px]">
+                        <p className="flex items-end gap-[10px]">
                             <span className="font-anton text-[32px] leading-9 tracking-[-0.8px] text-[#7df4ff]">
                                 {formatAmount(availablePoints, 0)}
                             </span>
@@ -211,7 +211,7 @@ export const MyDashboard = memo(function MyDashboard() {
 
                 {/* Current PnL */}
                 <KpiCard>
-                    <div className="flex w-full items-center justify-between">
+                    <div className="flex w-full flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
                         <KpiLabel>{t('pnlLabel')}</KpiLabel>
                         <span className="font-space-grotesk rounded-[2px] bg-[#2547ff] px-1 py-[2px] text-[10px] font-bold tracking-[1.4px] text-[#d9dcff] uppercase">
                             {profile.pnlPercent >= 0 ? '+' : ''}
@@ -239,30 +239,38 @@ export const MyDashboard = memo(function MyDashboard() {
                         <KpiLabel>{t('rankLabel')}</KpiLabel>
                     </div>
                     <p className="font-anton text-[32px] leading-9 tracking-[-0.8px] text-[#bbc3ff]">
-                        {profile.rank ? `#${profile.rank}` : '-'}
+                        {profile.rank ? (
+                            `#${profile.rank}`
+                        ) : (
+                            <>
+                                # <span className="text-[#6e7280]">-</span>
+                            </>
+                        )}
                     </p>
-                    <div className="flex w-full items-center justify-between">
+                    <div className="flex w-full flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
                         {eliminated ? (
-                            <span className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#c4c5da]">
-                                {t('eliminatedNote')}
+                            <span className="font-space-grotesk flex w-full rounded-[2px] bg-[#3b1a22] px-[8px] py-[4px] text-[10px] font-bold tracking-[1.4px] text-[#c4585e] uppercase">
+                                {t('statusEliminated')}
                             </span>
                         ) : (
-                            <span className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#c4c5da]">
-                                {profile.rankGap !== null && profile.rank
-                                    ? t('rankGap', {
-                                          rank: formatAmount(profile.rank - 1, 0),
-                                          gap: formatAmount(profile.rankGap, 1),
-                                      })
-                                    : t('rankTop')}
-                            </span>
+                            <>
+                                <span className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#c4c5da]">
+                                    {profile.rankGap !== null && profile.rank
+                                        ? t('rankGap', {
+                                              rank: formatAmount(profile.rank - 1, 0),
+                                              gap: formatAmount(profile.rankGap, 1),
+                                          })
+                                        : t('rankTop')}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={handleClimb}
+                                    className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#bbc3ff] transition-colors hover:text-[#00dbe9]"
+                                >
+                                    {t('climb')} &gt;
+                                </button>
+                            </>
                         )}
-                        <button
-                            type="button"
-                            onClick={handleClimb}
-                            className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#bbc3ff] transition-colors hover:text-[#00dbe9]"
-                        >
-                            {t('climb')} &gt;
-                        </button>
                     </div>
                 </KpiCard>
             </div>

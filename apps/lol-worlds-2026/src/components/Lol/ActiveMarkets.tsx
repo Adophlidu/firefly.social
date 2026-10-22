@@ -74,18 +74,15 @@ function TeamButton({
             type="button"
             onClick={onClick}
             aria-label={label}
-            className="flex w-full items-center justify-between gap-2 rounded-[4px] bg-[#25293b] p-2 transition-colors hover:bg-[#2b3044] sm:w-[325px]"
+            className="flex w-full items-center justify-between gap-2 rounded-[4px] bg-[#25293b] p-2 transition-colors hover:bg-[#2b3044] lg:max-w-[325px] lg:flex-1"
         >
             <span className="flex min-w-0 items-center gap-[6px]">
-                <span className="font-anton flex size-8 shrink-0 items-center justify-center rounded-[2px] bg-[#303447] pt-[6%] text-[20px] leading-6 tracking-[1.1px] text-[#dee1fa]">
-                    {team.initial}
-                </span>
-                <span className="truncate text-[14px] leading-[22px] font-semibold tracking-[0.32px] text-[#dee1fa] sm:text-[16px]">
+                <span className="truncate text-[14px] leading-[22px] font-semibold tracking-[0.32px] text-[#dee1fa] lg:text-[16px]">
                     {team.name}
                 </span>
             </span>
             <span
-                className="font-anton shrink-0 rounded-[2px] px-2 py-1 text-[20px] leading-[26px] tracking-[1.1px] text-white sm:text-[22px]"
+                className="font-anton shrink-0 rounded-[2px] px-2 py-1 text-[20px] leading-[26px] tracking-[1.1px] text-white lg:text-[22px]"
                 style={{ backgroundColor: color }}
             >
                 {short} {cents(team.price)}
@@ -169,9 +166,9 @@ const MatchCard = memo(function MatchCard({ match, prices, joined, isLoggedIn, o
     };
 
     return (
-        <div className="flex w-full flex-col gap-3 rounded-[8px] bg-[#1b1f30] p-4 shadow-[0px_8px_10px_-6px_rgba(0,0,0,0.1)] sm:flex-row sm:items-stretch sm:justify-between">
+        <div className="flex w-full flex-col gap-3 rounded-[8px] bg-[#1b1f30] p-4 shadow-[0px_8px_10px_-6px_rgba(0,0,0,0.1)] lg:flex-row lg:items-stretch lg:justify-between">
             {/* Status + volume — badge top-aligned, volume bottom-aligned with the team buttons */}
-            <div className="flex shrink-0 flex-col gap-1 sm:w-[140px] sm:justify-between">
+            <div className="flex shrink-0 flex-col gap-1 lg:w-[140px] lg:justify-between">
                 {match.isLive ? (
                     <span className="flex w-fit items-center gap-1 rounded-[2px] bg-[#93000a] px-1 py-[2px]">
                         <span className="lol-live-dot size-[6px] rounded-full bg-[#ffb4ab]" />
@@ -193,7 +190,7 @@ const MatchCard = memo(function MatchCard({ match, prices, joined, isLoggedIn, o
             </div>
 
             {/* Teams */}
-            <div className="flex w-full flex-col gap-2 sm:max-w-[672px] sm:flex-row sm:items-stretch sm:justify-between">
+            <div className="flex w-full flex-col gap-2 lg:max-w-[672px] lg:flex-row lg:items-stretch lg:justify-between">
                 <TeamButton
                     team={home}
                     short={teamCode(home)}
@@ -211,12 +208,12 @@ const MatchCard = memo(function MatchCard({ match, prices, joined, isLoggedIn, o
             </div>
 
             {/* CTA — stretched to the team-button height so top/bottom edges align */}
-            <div className="flex shrink-0 justify-end sm:items-stretch">
+            <div className="flex shrink-0 justify-end lg:items-stretch">
                 {match.isLive ? (
                     <button
                         type="button"
                         onClick={() => void handleBet(0)}
-                        className="w-full rounded-[2px] bg-[#2547ff] px-4 py-2 text-[15px] font-medium tracking-[1.1px] text-[#d9dcff] uppercase transition-transform hover:scale-[1.02] active:scale-[0.98] sm:w-[128px] sm:text-center sm:text-[18px] sm:leading-[26px]"
+                        className="w-full rounded-[2px] bg-[#2547ff] px-4 py-2 text-[15px] font-medium tracking-[1.1px] text-[#d9dcff] uppercase transition-transform hover:scale-[1.02] active:scale-[0.98] lg:w-[128px] lg:text-center lg:text-[18px] lg:leading-[26px]"
                     >
                         {t('betNow')}
                     </button>
@@ -224,7 +221,7 @@ const MatchCard = memo(function MatchCard({ match, prices, joined, isLoggedIn, o
                     <button
                         type="button"
                         onClick={handleView}
-                        className="w-full rounded-[2px] bg-[#25293b] px-4 py-2 text-[15px] font-medium tracking-[1.1px] text-[#dee1fa] uppercase transition-transform hover:scale-[1.02] active:scale-[0.98] sm:w-[128px] sm:text-center sm:text-[18px] sm:leading-[26px]"
+                        className="w-full rounded-[2px] bg-[#25293b] px-4 py-2 text-[15px] font-medium tracking-[1.1px] text-[#dee1fa] uppercase transition-transform hover:scale-[1.02] active:scale-[0.98] lg:w-[128px] lg:text-center lg:text-[18px] lg:leading-[26px]"
                     >
                         {t('view')}
                     </button>

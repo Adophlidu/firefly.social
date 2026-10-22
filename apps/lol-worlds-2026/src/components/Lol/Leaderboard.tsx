@@ -319,6 +319,7 @@ export const Leaderboard = memo(function Leaderboard() {
         <section className="flex w-full flex-col gap-4">
             <SectionHeader
                 title={t('title')}
+                stackOnMobile
                 right={
                     <span className="font-space-grotesk flex items-center gap-[4px] text-[10px] font-medium tracking-[1.4px] text-[#c4c5da]">
                         <span className="lol-live-dot size-[8px] shrink-0 rounded-[12px] bg-[#00dbe9]" />
@@ -329,22 +330,24 @@ export const Leaderboard = memo(function Leaderboard() {
 
             <div className="w-full overflow-hidden rounded-[8px] bg-[#1b1f30] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)]">
                 <div className="lol-scroll-x overflow-x-auto">
-                    <div className="min-w-[760px]">
+                    {/* Header cells mirror the row cells' responsive widths and paddings;
+                        the sm floor keeps the flex-1 participant column from collapsing. */}
+                    <div className="min-w-[560px] sm:min-w-[1080px]">
                         {/* Header row */}
                         <div className="flex items-center bg-[#171b2c]">
-                            <span className="font-space-grotesk w-[120px] px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                            <span className="font-space-grotesk w-[88px] shrink-0 px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:w-[120px]">
                                 {t('colRank')}
                             </span>
-                            <span className="font-space-grotesk w-[320px] px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                            <span className="font-space-grotesk min-w-0 flex-1 py-2 pl-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:pl-4">
                                 {t('colParticipant')}
                             </span>
-                            <span className="font-space-grotesk w-[212px] px-8 py-2 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                            <span className="font-space-grotesk w-[92px] shrink-0 py-2 pr-2 pl-4 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:w-[212px] sm:pl-8">
                                 {t('colPoints')}
                             </span>
-                            <span className="font-space-grotesk w-[241px] px-8 py-2 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                            <span className="font-space-grotesk hidden w-[241px] shrink-0 py-2 pl-8 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:block">
                                 {t('colPnl')}
                             </span>
-                            <span className="font-space-grotesk w-[156px] py-2 text-center text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase">
+                            <span className="font-space-grotesk hidden w-[156px] shrink-0 py-2 text-center text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:block">
                                 {t('colTrend')}
                             </span>
                             <span className="w-[144px] shrink-0 px-3 sm:w-[160px] sm:px-4" />

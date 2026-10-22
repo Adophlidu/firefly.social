@@ -35,11 +35,10 @@
             "totalPoints": "当前总积分: {total}",
             "pnlLabel": "当前盈亏",
             "winRate": "胜率",
-            "rankLabel": "当前排名",
+            "rankLabel": "天梯当前排名（RANK）",
             "rankGap": "再涨 {gap}% 收益率升到第 {rank} 名",
             "rankTop": "你已在榜首",
             "climb": "冲榜",
-            "eliminatedNote": "积分归零，已被淘汰",
             "bridgeError": "请在 Firefly App 或 Firefly 网页端打开本页面。",
             "statusPending": "待定",
             "statusClosed": "已关闭"

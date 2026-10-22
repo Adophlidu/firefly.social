@@ -79,16 +79,10 @@ function parsePrice(value: string | undefined): number | null {
     return Number.isFinite(price) && price >= 0 ? price : null;
 }
 
-function teamInitial(name: string): string {
-    const letter = name.replace(/[^\p{L}\p{N}]/gu, '').charAt(0);
-    return (letter || '?').toUpperCase();
-}
-
 function normalizeTeam(name: string, assetId: string | null, price: number | null, team: RawTeam | undefined) {
     return {
         name,
         code: team?.abbreviation || undefined,
-        initial: teamInitial(name),
         assetId,
         price,
         color: team?.color ?? null,
