@@ -12,7 +12,6 @@ import type { ReactNode } from 'react';
 
 import { changeCookies } from '#/actions/changeCookies.js';
 import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js';
-
 import { useLocale } from '#/hooks/useLocale.js';
 import { supportedLocales } from '#/i18n/core.js';
 import { logger } from '#/libs/Logger.js';

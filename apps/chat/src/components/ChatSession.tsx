@@ -83,6 +83,7 @@ import { getRegenerateTurn } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
+import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 
 const TOAST_DURATION_MS = 4000;
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
@@ -326,7 +327,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         };
     }, [embedded, effectiveSessionId, isBusy]);
 
-    const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? undefined;
+    const turnFailure = useMemo(() => findTrailingTurnFailure(streamEvents), [streamEvents]);
+    const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? turnFailure;
     const visibleMessages = useMemo(() => {
         let next = messages;
         if (localClear) {
