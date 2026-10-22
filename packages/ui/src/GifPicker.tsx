@@ -358,7 +358,7 @@ function GifPickerInner<T>({
                     <span id={titleId} className="text-main truncate text-base font-bold leading-snug">
                         {resolvedTitle}
                     </span>
-                    <CloseButton size={20} onClick={onClose} />
+                    <CloseButton size="md" onClick={onClose} />
                 </div>
                 {content}
             </div>

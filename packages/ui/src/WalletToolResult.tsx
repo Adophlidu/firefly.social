@@ -74,7 +74,6 @@ function JsonPayload({ source }: { source: string }) {
                     </span>
                     <CopyTextButton
                         text={source}
-                        size={14}
                         className="text-second shrink-0"
                         tooltipProps={{ appendTo: () => document.body }}
                     />

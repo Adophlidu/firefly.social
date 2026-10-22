@@ -124,7 +124,7 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
                         >
                             {formatAddress(address, 4)}
                         </Link>
-                        <CopyTextButton size={11} className="size-3.5" text={address} />
+                        <CopyTextButton text={address} />
                         <AddressLink address={address} networkType={networkType ?? NetworkType.Ethereum} size={14} />
                     </div>
                 </div>

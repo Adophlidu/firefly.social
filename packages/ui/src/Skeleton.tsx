@@ -7,7 +7,7 @@ export interface SkeletonProps {
     isLoading?: boolean;
 }
 
-/** A pulsing placeholder block on the `skeleton` fill; size and shape come from className. See docs/loading.md. */
+/** A pulsing placeholder block on the `skeleton` fill; size and shape come from className. See /ui/guidelines/loading. */
 export function Skeleton({ className, isLoading = true, children }: PropsWithChildren<SkeletonProps>) {
     if (isLoading) {
         return <div className={cn('bg-skeleton animate-pulse rounded motion-reduce:animate-none', className)} />;

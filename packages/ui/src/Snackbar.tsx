@@ -8,7 +8,7 @@ import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Transition } from '@headlessui/react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import {
     createContext,
     forwardRef,
@@ -362,14 +362,13 @@ export const SnackbarContent = forwardRef<
             {action ? <div className="ml-3 shrink-0">{action}</div> : null}
             {onClose ? (
                 <IconButton
-                    className="hover:bg-snackbarCloseHover ml-2 p-2"
-                    size={16}
+                    icon={CloseIcon}
+                    label={t`Close`}
+                    size="sm"
+                    className="hover:bg-snackbarCloseHover active:bg-snackbarCloseHover ml-2"
+                    iconProps={{ className: '!text-current' }}
                     onClick={onClose}
-                    tooltip={<Trans>Close</Trans>}
-                    aria-label={t`Close`}
-                >
-                    <CloseIcon width={16} height={16} className="!text-current" />
-                </IconButton>
+                />
             ) : null}
         </div>
     );

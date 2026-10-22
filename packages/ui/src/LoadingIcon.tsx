@@ -2,7 +2,7 @@ import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLProps, memo } from 'react';
 
-/** Spinner sizes, see docs/loading.md: sm inline and in buttons, md rows and inputs, lg cards and sections, xl full pages. */
+/** Spinner sizes, see /ui/guidelines/loading: sm inline and in buttons, md rows and inputs, lg cards and sections, xl full pages. */
 export type LoadingIconSize = 'sm' | 'md' | 'lg' | 'xl';
 
 const LOADING_ICON_SIZE: Record<LoadingIconSize, number> = {

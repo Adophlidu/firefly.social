@@ -21,7 +21,6 @@ import { useComposeStateStore } from '#/store/useComposeStore.js';
 export function ComposeRouteRoot() {
     const { t } = useLingui();
     const isMedium = useIsMedium();
-    const draftIconSize = isMedium ? 24 : 18;
     const { history, state } = useRouter();
     const { location } = useRouterState();
     const { onClose } = useComposeModalContext();
@@ -39,16 +38,15 @@ export function ComposeRouteRoot() {
 
     const draftButton = (
         <IconButton
-            tooltip={<Trans>Draft</Trans>}
-            aria-label={t`Draft`}
-            className="cursor-pointer text-fourMain"
+            icon={DocumentIcon}
+            label={t`Draft`}
+            size={isMedium ? 'lg' : 'md'}
+            className="text-main"
             onClick={() => {
                 history.push('/draft');
                 captureDraftClickEvent();
             }}
-        >
-            <DocumentIcon className="text-main" width={draftIconSize} height={draftIconSize} />
-        </IconButton>
+        />
     );
 
     useEffect(

@@ -34,7 +34,6 @@ export function RootView() {
                 <div className="flex items-center justify-center gap-2 rounded-t-xl p-4">
                     {isMain || isFinalView ? (
                         <CloseButton
-                            className="!p-0"
                             onClick={() => {
                                 closeRedPacketModal();
                             }}

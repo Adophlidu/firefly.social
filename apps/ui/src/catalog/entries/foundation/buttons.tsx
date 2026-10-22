@@ -75,37 +75,58 @@ export const buttonsCategory: CatalogCategory = {
         {
             slug: 'icon-button',
             title: 'Icon Button',
-            description: 'Live @dimensiondev/ui/IconButton — wraps an icon in a hoverable, tooltip-carrying button.',
+            description:
+                'Live @dimensiondev/ui/IconButton — a Firefly icon in a button with a required label (tooltip and accessible name), a hover background, and a fixed size scale. Rules: /ui/guidelines/icon-button.',
             examples: [
                 {
+                    label: 'Sizes',
+                    description:
+                        'sm 28px box with a 16px glyph, md 32 / 20 (default), lg 36 / 24. Hover each to see the background and tooltip.',
                     render: (
                         <>
-                            <Swatch label="default">
-                                <IconButtonDemo variant="close" />
+                            <Swatch label="sm">
+                                <IconButtonDemo variant="square" size="sm" />
                             </Swatch>
-                            <Swatch label="back">
-                                <IconButtonDemo variant="back" />
+                            <Swatch label="md (default)">
+                                <IconButtonDemo variant="square" size="md" />
+                            </Swatch>
+                            <Swatch label="lg">
+                                <IconButtonDemo variant="square" size="lg" />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+
+<IconButton icon={MoreIcon} label={t\`More\`} size="sm" />
+<IconButton icon={MoreIcon} label={t\`More\`} />
+<IconButton icon={MoreIcon} label={t\`More\`} size="lg" />`,
+                },
+                {
+                    label: 'Shapes and states',
+                    description:
+                        'Rounded square by default; shape="circle" where the surface is round. loading swaps the glyph for a spinner of the same size.',
+                    render: (
+                        <>
+                            <Swatch label="circle">
+                                <IconButtonDemo variant="circle" />
                             </Swatch>
                             <Swatch label="disabled">
                                 <IconButtonDemo variant="disabled" />
                             </Swatch>
+                            <Swatch label="loading">
+                                <IconButtonDemo variant="loading" />
+                            </Swatch>
                         </>
                     ),
-                    usage: `import { IconButton } from '@dimensiondev/ui/IconButton';
-
-<IconButton tooltip="Close" aria-label="Close">
-  <CloseIcon className="size-6 text-main" />
-</IconButton>`,
+                    usage: `<IconButton icon={PlayIcon} label={t\`Play\`} shape="circle" />
+<IconButton icon={CloseIcon} label={t\`Close\`} disabled />
+<IconButton icon={MoreIcon} label={t\`More\`} loading />`,
                 },
-            ],
-        },
-        {
-            slug: 'icon-button-presets',
-            title: 'Icon Button Presets',
-            description:
-                'Live CloseButton, BackButton, and ClearButton — IconButton presets with built-in icons and <Trans> tooltips. Any other icon goes straight into IconButton.',
-            examples: [
                 {
+                    label: 'Presets',
+                    description:
+                        'CloseButton, BackButton, and ClearButton — IconButton with a built-in icon and label. Close and back default to lg for modal title bars; label overrides the tooltip. Any other icon goes straight into IconButton.',
                     render: (
                         <>
                             <Swatch label="close">

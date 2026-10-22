@@ -127,7 +127,7 @@ export const ComposeUI = memo(function ComposeUI() {
                             </Trans>
                         </p>
                         <CloseButton
-                            size={20}
+                            size="md"
                             className="shrink-0 text-main"
                             onClick={() => setShowMediaAlert(false)}
                         />

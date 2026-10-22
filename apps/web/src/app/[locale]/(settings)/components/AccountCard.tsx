@@ -83,16 +83,13 @@ function DisconnectButton({ account, disabled }: { account: Pick<Account, 'profi
 
     return (
         <IconButton
-            onlyLoading
-            aria-label="Disconnect"
+            icon={UnlinkIcon}
+            label={t`Disconnect`}
             loading={loading}
             disabled={disabled}
             className={cn({ '!opacity-40': !!disabled })}
-            tooltip={<Trans>Disconnect</Trans>}
             onClick={disabled ? undefined : disconnect}
-        >
-            <UnlinkIcon width={20} height={20} className="size-5 shrink-0" />
-        </IconButton>
+        />
     );
 }
 
@@ -217,13 +214,11 @@ export function AccountCards() {
                 onQueryChange={setQuery}
                 action={
                     <IconButton
-                        className="inline-flex size-7 shrink-0 items-center justify-center text-main"
-                        tooltip={<Trans>Add account</Trans>}
-                        aria-label={t`Add account`}
+                        icon={AddIcon}
+                        label={t`Add account`}
+                        className="text-main"
                         onClick={() => openLoginModalWithGuard()}
-                    >
-                        <AddIcon width={20} height={20} className="size-5 shrink-0" />
-                    </IconButton>
+                    />
                 }
                 filterLabel={t`Filter by platform`}
                 filterOptions={groups.map(({ key, items }) => ({

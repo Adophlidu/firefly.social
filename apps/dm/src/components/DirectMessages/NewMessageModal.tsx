@@ -206,7 +206,7 @@ export const NewMessageModal = memo(function NewMessageModal({
                         placeholder={t`Search by name, handle, ENS or address`}
                         onChange={(event) => setSearch(event.target.value)}
                     />
-                    {search ? <ClearButton size={16} className="shrink-0" onClick={() => setSearch('')} /> : null}
+                    {search ? <ClearButton size="sm" className="shrink-0" onClick={() => setSearch('')} /> : null}
                 </label>
             </div>
 

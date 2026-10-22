@@ -424,35 +424,37 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                 <div className="flex items-center">
                     {canPauseOrResume ? (
                         <IconButton
-                            tooltip={phase === 'adding' ? 'Pause' : 'Resume'}
-                            aria-label={phase === 'adding' ? 'Pause' : 'Resume'}
+                            icon={phase === 'adding' ? PauseIcon : PlayIcon}
+                            label={phase === 'adding' ? 'Pause' : 'Resume'}
+                            className="text-main"
                             onClick={handlePause}
-                        >
-                            {phase === 'adding' ? (
-                                <PauseIcon className="size-5 text-main" />
-                            ) : (
-                                <PlayIcon className="size-5 text-main" />
-                            )}
-                        </IconButton>
-                    ) : null}
-                    {phase !== 'worked' ? (
-                        <IconButton tooltip="Abort" aria-label="Abort" disabled={!canAbort} onClick={handleAbort}>
-                            <StopIcon className="size-5 text-danger" />
-                        </IconButton>
+                        />
                     ) : null}
                     {phase !== 'worked' ? (
                         <IconButton
-                            tooltip={phase === 'completing' ? 'Completing…' : 'Complete'}
-                            aria-label={phase === 'completing' ? 'Completing' : 'Complete'}
+                            icon={StopIcon}
+                            label="Abort"
+                            className="text-danger"
+                            disabled={!canAbort}
+                            onClick={handleAbort}
+                        />
+                    ) : null}
+                    {phase !== 'worked' ? (
+                        <IconButton
+                            icon={CheckCircleIcon}
+                            label={phase === 'completing' ? 'Completing' : 'Complete'}
+                            className="text-main"
                             disabled={!canComplete}
                             onClick={handleComplete}
-                        >
-                            <CheckCircleIcon className="size-5 text-main" />
-                        </IconButton>
+                        />
                     ) : null}
-                    <IconButton tooltip="Clear" aria-label="Clear" disabled={!canClear} onClick={handleClear}>
-                        <CloseIcon className="size-5 text-main" />
-                    </IconButton>
+                    <IconButton
+                        icon={CloseIcon}
+                        label="Clear"
+                        className="text-main"
+                        disabled={!canClear}
+                        onClick={handleClear}
+                    />
                 </div>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">

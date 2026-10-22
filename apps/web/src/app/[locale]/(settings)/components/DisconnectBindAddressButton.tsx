@@ -55,14 +55,6 @@ export function DisconnectBindAddressButton({ connection }: DisconnectBindAddres
     }, [connected, connection]);
 
     return (
-        <IconButton
-            onlyLoading
-            aria-label={t`Disconnect`}
-            loading={loading || isLoading}
-            tooltip={<Trans>Disconnect</Trans>}
-            onClick={disconnectWallet}
-        >
-            <UnlinkIcon width={20} height={20} className="size-5 shrink-0" />
-        </IconButton>
+        <IconButton icon={UnlinkIcon} label={t`Disconnect`} loading={loading || isLoading} onClick={disconnectWallet} />
     );
 }

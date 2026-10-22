@@ -20,7 +20,7 @@ export function PermissionSnackbar({ id, rejected, ref, onEnable }: PermissionSn
     return (
         <div className="relative flex w-[343px] !items-start gap-2 rounded-2xl bg-lightBottom p-4 text-xs text-main shadow-popover dark:bg-darkBottom dark:shadow-none">
             <CloseButton
-                size={18}
+                size="md"
                 className="absolute right-3 top-3"
                 onClick={() => {
                     localStorage.setItem(NOTIFICATION_PERMISSION_KEY, `${Infinity}`);

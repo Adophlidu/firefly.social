@@ -42,7 +42,7 @@ export const SearchInput = memo(function SearchInput({
                 <ClearButton
                     type="button"
                     IconProps={{ className: iconClassName ?? '!text-inherit' }}
-                    size={16}
+                    size="sm"
                     onClick={() => {
                         onClear?.();
                         inputRef.current?.focus();

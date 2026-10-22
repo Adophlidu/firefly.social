@@ -3,7 +3,7 @@
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { t } from '@lingui/core/macro';
 
 import { ComposeContent } from '#/components/Compose/ComposeContent.js';
 import { useSetEditorContent } from '#/components/Compose/hooks/useSetEditorContent.js';
@@ -56,8 +56,8 @@ export function ComposeThreadContent(props: ComposeThreadContentProps) {
                                     removePostInThread(x.id);
                                     setEditorContent(next.chars);
                                 }}
-                                tooltip={<Trans>Remove</Trans>}
-                                size={20}
+                                label={t`Remove`}
+                                size="md"
                             />
                         ) : null}
                         {i < posts.length - 1 ? (

@@ -24,6 +24,30 @@ export interface DesignNavGroup {
 
 export const DESIGN_NAV: readonly DesignNavGroup[] = [
     {
+        slug: 'guidelines',
+        label: 'Guidelines',
+        entries: [
+            {
+                slug: 'guideline-tabs',
+                title: 'Tabs',
+                href: '/guidelines/tabs',
+                description: 'Underline tabs, the segmented control and pills: which one, which tone, which size.',
+            },
+            {
+                slug: 'guideline-loading',
+                title: 'Loading',
+                href: '/guidelines/loading',
+                description: 'Spinner or skeleton, the spinner scale and the skeleton fill.',
+            },
+            {
+                slug: 'guideline-icon-button',
+                title: 'Icon button',
+                href: '/guidelines/icon-button',
+                description: 'Sizes, Firefly icons, required tooltips, hover backgrounds and shapes.',
+            },
+        ],
+    },
+    {
         slug: 'color',
         label: 'Color',
         entries: [

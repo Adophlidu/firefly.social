@@ -74,7 +74,6 @@ export const PredictionPortfolioCard = memo<PredictionPortfolioCardProps>(functi
                         {proxyLabel}
                         <CopyTextButton
                             className="text-second ml-2"
-                            size={14}
                             text={proxyAddress}
                             data-prevent-progress
                             onClick={(e) => {

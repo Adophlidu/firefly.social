@@ -9,6 +9,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 
@@ -264,10 +265,10 @@ export function SearchRecommendation(props: SearchRecommendationProps) {
                                 <span className="ml-4 grow truncate py-2 text-main">{record}</span>
                             </Link>
                             <ClearButton
-                                size={16}
+                                size="sm"
                                 className="ml-auto text-second"
                                 IconProps={{ className: 'text-inherit' }}
-                                tooltip={<Trans>Remove</Trans>}
+                                label={t`Remove`}
                                 onClick={() => {
                                     removeRecord(record);
                                 }}

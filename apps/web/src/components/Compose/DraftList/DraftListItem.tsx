@@ -183,16 +183,15 @@ export const DraftListItem = memo<DraftListItemProps>(function DraftListItem({ d
                         <LoadingIcon size="md" className="text-secondary" />
                     ) : (
                         <IconButton
-                            className="hover:bg-line"
-                            tooltip={<Trans>Remove</Trans>}
+                            icon={DeleteIcon}
+                            label={t`Remove`}
+                            iconProps={{ className: 'text-secondary group-hover:text-main' }}
                             disabled={isRemoving || isApplying}
                             onClick={(e) => {
                                 e.stopPropagation();
                                 handleRemove();
                             }}
-                        >
-                            <DeleteIcon className="size-5 text-secondary group-hover:text-main" />
-                        </IconButton>
+                        />
                     )}
                 </div>
                 <div

@@ -30,15 +30,5 @@ export function ReportButton({ connection }: ReportButtonProps) {
         }
     }, [connection]);
 
-    return (
-        <IconButton
-            onlyLoading
-            aria-label={t`Disconnect`}
-            loading={loading}
-            tooltip={<Trans>Disconnect</Trans>}
-            onClick={handleReport}
-        >
-            <UnlinkIcon width={20} height={20} className="size-5 shrink-0" />
-        </IconButton>
-    );
+    return <IconButton icon={UnlinkIcon} label={t`Disconnect`} loading={loading} onClick={handleReport} />;
 }

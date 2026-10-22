@@ -210,7 +210,6 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
                         {formatAddressEthereum(address, 4, 2)}
                         <CopyTextButton
                             className="ml-2 text-second"
-                            size={14}
                             text={address}
                             data-prevent-progress
                             onClick={(e) => {

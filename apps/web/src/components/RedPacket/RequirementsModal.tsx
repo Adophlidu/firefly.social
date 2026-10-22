@@ -96,7 +96,7 @@ export function RequirementsModal({
             >
                 <div className="flex items-center justify-center gap-2 rounded-t-xl p-4">
                     <CloseButton
-                        className="size-6 shrink-0"
+                        className="shrink-0"
                         onClick={() => {
                             onClose();
                         }}

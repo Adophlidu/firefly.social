@@ -274,7 +274,7 @@ export function LoginBsky() {
                             type="button"
                             className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
-                            size={16}
+                            size="sm"
                             onClick={() => {
                                 resetField('account');
                                 if (show2FAInput) reset2FAFlow();
@@ -300,7 +300,7 @@ export function LoginBsky() {
                             type="button"
                             className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
-                            size={16}
+                            size="sm"
                             onClick={() => {
                                 resetField('password');
                                 if (show2FAInput) reset2FAFlow();
@@ -355,7 +355,7 @@ export function LoginBsky() {
                             type="button"
                             className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
-                            size={16}
+                            size="sm"
                             onClick={async () => {
                                 setEditServiceUrl(true);
                                 if (show2FAInput) reset2FAFlow();
@@ -385,7 +385,7 @@ export function LoginBsky() {
                                 IconProps={{
                                     className: 'group-hover:text-highlight group-focus-within:text-highlight',
                                 }}
-                                size={16}
+                                size="sm"
                                 onClick={() => {
                                     resetField('authFactorToken');
                                     setFocus('authFactorToken');

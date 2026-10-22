@@ -5,7 +5,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { DialogTitle } from '@headlessui/react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
 export interface ModalTitleProps {
@@ -38,32 +38,22 @@ export const ModalTitle = memo(function ModalTitle({
         >
             {enableClose ? (
                 <IconButton
-                    aria-label={t`Close`}
-                    tooltip={<Trans>Close</Trans>}
+                    icon={CloseIcon}
+                    label={t`Close`}
+                    size="lg"
                     disabled={buttonDisabled}
                     onClick={() => onClose?.()}
-                    className="text-main cursor-pointer"
-                >
-                    <CloseIcon
-                        width={24}
-                        height={24}
-                        className={cn('text-main', { 'cursor-pointer': !buttonDisabled })}
-                    />
-                </IconButton>
+                    className="text-main"
+                />
             ) : enableBack ? (
                 <IconButton
-                    aria-label={t`Back`}
-                    tooltip={<Trans>Back</Trans>}
+                    icon={ArrowLeftIcon}
+                    label={t`Back`}
+                    size="lg"
                     disabled={buttonDisabled}
                     onClick={() => onBack?.()}
-                    className="text-main cursor-pointer"
-                >
-                    <ArrowLeftIcon
-                        width={24}
-                        height={24}
-                        className={cn('text-main', { 'cursor-pointer': !buttonDisabled })}
-                    />
-                </IconButton>
+                    className="text-main"
+                />
             ) : null}
             <div className="text-main h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug">{title}</div>
             <div className="flex size-8 items-center justify-end">{actions}</div>

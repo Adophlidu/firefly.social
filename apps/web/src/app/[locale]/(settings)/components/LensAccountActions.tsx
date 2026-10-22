@@ -9,6 +9,7 @@ import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
@@ -142,8 +143,12 @@ export const LensAccountActions = memo<Props>(function LensAccountActions({ prof
     if (disabled || isLoading || isRefetching || isLoadingSigner || isAlreadyBound || !isSessionValid) return null;
 
     return (
-        <IconButton onlyLoading loading={loading} tooltip={<Trans>Lens Auto login</Trans>} onClick={onMoreButtonClick}>
-            <MoreIcon width={20} height={20} className="size-5 shrink-0 text-second" />
-        </IconButton>
+        <IconButton
+            icon={MoreIcon}
+            label={t`Lens Auto login`}
+            loading={loading}
+            iconProps={{ className: 'text-second' }}
+            onClick={onMoreButtonClick}
+        />
     );
 });

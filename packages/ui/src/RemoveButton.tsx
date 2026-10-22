@@ -3,27 +3,23 @@
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 
-export interface RemoveButtonProps extends Omit<IconButtonProps, 'tooltip' | 'children' | 'aria-label'> {
-    size?: number;
-}
+export type RemoveButtonProps = Omit<IconButtonProps, 'icon' | 'label' | 'shape' | 'iconProps'>;
 
-export function RemoveButton({ size = 24, className, ...props }: RemoveButtonProps) {
+/** The round remove badge on attachment thumbnails: a filled circle that stays readable over any image. */
+export function RemoveButton({ size = 'sm', className, ...props }: RemoveButtonProps) {
     const { t } = useLingui();
 
     return (
         <IconButton
             {...props}
+            icon={CloseIcon}
+            label={t`Remove`}
             size={size}
-            tooltip={<Trans>Remove</Trans>}
-            aria-label={t`Remove`}
-            className={cn(
-                'inline-flex items-center justify-center !rounded-full bg-gray-500 hover:!bg-gray-500 md:group-hover:inline-flex',
-                className,
-            )}
-        >
-            <CloseIcon width={size} height={size} className="text-white" />
-        </IconButton>
+            shape="circle"
+            iconProps={{ className: 'text-white' }}
+            className={cn('bg-gray-500 hover:bg-gray-600 active:bg-gray-600 md:group-hover:inline-flex', className)}
+        />
     );
 }

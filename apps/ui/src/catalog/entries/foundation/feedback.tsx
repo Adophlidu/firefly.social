@@ -32,7 +32,7 @@ export const feedbackCategory: CatalogCategory = {
             slug: 'loading',
             title: 'Loading',
             description:
-                'Live @dimensiondev/ui/LoadingIcon, Loading, and FootballLoading — the loading-indicator family, from bare spinner to full panel to FIFA-branded variant. The rules (spinner vs skeleton, which size where) are in docs/loading.md.',
+                'Live @dimensiondev/ui/LoadingIcon, Loading, and FootballLoading — the loading-indicator family, from bare spinner to full panel to FIFA-branded variant. The rules (spinner vs skeleton, which size where) are on /ui/guidelines/loading.',
             examples: [
                 {
                     label: 'LoadingIcon',

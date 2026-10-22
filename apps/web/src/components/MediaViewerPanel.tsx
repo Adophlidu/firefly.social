@@ -6,7 +6,7 @@ import { MinimizeIcon } from '@dimensiondev/icons/MinimizeIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ResizableDivider } from '@dimensiondev/ui/ResizableDivider';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { t } from '@lingui/core/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { MediaViewerFrame } from '#/components/MediaViewerFrame.js';
@@ -124,25 +124,12 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                         </h2>
                         <div className="flex shrink-0 items-center gap-2">
                             <IconButton
-                                size={18}
-                                tooltip={isFullscreen ? <Trans>Exit full screen</Trans> : <Trans>Full screen</Trans>}
-                                aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+                                icon={isFullscreen ? MinimizeIcon : MaximizeIcon}
+                                label={isFullscreen ? t`Exit full screen` : t`Full screen`}
+                                className="text-main"
                                 onClick={() => setIsFullscreen((current) => !current)}
-                            >
-                                {isFullscreen ? (
-                                    <MinimizeIcon width={18} height={18} className="text-main" />
-                                ) : (
-                                    <MaximizeIcon width={18} height={18} className="text-main" />
-                                )}
-                            </IconButton>
-                            <IconButton
-                                size={18}
-                                tooltip={<Trans>Close</Trans>}
-                                aria-label="Close"
-                                onClick={handleClose}
-                            >
-                                <CloseIcon width={18} height={18} className="text-main" />
-                            </IconButton>
+                            />
+                            <IconButton icon={CloseIcon} label={t`Close`} className="text-main" onClick={handleClose} />
                         </div>
                     </div>
                     <div className="min-h-0 flex-1 bg-white">

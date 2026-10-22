@@ -43,7 +43,7 @@ export const HyperliquidProfileCard = memo<HyperliquidProfileCardProps>(function
                     </div>
                     <div className="flex items-center text-small font-medium text-second">
                         {formatAddressEthereum(address, 4, 2)}
-                        <CopyTextButton className="ml-2 text-second" size={14} text={address} />
+                        <CopyTextButton className="ml-2 text-second" text={address} />
                     </div>
                 </div>
             </div>

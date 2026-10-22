@@ -46,7 +46,7 @@ export function WalletItem({ address, isDeleting, onDisconnect }: WalletItemProp
                     >
                         {formatAddress(address, 8)}
                     </span>
-                    <CopyTextButton text={address} size={14} />
+                    <CopyTextButton text={address} />
                 </div>
             </div>
             <button

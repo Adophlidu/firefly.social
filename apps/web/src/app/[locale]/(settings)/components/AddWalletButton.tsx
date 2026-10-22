@@ -5,7 +5,6 @@ import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
-import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { openAndWaitForCloseAddWalletModal } from '#/controllers/openAddWalletModal.js';
@@ -13,7 +12,7 @@ import { openAndWaitForCloseWalletConnectModal } from '#/controllers/openWalletC
 import { useVerifyAndBindWallet } from '#/hooks/useVerifyAndBindWallet.js';
 import type { FireflyWalletConnection } from '#/providers/types/Firefly.js';
 
-interface AddWalletButtonProps extends Omit<IconButtonProps, 'children' | 'tooltip'> {
+interface AddWalletButtonProps extends Omit<IconButtonProps, 'icon' | 'label' | 'tooltip'> {
     connections: FireflyWalletConnection[];
     /** if true, open the wallet modal directly */
     openWallets?: boolean;
@@ -48,15 +47,12 @@ export const AddWalletButton = memo<AddWalletButtonProps>(function AddWalletButt
         <IconButton
             {...rest}
             ref={ref}
-            className={cn('inline-flex size-7 shrink-0 items-center justify-center text-main', rest.className)}
-            tooltip={<Trans>Add Wallet</Trans>}
-            aria-label={t`Add Wallet`}
-            onlyLoading
+            icon={AddIcon}
+            label={t`Add Wallet`}
+            className={cn('text-main', rest.className)}
             loading={loading}
             onClick={handleAddWallet}
             disabled={disabled}
-        >
-            <AddIcon width={20} height={20} className="size-5 shrink-0" />
-        </IconButton>
+        />
     );
 });

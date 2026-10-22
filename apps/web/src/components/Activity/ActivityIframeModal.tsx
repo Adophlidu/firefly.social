@@ -53,7 +53,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
             <div className="hidden h-10 shrink-0 items-center justify-end md:flex">
                 <CloseButton
                     className="mr-2 cursor-pointer text-white hover:opacity-80"
-                    size={24}
+                    size="lg"
                     onClick={onClose}
                     aria-label="Close"
                 />

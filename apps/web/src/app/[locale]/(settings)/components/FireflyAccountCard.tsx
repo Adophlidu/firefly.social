@@ -84,13 +84,11 @@ export function FireflyAccountCard() {
                     ) : (
                         <>
                             <IconButton
-                                aria-label={t`Log out`}
+                                icon={LogOutIcon}
+                                label={t`Log out`}
                                 className="text-danger"
-                                tooltip={<Trans>Log out</Trans>}
                                 onClick={() => openLogoutModal()}
-                            >
-                                <LogOutIcon width={20} height={20} className="size-5 shrink-0" />
-                            </IconButton>
+                            />
                             <MoreActionMenu
                                 className="z-10"
                                 menuButton={

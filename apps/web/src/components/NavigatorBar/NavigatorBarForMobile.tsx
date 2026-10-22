@@ -124,7 +124,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                 {searchMode || enableFixedBack || isSearchPage ? (
                     <div className="flex size-[30px] shrink-0 justify-center">
                         <BackButton
-                            size={30}
+                            size="lg"
                             onClick={() => {
                                 if (isSearchPage || enableFixedBack) router.back();
                                 if (!enableSearch) return;

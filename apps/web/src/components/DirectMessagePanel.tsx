@@ -10,7 +10,6 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
-import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef } from 'react';
 
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
@@ -93,37 +92,21 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                     ) : (
                         <>
                             <IconButton
-                                size={18}
-                                tooltip={<Trans>Open in Messages</Trans>}
-                                aria-label={t`Open in Messages`}
-                                className="size-8"
+                                icon={MailIcon}
+                                label={t`Open in Messages`}
                                 onClick={() => {
                                     onClose();
                                     router.push(`${PageRoute.Messages}?to=${encodeURIComponent(target.targetUserId)}`);
                                 }}
-                            >
-                                <MailIcon width={18} height={18} />
-                            </IconButton>
+                            />
                             <IconButton
-                                size={18}
-                                tooltip={<Trans>Minimize</Trans>}
-                                aria-label={t`Minimize`}
-                                className="size-8"
+                                icon={SubtractSquareIcon}
+                                label={t`Minimize`}
                                 onClick={() => onMinimizedChange(true)}
-                            >
-                                <SubtractSquareIcon width={18} height={18} />
-                            </IconButton>
+                            />
                         </>
                     )}
-                    <IconButton
-                        size={18}
-                        tooltip={isMinimized ? undefined : <Trans>Close</Trans>}
-                        aria-label={t`Close`}
-                        className="size-8"
-                        onClick={onClose}
-                    >
-                        <CloseIcon width={18} height={18} />
-                    </IconButton>
+                    <IconButton icon={CloseIcon} label={t`Close`} onClick={onClose} />
                 </div>
 
                 {/* Frame titles name the embedded app, matching DmEmbed's "Firefly Messages". */}

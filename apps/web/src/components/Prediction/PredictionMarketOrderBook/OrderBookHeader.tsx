@@ -7,6 +7,7 @@ import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
@@ -59,17 +60,30 @@ export const OrderBookHeader = memo<OrderBookHeaderProps>(function OrderBookHead
                 <span className="mr-1 min-w-0 truncate text-sm font-semibold text-main">
                     <Trans>Trade {outcomeLabel || '-'}</Trans>
                 </span>
-                <IconButton disabled={loading} tooltip={<Trans>Toggle trade view</Trans>} onClick={onToggleOutcome}>
-                    <ShuffleIcon width={18} height={18} />
-                </IconButton>
-                <IconButton disabled={loading} tooltip={<Trans>Scroll to center</Trans>} onClick={onScrollToCenter}>
-                    <AlignMiddleIcon width={18} height={18} />
-                </IconButton>
+                <IconButton
+                    icon={ShuffleIcon}
+                    label={t`Toggle trade view`}
+                    size="sm"
+                    disabled={loading}
+                    onClick={onToggleOutcome}
+                />
+                <IconButton
+                    icon={AlignMiddleIcon}
+                    label={t`Scroll to center`}
+                    size="sm"
+                    disabled={loading}
+                    onClick={onScrollToCenter}
+                />
             </div>
             <div className="flex shrink-0 items-center justify-between gap-1">
-                <IconButton disabled={loading} tooltip={<Trans>Refresh</Trans>} onClick={onRefresh}>
-                    <RefreshIcon width={18} height={18} className={cn('text-second', loading ? 'animate-spin' : '')} />
-                </IconButton>
+                <IconButton
+                    icon={RefreshIcon}
+                    label={t`Refresh`}
+                    size="sm"
+                    disabled={loading}
+                    iconProps={{ className: cn('text-second', loading ? 'animate-spin' : '') }}
+                    onClick={onRefresh}
+                />
                 {showSpreadSetting ? (
                     <ClickableButton
                         className="flex h-[22px] items-center gap-1 rounded-full bg-lightBg px-2"

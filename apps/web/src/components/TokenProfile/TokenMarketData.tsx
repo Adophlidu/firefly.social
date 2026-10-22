@@ -244,7 +244,6 @@ export const TokenMarketData = memo(function TokenMarketData({
                 </div>
                 <CopyTextButton
                     text={address}
-                    size={14}
                     className="text-main"
                     onClick={stopPropagation}
                     onCopied={() => enqueueSuccessMessage(t`Copied`)}

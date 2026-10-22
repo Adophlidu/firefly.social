@@ -1,32 +1,29 @@
 'use client';
 
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import type { IconProps } from '@dimensiondev/icons/createIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans, useLingui } from '@lingui/react/macro';
-import { type HTMLProps, memo } from 'react';
+import { useLingui } from '@lingui/react/macro';
+import { memo } from 'react';
 
-export interface BackButtonProps extends Omit<IconButtonProps, 'children'> {
-    IconProps?: HTMLProps<SVGElement>;
+export interface BackButtonProps extends Omit<IconButtonProps, 'icon' | 'label' | 'iconProps'> {
+    /** Overrides the default "Back" tooltip and accessible name. */
+    label?: string;
+    IconProps?: IconProps;
 }
 
-export const BackButton = memo(function BackButton({ size = 24, tooltip, IconProps, ...rest }: BackButtonProps) {
+/** Defaults to `lg`, the size for modal title bars and page headers. */
+export const BackButton = memo(function BackButton({ label, IconProps, size = 'lg', ...rest }: BackButtonProps) {
     const { t } = useLingui();
 
     return (
-        <IconButton size={size} tooltip={tooltip ?? <Trans>Back</Trans>} aria-label={t`Back`} {...rest}>
-            <ArrowLeftIcon
-                {...IconProps}
-                className={cn(
-                    'text-main',
-                    {
-                        'cursor-pointer': !rest.disabled,
-                    },
-                    IconProps?.className,
-                )}
-                width={size}
-                height={size}
-            />
-        </IconButton>
+        <IconButton
+            icon={ArrowLeftIcon}
+            label={label ?? t`Back`}
+            iconProps={{ ...IconProps, className: cn('text-main', IconProps?.className) }}
+            size={size}
+            {...rest}
+        />
     );
 });

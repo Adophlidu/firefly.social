@@ -87,7 +87,7 @@ export function ErrorReportSnackbar({ id, detail, noReport, icon, message, ref }
                                 {message}
                             </div>
                         </div>
-                        <CloseButton className="ml-4 p-2" size={16} onClick={handleDismiss} />
+                        <CloseButton className="ml-4" size="sm" onClick={handleDismiss} />
                     </div>
                 </div>
                 {detail ? (

@@ -60,7 +60,7 @@ export const SideBarForMobile = memo(function SideBarForMobile() {
                                     <Menu />
                                 </div>
                                 <div className="absolute right-0 top-0 z-50 flex w-16 justify-center pt-4">
-                                    <CloseButton className="-m-2.5 p-2.5" onClick={() => updateSidebarOpen(false)} />
+                                    <CloseButton className="-m-1" onClick={() => updateSidebarOpen(false)} />
                                 </div>
                             </div>
                         </Transition.Child>

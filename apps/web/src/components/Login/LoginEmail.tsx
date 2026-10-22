@@ -129,7 +129,7 @@ export function LoginEmail() {
                             type="button"
                             className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
-                            size={16}
+                            size="sm"
                             onClick={() => {
                                 setEmail('');
                                 emailRef.current?.focus();
@@ -159,7 +159,7 @@ export function LoginEmail() {
                                 IconProps={{
                                     className: 'group-hover:text-highlight group-focus-within:text-highlight',
                                 }}
-                                size={16}
+                                size="sm"
                                 onClick={() => {
                                     setPasscode('');
                                     passcodeRef.current?.focus();

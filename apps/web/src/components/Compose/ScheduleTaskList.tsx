@@ -13,6 +13,7 @@ import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
@@ -146,15 +147,14 @@ const ScheduleTaskItem = memo(function ScheduleTaskItem({ task }: { task: Schedu
                         <LoadingIcon size="md" className="text-secondary" />
                     ) : (
                         <IconButton
-                            className="hover:bg-line"
-                            tooltip={<Trans>Delete</Trans>}
+                            icon={DeleteIcon}
+                            label={t`Delete`}
+                            iconProps={{ className: 'text-secondary group-hover:text-main' }}
                             onClick={(e) => {
                                 e.stopPropagation();
                                 handleRemove();
                             }}
-                        >
-                            <DeleteIcon className="size-5 text-secondary group-hover:text-main" />
-                        </IconButton>
+                        />
                     )}
                 </div>
                 <div className="mt-1 line-clamp-3 min-h-6 break-words text-left text-medium leading-6 text-main">
