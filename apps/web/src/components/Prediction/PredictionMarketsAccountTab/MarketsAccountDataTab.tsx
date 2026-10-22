@@ -1,7 +1,7 @@
 'use client';
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
-import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -33,24 +33,21 @@ export const MarketsAccountDataTab = memo<Props>(function MarketsAccountDataTab(
     onTabChange,
 }) {
     return (
-        <Tabs
-            value={currentTab}
-            onChange={onTabChange}
-            className={cn(
-                'sticky z-30 mt-4 bg-primaryBottom px-4',
-                IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]',
-            )}
-            variant="main"
+        <UnderlineTabs
+            sticky={false}
+            size="md"
+            className={cn('sticky z-30 mt-4 px-4', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
         >
             {[
                 { value: MarketsAccountTabType.Markets, label: <Trans>Markets</Trans> },
                 { value: MarketsAccountTabType.Positions, label: <Trans>Positions</Trans> },
                 { value: MarketsAccountTabType.Orders, label: <Trans>Open Orders</Trans> },
             ].map((tab) => (
-                <Tab
-                    value={tab.value}
+                <UnderlineTab
                     key={tab.value}
+                    active={currentTab === tab.value}
                     onClick={() => {
+                        onTabChange(tab.value);
                         const tabName = tabNameMap[tab.value];
                         if (!tabName) return;
                         if (platform === 'polymarket') {
@@ -61,8 +58,8 @@ export const MarketsAccountDataTab = memo<Props>(function MarketsAccountDataTab(
                     }}
                 >
                     {tab.label}
-                </Tab>
+                </UnderlineTab>
             ))}
-        </Tabs>
+        </UnderlineTabs>
     );
 });

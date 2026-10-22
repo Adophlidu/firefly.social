@@ -1,6 +1,6 @@
 'use client';
 
-import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Trans } from '@lingui/react/macro';
 import { parseAsString, useQueryState } from 'nuqs';
 import { memo, useMemo } from 'react';
@@ -120,23 +120,33 @@ export const SportMarketsSection = memo(function SportMarketsSection({ event, sp
     return (
         <div className="flex flex-col gap-3 p-4">
             {showTabBar ? (
-                <Tabs value={combinedValue} onChange={handleTabChange} variant="main">
+                <UnderlineTabs sticky={false} size="md" className="px-0">
                     {visibleTabs.map((tab) => (
-                        <Tab key={tab.key} value={tab.key}>
+                        <UnderlineTab
+                            key={tab.key}
+                            active={combinedValue === tab.key}
+                            onClick={() => handleTabChange(tab.key)}
+                        >
                             {tab.title}
-                        </Tab>
+                        </UnderlineTab>
                     ))}
                     {hasAccountTabs ? (
                         <>
-                            <Tab value={MarketsAccountTabType.Positions}>
+                            <UnderlineTab
+                                active={combinedValue === MarketsAccountTabType.Positions}
+                                onClick={() => handleTabChange(MarketsAccountTabType.Positions)}
+                            >
                                 <Trans>Positions</Trans>
-                            </Tab>
-                            <Tab value={MarketsAccountTabType.Orders}>
+                            </UnderlineTab>
+                            <UnderlineTab
+                                active={combinedValue === MarketsAccountTabType.Orders}
+                                onClick={() => handleTabChange(MarketsAccountTabType.Orders)}
+                            >
                                 <Trans>Open Orders</Trans>
-                            </Tab>
+                            </UnderlineTab>
                         </>
                     ) : null}
-                </Tabs>
+                </UnderlineTabs>
             ) : null}
             {accountTabActive && accountApi
                 ? tab === MarketsAccountTabType.Positions

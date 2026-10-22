@@ -3,11 +3,12 @@
 import { SORTED_ENGAGEMENT_TAB_TYPE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { EngagementType } from '@dimensiondev/enums';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Trans } from '@lingui/react/macro';
 import { type PropsWithChildren, useMemo } from 'react';
 
 import { Comeback } from '#/components/Comeback.js';
-import { SecondTabs } from '#/components/Tabs/SecondTabs.js';
+import { Link } from '#/components/Link.js';
 import { resolveEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
 
 export function EngagementLayout({
@@ -54,7 +55,19 @@ export function EngagementLayout({
                     <Trans>Post engagements</Trans>
                 </h2>
             </div>
-            <SecondTabs<EngagementType> items={tabs} current={engagementType} />
+            <UnderlineTabs sticky={false} size="md">
+                {tabs.map((tab) => (
+                    <UnderlineTab
+                        component={Link}
+                        replace
+                        key={tab.link}
+                        href={tab.link}
+                        active={tab.value === engagementType}
+                    >
+                        {tab.title}
+                    </UnderlineTab>
+                ))}
+            </UnderlineTabs>
             {children}
         </>
     );

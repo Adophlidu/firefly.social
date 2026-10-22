@@ -52,7 +52,7 @@ import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
 import { PerpsIntentButton } from '#/components/Perps/PerpsIntentButton.js';
 import { PositionCard, PositionMetric } from '#/components/Perps/PositionCard.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
-import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
@@ -430,12 +430,12 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                         >
                             <TabBarList
                                 aria-label={t`Perpetuals account`}
-                                className={cn(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}
+                                className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}
                             >
-                                <TabBarItem value="positions" className={WALLET_TAB_ITEM_CLASS_NAME}>
+                                <TabBarItem value="positions" className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                                     <Trans>Positions</Trans>
                                 </TabBarItem>
-                                <TabBarItem value="orders" className={WALLET_TAB_ITEM_CLASS_NAME}>
+                                <TabBarItem value="orders" className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                                     <Trans>Open Orders</Trans>
                                 </TabBarItem>
                                 <button

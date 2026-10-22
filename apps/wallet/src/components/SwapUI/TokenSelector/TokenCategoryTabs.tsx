@@ -4,7 +4,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { SECOND_TAB_ITEM_CLASS_NAME, SECOND_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 
 export const TokenCategory = {
     Crypto: 'crypto',
@@ -37,27 +37,12 @@ export const TokenCategoryTabs = memo(function TokenCategoryTabs({
         <TabBar value={value} onValueChange={handleValueChange} className={cn('w-full', className)}>
             <TabBarList
                 aria-label={t`Token categories`}
-                className={cn(
-                    SECOND_TAB_LIST_CLASS_NAME,
-                    'h-[38px] w-full gap-5 border-b border-ui-v2-border-subtle px-4',
-                )}
+                className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'ml-0 w-full border-b border-ui-v2-border-subtle px-1')}
             >
-                <TabBarItem
-                    value={TokenCategory.Crypto}
-                    className={cn(
-                        SECOND_TAB_ITEM_CLASS_NAME,
-                        'h-[38px] flex-none border-b-[3px] px-0 text-medium font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
-                    )}
-                >
+                <TabBarItem value={TokenCategory.Crypto} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                     <Trans>Crypto</Trans>
                 </TabBarItem>
-                <TabBarItem
-                    value={TokenCategory.TokenizedStock}
-                    className={cn(
-                        SECOND_TAB_ITEM_CLASS_NAME,
-                        'h-[38px] flex-none border-b-[3px] px-0 text-medium font-medium leading-[22px] hover:text-ui-v2-text-primary data-[state=active]:border-ui-v2-text-accent data-[state=active]:font-semibold data-[state=active]:text-ui-v2-text-primary data-[state=inactive]:text-ui-v2-text-tertiary',
-                    )}
-                >
+                <TabBarItem value={TokenCategory.TokenizedStock} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                     <Trans>Tokenized stock</Trans>
                 </TabBarItem>
             </TabBarList>

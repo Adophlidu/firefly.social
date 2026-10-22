@@ -21,7 +21,7 @@ import { ErrorBoundary } from '#/components/ErrorBoundary.js';
 import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
 import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExploreButtons.js';
-import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { InvalidPolymarketAccountError } from '#/constants/error.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
@@ -124,9 +124,9 @@ function TabNavigation() {
                 value={pathnameInTab}
                 onValueChange={(path) => navigate({ to: path, resetScroll: false })}
             >
-                <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
+                <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}>
                     {tabs.map(({ path, label }) => (
-                        <TabBarItem key={path} value={path} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                        <TabBarItem key={path} value={path} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                             {label}
                         </TabBarItem>
                     ))}

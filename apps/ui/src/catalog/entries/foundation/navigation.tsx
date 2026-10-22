@@ -9,14 +9,11 @@ import { ExternalLinkDemo } from '#/components/catalog/foundation/navigation/Ext
 import { FootnoteLinkDemo } from '#/components/catalog/foundation/navigation/FootnoteLinkDemo.js';
 import { MentionLinkDemo } from '#/components/catalog/foundation/navigation/MentionLinkDemo.js';
 import { PureLinkDemo } from '#/components/catalog/foundation/navigation/PureLinkDemo.js';
-import { SecondTabsDemo } from '#/components/catalog/foundation/navigation/SecondTabsDemo.js';
 import { SidebarMenuDemo } from '#/components/catalog/foundation/navigation/SidebarMenuDemo.js';
-import { SolidSourceTabsDemo } from '#/components/catalog/foundation/navigation/SolidSourceTabsDemo.js';
-import { SolidTabsDemo } from '#/components/catalog/foundation/navigation/SolidTabsDemo.js';
 import { SourceNavDemo } from '#/components/catalog/foundation/navigation/SourceNavDemo.js';
-import { SourceTabsBarDemo } from '#/components/catalog/foundation/navigation/SourceTabsBarDemo.js';
 import { TabBarDemo } from '#/components/catalog/foundation/navigation/TabBarDemo.js';
 import { TabsDemo } from '#/components/catalog/foundation/navigation/TabsDemo.js';
+import { UnderlineTabsDemo } from '#/components/catalog/foundation/navigation/UnderlineTabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
     slug: 'navigation',
@@ -28,52 +25,28 @@ export const navigationCategory: CatalogCategory = {
             slug: 'tabs',
             title: 'Tabs',
             description:
-                'Live @dimensiondev/ui/Tabs — a scrollable tab bar with edge arrow buttons once content overflows. 5 style variants share the same value/onChange API; pick the example matching your surface. Click a tab to switch.',
+                'Live @dimensiondev/ui/Tabs — the segmented control (solid) and the pill switcher (subtle), controlled through value/onChange, with edge arrow buttons once content overflows. The underline strip is UnderlineTabs. Click a tab to switch.',
             examples: [
                 {
-                    label: 'Default',
-                    description: 'Active: border-farcasterPrimary text-main. Inactive: border-transparent text-third.',
-                    render: <TabsDemo variant="default" />,
+                    label: 'Solid',
+                    description:
+                        'Segmented control for peer filters such as a time range. Active: bg-bg text-highlight. Inactive: text-second.',
+                    render: <TabsDemo variant="solid" />,
                     usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 
 const [value, setValue] = useState('posts');
 
-<Tabs value={value} onChange={setValue} variant="default">
+<Tabs value={value} onChange={setValue} variant="solid">
   <Tab value="posts">Posts</Tab>
   <Tab value="replies">Replies</Tab>
 </Tabs>`,
                 },
                 {
-                    label: 'Second',
-                    description:
-                        'Same active/inactive colors as Default, denser spacing — matches the app-specific SecondTabs.tsx use case.',
-                    render: <TabsDemo variant="second" />,
-                    usage: `<Tabs value={value} onChange={setValue} variant="second">
-  <Tab value="posts">Posts</Tab>
-</Tabs>`,
-                },
-                {
-                    label: 'Solid',
-                    description: 'Active: bg-bg text-highlight. Inactive: text-second.',
-                    render: <TabsDemo variant="solid" />,
-                    usage: `<Tabs value={value} onChange={setValue} variant="solid">
-  <Tab value="posts">Posts</Tab>
-</Tabs>`,
-                },
-                {
                     label: 'Subtle',
                     description:
-                        'Active: border-secondaryLine bg-bg text-main. Inactive: border-transparent text-third.',
+                        'Pill switcher. Active: border-secondaryLine bg-bg text-main. Inactive: border-transparent text-third.',
                     render: <TabsDemo variant="subtle" />,
                     usage: `<Tabs value={value} onChange={setValue} variant="subtle">
-  <Tab value="posts">Posts</Tab>
-</Tabs>`,
-                },
-                {
-                    label: 'Main',
-                    description: 'Active: border-highlight text-highlight. Inactive: border-transparent text-third.',
-                    render: <TabsDemo variant="main" />,
-                    usage: `<Tabs value={value} onChange={setValue} variant="main">
   <Tab value="posts">Posts</Tab>
 </Tabs>`,
                 },
@@ -83,7 +56,7 @@ const [value, setValue] = useState('posts');
             slug: 'tab-bar',
             title: 'Tab Bar',
             description:
-                'Live @dimensiondev/ui/TabBar + TabBarList + TabBarItem — the tab strip on its own, with no panels: no ids, no aria-controls, no content component, for navigation bars whose "panel" is a route. Selected state is published as data-state="active" | "inactive", the same attribute Radix Tabs writes, so data-[state=active]:* class strings port over unchanged. Ships no variants and no copy — every class comes from the call site. Arrow Left/Right, Home and End move focus and select as they go (Radix\'s automatic activation); disabled items are skipped. When value matches no item the tablist itself becomes the tab stop and hands focus to the first enabled tab, so the strip is never keyboard-unreachable. as={Link} replaces asChild, putting role="tab" on the anchor — there disabled is published as aria-disabled, since the DOM attribute is button-only. Non-tab children inside the list, such as a trailing action link, are rendered untouched and stay out of the roving order.',
+                'Live @dimensiondev/ui/TabBar + TabBarList + TabBarItem — the tab strip on its own, with no panels: no ids, no aria-controls, no content component, for navigation bars whose "panel" is a route. Selected state is published as data-state="active" | "inactive", the same attribute Radix Tabs writes, so data-[state=active]:* class strings port over unchanged. Ships no variants and no copy — every class comes from the call site. Arrow Left/Right, Home and End move focus and select as they go (Radix\'s automatic activation); disabled items are skipped. When value matches no item the tablist itself becomes the tab stop and hands focus to the first enabled tab, so the strip is never keyboard-unreachable. component={Link} replaces asChild, putting role="tab" on the anchor — there disabled is published as aria-disabled, since the DOM attribute is button-only. Non-tab children inside the list, such as a trailing action link, are rendered untouched and stay out of the roving order.',
             examples: [
                 {
                     label: 'Tabs only',
@@ -117,7 +90,7 @@ const [value, setValue] = useState('tokens');
                     render: <TabBarDemo withTrailing />,
                     usage: `<TabBarList className="flex h-11 items-center gap-4 border-b">
   {tabs.map(({ path, label }) => (
-    <TabBarItem as={Link} to={path} key={path} value={path} className={TAB_CLASS_NAME}>
+    <TabBarItem component={Link} to={path} key={path} value={path} className={TAB_CLASS_NAME}>
       {label}
     </TabBarItem>
   ))}
@@ -159,47 +132,6 @@ import { Link } from '#/components/Link.js';
     title="https://firefly.social"
     externalIcon={<ArrowUpRightIcon aria-hidden className="ml-0.5 inline-block size-3 align-baseline" />}
     LinkComponent={Link}
-/>`,
-                },
-            ],
-        },
-        {
-            slug: 'second-tabs',
-            title: 'Second Tabs',
-            description:
-                "Live @dimensiondev/ui/SecondTabs — a route-driven tab bar (each tab is a real link, current is supplied by the caller from router state, not internal state). Decoupled from the app's Link component via a required LinkComponent prop instead of hard-importing it; apps/web's wrapper injects its real Link (trusted-URL checks + confirm-leaving modal) with zero call-site changes. This demo uses a plain anchor stand-in, so clicking doesn't switch tabs — that requires real routing.",
-            examples: [
-                {
-                    render: <SecondTabsDemo />,
-                    usage: `import { SecondTabs } from '@dimensiondev/ui/SecondTabs';
-import { Link } from '#/components/Link.js';
-
-<SecondTabs
-  current={activeTab}
-  items={[{ title: 'Posts', link: '/posts', value: 'posts' }]}
-  LinkComponent={Link}
-/>`,
-                },
-            ],
-        },
-        {
-            slug: 'solid-tabs',
-            title: 'Solid Tabs',
-            description:
-                'Live @dimensiondev/ui/SolidTabs — same LinkComponent-injection pattern as SecondTabs, but also takes an onChange fired independently of navigation, so this demo is fully interactive. Click a pill to switch.',
-            examples: [
-                {
-                    render: <SolidTabsDemo />,
-                    usage: `import { SolidTabs } from '@dimensiondev/ui/SolidTabs';
-import { Link } from '#/components/Link.js';
-
-<SolidTabs
-  data={['Day', 'Week', 'Month']}
-  isSelected={(v) => v === selected}
-  itemRender={(v) => v}
-  onChange={setSelected}
-  link={(v) => \`/period/\${v}\`}
-  LinkComponent={Link}
 />`,
                 },
             ],
@@ -294,19 +226,42 @@ import { Link } from '#/components/Link.js';
             ],
         },
         {
-            slug: 'source-tabs-bar',
-            title: 'Source Tabs Bar',
+            slug: 'underline-tabs',
+            title: 'Underline Tabs',
             description:
-                "Live @dimensiondev/ui/SourceTabsBar — the sticky nav shell used by token category tabs, compose-intent tabs, and explore's source tabs; isStickyOffset is a plain boolean prop (apps/web computes IS_APPLE && IS_SAFARI). Click a tab to switch.",
+                'Live @dimensiondev/ui/UnderlineTabs + UnderlineTab — the one underline tab bar. Scroll arrows appear once the tabs overflow. branded (default true) colours the active tab with the brand highlight; false uses the main text colour. size="lg" is page-level navigation, size="md" is tabs inside content. sticky (default true) pins it under the page header; turn it off for in-content tabs. UnderlineTab renders a button by default or any link component through component. getUnderlineTabClassName gives the same look to elements that cannot be an item, such as TabBarItem.',
             examples: [
                 {
-                    render: <SourceTabsBarDemo />,
-                    usage: `import { SourceTabsBar } from '@dimensiondev/ui/SourceTabsBar';
+                    label: 'Branded, large',
+                    description: 'Page-level navigation. The second bar overflows, so its arrows show.',
+                    render: <UnderlineTabsDemo branded size="lg" />,
+                    usage: `import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 
-<SourceTabsBar isStickyOffset={IS_APPLE && IS_SAFARI}>
-  <a href="/posts">Posts</a>
-  <a href="/replies">Replies</a>
-</SourceTabsBar>`,
+<UnderlineTabs isStickyOffset={IS_APPLE && IS_SAFARI}>
+  {tabs.map((tab) => (
+    <UnderlineTab component={Link} key={tab.href} href={tab.href} active={tab.href === pathname}>
+      {tab.label}
+    </UnderlineTab>
+  ))}
+</UnderlineTabs>`,
+                },
+                {
+                    label: 'Branded, medium',
+                    description: 'Tabs inside content, such as a market detail page.',
+                    render: <UnderlineTabsDemo branded size="md" />,
+                    usage: `<UnderlineTabs sticky={false} size="md">
+  {tabs.map((tab) => (
+    <UnderlineTab key={tab.value} active={value === tab.value} onClick={() => setValue(tab.value)}>
+      {tab.label}
+    </UnderlineTab>
+  ))}
+</UnderlineTabs>`,
+                },
+                {
+                    label: 'Neutral, medium',
+                    description: 'branded={false}: the active tab uses the main text colour, as in apps/wallet.',
+                    render: <UnderlineTabsDemo branded={false} size="md" />,
+                    usage: `<UnderlineTabs sticky={false} branded={false} size="md">…</UnderlineTabs>`,
                 },
             ],
         },
@@ -372,28 +327,6 @@ import { Link } from '#/components/Link.js';
 import { Link } from '#/components/Link.js';
 
 <MentionLink handle={handle} displayHandle={displayHandle} href={profileUrl} LinkComponent={Link} />`,
-                },
-            ],
-        },
-        {
-            slug: 'solid-source-tabs',
-            title: 'Solid Source Tabs',
-            description:
-                'Live @dimensiondev/ui/SolidSourceTabs — a generic SolidTabs<T> composition for a fixed set of "sources" (e.g. bookmark platform tabs), deriving each link from the sources array. itemRender/LinkComponent are required props; apps/web supplies resolveSourceUIName (a lingui-baked lookup table) and its real Link. Click a tab to switch.',
-            examples: [
-                {
-                    render: <SolidSourceTabsDemo />,
-                    usage: `import { SolidSourceTabs } from '@dimensiondev/ui/SolidSourceTabs';
-import { Link } from '#/components/Link.js';
-import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
-
-<SolidSourceTabs
-  active={source}
-  sources={BOOKMARK_SOURCES.map((s) => ({ source: s, link: resolveBookmarkUrl(s) }))}
-  onChange={setSource}
-  itemRender={resolveSourceUIName}
-  LinkComponent={Link}
-/>`,
                 },
             ],
         },

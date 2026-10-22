@@ -9,7 +9,7 @@ import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
 import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExploreButtons.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useTotalBalance } from '#/hooks/useTotalBalance.js';
@@ -68,9 +68,9 @@ function TokensLayout() {
                     onValueChange={(path) => navigate({ to: path, resetScroll: false })}
                     className="sticky top-11 z-10 mt-2 w-full border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4"
                 >
-                    <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'w-full gap-5')}>
+                    <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}>
                         {tabs.map(({ path, label }) => (
-                            <TabBarItem value={path} key={path} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                            <TabBarItem value={path} key={path} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                                 {label}
                             </TabBarItem>
                         ))}

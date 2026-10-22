@@ -39,7 +39,8 @@ function getNextHorizontalScrollLeft(metrics: HorizontalScrollMetrics, direction
     return Math.min(maxScroll, scrollLeft + step);
 }
 
-type Variant = 'default' | 'second' | 'solid' | 'subtle' | 'main';
+/** Underline tabs live in UnderlineTabs; Tabs keeps the segmented (`solid`) and pill (`subtle`) looks. */
+type Variant = 'solid' | 'subtle';
 
 export interface TabsProps<T = string>
     extends PropsWithChildren, Omit<HTMLProps<HTMLDivElement>, 'onChange' | 'value'> {
@@ -59,11 +60,11 @@ const TabContext = createContext<TabContextProps>({
     onChange: () => {
         throw new Error('The `TabContext` is error');
     },
-    variant: 'default',
+    variant: 'solid',
 });
 
 export function Tabs<T = string>(props: TabsProps<T>) {
-    const { value, onChange, children, variant = 'default' } = props;
+    const { value, onChange, children, variant = 'solid' } = props;
     const [hiddenLeft, setHiddenLeft] = useState(true);
     const [hiddenRight, setHiddenRight] = useState(true);
     const navRef = useRef<HTMLElement>(null);
@@ -152,11 +153,8 @@ export function Tabs<T = string>(props: TabsProps<T>) {
     }, [onChange, value, variant]);
     const variantClassName = (
         {
-            default: 'space-x-4',
-            second: 'space-x-0',
             solid: 'space-x-0 border border-secondaryLine py-1 px-[5px] rounded-lg min-w-0',
             subtle: 'space-x-2 py-1.6',
-            main: 'border-b border-b-line space-x-6',
         } satisfies Record<Variant, string>
     )[variant];
 
@@ -213,23 +211,12 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
     const { value: currentTab, onChange, variant } = useContext(TabContext);
     const liVariantClassName = (
         {
-            default: 'flex-1 text-sm sm:text-xl',
-            second: 'flex-1 text-sm sm:text-base',
             solid: 'text-sm leading-5 font-medium',
             subtle: 'text-sm font-semibold cursor-pointer',
-            main: '',
         } satisfies Record<Variant, string>
     )[variant];
     const variantClassName = (
         {
-            default: cn(
-                'hover:text-main h-[43px] border-b-2 px-4 text-center font-bold leading-[43px] hover:cursor-pointer md:h-[60px] md:py-[18px] md:leading-6',
-                currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
-            ),
-            second: cn(
-                'hover:text-main border-b-2 text-center font-bold hover:cursor-pointer sm:p-4 sm:pb-3 sm:leading-5',
-                currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
-            ),
             solid: cn(
                 'hover:text-highlight h-8 rounded px-[12px] py-[6px] transition-colors',
                 currentTab === value ? 'bg-bg text-highlight' : 'text-second cursor-pointer',
@@ -237,10 +224,6 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
             subtle: cn(
                 'text-main h-8 rounded-full border px-4 leading-8 duration-100',
                 currentTab === value ? 'border-secondaryLine bg-bg' : 'text-third border-transparent',
-            ),
-            main: cn(
-                'hover:text-highlight h-12 cursor-pointer border-b-4 text-base font-bold !leading-[48px] duration-100',
-                currentTab === value ? 'border-highlight text-highlight' : 'text-third border-transparent',
             ),
         } satisfies Record<Variant, string>
     )[variant];

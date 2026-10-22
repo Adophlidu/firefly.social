@@ -45,7 +45,7 @@ import {
 } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatDate } from '#/helpers/formatDate.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
@@ -98,11 +98,11 @@ export function History({ initialTab }: { initialTab?: 'closed-positions' | 'tra
         <div className="w-full">
             <div className="sticky top-11 z-10 mt-2 flex w-full items-center border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4">
                 <TabBar className="min-w-0 flex-1" value={tab} onValueChange={(value) => setTab(value as HistoryTab)}>
-                    <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'flex w-full justify-normal')}>
-                        <TabBarItem value={HistoryTab.ClosedPositions} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                    <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}>
+                        <TabBarItem value={HistoryTab.ClosedPositions} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                             <Trans>Closed Positions</Trans>
                         </TabBarItem>
-                        <TabBarItem value={HistoryTab.TradingActivities} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                        <TabBarItem value={HistoryTab.TradingActivities} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                             <Trans>Trading Activities</Trans>
                         </TabBarItem>
                     </TabBarList>

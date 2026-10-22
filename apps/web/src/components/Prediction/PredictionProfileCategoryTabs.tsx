@@ -1,6 +1,6 @@
 'use client';
 
-import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 
@@ -16,17 +16,19 @@ export function PredictionProfileCategoryTabs() {
     const [currentTab, setCurrentTab] = usePredictionProfileTab();
 
     return (
-        <Tabs
-            value={currentTab}
-            onChange={setCurrentTab}
-            className={cn('sticky z-30 bg-primaryBottom', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
-            variant="default"
+        <UnderlineTabs
+            sticky={false}
+            className={cn('sticky z-30', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
         >
             {categories.map((tab) => (
-                <Tab value={tab.value} key={tab.value}>
+                <UnderlineTab
+                    key={tab.value}
+                    active={currentTab === tab.value}
+                    onClick={() => setCurrentTab(tab.value)}
+                >
                     {tab.label}
-                </Tab>
+                </UnderlineTab>
             ))}
-        </Tabs>
+        </UnderlineTabs>
     );
 }

@@ -1,11 +1,12 @@
 'use client';
 
 import { FollowCategory } from '@dimensiondev/enums';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { type PropsWithChildren, useMemo } from 'react';
 
-import { SecondTabs } from '#/components/Tabs/SecondTabs.js';
+import { Link } from '#/components/Link.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
@@ -46,7 +47,19 @@ export function FollowPageLayout({
 
     return (
         <>
-            <SecondTabs<FollowCategory> items={tabs} current={category} />
+            <UnderlineTabs sticky={false} size="md">
+                {tabs.map((tab) => (
+                    <UnderlineTab
+                        component={Link}
+                        replace
+                        key={tab.link}
+                        href={tab.link}
+                        active={tab.value === category}
+                    >
+                        {tab.title}
+                    </UnderlineTab>
+                ))}
+            </UnderlineTabs>
             {children}
         </>
     );

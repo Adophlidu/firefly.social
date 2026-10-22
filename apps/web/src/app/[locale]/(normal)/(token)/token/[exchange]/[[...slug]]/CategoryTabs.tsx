@@ -16,7 +16,7 @@ import { useTokenHoldersTarget, useTokenPageCategories } from '#/hooks/useTokenP
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
-interface Props extends HTMLProps<HTMLDivElement> {
+interface Props extends Omit<HTMLProps<HTMLDivElement>, 'size'> {
     token: CoinGeckoToken;
 }
 

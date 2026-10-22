@@ -2,7 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
@@ -90,21 +90,21 @@ export const PredictionSingleMarketTab = memo<Props>(function PredictionSingleMa
 
     return (
         <div>
-            <Tabs
-                value={activeTab}
-                onChange={setActiveTab}
-                className={cn(
-                    'sticky z-30 mt-4 bg-primaryBottom px-4',
-                    IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]',
-                )}
-                variant="main"
+            <UnderlineTabs
+                sticky={false}
+                size="md"
+                className={cn('sticky z-30 mt-4 px-4', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
             >
                 {getAvailableTabs(market, platform).map((tab) => (
-                    <Tab value={tab.value} key={tab.value}>
+                    <UnderlineTab
+                        key={tab.value}
+                        active={activeTab === tab.value}
+                        onClick={() => setActiveTab(tab.value)}
+                    >
                         {tab.label}
-                    </Tab>
+                    </UnderlineTab>
                 ))}
-            </Tabs>
+            </UnderlineTabs>
             <div>
                 {activeTab === SingleMarketTabType.OrderBook ? (
                     <div className="p-4">

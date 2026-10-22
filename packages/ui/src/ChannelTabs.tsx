@@ -3,10 +3,11 @@
 import { CHANNEL_TAB_TYPE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ChannelTabType } from '@dimensiondev/enums';
-import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType, ReactNode } from 'react';
 import { memo } from 'react';
+
+import { UnderlineTab, UnderlineTabs } from '#/UnderlineTabs.js';
 
 export interface ChannelTabsLinkProps {
     href: string;
@@ -40,19 +41,17 @@ export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs({
     if (tabTypes.length <= 1) return null;
 
     return (
-        <nav className="flex h-11 gap-1.5 px-3">
+        <UnderlineTabs sticky={false} size="md">
             {tabTypes.map((tab) => (
-                <LinkComponent
-                    className={cn(
-                        'flex h-11 items-center border-b-4 px-4 text-base font-bold',
-                        currentTab === tab ? 'border-highlight text-highlight' : 'text-third border-transparent',
-                    )}
+                <UnderlineTab
+                    component={LinkComponent}
+                    active={currentTab === tab}
                     key={tab}
                     href={urlResolver(channelId, source, tab)}
                 >
                     {TAB_LABELS[tab]}
-                </LinkComponent>
+                </UnderlineTab>
             ))}
-        </nav>
+        </UnderlineTabs>
     );
 });

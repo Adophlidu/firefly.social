@@ -1,6 +1,6 @@
 'use client';
 
-import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useContext } from 'react';
@@ -67,14 +67,10 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
     };
 
     return (
-        <Tabs
-            value={tab}
-            onChange={handleTabChange}
-            className={cn(
-                'sticky z-30 mt-4 bg-primaryBottom px-4',
-                IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]',
-            )}
-            variant="main"
+        <UnderlineTabs
+            sticky={false}
+            size="md"
+            className={cn('sticky z-30 mt-4 px-4', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
         >
             {tabs
                 .filter((tab) => {
@@ -82,11 +78,15 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
                     if (!showComments && tab.value === BetsEventInfoTab.Comments) return false;
                     return true;
                 })
-                .map((tab) => (
-                    <Tab value={tab.value} key={tab.value}>
-                        {tab.label}
-                    </Tab>
+                .map((item) => (
+                    <UnderlineTab
+                        key={item.value}
+                        active={tab === item.value}
+                        onClick={() => handleTabChange(item.value)}
+                    >
+                        {item.label}
+                    </UnderlineTab>
                 ))}
-        </Tabs>
+        </UnderlineTabs>
     );
 });

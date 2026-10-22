@@ -11,7 +11,7 @@ import { QuickActions } from '#/components/FireflyWallet/QuickActions.js';
 import { SubAccountCardsRow } from '#/components/FireflyWallet/SubAccountCardsRow.js';
 import { TotalAssetsCard } from '#/components/FireflyWallet/TotalAssetsCard.js';
 import { normalizeWalletHomeTab, type WalletHomeTab } from '#/components/FireflyWallet/walletHomeTab.js';
-import { WALLET_TAB_ITEM_CLASS_NAME, WALLET_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 
 /**
@@ -50,9 +50,9 @@ export function FireflyWalletHomePage({ children }: PropsWithChildren) {
                 }}
                 className="sticky top-0 z-10 mb-2 w-full border-b border-ui-v2-border-subtle/50 bg-ui-v2-surface-background px-4"
             >
-                <TabBarList className={cn(WALLET_TAB_LIST_CLASS_NAME, 'w-full')}>
+                <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}>
                     {tabs.map(({ id, label }) => (
-                        <TabBarItem value={id} key={id} className={WALLET_TAB_ITEM_CLASS_NAME}>
+                        <TabBarItem value={id} key={id} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                             {label}
                         </TabBarItem>
                     ))}
