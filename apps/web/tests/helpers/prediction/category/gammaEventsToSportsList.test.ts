@@ -15,7 +15,8 @@ const TEAMS: PolymarketSportsMarketTeam[] = [
 interface GammaEventFixture {
     slug: string;
     startTime?: string | null;
-    startDate?: string;
+    /** `null` leaves the field off entirely; undefined takes the fixture default. */
+    startDate?: string | null;
     endDate?: string;
     parentEventId?: string | null;
     teams?: PolymarketSportsMarketTeam[] | null;
@@ -50,7 +51,7 @@ function gammaEvent({
         id: slug,
         slug,
         // Gamma's startDate is the event's creation time.
-        startDate: startDate ?? '2026-01-01T00:00:00Z',
+        startDate: startDate === null ? undefined : (startDate ?? '2026-01-01T00:00:00Z'),
         endDate: endDate ?? '2026-12-01T00:00:00Z',
         markets: moneyline === false ? [propMarket()] : [moneyline, propMarket()],
         startTime,
@@ -153,8 +154,20 @@ describe('gammaEventsToSportsList', () => {
         const list = gammaEventsToSportsList([
             // No moneyline market — not a match, filtered at display time.
             gammaEvent({ slug: 'prop-only', moneyline: false, startDate: localDayAt(1, 9) }),
-            // No resolvable start anywhere.
-            gammaEvent({ slug: 'no-times', startTime: null, startDate: undefined }),
+            // No resolvable start anywhere: no startTime, a moneyline without
+            // gameStartTime, and no creation-time startDate either. (The default
+            // moneyline's gameStartTime would resolve and land in a day bucket that
+            // depends on the runner's timezone.)
+            gammaEvent({
+                slug: 'no-times',
+                startTime: null,
+                startDate: null,
+                moneyline: {
+                    slug: 'no-times',
+                    sportsMarketType: 'moneyline',
+                    outcomes: '["Gen.G", "Invictus Gaming"]',
+                } as PolymarketSportsMarketData,
+            }),
         ]);
 
         expect(list.tomorrow.map((event) => event.slug)).toEqual(['prop-only']);
