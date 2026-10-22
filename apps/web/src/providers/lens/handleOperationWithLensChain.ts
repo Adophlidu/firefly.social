@@ -1,8 +1,4 @@
-import {
-    type SelfFundedTransactionRequest,
-    type SponsoredTransactionRequest,
-    ValidationError,
-} from '@lens-protocol/client';
+import type { ErrorResponse, SelfFundedTransactionRequest, SponsoredTransactionRequest } from '@lens-protocol/client';
 
 import { type LensTransactionWaiter, waitForLensTransaction } from '#/providers/lens/lensTransactionApi.js';
 import { sendSelfFundedTransaction } from '#/providers/lens/sendSelfFundedTransaction.js';
@@ -15,6 +11,14 @@ function isSelfFundedTransactionRequest(x: { __typename: string }): x is SelfFun
 
 function isSponsoredTransactionRequest(x: { __typename: string }): x is SponsoredTransactionRequest {
     return x.__typename === 'SponsoredTransactionRequest';
+}
+
+class LensValidationError extends Error {
+    override name = 'ValidationError';
+
+    constructor(override readonly cause: ErrorResponse<string>) {
+        super(cause.reason);
+    }
 }
 
 export async function handleOperationWithLensChain<T extends string, E extends string>(
@@ -46,5 +50,5 @@ export async function handleOperationWithLensChain<T extends string, E extends s
         throw new Error(result.reason);
     }
 
-    throw ValidationError.fromErrorResponse(result);
+    throw new LensValidationError(result);
 }

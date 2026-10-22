@@ -1,12 +1,9 @@
 'use client';
 
-import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { t } from '@lingui/core/macro';
@@ -21,10 +18,9 @@ import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } fro
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
 import { logger } from '#/libs/Logger.js';
-import { createMemorySessionClient } from '#/providers/lens/createMemorySessionClient.js';
-import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
 import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
-import { LensSession } from '#/providers/lens/Session.js';
+import { getLensAuthenticatedSigner } from '#/providers/lens/lensAuthenticationApi.js';
+import type { LensSession } from '#/providers/lens/Session.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
@@ -59,9 +55,7 @@ export const LensAccountActions = memo<Props>(function LensAccountActions({ prof
         queryFn: !account
             ? skipToken
             : async () => {
-                  const sessionClient = await createMemorySessionClient(account.session as LensSession);
-                  const user = ensureLensResultSync(sessionClient.getAuthenticatedUser());
-                  return user?.signer ?? null;
+                  return getLensAuthenticatedSigner((account.session as LensSession).identityToken);
               },
     });
 
@@ -85,16 +79,10 @@ export const LensAccountActions = memo<Props>(function LensAccountActions({ prof
         }
 
         const isCurrentProfile = isSameProfile(currentProfile, profile);
-        const sessionClient = isCurrentProfile
-            ? undefined
-            : await runInSafeAsync(() => createMemorySessionClient(lastSession));
 
         try {
-            if (!isCurrentProfile && !sessionClient) throw new Error('Failed to create session client.');
-
             const result = await openAndWaitForCloseAddLensManagerModal({
                 manager: privyEvm,
-                sessionClient,
                 session: isCurrentProfile ? undefined : lastSession,
                 profile,
             });
@@ -103,32 +91,6 @@ export const LensAccountActions = memo<Props>(function LensAccountActions({ prof
             }
         } catch (error) {
             enqueueErrorMessage(<Trans>Failed to bind Lens manager, please try again later.</Trans>, { error });
-        } finally {
-            if (sessionClient && account) {
-                // update session if updated
-                try {
-                    const credentials = ensureLensResultSync(sessionClient.getCredentials());
-                    if (credentials && credentials.accessToken !== lastSession.token) {
-                        const now = Date.now();
-                        const newSession = new LensSession(
-                            lastSession.profileId,
-                            credentials.accessToken,
-                            now,
-                            now + SEVEN_DAYS,
-                            credentials.refreshToken,
-                            lastSession.address ?? ETH_ZERO_ADDRESS,
-                            credentials.idToken,
-                        );
-                        useLensProfileStore.getState().addAccount(
-                            {
-                                ...account,
-                                session: newSession,
-                            },
-                            false,
-                        );
-                    }
-                } catch {}
-            }
         }
     }, [profile, privyEvm, account, currentProfile, isSessionValid]);
 

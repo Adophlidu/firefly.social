@@ -152,7 +152,15 @@ export default defineConfig([
                 'error',
                 {
                     ...webEnvsImportRestriction[1],
-                    paths: webNavigationRestrictedPaths,
+                    paths: [
+                        ...webNavigationRestrictedPaths,
+                        {
+                            name: '@lens-protocol/client',
+                            allowTypeImports: true,
+                            message:
+                                'Only type imports are allowed from @lens-protocol/client; use the local Lens wrappers and enums for runtime values.',
+                        },
+                    ],
                 },
             ],
         },

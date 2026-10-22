@@ -1,8 +1,9 @@
 import { AttachmentType } from '@dimensiondev/enums';
-import { type AnyPost, MediaImageType } from '@lens-protocol/client';
+import type { AnyPost } from '@lens-protocol/client';
 import { describe, expect, it, vi } from 'vitest';
 
 import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
+import { MediaImageType } from '#/providers/lens/lensEnums.js';
 
 vi.mock('#/helpers/getPollFrameUrl.js', () => ({
     getPollFrameUrl: () => 'https://frame.example/poll',

@@ -49,9 +49,9 @@ import {
     autoLoginLensAccountsInSignup,
     clearAutoLoginLensCache,
 } from '#/providers/lens/autoLoginLensAccountsInSignup.js';
-import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { getLensAuthenticatedSigner } from '#/providers/lens/lensAuthenticationApi.js';
 import { reLoginLensCurrentAccountWithPrivy } from '#/providers/lens/reLoginLensCurrentAccountWithPrivy.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import { setPrivyAsLensManager } from '#/providers/lens/setPrivyAsLensManager.js';
 import { updateLensAccounts } from '#/providers/lens/updateLensAccounts.js';
 import {
@@ -1093,8 +1093,8 @@ export async function switchAccount(
     if (profileSource === Source.Lens) {
         runInSafe(() => {
             const privyEvm = first(useFireflyWalletStore.getState().wallets.ethereum)?.address;
-            const user = ensureLensResultSync(lensSessionClientHolder.sessionClient.getAuthenticatedUser());
-            if (!privyEvm || !user || isSameEthereumAddress(privyEvm, user.signer)) return;
+            const signer = getLensAuthenticatedSigner(lensSessionHolder.sessionRequired.identityToken);
+            if (!privyEvm || isSameEthereumAddress(privyEvm, signer)) return;
 
             reLoginLensCurrentAccountWithPrivy(newAccount);
         });

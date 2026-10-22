@@ -1,11 +1,10 @@
-import type { SocialSource } from '@dimensiondev/enums';
-import { Source } from '@dimensiondev/enums';
+import { SessionType, type SocialSource, Source } from '@dimensiondev/enums';
+import { AuthenticationError } from '@dimensiondev/utils/error';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
-import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 import type { CheckClaimStrategyStatusOptions } from '#/providers/types/FireflyRedPacket.js';
 import { generateSignaturePacket } from '#/services/generateSignaturePacket.js';
 
@@ -25,12 +24,12 @@ export async function getCurrentClaimProfile(source: SocialSource) {
         : undefined;
 
     if (source === Source.Lens) {
-        const credentials = ensureLensResultSync(lensSessionClientHolder.sessionClient.getCredentials());
-        if (!credentials) throw new Error('No lens credentials found');
+        const session = getSessionFromStorage(SessionType.Lens);
+        if (!session) throw new AuthenticationError('No Lens session found in storage');
 
         return {
             ...profile,
-            lensToken: credentials.accessToken,
+            lensToken: session.token,
         } as CheckClaimStrategyStatusOptions['profile'];
     }
 

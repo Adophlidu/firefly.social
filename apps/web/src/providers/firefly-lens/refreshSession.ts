@@ -1,6 +1,5 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { delay } from '@dimensiondev/utils/delay';
-import { InvariantError } from '@lens-protocol/client';
 
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
 import { fetchFireflyLensSession } from '#/providers/firefly-lens/fetchFireflyLensSession.js';
@@ -8,6 +7,10 @@ import { executeFireflyLensGraphQL } from '#/providers/firefly-lens/fireflyLensG
 import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
 
 const MAX_RETRIES = 5;
+
+class LensInvariantError extends Error {
+    override name = 'InvariantError';
+}
 
 // https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/graphql/src/authentication.ts#L161-L169
 const LENS_REFRESH_MUTATION = `
@@ -62,12 +65,12 @@ export async function refreshFireflyLensSession(oldSession: FireflyLensSession):
                 { request: { refreshToken: oldSession.refreshToken } },
             );
             if (response.errors?.length) {
-                throw new InvariantError(
+                throw new LensInvariantError(
                     `Expected a value, got: ${response.errors.map((error) => error.message).join(', ')}`,
                 );
             }
             if (!response.data?.value) {
-                throw new InvariantError('Expected a value, got: Firefly Lens refresh returned no data');
+                throw new LensInvariantError('Expected a value, got: Firefly Lens refresh returned no data');
             }
 
             const { value: responseValue } = response.data;
@@ -101,7 +104,7 @@ export async function refreshFireflyLensSession(oldSession: FireflyLensSession):
     } catch (error) {
         if (
             error instanceof FireflyLensSessionUnavailableError ||
-            (error instanceof InvariantError &&
+            (error instanceof LensInvariantError &&
                 (error.message.includes('Invalid JWT format') || error.message.includes('ExpiredSignature')))
         ) {
             const session = await fetchFireflyLensSession();
@@ -110,7 +113,7 @@ export async function refreshFireflyLensSession(oldSession: FireflyLensSession):
             const message =
                 error instanceof FireflyLensSessionUnavailableError
                     ? error.message
-                    : error instanceof InvariantError
+                    : error instanceof LensInvariantError
                       ? error.message
                       : 'Unable to refresh Firefly Lens session';
             throw new FireflyLensSessionUnavailableError(message);

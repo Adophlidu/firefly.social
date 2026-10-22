@@ -68,12 +68,6 @@ const state = createProfileState(
                 const currentSession = state.currentProfileSession as LensSession | null;
                 if (currentSession) {
                     expectedTransition += 1;
-                    // The Lens SDK's resumeSession() has no signal/cancellation support, so it
-                    // can't be capped the way the check above is. Racing it against a timeout
-                    // was tried and reverted: AsyncStatus.Idle would flip before
-                    // lensSessionClientHolder's session client is actually set, so any Lens
-                    // action (follow/like/comment/...) triggered in that window throws
-                    // AuthenticationError instead of just being slow to become available.
                     await lensSessionHolder.resumeSession(currentSession);
                 }
             } catch (error) {

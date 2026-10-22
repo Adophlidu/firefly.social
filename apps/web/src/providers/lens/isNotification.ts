@@ -1,18 +1,16 @@
 import type {
     AccountActionExecutedNotification,
+    CommentNotification,
     FollowNotification,
-    FragmentOf,
     GroupMembershipRequestApprovedNotification,
     GroupMembershipRequestRejectedNotification,
     MentionNotification,
     Post,
     PostActionExecutedNotification,
+    QuoteNotification,
     ReactionNotification,
     RepostNotification,
 } from '@lens-protocol/client';
-
-import type { CommentNotificationFragment } from '#/providers/lens/fragments/notification/CommentNotification.js';
-import type { QuoteNotificationFragment } from '#/providers/lens/fragments/notification/QuoteNotification.js';
 
 function isNotification<
     T extends {
@@ -27,17 +25,13 @@ function isNotification<
     };
 }
 
-type QuoteNotification = FragmentOf<typeof QuoteNotificationFragment> & {
-    quote: Post;
-};
-type CommentNotification = FragmentOf<typeof CommentNotificationFragment> & {
-    comment: Post;
-};
+type LensQuoteNotification = QuoteNotification & { quote: Post };
+type LensCommentNotification = CommentNotification & { comment: Post };
 
 export const isRepostNotification = isNotification<RepostNotification>('RepostNotification');
-export const isQuoteNotification = isNotification<QuoteNotification>('QuoteNotification');
+export const isQuoteNotification = isNotification<LensQuoteNotification>('QuoteNotification');
 export const isReactionNotification = isNotification<ReactionNotification>('ReactionNotification');
-export const isCommentNotification = isNotification<CommentNotification>('CommentNotification');
+export const isCommentNotification = isNotification<LensCommentNotification>('CommentNotification');
 export const isFollowNotification = isNotification<FollowNotification>('FollowNotification');
 export const isMentionNotification = isNotification<MentionNotification>('MentionNotification');
 export const isAccountActionExecutedNotification = isNotification<AccountActionExecutedNotification>(

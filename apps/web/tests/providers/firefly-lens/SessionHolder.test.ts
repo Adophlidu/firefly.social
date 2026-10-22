@@ -4,29 +4,12 @@ import { beforeEach, expect, test, vi } from 'vitest';
 import { createLensLikeSession } from '@tests/fixtures/lensAccount.js';
 
 const mocks = vi.hoisted(() => ({
-    createFireflyLensSessionClient: vi.fn(),
-    ensureLensResult: vi.fn(async (result) => result),
-    resetSessionClient: vi.fn(),
-    resumeLensSession: vi.fn(),
-    setClient: vi.fn(),
-    setSessionClient: vi.fn(),
+    cancelAndRemoveFollowingQueries: vi.fn(),
 }));
 
-vi.mock('#/helpers/followingQueryKeys.js', () => ({ cancelAndRemoveFollowingQueries: vi.fn() }));
-vi.mock('#/providers/firefly-lens/createSessionClient.js', () => ({
-    createFireflyLensSessionClient: mocks.createFireflyLensSessionClient,
+vi.mock('#/helpers/followingQueryKeys.js', () => ({
+    cancelAndRemoveFollowingQueries: mocks.cancelAndRemoveFollowingQueries,
 }));
-vi.mock('#/providers/firefly-lens/LensClientHolder.js', () => ({
-    fireflyLensClientHolder: { setClient: mocks.setClient },
-}));
-vi.mock('#/providers/firefly-lens/LensSessionClientHolder.js', () => ({
-    fireflyLensSessionClientHolder: {
-        resetSessionClient: mocks.resetSessionClient,
-        setSessionClient: mocks.setSessionClient,
-    },
-}));
-vi.mock('#/providers/lens/createLensPublicClient.js', () => ({ createLensPublicClient: vi.fn(() => 'public-client') }));
-vi.mock('#/providers/lens/ensureLensResult.js', () => ({ ensureLensResult: mocks.ensureLensResult }));
 vi.mock('#/store/useProfileStore/useFireflyLensProfileStore.js', () => ({
     useFireflyLensProfileStore: { getState: () => ({ currentProfileSession: null }) },
 }));
@@ -42,23 +25,28 @@ function createSession(profileId: string): FireflyLensSession {
 beforeEach(() => {
     fireflyLensSessionHolder.removeSession();
     vi.clearAllMocks();
-    mocks.createFireflyLensSessionClient.mockReturnValue({ resumeSession: mocks.resumeLensSession });
 });
 
-test('does not republish a delayed authenticated client after logout', async () => {
-    let releaseSessionClient!: (value: object) => void;
-    mocks.resumeLensSession.mockReturnValue(
-        new Promise((resolve) => {
-            releaseSessionClient = resolve;
-        }),
-    );
+test('resumes the direct Firefly Lens session and clears it on logout', async () => {
+    const session = createSession('firefly-lens-a');
 
-    const resume = fireflyLensSessionHolder.resumeSession(createSession('firefly-lens-a'));
-    await vi.waitFor(() => expect(mocks.resumeLensSession).toHaveBeenCalledOnce());
+    await fireflyLensSessionHolder.resumeSession(session);
+
+    expect(fireflyLensSessionHolder.session).toBe(session);
     fireflyLensSessionHolder.removeSession();
-    releaseSessionClient({ authenticated: true });
+    expect(fireflyLensSessionHolder.session).toBeNull();
+});
+
+test('does not publish a superseded Firefly Lens session', async () => {
+    const firstSession = createSession('firefly-lens-a');
+    await fireflyLensSessionHolder.resumeSession(firstSession);
+    const transition = Promise.withResolvers<void>();
+    mocks.cancelAndRemoveFollowingQueries.mockReturnValueOnce(transition.promise);
+
+    const resume = fireflyLensSessionHolder.resumeSession(createSession('firefly-lens-b'));
+    await vi.waitFor(() => expect(mocks.cancelAndRemoveFollowingQueries).toHaveBeenCalledOnce());
+    fireflyLensSessionHolder.removeSession();
+    transition.resolve();
 
     await expect(resume).rejects.toBeInstanceOf(SessionTransitionSupersededError);
-    expect(mocks.setSessionClient).not.toHaveBeenCalled();
-    expect(mocks.resetSessionClient).toHaveBeenCalledOnce();
 });

@@ -1,9 +1,8 @@
 import { AuthenticationError, NotFoundError } from '@dimensiondev/utils/error';
-import type { SessionClient } from '@lens-protocol/client';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { fireflyLensSessionClientHolder } from '#/providers/firefly-lens/LensSessionClientHolder.js';
 import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import type * as FireflyLensSessionHolderModule from '#/providers/firefly-lens/SessionHolder.js';
 
 const LENS_API_URL = 'https://api.lens.xyz/graphql';
 const ACCESS_TOKEN_EXPIRY_BUFFER_MS = 30_000;
@@ -55,21 +54,24 @@ export async function executeFireflyLensGraphQL<TData, TVariables>(
     });
 }
 
-let sessionHolderModule: Promise<typeof import('#/providers/firefly-lens/SessionHolder.js')> | undefined;
+const refreshPromises = new WeakMap<FireflyLensSession, Promise<{ accessToken: string } | null>>();
+let sessionHolderModule: Promise<typeof FireflyLensSessionHolderModule> | undefined;
 
-const refreshPromises = new WeakMap<SessionClient, Promise<{ accessToken: string } | null>>();
-
-async function refreshFireflyLensAccessToken(sessionClient: SessionClient, expectedSession: FireflyLensSession | null) {
-    const pending = refreshPromises.get(sessionClient);
+async function refreshFireflyLensAccessToken(session: FireflyLensSession, expectedSession: FireflyLensSession | null) {
+    const pending = refreshPromises.get(session);
     if (pending) return pending;
-    const result = sessionClient.getCredentials();
-    if (!result.isOk()) throw result.error;
-    if (!result.value) throw new AuthenticationError('No Firefly Lens session found');
-    const context = { credentials: result.value, expectedSession };
+    const context = {
+        credentials: {
+            accessToken: session.token,
+            refreshToken: session.refreshToken,
+            idToken: session.identityToken,
+        },
+        expectedSession,
+    };
     const promise = import('#/providers/firefly-lens/createSessionClient.js')
         .then(({ retryOnAutoRefreshError }) => retryOnAutoRefreshError(undefined, context))
-        .finally(() => refreshPromises.delete(sessionClient));
-    refreshPromises.set(sessionClient, promise);
+        .finally(() => refreshPromises.delete(session));
+    refreshPromises.set(session, promise);
     return promise;
 }
 
@@ -106,20 +108,16 @@ export async function queryFireflyLensGraphQL<TData, TVariables>(
     query: string,
     variables: TVariables,
     signal?: AbortSignal,
-    sessionClient: SessionClient = fireflyLensSessionClientHolder.sessionClient,
+    sessionOverride?: FireflyLensSession,
 ): Promise<TData> {
-    const credentialsResult = sessionClient.getCredentials();
-    if (!credentialsResult.isOk()) throw credentialsResult.error;
-    const credentials = credentialsResult.value;
-    if (!credentials) throw new AuthenticationError('No Firefly Lens session found');
-
     const { fireflyLensSessionHolder } = await (sessionHolderModule ??=
         import('#/providers/firefly-lens/SessionHolder.js'));
-    let accessToken: string = credentials.accessToken;
+    const session = sessionOverride ?? fireflyLensSessionHolder.sessionRequired;
+    let accessToken = session.token;
     let expectedSession = fireflyLensSessionHolder.session;
 
     if (shouldRefreshAccessToken(accessToken)) {
-        const refreshed = await refreshFireflyLensAccessToken(sessionClient, expectedSession);
+        const refreshed = await refreshFireflyLensAccessToken(session, expectedSession);
         signal?.throwIfAborted();
         if (!refreshed) throw new AuthenticationError('Unable to refresh Firefly Lens session');
         accessToken = refreshed.accessToken;
@@ -135,7 +133,7 @@ export async function queryFireflyLensGraphQL<TData, TVariables>(
     );
 
     if (hasAuthenticationError(response)) {
-        const refreshed = await refreshFireflyLensAccessToken(sessionClient, expectedSession);
+        const refreshed = await refreshFireflyLensAccessToken(session, expectedSession);
         signal?.throwIfAborted();
         if (!refreshed) throw new AuthenticationError('Unable to refresh Firefly Lens session');
         response = await executeFireflyLensGraphQL<TData, TVariables>(

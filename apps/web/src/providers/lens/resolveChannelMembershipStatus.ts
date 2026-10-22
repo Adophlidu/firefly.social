@@ -1,5 +1,6 @@
-import { type Group, GroupRuleUnsatisfiedReason, type LoggedInGroupOperations } from '@lens-protocol/client';
+import type { Group, LoggedInGroupOperations } from '@lens-protocol/client';
 
+import { GroupRuleUnsatisfiedReason } from '#/providers/lens/lensEnums.js';
 import type { OrbClubConfig, OrbClubOperations } from '#/providers/orb/type.js';
 import type { Channel, ChannelMembershipStatus } from '#/providers/types/SocialMedia.js';
 

@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
-import { GroupRuleUnsatisfiedReason } from '@lens-protocol/client';
 import { describe, expect, it } from 'vitest';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { GroupRuleUnsatisfiedReason } from '#/providers/lens/lensEnums.js';
 import {
     mergeOrbChannelMembership,
     resolveChannelMembershipStatus,

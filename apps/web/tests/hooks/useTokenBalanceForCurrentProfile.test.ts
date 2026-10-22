@@ -5,7 +5,6 @@ import { useTokenBalanceForLoggedInLensProfile } from '#/hooks/useTokenBalanceFo
 const mocks = vi.hoisted(() => ({ fetchBalances: vi.fn() }));
 vi.mock('@tanstack/react-query', () => ({ useQuery: (options: unknown) => options }));
 vi.mock('#/hooks/useCurrentProfile.js', () => ({ useCurrentProfile: () => ({ profileId: 'account' }) }));
-vi.mock('#/providers/lens/LensSessionClientHolder.js', () => ({ lensSessionClientHolder: { sessionClient: {} } }));
 vi.mock('#/providers/lens/lensAccountReadApi.js', () => ({ fetchLensAccountBalances: mocks.fetchBalances }));
 
 const native = '0x000000000000000000000000000000000000800A';

@@ -4,6 +4,7 @@ import { LensSession } from '#/providers/lens/Session.js';
 import {
     authenticateLens,
     getLensAuthenticatedAddress,
+    getLensAuthenticatedSigner,
     getLensAuthenticationId,
     revokeLensAuthentication,
 } from '#/providers/lens/lensAuthenticationApi.js';
@@ -29,6 +30,7 @@ describe('lensAuthenticationApi', () => {
     it('authenticates a Lens profile through public challenge and authenticate mutations', async () => {
         const idToken = encodeToken({
             sid: 'authentication-id',
+            sub: '0x2222222222222222222222222222222222222222',
             act: { sub: '0x1111111111111111111111111111111111111111' },
             'tag:lens.dev,2024:role': 'ACCOUNT_OWNER',
         });
@@ -59,6 +61,7 @@ describe('lensAuthenticationApi', () => {
             { withSession: false },
         );
         expect(getLensAuthenticatedAddress(idToken)).toBe('0x1111111111111111111111111111111111111111');
+        expect(getLensAuthenticatedSigner(idToken)).toBe('0x2222222222222222222222222222222222222222');
         expect(getLensAuthenticationId(idToken)).toBe('authentication-id');
     });
 
@@ -75,5 +78,14 @@ describe('lensAuthenticationApi', () => {
             undefined,
             { accessToken: 'access-token' },
         );
+    });
+
+    it('rejects an unsupported authenticated role', () => {
+        const idToken = encodeToken({
+            sub: '0x2222222222222222222222222222222222222222',
+            'tag:lens.dev,2024:role': 'UNKNOWN_ROLE',
+        });
+
+        expect(() => getLensAuthenticatedAddress(idToken)).toThrow('Unexpected Lens authenticated role');
     });
 });

@@ -1,5 +1,5 @@
 import { SessionType, Source } from '@dimensiondev/enums';
-import { type AccessToken, type IdToken, mainnet, PublicClient, type RefreshToken } from '@lens-protocol/client';
+import type { AccessToken, IdToken, RefreshToken } from '@lens-protocol/client';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
@@ -7,8 +7,6 @@ import { logger } from '#/libs/Logger.js';
 import { refreshFireflyLensSession } from '#/providers/firefly-lens/refreshSession.js';
 import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
 import { fireflyLensSessionHolder } from '#/providers/firefly-lens/SessionHolder.js';
-import { FireflyLensSessionStorageProvider } from '#/providers/firefly-lens/SessionStorageProvider.js';
-import { fragments } from '#/providers/lens/fragments/index.js';
 
 interface FireflyLensRefreshCredentials {
     accessToken: string;
@@ -69,13 +67,4 @@ export async function retryOnAutoRefreshError(_error?: unknown, context?: Firefl
         logger.warn('Failed to auto-refresh Firefly Lens session.', error);
         return null;
     }
-}
-
-export function createFireflyLensSessionClient(session?: FireflyLensSession) {
-    return PublicClient.create({
-        environment: mainnet,
-        storage: new FireflyLensSessionStorageProvider(mainnet, session),
-        fragments,
-        retryOnAutoRefreshError,
-    });
 }

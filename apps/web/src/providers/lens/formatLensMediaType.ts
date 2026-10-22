@@ -1,5 +1,6 @@
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { MediaAudioType, MediaImageType, MediaVideoType } from '@lens-protocol/client';
+
+import { MediaAudioType, MediaImageType, MediaVideoType } from '#/providers/lens/lensEnums.js';
 
 export function formatLensMediaAudioMimeType(type: MediaAudioType) {
     switch (type) {

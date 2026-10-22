@@ -97,7 +97,12 @@ const queryLensTransaction: LensTransactionQuery = (operationName, query, variab
 
 export type LensTransactionWaiter = (txHash: TxHash, signal?: AbortSignal) => Promise<void>;
 
-export function createLensTransactionWaiter(session: LensSession): LensTransactionWaiter {
+export type LensSessionRefreshedHandler = (session: LensSession) => void;
+
+export function createLensTransactionWaiter(
+    session: LensSession,
+    onSessionRefreshed?: LensSessionRefreshedHandler,
+): LensTransactionWaiter {
     let activeSession = session;
     const query: LensTransactionQuery = (operationName, queryText, variables, signal) =>
         queryLensGraphQL(operationName, queryText, variables, signal, {
@@ -106,6 +111,7 @@ export function createLensTransactionWaiter(session: LensSession): LensTransacti
                 const currentSession = activeSession;
                 const refreshedSession = await refreshLensSession(currentSession);
                 activeSession = refreshedSession;
+                onSessionRefreshed?.(refreshedSession);
                 return { accessToken: refreshedSession.token };
             },
         });

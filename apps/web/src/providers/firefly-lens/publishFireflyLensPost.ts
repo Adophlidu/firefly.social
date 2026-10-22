@@ -3,7 +3,7 @@ import { publishFireflyLensPostDirect } from '#/providers/firefly-lens/fireflyLe
 import { formatLensPostRules } from '#/providers/lens/formatLensPostRules.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
-/** Mirrors `publishLensPost.ts` — publishes via the Firefly Social Account's own session client. */
+/** Mirrors `publishLensPost.ts` — publishes via the Firefly Social Account's own session. */
 export async function publishFireflyLensPost(draftPost: Post): Promise<{ postId: string }> {
     if (!draftPost.metadata.contentURI) throw new Error('No content to publish.');
 

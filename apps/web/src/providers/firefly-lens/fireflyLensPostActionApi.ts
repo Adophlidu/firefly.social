@@ -1,12 +1,11 @@
 import { InvalidResultError } from '@dimensiondev/utils/error';
 import { retry } from '@dimensiondev/utils/retry';
-import type { PostResult, SessionClient } from '@lens-protocol/client';
+import type { PostResult } from '@lens-protocol/client';
 
 import { LensClubGatedError } from '#/constants/error.js';
 import { queryFireflyLensGraphQL } from '#/providers/firefly-lens/fireflyLensGraphQL.js';
 import { FIREFLY_LENS_TRANSACTION_RESULT_FIELDS } from '#/providers/firefly-lens/fireflyLensOperationFields.js';
 import { waitForFireflyLensTransaction } from '#/providers/firefly-lens/fireflyLensTransactionApi.js';
-import { fireflyLensSessionClientHolder } from '#/providers/firefly-lens/LensSessionClientHolder.js';
 import type { LensPostRules } from '#/providers/lens/formatLensPostRules.js';
 import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
 import { resolveClubGateAddress } from '#/providers/lens/resolveClubGateAddress.js';
@@ -95,7 +94,7 @@ async function fetchPostIdByTransaction(txHash: string, signal?: AbortSignal) {
     return value.id;
 }
 
-async function completePostOperation(result: PostResult | null, sessionClient: SessionClient, signal?: AbortSignal) {
+async function completePostOperation(result: PostResult | null, signal?: AbortSignal) {
     if (!result) throw new Error('Firefly Lens post returned no operation result');
 
     if (result.__typename === 'PostOperationValidationFailed') {
@@ -112,12 +111,11 @@ async function createFireflyLensPost(
     request: CreateFireflyLensPostRequest,
     signal?: AbortSignal,
 ): Promise<{ postId: string }> {
-    const sessionClient = fireflyLensSessionClientHolder.sessionClient;
     const { value } = await queryFireflyLensGraphQL<
         { value: PostResult | null },
         { request: CreateFireflyLensPostRequest }
-    >('FireflyLensCreatePost', FIREFLY_LENS_POST_MUTATION, { request }, signal, sessionClient);
-    return completePostOperation(value, sessionClient, signal);
+    >('FireflyLensCreatePost', FIREFLY_LENS_POST_MUTATION, { request }, signal);
+    return completePostOperation(value, signal);
 }
 
 export function publishFireflyLensPostDirect(

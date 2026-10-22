@@ -1,11 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { PostRuleUnsatisfiedReason } from '@lens-protocol/client';
-
 import {
     commentFireflyLensPostDirect,
     publishFireflyLensPostDirect,
 } from '#/providers/firefly-lens/fireflyLensPostActionApi.js';
+import { PostRuleUnsatisfiedReason } from '#/providers/lens/lensEnums.js';
 
 const mocks = vi.hoisted(() => ({
     handleOperationWithLensChain: vi.fn(),
@@ -17,9 +16,6 @@ vi.mock('#/providers/firefly-lens/fireflyLensGraphQL.js', () => ({
 }));
 vi.mock('#/providers/lens/handleOperationWithLensChain.js', () => ({
     handleOperationWithLensChain: mocks.handleOperationWithLensChain,
-}));
-vi.mock('#/providers/firefly-lens/LensSessionClientHolder.js', () => ({
-    fireflyLensSessionClientHolder: { sessionClient: { name: 'firefly-session-client' } },
 }));
 
 function getRequest(call: unknown[]) {

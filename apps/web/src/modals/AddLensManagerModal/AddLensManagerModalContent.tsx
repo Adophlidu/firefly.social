@@ -8,6 +8,7 @@ import { useConnection } from 'wagmi';
 
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
 import { addLensAccountManager } from '#/providers/lens/lensAccountManagerApi.js';
@@ -15,6 +16,7 @@ import { createLensTransactionWaiter } from '#/providers/lens/lensTransactionApi
 import type { LensSession } from '#/providers/lens/Session.js';
 import { captureLensBindManagerEvent } from '#/providers/telemetry/captureLensEvent.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 interface Props {
     manager: string;
@@ -22,6 +24,19 @@ interface Props {
     session?: LensSession;
     onFinished?: (status: boolean) => void;
     onLoadingChange?: (loading: boolean) => void;
+}
+
+function persistRefreshedLensSession(profile: Profile, session: LensSession) {
+    const state = useLensProfileStore.getState();
+    const account = state.accounts.find((x) => isSameProfile(x.profile, profile));
+    if (!account) return;
+
+    const updatedAccount = { ...account, session };
+    if (state.currentProfile && isSameProfile(state.currentProfile, profile)) {
+        state.updateCurrentAccount(updatedAccount);
+    } else {
+        state.updateAccounts(state.accounts.map((x) => (isSameProfile(x.profile, profile) ? updatedAccount : x)));
+    }
 }
 
 export const AddLensManagerModalContent = memo<Props>(function AddLensManagerModalContent({
@@ -45,6 +60,10 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
         try {
             onLoadingChange?.(true);
 
+            const onSessionRefreshed = session
+                ? (refreshedSession: LensSession) => persistRefreshedLensSession(profile, refreshedSession)
+                : undefined;
+
             // bind manager
             const txData = await addLensAccountManager(
                 {
@@ -58,11 +77,12 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
                 },
                 undefined,
                 session,
+                onSessionRefreshed,
             );
             await handleOperationWithLensChain(
                 txData,
                 true,
-                session ? createLensTransactionWaiter(session) : undefined,
+                session ? createLensTransactionWaiter(session, onSessionRefreshed) : undefined,
             );
 
             // capture event

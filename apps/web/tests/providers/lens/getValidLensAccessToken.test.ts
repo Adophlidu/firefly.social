@@ -4,15 +4,15 @@ import { SessionExpiredError } from '#/constants/error.js';
 import { getValidLensAccessToken } from '#/providers/lens/getValidLensAccessToken.js';
 
 const mocks = vi.hoisted(() => ({
-    getCredentials: vi.fn(),
     refreshLensAccessToken: vi.fn(),
+    session: null as { token: string } | null,
 }));
 
 vi.mock('#/providers/lens/lensGraphQL.js', () => ({
     refreshLensAccessToken: mocks.refreshLensAccessToken,
 }));
-vi.mock('#/providers/lens/LensSessionClientHolder.js', () => ({
-    lensSessionClientHolder: { sessionClient: { getCredentials: mocks.getCredentials } },
+vi.mock('#/helpers/getSessionFromStorage.js', () => ({
+    getSessionFromStorage: () => mocks.session,
 }));
 
 const NOW = 1_792_000_000_000;
@@ -23,10 +23,7 @@ function createJwt(expMs: number) {
 }
 
 function mockStoredToken(accessToken: string | null) {
-    mocks.getCredentials.mockReturnValue({
-        isOk: () => true,
-        value: accessToken ? { accessToken, idToken: 'id', refreshToken: 'refresh' } : null,
-    });
+    mocks.session = accessToken ? { token: accessToken } : null;
 }
 
 beforeEach(() => {

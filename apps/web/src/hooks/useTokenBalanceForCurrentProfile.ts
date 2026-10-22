@@ -5,7 +5,6 @@ import { useQuery } from '@tanstack/react-query';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { fetchLensAccountBalances } from '#/providers/lens/lensAccountReadApi.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 
 export function useTokenBalanceForLoggedInLensProfile(tokenAddress?: string, enabled = true) {
     const profile = useCurrentProfile(Source.Lens);
@@ -14,7 +13,7 @@ export function useTokenBalanceForLoggedInLensProfile(tokenAddress?: string, ena
         queryKey: ['token-balance', Source.Lens, profile?.profileId, tokenAddress?.toLowerCase()],
         enabled: !!profile?.profileId && !!tokenAddress && enabled,
         queryFn: async () => {
-            if (!lensSessionClientHolder.sessionClient || !tokenAddress) return;
+            if (!tokenAddress) return;
 
             const address = safeEvmAddress(tokenAddress);
             const isNative = address.toLowerCase() === LENS_NATIVE_TOKEN_ADDRESS;

@@ -110,13 +110,33 @@ export function getLensAuthenticationId(idToken: string) {
     return authenticationId;
 }
 
-export function getLensAuthenticatedAddress(idToken: string) {
+function getLensAuthenticatedUser(idToken: string) {
     const claims = decodeLensIdToken(idToken);
     const role = claims['tag:lens.dev,2024:role'];
     // Lens SDK maps Account Manager and Account Owner roles to the actor claim: https://github.com/lens-protocol/lens-sdk/blob/c252576efb51fd1d7e6d02ce134585638d9a925d/packages/client/src/AuthenticatedUser.ts#L351-L391
-    const address = role === 'ACCOUNT_MANAGER' || role === 'ACCOUNT_OWNER' ? claims.act?.sub : claims.sub;
+    const address = (() => {
+        switch (role) {
+            case 'ACCOUNT_MANAGER':
+            case 'ACCOUNT_OWNER':
+                return claims.act?.sub;
+            case 'BUILDER':
+            case 'ONBOARDING_USER':
+                return claims.sub;
+            default:
+                throw new Error(`Unexpected Lens authenticated role: ${String(role)}`);
+        }
+    })();
     if (typeof address !== 'string') throw new Error('Lens authenticated address not found');
-    return address;
+    if (typeof claims.sub !== 'string') throw new Error('Lens authenticated signer not found');
+    return { address, signer: claims.sub };
+}
+
+export function getLensAuthenticatedAddress(idToken: string) {
+    return getLensAuthenticatedUser(idToken).address;
+}
+
+export function getLensAuthenticatedSigner(idToken: string) {
+    return getLensAuthenticatedUser(idToken).signer;
 }
 
 export async function revokeLensAuthentication(session: LensSession) {

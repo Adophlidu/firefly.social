@@ -3,21 +3,30 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     fetchJson: vi.fn(),
     loadSessionHolder: vi.fn(),
-    getCredentials: vi.fn(),
+    session: null as null | {
+        token: string;
+        refreshToken: string;
+        identityToken: string;
+        profileId: string;
+        address: string;
+    },
     retryOnAutoRefreshError: vi.fn(),
 }));
 
 vi.mock('#/helpers/fetchJson.js', () => ({ fetchJson: mocks.fetchJson }));
-vi.mock('#/providers/firefly-lens/LensSessionClientHolder.js', () => ({
-    fireflyLensSessionClientHolder: {
-        sessionClient: {
-            getCredentials: mocks.getCredentials,
-        },
-    },
-}));
 vi.mock('#/providers/firefly-lens/SessionHolder.js', () => {
     mocks.loadSessionHolder();
-    return { fireflyLensSessionHolder: { session: null } };
+    return {
+        fireflyLensSessionHolder: {
+            get session() {
+                return mocks.session;
+            },
+            get sessionRequired() {
+                if (!mocks.session) throw new Error('No Firefly Lens session found');
+                return mocks.session;
+            },
+        },
+    };
 });
 vi.mock('#/providers/firefly-lens/createSessionClient.js', () => ({
     retryOnAutoRefreshError: mocks.retryOnAutoRefreshError,
@@ -28,6 +37,10 @@ import { executeFireflyLensGraphQL, queryFireflyLensGraphQL } from '#/providers/
 function tokenWithExpiry(exp: number) {
     const payload = btoa(JSON.stringify({ exp })).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
     return `header.${payload}.signature`;
+}
+
+function createSession(token: string, refreshToken = 'refresh-token', identityToken = 'id-token') {
+    return { token, refreshToken, identityToken, profileId: 'account', address: '0xaddress' };
 }
 
 afterEach(() => {
@@ -47,10 +60,7 @@ describe('queryFireflyLensGraphQL', () => {
         const storedOrdinaryLensToken = 'ordinary-lens-token';
         const storedFireflyLensToken = 'stored-firefly-lens-token';
         const capturedFireflyLensToken = tokenWithExpiry(Math.floor(Date.now() / 1000) + 3600);
-        mocks.getCredentials.mockReturnValue({
-            isOk: () => true,
-            value: { accessToken: capturedFireflyLensToken },
-        });
+        mocks.session = createSession(capturedFireflyLensToken);
         mocks.fetchJson.mockResolvedValue({ data: { value: 'result' } });
 
         await expect(
@@ -68,7 +78,7 @@ describe('queryFireflyLensGraphQL', () => {
     });
 
     it('does not send a request when the isolated FireflyLens session is missing', async () => {
-        mocks.getCredentials.mockReturnValue({ isOk: () => true, value: null });
+        mocks.session = null;
 
         await expect(
             queryFireflyLensGraphQL('FireflyOperation', 'query FireflyOperation { value }', {}),
@@ -77,10 +87,7 @@ describe('queryFireflyLensGraphQL', () => {
     });
 
     it('refreshes an expiring FireflyLens access token before the request', async () => {
-        mocks.getCredentials.mockReturnValue({
-            isOk: () => true,
-            value: { accessToken: tokenWithExpiry(Math.floor(Date.now() / 1000)) },
-        });
+        mocks.session = createSession(tokenWithExpiry(Math.floor(Date.now() / 1000)));
         mocks.retryOnAutoRefreshError.mockResolvedValue({ accessToken: 'fresh-firefly-access-token' });
         mocks.fetchJson.mockResolvedValue({ data: { value: 'result' } });
 
@@ -98,10 +105,7 @@ describe('queryFireflyLensGraphQL', () => {
     });
 
     it('refreshes once and retries after an authentication error', async () => {
-        mocks.getCredentials.mockReturnValue({
-            isOk: () => true,
-            value: { accessToken: tokenWithExpiry(Math.floor(Date.now() / 1000) + 3600) },
-        });
+        mocks.session = createSession(tokenWithExpiry(Math.floor(Date.now() / 1000) + 3600));
         mocks.retryOnAutoRefreshError.mockResolvedValue({ accessToken: 'fresh-firefly-access-token' });
         mocks.fetchJson
             .mockResolvedValueOnce({ errors: [{ message: 'Expired', extensions: { code: 'UNAUTHENTICATED' } }] })
@@ -121,10 +125,7 @@ describe('queryFireflyLensGraphQL', () => {
     });
 
     it('does not send a stale token when preemptive refresh fails', async () => {
-        mocks.getCredentials.mockReturnValue({
-            isOk: () => true,
-            value: { accessToken: tokenWithExpiry(Math.floor(Date.now() / 1000)) },
-        });
+        mocks.session = createSession(tokenWithExpiry(Math.floor(Date.now() / 1000)));
         mocks.retryOnAutoRefreshError.mockResolvedValue(null);
 
         await expect(
@@ -138,7 +139,8 @@ describe('queryFireflyLensGraphQL', () => {
             refreshToken: 'captured-refresh-token',
             idToken: 'captured-id-token',
         };
-        mocks.getCredentials.mockReturnValue({ isOk: () => true, value: credentials });
+        const session = createSession(credentials.accessToken, credentials.refreshToken, credentials.idToken);
+        mocks.session = session;
         const refresh = Promise.withResolvers<{ accessToken: string }>();
         mocks.retryOnAutoRefreshError.mockReturnValue(refresh.promise);
         mocks.fetchJson.mockResolvedValue({ data: { value: 'result' } });
@@ -153,16 +155,13 @@ describe('queryFireflyLensGraphQL', () => {
 
         expect(mocks.retryOnAutoRefreshError).toHaveBeenCalledExactlyOnceWith(undefined, {
             credentials,
-            expectedSession: null,
+            expectedSession: session,
         });
         expect(mocks.fetchJson).toHaveBeenCalledTimes(2);
     });
 
     it('preserves unknown post slug errors as NotFoundError', async () => {
-        mocks.getCredentials.mockReturnValue({
-            isOk: () => true,
-            value: { accessToken: tokenWithExpiry(Math.floor(Date.now() / 1000) + 3600) },
-        });
+        mocks.session = createSession(tokenWithExpiry(Math.floor(Date.now() / 1000) + 3600));
         mocks.fetchJson.mockResolvedValue({ errors: [{ message: 'Unknown post slug supplied' }] });
         await expect(queryFireflyLensGraphQL('Post', 'query Post { value }', {})).rejects.toMatchObject({
             name: 'NotFoundError',

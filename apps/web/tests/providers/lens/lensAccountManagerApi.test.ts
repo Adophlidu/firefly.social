@@ -57,4 +57,59 @@ describe('lensAccountManagerApi', () => {
         expect(body.query).toContain('SponsoredTransactionRequest');
         expect(body.query).toContain('SelfFundedTransactionRequest');
     });
+
+    it('reports the refreshed session when the authenticated request refreshes', async () => {
+        const session = new LensSession(
+            '0xaccount',
+            'old-access-token',
+            0,
+            1,
+            'old-refresh-token',
+            '0xaddress',
+            'old-id-token',
+        );
+        mocks.fetchJson
+            .mockResolvedValueOnce({ errors: [{ extensions: { code: 'UNAUTHENTICATED' } }] })
+            .mockResolvedValueOnce({
+                data: {
+                    value: {
+                        __typename: 'AuthenticationTokens',
+                        accessToken: 'new-access-token',
+                        refreshToken: 'new-refresh-token',
+                        idToken: 'new-id-token',
+                    },
+                },
+            })
+            .mockResolvedValueOnce({
+                data: { value: { __typename: 'SponsoredTransactionRequest', reason: 'Sponsored', raw: {} } },
+            });
+
+        const onSessionRefreshed = vi.fn();
+        await addLensAccountManager(
+            {
+                address: '0xmanager',
+                permissions: {
+                    canSetMetadataUri: true,
+                    canTransferNative: true,
+                    canTransferTokens: true,
+                    canExecuteTransactions: true,
+                },
+            },
+            undefined,
+            session,
+            onSessionRefreshed,
+        );
+
+        expect(session.token).toBe('old-access-token');
+        expect(onSessionRefreshed).toHaveBeenCalledWith(
+            expect.objectContaining({
+                token: 'new-access-token',
+                refreshToken: 'new-refresh-token',
+                identityToken: 'new-id-token',
+            }),
+        );
+        expect((mocks.fetchJson.mock.calls[2]?.[1] as RequestInit).headers).toEqual({
+            'X-Access-Token': 'new-access-token',
+        });
+    });
 });

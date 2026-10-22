@@ -18,10 +18,10 @@ import { getPrivyEvmAddress } from '#/helpers/getPrivyEvmAddress.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
 import { getPollDurationSeconds } from '#/helpers/polls.js';
 import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
-import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
 import { isLensOwnerOrManager } from '#/providers/lens/isLensOwnerOrManager.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { getLensAuthenticatedSigner } from '#/providers/lens/lensAuthenticationApi.js';
 import { resolvePollWalletType } from '#/providers/lens/resolvePollWalletType.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import { vote } from '#/providers/orb/vote.js';
 import type { CompositePoll, Poll, PollOption, Provider, VoteResponseData } from '#/providers/types/Poll.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -87,9 +87,9 @@ class LensPoll implements Provider {
         const [currentAddress] = await connector.getAccounts();
         if (!currentAddress) throw new Error('Wallet not connected');
 
-        const user = ensureLensResultSync(lensSessionClientHolder.sessionClient.getAuthenticatedUser());
+        const signer = getLensAuthenticatedSigner(lensSessionHolder.sessionRequired.identityToken);
         const walletType = await runInSafeAsync(() =>
-            getWalletTypeToVote(currentProfile, currentAddress, privyEvm, user?.signer ?? null),
+            getWalletTypeToVote(currentProfile, currentAddress, privyEvm, signer),
         );
         if (!walletType) {
             throw new WalletAddressMismatchError();

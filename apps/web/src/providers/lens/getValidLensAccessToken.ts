@@ -1,10 +1,9 @@
-import { Source } from '@dimensiondev/enums';
+import { SessionType, Source } from '@dimensiondev/enums';
 
 import { SessionExpiredError } from '#/constants/error.js';
 import { getJwtExpiresAt } from '#/helpers/getJwtExpiresAt.js';
-import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { refreshLensAccessToken } from '#/providers/lens/lensGraphQL.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 
 // Refresh a little before the 10-minute Lens access token actually expires, so it is still valid
 // when the Orb request lands.
@@ -19,11 +18,11 @@ const EXPIRY_MARGIN_MS = 60 * 1000;
  * refresh token twice.
  */
 export async function getValidLensAccessToken(): Promise<string> {
-    const credentials = ensureLensResultSync(lensSessionClientHolder.sessionClient.getCredentials());
-    if (!credentials?.accessToken) throw new Error('No lens access token.');
+    const accessToken = getSessionFromStorage(SessionType.Lens)?.token;
+    if (!accessToken) throw new Error('No lens access token.');
 
-    const expiresAt = getJwtExpiresAt(credentials.accessToken);
-    if (!expiresAt || Date.now() < expiresAt - EXPIRY_MARGIN_MS) return credentials.accessToken;
+    const expiresAt = getJwtExpiresAt(accessToken);
+    if (!expiresAt || Date.now() < expiresAt - EXPIRY_MARGIN_MS) return accessToken;
 
     const refreshed = await refreshLensAccessToken();
     if (!refreshed?.accessToken) throw new SessionExpiredError(Source.Lens);

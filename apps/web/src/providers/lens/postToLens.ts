@@ -316,10 +316,8 @@ export async function postToLens({ type, compositePost, keepPostLinks, signal }:
         isSameEthereumAddress(account.profile.profileId, currentSession.profileId),
     );
 
-    // switchAccount updates the profile store synchronously but resumes the Lens
-    // session client asynchronously; posting during that window would otherwise
-    // publish under the previous account. Re-sync the SDK session client
-    // to the account the compose UI shows as current. Steady state: already match → no-op.
+    // Keep the session holder aligned with the account the compose UI shows as current.
+    // Steady state: already match -> no-op.
     if (lensSessionHolder.session?.profileId !== currentSession.profileId) {
         await lensSessionHolder.resumeSession(currentSession);
     }

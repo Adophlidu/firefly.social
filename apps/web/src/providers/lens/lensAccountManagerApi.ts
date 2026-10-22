@@ -1,5 +1,5 @@
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
-import type { LensTransactionOperation } from '#/providers/lens/lensTransactionApi.js';
+import type { LensSessionRefreshedHandler, LensTransactionOperation } from '#/providers/lens/lensTransactionApi.js';
 import { LENS_TRANSACTION_RESULT_FIELDS } from '#/providers/lens/lensTransactionApi.js';
 import { refreshLensSession } from '#/providers/lens/refreshLensSession.js';
 import type { LensSession } from '#/providers/lens/Session.js';
@@ -28,6 +28,7 @@ export async function addLensAccountManager(
     request: AddLensAccountManagerRequest,
     signal?: AbortSignal,
     session?: LensSession,
+    onSessionRefreshed?: LensSessionRefreshedHandler,
 ): Promise<LensTransactionOperation> {
     let activeSession = session;
     const { value } = await queryLensGraphQL<
@@ -46,6 +47,7 @@ export async function addLensAccountManager(
                       if (!currentSession) throw new Error('Lens session is unavailable');
                       const refreshedSession = await refreshLensSession(currentSession);
                       activeSession = refreshedSession;
+                      onSessionRefreshed?.(refreshedSession);
                       return { accessToken: refreshedSession.token };
                   },
               }

@@ -1,6 +1,6 @@
 import { SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { type AccessToken, type IdToken, mainnet, PublicClient, type RefreshToken } from '@lens-protocol/client';
+import type { AccessToken, IdToken, RefreshToken } from '@lens-protocol/client';
 
 import { SessionExpiredError } from '#/constants/error.js';
 import { EVENT_FIREFLY_SESSION_EXPIRED } from '#/constants/event.js';
@@ -13,10 +13,8 @@ import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToS
 import { logger } from '#/libs/Logger.js';
 import { checkPasscode } from '#/providers/firefly/metrics/checkPasscode.js';
 import { getMetricsStatus } from '#/providers/firefly/metrics/getMetricsStatus.js';
-import { fragments } from '#/providers/lens/fragments/index.js';
 import { refreshLensSession } from '#/providers/lens/refreshLensSession.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
-import { SessionStorageProvider } from '#/providers/lens/SessionStorageProvider.js';
 import { captureAccountLoginEvent } from '#/providers/telemetry/captureAccountEvent.js';
 import type { Account } from '#/providers/types/Account.js';
 import { uploadMetricsToFirefly } from '#/services/uploadMetrics.js';
@@ -82,13 +80,4 @@ export async function retryOnAutoRefreshError(_error?: unknown) {
 
         return null;
     }
-}
-
-export function createLensSessionClient() {
-    return PublicClient.create({
-        environment: mainnet,
-        storage: new SessionStorageProvider(mainnet),
-        fragments,
-        retryOnAutoRefreshError,
-    });
 }

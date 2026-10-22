@@ -16,10 +16,9 @@ const NO_SESSION_MESSAGES: Record<NoSessionReason, string> = {
     'account-changed': 'The active Lens account changed.',
 };
 
-// DM authenticates with the global Lens session token — the same one the Lens SDK maintains and
-// auto-refreshes — instead of a separate Orb sign-in. Read it straight from storage, which the SDK
-// keeps current (SessionStorageProvider.setItem writes refreshed tokens back). A session belonging
-// to another account counts as no session, so a stale query can't run against the new account.
+// DM authenticates with the global Lens session token instead of a separate Orb sign-in. Read it
+// straight from storage, which the Lens refresh path keeps current. A session belonging to another
+// account counts as no session, so a stale query can't run against the new account.
 function resolveActiveLensSession(
     account: string,
 ): { session: LensSession } | { session: null; reason: NoSessionReason } {
@@ -35,8 +34,8 @@ function resolveActiveLensSession(
  * when no usable session exists or the renewal failed — both are reported to telemetry here.
  *
  * Shared with the `DM_REFRESH_LENS_SESSION` iframe-bridge handler: the standalone DM app reads the
- * token straight from the same-origin storage but cannot renew it (the Lens SDK and Privy stay in
- * the host bundle), so it asks the host to run exactly this.
+ * token straight from the same-origin storage but cannot renew it (Privy stays in the host
+ * bundle), so it asks the host to run exactly this.
  */
 export async function refreshActiveLensSession(account: string): Promise<string | null> {
     const result = resolveActiveLensSession(account);

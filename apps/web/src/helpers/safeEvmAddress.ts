@@ -1,10 +1,12 @@
 import { InvalidAddressError } from '@dimensiondev/utils/error';
-import { evmAddress } from '@lens-protocol/client';
+import type { EvmAddress } from '@lens-protocol/client';
+import { isAddress } from 'viem';
 
-export function safeEvmAddress(address: string) {
-    try {
-        return evmAddress(address);
-    } catch (error) {
-        throw new InvalidAddressError(address);
-    }
+function isEvmAddress(address: string): address is EvmAddress {
+    return isAddress(address, { strict: false });
+}
+
+export function safeEvmAddress(address: string): EvmAddress {
+    if (!isEvmAddress(address)) throw new InvalidAddressError(address);
+    return address;
 }

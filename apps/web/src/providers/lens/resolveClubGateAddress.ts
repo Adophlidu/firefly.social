@@ -1,5 +1,6 @@
 import type { LoggedInPostOperations, PostResult } from '@lens-protocol/client';
-import { PostRuleUnsatisfiedReason } from '@lens-protocol/client';
+
+import { PostRuleUnsatisfiedReason } from '#/providers/lens/lensEnums.js';
 
 type CanCommentValidationFailed = Extract<
     LoggedInPostOperations['canComment'],

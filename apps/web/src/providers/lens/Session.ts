@@ -29,6 +29,15 @@ export class LensSession extends BaseSession implements Session {
         throw new NotAllowedError();
     }
 
+    updateCredentialsFrom(session: LensSession): void {
+        this.token = session.token;
+        this.createdAt = session.createdAt;
+        this.expiresAt = session.expiresAt;
+        this.refreshToken = session.refreshToken;
+        this.address = session.address;
+        this.identityToken = session.identityToken;
+    }
+
     async destroy(): Promise<void> {
         throw new NotAllowedError();
     }

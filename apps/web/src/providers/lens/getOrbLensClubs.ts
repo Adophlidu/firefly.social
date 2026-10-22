@@ -5,13 +5,13 @@ import { fetchJson } from '#/helpers/fetchJson.js';
 import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
 import { createLensSession } from '#/providers/lens/createLensSession.js';
 import { formatChannelFromOrb } from '#/providers/lens/formatChannelFromOrb.js';
-import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import type { GetClubsData, SearchClubsData } from '#/providers/orb/type.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 function getLensTokenHeaders(profileId?: string) {
-    const session = profileId ? createLensSession(profileId, lensSessionClientHolder.sessionClient) : null;
+    const session = profileId ? createLensSession(profileId, lensSessionHolder.sessionRequired) : null;
     return session?.token
         ? {
               'x-access-token': `Bearer ${session.token}`,
