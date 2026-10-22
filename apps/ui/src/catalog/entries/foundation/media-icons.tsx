@@ -10,6 +10,7 @@ import { Player } from '@dimensiondev/ui/Player';
 import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
+import { SidebarMenuIcon } from '@dimensiondev/ui/SidebarMenuIcon';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
@@ -19,6 +20,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { EventGiftIconDemo } from '#/components/catalog/foundation/media-icons/EventGiftIconDemo.js';
 import { HlsPlayerDemo } from '#/components/catalog/foundation/media-icons/HlsPlayerDemo.js';
+import { SidebarMotionIconGallery } from '#/components/catalog/foundation/media-icons/SidebarMotionIconGallery.js';
 import { SwiperIndicatorDemo } from '#/components/catalog/foundation/media-icons/SwiperIndicatorDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
@@ -409,12 +411,26 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             ],
         },
         {
-            slug: 'event-gift-icon',
-            title: 'Event Gift Icon',
+            slug: 'sidebar-motion-icons',
+            title: 'Sidebar Motion Icons',
             description:
-                'Live @dimensiondev/ui/EventGiftIcon — the "Exclusive Events" sidebar glyph. The Firefly `gift` icon (currentColor) that bursts open (lid pops, sparks + confetti) on a CSS transform timeline. Pass `playing` to drive it — the sidebar wires it to row hover; omit it and the icon self-triggers on its own hover (pointer devices). Honours prefers-reduced-motion.',
+                'Live @dimensiondev/ui/SidebarMenuIcon + @dimensiondev/ui/EventGiftIcon — the sidebar glyphs that move on hover. SidebarMenuIcon redraws the outline icons from @dimensiondev/icons (same 24-grid paths, 1.75 stroke, currentColor) with the moving parts split into named groups, and SidebarMenuIcon.css gives each glyph a one-shot move on a shared 600ms clock; BaseMenuItem triggers it by marking the row with data-icon-playing. EventGiftIcon is the "Exclusive Events" gift that bursts open (lid pops, sparks + confetti) and loops while `playing` is set. Both honour prefers-reduced-motion. The selected row shows the icon\'s filled variant instead (see Navigation › Sidebar Menu).',
             examples: [
                 {
+                    label: 'Menu glyphs',
+                    description:
+                        'Every SidebarMenuIcon name, in sidebar order. Hover a glyph to play its move: home — the house hops and the door follows a beat later; explore — the compass needle looks around; perpetuals — a pulse runs one lap of the loop while it dims; predictions — the star spins while the ball swells; messages — the envelope flap dips and settles; notifications — the bell swings and the clapper lags behind; bookmarks — the ribbon flips over; chat — the bubble pops from its tail; profile — the head nods; settings — the nut turns one facet.',
+                    render: <SidebarMotionIconGallery />,
+                    usage: `import { SidebarMenuIcon } from '@dimensiondev/ui/SidebarMenuIcon';
+
+// Inside a BaseMenuItem row — the row sets data-icon-playing on hover and the glyph plays once.
+<SidebarMenuIcon name="notifications" />
+<SidebarMenuIcon name="settings" size={24} />`,
+                },
+                {
+                    label: 'Exclusive Events gift',
+                    description:
+                        'Pass `playing` to drive the burst — the sidebar wires it to row hover and the selected state; omit it and the icon self-triggers on its own hover (pointer devices).',
                     render: (
                         <SwatchGrid columns={3}>
                             <Swatch label="hover · size-6">
@@ -435,23 +451,29 @@ import '@dimensiondev/ui/EventGiftIcon.css';
 <EventGiftIcon className="size-5" />
 
 // controlled — e.g. from row hover
-<EventGiftIcon className="size-5" playing={isHovering} />`,
+<EventGiftIcon className="size-5" playing={isHovering || isSelected} />`,
                 },
                 {
+                    label: 'Colour',
+                    description:
+                        "Both glyphs stroke with currentColor, so the colour follows the parent text colour; only the gift's sparks and confetti keep their own yellow.",
                     render: (
                         <SwatchGrid columns={3}>
                             <Swatch label="text-second">
-                                <span className="text-second">
+                                <span className="flex gap-3 text-second">
+                                    <SidebarMenuIcon name="notifications" size={32} />
                                     <EventGiftIcon className="size-8" />
                                 </span>
                             </Swatch>
                             <Swatch label="text-main">
-                                <span className="text-main">
+                                <span className="flex gap-3 text-main">
+                                    <SidebarMenuIcon name="notifications" size={32} />
                                     <EventGiftIcon className="size-8" />
                                 </span>
                             </Swatch>
                             <Swatch label="text-fireflyBrand">
-                                <span className="text-fireflyBrand">
+                                <span className="flex gap-3 text-fireflyBrand">
+                                    <SidebarMenuIcon name="notifications" size={32} />
                                     <EventGiftIcon className="size-8" />
                                 </span>
                             </Swatch>
@@ -459,7 +481,8 @@ import '@dimensiondev/ui/EventGiftIcon.css';
                     ),
                     usage: `// colour follows the parent text colour — no fill in the markup
 <span className="text-fireflyBrand">
-    <EventGiftIcon className="size-6" />
+    <SidebarMenuIcon name="notifications" />
+    <EventGiftIcon className="size-5" />
 </span>`,
                 },
             ],
