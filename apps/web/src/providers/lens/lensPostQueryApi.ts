@@ -463,7 +463,8 @@ const POST_FRAGMENTS = String.raw`
     fragment FireflyLensMediaVideo on MediaVideo {
         __typename
         cover
-        item
+        # The default item is a statics.mainnet.lens.dev snapshot for non-Grove URLs, and that host no longer resolves
+        item(request: { useOriginal: true })
         type
     }
 `;
