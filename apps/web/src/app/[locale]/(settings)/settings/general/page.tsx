@@ -4,6 +4,7 @@ import type { ThemeMode } from '@dimensiondev/enums';
 import { Locale } from '@dimensiondev/enums';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ThemeOptionCard, type ThemeOptionVariant } from '@dimensiondev/ui/ThemeOptionCard';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,7 @@ import type { ReactNode } from 'react';
 
 import { changeCookies } from '#/actions/changeCookies.js';
 import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js';
-import { ThemeOptionCard } from '#/app/[locale]/(settings)/components/ThemeOptionCard.js';
+
 import { useLocale } from '#/hooks/useLocale.js';
 import { supportedLocales } from '#/i18n/core.js';
 import { logger } from '#/libs/Logger.js';
@@ -47,7 +48,7 @@ export default function General() {
                         ].map((option) => (
                             <ThemeOptionCard
                                 key={option.value}
-                                variant={option.variant as 'system' | 'light' | 'dark'}
+                                variant={option.variant as ThemeOptionVariant}
                                 label={option.label}
                                 selected={mode === option.value}
                                 onClick={() => setThemeMode(option.value as ThemeMode)}

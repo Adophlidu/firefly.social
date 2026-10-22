@@ -14,6 +14,7 @@ import { GifPickerDemo } from '#/components/catalog/foundation/form-controls/Gif
 import { InputDemo } from '#/components/catalog/foundation/form-controls/InputDemo.js';
 import { NumberSelectorDemo } from '#/components/catalog/foundation/form-controls/NumberSelectorDemo.js';
 import { SwitchDemo } from '#/components/catalog/foundation/form-controls/SwitchDemo.js';
+import { ThemeOptionCardDemo } from '#/components/catalog/foundation/form-controls/ThemeOptionCardDemo.js';
 import { TimePickerDemo } from '#/components/catalog/foundation/form-controls/TimePickerDemo.js';
 import { TypeFilterDemo } from '#/components/catalog/foundation/form-controls/TypeFilterDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
@@ -22,7 +23,7 @@ export const formControlsCategory: CatalogCategory = {
     slug: 'form-controls',
     section: 'foundation',
     label: 'Form Controls',
-    description: 'Inputs, switches, time, date, emoji, and GIF pickers.',
+    description: 'Inputs, switches, theme cards, time, date, emoji, and GIF pickers.',
     entries: [
         {
             slug: 'switch',
@@ -261,6 +262,24 @@ const [selected, setSelected] = useState<string[]>(['posts']);
 
 <CircleCheckboxIcon size={20} checked />
 <CircleCheckboxIcon size={20} checked={false} />`,
+                },
+            ],
+        },
+        {
+            slug: 'theme-option-card',
+            title: 'Theme Option Card',
+            description:
+                'Live @dimensiondev/ui/ThemeOptionCard — a radio card with a fixed-palette screen preview for light, dark and follow-system themes. Click to select.',
+            examples: [
+                {
+                    render: <ThemeOptionCardDemo />,
+                    usage: `import { ThemeOptionCard } from '@dimensiondev/ui/ThemeOptionCard';
+
+<div role="radiogroup" className="grid grid-cols-3 gap-3 sm:gap-4">
+  <ThemeOptionCard variant="system" label="Follow System" selected={mode === 'system'} onClick={() => setMode('system')} />
+  <ThemeOptionCard variant="light" label="Light Mode" selected={mode === 'light'} onClick={() => setMode('light')} />
+  <ThemeOptionCard variant="dark" label="Dark Mode" selected={mode === 'dark'} onClick={() => setMode('dark')} />
+</div>`,
                 },
             ],
         },
