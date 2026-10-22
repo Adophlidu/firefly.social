@@ -3,7 +3,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback, useState } from 'react';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
+import { ChainIcon, getSquareChainIcon } from '#/components/ChainIcon.js';
 import { Image } from '#/components/Image.js';
 
 export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
@@ -15,7 +15,6 @@ export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
     icon?: string | null;
     /** badge icon url */
     badgeIcon?: string | null;
-    roundedSquareBadge?: boolean;
     size?: number;
     badgeSize?: number;
     disableBadge?: boolean;
@@ -27,7 +26,6 @@ export const TokenIcon = memo(function TokenIcon({
     chainId,
     icon,
     badgeIcon,
-    roundedSquareBadge,
     name,
     symbol,
     size = 30,
@@ -74,30 +72,41 @@ export const TokenIcon = memo(function TokenIcon({
                 </span>
             )}
             {!disableBadge && (badgeIcon || chainId) ? (
-                <span
-                    className={cn(
-                        'absolute -bottom-px overflow-hidden bg-white p-px empty:hidden',
-                        badgeClassName,
-                        roundedSquareBadge ? 'box-border rounded border border-line' : 'rounded-full',
-                    )}
-                    style={{
-                        right: -badgeSize / 2,
-                    }}
-                >
-                    {badgeIcon ? (
-                        <Image
-                            unoptimized
-                            className="rounded-full"
-                            src={badgeIcon}
-                            width={chainSize}
-                            height={chainSize}
-                            style={{ width: chainSize, height: chainSize }}
-                            alt="chain"
-                        />
-                    ) : chainId ? (
+                // Squircle chains carry their own tile, so the badge is the bare
+                // icon; round fallbacks keep the white ring to stand out over the
+                // token logo.
+                getSquareChainIcon(chainId) ? (
+                    <span
+                        className={cn('absolute -bottom-px empty:hidden', badgeClassName)}
+                        style={{ right: -badgeSize / 2 }}
+                    >
                         <ChainIcon size={badgeSize} networkType={networkType} chainId={chainId} />
-                    ) : null}
-                </span>
+                    </span>
+                ) : (
+                    <span
+                        className={cn(
+                            'absolute -bottom-px overflow-hidden rounded-full bg-white p-px empty:hidden',
+                            badgeClassName,
+                        )}
+                        style={{
+                            right: -badgeSize / 2,
+                        }}
+                    >
+                        {badgeIcon ? (
+                            <Image
+                                unoptimized
+                                className="rounded-full"
+                                src={badgeIcon}
+                                width={chainSize}
+                                height={chainSize}
+                                style={{ width: chainSize, height: chainSize }}
+                                alt="chain"
+                            />
+                        ) : chainId ? (
+                            <ChainIcon size={badgeSize} networkType={networkType} chainId={chainId} />
+                        ) : null}
+                    </span>
+                )
             ) : null}
         </span>
     );

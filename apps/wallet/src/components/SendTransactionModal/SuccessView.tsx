@@ -34,7 +34,7 @@ export function SuccessView() {
 
     const { token, recipient, amount, to, hash } = stateRef.current;
     return (
-        <div className="flex w-full flex-1 flex-col">
+        <div className="flex w-full flex-1 flex-col overflow-y-auto">
             <NavigationBar onBack={() => navigate({ to: '/' })}>
                 <Trans>Transaction completed!</Trans>
             </NavigationBar>

@@ -67,7 +67,6 @@ export function TokenItem({
                     size={isPortfolio ? 40 : 36}
                     badgeSize={16}
                     className="shrink-0"
-                    badgeClassName="bg-white"
                     chainId={token.chainId}
                     icon={token.logoUrl}
                     badgeIcon={disableChainIcon ? undefined : token.chainLogoUrl}

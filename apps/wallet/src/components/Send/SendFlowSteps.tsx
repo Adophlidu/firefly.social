@@ -5,7 +5,7 @@ import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 
-import { ChainIcon } from '#/components/ChainIcon.js';
+import { ChainIcon, getSquareChainIcon } from '#/components/ChainIcon.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 
 /** Token identity the stepper renders on a completed Token step. */
@@ -47,10 +47,16 @@ export function buildSendFlowSteps({
         {
             key: 'network',
             label: chainName ?? <Trans>Network</Trans>,
+            // Squircle chains carry their own tile; round fallbacks sit on a
+            // white chip for contrast on the stepper pill.
             content: chainId ? (
-                <span className="flex size-5 items-center justify-center rounded-full bg-white">
+                getSquareChainIcon(chainId) ? (
                     <ChainIcon chainId={chainId} size={16} />
-                </span>
+                ) : (
+                    <span className="flex size-5 items-center justify-center rounded-full bg-white">
+                        <ChainIcon chainId={chainId} size={16} />
+                    </span>
+                )
             ) : null,
             icon: <GlobeIcon width={16} height={16} aria-hidden />,
         },

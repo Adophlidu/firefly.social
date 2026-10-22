@@ -54,7 +54,7 @@ function SelectNetworkPage() {
             <NavigationBar onBack={() => navigate({ to: RoutePath.SelectToken, search: sendSearch })}>
                 <Trans>Select Network</Trans>
             </NavigationBar>
-            <div className="flex w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
+            <div className="flex min-h-0 w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
                 <FlowStepper
                     steps={steps}
                     currentIndex={1}

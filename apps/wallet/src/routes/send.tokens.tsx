@@ -79,7 +79,7 @@ function SelectTokenPage() {
             <NavigationBar onBack={() => navigate({ to: '/', replace: true })}>
                 <Trans>Select Token</Trans>
             </NavigationBar>
-            <div className="flex w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
+            <div className="flex min-h-0 w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
                 <FlowStepper steps={steps} currentIndex={0} className="shrink-0" />
                 {isLoading ? (
                     <div className="flex w-full flex-1 items-center justify-center py-20">

@@ -38,7 +38,7 @@ export function FailedView() {
     }
 
     return (
-        <div className="flex w-full flex-1 flex-col pb-4">
+        <div className="flex w-full flex-1 flex-col overflow-y-auto pb-4">
             <NavigationBar onBack={() => navigate({ to: RoutePath.Amount, search: sendSearch, replace: true })}>
                 <Trans>Transaction failed</Trans>
             </NavigationBar>

@@ -60,7 +60,7 @@ export const SendTokenList = memo(function SendTokenList({
                             <TokenIcon
                                 size={40}
                                 badgeSize={16}
-                                badgeClassName="ui-v2-token-badge !border-ui-v2-border-inverse"
+                                badgeClassName="ui-v2-token-badge"
                                 icon={token.logoUrl}
                                 symbol={token.symbol}
                                 name={token.name}

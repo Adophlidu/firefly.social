@@ -82,9 +82,8 @@ export const StockTokenItem = memo(function StockTokenItem({
                 symbol={token.symbol}
                 size={40}
                 badgeSize={14}
-                roundedSquareBadge
                 className="shrink-0 [&>span:first-child]:bg-ui-v2-surface-neutral [&>span:first-child]:text-ui-v2-text-inverse"
-                badgeClassName="ui-v2-token-badge !border-ui-v2-border-inverse"
+                badgeClassName="ui-v2-token-badge"
             />
 
             <span className="flex min-w-0 flex-1 flex-col">

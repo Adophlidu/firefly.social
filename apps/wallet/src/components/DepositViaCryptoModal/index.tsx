@@ -282,14 +282,7 @@ export function DepositViaCryptoModal({
                         <div className="flex justify-evenly gap-1.5">
                             <SelectorCard
                                 icon={
-                                    <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full border">
-                                        <ChainIcon
-                                            chainId={selectedChain?.chainId}
-                                            icon={selectedChain?.icon}
-                                            size={24}
-                                            className="rounded-none"
-                                        />
-                                    </span>
+                                    <ChainIcon chainId={selectedChain?.chainId} icon={selectedChain?.icon} size={24} />
                                 }
                                 title={selectedChain?.chainName ?? ''}
                                 open={openMenu === 'chain'}
@@ -306,14 +299,7 @@ export function DepositViaCryptoModal({
                                                 setOpenMenu(null);
                                             }}
                                         >
-                                            <span className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full border">
-                                                <ChainIcon
-                                                    chainId={chain.chainId}
-                                                    icon={chain.icon}
-                                                    size={20}
-                                                    className="rounded-none"
-                                                />
-                                            </span>
+                                            <ChainIcon chainId={chain.chainId} icon={chain.icon} size={20} />
                                             <span className="truncate text-sm font-semibold text-main">
                                                 {chain.chainName}
                                             </span>

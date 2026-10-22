@@ -24,7 +24,7 @@ function SendLayout() {
     });
 
     return (
-        <div className="ui-v2 flex min-h-screen w-full flex-col">
+        <div className="ui-v2 flex h-svh w-full flex-col overflow-hidden">
             <SendTokenContext.Provider value={{ token, setToken, draft, setDraft, account }}>
                 <FormProvider {...methods}>
                     <Outlet />

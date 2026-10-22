@@ -620,13 +620,7 @@ export function SelectTokenPage() {
                                                 setShowChainMenu(false);
                                             }}
                                         >
-                                            <div className="flex size-6 items-center justify-center overflow-hidden rounded-lg border border-ui-v2-border-subtle">
-                                                <ChainIcon
-                                                    chainId={chain.chainId}
-                                                    icon={chain.logoUrl}
-                                                    className="rounded-none"
-                                                />
-                                            </div>
+                                            <ChainIcon chainId={chain.chainId} icon={chain.logoUrl} size={24} />
                                             <span className="truncate text-sm font-semibold">{chain.chainName}</span>
                                             {activeStockChainId !== null &&
                                             isSameSwapChain(activeStockChainId, chain.chainId) ? (
@@ -710,13 +704,7 @@ export function SelectTokenPage() {
                                                     setShowChainMenu(false);
                                                 }}
                                             >
-                                                <div className="flex size-6 items-center justify-center overflow-hidden rounded-lg border border-ui-v2-border-subtle">
-                                                    <ChainIcon
-                                                        chainId={chain.chainId}
-                                                        icon={chain.logoUrl}
-                                                        className="rounded-none"
-                                                    />
-                                                </div>
+                                                <ChainIcon chainId={chain.chainId} icon={chain.logoUrl} size={24} />
                                                 <span className="truncate text-sm font-semibold">
                                                     {chain.chainName}
                                                 </span>
@@ -993,9 +981,8 @@ const TokenItemBase = memo(function TokenItemBase({ token, onClick, subtitle, ch
                 networkType={token.networkType}
                 size={40}
                 badgeSize={14}
-                roundedSquareBadge
                 className="shrink-0 [&>span:first-child]:bg-ui-v2-surface-neutral [&>span:first-child]:text-ui-v2-text-inverse"
-                badgeClassName="ui-v2-token-badge !border-ui-v2-border-inverse"
+                badgeClassName="ui-v2-token-badge"
             />
             <div className="flex min-w-0 flex-1 flex-col items-start">
                 <span className="truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">

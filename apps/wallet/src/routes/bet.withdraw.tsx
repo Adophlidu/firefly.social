@@ -184,7 +184,6 @@ function WithdrawClient() {
                             size={36}
                             badgeSize={16}
                             className="shrink-0"
-                            badgeClassName="bg-white"
                             chainId={targetToken.chainId}
                             icon={targetToken.logoUrl}
                             symbol={targetToken.symbol}

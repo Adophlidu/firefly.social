@@ -190,7 +190,7 @@ function TransactionHistoryTokenItem({ presentation }: { presentation: Transacti
                     symbol={icon.receivedToken.token.symbol}
                     name={icon.receivedToken.token.name}
                 />
-                <div className="absolute -right-2 bottom-0 z-1 w-[14px] rounded-full bg-white p-px">
+                <div className="absolute -right-2 bottom-0 z-1">
                     <ChainIcon size={12} networkType={networkType} chainId={chainId} />
                 </div>
             </div>
@@ -204,7 +204,7 @@ function TransactionHistoryTokenItem({ presentation }: { presentation: Transacti
                     <DocumentTextIcon width={16} height={16} />
                 </span>
                 {!isSolana && chainId ? (
-                    <span className="absolute -bottom-px right-[-6px] overflow-hidden rounded-full bg-white p-px">
+                    <span className="absolute -bottom-px right-[-6px]">
                         <ChainIcon size={12} networkType={networkType} chainId={chainId} />
                     </span>
                 ) : null}
@@ -220,9 +220,8 @@ function TransactionHistoryTokenItem({ presentation }: { presentation: Transacti
             disableBadge={icon.disableBadge}
             size={40}
             badgeSize={16}
-            roundedSquareBadge
             className="shrink-0"
-            badgeClassName="ui-v2-token-badge !border-ui-v2-border-inverse"
+            badgeClassName="ui-v2-token-badge"
             symbol={icon.symbol}
             name={icon.name}
         />

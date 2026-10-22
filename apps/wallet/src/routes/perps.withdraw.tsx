@@ -191,7 +191,7 @@ function PerpsWithdrawPage() {
                                 <ChainIcon
                                     chainId={ARBITRUM_CHAIN_ID}
                                     size={16}
-                                    className="absolute -bottom-px right-[-3px] border border-white dark:border-neutral-950"
+                                    className="absolute -bottom-px right-[-3px]"
                                 />
                             </div>
                             <div className="flex flex-col gap-1">

@@ -39,7 +39,6 @@ export function DepositReceiveRow({
                 size={36}
                 badgeSize={16}
                 className={cn('shrink-0', iconClassName)}
-                badgeClassName="bg-white"
                 disableBadge={disableBadge}
                 chainId={chainId}
                 icon={icon}

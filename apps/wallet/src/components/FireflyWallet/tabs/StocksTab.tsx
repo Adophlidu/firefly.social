@@ -34,7 +34,6 @@ const StockRow = memo(function StockRow({ token }: { token: SwapToken }) {
                 symbol={token.symbol}
                 size={40}
                 badgeSize={14}
-                roundedSquareBadge
                 className="shrink-0"
             />
             <span className="flex min-w-0 flex-1 flex-col">
