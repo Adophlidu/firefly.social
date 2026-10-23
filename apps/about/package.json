@@ -21,8 +21,8 @@
         "@vercel/analytics": "^2",
         "@vercel/speed-insights": "^2",
         "next": "16.4.2",
-        "react": "19.2.8",
-        "react-dom": "19.2.8"
+        "react": "19.2.9",
+        "react-dom": "19.2.9"
     },
     "devDependencies": {
         "@dimensiondev/config": "workspace:*",

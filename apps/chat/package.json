@@ -33,8 +33,8 @@
         "@dimensiondev/utils": "workspace:^",
         "eve": "^0.80.0",
         "next": "16.4.2",
-        "react": "19.2.8",
-        "react-dom": "19.2.8"
+        "react": "19.2.9",
+        "react-dom": "19.2.9"
     },
     "devDependencies": {
         "@dimensiondev/config": "workspace:*",

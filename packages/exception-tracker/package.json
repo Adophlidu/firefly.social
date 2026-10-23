@@ -45,7 +45,7 @@
         "access": "restricted"
     },
     "dependencies": {
-        "react": "19.2.8"
+        "react": "19.2.9"
     },
     "peerDependencies": {
         "react": ">=18.0.0"

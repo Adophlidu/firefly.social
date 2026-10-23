@@ -1976,13 +1976,13 @@ Packages with Single Version
  randombytes@2.1.0
  randomfill@1.0.4
  rangetouch@2.0.1
-*react@19.2.8
+*react@19.2.9
  react-aptor@2.0.0
  react-aria@3.49.0
 *react-avatar-editor@13.0.2
  react-call@1.8.2
  react-cool-inview@3.0.1
-*react-dom@19.2.8
+*react-dom@19.2.9
  react-error-boundary@3.1.4
 *react-hook-form@7.53.2
  react-markdown@9.1.0

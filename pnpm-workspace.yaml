@@ -54,8 +54,8 @@ overrides:
     preact: '>=10.27.3'
     protobufjs: '>=7.6.5 <8.0.0'
     qs: '>=6.16.0 <7.0.0'
-    react: 19.2.8
-    react-dom: 19.2.8
+    react: 19.2.9
+    react-dom: 19.2.9
     serialize-javascript: '>=7.0.3'
     sha.js: 2.4.12
     sharp: '>=0.35.5 <0.36.0'
@@ -82,7 +82,7 @@ overrides:
 peerDependencyRules:
     ignoreMissing: []
     allowedVersions:
-        react: 19.2.8
+        react: 19.2.9
 
 packageExtensions:
     '@reown/appkit-utils@1.8.24':
