@@ -18,7 +18,8 @@ const COALESCE_MS = 400;
 /**
  * Live moneyline prices over the Polymarket CLOB market channel.
  * Updates are coalesced (~400 ms) into a `Record<assetId, price>` so a burst
- * of ticks causes one render, not one per message.
+ * of ticks causes one render, not one per message. Prices are the ask side —
+ * the buy-price convention of the main app's sports surfaces.
  */
 export function useLiveMatchPrices(assetIds: string[]): Record<string, number> {
     const [state, setState] = useState<{
@@ -56,7 +57,12 @@ export function useLiveMatchPrices(assetIds: string[]): Record<string, number> {
 
         const listener = (changes: MarketPriceChange[]) => {
             for (const change of changes) {
-                const price = Number.parseFloat(change.price ?? change.best_bid ?? change.best_ask ?? '');
+                // price_change.price is the changed order-book level — often a
+                // far 0.01/0.99 anchor bid/ask — not the market price. Take the
+                // ask side; without one the tick is dropped and the gamma price
+                // from the 30 s list refresh stands.
+                const ask = change.best_ask?.trim();
+                const price = ask ? Number.parseFloat(ask) : Number.NaN;
                 if (change.asset_id && Number.isFinite(price) && price >= 0) {
                     pendingRef.current[change.asset_id] = price;
                 }
