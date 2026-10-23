@@ -15,6 +15,11 @@
             "stripSub": "October — November // LoL Esports Clash",
             "stripWorlds": "Worlds"
         },
+        "topbar": {
+            "back": "返回",
+            "share": "分享",
+            "linkCopied": "链接已复制"
+        },
         "cta": {
             "login": "一键报名参赛",
             "join": "立即参赛",

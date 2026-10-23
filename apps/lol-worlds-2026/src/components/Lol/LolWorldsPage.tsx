@@ -8,10 +8,11 @@ import { Leaderboard } from '#/components/Lol/Leaderboard.js';
 import { MyDashboard } from '#/components/Lol/MyDashboard.js';
 import { PrizeMatrix } from '#/components/Lol/PrizeMatrix.js';
 import { SignupModal } from '#/components/Lol/SignupModal.js';
+import { TopBar } from '#/components/Lol/TopBar.js';
 
 /**
- * Page shell: hero (full-bleed) then the 1184px content column with the four
- * content modules, plus the signup modal.
+ * Page shell: fixed top bar (back / share), hero (full-bleed) then the 1184px
+ * content column with the four content modules, plus the signup modal.
  */
 export function LolWorldsPage() {
     const [signupOpen, setSignupOpen] = useState(false);
@@ -19,7 +20,7 @@ export function LolWorldsPage() {
 
     return (
         <main className="flex min-h-svh w-full flex-col items-center bg-[#090d1e]">
-            <div aria-hidden className="h-[28px] w-full shrink-0 bg-[#2547ff]" />
+            <TopBar />
             <div className="w-full">
                 <HeroBanner onSignup={openSignup} />
             </div>
