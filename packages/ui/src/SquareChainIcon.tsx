@@ -14,8 +14,7 @@ import CeloDarkIcon from '@dimensiondev/assets/chains/celo.dark.svg';
 import CeloLightIcon from '@dimensiondev/assets/chains/celo.light.svg';
 import ConfluxDarkIcon from '@dimensiondev/assets/chains/conflux.dark.svg';
 import ConfluxLightIcon from '@dimensiondev/assets/chains/conflux.light.svg';
-import EthereumDarkIcon from '@dimensiondev/assets/chains/ethereum.dark.svg';
-import EthereumLightIcon from '@dimensiondev/assets/chains/ethereum.light.svg';
+import EthereumIcon from '@dimensiondev/assets/chains/ethereum.svg';
 import FantomDarkIcon from '@dimensiondev/assets/chains/fantom.dark.svg';
 import FantomLightIcon from '@dimensiondev/assets/chains/fantom.light.svg';
 import LineaDarkIcon from '@dimensiondev/assets/chains/linea.dark.svg';
@@ -53,7 +52,7 @@ export interface SquareChainIconPair {
 // have no entry, and callers fall back to the round ChainIcon.
 const SOLANA_SQUARE: SquareChainIconPair = { light: SolanaLightIcon, dark: SolanaDarkIcon };
 const SQUARE_CHAIN_ICONS: Readonly<Record<number, SquareChainIconPair>> = {
-    1: { light: EthereumLightIcon, dark: EthereumDarkIcon }, // mainnet
+    1: { light: EthereumIcon, dark: EthereumIcon }, // mainnet
     56: { light: BinanceLightIcon, dark: BinanceDarkIcon }, // bsc
     8453: { light: BaseLightIcon, dark: BaseDarkIcon }, // base
     137: { light: PolygonLightIcon, dark: PolygonDarkIcon }, // polygon
