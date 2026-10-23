@@ -12,6 +12,7 @@ import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useLiveMatchPrices } from '#/hooks/useLiveMatchPrices.js';
 import { useLogin, useLoginState } from '#/hooks/useLogin.js';
 import { useLolMatches } from '#/hooks/useLolMatches.js';
+import { useNativeApp } from '#/hooks/useNativeApp.js';
 import {
     captureBetClick,
     captureMarketViewClick,
@@ -240,6 +241,7 @@ const FADE_PX = 80;
 
 export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMarketsProps) {
     const t = useTranslations('lol.markets');
+    const isNativeApp = useNativeApp();
     const matchesQuery = useLolMatches();
     const loginState = useLoginState();
     const [, triggerLogin] = useLogin();
@@ -302,13 +304,16 @@ export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMar
                 <h2 className="font-anton text-[26px] leading-8 tracking-[1.04px] text-[#dee1fa] uppercase sm:text-[32px] sm:leading-9 sm:tracking-[1.28px]">
                     {t('title')}
                 </h2>
-                <button
-                    type="button"
-                    onClick={handleViewAll}
-                    className="font-space-grotesk rounded-[2px] border border-[rgba(68,70,87,0.6)] px-3 py-[6px] text-[11px] font-bold tracking-[1.4px] text-[#dee1fa] uppercase transition-colors hover:border-[#00dbe9] hover:text-[#00dbe9]"
-                >
-                    {t('viewAll')}
-                </button>
+                {/* Web-only — hidden inside the native app webview. */}
+                {isNativeApp ? null : (
+                    <button
+                        type="button"
+                        onClick={handleViewAll}
+                        className="font-space-grotesk rounded-[2px] border border-[rgba(68,70,87,0.6)] px-3 py-[6px] text-[11px] font-bold tracking-[1.4px] text-[#dee1fa] uppercase transition-colors hover:border-[#00dbe9] hover:text-[#00dbe9]"
+                    >
+                        {t('viewAll')}
+                    </button>
+                )}
             </div>
 
             {matchesQuery.isLoading ? (

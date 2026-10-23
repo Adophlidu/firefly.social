@@ -17,6 +17,7 @@ import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLeaderboardPage } from '#/hooks/useLeaderboard.js';
 import { useLeaderboardProfiles } from '#/hooks/useLeaderboardProfiles.js';
+import { useNativeApp } from '#/hooks/useNativeApp.js';
 import { captureClimbClick, captureProfileClick } from '#/providers/telemetry/captureLolEvent.js';
 import type { LeaderboardEntry } from '#/services/points/types.js';
 
@@ -106,9 +107,11 @@ function avatarFallback(entry: LeaderboardEntry): string {
 
 interface LeaderboardRowProps {
     entry: LeaderboardEntry;
+    /** The trailing action column is web-only (hidden in the native app webview). */
+    showAction: boolean;
 }
 
-const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowProps) {
+const LeaderboardRow = memo(function LeaderboardRow({ entry, showAction }: LeaderboardRowProps) {
     const t = useTranslations('lol.leaderboard');
 
     const handleOpenProfile = async () => {
@@ -216,8 +219,14 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
                 </span>
             </div>
 
-            {/* PnL */}
-            <div className="hidden w-[241px] shrink-0 flex-col items-end pt-[13.5px] pb-[16.5px] pl-8 text-right sm:flex">
+            {/* PnL — narrower on mobile, full width from `sm` up */}
+            <div
+                className={cn(
+                    'flex w-[110px] shrink-0 flex-col items-end pt-[13.5px] pb-[16.5px] pl-4 text-right sm:w-[241px] sm:pl-8',
+                    // Without the action column PnL is the last cell and needs its own edge padding.
+                    showAction ? undefined : 'pr-4',
+                )}
+            >
                 <span className="font-space-grotesk text-[14px] leading-[22px] font-semibold text-[#dee1fa]">
                     {formatSignedUsd(entry.pnlUsd, 2)}
                 </span>
@@ -227,21 +236,23 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
                 </span>
             </div>
 
-            {/* Action */}
-            <div className="flex w-[144px] shrink-0 justify-end px-3 py-4 sm:w-[160px] sm:px-4">
-                <button
-                    type="button"
-                    onClick={canClimb ? handleClimb : handleOpenProfile}
-                    className={cn(
-                        'font-space-grotesk shrink-0 rounded-[2px] px-[8px] py-[4px] text-[10px] tracking-[1.4px] whitespace-nowrap uppercase',
-                        canClimb
-                            ? 'bg-[#2547ff] font-bold text-[#d9dcff] transition-transform hover:scale-[1.03] active:scale-[0.97]'
-                            : 'bg-[#25293b] font-medium text-[#dee1fa] transition-colors hover:bg-[#303447]',
-                    )}
-                >
-                    {canClimb ? t('keepClimbing') : t('viewPosition')}
-                </button>
-            </div>
+            {/* Action — web-only column, hidden inside the native app webview */}
+            {showAction ? (
+                <div className="flex w-[144px] shrink-0 justify-end px-3 py-4 sm:w-[160px] sm:px-4">
+                    <button
+                        type="button"
+                        onClick={canClimb ? handleClimb : handleOpenProfile}
+                        className={cn(
+                            'font-space-grotesk shrink-0 rounded-[2px] px-[8px] py-[4px] text-[10px] tracking-[1.4px] whitespace-nowrap uppercase',
+                            canClimb
+                                ? 'bg-[#2547ff] font-bold text-[#d9dcff] transition-transform hover:scale-[1.03] active:scale-[0.97]'
+                                : 'bg-[#25293b] font-medium text-[#dee1fa] transition-colors hover:bg-[#303447]',
+                        )}
+                    >
+                        {canClimb ? t('keepClimbing') : t('viewPosition')}
+                    </button>
+                </div>
+            ) : null}
         </div>
     );
 });
@@ -254,6 +265,7 @@ export const Leaderboard = memo(function Leaderboard() {
     const { profile } = useContestProfile();
     const accountProfile = useAccountProfile();
     const { polymarketAddress } = useGlobalData();
+    const isNativeApp = useNativeApp();
 
     // Eliminated entries drop out of the active ranking, so pin the signed-in
     // one as the last row on every page (design: YOU pill + Keep Climbing).
@@ -299,7 +311,7 @@ export const Leaderboard = memo(function Leaderboard() {
                 <div className="lol-scroll-x overflow-x-auto">
                     {/* Header cells mirror the row cells' responsive widths and paddings;
                         the sm floor keeps the flex-1 participant column from collapsing. */}
-                    <div className="min-w-[560px] sm:min-w-[1080px]">
+                    <div className="min-w-[620px] sm:min-w-[1080px]">
                         {/* Header row */}
                         <div className="flex items-center bg-[#171b2c]">
                             <span className="font-space-grotesk w-[88px] shrink-0 px-4 py-2 text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:w-[120px]">
@@ -311,10 +323,15 @@ export const Leaderboard = memo(function Leaderboard() {
                             <span className="font-space-grotesk w-[92px] shrink-0 py-2 pr-2 pl-4 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:w-[212px] sm:pl-8">
                                 {t('colPoints')}
                             </span>
-                            <span className="font-space-grotesk hidden w-[241px] shrink-0 py-2 pl-8 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:block">
+                            <span
+                                className={cn(
+                                    'font-space-grotesk w-[110px] shrink-0 py-2 pl-4 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:w-[241px] sm:pl-8',
+                                    isNativeApp ? 'pr-4' : undefined,
+                                )}
+                            >
                                 {t('colPnl')}
                             </span>
-                            <span className="w-[144px] shrink-0 px-3 sm:w-[160px] sm:px-4" />
+                            {isNativeApp ? null : <span className="w-[144px] shrink-0 px-3 sm:w-[160px] sm:px-4" />}
                         </div>
 
                         {/* Body */}
@@ -333,7 +350,7 @@ export const Leaderboard = memo(function Leaderboard() {
                         ) : rows?.length ? (
                             <div className="flex flex-col">
                                 {rows.map((entry) => (
-                                    <LeaderboardRow key={entry.entryId} entry={entry} />
+                                    <LeaderboardRow key={entry.entryId} entry={entry} showAction={!isNativeApp} />
                                 ))}
                             </div>
                         ) : (
