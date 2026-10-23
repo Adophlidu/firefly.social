@@ -182,8 +182,8 @@ export function FireflyWallet() {
         pathname.startsWith(PageRoute.Settings) ||
         pathname.startsWith(PageRoute.Messages) ||
         pathname.startsWith(PageRoute.Chat);
-    // Perpetuals collapses the closed drawer to a mini FAB instead of peeking a 56px header bar.
-    const isMiniWalletPath = pathname.startsWith(PageRoute.Perpetuals);
+    // These paths collapse the closed drawer to a FAB instead of peeking a 56px header bar.
+    const isFabOnlyPath = pathname.startsWith(PageRoute.Perpetuals) || pathname.startsWith('/event/');
 
     useUpdateEffect(() => {
         if (isWalletDisabledPath && isOpen) {
@@ -398,9 +398,9 @@ export function FireflyWallet() {
                         'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-primaryBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-[#14171A] max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
                         {
                             'pointer-events-none scale-0 opacity-0 max-md:translate-y-full max-md:scale-100':
-                                !isOpen && isMiniWalletPath,
+                                !isOpen && isFabOnlyPath,
                             'translate-y-[calc(100%-56px)] max-lg:scale-0 max-lg:opacity-0 max-md:translate-y-full max-md:scale-100':
-                                !isOpen && !isMiniWalletPath,
+                                !isOpen && !isFabOnlyPath,
                         },
                     )}
                 >
@@ -537,7 +537,7 @@ export function FireflyWallet() {
                     className={cn(
                         'absolute bottom-4 right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',
-                        { 'lg:hidden': !isMiniWalletPath },
+                        { 'lg:hidden': !isFabOnlyPath },
                     )}
                     onClick={() => void handleOpenWallet()}
                 >
