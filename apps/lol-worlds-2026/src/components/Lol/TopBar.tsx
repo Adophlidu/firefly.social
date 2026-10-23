@@ -1,11 +1,13 @@
 'use client';
 
+import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { useTranslations } from 'next-intl';
 import { memo } from 'react';
 import { toast } from 'sonner';
 
 import { LOL_EVENT_ACTIVITY_URL } from '#/constants/lolConfig.js';
+import { isEmbedded } from '#/helpers/isEmbedded.js';
 import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 function ArrowLeftIcon() {
@@ -44,6 +46,10 @@ async function copyLink(url: string, notify: () => void) {
     notify();
 }
 
+/** English, like the other campaigns' compose copy — the post cross-posts to every signed-in platform. */
+const SHARE_COMPOSE_TEXT =
+    'LoL Worlds 2026 prediction contest is live on Firefly! Predict the playoff matches, climb the points leaderboard, and win a share of the prize pool.';
+
 /**
  * Top bar on the campaign blue. Mobile only, it pins to the top and carries
  * back (left) and share (right); from `sm` up it is the plain static strip.
@@ -68,9 +74,22 @@ export const TopBar = memo(function TopBar() {
     };
 
     const handleShare = async () => {
+        const text = `${SHARE_COMPOSE_TEXT}\n\n${LOL_EVENT_ACTIVITY_URL}`;
+        // Like the hotpot and world cup events, share opens the Firefly composer
+        // (a cross post) — not the OS share sheet.
         if (nativeBridgeProvider.supported) {
             try {
-                await requestNativeBridge(SupportedMethod.SHARE, { text: LOL_EVENT_ACTIVITY_URL });
+                await requestNativeBridge(SupportedMethod.COMPOSE, {
+                    text,
+                    activity: LOL_EVENT_ACTIVITY_URL,
+                });
+                return;
+            } catch {
+                // fall through to the browser path
+            }
+        } else if (isEmbedded()) {
+            try {
+                await iframeBridgeProvider.request(IframeBridgeMethod.COMPOSE, { text });
                 return;
             } catch {
                 // fall through to the browser path
@@ -78,7 +97,7 @@ export const TopBar = memo(function TopBar() {
         }
         if (typeof navigator.share === 'function') {
             // Dismissing the share sheet rejects with AbortError — not a failure to show.
-            await navigator.share({ url: LOL_EVENT_ACTIVITY_URL }).catch(() => {});
+            await navigator.share({ text, url: LOL_EVENT_ACTIVITY_URL }).catch(() => {});
             return;
         }
         await copyLink(LOL_EVENT_ACTIVITY_URL, () => toast.success(t('linkCopied')));
