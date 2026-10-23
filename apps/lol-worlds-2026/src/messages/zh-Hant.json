@@ -44,8 +44,8 @@
             "statusClosed": "已關閉"
         },
         "prize": {
-            "title": "PRIZE",
-            "poolLabel": "TOTAL GUARANTEED POOL:",
+            "title": "獎項",
+            "poolLabel": "總保底獎池:",
             "poolAmount": "$7,000+",
             "grandPrize": {
                 "label": "大獎",
@@ -111,7 +111,7 @@
             }
         },
         "markets": {
-            "title": "Active MARKETS",
+            "title": "進行中的市場",
             "viewAll": "查看全部",
             "volumeShort": "交易量",
             "betNow": "立即下單",
@@ -142,16 +142,16 @@
         "signup": {
             "title": "參賽報名",
             "close": "關閉",
-            "walletLabel": "Your Predict Wallet",
-            "depositBadge": "Deposit",
-            "balanceLabel": "Balance",
+            "walletLabel": "你的預測錢包",
+            "depositBadge": "充值",
+            "balanceLabel": "餘額",
             "balanceUnavailable": "暫無法讀取",
             "capitalLabel": "參賽初始本金",
             "minThreshold": "最低門檻: ${min}",
             "decrease": "減少保證金",
             "increase": "增加保證金",
-            "creditsLabel": "<value>{credits}</value> CONTEST POINTS",
-            "presetCaption": "{ratio} = 1 POINT",
+            "creditsLabel": "<value>{credits}</value> 參賽積分",
+            "presetCaption": "{ratio} = 1 積分",
             "rulesTitle": "賽事本金與下單守則",
             "rule1": "參賽初始本金最低入金門檻為 $100，需以整百進行增減。報名後根據本金鎖定積分比例，每人只有100積分。",
             "rule2": "本金與積分按比例扣押下注，下注超額自動打滿剩餘可用積分，盈虧同比結算，拒絕補倉買分，純正競技對抗。",
