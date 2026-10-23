@@ -216,7 +216,7 @@ export const mediaIconsCategory: CatalogCategory = {
                 {
                     label: 'Square Chain Icon',
                     description:
-                        'SquareChainIcon — the squircle tiles from the Foundations _Chains_Networks set, light (brand tile + white glyph) and dark (dark tile + brand glyph) via isDark. Renders nothing for chains without a tile (Gnosis, Plasma, Robinhood, …); getSquareChainIcon tells callers when to fall back to ChainIcon, as the wallet does for its chain lists and TokenIcon badge.',
+                        'SquareChainIcon — the squircle tiles from the Foundations _Chains_Networks set, light (brand tile + white glyph) and dark (dark tile + brand glyph) via isDark. Renders nothing for chains without a tile (Gnosis, Plasma, …); getSquareChainIcon tells callers when to fall back to ChainIcon, as the wallet does for its chain lists and TokenIcon badge.',
                     render: (
                         <SwatchGrid>
                             {CHAIN_ICON_GALLERY.filter((chain) => getSquareChainIcon(chain.chainId)).map((chain) => (
