@@ -12,7 +12,6 @@ import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
 import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openPolymarketProfileDetail } from '#/helpers/openPolymarketEvent.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
-import { trendlinePath } from '#/helpers/trendline.js';
 import { useAccountProfile } from '#/hooks/useAccountProfile.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
@@ -27,7 +26,6 @@ interface RowTheme {
     address: string;
     points: string;
     winRate: string;
-    spark: string;
     tileBg: string;
     tileLetter: string;
 }
@@ -45,7 +43,6 @@ function rowTheme(rank: number | null, isMe: boolean): RowTheme {
             address: '#bbc3ff',
             points: '#00dbe9',
             winRate: '#7df4ff',
-            spark: '#00dbe9',
             tileBg: '#bbc3ff',
             tileLetter: '#001c95',
         };
@@ -57,7 +54,6 @@ function rowTheme(rank: number | null, isMe: boolean): RowTheme {
             address: '#00dbe9',
             points: '#00dbe9',
             winRate: '#7df4ff',
-            spark: '#00dbe9',
             tileBg: '#2547ff',
             tileLetter: '#d9dcff',
         };
@@ -69,7 +65,6 @@ function rowTheme(rank: number | null, isMe: boolean): RowTheme {
             address: '#e4b5ff',
             points: '#e4b5ff',
             winRate: '#f4d9ff',
-            spark: '#e4b5ff',
             tileBg: '#25293b',
             tileLetter: '#dee1fa',
         };
@@ -81,7 +76,6 @@ function rowTheme(rank: number | null, isMe: boolean): RowTheme {
             address: '#bbc3ff',
             points: '#bbc3ff',
             winRate: '#dfe0ff',
-            spark: '#bbc3ff',
             tileBg: '#25293b',
             tileLetter: '#dee1fa',
         };
@@ -92,7 +86,6 @@ function rowTheme(rank: number | null, isMe: boolean): RowTheme {
         address: '#c4c5da',
         points: '#dee1fa',
         winRate: '#c4c5da',
-        spark: '#8e8fa3',
         tileBg: '#25293b',
         tileLetter: '#dee1fa',
     };
@@ -104,30 +97,6 @@ function rankMedal(rank: number | null): string {
     if (rank === 3) return ' 🥉';
     return '';
 }
-
-/** Decorative 80×24 trend line (see helpers/trendline.ts). */
-const TrendSparkline = memo(function TrendSparkline({
-    seed,
-    ascending,
-    color,
-}: {
-    seed: number;
-    ascending: boolean;
-    color: string;
-}) {
-    return (
-        <svg width={80} height={24} viewBox="0 0 80 24" aria-hidden className="shrink-0">
-            <path
-                d={trendlinePath(seed, ascending)}
-                fill="none"
-                stroke={color}
-                strokeWidth={1.6}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            />
-        </svg>
-    );
-});
 
 /** Letter-tile fallback: profile initial, else the address's first hex digit. */
 function avatarFallback(entry: LeaderboardEntry): string {
@@ -258,11 +227,6 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry }: LeaderboardRowPro
                 </span>
             </div>
 
-            {/* Trend */}
-            <div className="hidden w-[156px] shrink-0 justify-center py-4 sm:flex">
-                <TrendSparkline seed={entry.entryId} ascending={entry.pnlPercent >= 0} color={theme.spark} />
-            </div>
-
             {/* Action */}
             <div className="flex w-[144px] shrink-0 justify-end px-3 py-4 sm:w-[160px] sm:px-4">
                 <button
@@ -349,9 +313,6 @@ export const Leaderboard = memo(function Leaderboard() {
                             </span>
                             <span className="font-space-grotesk hidden w-[241px] shrink-0 py-2 pl-8 text-right text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:block">
                                 {t('colPnl')}
-                            </span>
-                            <span className="font-space-grotesk hidden w-[156px] shrink-0 py-2 text-center text-[11px] font-bold tracking-[1.32px] text-[#c4c5da] uppercase sm:block">
-                                {t('colTrend')}
                             </span>
                             <span className="w-[144px] shrink-0 px-3 sm:w-[160px] sm:px-4" />
                         </div>
