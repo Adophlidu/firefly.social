@@ -20,4 +20,4 @@ export enum CryptoPriceVariant {
 
 export const POLYMARKET_FIREFLY_SLUG = 'firefly-featured';
 
-export const POLYMARKET_RTDS_WS_URL = 'wss://ws-live-data.polymarket.com';
+export const POLYMARKET_POLYBOLT_WS_URL = 'wss://ws-live-v2.polymarket.com/ws';

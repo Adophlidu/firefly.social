@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { PredictionCrypto } from '#/constants/bets.js';
 import { resolveChainLinkCrypto } from '#/providers/firefly/prediction/resolveCrypto.js';
-import { RtdsWebSocketProvider } from '#/providers/prediction/polymarket/RtdsWebSocketProvider.js';
+import { PolyboltWebSocketProvider } from '#/providers/prediction/polymarket/PolyboltWebSocketProvider.js';
 
 const MAX_POINTS = 1000;
 
@@ -14,14 +14,14 @@ interface Options {
 export function useCryptoLivePrices(crypto: PredictionCrypto, { onPriceUpdate }: Options = {}) {
     const [points, setPoints] = useState<LivelinePoint[]>([]);
     const [latestPrice, setLatestPrice] = useState<number | null>(null);
-    const providerRef = useRef<RtdsWebSocketProvider | null>(null);
+    const providerRef = useRef<PolyboltWebSocketProvider | null>(null);
     const onPriceUpdateRef = useRef(onPriceUpdate);
     onPriceUpdateRef.current = onPriceUpdate;
 
     useEffect(() => {
         const ticker = resolveChainLinkCrypto(crypto);
-        const provider = new RtdsWebSocketProvider();
-        const symbol = `${ticker.toLowerCase()}/usd`;
+        const provider = new PolyboltWebSocketProvider();
+        const symbol = `${ticker.toLowerCase()}usd`;
 
         providerRef.current = provider;
 

@@ -39,6 +39,14 @@ const InternalEnvSchema = z.object({
 
     /** Test-backend access key; server-side requests send it and the proxy checks visitors against it. */
     FIREFLY_DEV_KEY: z.string().optional(),
+
+    /**
+     * Mnemonic of unfunded wallets whose Polymarket CLOB credentials are handed to browsers so they
+     * can authenticate PolyBolt price channels. Never fund these wallets: the credentials are public.
+     */
+    POLYBOLT_MNEMONIC: z.string().optional(),
+    /** How many wallets (address indexes 0..n-1) of POLYBOLT_MNEMONIC to spread viewers across. */
+    POLYBOLT_WALLET_COUNT: z.coerce.number().int().min(1).max(20).optional(),
 });
 
 function parseEnv<T extends z.ZodTypeAny>(schema: T, value: unknown): z.infer<T> {

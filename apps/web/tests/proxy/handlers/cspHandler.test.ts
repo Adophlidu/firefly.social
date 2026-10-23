@@ -71,6 +71,15 @@ describe('CSP handler', () => {
         expect(policy).toContain('wss://api.hyperliquid-testnet.xyz');
     });
 
+    test('allows the Polymarket PolyBolt live price socket', () => {
+        const response = handleCSP(new NextRequest('https://firefly.social/prediction'), () => NextResponse.next());
+        const policy =
+            response?.headers.get('Content-Security-Policy') ??
+            response?.headers.get('Content-Security-Policy-Report-Only');
+
+        expect(policy).toContain('wss://ws-live-v2.polymarket.com');
+    });
+
     test('reports violations to the beacon route through report-uri and report-to', () => {
         const response = handleCSP(new NextRequest('https://firefly.social/'), () => NextResponse.next());
         const policy =
