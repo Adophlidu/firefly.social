@@ -26,7 +26,7 @@
             "joined": "已参赛"
         },
         "dashboard": {
-            "title": "个人战绩看板",
+            "title": "个人战绩",
             "myPositions": "我的持仓",
             "profileLabel": "我的资料",
             "statusActive": "参赛中",
@@ -116,7 +116,7 @@
             }
         },
         "markets": {
-            "title": "进行中的市场",
+            "title": "最近比赛",
             "viewAll": "查看全部",
             "volumeShort": "交易量",
             "betNow": "立即下单",

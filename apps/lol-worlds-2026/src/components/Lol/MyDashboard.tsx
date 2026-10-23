@@ -15,6 +15,7 @@ import { useAccountProfile } from '#/hooks/useAccountProfile.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLoginState } from '#/hooks/useLogin.js';
+import { useNativeApp } from '#/hooks/useNativeApp.js';
 import { captureClimbClick, captureRedirectClick } from '#/providers/telemetry/captureLolEvent.js';
 
 function KpiCard({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -49,6 +50,7 @@ export const MyDashboard = memo(function MyDashboard() {
     const { profile, isLoading } = useContestProfile();
     const accountProfile = useAccountProfile();
     const { polymarketAddress } = useGlobalData();
+    const isNativeApp = useNativeApp();
 
     const isLoggedIn = !!loginState.data;
 
@@ -265,13 +267,16 @@ export const MyDashboard = memo(function MyDashboard() {
                                           })
                                         : t('rankTop')}
                                 </span>
-                                <button
-                                    type="button"
-                                    onClick={handleClimb}
-                                    className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#bbc3ff] transition-colors hover:text-[#00dbe9]"
-                                >
-                                    {t('climb')} &gt;
-                                </button>
+                                {/* Climb CTA is web-only — hidden inside the native app webview */}
+                                {isNativeApp ? null : (
+                                    <button
+                                        type="button"
+                                        onClick={handleClimb}
+                                        className="font-space-grotesk text-[10px] font-bold tracking-[1.4px] text-[#bbc3ff] transition-colors hover:text-[#00dbe9]"
+                                    >
+                                        {t('climb')} &gt;
+                                    </button>
+                                )}
                             </>
                         )}
                     </div>
