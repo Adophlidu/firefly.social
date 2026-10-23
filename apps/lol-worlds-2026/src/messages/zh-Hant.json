@@ -159,6 +159,7 @@
             "later": "稍後報名",
             "confirm": "確認初始本金並完成報名",
             "confirming": "報名中…",
+            "insufficientBalance": "餘額不足",
             "successToast": "報名成功！100 積分已鎖定，開始預測吧。",
             "errorToast": "報名失敗，請重試。"
         }

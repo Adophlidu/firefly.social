@@ -55,6 +55,7 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
     const balanceReady = !balanceQuery.isLoading && cash !== null;
     // Backend rule: available pUSD balance must reach the minimum deposit.
     const eligible = balanceReady && cash >= minDeposit;
+    const insufficient = balanceReady && !eligible;
 
     const maxDeposit = useMemo(() => {
         // Wallet cash ceiling, stepped down onto the backend's grid (anchored at min); clamped to its bounds.
@@ -137,9 +138,11 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                                     <span className="font-space-grotesk truncate text-[10px] leading-[12px] font-bold tracking-[1.4px] text-[#c4c5da] uppercase">
                                         {t('walletLabel')}
                                     </span>
-                                    <span className="shrink-0 rounded-[2px] bg-[#006d74] px-1 py-[2px] text-[10px] leading-[12px] font-medium tracking-[1.4px] text-[#5df2ff] uppercase">
-                                        {t('depositBadge')}
-                                    </span>
+                                    {insufficient ? null : (
+                                        <span className="shrink-0 rounded-[2px] bg-[#006d74] px-1 py-[2px] text-[10px] leading-[12px] font-medium tracking-[1.4px] text-[#5df2ff] uppercase">
+                                            {t('depositBadge')}
+                                        </span>
+                                    )}
                                 </div>
                                 <span className="font-space-grotesk truncate text-[16px] leading-[22px] font-semibold tracking-[0.32px] text-[#dee1fa]">
                                     {polymarketAddress ? shortenAddress(polymarketAddress) : '—'}
@@ -315,7 +318,11 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                                 />
                             </svg>
                             <span className="font-anton text-[14px] leading-[18px] tracking-[0.55px] text-[#d9dcff] uppercase sm:text-[22px] sm:leading-[26px] sm:tracking-[1.1px]">
-                                {joinMutation.isPending ? t('confirming') : t('confirm')}
+                                {joinMutation.isPending
+                                    ? t('confirming')
+                                    : insufficient
+                                      ? t('insufficientBalance')
+                                      : t('confirm')}
                             </span>
                         </button>
                     </div>

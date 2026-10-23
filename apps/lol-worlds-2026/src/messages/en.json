@@ -159,6 +159,7 @@
             "later": "Sign Up Later",
             "confirm": "CONFIRM & JOIN",
             "confirming": "Joining…",
+            "insufficientBalance": "Insufficient Balance",
             "successToast": "You're in! 100 points locked — start predicting.",
             "errorToast": "Could not join. Please try again."
         }

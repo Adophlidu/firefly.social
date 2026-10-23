@@ -9,7 +9,7 @@ import { LolAvatar } from '#/components/Lol/Avatar.js';
 import { SectionHeader } from '#/components/Lol/SectionHeader.js';
 import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
 import { openLolCategory } from '#/helpers/openLolCategory.js';
-import { openPolymarketProfileDetail } from '#/helpers/openPolymarketEvent.js';
+import { openMyPositions } from '#/helpers/openMyPositions.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
 import { useAccountProfile } from '#/hooks/useAccountProfile.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
@@ -59,7 +59,7 @@ export const MyDashboard = memo(function MyDashboard() {
             // Same address the wallet label shows; throws when neither is set yet.
             const address = profile?.depositAddress || polymarketAddress;
             if (!address) throw new Error('PROFILE_ADDRESS_REQUIRED');
-            await openPolymarketProfileDetail(address);
+            await openMyPositions(address);
         } catch {
             toast.error(t('bridgeError'));
         }

@@ -159,6 +159,7 @@
             "later": "稍后报名",
             "confirm": "确认初始本金并完成报名",
             "confirming": "报名中…",
+            "insufficientBalance": "余额不足",
             "successToast": "报名成功！100 积分已锁定，开始预测吧。",
             "errorToast": "报名失败，请重试。"
         }
