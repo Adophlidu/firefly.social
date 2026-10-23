@@ -23,8 +23,7 @@ import MetisDarkIcon from '@dimensiondev/assets/chains/metis.dark.svg';
 import MetisLightIcon from '@dimensiondev/assets/chains/metis.light.svg';
 import OptimismDarkIcon from '@dimensiondev/assets/chains/optimism.dark.svg';
 import OptimismLightIcon from '@dimensiondev/assets/chains/optimism.light.svg';
-import PolygonDarkIcon from '@dimensiondev/assets/chains/polygon.dark.svg';
-import PolygonLightIcon from '@dimensiondev/assets/chains/polygon.light.svg';
+import PolygonIcon from '@dimensiondev/assets/chains/polygon.svg';
 import ScrollDarkIcon from '@dimensiondev/assets/chains/scroll.dark.svg';
 import ScrollLightIcon from '@dimensiondev/assets/chains/scroll.light.svg';
 import SolanaDarkIcon from '@dimensiondev/assets/chains/solana.dark.svg';
@@ -55,7 +54,7 @@ const SQUARE_CHAIN_ICONS: Readonly<Record<number, SquareChainIconPair>> = {
     1: { light: EthereumIcon, dark: EthereumIcon }, // mainnet
     56: { light: BinanceLightIcon, dark: BinanceDarkIcon }, // bsc
     8453: { light: BaseLightIcon, dark: BaseDarkIcon }, // base
-    137: { light: PolygonLightIcon, dark: PolygonDarkIcon }, // polygon
+    137: { light: PolygonIcon, dark: PolygonIcon }, // polygon
     42161: { light: ArbitrumLightIcon, dark: ArbitrumDarkIcon }, // arbitrum
     534352: { light: ScrollLightIcon, dark: ScrollDarkIcon }, // scroll
     43114: { light: AvalancheLightIcon, dark: AvalancheDarkIcon }, // avalanche
