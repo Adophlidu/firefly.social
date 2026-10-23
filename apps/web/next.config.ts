@@ -101,9 +101,9 @@ const config: NextConfig = {
         // under Turbopack; only consulted for a `--webpack` build).
         scrollRestoration: true,
         serverSourceMaps: false,
-        // @lingui/swc-plugin 6.x is the first line built for the swc_core Next 16.4 bundles;
-        // the catalogs are still extracted by @lingui/cli 5, so keep the v5 message ids.
-        swcPlugins: [['@lingui/swc-plugin', { useLinguiV5IdGeneration: true }]],
+        // @lingui/swc-plugin 6.7.x is the line built for the swc_core Next 16.4 bundles (6.6 and
+        // below target 16.3). Catalogs are compiled by @lingui/cli 6, so the default v6 ids match.
+        swcPlugins: [['@lingui/swc-plugin', {}]],
         serverActions: {
             bodySizeLimit: '80mb',
         },

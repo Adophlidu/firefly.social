@@ -50,8 +50,7 @@ const config: NextConfig = {
         // app has its own compiled catalog (lingui.config.js, extracted from
         // packages/ui/src only — see #9745) so no fallback-text override is
         // needed, matching apps/web's default (stripped) behavior.
-        // v5 message ids: the catalogs are extracted by @lingui/cli 5. See apps/web/next.config.ts.
-        swcPlugins: [['@lingui/swc-plugin', { useLinguiV5IdGeneration: true }]],
+        swcPlugins: [['@lingui/swc-plugin', {}]],
     },
     turbopack: {
         rules: {

@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/web
 
 Total packages: 2237
-Packages with multiple versions: 255
+Packages with multiple versions: 256
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -123,6 +123,7 @@ Packages with Multiple Versions
  abitype@1.0.6,1.2.3,1.2.4,1.3.0
  agent-base@6.0.2,7.1.4
  ajv@6.15.0,8.20.0
+ ansi-regex@5.0.1,6.4.0
  ansi-styles@4.3.0,5.2.0
  ansis@4.3.1,4.4.0
  aria-query@5.3.0,5.3.2
@@ -139,10 +140,10 @@ Packages with Multiple Versions
  camelcase@5.3.1,6.3.0
  caniuse-lite@1.0.30001799,1.0.30001810
  chalk@4.1.2,5.6.2
- chokidar@3.5.1,3.6.0,4.0.3,5.0.0
+ chokidar@3.6.0,4.0.3,5.0.0
  cliui@6.0.0,8.0.1
  clsx@1.2.1,2.1.1
- commander@10.0.1,11.1.0,12.1.0,14.0.2,14.0.3,2.20.3,4.1.1
+ commander@11.1.0,12.1.0,13.1.0,14.0.2,14.0.3,2.20.3,4.1.1
  cookie@0.7.2,1.1.1
  cookie-es@1.2.3,3.1.1
 *core-js@2.6.12,3.49.0
@@ -152,7 +153,6 @@ Packages with Multiple Versions
  css-tree@1.1.3,2.2.1,3.2.1
  css-what@7.0.0,8.0.0
  csstype@3.1.3,3.2.3
-*date-fns@2.30.0,3.6.0
 *dayjs@1.11.13,1.11.23
  db0@0.3.4,0.4.1
  debug@3.2.7,4.4.3
@@ -175,7 +175,6 @@ Packages with Multiple Versions
  find-up@4.1.0,5.0.0
  fsevents@2.3.2,2.3.3
  get-tsconfig@4.14.0,4.14.3
- glob@13.0.6,8.1.0
  glob-parent@5.1.2,6.0.2
  globals@14.0.0,16.4.0,16.5.0
  h3@1.15.11,2.0.1-rc.20,2.0.1-rc.22,2.0.1-rc.32
@@ -230,7 +229,7 @@ Packages with Multiple Versions
  punycode@1.4.1,2.3.1
  react-is@16.13.1,17.0.2,18.3.1
  readable-stream@2.3.8,3.6.2
- readdirp@3.5.0,3.6.0,4.1.2,5.0.0
+ readdirp@3.6.0,4.1.2,5.0.0
  real-require@0.2.0,1.0.0
  resolve@1.22.12,2.0.0-next.7
  rolldown@1.0.0-rc.17,1.2.9
@@ -241,6 +240,8 @@ Packages with Multiple Versions
  source-map-js@1.2.1,1.2.2
  srvx@0.10.1,0.11.16,0.11.22,1.0.5
  string_decoder@1.1.1,1.3.0
+ string-width@4.2.3,8.3.0
+ strip-ansi@6.0.1,7.2.0
  strip-json-comments@3.1.1,5.0.3
  superstruct@0.15.5,2.0.2
  supports-color@10.2.2,7.2.0,8.1.1
@@ -444,6 +445,7 @@ Packages with Single Version
  @cloudflare/workers-types@4.20260613.1
  @coinbase/cdp-sdk@1.51.0
  @coinbase/wallet-sdk@4.3.6
+ @colors/colors@1.5.0
 *@coral-xyz/anchor@0.32.1
  @coral-xyz/anchor-errors@0.31.1
  @coral-xyz/borsh@0.31.1
@@ -601,21 +603,32 @@ Packages with Single Version
  @lexical/text@0.18.0
 *@lexical/utils@0.18.0
  @lexical/yjs@0.18.0
- @lingui/babel-plugin-extract-messages@5.9.5
- @lingui/babel-plugin-lingui-macro@5.9.5
-*@lingui/cli@5.9.5
-*@lingui/conf@5.9.5
-*@lingui/core@5.9.5
- @lingui/format-po@5.9.5
-*@lingui/format-po-gettext@5.9.5
- @lingui/message-utils@5.9.5
-*@lingui/react@5.9.5
+ @lingui/babel-plugin-extract-messages@6.9.1
+ @lingui/babel-plugin-lingui-macro@6.9.1
+*@lingui/cli@6.9.1
+*@lingui/conf@6.9.1
+*@lingui/core@6.9.1
+ @lingui/format-po@6.9.1
+*@lingui/format-po-gettext@6.9.1
+ @lingui/message-utils@6.9.1
+ @lingui/native-tools@0.1.6
+ @lingui/native-tools-android-arm64@0.1.6
+ @lingui/native-tools-darwin-arm64@0.1.6
+ @lingui/native-tools-darwin-x64@0.1.6
+ @lingui/native-tools-linux-arm64-gnu@0.1.6
+ @lingui/native-tools-linux-arm64-musl@0.1.6
+ @lingui/native-tools-linux-x64-gnu@0.1.6
+ @lingui/native-tools-linux-x64-musl@0.1.6
+ @lingui/native-tools-win32-arm64-msvc@0.1.6
+ @lingui/native-tools-win32-x64-msvc@0.1.6
+*@lingui/react@6.9.1
 *@lingui/swc-plugin@6.7.1
- @lingui/vite-plugin@5.9.5
+ @lingui/vite-plugin@6.9.1
  @lit-labs/ssr-dom-shim@1.6.0
  @lit/react@1.0.8
  @lit/reactive-element@2.1.2
 *@masknet/eslint-plugin@0.5.5
+ @messageformat/date-skeleton@1.1.0
  @messageformat/parser@5.1.1
  @modelcontextprotocol/server@2.0.0-alpha.2
  @module-federation/error-codes@0.22.0
@@ -1313,7 +1326,6 @@ Packages with Single Version
  ajv-formats@2.1.1
  ajv-keywords@5.1.0
  ansi-colors@4.1.3
- ansi-regex@5.0.1
  any-promise@1.3.0
  anymatch@3.1.3
  archy@1.0.0
@@ -1357,7 +1369,6 @@ Packages with Single Version
  binary-extensions@2.3.0
  bindings@1.5.0
  birpc@4.0.0
- bl@4.1.0
  blake3-wasm@2.1.5
  blakejs@1.2.1
  borsh@0.7.0
@@ -1396,19 +1407,16 @@ Packages with Single Version
  chrome-trace-event@1.0.4
  ci-info@4.4.0
  cipher-base@1.0.7
- cldr-core@45.0.0
  clean-regexp@1.0.0
- cli-cursor@3.1.0
- cli-spinners@2.9.2
- cli-table@0.3.11
+ cli-cursor@5.0.0
+ cli-spinners@3.4.0
+ cli-table3@0.6.5
  client-only@0.0.1
- clone@1.0.4
  cn@0.4.0
  code-block-writer@13.0.3
  collapse-white-space@2.1.0
  color-convert@2.0.1
  color-name@1.1.4
- colors@1.0.3
  combined-stream@1.0.8
  comma-separated-tokens@2.0.3
  commondir@1.0.1
@@ -1459,13 +1467,13 @@ Packages with Single Version
  data-view-buffer@1.0.2
  data-view-byte-length@1.0.2
  data-view-byte-offset@1.0.1
+*date-fns@2.30.0
  decamelize@1.2.0
  decimal.js@10.6.0
  decimal.js-light@2.5.1
  decode-named-character-reference@1.3.0
  deep-is@0.1.4
  deepmerge@4.3.1
- defaults@1.0.4
  define-data-property@1.1.4
  define-lazy-prop@2.0.0
  define-properties@1.2.1
@@ -1532,7 +1540,6 @@ Packages with Single Version
 *eslint-plugin-tailwindcss@3.18.2
 *eslint-plugin-unicorn@62.0.0
 *eslint-plugin-unused-imports@4.4.1
- esm@3.2.25
  espree@10.4.0
  esquery@1.7.0
  esrecurse@4.3.0
@@ -1592,10 +1599,12 @@ Packages with Single Version
  generator-function@2.0.1
  gensync@1.0.0-beta.2
  get-caller-file@2.0.5
+ get-east-asian-width@1.7.0
  get-intrinsic@1.3.0
  get-nonce@1.0.1
  get-proto@1.0.1
  get-symbol-description@1.1.0
+ glob@8.1.0
  glob-to-regexp@0.4.1
  globalthis@1.0.4
  globrex@0.1.2
@@ -1679,14 +1688,13 @@ Packages with Single Version
  is-generator-function@1.1.2
  is-glob@4.0.3
  is-hexadecimal@2.0.1
- is-interactive@1.0.0
+ is-interactive@2.0.0
  is-map@2.0.3
  is-module@1.0.0
  is-nan@1.3.2
  is-negative-zero@2.0.3
  is-number@7.0.0
  is-number-object@1.1.1
- is-observable@2.1.0
  is-plain-obj@4.1.0
  is-potential-custom-element-name@1.0.1
  is-reference@1.2.1
@@ -1697,7 +1705,7 @@ Packages with Single Version
  is-string@1.1.1
  is-symbol@1.1.1
  is-typed-array@1.1.15
- is-unicode-supported@0.1.0
+ is-unicode-supported@2.1.0
  is-weakmap@2.0.2
  is-weakref@1.1.1
  is-weakset@2.0.4
@@ -1767,10 +1775,9 @@ Packages with Single Version
 *lodash-es@4.18.1
  lodash.camelcase@4.3.0
  lodash.debounce@4.0.8
- lodash.get@4.4.2
  lodash.merge@4.6.2
  lodash.truncate@4.4.2
- log-symbols@4.1.0
+ log-symbols@7.0.1
  long@5.3.2
  longest-streak@3.1.0
  look-it-up@2.1.0
@@ -1833,13 +1840,12 @@ Packages with Single Version
  micromatch@4.0.8
  miller-rabin@4.0.1
  mime-types@2.1.35
- mimic-fn@2.1.0
+ mimic-function@5.0.1
  mini-svg-data-uri@1.4.4
  miniflare@4.20260611.0
  minimalistic-assert@1.0.1
  minimalistic-crypto-utils@1.0.1
  minimist@1.2.8
- minipass@7.1.3
 *mipd@0.0.7
  moo@0.5.3
  motion@12.40.0
@@ -1864,7 +1870,6 @@ Packages with Single Version
  node-exports-info@1.6.0
  node-fetch@2.7.0
  node-fetch-native@1.6.7
- node-gettext@3.0.1
  node-gyp-build@4.8.4
  node-mock-http@1.0.4
  node-releases@2.0.54
@@ -1883,20 +1888,19 @@ Packages with Single Version
  object.fromentries@2.0.8
  object.groupby@1.0.3
  object.values@1.2.1
- observable-fns@0.6.1
  obug@2.1.4
  ocache@0.3.0
  ohash@2.0.11
  oidc-token-hash@5.2.0
  on-exit-leak-free@2.1.2
  once@1.4.0
- onetime@5.1.2
+ onetime@7.0.0
  oniguruma-parser@0.12.2
  oniguruma-to-es@4.3.6
  open@8.4.2
  openid-client@5.7.1
  optionator@0.9.4
- ora@5.4.1
+ ora@9.4.1
  os-browserify@0.3.0
  outdent@0.8.0
  own-keys@1.0.1
@@ -1915,7 +1919,6 @@ Packages with Single Version
  path-exists@4.0.0
  path-key@3.1.1
  path-parse@1.0.7
- path-scurry@2.0.2
  path-to-regexp@6.3.0
  path-type@4.0.0
  pathe@2.0.3
@@ -1933,12 +1936,11 @@ Packages with Single Version
  playwright@1.60.0
  playwright-core@1.60.0
  pluralize@8.0.0
- plurals-cldr@2.0.1
  plyr@3.8.4
 *plyr-react@5.3.0
  pngjs@5.0.0
  po-parser@2.2.0
- pofile@1.1.4
+ pofile-ts@4.0.3
  possible-typed-array-names@1.1.0
  postcss-discard-duplicates@7.0.2
  postcss-discard-empty@7.0.1
@@ -1961,7 +1963,7 @@ Packages with Single Version
  protobufjs@7.6.6
  proxy-from-env@2.1.0
  proxy-memoize@3.0.0
- pseudolocale@2.2.0
+ pseudolocale@3.1.0
  public-encrypt@4.0.3
  qrcode@1.5.3
  qrcode-generator@2.0.4
@@ -2021,7 +2023,7 @@ Packages with Single Version
  resize-observer-polyfill@1.5.1
  resolve-from@4.0.0
  resolve-pkg-maps@1.0.0
- restore-cursor@3.1.0
+ restore-cursor@5.1.0
  reusify@1.1.0
  ripemd160@2.0.3
  rolldown-plugin-dts@0.23.2
@@ -2062,7 +2064,7 @@ Packages with Single Version
  side-channel-map@1.0.1
  side-channel-weakmap@1.0.2
  siginfo@2.0.0
- signal-exit@3.0.7
+ signal-exit@4.1.0
  sisteransi@1.0.5
  slice-ansi@4.0.0
  smol-toml@1.8.0
@@ -2079,12 +2081,12 @@ Packages with Single Version
  stacktrace-gps@3.1.2
  stacktrace-js@2.0.2
  std-env@4.2.0
+ stdin-discarder@0.3.2
  stop-iteration-iterator@1.1.0
  stream-browserify@3.0.0
  stream-chain@2.2.5
  stream-http@3.2.0
  stream-json@1.9.1
- string-width@4.2.3
  string.prototype.codepointat@0.2.1
  string.prototype.includes@2.0.1
  string.prototype.matchall@4.0.12
@@ -2093,7 +2095,6 @@ Packages with Single Version
  string.prototype.trimend@1.0.10
  string.prototype.trimstart@1.0.8
  stringify-entities@4.0.4
- strip-ansi@6.0.1
  strip-bom@3.0.0
  strip-indent@4.1.1
  strnum@1.1.2
@@ -2121,15 +2122,14 @@ Packages with Single Version
  thenify-all@1.6.0
  third-party-capital@1.0.20
  thread-stream@4.2.0
- threads@1.7.0
  throttle-debounce@3.0.1
  timers-browserify@2.0.12
  tiny-inflate@1.0.3
  tiny-invariant@1.3.3
- tiny-worker@2.3.0
  tinybench@2.9.0
  tinyexec@1.2.4
  tinyglobby@0.2.17
+ tinypool@2.2.0
  tinyrainbow@3.1.1
  tippy.js@6.3.7
 *tlds@1.261.0
@@ -2221,7 +2221,6 @@ Packages with Single Version
 *wagmi@3.7.7
  walk-up-path@4.0.0
  watchpack@2.5.2
- wcwidth@1.0.1
  web-vitals@4.2.4
  webauthx@0.1.2
  webpack@5.107.2
@@ -2247,6 +2246,7 @@ Packages with Single Version
  xmlchars@2.2.0
  xtend@4.0.2
  yjs@13.6.31
+ yoctocolors@2.2.0
  yoga-layout@3.2.1
  youch@4.1.0-beta.10
  youch-core@0.3.3

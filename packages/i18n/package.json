@@ -22,10 +22,10 @@
         "@dimensiondev/utils": "workspace:^"
     },
     "devDependencies": {
-        "@lingui/core": "^5.9.5",
+        "@lingui/core": "^6.9.1",
         "vitest": "^4.1.11"
     },
     "peerDependencies": {
-        "@lingui/core": "^5.0.0"
+        "@lingui/core": "^6.0.0"
     }
 }

@@ -25,10 +25,6 @@ export default {
             ],
         },
     ],
-    formatOptions: {
-        origins: true,
-        lineNumbers: false,
-    },
     orderBy: 'messageId',
     format: formatter({ origins: false }),
 };
