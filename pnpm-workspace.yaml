@@ -57,7 +57,7 @@ overrides:
     react-dom: 19.2.8
     serialize-javascript: '>=7.0.3'
     sha.js: 2.4.12
-    sharp: '>=0.35.4 <0.36.0'
+    sharp: '>=0.35.5 <0.36.0'
     # @svgr/plugin-svgo and svgo-loader both declare "svgo": "^3.x", but this
     # floor has no cap so pnpm's time-based resolution already drifted them to
     # svgo@4.0.1 (vulnerable to GHSA removeScripts bypasses). Target the fixed

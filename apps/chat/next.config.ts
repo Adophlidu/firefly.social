@@ -63,7 +63,8 @@ const config: NextConfig = {
         // same reason; its own type-checking API path (typescript/lib/typescript.js)
         // resolves through the alias fine either way.
         useTypeScriptCli: false,
-        swcPlugins: [['@lingui/swc-plugin', {}]],
+        // v5 message ids: the catalogs are extracted by @lingui/cli 5. See apps/web/next.config.ts.
+        swcPlugins: [['@lingui/swc-plugin', { useLinguiV5IdGeneration: true }]],
     },
     // @dimensiondev/ui (LoadingIcon, NoResultsFallback, …) imports SVGs from
     // @dimensiondev/assets. Same Turbopack SVGR rule as apps/web / apps/ui.

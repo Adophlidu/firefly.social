@@ -24,7 +24,8 @@ const config: NextConfig = {
         // repo-wide `typescript -> @typescript/typescript6` alias (pnpm-workspace.yaml)
         // only ships that binary as `bin/tsc6`, so this crashes dev/build otherwise.
         useTypeScriptCli: false,
-        swcPlugins: [['@lingui/swc-plugin', {}]],
+        // v5 message ids: the catalogs are extracted by @lingui/cli 5. See apps/web/next.config.ts.
+        swcPlugins: [['@lingui/swc-plugin', { useLinguiV5IdGeneration: true }]],
     },
 };
 
