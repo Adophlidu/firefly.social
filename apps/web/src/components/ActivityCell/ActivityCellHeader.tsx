@@ -1,5 +1,4 @@
 import { Source } from '@dimensiondev/enums';
-import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Time } from '@dimensiondev/ui/Time';
 import { cn } from '@dimensiondev/utils/cn';
@@ -8,9 +7,10 @@ import type { HTMLProps, ReactNode } from 'react';
 import type { Address } from 'viem';
 
 import { ConditionalLink } from '#/components/ConditionalLink.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
 
 export interface ActivityCellHeaderProps extends HTMLProps<HTMLDivElement> {
     address?: Address | null;
@@ -40,7 +40,6 @@ export function ActivityCellHeader({
         externalAuthorUrl ?? (address ? getProfileUrl({ source: Source.Wallet, profileId: address }) : null);
     const addressText = address ? formatAddressEthereum(address, 4) : '';
     const mainContent = displayName || addressText;
-    const { data: defiUnitedTier } = useDefiUnitedBadge(address);
 
     return (
         <div className={cn('flex items-start gap-3', className)} {...rest}>
@@ -65,14 +64,11 @@ export function ActivityCellHeader({
                     </ConditionalLink>
                 ) : null}
 
-                {defiUnitedTier ? (
-                    <DefiUnitedBadge
-                        tier={defiUnitedTier.tier}
-                        symbol={defiUnitedTier.symbol}
-                        amount={defiUnitedTier.amount}
-                        className="shrink-0"
-                    />
-                ) : null}
+                <ProfileBadges
+                    surface={ProfileBadgeSurface.Activity}
+                    target={{ type: 'wallet', address: address ?? '' }}
+                    className="shrink-0"
+                />
 
                 {time ? (
                     <Time dateTime={time} className="mx-1 whitespace-nowrap text-secondary">

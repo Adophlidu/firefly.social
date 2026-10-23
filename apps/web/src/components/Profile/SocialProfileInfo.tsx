@@ -3,7 +3,6 @@
 import { ENABLED_FOLLOWING_LIST_SOURCES } from '@dimensiondev/constants/computed';
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -14,10 +13,11 @@ import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { Mutuals } from '#/components/Profile/Mutuals.js';
 import { ProfileAction } from '#/components/Profile/ProfileAction.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';
 import { useRefreshedProfileInProfilePage } from '#/hooks/useRefreshedProfile.js';
 import { getLargeTwitterAvatar } from '#/providers/twitter/getLargeTwitterAvatar.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -31,7 +31,6 @@ export const PROFILE_ACTION_ID = 'profile-action';
 export function SocialProfileInfo(props: InfoProps) {
     const { profile } = useRefreshedProfileInProfilePage(props.profile);
     const { source, followerCount = 0, followingCount = 0 } = profile;
-    const { data: defiUnitedTier } = useDefiUnitedBadgeByProfile(profile);
 
     const avatarSize = 40;
     const avatarColumnWidth = avatarSize;
@@ -70,14 +69,11 @@ export function SocialProfileInfo(props: InfoProps) {
                                 </h1>
                             </TextOverflowTooltip>
                             <ProfileVerifyBadge className="flex shrink-0 items-center space-x-1" profile={profile} />
-                            {defiUnitedTier ? (
-                                <DefiUnitedBadge
-                                    tier={defiUnitedTier.tier}
-                                    symbol={defiUnitedTier.symbol}
-                                    amount={defiUnitedTier.amount}
-                                    className="shrink-0"
-                                />
-                            ) : null}
+                            <ProfileBadges
+                                surface={ProfileBadgeSurface.ProfilePage}
+                                target={{ type: 'profile', profile }}
+                                className="shrink-0"
+                            />
                         </div>
                         <div id={PROFILE_ACTION_ID} className="ml-auto flex items-center gap-2">
                             <NoSSR>

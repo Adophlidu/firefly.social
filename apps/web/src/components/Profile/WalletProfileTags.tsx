@@ -7,7 +7,6 @@ import SnsIcon from '@dimensiondev/assets/sns.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { NetworkType, RelatedWalletSource } from '@dimensiondev/enums';
 import type { VerifiedSource, WalletProfile } from '@dimensiondev/types/firefly';
-import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -19,7 +18,8 @@ import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
-import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 interface WalletProfileTagsProps {
@@ -59,7 +59,6 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
         queryKey: ['wallet-relation', profile.address.toLowerCase()],
         queryFn: () => fireflyWalletProvider.getWalletRelation(profile.address),
     });
-    const { data: defiUnitedTier } = useDefiUnitedBadge(profile.address);
 
     const allEnsList = useMemo<
         Array<{
@@ -123,13 +122,10 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
         <div
             className={cn('ml-1 mr-auto flex h-6 flex-row items-center', dynamicTagsCount >= 4 ? 'gap-0.5' : 'gap-1.5')}
         >
-            {defiUnitedTier ? (
-                <DefiUnitedBadge
-                    tier={defiUnitedTier.tier}
-                    symbol={defiUnitedTier.symbol}
-                    amount={defiUnitedTier.amount}
-                />
-            ) : null}
+            <ProfileBadges
+                surface={ProfileBadgeSurface.ProfilePage}
+                target={{ type: 'wallet', address: profile.address }}
+            />
             {networkType === NetworkType.Ethereum ? <EvmIcon width={ICON_SIZE} height={ICON_SIZE} /> : null}
             {networkType === NetworkType.Solana ? <SolanaIcon width={ICON_SIZE} height={ICON_SIZE} /> : null}
             {walletRelation?.verifiedSources?.map((x) => {

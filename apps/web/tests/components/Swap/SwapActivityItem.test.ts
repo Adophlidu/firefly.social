@@ -19,7 +19,6 @@ vi.mock('@dimensiondev/hooks/useHover', () => ({ useHover: () => false }));
 vi.mock('@dimensiondev/ui/ClickableArea', () => ({
     ClickableArea: ({ children }: { children?: ReactNode }) => createElement('div', null, children),
 }));
-vi.mock('@dimensiondev/ui/DefiUnitedBadge', () => ({ DefiUnitedBadge: () => null }));
 vi.mock('@dimensiondev/ui/DisableScrollRestore', () => ({ useDisableScrollRestore: () => false }));
 vi.mock('@dimensiondev/ui/EnsName', () => ({
     EnsName: ({ ens }: { ens: string }) => createElement('span', null, ens),
@@ -50,6 +49,7 @@ vi.mock('#/components/Image.js', () => ({
 vi.mock('#/components/Link.js', () => ({
     Link: ({ children, href }: { children?: ReactNode; href: string }) => createElement('a', { href }, children),
 }));
+vi.mock('#/components/ProfileBadges/index.js', () => ({ ProfileBadges: () => null }));
 vi.mock('#/components/Swap/SwapActions.js', () => ({
     SwapActions: (props: { activity: SwapActivity; showTrade?: boolean }) => {
         captureSwapActions(props);
@@ -68,7 +68,6 @@ vi.mock('@dimensiondev/web3/resolvers/resolveTokenPageUrl', () => ({
 }));
 vi.mock('#/helpers/resolveTxPageUrl.js', () => ({ resolveTxPageUrl: () => '/tx' }));
 vi.mock('#/helpers/stopEvent.js', () => ({ stopPropagation: vi.fn() }));
-vi.mock('#/hooks/useDefiUnitedBadge.js', () => ({ useDefiUnitedBadge: () => ({ data: null }) }));
 vi.mock('#/providers/telemetry/captureSwapEvent.js', () => ({ captureSwapEvent: vi.fn() }));
 vi.mock('#/store/useGlobalStore.js', () => ({
     useGlobalState: { use: { setScrollIndex: () => vi.fn() } },

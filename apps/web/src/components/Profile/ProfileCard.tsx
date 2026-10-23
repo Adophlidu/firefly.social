@@ -2,7 +2,6 @@
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
-import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EntityHoverCardSkeleton } from '@dimensiondev/ui/hover-card/EntityHoverCardSkeleton';
 import { ProfileHoverCard } from '@dimensiondev/ui/hover-card/ProfileHoverCard';
 import { useQuery } from '@tanstack/react-query';
@@ -11,6 +10,8 @@ import { memo } from 'react';
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
@@ -19,7 +20,6 @@ import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
-import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
@@ -49,7 +49,6 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
         refetchOnWindowFocus: false,
         refetchOnReconnect: false,
     });
-    const { data: defiUnitedTier } = useDefiUnitedBadgeByProfile(profile);
     const isDarkMode = useIsDarkMode();
 
     if (isLoading) return <EntityHoverCardSkeleton />;
@@ -79,14 +78,11 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
             badges={
                 <>
                     <ProfileVerifyBadge profile={profile} className="flex shrink-0 items-center space-x-1" />
-                    {defiUnitedTier ? (
-                        <DefiUnitedBadge
-                            tier={defiUnitedTier.tier}
-                            symbol={defiUnitedTier.symbol}
-                            amount={defiUnitedTier.amount}
-                            className="shrink-0"
-                        />
-                    ) : null}
+                    <ProfileBadges
+                        surface={ProfileBadgeSurface.HoverCard}
+                        target={{ type: 'profile', profile }}
+                        className="shrink-0"
+                    />
                 </>
             }
             action={

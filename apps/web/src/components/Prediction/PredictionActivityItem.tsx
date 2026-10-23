@@ -1,7 +1,6 @@
 import { Source, WalletProfileCategory } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { memo, useCallback, useRef } from 'react';
@@ -10,13 +9,14 @@ import type { Address } from 'viem';
 import { Link } from '#/components/Link.js';
 import { PredictionActivityAction } from '#/components/Prediction/PredictionActivityAction.js';
 import { PredictionActivityBody } from '#/components/Prediction/PredictionActivityBody.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolveBetActivityTraderInfo } from '#/helpers/resolveTraderInfoForBetActivity.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
-import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
@@ -37,7 +37,6 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
     const profileUrl = walletAddress
         ? getProfileUrl({ source: Source.Wallet, profileId: walletAddress }, WalletProfileCategory.Prediction)
         : '';
-    const { data: defiUnitedTier } = useDefiUnitedBadge(walletAddress);
     const root = useRef(null!);
     const isHover = useHover(root);
 
@@ -89,14 +88,11 @@ export const PredictionActivityItem = memo<PredictionActivityItemProps>(function
                             ) : (
                                 <span className="min-w-0 truncate font-bold text-lightMain">{displayName}</span>
                             )}
-                            {defiUnitedTier ? (
-                                <DefiUnitedBadge
-                                    tier={defiUnitedTier.tier}
-                                    symbol={defiUnitedTier.symbol}
-                                    amount={defiUnitedTier.amount}
-                                    className="shrink-0"
-                                />
-                            ) : null}
+                            <ProfileBadges
+                                surface={ProfileBadgeSurface.Activity}
+                                target={{ type: 'wallet', address: walletAddress }}
+                                className="shrink-0"
+                            />
                             {activity.timestamp ? (
                                 <span className="whitespace-nowrap pl-1">
                                     · <TimestampFormatter time={activity.timestamp * 1000} /> ·

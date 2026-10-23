@@ -5,7 +5,6 @@ import { describe, expect, test, vi } from 'vitest';
 
 vi.mock('@dimensiondev/hooks/useHover', () => ({ useHover: () => false }));
 vi.mock('@dimensiondev/ui/Avatar', () => ({ Avatar: () => null }));
-vi.mock('@dimensiondev/ui/DefiUnitedBadge', () => ({ DefiUnitedBadge: () => null }));
 vi.mock('@dimensiondev/ui/PredictionPlatformIcon', () => ({ PredictionPlatformIcon: () => null }));
 vi.mock('@dimensiondev/ui/ShareButtonWithAnimation', () => ({
     ShareButtonWithAnimationContext: ({ children }: { children: ReactNode }) => children,
@@ -18,9 +17,9 @@ vi.mock('#/components/Prediction/PredictionActivityBody.js', () => ({
     PredictionActivityBody: ({ wrapper }: { wrapper: (children: ReactNode) => ReactNode }) =>
         wrapper(createElement('span', null, 'body')),
 }));
+vi.mock('#/components/ProfileBadges/index.js', () => ({ ProfileBadges: () => null }));
 vi.mock('#/components/TimeStampFormatter.js', () => ({ TimestampFormatter: () => null }));
 vi.mock('#/components/WalletBaseMoreAction.js', () => ({ WalletBaseMoreAction: () => null }));
-vi.mock('#/hooks/useDefiUnitedBadge.js', () => ({ useDefiUnitedBadge: () => ({ data: null }) }));
 vi.mock('#/hooks/useIsMyRelatedProfile.js', () => ({ useIsMyRelatedProfile: () => false }));
 
 import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';

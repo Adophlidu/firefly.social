@@ -2,7 +2,6 @@ import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import TruthSocialIcon from '@dimensiondev/assets/truth-social.svg';
 import { VerifiedIcon } from '@dimensiondev/icons/VerifiedIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { Time } from '@dimensiondev/ui/Time';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
@@ -12,6 +11,8 @@ import { AskChatButton } from '#/components/AskChatButton.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { SignedIn } from '#/components/SignedIn.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
@@ -25,7 +26,6 @@ import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { canAskChatAboutPost, postToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useIsPostDetailPage } from '#/hooks/post/useIsPostDetailPage.js';
-import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface PostHeaderProps {
@@ -59,7 +59,6 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     const profileLink = getProfileUrl(author);
 
     const isDetailPage = useIsPostDetailPage();
-    const { data: defiUnitedTier } = useDefiUnitedBadgeByProfile(author);
     const avatarSize = isQuote ? 24 : 40;
 
     const identity = resolveFireflyIdentity(author);
@@ -125,14 +124,11 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                     ) : (
                         <ProfileVerifyBadge className="flex shrink-0 items-center space-x-1 sm:mr-2" profile={author} />
                     )}
-                    {defiUnitedTier ? (
-                        <DefiUnitedBadge
-                            tier={defiUnitedTier.tier}
-                            symbol={defiUnitedTier.symbol}
-                            amount={defiUnitedTier.amount}
-                            className="shrink-0 sm:mr-2"
-                        />
-                    ) : null}
+                    <ProfileBadges
+                        surface={ProfileBadgeSurface.Post}
+                        target={{ type: 'profile', profile: author }}
+                        className="shrink-0 sm:mr-2"
+                    />
                     {!isQuote && !hideHeaderHandle
                         ? renderHandle(shouldAlwaysBreakHandleLine ? 'hidden' : 'hidden min-[620px]:block')
                         : null}

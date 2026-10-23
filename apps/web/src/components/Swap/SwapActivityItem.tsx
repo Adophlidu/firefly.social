@@ -6,7 +6,6 @@ import { useHover } from '@dimensiondev/hooks/useHover';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
@@ -21,6 +20,8 @@ import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
 import { Link } from '#/components/Link.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { SwapActions } from '#/components/Swap/SwapActions.js';
 import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
@@ -37,7 +38,6 @@ import {
 import { resolveSwapActivityTraderInfo } from '#/helpers/resolveTraderInfoForSwapActivity.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
-import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
 import { captureSwapEvent } from '#/providers/telemetry/captureSwapEvent.js';
 import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 import { EventId } from '#/providers/types/Telemetry.js';
@@ -177,7 +177,6 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
         chainId: tokenChainId,
         tokenAddress,
     });
-    const { data: defiUnitedTier } = useDefiUnitedBadge(activity.owner);
     const root = useRef(null!);
     const isHovered = useHover(root);
 
@@ -220,14 +219,11 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
                             >
                                 {displayName}
                             </Link>
-                            {defiUnitedTier ? (
-                                <DefiUnitedBadge
-                                    tier={defiUnitedTier.tier}
-                                    symbol={defiUnitedTier.symbol}
-                                    amount={defiUnitedTier.amount}
-                                    className="shrink-0"
-                                />
-                            ) : null}
+                            <ProfileBadges
+                                surface={ProfileBadgeSurface.Activity}
+                                target={{ type: 'wallet', address: activity.owner }}
+                                className="shrink-0"
+                            />
                             {activity.timestamp ? (
                                 <span className="whitespace-nowrap pl-1">
                                     · <TimestampFormatter time={Number(activity.timestamp) * 1000} /> ·
