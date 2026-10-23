@@ -30,18 +30,6 @@ export type PolymarketResponse<T extends object> =
           error: string;
       };
 
-export type VolumeTradedResponse = PolymarketResponse<
-    Array<{
-        amount: number;
-        bio: string;
-        name: string;
-        profileImage: string;
-        profileImageOptimized: string;
-        proxyWallet: string;
-        pseudonym: string;
-    }>
->;
-
 export interface PolymarketHolder {
     proxyWallet: string;
     bio: string;
@@ -55,13 +43,6 @@ export interface PolymarketHolder {
     profileImageOptimized: string;
     verified: boolean;
 }
-
-export type TopHoldersResponse = PolymarketResponse<
-    Array<{
-        token: string;
-        holders: PolymarketHolder[];
-    }>
->;
 
 export interface PolymarketMarket {
     id: string;
@@ -281,13 +262,6 @@ export type PolymarketEventResponse = PolymarketResponse<PolymarketEvent>;
 export type PolymarketPriceHistoryResponse = PolymarketResponse<{
     history: PolymarketPriceHistory[];
 }>;
-
-export interface UserStatsResponse {
-    trades: number;
-    largestWin: number;
-    views: number;
-    joinDate: string;
-}
 
 export type PriceHistoryInterval = '1m' | '1w' | '1d' | '6h' | '1h' | 'max' | 'all';
 

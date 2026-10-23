@@ -13,14 +13,16 @@ interface FetchJsonResult<T> {
 }
 
 export interface PolymarketUserValueResponse {
-    user: string;
-    value: number;
+    data: {
+        proxy_wallet: string;
+        value: number;
+    } | null;
 }
 
 class PolymarketDataEndpoint extends Fetch {
-    async getUserValue(user: Address): Promise<FetchJsonResult<PolymarketUserValueResponse[]>> {
-        const url = urlcat('/value', { user });
-        return this.get<PolymarketUserValueResponse[]>(url);
+    async getUserValue(user: Address): Promise<FetchJsonResult<PolymarketUserValueResponse>> {
+        const url = urlcat('/v2/value', { user });
+        return this.get<PolymarketUserValueResponse>(url);
     }
 }
 

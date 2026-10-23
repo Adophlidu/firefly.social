@@ -1,4 +1,3 @@
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
@@ -19,9 +18,6 @@ export const PolymarketVolumeTraded = memo<PolymarketVolumeTradedProps>(function
         queryKey: ['polymarket', 'volume-traded', address.toLowerCase()],
         staleTime: STALE_TIMES.MINUTE_5,
         queryFn: () => getVolumeTraded(proxyAddress || address),
-        select(data) {
-            return data.find((x) => isSameEthereumAddress(x.proxyWallet, address))?.amount;
-        },
     });
 
     if (isLoading) return <span className="inline-block h-3 w-16 animate-pulse rounded-sm bg-third" />;
