@@ -12,8 +12,8 @@ const PREDICTIONS_WALLET_PATH = '/bet';
 
 /**
  * Opens the signed-in user's positions:
- *  - native Firefly app → wallet address page with the prediction tab
- *    (`/bets/<address>` is the deep link both native apps intercept)
+ *  - native Firefly app → Polymarket portfolio screen
+ *    (`/polymarket/bets` is the deep link both native apps intercept)
  *  - firefly.social iframe embed → opens the Firefly Wallet on the
  *    predictions page
  *  - standalone browser → web prediction profile in a new tab
@@ -24,7 +24,7 @@ export async function openMyPositions(address: string): Promise<void> {
 
     if (nativeBridgeProvider.supported) {
         await requestNativeBridge(SupportedMethod.OPEN_URL, {
-            url: `${FIREFLY_ORIGIN}/bets/${encodeURIComponent(trimmed)}`,
+            url: `${FIREFLY_ORIGIN}/polymarket/bets`,
         });
         return;
     }
