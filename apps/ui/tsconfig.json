@@ -1,5 +1,5 @@
 {
-    "extends": "@masknet/config",
+    "extends": "@dimensiondev/config/tsconfig.json",
     "compilerOptions": {
         "types": [],
         "noEmit": true,

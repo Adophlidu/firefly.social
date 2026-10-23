@@ -40,6 +40,9 @@ Layer 1.5 (base + Layer 0 + 1; only apps and other Layer 1.5 packages may depend
 
 Layer 2 (everything):
   apps/web, apps/wallet, apps/chat, apps/dm, apps/ui
+
+Outside the map (no source, nothing imports it at runtime):
+  @dimensiondev/config         — shared compiler options every app's tsconfig.json extends
 ```
 
 **Rule**: a package never imports a sibling of its own layer (base excepted) or anything above it. Layer 1.5 packages may import each other; nothing in Layer 0 or Layer 1 may import them. The tier assignment for every package is recorded in `docs/adr/0010-assign-every-package-a-layer.md`.

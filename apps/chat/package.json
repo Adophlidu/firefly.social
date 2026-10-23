@@ -37,13 +37,13 @@
         "react-dom": "19.2.8"
     },
     "devDependencies": {
+        "@dimensiondev/config": "workspace:*",
         "@lingui/cli": "^5.9.5",
         "@lingui/conf": "^5.9.5",
         "@lingui/core": "^5.9.5",
         "@lingui/format-po-gettext": "^5.9.5",
         "@lingui/react": "^5.9.5",
         "@lingui/swc-plugin": "6.7.1",
-        "@masknet/config": "^0.2.1",
         "@svgr/webpack": "^8.1.0",
         "@tailwindcss/forms": "^0.5.11",
         "@types/node": "22.19.21",

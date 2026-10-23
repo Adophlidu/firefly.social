@@ -3,7 +3,7 @@ Package Analysis
 
 Application: apps/wallet
 
-Total packages: 2238
+Total packages: 2237
 Packages with multiple versions: 255
 
 Legend:
@@ -615,7 +615,6 @@ Packages with Single Version
  @lit-labs/ssr-dom-shim@1.6.0
  @lit/react@1.0.8
  @lit/reactive-element@2.1.2
-*@masknet/config@0.2.1
 *@masknet/eslint-plugin@0.5.5
  @messageformat/parser@5.1.1
  @modelcontextprotocol/server@2.0.0-alpha.2
