@@ -71,7 +71,6 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
 
     const isLong = isPerpsActivityLong(activity);
     const actionLabel = resolveActionLabel(activity.action);
-    const directionLabel = isLong ? t`Long` : t`Short`;
     const leverage = activity.leverage_setting ? removeTrailingZeros(activity.leverage_setting) : '';
     const coinName = toPerpsCoinDisplayName(activity.coin);
 
@@ -81,8 +80,29 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     // (resulting size). Positive = Long, negative = Short.
     const isReversed = activity.action === 'Flip';
     const fromIsLong = Number(activity.pos_before) > 0;
-    const toIsLong = Number(activity.pos_before) + Number(activity.net_sz) > 0;
+    const toIsLong = isReversed ? Number(activity.pos_before) + Number(activity.net_sz) > 0 : isLong;
     const logoUrl = activity.coin_info?.logo ?? resolvePerpsMarketIconUrl(activity.coin);
+
+    // Pieces of the summary sentence. The sentence itself is one Lingui message so a
+    // locale can reorder them ("价值 $500 的 BTC（10x 做多），成交价 $62,331").
+    const fromDirection = fromIsLong ? t`Long` : t`Short`;
+    const toDirection = toIsLong ? t`Long` : t`Short`;
+    const position = leverage ? `${leverage}x ${toDirection}` : toDirection;
+    const notional = formatTokenUSD(activity.notional);
+    const price = `$${formatPrice(activity.avg_px)}`;
+    const coin = (
+        <span className="mx-0.5 inline-flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 align-middle text-lightMain">
+            <Image
+                src={logoUrl}
+                alt={coinName}
+                className="size-5 rounded-full"
+                width={20}
+                height={20}
+                style={{ background: resolvePerpsMarketIconBackground(activity.coin) }}
+            />
+            {coinName}
+        </span>
+    );
 
     const root = useRef(null!);
     const isHovered = useHover(root);
@@ -142,42 +162,24 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                         </ClickableArea>
                     </div>
                     <ClickableArea className="flex flex-col gap-2">
-                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm">
-                            <span className="flex h-[22px] items-center whitespace-nowrap rounded-lg border border-main px-2 font-normal leading-[22px] text-lightMain">
+                        <div className="text-sm leading-8 text-lightMain" data-testid="perps-activity-summary">
+                            <span className="me-1 inline-flex h-[22px] items-center whitespace-nowrap rounded-lg border border-main px-2 align-middle font-normal leading-[22px]">
                                 {actionLabel}
                             </span>
                             {isReversed ? (
-                                <span className="flex items-center gap-0.5 whitespace-nowrap">
-                                    <span className={fromIsLong ? 'text-success' : 'text-fail'}>
-                                        {fromIsLong ? t`Long` : t`Short`}
+                                <Trans>
+                                    <span className={cn(fromIsLong ? 'text-success' : 'text-fail')}>
+                                        {fromDirection}
                                     </span>
-                                    <span className="text-main">→</span>
-                                    <span className={toIsLong ? 'text-success' : 'text-fail'}>
-                                        {leverage ? `${leverage}x ` : ''}
-                                        {toIsLong ? t`Long` : t`Short`}
-                                    </span>
-                                </span>
+                                    →<span className={cn(toIsLong ? 'text-success' : 'text-fail')}>{position}</span>{' '}
+                                    {coin} worth {notional} at {price}
+                                </Trans>
                             ) : (
-                                <span className={cn(isLong ? 'text-success' : 'text-fail')}>
-                                    {leverage ? `${leverage}x ` : ''}
-                                    {directionLabel}
-                                </span>
+                                <Trans>
+                                    <span className={cn(toIsLong ? 'text-success' : 'text-fail')}>{position}</span>{' '}
+                                    {coin} worth {notional} at {price}
+                                </Trans>
                             )}
-                            <span className="flex items-center gap-1 rounded-lg bg-bg px-2 py-1">
-                                <Image
-                                    src={logoUrl}
-                                    alt={coinName}
-                                    className="size-4 rounded-full"
-                                    width={16}
-                                    height={16}
-                                    style={{ background: resolvePerpsMarketIconBackground(activity.coin) }}
-                                />
-                                <span className="text-lightMain">{coinName}</span>
-                            </span>
-                            <span className="text-lightMain">
-                                <Trans>worth</Trans> {formatTokenUSD(activity.notional)} <Trans>at</Trans> $
-                                {formatPrice(activity.avg_px)}
-                            </span>
                         </div>
 
                         <ShareButtonWithAnimationContext value={isHovered}>

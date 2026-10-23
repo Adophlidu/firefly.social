@@ -194,6 +194,9 @@ msgstr "연결된 지갑"
 msgid "Stealing attack found."
 msgstr "탈취 공격이 발견되었습니다."
 
+msgid "<0>{position}</0> {coin} worth {notional} at {price}"
+msgstr "{notional} 상당의 {coin} (<0>{position}</0>), 체결가 {price}"
+
 msgid "Please switch the wallet you want to connect"
 msgstr "연결하려는 지갑으로 전환하세요"
 
@@ -678,6 +681,9 @@ msgstr "활동"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} 프로필이 생성되었습니다."
+
+msgid "on {platform}"
+msgstr "({platform} 경유)"
 
 msgid "Open Firefly Wallet"
 msgstr "Firefly 지갑 열기"
@@ -2095,6 +2101,9 @@ msgstr "수량"
 msgid "Block"
 msgstr "블록"
 
+msgid "{token} at {price}"
+msgstr "{token}, 체결가 {price}"
+
 msgid "Free Collect"
 msgstr "무료 수집"
 
@@ -2332,9 +2341,6 @@ msgstr "거래 횟수"
 msgid "Sign in via Firefly App"
 msgstr "Firefly 앱으로 로그인"
 
-msgid "to"
-msgstr "에게"
-
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>에 좋아요를 눌렀습니다"
 
@@ -2514,6 +2520,9 @@ msgstr "레거시 Firefly 지갑"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "신원 #개"
+
+msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
+msgstr "{notional} 상당의 {coin} (<0>{fromDirection}</0> → <1>{position}</1>), 체결가 {price}"
 
 msgid "Follow System"
 msgstr "시스템 설정 따르기"
@@ -2774,9 +2783,6 @@ msgstr "숏 종료"
 
 msgid "Failed to open miniapp"
 msgstr "미니앱을 열지 못했습니다"
-
-msgid "on"
-msgstr "에서"
 
 msgid "Past"
 msgstr "과거"
@@ -3304,6 +3310,9 @@ msgstr "즐겨찾기 추가 실패"
 
 msgid "Search connected accounts"
 msgstr "연결된 계정 검색"
+
+msgid "{from} to {to}"
+msgstr "{from} → {to}"
 
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
@@ -5468,14 +5477,14 @@ msgstr "<0>{0}</0>님이 좋아요함"
 msgid "Phishing activities."
 msgstr "피싱 활동."
 
+msgid "{value} {token} at {price}"
+msgstr "{value} 상당의 {token}, 체결가 {price}"
+
 msgid "Failed to join the club."
 msgstr "클럽 참여에 실패했습니다."
 
 msgid "Show more tokens with small balances"
 msgstr "소액 잔액 토큰 더 보기"
-
-msgid "Swapped"
-msgstr "스왑함"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -5855,6 +5864,22 @@ msgstr "{sourceName}에서 #{0} 제거에 실패했습니다"
 
 msgid "Price · Change"
 msgstr "가격 · 변동"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bought"
+msgstr "매수함"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bridged"
+msgstr "브리지함"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.sold"
+msgstr "매도함"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.swapped"
+msgstr "스왑함"
 
 msgid "Users"
 msgstr "사용자"
@@ -6453,9 +6478,6 @@ msgstr "원정"
 msgid "Change Password"
 msgstr "비밀번호 변경"
 
-msgid "at"
-msgstr "가격"
-
 msgid "Good response"
 msgstr "좋은 응답"
 
@@ -6669,9 +6691,6 @@ msgstr "피드 가져오기"
 
 msgid "Connecting Wallets"
 msgstr "지갑 연결하기"
-
-msgid "Bridged"
-msgstr "브리지됨"
 
 msgid "Claim Now"
 msgstr "지금 받기"
@@ -7139,6 +7158,9 @@ msgstr "스킬 {count}개를 불러옴"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "이 Lucky drop을 제거하시겠습니까? 24시간 후 기록에서 환불을 요청할 수 있습니다."
 
+msgid "{value} {from} to {to}"
+msgstr "{value} 상당의 {from} → {to}"
+
 msgid "This Lens account has expired, please log in again."
 msgstr "이 Lens 계정이 만료되었습니다. 다시 로그인해 주세요."
 
@@ -7208,9 +7230,6 @@ msgstr "토큰 추가"
 
 msgid "Different Account Detected"
 msgstr "다른 계정이 감지되었습니다"
-
-msgid "worth"
-msgstr "가치"
 
 msgid "Market view"
 msgstr "마켓 보기"

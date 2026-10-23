@@ -194,6 +194,9 @@ msgstr "接続済みウォレット"
 msgid "Stealing attack found."
 msgstr "窃取攻撃が検出されました。"
 
+msgid "<0>{position}</0> {coin} worth {notional} at {price}"
+msgstr "{notional} 相当の {coin}（<0>{position}</0>）、約定価格 {price}"
+
 msgid "Please switch the wallet you want to connect"
 msgstr "接続するウォレットを切り替えてください"
 
@@ -678,6 +681,9 @@ msgstr "アクティビティ"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} のプロフィールが作成されました。"
+
+msgid "on {platform}"
+msgstr "（{platform} 経由）"
 
 msgid "Open Firefly Wallet"
 msgstr "Firefly ウォレットを開く"
@@ -2095,6 +2101,9 @@ msgstr "数量"
 msgid "Block"
 msgstr "ブロック"
 
+msgid "{token} at {price}"
+msgstr "{token}、約定価格 {price}"
+
 msgid "Free Collect"
 msgstr "無料コレクト"
 
@@ -2332,9 +2341,6 @@ msgstr "取引数"
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
 
-msgid "to"
-msgstr "宛先"
-
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> があなたの<1>取引</1>にいいねしました"
 
@@ -2514,6 +2520,9 @@ msgstr "レガシー Firefly ウォレット"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 件のアイデンティティ"
+
+msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
+msgstr "{notional} 相当の {coin}（<0>{fromDirection}</0> → <1>{position}</1>）、約定価格 {price}"
 
 msgid "Follow System"
 msgstr "システムに従う"
@@ -2774,9 +2783,6 @@ msgstr "ショートを決済"
 
 msgid "Failed to open miniapp"
 msgstr "ミニアプリを開けませんでした"
-
-msgid "on"
-msgstr "で"
 
 msgid "Past"
 msgstr "過去"
@@ -3304,6 +3310,9 @@ msgstr "お気に入りの追加に失敗しました"
 
 msgid "Search connected accounts"
 msgstr "接続済みアカウントを検索"
+
+msgid "{from} to {to}"
+msgstr "{from} を {to} に"
 
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
@@ -5468,14 +5477,14 @@ msgstr "<0>{0}</0> がいいねしました"
 msgid "Phishing activities."
 msgstr "フィッシング行為。"
 
+msgid "{value} {token} at {price}"
+msgstr "{value} 相当の {token}、約定価格 {price}"
+
 msgid "Failed to join the club."
 msgstr "クラブへの参加に失敗しました。"
 
 msgid "Show more tokens with small balances"
 msgstr "少額残高のトークンをもっと表示"
-
-msgid "Swapped"
-msgstr "スワップ済み"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -5855,6 +5864,22 @@ msgstr "{sourceName} で #{0} の削除に失敗しました"
 
 msgid "Price · Change"
 msgstr "価格 · 変動"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bought"
+msgstr "購入済み"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bridged"
+msgstr "ブリッジ済み"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.sold"
+msgstr "売却済み"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.swapped"
+msgstr "スワップ済み"
 
 msgid "Users"
 msgstr "ユーザー"
@@ -6453,9 +6478,6 @@ msgstr "アウェイ"
 msgid "Change Password"
 msgstr "パスワードを変更"
 
-msgid "at"
-msgstr "価格"
-
 msgid "Good response"
 msgstr "良い回答"
 
@@ -6669,9 +6691,6 @@ msgstr "フィードを取得"
 
 msgid "Connecting Wallets"
 msgstr "ウォレット連携"
-
-msgid "Bridged"
-msgstr "ブリッジ済み"
 
 msgid "Claim Now"
 msgstr "今すぐ受け取る"
@@ -7139,6 +7158,9 @@ msgstr "スキルを {count} 件読み込みました"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "この Lucky drop を削除しますか？24時間後に履歴から返金をリクエストできます。"
 
+msgid "{value} {from} to {to}"
+msgstr "{value} 相当の {from} を {to} に"
+
 msgid "This Lens account has expired, please log in again."
 msgstr "この Lens アカウントは期限切れです。再度ログインしてください。"
 
@@ -7208,9 +7230,6 @@ msgstr "トークンを追加"
 
 msgid "Different Account Detected"
 msgstr "別のアカウントが検出されました"
-
-msgid "worth"
-msgstr "価値"
 
 msgid "Market view"
 msgstr "マーケットビュー"

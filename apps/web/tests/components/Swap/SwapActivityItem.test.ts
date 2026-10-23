@@ -126,7 +126,10 @@ function createActivity(overrides: Partial<SwapActivity> = {}): SwapActivity {
 function renderHeader(activity: SwapActivity) {
     const presentation = resolveSwapActivityPresentation(activity);
     expect(presentation).not.toBeNull();
-    render(createElement(SwapActivityHeader, { activity, presentation: presentation! }));
+    const { container } = render(createElement(SwapActivityHeader, { activity, presentation: presentation! }));
+    const row = container.querySelector('[data-testid="swap-activity-summary"]');
+    expect(row).not.toBeNull();
+    return row!;
 }
 
 afterEach(() => {
@@ -136,13 +139,59 @@ afterEach(() => {
 
 describe('SwapActivityHeader', () => {
     test('renders the complete buy header', () => {
-        renderHeader(createActivity());
+        const row = renderHeader(createActivity());
 
         expect(screen.getByText('Bought')).toBeTruthy();
-        expect(screen.getByText('$30')).toBeTruthy();
         expect(screen.getByText('TARGET')).toBeTruthy();
-        expect(screen.getByText('$7.50')).toBeTruthy();
         expect(screen.getByText('Uniswap')).toBeTruthy();
+        expect(row.textContent).toBe('Bought$30 TARGET at $7.50 on Uniswap');
+    });
+
+    test('renders a sell as one sentence', () => {
+        const row = renderHeader(createActivity({ type: 'sell' }));
+
+        expect(row.textContent).toBe('Sold$30 TARGET at $7.50 on Uniswap');
+    });
+
+    test('drops the value when the token amount is unknown', () => {
+        const row = renderHeader(createActivity({ target_token: createToken({ amount_num: '' }) }));
+
+        expect(row.textContent).toBe('BoughtTARGET at $7.50 on Uniswap');
+    });
+
+    test('drops the value and the price when the historical price is unknown', () => {
+        const row = renderHeader(createActivity({ target_token: createToken({ history_price: '' }) }));
+
+        expect(row.textContent).toBe('BoughtTARGET on Uniswap');
+    });
+
+    test('drops the platform when the dex is unknown', () => {
+        const row = renderHeader(createActivity({ dex_name: '' }));
+
+        expect(row.textContent).toBe('Bought$30 TARGET at $7.50');
+    });
+
+    test.each([
+        ['swap', false, 'Swapped'],
+        ['bridge', true, 'Bridged'],
+    ] as const)('renders a %s as a from/to sentence', (_kind, isCrossChain, label) => {
+        const row = renderHeader(createActivity({ type: 'swap', is_cross_chain: isCrossChain }));
+
+        expect(screen.getByText(label)).toBeTruthy();
+        expect(row.textContent).toBe(`${label}$30 FROM to TO on Uniswap`);
+    });
+
+    test('renders a swap without a value when the token amount is unknown', () => {
+        const row = renderHeader(createActivity({ type: 'swap', target_token: createToken({ amount_num: '' }) }));
+
+        expect(row.textContent).toBe('SwappedFROM to TO on Uniswap');
+    });
+
+    test('uses regular weight and the main text colour for every piece of the sentence', () => {
+        const row = renderHeader(createActivity());
+
+        expect(row.querySelector('.font-semibold, .font-medium, .font-bold, .text-second')).toBeNull();
+        expect(screen.getByText('Bought').className).toContain('font-normal');
     });
 
     test('does not expose a router address for a legacy unknown type', () => {

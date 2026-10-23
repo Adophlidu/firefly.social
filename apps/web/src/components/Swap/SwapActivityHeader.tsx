@@ -48,16 +48,16 @@ function SwapActionTag({ kind }: Pick<SwapActivityPresentation, 'kind'>) {
         );
 
     return (
-        <span className="flex h-6 items-center gap-1.5 rounded-lg border border-main px-2 font-semibold text-main">
+        <span className="me-1 inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-main px-2 align-middle font-normal leading-[22px] text-lightMain">
             {icon}
             {kind === 'buy' ? (
-                <Trans>Bought</Trans>
+                <Trans id="swap.feed.action.bought">Bought</Trans>
             ) : kind === 'sell' ? (
-                <Trans>Sold</Trans>
+                <Trans id="swap.feed.action.sold">Sold</Trans>
             ) : kind === 'bridge' ? (
-                <Trans>Bridged</Trans>
+                <Trans id="swap.feed.action.bridged">Bridged</Trans>
             ) : (
-                <Trans>Swapped</Trans>
+                <Trans id="swap.feed.action.swapped">Swapped</Trans>
             )}
         </span>
     );
@@ -68,7 +68,7 @@ function SwapTokenTag({ token }: { token: SwapToken | null | undefined }) {
     if (!token || !symbol) return null;
 
     return (
-        <span className="flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 font-medium text-lightMain">
+        <span className="mx-0.5 inline-flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 align-middle text-lightMain">
             <TokenIcon
                 icon={token.logo ?? undefined}
                 address={token.address}
@@ -86,24 +86,69 @@ function SwapPlatformTag({ activity }: { activity: SwapActivity }) {
     const platformName = getSafeSwapDisplayLabel(activity.dex_name);
     if (!platformName) return null;
 
+    const platform = (
+        <span className="inline-flex h-7 items-center gap-1 align-middle text-lightMain">
+            {activity.dex_logo ? (
+                <Image
+                    src={activity.dex_logo}
+                    alt={platformName}
+                    className="size-4 rounded-full"
+                    width={16}
+                    height={16}
+                />
+            ) : null}
+            {platformName}
+        </span>
+    );
+
+    // Kept on one line so a locale's closing bracket ("（经由 Uniswap）") cannot wrap on its own.
     return (
-        <>
-            <span>
-                <Trans>on</Trans>
-            </span>
-            <span className="flex h-7 items-center gap-1 font-medium text-lightMain">
-                {activity.dex_logo ? (
-                    <Image
-                        src={activity.dex_logo}
-                        alt={platformName}
-                        className="size-4 rounded-full"
-                        width={16}
-                        height={16}
-                    />
-                ) : null}
-                {platformName}
-            </span>
-        </>
+        <span className="whitespace-nowrap">
+            <Trans>on {platform}</Trans>
+        </span>
+    );
+}
+
+/**
+ * The sentence after the action tag. Every shape is one Lingui message so a
+ * locale can reorder the pieces ("价值 $500 的 BTC，成交价 $62,331"); the pieces
+ * that may be missing (value, price) pick a shorter message instead of an empty slot.
+ */
+function SwapActivitySentence({ activity, presentation }: Pick<SwapActivityHeaderProps, 'activity' | 'presentation'>) {
+    const displayToken = presentation.targetToken;
+    const historicalValue = getHistoricalValue(displayToken);
+    const historicalPrice = getPositiveNumber(displayToken?.history_price);
+    const value = historicalValue ? formatTokenUSD(historicalValue) : null;
+    const price = historicalPrice ? formatTokenUSD(historicalPrice.toFixed()) : null;
+
+    if (presentation.kind === 'swap' || presentation.kind === 'bridge') {
+        const from = <SwapTokenTag token={activity.from_token} />;
+        const to = <SwapTokenTag token={activity.to_token} />;
+
+        return value ? (
+            <Trans>
+                {value} {from} to {to}
+            </Trans>
+        ) : (
+            <Trans>
+                {from} to {to}
+            </Trans>
+        );
+    }
+
+    if (!displayToken) return null;
+
+    const token = <SwapTokenTag token={displayToken} />;
+    if (!price) return token;
+
+    return value ? (
+        <Trans>
+            {value} {token} at {price}
+        </Trans>
+    ) : (
+        <Trans>
+            {token} at {price}
+        </Trans>
     );
 }
 
@@ -114,46 +159,25 @@ export function SwapActivityHeader({ activity, presentation, className }: SwapAc
         if (!platformName && !activity.router_address) return null;
 
         return (
-            <div className={cn('flex flex-wrap items-center gap-2 text-sm text-lightMain', className)}>
+            <div className={cn('text-sm leading-8 text-lightMain', className)} data-testid="swap-activity-summary">
                 <SwapActionTag kind={presentation.kind} />
                 {platformName ? <SwapPlatformTag activity={activity} /> : null}
             </div>
         );
     }
 
-    const displayToken = presentation.targetToken;
-    const historicalValue = getHistoricalValue(displayToken);
-    const historicalPrice = getPositiveNumber(displayToken?.history_price);
-    const showPair = presentation.kind === 'swap' || presentation.kind === 'bridge';
+    const showPlatform = !!presentation.targetToken && !!platformName;
 
     return (
-        <div className={cn('flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-lightMain', className)}>
+        <div className={cn('text-sm leading-8 text-lightMain', className)} data-testid="swap-activity-summary">
             <SwapActionTag kind={presentation.kind} />
-            {historicalValue ? <span>{formatTokenUSD(historicalValue)}</span> : null}
-
-            {showPair ? (
+            <SwapActivitySentence activity={activity} presentation={presentation} />
+            {showPlatform ? (
                 <>
-                    <SwapTokenTag token={activity.from_token} />
-                    <span>
-                        <Trans>to</Trans>
-                    </span>
-                    <SwapTokenTag token={activity.to_token} />
-                </>
-            ) : displayToken ? (
-                <>
-                    <SwapTokenTag token={displayToken} />
-                    {historicalPrice ? (
-                        <>
-                            <span className="text-second">
-                                <Trans>at</Trans>
-                            </span>
-                            <span>{formatTokenUSD(historicalPrice.toFixed())}</span>
-                        </>
-                    ) : null}
+                    {' '}
+                    <SwapPlatformTag activity={activity} />
                 </>
             ) : null}
-
-            {displayToken ? <SwapPlatformTag activity={activity} /> : null}
         </div>
     );
 }

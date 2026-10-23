@@ -198,6 +198,9 @@ msgstr "Billeteras conectadas"
 msgid "Stealing attack found."
 msgstr "Ataque de robo detectado."
 
+msgid "<0>{position}</0> {coin} worth {notional} at {price}"
+msgstr "<0>{position}</0> {coin} por valor de {notional} a {price}"
+
 msgid "Please switch the wallet you want to connect"
 msgstr "Por favor, cambie la cartera que desea conectar"
 
@@ -684,6 +687,9 @@ msgstr "Actividades"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "Perfil de {0} creado."
+
+msgid "on {platform}"
+msgstr "en {platform}"
 
 msgid "Open Firefly Wallet"
 msgstr "Abrir Cartera Firefly"
@@ -2107,6 +2113,9 @@ msgstr "Tamaño"
 msgid "Block"
 msgstr "Bloque"
 
+msgid "{token} at {price}"
+msgstr "{token} a {price}"
+
 msgid "Free Collect"
 msgstr "Coleccionar gratis"
 
@@ -2345,9 +2354,6 @@ msgstr "Operaciones"
 msgid "Sign in via Firefly App"
 msgstr "Iniciar sesión vía Firefly App"
 
-msgid "to"
-msgstr "a"
-
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> le gustó tu <1>transacción</1>"
 
@@ -2529,6 +2535,9 @@ msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# identidad"
 msgstr[1] "# identidades"
+
+msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
+msgstr "<0>{fromDirection}</0>→<1>{position}</1> {coin} por valor de {notional} a {price}"
 
 msgid "Follow System"
 msgstr "Usar la configuración del sistema"
@@ -2790,9 +2799,6 @@ msgstr "Cerrar Short"
 
 msgid "Failed to open miniapp"
 msgstr "No se pudo abrir la miniapp"
-
-msgid "on"
-msgstr "en"
 
 msgid "Past"
 msgstr "Pasado"
@@ -3324,6 +3330,9 @@ msgstr "Error al añadir a favoritos"
 
 msgid "Search connected accounts"
 msgstr "Buscar cuentas conectadas"
+
+msgid "{from} to {to}"
+msgstr "{from} por {to}"
 
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
@@ -5504,14 +5513,14 @@ msgstr "A <0>{0}</0> le gustó"
 msgid "Phishing activities."
 msgstr "Actividades de phishing."
 
+msgid "{value} {token} at {price}"
+msgstr "{value} de {token} a {price}"
+
 msgid "Failed to join the club."
 msgstr "No se pudo unir al club."
 
 msgid "Show more tokens with small balances"
 msgstr "Mostrar más tokens con saldos pequeños"
-
-msgid "Swapped"
-msgstr "Intercambiado"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -5892,6 +5901,22 @@ msgstr "No se pudo eliminar #{0} en {sourceName}"
 
 msgid "Price · Change"
 msgstr "Precio · Cambio"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bought"
+msgstr "Comprado"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bridged"
+msgstr "Puenteado"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.sold"
+msgstr "Vendido"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.swapped"
+msgstr "Intercambiado"
 
 msgid "Users"
 msgstr "Usuarios"
@@ -6491,9 +6516,6 @@ msgstr "Visitante"
 msgid "Change Password"
 msgstr "Cambiar contraseña"
 
-msgid "at"
-msgstr "a"
-
 msgid "Good response"
 msgstr "Buena respuesta"
 
@@ -6708,9 +6730,6 @@ msgstr "Obtener feed"
 
 msgid "Connecting Wallets"
 msgstr "Conexión de billeteras"
-
-msgid "Bridged"
-msgstr "En modo puente"
 
 msgid "Claim Now"
 msgstr "Reclamar Ahora"
@@ -7179,6 +7198,9 @@ msgstr "Cargó {count} habilidades"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "¿Confirmar la eliminación de este Lucky drop? Puedes solicitar un reembolso desde tu historial después de 24 horas."
 
+msgid "{value} {from} to {to}"
+msgstr "{value} de {from} por {to}"
+
 msgid "This Lens account has expired, please log in again."
 msgstr "Esta cuenta de Lens ha caducado, por favor vuelva a iniciar sesión."
 
@@ -7248,9 +7270,6 @@ msgstr "Añadir un token"
 
 msgid "Different Account Detected"
 msgstr "Cuenta Diferente Detectada"
-
-msgid "worth"
-msgstr "valor de"
 
 msgid "Market view"
 msgstr "Vista del mercado"

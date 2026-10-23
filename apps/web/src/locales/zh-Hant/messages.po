@@ -194,6 +194,9 @@ msgstr "已綁定的錢包"
 msgid "Stealing attack found."
 msgstr "發現竊取攻擊。"
 
+msgid "<0>{position}</0> {coin} worth {notional} at {price}"
+msgstr "價值 {notional} 的 {coin}（<0>{position}</0>），成交價 {price}"
+
 msgid "Please switch the wallet you want to connect"
 msgstr "請切換你想要連接的錢包"
 
@@ -678,6 +681,9 @@ msgstr "活動"
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "已建立 {0} 個人檔案。"
+
+msgid "on {platform}"
+msgstr "（經由 {platform}）"
 
 msgid "Open Firefly Wallet"
 msgstr "開啟 Firefly 錢包"
@@ -2095,6 +2101,9 @@ msgstr "數量"
 msgid "Block"
 msgstr "區塊"
 
+msgid "{token} at {price}"
+msgstr "{token}，成交價 {price}"
+
 msgid "Free Collect"
 msgstr "免費鑄造收集"
 
@@ -2332,9 +2341,6 @@ msgstr "交易次數"
 msgid "Sign in via Firefly App"
 msgstr "透過 Firefly App 登入"
 
-msgid "to"
-msgstr "至"
-
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> 按赞了你的<1>交易</1>"
 
@@ -2514,6 +2520,9 @@ msgstr "舊版 Firefly 錢包"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 個身分"
+
+msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
+msgstr "價值 {notional} 的 {coin}（<0>{fromDirection}</0> → <1>{position}</1>），成交價 {price}"
 
 msgid "Follow System"
 msgstr "跟隨系統"
@@ -2774,9 +2783,6 @@ msgstr "平空"
 
 msgid "Failed to open miniapp"
 msgstr "打開 miniapp 失敗"
-
-msgid "on"
-msgstr "在"
 
 msgid "Past"
 msgstr "過去"
@@ -3304,6 +3310,9 @@ msgstr "加入收藏失敗"
 
 msgid "Search connected accounts"
 msgstr "搜尋已連接的帳號"
+
+msgid "{from} to {to}"
+msgstr "{from} 為 {to}"
 
 #. placeholder {0}: error.message
 msgid "Connection failed. {0}"
@@ -5120,23 +5129,23 @@ msgstr "名稱不得超過 {maxDisplayNameSize} 字元"
 
 #. js-lingui-explicit-id
 msgid "perps.feed.action.closed"
-msgstr "平倉"
+msgstr "已平倉"
 
 #. js-lingui-explicit-id
 msgid "perps.feed.action.increased"
-msgstr "加倉"
+msgstr "已加倉"
 
 #. js-lingui-explicit-id
 msgid "perps.feed.action.opened"
-msgstr "開倉"
+msgstr "已開倉"
 
 #. js-lingui-explicit-id
 msgid "perps.feed.action.reduced"
-msgstr "減倉"
+msgstr "已減倉"
 
 #. js-lingui-explicit-id
 msgid "perps.feed.action.reversed"
-msgstr "反轉"
+msgstr "已反向開倉"
 
 msgid "ALL"
 msgstr "全部"
@@ -5468,14 +5477,14 @@ msgstr "<0>{0}</0> 讚了"
 msgid "Phishing activities."
 msgstr "釣魚活動。"
 
+msgid "{value} {token} at {price}"
+msgstr "價值 {value} 的 {token}，成交價 {price}"
+
 msgid "Failed to join the club."
 msgstr "加入群組失敗。"
 
 msgid "Show more tokens with small balances"
 msgstr "顯示更多小額代幣"
-
-msgid "Swapped"
-msgstr "已兌換"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -5855,6 +5864,22 @@ msgstr "在 {sourceName} 移除 #{0} 失敗"
 
 msgid "Price · Change"
 msgstr "價格 | 漲跌幅"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bought"
+msgstr "已買入"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.bridged"
+msgstr "已跨鏈兌換"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.sold"
+msgstr "已賣出"
+
+#. js-lingui-explicit-id
+msgid "swap.feed.action.swapped"
+msgstr "已兌換"
 
 msgid "Users"
 msgstr "用戶"
@@ -6453,9 +6478,6 @@ msgstr "客隊"
 msgid "Change Password"
 msgstr "變更密碼"
 
-msgid "at"
-msgstr "價格"
-
 msgid "Good response"
 msgstr "回答很好"
 
@@ -6669,9 +6691,6 @@ msgstr "取得動態"
 
 msgid "Connecting Wallets"
 msgstr "錢包連接"
-
-msgid "Bridged"
-msgstr "已跨鏈"
 
 msgid "Claim Now"
 msgstr "立即領取"
@@ -7139,6 +7158,9 @@ msgstr "已載入 {count} 個技能"
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "確定要移除此紅包嗎？您可以在 24 小時後從歷史紀錄中申請退款。"
 
+msgid "{value} {from} to {to}"
+msgstr "價值 {value} 的 {from} 為 {to}"
+
 msgid "This Lens account has expired, please log in again."
 msgstr "此 Lens 帳號已過期，請重新登入。"
 
@@ -7208,9 +7230,6 @@ msgstr "新增代幣"
 
 msgid "Different Account Detected"
 msgstr "檢測到帳戶衝突"
-
-msgid "worth"
-msgstr "價值"
 
 msgid "Market view"
 msgstr "市場檢視"
