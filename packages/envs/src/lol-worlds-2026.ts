@@ -10,9 +10,19 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_GA_ID: z.string().catch(''),
 });
 
+// All fields optional: the app must still boot and build on Vercel projects
+// that do not configure the tracker key.
+const InternalEnvSchema = z.object({
+    /** Forwards browser exception beacons to the exception tracker (route handler). */
+    FIREFLY_EXCEPTION_TRACKER_API_KEY: z.string().optional(),
+});
+
 export const envs = {
     shared: {},
-    internal: {} as Record<never, never>,
+    // Server-only, same `window` gate as web.ts (see its comment for why not `'browser' in process`).
+    internal: (typeof window === 'undefined' && !process.env.VITEST
+        ? InternalEnvSchema.parse(process.env)
+        : {}) as z.infer<typeof InternalEnvSchema>,
     // Next only inlines `NEXT_PUBLIC_*` reads that spell out `process.env.<NAME>`.
     external: ExternalEnvSchema.parse({
         NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,

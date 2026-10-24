@@ -5,6 +5,7 @@
  * addresses; this resolves them to the owner's social identity.
  */
 import { requestFireflyApi } from '#/helpers/fireflyApi.js';
+import { reportSwallowedError } from '#/helpers/reportError.js';
 
 export interface WalletProfile {
     displayName: string | null;
@@ -118,8 +119,9 @@ export async function fetchWalletProfiles(
                 if (profile) map.set(address.toLowerCase(), profile);
             }
         }
-    } catch {
+    } catch (error) {
         // Best-effort enrichment — the leaderboard renders fine without it.
+        reportSwallowedError(error, 'fetchWalletProfiles');
     }
 
     return map;

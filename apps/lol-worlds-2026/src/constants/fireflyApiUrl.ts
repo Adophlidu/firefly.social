@@ -10,10 +10,14 @@ const FIREFLY_DEV_API_URL = 'https://api-dev.firefly.land';
  * inside the iframe `location.hostname` is the embedding host (firefly.social
  * vs staging.firefly.social), which is exactly the signal we need.
  */
-const PROD_API_HOSTNAMES = new Set(['firefly.social', 'www.firefly.social', 'firefly-lol-worlds-2026.firefly.social']);
+export const PROD_API_HOSTNAMES = new Set([
+    'firefly.social',
+    'www.firefly.social',
+    'firefly-lol-worlds-2026.firefly.social',
+]);
 
 /** Production hosts that share the firefly.social session (the standalone domain has none). */
-const PROD_SESSION_HOSTNAMES = new Set(['firefly.social', 'www.firefly.social']);
+export const PROD_SESSION_HOSTNAMES = new Set(['firefly.social', 'www.firefly.social']);
 
 /**
  * QA override: `?api=prod` / `?api=dev` on the standalone domain. Ignored where the page reads

@@ -9,6 +9,7 @@
  *   - updates: { event_type: "price_change", price_changes: [...] } with
  *     price_changes[].asset_id / price
  */
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 
 const CLOB_WS_URL = 'wss://ws-subscriptions-clob.polymarket.com/ws/market';
 const PING_INTERVAL_MS = 10_000;
@@ -138,7 +139,17 @@ export class ClobMarketSocket {
     }
 
     private scheduleReconnect(): void {
-        if (this.closedByUser || this.reconnectAttempts >= MAX_RETRY_ATTEMPTS) return;
+        if (this.closedByUser) return;
+        if (this.reconnectAttempts >= MAX_RETRY_ATTEMPTS) {
+            // Live prices silently freeze from here — this report is the only signal.
+            // Fires once: nothing reconnects again until a new subscribe resets the counter.
+            console.warn('[clobSocket]', `gave up reconnecting after ${this.reconnectAttempts} attempts`);
+            captureException(ExceptionId.NETWORK_ERROR, new Error('ClobMarketSocket gave up reconnecting'), {
+                handler: 'ClobMarketSocket.scheduleReconnect',
+                attempts: this.reconnectAttempts,
+            });
+            return;
+        }
         this.reconnectAttempts += 1;
         const delay = 3000 * this.reconnectAttempts;
         if (this.reconnectTimer !== null) window.clearTimeout(this.reconnectTimer);

@@ -1,5 +1,6 @@
 import { LOL_ACTIVITY_NAME } from '#/constants/lolConfig.js';
 import { requestFireflyApi } from '#/helpers/fireflyApi.js';
+import { reportSwallowedError } from '#/helpers/reportError.js';
 import type { LolActivityStatus } from '#/services/activity/types.js';
 
 /**
@@ -69,7 +70,8 @@ export async function fetchLolActivityInfo(signal?: AbortSignal): Promise<Activi
             signal,
         });
         return data ?? null;
-    } catch {
+    } catch (error) {
+        reportSwallowedError(error, 'fetchLolActivityInfo');
         return null;
     }
 }

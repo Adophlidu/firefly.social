@@ -16,8 +16,10 @@
         "clean": "rm -rf .next .turbo"
     },
     "dependencies": {
+        "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/envs": "workspace:^",
+        "@dimensiondev/exception-tracker": "workspace:^",
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/native-bridge": "workspace:^",
         "@dimensiondev/utils": "workspace:^",

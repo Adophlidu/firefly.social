@@ -7,6 +7,7 @@
  * provides team names, prices, colors and clob token ids.
  */
 import { requestFireflyApi } from '#/helpers/fireflyApi.js';
+import { reportSwallowedError } from '#/helpers/reportError.js';
 import type { LolMatch, LolMatchBucket } from '#/services/markets/types.js';
 
 /** Polymarket tag for the LoL Worlds 2026 campaign. */
@@ -170,7 +171,8 @@ export async function fetchLolMatches(signal?: AbortSignal): Promise<LolMatch[]>
             signal,
         });
         events = resp.events ?? [];
-    } catch {
+    } catch (error) {
+        reportSwallowedError(error, 'fetchLolMatches');
         return [];
     }
 
