@@ -18,7 +18,7 @@ import { Trans } from '@lingui/react/macro';
 import { RouterProvider } from '@tanstack/react-router';
 import { $getRoot } from 'lexical';
 import { compact } from 'lodash-es';
-import { type Ref, useCallback, useRef } from 'react';
+import { type Ref, useCallback, useRef, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { router } from '#/components/Compose/ComposeRouter.js';
@@ -94,6 +94,7 @@ function ComposeModalUI({ ref }: Props) {
     const { updateFireflyWalletIsOpen } = useGlobalState();
 
     const [editor] = useLexicalComposerContext();
+    const [hideWhileConfirming, setHideWhileConfirming] = useState(false);
 
     const setEditorContent = useSetEditorContent();
     const [open, dispatch] = useSingletonModal(ref, {
@@ -116,6 +117,8 @@ function ComposeModalUI({ ref }: Props) {
             lpt1Attributes,
             lockThread,
         }) => {
+            setHideWhileConfirming(false);
+
             // Close firefly wallet when compose modal opens
             updateFireflyWalletIsOpen(false);
 
@@ -194,6 +197,9 @@ function ComposeModalUI({ ref }: Props) {
             ] as SocialSource[];
 
             const hasError = !!errorsSource.length;
+            // Stay hidden while confirm is up. The modal stack otherwise uncovers
+            // compose the moment confirm closes, so it would flash back on screen.
+            setHideWhileConfirming(true);
             const confirmed = await openAndWaitForCloseConfirmModal({
                 title: isAnonymous ? (
                     <Trans>Discard Post</Trans>
@@ -219,15 +225,15 @@ function ComposeModalUI({ ref }: Props) {
                 confirmButtonText: isAnonymous ? <Trans>Cancel</Trans> : <Trans>Save</Trans>,
                 variant: 'normal',
             });
-            if (confirmed === null || (confirmed && isAnonymous)) return CloseAction.None;
+            if (confirmed === null || (confirmed && isAnonymous)) {
+                setHideWhileConfirming(false);
+                return CloseAction.None;
+            }
 
             if (confirmed) {
                 const draft = await saveDraftInCompose();
-                if (!draft) {
-                    dispatch?.close();
-                    return;
-                }
                 closeComposeModal();
+                if (!draft) return;
                 enqueueSuccessMessage(<Trans>Your draft was saved.</Trans>);
                 captureComposeDraftPostEvent(EventId.COMPOSE_DRAFT_CREATE_SUCCESS, posts[0], {
                     draftId: draft.draftId,
@@ -282,7 +288,13 @@ function ComposeModalUI({ ref }: Props) {
     }, [posts.length]);
 
     return (
-        <Modal open={open} onClose={onClose} dialogPanelClassName="flex-col" disableDialogClose>
+        <Modal
+            open={open}
+            hidden={hideWhileConfirming}
+            onClose={onClose}
+            dialogPanelClassName="flex-col"
+            disableDialogClose
+        >
             <div className="relative flex h-screen w-screen flex-col overflow-auto bg-lightBottom transition-all dark:bg-darkBottom dark:text-gray-950 md:h-auto md:w-[600px] md:flex-[0] md:overflow-visible md:rounded-xl lg:grow-0">
                 {/* Loading */}
                 {isBusy ? (

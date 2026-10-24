@@ -29,6 +29,12 @@ export interface ModalProps {
      */
     disableDialogClose?: boolean;
     disableBackdropClose?: boolean;
+    /**
+     * Keep this modal mounted but invisible even when it is the top of the stack.
+     * Use when a confirm dialog is deciding whether this modal should stay closed —
+     * otherwise the stack uncovers it the moment the confirm closes.
+     */
+    hidden?: boolean;
     dialogClassName?: string;
     dialogPanelClassName?: string;
     titleClassName?: string;
@@ -48,6 +54,7 @@ export const Modal = memo(function Modal({
     enableBackdrop = true,
     disableDialogClose = true,
     disableBackdropClose = false,
+    hidden = false,
     dialogClassName,
     dialogPanelClassName,
     titleClassName,
@@ -64,7 +71,7 @@ export const Modal = memo(function Modal({
 
     // Covered by a modal opened above it: hide this one instead of stacking a second backdrop.
     const topModal = useSyncExternalStore(subscribeModalStack, getTopModal, getServerTopModal);
-    const covered = open && topModal !== undefined && topModal !== id;
+    const covered = hidden || (open && topModal !== undefined && topModal !== id);
 
     return (
         <Transition appear show={open} as={Fragment}>
