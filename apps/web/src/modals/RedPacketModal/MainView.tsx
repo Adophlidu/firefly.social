@@ -282,7 +282,7 @@ export default function MainView() {
 
     return (
         <>
-            <div className="flex flex-1 flex-col gap-y-4 bg-primaryBottom px-4 pt-2">
+            <div className="flex flex-1 flex-col gap-y-4 bg-lightBottom px-4 pt-2 dark:bg-darkBottom">
                 <div className="flex gap-2">
                     <Tabs value={randomType} onChange={setRandomType} variant="solid" className="self-start">
                         {redPacketRandomTabs.map((tab) => (
@@ -294,7 +294,7 @@ export default function MainView() {
                     <TypeTabs />
                 </div>
 
-                <div className="flex items-center rounded-xl border border-transparent bg-bg pr-3 focus-within:border-highlight focus-within:bg-primaryBottom focus-within:bg-bottom">
+                <div className="flex items-center rounded-xl border border-transparent bg-bg pr-3 focus-within:border-highlight focus-within:bg-lightBottom focus-within:bg-bottom dark:focus-within:bg-darkBottom">
                     <form className="w-full flex-1">
                         <label className="flex w-full flex-1 items-center">
                             <input
@@ -339,7 +339,7 @@ export default function MainView() {
                     <Trans>Message</Trans>
                 </label>
 
-                <div className="flex items-center rounded-xl border border-transparent bg-bg pr-3 focus-within:border-highlight focus-within:bg-primaryBottom focus-within:bg-bottom">
+                <div className="flex items-center rounded-xl border border-transparent bg-bg pr-3 focus-within:border-highlight focus-within:bg-lightBottom focus-within:bg-bottom dark:focus-within:bg-darkBottom">
                     <form className="w-full flex-1">
                         <label className="flex w-full flex-1 items-center">
                             <input

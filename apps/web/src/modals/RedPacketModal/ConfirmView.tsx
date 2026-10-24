@@ -237,7 +237,7 @@ export default memo(function ConfirmView() {
 
     return (
         <>
-            <div className="flex flex-1 flex-col gap-y-4 bg-primaryBottom px-4 pt-2">
+            <div className="flex flex-1 flex-col gap-y-4 bg-lightBottom px-4 pt-2 dark:bg-darkBottom">
                 <div className="flex gap-x-4">
                     <div className="flex flex-1 flex-col gap-y-2">
                         <label className="self-start text-sm font-bold leading-[18px]">

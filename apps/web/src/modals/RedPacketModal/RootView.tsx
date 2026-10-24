@@ -25,7 +25,7 @@ export function RootView() {
         <RedPacketProvider>
             <div
                 className={cn(
-                    'flex transform-gpu flex-col overflow-hidden rounded-xl bg-primaryBottom transition-all',
+                    'flex transform-gpu flex-col overflow-hidden rounded-xl bg-lightBottom transition-all dark:bg-darkBottom',
                     location.pathname === '/requirement-rules'
                         ? 'min-h-[400px] min-w-[400px]'
                         : 'min-h-[620px] min-w-[600px]',
