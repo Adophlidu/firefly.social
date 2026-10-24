@@ -14,6 +14,7 @@ import { Link } from '#/components/Link.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
 import { isActivityOfflineExpired } from '#/helpers/isActivityOfflineExpired.js';
 import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
+import { stripAgentParam } from '#/helpers/stripAgentParam.js';
 import type { ActivityListItem as TypeActivityListItem } from '#/providers/types/Firefly.js';
 
 // The FIFA Prediction Festival has ended, but its detail page (`/event/fifa`)
@@ -44,7 +45,10 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
     // Campaign activities open their content as a fullscreen modal on their own
     // /event/{name} page, so route the card there instead of the configured url.
     const iframeSrc = resolveActivityIframeSrc(data);
-    const href = iframeSrc ? `/event/${data.name}` : data.url || `/event/${data.name}`;
+    // Admin-configured urls include ?agent=firefly_app for the native webview.
+    // On the web that param would flip the clicked page into agent mode, so drop
+    // it here; withLocationParams re-adds it when the current page already has it.
+    const href = stripAgentParam(iframeSrc ? `/event/${data.name}` : data.url || `/event/${data.name}`);
     return (
         <>
             {blockNavigation ? (
