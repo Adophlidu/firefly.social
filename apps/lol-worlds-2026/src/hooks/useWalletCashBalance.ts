@@ -15,6 +15,5 @@ export function useWalletCashBalance(enabled: boolean) {
         enabled: enabled && !!polymarketAddress,
         queryFn: ({ signal }) => fetchPolymarketWalletBalance(polymarketAddress as string, signal),
         staleTime: 1000 * 15,
-        retry: 1,
     });
 }

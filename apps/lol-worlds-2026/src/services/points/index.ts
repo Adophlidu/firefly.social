@@ -9,16 +9,8 @@
  * Polymarket account and funds move through the regular Polymarket flows.
  */
 
-import {
-    LEADERBOARD_PAGE_SIZE,
-    POINTS_MOCK_ENABLED,
-    SIGNUP_DEPOSIT_STEP,
-    SIGNUP_MAX_DEPOSIT,
-    SIGNUP_MIN_DEPOSIT,
-} from '#/constants/lolConfig.js';
-import { delay } from '#/helpers/delay.js';
+import { LEADERBOARD_PAGE_SIZE } from '#/constants/lolConfig.js';
 import { requestFireflyApi } from '#/helpers/fireflyApi.js';
-import { mockContestProfile, mockLeaderboardPage } from '#/services/points/mock.js';
 import type {
     ContestProfile,
     ContestStatus,
@@ -109,11 +101,6 @@ function mapLeaderboardItemDto(dto: LolWorldsCardDto, rank: number): Leaderboard
  * open — callers fall back to the static constants meanwhile.
  */
 export async function fetchDepositRules(signal?: AbortSignal): Promise<DepositRules> {
-    if (POINTS_MOCK_ENABLED) {
-        await delay(150);
-        return { minDepositUsd: SIGNUP_MIN_DEPOSIT, maxDepositUsd: SIGNUP_MAX_DEPOSIT, stepUsd: SIGNUP_DEPOSIT_STEP };
-    }
-
     return requestFireflyApi<DepositRules>('/v1/lol-worlds/deposit-rules', {
         auth: false,
         signal,
@@ -122,11 +109,6 @@ export async function fetchDepositRules(signal?: AbortSignal): Promise<DepositRu
 
 /** Registers with the chosen initial deposit (USD) — returns the entry, active immediately. */
 export async function registerContest(initialDeposit: number, signal?: AbortSignal): Promise<ContestProfile> {
-    if (POINTS_MOCK_ENABLED) {
-        await delay(600);
-        return mockContestProfile(true);
-    }
-
     const dto = await requestFireflyApi<LolWorldsCardDto>('/v1/lol-worlds/register', {
         method: 'POST',
         body: { initialDeposit },
@@ -141,12 +123,6 @@ export async function registerContest(initialDeposit: number, signal?: AbortSign
  * instead of an error. No rank — see fetchLeaderboardSelf.
  */
 export async function fetchContestMe(signal?: AbortSignal): Promise<ContestProfile | null> {
-    if (POINTS_MOCK_ENABLED) {
-        await delay(300);
-        // Mock: everyone is joined — flip to false to preview the signup CTA.
-        return mockContestProfile(true);
-    }
-
     const dto = await requestFireflyApi<LolWorldsCardDto | null>('/v1/lol-worlds/me', {
         allowNullData: true,
         signal,
@@ -156,11 +132,6 @@ export async function fetchContestMe(signal?: AbortSignal): Promise<ContestProfi
 
 /** My own rank + gap, from the leaderboard response's `self` (present on every page). */
 export async function fetchLeaderboardSelf(signal?: AbortSignal): Promise<ContestProfile | null> {
-    if (POINTS_MOCK_ENABLED) {
-        await delay(300);
-        return mockContestProfile(true);
-    }
-
     const dto = await requestFireflyApi<LolWorldsLeaderboardDto>('/v1/lol-worlds/leaderboard', {
         query: { page: 1, size: 20 },
         signal,
@@ -177,11 +148,6 @@ export async function fetchLeaderboardPage(
     signal?: AbortSignal,
 ): Promise<LeaderboardPage> {
     const safePage = Math.max(1, Math.floor(page));
-
-    if (POINTS_MOCK_ENABLED) {
-        await delay(300);
-        return mockLeaderboardPage(safePage);
-    }
 
     // auth: false — the list is public; fetchLeaderboardSelf keeps the JWT for `self`.
     const dto = await requestFireflyApi<LolWorldsLeaderboardDto>('/v1/lol-worlds/leaderboard', {

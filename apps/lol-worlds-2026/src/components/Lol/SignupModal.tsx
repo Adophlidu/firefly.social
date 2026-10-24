@@ -138,11 +138,6 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                                     <span className="font-space-grotesk truncate text-[10px] leading-[12px] font-bold tracking-[1.4px] text-[#c4c5da] uppercase">
                                         {t('walletLabel')}
                                     </span>
-                                    {insufficient ? null : (
-                                        <span className="shrink-0 rounded-[2px] bg-[#006d74] px-1 py-[2px] text-[10px] leading-[12px] font-medium tracking-[1.4px] text-[#5df2ff] uppercase">
-                                            {t('depositBadge')}
-                                        </span>
-                                    )}
                                 </div>
                                 <span className="font-space-grotesk truncate text-[16px] leading-[22px] font-semibold tracking-[0.32px] text-[#dee1fa]">
                                     {polymarketAddress ? shortenAddress(polymarketAddress) : '—'}

@@ -26,15 +26,13 @@ through the campaign iframe infra — same shape as `the-international-2026`.
 
 ## Points backend (FW-8288)
 
-The scoring/leaderboard backend is **not started**. The typed client in
-`src/services/points` proposes the `/v1/polymarket/activity/points/*` family
-and serves deterministic mock data while `NEXT_PUBLIC_POINTS_MOCK=1`
-(default outside production). Flip the flag off once the real endpoints ship
-and align the DTO mappers (`mapProfileDto` / `mapRankItemDto`) — they are the
-single place to adjust.
+The typed client in `src/services/points` talks to the live `/v1/lol-worlds/*`
+endpoints (register / me / leaderboard JWT-authed, `deposit-rules` public);
+the DTO mappers (`mapProfileDto` / `mapLeaderboardItemDto`) are the single
+place to adjust when the wire format changes.
 
 ## Env
 
-See `.env.example`: `NEXT_PUBLIC_GA_ID` (telemetry), `NEXT_PUBLIC_POINTS_MOCK`,
-`NEXT_PUBLIC_API_URL` (defaults api-dev outside production). All values are
-read through `@dimensiondev/envs/lol-worlds-2026`.
+See `.env.example`: `NEXT_PUBLIC_GA_ID` (telemetry), `NEXT_PUBLIC_API_URL`
+(defaults api-dev outside production). All values are read through
+`@dimensiondev/envs/lol-worlds-2026`.
