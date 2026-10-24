@@ -2,6 +2,7 @@ import { MetadataAttributeType } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
+import { PostMainFocus } from '#/providers/lens/metadata/post/Base.js';
 import { createLensPostMetadata } from '#/providers/lens/postToLens.js';
 
 describe('createLensPostMetadata', () => {
@@ -51,5 +52,50 @@ describe('createLensPostMetadata', () => {
         expect(() =>
             createLensPostMetadata({ title: 'Post by #foo', content: 'hello', tags: ['lpt1', 'lpt1'] }),
         ).toThrow();
+    });
+
+    describe('media attachments', () => {
+        const base = { title: 'Post by #foo', content: 'hello' };
+        const gif = 'https://media.firefly.land/lens/a.gif';
+        const png = 'https://media.firefly.land/lens/b.png';
+        const mp4 = 'https://media.firefly.land/lens/c.mp4';
+
+        test('a single image is not repeated in attachments', () => {
+            // createPayloadAttachments lists every image in `attachments` and the
+            // first one again in `image`; the main item must not appear twice.
+            const meta = createLensPostMetadata(base, {
+                image: { item: gif, type: 'image/gif' },
+                attachments: [{ item: gif, type: 'image/gif', cover: gif }],
+            });
+
+            if (meta.lens.mainContentFocus !== PostMainFocus.IMAGE) throw new Error('Expected image metadata.');
+            expect(meta.lens.image).toEqual({ item: gif, type: 'image/gif' });
+            expect(meta.lens.attachments).toBeUndefined();
+        });
+
+        test('multiple images keep the main image in `image` and the rest in attachments', () => {
+            const meta = createLensPostMetadata(base, {
+                image: { item: gif, type: 'image/gif' },
+                attachments: [
+                    { item: gif, type: 'image/gif', cover: gif },
+                    { item: png, type: 'image/png', cover: gif },
+                ],
+            });
+
+            if (meta.lens.mainContentFocus !== PostMainFocus.IMAGE) throw new Error('Expected image metadata.');
+            expect(meta.lens.image).toEqual({ item: gif, type: 'image/gif' });
+            expect(meta.lens.attachments).toEqual([{ item: png, type: 'image/png' }]);
+        });
+
+        test('a single video is not repeated in attachments', () => {
+            const meta = createLensPostMetadata(base, {
+                video: { item: mp4, type: 'video/mp4', cover: png },
+                attachments: [{ item: mp4, type: 'video/mp4', cover: png }],
+            });
+
+            if (meta.lens.mainContentFocus !== PostMainFocus.VIDEO) throw new Error('Expected video metadata.');
+            expect(meta.lens.video).toEqual({ item: mp4, type: 'video/mp4' });
+            expect(meta.lens.attachments).toBeUndefined();
+        });
     });
 });

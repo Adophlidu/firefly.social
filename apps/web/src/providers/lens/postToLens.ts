@@ -112,6 +112,23 @@ export async function createPayloadAttachments(
         : undefined;
 }
 
+/**
+ * Lens metadata puts the main media in `image`/`video` and only the *other*
+ * media in `attachments`. Listing the main item in both makes clients that
+ * don't dedupe (Orb, the Firefly v2 feed endpoints) render it twice, and the
+ * schema rejects an empty array (`.min(1)`), so omit `attachments` when the
+ * main item was the only one.
+ */
+function toOtherAttachments(attachments: Attachments['attachments'], mainItem: string): MediaImage[] | undefined {
+    const mainIndex = attachments.findIndex((attachment) => attachment.item === mainItem);
+    const others = attachments.filter((_, index) => index !== mainIndex);
+    if (!others.length) return undefined;
+    return others.map<MediaImage>((attachment) => ({
+        item: attachment.item,
+        type: attachment.type as MediaImageMimeType,
+    }));
+}
+
 export function createLensPostMetadata(metadata: BaseMetadata, attachments?: Attachments, sharingLink?: string) {
     const localBaseMetadata = {
         id: crypto.randomUUID(),
@@ -138,10 +155,7 @@ export function createLensPostMetadata(metadata: BaseMetadata, attachments?: Att
                     item: attachments.image.item,
                     type: attachments.image.type as MediaImageMimeType,
                 },
-                attachments: attachments.attachments.map<MediaImage>((attachment) => ({
-                    item: attachment.item,
-                    type: attachment.type as MediaImageMimeType,
-                })),
+                attachments: toOtherAttachments(attachments.attachments, attachments.image.item),
             });
         }
 
@@ -154,10 +168,7 @@ export function createLensPostMetadata(metadata: BaseMetadata, attachments?: Att
                     type: attachments.video.type as MediaVideoMimeType,
                     duration: attachments.video.duration,
                 },
-                attachments: attachments.attachments.map<MediaImage>((attachment) => ({
-                    item: attachment.item,
-                    type: attachment.type as MediaImageMimeType,
-                })),
+                attachments: toOtherAttachments(attachments.attachments, attachments.video.item),
             });
         }
     }
