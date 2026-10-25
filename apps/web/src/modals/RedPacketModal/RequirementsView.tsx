@@ -67,7 +67,7 @@ export default memo(function RequirementsView() {
                 </div>
             </div>
             <div className="grow" />
-            <div className="w-full bg-lightBottom80 p-4 shadow-primary backdrop-blur-lg dark:shadow-primaryDark">
+            <div className="w-full bg-lightBottom p-4 shadow-primary backdrop-blur-lg dark:bg-darkBottom dark:shadow-primaryDark">
                 <ActionButton className="rounded-lg" onClick={() => history.push('/confirm')}>
                     <Trans>Next</Trans>
                 </ActionButton>

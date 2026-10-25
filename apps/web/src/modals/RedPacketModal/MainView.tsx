@@ -376,7 +376,7 @@ export default function MainView() {
                 ) : null}
             </div>
             <div className="grow" />
-            <div className="w-full bg-lightBottom80 p-4 shadow-primary backdrop-blur-lg dark:shadow-primaryDark">
+            <div className="w-full bg-lightBottom p-4 shadow-primary backdrop-blur-lg dark:bg-darkBottom dark:shadow-primaryDark">
                 <ChainGuardButton
                     networkType={networkType}
                     targetChainId={chainId}
