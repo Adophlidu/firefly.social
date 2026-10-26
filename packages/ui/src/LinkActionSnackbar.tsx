@@ -35,7 +35,7 @@ export const LinkActionSnackbar = memo(function LinkActionSnackbar({
             description={description}
             action={
                 <ClickableButton
-                    className="bg-primaryBottom text-main hover:bg-primaryBottom/90 h-7 shrink-0 rounded-full px-3 text-xs font-bold"
+                    className="hover:bg-snackbarCloseHover h-7 shrink-0 rounded-full border border-current px-3 text-xs font-bold text-current"
                     onClick={() => {
                         window.open(href, '_blank', 'noopener,noreferrer');
                     }}
