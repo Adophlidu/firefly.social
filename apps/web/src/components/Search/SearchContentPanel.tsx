@@ -56,7 +56,7 @@ export function FilterPopover<F>({
     }, [selected, data, isSelected, onSelected]);
 
     const options = [
-        { key: 'all', item: undefined, label: placeholder, checked: !selected },
+        ...(placeholder ? [{ key: 'all', item: undefined, label: placeholder, checked: !selected }] : []),
         ...data.map((item, index) => ({
             key: index,
             item,

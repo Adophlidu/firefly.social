@@ -65,7 +65,7 @@ function AddCustomERC20ModalContent({
                 <div className="flex items-center gap-2">
                     {chain ? (
                         <>
-                            <ChainIcon chainId={chainId} size={15} />
+                            <ChainIcon chainId={chainId} size={20} />
                             {isMedium && isTag ? null : <span>{chain.name}</span>}
                         </>
                     ) : (
@@ -147,7 +147,6 @@ function AddCustomERC20ModalContent({
                 <div className="flex items-center gap-2.5">
                     <FilterPopover
                         data={filteredChainIds}
-                        popoverClassName="w-[150px]"
                         onSelected={(x) => {
                             if (x) setSelectedChain(x);
                         }}
