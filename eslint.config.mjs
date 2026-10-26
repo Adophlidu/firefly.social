@@ -17,6 +17,7 @@ import {
     webEnvsImportRestriction,
 } from './rules/eslint-envs-app-boundaries.mjs';
 import { importArchitecturalLayerZones } from './rules/eslint-import-architecture-zones.mjs';
+import modalShell from './rules/eslint-plugin-modal-shell.mjs';
 import { webNavigationRestrictedPaths } from './rules/eslint-next-navigation-boundary.mjs';
 import { packageBoundaryConfigs } from './rules/eslint-package-layer-boundaries.mjs';
 import useClientNewline from './rules/eslint-plugin-use-client-newline.mjs';
@@ -659,6 +660,17 @@ export default defineConfig([
         },
         rules: {
             '@masknet/require-project-reference': 'error',
+        },
+    },
+
+    // Modal title bars come from the shared shell (see rules/eslint-plugin-modal-shell.mjs).
+    {
+        files: ['apps/*/src/**/*.tsx', 'packages/*/src/**/*.tsx'],
+        plugins: {
+            'modal-shell': modalShell,
+        },
+        rules: {
+            'modal-shell/no-hand-rolled-header': 'error',
         },
     },
 

@@ -50,7 +50,7 @@ Read the one your task needs, not all of them.
 
 - `docs/architecture.md` when adding an import across layers or packages, when ESLint reports a layer violation, when creating a package, or when opening a modal from a non-component layer.
 - `docs/i18n.md` when adding or changing user-visible strings or translating catalogs.
-- `apps/ui/src/app/guidelines/` (served at `/ui/guidelines/*`) before building tabs, a loading state, a snackbar, an icon button or a dropdown menu: the rules each must follow.
+- `apps/ui/src/app/guidelines/` (served at `/ui/guidelines/*`) before building tabs, a loading state, a snackbar, an icon button, a modal or a dropdown menu: the rules each must follow.
 - `docs/adr/` before changing an area an ADR covers: X session handling (0001, 0002), the Firefly Lens account (0003), `@dimensiondev/ui` and which apps may import it (0004, 0005, 0007, 0008, 0009), apps/ui category URLs (0006), package layer assignment (0010), the icon set (0011).
 - `docs/domain.md` for what the product is: sources, sessions, wallet, betting, perps, DMs, the request path, releases.
 - `CONTEXT.md` for the domain glossary; use its terms in code, issues and PRs.
@@ -65,6 +65,7 @@ Read the one your task needs, not all of them.
 - In-app layers in apps/web: `helpers → store → services/providers → hooks → components/modals/app` only import downward; React contexts live in `contexts/` and feature-bound hooks next to their feature (`components/<Feature>/hooks/`).
 - Cross-package layers: a package never imports a sibling of its own layer or anything above it (`enums` is the base everyone may import; `ui`, `auth`, `miniapps`, `web3` are Layer 1.5, may import each other, and only apps depend on them). Map in `docs/architecture.md`.
 - Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`, `hotpot`, `lol-worlds-2026`).
+- A modal's title bar comes from the `@dimensiondev/ui/Modal` shell (`title` + `enableClose`/`enableBack`, actions in `titleActions`) or from `ModalTitle`; no `CloseButton`, `BackButton` or `DialogTitle` inside a bare `<Modal>`.
 - In apps/web, the wagmi/AppKit stack is reached only through `configs/wagmiClientLoader.ts`; a raw `import('#/configs/wagmiClient.js')` elsewhere adds ~540 KB to every page.
 
 ## Conventions ESLint does not enforce

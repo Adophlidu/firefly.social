@@ -27,6 +27,8 @@ import { FooModalRef } from '#/modals/FooModal/refs.js';
 FooModalRef.open({ id: 'xyz' });
 ```
 
+The modal itself renders the shared shell: `<Modal title={...} enableClose>` (or `enableBack`), styled through `className` / `panelClassName` / `titleClassName`, with header actions in `titleActions`. When the title is decided inside the modal (a memory router), the view renders `ModalTitle`. A hand-rolled title row in a child component is not caught by `modal-shell/no-hand-rolled-header`, so flag it in review. Rules: `apps/ui/src/app/guidelines/modal`.
+
 ## 3. Import Rules
 
 | Rule                                           | Bad                                           | Good                                            |
