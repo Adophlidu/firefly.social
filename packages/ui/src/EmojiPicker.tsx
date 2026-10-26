@@ -62,7 +62,7 @@ export const EmojiPicker = memo(function EmojiPicker({
                 height={300}
                 theme={theme as Theme}
                 lazyLoadEmojis={!isMedium}
-                width={isMedium ? undefined : '100%'}
+                width={isMedium ? 350 : '100%'}
                 className={isMedium ? undefined : '!border-none'}
                 onEmojiClick={({ emoji }) => handleSelect(emoji)}
             />
@@ -78,7 +78,10 @@ export const EmojiPicker = memo(function EmojiPicker({
                 onClickOutside={() => setOpen(false)}
                 content={picker}
                 placement="top"
-                className="!bg-transparent"
+                // Tippy default maxWidth is 350 with 9px content padding, which
+                // squeezes the 350px picker while the skeleton stays full width.
+                maxWidth="none"
+                className="!bg-transparent [&>.tippy-content]:!p-0"
                 duration={200}
                 arrow={false}
                 interactive
