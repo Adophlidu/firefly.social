@@ -46,6 +46,12 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                 description: 'Sizes, Firefly icons, required tooltips, hover backgrounds and shapes.',
             },
             {
+                slug: 'guideline-menu',
+                title: 'Menu',
+                href: '/guidelines/menu',
+                description: 'Action menus and dense list menus: MenuGroup, MenuButton, MenuListItem and selection.',
+            },
+            {
                 slug: 'guideline-modal',
                 title: 'Modal',
                 href: '/guidelines/modal',
