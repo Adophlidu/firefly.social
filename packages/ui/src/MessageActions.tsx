@@ -10,6 +10,8 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
+import { LoadingIcon } from '#/LoadingIcon.js';
+
 export type MessageFeedback = 'like' | 'dislike';
 
 export interface MessageActionsProps {
@@ -17,6 +19,10 @@ export interface MessageActionsProps {
     copyLabel: string;
     copiedLabel: string;
     shareLabel?: string;
+    /** Replaces the share glyph with a spinner while a share link is being created. */
+    shareLoading?: boolean;
+    /** Disables share without a spinner (e.g. another share is already in flight). */
+    shareDisabled?: boolean;
     reloadLabel?: string;
     /** Like and dislike show only when both labels are given. */
     likeLabel?: string;
@@ -32,11 +38,13 @@ function ActionIconButton({
     label,
     onClick,
     pressed,
+    disabled,
     children,
 }: {
     label: string;
     onClick: () => void;
     pressed?: boolean;
+    disabled?: boolean;
     children: ReactNode;
 }) {
     return (
@@ -45,7 +53,12 @@ function ActionIconButton({
                 type="button"
                 aria-label={label}
                 aria-pressed={pressed}
-                className={cn('hover:bg-lightBg hover:text-main rounded p-1.5', pressed ? 'text-main' : 'text-second')}
+                aria-busy={disabled || undefined}
+                disabled={disabled}
+                className={cn(
+                    'hover:bg-lightBg hover:text-main rounded p-1.5 disabled:cursor-not-allowed disabled:opacity-50',
+                    pressed ? 'text-main' : 'text-second',
+                )}
                 onClick={onClick}
             >
                 {children}
@@ -59,6 +72,8 @@ export const MessageActions = memo(function MessageActions({
     copyLabel,
     copiedLabel,
     shareLabel,
+    shareLoading = false,
+    shareDisabled = false,
     reloadLabel,
     likeLabel,
     dislikeLabel,
@@ -114,8 +129,8 @@ export const MessageActions = memo(function MessageActions({
                 </ActionIconButton>
             ) : null}
             {onShare && shareLabel ? (
-                <ActionIconButton label={shareLabel} onClick={onShare}>
-                    <ShareIcon width={16} height={16} />
+                <ActionIconButton label={shareLabel} onClick={onShare} disabled={shareLoading || shareDisabled}>
+                    {shareLoading ? <LoadingIcon size="sm" /> : <ShareIcon width={16} height={16} />}
                 </ActionIconButton>
             ) : null}
             {likeLabel && dislikeLabel && feedback !== 'dislike' ? (

@@ -120,6 +120,9 @@ msgstr "暗号資産相場"
 msgid "Ended"
 msgstr "終了"
 
+msgid "Could not load this shared conversation."
+msgstr "この共有会話を読み込めませんでした。"
+
 msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 msgstr "USDC を持っていて、Arbitrum で利回りを得たいです。おすすめは何ですか？"
 
@@ -447,9 +450,6 @@ msgstr "30 日平均 APY が最も高く安定している ETH ステーキン�
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
-
-msgid "Link copied."
-msgstr "リンクをコピーしました。"
 
 msgid "Context cleared"
 msgstr "コンテキストをクリアしました"
@@ -1132,6 +1132,9 @@ msgstr "Lido stETH プールの APY は過去 1 か月でどう変化しまし�
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 取引量"
 
+msgid "Shared conversation not found."
+msgstr "共有された会話が見つかりません。"
+
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "{0} に金額 0 のトランザクションを送信"
@@ -1250,9 +1253,6 @@ msgstr "Solana 上にはどんなステーブルコインがあり、それぞ�
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
-
-msgid "Share is coming soon."
-msgstr "共有機能は近日公開予定です。"
 
 msgid "How much did Hyperliquid earn over the last 30 days?"
 msgstr "Hyperliquid は過去 30 日間でいくら稼ぎましたか？"
@@ -1410,6 +1410,9 @@ msgstr "今年最大のハッキング事件"
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} の認証がタイムアウトしました。"
 
+msgid "Link copied to clipboard."
+msgstr "リンクをクリップボードにコピーしました。"
+
 msgid "Members"
 msgstr "メンバー"
 
@@ -1444,6 +1447,9 @@ msgstr "取引高上位の DEX"
 
 msgid "Rank chains by TVL"
 msgstr "チェーン別 TVL ランキング"
+
+msgid "Open link"
+msgstr "リンクを開く"
 
 msgid "Followers"
 msgstr "フォロワー"
@@ -1561,6 +1567,9 @@ msgstr "Solana 上のステーブルコイン"
 
 msgid "GIFs"
 msgstr "GIF"
+
+msgid "Could not create the share link."
+msgstr "共有リンクを作成できませんでした。"
 
 msgid "Close"
 msgstr "閉じる"

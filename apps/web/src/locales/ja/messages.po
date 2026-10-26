@@ -6876,6 +6876,9 @@ msgstr "前のメディア"
 msgid "Back to home"
 msgstr "ホームに戻る"
 
+msgid "Open link"
+msgstr "リンクを開く"
+
 msgid "Financial crime."
 msgstr "金融犯罪。"
 

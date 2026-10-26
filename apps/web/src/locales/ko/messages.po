@@ -6876,6 +6876,9 @@ msgstr "이전 미디어"
 msgid "Back to home"
 msgstr "홈으로 돌아가기"
 
+msgid "Open link"
+msgstr "링크 열기"
+
 msgid "Financial crime."
 msgstr "금융 범죄."
 

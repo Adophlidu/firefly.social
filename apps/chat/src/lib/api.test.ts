@@ -1,7 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { EVE_HOST } from '#/constants.js';
-import { compactSession, fetchFollowupSuggestions, getCredentials, putCredential } from '#/lib/api.js';
+import {
+    compactSession,
+    createShare,
+    fetchFollowupSuggestions,
+    getCredentials,
+    getShare,
+    putCredential,
+    ShareNotFoundError,
+} from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 
 vi.mock('#/lib/auth.js', () => ({
@@ -102,6 +110,80 @@ describe('getCredentials', () => {
             headers: { Authorization: 'Bearer t' },
         });
         expect(result.providers[0].requiredFields).toEqual(['key', 'secret', 'passphrase']);
+    });
+});
+
+describe('createShare', () => {
+    it('POSTs turnIds when sharing one turn', async () => {
+        const fetchMock = vi.fn(async () => ({
+            json: async () => ({
+                ok: true,
+                share: {
+                    shareId: 'kJ3nShareIdxxxxxxxxxx',
+                    sessionId: 'wrun_abc',
+                    title: 'BTC price',
+                    turnIds: ['turn_01'],
+                    createdAt: 'now',
+                },
+            }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const result = await createShare('wrun_abc', ['turn_01']);
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/wrun_abc/shares`, {
+            method: 'POST',
+            body: JSON.stringify({ turnIds: ['turn_01'] }),
+            headers: { Authorization: 'Bearer t', 'Content-Type': 'application/json' },
+        });
+        expect(result.share.shareId).toBe('kJ3nShareIdxxxxxxxxxx');
+    });
+
+    it('POSTs an empty body when sharing the whole thread', async () => {
+        const fetchMock = vi.fn(async () => ({
+            json: async () => ({
+                ok: true,
+                share: { shareId: 'allTurnsShareIdxxxxxx', sessionId: 'wrun_abc', title: null, createdAt: 'now' },
+            }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        await createShare('wrun_abc');
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/wrun_abc/shares`, {
+            method: 'POST',
+            body: JSON.stringify({}),
+            headers: { Authorization: 'Bearer t', 'Content-Type': 'application/json' },
+        });
+    });
+});
+
+describe('getShare', () => {
+    it('GETs the public share route without auth headers', async () => {
+        vi.mocked(getAuthHeaders).mockClear();
+        const fetchMock = vi.fn(async () => ({
+            json: async () => ({
+                ok: true,
+                share: { shareId: 'kJ3nShareIdxxxxxxxxxx', title: 'BTC price', createdAt: 'now' },
+                events: [],
+            }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const result = await getShare('kJ3nShareIdxxxxxxxxxx');
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/shares/kJ3nShareIdxxxxxxxxxx`);
+        expect(getAuthHeaders).not.toHaveBeenCalled();
+        expect(result.share.title).toBe('BTC price');
+    });
+
+    it('throws ShareNotFoundError on HTTP 404', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => ({ status: 404, json: async () => ({ ok: false, error: 'No such share.' }) })),
+        );
+
+        await expect(getShare('missing')).rejects.toBeInstanceOf(ShareNotFoundError);
     });
 });
 

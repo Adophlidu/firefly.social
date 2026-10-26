@@ -81,6 +81,8 @@ function asMediaViewerEntries(value: unknown): Array<{ url: string; title: strin
 
 interface ChatEmbedProps {
     sessionId?: string;
+    /** Public share snapshot — iframe loads `/chat-iframe/share/:id`, no history drawer. */
+    shareId?: string;
 }
 
 /**
@@ -119,7 +121,7 @@ interface ChatEmbedProps {
  * `iframeKey`, so a session switch (which remounts the iframe) brings it back
  * without an effect-driven reset.
  */
-export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) {
+export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmbedProps) {
     const router = useRouter();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [credentialsModal, setCredentialsModal] = useState<{
@@ -141,7 +143,12 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const refreshMediaViewer = useMediaViewerStore.use.refresh();
     const setMediaViewerEntries = useMediaViewerStore.use.setEntries();
     const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
-    const iframeKey = sessionId ?? `new-${blankChatNonce}`;
+    const iframeKey = shareId ? `share-${shareId}` : (sessionId ?? `new-${blankChatNonce}`);
+    const iframeSrc = shareId
+        ? `/chat-iframe/share/${shareId}`
+        : sessionId
+          ? `/chat-iframe/${sessionId}`
+          : '/chat-iframe';
     const isIframeLoaded = loadedIframeKey === iframeKey;
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
@@ -286,7 +293,9 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const hasShownFrame = useRef(false);
     useEffect(() => {
         const startHandoffChat = () => {
-            if (sessionId) return;
+            // Share snapshots keep a fixed iframe src; do not rewrite the host
+            // URL out from under ChatAccessGate's public-share bypass.
+            if (sessionId || shareId) return;
             lastSyncedSessionId.current = undefined;
             setStreamingSessionId(null);
             setBlankChatNonce((n) => n + 1);
@@ -297,7 +306,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
         return useChatHandoffStore.subscribe((state, prevState) => {
             if (state.handoff && state.handoff !== prevState.handoff) startHandoffChat();
         });
-    }, [sessionId]);
+    }, [sessionId, shareId]);
 
     useEffect(() => {
         setStreamingSessionId(null);
@@ -318,10 +327,12 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                         ref={bridgeFrameRef}
                         key={iframeKey}
                         title="Firefly Chat"
-                        src={sessionId ? `/chat-iframe/${sessionId}` : '/chat-iframe'}
+                        src={iframeSrc}
                         className="chat-embed-frame size-full border-0 bg-transparent"
                         onLoad={() => {
                             setLoadedIframeKey(iframeKey);
+                            // Share snapshots have no composer; skip the focus ping.
+                            if (shareId) return;
                             // History-drawer close pings after its leave transition
                             // — Headless UI's trap still holds focus until then.
                             if (pendingComposerFocus.current) return;
@@ -353,37 +364,39 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 <MediaViewerPanel />
             </div>
 
-            <ChatHistoryDrawer
-                open={isHistoryOpen}
-                activeSessionId={sessionId ?? null}
-                streamingSessionId={streamingSessionId}
-                onClose={() => setIsHistoryOpen(false)}
-                onExited={() => {
-                    if (!pendingComposerFocus.current) return;
-                    pendingComposerFocus.current = false;
-                    iframeRef.current?.contentWindow?.postMessage(
-                        { source: 'firefly-web', type: 'focus-composer' },
-                        window.location.origin,
-                    );
-                }}
-                onSelect={(id) => {
-                    pendingComposerFocus.current = true;
-                    lastSyncedSessionId.current = id;
-                    router.push(`/chat/${id}`);
-                }}
-                onNewChat={() => {
-                    pendingComposerFocus.current = true;
-                    resetToNewChat();
-                }}
-                onArchive={(id) => {
-                    const currentId = sessionId ?? lastSyncedSessionId.current;
-                    if (id !== currentId) return;
-                    iframeRef.current?.contentWindow?.postMessage(
-                        { source: 'firefly-web', type: 'session-archived', sessionId: id },
-                        window.location.origin,
-                    );
-                }}
-            />
+            {shareId ? null : (
+                <ChatHistoryDrawer
+                    open={isHistoryOpen}
+                    activeSessionId={sessionId ?? null}
+                    streamingSessionId={streamingSessionId}
+                    onClose={() => setIsHistoryOpen(false)}
+                    onExited={() => {
+                        if (!pendingComposerFocus.current) return;
+                        pendingComposerFocus.current = false;
+                        iframeRef.current?.contentWindow?.postMessage(
+                            { source: 'firefly-web', type: 'focus-composer' },
+                            window.location.origin,
+                        );
+                    }}
+                    onSelect={(id) => {
+                        pendingComposerFocus.current = true;
+                        lastSyncedSessionId.current = id;
+                        router.push(`/chat/${id}`);
+                    }}
+                    onNewChat={() => {
+                        pendingComposerFocus.current = true;
+                        resetToNewChat();
+                    }}
+                    onArchive={(id) => {
+                        const currentId = sessionId ?? lastSyncedSessionId.current;
+                        if (id !== currentId) return;
+                        iframeRef.current?.contentWindow?.postMessage(
+                            { source: 'firefly-web', type: 'session-archived', sessionId: id },
+                            window.location.origin,
+                        );
+                    }}
+                />
+            )}
 
             <ChatCredentialsModal
                 open={credentialsModal.open}

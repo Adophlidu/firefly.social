@@ -21,6 +21,10 @@ interface AssistantMessageProps {
     interactive: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
     onShare?: () => void;
+    /** True while this turn's share link is being created. */
+    shareLoading?: boolean;
+    /** Disables share without a spinner (e.g. another share is already in flight). */
+    shareDisabled?: boolean;
     /** Reload is only wired on the latest thread message. */
     onReload?: () => void;
     /** eve's session id, for fetching follow-up suggestions. Null before the first reply names it. */
@@ -38,6 +42,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.sessionId !== next.sessionId ||
         prev.onRespond !== next.onRespond ||
         prev.onShare !== next.onShare ||
+        prev.shareLoading !== next.shareLoading ||
+        prev.shareDisabled !== next.shareDisabled ||
         prev.onReload !== next.onReload ||
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential
@@ -58,6 +64,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     interactive,
     onRespond,
     onShare,
+    shareLoading = false,
+    shareDisabled = false,
     onReload,
     sessionId = null,
     onSendFollowup,
@@ -112,6 +120,8 @@ export const AssistantMessage = memo(function AssistantMessage({
             interactive={interactive}
             onRespond={onRespond}
             onShare={onShare}
+            shareLoading={shareLoading}
+            shareDisabled={shareDisabled}
             onReload={onReload}
             onSendFollowup={onSendFollowup}
             onBindCredential={onBindCredential}

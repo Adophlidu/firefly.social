@@ -6876,6 +6876,9 @@ msgstr "上一个媒体"
 msgid "Back to home"
 msgstr "返回首页"
 
+msgid "Open link"
+msgstr "打开链接"
+
 msgid "Financial crime."
 msgstr "金融犯罪。"
 

@@ -122,6 +122,9 @@ msgstr "Crypto Quotes"
 msgid "Ended"
 msgstr "Ended"
 
+msgid "Could not load this shared conversation."
+msgstr "Could not load this shared conversation."
+
 msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 msgstr "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 
@@ -451,9 +454,6 @@ msgstr "Which ETH staking pools have the highest and most stable 30-day average 
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Making {etherscanCount} Etherscan requests"
-
-msgid "Link copied."
-msgstr "Link copied."
 
 msgid "Context cleared"
 msgstr "Context cleared"
@@ -1145,6 +1145,9 @@ msgstr "How has the APY of the Lido stETH pool changed over the past month?"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
+msgid "Shared conversation not found."
+msgstr "Shared conversation not found."
+
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Send a zero-value transaction to {0}"
@@ -1263,9 +1266,6 @@ msgstr "Which stablecoins are on Solana, and how much of each is there?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "You need to connect your {sourceName} account to use this feature."
-
-msgid "Share is coming soon."
-msgstr "Share is coming soon."
 
 msgid "How much did Hyperliquid earn over the last 30 days?"
 msgstr "How much did Hyperliquid earn over the last 30 days?"
@@ -1423,6 +1423,9 @@ msgstr "Biggest hacks this year"
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} authorization timed out."
 
+msgid "Link copied to clipboard."
+msgstr "Link copied to clipboard."
+
 msgid "Members"
 msgstr "Members"
 
@@ -1458,6 +1461,9 @@ msgstr "Top DEXs by volume"
 
 msgid "Rank chains by TVL"
 msgstr "Rank chains by TVL"
+
+msgid "Open link"
+msgstr "Open link"
 
 msgid "Followers"
 msgstr "Followers"
@@ -1575,6 +1581,9 @@ msgstr "Stablecoins on Solana"
 
 msgid "GIFs"
 msgstr "GIFs"
+
+msgid "Could not create the share link."
+msgstr "Could not create the share link."
 
 msgid "Close"
 msgstr "Close"

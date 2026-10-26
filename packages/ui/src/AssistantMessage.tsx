@@ -27,6 +27,10 @@ export interface AssistantMessageProps {
     interactive: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
     onShare?: () => void;
+    /** True while this turn's share link is being created. */
+    shareLoading?: boolean;
+    /** Disables share without a spinner (e.g. another share is already in flight). */
+    shareDisabled?: boolean;
     /** Reload is only wired on the latest thread message. */
     onReload?: () => void;
     /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
@@ -64,6 +68,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.interactive !== next.interactive ||
         prev.onRespond !== next.onRespond ||
         prev.onShare !== next.onShare ||
+        prev.shareLoading !== next.shareLoading ||
+        prev.shareDisabled !== next.shareDisabled ||
         prev.onReload !== next.onReload ||
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
@@ -102,6 +108,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     interactive,
     onRespond,
     onShare,
+    shareLoading = false,
+    shareDisabled = false,
     onReload,
     onSendFollowup,
     onBindCredential,
@@ -278,6 +286,8 @@ export const AssistantMessage = memo(function AssistantMessage({
                     copyLabel={t`Copy`}
                     copiedLabel={t`Copied`}
                     shareLabel={hasQuestion ? undefined : t`Share`}
+                    shareLoading={shareLoading}
+                    shareDisabled={shareDisabled}
                     reloadLabel={onReload ? t`Reload` : undefined}
                     likeLabel={t`Good response`}
                     dislikeLabel={t`Bad response`}

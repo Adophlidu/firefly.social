@@ -310,6 +310,13 @@ export interface IframeBridgeRequestArguments {
          * expand and report. Optional and additive: a host that predates it simply ignores it.
          */
         detail?: string;
+        /** Secondary line under `message` (e.g. that a URL is on the clipboard). */
+        description?: string;
+        /**
+         * When set, the host shows an open-link action that opens this URL.
+         * Optional and additive: a host that predates it simply ignores it.
+         */
+        href?: string;
     };
     [IframeBridgeMethod.LOGIN]: {
         source?: string;

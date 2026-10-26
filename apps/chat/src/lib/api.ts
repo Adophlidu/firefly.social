@@ -140,3 +140,50 @@ export function compactSession(sessionId: string): Promise<void> {
 export function clearSession(sessionId: string): Promise<void> {
     return postSessionControl('clear', sessionId);
 }
+
+/** Snapshot published for a public share link. */
+export interface ChatShareRow {
+    readonly shareId: string;
+    readonly sessionId?: string;
+    readonly title: string | null;
+    readonly turnIds?: readonly string[];
+    readonly modelId?: string | null;
+    readonly createdAt: string;
+}
+
+export interface ChatShare {
+    readonly share: ChatShareRow;
+    readonly events: readonly MessageStreamEvent[];
+}
+
+/**
+ * Publishes a snapshot of the thread (or of `{ turnIds }` only). Omit or pass
+ * an empty `turnIds` to share every finished turn — see firefly_agent
+ * doc/api.md "Sharing a thread".
+ */
+export function createShare(sessionId: string, turnIds?: readonly string[]): Promise<{ share: ChatShareRow }> {
+    const body = turnIds?.length ? { turnIds } : {};
+    return apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}/shares`, {
+        method: 'POST',
+        body: JSON.stringify(body),
+    });
+}
+
+/** Unknown or revoked share id — both map to HTTP 404 on the agent. */
+export class ShareNotFoundError extends Error {
+    constructor(message = 'No such share.') {
+        super(message);
+        this.name = 'ShareNotFoundError';
+    }
+}
+
+/**
+ * Public read of a share link — no auth. Unknown or revoked ids both 404.
+ */
+export async function getShare(shareId: string): Promise<ChatShare> {
+    const response = await fetch(`${EVE_HOST}/api/shares/${encodeURIComponent(shareId)}`);
+    if (response.status === 404) throw new ShareNotFoundError();
+    const body = (await response.json()) as ApiResult<ChatShare> | { ok: false; error: string };
+    if (!body.ok) throw new Error(body.error);
+    return body as ApiResult<ChatShare>;
+}

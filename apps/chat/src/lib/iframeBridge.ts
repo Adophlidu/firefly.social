@@ -26,6 +26,12 @@ export function requestHostLogin() {
 
 export type HostSnackbarType = IframeBridgeRequestArguments[IframeBridgeMethod.ENQUEUE_MESSAGE]['type'];
 
+export interface HostEnqueueMessageOptions {
+    description?: string;
+    href?: string;
+    duration?: number;
+}
+
 /**
  * Ask the host to show a snackbar in ITS OWN document. A snackbar rendered
  * inside this iframe is clipped to the iframe's box and sits wherever the host
@@ -33,9 +39,19 @@ export type HostSnackbarType = IframeBridgeRequestArguments[IframeBridgeMethod.E
  * other Firefly toast. No-op outside an iframe: `useEnqueueSnackbar` falls back
  * to this app's own SnackbarProvider there.
  */
-export function requestHostEnqueueMessage(type: HostSnackbarType, message: string) {
+export function requestHostEnqueueMessage(
+    type: HostSnackbarType,
+    message: string,
+    options: HostEnqueueMessageOptions = {},
+) {
     if (!isEmbedded()) return;
-    void iframeBridgeProvider.request(IframeBridgeMethod.ENQUEUE_MESSAGE, { type, message });
+    void iframeBridgeProvider.request(IframeBridgeMethod.ENQUEUE_MESSAGE, {
+        type,
+        message,
+        ...(options.description ? { description: options.description } : {}),
+        ...(options.href ? { href: options.href } : {}),
+        ...(options.duration !== undefined ? { duration: options.duration } : {}),
+    });
 }
 
 /**

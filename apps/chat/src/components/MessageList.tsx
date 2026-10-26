@@ -54,7 +54,12 @@ interface MessageListProps {
     /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
     error?: Error;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
-    onShare?: () => void;
+    /** Creates a public share of the turn that owns this assistant message. */
+    onShare?: (turnId: string) => void;
+    /** Turn id whose share button should show a spinner, if any. */
+    sharingTurnId?: string | null;
+    /** True while any share (header or per-message) is in flight. */
+    shareDisabled?: boolean;
     onReload: () => void;
     /** eve's session id, threaded down for follow-up suggestions. Null before the first reply names it. */
     sessionId?: string | null;
@@ -80,6 +85,8 @@ export const MessageList = memo(function MessageList({
     error,
     onRespond,
     onShare,
+    sharingTurnId = null,
+    shareDisabled = false,
     onReload,
     sessionId = null,
     onSendFollowup,
@@ -373,6 +380,7 @@ export const MessageList = memo(function MessageList({
                         if (!hasVisibleContent(message)) return null;
                         const isLatest = index === messages.length - 1;
                         const interactive = isLatest && !readOnly;
+                        const turnId = message.metadata?.turnId;
                         return (
                             <Fragment key={message.id}>
                                 <div data-assistant-message="" className="min-w-0">
@@ -386,7 +394,15 @@ export const MessageList = memo(function MessageList({
                                         // that is still waiting for a reply.
                                         interactive={interactive}
                                         onRespond={onRespond}
-                                        onShare={onShare}
+                                        onShare={
+                                            onShare && turnId
+                                                ? () => {
+                                                      onShare(turnId);
+                                                  }
+                                                : undefined
+                                        }
+                                        shareLoading={turnId !== undefined && turnId === sharingTurnId}
+                                        shareDisabled={shareDisabled ? turnId !== sharingTurnId : false}
                                         onReload={interactive ? onReload : undefined}
                                         sessionId={sessionId}
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}

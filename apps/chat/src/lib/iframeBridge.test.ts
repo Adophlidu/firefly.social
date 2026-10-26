@@ -41,10 +41,25 @@ describe('requestHostEnqueueMessage', () => {
         });
     });
 
+    it('forwards an open-link href when given', () => {
+        stubWindow(true);
+        request.mockResolvedValue(undefined);
+
+        requestHostEnqueueMessage('success', 'Link copied to clipboard.', {
+            href: 'https://firefly.social/chat/share/abc',
+        });
+
+        expect(request).toHaveBeenCalledWith(IframeBridgeMethod.ENQUEUE_MESSAGE, {
+            type: 'success',
+            message: 'Link copied to clipboard.',
+            href: 'https://firefly.social/chat/share/abc',
+        });
+    });
+
     it('does nothing standalone, where the local SnackbarProvider shows it instead', () => {
         stubWindow(false);
 
-        requestHostEnqueueMessage('info', 'Link copied.');
+        requestHostEnqueueMessage('info', 'Link copied to clipboard.');
 
         expect(request).not.toHaveBeenCalled();
     });

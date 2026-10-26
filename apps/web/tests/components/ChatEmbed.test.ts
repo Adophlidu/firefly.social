@@ -84,6 +84,13 @@ describe('ChatEmbed loading state', () => {
     });
 });
 
+describe('ChatEmbed share', () => {
+    test('points the iframe at the public share route', () => {
+        render(createElement(ChatEmbed, { shareId: 'kJ3nShareIdxxxxxxxxxx' }));
+        expect(screen.getByTitle('Firefly Chat').getAttribute('src')).toBe('/chat-iframe/share/kJ3nShareIdxxxxxxxxxx');
+    });
+});
+
 describe('ChatEmbed new chat', () => {
     test('asks the iframe to drop a thread that never received a session id', () => {
         const { frame } = renderEmbed();

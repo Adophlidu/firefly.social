@@ -49,7 +49,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                         autoHideDuration={4000}
                         classes={{}}
                         // Only the standalone /chat load renders here; embedded, snackbars go to
-                        // the host (see hooks/useEnqueueSnackbar.ts). Top-right of the page, and
+                        // the host (see hooks/useEnqueueSnackbar.tsx). Top-right of the page, and
                         // clicks pass through the container itself.
                         containerClassName="pointer-events-none !z-toast [&>*]:pointer-events-auto"
                     >

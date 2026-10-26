@@ -6916,6 +6916,9 @@ msgstr "Contenido anterior"
 msgid "Back to home"
 msgstr "Volver al inicio"
 
+msgid "Open link"
+msgstr "Abrir enlace"
+
 msgid "Financial crime."
 msgstr "Delito financiero."
 

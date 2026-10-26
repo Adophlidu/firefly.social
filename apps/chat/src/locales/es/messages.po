@@ -123,6 +123,9 @@ msgstr "Cotizaciones cripto"
 msgid "Ended"
 msgstr "Finalizado"
 
+msgid "Could not load this shared conversation."
+msgstr "No se pudo cargar esta conversación compartida."
+
 msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 msgstr "Tengo USDC y quiero obtener algo de rendimiento en Arbitrum. ¿Qué me recomiendas?"
 
@@ -452,9 +455,6 @@ msgstr "¿Qué pools de staking de ETH tienen el APY medio a 30 días más alto 
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
-
-msgid "Link copied."
-msgstr "Enlace copiado."
 
 msgid "Context cleared"
 msgstr "Contexto borrado"
@@ -1146,6 +1146,9 @@ msgstr "¿Cómo ha cambiado el APY del pool de Lido stETH en el último mes?"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
 
+msgid "Shared conversation not found."
+msgstr "Conversación compartida no encontrada."
+
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Enviar una transacción de valor cero a {0}"
@@ -1264,9 +1267,6 @@ msgstr "¿Qué stablecoins hay en Solana y cuánto hay de cada una?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
-
-msgid "Share is coming soon."
-msgstr "Compartir estará disponible próximamente."
 
 msgid "How much did Hyperliquid earn over the last 30 days?"
 msgstr "¿Cuánto ganó Hyperliquid en los últimos 30 días?"
@@ -1424,6 +1424,9 @@ msgstr "Los mayores hackeos del año"
 msgid "{displayName} authorization timed out."
 msgstr "La autorización de {displayName} expiró."
 
+msgid "Link copied to clipboard."
+msgstr "Enlace copiado al portapapeles."
+
 msgid "Members"
 msgstr "Miembros"
 
@@ -1459,6 +1462,9 @@ msgstr "DEX con mayor volumen"
 
 msgid "Rank chains by TVL"
 msgstr "Ranking de cadenas por TVL"
+
+msgid "Open link"
+msgstr "Abrir enlace"
 
 msgid "Followers"
 msgstr "Seguidores"
@@ -1576,6 +1582,9 @@ msgstr "Stablecoins en Solana"
 
 msgid "GIFs"
 msgstr "GIFs"
+
+msgid "Could not create the share link."
+msgstr "No se pudo crear el enlace para compartir."
 
 msgid "Close"
 msgstr "Cerrar"

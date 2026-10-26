@@ -36,7 +36,7 @@ import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
-import { type ChatSessionHistory, clearSession, compactSession } from '#/lib/api.js';
+import { type ChatSessionHistory, clearSession, compactSession, createShare } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
     buildAttachmentUserContent,
@@ -83,6 +83,7 @@ import { getRegenerateTurn } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
+import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
@@ -137,6 +138,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         null,
     );
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
+    // `'all'` = header share; a turn id = that assistant message's share.
+    const [shareBusy, setShareBusy] = useState<'all' | string | null>(null);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
         !IS_PRODUCTION && sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
     );
@@ -571,9 +574,40 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         [respond],
     );
 
-    const handleShareMessage = useCallback(() => {
-        enqueueSnackbar(t`Share is coming soon.`, { variant: 'info' });
-    }, [enqueueSnackbar, t]);
+    const copyShareLink = useCallback(
+        async (session: string, turnIds?: readonly string[]) => {
+            const { share } = await createShare(session, turnIds);
+            const shareUrl = buildPublicShareUrl(share.shareId);
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+            } catch {
+                enqueueSnackbar(t`Could not copy the link.`, { variant: 'error' });
+                return;
+            }
+
+            enqueueSnackbar(t`Link copied to clipboard.`, {
+                variant: 'success',
+                href: shareUrl,
+            });
+        },
+        [enqueueSnackbar, t],
+    );
+
+    const handleShareMessage = useCallback(
+        (turnId: string) => {
+            const session = effectiveSessionId;
+            if (!session || shareBusy !== null) return;
+            setShareBusy(turnId);
+            void copyShareLink(session, [turnId])
+                .catch(() => {
+                    enqueueSnackbar(t`Could not create the share link.`, { variant: 'error' });
+                })
+                .finally(() => {
+                    setShareBusy(null);
+                });
+        },
+        [copyShareLink, effectiveSessionId, enqueueSnackbar, shareBusy, t],
+    );
 
     // Only the latest reply offers this, so it resends the user turn behind it
     // as a new turn; the earlier answer stays in the thread.
@@ -627,20 +661,17 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         if (effectiveSessionId) setStoredModelId(effectiveSessionId, modelId);
     };
 
-    const handleShare = async () => {
-        // window.location here is this app's own document — reachable directly
-        // only outside an iframe. Embedded, the link a user actually wants is the
-        // HOST page's URL, which this same-origin reverse proxy shares an origin
-        // with: swap this app's own /chat-iframe basePath for the host's /chat.
-        const shareUrl = embedded
-            ? `${window.location.origin}${window.location.pathname.replace(/^\/chat-iframe/, '/chat')}`
-            : window.location.href;
-        try {
-            await navigator.clipboard.writeText(shareUrl);
-            enqueueSnackbar(t`Link copied.`, { variant: 'success' });
-        } catch {
-            enqueueSnackbar(t`Could not copy the link.`, { variant: 'error' });
-        }
+    const handleShare = () => {
+        const session = effectiveSessionId;
+        if (!session || shareBusy !== null) return;
+        setShareBusy('all');
+        void copyShareLink(session)
+            .catch(() => {
+                enqueueSnackbar(t`Could not create the share link.`, { variant: 'error' });
+            })
+            .finally(() => {
+                setShareBusy(null);
+            });
     };
 
     const handleNewSession = () => {
@@ -775,12 +806,16 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 <div className="flex items-center justify-end gap-3 p-4 md:px-6">
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
-                            <IconButton
-                                icon={ShareIcon}
-                                label={t`Share`}
-                                className="text-main"
-                                onClick={() => void handleShare()}
-                            />
+                            {isReadOnly ? null : (
+                                <IconButton
+                                    icon={ShareIcon}
+                                    label={t`Share`}
+                                    className="text-main"
+                                    loading={shareBusy === 'all'}
+                                    disabled={!effectiveSessionId || shareBusy !== null}
+                                    onClick={handleShare}
+                                />
+                            )}
                             <IconButton
                                 icon={ClockIcon}
                                 label={t`History`}
@@ -814,7 +849,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         status={status}
                         error={displayError}
                         onRespond={handleRespond}
-                        onShare={IS_PRODUCTION ? undefined : handleShareMessage}
+                        onShare={isReadOnly ? undefined : handleShareMessage}
+                        sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
+                        shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
                         sessionId={effectiveSessionId}
                         onSendFollowup={isReadOnly ? undefined : handleSendFollowup}

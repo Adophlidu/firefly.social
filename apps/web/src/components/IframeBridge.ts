@@ -40,6 +40,7 @@ import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppM
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { confettiWithRealistic } from '#/helpers/confetti.js';
 import { enqueueChatTurnNotification } from '#/helpers/enqueueChatTurnNotification.js';
+import { enqueueLinkInfoMessage, enqueueLinkSuccessMessage } from '#/helpers/enqueueLinkMessage.js';
 import {
     enqueueErrorMessage,
     enqueueInfoMessage,
@@ -320,7 +321,15 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         ) => {
             switch (params.type) {
                 case 'success':
-                    enqueueSuccessMessage(params.message, { duration: params.duration });
+                    if (params.href) {
+                        enqueueLinkSuccessMessage(params.message, {
+                            duration: params.duration,
+                            href: params.href,
+                            description: params.description,
+                        });
+                    } else {
+                        enqueueSuccessMessage(params.message, { duration: params.duration });
+                    }
                     break;
                 case 'error':
                     // `detail` is the technical text behind the message (a stack, an upstream
@@ -328,7 +337,15 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                     enqueueErrorMessage(params.message, { duration: params.duration, description: params.detail });
                     break;
                 case 'info':
-                    enqueueInfoMessage(params.message, { duration: params.duration });
+                    if (params.href) {
+                        enqueueLinkInfoMessage(params.message, {
+                            duration: params.duration,
+                            href: params.href,
+                            description: params.description,
+                        });
+                    } else {
+                        enqueueInfoMessage(params.message, { duration: params.duration });
+                    }
                     break;
                 case 'warning':
                     enqueueWarningMessage(params.message, { duration: params.duration });
