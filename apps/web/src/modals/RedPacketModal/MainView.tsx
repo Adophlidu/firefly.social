@@ -288,7 +288,7 @@ export default function MainView() {
 
     return (
         <>
-            <div className="flex flex-1 flex-col gap-y-4 bg-lightBottom px-4 pt-2 dark:bg-darkBottom">
+            <div className="flex flex-1 flex-col gap-y-4 bg-bgModal px-4 pt-2">
                 <div className="flex gap-2">
                     <Tabs value={randomType} onChange={setRandomType} variant="solid" className="self-start">
                         {redPacketRandomTabs.map((tab) => (
@@ -372,7 +372,7 @@ export default function MainView() {
                 ) : null}
             </div>
             <div className="grow" />
-            <div className="w-full bg-lightBottom p-4 shadow-primary backdrop-blur-lg dark:bg-darkBottom dark:shadow-primaryDark">
+            <div className="w-full bg-bgModal p-4 shadow-primary backdrop-blur-lg dark:shadow-primaryDark">
                 <ChainGuardButton
                     networkType={networkType}
                     targetChainId={chainId}

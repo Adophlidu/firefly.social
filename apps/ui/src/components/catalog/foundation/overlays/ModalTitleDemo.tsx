@@ -21,7 +21,7 @@ export const ModalTitleDemo = memo(function ModalTitleDemo({ variant }: { varian
             <Dialog open={open} onClose={() => setOpen(false)} className="relative z-50">
                 <div className="fixed inset-0 bg-main/25" aria-hidden="true" onClick={() => setOpen(false)} />
                 <div className="fixed inset-0 flex items-center justify-center p-4">
-                    <DialogPanel className="w-[355px] overflow-hidden rounded-xl border border-secondaryLine bg-lightBottom dark:bg-darkBottom">
+                    <DialogPanel className="w-[355px] overflow-hidden rounded-xl border border-secondaryLine bg-bgModal">
                         {variant === 'back' ? (
                             <ModalTitle
                                 title="Confirm action"

@@ -237,7 +237,7 @@ export default memo(function ConfirmView() {
 
     return (
         <>
-            <div className="flex flex-1 flex-col gap-y-4 bg-lightBottom px-4 pt-2 dark:bg-darkBottom">
+            <div className="flex flex-1 flex-col gap-y-4 bg-bgModal px-4 pt-2">
                 <div className="flex gap-x-4">
                     <div className="flex flex-1 flex-col gap-y-2">
                         <label className="self-start text-sm font-bold leading-[18px]">
@@ -431,7 +431,7 @@ export default memo(function ConfirmView() {
 
             <div className="grow" />
 
-            <div className="w-full bg-lightBottom p-4 shadow-primary backdrop-blur-lg dark:bg-darkBottom dark:shadow-primaryDark">
+            <div className="w-full bg-bgModal p-4 shadow-primary backdrop-blur-lg dark:shadow-primaryDark">
                 <ActionButton
                     onClick={async () => {
                         const coverImageUrl = await handleCreate();

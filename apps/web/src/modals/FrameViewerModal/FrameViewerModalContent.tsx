@@ -205,7 +205,7 @@ export default function FrameViewerModalContent({ open, props }: Props) {
                 }}
             />
             {machine.is('blocking') ? (
-                <div className="absolute inset-0 top-[60px] flex min-h-0 grow flex-col items-center justify-center bg-bg dark:bg-darkBottom">
+                <div className="absolute inset-0 top-[60px] flex min-h-0 grow flex-col items-center justify-center bg-bgModal">
                     <p className="p-2 text-sm font-bold">
                         <Trans>This mini app works only inside Farcaster. Open it there to check it out.</Trans>
                     </p>
@@ -219,7 +219,7 @@ export default function FrameViewerModalContent({ open, props }: Props) {
                     </a>
                 </div>
             ) : machine.is('timeout') ? (
-                <div className="absolute inset-0 top-[60px] flex items-center justify-center bg-lightBottom dark:bg-darkBottom">
+                <div className="absolute inset-0 top-[60px] flex items-center justify-center bg-bgModal">
                     <p className="text-sm">
                         <Trans>Something went wrong. Please try again later.</Trans>
                     </p>

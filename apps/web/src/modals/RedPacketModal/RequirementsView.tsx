@@ -16,7 +16,7 @@ export default memo(function RequirementsView() {
 
     return (
         <>
-            <div className="flex flex-1 flex-col gap-y-4 bg-lightBottom px-4 py-2 dark:bg-darkBottom">
+            <div className="flex flex-1 flex-col gap-y-4 bg-bgModal px-4 py-2">
                 <div className="flex gap-x-[6px] rounded bg-bg p-3">
                     <InfoCircleIcon variant="filled" width={20} height={20} />
                     <div className="flex flex-col gap-2.5 text-start text-small leading-[18px]">
@@ -67,7 +67,7 @@ export default memo(function RequirementsView() {
                 </div>
             </div>
             <div className="grow" />
-            <div className="w-full bg-lightBottom p-4 shadow-primary backdrop-blur-lg dark:bg-darkBottom dark:shadow-primaryDark">
+            <div className="w-full bg-bgModal p-4 shadow-primary backdrop-blur-lg dark:shadow-primaryDark">
                 <ActionButton onClick={() => history.push('/confirm')}>
                     <Trans>Next</Trans>
                 </ActionButton>

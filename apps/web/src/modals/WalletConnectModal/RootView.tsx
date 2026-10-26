@@ -22,7 +22,7 @@ export function RootView() {
     const title = contextTitle ?? <Trans>Connect Wallet</Trans>;
 
     return (
-        <div className="relative flex max-h-[70vh] w-[80vw] max-w-[400px] flex-col rounded-md bg-lightBottom text-medium text-lightMain shadow-popover transition-all dark:bg-darkBottom max-md:size-full max-md:max-h-screen max-md:max-w-[100vw] md:rounded-xl">
+        <div className="relative flex max-h-[70vh] w-[80vw] max-w-[400px] flex-col rounded-md bg-bgModal text-medium text-lightMain shadow-popover transition-all max-md:size-full max-md:max-h-screen max-md:max-w-[100vw] md:rounded-xl">
             <h3 className="relative h-14 shrink-0 pt-safe">
                 {isMain || isFinalView ? (
                     <CloseButton onClick={() => closeWalletConnectModal()} className="absolute left-4 top-4" />
@@ -44,7 +44,7 @@ export function RootView() {
             >
                 <Outlet />
                 {loading ? (
-                    <div className="absolute inset-0 flex min-h-10 items-center justify-center bg-lightBottom dark:bg-darkBottom">
+                    <div className="absolute inset-0 flex min-h-10 items-center justify-center bg-bgModal">
                         <LoadingIcon />
                     </div>
                 ) : null}

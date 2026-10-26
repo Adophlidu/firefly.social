@@ -17,7 +17,7 @@ export default memo(function HistoryView() {
     const { account } = useChainContext({ networkType });
 
     return (
-        <div className="flex flex-1 grow flex-col bg-lightBottom px-4 py-2 dark:bg-darkBottom">
+        <div className="flex flex-1 grow flex-col bg-bgModal px-4 py-2">
             <div className="flex gap-2">
                 <Tabs value={historyType} onChange={setHistoryType} variant="solid" className="self-start">
                     <Tab value={ActionType.Claim} key="claimed">

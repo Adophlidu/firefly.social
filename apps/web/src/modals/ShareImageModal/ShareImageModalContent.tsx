@@ -119,7 +119,7 @@ export const ShareImageModalContent = memo(function ShareImageModalContent(props
             </div>
             <div className="no-scrollbar relative mx-5 max-h-[60vh] overflow-y-auto rounded-xl">
                 {loading || hasError ? (
-                    <div className="absolute inset-0 z-1 flex items-center justify-center bg-lightBottom dark:bg-darkBottom">
+                    <div className="absolute inset-0 z-1 flex items-center justify-center bg-bgModal">
                         {loading ? (
                             <LoadingIcon size="lg" className="text-main" />
                         ) : hasError ? (
