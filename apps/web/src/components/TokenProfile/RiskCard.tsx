@@ -20,7 +20,7 @@ export const RiskCard = memo<RiskCardProps>(function RiskCard({ level, messages,
         level === SecurityMessageLevel.High ? (
             <AlertCircleIcon variant="filled" color="#ff3545" width={16} height={16} className="shrink-0" />
         ) : level === SecurityMessageLevel.Medium ? (
-            <AlertCircleIcon color="#ff3545" width={16} height={16} className="shrink-0" />
+            <AlertCircleIcon width={16} height={16} className="shrink-0 text-warn" />
         ) : null;
 
     const textColor = {

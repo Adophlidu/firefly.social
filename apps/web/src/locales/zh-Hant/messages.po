@@ -1169,10 +1169,6 @@ msgstr "小"
 msgid "×{0} shares"
 msgstr "×{0} 份"
 
-#. placeholder {0}: formatTopHoldingPercentage(percentage)
-msgid "Top {bucket} holding %: {0}"
-msgstr "前 {bucket} 名持有佔比：{0}"
-
 msgid "Search Identity"
 msgstr "搜尋身分"
 
@@ -6608,6 +6604,9 @@ msgstr "比賽"
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"
 msgstr "在 {sourceName} 新增 #{0} 失敗"
+
+msgid "Top {bucket} holders' share of supply"
+msgstr "前 {bucket} 名持有者佔總供應量"
 
 msgid "Language"
 msgstr "語言"

@@ -27,7 +27,7 @@ export const SecurityBadge = memo<SecurityBadgeProps>(function SecurityBadge({ s
                 {riskyFactors ? (
                     <AlertCircleIcon variant="filled" color="#ff3545" width={16} height={16} className="shrink-0" />
                 ) : attentionFactors ? (
-                    <AlertCircleIcon color="#ff3545" width={16} height={16} className="shrink-0" />
+                    <AlertCircleIcon width={16} height={16} className="shrink-0 text-warn" />
                 ) : null}
             </div>
         </TokenSecurityTippy>

@@ -98,7 +98,8 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
         const bucket = activeRange.value === '1-10' ? '10' : activeRange.value;
         const numeric = Number(percentage);
         return {
-            label: t`Top ${bucket} holding %: ${formatTopHoldingPercentage(percentage)}`,
+            label: t`Top ${bucket} holders' share of supply`,
+            value: formatTopHoldingPercentage(percentage),
             // bar fill, clamped so a malformed percentage can't overflow the track
             fill: Number.isFinite(numeric) ? Math.min(100, Math.max(numeric, 0)) : 0,
         };
@@ -147,7 +148,10 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                 <>
                     {summary ? (
                         <div className="flex flex-col gap-1.5">
-                            <div className="text-small font-medium leading-[17px] text-lightMain">{summary.label}</div>
+                            <div className="flex items-baseline justify-between gap-2 text-small leading-[17px]">
+                                <span className="text-second">{summary.label}</span>
+                                <span className="font-bold text-lightMain">{summary.value}</span>
+                            </div>
                             <div className="h-[5px] w-full overflow-hidden rounded-md bg-lightBg">
                                 <div
                                     className="h-full rounded-l-md bg-lightMain"

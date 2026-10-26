@@ -32,9 +32,9 @@ export const TokenSecurityBar = memo<TokenCardProps>(function TokenSecurityBar({
             ) : null}
             {attentionFactors ? (
                 <TokenSecurityTippy security={security} level={SecurityMessageLevel.Medium}>
-                    <div className="flex cursor-pointer flex-row items-center gap-1 rounded bg-[#FFB1001A] px-2 py-1">
-                        <AlertCircleIcon color="#ff3545" width={16} height={16} className="shrink-0" />
-                        <span className="text-[12px] text-[#FFB100]">
+                    <div className="flex cursor-pointer flex-row items-center gap-1 rounded bg-warn/10 px-2 py-1">
+                        <AlertCircleIcon width={16} height={16} className="shrink-0 text-warn" />
+                        <span className="text-[12px] text-warn">
                             <Plural value={attentionFactors} one="# Attention item" other="# Attention items" />
                         </span>
                     </div>

@@ -1177,10 +1177,6 @@ msgstr "Under"
 msgid "×{0} shares"
 msgstr "×{0} shares"
 
-#. placeholder {0}: formatTopHoldingPercentage(percentage)
-msgid "Top {bucket} holding %: {0}"
-msgstr "Top {bucket} holding %: {0}"
-
 msgid "Search Identity"
 msgstr "Search Identity"
 
@@ -6646,6 +6642,9 @@ msgstr "Games"
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"
 msgstr "Failed to add #{0} on {sourceName}"
+
+msgid "Top {bucket} holders' share of supply"
+msgstr "Top {bucket} holders' share of supply"
 
 msgid "Language"
 msgstr "Language"

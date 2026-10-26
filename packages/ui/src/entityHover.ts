@@ -17,6 +17,9 @@ export function entityHoverDelays(isWarm: boolean): [number, number] {
 
 export interface EntityHoverInstance {
     hide: () => void;
+    /** The open card's surface; a card whose trigger sits inside it is nested and keeps it open. */
+    popper?: { contains(node: Node | null): boolean };
+    reference?: Node;
 }
 
 export function createEntityHoverSession() {
@@ -29,7 +32,9 @@ export function createEntityHoverSession() {
         },
         show(instance: EntityHoverInstance): void {
             for (const other of [...open]) {
-                if (other !== instance) other.hide();
+                if (other === instance) continue;
+                if (instance.reference && other.popper?.contains(instance.reference)) continue;
+                other.hide();
             }
 
             open.add(instance);

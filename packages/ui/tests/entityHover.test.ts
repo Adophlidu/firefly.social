@@ -41,6 +41,21 @@ describe('createEntityHoverSession', () => {
         expect(session.isWarm(1_000 + ENTITY_HOVER_WARM_MS)).toBe(false);
     });
 
+    it('keeps the parent card open when a card nested inside it shows', () => {
+        const session = createEntityHoverSession();
+        const badge = {} as Node;
+        const parent = { hide: vi.fn(), popper: { contains: (node: Node | null) => node === badge } };
+        const nested = { hide: vi.fn(), reference: badge };
+
+        session.show(parent);
+        session.show(nested);
+        expect(parent.hide).not.toHaveBeenCalled();
+
+        session.show({ hide: vi.fn(), reference: {} as Node });
+        expect(parent.hide).toHaveBeenCalledOnce();
+        expect(nested.hide).toHaveBeenCalledOnce();
+    });
+
     it('ignores a hide for a card that was never shown', () => {
         const session = createEntityHoverSession();
         session.hide({ hide: vi.fn() }, 0);

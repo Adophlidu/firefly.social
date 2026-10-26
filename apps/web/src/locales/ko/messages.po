@@ -1169,10 +1169,6 @@ msgstr "언더"
 msgid "×{0} shares"
 msgstr "×{0} 지분"
 
-#. placeholder {0}: formatTopHoldingPercentage(percentage)
-msgid "Top {bucket} holding %: {0}"
-msgstr "상위 {bucket} 보유 비율: {0}"
-
 msgid "Search Identity"
 msgstr "신원 검색"
 
@@ -6608,6 +6604,9 @@ msgstr "게임"
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"
 msgstr "{sourceName}에서 #{0} 추가에 실패했습니다"
+
+msgid "Top {bucket} holders' share of supply"
+msgstr "상위 {bucket} 보유자의 공급량 비중"
 
 msgid "Language"
 msgstr "언어"
