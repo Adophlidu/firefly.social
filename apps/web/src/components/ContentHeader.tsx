@@ -14,7 +14,7 @@ interface Props {
 export function ContentHeader({ children }: Props) {
     return (
         <div className="sticky top-0 z-40 bg-primaryBottom">
-            <div className="px-4 pt-4 min-[1024px]:hidden">
+            <div className="px-4 pt-4 empty:hidden min-[1024px]:hidden">
                 <TwitterDeveloperAccountBanner />
             </div>
             {children}
