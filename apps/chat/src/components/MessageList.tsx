@@ -76,6 +76,11 @@ interface MessageListProps {
     readOnly?: boolean;
     /** Shared snapshots: hide Worked / Think chrome on assistant turns. */
     hideActivityChrome?: boolean;
+    /**
+     * Shared snapshots: label the first calendar day even when it is today.
+     * Later days still get a separator when the calendar day changes (same as live chat).
+     */
+    showTodayTimeSeparators?: boolean;
     className?: string;
     ref?: Ref<MessageListHandle>;
 }
@@ -98,6 +103,7 @@ export const MessageList = memo(function MessageList({
     onPreviewFile,
     readOnly = false,
     hideActivityChrome = false,
+    showTodayTimeSeparators = false,
     className,
     ref,
 }: MessageListProps) {
@@ -341,8 +347,13 @@ export const MessageList = memo(function MessageList({
     const userMessageTimes = useMemo(() => collectUserMessageTimes(events), [events]);
     const { separators, now } = useMemo(() => {
         const now = Date.now();
-        return { separators: resolveTimeSeparators(messages, userMessageTimes, now), now };
-    }, [messages, userMessageTimes]);
+        return {
+            separators: resolveTimeSeparators(messages, userMessageTimes, now, {
+                includeToday: showTodayTimeSeparators,
+            }),
+            now,
+        };
+    }, [messages, userMessageTimes, showTodayTimeSeparators]);
 
     const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
 

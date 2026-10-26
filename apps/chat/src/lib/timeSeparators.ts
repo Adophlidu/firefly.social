@@ -43,15 +43,18 @@ function startOfDay(time: number): number {
 
 /**
  * Groups user messages by local calendar day and returns the first message of
- * each day with that message's time. A thread whose first day is today gets no
- * labels. Optimistic and queued messages have no server time yet and count as
- * sent `now`.
+ * each day with that message's time. By default a thread whose first day is
+ * today gets no labels (live chat); pass `includeToday` for shared snapshots
+ * so the first day is labelled even when it is today. Optimistic and queued
+ * messages have no server time yet and count as sent `now`.
  */
 export function resolveTimeSeparators(
     messages: readonly EveMessage[],
     times: ReadonlyMap<string, number>,
     now: number,
+    options?: { includeToday?: boolean },
 ): Map<string, number> {
+    const includeToday = options?.includeToday === true;
     const separators = new Map<string, number>();
     const today = startOfDay(now);
     let currentDay: number | null = null;
@@ -61,7 +64,7 @@ export function resolveTimeSeparators(
         if (time === undefined) continue;
         const day = startOfDay(time);
         if (day === currentDay) continue;
-        if (currentDay !== null || day !== today) separators.set(message.id, time);
+        if (includeToday || currentDay !== null || day !== today) separators.set(message.id, time);
         currentDay = day;
     }
     return separators;

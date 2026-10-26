@@ -76,6 +76,26 @@ describe('resolveTimeSeparators', () => {
         expect(resolveTimeSeparators(messages, times, NOW).size).toBe(0);
     });
 
+    it('labels today when includeToday is set (shared snapshots)', () => {
+        const messages = [user('q1', 'complete'), assistant('a1'), user('q2', 'submitted')];
+        const times = new Map([['q1', TODAY_MORNING]]);
+        expect(Object.fromEntries(resolveTimeSeparators(messages, times, NOW, { includeToday: true }))).toEqual({
+            q1: TODAY_MORNING,
+        });
+    });
+
+    it('still labels each later calendar day once when includeToday is set', () => {
+        const messages = [user('q1', 'complete'), assistant('a1'), user('q2', 'complete'), assistant('a2')];
+        const times = new Map([
+            ['q1', FRIDAY_NIGHT],
+            ['q2', TODAY_MORNING],
+        ]);
+        expect(Object.fromEntries(resolveTimeSeparators(messages, times, NOW, { includeToday: true }))).toEqual({
+            q1: FRIDAY_NIGHT,
+            q2: TODAY_MORNING,
+        });
+    });
+
     it('labels the first question of an earlier day once', () => {
         const messages = [user('q1', 'complete'), assistant('a1'), user('q2', 'complete'), assistant('a2')];
         const times = new Map([

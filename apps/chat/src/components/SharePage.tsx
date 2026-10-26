@@ -145,6 +145,7 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                 onReload={() => {}}
                 readOnly
                 hideActivityChrome
+                showTodayTimeSeparators
                 className="min-h-0 flex-1 px-4 pb-4 md:px-6"
             />
             <div className="flex w-full flex-col items-center px-4 pb-4 md:px-6">
