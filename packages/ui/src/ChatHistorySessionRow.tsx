@@ -4,6 +4,7 @@ import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { PinIcon } from '@dimensiondev/icons/PinIcon';
+import { UnpinIcon } from '@dimensiondev/icons/UnpinIcon';
 import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -162,11 +163,11 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                     >
                         <Tooltip content={session.isPinned ? t`Unpin` : t`Pin`} placement="top">
                             <IconButton
-                                icon={PinIcon}
+                                icon={session.isPinned ? UnpinIcon : PinIcon}
                                 label={session.isPinned ? t`Unpin` : t`Pin`}
                                 size="sm"
                                 shape="circle"
-                                iconProps={{ variant: 'filled', className: 'text-second' }}
+                                iconProps={{ className: 'text-second' }}
                                 className="hover:bg-line active:bg-line"
                                 onClick={() => {
                                     setMenuOpen(false);
