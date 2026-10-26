@@ -1,4 +1,5 @@
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import type { Connector } from '@reown/appkit';
@@ -106,9 +107,9 @@ export default function MultipleChainView() {
                             ) : null}
                             <span className="group-hover:font-medium">{resolveAppKitNetworkName(connector.chain)}</span>
                             {isAlreadyConnected ? (
-                                <span className="ml-auto flex h-7 items-center rounded bg-success/20 px-1 text-small text-success">
+                                <Badge tone="success" className="ml-auto">
                                     <Trans>Connected</Trans>
-                                </span>
+                                </Badge>
                             ) : null}
                         </ClickableButton>
                     );

@@ -2,6 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
@@ -225,9 +226,9 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                             MC
                         </span>
                         {rank ? (
-                            <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-micro text-white">
+                            <Badge tone="highlight" variant="solid" size="sm">
                                 Rank #{rank}
-                            </span>
+                            </Badge>
                         ) : null}
                     </Trans>
                 </div>

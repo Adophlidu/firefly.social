@@ -4,7 +4,9 @@ import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { Code } from '@dimensiondev/ui/Code';
+import { CountBadge } from '@dimensiondev/ui/CountBadge';
 import { CoverContainer } from '@dimensiondev/ui/CoverContainer';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
@@ -28,6 +30,97 @@ export const dataDisplayCategory: CatalogCategory = {
     label: 'Data Display',
     description: 'Generic primitives for showing values, badges, tags, and rich content.',
     entries: [
+        {
+            slug: 'badge',
+            title: 'Badge',
+            description:
+                'Live @dimensiondev/ui/Badge — a small non-interactive label: a status, a category, a leverage or a rank. Five tones, soft (default) or solid, md 20px or sm 14px. Rules: /ui/guidelines/badge.',
+            examples: [
+                {
+                    label: 'Tones',
+                    description:
+                        'soft is the default; solid is for the rare label that has to stand out, such as an ended state.',
+                    render: (
+                        <SwatchGrid>
+                            <Swatch label="neutral">
+                                <Badge>Multichain</Badge>
+                            </Swatch>
+                            <Swatch label="highlight">
+                                <Badge tone="highlight">Primary</Badge>
+                            </Swatch>
+                            <Swatch label="success">
+                                <Badge tone="success">Active</Badge>
+                            </Swatch>
+                            <Swatch label="danger">
+                                <Badge tone="danger">No 32¢</Badge>
+                            </Swatch>
+                            <Swatch label="warn">
+                                <Badge tone="warn">Live</Badge>
+                            </Swatch>
+                            <Swatch label="neutral solid">
+                                <Badge variant="solid">Ended</Badge>
+                            </Swatch>
+                        </SwatchGrid>
+                    ),
+                    usage: `import { Badge } from '@dimensiondev/ui/Badge';
+
+<Badge>Multichain</Badge>
+<Badge tone="highlight">Primary</Badge>
+<Badge tone="success">Active</Badge>
+<Badge tone="danger">No 32¢</Badge>
+<Badge tone="warn">Live</Badge>
+<Badge variant="solid">Ended</Badge>`,
+                },
+                {
+                    label: 'Sizes',
+                    description: 'md (20px, default) in rows and lists; sm (14px) for a rank next to a token name.',
+                    render: (
+                        <SwatchGrid>
+                            <Swatch label="md">
+                                <Badge>20x</Badge>
+                            </Swatch>
+                            <Swatch label="sm solid">
+                                <Badge tone="highlight" variant="solid" size="sm">
+                                    Rank #1
+                                </Badge>
+                            </Swatch>
+                            <Swatch label="sm">
+                                <Badge size="sm">Rank #12</Badge>
+                            </Swatch>
+                        </SwatchGrid>
+                    ),
+                    usage: `<Badge>20x</Badge>
+<Badge tone="highlight" variant="solid" size="sm">Rank #1</Badge>
+<Badge size="sm">Rank #12</Badge>`,
+                },
+            ],
+        },
+        {
+            slug: 'count-badge',
+            title: 'Count Badge',
+            description:
+                'Live @dimensiondev/ui/CountBadge — an unread count on the brand color. Renders nothing at 0 and caps at 99+. Rules: /ui/guidelines/badge.',
+            examples: [
+                {
+                    render: (
+                        <SwatchGrid>
+                            <Swatch label="1">
+                                <CountBadge count={1} />
+                            </Swatch>
+                            <Swatch label="12">
+                                <CountBadge count={12} />
+                            </Swatch>
+                            <Swatch label="120">
+                                <CountBadge count={120} />
+                            </Swatch>
+                        </SwatchGrid>
+                    ),
+                    usage: `import { CountBadge } from '@dimensiondev/ui/CountBadge';
+
+<CountBadge count={unreadCount} aria-label={t\`\${unreadCount} unread messages\`} />`,
+                },
+            ],
+        },
         {
             slug: 'token-value',
             title: 'Token Value',

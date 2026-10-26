@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -48,9 +49,7 @@ export function ConnectionListGroup<T>({
             >
                 {icon}
                 <span className="text-base font-bold leading-[18px] text-main">{title}</span>
-                <span className="rounded-full bg-bg px-2 py-0.5 text-xs font-bold leading-4 text-second">
-                    {searching ? `${items.length}/${total}` : total}
-                </span>
+                <Badge>{searching ? `${items.length}/${total}` : total}</Badge>
                 <ChevronDownIcon
                     width={18}
                     height={18}

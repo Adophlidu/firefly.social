@@ -1385,7 +1385,7 @@ msgstr "繼續"
 msgid "Chain"
 msgstr "鏈"
 
-#. placeholder {0}: rank ? ( <span className="bg-highlight text-micro inline-flex h-[14px] items-center rounded px-1 py-0.5 text-white"> Rank #{rank} </span> ) : null
+#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
 msgid "<0>{marketCap}</0><1>MC</1>{0}"
 msgstr "<0>{marketCap}</0><1>市值</1>{0}"
 

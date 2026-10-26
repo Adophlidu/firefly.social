@@ -1,6 +1,7 @@
 'use client';
 
 import { TokenPlatformType } from '@dimensiondev/enums';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
@@ -101,9 +102,9 @@ export const SearchableTokenItem = memo(function SearchableTokenItem({
                     <span className="inline-block truncate leading-6 text-lightMain">{token.name}</span>
                     {showSymbol && showSymbolInTitle ? <span className="whitespace-nowrap">{token.symbol}</span> : null}
                     {showRank && token.market_cap_rank && token.market_cap_rank <= MAX_TOP_TOKENS ? (
-                        <span className="whitespace-nowrap rounded bg-lightBg px-1 py-0.5 text-micro">
+                        <Badge size="sm">
                             <Trans>Rank #{token.market_cap_rank}</Trans>
-                        </span>
+                        </Badge>
                     ) : null}
                 </div>
                 <div className="flex min-w-0 items-center gap-1 text-sm leading-5 text-second">

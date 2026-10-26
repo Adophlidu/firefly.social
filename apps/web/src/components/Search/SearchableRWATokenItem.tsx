@@ -1,5 +1,6 @@
 'use client';
 
+import { Badge } from '@dimensiondev/ui/Badge';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
@@ -50,7 +51,7 @@ export const SearchableRWATokenItem = memo<SearchableRWATokenItemProps>(function
                 <div className="flex min-w-0 items-center gap-1 text-base font-semibold leading-6 text-lightMain">
                     <span className="truncate">{token.token_name}</span>
                     {token.issuer ? (
-                        <span className="flex h-5 shrink-0 items-center gap-1 rounded bg-lightBg px-1.5 text-xs font-medium text-second">
+                        <Badge>
                             {token.issue_logo_url ? (
                                 <Image
                                     src={token.issue_logo_url}
@@ -61,7 +62,7 @@ export const SearchableRWATokenItem = memo<SearchableRWATokenItemProps>(function
                                 />
                             ) : null}
                             {token.issuer}
-                        </span>
+                        </Badge>
                     ) : null}
                 </div>
                 <div className="flex min-w-0 items-center gap-1 text-sm leading-5 text-second">

@@ -1,4 +1,5 @@
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { t } from '@lingui/core/macro';
@@ -73,9 +74,9 @@ export const SendTokenList = memo(function SendTokenList({
                                         {token.symbol}
                                     </span>
                                     {token.variants.length > 1 ? (
-                                        <span className="shrink-0 rounded-full bg-ui-v2-surface-elevated px-1.5 py-0.5 text-xs font-medium leading-4 text-ui-v2-text-secondary">
+                                        <Badge>
                                             <Trans>Multichain</Trans>
-                                        </span>
+                                        </Badge>
                                     ) : null}
                                 </span>
                                 <span className="block truncate text-small font-medium leading-4 text-ui-v2-text-tertiary">

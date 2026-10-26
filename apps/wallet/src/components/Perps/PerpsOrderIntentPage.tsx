@@ -31,6 +31,7 @@ import {
     usePerpsComputedAccountValue,
 } from '@dimensiondev/perps-react';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
@@ -575,9 +576,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     <div className="flex h-10 flex-col justify-center">
                         <div className="flex h-5 items-center gap-0.5">
                             <h1 className="text-lg font-semibold leading-none">{toPerpsMarketDisplayName(rawCoin)}</h1>
-                            <span className="rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium text-third">
-                                {maxLeverage}x
-                            </span>
+                            <Badge>{maxLeverage}x</Badge>
                         </div>
                         <p className="text-small font-medium leading-[17px] text-second">
                             {coinInfo ? formatPerpsPrice(markPrice, coinInfo.szDecimals) : '--'}{' '}

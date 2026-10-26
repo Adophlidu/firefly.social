@@ -20,6 +20,7 @@ import {
     resolvePerpsMarketIconBackground,
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -491,9 +492,9 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                                             }}
                                                         />
                                                         <span className="truncate text-main">{marketDisplayName}</span>
-                                                        <span className="flex h-5 items-center rounded bg-success/10 px-1 text-xs font-medium leading-[14px] text-success">
+                                                        <Badge tone="success">
                                                             {market.maxLeverage ? `${market.maxLeverage}x` : '--'}
-                                                        </span>
+                                                        </Badge>
                                                     </span>
                                                     <span className="tabular-nums text-main">
                                                         {market.szDecimals === undefined
@@ -570,14 +571,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     >
                                         {selectedMarketDisplayName}
                                     </span>
-                                    <span
-                                        className={cn(
-                                            styles.marketLeverage,
-                                            'shrink-0 rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third',
-                                        )}
-                                    >
-                                        {leverage ?? '--'}
-                                    </span>
+                                    <Badge className={styles.marketLeverage}>{leverage ?? '--'}</Badge>
                                     <ChevronDownIcon
                                         className={cn(
                                             styles.marketArrow,

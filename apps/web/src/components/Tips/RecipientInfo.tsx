@@ -1,6 +1,7 @@
 import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -26,9 +27,9 @@ export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ r
                     {recipient.ens || formatAddress(recipient.address, 6)}
                 </span>
                 {isPrimary ? (
-                    <span className="shrink-0 rounded bg-highlight/10 px-1.5 text-micro font-semibold leading-4 text-highlight">
+                    <Badge tone="highlight" size="sm">
                         <Trans>Primary</Trans>
-                    </span>
+                    </Badge>
                 ) : null}
                 {isFireflyWallet ? (
                     <SmallFireflyAvatar

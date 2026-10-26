@@ -1,4 +1,5 @@
 import type { NetworkType } from '@dimensiondev/enums';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback } from 'react';
@@ -101,9 +102,9 @@ export const StockTokenItem = memo(function StockTokenItem({
                             className="size-4 shrink-0 object-contain"
                         />
                     ) : token.issuer ? (
-                        <span className="max-w-20 truncate rounded bg-ui-v2-surface-elevated px-1 py-0.5 text-micro font-medium leading-3 text-ui-v2-text-secondary">
+                        <Badge size="sm" className="block max-w-20 truncate leading-[14px]">
                             {token.issuer}
-                        </span>
+                        </Badge>
                     ) : null}
                 </span>
                 <span className="flex min-w-0 items-center text-xs font-medium leading-4 text-ui-v2-text-tertiary">

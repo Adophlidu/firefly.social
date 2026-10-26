@@ -2,6 +2,7 @@
 
 import { Locale } from '@dimensiondev/enums';
 import type { PenaltyKickOutcome, PenaltyShootout } from '@dimensiondev/polymarket/types';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
@@ -239,9 +240,9 @@ function LiveStatus({ period, isPenalty }: { period?: string; isPenalty?: boolea
 function FinalStatus() {
     return (
         <div className="flex h-6 items-center justify-center">
-            <span className="rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold text-second dark:bg-[#3a3a3a]">
+            <Badge>
                 <Trans>FINAL</Trans>
-            </span>
+            </Badge>
         </div>
     );
 }

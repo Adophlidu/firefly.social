@@ -5,10 +5,10 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { CountBadge } from '@dimensiondev/ui/CountBadge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
-import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
@@ -221,11 +221,7 @@ export const ConversationList = memo(function ConversationList({
                                             >
                                                 {conversation.preview || <Trans>No messages yet</Trans>}
                                             </span>
-                                            {conversation.unreadCount ? (
-                                                <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-danger px-1.5 text-xs font-medium text-white">
-                                                    {formatDmUnreadCount(conversation.unreadCount)}
-                                                </span>
-                                            ) : null}
+                                            <CountBadge count={conversation.unreadCount} />
                                         </span>
                                     </span>
                                 </button>

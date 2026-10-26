@@ -6,6 +6,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
@@ -296,9 +297,9 @@ export const TokenMarketData = memo(function TokenMarketData({
                             </div>
                             <div className="flex items-center gap-1">
                                 {tokenRank ? (
-                                    <span className="inline-flex h-[14px] items-center whitespace-nowrap rounded bg-highlight px-1 py-0.5 text-micro text-white">
+                                    <Badge tone="highlight" variant="solid" size="sm">
                                         <Trans>Rank #{tokenRank}</Trans>
-                                    </span>
+                                    </Badge>
                                 ) : null}
                                 <div className="ml-1 flex items-center gap-1">
                                     {socialLinks.map((link) => (

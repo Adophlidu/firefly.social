@@ -4,6 +4,7 @@ import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enum
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
@@ -118,9 +119,9 @@ export function WalletInfo({ profile }: WalletInfoProps) {
                                     </div>
                                     <div className="flex min-w-0 flex-row items-center">
                                         {profile.isDefault ? (
-                                            <div className="my-auto mr-1 h-6 shrink-0 rounded bg-highlight bg-opacity-[0.16] px-2 text-small font-medium leading-6 text-highlight">
+                                            <Badge tone="highlight" className="my-auto mr-1">
                                                 <Trans>Primary</Trans>
-                                            </div>
+                                            </Badge>
                                         ) : null}
                                         <div className="h-6 min-w-0 truncate text-lg font-black leading-6 text-lightMain max-md:hidden">
                                             {!showFireflyWallet && ensName ? <EnsName ens={ensName} /> : displayName}

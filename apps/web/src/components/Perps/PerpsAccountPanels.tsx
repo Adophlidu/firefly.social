@@ -27,6 +27,7 @@ import {
     usePerpsClient,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -1451,9 +1452,7 @@ function AuthenticatedPanels({
                                                     >
                                                         {toPerpsCoinDisplayName(position.coin)}
                                                     </button>
-                                                    <span className="mt-1 inline-flex rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
-                                                        {position.leverage.value}x
-                                                    </span>
+                                                    <Badge className="mt-1">{position.leverage.value}x</Badge>
                                                 </td>
                                                 <td>
                                                     <span className="block">

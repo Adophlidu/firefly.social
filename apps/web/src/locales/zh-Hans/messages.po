@@ -6807,7 +6807,7 @@ msgid "Wait for signing..."
 msgstr "等待签名中……"
 
 #. placeholder {0}: market_cap ? `$${formatMarketCap(market_cap)}` : '-'
-#. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-micro text-white"> Rank #{rank} </span> ) : null
+#. placeholder {1}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
 msgid "<0>{0}</0><1>MC</1>{1}"
 msgstr "<0>{0}</0><1>市值</1>{1}"
 
@@ -6974,7 +6974,7 @@ msgstr "取消点赞失败。"
 msgid "Copy frame URL"
 msgstr "复制 Frame URL"
 
-#. placeholder {0}: rank ? ( <span className="bg-highlight text-micro inline-flex h-[14px] items-center rounded px-1 py-0.5 text-white"> Rank #{rank} </span> ) : null
+#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
 msgid "<0>{marketCap}</0><1>MC</1>{0}"
 msgstr "<0>{marketCap}</0><1>市值</1>{0}"
 

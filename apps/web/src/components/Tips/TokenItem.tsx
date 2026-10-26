@@ -1,5 +1,6 @@
 'use client';
 
+import { Badge } from '@dimensiondev/ui/Badge';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
@@ -55,9 +56,9 @@ export function TokenItem({ className, token, disableChainIcon, ...props }: Toke
                     <div className="h-5 w-full truncate leading-5">
                         <span>{token.name}</span>
                         {token.custom ? (
-                            <span className="ml-2.5 inline-block h-5 rounded bg-lightBg px-2 text-xs font-medium leading-5 text-second">
+                            <Badge className="ml-2.5">
                                 <Trans>Added</Trans>
-                            </span>
+                            </Badge>
                         ) : null}
                     </div>
                     <div className="w-full text-small font-normal leading-[18px] text-second">

@@ -1,4 +1,5 @@
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -106,9 +107,9 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                                     MC
                                 </span>
                                 {rank ? (
-                                    <span className="bg-highlight text-micro inline-flex h-[14px] items-center rounded px-1 py-0.5 text-white">
+                                    <Badge tone="highlight" variant="solid" size="sm">
                                         Rank #{rank}
-                                    </span>
+                                    </Badge>
                                 ) : null}
                             </Trans>
                         </div>

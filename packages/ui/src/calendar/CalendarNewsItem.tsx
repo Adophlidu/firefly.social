@@ -1,3 +1,4 @@
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { type ComponentType, memo } from 'react';
 
@@ -44,11 +45,7 @@ export const CalendarNewsItem = memo(function CalendarNewsItem({
                         <p className="text-main text-small truncate font-bold leading-[18px]">{event.project.name}</p>
                     </div>
                 ) : null}
-                {event.event_type ? (
-                    <p className="bg-bg text-second text-caption ml-auto shrink-0 rounded px-1.5 py-0.5 font-medium leading-[14px]">
-                        {event.event_type}
-                    </p>
-                ) : null}
+                {event.event_type ? <Badge className="ml-auto">{event.event_type}</Badge> : null}
             </div>
             <p className="text-main text-medium line-clamp-2 font-bold leading-5">{event.event_title}</p>
             {event.event_description ? (

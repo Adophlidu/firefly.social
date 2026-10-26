@@ -3,6 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { SubtractCircleIcon } from '@dimensiondev/icons/SubtractCircleIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { rightShift } from '@dimensiondev/web3/numbers';
@@ -125,15 +126,10 @@ export function PredictionTradeItem({ trade, platform, className, targetProfileI
                     </Link>
                     <div className="flex items-center gap-1">
                         <BetsTradeType onlyIcon className="flex !w-auto md:hidden" type={trade.side} />
-                        <div
-                            className={cn(
-                                'flex h-[18px] items-center gap-1 rounded-md px-1 py-0.5 text-xs font-semibold !leading-[18px]',
-                                isGreen ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
-                            )}
-                        >
+                        <Badge tone={isGreen ? 'success' : 'danger'}>
                             <span>{`${trade.outcome}`}</span>
                             <span>{removeTrailingZeros(rightShift(trade.price, 2).toFixed(1))}¢</span>
-                        </div>
+                        </Badge>
                         <span className="text-xs font-medium text-second">
                             <Plural
                                 value={removeTrailingZeros(toFixedTrimmed(+trade.size, 2))}

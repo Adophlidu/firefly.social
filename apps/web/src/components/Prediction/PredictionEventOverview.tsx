@@ -1,9 +1,9 @@
 'use client';
 
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
-import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { use } from 'react';
 
@@ -35,15 +35,9 @@ export function PredictionEventOverview() {
                 <div className="mt-3 flex items-center gap-1.5">
                     <PredictionPlatformIcon platform={detail.platform} size={20} />
                     {!isCrypto || isMultipleSeries ? (
-                        <span
-                            className={cn(
-                                'h-5 rounded-full px-1.5 text-xs font-medium leading-5',
-                                isActive
-                                    ? isMultipleSeries
-                                        ? 'bg-warn/10 text-warn'
-                                        : 'bg-success/10 text-success'
-                                    : 'bg-secondaryMain text-white',
-                            )}
+                        <Badge
+                            tone={isActive ? (isMultipleSeries ? 'warn' : 'success') : 'neutral'}
+                            variant={isActive ? 'soft' : 'solid'}
                         >
                             {isActive ? (
                                 isMultipleSeries ? (
@@ -54,7 +48,7 @@ export function PredictionEventOverview() {
                             ) : (
                                 <Trans>Ended</Trans>
                             )}
-                        </span>
+                        </Badge>
                     ) : null}
                     <div className="flex items-center gap-1 text-second">
                         <ClockIcon width={12} height={12} />

@@ -6807,7 +6807,7 @@ msgid "Wait for signing..."
 msgstr "署名を待っています..."
 
 #. placeholder {0}: market_cap ? `$${formatMarketCap(market_cap)}` : '-'
-#. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-micro text-white"> Rank #{rank} </span> ) : null
+#. placeholder {1}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
 msgid "<0>{0}</0><1>MC</1>{1}"
 msgstr "<0>{0}</0><1>時価総額</1>{1}"
 
@@ -6974,7 +6974,7 @@ msgstr "記事のいいね取り消しに失敗しました。"
 msgid "Copy frame URL"
 msgstr "Frame URL をコピー"
 
-#. placeholder {0}: rank ? ( <span className="bg-highlight text-micro inline-flex h-[14px] items-center rounded px-1 py-0.5 text-white"> Rank #{rank} </span> ) : null
+#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
 msgid "<0>{marketCap}</0><1>MC</1>{0}"
 msgstr "<0>{marketCap}</0><1>時価総額</1>{0}"
 

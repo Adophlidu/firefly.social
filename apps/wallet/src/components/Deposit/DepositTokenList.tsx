@@ -1,4 +1,5 @@
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
@@ -81,9 +82,9 @@ export const DepositTokenList = memo(function DepositTokenList({
                                         {token.token_symbol}
                                     </span>
                                     {token.chain_ids.length > 1 ? (
-                                        <span className="shrink-0 rounded-full bg-ui-v2-surface-elevated px-1.5 py-0.5 text-xs font-medium leading-4 text-ui-v2-text-secondary">
+                                        <Badge>
                                             <Trans>Multichain</Trans>
-                                        </span>
+                                        </Badge>
                                     ) : null}
                                 </span>
                                 <span className="block truncate text-small font-medium leading-4 text-ui-v2-text-tertiary">

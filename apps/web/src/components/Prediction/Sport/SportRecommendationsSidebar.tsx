@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -138,9 +139,9 @@ const RecommendationCard = memo<{ item: SportRecommendationItem }>(function Reco
                 ) : model.gamePhase === 'finished' ? (
                     <>
                         <span className="text-xl font-bold leading-6 text-main">{getFinishedScoreLabel(model)}</span>
-                        <span className="rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold text-second dark:bg-[#3a3a3a]">
+                        <Badge>
                             <Trans>FINAL</Trans>
-                        </span>
+                        </Badge>
                     </>
                 ) : (
                     <span className="flex flex-col text-sm font-semibold leading-5 text-main">

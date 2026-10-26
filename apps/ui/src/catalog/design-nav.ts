@@ -53,6 +53,12 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                     'Building placeholders: one Skeleton per block, the shared fill, mirroring the real layout.',
             },
             {
+                slug: 'guideline-badge',
+                title: 'Badge',
+                href: '/guidelines/badge',
+                description: 'Small non-interactive labels and unread counts: tones, soft or solid, two sizes.',
+            },
+            {
                 slug: 'guideline-icon-button',
                 title: 'Icon button',
                 href: '/guidelines/icon-button',

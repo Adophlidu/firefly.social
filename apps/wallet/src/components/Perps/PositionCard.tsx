@@ -10,6 +10,7 @@ import {
     formatPerpsSize,
     formatPerpsUsd,
 } from '@dimensiondev/perps-core/utils';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
@@ -124,12 +125,10 @@ export const PositionCard = memo(function PositionCard({
                         >
                             {isLong ? <Trans>Long</Trans> : <Trans>Short</Trans>}
                         </span>
-                        <span className="rounded-full bg-ui-v2-surface-elevated px-1.5 py-0.5 text-xs font-medium leading-4 text-ui-v2-text-secondary">
+                        <Badge>
                             {position.leverage.type === 'isolated' ? <Trans>Isolated</Trans> : <Trans>Cross</Trans>}
-                        </span>
-                        <span className="rounded-full bg-ui-v2-surface-elevated px-1.5 py-0.5 text-xs font-medium leading-4 text-ui-v2-text-secondary">
-                            {position.leverage.value}x
-                        </span>
+                        </Badge>
+                        <Badge>{position.leverage.value}x</Badge>
                     </div>
                     <strong
                         className={cn(

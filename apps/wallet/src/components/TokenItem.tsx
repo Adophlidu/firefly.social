@@ -1,4 +1,5 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
@@ -89,15 +90,11 @@ export function TokenItem({
                             {token.name}
                         </span>
                         {token.custom ? (
-                            <span className="ml-2.5 inline-block h-5 shrink-0 rounded bg-lightBg px-2 text-xs font-medium leading-5 text-second">
+                            <Badge className="ml-2.5">
                                 <Trans>Added</Trans>
-                            </span>
+                            </Badge>
                         ) : null}
-                        {tag ? (
-                            <span className="ml-2.5 inline-block h-5 shrink-0 rounded bg-lightBg px-2 text-xs font-medium leading-5 text-second">
-                                {tag}
-                            </span>
-                        ) : null}
+                        {tag ? <Badge className="ml-2.5">{tag}</Badge> : null}
                         {withArrow ? <ChevronDownIcon className="ml-1 shrink-0" width={16} height={16} /> : null}
                     </div>
                     <div
