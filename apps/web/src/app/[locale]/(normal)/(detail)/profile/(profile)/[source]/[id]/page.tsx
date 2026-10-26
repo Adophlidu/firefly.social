@@ -6,6 +6,7 @@ import { notFound, redirect, RedirectType } from 'next/navigation.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
+import { resolveProfilePagePathname } from '#/helpers/resolveProfilePagePathname.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 import { getProfilePageMetadata } from '#/providers/firefly/metadata/getProfilePageMetadata.js';
 
@@ -15,7 +16,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const { source, id } = await props.params;
     const resolvedSource = resolveSourceFromUrlNoFallback(source);
     if (resolvedSource && isProfilePageSource(resolvedSource)) {
-        return getProfilePageMetadata(source, id, `/profile/${source}/${id}`);
+        return getProfilePageMetadata(source, id, resolveProfilePagePathname(source, id));
     }
     return createSiteMetadata(`/profile/${source}/${id}`);
 }

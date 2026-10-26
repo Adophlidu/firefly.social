@@ -26,6 +26,7 @@ import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { AddressLink } from '#/components/Tips/AddressLink.js';
 import { Tips } from '#/components/Tips/index.js';
 import { Link } from '#/esm/Link.js';
+import { getFireflyProfileHandle } from '#/helpers/getFireflyProfileHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { resolveNetworkIcon } from '#/helpers/resolveNetworkIcon.js';
@@ -42,7 +43,7 @@ function resolveProfileUrlBySource(source: ProfilePageSource, profiles: FireflyP
     return getProfileUrl({
         source,
         profileId: profile.identity.id,
-        handle: profile.displayName,
+        handle: getFireflyProfileHandle(profile),
     });
 }
 

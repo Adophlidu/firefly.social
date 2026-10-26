@@ -11,6 +11,7 @@ import { Popover } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, type PropsWithChildren } from 'react';
 
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 
@@ -38,7 +39,7 @@ function ExcludeReplyUserListItem({
         >
             <Avatar src={profile.pfp} size={20} alt={profile.profileId} />
             <span className="ml-2 min-w-0 truncate">{profile.displayName}</span>
-            <span className="ml-1 mr-auto min-w-0 truncate text-second">@{profile.handle}</span>
+            <span className="ml-1 mr-auto min-w-0 truncate text-second">@{getProfileDisplayHandle(profile)}</span>
             <CircleCheckboxIcon
                 checked={checked}
                 className={cn('ml-1 shrink-0', {

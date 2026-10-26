@@ -131,6 +131,27 @@ describe('muteAllSocialProfiles', () => {
         expect(result).not.toContainEqual({ snsId: '0x1234', snsPlatform: SourceInURL.Lens });
     });
 
+    it('looks up custom-namespace Lens accounts by address, separately from usernames', async () => {
+        const address = '0xbeaa3cc4adcc1b0c669965ba3bae51b8f604e024';
+        mocks.getSessionFromStorage.mockImplementation((type: SessionType) => (type === SessionType.Lens ? {} : null));
+        mocks.getAllPlatformProfileByIdentity.mockResolvedValue([
+            profile(Source.Lens, 'alice'),
+            profile(Source.Lens, address),
+        ]);
+        mocks.fetchLensAccountsByUsernames.mockImplementation(async (request: { addresses?: string[] }) =>
+            request.addresses
+                ? [{ address, operations: { isMutedByMe: false } }]
+                : [{ address: '0x1234', operations: { isMutedByMe: false } }],
+        );
+
+        await muteAllSocialProfiles({ source: Source.Lens, id: 'alice' });
+
+        expect(mocks.fetchLensAccountsByUsernames).toHaveBeenCalledWith({ usernames: [{ localName: 'alice' }] });
+        expect(mocks.fetchLensAccountsByUsernames).toHaveBeenCalledWith({ addresses: [address] });
+        expect(mocks.muteLens).toHaveBeenCalledWith('0x1234');
+        expect(mocks.muteLens).toHaveBeenCalledWith(address);
+    });
+
     it('rejects when Lens account resolution fails but still attempts later platforms', async () => {
         mocks.getSessionFromStorage.mockImplementation((type: SessionType) =>
             type === SessionType.Lens || type === SessionType.Bsky ? {} : null,

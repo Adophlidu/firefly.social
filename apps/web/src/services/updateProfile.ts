@@ -5,6 +5,7 @@ import { produce } from 'immer';
 import { pickBy } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { getProfileHandleKey } from '#/helpers/getProfileHandleKey.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
@@ -77,7 +78,10 @@ export async function updateProfile(profile: Profile, profileEditable: ProfileEd
         { queryKey: ['profile', profile.source, profile.profileId] },
         queryClientUpdater,
     );
-    queryClient.setQueriesData<Profile>({ queryKey: ['profile', profile.source, profile.handle] }, queryClientUpdater);
+    queryClient.setQueriesData<Profile>(
+        { queryKey: ['profile', profile.source, getProfileHandleKey(profile)] },
+        queryClientUpdater,
+    );
     setCurrentProfileInPosts(profile, profileEditable);
     updateCurrentProfileInState(profile.source, profileEditable);
     await queryClient.refetchQueries({ queryKey: ['allConnections'] });

@@ -1,6 +1,8 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import type { FireflyIdentity } from '@dimensiondev/types/firefly';
 import { resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
+import { partition } from 'lodash-es';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
@@ -60,14 +62,23 @@ export async function muteAllSocialProfiles(identity: FireflyIdentity) {
     }
 
     if (lensSession) {
-        const lensNames = socialProfiles
+        const lensIds = socialProfiles
             .filter((profile) => profile.identity.source === Source.Lens)
             .map((profile) => profile.identity.id);
-        if (lensNames.length) {
+        // custom-namespace accounts are identified by address (see resolveFireflyLensProfileId)
+        const [lensAddresses, lensNames] = partition(lensIds, (id) => isValidAddressEthereum(id));
+        if (lensIds.length) {
             try {
-                const lensAccounts = await fetchLensAccountsByUsernames({
-                    usernames: lensNames.map((name) => ({ localName: name })),
-                });
+                const lensAccounts = (
+                    await Promise.all([
+                        lensNames.length
+                            ? fetchLensAccountsByUsernames({
+                                  usernames: lensNames.map((name) => ({ localName: name })),
+                              })
+                            : [],
+                        lensAddresses.length ? fetchLensAccountsByUsernames({ addresses: lensAddresses }) : [],
+                    ])
+                ).flat();
                 const unmutedAccounts = lensAccounts.filter((account) => !account.operations?.isMutedByMe);
                 await collect(
                     unmutedAccounts.map((account) => ({

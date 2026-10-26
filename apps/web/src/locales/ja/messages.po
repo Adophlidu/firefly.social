@@ -244,7 +244,7 @@ msgstr "未約定注文"
 msgid "New conversation"
 msgstr "新しい会話"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Report @{0}"
 msgstr "@{0} を報告"
 
@@ -342,7 +342,7 @@ msgstr "前半合計"
 msgid "Failed to apply draft post."
 msgstr "下書き投稿の適用に失敗しました。"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Mute @{0}"
 msgstr "@{0} をミュート"
 
@@ -1066,7 +1066,7 @@ msgid "Remove quote"
 msgstr "引用を削除"
 
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
-#. placeholder {1}: account.profile.handle
+#. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "{0} アカウント <0>@{1}</0> で別の Firefly アカウントにログインしようとしています。続行すると現在の Firefly アカウントが <1>ログアウト</1> されます。"
 
@@ -1172,7 +1172,7 @@ msgstr "×{0} 口"
 msgid "Search Identity"
 msgstr "アイデンティティ検索"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "@{0} の報告に失敗しました"
 
@@ -1822,7 +1822,7 @@ msgstr "今日 {0}"
 msgid "FINAL"
 msgstr "FINAL"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Unfollow @{0}"
 msgstr "@{0} のフォローを解除"
 
@@ -3727,7 +3727,7 @@ msgstr "投票を隠す"
 msgid "Unsaved draft found"
 msgstr "未保存の下書きが見つかりました"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "All posts from @{0} will be hidden from you"
 msgstr "@{0} からの全ての投稿があなたから非表示になります"
 
@@ -5014,7 +5014,7 @@ msgid "Long"
 msgstr "ロング"
 
 #. placeholder {0}: article.title
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "@{0} の報告に失敗しました。"
 
@@ -5409,7 +5409,7 @@ msgstr "アシスト"
 msgid "Edit Profile"
 msgstr "プロフィールを編集"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Confirm you want to mute @{0}?"
 msgstr "@{0} をミュートしてもよろしいですか？"
 
@@ -5777,7 +5777,7 @@ msgstr "入金を送信しました。"
 msgid "Enter your password to verify your identity."
 msgstr "本人確認のためパスワードを入力してください。"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Unmute @{0}"
 msgstr "@{0} のミュートを解除"
 
@@ -5946,7 +5946,7 @@ msgstr "暗号資産ミキサー。"
 msgid "Market categories"
 msgstr "マーケットカテゴリー"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Follow @{0}"
 msgstr "@{0} をフォロー"
 
@@ -6199,7 +6199,7 @@ msgstr "利確"
 msgid "Transaction failed"
 msgstr "取引に失敗しました"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Set @{0} as primary account"
 msgstr "@{0} をプライマリアカウントに設定"
 
@@ -6958,7 +6958,7 @@ msgstr "この投稿の送信予定時刻は最大7日前まで設定できま�
 msgid "One-time passcode"
 msgstr "ワンタイムパスコード"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Message @{0}"
 msgstr "@{0} にメッセージ"
 
@@ -7358,7 +7358,7 @@ msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>to sign in directly within the app."
 msgstr "<0>Firefly モバイルアプリ</0><1/>で QR コードをスキャンし、アプリ内で直接サインインしてください。"
 
-#. placeholder {0}: post.author.handle
+#. placeholder {0}: getProfileDisplayHandle(post.author)
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "{1} で <0>@{0}</0> に返信"

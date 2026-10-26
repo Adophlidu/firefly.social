@@ -63,6 +63,8 @@ export interface Profile {
     displayName: string;
     handle: string;
     fullHandle: string;
+    /** Lens only: the username namespace address, set only for a custom (non-`lens/`) namespace */
+    namespace?: string;
     pfp: string;
     bio?: string;
     bioContext?: {
@@ -112,6 +114,8 @@ export interface ProfileLike {
     source: SocialSource;
     profileId: string;
     handle: string;
+    /** Lens only, see Profile.namespace */
+    namespace?: string;
 }
 
 export type ProfileEditable = Partial<Pick<Profile, 'pfp' | 'bio' | 'location' | 'website' | 'displayName'>>;
@@ -240,7 +244,7 @@ export interface Post {
     repostRestriction?: PostInteractionRestriction;
     canAct?: boolean;
     canDecrypt?: boolean;
-    mentions?: Array<Pick<Profile, 'handle' | 'fullHandle' | 'source' | 'profileId'>>;
+    mentions?: Array<Pick<Profile, 'handle' | 'fullHandle' | 'source' | 'profileId' | 'namespace'>>;
     canQuote?: boolean;
     hasMirrored?: boolean;
     hasLiked?: boolean;

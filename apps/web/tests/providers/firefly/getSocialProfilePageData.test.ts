@@ -64,6 +64,16 @@ describe('getSocialProfilePageData', () => {
         expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
     });
 
+    it('encodes a missing account as data with a shorter lifetime', async () => {
+        const { NotFoundError } = await import('@dimensiondev/utils/error');
+        getProfileByHandle.mockRejectedValue(new NotFoundError('Account not found'));
+
+        const result = await getSocialProfileResultByHandle(Source.Lens, 'missing');
+
+        expect(result).toEqual({ kind: 'not-found' });
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
+    });
+
     it('does not convert a transient profile error into a cached absence', async () => {
         getProfileByHandle.mockRejectedValue(new Error('upstream unavailable'));
 

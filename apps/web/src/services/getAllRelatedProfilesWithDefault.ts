@@ -18,7 +18,10 @@ function isEmpty(profiles: WalletProfiles) {
 }
 
 export async function getAllRelatedProfilesWithDefault(identity: { source: ProfilePageSource; id: string }) {
-    const result = await getAllPlatformProfileFromFirefly(identity, false, true);
+    // A Lens address (a custom-namespace account, see resolveFireflyLensProfileId) must go out as lensProfileId;
+    // a local name is never a valid address.
+    const forceHandle = !(identity.source === Source.Lens && isValidAddressEthereum(identity.id));
+    const result = await getAllPlatformProfileFromFirefly(identity, false, forceHandle);
 
     const networkType = isValidAddressEthereum(identity.id)
         ? NetworkType.Ethereum

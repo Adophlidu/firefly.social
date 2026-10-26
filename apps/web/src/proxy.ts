@@ -15,7 +15,7 @@ import {
 } from '#/proxy/handlers/localeRewrite.js';
 import { handlePerpsRoutes } from '#/proxy/handlers/perpsRoutes.js';
 import { handlePostRequests } from '#/proxy/handlers/postRequests.js';
-import { handleProfileRoutes } from '#/proxy/handlers/profileRoutes.js';
+import { foldLensNamespace, handleProfileRoutes } from '#/proxy/handlers/profileRoutes.js';
 import { handleReferralTracking } from '#/proxy/handlers/referralTracking.js';
 import { handleTokenRequests } from '#/proxy/handlers/tokenRequests.js';
 
@@ -75,7 +75,16 @@ export default function proxy(request: NextRequest) {
 
     // Skip locale rewrite for external app proxies and already-prefixed locale routes.
     if (shouldSkipLocaleRewrite(pathname) || isPublicAssetPath(pathname) || hasLocalePrefix(pathname)) {
-        const response = NextResponse.next({ request });
+        // A locale-prefixed Lens profile URL skips handleProfileRoutes but still needs its namespace folded.
+        const foldedPathname = hasLocalePrefix(pathname)
+            ? foldLensNamespace(pathname, request.nextUrl.searchParams)
+            : pathname;
+        const destination = request.nextUrl.clone();
+        destination.pathname = foldedPathname;
+        const response =
+            foldedPathname === pathname
+                ? NextResponse.next({ request })
+                : NextResponse.rewrite(destination, { request });
         handleReferralTracking(request, response);
         return response;
     }

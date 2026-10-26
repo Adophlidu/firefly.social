@@ -19,6 +19,7 @@ import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { PostMoreAction } from '#/components/TrumpTruthSocial/PostMoreAction.js';
 import { TweetUnavailableError } from '#/constants/error.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSendFromFirefly } from '#/helpers/isSendFromFirefly.js';
@@ -73,7 +74,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                 className={cn('shrink-0 truncate text-medium leading-5 text-secondary', className)}
                 onClick={stopPropagation}
             >
-                @{author.handle}
+                @{getProfileDisplayHandle(author)}
             </Link>
         </ProfileTippy>
     );

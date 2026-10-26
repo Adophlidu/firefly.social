@@ -33,6 +33,7 @@ import {
     enqueueSuccessMessage,
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
@@ -222,7 +223,7 @@ export const LensView = memo(function LensView() {
 
                                     <div className="flex flex-1 flex-col text-left text-[14px] leading-5">
                                         <span className="font-bold text-main">{profile.displayName}</span>
-                                        <span className="text-second">@{profile.handle}</span>
+                                        <span className="text-second">@{getProfileDisplayHandle(profile)}</span>
                                     </div>
                                     <CircleCheckboxIcon checked={isSameProfile(currentProfile, profile)} />
                                 </div>

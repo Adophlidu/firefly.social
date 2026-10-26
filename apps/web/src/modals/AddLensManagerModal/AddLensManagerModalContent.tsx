@@ -8,6 +8,7 @@ import { useConnection } from 'wagmi';
 
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
@@ -103,7 +104,7 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
                 <ProfileAvatar profile={profile} size={40} enableSourceIcon={false} />
                 <div className="min-w-0 flex-1 text-left">
                     <p className="truncate text-sm font-bold text-main">{profile.displayName}</p>
-                    <p className="truncate text-sm text-second">@{profile.handle}</p>
+                    <p className="truncate text-sm text-second">@{getProfileDisplayHandle(profile)}</p>
                 </div>
             </div>
             <p className="mt-2 py-1 text-center text-medium font-medium text-second">

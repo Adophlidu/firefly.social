@@ -4,6 +4,7 @@ import { UnreachableError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { isCustomLensNamespace } from '#/helpers/isCustomLensNamespace.js';
 import { logger } from '#/libs/Logger.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
 import type { ProfileLike } from '#/providers/types/SocialMedia.js';
@@ -15,7 +16,9 @@ export function resolveFireflyProfileId(profile: ProfileLike | null) {
         case Source.Farcaster:
             return profile.profileId;
         case Source.Lens:
-            return profile.handle;
+            // a custom-namespace local name would resolve the global account; lowercase like the Firefly API
+            // returns it (see resolveFireflyLensProfileId)
+            return isCustomLensNamespace(profile.namespace) ? profile.profileId.toLowerCase() : profile.handle;
         case Source.Twitter:
             return profile.profileId;
         case Source.Bsky:

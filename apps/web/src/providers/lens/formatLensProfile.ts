@@ -6,6 +6,7 @@ import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { formatGroveImage } from '#/helpers/formatGroveImage.js';
 import { formatImageUrl } from '#/helpers/formatImageUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { isCustomLensNamespace } from '#/helpers/isCustomLensNamespace.js';
 import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
 import { type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
@@ -41,8 +42,10 @@ export function formatLensProfileV3(result: Account): Profile {
         profileId: result.address,
         profileSource: Source.Lens,
         displayName: result.metadata?.name || result.username?.localName || '',
-        handle: (result.username?.localName || result.metadata?.name) ?? '',
+        // An account without a username is addressed by its address; the display name is not unique.
+        handle: result.username?.localName || result.address,
         fullHandle: result.username?.value || '',
+        namespace: isCustomLensNamespace(result.username?.namespace) ? result.username.namespace : undefined,
         pfp: getAvatar(result) || getStampAvatarByProfileId(Source.Lens, result.address),
         bio: result.metadata?.bio ?? undefined,
         address: result.address ?? undefined,
@@ -70,13 +73,18 @@ export function formatLensProfileV3(result: Account): Profile {
 }
 
 export function formatLensProfileByMention(mention: AccountMention): Profile {
-    const handle = mention.replace.to?.replace(/^@/, '') || '';
+    // `replace.to` is the display text, e.g. `@lens/foo` or `@<namespace name>/foo`
+    const fullHandle = mention.replace.to?.replace(/^@/, '') || '';
+    const namespace = isCustomLensNamespace(mention.namespace) ? mention.namespace : undefined;
+    // the global handle keeps its `lens/` prefix as before; a custom one is reduced to the local name for URLs
+    const handle = namespace ? fullHandle.slice(fullHandle.lastIndexOf('/') + 1) : fullHandle;
 
     return {
         ...createDummyProfile(Source.Lens),
         profileId: mention.account,
-        displayName: handle,
+        displayName: fullHandle,
         handle,
-        fullHandle: handle,
+        fullHandle,
+        namespace,
     };
 }

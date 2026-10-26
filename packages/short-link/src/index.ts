@@ -47,6 +47,8 @@ export interface ShortLinkIdentity {
     view?: 'sender' | 'receiver';
     /** token only, dex sub-shape: the chain id (`/token/dex/:chainId/:address`). Absent for the cex sub-shape (`/token/cex/:id`). */
     chainId?: string;
+    /** Lens profile only: a custom username namespace address (`?namespace=`) — the local name alone would open a different (global) account, so it must survive the round trip. */
+    namespace?: string;
 }
 
 export const SHORT_LINK_SITE_HOST = 'firefly.social';
@@ -70,6 +72,8 @@ const MAX_ID_LENGTH = 256;
 // Shared by sharer sid (a numeric ff uid) and swap chain id: pure digits, no leading zero.
 const POSITIVE_INT_PATTERN = /^[1-9][0-9]*$/;
 const MAX_POSITIVE_INT_LENGTH = 20;
+
+const EVM_ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
 
 const SOCIAL_SOURCES = new Set<string>(SHORT_LINK_SOURCES);
 const CLUB_SOURCES = new Set<string>(SHORT_LINK_CLUB_SOURCES);
@@ -181,10 +185,11 @@ function matchPathname(pathname: string): Omit<ShortLinkIdentity, 'sid' | 'multi
  * fixed set of deployment subdomains (see SHORT_LINK_ALLOWED_HOSTS), never an
  * open `*.firefly.social` wildcard. See {@link matchPathname} for the
  * accepted route shapes. Recognizes an optional `?sid=` query param on every
- * kind, plus `?type=multi` on prediction links and `?view=sender|receiver` on
- * swap links (the only other query params that change the destination page's
- * behavior — the latter only applies to a Tips tx link, sharing the same
- * `/tx/:chainId/:hash` shape as a plain Swap link). Every other query param
+ * kind, plus `?type=multi` on prediction links, `?view=sender|receiver` on
+ * swap links and `?namespace=` on Lens profile links (the only other query
+ * params that change the destination page's behavior — `view` only applies to
+ * a Tips tx link, sharing the same `/tx/:chainId/:hash` shape as a plain Swap
+ * link). Every other query param
  * is ignored; anything else about the URL (host, protocol, non-default port,
  * locale prefix, trailing slash, malformed sid) rejects the link with
  * `null`.
@@ -208,6 +213,11 @@ export function parseLink(url: string): ShortLinkIdentity | null {
     if (matched.kind === 'swap') {
         const view = parsed.searchParams.get('view');
         if (view === 'sender' || view === 'receiver') identity.view = view;
+    }
+
+    if (matched.kind === 'profile' && matched.source === 'lens') {
+        const namespace = parsed.searchParams.get('namespace');
+        if (namespace && EVM_ADDRESS_PATTERN.test(namespace)) identity.namespace = namespace;
     }
 
     const sid = parsed.searchParams.get('sid')?.trim();
@@ -244,13 +254,14 @@ function buildPathname(identity: ShortLinkIdentity): string {
 
 /**
  * Rebuilds the canonical destination URL from the identity, including
- * `?sid=` and, for prediction, `?type=multi`, and, for swap, `?view=` (Tips
- * links only).
+ * `?sid=` and, for prediction, `?type=multi`, for swap, `?view=` (Tips
+ * links only), and, for a Lens profile, `?namespace=`.
  */
 export function buildDestinationUrl(identity: ShortLinkIdentity): string {
     const params = new URLSearchParams();
     if (identity.kind === 'prediction' && identity.multi) params.set('type', 'multi');
     if (identity.kind === 'swap' && identity.view) params.set('view', identity.view);
+    if (identity.kind === 'profile' && identity.namespace) params.set('namespace', identity.namespace);
     if (identity.sid) params.set('sid', identity.sid);
 
     const query = params.toString();

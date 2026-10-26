@@ -14,6 +14,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
@@ -38,7 +39,7 @@ export function PrimaryButton({
         await queryClient.refetchQueries({ queryKey: ['all-profiles'] });
         await queryClient.refetchQueries({ queryKey: ['allConnections'] });
         if (profile?.handle) {
-            enqueueSuccessMessage(<Trans>Set @{profile.handle} as primary account</Trans>);
+            enqueueSuccessMessage(<Trans>Set @{getProfileDisplayHandle(profile)} as primary account</Trans>);
             return;
         }
         if (typeof platformId === 'string') {
@@ -53,7 +54,7 @@ export function PrimaryButton({
                 return;
             }
         }
-    }, [platformId, platform, queryClient, profile?.handle]);
+    }, [platformId, platform, queryClient, profile]);
 
     return (
         <Tooltip content={tooltipContent} placement="top">

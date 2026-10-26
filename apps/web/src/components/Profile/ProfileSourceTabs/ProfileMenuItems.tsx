@@ -13,6 +13,7 @@ import type { ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { SourceIcon } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
+import { getFireflyProfileHandle } from '#/helpers/getFireflyProfileHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
@@ -74,7 +75,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
 
     const href = isWalletMix
         ? getProfileUrl({ source: Source.WalletMix, profileId: profile.identity.id })
-        : getProfileUrl({ source, profileId: profile.identity.id, handle: profile.displayName });
+        : getProfileUrl({ source, profileId: profile.identity.id, handle: getFireflyProfileHandle(profile) });
 
     return (
         <ProfileMenuLink
@@ -109,7 +110,7 @@ export function ProfileMenuItem({ profile }: { profile: FireflyProfile }) {
     const isMPC = !!origin && isMPCWallet(origin);
     return (
         <ProfileMenuLink
-            href={getProfileUrl({ source, profileId: profile.identity.id, handle: profile.displayName })}
+            href={getProfileUrl({ source, profileId: profile.identity.id, handle: getFireflyProfileHandle(profile) })}
             source={source}
             profile={profile}
             icon={

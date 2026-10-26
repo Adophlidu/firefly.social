@@ -13,6 +13,7 @@ import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Link } from '#/esm/Link.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isBadProfile } from '#/helpers/isBadProfile.js';
 import { isCurrentProfile } from '#/helpers/isCurrentProfile.js';
@@ -97,7 +98,7 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
                                     onClick={handleClickOnLink}
                                     prefetch={false}
                                 >
-                                    @{profile.handle}
+                                    @{getProfileDisplayHandle(profile)}
                                 </Link>
                             ) : null}
                             {[Source.Lens, Source.Farcaster].includes(profile.source) ? null : (

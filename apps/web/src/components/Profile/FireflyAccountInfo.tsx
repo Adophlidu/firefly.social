@@ -36,6 +36,7 @@ import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFirefly
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -137,7 +138,8 @@ function FallbackFireflyAccountInfo({
             Object.values(allCurrentProfiles).some(
                 (currentProfile) =>
                     x.identity.source === currentProfile?.source &&
-                    (x.identity.id === currentProfile.profileId || x.identity.id === currentProfile?.handle),
+                    (x.identity.id === currentProfile.profileId ||
+                        x.identity.id === resolveFireflyProfileId(currentProfile)),
             ),
         );
     }, [allCurrentProfiles, profiles]);
@@ -204,7 +206,8 @@ function FireflyAccountInfoHeader({
             Object.values(allCurrentProfiles).some(
                 (currentProfile) =>
                     x.identity.source === currentProfile?.source &&
-                    (x.identity.id === currentProfile.profileId || x.identity.id === currentProfile?.handle),
+                    (x.identity.id === currentProfile.profileId ||
+                        x.identity.id === resolveFireflyProfileId(currentProfile)),
             ),
         );
     }, [allCurrentProfiles, profiles]);

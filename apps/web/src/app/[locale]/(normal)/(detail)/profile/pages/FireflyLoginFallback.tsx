@@ -5,6 +5,7 @@ import { redirect, useSearchParams } from 'next/navigation.js';
 
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { getFireflyProfileHandle } from '#/helpers/getFireflyProfileHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
@@ -22,7 +23,7 @@ export function FireflyLoginFallback() {
                 getProfileUrl({
                     source: profile.identity.source,
                     profileId: profile.identity.id,
-                    handle: profile.displayName,
+                    handle: getFireflyProfileHandle(profile),
                 }),
             );
         }

@@ -35,14 +35,16 @@ export function ProfileSourceTabs({
     const { refreshedSocialProfile: socialProfile, profiles: initialProfiles } = useContext(ProfileContext);
     const [isWalletProfilesExpanded, setIsWalletProfilesExpanded] = useState(false);
     const isMyProfile = useIsMyRelatedProfile(identity.source, identity.id);
+    // Firefly can't look up a Lens custom-namespace route id; the resolved identity is its address.
+    const lookupIdentity = identity.source === Source.Lens ? identity : identityFromUrl;
     const { data = initialProfiles } = useQuery({
-        queryKey: ['logged-in-firefly-profiles', identityFromUrl.source, identityFromUrl.id],
+        queryKey: ['logged-in-firefly-profiles', lookupIdentity.source, lookupIdentity.id],
         enabled: isMyProfile,
         queryFn: async () => {
             try {
                 const relatedProfiles = await getAllRelatedProfilesWithDefault({
-                    source: identityFromUrl.source as ProfilePageSource,
-                    id: identityFromUrl.id,
+                    source: lookupIdentity.source as ProfilePageSource,
+                    id: lookupIdentity.id,
                 });
                 return formatFireflyProfilesFromWalletProfiles(relatedProfiles) as FireflyProfile[];
             } catch {

@@ -30,6 +30,7 @@ import { ToggleFollowButton } from '#/components/Profile/ToggleFollowButton.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { openDirectMessagePanel } from '#/controllers/openDirectMessagePanel.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { supportsMuteProfile } from '#/helpers/profileCapabilities.js';
 import { resolvePostEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
@@ -95,15 +96,15 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                         ) : isPending ? (
                             <Trans>Follow Pending</Trans>
                         ) : isFollowing ? (
-                            <Trans>Unfollow @{author.handle}</Trans>
+                            <Trans>Unfollow @{getProfileDisplayHandle(author)}</Trans>
                         ) : (
-                            <Trans>Follow @{author.handle}</Trans>
+                            <Trans>Follow @{getProfileDisplayHandle(author)}</Trans>
                         )}
                     </span>
                 </>
             );
         },
-        [isPending, isFollowing, author.handle],
+        [isPending, isFollowing, author],
     );
 
     // all menu items are hidden
@@ -162,7 +163,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                             <MailIcon width={18} height={18} />
                                             <span className="font-bold leading-[22px] text-main">
                                                 {author.handle ? (
-                                                    <Trans>Message @{author.handle}</Trans>
+                                                    <Trans>Message @{getProfileDisplayHandle(author)}</Trans>
                                                 ) : (
                                                     <Trans>Message</Trans>
                                                 )}
@@ -180,7 +181,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                             <MailIcon width={18} height={18} />
                                             <span className="font-bold leading-[22px] text-main">
                                                 {author.handle ? (
-                                                    <Trans>Message @{author.handle}</Trans>
+                                                    <Trans>Message @{getProfileDisplayHandle(author)}</Trans>
                                                 ) : (
                                                     <Trans>Message</Trans>
                                                 )}

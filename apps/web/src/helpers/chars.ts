@@ -9,6 +9,7 @@ import {
     MAX_CHAR_SIZE_PRO_PER_POST,
     MAX_CHAR_SIZE_VERIFY_PER_POST,
 } from '#/constants/limitation.js';
+import { formatLensMentionText } from '#/helpers/formatLensMentionText.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
@@ -60,11 +61,11 @@ export function readChars({ chars, strategy = 'both', source, keepPostLinks = fa
                         );
                         const hit = x.profiles.find((profile) => !!profile.hit);
 
-                        return target?.handle
-                            ? `${source === Source.Lens ? '@lens/' : '@'}${target.handle}`
-                            : hit?.handle
-                              ? `@${hit.handle}`
-                              : x.content;
+                        if (target?.handle && source === Source.Lens) {
+                            // a custom-namespace handle can't be written as a tracked mention; keep the plain text
+                            return formatLensMentionText(target.handle) ?? x.content;
+                        }
+                        return target?.handle ? `@${target.handle}` : hit?.handle ? `@${hit.handle}` : x.content;
                     }
                     return x.content;
                 case CharTag.FRAME:

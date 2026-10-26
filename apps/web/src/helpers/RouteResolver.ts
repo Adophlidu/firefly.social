@@ -28,7 +28,12 @@ export class RouteResolver {
 
     static swap() {}
     static profile(
-        profile: { source: ProfilePageSource | Source.Firefly; profileId?: string; handle?: string },
+        profile: {
+            source: ProfilePageSource | Source.Firefly;
+            profileId?: string;
+            handle?: string;
+            namespace?: string;
+        },
         category?: ProfileCategory,
         isCurrentProfile?: boolean,
     ) {

@@ -21,6 +21,7 @@ import { SessionExpiredError } from '#/constants/error.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useAccounts } from '#/hooks/useAccounts.js';
@@ -168,7 +169,9 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                                 size={12}
                             />
                         </div>
-                        <span className={cn(checked ? 'text-main' : 'text-secondary')}>@{profile.handle}</span>
+                        <span className={cn(checked ? 'text-main' : 'text-secondary')}>
+                            @{getProfileDisplayHandle(profile)}
+                        </span>
                     </div>
                     {isSameProfile(currentProfile, profile) ? (
                         disabled && reason ? (

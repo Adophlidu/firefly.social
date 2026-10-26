@@ -90,6 +90,7 @@ function pageData(source = Source.Farcaster, id = 'suji'): ProfilePageData {
         socialProfile: null,
         walletProfile: null,
         accountSuspended: false,
+        accountNotFound: false,
     };
 }
 

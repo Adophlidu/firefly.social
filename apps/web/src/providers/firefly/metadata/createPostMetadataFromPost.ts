@@ -9,6 +9,7 @@ import urlcat from 'urlcat';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getPostDescriptionFromPost } from '#/helpers/getPostDescriptionFromPost.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -24,7 +25,7 @@ export function createPostMetadataFromPost(
     pathname: string,
     searchParams?: { s?: string; sid?: string },
 ): Metadata {
-    const handle = post.author.handle;
+    const handle = getProfileDisplayHandle(post.author);
     const title = handle ? `View @${handle}'s post on Firefly` : SITE_NAME;
     const description = getPostDescriptionFromPost(post);
     const ogImageUrl = urlcat(SITE_URL, `/api/og/post/:source/:postId/image${formatOgSearchParams(searchParams)}`, {

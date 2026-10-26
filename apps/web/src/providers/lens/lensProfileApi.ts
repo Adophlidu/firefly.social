@@ -10,6 +10,7 @@ export const LENS_PROFILE_FRAGMENT = `
         owner
         username(request: { autoResolve: true }) {
             localName
+            namespace
             value
         }
         metadata {
@@ -230,8 +231,9 @@ interface LensUsernameAccount {
     operations: { isMutedByMe: boolean } | null;
 }
 
+/** Lens accepts exactly one of `usernames` (global namespace) or `addresses` per request. */
 export function fetchLensAccountsByUsernames(
-    request: { usernames: Array<{ localName: string }> },
+    request: { usernames: Array<{ localName: string }> } | { addresses: string[] },
     signal?: AbortSignal,
     options?: { withSession?: boolean },
 ) {

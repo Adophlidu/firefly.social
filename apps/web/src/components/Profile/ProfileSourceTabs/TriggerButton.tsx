@@ -10,6 +10,7 @@ import { type Ref, useLayoutEffect, useRef } from 'react';
 import { Link } from '#/components/Link.js';
 import { PROFILE_SOURCE_TABS_CONTAINER_ID } from '#/components/Profile/ProfileSourceTabs/constants.js';
 import { ProfileTriggerContent } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
+import { getFireflyProfileHandle } from '#/helpers/getFireflyProfileHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
@@ -120,7 +121,7 @@ export function TriggerButton({
     return (
         <Link
             ref={ref as Ref<HTMLAnchorElement>}
-            href={getProfileUrl({ source, profileId: profile.identity.id, handle: profile.displayName })}
+            href={getProfileUrl({ source, profileId: profile.identity.id, handle: getFireflyProfileHandle(profile) })}
             className={triggerClassName}
             onClick={() => {
                 captureProfileChangeAccountClick(source, identity.id);

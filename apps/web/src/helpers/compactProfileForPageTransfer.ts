@@ -10,6 +10,7 @@ export function compactProfileForPageTransfer(profile: Profile): Profile {
         displayName: profile.displayName,
         handle: profile.handle,
         fullHandle: profile.fullHandle,
+        namespace: profile.namespace,
         pfp: profile.pfp,
         bio: profile.bio,
         followerCount: profile.followerCount,

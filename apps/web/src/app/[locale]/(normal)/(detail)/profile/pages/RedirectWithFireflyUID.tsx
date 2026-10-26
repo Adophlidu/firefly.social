@@ -5,6 +5,7 @@ import { notFound, redirect, RedirectType } from 'next/navigation.js';
 import type { ReactNode } from 'react';
 
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { getFireflyProfileHandle } from '#/helpers/getFireflyProfileHandle.js';
 import { resolveProfileUrl } from '#/helpers/resolveProfileUrl.js';
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
 
@@ -27,7 +28,7 @@ export async function RedirectWithFireflyUID({ uid }: { uid: string }): Promise<
     if (!topProfile) notFound();
 
     redirect(
-        resolveProfileUrl(topProfile.identity.source as SocialSource, topProfile.displayName),
+        resolveProfileUrl(topProfile.identity.source as SocialSource, getFireflyProfileHandle(topProfile)),
         RedirectType.replace,
     );
 }

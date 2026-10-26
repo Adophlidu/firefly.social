@@ -9,6 +9,7 @@ import { closeConfirmFireflyModal } from '#/controllers/openConfirmFireflyModal.
 import { closeConfirmModal, openConfirmModal } from '#/controllers/openConfirmModal.js';
 import { Link } from '#/esm/Link.js';
 import { createDummyProfileFromFireflySession } from '#/helpers/createDummyProfile.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
@@ -42,7 +43,7 @@ export function ConfirmFireflyModal({ ref }: Props) {
                                 You are logging into a different Firefly account by{' '}
                                 {resolveSourceName(account.profile.profileSource)} account{' '}
                                 <Link className="text-highlight" href={getProfileUrl(account.profile)} target="_blank">
-                                    @{account.profile.handle}
+                                    @{getProfileDisplayHandle(account.profile)}
                                 </Link>
                                 . Continuing will <span className="text-danger">log out</span> your current Firefly
                                 account.

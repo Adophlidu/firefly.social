@@ -29,6 +29,7 @@ import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { SessionExpiredError } from '#/constants/error.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isSameAccount } from '#/helpers/isSameAccount.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
@@ -103,6 +104,8 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                             : urlcat('/profile/:id', {
                                   id: resolveFireflyProfileId(account.profile),
                               }),
+                        // a Lens namespace belongs to the previous account
+                        ['namespace'],
                     );
                 }
 
@@ -180,7 +183,9 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                             />
                             <div className="flex min-w-0 flex-col items-start text-[14px] leading-5">
                                 <span className="max-w-full truncate font-bold">{account.profile.displayName}</span>
-                                <span className="max-w-full truncate text-secondary">@{account.profile.handle}</span>
+                                <span className="max-w-full truncate text-secondary">
+                                    @{getProfileDisplayHandle(account.profile)}
+                                </span>
                             </div>
                         </div>
                         {isCurrent ? (

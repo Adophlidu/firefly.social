@@ -17,6 +17,7 @@ const LINKS = [
     'https://firefly.social/profile/farcaster/13432',
     'https://firefly.social/profile/x/1859216517077843968',
     'https://firefly.social/profile/lens/lens%2Ffireflyapp?sid=2296550846',
+    'https://firefly.social/profile/lens/smol_____0xjavi_3?namespace=0x472E74CC4b59D48Dc2798f390D4aB8e15F4fccCa&sid=2296550846',
     'https://firefly.social/article/9f8c1e2d-1234-4a5b-8c3d-abcdef123456',
     'https://firefly.social/perpetuals/BTC',
     // percent-encoded opaque segment stays verbatim (never decoded)
@@ -317,6 +318,28 @@ describe('parseLink', () => {
             kind: 'post',
             source: 'lens',
             id: '123',
+        });
+    });
+});
+
+describe('parseLink namespace', () => {
+    it('keeps a valid namespace on Lens profile links only', () => {
+        const namespace = '0x472E74CC4b59D48Dc2798f390D4aB8e15F4fccCa';
+        expect(parseLink(`https://firefly.social/profile/lens/foo?namespace=${namespace}`)).toEqual({
+            kind: 'profile',
+            source: 'lens',
+            id: 'foo',
+            namespace,
+        });
+        expect(parseLink('https://firefly.social/profile/lens/foo?namespace=bogus')).toEqual({
+            kind: 'profile',
+            source: 'lens',
+            id: 'foo',
+        });
+        expect(parseLink(`https://firefly.social/profile/farcaster/foo?namespace=${namespace}`)).toEqual({
+            kind: 'profile',
+            source: 'farcaster',
+            id: 'foo',
         });
     });
 });

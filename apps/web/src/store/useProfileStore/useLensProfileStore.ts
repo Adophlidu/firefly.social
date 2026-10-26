@@ -8,7 +8,7 @@ import type { CustomSelectors } from '#/helpers/createSelector.js';
 import { createSelectors } from '#/helpers/createSelector.js';
 import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
 import { SessionTransitionSupersededError } from '#/providers/base/SessionHolder.js';
-import { getLensProfileByHandle } from '#/providers/lens/getLensProfileByHandle.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
 import type { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -44,7 +44,8 @@ const lensCustomSelectors: CustomSelectors<ProfileState> = {
 
 const state = createProfileState(
     {
-        refreshProfile: (profile: Profile) => getLensProfileByHandle(profile.handle),
+        // by address: the handle alone loses a custom namespace
+        refreshProfile: (profile: Profile) => getLensProfileById(profile.profileId),
         refreshSession: () => lensSessionHolder.refreshSession(),
     },
     {

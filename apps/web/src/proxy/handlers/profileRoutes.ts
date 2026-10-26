@@ -1,11 +1,32 @@
 import { isFollowCategory } from '@dimensiondev/constants/computed';
-import { SocialProfileCategory, WalletProfileCategory } from '@dimensiondev/enums';
+import { SocialProfileCategory, Source, WalletProfileCategory } from '@dimensiondev/enums';
 import { resolveProfileSourceInURL } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { type NextRequest, NextResponse } from 'next/server.js';
 import urlcat from 'urlcat';
 
 import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';
+import { formatLensRouteId } from '#/helpers/lensRouteId.js';
 import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
+
+const LENS_PROFILE_PATH_RE = /^((?:\/[^/]+)?\/profile\/lens\/)([^/]+)(.*)$/u;
+
+/**
+ * Folds `?namespace=<address>` into the Lens `[id]` segment (`foo` -> `foo:0x…`, see
+ * `formatLensRouteId`): layouts and cached loaders only see route params, and the local name
+ * alone resolves the global account. Also matches a locale-prefixed path.
+ */
+function foldLensRouteId(id: string, searchParams: URLSearchParams) {
+    // already a route id
+    if (/:|%3A/iu.test(id)) return id;
+    return formatLensRouteId(id, searchParams.get('namespace'));
+}
+
+export function foldLensNamespace(pathname: string, searchParams: URLSearchParams) {
+    const match = pathname.match(LENS_PROFILE_PATH_RE);
+    if (!match) return pathname;
+    const [, prefix, id, rest] = match;
+    return `${prefix}${foldLensRouteId(id, searchParams)}${rest}`;
+}
 
 export function handleProfileRoutes(request: NextRequest, next: () => NextResponse | undefined) {
     const pathname = request.nextUrl.pathname;
@@ -31,11 +52,17 @@ export function handleProfileRoutes(request: NextRequest, next: () => NextRespon
     }
 
     const parsedProfileUrl = parseProfileUrl(pathname);
+    // the route id rewrites use; redirects keep the public URL (and its query)
+    const routeId =
+        parsedProfileUrl?.source === Source.Lens
+            ? foldLensRouteId(parsedProfileUrl.id, request.nextUrl.searchParams)
+            : parsedProfileUrl?.id;
 
     if (parsedProfileUrl?.category && isFollowCategory(parsedProfileUrl.category)) {
         const destination = request.nextUrl.clone();
         destination.pathname = urlcat(`/profile/:source/:id/relation/:category`, {
             ...parsedProfileUrl,
+            id: routeId,
             source: resolveProfileSourceInURL(parsedProfileUrl.source),
         });
         return NextResponse.rewrite(destination, { request });
@@ -64,12 +91,20 @@ export function handleProfileRoutes(request: NextRequest, next: () => NextRespon
         const destination = request.nextUrl.clone();
         destination.pathname = urlcat(`/profile/:source/:id/:category`, {
             source: resolveProfileSourceInURL(parsedProfileUrl.source),
-            id: parsedProfileUrl.id,
+            id: routeId,
             category: isSocialSource(parsedProfileUrl.source)
                 ? SocialProfileCategory.Feed
                 : WalletProfileCategory.Transactions,
         });
         destination.searchParams.set('_internal', 'true');
+        return NextResponse.rewrite(destination, { request });
+    }
+
+    // other Lens profile routes (e.g. /profile/lens/foo/replies?namespace=0x…)
+    const foldedPathname = foldLensNamespace(pathname, request.nextUrl.searchParams);
+    if (foldedPathname !== pathname) {
+        const destination = request.nextUrl.clone();
+        destination.pathname = foldedPathname;
         return NextResponse.rewrite(destination, { request });
     }
 

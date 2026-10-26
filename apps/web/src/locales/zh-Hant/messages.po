@@ -244,7 +244,7 @@ msgstr "當前委託"
 msgid "New conversation"
 msgstr "新對話"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Report @{0}"
 msgstr "檢舉 @{0}"
 
@@ -342,7 +342,7 @@ msgstr "上半場總分"
 msgid "Failed to apply draft post."
 msgstr "套用草稿貼文失敗"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Mute @{0}"
 msgstr "隱藏 @{0}"
 
@@ -1066,7 +1066,7 @@ msgid "Remove quote"
 msgstr "移除引用"
 
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
-#. placeholder {1}: account.profile.handle
+#. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "您正透過 {0} 帳戶 <0>@{1}</0> 登入其他 Firefly 帳戶。繼續操作將<1>登出</1>目前帳戶。"
 
@@ -1172,7 +1172,7 @@ msgstr "×{0} 份"
 msgid "Search Identity"
 msgstr "搜尋身分"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "檢舉 @{0} 失敗"
 
@@ -1822,7 +1822,7 @@ msgstr "今天 {0}"
 msgid "FINAL"
 msgstr "已結束"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Unfollow @{0}"
 msgstr "取消追蹤 @{0}"
 
@@ -3727,7 +3727,7 @@ msgstr "收起投票"
 msgid "Unsaved draft found"
 msgstr "發現未儲存的草稿"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "All posts from @{0} will be hidden from you"
 msgstr "來自 @{0} 的所有貼文將對你隱藏"
 
@@ -5014,7 +5014,7 @@ msgid "Long"
 msgstr "做多"
 
 #. placeholder {0}: article.title
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "檢舉 @{0} 失敗。"
 
@@ -5409,7 +5409,7 @@ msgstr "助攻"
 msgid "Edit Profile"
 msgstr "編輯個人檔案"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Confirm you want to mute @{0}?"
 msgstr "你確認要隱藏 @{0} 嗎？"
 
@@ -5777,7 +5777,7 @@ msgstr "充值已提交。"
 msgid "Enter your password to verify your identity."
 msgstr "請輸入密碼以驗證您的身份。"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Unmute @{0}"
 msgstr "取消隱藏 @{0}"
 
@@ -5946,7 +5946,7 @@ msgstr "加密貨幣混幣器。"
 msgid "Market categories"
 msgstr "市場分類"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Follow @{0}"
 msgstr "追蹤 @{0}"
 
@@ -6199,7 +6199,7 @@ msgstr "止盈"
 msgid "Transaction failed"
 msgstr "交易失敗"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Set @{0} as primary account"
 msgstr "將 @{0} 設為主要帳戶"
 
@@ -6958,7 +6958,7 @@ msgstr "預約貼文的發布時間最多可設定在 7 天內。"
 msgid "One-time passcode"
 msgstr "一次性驗證碼"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Message @{0}"
 msgstr "給 @{0} 傳送訊息"
 
@@ -7358,7 +7358,7 @@ msgstr "向 DeFiUnited 捐贈了 {formattedAmount} {symbol}"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>to sign in directly within the app."
 msgstr "使用<0>Firefly 行動應用</0><1/>掃描 QR 碼，即可在應用內直接登入。"
 
-#. placeholder {0}: post.author.handle
+#. placeholder {0}: getProfileDisplayHandle(post.author)
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "在 {1} 上回覆 <0>@{0}</0>"

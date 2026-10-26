@@ -27,6 +27,7 @@ import {
 import { URL_INPUT_REGEX } from '#/constants/regexp.js';
 import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import type { Profile, ProfileEditable } from '#/providers/types/SocialMedia.js';
 import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';
 import { updateProfile } from '#/services/updateProfile.js';
@@ -195,7 +196,7 @@ export const EditProfileForm = memo<EditProfileFormProps>(function EditProfileFo
                 <div className="flex w-full items-center gap-4">
                     <EditProfileAvatar pfp={profile.pfp} name="pfp" />
                     <div className="flex flex-col space-y-2 text-left text-main">
-                        <div className="text-[20px] font-bold">@{profile.handle}</div>
+                        <div className="text-[20px] font-bold">@{getProfileDisplayHandle(profile)}</div>
                         <label
                             htmlFor="pfp-upload"
                             className="block cursor-pointer rounded-lg font-bold leading-5 text-highlight"

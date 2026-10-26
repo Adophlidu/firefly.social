@@ -69,6 +69,15 @@ describe('getProfilePageData', () => {
         expect(result.socialProfile).toBeNull();
     });
 
+    it('flags a missing account so the layout can render a 404', async () => {
+        getSocialProfileResultByHandle.mockResolvedValue({ kind: 'not-found' });
+
+        const result = await getProfilePageData(Source.Lens, 'missing');
+
+        expect(result.accountNotFound).toBe(true);
+        expect(result.socialProfile).toBeNull();
+    });
+
     it('propagates a transient profile error instead of swallowing it', async () => {
         getSocialProfileResultByHandle.mockRejectedValue(new Error('upstream unavailable'));
 

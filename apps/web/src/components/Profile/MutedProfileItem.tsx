@@ -6,6 +6,7 @@ import { ToggleMutedProfileButton } from '#/components/Actions/ToggleMutedProfil
 import { Link } from '#/components/Link.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
@@ -41,7 +42,7 @@ export const MutedProfileItem = memo<MutedProfileItemProps>(function MutedProfil
                     />
                 </div>
                 <Link href={profileUrl} className="w-full truncate text-secondary">
-                    @{profile.handle}
+                    @{getProfileDisplayHandle(profile)}
                 </Link>
                 <div className="w-full truncate">{profile.bio}</div>
             </div>

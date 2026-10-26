@@ -80,8 +80,14 @@ export function ProfileCategoryTabs({
 }) {
     const { status } = useExploreDataSwitchConfig(ExploreSwitchType.TruthSocial);
     const currentProfiles = useCurrentFireflyProfilesAll();
-    const isCurrentProfile = currentProfiles.some((x) => isSameFireflyIdentity(x.identity, { id, source }));
     const { refreshedSocialProfile } = useContext(ProfileContext);
+    // A Lens custom-namespace account is identified by address, never by the URL route id.
+    const lensAddress = source === Source.Lens ? refreshedSocialProfile?.profileId : undefined;
+    const isCurrentProfile = currentProfiles.some(
+        (x) =>
+            isSameFireflyIdentity(x.identity, { id, source }) ||
+            (!!lensAddress && isSameFireflyIdentity(x.identity, { id: lensAddress, source })),
+    );
 
     const tabTitles: Partial<Record<WalletProfileCategory, ReactNode>> = useMemo(
         () => ({

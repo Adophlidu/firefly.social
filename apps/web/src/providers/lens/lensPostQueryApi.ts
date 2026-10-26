@@ -99,6 +99,7 @@ const POST_FRAGMENTS = String.raw`
             ... on AccountMention {
                 __typename
                 account
+                namespace
                 replace {
                     from
                     to
@@ -190,6 +191,7 @@ const POST_FRAGMENTS = String.raw`
         owner
         username(request: { autoResolve: true }) {
             localName
+            namespace
             value
         }
         metadata {

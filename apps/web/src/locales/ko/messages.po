@@ -244,7 +244,7 @@ msgstr "미체결 주문"
 msgid "New conversation"
 msgstr "새 대화"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Report @{0}"
 msgstr "@{0} 신고"
 
@@ -342,7 +342,7 @@ msgstr "전반 합계"
 msgid "Failed to apply draft post."
 msgstr "임시 게시물 적용에 실패했습니다."
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Mute @{0}"
 msgstr "@{0} 숨기기"
 
@@ -1066,7 +1066,7 @@ msgid "Remove quote"
 msgstr "인용 삭제"
 
 #. placeholder {0}: resolveSourceName(account.profile.profileSource)
-#. placeholder {1}: account.profile.handle
+#. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "{0} 계정 <0>@{1}</0>을(를) 통해 다른 Firefly 계정으로 로그인하고 있습니다. 계속하면 현재 Firefly 계정에서 <1>로그아웃</1>됩니다."
 
@@ -1172,7 +1172,7 @@ msgstr "×{0} 지분"
 msgid "Search Identity"
 msgstr "신원 검색"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "@{0} 신고에 실패했습니다"
 
@@ -1822,7 +1822,7 @@ msgstr "오늘 {0}"
 msgid "FINAL"
 msgstr "FINAL"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Unfollow @{0}"
 msgstr "@{0} 팔로우 취소"
 
@@ -3727,7 +3727,7 @@ msgstr "투표 숨기기"
 msgid "Unsaved draft found"
 msgstr "저장되지 않은 임시 저장을 찾았습니다"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "All posts from @{0} will be hidden from you"
 msgstr "@{0}의 모든 게시물이 숨겨집니다"
 
@@ -5014,7 +5014,7 @@ msgid "Long"
 msgstr "롱"
 
 #. placeholder {0}: article.title
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "@{0} 신고에 실패했습니다."
 
@@ -5409,7 +5409,7 @@ msgstr "어시스트"
 msgid "Edit Profile"
 msgstr "프로필 편집"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Confirm you want to mute @{0}?"
 msgstr "@{0}을(를) 숨기시겠습니까?"
 
@@ -5777,7 +5777,7 @@ msgstr "입금이 제출되었습니다."
 msgid "Enter your password to verify your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Unmute @{0}"
 msgstr "@{0} 숨김 해제"
 
@@ -5946,7 +5946,7 @@ msgstr "암호화폐 믹서."
 msgid "Market categories"
 msgstr "마켓 카테고리"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Follow @{0}"
 msgstr "@{0} 팔로우"
 
@@ -6199,7 +6199,7 @@ msgstr "익절"
 msgid "Transaction failed"
 msgstr "거래 실패"
 
-#. placeholder {0}: profile.handle
+#. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Set @{0} as primary account"
 msgstr "@{0}을(를) 기본 계정으로 설정"
 
@@ -6958,7 +6958,7 @@ msgstr "이 게시물의 예약 전송 시간은 최대 7일 전까지 설정할
 msgid "One-time passcode"
 msgstr "일회용 인증 코드"
 
-#. placeholder {0}: author.handle
+#. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Message @{0}"
 msgstr "@{0}님에게 메시지"
 
@@ -7358,7 +7358,7 @@ msgstr "DeFiUnited에 {formattedAmount} {symbol} 기부함"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>to sign in directly within the app."
 msgstr "<0>Firefly 모바일 앱</0><1/>으로 QR 코드를 스캔하여 앱에서 직접 로그인하세요."
 
-#. placeholder {0}: post.author.handle
+#. placeholder {0}: getProfileDisplayHandle(post.author)
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "{1}에서 <0>@{0}</0>에게 답글"

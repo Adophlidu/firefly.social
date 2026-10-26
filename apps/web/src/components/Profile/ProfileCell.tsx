@@ -8,6 +8,7 @@ import { Link } from '#/components/Link.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -45,7 +46,7 @@ export function ProfileCell({ profile, source, className, ref, ...rest }: Props)
                         <SocialSourceIcon source={source} size={16} className="shrink-0" />
                     </div>
                     <div className="flex items-center gap-2 text-medium leading-6 text-secondary">
-                        <p className="truncate">@{profile.handle}</p>
+                        <p className="truncate">@{getProfileDisplayHandle(profile)}</p>
                     </div>
                 </div>
                 <ClickableArea>

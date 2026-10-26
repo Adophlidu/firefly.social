@@ -1,10 +1,12 @@
 import { SITE_NAME } from '@dimensiondev/constants/static';
-import type { ProfilePageSourceInURL } from '@dimensiondev/enums';
+import { type ProfilePageSourceInURL, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
+import { formatLensRouteId } from '#/helpers/lensRouteId.js';
 import { shouldIndexProfile } from '#/helpers/shouldIndexProfile.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
@@ -15,9 +17,10 @@ export function createProfileMetadataFromProfile(
 ): Metadata {
     const ogImageUrl = urlcat(SITE_URL, '/api/og/profile/:source/:handle/image', {
         source: sourceInUrl,
-        handle: profile.handle,
+        // the OG route resolves a Lens custom namespace from the route id form
+        handle: profile.source === Source.Lens ? formatLensRouteId(profile.handle, profile.namespace) : profile.handle,
     });
-    const handle = profile.handle;
+    const handle = getProfileDisplayHandle(profile);
     const title = profile.displayName?.trim()
         ? `${profile.displayName} (@${handle}) on ${SITE_NAME}`
         : `@${handle} on ${SITE_NAME}`;

@@ -5,7 +5,7 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 type ProfileJsonLdSource = Pick<Profile, 'source' | 'profileId' | 'displayName' | 'handle'> &
-    Partial<Pick<Profile, 'bio' | 'pfp' | 'followerCount'>>;
+    Partial<Pick<Profile, 'namespace' | 'bio' | 'pfp' | 'followerCount'>>;
 
 interface InteractionCounter {
     '@type': 'InteractionCounter';
@@ -35,7 +35,7 @@ export interface ProfilePageJsonLd {
  * @see https://developers.google.com/search/docs/appearance/structured-data/profile-page
  */
 export function createProfileJsonLd(profile: ProfileJsonLdSource): ProfilePageJsonLd {
-    const profilePath = getProfileUrl({ source: profile.source, handle: profile.handle });
+    const profilePath = getProfileUrl({ source: profile.source, handle: profile.handle, namespace: profile.namespace });
 
     const mainEntity: PersonJsonLd = {
         '@type': 'Person',

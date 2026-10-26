@@ -31,6 +31,7 @@ import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { BIO_TWITTER_PROFILE_REGEX, FULL_ENS_REGEXP, LENS_HANDLE_REGEXP } from '#/constants/regexp.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isCustomLensNamespace } from '#/helpers/isCustomLensNamespace.js';
 import { isTcoLink } from '#/helpers/resolveTcoLink.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { getLensHandleFromMentionTitle } from '#/providers/lens/getLensHandleFromMentionTitle.js';
@@ -72,6 +73,25 @@ function FireflyMention({ mention, post }: { mention: MentionInline; post?: Post
     // Not resolved against the source's mention list — look the profile up via the API.
     if (!mention.resolved) {
         return <MentionLinkWithQueryProfile source={source} handle={mention.handle} fallback={mention.raw} />;
+    }
+
+    // A Lens custom-namespace mention: its local name alone would link the global account.
+    const customLensMention =
+        source === Source.Lens && mention.profileId
+            ? post?.mentions?.find((x) => x.profileId === mention.profileId && isCustomLensNamespace(x.namespace))
+            : undefined;
+    if (customLensMention) {
+        return (
+            <ProfileTippy identity={{ source, id: customLensMention.profileId.toLowerCase() }}>
+                <MentionLink
+                    handle={customLensMention.handle}
+                    displayHandle={customLensMention.fullHandle}
+                    href={getProfileUrl(customLensMention)}
+                    className="inline-block"
+                    LinkComponent={Link}
+                />
+            </ProfileTippy>
+        );
     }
 
     const displayHandle = source === Source.Lens ? getLensHandleFromMentionTitle(mention.raw) : undefined;

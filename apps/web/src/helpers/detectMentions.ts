@@ -1,6 +1,7 @@
 import { CharTag, FireflyPlatform } from '@dimensiondev/enums';
 
 import { MENTION_REGEX } from '#/constants/regexp.js';
+import { formatLensMentionText } from '#/helpers/formatLensMentionText.js';
 import { fetchLensAccountsByUsernames } from '#/providers/lens/lensProfileApi.js';
 import type { Chars } from '#/types/chars.js';
 
@@ -41,7 +42,8 @@ export async function detectMentionsForLens(chars: Chars) {
             const existedMention = existedMentions.find((x) => x.content === mention);
             const mentionProfile = existedMention?.profiles.find((x) => x.platform === FireflyPlatform.Lens);
             if (mentionProfile?.handle) {
-                return item.replace(mention, `@lens/${mentionProfile.handle}`);
+                const text = formatLensMentionText(mentionProfile.handle);
+                return text ? item.replace(mention, text) : item;
             }
 
             const account = accounts.find((account) => account.username?.localName === mention.slice(1));

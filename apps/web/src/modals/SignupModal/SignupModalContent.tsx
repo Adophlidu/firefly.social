@@ -34,7 +34,10 @@ interface SignupFormValues extends Omit<ProfileForSignup, 'pfp'> {
 
 async function refreshProfilePageCache() {
     const currentProfileAll = getCurrentProfileAllFromStorage();
-    const paths = compact(Object.values(currentProfileAll).map((x) => (x ? RouteResolver.profile(x) : null)));
+    // revalidatePath takes a pathname; a query (a Lens `?namespace=`) would fail validation for the whole batch
+    const paths = compact(
+        Object.values(currentProfileAll).map((x) => (x ? RouteResolver.profile(x).split('?')[0] : null)),
+    );
     if (paths.length) await refreshPagesCache(paths, 'layout');
 }
 

@@ -14,6 +14,7 @@ import { Editor } from '#/components/Compose/Editor.js';
 import { ExcludeReplyUserListModal } from '#/components/Posts/ExcludeReplyUserList.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
@@ -77,10 +78,11 @@ export const Reply = memo<ReplyProps>(function Reply({ post, compositePost }) {
         }
         return (
             <Trans>
-                Replying to <span className="text-link">@{post.author.handle}</span> on {resolveSourceName(post.source)}
+                Replying to <span className="text-link">@{getProfileDisplayHandle(post.author)}</span> on{' '}
+                {resolveSourceName(post.source)}
             </Trans>
         );
-    }, [excludeReplyProfileIds, post.author.handle, post.source, profiles]);
+    }, [excludeReplyProfileIds, post.author, post.source, profiles]);
 
     const handleCloseExcludeReplyModal = useCallback(() => setOpen(false), []);
     const handleOpenExcludeReplyModal = useCallback(() => setOpen(true), []);

@@ -19,6 +19,7 @@ import { FetchError } from '#/constants/error.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getTimeLeft } from '#/helpers/formatTimestamp.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useToggleFollow } from '#/hooks/useToggleFollow.js';
@@ -63,7 +64,7 @@ export const PostCollect = memo<PostCollectProps>(function PostCollect({ post, o
         queryKey: ['profile', post.source, post.author.profileId, currentProfile?.profileId],
         enabled: collectModule?.followerOnly && isLogin,
         queryFn: async () => {
-            return resolveSocialMediaProvider(post.source).getProfileByIdOrHandle(post.author.handle);
+            return resolveSocialMediaProvider(post.source).getProfileByIdOrHandle(post.author.profileId);
         },
         retry(failureCount, error) {
             if (error instanceof FetchError && error.status === 403) return false;
@@ -202,7 +203,7 @@ export const PostCollect = memo<PostCollectProps>(function PostCollect({ post, o
                     <span className="overflow-hidden text-ellipsis text-medium font-bold leading-6 text-main">
                         {post.author.displayName}
                     </span>
-                    <span className="text-medium leading-6 text-second">@{post.author.handle}</span>
+                    <span className="text-medium leading-6 text-second">@{getProfileDisplayHandle(post.author)}</span>
                 </div>
                 <div className="line-clamp-2 text-left text-base leading-5 text-fourMain">
                     {post.metadata.content?.content}

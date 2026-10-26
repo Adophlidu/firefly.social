@@ -12,5 +12,8 @@ export function isSameFireflyIdentity(identity?: FireflyIdentity, otherIdentity?
         );
     }
 
-    return identity.source === otherIdentity.source && identity.id === otherIdentity.id;
+    if (identity.source !== otherIdentity.source) return false;
+    // a Lens custom-namespace account is identified by address, in any letter case
+    if (identity.source === Source.Lens && isSameEthereumAddress(identity.id, otherIdentity.id)) return true;
+    return identity.id === otherIdentity.id;
 }

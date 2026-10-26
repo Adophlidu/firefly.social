@@ -7,6 +7,7 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
@@ -46,11 +47,13 @@ export function MuteProfileButton({
                 }
                 if (!muted) {
                     const confirmed = await openAndWaitForCloseConfirmModal({
-                        title: <Trans>Mute @{profile.handle}</Trans>,
+                        title: <Trans>Mute @{getProfileDisplayHandle(profile)}</Trans>,
                         variant: 'normal',
                         content: (
                             <div className="text-main">
-                                <Trans>All posts from @{profile.handle} will be hidden from you</Trans>
+                                <Trans>
+                                    All posts from @{getProfileDisplayHandle(profile)} will be hidden from you
+                                </Trans>
                             </div>
                         ),
                     });
@@ -63,7 +66,11 @@ export function MuteProfileButton({
         >
             {muted ? <VolumeIcon width={18} height={18} /> : <VolumeOffIcon width={18} height={18} />}
             <span className="font-bold leading-[22px] text-main">
-                {muted ? <Trans>Unmute @{profile.handle}</Trans> : <Trans>Mute @{profile.handle}</Trans>}
+                {muted ? (
+                    <Trans>Unmute @{getProfileDisplayHandle(profile)}</Trans>
+                ) : (
+                    <Trans>Mute @{getProfileDisplayHandle(profile)}</Trans>
+                )}
             </span>
         </MenuButton>
     );

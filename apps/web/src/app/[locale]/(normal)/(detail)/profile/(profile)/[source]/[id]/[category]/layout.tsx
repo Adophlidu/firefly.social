@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation.js';
 import { ProfileCategoryTabs } from '#/app/[locale]/(normal)/(detail)/profile/pages/ProfileCategoryTabs.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';
+import { resolveProfilePagePathname } from '#/helpers/resolveProfilePagePathname.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 import { resolveSpecialProfileIdentity } from '#/helpers/resolveSpecialProfileIdentity.js';
 import { getProfilePageMetadata } from '#/providers/firefly/metadata/getProfilePageMetadata.js';
@@ -22,8 +23,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         const defaultCategory = isSocialSource(resolvedSource)
             ? SocialProfileCategory.Feed
             : WalletProfileCategory.Transactions;
-        const pathname =
-            category === defaultCategory ? `/profile/${source}/${id}` : `/profile/${source}/${id}/${category}`;
+        const pathname = resolveProfilePagePathname(source, id, category === defaultCategory ? undefined : category);
         return getProfilePageMetadata(source, id, pathname);
     }
     return createSiteMetadata(`/profile/${resolvedSource}/${id}/${category}`);

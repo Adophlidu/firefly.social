@@ -35,6 +35,7 @@ async function ProfileLayoutContent(props: Props) {
         if (hasNotFoundError(error)) notFound();
         throw error;
     }
+    if (pageData.accountNotFound) notFound();
 
     const jsonLd = pageData.socialProfile ? (
         <script

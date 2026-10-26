@@ -6,6 +6,7 @@ import { compact } from 'lodash-es';
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
+import { getProfileHandleKey } from '#/helpers/getProfileHandleKey.js';
 import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
 import { prefetchPostLinks } from '#/helpers/prefetchPostLinks.js';
 import type { Post, Provider } from '#/providers/types/SocialMedia.js';
@@ -40,7 +41,7 @@ export function SetQueryDataForPosts<T extends ClassType<Provider>>(target: T): 
                         );
                         if (post.source !== Source.Farcaster) {
                             const queryKeyGroups = [];
-                            for (const identity of [post.author.profileId, post.author.handle]) {
+                            for (const identity of [post.author.profileId, getProfileHandleKey(post.author)]) {
                                 queryKeyGroups.push(['profile', post.source, identity]);
                             }
 

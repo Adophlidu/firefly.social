@@ -50,7 +50,11 @@ export async function getMentionCharsByIdentity(identity: FireflyIdentity, targe
                 return {
                     platform_id: profile.identity.id,
                     platform,
-                    handle: profile.displayName,
+                    // a custom Lens namespace lives only in the full handle; it decides how the mention is written
+                    handle:
+                        source === Source.Lens && !profile.handle.startsWith('lens/')
+                            ? profile.handle
+                            : profile.displayName,
                     name: profile.displayName,
                     hit: true,
                     score: 1,

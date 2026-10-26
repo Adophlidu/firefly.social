@@ -3,6 +3,7 @@ import { cacheLife } from 'next/cache.js';
 
 import { AccountSuspendedError } from '#/constants/error.js';
 import { compactProfileForPageTransfer } from '#/helpers/compactProfileForPageTransfer.js';
+import { hasNotFoundError } from '#/helpers/hasNotFoundError.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { PROFILE_PAGE_DATA_DEADLINE_MS, withServerDeadline } from '#/helpers/withDeadline.js';
 import { logger } from '#/libs/Logger.js';
@@ -11,6 +12,7 @@ import type { Profile } from '#/providers/types/SocialMedia.js';
 export type SocialProfileResult =
     | { kind: 'active'; profile: Profile }
     | { kind: 'absent' }
+    | { kind: 'not-found' }
     | { kind: 'suspended' }
     | { kind: 'pending' };
 
@@ -27,6 +29,12 @@ async function fetchSocialProfileResultForPage(source: SocialSource, handle: str
             // Suspended states must not stick around for the full 5 minutes.
             cacheLife({ revalidate: 60 });
             return { kind: 'suspended' };
+        }
+        if (hasNotFoundError(error)) {
+            // Returned as data: an error thrown out of 'use cache' loses its class in production
+            // builds, so the layout could no longer tell it apart. Short-lived, like suspended.
+            cacheLife({ revalidate: 60 });
+            return { kind: 'not-found' };
         }
         // Transient errors throw: a thrown cached function writes no entry, so an
         // upstream blip is never converted into a cached absence.

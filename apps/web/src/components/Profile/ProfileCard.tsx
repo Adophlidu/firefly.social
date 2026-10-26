@@ -14,6 +14,7 @@ import { ProfileBadges } from '#/components/ProfileBadges/index.js';
 import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
@@ -61,7 +62,7 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
         <ProfileHoverCard
             source={profile.source}
             displayName={profile.displayName}
-            handle={profile.handle}
+            handle={getProfileDisplayHandle(profile)}
             avatarUrl={profile.pfp || getStampAvatarByProfileId(profile.source, profile.profileId)}
             href={getProfileUrl(profile)}
             followingCount={profile.followingCount}

@@ -16,6 +16,7 @@ import { ProfileAction } from '#/components/Profile/ProfileAction.js';
 import { ProfileBadges } from '#/components/ProfileBadges/index.js';
 import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { useRefreshedProfileInProfilePage } from '#/hooks/useRefreshedProfile.js';
@@ -81,7 +82,7 @@ export function SocialProfileInfo(props: InfoProps) {
                             </NoSSR>
                         </div>
                     </div>
-                    <span className="text-medium text-secondary">@{profile.handle}</span>
+                    <span className="text-medium text-secondary">@{getProfileDisplayHandle(profile)}</span>
                 </div>
 
                 <BioMarkup

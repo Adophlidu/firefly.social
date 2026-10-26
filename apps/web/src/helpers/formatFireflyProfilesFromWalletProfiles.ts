@@ -4,6 +4,8 @@ import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEns
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { compact } from 'lodash-es';
 
+import { resolveFireflyLensProfileId } from '#/helpers/resolveFireflyLensProfileId.js';
+
 type WalletProfileOrigin =
     | WalletProfiles['walletProfiles'][number]
     | WalletProfiles['solanaWalletProfiles'][number]
@@ -72,7 +74,7 @@ export function formatFireflyProfilesFromWalletProfiles(
             })),
             ...profiles.lensProfilesV3.map((x) => ({
                 identity: {
-                    id: x.localName,
+                    id: resolveFireflyLensProfileId(x),
                     source: Source.Lens,
                 },
                 handle: x.fullHandle,
