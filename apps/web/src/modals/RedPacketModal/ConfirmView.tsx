@@ -433,7 +433,6 @@ export default memo(function ConfirmView() {
 
             <div className="w-full bg-lightBottom p-4 shadow-primary backdrop-blur-lg dark:bg-darkBottom dark:shadow-primaryDark">
                 <ActionButton
-                    className="rounded-lg"
                     onClick={async () => {
                         const coverImageUrl = await handleCreate();
                         // Technically, the encrypted cover image is all we need.

@@ -1,9 +1,10 @@
 'use client';
 
-import RedPacketIcon from '@dimensiondev/assets/red-packet.svg';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
+import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
+import { Input } from '@dimensiondev/ui/Input';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
@@ -50,6 +51,11 @@ import { RedPacketContext, redPacketRandomTabs } from '#/modals/RedPacketModal/R
 import { TypeTabs } from '#/modals/RedPacketModal/TypeTabs.js';
 import { getRedPacketContractAddress } from '#/providers/ethereum/getRedPacketContract.js';
 import { checkFreeGasEligibility } from '#/providers/firefly/freeGas/checkFreeGasEligibility.js';
+
+const fieldClassName =
+    'flex items-center gap-x-1 rounded-xl border border-transparent bg-bg px-3 focus-within:border-highlight focus-within:bg-lightBottom dark:focus-within:bg-darkBottom';
+const inputClassName =
+    'min-w-0 flex-1 border-0 bg-transparent px-0 py-2 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0';
 
 export default function MainView() {
     const { history } = useRouter();
@@ -294,29 +300,22 @@ export default function MainView() {
                     <TypeTabs />
                 </div>
 
-                <div className="flex items-center rounded-xl border border-transparent bg-bg pr-3 focus-within:border-highlight focus-within:bg-lightBottom focus-within:bg-bottom dark:focus-within:bg-darkBottom">
-                    <form className="w-full flex-1">
-                        <label className="flex w-full flex-1 items-center">
-                            <input
-                                value={shares || ''}
-                                onChange={onShareChange}
-                                autoComplete="off"
-                                autoCorrect="off"
-                                spellCheck="false"
-                                placeholder={t`Enter number of winners`}
-                                className={
-                                    'w-full border-0 bg-transparent py-2 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0'
-                                }
-                                inputMode="decimal"
-                                pattern="^[0-9]+$"
-                            />
-                        </label>
-                    </form>
-                    <span className="mr-1 text-[14px] leading-[18px] text-secondary">
+                <label className={fieldClassName}>
+                    <Input
+                        value={shares || ''}
+                        onChange={onShareChange}
+                        autoCorrect="off"
+                        spellCheck="false"
+                        placeholder={t`Enter number of winners`}
+                        className={inputClassName}
+                        inputMode="numeric"
+                        pattern="^[0-9]+$"
+                    />
+                    <span className="text-sm text-secondary">
                         <Trans>Winners</Trans>
                     </span>
-                    <RedPacketIcon width={18} height={18} />
-                </div>
+                    <UsersIcon className="size-[18px] shrink-0 text-secondary" />
+                </label>
 
                 <FungibleTokenInput
                     amount={rawAmount}
@@ -335,33 +334,30 @@ export default function MainView() {
                     placeholder={randomType === 'equal' ? t`Enter the amount that each winner can claim` : undefined}
                 />
 
-                <label className="self-start text-[14px] font-bold leading-[18px]">
-                    <Trans>Message</Trans>
+                <label className="flex flex-col gap-y-2">
+                    <span className="text-sm font-bold">
+                        <Trans>Message</Trans>
+                    </span>
+                    <span className={fieldClassName}>
+                        <Input
+                            value={message}
+                            onChange={onMessageChange}
+                            placeholder={t`Hope this sparks a smile.`}
+                            className={inputClassName}
+                        />
+                    </span>
                 </label>
-
-                <div className="flex items-center rounded-xl border border-transparent bg-bg pr-3 focus-within:border-highlight focus-within:bg-lightBottom focus-within:bg-bottom dark:focus-within:bg-darkBottom">
-                    <form className="w-full flex-1">
-                        <label className="flex w-full flex-1 items-center">
-                            <input
-                                value={message}
-                                onChange={onMessageChange}
-                                placeholder={t`Hope this sparks a smile.`}
-                                className="w-full border-0 bg-transparent py-2 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
-                            />
-                        </label>
-                    </form>
-                </div>
 
                 {gasFee && !isZero(gasFee) ? (
                     <div className="flex justify-between">
-                        <label className="text-[14px] font-bold leading-[18px]">
+                        <span className="text-sm font-bold">
                             {networkType === NetworkType.Ethereum ? (
                                 <Trans>Network cost</Trans>
                             ) : (
                                 <Trans>Estimated network fee</Trans>
                             )}
-                        </label>
-                        <div className="flex gap-x-1 text-[14px] font-bold leading-[18px] text-secondary">
+                        </span>
+                        <div className="flex gap-x-1 text-sm font-bold text-secondary">
                             <span>
                                 {formatBalance(gasFee, nativeToken.decimals)} {nativeToken.symbol}
                             </span>
@@ -380,7 +376,6 @@ export default function MainView() {
                 <ChainGuardButton
                     networkType={networkType}
                     targetChainId={chainId}
-                    className="rounded-lg"
                     disabled={disabled}
                     loading={loading || interactionLoading}
                     onClick={handleClick}

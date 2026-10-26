@@ -2,6 +2,8 @@
 
 import { NetworkType } from '@dimensiondev/enums';
 import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Input } from '@dimensiondev/ui/Input';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { rpSupportedChains } from '@dimensiondev/web3/chains/redPacket';
@@ -114,24 +116,23 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(function Fungibl
     return (
         <div className="rounded-xl border border-transparent bg-bg px-3 py-2.5 focus-within:border-highlight focus-within:bg-lightBottom dark:focus-within:bg-darkBottom">
             <div className="flex items-center justify-end gap-x-1 text-small leading-[18px]">
-                <label className="text-secondary">
+                <span className="text-secondary">
                     {isNativeToken ? <Trans>Available Balance</Trans> : <Trans>Balance</Trans>}
-                </label>
+                </span>
                 <span className="font-bold text-main">{formatBalance(balance, token?.decimals) ?? '0'}</span>
-                <div
-                    className="cursor-pointer rounded-full bg-highlight px-[6px] py-[2px] text-micro font-bold leading-[14px] text-white"
+                <ClickableButton
+                    className="rounded-full bg-highlight px-1.5 py-0.5 text-micro font-bold leading-[14px] text-white"
                     onClick={onMaxClick}
                 >
                     <Trans>MAX</Trans>
-                </div>
+                </ClickableButton>
             </div>
 
-            <div className="mt-2 flex items-center">
-                <input
+            <div className="mt-2 flex items-center gap-x-2">
+                <Input
                     value={amount}
                     onChange={onChange}
-                    className="flex-1 border-0 border-transparent bg-transparent px-0 outline-transparent placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
-                    autoComplete="off"
+                    className="min-w-0 flex-1 border-0 bg-transparent px-0 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
                     autoCorrect="off"
                     spellCheck="false"
                     placeholder={placeholder ?? t`Total amount shared among all winners`}
@@ -143,11 +144,14 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(function Fungibl
                 />
 
                 {token ? (
-                    <div className="flex cursor-pointer items-center gap-x-3" onClick={handleTokenChange}>
+                    <ClickableButton
+                        className="flex shrink-0 items-center gap-x-2 rounded-lg px-1 py-0.5 text-main hover:bg-lightBg"
+                        onClick={handleTokenChange}
+                    >
                         <TokenIcon key={token.id} chainId={token.chainId} name={token.name} icon={token.logoURL} />
                         <span className="text-sm font-bold leading-[18px]">{token.symbol}</span>
-                        <CaretDownIcon width={24} height={24} />
-                    </div>
+                        <CaretDownIcon className="size-5 shrink-0" />
+                    </ClickableButton>
                 ) : null}
             </div>
         </div>
