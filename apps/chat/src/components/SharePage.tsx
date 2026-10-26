@@ -1,8 +1,11 @@
 'use client';
 
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
+import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NotFound, type NotFoundLinkProps } from '@dimensiondev/ui/NotFound';
 import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
 import type { MessageStreamEvent } from 'eve/client';
 import { useEveAgent } from 'eve/react';
 import NextLink from 'next/link.js';
@@ -141,8 +144,14 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                 onRespond={() => {}}
                 onReload={() => {}}
                 readOnly
+                hideActivityChrome
                 className="min-h-0 flex-1 px-4 pb-4 md:px-6"
             />
+            <div className="flex w-full flex-col items-center px-4 pb-4 md:px-6">
+                <ChatReadOnlyTip icon={<ShareIcon width={20} height={20} className="text-second" />}>
+                    <Trans>This is a shared copy. You can view it, but you can’t reply.</Trans>
+                </ChatReadOnlyTip>
+            </div>
         </div>
     );
 }

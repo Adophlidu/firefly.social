@@ -9,6 +9,7 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
+import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
@@ -882,7 +883,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             />
                         ) : null
                     ) : (
-                        <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-[1.25] tracking-[-0.025em] text-main md:text-[44px]">
+                        <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-tight -tracking-wide text-main md:text-[44px]">
                             <Trans>Web3, answered.</Trans>
                         </h1>
                     )}
@@ -892,23 +893,21 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         </p>
                     ) : null}
                     {hasMessages && isReadOnly ? (
-                        <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-secondaryLine bg-lightBg px-5 py-6 text-center">
-                            {isArchived ? (
-                                <>
+                        <ChatReadOnlyTip
+                            icon={
+                                isArchived ? (
                                     <ArchiveIcon width={20} height={20} className="text-second" />
-                                    <p className="text-sm text-second">
-                                        <Trans>This conversation is archived.</Trans>
-                                    </p>
-                                </>
-                            ) : (
-                                <>
+                                ) : (
                                     <SendIcon width={20} height={20} className="text-second" />
-                                    <p className="text-sm text-second">
-                                        <Trans>This conversation is from Telegram. Continue it in Telegram.</Trans>
-                                    </p>
-                                </>
+                                )
+                            }
+                        >
+                            {isArchived ? (
+                                <Trans>This conversation is archived.</Trans>
+                            ) : (
+                                <Trans>This conversation is from Telegram. Continue it in Telegram.</Trans>
                             )}
-                        </div>
+                        </ChatReadOnlyTip>
                     ) : (
                         composer
                     )}

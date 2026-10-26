@@ -74,6 +74,8 @@ interface MessageListProps {
     onPreviewFile?: ComponentProps<typeof UserMessage>['onPreviewFile'];
     /** Hides regenerate and pending question/approval controls (e.g. a Telegram thread). */
     readOnly?: boolean;
+    /** Shared snapshots: hide Worked / Think chrome on assistant turns. */
+    hideActivityChrome?: boolean;
     className?: string;
     ref?: Ref<MessageListHandle>;
 }
@@ -95,6 +97,7 @@ export const MessageList = memo(function MessageList({
     onAskSelection,
     onPreviewFile,
     readOnly = false,
+    hideActivityChrome = false,
     className,
     ref,
 }: MessageListProps) {
@@ -407,6 +410,7 @@ export const MessageList = memo(function MessageList({
                                         sessionId={sessionId}
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}
+                                        hideActivityChrome={hideActivityChrome}
                                     />
                                 </div>
                                 {showThinkingAfter ? <ThinkingIndicator /> : null}

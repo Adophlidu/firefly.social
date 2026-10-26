@@ -33,6 +33,8 @@ interface AssistantMessageProps {
     onSendFollowup?: (text: string) => void;
     /** Opens the credential form from a bind card. */
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
+    /** Shared snapshots: hide Worked / Think chrome; keep tool result cards. */
+    hideActivityChrome?: boolean;
 }
 
 function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: AssistantMessageProps): boolean {
@@ -46,7 +48,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.shareDisabled !== next.shareDisabled ||
         prev.onReload !== next.onReload ||
         prev.onSendFollowup !== next.onSendFollowup ||
-        prev.onBindCredential !== next.onBindCredential
+        prev.onBindCredential !== next.onBindCredential ||
+        prev.hideActivityChrome !== next.hideActivityChrome
     ) {
         return false;
     }
@@ -70,6 +73,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     sessionId = null,
     onSendFollowup,
     onBindCredential,
+    hideActivityChrome = false,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
     const followupSuggestions = useFollowupSuggestions(
@@ -129,6 +133,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             LinkComponent={MarkdownLink}
             renderClientTool={renderClientTool}
             renderPreviewCard={renderPreviewCard}
+            hideActivityChrome={hideActivityChrome}
         />
     );
 }, assistantMessagePropsAreEqual);

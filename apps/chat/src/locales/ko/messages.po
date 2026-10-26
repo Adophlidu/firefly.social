@@ -1312,6 +1312,9 @@ msgstr "지금 Polymarket 상위 트레이더는 누구이며, 무엇에 베팅�
 msgid "Token"
 msgstr "토큰"
 
+msgid "This is a shared copy. You can view it, but you can’t reply."
+msgstr "공유된 복사본입니다. 볼 수만 있고 답장할 수 없습니다."
+
 msgid "Best ETH staking pools"
 msgstr "최고의 ETH 스테이킹 풀"
 

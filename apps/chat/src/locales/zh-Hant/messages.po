@@ -1312,6 +1312,9 @@ msgstr "Polymarket 上目前排名靠前的交易者是誰？他們在押注什�
 msgid "Token"
 msgstr "代幣"
 
+msgid "This is a shared copy. You can view it, but you can’t reply."
+msgstr "這是一則分享內容的拷貝，只能檢視，無法回覆。"
+
 msgid "Best ETH staking pools"
 msgstr "最佳 ETH 質押池"
 

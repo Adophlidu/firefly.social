@@ -1,10 +1,9 @@
 'use client';
 
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { memo, type ReactNode } from 'react';
 
-import { IconButton } from '#/IconButton.js';
-import { SnackbarContent, type SnackbarMessage,useSnackbar } from '#/Snackbar.js';
+import { ClickableButton } from '#/ClickableButton.js';
+import { SnackbarContent, type SnackbarMessage, useSnackbar } from '#/Snackbar.js';
 
 export interface LinkActionSnackbarProps {
     id: string;
@@ -17,7 +16,7 @@ export interface LinkActionSnackbarProps {
 }
 
 /**
- * Success/info toast with a trailing open-link control. Used when a URL was
+ * Success/info toast with a trailing open-link pill. Used when a URL was
  * just written to the clipboard and the user may want to open it immediately.
  */
 export const LinkActionSnackbar = memo(function LinkActionSnackbar({
@@ -35,16 +34,14 @@ export const LinkActionSnackbar = memo(function LinkActionSnackbar({
             variant={variant}
             description={description}
             action={
-                <IconButton
-                    icon={ExternalLinkIcon}
-                    label={openLabel}
-                    size="sm"
-                    className="hover:bg-snackbarCloseHover active:bg-snackbarCloseHover"
-                    iconProps={{ className: '!text-current' }}
+                <ClickableButton
+                    className="bg-primaryBottom text-main hover:bg-primaryBottom/90 h-7 shrink-0 rounded-full px-3 text-xs font-bold"
                     onClick={() => {
                         window.open(href, '_blank', 'noopener,noreferrer');
                     }}
-                />
+                >
+                    {openLabel}
+                </ClickableButton>
             }
             onClose={() => closeSnackbar(id)}
         >

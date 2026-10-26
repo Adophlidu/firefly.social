@@ -1325,6 +1325,9 @@ msgstr "Who are the top traders on Polymarket right now, and what are they betti
 msgid "Token"
 msgstr "Token"
 
+msgid "This is a shared copy. You can view it, but you can’t reply."
+msgstr "This is a shared copy. You can view it, but you can’t reply."
+
 msgid "Best ETH staking pools"
 msgstr "Best ETH staking pools"
 

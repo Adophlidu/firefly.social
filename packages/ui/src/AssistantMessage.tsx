@@ -1,7 +1,7 @@
 'use client';
 
 import { useLingui } from '@lingui/react/macro';
-import { memo, type ReactNode, useMemo } from 'react';
+import { Fragment, memo, type ReactNode, useMemo } from 'react';
 
 import { AuthorizationCard } from '#/AuthorizationCard.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
@@ -47,6 +47,11 @@ export interface AssistantMessageProps {
     renderPreviewTrailing?: (parts: Iterable<ChatMessagePart>) => ReactNode;
     /** Leftover sandbox card after the first text when the agent omitted a client-tool comment. */
     renderPreviewCard?: (parts: Iterable<ChatMessagePart>) => ReactNode;
+    /**
+     * Drop Worked / Think activity chrome (shared snapshots). Tool cards still
+     * render without the Explore / Worked wrappers; reasoning is omitted.
+     */
+    hideActivityChrome?: boolean;
 }
 
 function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
@@ -78,7 +83,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.renderClientTool !== next.renderClientTool ||
         prev.renderPreviewButton !== next.renderPreviewButton ||
         prev.renderPreviewTrailing !== next.renderPreviewTrailing ||
-        prev.renderPreviewCard !== next.renderPreviewCard
+        prev.renderPreviewCard !== next.renderPreviewCard ||
+        prev.hideActivityChrome !== next.hideActivityChrome
     ) {
         return false;
     }
@@ -119,6 +125,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     renderPreviewButton,
     renderPreviewTrailing,
     renderPreviewCard,
+    hideActivityChrome = false,
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
@@ -252,11 +259,33 @@ export const AssistantMessage = memo(function AssistantMessage({
                             }
                             return renderStandalone(node.part, node.index);
                         case 'group':
+                            if (hideActivityChrome) {
+                                if (node.group.kind === 'think') return null;
+                                return <Fragment key={`group:${nodeIndex}`}>{renderGroupParts(node.group)}</Fragment>;
+                            }
                             return renderGrouped(node.group, `group:${nodeIndex}`, {
                                 defaultExpanded: node.group.kind === 'think' ? isStreaming : undefined,
                                 trailing: renderPreviewTrailing?.(node.group.parts.map(({ part }) => part)),
                             });
                         case 'worked':
+                            if (hideActivityChrome) {
+                                return (
+                                    <Fragment key={`worked:${nodeIndex}`}>
+                                        {node.items.map((item, itemIndex) => {
+                                            if (item.type === 'part') {
+                                                if (item.part.type === 'reasoning') return null;
+                                                return renderActivityPart(item.part, item.index);
+                                            }
+                                            if (item.group.kind === 'think') return null;
+                                            return (
+                                                <Fragment key={`worked-group:${itemIndex}`}>
+                                                    {renderGroupParts(item.group)}
+                                                </Fragment>
+                                            );
+                                        })}
+                                    </Fragment>
+                                );
+                            }
                             return (
                                 <TurnActivityRow
                                     key={`worked:${nodeIndex}`}

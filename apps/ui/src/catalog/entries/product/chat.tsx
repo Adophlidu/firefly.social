@@ -14,6 +14,7 @@ import { ChatHistorySessionRowDemo } from '#/components/catalog/product/chat/Cha
 import { ChatInputDemo, ChatInputEmptyDemo } from '#/components/catalog/product/chat/ChatInputDemo.js';
 import { ChatModelMenuDemo } from '#/components/catalog/product/chat/ChatModelMenuDemo.js';
 import { ChatNotificationCardDemo } from '#/components/catalog/product/chat/ChatNotificationCardDemo.js';
+import { ChatReadOnlyTipDemo } from '#/components/catalog/product/chat/ChatReadOnlyTipDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/product/chat/ChatToolCallsDemo.js';
 import {
     BashToolResultErrorDemo,
@@ -1333,6 +1334,23 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
   onOpen={() => router.push(\`/chat/\${sessionId}\`)}
   onClose={() => closeSnackbar(id)}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-read-only-tip',
+            title: 'Chat Read-Only Tip',
+            description:
+                'Live @dimensiondev/ui/ChatReadOnlyTip — composer-slot banner for read-only chat surfaces (archived threads, Telegram imports, shared snapshots). The host supplies the icon and copy.',
+            examples: [
+                {
+                    render: <ChatReadOnlyTipDemo />,
+                    usage: `import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
+import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+
+<ChatReadOnlyTip icon={<ArchiveIcon width={20} height={20} className="text-second" />}>
+  This conversation is archived.
+</ChatReadOnlyTip>`,
                 },
             ],
         },
