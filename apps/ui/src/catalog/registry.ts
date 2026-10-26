@@ -18,6 +18,7 @@ import { postLinksCategory } from '#/catalog/entries/product/post-links.js';
 import { predictionCategory } from '#/catalog/entries/product/prediction.js';
 import { snapshotCategory } from '#/catalog/entries/product/snapshot.js';
 import { sportsCategory } from '#/catalog/entries/product/sports.js';
+import { tokenCategory } from '#/catalog/entries/product/token.js';
 import type { CatalogCategory, CatalogEntry, CatalogNavCategory, CatalogSection } from '#/catalog/types.js';
 
 export { CATALOG_SECTIONS } from '#/catalog/types.js';
@@ -44,6 +45,7 @@ export const CATALOG: CatalogCategory[] = [
     sportsCategory,
     snapshotCategory,
     perpsCategory,
+    tokenCategory,
     calendarCategory,
 ];
 
