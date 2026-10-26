@@ -1,11 +1,9 @@
-import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { ArticleCollect } from '#/components/Article/ArticleCollect.js';
-import { stopEvent } from '#/helpers/stopEvent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { CollectArticleModalOpenProps, CollectArticleModalRefType } from '#/modals/CollectArticleModal/refs.js';
 
@@ -26,25 +24,15 @@ export function CollectArticleModal({ ref }: Props) {
     });
 
     return (
-        <Modal onClose={() => dispatch?.close()} open={open}>
-            <div
-                className="relative w-[432px] max-w-[90vw] rounded-xl bg-lightBottom shadow-popover transition-all dark:bg-darkBottom dark:text-gray-950"
-                onClick={stopEvent}
-            >
-                <div className="inline-flex w-full items-center justify-center gap-2 rounded-t-xl p-6">
-                    <CloseButton
-                        onClick={() => {
-                            dispatch?.close();
-                        }}
-                    />
-                    <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
-                        <Trans>Collect Article</Trans>
-                    </div>
-                    <div className="relative size-6" />
-                </div>
-
-                {props?.article ? <ArticleCollect article={props.article} /> : null}
-            </div>
+        <Modal
+            onClose={() => dispatch?.close()}
+            open={open}
+            title={<Trans>Collect Article</Trans>}
+            enableClose
+            className="w-[432px] max-w-[90vw]"
+            panelClassName="p-0"
+        >
+            {props?.article ? <ArticleCollect article={props.article} /> : null}
         </Modal>
     );
 }
