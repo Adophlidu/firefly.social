@@ -37,20 +37,19 @@ export function EditFireflyProfileModalContent({ connections, profile, onClose }
         enabled: !!identity && !profile?.displayName,
     });
 
-    if (isLoading) {
-        return (
-            <div className="flex h-[366px] w-full items-center justify-center">
-                <Loading />
-            </div>
-        );
-    }
+    // Loading and loaded states share one min height so the modal doesn't jump.
+    if (isLoading) return <Loading className="w-full" minHeight={366} />;
 
     return (
-        <EditFireflyProfileRouter
-            profile={
-                profile ? { ...profile, displayName: (profile?.displayName || data?.displayName) ?? null } : undefined
-            }
-            onClose={onClose}
-        />
+        <div className="flex min-h-[366px] flex-col">
+            <EditFireflyProfileRouter
+                profile={
+                    profile
+                        ? { ...profile, displayName: (profile?.displayName || data?.displayName) ?? null }
+                        : undefined
+                }
+                onClose={onClose}
+            />
+        </div>
     );
 }

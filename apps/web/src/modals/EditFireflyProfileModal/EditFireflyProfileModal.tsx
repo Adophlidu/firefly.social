@@ -20,7 +20,8 @@ const EditFireflyProfileModalContent = dynamic(
         ),
     {
         ssr: false,
-        loading: () => <Loading />,
+        // Matches the content's min height so the modal doesn't jump once loaded.
+        loading: () => <Loading minHeight={366} />,
     },
 );
 
