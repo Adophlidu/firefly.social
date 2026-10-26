@@ -45,6 +45,15 @@ function collectDefinitions(root: Root): Map<string, Definition> {
     return defs;
 }
 
+/**
+ * GFM autolink literals run until whitespace, so spam that glues `https://` onto CJK text
+ * (`https://dexs：ston.fi`) becomes a link whose href `new URL()` rejects; next/link then
+ * reports `Cannot prefetch` on every render. Relative hrefs resolve against a dummy base.
+ */
+function isParseableHref(href: string) {
+    return URL.canParse(href, 'https://base.invalid');
+}
+
 function mapInlines(nodes: PhrasingContent[], defs: Map<string, Definition>): Inline[] {
     const out: Inline[] = [];
     for (const node of nodes) {
@@ -68,6 +77,10 @@ function mapInlines(nodes: PhrasingContent[], defs: Map<string, Definition>): In
                 out.push({ type: 'break' });
                 break;
             case 'link':
+                if (!isParseableHref(node.url)) {
+                    out.push(...mapInlines(node.children, defs));
+                    break;
+                }
                 out.push({
                     type: 'link',
                     href: node.url,
@@ -80,7 +93,7 @@ function mapInlines(nodes: PhrasingContent[], defs: Map<string, Definition>): In
                 break;
             case 'linkReference': {
                 const def = defs.get(node.identifier.toLowerCase());
-                if (def) {
+                if (def && isParseableHref(def.url)) {
                     out.push({
                         type: 'link',
                         href: def.url,

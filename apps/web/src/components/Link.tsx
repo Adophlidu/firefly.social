@@ -1,5 +1,6 @@
 'use client';
 
+import { SITE_URL } from '@dimensiondev/envs/web';
 import { isSelfReference } from '@dimensiondev/utils/isLinkMatchingHost';
 import { forwardRef, useCallback } from 'react';
 
@@ -16,7 +17,9 @@ type LinkProps = React.ComponentProps<typeof OriginalLink>;
  * Would show a confirmation modal if the link is external and not trusted
  */
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ href, onClick, ...rest }, ref) {
-    const { data: internalLink } = useInternalLink(href);
+    // next/link reports `Cannot prefetch` for an href `new URL()` rejects; such text is not a link.
+    const parseable = typeof href !== 'string' || URL.canParse(href, SITE_URL);
+    const { data: internalLink } = useInternalLink(parseable ? href : '');
     const isTrusted = isTrustedUrl(href);
     const openConfirmModal = !isTrusted && !internalLink && typeof href === 'string';
 
@@ -33,6 +36,8 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ hre
         },
         [onClick, openConfirmModal, href],
     );
+
+    if (!parseable) return <span className={rest.className}>{rest.children}</span>;
 
     return (
         <OriginalLink

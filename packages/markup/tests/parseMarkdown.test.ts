@@ -133,6 +133,28 @@ describe('parseMarkdown — block structure edges', () => {
         expect(link.title).toBe('hover');
     });
 
+    it('keeps an autolink with an unparseable href as plain text', () => {
+        // Spam glues `https://` onto CJK text; the full-width `：` maps to a `:` the host forbids.
+        const doc = parseMarkdown('看 https://dexs：ston.fi 吧');
+        const para = doc.blocks[0] as { children: Array<{ type: string; value?: string }> };
+        expect(para.children.some((c) => c.type === 'link')).toBe(false);
+        expect(para.children.map((c) => c.value).join('')).toBe('看 https://dexs：ston.fi 吧');
+    });
+
+    it('drops the link but keeps the text of a reference link to an unparseable href', () => {
+        const doc = parseMarkdown('see [spam][d]\n\n[d]: https://a：b.example');
+        expect(JSON.stringify(doc)).not.toContain('"link"');
+        expect(JSON.stringify(doc)).toContain('spam');
+    });
+
+    it('still links unicode paths and relative hrefs', () => {
+        const doc = parseMarkdown('https://zh.wikipedia.org/wiki/中文 and [me](/profile/x)');
+        const links = (doc.blocks[0] as { children: Array<{ type: string }> }).children.filter(
+            (c): c is LinkInline => c.type === 'link',
+        );
+        expect(links.map((l) => l.href)).toEqual(['https://zh.wikipedia.org/wiki/中文', '/profile/x']);
+    });
+
     it('maps a single newline to a hard break when hardBreaks is on', () => {
         const withBreaks = parseMarkdown('line one\nline two', { hardBreaks: true });
         expect(JSON.stringify(withBreaks)).toContain('"break"');
