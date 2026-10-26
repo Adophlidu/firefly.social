@@ -1,6 +1,7 @@
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Fragment, type HTMLProps, memo } from 'react';
+import { type HTMLProps, memo, useState } from 'react';
 
 import {
     type AddressSecurity,
@@ -16,12 +17,7 @@ interface RiskCardProps extends Omit<HTMLProps<HTMLDivElement>, 'security'> {
 }
 
 export const RiskCard = memo<RiskCardProps>(function RiskCard({ level, messages, security, ...rest }) {
-    const icon =
-        level === SecurityMessageLevel.High ? (
-            <AlertCircleIcon variant="filled" color="#ff3545" width={16} height={16} className="shrink-0" />
-        ) : level === SecurityMessageLevel.Medium ? (
-            <AlertCircleIcon width={16} height={16} className="shrink-0 text-warn" />
-        ) : null;
+    const [expandedTitle, setExpandedTitle] = useState<string | null>(null);
 
     const textColor = {
         'text-warn': level === SecurityMessageLevel.Medium,
@@ -33,23 +29,41 @@ export const RiskCard = memo<RiskCardProps>(function RiskCard({ level, messages,
         <div
             {...rest}
             className={cn(
-                'box-border flex w-[568px] cursor-pointer flex-row gap-3 rounded-lg border border-line bg-primaryBottom p-4 text-main',
+                'box-border flex w-[568px] flex-col divide-y divide-line overflow-hidden rounded-lg border border-line bg-primaryBottom text-main',
                 rest.className,
             )}
         >
-            <div className={cn('inline-flex items-center justify-center self-start', textColor)}>{icon}</div>
-            <div className="flex flex-col gap-1">
-                {messages.map((message) => {
-                    const title = message.title(security);
-                    const description = message.message(security);
+            {messages.map((message) => {
+                const title = message.title(security);
+                const description = message.message(security);
+                const titleNode = <span className={cn('flex-1 font-bold', textColor)}>{title}</span>;
+                if (!description) {
                     return (
-                        <Fragment key={title}>
-                            <div className={cn('font-bold', textColor)}>{title}</div>
-                            {description ? <div className="text-sm text-secondary">{description}</div> : null}
-                        </Fragment>
+                        <div key={title} className="px-4 py-3">
+                            {titleNode}
+                        </div>
                     );
-                })}
-            </div>
+                }
+
+                const expanded = expandedTitle === title;
+                return (
+                    <div key={title} className="flex flex-col">
+                        <ClickableButton
+                            className="flex w-full items-center gap-2 px-4 py-3 text-left"
+                            aria-expanded={expanded}
+                            onClick={() => setExpandedTitle(expanded ? null : title)}
+                        >
+                            {titleNode}
+                            <ChevronDownIcon
+                                width={16}
+                                height={16}
+                                className={cn('shrink-0 text-second transition-transform', { 'rotate-180': expanded })}
+                            />
+                        </ClickableButton>
+                        {expanded ? <div className="px-4 pb-3 text-sm text-secondary">{description}</div> : null}
+                    </div>
+                );
+            })}
         </div>
     );
 });
