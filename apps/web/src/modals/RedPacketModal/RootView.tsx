@@ -1,8 +1,9 @@
 import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
-import { BackButton } from '@dimensiondev/ui/BackButton';
-import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useLocation, useRouter, useRouterState } from '@tanstack/react-router';
 
@@ -31,40 +32,32 @@ export function RootView() {
                         : 'min-h-[620px] min-w-[600px]',
                 )}
             >
-                <div className="flex items-center justify-center gap-2 rounded-t-xl p-4">
-                    {isMain || isFinalView ? (
-                        <CloseButton
-                            onClick={() => {
-                                closeRedPacketModal();
-                            }}
-                        />
-                    ) : (
-                        <BackButton
-                            onClick={() => {
-                                router.history.back();
-                            }}
-                        />
-                    )}
-
-                    <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
-                        {title}
-                    </div>
-                    <div className="relative size-6">
-                        {isMain ? (
-                            <HistoryIcon
-                                width={24}
-                                height={24}
-                                className="cursor-pointer"
+                <ModalTitle
+                    title={title}
+                    enableClose={isMain || isFinalView}
+                    enableBack
+                    onClose={closeRedPacketModal}
+                    onBack={() => router.history.back()}
+                    actions={
+                        isMain ? (
+                            <IconButton
+                                icon={HistoryIcon}
+                                label={t`History`}
+                                size="lg"
+                                className="text-main"
                                 onClick={() => router.history.push('/history')}
                             />
                         ) : isRequirements ? (
-                            <QuestionCircleIcon
-                                className="size-6 cursor-pointer"
+                            <IconButton
+                                icon={QuestionCircleIcon}
+                                label={t`More Details`}
+                                size="lg"
+                                className="text-main"
                                 onClick={() => router.history.push('/requirement-rules')}
                             />
-                        ) : null}
-                    </div>
-                </div>
+                        ) : null
+                    }
+                />
                 <Outlet />
             </div>
         </RedPacketProvider>

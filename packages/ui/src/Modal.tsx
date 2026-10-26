@@ -19,6 +19,8 @@ export interface ModalProps {
     onBack?: () => void;
     children?: ReactNode;
     title?: ReactNode;
+    /** Rendered at the right end of the title bar. */
+    titleActions?: ReactNode;
     enableClose?: boolean;
     enableBack?: boolean;
     enableBackdrop?: boolean;
@@ -48,6 +50,7 @@ export const Modal = memo(function Modal({
     onBack,
     children,
     title,
+    titleActions,
     size,
     enableClose = false,
     enableBack = false,
@@ -137,6 +140,7 @@ export const Modal = memo(function Modal({
                                 >
                                     <ModalTitle
                                         title={title}
+                                        actions={titleActions}
                                         enableClose={enableClose}
                                         enableBack={enableBack}
                                         onClose={onClose}

@@ -1,11 +1,9 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
-import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { DialogTitle } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
@@ -51,61 +49,56 @@ export function TokenSelectorModal({ ref }: Props) {
             disableBackdropClose={props.disableBackdropClose}
             onClose={() => dispatch?.close(null)}
             dialogClassName="z-50"
-        >
-            <div className="z-50 flex h-[70vh] w-4/5 flex-col rounded-md bg-lightBottom p-4 pt-0 text-medium text-lightMain shadow-popover transition-all dark:bg-darkBottom md:h-[620px] md:w-[600px] md:rounded-xl">
-                <DialogTitle as="h3" className="relative h-14 shrink-0 pt-safe">
-                    <BackButton
-                        onClick={() => dispatch?.close(null)}
-                        className="absolute left-0 top-1/2 -translate-y-1/2 cursor-pointer text-main"
+            className="h-[70vh] w-[calc(100%-40px)] md:h-[620px] md:w-[600px]"
+            panelClassName="flex min-h-0 flex-1 flex-col p-4 pt-0"
+            title={<Trans>Select Token</Trans>}
+            enableClose
+            titleActions={
+                props.networkType === NetworkType.Ethereum ? (
+                    <IconButton
+                        icon={AddCircleIcon}
+                        label={t`Add custom token`}
+                        size="lg"
+                        iconProps={{ variant: 'filled' }}
+                        className="text-main"
+                        onClick={() => {
+                            openAddCustomERC20Modal({
+                                validChainIds: props.validChainIds,
+                                initialChainId: props.initialAddTokenChainId ?? chainId,
+                            });
+                        }}
                     />
-                    <span className="flex size-full items-center justify-center text-lg font-bold text-main">
-                        <Trans>Select Token</Trans>
-                    </span>
-                    {props.networkType === NetworkType.Ethereum ? (
-                        <IconButton
-                            icon={AddCircleIcon}
-                            label={t`Add custom token`}
-                            size="lg"
-                            iconProps={{ variant: 'filled' }}
-                            className="absolute right-0 top-1/2 -translate-y-1/2 text-main"
+                ) : null
+            }
+        >
+            <div className="min-h-0 flex-1">
+                {account.isConnected || !isConnectRequest ? (
+                    <SearchTokenPanel
+                        networkType={props.networkType}
+                        address={props.address}
+                        validChainIds={props.validChainIds}
+                        isSelected={props.isSelected}
+                        onSelected={onSelected}
+                    />
+                ) : (
+                    <div className="flex size-full items-center justify-center">
+                        <ClickableButton
+                            className="h-10 rounded-full border border-main px-3 text-lg font-bold leading-10 text-main"
                             onClick={() => {
-                                openAddCustomERC20Modal({
-                                    validChainIds: props.validChainIds,
-                                    initialChainId: props.initialAddTokenChainId ?? chainId,
-                                });
+                                switch (props.networkType) {
+                                    case NetworkType.Ethereum:
+                                    case NetworkType.Solana:
+                                        openWalletConnectModal({ networkType: props.networkType });
+                                        break;
+                                    default:
+                                        safeUnreachable(props.networkType);
+                                }
                             }}
-                        />
-                    ) : null}
-                </DialogTitle>
-                <div className="min-h-0 flex-1">
-                    {account.isConnected || !isConnectRequest ? (
-                        <SearchTokenPanel
-                            networkType={props.networkType}
-                            address={props.address}
-                            validChainIds={props.validChainIds}
-                            isSelected={props.isSelected}
-                            onSelected={onSelected}
-                        />
-                    ) : (
-                        <div className="flex size-full items-center justify-center">
-                            <ClickableButton
-                                className="h-10 rounded-full border border-main px-3 text-lg font-bold leading-10 text-main"
-                                onClick={() => {
-                                    switch (props.networkType) {
-                                        case NetworkType.Ethereum:
-                                        case NetworkType.Solana:
-                                            openWalletConnectModal({ networkType: props.networkType });
-                                            break;
-                                        default:
-                                            safeUnreachable(props.networkType);
-                                    }
-                                }}
-                            >
-                                <Trans>Connect Wallet</Trans>
-                            </ClickableButton>
-                        </div>
-                    )}
-                </div>
+                        >
+                            <Trans>Connect Wallet</Trans>
+                        </ClickableButton>
+                    </div>
+                )}
             </div>
         </Modal>
     );
