@@ -1,4 +1,5 @@
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
+
 export function BetEventLoading() {
     return (
         <div className="flex w-full flex-1 flex-col">

@@ -2,7 +2,6 @@ import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
 import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-core';
-import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import {
     perpsAccountQueryOptions,
     type PerpsAddress,
@@ -10,6 +9,7 @@ import {
     usePerpsClient,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Trans } from '@lingui/react/macro';
 import { useQueries } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';

@@ -1,4 +1,3 @@
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { calculateIsolatedLiquidationPrice } from '@dimensiondev/perps-core';
 import {
     formatPerpsPrice,
@@ -6,6 +5,7 @@ import {
     resolvePerpsMarketIconBackground,
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import type { MarginTableResponse } from '@nktkas/hyperliquid';
 import BigNumber from 'bignumber.js';
