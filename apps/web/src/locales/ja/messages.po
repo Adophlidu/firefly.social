@@ -2413,6 +2413,9 @@ msgstr "終了: "
 msgid "User Name should not exceed {extra} characters"
 msgstr "ユーザー名は {extra} 文字以内にしてください"
 
+msgid "No archived chats."
+msgstr "アーカイブされたチャットはありません。"
+
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly で {handleOrEnsOrAddress} のフォロー解除に失敗しました。"
 
@@ -2779,6 +2782,9 @@ msgstr "ショートを決済"
 
 msgid "Failed to open miniapp"
 msgstr "ミニアプリを開けませんでした"
+
+msgid "Failed to load archived chats."
+msgstr "アーカイブされたチャットの読み込みに失敗しました。"
 
 msgid "Past"
 msgstr "過去"
@@ -5991,6 +5997,9 @@ msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Firefly アプリで QR コードをスキャンしてアカウントにアクセス"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
 
 msgctxt "GIF category"
 msgid "Sad"

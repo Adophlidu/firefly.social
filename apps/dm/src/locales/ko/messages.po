@@ -526,6 +526,9 @@ msgstr "숨긴 대화가 여기에 표시됩니다."
 msgid "User Name should not exceed {extra} characters"
 msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
 
+msgid "No archived chats."
+msgstr "보관된 채팅이 없습니다."
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "{who}이(가) {0}을(를) 무제한으로 사용하도록 승인"
@@ -591,6 +594,9 @@ msgstr "승인이 필요합니다"
 
 msgid "Thought"
 msgstr "생각"
+
+msgid "Failed to load archived chats."
+msgstr "보관된 채팅을 불러오지 못했습니다."
 
 msgid "Show conversations"
 msgstr "대화 표시"
@@ -1229,6 +1235,9 @@ msgstr "스킬 불러오기"
 
 msgid "Sign in to view messages"
 msgstr "로그인하여 메시지 보기"
+
+msgid "Archived"
+msgstr "보관됨"
 
 msgid "Media attachment"
 msgstr "미디어 첨부파일"

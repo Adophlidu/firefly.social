@@ -526,6 +526,9 @@ msgstr "非表示にした会話がここに表示されます。"
 msgid "User Name should not exceed {extra} characters"
 msgstr "ユーザー名は {extra} 文字以内にしてください"
 
+msgid "No archived chats."
+msgstr "アーカイブされたチャットはありません。"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "{who} が無制限の {0} を使用することを承認"
@@ -591,6 +594,9 @@ msgstr "承認が必要です"
 
 msgid "Thought"
 msgstr "思考"
+
+msgid "Failed to load archived chats."
+msgstr "アーカイブされたチャットの読み込みに失敗しました。"
 
 msgid "Show conversations"
 msgstr "会話を表示"
@@ -1229,6 +1235,9 @@ msgstr "スキルを読み込み"
 
 msgid "Sign in to view messages"
 msgstr "ログインしてメッセージを表示"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
 
 msgid "Media attachment"
 msgstr "メディア添付"

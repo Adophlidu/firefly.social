@@ -5,7 +5,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
-import { CHAT_SESSIONS_QUERY_KEY, useChatSessions } from '#/hooks/useChatSessions.js';
+import {
+    CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
+    CHAT_SESSIONS_QUERY_KEY,
+    useArchivedChatSessions,
+    useChatSessions,
+} from '#/hooks/useChatSessions.js';
 import { listChatSessions, type ChatSessionRow } from '#/libs/ChatSessionsApi.js';
 
 vi.mock('#/libs/ChatSessionsApi.js', () => ({
@@ -60,6 +65,36 @@ describe('useChatSessions', () => {
         queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, rows);
 
         const { result } = renderHook(() => useChatSessions(true), { wrapper: createQueryClientWrapper(queryClient) });
+
+        expect(result.current.data).toEqual(rows);
+        expect(result.current.isLoading).toBe(false);
+        expect(fetchSessions).not.toHaveBeenCalled();
+    });
+});
+
+describe('useArchivedChatSessions', () => {
+    it('fetches with archived=true and keeps a separate cache key', async () => {
+        const rows = [session({ sessionId: 'a1', isArchived: true })];
+        fetchSessions.mockResolvedValue({ sessions: rows });
+
+        const { result } = renderHook(() => useArchivedChatSessions(true), {
+            wrapper: createQueryClientWrapper(),
+        });
+
+        await waitFor(() => expect(result.current.data).toEqual(rows));
+        expect(fetchSessions).toHaveBeenCalledWith({ archived: true });
+        expect(fetchSessions).toHaveBeenCalledTimes(1);
+    });
+
+    it('reuses a cached archived list without refetching', async () => {
+        const rows = [session({ sessionId: 'a1', isArchived: true })];
+        fetchSessions.mockResolvedValue({ sessions: rows });
+        const queryClient = createTestQueryClient();
+        queryClient.setQueryData(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, rows);
+
+        const { result } = renderHook(() => useArchivedChatSessions(true), {
+            wrapper: createQueryClientWrapper(queryClient),
+        });
 
         expect(result.current.data).toEqual(rows);
         expect(result.current.isLoading).toBe(false);

@@ -2413,6 +2413,9 @@ msgstr "已結束："
 msgid "User Name should not exceed {extra} characters"
 msgstr "用戶名稱不應超過 {extra} 個字元"
 
+msgid "No archived chats."
+msgstr "沒有已封存的聊天。"
+
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "無法在 Firefly 上取消追蹤 {handleOrEnsOrAddress} 。"
 
@@ -2779,6 +2782,9 @@ msgstr "平空"
 
 msgid "Failed to open miniapp"
 msgstr "打開 miniapp 失敗"
+
+msgid "Failed to load archived chats."
+msgstr "無法載入已封存的聊天。"
 
 msgid "Past"
 msgstr "過去"
@@ -5991,6 +5997,9 @@ msgstr "網站不得超過 {maxWebsiteSize} 字元"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "使用 Firefly App 掃碼登入帳戶"
+
+msgid "Archived"
+msgstr "已封存"
 
 msgctxt "GIF category"
 msgid "Sad"

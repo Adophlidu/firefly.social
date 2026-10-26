@@ -1141,6 +1141,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
   onClose={onClose}
   onNewChat={onNewChat}
   sessions={sessions}
+  archivedSessions={archivedSessions}
   activeSessionId={activeId}
   onSelect={onSelect}
   onRename={onRename}

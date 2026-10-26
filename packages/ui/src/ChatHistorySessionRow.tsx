@@ -32,7 +32,8 @@ export interface ChatHistorySessionRowProps {
     onSelect: (sessionId: string) => void;
     onRename: (sessionId: string, title: string) => void;
     onPin: (sessionId: string, isPinned: boolean) => void;
-    onArchive: (sessionId: string) => void;
+    /** Omit to hide Archive in the row menu (e.g. the archived-history list). */
+    onArchive?: (sessionId: string) => void;
     onDelete: (sessionId: string) => void;
 }
 
@@ -193,10 +194,14 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                 <ChatHistoryDropdown
                     ref={menuRef}
                     onRename={startRename}
-                    onArchive={() => {
-                        setMenuOpen(false);
-                        onArchive(session.sessionId);
-                    }}
+                    onArchive={
+                        onArchive
+                            ? () => {
+                                  setMenuOpen(false);
+                                  onArchive(session.sessionId);
+                              }
+                            : undefined
+                    }
                     onDelete={() => {
                         setMenuOpen(false);
                         onDelete(session.sessionId);

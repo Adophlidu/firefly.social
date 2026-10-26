@@ -2413,6 +2413,9 @@ msgstr "종료: "
 msgid "User Name should not exceed {extra} characters"
 msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
 
+msgid "No archived chats."
+msgstr "보관된 채팅이 없습니다."
+
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly에서 {handleOrEnsOrAddress} 팔로우 취소에 실패했습니다."
 
@@ -2779,6 +2782,9 @@ msgstr "숏 종료"
 
 msgid "Failed to open miniapp"
 msgstr "미니앱을 열지 못했습니다"
+
+msgid "Failed to load archived chats."
+msgstr "보관된 채팅을 불러오지 못했습니다."
 
 msgid "Past"
 msgstr "과거"
@@ -5991,6 +5997,9 @@ msgstr "웹사이트는 {maxWebsiteSize}자를 초과할 수 없습니다"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Firefly 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
+
+msgid "Archived"
+msgstr "보관됨"
 
 msgctxt "GIF category"
 msgid "Sad"

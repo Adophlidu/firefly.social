@@ -539,6 +539,9 @@ msgstr "Compact older conversation history"
 msgid "User Name should not exceed {extra} characters"
 msgstr "User Name should not exceed {extra} characters"
 
+msgid "No archived chats."
+msgstr "No archived chats."
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "Approve {who} to spend UNLIMITED {0}"
@@ -605,6 +608,9 @@ msgstr "Needs your approval"
 
 msgid "Thought"
 msgstr "Thought"
+
+msgid "Failed to load archived chats."
+msgstr "Failed to load archived chats."
 
 msgid "Protocols on BSC that were exploited recently."
 msgstr "Protocols on BSC that were exploited recently."
@@ -1303,6 +1309,9 @@ msgstr "Search Markets"
 
 msgid "Load Skill"
 msgstr "Load Skill"
+
+msgid "Archived"
+msgstr "Archived"
 
 msgid "Could not attach that file."
 msgstr "Could not attach that file."

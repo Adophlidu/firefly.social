@@ -2426,6 +2426,9 @@ msgstr "Finalizado: "
 msgid "User Name should not exceed {extra} characters"
 msgstr "El nombre de usuario no debe exceder {extra} caracteres"
 
+msgid "No archived chats."
+msgstr "No hay chats archivados."
+
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "No se pudo dejar de seguir a {handleOrEnsOrAddress} en Firefly."
 
@@ -2795,6 +2798,9 @@ msgstr "Cerrar Short"
 
 msgid "Failed to open miniapp"
 msgstr "No se pudo abrir la miniapp"
+
+msgid "Failed to load archived chats."
+msgstr "No se pudieron cargar los chats archivados."
 
 msgid "Past"
 msgstr "Pasado"
@@ -6028,6 +6034,9 @@ msgstr "El sitio web no debe exceder {maxWebsiteSize} caracteres"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Escanea el código QR con la app Firefly para acceder a tu cuenta"
+
+msgid "Archived"
+msgstr "Archivados"
 
 msgctxt "GIF category"
 msgid "Sad"

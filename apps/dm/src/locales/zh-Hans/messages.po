@@ -526,6 +526,9 @@ msgstr "你隐藏的对话会显示在这里。"
 msgid "User Name should not exceed {extra} characters"
 msgstr "用户名长度不能超过 {extra} 个字符"
 
+msgid "No archived chats."
+msgstr "没有已归档的聊天。"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "授权 {who} 支出无限量的 {0}"
@@ -591,6 +594,9 @@ msgstr "需要你的批准"
 
 msgid "Thought"
 msgstr "思考过程"
+
+msgid "Failed to load archived chats."
+msgstr "无法加载已归档的聊天。"
 
 msgid "Show conversations"
 msgstr "显示会话列表"
@@ -1229,6 +1235,9 @@ msgstr "加载技能"
 
 msgid "Sign in to view messages"
 msgstr "登录后查看消息"
+
+msgid "Archived"
+msgstr "已归档"
 
 msgid "Media attachment"
 msgstr "媒体附件"

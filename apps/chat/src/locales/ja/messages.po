@@ -535,6 +535,9 @@ msgstr "過去の会話履歴を圧縮"
 msgid "User Name should not exceed {extra} characters"
 msgstr "ユーザー名は {extra} 文字以内にしてください"
 
+msgid "No archived chats."
+msgstr "アーカイブされたチャットはありません。"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "{who} が無制限の {0} を使用することを承認"
@@ -600,6 +603,9 @@ msgstr "承認が必要です"
 
 msgid "Thought"
 msgstr "思考"
+
+msgid "Failed to load archived chats."
+msgstr "アーカイブされたチャットの読み込みに失敗しました。"
 
 msgid "Protocols on BSC that were exploited recently."
 msgstr "最近攻撃を受けた BSC 上のプロトコル。"
@@ -1290,6 +1296,9 @@ msgstr "マーケットを検索"
 
 msgid "Load Skill"
 msgstr "スキルを読み込み"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
 
 msgid "Could not attach that file."
 msgstr "このファイルを添付できませんでした。"

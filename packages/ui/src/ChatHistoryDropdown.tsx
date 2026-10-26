@@ -8,7 +8,8 @@ import { memo, type Ref } from 'react';
 
 export interface ChatHistoryDropdownProps {
     onRename: () => void;
-    onArchive: () => void;
+    /** Omit to hide Archive (e.g. the archived-history list). */
+    onArchive?: () => void;
     onDelete: () => void;
     ref?: Ref<HTMLDivElement>;
 }
@@ -32,14 +33,16 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
                 <EditIcon width={15} height={15} />
                 <Trans>Rename</Trans>
             </button>
-            <button
-                type="button"
-                className="text-main hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
-                onClick={onArchive}
-            >
-                <ArchiveIcon width={15} height={15} />
-                <Trans>Archive</Trans>
-            </button>
+            {onArchive ? (
+                <button
+                    type="button"
+                    className="text-main hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
+                    onClick={onArchive}
+                >
+                    <ArchiveIcon width={15} height={15} />
+                    <Trans>Archive</Trans>
+                </button>
+            ) : null}
             <button
                 type="button"
                 className="text-danger hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"

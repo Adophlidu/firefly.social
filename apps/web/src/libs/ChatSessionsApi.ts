@@ -44,8 +44,9 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     return body as ApiResult<T>;
 }
 
-export function listChatSessions(): Promise<{ sessions: ChatSessionRow[] }> {
-    return apiFetch('/sessions');
+export function listChatSessions(options?: { archived?: boolean }): Promise<{ sessions: ChatSessionRow[] }> {
+    const query = options?.archived ? '?archived=true' : '';
+    return apiFetch(`/sessions${query}`);
 }
 
 export function updateChatSession(
