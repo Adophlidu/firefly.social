@@ -12,7 +12,6 @@ import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
 import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
@@ -85,275 +84,254 @@ export function RequirementsModal({
     }, [claimStrategyStatus]);
 
     return (
-        <Modal open={open} onClose={onClose}>
-            <div
-                className={cn(
-                    'group flex min-h-[344px] transform-gpu flex-col bg-lightBottom transition-all dark:bg-darkBottom max-md:h-screen max-md:w-screen md:min-w-[476px] md:rounded-xl',
-                    {
-                        unclaimed: showResults,
-                    },
-                )}
-            >
-                <div className="flex items-center justify-center gap-2 rounded-t-xl p-4">
-                    <CloseButton
-                        className="shrink-0"
-                        onClick={() => {
-                            onClose();
-                        }}
-                    />
-                    <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
-                        <Trans>Requirements</Trans>
-                    </div>
-                    <div className="relative size-6" />
-                </div>
-                <div className="flex flex-1 flex-col gap-2 rounded-b-xl bg-lightBottom px-6 pb-4 pt-6 dark:bg-darkBottom">
-                    {requirements.flatMap((status) => {
-                        const platform = resolveRedPacketPlatformType(post.source);
-                        if (status.type === StrategyType.profileFollow) {
-                            const payloads = status.payload.filter((x) => x.platform === platform);
+        <Modal
+            open={open}
+            onClose={onClose}
+            title={<Trans>Requirements</Trans>}
+            enableClose
+            className={cn('group min-h-[344px] max-md:h-screen max-md:w-screen md:min-w-[476px]', {
+                unclaimed: showResults,
+            })}
+            panelClassName="flex flex-1 flex-col gap-2 px-6 pb-4 pt-6"
+        >
+            {requirements.flatMap((status) => {
+                const platform = resolveRedPacketPlatformType(post.source);
+                if (status.type === StrategyType.profileFollow) {
+                    const payloads = status.payload.filter((x) => x.platform === platform);
 
-                            return (
-                                <div
-                                    className={cn(
-                                        'flex items-center gap-x-2.5 rounded-lg px-2 py-3 text-base leading-[18px]',
-                                        !isVerifying && status.result
-                                            ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
-                                            : 'group-[.unclaimed]:bg-bg',
-                                    )}
-                                    key={StrategyType.profileFollow}
-                                >
-                                    <UserAddIcon width={16} height={16} />
-                                    <span className="flex max-w-[352px] flex-1 items-center gap-1 truncate">
-                                        <Trans>Follow</Trans>
-                                        {payloads.map((x) => (
-                                            <MentionLink key={x.profileId} {...x} />
-                                        ))}
-                                    </span>
+                    return (
+                        <div
+                            className={cn(
+                                'flex items-center gap-x-2.5 rounded-lg px-2 py-3 text-base leading-[18px]',
+                                !isVerifying && status.result
+                                    ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
+                                    : 'group-[.unclaimed]:bg-bg',
+                            )}
+                            key={StrategyType.profileFollow}
+                        >
+                            <UserAddIcon width={16} height={16} />
+                            <span className="flex max-w-[352px] flex-1 items-center gap-1 truncate">
+                                <Trans>Follow</Trans>
+                                {payloads.map((x) => (
+                                    <MentionLink key={x.profileId} {...x} />
+                                ))}
+                            </span>
 
-                                    {showResults ? (
-                                        isVerifying && !status.result ? (
-                                            <LoadingIcon size="lg" className="text-secondary" />
-                                        ) : (
-                                            <ResultIcon result={status.result} />
-                                        )
-                                    ) : null}
-                                </div>
-                            );
-                        }
+                            {showResults ? (
+                                isVerifying && !status.result ? (
+                                    <LoadingIcon size="lg" className="text-secondary" />
+                                ) : (
+                                    <ResultIcon result={status.result} />
+                                )
+                            ) : null}
+                        </div>
+                    );
+                }
 
-                        if (status.type === StrategyType.postReaction && typeof status.result === 'object') {
-                            const conditions = status.result.conditions.filter((x) => x.key !== 'collect');
-                            const hasRepost = !!conditions.find(
-                                (x) => (x.key === 'quote' || x.key === 'repost') && x.value,
-                            );
-                            const postId = status.payload.params?.find((x) => x.platform === platform)?.postId;
-                            const postUrl = postId ? resolvePostUrl(post.source, postId) : null;
-                            let hasRepostCondition = false;
-                            return conditions
-                                .reduce((arr: typeof conditions, condition) => {
-                                    if (condition.key === 'quote' || condition.key === 'repost') {
-                                        if (hasRepostCondition) return arr;
-                                        hasRepostCondition = true;
-                                        return [
-                                            ...arr,
-                                            { ...condition, key: 'repost', value: hasRepost },
-                                        ] as typeof conditions;
-                                    }
-                                    return [...arr, condition];
-                                }, [])
-                                .map((condition) => {
-                                    const Icon = IconMap[condition.key];
+                if (status.type === StrategyType.postReaction && typeof status.result === 'object') {
+                    const conditions = status.result.conditions.filter((x) => x.key !== 'collect');
+                    const hasRepost = !!conditions.find((x) => (x.key === 'quote' || x.key === 'repost') && x.value);
+                    const postId = status.payload.params?.find((x) => x.platform === platform)?.postId;
+                    const postUrl = postId ? resolvePostUrl(post.source, postId) : null;
+                    let hasRepostCondition = false;
+                    return conditions
+                        .reduce((arr: typeof conditions, condition) => {
+                            if (condition.key === 'quote' || condition.key === 'repost') {
+                                if (hasRepostCondition) return arr;
+                                hasRepostCondition = true;
+                                return [...arr, { ...condition, key: 'repost', value: hasRepost }] as typeof conditions;
+                            }
+                            return [...arr, condition];
+                        }, [])
+                        .map((condition) => {
+                            const Icon = IconMap[condition.key];
 
-                                    return (
-                                        <div
-                                            className={cn(
-                                                'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
-                                                !isVerifying && condition.value
-                                                    ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
-                                                    : 'group-[.unclaimed]:bg-bg',
-                                            )}
-                                            key={condition.key}
-                                        >
-                                            <Icon width={16} height={16} />
-                                            <span className="flex max-w-[352px] flex-1 items-center gap-1 truncate">
-                                                {TitleMap[condition.key]}
-                                                {postUrl ? (
-                                                    <Link href={postUrl} className="text-main">
-                                                        <ExternalLinkIcon width={16} height={16} />
-                                                    </Link>
-                                                ) : null}
-                                            </span>
-                                            {showResults ? (
-                                                isVerifying && !condition.value ? (
-                                                    <LoadingIcon size="lg" className="text-secondary" />
-                                                ) : (
-                                                    <ResultIcon result={condition.value} />
-                                                )
-                                            ) : null}
-                                        </div>
-                                    );
-                                });
-                        }
-
-                        if (status.type === StrategyType.tokens) {
                             return (
                                 <div
                                     className={cn(
                                         'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
-                                        !isVerifying && status.result.hasPassed
+                                        !isVerifying && condition.value
                                             ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
                                             : 'group-[.unclaimed]:bg-bg',
                                     )}
-                                    key={status.type}
+                                    key={condition.key}
                                 >
-                                    <ETHIcon width={16} height={16} />
-                                    <div className="flex max-w-[352px] flex-1 flex-col gap-1">
-                                        <div className="text-left text-base">
-                                            <Trans>Token holder of any one below</Trans>
-                                        </div>
-                                        {status.payload.map((x) => {
-                                            const tokenLink = resolveTokenPageUrl({
-                                                identity: x.contractAddress,
-                                                chainId: x.chainId,
-                                            });
-                                            return (
-                                                <div
-                                                    key={`${x.chainId}-${x.contractAddress}`}
-                                                    className="flex items-center gap-1 truncate text-sm"
-                                                >
-                                                    <TokenIcon
-                                                        className="shrink-0"
-                                                        chainId={+x.chainId}
-                                                        icon={x.icon}
-                                                        name={x.name}
-                                                        size={18}
-                                                        badgeSize={7.5}
-                                                    />
-                                                    {isZero(x.amount || 0) ? (
-                                                        <Link className="ml-1 text-highlight" href={tokenLink}>
-                                                            ${x.symbol}
-                                                        </Link>
-                                                    ) : (
-                                                        <>
-                                                            <Link className="ml-1 text-highlight" href={tokenLink}>
-                                                                ${x.symbol}
-                                                            </Link>
-                                                            <TextOverflowTooltip
-                                                                content={
-                                                                    <Trans>
-                                                                        no less than{' '}
-                                                                        {formatBalance(x.amount, x.decimals)}
-                                                                    </Trans>
-                                                                }
-                                                            >
-                                                                <span className="truncate">
-                                                                    <Trans>
-                                                                        no less than{' '}
-                                                                        {formatBalance(x.amount, x.decimals)}
-                                                                    </Trans>
-                                                                </span>
-                                                            </TextOverflowTooltip>
-                                                        </>
-                                                    )}
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
+                                    <Icon width={16} height={16} />
+                                    <span className="flex max-w-[352px] flex-1 items-center gap-1 truncate">
+                                        {TitleMap[condition.key]}
+                                        {postUrl ? (
+                                            <Link href={postUrl} className="text-main">
+                                                <ExternalLinkIcon width={16} height={16} />
+                                            </Link>
+                                        ) : null}
+                                    </span>
                                     {showResults ? (
-                                        isVerifying && !status.result ? (
+                                        isVerifying && !condition.value ? (
                                             <LoadingIcon size="lg" className="text-secondary" />
                                         ) : (
-                                            <ResultIcon result={status.result.hasPassed} />
+                                            <ResultIcon result={condition.value} />
                                         )
                                     ) : null}
                                 </div>
                             );
-                        }
-                        if (status.type === 'channel') {
-                            if (post.source === Source.Farcaster && status.payload.farcasterChannelId) {
-                                return (
-                                    <div
-                                        className={cn(
-                                            'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
-                                            !isVerifying && status.result
-                                                ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
-                                                : 'group-[.unclaimed]:bg-bg',
-                                        )}
-                                        key={status.type}
-                                    >
-                                        <FarcasterIcon width={16} height={16} />
-                                        <div className="flex flex-1">
-                                            <Trans>
-                                                Member of{' '}
-                                                <Link
-                                                    href={`/club/farcaster/${status.payload.farcasterChannelId}`}
-                                                    className="truncate text-highlight"
-                                                    target="_blank"
-                                                >
-                                                    /{status.payload.farcasterChannelId}
-                                                </Link>
-                                            </Trans>
-                                        </div>
-                                        {showResults ? (
-                                            isVerifying && !status.result ? (
-                                                <LoadingIcon size="lg" className="text-secondary" />
-                                            ) : (
-                                                <ResultIcon result={status.result} />
-                                            )
-                                        ) : null}
-                                    </div>
-                                );
-                            } else if (post.source === Source.Lens && status.payload.lensOrbClubHandle) {
-                                return (
-                                    <div
-                                        className={cn(
-                                            'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
-                                            !isVerifying && status.result
-                                                ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
-                                                : 'group-[.unclaimed]:bg-bg',
-                                        )}
-                                        key={status.type}
-                                    >
-                                        <LensIcon width={16} height={16} />
-                                        <div className="flex flex-1">
-                                            <Trans>
-                                                Member of{' '}
-                                                <Link
-                                                    href={`/club/lens/${status.payload.lensOrbClubHandle}`}
-                                                    className="truncate text-highlight"
-                                                    target="_blank"
-                                                >
-                                                    /{status.payload.farcasterChannelId}
-                                                </Link>
-                                            </Trans>
-                                        </div>
-                                        {showResults ? (
-                                            isVerifying && !status.result ? (
-                                                <LoadingIcon size="lg" className="text-secondary" />
-                                            ) : (
-                                                <ResultIcon result={status.result} />
-                                            )
-                                        ) : null}
-                                    </div>
-                                );
-                            }
-                        }
+                        });
+                }
 
-                        return null;
-                    })}
-                    <div className="grow" />
-                    {showResults ? (
-                        <ActionButton
-                            className="w-full flex-none"
-                            onClick={onVerifyAndClaim}
-                            loading={isClaiming || isVerifying}
-                            disabled={isVerifying}
+                if (status.type === StrategyType.tokens) {
+                    return (
+                        <div
+                            className={cn(
+                                'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
+                                !isVerifying && status.result.hasPassed
+                                    ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
+                                    : 'group-[.unclaimed]:bg-bg',
+                            )}
+                            key={status.type}
                         >
-                            <Trans>Verify and Claim</Trans>
-                        </ActionButton>
-                    ) : null}
-                </div>
-            </div>
+                            <ETHIcon width={16} height={16} />
+                            <div className="flex max-w-[352px] flex-1 flex-col gap-1">
+                                <div className="text-left text-base">
+                                    <Trans>Token holder of any one below</Trans>
+                                </div>
+                                {status.payload.map((x) => {
+                                    const tokenLink = resolveTokenPageUrl({
+                                        identity: x.contractAddress,
+                                        chainId: x.chainId,
+                                    });
+                                    return (
+                                        <div
+                                            key={`${x.chainId}-${x.contractAddress}`}
+                                            className="flex items-center gap-1 truncate text-sm"
+                                        >
+                                            <TokenIcon
+                                                className="shrink-0"
+                                                chainId={+x.chainId}
+                                                icon={x.icon}
+                                                name={x.name}
+                                                size={18}
+                                                badgeSize={7.5}
+                                            />
+                                            {isZero(x.amount || 0) ? (
+                                                <Link className="ml-1 text-highlight" href={tokenLink}>
+                                                    ${x.symbol}
+                                                </Link>
+                                            ) : (
+                                                <>
+                                                    <Link className="ml-1 text-highlight" href={tokenLink}>
+                                                        ${x.symbol}
+                                                    </Link>
+                                                    <TextOverflowTooltip
+                                                        content={
+                                                            <Trans>
+                                                                no less than {formatBalance(x.amount, x.decimals)}
+                                                            </Trans>
+                                                        }
+                                                    >
+                                                        <span className="truncate">
+                                                            <Trans>
+                                                                no less than {formatBalance(x.amount, x.decimals)}
+                                                            </Trans>
+                                                        </span>
+                                                    </TextOverflowTooltip>
+                                                </>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            {showResults ? (
+                                isVerifying && !status.result ? (
+                                    <LoadingIcon size="lg" className="text-secondary" />
+                                ) : (
+                                    <ResultIcon result={status.result.hasPassed} />
+                                )
+                            ) : null}
+                        </div>
+                    );
+                }
+                if (status.type === 'channel') {
+                    if (post.source === Source.Farcaster && status.payload.farcasterChannelId) {
+                        return (
+                            <div
+                                className={cn(
+                                    'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
+                                    !isVerifying && status.result
+                                        ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
+                                        : 'group-[.unclaimed]:bg-bg',
+                                )}
+                                key={status.type}
+                            >
+                                <FarcasterIcon width={16} height={16} />
+                                <div className="flex flex-1">
+                                    <Trans>
+                                        Member of{' '}
+                                        <Link
+                                            href={`/club/farcaster/${status.payload.farcasterChannelId}`}
+                                            className="truncate text-highlight"
+                                            target="_blank"
+                                        >
+                                            /{status.payload.farcasterChannelId}
+                                        </Link>
+                                    </Trans>
+                                </div>
+                                {showResults ? (
+                                    isVerifying && !status.result ? (
+                                        <LoadingIcon size="lg" className="text-secondary" />
+                                    ) : (
+                                        <ResultIcon result={status.result} />
+                                    )
+                                ) : null}
+                            </div>
+                        );
+                    } else if (post.source === Source.Lens && status.payload.lensOrbClubHandle) {
+                        return (
+                            <div
+                                className={cn(
+                                    'flex items-center gap-x-2.5 rounded-lg px-2 py-4 text-base leading-[18px]',
+                                    !isVerifying && status.result
+                                        ? 'group-[.unclaimed]:bg-success/10 dark:group-[.unclaimed]:bg-success/20'
+                                        : 'group-[.unclaimed]:bg-bg',
+                                )}
+                                key={status.type}
+                            >
+                                <LensIcon width={16} height={16} />
+                                <div className="flex flex-1">
+                                    <Trans>
+                                        Member of{' '}
+                                        <Link
+                                            href={`/club/lens/${status.payload.lensOrbClubHandle}`}
+                                            className="truncate text-highlight"
+                                            target="_blank"
+                                        >
+                                            /{status.payload.farcasterChannelId}
+                                        </Link>
+                                    </Trans>
+                                </div>
+                                {showResults ? (
+                                    isVerifying && !status.result ? (
+                                        <LoadingIcon size="lg" className="text-secondary" />
+                                    ) : (
+                                        <ResultIcon result={status.result} />
+                                    )
+                                ) : null}
+                            </div>
+                        );
+                    }
+                }
+
+                return null;
+            })}
+            <div className="grow" />
+            {showResults ? (
+                <ActionButton
+                    className="w-full flex-none"
+                    onClick={onVerifyAndClaim}
+                    loading={isClaiming || isVerifying}
+                    disabled={isVerifying}
+                >
+                    <Trans>Verify and Claim</Trans>
+                </ActionButton>
+            ) : null}
         </Modal>
     );
 }
