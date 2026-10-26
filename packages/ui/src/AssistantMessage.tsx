@@ -1,7 +1,7 @@
 'use client';
 
 import { useLingui } from '@lingui/react/macro';
-import { Fragment, memo, type ReactNode, useMemo } from 'react';
+import { memo, type ReactNode, useMemo } from 'react';
 
 import { AuthorizationCard } from '#/AuthorizationCard.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
@@ -48,8 +48,8 @@ export interface AssistantMessageProps {
     /** Leftover sandbox card after the first text when the agent omitted a client-tool comment. */
     renderPreviewCard?: (parts: Iterable<ChatMessagePart>) => ReactNode;
     /**
-     * Shared snapshots: drop every reasoning part and the Worked / Think
-     * activity chrome. Tool result cards still render without those wrappers.
+     * Shared snapshots: drop reasoning and tool-call activity so only the
+     * reply text (and any embedded client-tool cards in markdown) remain.
      */
     hideActivityChrome?: boolean;
 }
@@ -129,11 +129,11 @@ export const AssistantMessage = memo(function AssistantMessage({
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
-    // Shared views must not surface model reasoning at all — strip it before
-    // the timeline so Think / Worked rows never form around it.
+    // Shared views show the answer only — strip reasoning and tool calls before
+    // the timeline so Think / Worked / Defillama-style rows never form.
     const displayMessage = useMemo((): ChatMessage => {
         if (!hideActivityChrome) return message;
-        const parts = message.parts.filter((part) => part.type !== 'reasoning');
+        const parts = message.parts.filter((part) => part.type !== 'reasoning' && part.type !== 'dynamic-tool');
         return parts.length === message.parts.length ? message : { ...message, parts };
     }, [hideActivityChrome, message]);
     const citationTurns = useMemo(() => citationTurnsFromParts(displayMessage.parts), [displayMessage.parts]);
@@ -266,33 +266,13 @@ export const AssistantMessage = memo(function AssistantMessage({
                             }
                             return renderStandalone(node.part, node.index);
                         case 'group':
-                            if (hideActivityChrome) {
-                                if (node.group.kind === 'think') return null;
-                                return <Fragment key={`group:${nodeIndex}`}>{renderGroupParts(node.group)}</Fragment>;
-                            }
+                            if (hideActivityChrome) return null;
                             return renderGrouped(node.group, `group:${nodeIndex}`, {
                                 defaultExpanded: node.group.kind === 'think' ? isStreaming : undefined,
                                 trailing: renderPreviewTrailing?.(node.group.parts.map(({ part }) => part)),
                             });
                         case 'worked':
-                            if (hideActivityChrome) {
-                                return (
-                                    <Fragment key={`worked:${nodeIndex}`}>
-                                        {node.items.map((item, itemIndex) => {
-                                            if (item.type === 'part') {
-                                                if (item.part.type === 'reasoning') return null;
-                                                return renderActivityPart(item.part, item.index);
-                                            }
-                                            if (item.group.kind === 'think') return null;
-                                            return (
-                                                <Fragment key={`worked-group:${itemIndex}`}>
-                                                    {renderGroupParts(item.group)}
-                                                </Fragment>
-                                            );
-                                        })}
-                                    </Fragment>
-                                );
-                            }
+                            if (hideActivityChrome) return null;
                             return (
                                 <TurnActivityRow
                                     key={`worked:${nodeIndex}`}
