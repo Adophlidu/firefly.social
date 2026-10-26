@@ -16,7 +16,7 @@ function PendingComponent() {
     return (
         <div
             className={cn(
-                'flex min-w-[600px] transform-gpu items-center justify-center overflow-hidden rounded-xl bg-lightBottom transition-all dark:bg-darkBottom',
+                'flex min-w-[600px] transform-gpu items-center justify-center overflow-hidden rounded-xl bg-bgModal transition-all',
                 location.pathname === '/main' ? 'min-h-[563px]' : 'min-h-[620px]',
             )}
         >

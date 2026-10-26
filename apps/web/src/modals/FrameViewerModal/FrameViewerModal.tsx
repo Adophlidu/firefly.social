@@ -14,7 +14,7 @@ interface Props {
 
 const FrameViewerModalContent = dynamic(() => import('#/modals/FrameViewerModal/FrameViewerModalContent.js'), {
     ssr: false,
-    loading: () => <Loading className="flex-1 bg-lightBottom dark:bg-darkBottom" />,
+    loading: () => <Loading className="flex-1 bg-bgModal" />,
 });
 
 export function FrameViewerModal({ ref }: Props) {

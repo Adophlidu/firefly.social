@@ -631,7 +631,7 @@ export function PerpsActionSheet({
                 }}
             >
                 <DrawerContent
-                    className="mx-auto max-w-[800px] rounded-t-[36px] border border-line bg-primaryBottom text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] dark:shadow-none sm:rounded-t-[36px]"
+                    className="mx-auto max-w-[800px] rounded-t-[36px] border border-line bg-bgModal text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] dark:shadow-none sm:rounded-t-[36px]"
                     bodyClassName="gap-4 overflow-visible px-4 pb-4 pt-2"
                 >
                     <div className="flex flex-col items-center">
@@ -684,7 +684,7 @@ export function PerpsActionSheet({
                 }}
             >
                 <DrawerContent
-                    className="mx-auto max-w-[400px] rounded-t-[36px] border border-line bg-primaryBottom text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] outline-none focus:outline-none dark:shadow-none sm:rounded-t-[36px]"
+                    className="mx-auto max-w-[400px] rounded-t-[36px] border border-line bg-bgModal text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] outline-none focus:outline-none dark:shadow-none sm:rounded-t-[36px]"
                     bodyClassName="gap-4 overflow-visible px-4 pb-4 pt-2"
                 >
                     <div className="flex flex-col items-center">
@@ -726,10 +726,10 @@ export function PerpsActionSheet({
             }}
         >
             <DrawerContent
-                className="mx-auto max-w-[800px] bg-primaryBottom text-main outline-none focus:outline-none focus-visible:outline-none"
+                className="mx-auto max-w-[800px] bg-bgModal text-main outline-none focus:outline-none focus-visible:outline-none"
                 bodyClassName="px-4"
             >
-                <DrawerHeader className="bg-primaryBottom">
+                <DrawerHeader>
                     <DrawerTitle>{titleForIntent(intent.kind)}</DrawerTitle>
                 </DrawerHeader>
                 {isTargetLoading ? (
@@ -849,7 +849,7 @@ function PerpsDrawerFrame({
             }}
         >
             <DrawerContent
-                className="mx-auto max-w-[400px] rounded-t-[36px] border border-line bg-primaryBottom text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] outline-none focus:outline-none dark:shadow-none sm:rounded-t-[36px]"
+                className="mx-auto max-w-[400px] rounded-t-[36px] border border-line bg-bgModal text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] outline-none focus:outline-none dark:shadow-none sm:rounded-t-[36px]"
                 bodyClassName="gap-4 overflow-visible px-4 pb-4 pt-2"
             >
                 <div className="flex flex-col items-center">

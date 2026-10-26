@@ -58,7 +58,7 @@ export function RootView() {
                 onClose={onClose}
                 disableDialogClose={false}
             >
-                <div className="z-10 bg-lightBottom text-medium text-lightMain dark:bg-darkBottom">{content}</div>
+                <div className="z-10 bg-bgModal text-medium text-lightMain">{content}</div>
             </Modal>
         );
     }

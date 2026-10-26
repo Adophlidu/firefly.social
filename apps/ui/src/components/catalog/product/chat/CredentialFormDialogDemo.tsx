@@ -89,7 +89,7 @@ export const CredentialFormDialogDemo = memo(function CredentialFormDialogDemo()
                 Open
             </button>
             <div className="relative flex w-full items-center justify-center rounded-xl p-6">
-                <div className="relative flex w-full max-w-[420px] flex-col rounded-md bg-lightBottom text-left dark:bg-darkBottom md:rounded-xl">
+                <div className="relative flex w-full max-w-[420px] flex-col rounded-md bg-bgModal text-left md:rounded-xl">
                     <div className="flex w-full items-center justify-center gap-2 rounded-t-xl p-4">
                         <IconButton icon={CloseIcon} label="Close" size="lg" className="text-main" />
                         <div className="h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">

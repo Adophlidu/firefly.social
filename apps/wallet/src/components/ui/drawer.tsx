@@ -64,7 +64,7 @@ const DrawerContent: ForwardRefComponent<
             ref={ref}
             data-vaul-custom-container="true"
             className={cn(
-                'fixed inset-x-0 bottom-0 z-50 mt-12 flex max-h-[92svh] flex-col overflow-hidden rounded-t-xl bg-lightBottom shadow-lg transition ease-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom-1/4 dark:bg-darkBottom sm:rounded-t-2xl',
+                'fixed inset-x-0 bottom-0 z-50 mt-12 flex max-h-[92svh] flex-col overflow-hidden rounded-t-xl bg-bgModal shadow-lg transition ease-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom-1/4 sm:rounded-t-2xl',
                 className,
             )}
             onPointerDownOutside={(event) => {
@@ -97,7 +97,7 @@ function DrawerHeader({
     return (
         <div
             className={cn(
-                'sticky top-0 z-20 flex w-full flex-row-reverse items-center justify-between bg-lightBottom py-6 text-center dark:bg-darkBottom sm:text-left',
+                'sticky top-0 z-20 flex w-full flex-row-reverse items-center justify-between bg-bgModal py-6 text-center sm:text-left',
                 className,
             )}
             {...props}

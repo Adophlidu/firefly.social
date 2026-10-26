@@ -107,7 +107,7 @@ export const ChatCredentialsModal = memo(function ChatCredentialsModal({
                         leaveFrom="opacity-100 scale-100"
                         leaveTo="opacity-0 scale-95"
                     >
-                        <Dialog.Panel className="flex max-h-[80vh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-primaryBottom md:w-[420px]">
+                        <Dialog.Panel className="flex max-h-[80vh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-bgModal md:w-[420px]">
                             <div className="flex items-center gap-3 border-b border-line p-4 md:px-5">
                                 {detailProvider ? (
                                     <IconButton

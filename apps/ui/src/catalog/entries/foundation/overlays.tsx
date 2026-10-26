@@ -85,7 +85,7 @@ export const overlaysCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <div className="w-[355px] overflow-hidden rounded-xl border border-secondaryLine bg-lightBottom dark:bg-darkBottom">
+                        <div className="w-[355px] overflow-hidden rounded-xl border border-secondaryLine bg-bgModal">
                             <div className="px-6 py-4 text-lg font-bold">Confirm action</div>
                             <ModalBody>
                                 <p className="text-sm text-second">

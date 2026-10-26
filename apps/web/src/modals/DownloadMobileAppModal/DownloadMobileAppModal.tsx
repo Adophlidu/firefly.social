@@ -15,7 +15,7 @@ export function DownloadMobileAppModal({ ref }: Props) {
 
     return (
         <Modal open={open} onClose={() => dispatch?.close()}>
-            <div className="relative w-[420px] max-w-[90vw] rounded-3xl bg-lightBottom transition-all dark:bg-darkBottom">
+            <div className="relative w-[420px] max-w-[90vw] rounded-3xl bg-bgModal transition-all">
                 <ModalTitle
                     enableClose
                     className="p-6"

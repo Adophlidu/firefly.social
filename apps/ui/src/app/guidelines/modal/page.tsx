@@ -19,11 +19,22 @@ const RULES: readonly GuidelineRule[] = [
         title: 'Style through the slots',
         detail: (
             <>
-                <code>className</code> sizes and colours the panel (width, height, <code>max-md:h-screen</code>, a
-                non-default background), <code>panelClassName</code> sets the body padding and layout (<code>p-0</code>{' '}
-                when the content pads itself), <code>titleClassName</code> adjusts the title bar (a safe-area inset, a
-                gradient). No inline <code>style</code>, and no <code>onClick</code> stop handlers: the shell already
-                stops clicks from reaching the backdrop.
+                <code>className</code> sizes the panel (width, height, <code>max-md:h-screen</code>),{' '}
+                <code>panelClassName</code> sets the body padding and layout (<code>p-0</code> when the content pads
+                itself), <code>titleClassName</code> adjusts the title bar (a safe-area inset, a gradient). No inline{' '}
+                <code>style</code>, and no <code>onClick</code> stop handlers: the shell already stops clicks from
+                reaching the backdrop.
+            </>
+        ),
+    },
+    {
+        title: 'Panel background is bgModal',
+        detail: (
+            <>
+                Every modal, dialog and drawer panel uses <code>bg-bgModal</code>; it already switches for dark mode, so
+                no <code>dark:</code> variant. The shell sets it: do not pass another background through{' '}
+                <code>className</code>, and a sticky header or loading fill inside the panel uses{' '}
+                <code>bg-bgModal</code> too.
             </>
         ),
     },
@@ -72,7 +83,7 @@ const RULES: readonly GuidelineRule[] = [
 
 function HeaderBar({ left, title, right }: { left?: string; title: string; right?: string }) {
     return (
-        <div className="flex w-72 items-center justify-center gap-2 rounded-xl bg-lightBottom p-4 shadow-popover dark:bg-darkBottom">
+        <div className="flex w-72 items-center justify-center gap-2 rounded-xl bg-bgModal p-4 shadow-popover">
             {left ? <span className="flex size-9 items-center justify-center text-lg text-main">{left}</span> : null}
             <span className="h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
                 {title}
@@ -112,7 +123,7 @@ export default function ModalGuidelinePage() {
                     <HeaderBar left="×" title="Select Token" right="+" />
                 </Specimen>
                 <Specimen verdict="dont" caption="Close pinned top-right with a larger title: a hand-rolled header.">
-                    <div className="relative w-72 rounded-xl bg-lightBottom p-5 shadow-popover dark:bg-darkBottom">
+                    <div className="relative w-72 rounded-xl bg-bgModal p-5 shadow-popover">
                         <span className="absolute right-3 top-3 text-main">×</span>
                         <p className="pr-8 text-center text-xl font-bold text-main">Take Profit / Stop Loss</p>
                     </div>

@@ -29,7 +29,7 @@ export const SignInWithFireflyAppModal = memo(function SignInWithFireflyAppModal
 
     return (
         <Modal size="md" title={<Trans>Sign in via Firefly App</Trans>} enableClose onClose={onClose} open={open}>
-            <div className="relative rounded-xl bg-lightBottom text-second transition-all dark:bg-darkBottom">
+            <div className="relative rounded-xl bg-bgModal text-second transition-all">
                 <div className="flex w-full flex-col items-center space-y-3 text-xs">
                     {IS_MOBILE_DEVICE ? null : (
                         <p className="leading-4">

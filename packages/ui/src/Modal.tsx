@@ -127,7 +127,7 @@ export const Modal = memo(function Modal({
                             {title ? (
                                 <div
                                     className={cn(
-                                        'bg-lightBottom dark:bg-darkBottom relative z-10 flex flex-col rounded-md md:rounded-xl',
+                                        'bg-bgModal relative z-10 flex flex-col rounded-md md:rounded-xl',
                                         {
                                             'w-[520px]': size === 'lg',
                                             'w-[485px]': size === 'md',

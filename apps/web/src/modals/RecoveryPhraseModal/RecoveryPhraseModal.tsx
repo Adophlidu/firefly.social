@@ -78,7 +78,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
 
     return (
         <Modal open={open} onClose={handleClose} disableBackdropClose>
-            <div className="relative flex w-[455px] max-w-[90vw] flex-col gap-6 rounded-xl bg-white p-6 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.1)] dark:bg-bgModal">
+            <div className="relative flex w-[455px] max-w-[90vw] flex-col gap-6 rounded-xl bg-bgModal p-6 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.1)]">
                 <ModalTitle
                     title={<Trans>Your Recovery Phrase</Trans>}
                     enableClose

@@ -1101,7 +1101,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             title: 'Credential Form Dialog',
             referenceOnly: true,
             description:
-                'apps/chat CredentialFormDialog — CEX API-key form (OKX shown here) on the shared @dimensiondev/ui Modal. The panel uses bg-lightBottom / dark:bg-darkBottom so the surface is opaque, with no dim overlay. Click Open for the live dialog; the inline card is the same chrome without the portal.',
+                'apps/chat CredentialFormDialog — CEX API-key form (OKX shown here) on the shared @dimensiondev/ui Modal. The panel uses bg-bgModal so the surface is opaque, with no dim overlay. Click Open for the live dialog; the inline card is the same chrome without the portal.',
             examples: [
                 {
                     render: <CredentialFormDialogDemo />,

@@ -58,7 +58,7 @@ export function Popover({
                 >
                     <Dialog.Panel
                         className={cn(
-                            'border-line bg-lightBottom dark:bg-darkBottom fixed inset-x-6 bottom-3 top-auto z-40 mx-auto flex max-w-[800px] flex-col justify-center rounded-2xl border p-3 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.04)] dark:shadow-[0px_8px_20px_0px_rgba(255,255,255,0.04)]',
+                            'border-line bg-bgModal fixed inset-x-6 bottom-3 top-auto z-40 mx-auto flex max-w-[800px] flex-col justify-center rounded-2xl border p-3 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.04)] dark:shadow-[0px_8px_20px_0px_rgba(255,255,255,0.04)]',
                             dialogPanelClassName,
                         )}
                         style={{ overflow: !enableOverflow ? 'unset' : 'hidden' }}

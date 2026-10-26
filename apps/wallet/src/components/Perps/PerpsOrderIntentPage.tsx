@@ -1041,7 +1041,7 @@ function OrderControlDrawer(props: OrderControlDrawerProps) {
             }}
         >
             <DrawerContent
-                className="mx-auto w-full max-w-[800px] rounded-t-[36px] border border-secondaryLine bg-primaryBottom text-main shadow-[0_16px_20px_rgba(0,0,0,0.1)] dark:shadow-none"
+                className="mx-auto w-full max-w-[800px] rounded-t-[36px] border border-secondaryLine bg-bgModal text-main shadow-[0_16px_20px_rgba(0,0,0,0.1)] dark:shadow-none"
                 bodyClassName="px-4 pb-4"
             >
                 <SheetHandle />

@@ -78,7 +78,7 @@ export function DisconnectFireflyAccountModal({ ref }: Props) {
             onClose={() => dispatch?.close()}
             title={<Trans>Disconnect</Trans>}
             enableClose
-            className="w-[320px] max-w-[clamp(386px,90vw,95vw)] bg-bgModal dark:bg-bgModal md:w-[355px]"
+            className="w-[320px] max-w-[clamp(386px,90vw,95vw)] bg-bgModal md:w-[355px]"
             panelClassName="flex flex-col gap-2 px-0 pb-6 pt-0"
         >
             <div className="flex flex-col gap-2">
