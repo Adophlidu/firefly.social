@@ -18,8 +18,8 @@ permissions:
     pull-requests: write
 
 env:
-    # Vercel project whose canary.firefly.social domain follows the bump branch.
-    VERCEL_CANARY_PROJECT_ID: prj_AbXOdfeEB7av0UPeVdCqbw9ZlSKZ
+    # Vercel team whose canary domains follow the hotfix bump branch.
+    VERCEL_TEAM_ID: team_bTXAUc8KXYWonWnbVx1XfK8O
 
 jobs:
     create-release-pr:
@@ -143,10 +143,29 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Connect Domain on Vercel
+            # Point each project's canary domain at the hotfix branch. A failure here must
+            # not undo the PR, but the step turns red instead of hiding it.
+            - name: Point canary domains at hotfix branch
+              if: github.event.inputs.release_type == 'patch'
               continue-on-error: true
+              env:
+                  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: |
-                  curl -X PATCH "https://api.vercel.com/v10/projects/${{ env.VERCEL_CANARY_PROJECT_ID }}/domains/canary.firefly.social" \
-                       -H "Authorization: Bearer ${{ secrets.VERCEL_TOKEN }}" \
-                       -H "Content-Type: application/json" \
-                       -d '{"gitBranch": "bump-version-${{ env.new_version }}"}'
+                  # project id => canary domain
+                  domains=(
+                    "prj_AbXOdfeEB7av0UPeVdCqbw9ZlSKZ canary.firefly.social"
+                    "prj_Un7JhNLknZPwUN58f4wEmFQqStJs firefly-social-wallet-canary.firefly.social"
+                  )
+
+                  failed=0
+                  for entry in "${domains[@]}"; do
+                    read -r project domain <<< "$entry"
+                    echo "Pointing $domain at bump-version-${{ env.new_version }}"
+                    curl --silent --show-error --fail-with-body -X PATCH \
+                         "https://api.vercel.com/v10/projects/$project/domains/$domain?teamId=${{ env.VERCEL_TEAM_ID }}" \
+                         -H "Authorization: Bearer $VERCEL_TOKEN" \
+                         -H "Content-Type: application/json" \
+                         -d '{"gitBranch": "bump-version-${{ env.new_version }}"}' || failed=1
+                    echo
+                  done
+                  exit $failed
