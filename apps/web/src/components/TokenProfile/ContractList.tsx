@@ -38,7 +38,7 @@ export const ContractList = memo<Props>(function ContractList({
         >
             <MenuGroup
                 style={{ '--anchor-max-height': '225px' } as CSSProperties}
-                className="max-h-[225px] overflow-y-auto"
+                className="max-h-[225px] gap-0 overflow-y-auto py-1.5"
                 data-hide-scrollbar
                 anchor={menuAnchor}
             >
@@ -77,9 +77,9 @@ function ContractItem({ contract, ...rest }: ContractItemProps) {
             ) : (
                 <QuestionCircleIcon className="ml-1 cursor-pointer text-second" width={16} height={16} />
             )}
-            <div className="min-w-[100px] grow p-1 leading-4">
-                <div className="text-[12px] font-bold capitalize text-main">{name}</div>
-                <div className="max-w-[160px] truncate text-[12px] font-bold text-main" data-address={contract.address}>
+            <div className="min-w-[100px] grow">
+                <div className="text-[13px] font-bold capitalize leading-[18px] text-main">{name}</div>
+                <div className="max-w-[160px] truncate text-xs leading-4 text-second" data-address={contract.address}>
                     {formatAddress(contract.address, 4)}
                 </div>
             </div>
