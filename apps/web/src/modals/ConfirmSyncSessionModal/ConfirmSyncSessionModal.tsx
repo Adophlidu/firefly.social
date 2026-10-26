@@ -1,5 +1,5 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
@@ -69,24 +69,23 @@ export function ConfirmSyncSessionModal({ ref }: Props) {
                 </menu>
 
                 <div className="flex gap-2 px-6 pb-6">
-                    <ClickableButton
-                        className="box-border flex h-10 flex-1 items-center justify-center rounded-full border border-main text-medium font-bold text-main"
+                    <ActionButton
+                        variant="secondary"
                         onClick={() => {
                             captureTokenSyncNoEvent();
                             dispatch?.close(false);
                         }}
                     >
                         <Trans>Skip</Trans>
-                    </ClickableButton>
-                    <ClickableButton
-                        className="box-border flex h-10 flex-1 items-center justify-center rounded-full bg-main text-medium font-bold text-primaryBottom"
+                    </ActionButton>
+                    <ActionButton
                         onClick={() => {
                             captureTokenSyncYesEvent();
                             dispatch?.close(true);
                         }}
                     >
                         <Trans>Confirm</Trans>
-                    </ClickableButton>
+                    </ActionButton>
                 </div>
             </div>
         </Modal>

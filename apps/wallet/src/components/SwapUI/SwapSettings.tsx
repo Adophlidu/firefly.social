@@ -1,3 +1,4 @@
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { cn } from '@dimensiondev/utils/cn';
@@ -190,13 +191,9 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                             </div>
                         </div>
 
-                        <button
-                            type="button"
-                            className="h-10 w-full rounded-full bg-main text-medium font-bold text-white dark:text-black"
-                            onClick={() => setOpen(false)}
-                        >
+                        <ActionButton className="flex-none" onClick={() => setOpen(false)}>
                             <Trans>Confirm</Trans>
-                        </button>
+                        </ActionButton>
                     </div>
                 </DialogOrDrawerContent>
             </DialogOrDrawer>

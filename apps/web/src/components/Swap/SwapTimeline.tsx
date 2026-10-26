@@ -4,7 +4,7 @@ import { useRouter } from '@bprogress/next';
 import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ExploreType, ScrollListKey, Source } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -148,14 +148,14 @@ export function SwapTimeline({
                 message: isFollowing ? (
                     <div className="mt-1 flex flex-col items-center gap-6">
                         <Trans>Explore and follow accounts to see the feed</Trans>
-                        <ClickableButton
+                        <ActionButton
                             onClick={() => {
                                 router.push(resolveExploreUrl(ExploreType.TopProfiles));
                             }}
-                            className="leading-12 h-12 min-w-[100px] rounded-2xl bg-main px-5 text-primaryBottom"
+                            className="w-auto min-w-[100px] flex-none px-5"
                         >
                             <Trans>Explore</Trans>
-                        </ClickableButton>
+                        </ActionButton>
                     </div>
                 ) : (
                     <Trans>No activity yet</Trans>

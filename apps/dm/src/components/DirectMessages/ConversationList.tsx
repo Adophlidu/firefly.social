@@ -3,6 +3,7 @@ import { ChatAddIcon } from '@dimensiondev/icons/ChatAddIcon';
 import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
@@ -160,13 +161,9 @@ export const ConversationList = memo(function ConversationList({
                         <p className="mt-1 max-w-52 text-xs leading-5 text-second">
                             <Trans>Check your connection and try again.</Trans>
                         </p>
-                        <button
-                            type="button"
-                            className="mt-4 rounded-md bg-main px-4 py-2 text-xs font-bold text-primaryBottom"
-                            onClick={onRetry}
-                        >
+                        <ActionButton size="sm" className="mt-4" onClick={onRetry}>
                             <Trans>Retry</Trans>
-                        </button>
+                        </ActionButton>
                     </div>
                 ) : filteredConversations.length ? (
                     <div>

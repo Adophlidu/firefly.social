@@ -30,6 +30,7 @@ import {
     usePerpsClient,
     usePerpsComputedAccountValue,
 } from '@dimensiondev/perps-react';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
@@ -1261,13 +1262,8 @@ function LeverageSlider({
 
 function ConfirmButton({ loading, onClick }: { loading: boolean; onClick(): void }) {
     return (
-        <button
-            type="button"
-            disabled={loading}
-            className="h-12 w-full rounded-full bg-main text-base font-bold text-primaryBottom disabled:opacity-40"
-            onClick={onClick}
-        >
+        <ActionButton size="lg" disabled={loading} className="flex-none" onClick={onClick}>
             {loading ? <Trans>Confirming…</Trans> : <Trans>Confirm</Trans>}
-        </button>
+        </ActionButton>
     );
 }

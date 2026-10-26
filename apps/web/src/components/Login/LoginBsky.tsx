@@ -7,8 +7,8 @@ import { AtIcon } from '@dimensiondev/icons/AtIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
@@ -394,8 +394,8 @@ export function LoginBsky() {
                         ) : null}
                     </div>
                 ) : null}
-                <ClickableButton
-                    className="flex h-[42px] w-full items-center justify-center gap-1 rounded-full border border-line bg-lightMain text-primaryBottom"
+                <ActionButton
+                    className="flex-none"
                     disabled={
                         loading ||
                         isLoading ||
@@ -415,7 +415,7 @@ export function LoginBsky() {
                     ) : (
                         <Trans>Sign In</Trans>
                     )}
-                </ClickableButton>
+                </ActionButton>
             </div>
         </form>
     );

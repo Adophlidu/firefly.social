@@ -2,7 +2,7 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
@@ -114,22 +114,18 @@ export function SuccessView() {
             </div>
             <div className="mt-6 flex w-full gap-3 text-medium font-bold">
                 {hash && token.chainId ? (
-                    <ClickableButton
+                    <ActionButton
+                        variant="secondary"
                         onClick={() => {
                             openWindow(RouteResolver.tx(token.chainId, hash));
                         }}
-                        className="h-11 flex-1 rounded-full border border-secondaryLine text-main"
                     >
                         <Trans>Details</Trans>
-                    </ClickableButton>
+                    </ActionButton>
                 ) : null}
-                <ClickableButton
-                    loading={loading}
-                    onClick={sharePost}
-                    className="h-11 flex-1 rounded-full bg-main text-primaryBottom"
-                >
+                <ActionButton loading={loading} onClick={sharePost}>
                     {isLogin ? <Trans>Share</Trans> : <Trans>Done</Trans>}
-                </ClickableButton>
+                </ActionButton>
             </div>
         </div>
     );

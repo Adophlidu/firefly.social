@@ -1,7 +1,7 @@
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncRetry } from '@dimensiondev/hooks/useAsyncRetry';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
@@ -100,15 +100,15 @@ export function AuthWalletSignIn() {
                     title={<Trans>Authentication Failed</Trans>}
                     description={<Trans>Something went wrong, please try again.</Trans>}
                 >
-                    <ClickableButton
-                        className="mt-6 rounded-2xl bg-main p-2 px-4 font-bold text-primaryBottom outline-none"
+                    <ActionButton
+                        className="mt-6 w-auto flex-none"
                         onClick={() => {
                             refetch();
                             setIsScanned(false);
                         }}
                     >
                         <Trans>Retry</Trans>
-                    </ClickableButton>
+                    </ActionButton>
                 </InfoCard>
             ) : isScanned || !data?.deeplinkUrl ? (
                 <>
@@ -117,12 +117,9 @@ export function AuthWalletSignIn() {
                             title={<Trans>Authentication Failed</Trans>}
                             description={<Trans>Failed to sign in with Firefly Wallet.</Trans>}
                         >
-                            <ClickableButton
-                                className="mt-6 rounded-2xl bg-main p-2 px-4 font-bold text-primaryBottom outline-none"
-                                onClick={() => sign()}
-                            >
+                            <ActionButton className="mt-6 w-auto flex-none" onClick={() => sign()}>
                                 <Trans>Retry</Trans>
-                            </ClickableButton>
+                            </ActionButton>
                         </InfoCard>
                     ) : isSigned ? (
                         <ResultCard description={<Trans>Signed in successfully</Trans>} />

@@ -1,5 +1,5 @@
 import { PasswordStep, PasswordWorkflow } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -33,21 +33,12 @@ export const ModalActions = memo<ModalActionsProps>(function ModalActions({
 
     return (
         <div className="flex items-center gap-2">
-            <ClickableButton
-                onClick={onCancel}
-                className="h-10 flex-1 rounded-full border border-main text-medium font-bold leading-10 text-fourMain"
-            >
+            <ActionButton variant="secondary" onClick={onCancel}>
                 <Trans>Cancel</Trans>
-            </ClickableButton>
-            <ClickableButton
-                disabled={confirmDisabled}
-                loading={confirmLoading}
-                onlyLoading
-                onClick={onConfirm}
-                className="h-10 flex-1 rounded-full bg-main text-medium font-bold leading-10 text-primaryBottom"
-            >
+            </ActionButton>
+            <ActionButton disabled={confirmDisabled} loading={confirmLoading} onlyLoading onClick={onConfirm}>
                 {confirmText}
-            </ClickableButton>
+            </ActionButton>
         </div>
     );
 });

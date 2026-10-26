@@ -2,6 +2,7 @@
 
 import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
 import { type PerpsAddress, usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -45,13 +46,9 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                         {isLoading ? '$--' : formatPerpsAccountBalance(withdrawable)}
                     </span>
                 </button>
-                <button
-                    type="button"
-                    className="h-8 rounded-lg bg-main px-5 text-medium font-bold leading-5 text-primaryBottom outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-highlight"
-                    onClick={() => onIntent({ kind: 'deposit' })}
-                >
+                <ActionButton size="sm" className="min-w-0" onClick={() => onIntent({ kind: 'deposit' })}>
                     <Trans>Deposit</Trans>
-                </button>
+                </ActionButton>
             </div>
             <div className={styles.mobileAccountSummary}>
                 <button
@@ -106,13 +103,9 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                     </span>
                     <span className="block text-sm font-semibold leading-5 text-highlight">$--</span>
                 </button>
-                <button
-                    type="button"
-                    className="h-8 rounded-lg bg-main px-5 text-medium font-bold leading-5 text-primaryBottom outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-highlight"
-                    onClick={() => onIntent({ kind: 'deposit' })}
-                >
+                <ActionButton size="sm" className="min-w-0" onClick={() => onIntent({ kind: 'deposit' })}>
                     <Trans>Deposit</Trans>
-                </button>
+                </ActionButton>
             </div>
             <div className={styles.mobileAccountSummary}>
                 <button

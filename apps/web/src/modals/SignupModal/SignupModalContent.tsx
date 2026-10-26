@@ -2,7 +2,7 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils/isUserRejectErrorInWallet';
 import { Trans } from '@lingui/react/macro';
@@ -120,17 +120,16 @@ const SignupForm = memo<Props>(function SignupModalContent({ source, onClose, on
                 <SignupFormFields source={source} disabled={isSubmitting} />
             </div>
             <div className="px-6 pb-4 pt-2">
-                <ClickableButton
+                <ActionButton
                     type="submit"
                     enableDefault
                     enablePropagate
                     loading={isSubmitting}
                     disabled={!isDirty || !isValid || isSubmitting}
-                    className="h-10 w-full rounded-lg bg-main text-medium font-bold text-primaryBottom outline-none"
                     aria-label="Sign Up"
                 >
                     <Trans>Sign Up</Trans>
-                </ClickableButton>
+                </ActionButton>
             </div>
         </form>
     );

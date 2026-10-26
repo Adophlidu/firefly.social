@@ -1,5 +1,6 @@
 'use client';
 
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
@@ -110,13 +111,9 @@ export const PredictionCategoryWalletEntry = memo(function PredictionCategoryWal
                     />
                 </div>
             ) : null}
-            <button
-                type="button"
-                className="flex h-9 items-center justify-center rounded-lg bg-main px-4 text-sm font-bold text-primaryBottom transition-opacity hover:opacity-80"
-                onClick={() => void openPredictWallet(PREDICT_DEPOSIT_PATH)}
-            >
+            <ActionButton size="sm" className="min-w-0" onClick={() => void openPredictWallet(PREDICT_DEPOSIT_PATH)}>
                 <Trans>Deposit</Trans>
-            </button>
+            </ActionButton>
         </div>
     );
 });

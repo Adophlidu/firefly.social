@@ -5,7 +5,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { TimerIcon } from '@dimensiondev/icons/TimerIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { DatePicker } from '@dimensiondev/ui/DatePicker';
 import { TimePicker } from '@dimensiondev/ui/TimePicker';
 import { Trans } from '@lingui/react/macro';
@@ -153,34 +153,29 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
 
             <div className="flex gap-[6px] pt-3 max-md:flex-col">
                 {action === 'create' ? (
-                    <ClickableButton
-                        loading={loading}
-                        onClick={handleSet}
-                        className="flex flex-1 items-center justify-center rounded-full bg-main py-2 font-bold text-primaryBottom"
-                    >
+                    <ActionButton loading={loading} onClick={handleSet}>
                         <Trans>Set</Trans>
-                    </ClickableButton>
+                    </ActionButton>
                 ) : (
                     <>
                         {!task && action === 'update' ? (
-                            <ClickableButton
+                            <ActionButton
+                                variant="secondary"
                                 onClick={() => {
                                     clearScheduleTime();
                                     onClose();
                                 }}
-                                className="flex flex-1 items-center justify-center rounded-full border border-lightMain py-2 font-bold text-fourMain"
                             >
                                 <Trans>Clear</Trans>
-                            </ClickableButton>
+                            </ActionButton>
                         ) : null}
-                        <ClickableButton
+                        <ActionButton
                             loading={loading}
                             onClick={handleSet}
-                            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-main py-2 font-bold text-primaryBottom"
                             disabled={task?.schedule_at ? dayjs(task.schedule_at).isSame(value) : false}
                         >
                             <Trans>Update</Trans>
-                        </ClickableButton>
+                        </ActionButton>
                     </>
                 )}
             </div>

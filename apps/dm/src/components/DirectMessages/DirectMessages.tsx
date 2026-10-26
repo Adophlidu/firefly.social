@@ -4,6 +4,7 @@ import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import type { ChatChannel, ChatMessage, UserMetadata } from '@dimensiondev/orb-chat';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
@@ -98,13 +99,9 @@ const SignedOutState = memo(function SignedOutState() {
             <p className="mt-2 max-w-sm text-sm leading-6 text-second">
                 <Trans>Your messages follow the currently active Lens account.</Trans>
             </p>
-            <button
-                type="button"
-                className="mt-6 rounded-2xl bg-main px-5 py-2.5 text-sm font-bold text-primaryBottom"
-                onClick={() => requestLogin()}
-            >
+            <ActionButton className="mt-6 w-auto flex-none px-5" onClick={() => requestLogin()}>
                 <Trans>Sign in with Lens</Trans>
-            </button>
+            </ActionButton>
         </div>
     );
 });
@@ -452,13 +449,9 @@ export const DirectMessages = memo(function DirectMessages() {
                             <p className="mt-1 text-sm text-second">
                                 <Trans>Choose from your existing conversations, or start a new one.</Trans>
                             </p>
-                            <button
-                                type="button"
-                                className="mt-8 rounded-full bg-main px-4 py-2 text-base font-medium text-primaryBottom transition-opacity hover:opacity-90"
-                                onClick={() => setIsNewMessageOpen(true)}
-                            >
+                            <ActionButton className="mt-8 w-auto flex-none" onClick={() => setIsNewMessageOpen(true)}>
                                 <Trans>New Message</Trans>
-                            </button>
+                            </ActionButton>
                         </div>
                     )}
                 </div>

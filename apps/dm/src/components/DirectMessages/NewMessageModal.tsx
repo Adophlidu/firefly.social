@@ -1,6 +1,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -225,13 +226,9 @@ export const NewMessageModal = memo(function NewMessageModal({
                         <p className="mt-1 text-xs leading-5 text-second">
                             <Trans>Check your connection and try again.</Trans>
                         </p>
-                        <button
-                            type="button"
-                            className="mt-4 rounded-md bg-main px-4 py-2 text-xs font-bold text-primaryBottom"
-                            onClick={() => void profileSearch.refetch()}
-                        >
+                        <ActionButton size="sm" className="mt-4" onClick={() => void profileSearch.refetch()}>
                             <Trans>Retry</Trans>
-                        </button>
+                        </ActionButton>
                     </div>
                 ) : filteredContacts.length ? (
                     <VirtualList

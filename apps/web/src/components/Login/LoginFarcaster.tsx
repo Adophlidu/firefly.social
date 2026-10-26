@@ -7,7 +7,7 @@ import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { useMount } from '@dimensiondev/hooks/useMount';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { cn } from '@dimensiondev/utils/cn';
@@ -307,26 +307,25 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                             </Trans>
                         </div>
                         <div className="mt-8 flex gap-4">
-                            <ClickableButton
+                            <ActionButton
+                                variant="secondary"
                                 onClick={() => {
                                     onClick(FarcasterSignType.FireflySponsorship);
                                     closeDraggablePopover();
                                 }}
-                                className="flex flex-1 items-center justify-center rounded-full border border-lightMain py-2 font-bold text-fourMain"
                                 aria-label="New Connect"
                             >
                                 <Trans>New Connect</Trans>
-                            </ClickableButton>
-                            <ClickableButton
+                            </ActionButton>
+                            <ActionButton
                                 onClick={() => {
                                     onClick(FarcasterSignType.RelayService);
                                     closeDraggablePopover();
                                 }}
-                                className="flex flex-1 items-center justify-center rounded-full bg-main py-2 font-bold text-primaryBottom"
                                 aria-label="Reconnect"
                             >
                                 <Trans>Reconnect</Trans>
-                            </ClickableButton>
+                            </ActionButton>
                         </div>
                         {FEATURE_FLAGS.farcasterRecoveryPhrase ? (
                             <div className="mt-4 text-center">

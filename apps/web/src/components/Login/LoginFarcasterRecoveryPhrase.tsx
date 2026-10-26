@@ -1,7 +1,7 @@
 'use client';
 
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, memo, useState } from 'react';
 
@@ -53,17 +53,16 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 <AlertCircleIcon width={16} height={16} className="mr-1 inline-block align-[-4px]" />
                 <Trans>Anyone with your recovery phrase can take over your Farcaster account.</Trans>
             </p>
-            <ClickableButton
+            <ActionButton
                 type="submit"
-                className="flex h-[42px] w-full items-center justify-center rounded-full bg-lightMain font-bold text-primaryBottom"
+                className="flex-none"
                 disabled={disabled}
                 loading={loading}
                 onlyLoading
-                loadingSize="md"
                 aria-label={t`Sign in`}
             >
                 <Trans>Sign in</Trans>
-            </ClickableButton>
+            </ActionButton>
         </form>
     );
 });

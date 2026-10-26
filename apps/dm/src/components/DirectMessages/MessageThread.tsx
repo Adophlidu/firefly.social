@@ -1,6 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import type { UserMetadata } from '@dimensiondev/orb-chat';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -396,9 +397,8 @@ export const MessageThread = memo(function MessageThread({
                                     </div>
                                 </div>
                                 {profilePath ? (
-                                    <button
-                                        type="button"
-                                        className="rounded-full bg-main px-4 py-2 text-base font-medium text-primaryBottom transition-opacity hover:opacity-90"
+                                    <ActionButton
+                                        className="w-auto flex-none"
                                         onClick={() => {
                                             if (shouldSyncConversationToUrl) {
                                                 replaceDmConversationInUrl(conversation.id);
@@ -407,7 +407,7 @@ export const MessageThread = memo(function MessageThread({
                                         }}
                                     >
                                         <Trans>View Profile</Trans>
-                                    </button>
+                                    </ActionButton>
                                 ) : null}
                             </div>
                         )}

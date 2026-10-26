@@ -1,3 +1,4 @@
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { calculateIsolatedLiquidationPrice } from '@dimensiondev/perps-core';
 import {
     formatPerpsPrice,
@@ -202,19 +203,10 @@ export function PerpsAdjustMarginDrawer({
                 </div>
 
                 <div className="flex gap-4">
-                    <button
-                        type="button"
-                        className="h-12 flex-1 rounded-full border border-main text-sm font-bold text-main"
-                        onClick={onClose}
-                    >
+                    <ActionButton variant="secondary" size="lg" className="flex-1" onClick={onClose}>
                         <Trans>Cancel</Trans>
-                    </button>
-                    <button
-                        type="button"
-                        disabled={!state.isValid || pending}
-                        className="h-12 flex-1 rounded-full bg-main text-base font-bold text-primaryBottom disabled:opacity-40"
-                        onClick={onConfirm}
-                    >
+                    </ActionButton>
+                    <ActionButton size="lg" disabled={!state.isValid || pending} className="flex-1" onClick={onConfirm}>
                         {pending ? (
                             <Trans>Submitting…</Trans>
                         ) : mode === 'add' ? (
@@ -222,7 +214,7 @@ export function PerpsAdjustMarginDrawer({
                         ) : (
                             <Trans>Remove</Trans>
                         )}
-                    </button>
+                    </ActionButton>
                 </div>
             </DrawerContent>
         </Drawer>

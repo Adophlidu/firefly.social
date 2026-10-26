@@ -1,7 +1,7 @@
 'use client';
 
 import { FileMimeType } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { type Ranger, useRanger } from '@tanstack/react-ranger';
 import { Fragment, useCallback, useRef, useState } from 'react';
@@ -86,14 +86,9 @@ export function ImageEditorContent({ file, onSave, AvatarEditorProps }: ImageEdi
                 </div>
             </div>
             <div className="mt-auto flex w-full p-4 shadow-accountCardShadowLight">
-                <ClickableButton
-                    enableDefault
-                    enablePropagate
-                    className="flex h-10 w-full items-center justify-center rounded-lg bg-main text-medium font-bold leading-10 text-primaryBottom"
-                    onClick={handleSave}
-                >
+                <ActionButton enableDefault enablePropagate onClick={handleSave}>
                     <Trans>Confirm</Trans>
-                </ClickableButton>
+                </ActionButton>
             </div>
         </div>
     );

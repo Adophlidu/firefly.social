@@ -3,10 +3,8 @@
 import { SORTED_THIRD_PARTY_SOURCES } from '@dimensiondev/constants/computed';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
@@ -109,15 +107,15 @@ export function DisconnectFireflyAccountModal({ ref }: Props) {
                     ) : null}
                 </menu>
             </div>
-            <ClickableButton
-                className={cn(
-                    'mx-6 flex h-10 min-h-10 flex-1 items-center justify-center rounded-full bg-commonDanger py-2 font-bold text-white',
-                )}
-                disabled={loading}
+            <ActionButton
+                variant="danger"
+                className="mx-6 min-h-10 w-auto"
+                loading={loading}
+                onlyLoading
                 onClick={() => confirm()}
             >
-                {loading ? <LoadingIcon size="md" /> : <Trans>Confirm</Trans>}
-            </ClickableButton>
+                <Trans>Confirm</Trans>
+            </ActionButton>
         </Modal>
     );
 }

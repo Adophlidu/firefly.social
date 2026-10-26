@@ -24,6 +24,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
@@ -654,21 +655,12 @@ export function PerpsActionSheet({
                         )}
                     </DrawerDescription>
                     <div className="grid grid-cols-2 gap-4">
-                        <button
-                            type="button"
-                            className="h-12 rounded-full border border-main text-sm font-bold leading-6 text-main"
-                            onClick={onClose}
-                        >
+                        <ActionButton variant="secondary" size="lg" onClick={onClose}>
                             <Trans>Back</Trans>
-                        </button>
-                        <button
-                            type="button"
-                            disabled={mutation.isPending}
-                            className="h-12 rounded-full bg-main text-base font-bold leading-6 text-primaryBottom disabled:opacity-40"
-                            onClick={handleConfirm}
-                        >
+                        </ActionButton>
+                        <ActionButton size="lg" disabled={mutation.isPending} onClick={handleConfirm}>
                             {mutation.isPending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
-                        </button>
+                        </ActionButton>
                     </div>
                 </DrawerContent>
             </Drawer>
@@ -697,21 +689,12 @@ export function PerpsActionSheet({
                         <Trans>This order will be submitted to Hyperliquid. Please confirm to continue.</Trans>
                     </DrawerDescription>
                     <div className="grid grid-cols-2 gap-4">
-                        <button
-                            type="button"
-                            className="h-12 rounded-full border border-main text-sm font-bold leading-6 text-main"
-                            onClick={onClose}
-                        >
+                        <ActionButton variant="secondary" size="lg" onClick={onClose}>
                             <Trans>Back</Trans>
-                        </button>
-                        <button
-                            type="button"
-                            disabled={mutation.isPending}
-                            className="h-12 rounded-full bg-main text-base font-bold leading-6 text-primaryBottom disabled:opacity-40"
-                            onClick={handleConfirm}
-                        >
+                        </ActionButton>
+                        <ActionButton size="lg" disabled={mutation.isPending} onClick={handleConfirm}>
                             {mutation.isPending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
-                        </button>
+                        </ActionButton>
                     </div>
                 </DrawerContent>
             </Drawer>
@@ -818,14 +801,14 @@ export function PerpsActionSheet({
                     </p>
                 ) : null}
                 {!isTargetLoading ? (
-                    <button
-                        type="button"
+                    <ActionButton
+                        size="lg"
                         disabled={isTargetMissing || mutation.isPending}
-                        className="mb-2 mt-6 h-12 w-full rounded-full bg-main text-base font-bold text-primaryBottom disabled:opacity-40"
+                        className="mb-2 mt-6 flex-none"
                         onClick={handleConfirm}
                     >
                         {mutation.isPending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
-                    </button>
+                    </ActionButton>
                 ) : null}
             </DrawerContent>
         </Drawer>
@@ -1005,21 +988,12 @@ function ClosePositionDrawer({
                 valueClassName={estimatedPnl ? (pnlIsNegative ? 'text-danger' : 'text-success') : undefined}
             />
             <div className="grid grid-cols-2 gap-4">
-                <button
-                    type="button"
-                    className="h-12 rounded-full border border-main text-sm font-bold"
-                    onClick={onCancel}
-                >
+                <ActionButton variant="secondary" size="lg" onClick={onCancel}>
                     <Trans>Cancel</Trans>
-                </button>
-                <button
-                    type="button"
-                    disabled={disabled}
-                    className="h-12 rounded-full bg-main text-base font-bold text-primaryBottom disabled:opacity-40"
-                    onClick={onConfirm}
-                >
+                </ActionButton>
+                <ActionButton size="lg" disabled={disabled} onClick={onConfirm}>
                     {pending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
-                </button>
+                </ActionButton>
             </div>
         </PerpsDrawerFrame>
     );
@@ -1201,14 +1175,9 @@ function TpslDrawer({
                 />
             )}
             {replacingSl ? <TpslReplacementHint order={replacingSl} szDecimals={szDecimals} isTp={false} /> : null}
-            <button
-                type="button"
-                disabled={!canSubmit || pending}
-                className="h-12 w-full rounded-full bg-main text-base font-bold leading-6 text-primaryBottom disabled:opacity-40"
-                onClick={onConfirm}
-            >
+            <ActionButton size="lg" disabled={!canSubmit || pending} className="flex-none" onClick={onConfirm}>
                 {pending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
-            </button>
+            </ActionButton>
         </PerpsDrawerFrame>
     );
 }

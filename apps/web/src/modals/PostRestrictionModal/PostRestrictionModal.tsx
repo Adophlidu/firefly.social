@@ -3,8 +3,8 @@
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { UserIcon } from '@dimensiondev/icons/UserIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { t } from '@lingui/core/macro';
@@ -86,14 +86,14 @@ export function PostRestrictionModal({ ref }: Props) {
                     <Trans>To post in this club you must be a member.</Trans>
                 </p>
                 {canJoin || membershipStatus === 'pendingRequest' ? (
-                    <ClickableButton
-                        className="h-10 w-full rounded-lg bg-main text-medium font-bold text-primaryBottom"
+                    <ActionButton
+                        className="flex-none"
                         disabled={membershipStatus === 'pendingRequest'}
                         loading={loading}
                         onClick={join}
                     >
                         {membershipStatus === 'pendingRequest' ? <Trans>Pending</Trans> : <Trans>Join</Trans>}
-                    </ClickableButton>
+                    </ActionButton>
                 ) : null}
             </div>
         </Modal>

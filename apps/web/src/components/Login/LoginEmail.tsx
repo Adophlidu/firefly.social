@@ -5,8 +5,8 @@ import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { t } from '@lingui/core/macro';
@@ -169,8 +169,8 @@ export function LoginEmail() {
                     </div>
                     <SendPasscodeButton email={email} disabled={!email || !isValidEmail} />
                 </div>
-                <ClickableButton
-                    className="flex h-[42px] w-full items-center justify-center gap-1 rounded-full border border-line bg-lightMain text-primaryBottom"
+                <ActionButton
+                    className="flex-none"
                     disabled={loading || !email || !passcode || !isValidEmail || !isValidPasscode}
                     onClick={() => login()}
                     aria-label="Connect email"
@@ -183,7 +183,7 @@ export function LoginEmail() {
                     ) : (
                         <Trans>Connect</Trans>
                     )}
-                </ClickableButton>
+                </ActionButton>
             </div>
         </form>
     );

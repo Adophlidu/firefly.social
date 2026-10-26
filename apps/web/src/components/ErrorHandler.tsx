@@ -1,6 +1,6 @@
 'use client';
 
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { AuthenticationError } from '@dimensiondev/utils/error';
@@ -29,13 +29,10 @@ export function ErrorHandler({ error, reset, className }: ErrorHandlerProps) {
                     <Trans>Something went wrong. Please try again.</Trans>
                 )}
             </div>
-            <ClickableButton
-                className="mt-6 whitespace-nowrap rounded-2xl bg-main px-4 py-1 text-sm font-semibold leading-6 text-primaryBottom"
-                onClick={() => reset()}
-            >
-                <LoadingIcon size="sm" animate={false} className="mr-2 inline-block" />
+            <ActionButton className="mt-6 w-auto flex-none whitespace-nowrap" onClick={() => reset()}>
+                <LoadingIcon size="sm" animate={false} className="mr-1 inline-block" />
                 <Trans>Refresh</Trans>
-            </ClickableButton>
+            </ActionButton>
         </div>
     );
 }

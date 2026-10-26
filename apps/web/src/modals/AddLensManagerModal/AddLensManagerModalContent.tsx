@@ -1,5 +1,5 @@
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
@@ -120,13 +120,9 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
                     </Trans>
                 )}
             </p>
-            <ClickableButton
-                loading={loading}
-                onClick={bindManager}
-                className="mt-2 h-10 w-full rounded-lg bg-main text-medium font-bold leading-10 text-primaryBottom"
-            >
+            <ActionButton loading={loading} onClick={bindManager} className="mt-2 flex-none">
                 {isOwnerConnected ? <Trans>Sign to Authorize</Trans> : <Trans>Connect Wallet</Trans>}
-            </ClickableButton>
+            </ActionButton>
         </div>
     );
 });

@@ -3,6 +3,7 @@
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -346,11 +347,7 @@ const CredentialDetail = memo(function CredentialDetail({
                         </ul>
                     ) : null}
                     {error ? <p className="text-xs text-danger">{error}</p> : null}
-                    <button
-                        type="submit"
-                        disabled={!canConnect}
-                        className="flex items-center justify-center gap-2 rounded-full bg-main px-4 py-1.5 text-sm font-bold text-primaryBottom disabled:opacity-40"
-                    >
+                    <ActionButton type="submit" disabled={!canConnect} className="flex-none gap-2">
                         {busy ? (
                             <>
                                 <LoadingIcon size="sm" />
@@ -359,7 +356,7 @@ const CredentialDetail = memo(function CredentialDetail({
                         ) : (
                             <Trans>Connect</Trans>
                         )}
-                    </button>
+                    </ActionButton>
                 </form>
             )}
         </div>

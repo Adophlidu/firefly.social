@@ -1,7 +1,7 @@
 'use client';
 
 import { PageRoute, SessionType } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
@@ -74,12 +74,9 @@ export function LoginTwitter(props: Props) {
                     <div className="text-center text-sm leading-[16px] text-second">
                         <Trans>The sign-in with X did not complete.</Trans>
                     </div>
-                    <ClickableButton
-                        className="flex h-10 w-[200px] items-center justify-center rounded-lg bg-lightMain text-sm font-bold text-primaryBottom"
-                        onClick={() => setAttempt((count) => count + 1)}
-                    >
+                    <ActionButton className="w-[200px] flex-none" onClick={() => setAttempt((count) => count + 1)}>
                         <Trans>Try again</Trans>
-                    </ClickableButton>
+                    </ActionButton>
                 </>
             ) : (
                 <>

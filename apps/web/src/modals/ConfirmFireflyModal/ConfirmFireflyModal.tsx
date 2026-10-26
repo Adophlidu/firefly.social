@@ -1,6 +1,6 @@
 import { ACCOUNT_CONFLICT_SOLUTION_URL, ACCOUNT_CONFLICT_SOLUTION_ZH_URL } from '@dimensiondev/constants/static';
 import { Locale } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
@@ -66,8 +66,8 @@ export function ConfirmFireflyModal({ ref }: Props) {
                         ) : null}
                         <AccountConflictSolutionLink />
                         <div className="mt-6 flex gap-2">
-                            <ClickableButton
-                                className="box-border flex h-10 flex-1 items-center justify-center rounded-full border border-main text-medium font-bold text-main"
+                            <ActionButton
+                                variant="secondary"
                                 onClick={() => {
                                     closeConfirmModal(false);
                                     closeConfirmFireflyModal(false);
@@ -75,9 +75,8 @@ export function ConfirmFireflyModal({ ref }: Props) {
                                 }}
                             >
                                 <Trans>Cancel</Trans>
-                            </ClickableButton>
-                            <ClickableButton
-                                className="box-border flex h-10 flex-1 items-center justify-center rounded-full bg-main text-medium font-bold text-primaryBottom"
+                            </ActionButton>
+                            <ActionButton
                                 onClick={() => {
                                     closeConfirmModal(true);
                                     closeConfirmFireflyModal(true);
@@ -85,7 +84,7 @@ export function ConfirmFireflyModal({ ref }: Props) {
                                 }}
                             >
                                 <Trans>Continue</Trans>
-                            </ClickableButton>
+                            </ActionButton>
                         </div>
                     </div>
                 ),

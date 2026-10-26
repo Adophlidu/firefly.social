@@ -1,4 +1,4 @@
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -66,34 +66,27 @@ export function ConfirmModal({ ref }: Props) {
                     <div className="flex flex-col gap-2">
                         <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
                             {props.enableCancelButton ? (
-                                <ClickableButton
-                                    className="flex flex-1 items-center justify-center rounded-full border border-lightMain py-2 font-bold text-fourMain"
+                                <ActionButton
+                                    variant="secondary"
                                     onClick={() => {
                                         props.onCancel?.();
                                         dispatch?.close(false);
                                     }}
                                 >
                                     {props.cancelButtonText || <Trans>Cancel</Trans>}
-                                </ClickableButton>
+                                </ActionButton>
                             ) : null}
                             {props.enableConfirmButton ? (
-                                <ClickableButton
-                                    className={cn(
-                                        'flex flex-1 items-center justify-center rounded-full py-2 font-bold',
-                                        {
-                                            'bg-main text-primaryBottom': props.variant === 'normal',
-                                            'bg-commonDanger text-white': props.variant === 'danger',
-                                            'border border-main bg-bottom text-main': props.variant === 'secondary',
-                                        },
-                                        props.confirmButtonClass,
-                                    )}
+                                <ActionButton
+                                    variant={props.variant === 'normal' ? 'primary' : props.variant}
+                                    className={props.confirmButtonClass}
                                     onClick={() => {
                                         props.onConfirm?.();
                                         dispatch?.close(true);
                                     }}
                                 >
                                     {props.confirmButtonText || <Trans>Confirm</Trans>}
-                                </ClickableButton>
+                                </ActionButton>
                             ) : null}
                         </div>
                         {props.errorMessage ? (

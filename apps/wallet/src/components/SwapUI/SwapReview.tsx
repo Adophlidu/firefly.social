@@ -1,4 +1,5 @@
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -252,14 +253,9 @@ export const SwapReview = memo(function SwapReview({
                     </div>
                 </div>
 
-                <button
-                    type="button"
-                    className="mt-6 h-10 w-full shrink-0 rounded-full bg-main text-medium font-bold text-white disabled:opacity-50 dark:text-black"
-                    onClick={onConfirm}
-                    disabled={loading || fetching}
-                >
+                <ActionButton className="mt-6 flex-none shrink-0" onClick={onConfirm} disabled={loading || fetching}>
                     {loading ? t`Confirming...` : t`Confirm`}
-                </button>
+                </ActionButton>
             </DialogOrDrawerContent>
         </DialogOrDrawer>
     );

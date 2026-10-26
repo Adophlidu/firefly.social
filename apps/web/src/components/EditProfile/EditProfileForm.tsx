@@ -2,12 +2,11 @@
 
 import { ALLOWED_IMAGES_MIMES, EDIT_PROFILE_FIELDS } from '@dimensiondev/constants/computed';
 import { ProfileEditableField } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ErrorMessage } from '@dimensiondev/ui/ErrorMessage';
 import { FormInput } from '@dimensiondev/ui/FormInput';
 import { FormInputContainer } from '@dimensiondev/ui/FormInputContainer';
 import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
@@ -229,15 +228,18 @@ export const EditProfileForm = memo<EditProfileFormProps>(function EditProfileFo
                 ))}
             </div>
             <div className="flex w-full shrink-0 justify-end px-4 pb-4">
-                <ClickableButton
+                <ActionButton
                     enableDefault
                     enablePropagate
                     type="submit"
-                    disabled={!isDirty || !isValid || isSubmitting}
-                    className="flex h-10 w-[120px] items-center justify-center rounded-full bg-main text-medium font-bold leading-10 text-primaryBottom"
+                    disabled={!isDirty || !isValid}
+                    loading={isSubmitting}
+                    onlyLoading
+                    loadingSize="sm"
+                    className="w-[120px] flex-none"
                 >
-                    {isSubmitting ? <LoadingIcon size="sm" /> : <Trans>Save</Trans>}
-                </ClickableButton>
+                    <Trans>Save</Trans>
+                </ActionButton>
             </div>
         </form>
     );

@@ -2,6 +2,7 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -117,14 +118,14 @@ export const VoteButtonPanel = memo<VoteButtonPanelProps>(function VoteButtonPan
                 </ClickableButton>
             ))}
             {isMultiple && selectedOptions.length ? (
-                <ClickableButton
-                    className="mt-3 h-10 w-full rounded-full bg-main text-sm font-bold text-primaryBottom"
+                <ActionButton
+                    className="mt-3 flex-none"
                     loading={loading}
                     onClick={() => handleVote()}
                     aria-label="Submit vote"
                 >
                     <Trans>Vote</Trans>
-                </ClickableButton>
+                </ActionButton>
             ) : null}
         </div>
     );

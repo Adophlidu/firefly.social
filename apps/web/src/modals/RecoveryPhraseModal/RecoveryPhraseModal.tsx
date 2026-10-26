@@ -6,6 +6,7 @@ import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
 import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -133,15 +134,14 @@ export function RecoveryPhraseModal({ ref }: Props) {
                         </div>
 
                         <div className="flex w-full">
-                            <ClickableButton
-                                className="hover:bg-commonDanger/90 flex h-10 w-full items-center justify-center rounded-full bg-commonDanger px-[18px] py-[11px] font-bold text-white transition-colors"
+                            <ActionButton
+                                variant="danger"
                                 onClick={handleConfirm}
-                                disabled={loading}
                                 loading={loading}
                                 aria-label="I understand"
                             >
                                 <Trans>I understand</Trans>
-                            </ClickableButton>
+                            </ActionButton>
                         </div>
                     </>
                 ) : (

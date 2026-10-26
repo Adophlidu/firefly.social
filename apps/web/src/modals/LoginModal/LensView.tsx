@@ -7,6 +7,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ScanIcon } from '@dimensiondev/icons/ScanIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -289,25 +290,25 @@ export const LensView = memo(function LensView() {
             ) : null}
 
             {address ? (
-                <ClickableButton
+                <ActionButton
                     disabled={!currentProfile || !profiles.length || isFetching}
                     loading={loading}
                     onClick={() => login()}
-                    className="mt-2 flex h-10 w-full items-center justify-center rounded-lg bg-lightMain text-sm font-bold text-primaryBottom"
+                    className="mt-2 flex-none"
                     aria-label="Sign to Confirm"
                 >
                     {loading ? <Trans>Signing to confirm</Trans> : <Trans>Sign to Confirm</Trans>}
-                </ClickableButton>
+                </ActionButton>
             ) : (
-                <ClickableButton
-                    className="mt-2 flex h-10 w-full items-center justify-center rounded-lg bg-lightMain text-sm font-bold text-primaryBottom"
+                <ActionButton
+                    className="mt-2 flex-none"
                     onClick={() => {
                         openWalletConnectModal();
                     }}
                     aria-label="Connect Wallet"
                 >
                     <Trans>Connect Wallet</Trans>
-                </ClickableButton>
+                </ActionButton>
             )}
         </div>
     );

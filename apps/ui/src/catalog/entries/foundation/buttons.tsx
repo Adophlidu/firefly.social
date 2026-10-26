@@ -28,9 +28,10 @@ export const buttonsCategory: CatalogCategory = {
             slug: 'action-button',
             title: 'Action Button',
             description:
-                'Live @dimensiondev/ui/ActionButton — full-width buttons for primary flows and confirmations; size="sm" gives the 32px inline pill used for profile status labels.',
+                'Live @dimensiondev/ui/ActionButton — every text button that commits an action: modal and sheet footers, form submits, empty-state CTAs. Rules: /ui/guidelines/button.',
             examples: [
                 {
+                    label: 'Variants',
                     render: (
                         <div className="flex w-full max-w-sm flex-col gap-3">
                             <Swatch label="primary" className="w-full">
@@ -47,14 +48,15 @@ export const buttonsCategory: CatalogCategory = {
                                     Continue
                                 </ActionButton>
                             </Swatch>
-                            <Swatch label="size sm (inline status pills)" className="w-full">
-                                <div className="flex gap-2">
-                                    <ActionButton variant="danger" size="sm">
-                                        Hack / Phish
-                                    </ActionButton>
-                                    <ActionButton variant="secondary" size="sm">
-                                        Pending
-                                    </ActionButton>
+                            <Swatch label="loading" className="w-full">
+                                <ActionButton variant="primary" loading>
+                                    Submitting
+                                </ActionButton>
+                            </Swatch>
+                            <Swatch label="pair" className="w-full">
+                                <div className="flex w-full gap-2">
+                                    <ActionButton variant="secondary">Cancel</ActionButton>
+                                    <ActionButton>Confirm</ActionButton>
                                 </div>
                             </Swatch>
                         </div>
@@ -64,11 +66,42 @@ export const buttonsCategory: CatalogCategory = {
 <ActionButton variant="primary">Continue</ActionButton>
 <ActionButton variant="secondary">Cancel</ActionButton>
 <ActionButton variant="danger">Delete</ActionButton>
-<ActionButton variant="primary" disabled>
-  Continue
-</ActionButton>
-<ActionButton variant="danger" size="sm">Hack / Phish</ActionButton>
-<ActionButton variant="secondary" size="sm">Pending</ActionButton>`,
+<ActionButton disabled>Continue</ActionButton>
+<ActionButton loading>Submitting</ActionButton>
+
+<div className="flex gap-2">
+  <ActionButton variant="secondary">Cancel</ActionButton>
+  <ActionButton>Confirm</ActionButton>
+</div>`,
+                },
+                {
+                    label: 'Sizes',
+                    description:
+                        'md 40px (default) for modals, forms and cards; lg 48px for bottom sheets and drawers; sm 32px for an inline action in a header or status row.',
+                    render: (
+                        <div className="flex w-full max-w-sm flex-col gap-3">
+                            <Swatch label="sm" className="w-full">
+                                <div className="flex gap-2">
+                                    <ActionButton size="sm">Deposit</ActionButton>
+                                    <ActionButton variant="danger" size="sm">
+                                        Hack / Phish
+                                    </ActionButton>
+                                    <ActionButton variant="secondary" size="sm">
+                                        Pending
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
+                            <Swatch label="md (default)" className="w-full">
+                                <ActionButton>Continue</ActionButton>
+                            </Swatch>
+                            <Swatch label="lg" className="w-full">
+                                <ActionButton size="lg">Confirm</ActionButton>
+                            </Swatch>
+                        </div>
+                    ),
+                    usage: `<ActionButton size="sm">Deposit</ActionButton>
+<ActionButton>Continue</ActionButton>
+<ActionButton size="lg">Confirm</ActionButton>`,
                 },
             ],
         },

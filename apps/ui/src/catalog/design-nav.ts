@@ -40,6 +40,12 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                 description: 'Spinner or skeleton, the spinner scale and the skeleton fill.',
             },
             {
+                slug: 'guideline-button',
+                title: 'Button',
+                href: '/guidelines/button',
+                description: 'ActionButton for every committing text button: variants, sizes by surface, width.',
+            },
+            {
                 slug: 'guideline-icon-button',
                 title: 'Icon button',
                 href: '/guidelines/icon-button',

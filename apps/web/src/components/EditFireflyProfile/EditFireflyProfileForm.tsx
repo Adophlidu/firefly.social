@@ -2,11 +2,10 @@
 
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ErrorMessage } from '@dimensiondev/ui/ErrorMessage';
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 import { FormInput } from '@dimensiondev/ui/FormInput';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
@@ -128,15 +127,18 @@ export function EditFireflyProfileForm() {
                 <ErrorMessage name="displayName" className="mt-2" />
             </div>
             <div className="mt-auto flex w-full justify-end p-4 shadow-accountCardShadowLight">
-                <ClickableButton
+                <ActionButton
                     enableDefault
                     enablePropagate
                     type="submit"
-                    disabled={!isDirty || !isValid || isSubmitting || isAvatarMissing}
-                    className="flex h-10 w-[120px] items-center justify-center rounded-full bg-main text-medium font-bold leading-10 text-primaryBottom"
+                    disabled={!isDirty || !isValid || isAvatarMissing}
+                    loading={isSubmitting}
+                    onlyLoading
+                    loadingSize="sm"
+                    className="w-[120px] flex-none"
                 >
-                    {isSubmitting ? <LoadingIcon size="sm" /> : <Trans>Save</Trans>}
-                </ClickableButton>
+                    <Trans>Save</Trans>
+                </ActionButton>
             </div>
         </form>
     );
