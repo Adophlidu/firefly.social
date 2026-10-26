@@ -21,7 +21,10 @@ export function MenuListItem({ ref, icon, title, description, trailing, classNam
         <div
             ref={ref}
             {...rest}
-            className={cn('hover:bg-bg data-[focus]:bg-bg flex cursor-pointer items-center gap-2 px-3 py-1', className)}
+            className={cn(
+                'hover:bg-bg data-[focus]:bg-bg flex min-h-8 cursor-pointer items-center gap-2 px-3 py-1',
+                className,
+            )}
         >
             {icon}
             <div className="min-w-[100px] grow">

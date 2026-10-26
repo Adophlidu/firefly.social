@@ -5,6 +5,7 @@ import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObse
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
@@ -153,7 +154,7 @@ export function HomeTabs({
                                     </MenuButton>
                                 }
                             >
-                                <MenuGroup anchor="bottom start" onClick={stopPropagation}>
+                                <MenuGroup anchor="bottom start" dense onClick={stopPropagation}>
                                     {getEnumAsArray(HomeTab).map(({ value: tab }) => {
                                         const type =
                                             types[tab].includes(source) && tab !== currentTab ? source : types[tab][0];
@@ -162,18 +163,16 @@ export function HomeTabs({
                                             <MenuItem key={tab}>
                                                 <TabLink
                                                     href={resolveHomeUrl(tab, type)}
-                                                    className="flex h-8 min-w-[160px] items-center px-3 py-1 hover:bg-bg"
+                                                    className="block min-w-[160px] data-[focus]:bg-bg"
                                                 >
-                                                    <span className="font-bold leading-[22px] text-main">
-                                                        {tabLabels[tab]}
-                                                    </span>
-                                                    {tab === currentTab ? (
-                                                        <CheckIcon
-                                                            width={18}
-                                                            height={18}
-                                                            className="ml-auto text-highlight"
-                                                        />
-                                                    ) : null}
+                                                    <MenuListItem
+                                                        title={tabLabels[tab]}
+                                                        trailing={
+                                                            tab === currentTab ? (
+                                                                <CheckIcon className="size-4 shrink-0 text-highlight" />
+                                                            ) : null
+                                                        }
+                                                    />
                                                 </TabLink>
                                             </MenuItem>
                                         );

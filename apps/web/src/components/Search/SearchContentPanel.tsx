@@ -3,8 +3,8 @@
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
@@ -78,23 +78,22 @@ export function FilterPopover<F>({
             <MenuGroup
                 anchor="bottom start"
                 className={cn(
-                    'no-scrollbar mt-1 max-h-[275px] min-w-48 gap-0 overflow-y-auto py-1 md:max-h-[370px]',
+                    'no-scrollbar mt-1 max-h-[275px] min-w-48 overflow-y-auto md:max-h-[370px]',
                     popoverClassName,
                 )}
             >
                 {options.map(({ key, item, label, checked }) => (
                     <MenuItem key={key}>
                         {({ close }) => (
-                            <MenuButton
-                                className="h-10 w-full shrink-0 justify-between gap-4 space-x-0 text-sm font-medium text-main"
+                            <MenuListItem
+                                className="shrink-0"
+                                title={label}
+                                trailing={checked ? <CheckIcon className="size-4 shrink-0 text-highlight" /> : null}
                                 onClick={() => {
                                     close();
                                     if (!checked) onSelected(item);
                                 }}
-                            >
-                                {label}
-                                {checked ? <CheckIcon className="size-4 shrink-0 text-highlight" /> : null}
-                            </MenuButton>
+                            />
                         )}
                     </MenuItem>
                 ))}

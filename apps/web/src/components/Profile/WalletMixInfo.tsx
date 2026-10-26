@@ -8,6 +8,7 @@ import { NetworkType, Source } from '@dimensiondev/enums';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -125,27 +126,35 @@ export function WalletMixInfo({ profiles = EMPTY_LIST, hasFireflyAccount = false
                                 </MenuButton>
                             }
                         >
-                            <MenuGroup className="max-h-[400px] overflow-y-auto">
-                                {remaining.map((profile) => (
-                                    <MenuItem key={profile.identity.id}>
-                                        <Link
-                                            href={getProfileUrl({
-                                                source: Source.Wallet,
-                                                profileId: profile.identity.id,
-                                            })}
-                                            className="flex h-8 cursor-pointer items-center space-x-2 px-3 py-1 hover:bg-bg"
-                                        >
-                                            <Avatar
-                                                size={18}
-                                                alt={profile.identity.id}
-                                                src={getStampAvatarByFireflyProfile(profile)}
-                                            />
-                                            <span className="font-bold leading-[22px] text-main">
-                                                {profile.displayName}
-                                            </span>
-                                        </Link>
-                                    </MenuItem>
-                                ))}
+                            <MenuGroup dense className="max-h-[400px] overflow-y-auto">
+                                {remaining.map((profile) => {
+                                    const address = formatAddress(profile.identity.id, 4);
+                                    return (
+                                        <MenuItem key={profile.identity.id}>
+                                            <Link
+                                                href={getProfileUrl({
+                                                    source: Source.Wallet,
+                                                    profileId: profile.identity.id,
+                                                })}
+                                                className="block data-[focus]:bg-bg"
+                                            >
+                                                <MenuListItem
+                                                    icon={
+                                                        <Avatar
+                                                            size={16}
+                                                            className="shrink-0"
+                                                            alt={profile.identity.id}
+                                                            src={getStampAvatarByFireflyProfile(profile)}
+                                                        />
+                                                    }
+                                                    title={profile.displayName}
+                                                    // displayName falls back to the formatted address, so skip the duplicate line.
+                                                    description={address !== profile.displayName ? address : undefined}
+                                                />
+                                            </Link>
+                                        </MenuItem>
+                                    );
+                                })}
                             </MenuGroup>
                         </MoreActionMenu>
                     ) : null}

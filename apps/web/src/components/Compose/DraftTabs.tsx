@@ -2,8 +2,8 @@
 
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -42,22 +42,24 @@ export const DraftTabs = memo(function DraftTabs() {
                 </HeadlessMenuButton>
             }
         >
-            <MenuGroup anchor="bottom" className="mt-1 min-w-44 gap-0 py-1">
+            <MenuGroup anchor="bottom" dense className="mt-1 min-w-44">
                 {tabs.map(({ type, title }) => (
                     <MenuItem key={type}>
                         {({ close }) => (
-                            <MenuButton
-                                className="h-10 w-full justify-between gap-4 space-x-0 text-sm font-medium"
+                            <MenuListItem
+                                title={title}
+                                trailing={
+                                    type === currentTab ? (
+                                        <CheckIcon className="size-4 shrink-0 text-highlight" />
+                                    ) : null
+                                }
                                 onClick={() => {
                                     close();
                                     if (type === currentTab) return;
                                     setCurrentTab(type);
                                     if (type === DraftPageTab.Scheduled) captureScheduleTabClickEvent();
                                 }}
-                            >
-                                {title}
-                                {type === currentTab ? <CheckIcon className="size-4 shrink-0 text-highlight" /> : null}
-                            </MenuButton>
+                            />
                         )}
                     </MenuItem>
                 ))}
