@@ -1169,6 +1169,9 @@ msgstr "The address could not be found."
 msgid "Deposit address"
 msgstr "Deposit address"
 
+msgid "Failed to load the wallet. Please refresh the page."
+msgstr "Failed to load the wallet. Please refresh the page."
+
 msgid "Amount({coinDisplayName})"
 msgstr "Amount({coinDisplayName})"
 

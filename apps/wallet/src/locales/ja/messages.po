@@ -1168,6 +1168,9 @@ msgstr "アドレスが見つかりませんでした。"
 msgid "Deposit address"
 msgstr "入金アドレス"
 
+msgid "Failed to load the wallet. Please refresh the page."
+msgstr "ウォレットを読み込めませんでした。ページを更新してください。"
+
 msgid "Amount({coinDisplayName})"
 msgstr "数量({coinDisplayName})"
 

@@ -1169,6 +1169,9 @@ msgstr "No se pudo encontrar la dirección."
 msgid "Deposit address"
 msgstr "Dirección de depósito"
 
+msgid "Failed to load the wallet. Please refresh the page."
+msgstr "No se pudo cargar la billetera. Actualiza la página."
+
 msgid "Amount({coinDisplayName})"
 msgstr "Importe({coinDisplayName})"
 

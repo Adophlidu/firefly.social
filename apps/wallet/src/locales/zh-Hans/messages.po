@@ -1168,6 +1168,9 @@ msgstr "找不到该地址。"
 msgid "Deposit address"
 msgstr "充值地址"
 
+msgid "Failed to load the wallet. Please refresh the page."
+msgstr "钱包加载失败，请刷新页面。"
+
 msgid "Amount({coinDisplayName})"
 msgstr "数量({coinDisplayName})"
 
